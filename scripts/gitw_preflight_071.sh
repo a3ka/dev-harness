@@ -157,7 +157,7 @@ pf_parse_push_args() {
       --no-signed|--signed|\
       --no-force-with-lease|\
       --no-recurse-submodules|\
-      --repo|--no-all|--no-multiple|\
+      --no-all|--no-multiple|\
       --delete|-d)
         case "$tok" in --delete|-d) delete_active=1 ;; *) delete_active=0 ;; esac
         ;;
@@ -174,7 +174,7 @@ pf_parse_push_args() {
       --ipv4=*|--ipv6=*)
         ;;
       # arity 1: значение в следующем токене
-      -o)
+      -o|--push-option|--repo|--receive-pack|--exec)
         new_i=$((i+1))
         if [ "$new_i" -ge "${#push_args[@]}" ]; then
           printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: несудимая конфигурация refspec: флаг %s без значения\n' "$tok" >&2
