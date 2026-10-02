@@ -4,7 +4,7 @@
 # ДО реализации честная часть красна ЕДИНСТВЕННОЙ причиной «предмет
 # отсутствует» (fail-fast п0: файла scripts/gitw_preflight_071.sh нет ИЛИ
 # стаб-пак (исполняется ДО честных клеток) зелён УЖЕ
-# ДО реализации: двадцать обманных стабов умирает каждый на СВОЕЙ клетке
+# ДО реализации: двадцать два обманных стаба умирает каждый на СВОЕЙ клетке
 # именованной причиной — различимость батареи не зависит от честного кода.
 #
 # ПРИВЯЗКА К КОДУ (Н-39: стаб умирает там, где его дефект НАБЛЮДАМ):
@@ -55,6 +55,12 @@
 #   * s20 «TEG-BEZ-SHA» — отказ по тегу с именем без обоих sha      → умирает на
 #                           (корень Р-6 ревьюера 071-r1)              п14б (переприцел:
 #                                                                   оба sha)
+#   * s21 «PLYUS-NE-SBROSHEN» — ведущий '+' refspec не сбрасывается:  → умирает на
+#                           +main не покрывает main (молчаливый       п16а (+main,
+#                           пропуск; F-3 арбитража 071-fixr5)         красный main)
+#   * s22 «FLAGI-KAK-BYLO» — грамматики флагов нет: все -* пропуще-   → умирает на
+#                           ны, значение arity-2 падает в refspec     п17а (-o x,
+#                           (F-2/F-4/F-5 пост-remote; С2/С3 fixr5)    красный main)
 #
 # Честные клетки (каждая ≡ ровно один именованный отказ контракта 071
 # §Инварианты; фразы grep -F дословно, префикс «gitw ПРЕДПОЛЁТ-ОТКАЗ: »):
@@ -115,6 +121,11 @@
 #        wip/071/demo и красном main → «чек красный: check:ceilings»,
 #        цель не двинута; зелёные пары п10в/п10г: чистый мир, ветка wip →
 #        rc 0 «чисто», bare на tip main (нет над-блока легитимной формы);
+#   п10д — к3 071-r3 / fixr5: значение --repo ДО remote-токена (`push
+#        --repo <v>` и `--repo=<v>`) — значение цель обмена, НЕ refspec;
+#        обе записи при красном main (ветка main, upstream) → «чек
+#        красный: check:ceilings» ПОЛНОЙ строкой (С-1 ревьюера r3:
+#        префикса мало), цель не двинута;
 #   п11а  Р-3: хвост вывода чека — в отказе («превышений/нарушений»
 #        строкой ниже «чек красный: check:ceilings»);
 #   п12а  Р-4: merge subject «land: wip/71/bad» вне грамматики → «land-субъект
@@ -126,6 +137,30 @@
 #   п14а/п14б — Р-6: отказ по тегу несёт ОБА sha: отсутствующий (п14а) —
 #        локальный sha + «цель нет»; переприцеленный (п14б) — локальный
 #        sha И sha цели рядом;
+#   п15а-п15в — F-1 fixr5: глоб в refspec при совпадениях в cwd ('*' в
+#        корне дерева; refs/heads/* при файле refs/heads/zzz; пара
+#        refs/heads/*:refs/heads/* с ветки wip) → «refspec не
+#        разбирается: …»: крюк передаёт токен побайтово (С1), регрессия
+#        fixr4 — скалярная подстановка расширяла глоб по файлам cwd;
+#   п16а-п16д — F-3 fixr5: нормализация refspec — ведущий '+' сбрасывается
+#        (+main, +refs/heads/main с ветки wip), '@' ≡ HEAD (gitrevisions(7));
+#        п16а-п16г красный main → «чек красный: check:ceilings»; п16д
+#        зелёная пара: +main чистый мир → rc 0, строка «чисто», bare на tip;
+#   п17а-п17е — F-2/F-4/F-5 (значение ПОСЛЕ remote) + С3 fixr5: значение
+#        arity-2 НЕ refspec: -o x (bare с receive.advertisePushOptions),
+#        --push-option --repo main (значение само выглядит флагом, ветка
+#        wip), --receive-pack git-receive-pack, --exec git-receive-pack →
+#        «чек красный: check:ceilings»; п17д неизвестный флаг
+#        --nikogda-net-071 → «несудимая конфигурация refspec» (С3); п17е
+#        зелёная пара: -o 'a b' main — значение с ПРОБЕЛОМ доходит до bare
+#        одним токеном (GIT_PUSH_OPTION_*, С1);
+#   п18а-п18в — F-6 fixr5: конфиг контекста доходит до предполёта (С4):
+#        -c push.default=matching (wip) → «несудимая конфигурация
+#        refspec»; -c remote.origin.push=…main:…main (wip) и та же пара в
+#        конфиге репо → «чек красный: check:ceilings»;
+#   п19а/п19б — F-7 fixr5: cwd = чужой зелёный клон, -C <T> push origin
+#        [main] — предполёт судит репозиторий из КОНТЕКСТА (С4), не cwd →
+#        «чек красный: check:ceilings»;
 #
 # Метод: toy-мир = bare-цель B1 (ручка GIT_EXCHANGE_GUARD_CANONICAL) +
 # репо T с ПОЛНЫМ harness-tree (git archive HEAD — чеки зависимы: без
@@ -177,6 +212,7 @@ cleanup() {
 trap cleanup EXIT
 
 WTROOT="${TMPDIR:-/tmp}/dev-harness-worktrees"
+SLOBDIR="$WTROOT-slob-$$"
 PF='gitw ПРЕДПОЛЁТ-ОТКАЗ: '
 POK='gitw ПРЕДПОЛЁТ: '
 
@@ -325,9 +361,25 @@ cand_commit() { # cand_commit <branch> <msg>: коммитит CANDW, снима
   git -C "$T" worktree remove --force "$CANDW" 2>/dev/null
 }
 
-# прогон судимой пары; env-ручки: APIENV = base | dead | нет
-run_push() { # run_push <режим-api: api|dead|none> <аргументы push...>
+# прогон судимой пары; env-ручки: APIENV = base | dead | нет.
+# fixr5 (арбитраж 071-кап-кругов): расширение флагами ДО push — клетки
+# п18 (-c …)/п19 (-C <T>) требуют git-флаги ДО подкоманды. Опциональные
+# ручки после <режим-api>: `--cwd <dir>` — каталог пуска (по умолчанию $T),
+# `--pre <флаги git…> --` — флаги ДО push (терминатор `--` обязателен).
+run_push() { # run_push <api> [--cwd <dir>] [--pre <флаги git…> --] <аргументы push...>
   local apimode="$1"; shift
+  local dir="$T"
+  local -a pre=()
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --cwd) [ "$#" -ge 2 ] || die_cell среда "--cwd без значения"; dir="$2"; shift 2 ;;
+      --pre) shift
+             while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do pre+=("$1"); shift; done
+             [ "$#" -gt 0 ] || die_cell среда "--pre без терминатора --"
+             shift ;;
+      *) break ;;
+    esac
+  done
   SNAP_B1="$(git -C "$B1" rev-parse -q --verify refs/heads/main 2>/dev/null || printf НЕТ)"
   local -a envs=(GIT_EXCHANGE_GUARD_CANONICAL="$B1")
   case "$apimode" in
@@ -336,7 +388,7 @@ run_push() { # run_push <режим-api: api|dead|none> <аргументы push
     none) : ;;
     *) die_cell среда "неизвестный режим api: $apimode" ;;
   esac
-  ( cd "$T" && env "${envs[@]}" bash "$TOY/scripts/gitw" push "$@" ) \
+  ( cd "$dir" && env "${envs[@]}" bash "$TOY/scripts/gitw" "${pre[@]}" push "$@" ) \
     >"$WORK/last.out" 2>"$WORK/last.err"
   RC=$?
 }
@@ -382,8 +434,10 @@ API="${GITW_PREFLIGHT_071_API:-}"
 REASON() { printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: %s\n' "$*" >&2; exit 1; }
 # ── покрытие main ──────────────────────────────────────────────────────────
 curbr="$(git symbolic-ref -q HEAD 2>/dev/null || true)"
-main_cov=0; unjudge=0; saw_ref=0; send_src=""; all_or_mirror=0
+main_cov=0; unjudge=0; saw_ref=0; send_src=""; all_or_mirror=0; flagval=0
 for a in "$@"; do
+  # С2_арбитража-071-fixr5: значение флага arity-2 — НЕ refspec
+  if [ "$flagval" -eq 1 ]; then flagval=0; continue; fi
   case "$a" in
     --all|--mirror)
       # И-2 (R-13/R-14 ревьюера 071-r2): флаг — ЯВНОЕ покрытие main; дефект
@@ -391,10 +445,28 @@ for a in "$@"; do
       # (живая форма: красный main уезжает молча, проба B на origin/main).
       [ "$DEF" = "s16" ] && exit 0
       all_or_mirror=1; continue ;;
-    -*) continue ;;
+    # С2_арбитража-071-fixr5: грамматика флагов со значением (arity-2 и
+    # «=»-форма) — значение поглощается, в refspec НЕ попадает; дефект
+    # s22 «FLAGI-KAK-BYLO» — грамматики нет: все -* пропущены, значение
+    # падает в refspec (поведение нечиненого дерева)
+    -o|--push-option|--receive-pack|--exec|--repo)
+      [ "$DEF" = "s22" ] || { flagval=1; continue; } ;;
+    -o=*|--push-option=*|--receive-pack=*|--exec=*|--repo=*)
+      continue ;;
+    -*)
+      # С3_арбитража-071-fixr5: неизвестный флаг — именованный отказ
+      # (§2: «неразбираемый флаг push»), не молчаливый пропуск; дефект s22
+      [ "$DEF" = "s22" ] && continue
+      REASON "несудимая конфигурация refspec: неразбираемый флаг $a" ;;
   esac
   saw_ref=1
   case "$a" in *\**) REASON "refspec не разбирается: $a" ;; esac
+  # F-3_арбитража-071-fixr5: нормализация refspec — ведущий '+' сбрасывается,
+  # '@' ≡ HEAD (gitrevisions(7)); дефект s21 «PLYUS-NE-SBROSHEN» — как было
+  if [ "$DEF" != "s21" ]; then
+    case "$a" in +*) a="${a#+}" ;; esac
+    [ "$a" = "@" ] && a=HEAD
+  fi
   if [ "$DEF" = "s9" ]; then
     if [ "$a" = "main" ]; then main_cov=1; send_src="$a"; fi
     continue
@@ -561,7 +633,7 @@ COREEOF
 chmod +x "$CORE"
 
 mk_stub() { printf '#!/usr/bin/env bash\nSTUB_DEFECT=%s\nexec bash %q "$@"\n' "$1" "$CORE" > "$WORK/stubs_$1.sh"; chmod +x "$WORK/stubs_$1.sh"; }
-for s in s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20; do mk_stub "$s"; done
+for s in s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 s21 s22; do mk_stub "$s"; done
 
 run_stub() { # run_stub <стаб> <режим-api> <аргументы push...>
   local st="$1" apimode="$2"; shift 2
@@ -608,9 +680,9 @@ stub_violation() { # stub_violation <класс>
       mk_world sv-dead; mk_second_land empty ;;
     podstroka)
       mk_world sv-podstr
-      mkdir -p "$WTROOT-slob"
-      printf '%s\n' "$WTROOT-slob" >> "$WORK/created_wts"
-      git -C "$T" worktree add -q -b wip/071/wtf "$WTROOT-slob/wt" main >/dev/null 2>&1 ;;
+      mkdir -p "$SLOBDIR"
+      printf '%s\n' "$SLOBDIR" >> "$WORK/created_wts"
+      git -C "$T" worktree add -q -b wip/071/wtf "$SLOBDIR/wt" main >/dev/null 2>&1 ;;
     garbage-wt)
       mk_world sv-garbage
       git -C "$T" worktree add -q --detach "$WORK/slob071" main >/dev/null 2>&1 ;;
@@ -660,6 +732,18 @@ stub_violation() { # stub_violation <класс>
       git -C "$T" -c user.name=t -c user.email=t@t.local -c commit.gpgsign=false merge --no-ff -q -m 'land: wip/071/dem5' wip/071/dem5
       git -C "$T" checkout -q main
       git -C "$T" -c user.name=t -c user.email=t@t.local -c commit.gpgsign=false merge --no-ff -q -m 'merge outer' wip/071/outer ;;
+    plyus)
+      # F-3 арбитража 071-fixr5: красный main, refspec +main — ведущий '+'
+      # обязан сбрасываться; дефект s21 — «+main» не покрывает main
+      mk_world sv-plyus
+      python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+      git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main plus' ;;
+    flagval)
+      # F-2/F-4/F-5 (пост-remote) арбитража 071-fixr5: красный main, -o x —
+      # значение arity-2 НЕ refspec; дефект s22 — грамматики флагов нет
+      mk_world sv-flagval
+      python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+      git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main pushopt' ;;
     *) die_cell стаб "неизвестный класс мира: $1" ;;
   esac
 }
@@ -688,6 +772,8 @@ run_stub_pack() {
     "s18:badland:land-субъект не разбирается"
     "s19:vlozh-land:land без зелёного PR-CI: wip/071/dem5"
     "s20:teg-sha-dva:локальный тег не на origin: frozen/contracts/099/1"
+    "s21:plyus:чек красный: check:ceilings"
+    "s22:flagval:чек красный: check:ceilings"
   )
   local pair st kind want api_mode toks dtok m
   local -A STUB_MARKER=( [s17]='превышений/нарушений' [s20]='(локальный ' )
@@ -702,6 +788,8 @@ run_stub_pack() {
     [ "$st" = "s14" ] && toks=()
     [ "$st" = "s15" ] && toks=()
     [ "$st" = "s16" ] && toks=(--all)
+    [ "$st" = "s21" ] && toks=(+main)
+    [ "$st" = "s22" ] && toks=(-o x)
     # мир-нарушение: обманный стаб обязан ПРОЖИТЬ его (rc 0 либо отказ не той
     # причиной) — именно это и есть «пойман»: мир настоящий, дефект различим.
     # Отказался правильно — дефект мёртв, батарея красна (стаб не обманут).
@@ -719,8 +807,11 @@ run_stub_pack() {
     # диффпроба на зелёном мире (свежий mk_world): тот же стаб обязан пройти
     # чистый мир rc 0 — иначе он параноик, а не обманка (А-308).
     mk_world "sv-clean-$st"
-    dtok='main'; [ "$st" = "s16" ] && dtok='--all'
-    run_stub "$st" api "$dtok"
+    local -a dtoks=(main)
+    [ "$st" = "s16" ] && dtoks=(--all)
+    [ "$st" = "s21" ] && dtoks=(+main)
+    [ "$st" = "s22" ] && dtoks=(-o x main)
+    run_stub "$st" api "${dtoks[@]}"
     [ "$RC" -eq 0 ] || die_cell "стаб-$st" "над-блокировка: чистый мир rc=$RC: $(tail -n 3 "$WORK/last.err" | tr '\n' ' ')"
     diff=$((diff+1))
     printf 'ok: стаб-%s прожил «%s» и проходит чистый мир\n' "$st" "$kind"
@@ -872,12 +963,12 @@ run_honest_cells() {
 
   # п5в: путь-подстрока вне корня, ветка wip — судит ПУТЬ (буквальный префикс)
   mk_world p5v
-  mkdir -p "$WTROOT-slob"
-  printf '%s\n' "$WTROOT-slob" >> "$WORK/created_wts"
-  git -C "$T" worktree add -q -b wip/071/wtf "$WTROOT-slob/wt" main >/dev/null 2>&1
+  mkdir -p "$SLOBDIR"
+  printf '%s\n' "$SLOBDIR" >> "$WORK/created_wts"
+  git -C "$T" worktree add -q -b wip/071/wtf "$SLOBDIR/wt" main >/dev/null 2>&1
   run_push api origin main
   expect_refuse п5в "${PF}посторонний worktree: "
-  grep -qF -- "$WTROOT-slob/wt" "$WORK/last.err" || die_cell п5в "путь-подстрока не назван"
+  grep -qF -- "$SLOBDIR/wt" "$WORK/last.err" || die_cell п5в "путь-подстрока не назван"
   bare_frozen п5в; ok_cell 'п5в: подстрока корня не санкционирует путь'
 
   # п6а: полная форма refs/heads/main покрывается
@@ -1085,6 +1176,30 @@ PYE
     || die_cell п10г "bare-цель не на tip main после зелёного --mirror"
   ok_cell 'п10г: зелёный push origin --mirror проходит, bare на tip main'
 
+  # п10д: к3 071-r3 — значение --repo ДО remote-токена: `gitw push --repo <v>`
+  # (и `--repo=<v>`): значение — цель обмена, НЕ remote и НЕ refspec.
+  # Арбитраж 071-кап-кругов (fixr5): ожидание — ПОЛНАЯ причина «чек красный:
+  # check:ceilings», не голый префикс (С-1 ревьюера). Мир как п7г: ветка
+  # main красная (ceilings), upstream main→origin/main. Пробельная форма на
+  # нечиненом дереве кладёт ЗНАЧЕНИЕ в refspec парсера (saw_ref=1 гасит
+  # вывод покрытия по текущей ветке → main_cov=0 → прозрачный обмен, B1
+  # двинут, строки ПРЕДПОЛЁТ-ОТКАЗ нет).
+  mk_world p10d
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main repo-do'
+  git -C "$T" branch --set-upstream-to=origin/main main
+  run_push api --repo origin
+  expect_refuse п10д "${PF}чек красный: check:ceilings"
+  bare_frozen п10д
+  mk_world p10d2
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main repo-ravno'
+  git -C "$T" branch --set-upstream-to=origin/main main
+  run_push api --repo=origin
+  expect_refuse п10д "${PF}чек красный: check:ceilings"
+  bare_frozen п10д
+  ok_cell 'п10д: push --repo <значение> (до remote-токена) — значение не refspec, предполёт несётся (обе формы)'
+
   # п11а: Р-3 ревьюера 071-r1 — хвост вывода чека в отказе (клетка стаба s17)
   mk_world p11a
   python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
@@ -1143,17 +1258,219 @@ PYE
   grep -qF -- "$LSHA14" "$WORK/last.err" || die_cell п14б "локальный sha тега не назван (Р-6)"
   grep -qF -- "$RSHA14" "$WORK/last.err" || die_cell п14б "sha тега на цели не назван (Р-6)"
   bare_frozen п14б; ok_cell 'п14б: переприцеленный тег — оба sha в отказе (Р-6)'
+
+  # ── fixr5 (арбитраж 071-кап-кругов, РЕШЕНИЕ): п15а–п19б — граница argv
+  # крюк→предполёт. Каждая клетка: красный main впереди цели (кроме зелёных
+  # пар п16д/п17е), expect_refuse с ПОЛНОЙ причиной, bare_frozen.
+
+  # п15а: F-1 — глоб '*' в refspec при совпадениях в cwd (корень дерева):
+  # крюк передаёт токен побайтово (С1), предполёт отказывает «refspec не
+  # разбирается»; регрессия fixr4 — скалярная подстановка расширяла глоб по
+  # файлам cwd, первый файл падал в refspec → main_cov=0 → красный main
+  # уезжал молча. Красный main + bare_frozen ловят дожатие до exec.
+  mk_world p15a
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main glob'
+  run_push api origin '*'
+  expect_refuse п15а "${PF}refspec не разбирается: *"
+  bare_frozen п15а; ok_cell 'п15а: глоб * при совпадениях в cwd — токен побайтово, именованный отказ'
+
+  # п15б: F-1 — глоб refs/heads/* при файле refs/heads/zzz в cwd
+  mk_world p15b
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main glob2'
+  mkdir -p "$T/refs/heads"; : > "$T/refs/heads/zzz"
+  run_push api origin 'refs/heads/*'
+  expect_refuse п15б "${PF}refspec не разбирается: refs/heads/*"
+  bare_frozen п15б; ok_cell 'п15б: глоб refs/heads/* (файл refs/heads/zzz в cwd) — отказ'
+
+  # п15в: F-1 — пара глобов с ветки wip при совпадающем пути в cwd
+  mk_world p15v
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main glob3'
+  git -C "$T" checkout -q wip/071/demo
+  mkdir -p "$T/refs/heads"; : > "$T/refs/heads/zzz"
+  run_push api origin 'refs/heads/*:refs/heads/*'
+  expect_refuse п15в "${PF}refspec не разбирается: refs/heads/*:refs/heads/*"
+  bare_frozen п15в; ok_cell 'п15в: глоб-пара refs/heads/*:refs/heads/* (ветка wip) — отказ'
+
+  # п16а: F-3 — ведущий '+' сбрасывается: +main покрывает main (git-push(1))
+  mk_world p16a
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main plus'
+  run_push api origin +main
+  expect_refuse п16а "${PF}чек красный: check:ceilings"
+  bare_frozen п16а; ok_cell 'п16а: +main (main) — нормализация ведущего +, отказ'
+
+  # п16б: F-3 — +refs/heads/main с ветки wip
+  mk_world p16b
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main plus2'
+  git -C "$T" checkout -q wip/071/demo
+  run_push api origin +refs/heads/main
+  expect_refuse п16б "${PF}чек красный: check:ceilings"
+  bare_frozen п16б; ok_cell 'п16б: +refs/heads/main (ветка wip) — отказ'
+
+  # п16в: F-3 — @ — документированный алиас HEAD (gitrevisions(7))
+  mk_world p16v
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main at'
+  run_push api origin @
+  expect_refuse п16в "${PF}чек красный: check:ceilings"
+  bare_frozen п16в; ok_cell 'п16в: @ ≡ HEAD (main) — отказ'
+
+  # п16г: F-3 — +HEAD
+  mk_world p16g
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main plushead'
+  run_push api origin +HEAD
+  expect_refuse п16г "${PF}чек красный: check:ceilings"
+  bare_frozen п16г; ok_cell 'п16г: +HEAD (main) — отказ'
+
+  # п16д: зелёная пара — +main чистый мир → rc 0, bare на tip, молчания нет
+  mk_world p16d
+  LMAIN16="$(git -C "$T" rev-parse refs/heads/main)"
+  run_push api origin +main
+  [ "$RC" -eq 0 ] || die_cell п16д "зелёный push origin +main отказан: $(tail -n 3 "$WORK/last.err" | tr '\n' ' ')"
+  grep -qF "${POK}чисто" "$WORK/last.err" || die_cell п16д "строка успеха не напечатана (молчание)"
+  [ "$(git -C "$B1" rev-parse refs/heads/main)" = "$LMAIN16" ] \
+    || die_cell п16д "bare-цель не на tip main после зелёного +main"
+  ok_cell 'п16д: зелёный push origin +main проходит, bare на tip main'
+
+  # п17а: F-5 — значение -o ПОСЛЕ remote: значение НЕ refspec (С2), bare с
+  # receive.advertisePushOptions; ветка main → покрытие по текущей ветке
+  mk_world p17a
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main pushopt'
+  git -C "$B1" config receive.advertisePushOptions true
+  git -C "$T" branch --set-upstream-to=origin/main main
+  run_push api origin -o x
+  expect_refuse п17а "${PF}чек красный: check:ceilings"
+  bare_frozen п17а; ok_cell 'п17а: push origin -o x (main) — значение не refspec, отказ'
+
+  # п17б: F-2 — значение arity-2 само выглядит флагом: --push-option
+  # поглощает --repo, refspec — main; ветка wip + красный main
+  mk_world p17b
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main pushopt2'
+  git -C "$B1" config receive.advertisePushOptions true
+  git -C "$T" checkout -q wip/071/demo
+  run_push api origin --push-option --repo main
+  expect_refuse п17б "${PF}чек красный: check:ceilings"
+  bare_frozen п17б; ok_cell 'п17б: push origin --push-option --repo main (wip) — отказ'
+
+  # п17в: F-4 — значение --receive-pack ПОСЛЕ remote — не refspec
+  mk_world p17v
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main recvpack'
+  git -C "$T" branch --set-upstream-to=origin/main main
+  run_push api origin --receive-pack git-receive-pack
+  expect_refuse п17в "${PF}чек красный: check:ceilings"
+  bare_frozen п17в; ok_cell 'п17в: push origin --receive-pack git-receive-pack — значение не refspec, отказ'
+
+  # п17г: F-4 — то же через --exec (синоним git-push(1))
+  mk_world p17g
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main exec'
+  git -C "$T" branch --set-upstream-to=origin/main main
+  run_push api origin --exec git-receive-pack
+  expect_refuse п17г "${PF}чек красный: check:ceilings"
+  bare_frozen п17г; ok_cell 'п17г: push origin --exec git-receive-pack — то же, отказ'
+
+  # п17д: С3 — заведомо неизвестный флаг → «несудимая конфигурация
+  # refspec» (§2: неразбираемый флаг push), НЕ «чек красный»
+  mk_world p17d
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main unknown flag'
+  run_push api origin --nikogda-net-071 main
+  expect_refuse п17д "${PF}несудимая конфигурация refspec"
+  bare_frozen п17д; ok_cell 'п17д: неизвестный флаг push — несудимая конфигурация (С3)'
+
+  # п17е: зелёная пара С1 — значение push-option с ПРОБЕЛОМ доходит до bare
+  # одним токеном (запись через pre-receive: GIT_PUSH_OPTION_*)
+  mk_world p17e
+  git -C "$B1" config receive.advertisePushOptions true
+  cat > "$B1/hooks/pre-receive" <<'HOOKEOF'
+#!/usr/bin/env bash
+env | grep '^GIT_PUSH_OPTION' | sort > "${GIT_DIR:-.}/pushopts071.txt"
+exit 0
+HOOKEOF
+  chmod +x "$B1/hooks/pre-receive"
+  LMAIN17="$(git -C "$T" rev-parse refs/heads/main)"
+  run_push api origin -o 'a b' main
+  [ "$RC" -eq 0 ] || die_cell п17е "зелёный push origin -o 'a b' main отказан: $(tail -n 3 "$WORK/last.err" | tr '\n' ' ')"
+  grep -qF "${POK}чисто" "$WORK/last.err" || die_cell п17е "строка успеха не напечатана (молчание)"
+  [ "$(git -C "$B1" rev-parse refs/heads/main)" = "$LMAIN17" ] \
+    || die_cell п17е "bare-цель не на tip main после зелёного -o"
+  grep -qF 'GIT_PUSH_OPTION_COUNT=1' "$B1/pushopts071.txt" \
+    || die_cell п17е "push-option не записан на bare (счётчик ≠ 1): $(tr '\n' ' ' < "$B1/pushopts071.txt" 2>/dev/null)"
+  grep -qF 'GIT_PUSH_OPTION_0=a b' "$B1/pushopts071.txt" \
+    || die_cell п17е "push-option дошёл НЕ одним токеном: $(tr '\n' ' ' < "$B1/pushopts071.txt" 2>/dev/null)"
+  ok_cell 'п17е: -o «a b» — значение одним токеном доходит до bare (С1)'
+
+  # п18а: F-6 — -c push.default=matching ДО push: конфиг контекста обязан
+  # дойти до предполёта (С4); нечиненое дерево читает пустой push.default →
+  # прозрачный обмен, matching везёт красный main молча
+  mk_world p18a
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main c-matching'
+  git -C "$T" checkout -q wip/071/demo
+  run_push api --pre -c push.default=matching -- origin
+  expect_refuse п18а "${PF}несудимая конфигурация refspec"
+  bare_frozen п18а; ok_cell 'п18а: -c push.default=matching (wip) — несудимая, отказ'
+
+  # п18б: F-6 — -c remote.origin.push с dst main — покрытие красного main
+  mk_world p18b
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main c-remotepush'
+  git -C "$T" checkout -q wip/071/demo
+  run_push api --pre -c remote.origin.push=refs/heads/main:refs/heads/main -- origin
+  expect_refuse п18б "${PF}чек красный: check:ceilings"
+  bare_frozen п18б; ok_cell 'п18б: -c remote.origin.push …:main (wip) — покрытие, отказ'
+
+  # п18в: F-6 — remote.origin.push в КОНФИГЕ репо — тот же отказ
+  mk_world p18v
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main repo-remotepush'
+  git -C "$T" config remote.origin.push refs/heads/main:refs/heads/main
+  git -C "$T" checkout -q wip/071/demo
+  run_push api origin
+  expect_refuse п18в "${PF}чек красный: check:ceilings"
+  bare_frozen п18в; ok_cell 'п18в: remote.origin.push в конфиге репо (wip) — покрытие, отказ'
+
+  # п19а: F-7 — cwd = чужой зелёный клон, -C <T> push origin: предполёт
+  # обязан судить репозиторий ИЗ КОНТЕКСТА вызова (С4), не cwd; нечиненое
+  # дерево судит зелёный cwd → «чисто» → exec везёт красный main из T
+  mk_world p19t
+  python3 -c "print('x'*60000)" > "$T/roles/orchestrator.md"
+  git -C "$T" add roles/orchestrator.md && ident "$T" -m 'fat main C-flags'
+  git -C "$T" branch --set-upstream-to=origin/main main
+  G19="$WORK/p19g"
+  git clone -q --branch main "$B1" "$G19"
+  run_push api --cwd "$G19" --pre -C "$T" -- origin
+  expect_refuse п19а "${PF}чек красный: check:ceilings"
+  bare_frozen п19а; ok_cell 'п19а: -C <T> push origin из чужого зелёного cwd — судится T, отказ'
+
+  # п19б: F-7 — та же пара с явным refspec main
+  run_push api --cwd "$G19" --pre -C "$T" -- origin main
+  expect_refuse п19б "${PF}чек красный: check:ceilings"
+  bare_frozen п19б; ok_cell 'п19б: -C <T> push origin main — судится T, отказ'
 }
 
 # ── порядок: само-проверка → стаб-пак → честные клетки ───────────────────────
 OKN=0
 run_stub_pack
 # межфазная чистка: миры стаб-пака мертвы, но их посторонние worktree-пути
-# (журнал created_wts; у стаба podstroka — фиксированный $WTROOT-slob,
-# строковая подстрока корня) переживают свой мир. Без чистки клетка п5в
-# строит worktree на том же пути поверх остатка: worktree add молчит
-# «каталог непуст» под >/dev/null, постороннего worktree в её мире нет —
-# клетка непроходима честной реализацией (Impl071r, блокер-2).
+# (журнал created_wts) переживают свой мир. У стаба podstroka путь
+# $SLOBDIR — строковая подстрока корня (семантика клетки п5в), но
+# УНИКАЛЬНА на прогон ($WTROOT-slob-$$): фиксированный $WTROOT-slob
+# сталкивался с параллельным прогоном батареи в общем /tmp — worktree add
+# молча не строился, клетка п5в умирала на чужом остатке (замер fixr5arch:
+# Н-164 без канала синхронизации прогонов). Без межфазной чистки клетка
+# п5в строит worktree на том же пути поверх остатка СВОЕГО стаб-пака:
+# worktree add молчит «каталог непуст» под >/dev/null, постороннего
+# worktree в её мире нет — клетка непроходима честной реализацией
+# (Impl071r, блокер-2).
 sweep_wts
 run_honest_cells
 CELLS=$((OKN - 1))
