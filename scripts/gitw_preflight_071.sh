@@ -267,6 +267,14 @@ rmain="$(git ls-remote "$TGT" refs/heads/main 2>/dev/null | cut -f1)"
 [ -n "$rmain" ] \
   || { printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: PR-CI не сверяем: вершина main на цели не читается\n' >&2; exit 1; }
 
+# API_BASE резолвится ЗДЕСЬ (а не только внутри ветки «land_merges есть»), чтобы
+# чек (5) мог им пользоваться независимо от наличия land-мержей в диапазоне
+# (учётный пуш тоже нуждается в знании формы цели; чек (5) вызывает
+# `ci_klass.sh`, который без ручки сам определит base). Без инициализации здесь
+# `case "$API_BASE"` в чеке (5) упал бы на unbound variable под `set -u` при
+# сценарии без land-мержей (ветка `if [ "${#land_merges[@]}" -gt 0 ]` не вошла).
+API_BASE="${GITW_PREFLIGHT_071_API:-}"
+
 # Сначала собираем список land-мержей в диапазоне (вершина main на цели
 # … tip отправляемого src). БЕЗ `--first-parent` (вердикт ревьюера 071 r1
 # Р-5): land-merge не на первой родительской линии диапазона (например,
@@ -375,6 +383,35 @@ if [ "${#land_merges[@]}" -gt 0 ]; then
   done
   unset land_merges
 fi
+
+# ── чек (5, контракт 087 И-5): код в main только через PR ─────────────────────
+# Граница класса пуша — `ci_klass.sh vorota <вершина main цели> <отправляемый tip>`:
+# учётный пуш прозрачен без API (равенство хешей по U(<rmain>)); код — только при
+# доказательстве тяжёлого прогона по кодовому хешу. Ставим ПОСЛЕ чека (3) и ДО
+# чека (1), как предписано §И-5; чеки 071 (1)–(4) НЕ меняются по логике (только
+# порядок вставки). Вершина main цели не в локальной истории — отказ «сделай
+# fetch» (не «не могу проверить»: цель ИЗВЕСТНА, нет её объектов).
+# Артефактная ветка: GITW_PREFLIGHT_071_API (та же ручка, что у чека (3))
+# определяет base для `ci_klass.sh`. По умолчанию — производная от remote
+# (как в чеке (3)); классификатор сам резолвит remote при пустой ручке.
+case "$API_BASE" in
+  */repos/*|*/actions/runs) KLASS_API="${API_BASE%/actions/runs}" ;;
+  *)                        KLASS_API="" ;;
+esac
+if ! git cat-file -e "${rmain}^{commit}" 2>/dev/null; then
+  printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: код в main: вершина main цели %s не в локальной истории — сделай fetch\n' "$rmain" >&2
+  exit 1
+fi
+KLASS_ENV=()
+if [ -n "$KLASS_API" ]; then KLASS_ENV+=(CI_KLASS_API="$KLASS_API"); fi
+if [ -n "${GITHUB_TOKEN:-}" ]; then KLASS_ENV+=(GITHUB_TOKEN="$GITHUB_TOKEN"); fi
+vor_out="$(env -u GIT_DIR "${KLASS_ENV[@]}" bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ci_klass.sh" vorota "$rmain" "$send_tip" 2>&1)"
+vor_rc=$?
+if [ "$vor_rc" -ne 0 ]; then
+  printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: %s\n' "${vor_out#ОТКАЗ: }" >&2
+  exit 1
+fi
+printf 'gitw ПРЕДПОЛЁТ: код-через-PR: %s\n' "$vor_out" >&2
 
 # ── чек (1): четыре npm-ключа на ОТПРАВЛЯЕМОМ дереве ───────────────────────
 command -v npm >/dev/null 2>&1 \

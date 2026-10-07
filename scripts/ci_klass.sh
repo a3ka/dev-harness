@@ -17,6 +17,10 @@
 #   strip <64hex>       → удаляет учётные пути рабочего дерева
 #                       |  rc 1 «не совпадает» / «рабочее дерево не равно HEAD»
 #   reshenie            → kod=<H>/tyazh=run|reuse/istochnik=<sha>|-  (GITHUB_OUTPUT)
+#
+# Коды возврата: 0 — успех (подкоманда отработала), 1 — именованный отказ
+# (подкоманда rc 1: «ОТКАЗ: …» в stderr), 2 — нечем проверить (нет git /
+# python3 / curl / GITHUB_REPOSITORY не определён для vorota на kod и т. п.).
 set -uo pipefail
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DATABASE \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_CEILING_DIRECTORIES

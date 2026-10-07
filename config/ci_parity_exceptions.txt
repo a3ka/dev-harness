@@ -114,3 +114,29 @@ gc:agent-branches = команда записи: сносит слитые wip/*
 # `${{ github.event.before }}` и `${{ github.sha }}` без явной передачи
 # через `--`, что снова требует формы с аргументами).
 команда: bash scripts/check_no_rewrite.sh "${{ github.event.before }}" "${{ github.sha }}" = пост-шаг «История не перезаписана» (контракт 083, инвариант 2): аргументы `github.event.before` и `github.sha` — workflow-context, в package.json его подставить нельзя; широкой 5-й формой правило 6 более не покрывается (ревью 083/3, находка Б-3)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Контракт 087 И-8: проводка ci.yml (джобы klass/legkij/vorota/obshchij/ci/
+# antiplacebo/tyazhelyj-itog). Шесть команд не имеют `npm run`-обёртки —
+# каждая имеет аргументы или обращение к GitHub API, которые в `package.json`
+# `scripts` подставить нельзя (или это сломает правило 6 / residual-канал):
+#   * `ci_klass.sh reshenie >> "$GITHUB_OUTPUT"` — пишет в github actions env,
+#     в реестре скриптов нет и не должно быть (вызов перенаправляет в env);
+#   * `ci_klass.sh vorota ${{ github.event.before }} ${{ github.sha }}` —
+#     аргументы github-context, прежняя форма 5 отвергнута Б-3 ревью 083/3;
+#   * `run_ci_lane.sh <ключи legkij>` — литеральные ключи реестра, в пакете
+#     скрипт с фиксированным списком ключей не имеет смысла (реестр — истина);
+#   * `ci_klass.sh strip ${{ needs.klass.outputs.kod }}` — 64-hex хеш приходит
+#     из outputs предыдущей джобы klass, в пакете подставить нельзя;
+#   * `printf '%s\n' "${{ ... }}" > tyazhelyj.txt` — запись в worktree артефакта
+#     с динамическим содержимым, в пакете — вырожденная форма;
+#   * `fixtures/_krasnye_087.sh` — guard батареи 087, оплачен скриптом
+#     `check:ci-b-klassy-izmenenij-selftest` (см. ниже) и тем самым покрыт.
+# Покрытие через `npm run`-форму нецелесообразно (каждая команда имеет динамические
+# аргументы, и `value`-часть `scripts.<NAME>` была бы константой, нарушающей
+# residual-канал инварианта 4: «значение скрипта ≠ значение команды шага»).
+команда: bash scripts/ci_klass.sh reshenie >> "$GITHUB_OUTPUT" = шаг решения klass (контракт 087 И-8 К2): пишет `kod`/`tyazh` в `$GITHUB_OUTPUT` джобы klass; пакетный скрипт не подходит (env-перенаправление)
+команда: bash scripts/ci_klass.sh vorota ${{ github.event.before }} ${{ github.sha }} = шаг ворот vorota (контракт 087 И-8 К7): на push-event проверяет «код в main только через PR»; аргументы github-context — в пакете подставить нельзя
+команда: bash scripts/run_ci_lane.sh check:charter check:zones check:ids check:protected check:nabludenia check:contract-frozen = шаг лёгкого задания legkij (контракт 087 И-8 К6): литеральные ключи legkij реестра; пакетный скрипт с фиксированным списком избыточен (реестр — единственный источник, пакет ссылается на него)
+команда: bash scripts/ci_klass.sh strip ${{ needs.klass.outputs.kod }} = шаг strip тяжёлых джоб (контракт 087 И-8 К4): 64-hex хеш из outputs джобы klass; в пакете подставить нельзя (динамический аргумент)
+команда: printf '%s\n' "${{ needs.klass.outputs.kod }}" > tyazhelyj.txt = шаг записи артефакта tyazhelyj-itog (контракт 087 И-8 К5): запись 64-hex хеша в worktree перед upload-artifact; в пакете — вырожденная форма
