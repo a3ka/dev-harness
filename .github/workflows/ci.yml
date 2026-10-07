@@ -79,9 +79,19 @@ jobs:
   # `bash scripts/run_ci_lane.sh <ключи legkij реестра по порядку>`. БЕЗ
   # условия (легитимное задание на КАЖДОМ событии). Кеши `--incr` 083 и
   # check_no_rewrite (push) — здесь (И-8: «кейши --incr 083 и check_no_rewrite
-  # (push) — в legkij»). Контур ключей джобы legkij и её шага лёгкого —
-  # ЗАКРЫТЫЙ (арбитраж 063-b4): runs-on/steps/timeout-minutes джобы; имя/id/run/
-  # timeout-minutes шага; workflow — без defaults/env.
+  # (push) — в legkij»). ДЖОБА legkij несёт и cache restore/save для 4
+  # инкрементальных чеков (charter/zones/ids/protected): restore активен на
+  # КАЖДОМ событии (legkij безусловная), save расщеплён на push/PR по
+  # конвенции 083. Раньше эти шаги лежали в джобе ci, но ci 4 чека больше
+  # НЕ исполняет (они мигрировали в legkij по И-8: lane-владелец legkij,
+  # lane-матрица ci их не несёт), и `contains(matrix.keys, 'check:<c>')` в
+  # ci-сохранениях был бы мёртвым условием — а без restore в legkij 4 чека
+  # гонялись бы полным режимом на каждом CI (см. НАБЛЮДЕНИЕ Н-213 §Сущ).
+  # Контур ключей джобы legkij и её шага лёгкого — ЗАКРЫТЫЙ (арбитраж
+  # 063-b4): runs-on/steps/timeout-minutes джобы; имя/id/run/timeout-minutes
+  # шага лёгкого; workflow — без defaults/env. Шаги cache restore/save — это
+  # `uses:`, своих `run:` нет; K6 оракула `_orakul.py` судит ТОЛЬКО шаг с
+  # `run:` (run_ci_lane.sh), на uses-шаги проверка контура не распространяется.
   legkij:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -94,8 +104,72 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
+      - uses: actions/cache/restore@v4
+        with:
+          path: tmp/ci-incr/charter.sha
+          key: ci-incr-charter-${{ github.sha }}
+          restore-keys: |
+            ci-incr-charter-
+      - uses: actions/cache/restore@v4
+        with:
+          path: tmp/ci-incr/zones.sha
+          key: ci-incr-zones-${{ github.sha }}
+          restore-keys: |
+            ci-incr-zones-
+      - uses: actions/cache/restore@v4
+        with:
+          path: tmp/ci-incr/ids.sha
+          key: ci-incr-ids-${{ github.sha }}
+          restore-keys: |
+            ci-incr-ids-
+      - uses: actions/cache/restore@v4
+        with:
+          path: tmp/ci-incr/protected.sha
+          key: ci-incr-protected-${{ github.sha }}
+          restore-keys: |
+            ci-incr-protected-
       - name: Лёгкое задание (устав, зоны, ids, protected, грамматика 015)
         run: bash scripts/run_ci_lane.sh check:charter check:zones check:ids check:protected check:nabludenia check:contract-frozen
+      - if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/charter.sha
+          key: ci-incr-charter-${{ github.sha }}
+      - if: github.event_name == 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/charter.sha
+          key: ci-incr-charter-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
+      - if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/zones.sha
+          key: ci-incr-zones-${{ github.sha }}
+      - if: github.event_name == 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/zones.sha
+          key: ci-incr-zones-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
+      - if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/ids.sha
+          key: ci-incr-ids-${{ github.sha }}
+      - if: github.event_name == 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/ids.sha
+          key: ci-incr-ids-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
+      - if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/protected.sha
+          key: ci-incr-protected-${{ github.sha }}
+      - if: github.event_name == 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: tmp/ci-incr/protected.sha
+          key: ci-incr-protected-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
       - name: История не перезаписана
         if: github.event_name == 'push'
         run: bash scripts/check_no_rewrite.sh "${{ github.event.before }}" "${{ github.sha }}"
@@ -207,8 +281,10 @@ jobs:
   # Тяжёлая lane-матрица. needs klass, if tyazh=='run'. ПЕРВЫЙ run-шаг — STRIP
   # (И-8 К4). ВТОРОЙ run-шаг — lane (И-8 К9: джоба ci несёт ровно два run-шага,
   # strip + lane-шаг; прочие общие шаги переехали в obshchij). Кеш restore/save
-  # для 4 инкрементальных чеков — здесь (charter/zones/ids/protected): путь
-  # `tmp/ci-incr/<check>.sha`, ключи push/PR по конвенции 083.
+  # для 4 инкрементальных чеков (charter/zones/ids/protected) — НЕ здесь:
+  # эти 4 чека исполняет legkij (И-8, legkij ⊇ минимума), и в lane-матрице ci
+  # их нет — `contains(matrix.keys, 'check:<c>')` в их шагах был бы мёртвым
+  # условием. Кеш переехал в legkij (шаги cache restore/save там).
   ci:
     needs: klass
     if: needs.klass.outputs.tyazh == 'run'
@@ -240,30 +316,6 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
       - run: bash scripts/ci_klass.sh strip ${{ needs.klass.outputs.kod }}
-      - uses: actions/cache/restore@v4
-        with:
-          path: tmp/ci-incr/charter.sha
-          key: ci-incr-charter-${{ github.sha }}
-          restore-keys: |
-            ci-incr-charter-
-      - uses: actions/cache/restore@v4
-        with:
-          path: tmp/ci-incr/zones.sha
-          key: ci-incr-zones-${{ github.sha }}
-          restore-keys: |
-            ci-incr-zones-
-      - uses: actions/cache/restore@v4
-        with:
-          path: tmp/ci-incr/ids.sha
-          key: ci-incr-ids-${{ github.sha }}
-          restore-keys: |
-            ci-incr-ids-
-      - uses: actions/cache/restore@v4
-        with:
-          path: tmp/ci-incr/protected.sha
-          key: ci-incr-protected-${{ github.sha }}
-          restore-keys: |
-            ci-incr-protected-
       - uses: actions/setup-node@v4
         with:
           node-version: 26
@@ -272,46 +324,6 @@ jobs:
         # ЛИТЕРАЛЬНЫЙ токен `${{ matrix.keys }}`. include-блок генерируется
         # `scripts/gen_ci_steps.sh` (--check строго сверяет).
         run: bash scripts/run_ci_lane.sh ${{ matrix.keys }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:charter ') && github.event_name == 'push'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/charter.sha
-          key: ci-incr-charter-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:charter ') && github.event_name == 'pull_request'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/charter.sha
-          key: ci-incr-charter-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:zones ') && github.event_name == 'push'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/zones.sha
-          key: ci-incr-zones-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:zones ') && github.event_name == 'pull_request'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/zones.sha
-          key: ci-incr-zones-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:ids ') && github.event_name == 'push'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/ids.sha
-          key: ci-incr-ids-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:ids ') && github.event_name == 'pull_request'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/ids.sha
-          key: ci-incr-ids-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:protected ') && github.event_name == 'push'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/protected.sha
-          key: ci-incr-protected-${{ github.sha }}
-      - if: contains(format(' {0} ', matrix.keys), ' check:protected ') && github.event_name == 'pull_request'
-        uses: actions/cache/save@v4
-        with:
-          path: tmp/ci-incr/protected.sha
-          key: ci-incr-protected-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
 
   # ── tyazhelyj-itog (И-8 К5) ─────────────────────────────────────────────────
   # Доказательство тяжёлого прогона по кодовому хешу: артефакт
