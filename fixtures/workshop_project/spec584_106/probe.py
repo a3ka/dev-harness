@@ -83,6 +83,13 @@ FILES_MANIFEST = "FILES.sha256"
 INBOX_OP = "getInbox"
 SCOPE_VOCAB = ("GENERAL", "HEALTH", "UNKNOWN")  # enum ActionDataScope спецификации
 PLACEHOLDER_RE = re.compile(r"<[A-Za-z][A-Za-z0-9_]*>")
+# замкнутый перечень форм «принятие действия при устаревшей версии» —
+# противоречие обязательному If-Match; честная формулировка «устаревший
+# snapshot даёт 412» в перечень не входит и красной не считается
+PROSE_CONTRADICTION_PHRASES = (
+    "принимаются даже при устаревшем", "принимается даже при устаревшем",
+    "можно без etag", "без etag можно", "even with a stale",
+    "accepted even when stale", "accepted without a current")
 
 
 def _param_names(op) -> set:
@@ -250,8 +257,9 @@ def structural_reds(root: Path) -> list:
             ra.get("x-command-policy"), ensure_ascii=False)
             or "pause_work" in json.dumps(ra.get("x-conditional-policy"),
                                           ensure_ascii=False))
-        if if_match_required and "pause_work" in ar_text \
-                and ("устаревш" in ar_text.lower() or "stale" in ar_text.lower()) \
+        ar_low = ar_text.lower()
+        contradiction = any(p in ar_low for p in PROSE_CONTRADICTION_PHRASES)
+        if if_match_required and "pause_work" in ar_text and contradiction \
                 and not carve_structural:
             reds.append("CAS_PROSE_CONTRADICTS_WIRE:requestAction")
     index = json.loads((root / INDEX).read_text(encoding="utf-8"))
