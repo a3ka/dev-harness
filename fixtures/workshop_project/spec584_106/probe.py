@@ -31,6 +31,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -62,6 +63,58 @@ UNMEASURABLE = "106 UNMEASURABLE"
 # разрешался нигде (erratum r1). Клетка version_only материалит этот пин
 # из объектного магазина субъекта R (git archive) — её вход отличен от C.
 PIN_BASE_COMMIT = "0230ee068d10047b1be99c26747aef1bd1579bcf"
+
+# ── Усиление круга 1 (verdicts/{adversary,review}/contracts-106-v1.md, FAIL×2).
+# ТОЛЬКО добавление новых причин и клеток; существующие причины, мутанты и
+# тексты не переопределяются и не ослабляются. Вывод каждой новой клетки —
+# из замороженного текста контракта 106: §1 («по смыслу каждой»; «замкнутый
+# перечень … в валидаторе и в батарее»; «условный профиль — проверяемая
+# структура»), §2 («конкретный сценарий, роль, источник, волна и статус
+# принятия»; литерал mobile lifecycle/service — подписка без экрана;
+# getInbox — не источник Post), §3 («FILES.sha256 ссылается только на
+# поставленные файлы»), решение архитектора бэкенда 2026-10-18
+# §CAS/§Потребители (перечень изменений Mission; различение отзыва
+# неисполненного согласования и отмены отправленного действия; группа
+# жизненного цикла мобильного клиента из четырёх операций) и 993 C1–C3
+# (условный профиль описывает wire, а не воображаемые заголовки).
+LIFECYCLE_TYPED_OPS = {"logoutSession", "registerDevice",
+                       "streamMissionEvents", "completeUpload"}
+FILES_MANIFEST = "FILES.sha256"
+INBOX_OP = "getInbox"
+SCOPE_VOCAB = ("GENERAL", "HEALTH", "UNKNOWN")  # enum ActionDataScope спецификации
+PLACEHOLDER_RE = re.compile(r"<[A-Za-z][A-Za-z0-9_]*>")
+
+
+def _param_names(op) -> set:
+    return {p.get("name") for p in (op.get("parameters") or [])
+            if isinstance(p, dict) and p.get("name")}
+
+
+def _cond_headers(node, found: set) -> None:
+    """Все заголовки, объявленные условным профилем (любая вложенность)."""
+    if isinstance(node, dict):
+        if isinstance(node.get("header"), str):
+            found.add(node["header"])
+        for v in node.values():
+            _cond_headers(v, found)
+    elif isinstance(node, list):
+        for v in node:
+            _cond_headers(v, found)
+
+
+def _mission_enum_present(op) -> bool:
+    """Перечень изменений Mission (ключ/поле/значение) — структурная форма:
+    непустой список или вложенный mapping, чей текст называет Mission."""
+    for blob in (op.get("x-cas-semantics"), op.get("x-command-policy"),
+                 op.get("x-conditional-policy")):
+        if not isinstance(blob, dict):
+            continue
+        for v in blob.values():
+            if isinstance(v, (list, dict)) and v \
+                    and "mission" in json.dumps(v, ensure_ascii=False).lower():
+                return True
+    return False
+
 
 
 def sha256(p: Path) -> str:
@@ -139,6 +192,68 @@ def structural_reds(root: Path) -> list:
         cond = op.get("x-conditional-policy")
         if not isinstance(cond, dict):
             reds.append("CAS_CONDITIONAL_NOT_STRUCTURED:" + oid)
+            # ── круг 1 (усиление): смысл, а не форма ──
+            if isinstance(sem, dict):
+                for key in CAS_SEMANTICS_KEYS:
+                    v = sem.get(key)
+                    if not isinstance(v, str):
+                        continue
+                    if PLACEHOLDER_RE.search(v):
+                        reds.append("CAS_SEMANTICS_PLACEHOLDER:%s:%s" % (oid, key))
+                    vv = v.strip()
+                    if len(vv) < 8 or " " not in vv:
+                        reds.append("CAS_SEMANTICS_TRIVIAL:%s:%s" % (oid, key))
+            if isinstance(cond, dict):
+                declared = set()
+                _cond_headers(cond, declared)
+                for h in sorted(declared - _param_names(op)):
+                    reds.append("CAS_CONDITIONAL_WIRE_MISMATCH:%s:%s" % (oid, h))
+            basis = str(policy.get("precondition_basis") or "")
+            if "not declared" in basis.lower() and "If-Match" in _param_names(op):
+                reds.append("CAS_BASIS_CONTRADICTS_WIRE:" + oid)
+            if precond == "IDEMPOTENT_TARGET_REVOKE" \
+                    and policy.get("repeat_safe") is True and isinstance(sem, dict):
+                if "412" in str(sem.get("stale_version") or "") \
+                        or "409" in str(sem.get("completed_action") or ""):
+                    reds.append("CAS_IDEMPOTENT_CONFLICT_CONTRADICTION:" + oid)
+                recheck = policy.get("server_recheck") or {}
+                if isinstance(recheck, dict):
+                    res = str(recheck.get("resource") or "")
+                    scp = str(recheck.get("scope") or "")
+                    if "permission" not in res.lower():
+                        reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:resource" % oid)
+                    if "data_scope" not in scp.lower() \
+                            and not any(t in scp for t in SCOPE_VOCAB):
+                        reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:scope" % oid)
+    # «по смыслу каждой» (§1): пять операций — пять разных CAS-предметов;
+    # побайтно одинаковые нарративы на пятёрке — шаблон, а не смысл каждой
+    sem_sigs = {json.dumps((ops.get(oid) or {}).get("x-cas-semantics"),
+                           ensure_ascii=False, sort_keys=True)
+                for oid in CAS_OPS}
+    if len(sem_sigs) < len(CAS_OPS):
+        reds.append("CAS_SEMANTICS_TEMPLATE:distinct=%d" % len(sem_sigs))
+    # requestAction: перечень изменений Mission — структурная форма (§CAS)
+    ra = ops.get("requestAction")
+    if isinstance(ra, dict) and not _mission_enum_present(ra):
+        reds.append("CAS_REQUESTACTION_NO_MISSION_ENUM")
+    # If-Match required у requestAction не противоречит ActionRequest в той
+    # же спецификации: prose-карве-аут «принимается при устаревшем snapshot»
+    # без структурного carve-out в политике — внутреннее противоречие
+    ar = (((api.get("components") or {}).get("schemas") or {})
+          .get("ActionRequest") or {})
+    ar_text = str(ar.get("description") or "")
+    if isinstance(ra, dict):
+        if_match_required = any(
+            isinstance(p, dict) and p.get("name") == "If-Match"
+            and p.get("required") is True for p in ra.get("parameters") or [])
+        carve_structural = ("pause_work" in json.dumps(
+            ra.get("x-command-policy"), ensure_ascii=False)
+            or "pause_work" in json.dumps(ra.get("x-conditional-policy"),
+                                          ensure_ascii=False))
+        if if_match_required and "pause_work" in ar_text \
+                and ("устаревш" in ar_text.lower() or "stale" in ar_text.lower()) \
+                and not carve_structural:
+            reds.append("CAS_PROSE_CONTRADICTS_WIRE:requestAction")
     index = json.loads((root / INDEX).read_text(encoding="utf-8"))
     if index.get("operation_count") != PIN_OP_COUNT:
         reds.append("OPSET_COUNT_DRIFT_INDEX:%s!=%d"
@@ -176,6 +291,58 @@ def structural_reds(root: Path) -> list:
                         reds.append("ALIGNMENT_CALLERS:" + surface)
             else:
                 reds.append("ALIGNMENT_CALLERS:not_a_mapping")
+    # ── круг 1 (усиление): подтверждённый потребитель 51 операции (§2) ──
+    # Поля подтверждённого потребителя судятся по замкнутым значениям и
+    # ссылкам: статус принятия присутствует, source_ref разрешается в файл
+    # Complior-back, волна равна x-delivery-wave операции, литерал
+    # mobile lifecycle/service — только жизненный цикл клиента (решение
+    # §Потребители), getInbox источником Post не назначается.
+    try:
+        bindings_doc = json.loads((root / BINDINGS).read_text(encoding="utf-8"))
+    except Exception:
+        bindings_doc = None
+        reds.append("BINDINGS_UNREADABLE")
+    consumers = {}
+    if isinstance(bindings_doc, dict):
+        for e in bindings_doc.get("workflow_consumers") or []:
+            if isinstance(e, dict) and e.get("operation_id"):
+                consumers[e["operation_id"]] = e
+    pin_ops = json.loads((Path(__file__).parent / "consumer-ops-51.json")
+                         .read_text(encoding="utf-8"))
+    for oid in pin_ops:
+        e = consumers.get(oid)
+        if not isinstance(e, dict):
+            reds.append("CONSUMER_ENTRY_MISSING:" + oid)
+            continue
+        if not any(isinstance(v, str) and v.strip() and v != PENDING_MARKER
+                   for k, v in e.items() if "status" in k):
+            reds.append("CONSUMER_STATUS_MISSING:" + oid)
+        sref = e.get("source_ref")
+        ref_ok = isinstance(sref, str) and sref.strip() and "://" not in sref
+        if ref_ok:
+            ref_ok = (root / sref.split("#")[0].strip()).exists()
+        if not ref_ok:
+            reds.append("CONSUMER_SOURCE_UNRESOLVED:" + oid)
+        want_wave = (ops.get(oid) or {}).get("x-delivery-wave")
+        if e.get("wave") != want_wave:
+            reds.append("CONSUMER_WAVE_MISMATCH:%s:%s!=%s"
+                        % (oid, e.get("wave"), want_wave))
+        if e.get("kind") == TYPED_KIND and oid not in LIFECYCLE_TYPED_OPS:
+            reds.append("CONSUMER_TYPED_KIND_NOT_LIFECYCLE:" + oid)
+    inbox = consumers.get(INBOX_OP)
+    if isinstance(inbox, dict):
+        inbox_owner = str(inbox.get("owner") or "")
+        inbox_base = str(inbox.get("source_ref") or "").split("#")[0].rsplit("/", 1)[-1]
+        if "post" in inbox_owner.lower() or "post" in inbox_base.lower():
+            reds.append("CONSUMER_INBOX_POST_SOURCE:" + INBOX_OP)
+    # FILES.sha256 ссылается только на поставленные файлы (§3, условие 993):
+    # каждая строка манифеста — существующий в R файл
+    manifest = root / FILES_MANIFEST
+    if manifest.exists():
+        for ln in manifest.read_text(encoding="utf-8").splitlines():
+            parts = ln.strip().split(None, 1)
+            if len(parts) == 2 and not (root / parts[1].strip()).exists():
+                reds.append("FILES_MANIFEST_UNRESOLVED:" + parts[1].strip())
     runner_text = (root / RUNNER).read_text(encoding="utf-8") if (root / RUNNER).exists() else ""
     if "validate_contract_v3_9" not in runner_text:
         reds.append("VALIDATOR_NOT_IN_CI_RUNNER")
@@ -381,6 +548,187 @@ def mut_alignment_hollow(dst: Path) -> bool:
     return True
 
 
+# ── круг 1 (усиление): обманные стабы новых причин. Каждый привязан к
+# входу, на котором его дефект наблюдаем (Н-39), и закрыт своей точной
+# причиной; стабы-«позитивы» на чужом входе не предъявляются.
+
+
+def mut_idem_outside_validator_probe(dst: Path) -> bool:
+    # зонд контроля: revokeApproval переведён в IDEMPOTENT_TARGET_REVOKE с
+    # формально заполненной перепроверкой — замкнутый перечень в валидаторе
+    # обязан это отвергнуть (§1: значение разрешено ТОЛЬКО revokePermission)
+    api = yaml_load(dst)
+    op = load_ops(api)["revokeApproval"]
+    pol = op.setdefault("x-command-policy", {})
+    pol["precondition"] = "IDEMPOTENT_TARGET_REVOKE"
+    pol["server_recheck"] = {"resource": "Permission-like target",
+                             "scope": "data_scope"}
+    pol["repeat_safe"] = True
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_cas_semantics_gibberish(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["acknowledgeDisclosure"]
+    op["x-cas-semantics"] = {k: "x" for k in CAS_SEMANTICS_KEYS}
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_cas_semantics_template(dst: Path) -> bool:
+    api = yaml_load(dst)
+    ops_all = load_ops(api)
+    ops_all["revokeApproval"]["x-cas-semantics"] = \
+        ops_all["acknowledgeDisclosure"]["x-cas-semantics"]
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_cas_semantics_placeholder(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["acknowledgeDisclosure"]
+    op["x-cas-semantics"]["version_source"] = "ETag или версия из get<Resource> снимка"
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_cas_mission_hollow(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["requestAction"]
+    removed = False
+    for blob in (op.get("x-cas-semantics"), op.get("x-command-policy"),
+                 op.get("x-conditional-policy")):
+        if not isinstance(blob, dict):
+            continue
+        for k in [k for k, v in blob.items()
+                  if isinstance(v, (list, dict)) and v
+                  and "mission" in json.dumps(v, ensure_ascii=False).lower()]:
+            del blob[k]
+            removed = True
+    if removed:
+        yaml_dump(dst, api)
+    return removed
+
+
+def mut_idem_recheck_gibberish(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["revokePermission"]
+    recheck = (op.get("x-command-policy") or {}).get("server_recheck")
+    if not isinstance(recheck, dict):
+        return False
+    recheck["resource"] = "x"
+    recheck["scope"] = "x"
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_idem_conflict_reinserted(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["revokePermission"]
+    sem = op.setdefault("x-cas-semantics", {})
+    sem["stale_version"] = str(sem.get("stale_version") or "") + \
+        "; 412 PRECONDITION_FAILED при несовпадении If-Match"
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_cond_wire_ghost(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["revokePartnerGrant"]
+    cond = op.setdefault("x-conditional-policy", {})
+    cond["initial_create"] = {"header": "If-None-Match", "value": "*",
+                              "expected_version": 0}
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_basis_contradicts_wire(dst: Path) -> bool:
+    api = yaml_load(dst)
+    op = load_ops(api)["acknowledgeDisclosure"]
+    (op.setdefault("x-command-policy", {}))["precondition_basis"] = \
+        "the required strong target If-Match is not declared on the wire"
+    yaml_dump(dst, api)
+    return True
+
+
+def mut_prose_carveout_contradiction(dst: Path) -> bool:
+    api = yaml_load(dst)
+    ar = api["components"]["schemas"]["ActionRequest"]
+    ar["description"] = str(ar.get("description") or "") + \
+        " pause_work/stop_work принимаются даже при устаревшем snapshot."
+    yaml_dump(dst, api)
+    return True
+
+
+def _load_bindings(dst: Path) -> dict:
+    return json.loads((dst / BINDINGS).read_text(encoding="utf-8"))
+
+
+def _save_bindings(dst: Path, data: dict) -> None:
+    (dst / BINDINGS).write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _consumer_entry(data: dict, oid: str) -> dict:
+    for e in data.get("workflow_consumers") or []:
+        if isinstance(e, dict) and e.get("operation_id") == oid:
+            return e
+    raise KeyError(oid)
+
+
+def mut_consumer_source_gibberish(dst: Path) -> bool:
+    data = _load_bindings(dst)
+    _consumer_entry(data, "streamMissionEvents")["source_ref"] = "x"
+    _save_bindings(dst, data)
+    return True
+
+
+def mut_consumer_wave_widget_id(dst: Path) -> bool:
+    # волна-на-самом-деле-id-виджета: W29 — идентификатор виджета голосового
+    # транскрипта, не значение x-delivery-wave операции (W2)
+    data = _load_bindings(dst)
+    _consumer_entry(data, "getVoiceTranscript")["wave"] = "W29"
+    _save_bindings(dst, data)
+    return True
+
+
+def mut_consumer_status_hollow(dst: Path) -> bool:
+    data = _load_bindings(dst)
+    e = _consumer_entry(data, "streamMissionEvents")
+    for k in [k for k in e if "status" in k]:
+        del e[k]
+    _save_bindings(dst, data)
+    return True
+
+
+def mut_consumer_typed_screen(dst: Path) -> bool:
+    data = _load_bindings(dst)
+    _consumer_entry(data, "getDataRightsRequest")["kind"] = TYPED_KIND
+    _save_bindings(dst, data)
+    return True
+
+
+def mut_consumer_inbox_post(dst: Path) -> bool:
+    data = _load_bindings(dst)
+    e = _consumer_entry(data, INBOX_OP)
+    e["owner"] = "post-feed-screen"
+    e["source_ref"] = "ux/post-inbox.md"
+    _save_bindings(dst, data)
+    return True
+
+
+def mut_files_manifest_ghost(dst: Path) -> bool:
+    # FILES.sha256 ссылается только на поставленные файлы (§3): строка про
+    # не поставленный файл — обман инвентаря (дублирует ловца verify_handoff)
+    path = dst / FILES_MANIFEST
+    ghost = "evidence/contracts/106/not-delivered.json"
+    path.write_text(path.read_text(encoding="utf-8")
+                    + hashlib.sha256(b"ghost").hexdigest() + "  " + ghost + "\n",
+                    encoding="utf-8")
+    return True
+
+
 def cases():
     """ЕДИНСТВЕННЫЙ источник перечня. Каждая обманная копия привязана кодом
     к входу, на котором её дефект наблюдаем, и к точной ожидаемой причине."""
@@ -437,6 +785,74 @@ def cases():
          "why": "отказ валидатора обязан распространяться через lane "
                 "package: rc!=0 и FAIL-строка валидатора в отчёте раннера, "
                 "а не только подстрока в lane-таблице"},
+        {"name": "cas_semantics_gibberish", "kind": "structural",
+         "mutate": mut_cas_semantics_gibberish,
+         "expect_red": "CAS_SEMANTICS_TRIVIAL:acknowledgeDisclosure:version_source",
+         "why": "непустая строка без содержания: regex непустой строки — не "
+                "доказательство смысла (§1, решение §CAS)"},
+        {"name": "cas_semantics_template", "kind": "structural",
+         "mutate": mut_cas_semantics_template,
+         "expect_red": "CAS_SEMANTICS_TEMPLATE:distinct=4",
+         "why": "один шаблон на пятёрку — не «по смыслу каждой» (§1)"},
+        {"name": "cas_semantics_placeholder", "kind": "structural",
+         "mutate": mut_cas_semantics_placeholder,
+         "expect_red": "CAS_SEMANTICS_PLACEHOLDER:acknowledgeDisclosure:version_source",
+         "why": "незаполненный плейсхолдер get<Resource> вместо источника ETag"},
+        {"name": "cas_mission_hollow", "kind": "structural",
+         "mutate": mut_cas_mission_hollow,
+         "expect_red": "CAS_REQUESTACTION_NO_MISSION_ENUM",
+         "why": "перечень изменений Mission, делающих команду устаревшей, "
+                "обязан существовать структурно (ключ/поле/значение)"},
+        {"name": "idem_recheck_gibberish", "kind": "structural",
+         "mutate": mut_idem_recheck_gibberish,
+         "expect_red": "CAS_IDEMPOTENT_RECHECK_TRIVIAL:revokePermission:resource",
+         "why": "серверная перепроверка без содержания: resource — Permission "
+                "спецификации, scope — data_scope (§1)"},
+        {"name": "idem_conflict_reinserted", "kind": "structural",
+         "mutate": mut_idem_conflict_reinserted,
+         "expect_red": "CAS_IDEMPOTENT_CONFLICT_CONTRADICTION:revokePermission",
+         "why": "412/409 в идемпотентном отзыве противоречат repeat_safe"},
+        {"name": "cond_wire_ghost", "kind": "structural",
+         "mutate": mut_cond_wire_ghost,
+         "expect_red": "CAS_CONDITIONAL_WIRE_MISMATCH:revokePartnerGrant:If-None-Match",
+         "why": "условный профиль объявляет заголовок, отсутствующий на wire "
+                "(993 C1–C3: профиль описывает действующий wire)"},
+        {"name": "basis_contradicts_wire", "kind": "structural",
+         "mutate": mut_basis_contradicts_wire,
+         "expect_red": "CAS_BASIS_CONTRADICTS_WIRE:acknowledgeDisclosure",
+         "why": "basis утверждает «If-Match not declared» при объявленном "
+                "обязательном If-Match — текст противоречит wire"},
+        {"name": "prose_carveout_contradiction", "kind": "structural",
+         "mutate": mut_prose_carveout_contradiction,
+         "expect_red": "CAS_PROSE_CONTRADICTS_WIRE:requestAction",
+         "why": "ActionRequest обещает приём при устаревшем snapshot при "
+                "обязательном If-Match и без структурного carve-out"},
+        {"name": "consumer_source_gibberish", "kind": "structural",
+         "mutate": mut_consumer_source_gibberish,
+         "expect_red": "CONSUMER_SOURCE_UNRESOLVED:streamMissionEvents",
+         "why": "источник потребителя обязан разрешаться в файл Complior-back"},
+        {"name": "consumer_wave_widget_id", "kind": "structural",
+         "mutate": mut_consumer_wave_widget_id,
+         "expect_red": "CONSUMER_WAVE_MISMATCH:getVoiceTranscript:W29!=W2",
+         "why": "W29 — id виджета, не волна; волна обязана равняться "
+                "x-delivery-wave операции"},
+        {"name": "consumer_status_hollow", "kind": "structural",
+         "mutate": mut_consumer_status_hollow,
+         "expect_red": "CONSUMER_STATUS_MISSING:streamMissionEvents",
+         "why": "статус принятия обязан присутствовать у каждой из 51 (§2)"},
+        {"name": "consumer_typed_screen", "kind": "structural",
+         "mutate": mut_consumer_typed_screen,
+         "expect_red": "CONSUMER_TYPED_KIND_NOT_LIFECYCLE:getDataRightsRequest",
+         "why": "литерал mobile lifecycle/service — только подписки без "
+                "экрана (жизненный цикл клиента), не экранные сценарии"},
+        {"name": "consumer_inbox_post", "kind": "structural",
+         "mutate": mut_consumer_inbox_post,
+         "expect_red": "CONSUMER_INBOX_POST_SOURCE:getInbox",
+         "why": "getInbox источником Post не назначается (§2)"},
+        {"name": "files_manifest_ghost", "kind": "structural",
+         "mutate": mut_files_manifest_ghost,
+         "expect_red": "FILES_MANIFEST_UNRESOLVED:evidence/contracts/106/not-delivered.json",
+         "why": "FILES.sha256 ссылается только на поставленные файлы (§3)"},
     ]
 
 
@@ -524,6 +940,20 @@ def main() -> int:
     raw["control"]["validator"] = {
         "rc": val["rc"], "failure_ids": fids,
         "stdout_tail": val["stdout"][-2000:], "stderr_tail": val["stderr"][-2000:]}
+    # ── круг 1 (усиление): замкнутый перечень IDEMPOTENT_TARGET_REVOKE —
+    # в валидаторе тоже (§1). Зонд на копии контроля: revokeApproval,
+    # переведённый в IDEMPOTENT с формально заполненной перепроверкой,
+    # обязан получать отказ валидатора; rc 0 на зонде = перечня нет.
+    probe_dir = Path(tempfile.mkdtemp(prefix="spec584-idemprobe-"))
+    try:
+        copy_repo(repo, probe_dir / "repo")
+        if mut_idem_outside_validator_probe(probe_dir / "repo"):
+            pv = run_validator(probe_dir / "repo", probe_dir / "vout", py)
+            raw["control"]["idem_closed_probe"] = {"rc": pv["rc"]}
+            if pv["rc"] == 0:
+                val_reds.append("VALIDATOR_IDEMPOTENT_NOT_CLOSED")
+    finally:
+        shutil.rmtree(probe_dir, ignore_errors=True)
     control_reds = reds + val_reds
     raw["control"]["control_reds"] = control_reds
     control_green = not control_reds
