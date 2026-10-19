@@ -192,39 +192,39 @@ def structural_reds(root: Path) -> list:
         cond = op.get("x-conditional-policy")
         if not isinstance(cond, dict):
             reds.append("CAS_CONDITIONAL_NOT_STRUCTURED:" + oid)
-            # ── круг 1 (усиление): смысл, а не форма ──
-            if isinstance(sem, dict):
-                for key in CAS_SEMANTICS_KEYS:
-                    v = sem.get(key)
-                    if not isinstance(v, str):
-                        continue
-                    if PLACEHOLDER_RE.search(v):
-                        reds.append("CAS_SEMANTICS_PLACEHOLDER:%s:%s" % (oid, key))
-                    vv = v.strip()
-                    if len(vv) < 8 or " " not in vv:
-                        reds.append("CAS_SEMANTICS_TRIVIAL:%s:%s" % (oid, key))
-            if isinstance(cond, dict):
-                declared = set()
-                _cond_headers(cond, declared)
-                for h in sorted(declared - _param_names(op)):
-                    reds.append("CAS_CONDITIONAL_WIRE_MISMATCH:%s:%s" % (oid, h))
-            basis = str(policy.get("precondition_basis") or "")
-            if "not declared" in basis.lower() and "If-Match" in _param_names(op):
-                reds.append("CAS_BASIS_CONTRADICTS_WIRE:" + oid)
-            if precond == "IDEMPOTENT_TARGET_REVOKE" \
-                    and policy.get("repeat_safe") is True and isinstance(sem, dict):
-                if "412" in str(sem.get("stale_version") or "") \
-                        or "409" in str(sem.get("completed_action") or ""):
-                    reds.append("CAS_IDEMPOTENT_CONFLICT_CONTRADICTION:" + oid)
-                recheck = policy.get("server_recheck") or {}
-                if isinstance(recheck, dict):
-                    res = str(recheck.get("resource") or "")
-                    scp = str(recheck.get("scope") or "")
-                    if "permission" not in res.lower():
-                        reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:resource" % oid)
-                    if "data_scope" not in scp.lower() \
-                            and not any(t in scp for t in SCOPE_VOCAB):
-                        reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:scope" % oid)
+        # ── круг 1 (усиление): смысл, а не форма ──
+        if isinstance(sem, dict):
+            for key in CAS_SEMANTICS_KEYS:
+                v = sem.get(key)
+                if not isinstance(v, str):
+                    continue
+                if PLACEHOLDER_RE.search(v):
+                    reds.append("CAS_SEMANTICS_PLACEHOLDER:%s:%s" % (oid, key))
+                vv = v.strip()
+                if len(vv) < 8 or " " not in vv:
+                    reds.append("CAS_SEMANTICS_TRIVIAL:%s:%s" % (oid, key))
+        if isinstance(cond, dict):
+            declared = set()
+            _cond_headers(cond, declared)
+            for h in sorted(declared - _param_names(op)):
+                reds.append("CAS_CONDITIONAL_WIRE_MISMATCH:%s:%s" % (oid, h))
+        basis = str(policy.get("precondition_basis") or "")
+        if "not declared" in basis.lower() and "If-Match" in _param_names(op):
+            reds.append("CAS_BASIS_CONTRADICTS_WIRE:" + oid)
+        if precond == "IDEMPOTENT_TARGET_REVOKE" \
+                and policy.get("repeat_safe") is True and isinstance(sem, dict):
+            if "412" in str(sem.get("stale_version") or "") \
+                    or "409" in str(sem.get("completed_action") or ""):
+                reds.append("CAS_IDEMPOTENT_CONFLICT_CONTRADICTION:" + oid)
+            recheck = policy.get("server_recheck") or {}
+            if isinstance(recheck, dict):
+                res = str(recheck.get("resource") or "")
+                scp = str(recheck.get("scope") or "")
+                if "permission" not in res.lower():
+                    reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:resource" % oid)
+                if "data_scope" not in scp.lower() \
+                        and not any(t in scp for t in SCOPE_VOCAB):
+                    reds.append("CAS_IDEMPOTENT_RECHECK_TRIVIAL:%s:scope" % oid)
     # «по смыслу каждой» (§1): пять операций — пять разных CAS-предметов;
     # побайтно одинаковые нарративы на пятёрке — шаблон, а не смысл каждой
     sem_sigs = {json.dumps((ops.get(oid) or {}).get("x-cas-semantics"),
@@ -948,8 +948,12 @@ def main() -> int:
     try:
         copy_repo(repo, probe_dir / "repo")
         if mut_idem_outside_validator_probe(probe_dir / "repo"):
+            gen = subprocess.run([py, "tools/generate_derived.py"],
+                                 cwd=str(probe_dir / "repo"),
+                                 capture_output=True, text=True)
             pv = run_validator(probe_dir / "repo", probe_dir / "vout", py)
-            raw["control"]["idem_closed_probe"] = {"rc": pv["rc"]}
+            raw["control"]["idem_closed_probe"] = {
+                "rc": pv["rc"], "regen_rc": gen.returncode}
             if pv["rc"] == 0:
                 val_reds.append("VALIDATOR_IDEMPOTENT_NOT_CLOSED")
     finally:
