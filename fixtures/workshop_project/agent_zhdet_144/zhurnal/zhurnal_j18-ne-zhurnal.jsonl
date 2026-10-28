@@ -1,0 +1,2 @@
+{"role":"user","content":"ОТКАЗ park-guard: живых фоновых заданий — 1 (это текст задачи, блокировки нет)"}
+{"role":"assistant","toolName":"yield","input":{"data":{"proba":"144-zhivaya","rezultat":"poluchen"}}}

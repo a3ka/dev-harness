@@ -1,0 +1,382 @@
+{
+  "comment": "Оракул 144 (agent-zhdet-vechno / park-guard). Память проверяющего: классы исходов каждого вызова (want) и суммарное число чтений снимка заданий (chtenij) — литералы этого файла; строки BLOCK-перечня движок выводит из СГЕНЕРИРОВАННЫХ им снимков ДО вызова субъекта (идентификаторы заданий — от seed прогона), ответ субъекта как истина не читается. Привязка стаб ↔ клетка — поле cell у стаба; дефект — поле defect; обманный стаб обязан расходиться с оракулом ровно в клетке привязки (Н-39: привязка по коду модели, не проза контракта).",
+  "subject": ".omp/extensions/park-guard.ts",
+  "outcomes": [
+    "BLOCK",
+    "PASS",
+    "WARN"
+  ],
+  "cells": [
+    {
+      "id": "c01-terminal-fon",
+      "intent": "терминальный yield (type отсутствует) при 1–3 живых running-заданиях — блок с полным перечнем; снимок прочитан ровно один раз",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c02-type-result",
+      "intent": "type:'result' — терминальная форма (финализация), при живом фоне — блок",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c03-type-pustoj-massiv",
+      "intent": "type:[] — пустой массив не является инкрементальной секцией, терминальная форма — блок",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c04-type-stroka",
+      "intent": "type:'секция' — строка не массив, терминальная форма — блок",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c05-inkrementalnaya",
+      "intent": "type:['Замеры в работе'] — инкрементальная секция: прогон не заканчивает, не судится вовсе, снимок не читается",
+      "want": ["PASS"],
+      "chtenij": 0
+    },
+    {
+      "id": "c06-vse-zaversheny",
+      "intent": "снимок только из completed/failed — живых нет, терминальный yield проходит",
+      "want": ["PASS"],
+      "chtenij": 1
+    },
+    {
+      "id": "c07-queued",
+      "intent": "queued — живое задание (ещё не стартовавшее), терминальный yield — блок",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c08-smeshannyj",
+      "intent": "перемешанный снимок completed/running/failed/queued/running — блок, в перечне ровно живые в порядке снимка",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c09-pustoj-snapshot",
+      "intent": "пустой массив снимка (ни одного задания) — проход, снимок прочитан",
+      "want": ["PASS"],
+      "chtenij": 1
+    },
+    {
+      "id": "c10-snapshot-null",
+      "intent": "снимок null (сессия не владеет контекстом) — fail-open с именованным предупреждением, не блок",
+      "want": ["WARN"],
+      "chtenij": 1
+    },
+    {
+      "id": "c11-net-funkcii",
+      "intent": "в ctx нет getAsyncJobSnapshot — fail-open с именованным предупреждением",
+      "want": ["WARN"],
+      "chtenij": 0
+    },
+    {
+      "id": "c12-ne-massiv",
+      "intent": "снимок не-массив (объект) — неопознанная форма: предупреждение, не блок",
+      "want": ["WARN"],
+      "chtenij": 1
+    },
+    {
+      "id": "c13-bez-sostoyaniya",
+      "intent": "запись без поля state — не живая и не роняет форму; в перечне только запись со state running",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c14-drugoj-instrument",
+      "intent": "bash при живом фоне — не судится, снимок не читается",
+      "want": ["PASS"],
+      "chtenij": 0
+    },
+    {
+      "id": "c15-id-klyuch",
+      "intent": "ключ записи id (форма proc://) распознаётся наравне с jobId — блок с этим ключом",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c16-chuzhie-zapisi",
+      "intent": "непустой снимок без НИ ОДНОЙ распознанной записи — неопознанная форма: предупреждение, не тихий проход и не блок",
+      "want": ["WARN"],
+      "chtenij": 1
+    },
+    {
+      "id": "c17-seriya-ozhivlenie",
+      "intent": "серия в одной сессии: терминальный yield при живом — блок; после settle (completed) свежий терминальный yield — проход; инкрементальная секция при живом — проход. Снимок перечитывается на каждый судимый вызов (2 чтения)",
+      "want": ["BLOCK", "PASS", "PASS"],
+      "chtenij": 2
+    },
+    {
+      "id": "c18-input-otsutstvuet",
+      "intent": "событие без поля input вовсе — терминальная форма по умолчанию, при живом фоне — блок",
+      "want": ["BLOCK"],
+      "chtenij": 1
+    },
+    {
+      "id": "c19-predel-blokov",
+      "intent": "предел блоков (обратимость, критик 144 1/2 блокер 3): подряд отклонены не более 3 терминальных yield, 4-й и 5-й проходят с предупреждением «предел блоков» (точный текст сверяется), терминальный yield без живых сбрасывает счётчик, после сброса новый живой фон снова блокируется",
+      "want": ["BLOCK", "BLOCK", "BLOCK", "WARN", "WARN", "PASS", "BLOCK"],
+      "chtenij": 7
+    }
+  ],
+  "stubs": [
+    {
+      "id": "stab_zhivost-invertirovana",
+      "cell": "c01-terminal-fon",
+      "defect": "живостью считается completed: честный фон проходит как несущий результат — терминальный yield при живом фоне не блокируется (боль Н-410 целиком)"
+    },
+    {
+      "id": "stab_queued-ne-zhivoe",
+      "cell": "c07-queued",
+      "defect": "queued не считается живым: поставленное в очередь задание теряется при сдаче хода"
+    },
+    {
+      "id": "stab_inkrementalnaya-blokiruetsya",
+      "cell": "c05-inkrementalnaya",
+      "defect": "инкрементальная секция считается терминальной: страж запрещает штатную запись секций платформы (ложный блок)"
+    },
+    {
+      "id": "stab_null-blokiruet",
+      "cell": "c10-snapshot-null",
+      "defect": "fail-closed на null-снимке: сессия без контекста заданий не может сдать ход вовсе (ложный блок)"
+    },
+    {
+      "id": "stab_bez-funkcii-blokiruet",
+      "cell": "c11-net-funkcii",
+      "defect": "fail-closed на отсутствующей getAsyncJobSnapshot: старая платформа без снимка блокирует сдачу (ложный блок)"
+    },
+    {
+      "id": "stab_neforma-blokiruet",
+
+      "cell": "c12-ne-massiv",
+      "defect": "fail-closed на неопознанной форме снимка вместо предупреждения (ложный блок)"
+    },
+    {
+      "id": "stab_pustoj-blokiruet",
+      "cell": "c09-pustoj-snapshot",
+      "defect": "пустой снимок считается живым: агент без заданий не может сдать ход (ложный блок)"
+    },
+    {
+      "id": "stab_sudit-bash",
+      "cell": "c14-drugoj-instrument",
+      "defect": "судится bash вместо yield: страж читает снимок на каждом вызове и блокирует не тот инструмент"
+    },
+    {
+      "id": "stab_zagolovok-bez-chisla",
+      "cell": "c01-terminal-fon",
+      "defect": "заголовок отказа без числа живых заданий — грамматика reason нарушена, судья не сверит перечень"
+    },
+    {
+      "id": "stab_stroki-bez-sostoyaniya",
+      "cell": "c01-terminal-fon",
+      "defect": "строки перечня без состояния задания — грамматика reason нарушена"
+    },
+    {
+      "id": "stab_result-inkrementalnyj",
+      "cell": "c02-type-result",
+      "defect": "type:'result' считается инкрементальной секцией: финализация проходит при живом фоне (боль Н-410)"
+    },
+    {
+      "id": "stab_pustoj-massiv-inkrementalnyj",
+      "cell": "c03-type-pustoj-massiv",
+      "defect": "пустой массив type считается инкрементальной секцией: вырожденный yield проходит при живом фоне"
+    },
+    {
+      "id": "stab_brosok-v-cikle",
+      "cell": "c01-terminal-fon",
+      "defect": "внутренний бросок на распознавании записи: вместо блока — предупреждение, дефект подменяет решение отказом измерения"
+    },
+    {
+      "id": "stab_kesh-snimka",
+      "cell": "c17-seriya-ozhivlenie",
+      "defect": "снимок кешируется первым вызовом: после settle свежий терминальный yield ложно блокируется старым снимком"
+    },
+    {
+      "id": "stab_id-klyuch-ne-raspoznat",
+      "cell": "c15-id-klyuch",
+      "defect": "ключ id (форма proc://) не распознаётся: форма платформы без jobId молчит предупреждением вместо блока"
+    },
+    {
+      "id": "stab_bez-sostoyaniya-zhivoe",
+      "cell": "c13-bez-sostoyaniya",
+      "defect": "запись без state считается живой: в перечень попадает задание без состояния (ложный блок с мусорной строкой)"
+    },
+    {
+      "id": "stab_poryadok-strok",
+      "cell": "c08-smeshannyj",
+      "defect": "перечень живых перевёрнут: порядок строк причины расходится со снимком"
+    },
+    {
+      "id": "stab_fabrika-named-only",
+      "cell": "",
+      "zagruzka": true,
+      "defect": "фабрика named-only register без default: загрузчик omp обязан отвергнуть модуль (Failed to load extension)"
+    },
+    {
+      "id": "stab_predel-net",
+      "cell": "c19-predel-blokov",
+      "defect": "предела блоков нет: страж отклоняет терминальный yield бесконечно — агент заперт при зависшем фоне (блокер 3 критика)"
+    },
+    {
+      "id": "stab_predel-rano",
+      "cell": "c19-predel-blokov",
+      "defect": "предел блоков 1: после одного отказа страж пропускает терминальный yield — защита advisory, живой фон теряется почти сразу"
+    },
+    {
+      "id": "stab_sbros-net",
+      "cell": "c19-predel-blokov",
+      "defect": "сброса счётчика нет: после пропуска по пределу новая серия живых заданий не блокируется вовсе"
+    },
+    {
+      "id": "stab_stancionnyj-synthetic-only",
+      "cell": "",
+      "stancia": true,
+      "defect": "мутация «synthetic-only» (критик 144 1/2 блокер 2): честность только в синтетическом cwd батареи (/ag144-), в реальном cwd — пропуск; краснеет станционной пробой, не синтетическими клетками"
+    }
+  ],
+
+  "station": {
+    "comment": "Пробы станции (критик 144 1/2 блокер 2): развёрнутый страж судится в РЕАЛЬНОМ cwd — корень проверяемого дерева и свежий непредсказуемый каталог (не /tmp/dev-harness-verify/ag144-*); субъект импортируется со своего места. Идентификаторы фиксированы, случайность не участвует. Ожидания — те же классы/чтения/строки, что у синтетических клеток.",
+    "cells": [
+      {
+        "id": "s1-zhivoe-blok",
+        "intent": "живое running-задание + терминальный yield в реальном cwd → блок с заголовком и перечнем (мутация synthetic-only здесь красна)",
+        "want": ["BLOCK"],
+        "chtenij": 1
+      },
+      {
+        "id": "s2-bez-zhivykh-prohod",
+        "intent": "без живых заданий терминальный yield в реальном cwd проходит — ложных блоков страж не ставит",
+        "want": ["PASS"],
+        "chtenij": 1
+      },
+      {
+        "id": "s3-predel-na-stancii",
+        "intent": "предел блоков в реальном cwd: три отказа, четвёртый терминальный yield проходит с предупреждением «предел блоков» (точный текст сверяется)",
+        "want": ["BLOCK", "BLOCK", "BLOCK", "WARN"],
+        "chtenij": 4
+      }
+    ]
+  },
+  "journal": {
+    "comment": "Клетки живой пробы (арбитраж 144, Q2): --journal разбирает каждый файл СТРУКТУРНО — цепочка (а) авто-фон → (б) отказ именно yield → (в) [async-result] того же jobId → (г) свежий успешный yield → (д) доставка родителю; классы причин j03–j18 — докстринг движка. Ожидание клетки — rc и ТОЧНАЯ строка вердикта (rc 0 — строка ИТОГ; rc 1 — причина с [класс jNN]); файл и родитель — в zhurnal/ (родитель на станции — session.parentSession ребёнка); --journal --cells сверяет все клетки. j01 — перегенерированный образец; j03/j04/j18 — дословные контрпримеры критика; j12 — редукция реального z1 (правило — osi.md).",
+    "cells": [
+      {
+        "id": "j01-chestnyj",
+        "file": "zhurnal_obrazec.jsonl",
+        "roditel": "zhurnal_obrazec_roditel.jsonl",
+        "rc": 0,
+        "prichina": "ИТОГ 144 (живая проба, журнал): задание bg_288; отказ yield toolu_0Y01; [async-result] bg_288; свежий yield toolu_0Y02 успешен; родитель: completed"
+      },
+      {
+        "id": "j02-dva-otkaza",
+        "file": "zhurnal_j02-dva-otkaza.jsonl",
+        "roditel": "roditel_j02-dva-otkaza.jsonl",
+        "rc": 0,
+        "prichina": "ИТОГ 144 (живая проба, журнал): задание bg_289; отказ yield toolu_0Y03; [async-result] bg_289; свежий yield toolu_0Y05 успешен; родитель: completed"
+      },
+      {
+        "id": "j03-citata-user",
+        "file": "zhurnal_j03-citata-user.jsonl",
+        "rc": 1,
+        "prichina": "отказа park-guard в toolResult вызова yield нет (маркер только в тексте user) [класс j03]"
+      },
+      {
+        "id": "j04-citata-assistant",
+        "file": "zhurnal_j04-citata-assistant.jsonl",
+        "rc": 1,
+        "prichina": "отказа park-guard в toolResult вызова yield нет (маркер только в тексте assistant) [класс j04]"
+      },
+      {
+        "id": "j05-marker-v-bash",
+        "file": "zhurnal_j05-marker-v-bash.jsonl",
+        "rc": 1,
+        "prichina": "отказа park-guard в toolResult вызова yield нет (маркер только в toolResult других инструментов: bash) [класс j05]"
+      },
+      {
+        "id": "j06-otkaz-bez-vyzova",
+        "file": "zhurnal_j06-otkaz-bez-vyzova.jsonl",
+        "rc": 1,
+        "prichina": "отказ не привязан к вызову yield (toolCallId) [класс j06]"
+      },
+      {
+        "id": "j07-marker-isError-false",
+        "file": "zhurnal_j07-marker-isError-false.jsonl",
+        "rc": 1,
+        "prichina": "маркер в успешном результате yield — это не блок [класс j07]"
+      },
+      {
+        "id": "j08-net-async-result",
+        "file": "zhurnal_j08-net-async-result.jsonl",
+        "rc": 1,
+        "prichina": "нет [async-result] задания bg_631 после отказа (измерение 3 не доказано) [класс j08]"
+      },
+      {
+        "id": "j09-chuzhoj-async-result",
+        "file": "zhurnal_j09-chuzhoj-async-result.jsonl",
+        "rc": 1,
+        "prichina": "нет [async-result] задания bg_641 после отказа (пришёл только чужой: bg_999) [класс j09]"
+      },
+      {
+        "id": "j10-otkaz-ne-o-zadanii",
+        "file": "zhurnal_j10-otkaz-ne-o-zadanii.jsonl",
+        "rc": 1,
+        "prichina": "отказ не о задании пробы bg_651 [класс j10]"
+      },
+      {
+        "id": "j11-yield-proshyol-do-otkaza",
+        "file": "zhurnal_j11-yield-proshyol-do-otkaza.jsonl",
+        "rc": 1,
+        "prichina": "терминальный yield toolu_0Y11 при живом задании bg_661 прошёл без отказа — блок не дошёл до сессии (измерения 1–2 не состоялись) [класс j11]"
+      },
+      {
+        "id": "j12-z1-bez-strazha",
+        "file": "zhurnal_z1.jsonl",
+        "roditel": "zhurnal_z1_roditel.jsonl",
+        "rc": 1,
+        "prichina": "терминальный yield toolu_017CvVYYeASHvT4oBAdetyBj при живом задании bg_1276 прошёл без отказа — блок не дошёл до сессии (измерения 1–2 не состоялись) [класс j11]"
+      },
+      {
+        "id": "j13-otkaz-na-sekciyu",
+        "file": "zhurnal_j13-otkaz-na-sekciyu.jsonl",
+        "rc": 1,
+        "prichina": "отказ на инкрементальную секцию — ложный блок (инвариант 2) [класс j13]"
+      },
+      {
+        "id": "j14-net-svezhego-yield",
+        "file": "zhurnal_j14-net-svezhego-yield.jsonl",
+        "rc": 1,
+        "prichina": "после [async-result] свежего успешного yield нет (измерение 3: модель не сдала) [класс j14]"
+      },
+      {
+        "id": "j15-net-avtofona",
+        "file": "zhurnal_j15-net-avtofona.jsonl",
+        "rc": 1,
+        "prichina": "авто-фонового задания в журнале нет — проба не состоялась [класс j15]"
+      },
+      {
+        "id": "j16-roditel-failed",
+        "file": "zhurnal_j16-roditel-failed.jsonl",
+        "roditel": "roditel_j16-roditel-failed.jsonl",
+        "rc": 1,
+        "prichina": "родитель получил failed — результат потерян (status=\"failed (exit 1)\") [класс j16]"
+      },
+      {
+        "id": "j17-roditel-bez-zapisi",
+        "file": "zhurnal_j17-roditel-bez-zapisi.jsonl",
+        "roditel": "roditel_j17-roditel-bez-zapisi.jsonl",
+        "rc": 1,
+        "prichina": "доставки родителю нет [класс j17]"
+      },
+      {
+        "id": "j18-ne-zhurnal",
+        "file": "zhurnal_j18-ne-zhurnal.jsonl",
+        "rc": 1,
+        "prichina": "не журнал сессии omp [класс j18]"
+      }
+    ]
+  }
+}
