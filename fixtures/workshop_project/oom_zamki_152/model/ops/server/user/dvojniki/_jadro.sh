@@ -40,14 +40,13 @@ if [ "${ORCH_SESSION_SCOPE:-0}" = "1" ]; then
   v_scope=1
 fi
 
-# [S3 spisok-semejstv] семейства запрета; expo судится по токенам argv
-# (литеральные равенства — норма 041; разделитель ОС уже разделила argv).
+# [S3 spisok-semejstv] семейства запрета; Java пропускается, кроме Gradle jar.
 zapret=0
 case "$imja" in
-  emulator|emulator-headless|qemu-system|qemu-system-*|prebuild) zapret=1 ;;
-  gradle|cmake|clang|clang++)                                     zapret=1 ;;
-  expo)                                                           zapret=0 ;;
-  *)                                                              zapret=0 ;;
+  emulator|emulator-headless|emulator64-*|qemu-system|qemu-system-*|prebuild) zapret=1 ;;
+  gradle|gradlew|cmake|clang|clang++|cc1plus|kotlinc|ninja)              zapret=1 ;;
+  expo|java)                                                             zapret=0 ;;
+  *)                                                                     zapret=0 ;;
 esac
 if [ "$imja" = "expo" ]; then
   for a in "$@"; do
@@ -56,7 +55,13 @@ if [ "$imja" = "expo" ]; then
     fi
   done
 fi
-
+if [ "$imja" = "java" ]; then
+  prev=''
+  for a in "$@"; do
+    case "$prev:$a" in -jar:*gradle*.jar) zapret=1 ;; esac
+    prev="$a"
+  done
+fi
 zhurnal() {  # <kontekst>
   local f d
   d="${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness"
@@ -75,7 +80,7 @@ fi
 
 # [S4 schetchik] предел ≤2 эмуляторов станции — только семейство эмулятора и только вне scope.
 case "$imja" in
-  emulator|emulator-headless|qemu-system|qemu-system-*)
+  emulator|emulator-headless|emulator64-*|qemu-system|qemu-system-*)
     if ! command -v pgrep >/dev/null 2>&1; then
       printf 'NOT_IMPLEMENTED: нет pgrep — счёт эмуляторов станции невозможен (fail-closed)\n' >&2
       exit 2

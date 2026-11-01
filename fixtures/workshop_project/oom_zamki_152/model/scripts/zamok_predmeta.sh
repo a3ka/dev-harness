@@ -137,30 +137,19 @@ ts_now() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
 
 # [D2 yield-istochnik] журнал: состояние holder; yield — литерал отклика
 # инструмента; брошенность — молчание журнала дольше BROSHEN_TTL_MIN.
-# [P1 fakt-gibeli] (контракт 152) pogib — ФАКТ завершения сессии, не таймер:
-# якорь "customType":"session_exit" в журнале holder (omp пишет запись при
-# выходе сессии: signal — убита, dispose — завершилась; замер 31.10:
-# Arch150e sigterm 12:01:04, Arch150f dispose 13:18:05) ЛИБО такой же якорь
-# в журнале РОДИТЕЛЬСКОЙ сессии (гибель станции в целом: дети умирают вместе
-# со сессией-владельцем). Якорь — литеральный grep -F; приоритет yield выше:
-# сдавший погибшим не считается. Порядок: yield → pogib(свой) → pogib(родитель)
-# → broshen(TTL) → bezhit.
+# [P1 fakt-gibeli] (контракт 152): завершение САМОГО holder без yield.
+# Смерть родителя не доказывает смерть дочернего агента; даже при старом
+# журнале holder неопределённость остаётся на ветке 140 broshen (fail-closed).
 stare_holder() {  # <holder> → yield|pogib|bezhit|broshen|net_fajla
-  local h="$1" jf roditel
+  local h="$1" jf
   case "$h" in
     ''|*[!A-Za-z0-9._-]*) printf 'net_fajla'; return 0 ;;
   esac
   jf="$(find "$ZHUR" -type f -name "${h}.jsonl" -print | sed -n '1p')"
   if [ -z "$jf" ]; then printf 'net_fajla'; return 0; fi
   if grep -Fq '"toolName":"yield"' "$jf"; then printf 'yield'; return 0; fi
-  # [P2 svoj-jakor] holder завершился без сдачи — факт, mtime не важен.
+  # [P2 svoj-jakor] только свой exit — достаточное свидетельство смерти.
   if grep -Fq '"customType":"session_exit"' "$jf"; then printf 'pogib'; return 0; fi
-  # [P3 roditel-skope] родительская сессия (каталог над журналом holder)
-  # завершилась — дети станции мертвы вместе с ней.
-  roditel="$(dirname "$(dirname "$jf")")/$(basename "$(dirname "$jf")").jsonl"
-  if [ -f "$roditel" ] && grep -Fq '"customType":"session_exit"' "$roditel"; then
-    printf 'pogib'; return 0
-  fi
   if [ -n "$(find "$jf" -mmin +"$BROSHEN_TTL_MIN" -print)" ]; then
     printf 'broshen'
   else

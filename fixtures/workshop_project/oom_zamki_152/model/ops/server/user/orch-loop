@@ -225,13 +225,13 @@ SCOPE=(systemd-run --user --scope -q -p "MemoryMax=$MEM_MAX" -p MemorySwapMax=0)
 # (форма 085: пара «"$AGENT_CMD" "$MSG"» последними аргументами). PATH собран
 # ЗНАЧЕНИЕМ здесь (не systemd-развёртыванием $PATH). Судят двойники по
 # kernel-факту cgroup (orch-session-*.scope), маркер — второй канал.
-# Каталога нет (установка старее) — громкая строка в журнал, сессия идёт;
-# install.sh user ставит двойники атомарно с этим файлом (verify докладывает).
+# Каталога нет — отказываем ДО запуска агентской сессии (fail-closed).
 DVOS="${ORCH_DVOJNIKI:-${OPS_SERVER_BIN_DST:-$HOME/bin}/dvojniki-strogo}"
 if [ -d "$DVOS" ]; then
   SCOPE+=(--setenv="PATH=$DVOS:$PATH" --setenv=ORCH_SESSION_SCOPE=1)
 else
-  log "сессия #$n: двойники сторожа не установлены ($DVOS) — scope без PATH-сторожа (152 И-1); запусти: bash $REPO/ops/server/install.sh user"
+  log "сессия #$n: STROGO_NE_USTANOVLEN: двойники сторожа не установлены ($DVOS) — запуск scope запрещён; запусти: bash $REPO/ops/server/install.sh user"
+  exit 1
 fi
 PGID="$MARK.pgid"; rm -f "$PGID"
 # Рв2-6 (И-3 v2, слово владельца 2026-10-12): исполняемый код агента —
@@ -320,21 +320,21 @@ kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null
 reap_session   # Рв2-3: остатки сессии гасятся ПОСЛЕ возврата — на любом исходе (rc 0/1, маркер)
 life=$(( $(date +%s) - start ))
 [ -e "$GO" ] && touch "$MARK"
+# Факт OOM читается ДО всех ранних выходов по rc/маркеру/STOP.
+# Доступный Result=dead (включая rc 137) исключает диагноз OOM.
+# Недоступный Result именуется отдельно: код возврата НЕ свидетельство OOM.
+if unit_result="$(systemctl --user show "$SESSION_UNIT" --property=Result --value 2>/dev/null)" && [ -n "$unit_result" ]; then
+  if [ "$unit_result" = "oom-kill" ]; then
+    log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=$rc, Result=$unit_result)"
+  fi
+else
+  log "сессия #$n: OOM_RESULT_NEDOSTUPEN (rc=$rc)"
+fi
 # Без маркера: rc 0 (/exit) или стоп-файл (пауза на пик, владелец) — останов; иначе это
 # падение (обрыв, сигнал, ошибка) — новая сессия; EARLY_MAX падений подряд — останов.
 if [ ! -e "$MARK" ]; then
   if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then
     rm -f "$STOP"; log "сессия #$n: завершилась без маркера (rc=$rc, ${life}с) — цикл остановлен"; exit "$rc"
-  fi
-  # ФАКТ OOM юнита, не только rc 137 (контракт 152, И-6; боль 31.10 12:01:
-  # scope Failed with result 'oom-kill' при rc=143 — литерал 085 не вышел).
-  # Result мёртвого scope читается сразу после возврата: юнит погашен
-  # reap_session, но ещё известен systemd. systemctl нет/отказал — честная
-  # деградация к старому правилу rc=137 (пустой Result ≠ 'oom-kill');
-  # ложной маркировки нет (клетки d03/d05 батареи oom_zamki_152).
-  unit_result="$(systemctl --user show "$SESSION_UNIT" --property=Result --value 2>/dev/null || true)"
-  if [ "$unit_result" = "oom-kill" ] || { [ "$scoped" -eq 1 ] && [ "$rc" -eq 137 ]; }; then
-    log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=$rc, Result=$unit_result)"
   fi
   crash=$(( ${ORCH_CRASH:-0} + 1 )); [ "$life" -ge $(( MIN_LIFE * 5 )) ] && crash=1
   [ "$crash" -lt "$EARLY_MAX" ] || { log "сессия #$n: упала без маркера (rc=$rc) $crash раз подряд — цикл остановлен"; exit "$rc"; }

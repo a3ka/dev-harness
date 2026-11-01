@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+Z="$(realpath "$0")"
+exec "$(dirname "$Z")/_jadro.sh" "$(basename "$Z")" "$@"

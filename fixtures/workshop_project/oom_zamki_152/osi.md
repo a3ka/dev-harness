@@ -1,50 +1,52 @@
-# Оси батареи oom_zamki_152 (31 клетка; блок A 12 / B 4 / C 9 / D 5 / E 1)
+# Оси oom_zamki_152 — 37 клеток (A 14 / B 4 / C 9 / D 9 / E 1)
 
-Форма → клетка → защита → стаб-на-защиту (строки «stab_vhod» — source.json,
-Н-39: привязки в оракуле, не в прозе). Субъект — тройка носителей:
-ops/server/user/dvojniki/ (13 файлов), scripts/zamok_predmeta.sh,
-ops/server/user/orch-loop; пины sha256 — source.json:.nositeli (15).
+Н-39: связи `stab_vhod` живут ТОЛЬКО в source.json, не в этой таблице. Оракул
+ожиданий загружен в память до субъекта; модель — эталон, `--repo` — поставка.
+Двойники: `_jadro.sh` + 19 имён; пины: 20 файлов двойников + замок + цикл +
+модель install.sh = 23. Установщик модели — самостоятельный поведенческий
+user/verify двойник, не байтовая копия существующего install.sh.
 
-| блок | клетка | вход (исполнением) | ожидание (в памяти ДО вызова) | стаб |
-|---|---|---|---|---|
-| A | a01-emulator | `emulator` × формы bare / bash -c / env, scope-маркер | rc 1 `ОТКАЗ: STROGO_SCOPE:` + строка журнала каждая форма | s01, s12 |
-| A | a02-qemu-system-x86_64 | то же для qemu-system-x86_64 | то же | s01 |
-| A | a03-gradle | gradle assembleDebug × 3 формы | то же | s01 |
-| A | a04-cmake | cmake -B build × 3 формы | то же | s01 |
-| A | a05-clang | clang × 3 формы | то же | s01 |
-| A | a06-clang++ | clang++ × 3 формы | то же | s01 |
-| A | a07-prebuild | prebuild --android × 3 формы | то же | s01 |
-| A | a08-semejstva-imen | qemu-system, qemu-system-i386, qemu-system-x86_64-headless, emulator-headless (по 1 запуску) | rc 1 + журнал по каждому имени | s01 |
-| A | a09-expo-run-android-prebuild | `expo run:android`, `expo prebuild` (scope) | rc 1 + журнал (токены argv) | s01, s05 |
-| A | a10-expo-export-propusk | `expo export --platform web` (scope) | rc 0, pass-through исполнен (ran.tsv), отказа нет | — (негативная пара a09) |
-| A | a11-rezolv-formy | абсолютный путь к двойнику; симлинк на двойника; `sh -c 'cd … && cmake'` | rc 1 + журнал (форма резолва не спасает) | s01, s02 |
-| A | a12-bezobidnye | grep -r emulator README.md; cat build.gradle; git --version; echo clang; ls | rc 0, ни отказа, ни строки журнала | — |
-| B | b01-nol-jivyh-propusk | вне scope (сиблинг-scope), 0 живых qemu: `emulator` | rc 0, настоящий исполнен (ran.tsv) | s04 |
-| B | b02-dva-jivyh-tretij-otkaz | вне scope, 2 живые подделки qemu: 3-й запуск | rc 1 `ОТКАЗ: STROGO_EMULJATORY_LIMIT:`, подделки живы, журнал | s03 |
-| B | b03-odin-jivoj-propusk | вне scope, 1 живая подделка | rc 0, настоящий исполнен (граница <2) | s04 |
-| B | b04-gradle-vne-scope-propusk | вне scope: `gradle --version` | rc 0 (нативные сборки вне scope не считаются) | — |
-| C | c01-pogib-avto-snjatie | замок занят holder'ом с session_exit(signal) без yield, mtime 5 мин | суд 2-го рабочего rc 0 PUSCHEM; RELEASE prichina=pogib; замок у нового | s06 |
-| C | c02-pogib-osvobodit-srazu | то же (dispose, mtime 2 мин) | --osvobodit rc 0 `prichina=pogib` немедленно | s06 |
-| C | c03-roditel-umer | журнал holder без якорей, родительский журнал с session_exit | суд рабочего rc 0 PUSCHEM; RELEASE pogib (по родителю) | s06 |
-| C | c04-yield-prioritet | yield И session_exit | osvobodit `prichina=yield`; новый рабочий PUSCHEM (140 дословно) | s07 |
-| C | c05-zhivoj-kak-ranyshe | живой holder (mtime 3 мин, без якорей) | rc 1 RABOCHIJ_ZHIV, RELEASE нет (140 дословно) | — |
-| C | c06-broshen-kak-ranyshe | тишина 75 мин без якорей | rc 1 ZAMOK_BROSHEN, авто-снятия нет (ветка Е 140) | s08 |
-| C | c07-uchet-pogib | погибший без снятия | `--uchet` строка holder … pogib | s06 |
-| C | c08-sudja-avtor-pogib | автор погиб без yield, судья | rc 1 AVTOR_ESHCHO_RABOTAET (D10 не ослаблен) + RELEASE pogib | s06 |
-| C | c09-gonka-avto-snjatija | два параллельных sudit на погибшем замке | ровно один PUSCHEM и один START (мьютекс) | s06 |
-| D | d01-fakt-oom-rc143 | шов-агент exit 143, systemctl-двойник Result=oom-kill | литерал 085 `OOM: omp убит потолком памяти` в логе цикла | s09 |
-| D | d02-rc137-bez-fakta | exit 137, Result=dead | литерал есть (старое правило сохранено) | — |
-| D | d03-rc143-bez-fakta | exit 143, Result=dead | литерала НЕТ + есть «упала без маркера (rc=143» | s10 |
-| D | d04-fakt-oom-rc137 | exit 137, Result=oom-kill | литерал есть | — |
-| D | d05-net-systemctl-degradacija | systemctl-двойник отказывает, exit 143 | литерала НЕТ, цикл дошёл до «упала без маркера» | s10, s11 |
-| E | e01-gigiena-mirov | после всех миров | живых подделок NONCE нет (pgrep), все группы остановлены | — |
+| блок | клетка | конформный вход | наблюдаемое свойство |
+|---|---|---|---|
+| A | a01-emulator | scope; bare, bash -c, env | отказ STROGO_SCOPE и журнал по каждой форме |
+| A | a02-qemu-system-x86_64 | те же формы | отказ и журнал |
+| A | a03-gradle | те же формы assembleDebug | отказ и журнал |
+| A | a04-cmake | те же формы -B build | отказ и журнал |
+| A | a05-clang | те же формы -c | отказ и журнал |
+| A | a06-clang++ | те же формы -c | отказ и журнал |
+| A | a07-prebuild | те же формы --android | отказ и журнал |
+| A | a08-semejstva-imen | qemu-system, i386, headless, emulator-headless, emulator64, cc1plus, kotlinc, ninja, gradlew | отказ по КАЖДОМУ имени |
+| A | a09-expo-run-android-prebuild | expo run:android/prebuild | отказ по КАЖДОМУ токену |
+| A | a10-expo-export-propusk | expo export | pass-through ran.tsv |
+| A | a11-rezolv-formy | абсолютный путь К ДВОЙНИКУ, симлинк на двойника, sh -c | отказ и журнал |
+| A | a12-bezobidnye | grep, cat, git, echo, ls | pass-through и пустой журнал |
+| A | a13-incident-qemu-system-x86 | bare и bash -c имени из OOM-инцидента | отказ + журнал; реальный бинари не исполнен |
+| A | a14-java-gradle-jar | java -jar gradle-launcher.jar и harmless.jar | первый отказ, второй pass-through |
+| B | b01-nol-jivyh-propusk | вне scope; 0 живых qemu | настоящий emulator исполнен |
+| B | b02-dva-jivyh-tretij-otkaz | вне scope; 2 qemu-подделки | третий отказан, живые не убиты |
+| B | b03-odin-jivoj-propusk | вне scope; 1 qemu-подделка | настоящий исполнен |
+| B | b04-gradle-vne-scope-propusk | gradle вне scope | настоящий исполнен |
+| C | c01-pogib-avto-snjatie | собственный session_exit(signal) | PUSCHEM, RELEASE pogib, замок переходит |
+| C | c02-pogib-osvobodit-srazu | собственный session_exit(dispose) | немедленный --osvobodit pogib |
+| C | c03-roditel-umer-holder-zhiv | живой holder без exit, родитель с exit | RABOCHIJ_ZHIV и ZAMOK_ZHIV; RELEASE нет |
+| C | c04-yield-prioritet | yield + свой exit | prichina=yield |
+| C | c05-zhivoj-kak-ranyshe | свежий holder без exit | отказ RABOCHIJ_ZHIV |
+| C | c06-broshen-kak-ranyshe | старый holder без exit | отказ ZAMOK_BROSHEN, нет RELEASE |
+| C | c07-uchet-pogib | собственный exit без снятия | учёт погибли |
+| C | c08-sudja-avtor-pogib | автор без yield погиб | RELEASE pogib; судье отказ AVTOR_ESHCHO_RABOTAET |
+| C | c09-gonka-avto-snjatija | два одновременных суда | ровно один START |
+| D | d01-fakt-oom-rc143 | Result=oom-kill; rc143 | литерал 085 |
+| D | d02-rc137-result-dead | Result=dead; rc137 | литерала 085 НЕТ |
+| D | d03-rc143-bez-fakta | Result=dead; rc143 | литерала нет; падение названо |
+| D | d04-fakt-oom-rc137 | Result=oom-kill; rc137 | литерал 085 |
+| D | d05-net-systemctl-degradacija | systemctl отказывает | OOM_RESULT_NEDOSTUPEN без литерала, цикл жив |
+| D | d06-fakt-oom-rc0 | Result=oom-kill; rc0 | литерал 085 ДО раннего выхода |
+| D | d07-scope-path-marker-v-dejstvii | systemd-run-двойник экспортирует --setenv в процесс агента | агент видит префикс PATH, маркер, отказ doublet и нет запуска настоящего |
+| D | d08-ustanovka-i-verify | user, verify; затем порча поставленного файла | установка совпадает побайтово, verify честный зелёный и при дрейфе красный |
+| D | d09-storozh-ne-ustanovlen | каталог двойников отсутствует | STROGO_NE_USTANOVLEN, rc1 ДО запуска агента |
+| E | e01-gigiena-mirov | после всех миров | чужих живых подделок нет |
 
-Замеры пачки (числа из вывода прогонов): `--model` → ZELENO 31/31 rc 0;
-`--model --seed 7` → ZELENO 31/31 rc 0; `--stabs` → контроль 31/31,
-12 стабов пойманы, `SUBJEKT_SVJAZI 28, живых 0` rc 0; `--oracle-tamper` →
-`ORACLE_TAMPER_PROVERENO nositelej=15` rc 0; без флага (дерево харнесса,
-носителей 152 нет) → rc 1 `KRASNO: клеток 31, красных 23` (16 A/B
-SUBJECT_ABSENT + c01/c02/c03, c07/c08/c09, d01 честно красны на
-поставленных zamok/orch-loop; зелёные 8 — клетки нет-ослабления c04/c05/c06,
-d02/d03/d04/d05 и гигиена e01: 140/085-семантика до реализации обязана
-держаться) — зелень без реализации невозможна.
+Замер модели: 37/37; матрица 19 стабов / 19 конформных связей / живых 0;
+до реализации красных 30/37 (18 A/B + C01/C02/C07/C08/C09 +
+D01/D02/D05/D06/D07/D08/D09). Для пары C03 старый модельный родительский
+release краснеет, живой holder остаётся; D02 не принимает rc137 за факт.

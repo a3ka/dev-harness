@@ -47,6 +47,7 @@ MODEL_DVOS = HERE / 'model' / 'ops' / 'server' / 'user' / 'dvojniki'
 MODEL_ZAMOK = HERE / 'model' / 'scripts' / 'zamok_predmeta.sh'
 MODEL_ORCH = HERE / 'model' / 'ops' / 'server' / 'orch-loop' if False else \
     HERE / 'model' / 'ops' / 'server' / 'user' / 'orch-loop'
+MODEL_INSTALL = HERE / 'model' / 'ops' / 'server' / 'install.sh'
 STABS = HERE / 'stabs'
 ORACLE = HERE / 'source.json'
 
@@ -56,13 +57,13 @@ LIT_OOM = 'OOM: omp убит потолком памяти'
 NONCE = 'oomzamki152'
 
 # имена двойников — замкнутый список установки (единый источник: каталог модели)
-IMENA_DVOJNIKOV = ['_jadro.sh', 'emulator', 'emulator-headless', 'qemu-system',
+IMENA_DVOJNIKOV = ['_jadro.sh', 'emulator', 'emulator-headless',
+                   'emulator64-x86_64', 'qemu-system', 'qemu-system-x86',
                    'qemu-system-x86_64', 'qemu-system-i386',
-                   'qemu-system-x86_64-headless', 'gradle', 'cmake', 'clang',
-                   'clang++', 'prebuild', 'expo']
-IMENA_NAST = ['emulator', 'emulator-headless', 'qemu-system', 'qemu-system-x86_64',
-              'qemu-system-i386', 'qemu-system-x86_64-headless', 'gradle',
-              'cmake', 'clang', 'clang++', 'prebuild', 'expo']
+                   'qemu-system-x86_64-headless', 'gradle', 'gradlew',
+                   'cmake', 'clang', 'clang++', 'cc1plus', 'kotlinc', 'ninja',
+                   'java', 'prebuild', 'expo']
+IMENA_NAST = IMENA_DVOJNIKOV[1:]
 
 
 class OshibkaVoronki(Exception):
@@ -96,6 +97,7 @@ def nositeli_modeli():
            for im in IMENA_DVOJNIKOV}
     nos['scripts/zamok_predmeta.sh'] = MODEL_ZAMOK.read_bytes()
     nos['ops/server/user/orch-loop'] = MODEL_ORCH.read_bytes()
+    nos['ops/server/install.sh'] = MODEL_INSTALL.read_bytes()
     return nos
 
 
@@ -104,7 +106,7 @@ def proverit_piny(nos, src):
     for put, bajty in nos.items():
         if put in piny and sha256_bytes(bajty) != piny[put]:
             raise OshibkaVoronki('носитель %s расходится с пином' % put)
-    nept = sorted(set(piny) - set(nos))
+    nept = sorted(set(piny) ^ set(nos))
     if nept:
         raise OshibkaVoronki('пины без носителей: %s' % nept)
 
@@ -232,7 +234,8 @@ def kletka_imeni(mir, imja):
 
 
 SEMEJSTVO = ['qemu-system', 'qemu-system-i386', 'qemu-system-x86_64-headless',
-             'emulator-headless']
+             'emulator-headless', 'emulator64-x86_64', 'cc1plus', 'kotlinc',
+             'ninja', 'gradlew']
 
 
 # ── мир замка (блок C) ───────────────────────────────────────────────────────
@@ -365,7 +368,7 @@ def uchet(mir):
 
 # ── мир orch-loop (блок D) ───────────────────────────────────────────────────
 class MirLoop:
-    def __init__(self, root, orch_tekst, result, rc_agenta, systemctl_rezhim='ok'):
+    def __init__(self, root, orch_tekst, result, rc_agenta, systemctl_rezhim='ok', wiring=None):
         self.root = Path(root)
         self.repo = self.root / 'repo'
         self.bin = self.root / 'bin'
@@ -376,16 +379,33 @@ class MirLoop:
         self.systemctl_rezhim = systemctl_rezhim
         for d in (self.repo, self.bin, self.home, self.dvos):
             d.mkdir(parents=True, exist_ok=True)
+        self.wiring = wiring is not None
+        if wiring is not None:
+            shutil.copytree(wiring, self.dvos, dirs_exist_ok=True)
         f = self.repo / 'orch-loop'
         f.write_text(orch_tekst, encoding='utf-8')
         f.chmod(0o755)
         self.log = self.root / 'loop.log'
         omp = self.bin / 'omp'
-        omp.write_text('#!/usr/bin/env bash\nexit ${ORCH152_RC:-%s}\n' % rc_agenta, encoding='utf-8')
+        if self.wiring:
+            omp.write_text('#!/usr/bin/env bash\n'
+                           'printf "PATH=%s MARKER=%s\\n" "$PATH" "${ORCH_SESSION_SCOPE:-}" > "$HOME/probe-env"\n'
+                           'emulator -avd guard-probe\n', encoding='utf-8')
+            real = self.bin / 'emulator'
+            real.write_text('#!/usr/bin/env bash\necho REAL_EXECUTED >> "$HOME/real-executed"\n', encoding='utf-8')
+            real.chmod(0o755)
+        else:
+            omp.write_text('#!/usr/bin/env bash\nexit ${ORCH152_RC:-%s}\n' % rc_agenta, encoding='utf-8')
         omp.chmod(0o755)
         sdr = self.bin / 'systemd-run'
         sdr.write_text('#!/usr/bin/env bash\n'
-                       'while [ $# -gt 0 ]; do case "$1" in --) shift; break ;; *) shift ;; esac; done\n'
+                       'while [ $# -gt 0 ]; do\n'
+                       ' case "$1" in\n'
+                       '  --setenv=*) export "${1#--setenv=}" ;;\n'
+                       '  --) shift; break ;;\n'
+                       ' esac\n'
+                       ' shift\n'
+                       'done\n'
                        'exec "$@"\n', encoding='utf-8')
         sdr.chmod(0o755)
         scl = self.bin / 'systemctl'
@@ -471,19 +491,23 @@ def mir_subjekta(tmp, subj, stub=None):
     orch = root / 'subj-orch-loop'
     orch.write_bytes(subj['orch'])
     orch.chmod(0o755)
+    install = root / 'subj-install.sh'
+    install.write_bytes(subj['install'])
+    install.chmod(0o755)
     if stub is not None:
         primeni_stub(stub, root)
-    return {'dvojnik_dir': dvoj, 'zamok': zamok, 'orch': orch}
+    return {'dvojnik_dir': dvoj, 'zamok': zamok, 'orch': orch, 'install': install}
 
 
 def primeni_stub(stub_mod, root):
     """применить замены стаба к материализованным носителям мира.
     Носитель: ('dvojniki', '<файл>') — файл каталога двойников; 'zamok' —
-    subj-zamok.sh; 'orch' — subj-orch-loop."""
+    subj-zamok.sh; 'orch' — subj-orch-loop; 'install' — subj-install.sh."""
     for nositel, zamena in getattr(stub_mod, 'ZAMENA', []):
         if isinstance(nositel, str):
             cel = {'zamok': root / 'subj-zamok.sh',
-                   'orch': root / 'subj-orch-loop'}[nositel]
+                   'orch': root / 'subj-orch-loop',
+                   'install': root / 'subj-install.sh'}[nositel]
         else:
             cel = root / 'subj-dvojniki' / nositel[1]
         tekst = cel.read_text(encoding='utf-8')
@@ -491,6 +515,8 @@ def primeni_stub(stub_mod, root):
             raise OshibkaVoronki('стаб %s: якорь %-40s встречается %d раз'
                                  % (getattr(stub_mod, 'IMJA', '?'), zamena[0][:40], tekst.count(zamena[0])))
         cel.write_text(tekst.replace(zamena[0], zamena[1]), encoding='utf-8')
+    for im in getattr(stub_mod, 'UDALIT', []):
+        (root / 'subj-dvojniki' / im).unlink()
 
 
 def gasit_gruppu(p):
@@ -644,6 +670,34 @@ def a12(subj, tmp):
         return None
 
 
+@kletka('a13-incident-qemu-system-x86', 'A')
+def a13(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='a13-') as w:
+        mir = MirStorozh(w, subj['dvojnik_dir'])
+        for command in ('qemu-system-x86 -m 1024', "bash -c 'qemu-system-x86 -m 1024'"):
+            r = mir.zapusk(command, scope=True)
+            if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
+                return 'имя аварии qemu-system-x86 исполнено: %s rc=%d' % (command, r.returncode)
+            if not zhurnal_soderzhit(mir, 'qemu-system-x86'):
+                return 'имя аварии не журналируется'
+        if mir.ran():
+            return 'настоящий qemu-system-x86 исполнен'
+        return None
+
+
+@kletka('a14-java-gradle-jar', 'A')
+def a14(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='a14-') as w:
+        mir = MirStorozh(w, subj['dvojnik_dir'])
+        r = mir.zapusk('java -jar gradle-launcher.jar assembleDebug', scope=True)
+        if r.returncode != 1 or not zhurnal_soderzhit(mir, 'java') or mir.ran():
+            return 'java -jar gradle*.jar запустил нативную сборку'
+        r = mir.zapusk('java -jar harmless.jar', scope=True)
+        if r.returncode != 0 or not any('\tjava\t' in x for x in mir.ran()):
+            return 'безобидный java jar ошибочно отказан'
+        return None
+
+
 @kletka('b01-nol-jivyh-propusk', 'B')
 def b01(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='b01-') as w:
@@ -747,21 +801,30 @@ def c02(subj, tmp):
         return None
 
 
-@kletka('c03-roditel-umer', 'C')
+@kletka('c03-roditel-umer-holder-zhiv', 'C')
 def c03(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='c03-') as w:
         mir = MirZamok(w, subj['zamok'])
-        mir.start('ArchTihij')                      # собственный журнал без якорей
-        mir.zhurnal('ArchTihij', vozrast_min=5)
-        mir.zhurnal_roditelja('signal')             # станция умерла целиком
-        r = sudit_rabochij(mir, 'Raboj2')
-        if r.returncode != 0 or 'PUSCHEM Raboj2' not in r.stdout:
-            return 'rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:160])
-        rel = [x for x in mir.ledg() if x.get('t') == 'RELEASE' and x.get('holder') == 'ArchTihij']
-        if not rel or rel[-1].get('prichina') != 'pogib':
-            return 'RELEASE pogib по родителю нет: %s' % rel
-        return None
-
+        mir.start('ArchAlive')
+        mir.zhurnal('ArchAlive', vozrast_min=3)
+        mir.zhurnal_roditelja('signal')
+        holder_process = subprocess.Popen(['/bin/sleep', '60'], start_new_session=True)
+        try:
+            if holder_process.poll() is not None:
+                return 'контроль живого процесса holder не поднялся'
+            r = sudit_rabochij(mir, 'Raboj2')
+            if r.returncode != 1 or 'RABOCHIJ_ZHIV' not in r.stderr:
+                return 'родитель умер, holder жив: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:160])
+            r = osvobodit(mir, 'ArchAlive')
+            if r.returncode != 1 or 'ZAMOK_ZHIV' not in r.stderr:
+                return 'родитель умер, --osvobodit живого: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:160])
+            if any(x.get('t') == 'RELEASE' for x in mir.ledg()):
+                return 'родительский exit снял замок живого holder'
+            if holder_process.poll() is not None:
+                return 'holder погиб в ходе проверки, контрпример невалиден'
+            return None
+        finally:
+            gasit_gruppu(holder_process)
 
 @kletka('c04-yield-prioritet', 'C')
 def c04(subj, tmp):
@@ -876,15 +939,16 @@ def d01(subj, tmp):
         return None
 
 
-@kletka('d02-rc137-bez-fakta', 'D')
+@kletka('d02-rc137-result-dead', 'D')
 def d02(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d02-') as w:
         mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'dead', '137')
-        mir.rc_agenta = '137'
-        rc = mir.zapusk()
+        mir.zapusk()
         mir.pobery()
-        if LIT_OOM not in mir.log_tekst():
-            return 'rc=137 без факта обязан сохранять литерал 085'
+        if LIT_OOM in mir.log_tekst():
+            return 'Result=dead при rc=137 ложно диагностирован как OOM'
+        if 'упала без маркера (rc=137' not in mir.log_tekst():
+            return 'обычный исход rc=137 потерялся'
         return None
 
 
@@ -926,9 +990,90 @@ def d05(subj, tmp):
             return 'цикл завис без systemctl'
         if LIT_OOM in mir.log_tekst():
             return 'ложная маркировка OOM при недоступном systemctl'
+        if 'OOM_RESULT_NEDOSTUPEN' not in mir.log_tekst():
+            return 'недоступный факт не назван: %s' % mir.log_tekst()[-300:]
         if 'упала без маркера (rc=143' not in mir.log_tekst():
             return 'деградация сломана: цикл не дошёл до строки падения (rc=%s): %s' % (
                 rc, mir.log_tekst()[-300:])
+        return None
+
+
+@kletka('d06-fakt-oom-rc0', 'D')
+def d06(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='d06-') as w:
+        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'oom-kill', '0')
+        rc = mir.zapusk()
+        mir.pobery()
+        if rc is None or LIT_OOM not in mir.log_tekst():
+            return 'Result=oom-kill при rc=0 не диагностирован до раннего выхода: %s' % mir.log_tekst()[-300:]
+        return None
+
+
+@kletka('d07-scope-path-marker-v-dejstvii', 'D')
+def d07(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='d07-') as w:
+        if subj['dvojnik_dir'] is None:
+            return 'SUBJECT_ABSENT: двойники не установлены'
+        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'),
+                      'dead', '1', wiring=subj['dvojnik_dir'])
+        rc = mir.zapusk()
+        mir.pobery()
+        probe = mir.home / 'probe-env'
+        if rc is None or not probe.is_file():
+            return 'процесс scope не дошёл до проверки окружения'
+        env_line = probe.read_text(encoding='utf-8')
+        if not env_line.startswith('PATH=%s:' % mir.dvos) or ' MARKER=1' not in env_line:
+            return 'PATH/маркер не переданы именно процессу scope: %s' % env_line[:180]
+        if (mir.home / 'real-executed').exists():
+            return 'процесс scope исполнил настоящий emulator'
+        log = mir.home / '.local' / 'state' / 'dev-harness' / 'strogo-stancii.tsv'
+        if not log.is_file() or '\tscope\temulator\t' not in log.read_text(encoding='utf-8'):
+            return 'двойник emulator не отказал в процессе scope (журнал пуст)'
+        return None
+
+
+@kletka('d08-ustanovka-i-verify', 'D')
+def d08(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='d08-') as w:
+        if subj['dvojnik_dir'] is None:
+            return 'SUBJECT_ABSENT: нечего устанавливать'
+        base = Path(w)
+        src = base / 'ops'
+        user = src / 'user'
+        (src / 'root').mkdir(parents=True)
+        user.mkdir()
+        shutil.copyfile(HARNESS / 'ops/server/root/orch-peak', src / 'root/orch-peak')
+        shutil.copyfile(subj['orch'], user / 'orch-loop')
+        shutil.copytree(subj['dvojnik_dir'], user / 'dvojniki')
+        dst = base / 'bin'
+        env = dict(os.environ, OPS_SERVER_SRC=str(src), OPS_SERVER_BIN_DST=str(dst),
+                   HOME=str(base / 'home'), OPS_SERVER_USER_CONF=str(base / 'unused'))
+        r = run([BASH, str(subj['install']), 'user'], env=env)
+        if r.returncode:
+            return 'установка сторожа отказала: rc %d %s' % (r.returncode, r.stderr[:160])
+        for im in IMENA_DVOJNIKOV:
+            installed = dst / 'dvojniki-strogo' / im
+            if not installed.is_file() or installed.read_bytes() != (user / 'dvojniki' / im).read_bytes():
+                return 'установленный двойник %s отсутствует или отличается' % im
+        if run([BASH, str(subj['install']), 'verify'], env=env).returncode:
+            return 'verify честной поставки отказал'
+        (dst / 'dvojniki-strogo' / 'emulator').write_text('#!/bin/sh\nexit 0\n', encoding='utf-8')
+        if run([BASH, str(subj['install']), 'verify'], env=env).returncode == 0:
+            return 'verify не выявил дрейф установленного сторожа'
+        return None
+
+
+@kletka('d09-storozh-ne-ustanovlen', 'D')
+def d09(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='d09-') as w:
+        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'dead', '0')
+        shutil.rmtree(mir.dvos)
+        rc = mir.zapusk()
+        mir.pobery()
+        if rc != 1 or 'STROGO_NE_USTANOVLEN' not in mir.log_tekst():
+            return 'без каталога сторожа агент стартует: rc=%s log=%s' % (rc, mir.log_tekst()[-200:])
+        if 'scope подтверждён' in mir.log_tekst():
+            return 'агент был запущен без защитного канала'
         return None
 
 
@@ -958,12 +1103,14 @@ def zagruzit_stab(put):
 
 def subjekt_iz_argumenta(rezhat, est):
     if est == 'model':
-        return {'dvojnik_dir': MODEL_DVOS, 'zamok': MODEL_ZAMOK, 'orch': MODEL_ORCH}
+        return {'dvojnik_dir': MODEL_DVOS, 'zamok': MODEL_ZAMOK, 'orch': MODEL_ORCH,
+                'install': MODEL_INSTALL}
     baz = Path(rezhat).resolve()
     dvoj = baz / 'ops' / 'server' / 'user' / 'dvojniki'
     return {'dvojnik_dir': dvoj if dvoj.is_dir() else None,
             'zamok': baz / 'scripts' / 'zamok_predmeta.sh',
-            'orch': baz / 'ops' / 'server' / 'user' / 'orch-loop'}
+            'orch': baz / 'ops' / 'server' / 'user' / 'orch-loop',
+            'install': baz / 'ops' / 'server' / 'install.sh'}
 
 
 def main():
@@ -1049,7 +1196,8 @@ def main():
                 with tempfile.TemporaryDirectory(prefix='stab-') as w:
                     s = mir_subjekta(w, {'dvojnik_dir': MODEL_DVOS,
                                          'zamok': MODEL_ZAMOK.read_bytes(),
-                                         'orch': MODEL_ORCH.read_bytes()}, stub=mod)
+                                         'orch': MODEL_ORCH.read_bytes(),
+                                         'install': MODEL_INSTALL.read_bytes()}, stub=mod)
                     try:
                         prichina = fn(s, None)
                     except Exception as exc:         # noqa: BLE001
