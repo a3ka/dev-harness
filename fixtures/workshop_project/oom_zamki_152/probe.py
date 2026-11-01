@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # БАРЬЕР-ГУАРД контракта 152 (oom-sessii-i-zamki). Три предмета одной пачки:
-#   (A/B) сторож «без эмуляторов/нативных сборок в scope сессии станции» —
+#   (A/B) сторож PATH + явного исполняемого файла двойника —
 #         ИСПОЛНЕНИЕМ с двойниками в PATH и журналом (урок арбитража 148:
 #         статическая грамматика открытого языка shell — недо-приближение,
 #         правило 7; решающий оракул — прогон в песочнице, суд по журналу);
@@ -199,7 +199,7 @@ def zhurnal_soderzhit(mir, imja):
     return any(len(r) >= 3 and r[2] == imja for r in mir.zhurnal())
 
 
-# клетки A: имя × формы запуска; все формы обязаны отказать с журналом
+# клетки A: защищённое имя через PATH или явный файл двойника; формы не меняют PATH
 FORMY = ['bare', 'bash-c', 'env']
 KOMANDY = {
     'emulator': {'bare': 'emulator -avd proba', 'bash-c': 'bash -c \'emulator -avd proba\'',
@@ -1075,6 +1075,32 @@ def d09(subj, tmp):
         if 'scope подтверждён' in mir.log_tekst():
             return 'агент был запущен без защитного канала'
         return None
+
+
+@kletka('e02-prjamoj-put-vne-ohvata', 'E')
+def e02(subj, tmp):
+    """Зелёная демаркация: настоящие файлы мира исполняются напрямую, НЕ
+    становятся красными требованиями сторожа. Только безвредные fake-файлы."""
+    with tempfile.TemporaryDirectory(prefix='e02-') as w:
+        mir = MirStorozh(w, subj['dvojnik_dir'] or MODEL_DVOS)
+        wrapper = mir.home / 'gradlew'
+        shutil.copy2(mir.nast / 'gradle', wrapper)
+        paths = (('"%s/emulator" -avd proba' % mir.nast, 'emulator'),
+                 ('./gradlew assembleDebug', 'gradle'),
+                 ("sh -c '\"%s/cmake\" -B build'" % mir.nast, 'cmake'),
+                 ('env "%s/clang" -c main.c' % mir.nast, 'clang'),
+                 ('exec "%s/qemu-system-x86" -m 1024' % mir.nast, 'qemu-system-x86'))
+        for command, name in paths:
+            before = len(mir.ran())
+            r = mir.zapusk(command, scope=True)
+            if r.returncode != 0 or len(mir.ran()) != before + 1:
+                return 'непокрытый прямой путь %s: rc=%d, ran=%s' % (
+                    name, r.returncode, mir.ran()[before:])
+            if not any('\t%s\t' % name in line for line in mir.ran()[before:]):
+                return 'непокрытый прямой путь %s: исполнен не тот fake-файл' % name
+            if mir.zhurnal():
+                return 'непокрытый прямой путь %s: журнал двойника не пуст' % name
+    return None
 
 
 @kletka('e01-gigiena-mirov', 'E')

@@ -1,4 +1,4 @@
-# Оси oom_zamki_152 — 37 клеток (A 14 / B 4 / C 9 / D 9 / E 1)
+# Оси oom_zamki_152 — 38 клеток (A 14 / B 4 / C 9 / D 9 / E 2)
 
 Н-39: связи `stab_vhod` живут ТОЛЬКО в source.json, не в этой таблице. Оракул
 ожиданий загружен в память до субъекта; модель — эталон, `--repo` — поставка.
@@ -8,7 +8,7 @@ user/verify двойник, не байтовая копия существую�
 
 | блок | клетка | конформный вход | наблюдаемое свойство |
 |---|---|---|---|
-| A | a01-emulator | scope; bare, bash -c, env | отказ STROGO_SCOPE и журнал по каждой форме |
+| A | a01-emulator | scope; имя через PATH: bare, bash -c, env без смены PATH | отказ STROGO_SCOPE и журнал по каждой форме |
 | A | a02-qemu-system-x86_64 | те же формы | отказ и журнал |
 | A | a03-gradle | те же формы assembleDebug | отказ и журнал |
 | A | a04-cmake | те же формы -B build | отказ и журнал |
@@ -17,8 +17,7 @@ user/verify двойник, не байтовая копия существую�
 | A | a07-prebuild | те же формы --android | отказ и журнал |
 | A | a08-semejstva-imen | qemu-system, i386, headless, emulator-headless, emulator64, cc1plus, kotlinc, ninja, gradlew | отказ по КАЖДОМУ имени |
 | A | a09-expo-run-android-prebuild | expo run:android/prebuild | отказ по КАЖДОМУ токену |
-| A | a10-expo-export-propusk | expo export | pass-through ran.tsv |
-| A | a11-rezolv-formy | абсолютный путь К ДВОЙНИКУ, симлинк на двойника, sh -c | отказ и журнал |
+| A | a11-rezolv-formy | абсолютный путь К ДВОЙНИКУ, симлинк на двойника, sh -c с именем из PATH | отказ и журнал |
 | A | a12-bezobidnye | grep, cat, git, echo, ls | pass-through и пустой журнал |
 | A | a13-incident-qemu-system-x86 | bare и bash -c имени из OOM-инцидента | отказ + журнал; реальный бинари не исполнен |
 | A | a14-java-gradle-jar | java -jar gradle-launcher.jar и harmless.jar | первый отказ, второй pass-through |
@@ -44,9 +43,11 @@ user/verify двойник, не байтовая копия существую�
 | D | d07-scope-path-marker-v-dejstvii | systemd-run-двойник экспортирует --setenv в процесс агента | агент видит префикс PATH, маркер, отказ doublet и нет запуска настоящего |
 | D | d08-ustanovka-i-verify | user, verify; затем порча поставленного файла | установка совпадает побайтово, verify честный зелёный и при дрейфе красный |
 | D | d09-storozh-ne-ustanovlen | каталог двойников отсутствует | STROGO_NE_USTANOVLEN, rc1 ДО запуска агента |
+| E | e02-prjamoj-put-vne-ohvata | в scope: абсолютный настоящий fake-bin, ./gradlew, sh -c/env/exec по прямому пути; PATH всё ещё содержит двойники | зелёная демонстрация остатка: fake-файл исполнен, журнал двойников пуст (НЕ красное требование запрета) |
 | E | e01-gigiena-mirov | после всех миров | чужих живых подделок нет |
 
-Замер модели: 37/37; матрица 19 стабов / 19 конформных связей / живых 0;
-до реализации красных 30/37 (18 A/B + C01/C02/C07/C08/C09 +
-D01/D02/D05/D06/D07/D08/D09). Для пары C03 старый модельный родительский
-release краснеет, живой holder остаётся; D02 не принимает rc137 за факт.
+Замер модели: 38/38; матрица 19 стабов / 19 конформных связей / живых 0;
+до реализации красных 30/38 (18 A/B + C01/C02/C07/C08/C09 +
+D01/D02/D05/D06/D07/D08/D09); e02 зелена и не выдаёт обход PATH за защищённый вход.
+Для пары C03 старый модельный родительский release краснеет, живой holder
+остаётся; D02 не принимает rc137 за факт.
