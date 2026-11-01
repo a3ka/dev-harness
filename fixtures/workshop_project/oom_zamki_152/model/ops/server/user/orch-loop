@@ -321,7 +321,7 @@ reap_session   # Рв2-3: остатки сессии гасятся ПОСЛЕ 
 life=$(( $(date +%s) - start ))
 [ -e "$GO" ] && touch "$MARK"
 # Факт OOM читается ДО всех ранних выходов по rc/маркеру/STOP.
-# Доступный Result=dead (включая rc 137) исключает диагноз OOM.
+# Доступный Result=success/signal (включая rc 137) исключает диагноз OOM.
 # Недоступный Result именуется отдельно: код возврата НЕ свидетельство OOM.
 if unit_result="$(systemctl --user show "$SESSION_UNIT" --property=Result --value 2>/dev/null)" && [ -n "$unit_result" ]; then
   if [ "$unit_result" = "oom-kill" ]; then

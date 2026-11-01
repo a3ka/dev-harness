@@ -21,8 +21,8 @@
   "dvojniki/qemu-system-x86": "58ea0cd05a441167b3ccf8e988ad0f7f9f3ca4eafeeb988a4adeb29e17c3069c",
   "dvojniki/qemu-system-x86_64": "8a76ef3e7e22253fa507d86d10352424a313e73dc9810b1d508607fc0af3d3de",
   "dvojniki/qemu-system-x86_64-headless": "8a76ef3e7e22253fa507d86d10352424a313e73dc9810b1d508607fc0af3d3de",
-  "ops/server/user/orch-loop": "f6571a8c1a28f07328cb7872e1c60bcbcde7fdd777ac65f3917e9d6c3279a9e9",
-  "ops/server/install.sh": "5a3048648f9a75926258b3ca5c7f76e155c0faf979d634f4a6260c1a4ccb186c",
+  "ops/server/user/orch-loop": "eb12141b0aca60d4fa1b3fa3d7cc834a9260cbf4cdb9fd650dce921581d97150",
+  "ops/server/install.sh": "ae02f7e5ce99d1b742034eedb13c2b6dbd1320a408b510fc6dfe9642f22b8b29",
   "scripts/zamok_predmeta.sh": "e4613a5d4b0a95fdfd8c2fbffa4a783944d751e50635b24ee7495dcbae898c3c"
  },
  "stab_vhod": {
@@ -35,16 +35,22 @@
   "s07.py": ["c04-yield-prioritet"],
   "s08.py": ["c06-broshen-kak-ranyshe"],
   "s09.py": ["d01-fakt-oom-rc143"],
-  "s10.py": ["d02-rc137-result-dead"],
+  "s10.py": ["d02-rc137-result-success"],
   "s11.py": ["d05-net-systemctl-degradacija"],
   "s12.py": ["a01-emulator"],
   "s13.py": ["a13-incident-qemu-system-x86"],
-  "s14.py": ["c03-roditel-umer-holder-zhiv"],
-  "s15.py": ["d02-rc137-result-dead"],
-  "s16.py": ["d06-fakt-oom-rc0"],
+  "s14.py": ["c10-polnyj-domen-sobstvennogo-zhurnala"],
+  "s15.py": ["d10-polnyj-domen-result"],
+  "s16.py": ["d10-polnyj-domen-result"],
   "s17.py": ["d07-scope-path-marker-v-dejstvii"],
   "s18.py": ["d08-ustanovka-i-verify"],
-  "s19.py": ["d09-storozh-ne-ustanovlen"]
+  "s19.py": ["d09-storozh-ne-ustanovlen"],
+  "s20.py": ["c10-polnyj-domen-sobstvennogo-zhurnala"],
+  "s21.py": ["d10-polnyj-domen-result"],
+  "s22.py": ["d10-polnyj-domen-result"],
+  "s23.py": ["d08-ustanovka-i-verify"],
+  "s24.py": ["a15-vse-imena-i-formy"],
+  "s25.py": ["d08-ustanovka-i-verify"]
  },
  "versija": 2,
  "zametka": "оракул в памяти ДО субъекта (правило 8); стабы — мутации кода модели (Н-39), привязки только здесь"

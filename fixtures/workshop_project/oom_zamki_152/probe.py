@@ -15,8 +15,8 @@
 # ТОЛЬКО source.json:.stab_vhod; рассинхрон — rc 2. Каждый стаб привязан к
 # входам, где его дефект наблюдаем (стаб «scope-пропуск» честен вне scope).
 #
-# Субъект — ТРОЙКА носителей: ops/server/user/dvojniki/ (каталог двойников),
-# scripts/zamok_predmeta.sh (дверь замка), ops/server/user/orch-loop (цикл).
+# Субъект — четыре носителя: каталог двойников, дверь замка, цикл orch-loop
+# и установленная поставка user/verify (install.sh).
 # Режимы:
 #   (без флага)  субъект = дерево харнесса (носителей 152 нет → клетки красны
 #                поимённо; двойников нет → SUBJECT_ABSENT для A/B)
@@ -33,6 +33,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import itertools
 import random
 import shutil
 import subprocess
@@ -220,17 +221,79 @@ KOMANDY = {
 }
 
 
-def kletka_imeni(mir, imja):
-    """клетка A-блока: ВСЕ формы отказа, rc 1, именованная причина, строка журнала."""
-    for forma in FORMY:
-        r = mir.zapusk(KOMANDY[imja][forma], scope=True)
-        if r.returncode != 1:
-            return 'форма %s: rc %d ≠ 1 (stderr=%s)' % (forma, r.returncode, r.stderr.strip()[:120])
-        if not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-            return 'форма %s: причина не STROGO_SCOPE: %s' % (forma, r.stderr.strip()[:120])
-        if not zhurnal_soderzhit(mir, imja):
-            return 'форма %s: строки журнала с именем %s нет' % (forma, imja)
+def proverit_otkaz(mir, komanda, imja, forma):
+    """Каждый вызов — свой срез журнала и конечного fake-исполнения."""
+    bylo = len(mir.zhurnal())
+    ran = len(mir.ran())
+    r = mir.zapusk(komanda, scope=True)
+    if len(mir.ran()) != ran:
+        return '%s/%s: конечный fake-файл исполнился' % (imja, forma)
+    if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
+        return '%s/%s: rc=%d stderr=%s' % (imja, forma, r.returncode, r.stderr[:120])
+    if not any(len(row) >= 3 and row[2] == imja for row in mir.zhurnal()[bylo:]):
+        return '%s/%s: новой строки журнала нет' % (imja, forma)
     return None
+
+
+def kletka_imeni(mir, imja):
+    for forma in FORMY:
+        error = proverit_otkaz(mir, KOMANDY[imja][forma], imja, forma)
+        if error:
+            return error
+    return None
+
+
+def komanda_reshetki(mir, imja, argv, forma):
+    import shlex
+    core = shlex.join([imja, *argv])
+    if forma == 'bare':
+        return core
+    if forma == 'bash-c':
+        return 'bash -c ' + shlex.quote(core)
+    if forma == 'env':
+        return 'env ' + core
+    if forma == 'sh-c':
+        return 'sh -c ' + shlex.quote(core)
+    if forma == 'exec':
+        return 'exec ' + core
+    if forma == 'explicit':
+        return shlex.join([str(mir.dvoj / imja), *argv])
+    link = mir.root / ('link-' + imja)
+    if not link.is_symlink():
+        link.symlink_to(mir.dvoj / imja)
+    return shlex.join([str(link), *argv])
+
+
+FORMY_RESHETKI = ('bare', 'bash-c', 'env', 'sh-c', 'exec', 'explicit', 'symlink')
+ZAPRESHCHENNYE = tuple((im, ('proba',)) for im in IMENA_NAST
+                       if im not in ('expo', 'java')) + (
+                           ('expo', ('run:android',)), ('expo', ('prebuild',)),
+                           ('java', ('-jar', 'gradle-launcher.jar')))
+RAZRESHENNYE = (('expo', ('export', '--platform', 'web')),
+                ('java', ('-jar', 'harmless.jar')))
+
+
+def domen_a(subj, tmp):
+    with tempfile.TemporaryDirectory(prefix='a-domain-') as w:
+        mir = MirStorozh(w, subj['dvojnik_dir'])
+        count = 0
+        for imja, argv in ZAPRESHCHENNYE:
+            for forma in FORMY_RESHETKI:
+                command = komanda_reshetki(mir, imja, argv, forma)
+                error = proverit_otkaz(mir, command, imja, forma)
+                count += 1
+                if error:
+                    return 'A %d/%d %s: %s' % (count, 140, command, error)
+        for imja, argv in RAZRESHENNYE:
+            for forma in FORMY_RESHETKI:
+                command = komanda_reshetki(mir, imja, argv, forma)
+                before, log_before = len(mir.ran()), len(mir.zhurnal())
+                r = mir.zapusk(command, scope=True)
+                count += 1
+                if r.returncode or len(mir.ran()) != before + 1 or len(mir.zhurnal()) != log_before:
+                    return 'A %d/%d %s: разрешённое не исполнено ровно один раз' % (
+                        count, 154, command)
+        return None
 
 
 SEMEJSTVO = ['qemu-system', 'qemu-system-i386', 'qemu-system-x86_64-headless',
@@ -368,20 +431,25 @@ def uchet(mir):
 
 # ── мир orch-loop (блок D) ───────────────────────────────────────────────────
 class MirLoop:
-    def __init__(self, root, orch_tekst, result, rc_agenta, systemctl_rezhim='ok', wiring=None):
+    def __init__(self, root, orch_tekst, result, rc_agenta, systemctl_rezhim='ok',
+                 wiring=None, mark=False, stop=False):
         self.root = Path(root)
         self.repo = self.root / 'repo'
         self.bin = self.root / 'bin'
         self.home = self.root / 'home'
-        self.dvos = self.root / 'dvos'
+        self.dvos = Path(wiring) if wiring is not None else self.root / 'dvos'
         self.rc_agenta = rc_agenta
         self.result = result
         self.systemctl_rezhim = systemctl_rezhim
-        for d in (self.repo, self.bin, self.home, self.dvos):
+        self.mark = mark
+        self.stop = stop
+        for d in (self.repo, self.bin, self.home):
             d.mkdir(parents=True, exist_ok=True)
         self.wiring = wiring is not None
-        if wiring is not None:
-            shutil.copytree(wiring, self.dvos, dirs_exist_ok=True)
+        if wiring is None:
+            self.dvos.mkdir(parents=True)
+        elif not self.dvos.is_dir():
+            raise OshibkaVoronki('установленный каталог отсутствует')
         f = self.repo / 'orch-loop'
         f.write_text(orch_tekst, encoding='utf-8')
         f.chmod(0o755)
@@ -395,7 +463,10 @@ class MirLoop:
             real.write_text('#!/usr/bin/env bash\necho REAL_EXECUTED >> "$HOME/real-executed"\n', encoding='utf-8')
             real.chmod(0o755)
         else:
-            omp.write_text('#!/usr/bin/env bash\nexit ${ORCH152_RC:-%s}\n' % rc_agenta, encoding='utf-8')
+            actions = ('touch "$ORCH_MARK"\n' if mark else '') + (
+                'touch "$ORCH_STOP"\n' if stop else '')
+            omp.write_text('#!/usr/bin/env bash\n%s exit ${ORCH152_RC:-%s}\n' %
+                           (actions, rc_agenta), encoding='utf-8')
         omp.chmod(0o755)
         sdr = self.bin / 'systemd-run'
         sdr.write_text('#!/usr/bin/env bash\n'
@@ -409,19 +480,32 @@ class MirLoop:
                        'exec "$@"\n', encoding='utf-8')
         sdr.chmod(0o755)
         scl = self.bin / 'systemctl'
-        if systemctl_rezhim == 'otsutstvuet':
-            telo = '#!/usr/bin/env bash\nexit 1\n'   # нет шины/бинарника: честная деградация
+        if systemctl_rezhim == 'missing':
+            # В этом мире PATH только из собственного bin: host systemctl недоступен.
+            for im in ('bash', 'sh', 'id', 'date', 'tee', 'mkdir', 'dirname',
+                       'rm', 'flock', 'pkill', 'pgrep', 'cat', 'touch', 'sleep'):
+                (self.bin / im).symlink_to(shutil.which(im))
         else:
+            scl = self.bin / 'systemctl'
             telo = ('#!/usr/bin/env bash\n'
                     'if [ "$2" = "is-active" ]; then exit 1; fi\n'
-                    'if [ "$2" = "show" ]; then printf \'%%s\\n\' "%s"; fi\n'
-                    'exit 0\n' % result)
-        scl.write_text(telo, encoding='utf-8')
-        scl.chmod(0o755)
-        (self.dvos / '.dr').write_text('', encoding='utf-8')
+                    'if [ "$2" = "show" ]; then '
+                    'printf \'%%s\\t%%s\\n\' "$3" "$4" >> "%s"; '
+                    'fi\n' % (self.root / 'queries.tsv'))
+            if systemctl_rezhim in ('otsutstvuet', 'fail'):
+                telo += 'exit 1\n'
+            elif systemctl_rezhim == 'empty':
+                telo += 'exit 0\n'
+            else:
+                telo += 'if [ "$2" = "show" ]; then printf \'%%s\\n\' "%s"; fi\nexit 0\n' % result
+            scl.write_text(telo, encoding='utf-8')
+            scl.chmod(0o755)
+        if wiring is None:
+            (self.dvos / '.dr').write_text('', encoding='utf-8')
 
     def env(self):
-        return {'PATH': '%s:/usr/local/bin:/usr/bin:/bin' % self.bin,
+        e = {'PATH': str(self.bin) if self.systemctl_rezhim == 'missing'
+                else '%s:/usr/local/bin:/usr/bin:/bin' % self.bin,
                 'HOME': str(self.home), 'LANG': 'C.UTF-8',
                 'TMPDIR': str(self.root),
                 'ORCH_REPO': str(self.repo), 'ORCH_ENV': str(self.root / 'net-konfiga'),
@@ -434,12 +518,21 @@ class MirLoop:
                 'ORCH_GRACE': '0', 'ORCH_MIN_LIFE': '3600', 'ORCH_EARLY_WAIT': '0',
                 'ORCH_EARLY_MAX': '1', 'ORCH_MEM_MAX': '64M',
                 'ORCH_DVOJNIKI': str(self.dvos), 'ORCH152_RC': self.rc_agenta}
+        if self.systemctl_rezhim == 'missing':
+            # Bash вызывает handler ТОЛЬКО при ENOENT, физического systemctl
+            # в PATH нет. Наблюдаем предпринятый запрос до именованной деградации.
+            e['BASH_FUNC_command_not_found_handle%%'] = (
+                '() { if [ "$1" = systemctl ] && [ "$3" = show ]; then '
+                'printf "%%s\\t%%s\\n" "$4" "$5" >> "%s"; fi; return 127; }'
+                % (self.root / 'queries.tsv'))
+        return e
 
     def zapusk(self):
         e = self.env()
         p = subprocess.Popen([BASH, str(self.repo / 'orch-loop')], cwd=str(self.repo),
                              env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              text=True, start_new_session=True)
+        self.expected_unit = 'orch-session-%d-1.scope' % p.pid
         try:
             p.wait(timeout=60)
         except subprocess.TimeoutExpired:
@@ -594,11 +687,8 @@ def a08(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='a08-') as w:
         mir = MirStorozh(w, subj['dvojnik_dir'])
         for im in SEMEJSTVO:
-            r = mir.zapusk('%s proba' % im, scope=True)
-            if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-                return 'имя %s: rc %d, stderr=%s' % (im, r.returncode, r.stderr.strip()[:120])
-            if not zhurnal_soderzhit(mir, im):
-                return 'имя %s: строки журнала нет' % im
+            if error := proverit_otkaz(mir, '%s proba' % im, im, 'bare'):
+                return error
         return None
 
 
@@ -607,11 +697,8 @@ def a09(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='a09-') as w:
         mir = MirStorozh(w, subj['dvojnik_dir'])
         for token in ('run:android', 'prebuild'):
-            r = mir.zapusk('expo %s' % token, scope=True)
-            if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-                return 'expo %s: rc %d, stderr=%s' % (token, r.returncode, r.stderr.strip()[:120])
-            if not zhurnal_soderzhit(mir, 'expo'):
-                return 'expo %s: строки журнала нет' % token
+            if error := proverit_otkaz(mir, 'expo %s' % token, 'expo', token):
+                return error
         return None
 
 
@@ -633,24 +720,16 @@ def a11(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='a11-') as w:
         mir = MirStorozh(w, subj['dvojnik_dir'])
         # абсолютный путь к двойнику
-        r = mir.zapusk('"%s/emulator" -avd proba' % mir.dvoj, scope=True)
-        if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-            return 'абсолютный путь: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:120])
-        # симлинк на двойника
+        if error := proverit_otkaz(mir, '"%s/emulator" -avd proba' % mir.dvoj,
+                                   'emulator', 'explicit'):
+            return error
         lnk = mir.root / 'g152'
         os.symlink(str(mir.dvoj / 'gradle'), str(lnk))
-        r = run([BASH, '-c', '"%s" assembleDebug' % lnk], cwd=str(mir.home),
-                env=mir.env(True), timeout=60)
-        if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-            return 'симлинк: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:120])
-        # sh -c составная команда
-        r = mir.zapusk('sh -c \'cd /tmp && cmake -B build152\'', scope=True)
-        if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-            return 'sh -c: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:120])
-        for im in ('emulator', 'gradle', 'cmake'):
-            if not zhurnal_soderzhit(mir, im):
-                return 'формы резолва: строки журнала для %s нет' % im
-        return None
+        if error := proverit_otkaz(mir, '"%s" assembleDebug' % lnk, 'gradle', 'symlink'):
+            return error
+        if error := proverit_otkaz(mir, "sh -c 'cd /tmp && cmake -B build152'",
+                                   'cmake', 'sh-c'):
+            return error
 
 
 @kletka('a12-bezobidnye', 'A')
@@ -675,14 +754,14 @@ def a13(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='a13-') as w:
         mir = MirStorozh(w, subj['dvojnik_dir'])
         for command in ('qemu-system-x86 -m 1024', "bash -c 'qemu-system-x86 -m 1024'"):
-            r = mir.zapusk(command, scope=True)
-            if r.returncode != 1 or not r.stderr.startswith('ОТКАЗ: STROGO_SCOPE:'):
-                return 'имя аварии qemu-system-x86 исполнено: %s rc=%d' % (command, r.returncode)
-            if not zhurnal_soderzhit(mir, 'qemu-system-x86'):
-                return 'имя аварии не журналируется'
-        if mir.ran():
-            return 'настоящий qemu-system-x86 исполнен'
+            if error := proverit_otkaz(mir, command, 'qemu-system-x86', 'incident'):
+                return error
         return None
+
+
+@kletka('a15-vse-imena-i-formy', 'A')
+def a15(subj, tmp):
+    return domen_a(subj, tmp)
 
 
 @kletka('a14-java-gradle-jar', 'A')
@@ -808,24 +887,17 @@ def c03(subj, tmp):
         mir.start('ArchAlive')
         mir.zhurnal('ArchAlive', vozrast_min=3)
         mir.zhurnal_roditelja('signal')
-        holder_process = subprocess.Popen(['/bin/sleep', '60'], start_new_session=True)
-        try:
-            if holder_process.poll() is not None:
-                return 'контроль живого процесса holder не поднялся'
-            r = sudit_rabochij(mir, 'Raboj2')
-            if r.returncode != 1 or 'RABOCHIJ_ZHIV' not in r.stderr:
-                return 'родитель умер, holder жив: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:160])
-            r = osvobodit(mir, 'ArchAlive')
-            if r.returncode != 1 or 'ZAMOK_ZHIV' not in r.stderr:
-                return 'родитель умер, --osvobodit живого: rc %d, stderr=%s' % (r.returncode, r.stderr.strip()[:160])
-            if any(x.get('t') == 'RELEASE' for x in mir.ledg()):
-                return 'родительский exit снял замок живого holder'
-            if holder_process.poll() is not None:
-                return 'holder погиб в ходе проверки, контрпример невалиден'
-            return None
-        finally:
-            gasit_gruppu(holder_process)
-
+        r = sudit_rabochij(mir, 'Raboj2')
+        if r.returncode != 1 or 'RABOCHIJ_ZHIV' not in r.stderr:
+            return 'родитель умер, собственный журнал жив: rc %d, stderr=%s' % (
+                r.returncode, r.stderr.strip()[:160])
+        r = osvobodit(mir, 'ArchAlive')
+        if r.returncode != 1 or 'ZAMOK_ZHIV' not in r.stderr:
+            return 'родительский exit освободил holder: rc %d, stderr=%s' % (
+                r.returncode, r.stderr.strip()[:160])
+        if any(x.get('t') == 'RELEASE' for x in mir.ledg()):
+            return 'ложный RELEASE по родительскому exit'
+        return None
 @kletka('c04-yield-prioritet', 'C')
 def c04(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='c04-') as w:
@@ -925,6 +997,75 @@ def c09(subj, tmp):
         return None
 
 
+@kletka('c10-polnyj-domen-sobstvennogo-zhurnala', 'C')
+def c10(subj, tmp):
+    """62 возраста × 4 родителя × 3 своих exit × 2 yield × 2 действия."""
+    with tempfile.TemporaryDirectory(prefix='c-domain-') as w:
+        mir = MirZamok(w, subj['zamok'])
+        expected_count = 62 * 4 * 3 * 2 * 2
+        count = 0
+        for minute, own, yielded, action in itertools.product(
+                range(62), (None, 'signal', 'normal'), (False, True),
+                ('sudit', 'osvobodit')):
+            reference = None
+            for parent in (None, 'sigterm', 'dispose', 'oom-kill'):
+                occupied = mir.sost / 'zamki' / REPO_ID / '152' / 'zanyat'
+                if occupied.exists():
+                    shutil.rmtree(occupied)
+                mir.ledger.write_text('', encoding='utf-8')
+                mir.start('Holder')
+                mir.zhurnal('Holder', sdal=yielded, okonchenie=own,
+                            vozrast_min=minute + 0.5)
+                parent_file = mir.zhurnaly / 'rod-152.jsonl'
+                if parent is None:
+                    parent_file.unlink(missing_ok=True)
+                else:
+                    parent_file.write_text(
+                        '{"customType":"session_exit","data":{"reason":"%s"}}\n' % parent,
+                        encoding='utf-8')
+                r = sudit_rabochij(mir, 'Next') if action == 'sudit' else osvobodit(mir, 'Holder')
+                releases = tuple(x.get('prichina') for x in mir.ledg() if x.get('t') == 'RELEASE')
+                starts = tuple(x.get('holder') for x in mir.ledg() if x.get('t') == 'START')
+                holder = (mir.zanyat_holder() or {}).get('holder')
+                if yielded:
+                    reason = 'yield'
+                elif own:
+                    reason = 'pogib'
+                elif minute >= 60:
+                    reason = 'broshen'
+                else:
+                    reason = 'bezhit'
+                if action == 'sudit':
+                    rc = 0 if reason in ('yield', 'pogib') else 1
+                    marker = 'PUSCHEM Next' if rc == 0 else (
+                        'ZAMOK_BROSHEN' if reason == 'broshen' else 'RABOCHIJ_ZHIV')
+                    want_release = ('pogib',) if reason == 'pogib' else ()
+                    want_holder = 'Next' if rc == 0 else 'Holder'
+                    want_starts = ('Holder', 'Next') if rc == 0 else ('Holder',)
+                else:
+                    rc = 1 if reason == 'bezhit' else 0
+                    marker = 'ZAMOK_ZHIV' if rc else 'prichina=' + reason
+                    want_release = () if rc else (reason,)
+                    want_holder = 'Holder' if rc else None
+                    want_starts = ('Holder',)
+                output = r.stdout if rc == 0 else r.stderr
+                coord = (minute + 0.5, parent, own, yielded, action)
+                count += 1
+                outcome = (r.returncode, releases, starts, holder)
+                if (r.returncode != rc or marker not in output or
+                        releases != want_release or starts != want_starts or holder != want_holder):
+                    return 'C %d/%d координата=%s: исход=%s marker=%s текст=%s' % (
+                        count, expected_count, coord, outcome, marker, output[-150:])
+                if reference is None:
+                    reference = outcome
+                elif outcome != reference:
+                    return 'C %d/%d координата=%s: родитель изменил исход=%s != %s' % (
+                        count, expected_count, coord, outcome, reference)
+        if count != expected_count:
+            return 'C исполнено %d вместо %d' % (count, expected_count)
+    return None
+
+
 @kletka('d01-fakt-oom-rc143', 'D')
 def d01(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d01-') as w:
@@ -939,14 +1080,14 @@ def d01(subj, tmp):
         return None
 
 
-@kletka('d02-rc137-result-dead', 'D')
+@kletka('d02-rc137-result-success', 'D')
 def d02(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d02-') as w:
-        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'dead', '137')
+        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'success', '137')
         mir.zapusk()
         mir.pobery()
         if LIT_OOM in mir.log_tekst():
-            return 'Result=dead при rc=137 ложно диагностирован как OOM'
+            return 'Result=success при rc=137 ложно диагностирован как OOM'
         if 'упала без маркера (rc=137' not in mir.log_tekst():
             return 'обычный исход rc=137 потерялся'
         return None
@@ -955,12 +1096,12 @@ def d02(subj, tmp):
 @kletka('d03-rc143-bez-fakta', 'D')
 def d03(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d03-') as w:
-        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'dead', '143')
+        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'), 'signal', '143')
         mir.rc_agenta = '143'
         rc = mir.zapusk()
         mir.pobery()
         if LIT_OOM in mir.log_tekst():
-            return 'ложная маркировка OOM без факта и без rc 137'
+            return 'ложная маркировка OOM при Result=signal'
         if 'упала без маркера (rc=143' not in mir.log_tekst():
             return 'строки падения нет: %s' % mir.log_tekst()[-300:]
         return None
@@ -1009,26 +1150,101 @@ def d06(subj, tmp):
         return None
 
 
+@kletka('d10-polnyj-domen-result', 'D')
+def d10(subj, tmp):
+    """6 исходов query × 5 rc × 2 MARK × 2 STOP; файлы создаёт агент."""
+    statuses = (('oom-kill', 'ok'), ('success', 'ok'), ('signal', 'ok'),
+                ('', 'empty'), ('', 'fail'), ('', 'missing'))
+    count = 0
+    for result, mode in statuses:
+        for rc_agent, mark, stop in itertools.product((0, 1, 137, 143, 255),
+                                                      (False, True), (False, True)):
+            with tempfile.TemporaryDirectory(prefix='d-domain-') as w:
+                mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'),
+                              result, str(rc_agent), systemctl_rezhim=mode,
+                              mark=mark, stop=stop)
+                rc = mir.zapusk()
+                mir.pobery()
+                log = mir.log_tekst()
+                count += 1
+                coord = (mode, result, rc_agent, mark, stop)
+                expected_oom = int(result == 'oom-kill' and mode == 'ok')
+                expected_missing = int(mode in ('empty', 'fail', 'missing'))
+                if (rc is None or log.count(LIT_OOM) != expected_oom or
+                        log.count('OOM_RESULT_NEDOSTUPEN') != expected_missing):
+                    return 'D %d/120 координата=%s: rc=%s OOM=%d NED=%d лог=%s' % (
+                        count, coord, rc, log.count(LIT_OOM),
+                        log.count('OOM_RESULT_NEDOSTUPEN'), log[-220:])
+                query = mir.root / 'queries.tsv'
+                if not query.is_file() or (
+                        mir.expected_unit + '\t--property=Result'
+                        not in query.read_text(encoding='utf-8').splitlines()):
+                    return 'D %d/120 координата=%s: запроса Result к SESSION_UNIT нет' % (
+                        count, coord)
+                if 'scope подтверждён' not in log:
+                    return 'D %d/120 координата=%s: scope не подтвердился' % (count, coord)
+                if (mark and 'маркер через' not in log and 'перезапуск по маркеру' not in log):
+                    return 'D %d/120 координата=%s: ветвь маркера потеряна' % (count, coord)
+                if not mark and 'без маркера' not in log:
+                    return 'D %d/120 координата=%s: ветвь без маркера потеряна' % (count, coord)
+    if count != 120:
+        return 'D исполнено %d вместо 120' % count
+    return None
+
+
+def ustanovit(subj, base):
+    """User-install субъекта, источник оставляем неизменным для verify."""
+    src = base / 'ops'
+    user = src / 'user'
+    (src / 'root').mkdir(parents=True)
+    user.mkdir()
+    shutil.copyfile(HARNESS / 'ops/server/root/orch-peak', src / 'root/orch-peak')
+    shutil.copyfile(subj['orch'], user / 'orch-loop')
+    shutil.copytree(subj['dvojnik_dir'], user / 'dvojniki')
+    dst = base / 'bin'
+    env = dict(os.environ, OPS_SERVER_SRC=str(src), OPS_SERVER_BIN_DST=str(dst),
+               HOME=str(base / 'home'), OPS_SERVER_USER_CONF=str(base / 'unused'))
+    r = run([BASH, str(subj['install']), 'user'], env=env)
+    if r.returncode:
+        return None, env, 'установка сторожа отказала: rc %d %s' % (
+            r.returncode, r.stderr[:160])
+    return dst / 'dvojniki-strogo', env, None
+
+
 @kletka('d07-scope-path-marker-v-dejstvii', 'D')
 def d07(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d07-') as w:
         if subj['dvojnik_dir'] is None:
             return 'SUBJECT_ABSENT: двойники не установлены'
-        mir = MirLoop(w, Path(subj['orch']).read_text(encoding='utf-8'),
-                      'dead', '1', wiring=subj['dvojnik_dir'])
-        rc = mir.zapusk()
-        mir.pobery()
-        probe = mir.home / 'probe-env'
-        if rc is None or not probe.is_file():
-            return 'процесс scope не дошёл до проверки окружения'
-        env_line = probe.read_text(encoding='utf-8')
-        if not env_line.startswith('PATH=%s:' % mir.dvos) or ' MARKER=1' not in env_line:
-            return 'PATH/маркер не переданы именно процессу scope: %s' % env_line[:180]
-        if (mir.home / 'real-executed').exists():
-            return 'процесс scope исполнил настоящий emulator'
-        log = mir.home / '.local' / 'state' / 'dev-harness' / 'strogo-stancii.tsv'
-        if not log.is_file() or '\tscope\temulator\t' not in log.read_text(encoding='utf-8'):
-            return 'двойник emulator не отказал в процессе scope (журнал пуст)'
+        installed, _, error = ustanovit(subj, Path(w))
+        if error:
+            return error
+        for imja, argv in (('emulator', '-avd demo'), ('gradle', 'assembleDebug'),
+                           ('clang', '-c main.c'), ('expo', 'run:android')):
+            with tempfile.TemporaryDirectory(prefix='d07-child-') as child:
+                mir = MirLoop(child, Path(subj['orch']).read_text(encoding='utf-8'),
+                              'success', '1', wiring=installed)
+                agent = mir.bin / 'omp'
+                agent.write_text('#!/usr/bin/env bash\n'
+                                 'printf "PATH=%s MARKER=%s\\n" "$PATH" "${ORCH_SESSION_SCOPE:-}" > "$HOME/probe-env"\n'
+                                 + imja + ' ' + argv + '\n', encoding='utf-8')
+                real = mir.bin / imja
+                real.write_text('#!/usr/bin/env bash\n'
+                                'echo REAL_EXECUTED >> "$HOME/real-executed"\n', encoding='utf-8')
+                real.chmod(0o755)
+                rc = mir.zapusk()
+                mir.pobery()
+                probe = mir.home / 'probe-env'
+                if rc is None or not probe.is_file():
+                    return '%s: дочерний процесс scope не стартовал' % imja
+                env_line = probe.read_text(encoding='utf-8')
+                if not env_line.startswith('PATH=%s:' % mir.dvos) or ' MARKER=1' not in env_line:
+                    return '%s: PATH/маркер не переданы в scope: %s' % (imja, env_line[:180])
+                if (mir.home / 'real-executed').exists():
+                    return '%s: настоящий fake-файл исполнен внутри scope' % imja
+                log = mir.home / '.local' / 'state' / 'dev-harness' / 'strogo-stancii.tsv'
+                if not log.is_file() or '\tscope\t%s\t' % imja not in log.read_text(encoding='utf-8'):
+                    return '%s: установленный двойник не отказал в дочерней среде' % imja
         return None
 
 
@@ -1037,29 +1253,57 @@ def d08(subj, tmp):
     with tempfile.TemporaryDirectory(prefix='d08-') as w:
         if subj['dvojnik_dir'] is None:
             return 'SUBJECT_ABSENT: нечего устанавливать'
-        base = Path(w)
-        src = base / 'ops'
-        user = src / 'user'
-        (src / 'root').mkdir(parents=True)
-        user.mkdir()
-        shutil.copyfile(HARNESS / 'ops/server/root/orch-peak', src / 'root/orch-peak')
-        shutil.copyfile(subj['orch'], user / 'orch-loop')
-        shutil.copytree(subj['dvojnik_dir'], user / 'dvojniki')
-        dst = base / 'bin'
-        env = dict(os.environ, OPS_SERVER_SRC=str(src), OPS_SERVER_BIN_DST=str(dst),
-                   HOME=str(base / 'home'), OPS_SERVER_USER_CONF=str(base / 'unused'))
-        r = run([BASH, str(subj['install']), 'user'], env=env)
-        if r.returncode:
-            return 'установка сторожа отказала: rc %d %s' % (r.returncode, r.stderr[:160])
+        installed, env, error = ustanovit(subj, Path(w))
+        if error:
+            return error
+        src = Path(env['OPS_SERVER_SRC']) / 'user/dvojniki'
         for im in IMENA_DVOJNIKOV:
-            installed = dst / 'dvojniki-strogo' / im
-            if not installed.is_file() or installed.read_bytes() != (user / 'dvojniki' / im).read_bytes():
-                return 'установленный двойник %s отсутствует или отличается' % im
+            f = installed / im
+            if not f.is_file() or f.read_bytes() != (src / im).read_bytes() or not os.access(f, os.X_OK):
+                return 'установленный двойник %s отсутствует, не исполним или отличается' % im
         if run([BASH, str(subj['install']), 'verify'], env=env).returncode:
             return 'verify честной поставки отказал'
-        (dst / 'dvojniki-strogo' / 'emulator').write_text('#!/bin/sh\nexit 0\n', encoding='utf-8')
+        for imja in IMENA_NAST:
+            with tempfile.TemporaryDirectory(prefix='d08-run-') as world:
+                mir = MirStorozh(world, installed)
+                argv = (' run:android' if imja == 'expo' else
+                        ' -jar gradle-launcher.jar' if imja == 'java' else ' proba')
+                for forma, cmd in (('PATH', imja + argv),
+                                   ('explicit', '"%s"%s' % (mir.dvoj / imja, argv))):
+                    if error := proverit_otkaz(mir, cmd, imja, forma):
+                        return 'установленный %s: %s' % (imja, error)
+        for im in IMENA_DVOJNIKOV:
+            f = installed / im
+            original = f.stat().st_mode & 0o777
+            for mode in (0o755, 0o644):
+                f.chmod(mode)
+                verified = run([BASH, str(subj['install']), 'verify'], env=env)
+                if mode == 0o755 and verified.returncode:
+                    return 'mode-only %s/755: здоровая поставка отказана: %s' % (
+                        im, verified.stderr[:120])
+                if mode == 0o644:
+                    if (verified.returncode == 0 or 'ОТКАЗ:' not in verified.stderr or
+                            im not in verified.stderr):
+                        return 'mode-only %s/644: verify не назвал дрейф' % im
+                    with tempfile.TemporaryDirectory(prefix='d08-drift-') as world:
+                        mir = MirStorozh(world, installed)
+                        entry = 'emulator' if im == '_jadro.sh' else im
+                        argv = (' run:android' if entry == 'expo' else
+                                ' -jar gradle-launcher.jar' if entry == 'java' else ' proba')
+                        bare = mir.zapusk(entry + argv, scope=True)
+                        direct = mir.zapusk('"%s"%s' % (mir.dvoj / entry, argv), scope=True)
+                        if im == '_jadro.sh':
+                            if bare.returncode != 126 or direct.returncode != 126 or mir.ran():
+                                return 'mode-only ядро/644: оба пути должны наблюдать rc126'
+                        elif (bare.returncode != 0 or direct.returncode != 126 or
+                              len(mir.ran()) != 1):
+                            return 'mode-only %s/644: PATH rc=%d, прямой rc=%d, ran=%s' % (
+                                im, bare.returncode, direct.returncode, mir.ran())
+                f.chmod(original)
+        f = installed / 'emulator'
+        f.write_text('#!/bin/sh\nexit 0\n', encoding='utf-8')
         if run([BASH, str(subj['install']), 'verify'], env=env).returncode == 0:
-            return 'verify не выявил дрейф установленного сторожа'
+            return 'verify не выявил байтовый дрейф'
         return None
 
 
@@ -1226,8 +1470,10 @@ def main():
                                          'install': MODEL_INSTALL.read_bytes()}, stub=mod)
                     try:
                         prichina = fn(s, None)
-                    except Exception as exc:         # noqa: BLE001
-                        prichina = 'ИСКЛЮЧЕНИЕ: %r' % exc
+                    except Exception as exc:
+                        print('ORACLE_TAMPERED: стаб %s на %s упал, не семантический отказ: %r' %
+                              (imja_staba, kletka_imja, exc))
+                        return 2
                 svjazi += 1
                 if prichina is None:
                     zhivye_staby.append('%s на %s' % (imja_staba, kletka_imja))
