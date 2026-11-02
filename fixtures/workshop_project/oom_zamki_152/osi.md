@@ -46,7 +46,7 @@ user/verify двойник, не байтовая копия существую�
 | D | d07-scope-path-marker-v-dejstvii | установленный каталог → systemd-run --setenv → агент вызывает emulator/gradle/clang/expo run:android | каждый получает PATH + маркер, отказ doublet и ноль запусков конечного fake-файла |
 | D | d08-ustanovka-i-verify | user, verify; 20 файлов × 755/644, каждый меняется отдельно при тех же байтах; после — порча байтов | 19 установленных имён исполнимы через PATH/явный файл; при 644 имя пропускает fake-файл PATH либо ядро даёт rc126 (НЕ корректный отказ), явный путь даёт rc126; verify именованно ловит 644 и порчу байтов |
 | D | d09-storozh-ne-ustanovlen | каталог двойников отсутствует | STROGO_NE_USTANOVLEN, rc1 ДО запуска агента |
-| D | d10-polnyj-domen-result | шесть исходов query (oom-kill/success/signal/empty/fail/missing) × rc 0/1/137/143/255 × MARK × STOP = 120 | запрос Result к SESSION_UNIT до ветви выхода; литерал только при oom-kill, недоступность именуется, MARK/STOP создаёт агент в ходе сессии |
+| D | d10-polnyj-domen-result | шесть исходов query (oom-kill/success/signal/empty/fail/missing) × rc 0/1/137/143/255 × MARK × STOP = 120 | systemd-run подтверждает `--unit` и возвращает scope прежде, чем systemctl отдаёт Result этому юниту; запрос к SESSION_UNIT до ветви выхода; литерал только при oom-kill, недоступность именуется, MARK/STOP создаёт агент в ходе сессии |
 | E | e02-prjamoj-put-vne-ohvata | в scope: абсолютный настоящий fake-bin, ./gradlew, sh -c/env/exec по прямому пути; PATH всё ещё содержит двойники | зелёная демонстрация остатка: fake-файл исполнен, журнал двойников пуст (НЕ красное требование запрета) |
 | E | e01-gigiena-mirov | после всех миров | чужих живых подделок нет |
 

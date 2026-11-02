@@ -50,7 +50,9 @@
   "s22.py": ["d10-polnyj-domen-result"],
   "s23.py": ["d08-ustanovka-i-verify"],
   "s24.py": ["a15-vse-imena-i-formy"],
-  "s25.py": ["d08-ustanovka-i-verify"]
+  "s25.py": ["d08-ustanovka-i-verify"],
+  "s26.py": ["d01-fakt-oom-rc143"],
+  "s27.py": ["d04-fakt-oom-rc137"]
  },
  "versija": 2,
  "zametka": "оракул в памяти ДО субъекта (правило 8); стабы — мутации кода модели (Н-39), привязки только здесь"

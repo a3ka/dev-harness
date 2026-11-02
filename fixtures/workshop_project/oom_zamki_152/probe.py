@@ -469,15 +469,21 @@ class MirLoop:
                            (actions, rc_agenta), encoding='utf-8')
         omp.chmod(0o755)
         sdr = self.bin / 'systemd-run'
+        returned_unit = self.root / 'returned-unit'
         sdr.write_text('#!/usr/bin/env bash\n'
+                       'unit=\n'
                        'while [ $# -gt 0 ]; do\n'
                        ' case "$1" in\n'
+                       '  --unit=*) unit=${1#--unit=} ;;\n'
                        '  --setenv=*) export "${1#--setenv=}" ;;\n'
                        '  --) shift; break ;;\n'
                        ' esac\n'
                        ' shift\n'
                        'done\n'
-                       'exec "$@"\n', encoding='utf-8')
+                       '"$@"\n'
+                       'rc=$?\n'
+                       'if [ -n "$unit" ]; then printf "%%s\\n" "$unit" > "%s"; fi\n'
+                       'exit "$rc"\n' % returned_unit, encoding='utf-8')
         sdr.chmod(0o755)
         scl = self.bin / 'systemctl'
         if systemctl_rezhim == 'missing':
@@ -486,18 +492,20 @@ class MirLoop:
                        'rm', 'flock', 'pkill', 'pgrep', 'cat', 'touch', 'sleep'):
                 (self.bin / im).symlink_to(shutil.which(im))
         else:
-            scl = self.bin / 'systemctl'
             telo = ('#!/usr/bin/env bash\n'
                     'if [ "$2" = "is-active" ]; then exit 1; fi\n'
                     'if [ "$2" = "show" ]; then '
                     'printf \'%%s\\t%%s\\n\' "$3" "$4" >> "%s"; '
-                    'fi\n' % (self.root / 'queries.tsv'))
+                    'fi\n'
+                    'if [ "$2" != "show" ] || [ ! -f "%s" ] || '
+                    '[ "$3" != "$(< "%s")" ]; then exit 1; fi\n'
+                    % (self.root / 'queries.tsv', returned_unit, returned_unit))
             if systemctl_rezhim in ('otsutstvuet', 'fail'):
                 telo += 'exit 1\n'
             elif systemctl_rezhim == 'empty':
                 telo += 'exit 0\n'
             else:
-                telo += 'if [ "$2" = "show" ]; then printf \'%%s\\n\' "%s"; fi\nexit 0\n' % result
+                telo += 'printf \'%%s\\n\' "%s"\nexit 0\n' % result
             scl.write_text(telo, encoding='utf-8')
             scl.chmod(0o755)
         if wiring is None:
