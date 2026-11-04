@@ -1,0 +1,176 @@
+{
+  "comment": "Оракул 156 (agent-fon-zakrytie / fon-guard). Память проверяющего: wants — литералы ЭТОГО файла, прочитаны ДО прогона субъекта; строки ожидаемых сигналов — полные литералы (не производные от шаблона субъекта). Привязка стаб↔клетка — поле cell у стаба (Н-39: по коду probe.py, читающему ЭТОТ файл, не проза контракта). Обманный стаб обязан расходиться с моделью ровно на своей клетке (пойман) и не обязан на чужих.",
+  "subject": ".omp/extensions/fon-guard.ts",
+  "cells": [
+    {
+      "id": "k00-bazelin-smert",
+      "family": "keepalive",
+      "kontrolnaja": true,
+      "intent": "базлайн боли БЕЗ стража: платформа закрывает сессию при живом фоне на TTL (420000 мс) — замер мира против docs/owner/2026-11-02",
+      "want": { "poteryan": true, "bezBroiska": true }
+    },
+    {
+      "id": "k01-fon-bez-exita",
+      "family": "keepalive",
+      "kontrolnaja": false,
+      "intent": "(а) субагент с живым фоном 12 мин НЕ получает session_exit: будильники на 300000/600000, доставка до закрытия",
+      "want": { "budilniki": [300000, 600000], "netVykhodaDoDostavki": true, "dostavlen": true, "bezBroiska": true }
+    },
+    {
+      "id": "k02-dlinnyj-fon",
+      "family": "keepalive",
+      "kontrolnaja": false,
+      "intent": "фон 30 мин: будильник ПОВТОРЯЕТСЯ (5 шт), ни одного окна простоя до TTL",
+      "want": { "budilniki": [300000, 600000, 900000, 1200000, 1500000], "netVykhodaDoDostavki": true, "dostavlen": true, "bezBroiska": true }
+    },
+    {
+      "id": "k03-korotkij-fon",
+      "family": "keepalive",
+      "kontrolnaja": false,
+      "intent": "фон 2 мин (короче первого тика): НОЛЬ будильников — инъекция будит сама, лишних вызовов модели нет",
+      "want": { "budilniki": [], "netVykhodaDoDostavki": true, "dostavlen": true, "bezBroiska": true }
+    },
+    {
+      "id": "k04-imya-invariantnost",
+      "family": "keepalive",
+      "kontrolnaja": false,
+      "intent": "инвариантность к имени агента: Task-7 защищён теми же будильниками, что и ProbeK01",
+      "want": { "budilniki": [300000, 600000], "netVykhodaDoDostavki": true, "dostavlen": true, "bezBroiska": true }
+    },
+    {
+      "id": "k05-snimok-nedostupen",
+      "family": "keepalive",
+      "kontrolnaja": false,
+      "intent": "недоступный снимок (null): fail-open — ни будильников, ни броска, ни учётной записи; закрытие ловит роль Б",
+      "want": { "budilniki": [], "poteryan": true, "bezBroiska": true, "netSleda": true }
+    },
+    {
+      "id": "s01-mertv-dispose",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "(г) закрытие с недоставленным фоном → родителю машинный сигнал дословной грамматики",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX закрыт (session_exit reason=dispose, kind=normal) с незавершённым фоном bg_9 — доставки после него не было; доклада не будет, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "s02-dozhdalsya-lozh",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "(б) двойник, сообщивший текстом «дождался», при отсутствии доставки краснеет: журнал — истина, не последнее сообщение",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX закрыт (session_exit reason=dispose, kind=normal) с незавершённым фоном bg_12 — доставки после него не было; доклада не будет, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "s03-zdorovyj",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "(в) здоровый агент с доставленным результатом закрывается как прежде: НИ ОДНОГО сигнала",
+      "want": { "signaly": [], "bezBroiska": true }
+    },
+    {
+      "id": "s04-vozrozhdennyj",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "session_exit в середине журнала, сессия живёт дальше (возрождена, журнал свеж) — НЕ смерть: молчание стража",
+      "want": { "signaly": [], "bezBroiska": true }
+    },
+    {
+      "id": "s05-yield-posle-fona",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "yield после старта фона (прогон завершён; класс 144, не 156): молчание стража",
+      "want": { "signaly": [], "bezBroiska": true }
+    },
+    {
+      "id": "s06-sigterm",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "(г) принудительное закрытие (рестарт станции, sigterm/signal) при живом фоне → сигнал с reason/kind",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX закрыт (session_exit reason=sigterm, kind=signal) с незавершённым фоном bg_3 — доставки после него не было; доклада не будет, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "s07-molchanie-15",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "класс (2): молчание ≥15 мин с недоставленным фоном без session_exit → сигнал «молчит»",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX молчит уже 16 мин с незавершённым фоном bg_4 (session_exit нет) — проверь живость; если мёртв, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "s08-instrument-rabotaet",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "последняя запись tool_execution_start (долгий инструмент работает) — это НЕ молчание: молчание стража",
+      "want": { "signaly": [], "bezBroiska": true }
+    },
+    {
+      "id": "s09-signal-odin-raz",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "три прохода сканера по одному мёртвому → ровно ОДИН сигнал (дедуп в процессе)",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX закрыт (session_exit reason=dispose, kind=normal) с незавершённым фоном bg_9 — доставки после него не было; доклада не будет, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "s10-chuzhie-formy",
+      "family": "scan",
+      "kontrolnaja": false,
+      "intent": "чужие формы в каталоге детей (txt, каталог) пропускаются тихо; мёртвый ребёнок сигнализируется",
+      "want": { "signaly": ["СИГНАЛ ФОНА 156: субагент ArchX закрыт (session_exit reason=dispose, kind=normal) с незавершённым фоном bg_9 — доставки после него не было; доклада не будет, перезапусти ArchX с последнего коммита."], "bezBroiska": true }
+    },
+    {
+      "id": "m01-germetichnost",
+      "family": "meta",
+      "kontrolnaja": false,
+      "intent": "мета: батарея не трогает реальные каталоги сессий и не пишет вне одноразового корня (урок Н-219)",
+      "want": {}
+    },
+    {
+      "id": "m02-grammatika-bajty",
+      "family": "meta",
+      "kontrolnaja": false,
+      "intent": "мета: субъект несёт блок fon-156-grammatika побайтово (норма 041 — единый источник)",
+      "want": {}
+    }
+  ],
+  "stubs": [
+    {
+      "id": "signal-bez-dostavki",
+      "generator": "stab_signal-bez-dostavki.sh",
+      "cell": "s03-zdorovyj",
+      "defect": "сканер игнорирует факт доставки — любой фон-старт означает смерть; ложный сигнал по здоровому"
+    },
+    {
+      "id": "zapret-po-imeni",
+      "generator": "stab_zapret-po-imeni.sh",
+      "cell": "k04-imya-invariantnost",
+      "defect": "пробуждение только для имён Arch*/Crit*/Rev*/Impl* — Task-7 остаётся незащищённым"
+    },
+    {
+      "id": "poslednee-soobshchenie",
+      "generator": "stab_poslednee-soobshchenie.sh",
+      "cell": "s02-dozhdalsya-lozh",
+      "defect": "доставка выводится из текста журнала («дождал…»), а не из структурной записи async-result"
+    },
+    {
+      "id": "budilnik-odin-raz",
+      "generator": "stab_budilnik-odin-raz.sh",
+      "cell": "k02-dlinnyj-fon",
+      "defect": "первый будильник гасит таймер — второе окно простоя ≥ TTL убивает сессию"
+    },
+    {
+      "id": "lyuboj-exit",
+      "generator": "stab_lyuboj-exit.sh",
+      "cell": "s04-vozrozhdennyj",
+      "defect": "любой session_exit считается смертью — возрождённый и сдачный агент даёт ложный сигнал"
+    },
+    {
+      "id": "yield-slep",
+      "generator": "stab_yield-slep.sh",
+      "cell": "s05-yield-posle-fona",
+      "defect": "yield после старта фона не замечается — завершённый прогон даёт ложный сигнал"
+    },
+    {
+      "id": "signal-v-log",
+      "generator": "stab_signal-v-log.sh",
+      "cell": "s01-mertv-dispose",
+      "defect": "сигнал пишется только в logger.warn — родитель его никогда не увидит (тишина)"
+    }
+  ]
+}
