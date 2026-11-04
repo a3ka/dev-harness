@@ -1,0 +1,57 @@
+{
+ "versija": 1,
+ "kontrakt": "155-dopusk-pamyati-zamok",
+ "subjekt": "три носителя предмета: scripts/dopusk_pamyati.sh (дверь допуска; до реализации SUBJECT_ABSENT поимённо), scripts/zamok_predmeta.sh (дверь 140 + аддитив 155: pogib/sessionId/pid), ops/server/user/orch-loop (юнит-эталон OOMPolicy=continue); модели — model/ батареи; интеграция .omp/extensions/spawn-guard.ts — станционные клетки (osi.md), команда приёмки stancija_dopusk_pamyati_155.sh",
+ "konstanty": {
+  "zajavka_bajt": 4294967296,
+  "ochered_timeout_sec": 300,
+  "ochered_poll_sec": 5,
+  "yield_literal": "\"toolName\":\"yield\"",
+  "exit_literal": "\"customType\":\"session_exit\""
+ },
+ "nositeli": {
+  "model/dopusk_pamyati.sh": "76bb611a33e4f5b5417205df9be8dd6c2a88a420c3faa4bca2340335b4ae2fe2",
+  "model/scripts/zamok_predmeta.sh": "fa5788fe9a49753d90398ca5c4eeab61d4771183bb5c7eeebf827963b7bef633",
+  "model/ops/server/user/orch-loop": "1d343f8852675b864a4212cc1846ebe3583ff973897675a03a5efa166f367425"
+ },
+ "kejsy": [
+  "a01-dostatok-pusk",
+  "a02-nekhvatka-ochered-tajmaut",
+  "a03-svobodilos-v-ozhidanii",
+  "a04-fifo-starshij-vperedi",
+  "a05-istekshaya-ne-golodaet",
+  "a06-bez-potolka-pusk",
+  "a07-schetchiki-nedostupny",
+  "a08-batch-zayavka",
+  "a09-postoronnie-propusk",
+  "a10-current-vyshe-potolka",
+  "b01-pogib-avto-snyatie",
+  "b02-pogib-osvobodit",
+  "b03-roditel-dispose-ne-snimaet",
+  "b04-vozrast-ne-smert",
+  "b04b-broshen-vetka-e-140",
+  "b05-yield-do-vyhoda-sudya",
+  "b06-pogibshij-avtor-sudya-net",
+  "b07-oom-ne-put",
+  "b08-sessionid-pid-v-zapisi",
+  "b09-uchet-pogib",
+  "c01-oompolicy-v-yunte",
+  "c02-potolki-sohraneny"
+ ],
+ "stab_vhod": {
+  "d01-vsegda-puskaet": ["a02-nekhvatka-ochered-tajmaut"],
+  "d02-ostatok-ot-potolka": ["a02-nekhvatka-ochered-tajmaut"],
+  "d03-bez-golovy": ["a04-fifo-starshij-vperedi"],
+  "d04-istekshij-derzhit": ["a05-istekshaya-ne-golodaet"],
+  "d05-bez-potolka-zhdi": ["a06-bez-potolka-pusk"],
+  "d06-tajmaut-bez-uborki": ["a02-nekhvatka-ochered-tajmaut"],
+  "d07-batch-kak-odin": ["a08-batch-zayavka"],
+  "d08-fakt-smerti-net": ["b01-pogib-avto-snyatie"],
+  "d09-roditel-dispose-snimaet": ["b03-roditel-dispose-ne-snimaet"],
+  "d10-vozrast-snimaet": ["b04-vozrast-ne-smert"],
+  "d11-oom-marker-snimaet": ["b07-oom-ne-put"],
+  "d12-yield-ne-predpochten": ["b05-yield-do-vyhoda-sudya"],
+  "d13-oompolicy-net": ["c01-oompolicy-v-yunte"],
+  "d14-potolok-udalyon": ["c02-potolki-sohraneny"]
+ }
+}
