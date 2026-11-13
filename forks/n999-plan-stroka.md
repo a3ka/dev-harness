@@ -6,4 +6,5 @@
 ЗАВЕДЁН: 2026-10-18T22:40:00Z
 АВТОР: anthropic/claude-sonnet-5-5
 БЛОКИРУЕТ: нет
-ОТВЕЧЕНО: да — консультант по мандату ~22:45 UTC: owner-коммит 7566af38e (plan.tsv строка 999 + pravila-modelei → 998, ROADMAP перегенерирован); freeze 999 после accept критика.
+ОТВЕЧЕНО: да
+ОТВЕТ: консультант по мандату ~22:45 UTC: owner-коммит 7566af38e (plan.tsv строка 999 + pravila-modelei → 998, ROADMAP перегенерирован); freeze 999 после accept критика.
