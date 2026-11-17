@@ -79,11 +79,50 @@ mutated oldest-freeze model rc= 0
 
 Точные тексты одноразовых скриптов атак (запускаются из корня клона):
 
-:
+`tmp/critic201_object.py`:
+```python
+import importlib.util, tempfile
+from pathlib import Path
+p=Path('fixtures/workshop_project/done_dver_soderzhatelnaja_201/dver_probe.py')
+s=importlib.util.spec_from_file_location('probe201',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+with tempfile.TemporaryDirectory(prefix='critic201obj-',dir='tmp') as d:
+ root, contract, f=m.build(Path(d).resolve(),'a-verdict-posle-zamorozki','station')
+ m.git(root,'tag','-f','frozen/contracts/777/1',f['impl'])
+ m.put(root,f['review_file'],m.verdict_text(f['b0']))
+ m.git(root,'add','-A'); m.git(root,'commit','-qm','post-freeze accept old object')
+ f.update(frozen=f['impl'],object=f['b0'],cid=m.git(root,'rev-parse','HEAD'),head=m.git(root,'rev-parse','HEAD'))
+ print('freeze ancestor of verdict:',m.is_ancestor(root,f['frozen'],f['cid']))
+ print('freeze ancestor of OBJECT:',m.is_ancestor(root,f['frozen'],f['object']))
+ print('model:',m.model(root,f))
+```
 
-
-:
-
+`tmp/critic201_attack.py`:
+```python
+import importlib.util, tempfile, sys
+from pathlib import Path
+p=Path('fixtures/workshop_project/done_dver_soderzhatelnaja_201/dver_probe.py')
+s=importlib.util.spec_from_file_location('probe201',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
+with tempfile.TemporaryDirectory(prefix='critic201-',dir='tmp') as d:
+    root, contract, f=m.build(Path(d).resolve(), 'a-accept-staroj-versii', 'station')
+    newest=f['frozen']; oldest=f['b0']
+    m.git(root,'tag','-d','frozen/contracts/777/1')
+    m.git(root,'tag','frozen/contracts/777/1',oldest)
+    m.git(root,'tag','frozen/contracts/777/2',newest)
+    print('case: frozen/1 before verdict; frozen/2 after verdict',flush=True)
+    print('honest newest:',m.model(root,f),flush=True)
+    f['frozen']=oldest
+    print('mutant oldest:',m.model(root,f),flush=True)
+source=p.read_text()
+old="is_ancestor(root, f['frozen'], f['cid'])"
+new="is_ancestor(root, git(root, 'rev-parse', git(root, 'tag', '-l', 'frozen/contracts/777/*').splitlines()[0]), f['cid'])"
+assert source.count(old)==1
+ns={'__name__':'critic201_mutant','__file__':str(p.resolve())}
+exec(compile(source.replace(old,new),str(p),'exec'),ns)
+sys.argv=['dver_probe.py','--model']
+rc=ns['main']()
+print('mutated oldest-freeze model rc=',rc)
+raise SystemExit(rc)
+```
 
 ## Гейты и прогоны
 
