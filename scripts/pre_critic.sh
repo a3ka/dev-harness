@@ -208,7 +208,10 @@ fi
 # стабильности диапазонов кириллицы.
 _arm_reg_dir=""
 if [ -n "$REPO_ARG" ]; then
-  if [ -f "$BASE/harness.project.json" ]; then
+  # А10/184: профиль — <R>/.harness/harness.project.json; корневой тоже вооружает ногу
+  # (резолвер откажет P1/P10 дословно), а не отдаёт корневой реестр молча.
+  if [ -e "$BASE/.harness/harness.project.json" ] || [ -L "$BASE/.harness/harness.project.json" ] \
+     || [ -e "$BASE/harness.project.json" ] || [ -L "$BASE/harness.project.json" ]; then
     command -v jq >/dev/null 2>&1 \
       || { printf 'NOT_IMPLEMENTED: нет jq\n' >&2; exit 2; }
     # Рв96-2: эффективный registry — из scripts/profile_resolver.sh

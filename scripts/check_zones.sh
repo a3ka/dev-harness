@@ -363,9 +363,11 @@ g() { git -C "$ROOT" "$@"; }
 # из подключённой выше scripts/next_id.sh (пакет A/Б-5, исправление toy-миров —
 # см. freeze_contract.sh:84-96). Дверь больше НЕ вызывает project_workflow.sh
 # отдельным bash-процессом.
-# НЕТ-ПРОФИЛЬНЫЙ обход (Б-5 fall-back): при отсутствии harness.project.json
-# не требуем jq (toy-миры check_zones имеют PATH=$WORK/bin без /usr/bin).
-if [ ! -f "$ROOT/harness.project.json" ]; then
+# НЕТ-ПРОФИЛЬНЫЙ обход (Б-5 fall-back; А10/184): профиль — только
+# <R>/.harness/harness.project.json; при отсутствии обоих профилей (внутреннего и
+# корневого) не требуем jq (toy-миры check_zones имеют PATH=$WORK/bin без /usr/bin).
+# Корневой профиль без внутреннего — НЕ обход: резолвер откажет P1/P10.
+if ! project_profile_declared "$ROOT"; then
   _PROFILE_REGISTRY_PATH="registry"
 else
   _pr_paths="$(project_paths_resolve "$ROOT" 2>/dev/null)" \

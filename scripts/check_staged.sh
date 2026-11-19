@@ -150,13 +150,15 @@ git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 \
 # из подключённой выше scripts/next_id.sh (пакет A/Б-5, исправление toy-миров —
 # см. freeze_contract.sh:84-96). Дверь больше НЕ вызывает project_workflow.sh
 # отдельным bash-процессом.
-# НЕТ-ПРОФИЛЬНЫЙ обход (Б-5 fall-back): при отсутствии harness.project.json
-# резолвер отдаёт корневую раскладку без jq (см. project_paths_resolve:LEGACY-FALLBACK),
+# НЕТ-ПРОФИЛЬНЫЙ обход (Б-5 fall-back; А10/184): профиль — только
+# <R>/.harness/harness.project.json; при отсутствии ОБОИХ профилей (внутреннего и
+# корневого) резолвер отдаёт корневую раскладку без jq (см. project_paths_resolve:LEGACY-FALLBACK),
 # но jq всё равно нужен на стороне двери, чтобы разобрать JSON. Раньше дверь
 # обходилась без jq (default "registry/" относительный); возвращаем то же поведение —
 # на LEGACY-FALLBACK обходим json-разбор и не требуем jq, иначе зелёный контроль
 # toy-миров (check_staged/_repo.sh, PATH=$WORK/bin без /usr/bin) краснеет.
-if [ ! -f "$ROOT/harness.project.json" ]; then
+# Корневой профиль без внутреннего — НЕ обход: резолвер откажет P1/P10.
+if ! project_profile_declared "$ROOT"; then
   _PROFILE_REGISTRY_PATH="registry"
 else
   _pr_paths="$(project_paths_resolve "$ROOT" 2>/dev/null)" \

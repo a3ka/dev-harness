@@ -244,7 +244,11 @@ zones_load() {
   # project_workflow.sh) падал rc 127 «No such file» и валил положительный контроль
   # antiplacebo. Функция доступна через source, отдельный процесс не нужен.
   local CONTRACTS_PATH="contracts/"
-  if [ -f "$root/harness.project.json" ] && declare -F project_paths_resolve > /dev/null; then
+  # А10/184: профиль — <R>/.harness/harness.project.json; корневой профиль считается
+  # объявленным (резолвер откажет P1/P10), а не отсутствием профиля.
+  if { [ -e "$root/.harness/harness.project.json" ] || [ -L "$root/.harness/harness.project.json" ] \
+       || [ -e "$root/harness.project.json" ] || [ -L "$root/harness.project.json" ]; } \
+     && declare -F project_paths_resolve > /dev/null; then
     if _pp_out="$(project_paths_resolve "$root" 2>/dev/null)"; then
       _cpath="$(printf '%s' "$_pp_out" | jq -r '.contracts // empty' 2>/dev/null || true)"
       if [ -n "$_cpath" ]; then

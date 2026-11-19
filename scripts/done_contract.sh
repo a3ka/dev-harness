@@ -312,16 +312,21 @@ if [ -x "$SELF_DIR/check_architecture_contract.sh" ]; then
         _a187_sha="$(cd "$ROOT" && git rev-parse --verify --quiet HEAD 2>/dev/null || true)"
         [ -n "$_a187_sha" ] || die "ARCH_CI: финальный SHA продукта (HEAD) не читается"
         _a187_or=""
-        if [ -f "$ROOT/harness.project.json" ]; then
+        if project_profile_declared "$ROOT"; then
+          # А10/184: профиль — ТОЛЬКО <R>/.harness/harness.project.json; корневой не
+          # вход и не fallback (читать его значения нельзя).
+          _a187_pj="$ROOT/.harness/harness.project.json"
+          [ -f "$_a187_pj" ] \
+            || die "ОТКАЗ: профиль не читается: нет .harness/harness.project.json: $_a187_pj — корневой профиль не вход (А10); canonicalRemote неизвестен; check-run arch не проверен (ARCH_CI)"
           # Полный разбор профиля: ровно один JSON-документ-объект. Ошибка
           # разбора СУЩЕСТВУЮЩЕГО файла — отказ (не fallback на
           # GITHUB_REPOSITORY и не адрес из префикса); штатно отсутствующее
           # необязательное поле canonicalRemote — прежний допустимый fallback.
           _a187_profile=""
-          _json_one_object _a187_profile < "$ROOT/harness.project.json" \
-            || die "ОТКАЗ: профиль не читается (JSON не разобран: $_JSON_ERR): $ROOT/harness.project.json — canonicalRemote неизвестен; check-run arch не проверен (ARCH_CI)"
+          _json_one_object _a187_profile < "$_a187_pj" \
+            || die "ОТКАЗ: профиль не читается (JSON не разобран: $_JSON_ERR): $_a187_pj — canonicalRemote неизвестен; check-run arch не проверен (ARCH_CI)"
           _a187_remote="$(printf '%s' "$_a187_profile" | jq -r 'if (.git | type) == "object" then (.git.canonicalRemote // empty) else empty end' 2>/dev/null)" \
-            || die "ОТКАЗ: профиль не читается (canonicalRemote не извлечён): $ROOT/harness.project.json"
+            || die "ОТКАЗ: профиль не читается (canonicalRemote не извлечён): $_a187_pj"
           case "$_a187_remote" in
             *github.com[:/]*)
               _a187_or="$(printf '%s' "$_a187_remote" | sed -E 's#.*github\.com[:/]+##; s#\.git$##; s#/+$##')"
@@ -374,10 +379,11 @@ fi
 # При объявленном sourceCanon — вызов check_project_sources.sh (stage=done).
 # Отказ gate → rc 1 с маркером SOURCE_GATE_FAILED/INVALID/MISSING/UNAVAILABLE.
 # Без канона — gate не запускается (К6 «без канона → rc 0 без запуска»).
-# Гейт вооружён ТОЛЬКО при наличии harness.project.json в корне (режим проекта);
-# в не-проектном режиме (харнес сам как проект, без harness.project.json) —
+# Гейт вооружён ТОЛЬКО при объявленном профиле проекта (А10/184: <R>/.harness/harness.project.json;
+# корневой профиль тоже вооружает гейт — резолвер откажет P1/P10, а не обойдёт его);
+# в не-проектном режиме (харнес сам как проект, без профиля) —
 # действующее поведение двери НЕ меняется (К18/К19).
-if [ -x "$SELF_DIR/check_project_sources.sh" ] && [ -f "$ROOT/harness.project.json" ]; then
+if [ -x "$SELF_DIR/check_project_sources.sh" ] && project_profile_declared "$ROOT"; then
   srcs_out="$(bash "$SELF_DIR/check_project_sources.sh" --repo "$ROOT" --contract "$TARGET_REL" --stage done 2>&1)" || die "source gate: $srcs_out"
 fi
 # ── 6. ПРОВОДКА через барьер check_provodka.sh ────────────────────────────────
@@ -488,7 +494,7 @@ esac
 # Режим — по эффективному repoId корня (резолвер профиля; тот же канал
 # чтения, что у arch187_scope). Ошибка резолвера — именованный rc 1.
 repo_id=""
-if [ -f "$ROOT/harness.project.json" ]; then
+if project_profile_declared "$ROOT"; then
   prc_rc=0
   merged_profile="$(HARNESS_PROJECT_LAYER_ROOT="${HARNESS_PROJECT_LAYER_ROOT:-$ROOT}" bash "$SELF_DIR/profile_resolver.sh" --repo "$ROOT" 2>/dev/null)" || prc_rc=$?
   [ "$prc_rc" -eq 0 ] || die "ОТКАЗ: профиль не читается (profile_resolver rc=$prc_rc): repoId неизвестен — режим двери не определён"

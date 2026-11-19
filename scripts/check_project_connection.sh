@@ -26,6 +26,13 @@
 #   source-canon   — объявленный в sourceCanon.sources[].path отсутствует /
 #                    абсолютный (анти-плацебо: явная проверка существования —
 #                    не дубль по дереву от workflowPaths)
+#   ssylka         — (А10, 184) в отслеживаемом файле проекта ВНЕ `.harness/` есть
+#                    самостоятельная ссылка на каталог инструмента: токен пути
+#                    `.harness/` или `harness.project.json` (не подстрока имени:
+#                    `.harness117/`, доменное «harness», `harness.js` — не ссылки;
+#                    токену не предшествует [\w.-]). Содержимое `.harness/`,
+#                    gitlink и symlink не судятся. Корневой профиль/профиль не
+#                    на месте — `profil` (резолвер: P1/P10), не `ssylka`.
 #
 # Грамматика профиля — ТОЛЬКО действующий profile_resolver.sh (996, норма
 # «второй валидатор запрещён»). Этот скрипт читает результат резолвера и
@@ -375,5 +382,38 @@ if [ "$sc" != "0" ] && [ -n "$sc" ]; then
     canon_R "$sp" "источник #$idx" "file" source-canon || true
   done
 fi
+
+# ── ssylka (А10, 184): отслеживаемые файлы вне .harness/ без путей инструмента ─
+# Оракул — точный токен пути (REF батареи 184), не подстрока «harness»:
+#   (?<![\w.-])(?:\.harness/|harness\.project\.json\b)
+# Перечень — `git ls-files -s` (индекс): каждый путь вне `.harness/`, не symlink и
+# не gitlink; бинарные файлы не судятся (grep -I); в рабочем дереве отсутствующий
+# отслеживаемый файл пропускается. Одна строка отказа на файл. Не исполнился
+# перечень или сам поиск (stderr grep не пуст) — тоже отказ, не «0 ссылок».
+SSYLKA_RE='(?<![\w.-])(?:\.harness/|harness\.project\.json\b)'
+_ss_list="$(mktemp)" || { printf 'check_project_connection: нет mktemp\n' >&2; exit 2; }
+_ss_hits="$(mktemp)" || { rm -f "$_ss_list"; printf 'check_project_connection: нет mktemp\n' >&2; exit 2; }
+_ss_err="$(mktemp)" || { rm -f "$_ss_list" "$_ss_hits"; printf 'check_project_connection: нет mktemp\n' >&2; exit 2; }
+if ! git -C "$R" ls-files -z -s > "$_ss_list" 2>"$_ss_err"; then
+  fail ssylka "git ls-files не исполнился — отслеживаемые файлы не перечислены"
+else
+  (
+    cd "$R" || { printf 'cd %s не удался\n' "$R" >&2; exit 0; }
+    while IFS= read -r -d '' _e; do
+      _mode="${_e%% *}"; _path="${_e#*$'\t'}"
+      case "$_mode" in 120000|160000) continue ;; esac
+      case "$_path" in .harness/*) continue ;; esac
+      [ -f "$_path" ] || continue
+      printf '%s\0' "$_path"
+    done < "$_ss_list" | LC_ALL=C xargs -0r grep -lIPZ -e "$SSYLKA_RE" --
+  ) > "$_ss_hits" 2> "$_ss_err"
+  if [ -s "$_ss_err" ]; then
+    fail ssylka "поиск ссылок не исполнился: $(head -1 "$_ss_err" | LC_ALL=C tr '\001-\037\177' '?')"
+  fi
+  while IFS= read -r -d '' _f; do
+    fail ssylka "$(printf '%s' "$_f" | LC_ALL=C tr '\001-\037\177' '?'): ссылка на .harness/ или harness.project.json вне каталога инструмента"
+  done < "$_ss_hits"
+fi
+rm -f "$_ss_list" "$_ss_hits" "$_ss_err"
 
 exit "$itog"

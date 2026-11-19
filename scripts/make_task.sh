@@ -386,7 +386,14 @@ fi
 # placeholder не создаётся; profile_resolver валидирует существующий файл.
 PROFILE_RESOLVER="$(cd "$(dirname "$0")" && pwd)/profile_resolver.sh"
 [ -x "$PROFILE_RESOLVER" ] || die "нет profile_resolver.sh: $PROFILE_RESOLVER"
-[ -f "$REPO/harness.project.json" ] || die "профиль репо не найден: harness.project.json"
+# А10/184: профиль репо — ТОЛЬКО <R>/.harness/harness.project.json. Нет его, есть
+# корневой профиль или оба — отказ резолвера (P1/P10) ДО любой выдачи и записи;
+# корневой профиль не fallback.
+if [ ! -f "$REPO/.harness/harness.project.json" ] \
+   || [ -e "$REPO/harness.project.json" ] || [ -L "$REPO/harness.project.json" ]; then
+  _pj_refusal="$("$PROFILE_RESOLVER" --repo "$REPO" 2>&1 >/dev/null || true)"
+  die "${_pj_refusal#profile ОТКАЗ: }"
+fi
 if [ -z "${HARNESS_PROJECT_LAYER_ROOT:-}" ]; then
   export HARNESS_PROJECT_LAYER_ROOT="$REPO"
 fi
@@ -536,7 +543,7 @@ if [ -n "$_layer_root_abs" ] && [ "$_layer_root_abs" != "$REPO_ABS" ]; then
   _lc_repo="$(_git_common_dir "$REPO_ABS")"
   _lc_layer="$(_git_common_dir "$_layer_root_abs")"
   if [ -n "$_lc_repo" ] && [ -n "$_lc_layer" ] && [ "$_lc_layer" != "$_lc_repo" ] \
-     && [ -f "$_layer_root_abs/harness.project.json" ]; then
+     && [ -f "$_layer_root_abs/.harness/harness.project.json" ]; then
     die "LAYER_FOREIGN: слой проекта из чужого git-проекта: $_layer_root_abs (целевой проект: $REPO_ABS)"
   fi
 fi
@@ -549,7 +556,7 @@ HEALTH_BRANCH="$("$GIT_BIN" -C "$REPO" rev-parse --abbrev-ref HEAD 2>/dev/null |
 HEALTH_DIRTY="$("$GIT_BIN" -C "$REPO" status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
 
 _CW_PLACEHOLDER=""
-_CW_VALUE="$(jq -r '.ci.workflow // empty' "$REPO/harness.project.json" 2>/dev/null || true)"
+_CW_VALUE="$(jq -r '.ci.workflow // empty' "$REPO/.harness/harness.project.json" 2>/dev/null || true)"
 if [ -n "$_CW_VALUE" ] && [ ! -e "$REPO/$_CW_VALUE" ]; then
   case "$_CW_VALUE" in
     /*)    die "ci.workflow обязан быть относительным: $_CW_VALUE" ;;

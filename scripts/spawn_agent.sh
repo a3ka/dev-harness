@@ -296,14 +296,23 @@ _project_state_prepare() {  # <корень>; сбой → PROJECT_STATE_ERROR
     PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: каталог манифеста внутри checkout проекта или его .git: $canon"; return 1; }
   PROJECT_STATE_CONTEXT_CANON="$canon"
 }
-if [ -r "$ROOT/harness.project.json" ]; then
+# А10/184: корневой harness.project.json (один или рядом с внутренним) — отказ резолвера
+# (P1/P10) ДО LAYER_FOREIGN, манифеста, ветки и worktree; не fallback и не «профиля нет».
+if [ -e "$ROOT/harness.project.json" ] || [ -L "$ROOT/harness.project.json" ]; then
+  _sp_pre_err=""
+  [ -x "$SELF_DIR/profile_resolver.sh" ] \
+    && _sp_pre_err="$("$SELF_DIR/profile_resolver.sh" --repo "$ROOT" 2>&1 >/dev/null || true)"
+  printf 'ОТКАЗ: %s\n' "${_sp_pre_err#profile ОТКАЗ: }" >&2
+  exit 1
+fi
+if [ -r "$ROOT/.harness/harness.project.json" ]; then
   _sl_root="${HARNESS_PROJECT_LAYER_ROOT:-$ROOT}"
   _sl_root_abs="$(cd "$_sl_root" 2>/dev/null && pwd -P 2>/dev/null || true)"
   if [ -n "$_sl_root_abs" ] && [ "$_sl_root_abs" != "$ROOT" ]; then
     _sl_repo="$(_git_common_dir "$ROOT")"
     _sl_layer="$(_git_common_dir "$_sl_root_abs")"
     if [ -n "$_sl_repo" ] && [ -n "$_sl_layer" ] && [ "$_sl_layer" != "$_sl_repo" ] \
-       && [ -f "$_sl_root_abs/harness.project.json" ]; then
+       && [ -f "$_sl_root_abs/.harness/harness.project.json" ]; then
       printf 'ОТКАЗ: LAYER_FOREIGN: слой проекта из чужого git-проекта: %s (целевой проект: %s)\n' \
         "$_sl_root_abs" "$ROOT" >&2
       exit 1
@@ -329,12 +338,12 @@ _project_state_prepare "$ROOT" \
 # fixtures/context_pack_095/model/dver_spawn.sh, поэтому фраза дословна).
 # После построенного пака манифест-файл живёт и нога не отказывает. (И-15-скоуп)
 # нога правит спавны живого дерева харнеса (А-385): маркер —
-# harness.project.json, якорь репо-слоя профиля 054; toy-миры чужих батарей
+# .harness/harness.project.json, якорь репо-слоя профиля 054 (А10/184); toy-миры чужих батарей
 # (016/019/023: make_repo — один пустой коммит) его не несут — там нога
 # молчит, отказы 023 дословно.
 i15_gate() {
   local p="$1" mf
-  if [ -r "$ROOT/harness.project.json" ]; then
+  if [ -r "$ROOT/.harness/harness.project.json" ]; then
     # КОНТРАКТ 161a: манифест пака — во внешнем state проекта (вне чекаута и
     # его .git); тот же каталог, куда пишет make_task из project-worktree.
     # Читается КАНОНИЧЕСКИЙ каталог (ссылка в компоненте пути уже отвергнута
@@ -402,11 +411,11 @@ if [ -n "$nnn" ]; then
   # под $ROOT. Рв96-14: placeholder ci.workflow НЕ создаётся — резолвер зовётся
   # на дереве как есть (чтение, без записи в дерево проекта), его отказ
   # печатается дословно. Маркер профиля —
-  # harness.project.json (тот же якорь, что у ноги И-15): репо без профиля
+  # .harness/harness.project.json (А10/184; тот же якорь, что у ноги И-15): репо без профиля
   # (toy-миры 016/023) держит harness-layout «registry» — грамматика строки
   # и membership-сверка 2а/2б/2в не меняются; фраза 3б несёт фактический путь.
   MANIFEST_REG="registry"
-  if [ -r "$ROOT/harness.project.json" ]; then
+  if [ -r "$ROOT/.harness/harness.project.json" ]; then
     command -v jq >/dev/null 2>&1 \
       || { printf 'NOT_IMPLEMENTED: нет jq\n' >&2; exit 2; }
     _sp_resolver="$SELF_DIR/profile_resolver.sh"

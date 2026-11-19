@@ -10,7 +10,8 @@
 # Коды возврата: 0 — все условия зелены, 1 — ≥1 нарушение, 2 — нечем проверить
 #   git-main         — ветка main есть локально
 #   git-origin       — remote origin настроен
-#   profil           — harness.project.json + слой проекта: обязательные корневые
+#   profil           — .harness/harness.project.json (А10, 184; корневой harness.project.json —
+#                      нарушение, не fallback) + слой проекта: обязательные
 #                      ключи (schemaVersion 1, repoId, language, projectLayer,
 #                      workflowPaths 4 ключа — эффективно)
 #   workflowPaths    — каждый из 4 путей канонизируется ВНУТРЬ репо и есть каталог
@@ -54,9 +55,12 @@ git -C "$R" show-ref --verify --quiet refs/heads/main || fail git-main "нет �
 git -C "$R" remote get-url origin >/dev/null 2>&1 || fail git-origin "remote origin не настроен"
 
 # profil
-RJ="$R/harness.project.json"; PJ=""
+RJ="$R/.harness/harness.project.json"; PJ=""
+if [ -e "$R/harness.project.json" ] || [ -L "$R/harness.project.json" ]; then
+  fail profil "корневой harness.project.json недопустим: профиль живёт только в .harness/harness.project.json"
+fi
 if [ ! -f "$RJ" ]; then
-  fail profil "нет harness.project.json"
+  fail profil "нет .harness/harness.project.json"
 else
   for k in schemaVersion repoId language projectLayer; do
     jq -e --arg k "$k" 'has($k) and .[$k] != null and .[$k] != ""' "$RJ" >/dev/null 2>&1 || fail profil "нет ключа $k"

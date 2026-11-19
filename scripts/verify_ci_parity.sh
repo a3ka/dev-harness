@@ -183,11 +183,18 @@ ROOT_ABS="$(cd "$ROOT" && pwd -P)"
 # корневые исключения запрещён. Профиль есть, но jq нет / не читается / не
 # разбирается — rc 2 именованный: режим не выбирается молча.
 EXCEPTIONS="$ROOT/config/ci_parity_exceptions.txt"
-if [ -e "$ROOT/harness.project.json" ]; then
+# А10/184: профиль репо — ТОЛЬКО <R>/.harness/harness.project.json. Корневой
+# harness.project.json не вход и не fallback: режим паритета по нему не выбирается.
+_pj="$ROOT/.harness/harness.project.json"
+if [ -e "$ROOT/harness.project.json" ] || [ -L "$ROOT/harness.project.json" ]; then
+  printf 'NOT_IMPLEMENTED: корневой harness.project.json не профиль (А10: только .harness/harness.project.json) — режим паритета не определить молча: %s\n' "$ROOT/harness.project.json" >&2
+  exit 2
+fi
+if [ -e "$_pj" ]; then
   command -v jq >/dev/null 2>&1 \
-    || { printf 'NOT_IMPLEMENTED: harness.project.json есть, jq нет — режим паритета не определить молча\n' >&2; exit 2; }
-  _sloi="$(jq -r '.projectLayer.profilePath // empty' "$ROOT/harness.project.json" 2>/dev/null)" \
-    || { printf 'NOT_IMPLEMENTED: профиль не читается/не разбирается: %s\n' "$ROOT/harness.project.json" >&2; exit 2; }
+    || { printf 'NOT_IMPLEMENTED: .harness/harness.project.json есть, jq нет — режим паритета не определить молча\n' >&2; exit 2; }
+  _sloi="$(jq -r '.projectLayer.profilePath // empty' "$_pj" 2>/dev/null)" \
+    || { printf 'NOT_IMPLEMENTED: профиль не читается/не разбирается: %s\n' "$_pj" >&2; exit 2; }
   case "$_sloi" in
     .harness/*)
       [ -f "$ROOT/$_sloi" ] \

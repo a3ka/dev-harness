@@ -307,6 +307,17 @@ next_id_max_for_class() {
 }
 
 
+# project_profile_declared <REPO> — rc 0, если в проекте ОБЪЯВЛЕН профиль (А10, 184):
+# внутренний <R>/.harness/harness.project.json ЛИБО корневой <R>/harness.project.json
+# (в т.ч. symlink, даже висячий). Корневой профиль считается объявленным нарочно:
+# он не отдаёт молча корневую раскладку, а уходит в резолвер, где отказывает P1/P10.
+# rc 1 — профиля нет вовсе (toy-мир без профиля; корневая раскладка по умолчанию).
+project_profile_declared() {
+  local _r="$1"
+  [ -e "$_r/.harness/harness.project.json" ] || [ -L "$_r/.harness/harness.project.json" ] \
+    || [ -e "$_r/harness.project.json" ] || [ -L "$_r/harness.project.json" ]
+}
+
 # project_paths_resolve <REPO> — ЕДИНЫЙ резолвер путей профиля (контракт 996
 # пакет Б-5/Б-9, исправление toy-миров). ДОМ определения — этот файл (контракт
 # 996, круг 4): все исполнители подключают next_id.sh через `NEXT_ID_LIB=1 source
@@ -342,15 +353,18 @@ project_paths_resolve() {
   }
 
   # LEGACY-FALLBACK (контракт 996 §Интерфейсы, К6 «корневые раскладки — не запасной
-  # источник»): при ОТСУТСТВИИ harness.project.json — дефолтная корневая раскладка
-  # репо. Это НЕ запасной источник для БИТОГО профиля: резолвер отказывает на
-  # мусорном harness.project.json, и эта ветвь НЕ перехватывает отказ.
+  # источник»; А10/184): профиль проекта — ТОЛЬКО <R>/.harness/harness.project.json.
+  # Дефолтная корневая раскладка репо — лишь когда НИ внутреннего, НИ корневого
+  # профиля нет. Корневой профиль (один или рядом с внутренним) НЕ уводит в
+  # корневую раскладку молча: он идёт в резолвер, который отказывает P1/P10.
+  # Это НЕ запасной источник для БИТОГО профиля: резолвер отказывает на
+  # мусорном профиле, и эта ветвь НЕ перехватывает отказ.
   # JSON строится БЕЗ jq (printf + ручное экранирование \" и \) — toy-миры
   # check_hooks / check_staged / check_zones / freeze_contract имеют PATH
   # БЕЗ /usr/bin (Н-333 verify_antiplacebo фикстуры), и падать на отсутствии
   # jq в LEGACY-FALLBACK — нарушение шва Б-9 (дверь судит профиль и при
   # «профиля нет»). Пути REPO_ABS НЕ содержат \" и \ в корректной среде.
-  if [ ! -f "$REPO_ABS/harness.project.json" ]; then
+  if ! project_profile_declared "$REPO_ABS"; then
     _jesc() { printf '%s' "$1" | sed 's/\\\\/\\\\\\\\/g; s/\\"/\\\\"/g'; }
     printf '{"contracts":"%s","verdicts":"%s","registry":"%s","fixtures":"%s","handoff":"%s","observations":"%s","architectObservations":"%s","roadmap":"%s","forks":"%s","sourceCanon":null}\n' \
       "$(_jesc "$REPO_ABS/contracts")" \

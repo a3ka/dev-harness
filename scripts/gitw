@@ -124,7 +124,9 @@ teg130() {
 #   2) переменные окружения `GIT_DIR` / `GIT_WORK_TREE` — НОВОЕ, Б-8 закрытие
 #      формы cwd/git-envdir;
 #   3) `cwd` — рабочий каталог запускающего процесса, если оттуда `git` сам
-#      находит репозиторий и в нём есть `harness.project.json` — НОВОЕ, Б-8
+#      находит репозиторий и в нём объявлен профиль (`.harness/harness.project.json`,
+#      А10/184; корневой `harness.project.json` тоже вооружает: резолвер откажет
+#      P1/P10, а не уйдёт на константу) — НОВОЕ, Б-8
 #      закрытие формы gitw-cwd-canon.
 # ПРИОРИТЕТ (Граница-4): -C/--git-dir → окружение → cwd. Поздние формы НЕ
 # перезаписывают ранние. Битый профиль / отказ resolver — rc 1 «профиль битый»,
@@ -152,7 +154,7 @@ if [ -z "$CANON" ]; then
   unset __ci __cv
   # Форма 2 (Б-8 envdir): GIT_DIR/GIT_WORK_TREE в окружении. Здесь мы не
   # доверяем произвольному значению — путь должен существовать и иметь
-  # `harness.project.json`. `git -C "$REPO" ...` ниже использует тот же
+  # `.harness/harness.project.json` (или корневой — отказ резолвера). `git -C "$REPO" ...` ниже использует тот же
   # GIT_DIR (он экспортирован нами по наследству через exec неявно — но мы
   # УЖЕ подменили GIT_DIR перед argv-циклом; проверяем через git env-list).
   if [ -z "$__PR_REPO" ] && [ -n "${GIT_DIR:-}" ]; then
@@ -172,7 +174,9 @@ if [ -z "$CANON" ]; then
     fi
     unset __PR_CWD_TOOL
   fi
-  if [ -n "$__PR_REPO" ] && [ -f "$__PR_REPO/harness.project.json" ] && [ -x "$HERE/profile_resolver.sh" ]; then
+  if [ -n "$__PR_REPO" ] && { [ -e "$__PR_REPO/.harness/harness.project.json" ] || [ -L "$__PR_REPO/.harness/harness.project.json" ] \
+       || [ -e "$__PR_REPO/harness.project.json" ] || [ -L "$__PR_REPO/harness.project.json" ]; } \
+       && [ -x "$HERE/profile_resolver.sh" ]; then
     __PR_ERR="$(mktemp 2>/dev/null || echo /dev/null)"
     if ! __PR_OUT="$(HARNESS_PROJECT_LAYER_ROOT="${HARNESS_PROJECT_LAYER_ROOT:-$__PR_REPO}" \
                 bash "$HERE/profile_resolver.sh" --repo "$__PR_REPO" 2>"$__PR_ERR")"; then

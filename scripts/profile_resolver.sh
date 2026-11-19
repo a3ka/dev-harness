@@ -3,7 +3,8 @@
 #
 #   bash scripts/profile_resolver.sh --repo <корень>
 #
-# Читает два слоя: <корень>/harness.project.json и
+# Читает два слоя: <корень>/.harness/harness.project.json (А10, 184: единственное
+# место репо-слоя; корневой harness.project.json не вход и не fallback) и
 # ${HARNESS_PROJECT_LAYER_ROOT}/<projectLayer.profilePath> (умолчание
 # registry/harness-project.json). Замкнутые алфавиты перечислены ниже ОДНИМ
 # массивом; ключ вне алфавита любого уровня — rc 1, P4 с точным путём ключа.
@@ -148,9 +149,17 @@ done
 [ -n "$REPO" ] || die_p "usage: bash scripts/profile_resolver.sh --repo <корень>"
 [ -d "$REPO" ] || die_p "каталог репо не существует: $REPO"
 
-# ── И-1: репо-слой ──────────────────────────────────────────────────────────
-REPO_JSON="$REPO/harness.project.json"
-[ -f "$REPO_JSON" ] || die_p "нет harness.project.json: $REPO_JSON. Инструкция: создайте harness.project.json в корне репо — состав ключей: scripts/profile_resolver.sh"
+# ── И-1: репо-слой (А10, 054 v2) ────────────────────────────────────────────
+# Единственный вход — <корень>/.harness/harness.project.json. Корневой
+# harness.project.json не заменяет его (P1) и рядом с ним — отказ P10: оба
+# отказа ДО чтения слоя проекта, значения корневого профиля не читаются и не
+# печатаются.
+REPO_JSON="$REPO/.harness/harness.project.json"
+LEGACY_ROOT_JSON="$REPO/harness.project.json"
+[ -e "$REPO_JSON" ] || [ -L "$REPO_JSON" ] || die_p "нет .harness/harness.project.json: $REPO_JSON. Инструкция: создайте .harness/harness.project.json в репо — состав ключей: scripts/profile_resolver.sh"
+if [ -e "$LEGACY_ROOT_JSON" ] || [ -L "$LEGACY_ROOT_JSON" ]; then
+  die_p "корневой harness.project.json рядом с .harness/harness.project.json: $LEGACY_ROOT_JSON. Инструкция: удалите корневой профиль — fallback нет"
+fi
 
 # КАНОНИЗАЦИЯ репо-слоя: harness.project.json обязан физически лежать ВНУТРИ
 # корня --repo. Адверсарий 054 круг 3: симлинк `<repo>/harness.project.json →
@@ -190,7 +199,7 @@ REPO_JSON_ABS="$(readlink -f -- "/proc/self/fd/$REPO_FD" 2>/dev/null || true)"
 case "$REPO_JSON_ABS" in
   "$REPO_ABS"/*) ;;
   *) exec {REPO_FD}<&- || true
-     die_p "нет файла репо-слоя в корне репо: $REPO_JSON. Инструкция: harness.project.json должен лежать в корне репо — не symlink на внешний файл" ;;
+     die_p "нет файла репо-слоя в корне репо: $REPO_JSON. Инструкция: .harness/harness.project.json должен лежать внутри репо — не symlink на внешний файл" ;;
 esac
 # АТОМАРНЫЙ FD-OPEN репо-слоя (054-фикс-раунд 6, закрытие TOCTOU к4; в раунде 7
 # инвертирован порядок — fd открывается ПЕРЕД канонизацией, чтобы readlink

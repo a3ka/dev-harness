@@ -4,7 +4,7 @@
 # scripts/connect_project.sh — ОДНА команда подключения чужого репозитория к режиму
 # проекта (контракт 125, И-5…И-7; хвост задания — 136 И-4): клон HTTPS через
 # gh-учётные двойника станции (или уже существующий git-клон) → раскладка
-# харнеса под `.harness/` и профиль `harness.project.json` → ровно один запуск
+# харнеса под `.harness/` и профиль `.harness/harness.project.json` (А10, 184) → ровно один запуск
 # сессии проекта: `workshop --yolo <корень> -- <MSG>` (корень — отдельный
 # позиционный аргумент ДО `--`, MSG — непустой, единственный после; последний
 # argv — MSG; дописывать корень в MSG запрещено — 136 v2, Rev136-B1).
@@ -14,7 +14,7 @@
 # Имя URL кладётся в `${HARNESS_PROJECTS_DIR:-$HOME/projects}/<имя>`; projectId —
 # это имя в нижнем регистре, символ вне `[a-z0-9_-]` заменён на `-` (класс 055).
 #
-# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` и профиль. Секреты
+# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` (профиль — внутри). Секреты
 # приходят из дома секретов станции в `.harness/.env` (режим 600, локальное
 # исключение `.git/info/exclude`), значения не печатаются и не попадают ни в индекс,
 # ни в HEAD. Именованные отказы (каждый rc 1 ДО сессии, сессия не запускается):
@@ -172,6 +172,15 @@ for _need in sed grep git mktemp xargs; do
     || otkaz "нет инструмента сканера секретов: $_need (sekret-v-dereve нуждается в нём)"
 done
 
+# ── А10/184: профиль репо — ТОЛЬКО .harness/harness.project.json ─────────────
+# Корневой профиль и внутренний рядом — именованный отказ profil ДО записи
+# секретов и сессии: ни fallback, ни молчаливое слияние двух профилей.
+if [ -e harness.project.json ] || [ -L harness.project.json ]; then
+  if [ -e .harness/harness.project.json ] || [ -L .harness/harness.project.json ]; then
+    otkaz "profil: корневой harness.project.json рядом с .harness/harness.project.json — fallback нет; удалите корневой профиль"
+  fi
+fi
+
 # ── секреты: сперва отказ «уже отслеживается», лишь потом запись ──────────────
 git ls-files --error-unmatch -- .harness/.env >/dev/null 2>&1 \
   && otkaz "env-v-indekse: .harness/.env отслеживается git проекта — секреты не пишутся; снять с учёта: git rm --cached .harness/.env"
@@ -199,9 +208,21 @@ fi
 
 git config --local receive.denyCurrentBranch refuse
 
-# Профиль — единственный корневой файл харнесса в дереве проекта (его читает
-# резолвер 996 и инструменты харнесса); объявления проекта поверх не трогаем.
-if [ ! -f harness.project.json ]; then
+# Профиль — внутри `.harness/` (его читает резолвер 996 и инструменты харнесса);
+# объявления проекта поверх не трогаем. Прежний корневой профиль (подключение до А10)
+# переносится в `.harness/harness.project.json` ПОБАЙТНО, значения не теряются.
+if [ ! -e .harness/harness.project.json ] && { [ -e harness.project.json ] || [ -L harness.project.json ]; }; then
+  [ -f harness.project.json ] && [ ! -L harness.project.json ] \
+    || otkaz "profil: корневой harness.project.json не обычный файл — перенос не выполнен"
+  if git ls-files --error-unmatch -- harness.project.json >/dev/null 2>&1; then
+    git mv -- harness.project.json .harness/harness.project.json \
+      || otkaz "profil: git mv корневого профиля в .harness/ не удался"
+  else
+    mv -- harness.project.json .harness/harness.project.json \
+      || otkaz "profil: перенос корневого профиля в .harness/ не удался"
+  fi
+fi
+if [ ! -f .harness/harness.project.json ]; then
   YAZYK=bash
   if [ -f Cargo.toml ]; then YAZYK=rust
   elif ls package.json ./*/package.json >/dev/null 2>&1; then YAZYK=typescript
@@ -215,7 +236,7 @@ if [ ! -f harness.project.json ]; then
         roles:"orchestrator,architect,implementer,reviewer,adversary",mandatory:true,
         why:"каркас подключения 125: состояние проекта"}]},
       projectLayer:{version:"v1",profilePath:".harness/project-layer.json"}}' \
-    > harness.project.json
+    > .harness/harness.project.json
 fi
 [ -f .harness/project-layer.json ] \
   || jq -n --arg pid "$PID" '{schemaVersion:1,version:"v1",projectId:$pid,workspaceId:$pid}' \

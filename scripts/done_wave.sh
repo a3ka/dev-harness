@@ -17,7 +17,7 @@
 # Членство — канонический plan_parse из scripts/lib_plan.sh (второго парсера нет);
 # путь реестра — профильный, через project_paths_resolve (996); грязное
 # отслеживаемое дерево вне пяти HEAD-источников — именованный отказ до тега;
-# harness.project.json и слой по projectLayer.profilePath — ⇔-правило с HEAD;
+# .harness/harness.project.json и слой по projectLayer.profilePath — ⇔-правило с HEAD (А10/184);
 # причина пуста отклоняется ДО A3/HEAD/профиля (И-8); тег — аннотированный,
 # peeled-целью на коммит HEAD, причина в аннотации; refs не мутируются при отказе.
 # НЕ БАРЬЕР: красное и зелёный контроль предъявляет батарея
@@ -69,28 +69,32 @@ HEAD_SHA="$(git -C "$ROOT" rev-parse --verify -q "HEAD^{commit}")" \
   || die "HEAD недоступен: $ROOT"
 
 # ── H1/N11b: ⇔-правило файлов профиля. Два файла, оба проверены ДО
-# project_paths_resolve: (1) harness.project.json: присутствие на HEAD ⇔ в
+# project_paths_resolve: (1) .harness/harness.project.json (А10/184: единственное
+# место репо-профиля): присутствие на HEAD ⇔ в
 # рабочем дереве, при присутствии — байтовое совпадение; нарушение в любую
-# сторону — «профиль проекта расходится с HEAD: harness.project.json».
-# (2) Если harness.project.json на HEAD, путь слоя берётся ИЗ HEAD-БЛОБА
+# сторону — «профиль проекта расходится с HEAD: .harness/harness.project.json».
+# (2) Если профиль на HEAD, путь слоя берётся ИЗ HEAD-БЛОБА
 # (projectLayer.profilePath // "registry/harness-project.json"), и для него —
 # то же ⇔-правило с HEAD (нарушение — «профиль проекта расходится с HEAD: <путь>»).
-# H1 — зеркало A2: добавление неотслеживаемого harness.project.json при LEGACY
+# Корневой harness.project.json в этом правиле НЕ участвует: он не вход, и
+# project_paths_resolve ниже отказывает на нём (P1/P10) — не молчаливый обход.
+# H1 — зеркало A2: добавление неотслеживаемого профиля при LEGACY
 # без него подменяет путь реестра; profilePath из дерева подменил бы реестр
 # корневым деко. Тип-change (file↔symlink) ловится
 # `git diff --quiet` (тихий — на typechange возвращает 1).
-HEAD_PROJ_BLOB="$(git -C "$ROOT" cat-file -e "${HEAD_SHA}:harness.project.json" 2>/dev/null && \
-                   printf '%s' "${HEAD_SHA}:harness.project.json")"
-if [ -e "$ROOT/harness.project.json" ] || [ -n "$HEAD_PROJ_BLOB" ]; then
+PJ_REL=".harness/harness.project.json"
+HEAD_PROJ_BLOB="$(git -C "$ROOT" cat-file -e "${HEAD_SHA}:${PJ_REL}" 2>/dev/null && \
+                   printf '%s' "${HEAD_SHA}:${PJ_REL}")"
+if [ -e "$ROOT/$PJ_REL" ] || [ -n "$HEAD_PROJ_BLOB" ]; then
   if [ -n "$HEAD_PROJ_BLOB" ]; then
     # на HEAD есть
-    if [ ! -e "$ROOT/harness.project.json" ]; then
-      die "профиль проекта расходится с HEAD: harness.project.json"
+    if [ ! -e "$ROOT/$PJ_REL" ]; then
+      die "профиль проекта расходится с HEAD: $PJ_REL"
     fi
-    git -C "$ROOT" diff --quiet "$HEAD_SHA" -- harness.project.json 2>/dev/null \
-      || die "профиль проекта расходится с HEAD: harness.project.json"
+    git -C "$ROOT" diff --quiet "$HEAD_SHA" -- "$PJ_REL" 2>/dev/null \
+      || die "профиль проекта расходится с HEAD: $PJ_REL"
     # слой по profilePath из HEAD-блоба
-    HPJ="$(git -C "$ROOT" cat-file -p "${HEAD_SHA}:harness.project.json")"
+    HPJ="$(git -C "$ROOT" cat-file -p "${HEAD_SHA}:${PJ_REL}")"
     PROFILE_PATH="$(printf '%s' "$HPJ" | jq -r '.projectLayer.profilePath // "registry/harness-project.json"')"
     case "$PROFILE_PATH" in
       /*|*/../*|*/..|../*|*/./*|*/. ) die "профиль проекта profilePath вне корня: $PROFILE_PATH" ;;
@@ -106,7 +110,7 @@ if [ -e "$ROOT/harness.project.json" ] || [ -n "$HEAD_PROJ_BLOB" ]; then
     fi
   else
     # на HEAD нет, в дереве есть (H1)
-    die "профиль проекта расходится с HEAD: harness.project.json"
+    die "профиль проекта расходится с HEAD: $PJ_REL"
   fi
 fi
 

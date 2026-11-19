@@ -89,8 +89,8 @@ gh auth status --hostname github.com >/dev/null 2>&1 || die2 "gh не автор
 # окружение, что gitw 996 К17) ───────────────────────────────────────────────
 REPO_ABS="$(git -C "$REPO" rev-parse --show-toplevel 2>/dev/null)" \
   || die1 "--repo не рабочее дерево git: $(san "$REPO")"
-[ -f "$REPO_ABS/harness.project.json" ] \
-  || die1 "профиль проекта отсутствует: $(san "$REPO_ABS")/harness.project.json"
+[ -f "$REPO_ABS/.harness/harness.project.json" ] \
+  || die1 "профиль проекта отсутствует: $(san "$REPO_ABS")/.harness/harness.project.json (А10: корневой профиль не вход)"
 PROF="$(HARNESS_PROJECT_LAYER_ROOT="$REPO_ABS" bash "$ROOT/scripts/profile_resolver.sh" \
           --repo "$REPO_ABS" 2>/dev/null)" \
   || die1 "профиль битый: bash scripts/profile_resolver.sh --repo $(san "$REPO_ABS") отказал"
