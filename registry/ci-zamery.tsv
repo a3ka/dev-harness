@@ -140,3 +140,4 @@ check:arch-ci-review-223-family-selftest	450	320	0
 check:erstinformation-118-family-selftest	90	11	45827746401
 check:sverka-maketa-123-family-selftest	68	11	45827746401
 check:arch-door-profile-key-226-family-selftest	200	150	0
+check:arch-door-profile-key-226-family-selftest	240	150	0
