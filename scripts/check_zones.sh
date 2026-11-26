@@ -529,10 +529,16 @@ while IFS= read -r nnn; do
   # вербатим, и запись с кавычкой/пробелом/не-ASCII остаётся ОДНОЙ записью. Прежняя
   # форма (`ls-tree --name-only` + `awk`) отдавала C-цитированное имя: файл по нему не
   # находился, тело контракта не читалось, и строки ЗОНА молча выпадали из суда.
+  # СПИСОК ЧИТАЕТСЯ ЦЕЛИКОМ: ранний `break` закрывал трубу, пока `git ls-tree` ещё
+  # писал список, и при `set -o pipefail` код 141 (SIGPIPE) убивал дверь целиком —
+  # а это не «исключение не найдено», а «дверь упала». Печатается ПЕРВЫЙ подходящий
+  # путь (как при `break`), ошибка git остаётся ошибкой (не глотается).
   file_head="$(g ls-tree -z -r --name-only HEAD -- ':(literal)contracts/' 2>/dev/null \
-    | while IFS= read -r -d '' p; do
-        case "$p" in contracts/"$nnn"-*) printf '%s' "$p"; break ;; esac
-      done)"
+    | { first=""; while IFS= read -r -d '' p; do
+          if [ -z "$first" ]; then
+            case "$p" in contracts/"$nnn"-*) first="$p" ;; esac
+          fi
+        done; printf '%s' "$first"; })"
   [ -n "$file_head" ] || continue
   body_head="$(g cat-file -p "HEAD:$file_head" 2>/dev/null || true)"
   [ -n "$body_head" ] || continue
@@ -593,10 +599,13 @@ while IFS= read -r nnn; do
     # Файл контракта замороженного тега — NUL-ТРАНСПОРТ (контракт 210), как у HEAD
     # выше: имя печатается вербатим, запись с кавычкой/пробелом/не-ASCII не теряется
     # и не подменяется C-цитатой.
+    # Список читается целиком (см. выше): ранний `break` рвал трубу и давал SIGPIPE.
     file="$(g ls-tree -z -r --name-only "refs/tags/frozen/contracts/$nnn/$vmax^{commit}" -- ':(literal)contracts/' 2>/dev/null \
-          | while IFS= read -r -d '' p; do
-              case "$p" in contracts/"$nnn"-*) printf '%s' "$p"; break ;; esac
-            done)"
+          | { first=""; while IFS= read -r -d '' p; do
+                if [ -z "$first" ]; then
+                  case "$p" in contracts/"$nnn"-*) first="$p" ;; esac
+                fi
+              done; printf '%s' "$first"; })"
     [ -n "$file" ] || continue
     body="$(g cat-file -p "refs/tags/frozen/contracts/$nnn/$vmax^{commit}:$file" 2>/dev/null || true)"
   fi
