@@ -69,6 +69,10 @@ __OWNER_SCOPES=()
 __OWNER_ACTORS=()
 __OWNER_UNTILS=()
 declare -A __OWNER_SEEN=()
+# Индекс строк по паре (ключ, SHA): решение ищется за O(1), а не перебором всех
+# строк на каждый запрос (в дверях запросов десятки тысяч на прогон — перебор
+# делал дверь кратно медленнее прежней, в коде стоявшей «case»-списком).
+declare -A __OWNER_INDEX=()
 
 # Диагностика невалидного источника — ИМЯ, а не текст: адрес ошибки (файл,
 # строка) должен называть место, иначе отказ нельзя ни найти, ни переиграть.
@@ -86,6 +90,17 @@ __owner_diag() {  # <строка|argument> <причина>
 __owner_arg_diag() {  # <причина>
   __OWNER_ERR="OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:argument: $1"
   printf '%s\n' "$__OWNER_ERR" >&2
+}
+
+# Строка реестра в индексе по паре (ключ, SHA): один SHA может нести несколько
+# путей, поэтому по паре может быть несколько строк — номера идут списком.
+__owner_index_add() {  # <ключ> <sha> <номер строки>
+  local ix="$1"$'\t'"$2"
+  if [ -n "${__OWNER_INDEX[$ix]+set}" ]; then
+    __OWNER_INDEX[$ix]="${__OWNER_INDEX[$ix]} $3"
+  else
+    __OWNER_INDEX[$ix]="$3"
+  fi
 }
 
 # ── грамматика полей (И2) ─────────────────────────────────────────────────────
@@ -230,6 +245,7 @@ __owner_parse() {  # 0 — источник годен (пуст/отсутст�
   __OWNER_ACTORS=()
   __OWNER_UNTILS=()
   __OWNER_SEEN=()
+  __OWNER_INDEX=()
   if [ -z "$root" ]; then
     __owner_diag argument "корень судимого репозитория не задан"
     return 2
@@ -282,6 +298,7 @@ __owner_parse() {  # 0 — источник годен (пуст/отсутст�
       return 2
     fi
     __OWNER_SEEN["$ident"]=1
+    __owner_index_add "$f1" "$f2" "${#__OWNER_KEYS[@]}"
     __OWNER_KEYS+=("$f1")
     __OWNER_SHAS+=("$f2")
     __OWNER_SCOPES+=("$f3")
@@ -320,7 +337,10 @@ owner_override_has() {  # <ключ> <sha> [путь] [автор] → 0 ест�
   __owner_key_ok "$key"   || { __owner_arg_diag "неизвестный ключ"; return 2; }
   __owner_query_sha_ok "$sha" "$key" || { __owner_arg_diag "неверный SHA"; return 2; }
   __owner_parse || return 2
-  for (( i = 0; i < ${#__OWNER_KEYS[@]}; i++ )); do
+  local ix="$key"$'\t'"$sha"
+  local cands="${__OWNER_INDEX[$ix]-}"
+  [ -n "$cands" ] || return 1
+  for i in $cands; do
     [ "${__OWNER_KEYS[$i]}" = "$key" ] || continue
     [ "${__OWNER_SHAS[$i]}" = "$sha" ] || continue
     # Истёкший срок не применяется; «never» — всегда. Срок ВКЛЮЧИТЕЛЕН: в день
