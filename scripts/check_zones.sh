@@ -250,6 +250,31 @@ command -v mv      >/dev/null 2>&1 || skip "нет mv в доверенном PA
 command -v comm    >/dev/null 2>&1 || skip "нет comm в доверенном PATH — разность судимых и исключённых коммитов нечем считать"
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# РЕШЕНИЯ ВЛАДЕЛЬЦА — ДАННЫЕ, А НЕ SHA-ЛИТЕРАЛЫ В КОДЕ (контракт 228, Ш-3): исторические
+# исключения читает scripts/lib_owner.sh из registry/owner-overrides.tsv. Импорт библиотеки
+# определяет функции и ничего не запускает (ни чтения чужого ROOT, ни CLI).
+if [ -f "$SELF_DIR/lib_owner.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_owner.sh"
+else
+  # БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ЧТЕНИЯ (инструмент 992, проба слабых реализаций и
+  # проба 083 копируют барьер со СВОИМ списком библиотек): молчать о носителе ПОЛНОМОЧИЯ
+  # нельзя. Реестр в судимом дереве ЕСТЬ — ОТКАЗ (fail-closed, И1/И3); реестра нет —
+  # исключений нет (как при пустом файле). Это НЕ второй читатель: файл реестра здесь
+  # не открывается — проверяется только его наличие.
+  owner_override_stub() {  # <has|validate>
+    if [ -e "${ROOT:-}/registry/owner-overrides.tsv" ]; then
+      printf 'OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:0: библиотека чтения реестра недоступна\n' >&2
+      return 2
+    fi
+    if [ "${1:-}" = "validate" ]; then
+      return 0
+    fi
+    return 1
+  }
+  owner_override_has()      { owner_override_stub has; }
+  owner_override_validate() { owner_override_stub validate; }
+fi
 NEXT_ID_LIB=1
 # shellcheck disable=SC1091
 . "$SELF_DIR/next_id.sh"
@@ -370,6 +395,11 @@ git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 || skip "$ROOT не репо�
 git -C "$ROOT" rev-parse --verify HEAD >/dev/null 2>&1 || skip "в $ROOT нет ни одного коммита"
 
 g() { git -C "$ROOT" "$@"; }
+
+# ИСТОЧНИК ПОЛНОМОЧИЯ ПРОВЕРЯЕТСЯ ДО СУДА (контракт 228, И3): битый или нечитаемый
+# реестр — ОТКАЗ, а не «исключений нет». Проверка идёт ДО применения любого
+# исключения, и поздняя ошибка не скрывается ранним совпадением.
+owner_override_validate || exit 1
 
 # 996 (Б-5/Б-9): ЕДИНЫЙ резолв workflowPaths через функцию project_paths_resolve
 # из подключённой выше scripts/next_id.sh (пакет A/Б-5, исправление toy-миров —
@@ -1318,6 +1348,11 @@ while IFS=$'\t' read -r nnn since; do
       # приманку — минт через профильный реестр (`.harness/ledger/contracts.tsv`)
       # краснел «вне зоны». Профильный путь — $_PROFILE_REGISTRY_FILE.
       if [ "$an" = "orchestrator" ] && [ "$f" = "registry/contracts.tsv" ]; then
+        # РЕЕСТР ИСКЛЮЧЕНИЙ (контракт 228, Ш-3): прежние пары (SHA, путь) перенесены 1:1 в
+        # registry/owner-overrides.tsv (ключ check_zones/mint), читает их
+        # scripts/lib_owner.sh; SHA-литералы из кода дверей вынесены в данные (R-0102).
+        # Ниже — ИСТОРИЧЕСКОЕ ОБОСНОВАНИЕ каждой пары (слово владельца, дата) и её путь;
+        # сам SHA каждой пары — в строке реестра по этому пути.
         # ── ГРАНДФАЗЕР: ровно четыре пары (SHA, registry/contracts.tsv),
         # только автор orchestrator; остальные пути судятся обычным порядком.
         # Первые две пары 079/090 — слово владельца 2026-10-08 (d2ba198a),
@@ -1385,22 +1420,22 @@ while IFS=$'\t' read -r nnn since; do
         # «РАЗРЕШИЛ-ВЛАДЕЛЕЦ: scripts/check_zones.sh — grandfather-пара 6eebe030268b624d12feb6a1ba9edc6155abd9a1 /
         # registry/contracts.tsv (REPLACE 208 → tag-object frozen/contracts/208/1 2901957f по существу корректен,
         # внесён PR-маршрутом вне first-parent main; принятие риска только этой пары).»
-        case "$c" in
-          78bae300867ffce3cfce0ae20768fd8658e97e5a|8ce382ae8260cdc18e9dae9b736070b4ed19df56|7f54f1f60bea573487da5ba2f2eb0603a05b1df3)
-            skip_path=1
-            continue
-            ;;
-          8f1c25f011921721934d870914f562f9f3ff815c|8c734d93b91fb3ff38528d6591d519a5145de325|6b3ab6281437cb2f62595dbfe30d9a7e33eff1ca|eb5df0064ac94551cc361e466e991f8099c0fcca|c663dd0fb0b233e56368707aef6940baaf254a30|56f62ed687a6acde05d2e1af76cf6a2ac489a45e|80ea54402c91c9f4ac6791fc10f09371623a5b70|bcd5b796a1e9328ba9440b358ea1f7e0068d8fec|fd81f057a709e1a7751bda285022fbd522c6f747|6dbee81755ac83f6d79fa649613a1e664bfae801|4ed2d2172b4e0a36bda87f38cfe73c252a1c2546|a72ee9069d00ab73abb418be99a0f1d9f53ae70d|6eebe030268b624d12feb6a1ba9edc6155abd9a1)
-            skip_path=1
-            continue
-            ;;
-        esac
+        # МИНТ-ИСКЛЮЧЕНИЯ ПЕРЕНЕСЕНЫ В ДАННЫЕ (контракт 228, Ш-3): пары лежат в
+        # registry/owner-overrides.tsv (ключ check_zones/mint), читает их
+        # scripts/lib_owner.sh. Автор коммита передаётся читателю: решение по
+        # конкретному актору не применяется к чужому автору.
+        if owner_override_has check_zones/mint "$c" "$f" "$an"; then
+          skip_path=1
+          continue
+        fi
         # Дельта коммита по этому пути vs родитель.
         if g rev-parse --verify --quiet "${c}^" >/dev/null 2>&1; then
           mint_diff="$(g diff -U0 "${c}^" "$c" -- "$_PROFILE_REGISTRY_FILE" 2>/dev/null || true)"
         else
           # Самый первый коммит: дельта против пустого дерева.
-          mint_diff="$(g diff -U0 $(g rev-parse --verify 4b825dc642cb6eb9a060e54bf899d15f3f938a82) "$c" -- "$_PROFILE_REGISTRY_FILE" 2>/dev/null || true)"
+          # Пустое дерево — КОНСТАНТА GIT, а не разрешение владельца: вычисляется
+          # plumbing'ом (SHA-литерал в двери не живёт — контракт 228, R-0102).
+          mint_diff="$(g diff -U0 "$(g hash-object -t tree --stdin </dev/null)" "$c" -- "$_PROFILE_REGISTRY_FILE" 2>/dev/null || true)"
         fi
         hunk_body="$(printf '%s\n' "$mint_diff" | awk '/^@@/ { h=1; next } /^diff / { h=0 } h')"
         mint_add="$(printf '%s\n' "$hunk_body" | awk '/^\+/ { c++ } END { print c+0 }')"
@@ -1560,7 +1595,10 @@ while IFS=$'\t' read -r nnn since; do
           fi
           # Единственное допущение (слово владельца 2026-11-15 через консультанта, шаг 2 из 2): 148 v4 вытеснена
           # v5 до публикации — догон строки реестра 148 идёт с v3 прямо на v5 (та же ancestor-мера).
-          if [ "$old_ok" -eq 0 ] && [ "$add_nnn" = "148" ] && [ "$vmax" = "5" ]; then
+          # Допущение пропуска версии — ДАННЫЕ (контракт 228, Ш-3): строка
+          # check_zones/skip-version в registry/owner-overrides.tsv (область
+          # contracts/148/4), читает её scripts/lib_owner.sh.
+          if [ "$old_ok" -eq 0 ] && owner_override_has check_zones/skip-version - "contracts/$add_nnn/$((vmax - 1))" && [ "$vmax" = "5" ]; then
             ref_skip="refs/tags/frozen/contracts/148/3"
             tag_commit_skip="$(g rev-parse --verify --quiet "${ref_skip}^{commit}" 2>/dev/null || true)"
             if [ -n "$tag_commit_skip" ] \
@@ -1593,6 +1631,15 @@ while IFS=$'\t' read -r nnn since; do
         printf '%s\n' "$f" >> "$TMP/process_excluded"
         continue
       fi
+      # ПРОЦЕССНЫЕ ИСКЛЮЧЕНИЯ ПЕРЕНЕСЕНЫ В ДАННЫЕ (контракт 228, Ш-3): пары лежат в
+      # registry/owner-overrides.tsv (ключ check_zones/process), читает их
+      # scripts/lib_owner.sh. Автор коммита передаётся читателю: решение по конкретному
+      # актору не применяется к чужому автору. Области прежние — основание каждой
+      # пары расписано в комментариях ниже (слово владельца).
+      if owner_override_has check_zones/process "$c" "$f" "$an"; then
+        printf '%s\n' "$f" >> "$TMP/process_excluded"
+        continue
+      fi
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-09 — добавлен ЧЕТВЁРТЫЙ SHA
       # 0678a94962bd86aaea6d79883e02dd9dd56087a6, преждевременный ленд wip/091/architect) ──
       # Один SHA, автор orchestrator: батарея 091 (architect+implementer+reviewer) была
@@ -1606,12 +1653,6 @@ while IFS=$'\t' read -r nnn since; do
       # одного SHA (минт-блок 7f54f1f6 покрыт grandfather'ом выше, в форме REPLACE для
       # registry/contracts.tsv; is_process_file покрывает docs/handoff-archive/ и .review/
       # для 5635dcd/5ea1e2f6/230924c9/a5c4eecc — четыре остальных SHa батча 091).
-      case "$c" in
-        0678a94962bd86aaea6d79883e02dd9dd56087a6)
-          printf '%s\n' "$f" >> "$TMP/process_excluded"
-          continue
-          ;;
-      esac
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-09 ~16:00 UTC, передано
       # консультантом — коммит 81e6e252074f931fed5df2776b1a5309eebd3f13,
       # forks/094-zona-gap-81e6e252-flat-commit.md,
@@ -1625,12 +1666,6 @@ while IFS=$'\t' read -r nnn since; do
       # общая проверка 'зона автора' ниже красит FAIL на путях этой батареи. Допущение —
       # ТОЛЬКО для ЭТОГО одного SHA; других коммитов и путей не исключать, ЗОНА architect
       # и ЗОНА orchestrator не расширяются (слово владельца дословно, см. тело коммита).
-      case "$c" in
-        81e6e252074f931fed5df2776b1a5309eebd3f13)
-          printf '%s\n' "$f" >> "$TMP/process_excluded"
-          continue
-          ;;
-      esac
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-09 ~18:40 UTC, передано
       # консультантом — коммит b6daee0a0205d1e1008948e4332781dd9d10dd34,
       # путь contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md) ──
@@ -1649,54 +1684,14 @@ while IFS=$'\t' read -r nnn since; do
       # Один SHA 398d4f61, автор consultant, ОДИН путь forks/093-ops-granica-oracle-074-pin-stale.md:
       # оркестратор перенёс отметку ОТВЕЧЕНО форка вместе с вердиктами консультанта под автором
       # consultant. Других коммитов и путей не исключать, зоны не расширять.
-      case "$c" in
-        398d4f61fb2fbb48e71ca547eee05fbc4bc6fc20)
-          case "$f" in
-            forks/093-ops-granica-oracle-074-pin-stale.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-      esac
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-12, канал консультанта) ──
       # Один SHA 056be22d, автор architect, ОДИН путь registry/plan.tsv: регистрация 097/098
       # нарезки этапа 3 прямым коммитом в main вне зоны architect; удалённые им по ошибке строки
       # 095/096 восстановлены e80f9ac1. Других коммитов и путей не исключать, зоны не расширять.
-      case "$c" in
-        056be22d116da8f0e26b155534f16b7d7e2f969a)
-          case "$f" in
-            registry/plan.tsv)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-      esac
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-12, канал консультанта) ──
       # Один SHA 8c734d93, автор orchestrator: заморозка 098 перенесла в main батарею 098, побайтово
       # равную frozen/contracts/098/1, flat-коммитом под чужой identity. Только fixtures/_krasnye_098.sh
       # и fixtures/dokazatelstva_098/; registry/contracts.tsv — в registry-списке выше. Зоны не расширять.
-      case "$c" in
-        8c734d93b91fb3ff38528d6591d519a5145de325)
-          case "$f" in
-            fixtures/_krasnye_098.sh|fixtures/dokazatelstva_098/*)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-      esac
-      case "$c" in
-        b6daee0a0205d1e1008948e4332781dd9d10dd34)
-          case "$f" in
-            contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-      esac
       # ── ГРАНДФАЗЕР (узкий, слово владельца 2026-10-14, канал консультанта,
       # forks/docs-owner-zone-gap-cb5c070c.md) ──
       # Один SHA cb5c070c, автор orchestrator, ОДИН путь
@@ -1706,71 +1701,10 @@ while IFS=$'\t' read -r nnn since; do
       # exact-SHA+exact-path, без переписывания истории, без исключения остальных
       # путей этого коммита, без общего паттерна docs/owner/*.md, без расширения
       # ЗОНА. Других коммитов и путей не исключать, зоны не расширять.
-      case "$c" in
-        cb5c070cf3d7a03e09fc5e327ccdacc753103863)
-          case "$f" in
-            docs/owner/2026-10-14-razblokirovka-093-v4-l4-l5.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
         # Слово владельца 2026-10-25 (канал консультанта, HANDOFF «ЗАПРОС КОНСУЛЬТАНТУ» ~17:30 UTC):
         # a99ef2dc внёс строки 138/139 в registry/plan.tsv по слову владельца 25.10 ~16:05, 990d3706
         # регенерировал блок ROADMAP.md после них; оба — оркестратор вне зоны. Только эти два SHA и
         # ровно их пути; остальные пути этих коммитов судятся как обычно, зоны не расширяются.
-        a99ef2dc3715233d22f3e16e8d6b1dc9b602b75f)
-          case "$f" in
-            registry/plan.tsv)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-        990d37068181f869b0e751a12022e0b25592e2bb)
-          case "$f" in
-            ROADMAP.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-        # Слово владельца 2026-10-15 (forks/n283-check-zones-rescue-docs-owner.md): Н-283 рецидив №3 —
-        # 868d386f создал docs/owner-файл (оркестратор вне зоны), 7ed4a89c удалил его по указанию
-        # консультанта. Только эти два SHA и этот путь; остальные пути этих коммитов судятся как обычно.
-        868d386f146781af18db40be08b94bf7c2d12dfb|7ed4a89c2f03fe554d8809358bf60a64e2a48e5c)
-          case "$f" in
-            docs/owner/2026-10-15-complior-mob-reshenija.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-        # слово владельца 2026-10-30 ~16:45 (мандат консультанту), консультант ~18:00; строка плана 149 по слову владельца 29.10/30.10
-        de609555d63c4a272d49ab6b7525668eccd5829c)
-          case "$f" in
-            ROADMAP.md|registry/plan.tsv)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-        # Слово владельца 2026-11-05 ~01:50 Berlin (канал консультанта, «убедись, что это так. Если да, то А»;
-        # Н-416): черновые коммиты architect контракта 161 до заморозки — тег id/CONTRACT/161 при минте
-        # указал на локальный коммит 15e32aa0 вне истории (черновик 160), поэтому draft-признание (023 iv,
-        # рука Б) их не узнаёт. Только эти два SHA и ровно путь контракта 161; fixtures/SPEC этих коммитов
-        # судятся как обычно, зоны не расширяются. Причину (порядок номер → черновик → пин) чинит предмет 161.
-        # Слово владельца 2026-11-05 ~16:06 UTC (канал консультанта, ««да» на 1, 2, 4 и (i)», п.4): та же
-        # причина для черновых коммитов architect суженного 161a (PR #525) — ровно пять SHA, тот же путь.
-        82421bcc35143112978313fb7f801bc85d010322|1c787a9d5429f751258a2ee311ce3dc058cee2bd|0bf2fecf58ed5e74cfa42b257d0877a8efc2743d|af90be5eb1b8c26e6947799fb6e1faf34524e861|563807ddc2eb23d5ca29054fd5fa1aa10cb09da9|3d0c29ac64ea13e6ad894672f4239c311191b8cc|b99c667be138f344906b352ea5a6d510f11473a4)
-          case "$f" in
-            contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md)
-              printf '%s\n' "$f" >> "$TMP/process_excluded"
-              continue
-              ;;
-          esac
-          ;;
-      esac
       inside=1
       while IFS= read -r p; do
         case "$p" in
