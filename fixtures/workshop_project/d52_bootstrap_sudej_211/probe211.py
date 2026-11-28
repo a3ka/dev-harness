@@ -1239,6 +1239,38 @@ def kejsy():
                     k_uchet_ne_izmenen(m, do, 'закрытие учёт')]
         return case
 
+    def zakrytie_granicy(done=False):
+        def case(m, door):
+            for n in ('081', '082', '084'):
+                m.start(n, 'Live' + n)
+                if done:
+                    r = m.git(['tag', 'done/contracts/%s/1' % n])
+                    assert r.returncode == 0, r.stderr
+            registry = m.repo / 'registry'
+            if done:
+                (registry / 'closed-without-done.tsv').mkdir()
+                expected = (0, bajty(''.join(
+                    'UCHET\tdev-harness\t%s\tharness\tLive%s\trabochij\tdone\n' % (n, n)
+                    for n in ('081', '082', '084'))
+                    + 'GRP\tharness\t0\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'), b'')
+            else:
+                registry.rename(m.repo / 'real-registry')
+                (m.repo / 'real-registry/closed-without-done.tsv').write_text(
+                    '084\tclosed\n', encoding='utf-8')
+                registry.symlink_to('real-registry', target_is_directory=True)
+                expected = (1, b'', bajty(
+                    'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'))
+            # Оракул и учёт в памяти до запуска; stdout целиком, без ложного GRP.
+            do = m.ledger.read_bytes()
+            r = run(['bash', str(door), '--uchet', '--sostojanie', str(m.sost),
+                     '--zhurnaly', str(m.zhurnaly), '--repo', str(m.repo)],
+                    cwd=str(KOREN))
+            return [k_rc(r, expected[0], 'закрытие граница'),
+                    k_stdout(r, expected[1], 'закрытие граница'),
+                    k_text(r, expected[2], 'закрытие граница'),
+                    k_uchet_ne_izmenen(m, do, 'закрытие граница')]
+        return case
+
     reg('b01-bootstrap-adversary',
         'тег /1 на предке, байты равны, строки на main нет — адверсарий без предупреждения',
         b01)
@@ -1433,6 +1465,10 @@ def kejsy():
         zakrytie(spawn=True, nedostupen='escape'))
     reg('b72-zakryt-proektnyj-katalog-otkaz', 'R-0210: проектный каталог вместо реестра — именованный отказ',
         zakrytie(registry='.harness/registry', spawn=True, nedostupen='directory'))
+    reg('b73-zakryt-posle-done', 'R-0210 Б-1: done исключает три START до чтения недоступного реестра',
+        zakrytie_granicy(done=True))
+    reg('b74-zakryt-roditel-ssylka', 'R-0210 Б-2: ссылка registry внутри репо — отказ без GRP',
+        zakrytie_granicy())
     return K
 
 
@@ -1447,6 +1483,14 @@ ZAKRYT_PROVERKA = '''    if predmet_zakryt "${s#*/}"; then
     else
       case "$?" in 1) ;; *) return 2 ;; esac
     fi
+'''
+
+ZAKRYT_RODITELI = '''      d="${f%/*}"
+      while [ "$d" != "$koren" ]; do
+        case "$d" in "$koren"/*) ;; *) return 2 ;; esac
+        [ ! -L "$d" ] && [ -d "$d" ] && [ -x "$d" ] || return 2
+        d="${d%/*}"
+      done
 '''
 
 
@@ -1626,6 +1670,12 @@ STAB_MUTACII = {
     'st72-zakryt-oshibka-kak-net': lambda t: _mut(
         t, '      case "$?" in 1) ;; *) return 2 ;; esac',
         '      : # rc 2 ошибочно считается отсутствием закрытия'),
+    'st73-zakryt-do-done': lambda t: _mut(
+        t, '    predmet_done "${s#*/}" && continue\n'
+        '    na_pauze "${s#*/}" && continue\n' + ZAKRYT_PROVERKA,
+        '    na_pauze "${s#*/}" && continue\n' + ZAKRYT_PROVERKA
+        + '    predmet_done "${s#*/}" && continue\n'),
+    'st74-zakryt-roditel-ssylka': lambda t: _mut(t, ZAKRYT_RODITELI, ''),
 }
 
 STAB_VHOD = {
@@ -1686,6 +1736,8 @@ STAB_VHOD = {
                                  'b70-zakryt-bitaja-ssylka-otkaz',
                                  'b71-zakryt-pobeg-otkaz',
                                  'b72-zakryt-proektnyj-katalog-otkaz'],
+    'st73-zakryt-do-done': ['b73-zakryt-posle-done'],
+    'st74-zakryt-roditel-ssylka': ['b74-zakryt-roditel-ssylka'],
 }
 STAB_VHOD['st57-ordered-by-name-only'].append('b54-d52-ravnye-katalogi-prefiks')
 PRODUCTION_STABY = frozenset(imja for imja in STAB_MUTACII
@@ -2080,7 +2132,7 @@ def main():
                     problemy = prognot_kletku(kfn, dvor)
                     if problemy:
                         pojmali.append(vhod)
-                    if imja.startswith(('st70-', 'st71-', 'st72-')):
+                    if imja.startswith(('st70-', 'st71-', 'st72-', 'st73-', 'st74-')):
                         print('ZAKRYT STAB %s VХOD %s RC %d' %
                               (imja, vhod, 1 if problemy else 0))
                         if not problemy:
