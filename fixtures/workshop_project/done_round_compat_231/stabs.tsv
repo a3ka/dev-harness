@@ -67,3 +67,6 @@ stabs/config-fail-open/done_contract.sh	config-control
 stabs/config-schema-ignored/done_contract.sh	config-version
 stabs/config-schema-ignored/done_contract.sh	config-control
 stabs/scripts-only/install.py	install224-independent
+stabs/quoted-carriers/done_contract.sh	review-unicode-digit-second
+stabs/quoted-carriers/done_contract.sh	review-cr-name
+stabs/config-duplicate-accepted/done_contract.sh	config-duplicate-key
