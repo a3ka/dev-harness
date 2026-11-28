@@ -99,6 +99,8 @@ R0191 добавляет ровно исключение И-1а: аутенти�
 
 Безопасность F: `F --preflight` только вычисляет пути без hook/door и возвращает rc 0 лишь когда физические sessionFile, state, journal и родитель временного event остаются внутри собственного одноразового мира. Проверяется strict realpath существующего пути либо ближайшего существующего родителя; ошибка/внешняя ссылка/внешний первый `/zones/` → rc 2 `UNSAFE_SESSION_ROOT` до субъекта. Та же проверка обязательна непосредственно перед каждым hook-вызовом. Под внешним `/zones/` integration/model/stabs — NOT_RUN; checkpoint не требует небезопасного прогона. Операторские cwd/argv после обычной 037 — в СДАЧА.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/140-odin-agent-na-predmet.md
+
 ## Зоны и исполнители
 
 ЗОНА architect: contracts/140-odin-agent-na-predmet.md fixtures/workshop_project/odin_agent_140/
@@ -237,3 +239,4 @@ R0191 добавляет ровно исключение И-1а: аутенти�
 
 Измеренные результаты, команды и процессная рефлексия — в СДАЧА-файле; отсутствие прогона означает NOT_RUN, не зелёный pre_critic. Последовательность: полная готовность среды → pre_critic → совмещённый critic → freeze → implementer → adversary → reviewer → проводка/done оркестратором. Кандидат архитектора не объявляет production/runtime-потребитель реализованным.
 
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
