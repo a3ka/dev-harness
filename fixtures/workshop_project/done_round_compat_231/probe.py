@@ -66,7 +66,18 @@ REVIEW_WORLDS = {
     'lf-ascii-name': ([('v1', 'accept', None), ('v1\nx', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
     'nonutf8-name': ([('v1', 'accept', None), ('v\udcff', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
 }
+ADVERSARY_WORLDS = {
+    name: REVIEW_WORLDS[name]
+    for name in ('lf-name', 'lf-ascii-name', 'nonutf8-name')
+}
+ADVERSARY_WORLDS['cr-name'] = (
+    [('v1', 'accept', None), ('@cr\r-v2', 'accept', None)],
+    1, 'VERDICT_ROUND_INVALID')
+ADVERSARY_WORLDS['parallel-accept'] = (
+    [('v1', 'accept', None), ('v2', 'accept', None)], 0, '')
 BYTE_NAME_CASES = ('review-lf-name', 'review-lf-ascii-name', 'review-nonutf8-name')
+BYTE_NAME_CASES += tuple('adversary-' + name for name in ADVERSARY_WORLDS
+                         if name != 'parallel-accept')
 PRODUCTS = {
     'product-station': ('ПРОДУКТ: станция', 0, ''),
     'product-live215': ('ПРОДУКТ: станция.', 0, ''),
@@ -99,6 +110,7 @@ CASES += CONFIG_CASES
 CASES += ('config-version', 'config-control')
 CASES += install224.CASES
 CASES += tuple('review-' + name for name in REVIEW_WORLDS)
+CASES += tuple('adversary-' + name for name in ADVERSARY_WORLDS)
 
 
 def blob(ref, path):
@@ -127,7 +139,8 @@ def make_world(work, case):
         line, expected, marker = PRODUCTS[case]
         body = body.replace('ПРОДУКТ: станция', line)
     else:
-        entries, expected, marker = (REVIEW_WORLDS if name in REVIEW_WORLDS else WORLDS)[name]
+        role_worlds = ADVERSARY_WORLDS if role == 'adversary' else REVIEW_WORLDS
+        entries, expected, marker = (role_worlds if name in role_worlds else WORLDS)[name]
     if case == 'product-live215':
         target = 'contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md'
         body = blob('frozen/contracts/215/1^{commit}', target)

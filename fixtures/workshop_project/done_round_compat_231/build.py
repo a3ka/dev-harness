@@ -10,6 +10,7 @@ ROOT = HERE.parents[2]
 BASE = '568f0ea63271e3461b574105cba8faec7563a8fd'
 PRODUCTION_BASE = 'bf342bc1776db1ca0fbb376c990897f1ace4fda7'
 LINE_CARRIERS_BASE = '81be45ff8293a0045727d726b92bf6213e41fef3'
+ROLE_CARRIERS_BASE = '186d524e9d660c1099ad74fba03be64a17b0c648'
 NAME_GUARD = '''# Reject unrepresentable candidates before any line-oriented filtering.
 _validate_carrier_names() {
   python3 - "$ROOT" "$1" "$NNN" "$2" <<'PY_CARRIER_NAMES'
@@ -55,6 +56,10 @@ PRODUCTION_STABS = {
     'quoted-carriers': ['review-unicode-digit-second', 'review-cr-name'],
     'config-duplicate-accepted': ['config-duplicate-key'],
     'line-carriers': ['review-lf-name', 'review-lf-ascii-name', 'review-nonutf8-name'],
+    'names-review-only': ['adversary-lf-name', 'adversary-lf-ascii-name',
+                          'adversary-nonutf8-name', 'adversary-cr-name'],
+    'names-adversary-only': ['review-lf-name', 'review-lf-ascii-name',
+                             'review-nonutf8-name'],
 }
 LOAD = '''# 231: installation HEAD is authoritative, never author cwd/index/environment.
 _forms_root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "done: DONE_FORMS_CONFIG"
@@ -229,6 +234,12 @@ def main():
     for name, cases in PRODUCTION_STABS.items():
         if name == 'line-carriers':
             mutant = blob(LINE_CARRIERS_BASE, 'scripts/done_contract.sh').decode()
+        elif name in ('names-review-only', 'names-adversary-only'):
+            mutant = blob(ROLE_CARRIERS_BASE, 'scripts/done_contract.sh').decode()
+            call = ('  _validate_carrier_names "$_adir/" adversary || exit 1\n'
+                    if name == 'names-review-only' else
+                    '_validate_carrier_names "${_PROFILE_VERDICTS_DIR%/}/" review || exit 1\n')
+            mutant = one(mutant, call, '')
         else:
             mutant = repair_policy(production) if name == 'quoted-carriers' else repair_names(production)
         path = 'stabs/' + name + '/done_contract.sh'
@@ -241,7 +252,7 @@ def main():
         dest = HERE / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
-    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'line_carriers_base': LINE_CARRIERS_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
+    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'line_carriers_base': LINE_CARRIERS_BASE, 'role_carriers_base': ROLE_CARRIERS_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
     (HERE / 'stabs.tsv').write_text(''.join(x['stab'] + '\t' + x['case'] + '\n' for x in links))
     print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + len(PRODUCTION_STABS) + 1, 'SVJAZI', len(links))
 
