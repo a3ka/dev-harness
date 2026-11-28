@@ -70,3 +70,6 @@ stabs/scripts-only/install.py	install224-independent
 stabs/quoted-carriers/done_contract.sh	review-unicode-digit-second
 stabs/quoted-carriers/done_contract.sh	review-cr-name
 stabs/config-duplicate-accepted/done_contract.sh	config-duplicate-key
+stabs/line-carriers/done_contract.sh	review-lf-name
+stabs/line-carriers/done_contract.sh	review-lf-ascii-name
+stabs/line-carriers/done_contract.sh	review-nonutf8-name

@@ -62,7 +62,11 @@ WORLDS = {
 REVIEW_WORLDS = {
     'unicode-digit-second': ([('v1', 'accept', None), ('v\u0661', 'accept', None)], 1, 'VERDICT_ROUND_MISSING'),
     'cr-name': ([('v1\r', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
+    'lf-name': ([('v1', 'accept', None), ('v\u0661\nx', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
+    'lf-ascii-name': ([('v1', 'accept', None), ('v1\nx', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
+    'nonutf8-name': ([('v1', 'accept', None), ('v\udcff', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
 }
+BYTE_NAME_CASES = ('review-lf-name', 'review-lf-ascii-name', 'review-nonutf8-name')
 PRODUCTS = {
     'product-station': ('ПРОДУКТ: станция', 0, ''),
     'product-live215': ('ПРОДУКТ: станция.', 0, ''),
@@ -186,6 +190,9 @@ def make_world(work, case):
     elif marker.startswith('VERDICT_ROUND_'):
         # Duplicate adds a key before the path; validate the whole diagnostic grammar.
         marker = 'done: ' + marker + ': ' + role + ': '
+        if case in BYTE_NAME_CASES:
+            # Freeze the entire byte-exact path before invoking the subject.
+            marker += paths[-1]
     elif marker == 'GRAMMAR':
         marker = 'done: строка ПРОДУКТ: вне грамматики: ' + PRODUCTS[case][0]
     elif marker == 'EXTERNAL':
@@ -277,8 +284,11 @@ def suite(carrier, cases, label, tools_repo, installer=None):
             errors = []
             if result.returncode != expected:
                 errors.append('RC')
-            stderr = result.stderr.decode()
-            if marker.startswith('done: VERDICT_ROUND_'):
+            stderr = result.stderr.decode(errors='surrogateescape')
+            if case in BYTE_NAME_CASES:
+                if result.stderr != (marker + '\n').encode(errors='surrogateescape'):
+                    errors.append('DIAGNOSIS')
+            elif marker.startswith('done: VERDICT_ROUND_'):
                 tail = r'[0-9]+: ' if 'DUPLICATE' in marker else ''
                 pattern = re.escape(marker) + tail + r'(?:\.harness/)?verdicts/' + case.split('-', 1)[0] + r'/contracts-[0-9]{3}-[^/\n]+\.md\n'
                 if not re.fullmatch(pattern, stderr):

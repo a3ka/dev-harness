@@ -431,6 +431,32 @@ work_blob="$(cd "$ROOT" && git hash-object -- "$TARGET_REL")"
 # свежий по номеру круга (224). Первая строка → trim + case-fold → равенство
 # `accept` (НЕ префикс; «Acceptance criteria met», «accepted» → вне грамматики).
 # ОДНОВРЕМЕННО: первая строка ОБЯЗАНА быть `ACCEPT` | `FAIL` | `ESCALATE`.
+# Reject unrepresentable candidates before any line-oriented filtering.
+_validate_carrier_names() {
+  python3 - "$ROOT" "$1" "$NNN" "$2" <<'PY_CARRIER_NAMES'
+import os
+import subprocess
+import sys
+
+root, directory, number, role = sys.argv[1:]
+prefix = os.fsencode(directory.rstrip("/") + "/contracts-" + number + "-")
+names = subprocess.run(["git", "-C", root, "ls-tree", "-r", "--name-only", "-z",
+                        "HEAD", "--", directory.rstrip("/") + "/"],
+                       capture_output=True, check=True).stdout.split(b"\0")
+for path in names:
+    if not path.startswith(prefix) or not path.endswith(b".md") or b"/" in path[len(prefix):]:
+        continue
+    try:
+        path.decode("utf-8")
+        invalid = b"\n" in path or b"\r" in path
+    except UnicodeDecodeError:
+        invalid = True
+    if invalid:
+        sys.stderr.buffer.write(b"done: VERDICT_ROUND_INVALID: " + role.encode() + b": " + path + b"\n")
+        sys.exit(1)
+PY_CARRIER_NAMES
+}
+_validate_carrier_names "${_PROFILE_VERDICTS_DIR%/}/" review || exit 1
 vmax=0
 vfiles="$(cd "$ROOT" && git ls-tree -r --name-only -z HEAD -- "${_PROFILE_VERDICTS_DIR%/}/" 2>/dev/null | while IFS= read -r -d '' _carrier; do printf '%s\n' "$_carrier"; done | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
 if [ -z "$vfiles" ]; then
@@ -934,6 +960,7 @@ fi
 afresh=""
 if [ "$risk_class" = "рисковый" ]; then
   _adir="${_PROFILE_VERDICTS_DIR%/review}/adversary"
+  _validate_carrier_names "$_adir/" adversary || exit 1
   _afiles="$(cd "$ROOT" && git ls-tree -r --name-only -z HEAD -- "$_adir/" 2>/dev/null | while IFS= read -r -d '' _carrier; do printf '%s\n' "$_carrier"; done | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
   if [ -z "$_afiles" ]; then
     die "done: предмет рисковый, accept адверсария не найден: $_adir/contracts-$NNN-*.md"
