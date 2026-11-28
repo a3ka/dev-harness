@@ -1,8 +1,30 @@
 # СДАЧА 231 — формы done из закоммиченного конфига (R-0162)
 
-ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиление по FAIL Adv231 (Unicode/CR-имена носителей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежний исправительный круг сохранены ниже.
+ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиления по FAIL Adv231/Adv231b (Unicode/CR/LF/не-UTF-8 имена носителей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежние исправительные круги сохранены ниже.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-231-v1.md
+
+## Усиление по FAIL Adv231b, вызов 2
+
+База: 81be45ff8293a0045727d726b92bf6213e41fef3. Вердикт fcbf13aff:verdicts/adversary/contracts-231-impl-v2.md прочитан целиком. По task-architect231y.md добавлены ровно три клетки; frozen, production, прежние 102 клетки и их ожидания не меняются. Граница задания: LF, CR и не-UTF-8 имена непосредственных HEAD-кандидатов дают именованный отказ без тега; нормализации имён нет. Другие классы имён не добавлены.
+
+| Новая клетка | Второй параллельный accept-носитель того же OBJECT, рядом с impl-v1.md | Ожидание | Production до ремонта |
+| --- | --- | --- | --- |
+| review-lf-name | impl-v١\<LF\>x.md, U+0661 и реальный LF | rc 1, VERDICT_ROUND_INVALID, тега нет | RAW_RC 0; RC,DIAGNOSIS,TAG_ON_REFUSAL |
+| review-lf-ascii-name | impl-v1\<LF\>x.md, ASCII и реальный LF | rc 1, VERDICT_ROUND_INVALID, тега нет | RAW_RC 0; RC,DIAGNOSIS,TAG_ON_REFUSAL |
+| review-nonutf8-name | impl-v\<FF\>.md, настоящий байт 0xFF | rc 1, VERDICT_ROUND_INVALID, тега нет | RAW_RC 0; RC,DIAGNOSIS,TAG_ON_REFUSAL |
+
+Шов — прежний настоящий CLI. Path создаётся штатным Path с filesystem surrogateescape для FF; содержимое файла, Git-коммиты и параллельность носителей настоящие. Ожидание полного пути снимается в make_world до субъекта; для трёх новых клеток stderr сравнивается побайтово с целой именованной диагностикой, включая LF/FF в поле пути. Старый оракул остальных клеток сохранён; decode(surrogateescape) не теряет байты.
+
+Н-39: новый stabs/line-carriers/done_contract.sh — точный production на line_carriers_base 81be45ff8293a0045727d726b92bf6213e41fef3 с построчным конвейером после NUL-чтения. build.py PRODUCTION_STABS связывает его с каждой новой клеткой отдельно; source.json и stabs.tsv генерируются из этого кода. Прежние стабы/связи сохранены.
+
+Честный reference до построчного фильтра проверяет полные NUL-пути кандидатов: UTF-8 decoding и отсутствие LF/CR; отказ VERDICT_ROUND_INVALID печатает исходные байты пути без нормализации. Одинаковая проверка подключена к review/adversary. Одноразовый минимальный патч production доказан через probe.suite, затем отменён `git checkout -- scripts/done_contract.sh`: новые три клетки GREEN RAW_RC 1; review-v-no-call/review-bare/config-equivalent GREEN RAW_RC 0; прежние review-unicode-digit-second/review-cr-name GREEN RAW_RC 1. SCOPED after: 8 клеток, 0 красных; before: 3 клетки, 3 красных. Production-патч не сдаётся.
+
+Генератор: NOSITELI 29 STABY 28 SVJAZI 75. Независимый AST/FS/TSV census: OLD_CASES 102 NEW_CASES 105 REMOVED []; прежние значения WORLDS/REVIEW_WORLDS/PRODUCTS/CONFIG_CASES/CONFIG_REFUSALS сохранены; файлов стабов 28, строк TSV 75. --catalog: rc 0, KLETKI 105 STABY 28 SVJAZI 75.
+Один проход каждой команды B: --catalog rc 0 (105/28/75); --model rc 0 (KLETKI 105 KRASNYH 0); --stabs rc 0 (STABY 28 SVJAZI 75 ZHIVYH 0); --sintaksis rc 0 (SINTAKSIS 30 SHELLCHECK 2). Явно заданы PYTHONDONTWRITEBYTECODE=1 и VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck; TMPDIR="$PWD/tmp/scratch-arch231y". Сырые логи: tmp/results-arch231y/{catalog,model,stabs,sintaksis}.{stdout,stderr}, результаты — tmp/results-arch231y/results.json. Полный production --repo и дополнительные регрессы в этом узком круге не запускались.
+
+
+Кандидат наблюдения для main-журнала, без номера и записи из wip: NUL-чтение Git теряет гарантию сохранности имён при последующем переходе к LF-разделителям и локалезависимому grep. Цена — FAIL Adv231b после первого ремонта; источник — verdicts/adversary/contracts-231-impl-v2.md; класс — конструкция представления входа. Закрыто тремя адресными клетками, production-стабом и честным контролем до фильтра. Основной ремонт остаётся implementer.
 
 ## Усиление по FAIL Adv231
 
