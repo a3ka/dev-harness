@@ -35,6 +35,13 @@ if [ "$#" -lt 1 ]; then
   exit 1
 fi
 
+# 231: среда CI — движок jsonschema по пину ops/server/validators.tsv ставится ДО ключей
+# (done-дверь читает конфиг форм через validate_std.sh json); вне CI скрипт ничего не делает,
+# в мирах без скрипта — пропуск. Отказ среды — отказ lane (rc скрипта).
+if [ -f scripts/ci_sreda_jsonschema.sh ]; then
+  bash scripts/ci_sreda_jsonschema.sh || exit $?
+fi
+
 # Сборка индекса ключ→команда в памяти (файл мал, читаем один раз).
 # Контракт 087 И-2: ключи обоих видов (step ∪ legkij) исполняются одинаково —
 # индекс общий. Контракт 083 И-1: грамматика строки «tab/key/weight/command»,
