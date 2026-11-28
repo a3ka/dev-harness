@@ -1,47 +1,54 @@
 accept
 
-OBJECT=de32a4a1774f861cbf00e6e76bd164d5b55a8c8d
+OBJECT=459585a26b5cd8c00aec342b988e3e60c97d4fe3
 
-СУД: repo=dev-harness; предмет=140; фаза=контракт v6/R0191, scoped; роль=critic; вызов=10; модель-план=openai-codex/gpt-6.1-terra; сессия=Crit140R0191Scoped10; модель-факт=openai-codex/gpt-6.1-terra; SHA=de32a4a1774f861cbf00e6e76bd164d5b55a8c8d; предыдущий=verdicts/critic/contracts-140-v6.md (FAIL, вызов 9, OBJECT 880ed662d7e531d9ab9ae66c7938dbab2403c1d4); исключение=SANKCIJA station 140 critic de32a4a1774f861cbf00e6e76bd164d5b55a8c8d, слово владельца R-0198.
+СУД: repo=dev-harness; предмет=140; фаза=контракт v6, scoped; роль=critic; вызов=11 (единственный по SANKCIJA консультанта m2816); модель-план=по config/agent_models.json (critic); сессия=Crit140q; модель-факт=openai-codex/gpt-6.1-terra; SHA=459585a26b5cd8c00aec342b988e3e60c97d4fe3; предыдущий=verdicts/critic/contracts-140-v6.md (accept, вызов 10, OBJECT de32a4a1774f861cbf00e6e76bd164d5b55a8c8d); исключение=SANKCIJA консультанта m2816.
 
-Scope: адресная дельта 880ed662..de32a4a, закрытие FAIL9 и зависимый регресс; неизменённые поверхности без нового основания не пересуждены. Автор — architect, не судья. `bash scripts/models_actual.sh --tsv --bind --session Crit140R0191Scoped10` rc 0: две строки `critic openai-codex/gpt-6.1-terra allowed Crit140R0191Scoped10 de32a4a1774f861cbf00e6e76bd164d5b55a8c8d`.
+Scope: только две строки ПОТРЕБИТЕЛЬ и замера 116; автор architect, не судья. `bash scripts/models_actual.sh --tsv --bind --session Crit140q`: rc 0, две строки `critic openai-codex/gpt-6.1-terra allowed Crit140q 459585a26b5cd8c00aec342b988e3e60c97d4fe3`.
 
-FAIL9 К-07/К-04/К-05 закрыт: contracts/140-odin-agent-na-predmet.md:97 относит grammar к досуда, ordinary rc 0 — к периоду после реализации и до done; :175 поручает оркестратору обе физические проводки в одной существующей CI-строке через `&&`. Сдаточный лист :225–249 сохраняет команду ordinary и обязательный 0 как NOT_RUN. `scripts/done_contract.sh:639–654` блокирует done при любом ненулевом rc. Прежние обязательства не изменены: S и production F после реализации не объявлены исполненными, общий D9/D11 не отменён. Составная CI-команда не доказывает исполнение: это поручение на будущее, не утверждение готовности production.
+(а) Нет: `git diff de32a4a1774f861cbf00e6e76bd164d5b55a8c8d 459585a26b5cd8c00aec342b988e3e60c97d4fe3 -- contracts/140-odin-agent-na-predmet.md` и diff родителя показывают только две указанные строки и пустую строку; прежние обязательства, критерии, инварианты, зоны и граница не изменены.
+
+(б) Реальная проба исполнима и честно вызывает заявленный потребитель: `bash scripts/check_consumers.sh "$PWD" contracts/140-odin-agent-na-predmet.md` rc 0, без вывода; `bash scripts/check_spec_ready.sh "$PWD" contracts/140-odin-agent-na-predmet.md` rc 0, `OK`; `cat scripts/consumers.d/*.tsv | wc -l` вывод `6`. Однако не все заданные мутации красны: `true` проходит, см. ниже.
+
+(в) Добавленная строка не маскирует проверенный красный census: замена заявленного 6 на 7 при сохранении строки потребителя даёт spec-ready rc 1. Другие ноги зелёны по допуску задания; лично pre_critic, precision-gate и doc-preflight не перезапускались.
+
+СОВЕТ contracts/140-odin-agent-na-predmet.md:102 — замена настоящей пробы на `true` проходит существующий check_consumers; он исполняет произвольную указанную команду и проверяет её rc, а не факт запуска потребителя (`scripts/check_consumers.sh:357-388`). Это наблюдаемая слабость прежнего механизма 038, не обман предъявленной реальной пробы и не новое обязательство/изменение гейта в этой дельте; отдельно передать владельцу механизма. Результат нельзя описывать как «все три мутации красные».
 
 ## Карта классов
 
-К-01: без изменений с вызова 9 — повторный pre_critic не запускался по заданию; операторский pre_critic rc 0 сообщён заданием.
-К-02: без изменений с вызова 9 — sourceCanon=null.
-К-03: чисто — вход: contracts/140-odin-agent-na-predmet.md:97,175 и неизменённый инвариант 1а, D9/D11.
-К-04: чисто — вход: contracts/140-odin-agent-na-predmet.md:170–175; мутация remove-F ниже красная.
-К-05: чисто — вход: contracts/140-odin-agent-na-predmet.md:97 и sdacha_140_r0191.md:225–249.
-К-06: без изменений с вызова 9.
-К-07: чисто — вход: фазы :97,175, run_ci_lane.sh:88–92 и done_contract.sh:639–654; мутация ниже.
-К-08: без изменений с вызова 9 — новая дельта не изменяет модель или стабы.
-К-09: без изменений с вызова 9.
-К-10: без изменений с вызова 9.
-К-11: без изменений с вызова 9.
-К-12: без изменений с вызова 9.
-К-13: без изменений с вызова 9 — новые секреты не заявлены.
-К-14: чисто — честная составная проводка зелена в изолированном испытании ниже.
-К-15: чисто — вход: единственная существующая строка registry/ci-steps.tsv:283 и назначенная замена contracts/140-odin-agent-na-predmet.md:175.
-К-16: без изменений с вызова 9.
-К-17: без изменений с вызова 9 — sourceCanon=null.
+К-01: чисто — вход: две строки diff; pre_critic rc 0 сообщён заданием, не повторялся.
+К-02: без изменений с вызова 10 — sourceCanon=null.
+К-03: без изменений с вызова 10 — фактическая проба 116 и замер добавлены без изменения старого текста.
+К-04: без изменений с вызова 10 — diff не меняет зоны.
+К-05: без изменений с вызова 10 — diff не меняет критерии.
+К-06: без изменений с вызова 10.
+К-07: чисто — check_consumers rc 0 и check_spec_ready rc 0, вывод OK.
+К-08: без изменений с вызова 10 — модель и её стабы не менялись.
+К-09: без изменений с вызова 10.
+К-10: чисто — фактическая строка запускает scripts/check_spec_ready.sh; отрицательный census rc 1.
+К-11: без изменений с вызова 10.
+К-12: без изменений с вызова 10.
+К-13: без изменений с вызова 10.
+К-14: чисто — исходная проба зелена, пустая и переименованная красны; `true` зелена, совет выше.
+К-15: чисто — `cat scripts/consumers.d/*.tsv | wc -l` выводит 6; spec-ready rc 0.
+К-16: без изменений с вызова 10 — граница угроз и риск не изменены.
+К-17: без изменений с вызова 10 — sourceCanon=null.
 
-## Адресная мутация проводки
+## Адресные мутации
 
-В собственном временном мире скопированы контракт и два guard-файла; реестр содержит одну строку с точной составной командой из :175. Честный контроль вызывает ordinary `scripts/check_provodka.sh` на мире, затем из этой же строки удалён вызов F при сохранении W и вызвана та же дверь. Это мутация нового поручения, не production-подключение и не изменение основного реестра. Команда:
-
-```text
-env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL -u SDACHA_OKRUG TMPDIR=/tmp/dev-harness-verify/crit140-r0191-pZvX7eQn/repo/tmp PYTHONDONTWRITEBYTECODE=1 python3 /tmp/dev-harness-verify/crit140-r0191-pZvX7eQn/repo/tmp/critic140_scoped10.py
-```
-
-rc 0; сырой вывод:
+Одноразовая копия создана внутри собственной копии в `tmp/critic140-world`, HEAD OBJECT. Команда: `env TMPDIR="$PWD/tmp" VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 python3 "$PWD/tmp/critic140_mutations.py"`; внешний rc 0. Каждый вызов check_consumers — один раз на отдельную замену добавленной строки; отрицательный census вызывает сам spec-ready. Сырой вывод:
 
 ```text
-honest rc 0
-remove-F rc 1
-проводка: guard не подключён: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py не вызывается в .githooks/ или .github/workflows/
+empty: ['bash', 'scripts/check_consumers.sh', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc44b44563/m/tmp/critic140-world', 'contracts/140-odin-agent-na-predmet.md'] rc=1
+потребители 116: писатель scripts/done_contract.sh изменён, потребитель scripts/check_spec_ready.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы
+
+true: ['bash', 'scripts/check_consumers.sh', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc44b44563/m/tmp/critic140-world', 'contracts/140-odin-agent-na-predmet.md'] rc=0
+
+missing-consumer: ['bash', 'scripts/check_consumers.sh', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc44b44563/m/tmp/critic140-world', 'contracts/140-odin-agent-na-predmet.md'] rc=1
+потребители 116: писатель scripts/done_contract.sh изменён, потребитель scripts/check_spec_ready.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы
+
+red-census: ['bash', 'scripts/check_spec_ready.sh', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc44b44563/m/tmp/critic140-world', 'contracts/140-odin-agent-na-predmet.md'] rc=1
+спек-гейт 036: замер расходится: заявлено 7, команда даёт 6
 ```
 
-Собственный полный pre_critic, check_sdacha --run, --stabs, обычный gate реального дерева после реализации, production F после реализации, S и reviewer325 — NOT_RUN. Задание сообщает полный pre_critic со вложенным листом на точном OBJECT rc 0; это не собственный повторный прогон и не доказательство выполненной реализации. Стабы по прежней мутации FAIL9 не перепроверялись отдельно: их исполнял сообщённый операторский pre_critic, но отдельный вывод не предъявлен.
+Полный pre_critic со вложенным check_sdacha --run и прежними стабами: NOT_RUN лично, по заданию ранее rc 0; повторная широкая атака вне санкции. Результаты не утверждают выполнение реализации.
