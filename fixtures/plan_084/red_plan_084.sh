@@ -115,7 +115,7 @@
 # fixtures/_krasnye_084.sh). KEEP084=1 — миры остаются для вскрытия.
 #                bash fixtures/plan_084/red_plan_084.sh --perenos [<корень>]   — ж6.
 # R-0207 (без изменения прежних клеток):
-#   --pipefail [<корень>] [пф1…пф7] — настоящий lib_plan.sh, rc 1 до починки;
+#   --pipefail [<корень>] [пф1…пф8] — настоящий lib_plan.sh, rc 1 до починки;
 #   --model [<корень>]              — честная дочитывающая модель этих швов, rc 0;
 #   --stabs [<корень>]              — честный контроль + адресные ранние выходы, rc 0.
 # Отдельные режимы сохраняют прежний CI-вход без ожидаемого красного. Приёмка починки —
@@ -155,7 +155,7 @@ pipefail_suite() (
   p84_world_reset; p84_num; id="$P84_N"; p84_sfx 8
   reason="причина R-0207 $P84_S"; title="Контракт $id — R-0207 $P84_S"
   p84_pipefail_world "$w/repo" "$id" "$reason" "$title" || return 2
-  local cells=(пф1 пф2 пф3 пф4 пф5 пф6 пф7)
+  local cells=(пф1 пф2 пф3 пф4 пф5 пф6 пф7 пф8)
   for c in "${cells[@]}"; do
     [ -z "$only" ] || [ "$c" = "$only" ] || continue
     seen=$((seen + 1))
@@ -164,7 +164,7 @@ pipefail_suite() (
       пф3) expected="$P84_ST_DONE" ;;
       пф4) expected="$P84_ST_FROZEN" ;;
       пф5|пф6) expected="$reason" ;;
-      пф7) expected="$title" ;;
+      пф7|пф8) expected="$title" ;;
     esac
     # Для done/frozen — 4096 настоящих тегов, вывод refs >1 MiB.
     # Длинные компоненты допустимы в refname; каждый короче NAME_MAX.
@@ -212,6 +212,12 @@ PY
         bash -c '. "$1"; p84_closed_reason "$2" "$3" "$4"' _ "$lib" "$id" "$w/repo" "$head" > "$w/got"; rc=$? ;;
       пф7)
         bash -c '. "$1"; p84_h1_title "$2" "$3"' _ "$lib" "$id" "$w/repo" > "$w/got"; rc=$? ;;
+      пф8)
+        p84_pipefail_tree_world "$w/tree" "$id" "$title" || return 2
+        # Прямой вызов в строгом shell: иначе rc присваивания f теряется внутри
+        # функции, а успешный cat-file маскирует SIGPIPE от ls-tree.
+        # Не if/|| вокруг вызова: они отключили бы errexit внутри функции.
+        bash -e -c '. "$1"; p84_h1_title "$2" "$3" 1' _ "$lib" "$id" "$w/tree" > "$w/got"; rc=$? ;;
     esac
     printf '%s\n' "$expected" > "$w/expected"
     if [ "$rc" -eq 0 ] && cmp -s "$w/expected" "$w/got"; then
@@ -244,8 +250,8 @@ elif [ "$MODE" = model ] || [ "$MODE" = stabs ]; then
   [ "$MODE" = stabs ] || exit 0
   # Н-39: исполняем СВОЮ различающую клетку каждого мутанта; честный контроль —
   # та же батарея выше. Ненулевой инфраструктурный rc 2 НЕ считается пойманным стабом.
-  PF_STABS=(closed done frozen reason title)
-  PF_CELLS=(пф1 пф3 пф4 пф5 пф7)
+  PF_STABS=(closed done frozen reason title title_tree)
+  PF_CELLS=(пф1 пф3 пф4 пф5 пф7 пф8)
   PF_BAD=0
   for i in "${!PF_STABS[@]}"; do
     s="${PF_STABS[$i]}"; c="${PF_CELLS[$i]}"
