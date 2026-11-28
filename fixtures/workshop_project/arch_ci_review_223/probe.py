@@ -243,6 +243,20 @@ def suite(carrier, cases, label, tools_repo):
         door = tools / 'scripts/done_contract.sh'
         door.write_bytes(carrier)
         checked(['bash', '-n', door])
+        # 231: the door reads done policy/schema from the HEAD of the Git repository of
+        # its OWN installation (git -C scripts rev-parse --show-toplevel; frozen 231
+        # :43/:187) and validates it with validate_std.sh json under the installation's
+        # pins. A bare copy of scripts/ is not such an installation (DONE_FORMS_CONFIG
+        # when TMPDIR is outside a checkout, an accidental parent HEAD inside one), so
+        # the world installs the door as in 224: own Git with config/schema/pins committed.
+        g(tools, 'init', '-q', '-b', 'main')
+        for rel in ('config/done_forms.json', 'config/done_forms.schema.json',
+                    'ops/server/validators.tsv'):
+            put(tools, rel, (tools_repo / rel).read_text())
+        g(tools, 'add', '-A')
+        g(tools, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
+          '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null',
+          'commit', '-qm', 'installed done policy')
         for i, case in enumerate(cases):
             cell = work / str(i)
             cell.mkdir()
