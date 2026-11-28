@@ -87,7 +87,7 @@ W = bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.s
 
 ## Зоны и порядок
 
-ЗОНА architect: contracts/228-sh3-owner-overrides.md fixtures/workshop_project/owner_overrides_228/
+ЗОНА architect: contracts/228-sh3-owner-overrides.md fixtures/workshop_project/owner_overrides_228/ fixtures/workshop_project/charter_tekst_do_tega_210/
 ЗОНА implementer: scripts/lib_owner.sh registry/owner-overrides.tsv scripts/check_charter.sh scripts/check_zones.sh scripts/check_protected.sh scripts/check_contract_frozen.sh
 ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
 ЗОНА critic: verdicts/critic/
@@ -97,6 +97,7 @@ W = bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.s
 ПЕРЕСЕЧЕНИЕ architect: contracts/228-sh3-owner-overrides.md — 993 только новый контракт станции 228
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/owner_overrides_228/ — 054 только новая семья 228
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/owner_overrides_228/ — 055 только новая семья 228
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/charter_tekst_do_tega_210/ — 210 только доставка реестра исключений и библиотеки в мир двух a2/a3-grandfather клеток library-режима; ожидания клеток 210 не меняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/check_charter.sh — 065 перенос списков; грамматика и merge-санкции прежние
 ПЕРЕСЕЧЕНИЕ implementer: scripts/check_charter.sh — 083 только источник исключений; incr-кеш прежний
 ПЕРЕСЕЧЕНИЕ implementer: scripts/check_charter.sh — 210 источник исключений; публикационный предикат прежний
@@ -209,3 +210,5 @@ scripts/lib_owner.sh и registry/owner-overrides.tsv — новые пути, п
 
 ## Незаполненные требования:
 нет
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/228-sh3-owner-overrides.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
