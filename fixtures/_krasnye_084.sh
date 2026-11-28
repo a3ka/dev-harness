@@ -6,7 +6,7 @@
 # Использование:
 #   bash fixtures/_krasnye_084.sh              # прогон из корня worktree
 #   bash fixtures/_krasnye_084.sh <корень>     # альтернативный корень дерева
-#   bash fixtures/_krasnye_084.sh --pipefail [<корень>] [пф1…пф7] # R-0207, реальный предмет
+#   bash fixtures/_krasnye_084.sh --pipefail [<корень>] [пф1…пф8] # R-0207, реальный предмет
 #   bash fixtures/_krasnye_084.sh --model|--stabs [<корень>]       # контроль проверки R-0207
 #
 # Семантика (контракт 084 §Приёмка): нет любого из субъектов P84_SUBJECTS
