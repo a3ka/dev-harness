@@ -316,6 +316,11 @@
 #   8f2dc6c24f5b54425eb3e3a0106984f5edffc44c  contracts/143-mob-ci-razdelenie.md
 #   (24.11: GitHub-merge носителя #1348 (217) и ленд 143 v5/v6 внесли в main текст контракта; блоб = блоб frozen/contracts/217/1
 #   и frozen/contracts/143/6 (сверено консультантом); нового содержания нет; по стоячему слову владельца 2026-11-22 выше.)
+#   52a60801aa27cb73b4e548ef0785f6662aeb62ce  contracts/140-odin-agent-na-predmet.md
+#   2d0c5bfb32075d4ab061c831c6f23fc33f5632e5  contracts/140-odin-agent-na-predmet.md
+#   (28.11: merge origin/main в wip/187 и wip/122 (норма 167) принесли к первому родителю текст контракта 140;
+#   блоб = 8e7d5364d = блоб frozen/contracts/140/5, diff ко второму родителю (main) пуст (сверено консультантом);
+#   нового содержания нет; по стоячему слову владельца 2026-11-22 выше и R-0212 п.2.)
 #
 # НЕ добавлять новые записи без прямого слова владельца в НОВОМ коммите с обоснованием.
 #
@@ -444,6 +449,8 @@ charter_diff_paths() {
 grandfather_pair() {
   local c="$1" p="$2"
   case "$c" in
+    52a60801aa27cb73b4e548ef0785f6662aeb62ce|2d0c5bfb32075d4ab061c831c6f23fc33f5632e5)
+      [ "$p" = "contracts/140-odin-agent-na-predmet.md" ] && return 0 ;;
     1fb51dc3378087bcfc9143d9e2a6aad103a00485)
       [ "$p" = "contracts/217-incr-pustoe-okno.md" ] && return 0 ;;
     8f2dc6c24f5b54425eb3e3a0106984f5edffc44c)
