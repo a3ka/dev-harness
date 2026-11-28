@@ -8,6 +8,25 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = '568f0ea63271e3461b574105cba8faec7563a8fd'
+PRODUCTION_BASE = 'bf342bc1776db1ca0fbb376c990897f1ace4fda7'
+DUPLICATE_GUARD = '''python3 - "$_forms_file" <<'PY_DONE_FORMS' >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
+import json
+import sys
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate policy key")
+    return obj
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    json.load(stream, object_pairs_hook=unique)
+PY_DONE_FORMS
+'''
+PRODUCTION_STABS = {
+    'quoted-carriers': ['review-unicode-digit-second', 'review-cr-name'],
+    'config-duplicate-accepted': ['config-duplicate-key'],
+}
 LOAD = '''# 231: installation HEAD is authoritative, never author cwd/index/environment.
 _forms_root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "done: DONE_FORMS_CONFIG"
 _new_done_tmp || die "done: DONE_FORMS_CONFIG"
@@ -76,6 +95,28 @@ def blob(ref, path):
     return subprocess.run(['git', '-C', str(ROOT), 'show', ref + ':' + path], capture_output=True, check=True).stdout
 
 
+def repair_names(text):
+    lines = text.splitlines(keepends=True)
+    found = 0
+    for index, line in enumerate(lines):
+        if 'git ls-tree -r --name-only HEAD --' not in line:
+            continue
+        found += 1
+        line = one(line, 'git ls-tree -r --name-only HEAD --',
+                   'git ls-tree -r --name-only -z HEAD --')
+        lines[index] = one(line, '| grep -E',
+                          "| while IFS= read -r -d '' _carrier; do "
+                          "printf '%s\\n' \"$_carrier\"; done | grep -E")
+    if found != 2:
+        raise RuntimeError('CARRIER_SELECTORS ' + str(found))
+    return ''.join(lines)
+
+
+def repair_policy(text):
+    anchor = 'VALIDATE_STD_PINS="$_forms_root/ops/server/validators.tsv"'
+    return one(text, anchor, DUPLICATE_GUARD + anchor)
+
+
 def reference():
     text = blob(BASE, 'scripts/done_contract.sh').decode()
     start = text.index('    if [[ "$name" =~ -impl-v')
@@ -90,6 +131,7 @@ def reference():
     end = text.index('    else\n', start)
     text = text[:start] + PRODUCT + text[end:]
     text = one(text, 'TARGET="${1:', LOAD + '\nTARGET="${1:')
+    text = repair_policy(repair_names(text))
     return one(text, '#!/usr/bin/env bash\n', '#!/usr/bin/env bash\n# shellcheck disable=SC2034,SC2295,SC1010\n')
 
 
@@ -148,13 +190,23 @@ def main():
                 links.append({'stab': path, 'case': case})
     carriers[install224.STAB] = install224.SCRIPTS_ONLY.encode()
     links.extend(install224.LINKS)
+    production = blob(PRODUCTION_BASE, 'scripts/done_contract.sh').decode()
+    for name, cases in PRODUCTION_STABS.items():
+        # Each production mutant retains exactly the other class's repair.
+        mutant = repair_policy(production) if name == 'quoted-carriers' else repair_names(production)
+        path = 'stabs/' + name + '/done_contract.sh'
+        carriers[path] = mutant.encode()
+        for case in cases:
+            if case not in CASES:
+                raise RuntimeError('UNKNOWN_CASE ' + case)
+            links.append({'stab': path, 'case': case})
     for path, content in carriers.items():
         dest = HERE / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
-    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
+    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
     (HERE / 'stabs.tsv').write_text(''.join(x['stab'] + '\t' + x['case'] + '\n' for x in links))
-    print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + 1, 'SVJAZI', len(links))
+    print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + len(PRODUCTION_STABS) + 1, 'SVJAZI', len(links))
 
 
 if __name__ == '__main__':

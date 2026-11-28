@@ -1,8 +1,28 @@
 # СДАЧА 231 — формы done из закоммиченного конфига (R-0162)
 
-ПРЕДМЕТ: три исторических представления done из config/done_forms.json; исправление единственного блока Crit231 К-04/К-07 — самостоятельная установка регресса 224. Production scripts/done_contract.sh не меняется. До freeze 231 orchestrator оформляет адресные v+1 224/201 и их freeze.
+ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиление по FAIL Adv231 (Unicode/CR-имена носителей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежний исправительный круг сохранены ниже.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-231-v1.md
+
+## Усиление по FAIL Adv231
+
+База: bf342bc1776db1ca0fbb376c990897f1ace4fda7. Вердикт прочитан целиком из 2c79ce40072503edfa93f138610b838e44d91b36:verdicts/adversary/contracts-231-impl-v1.md. Frozen-контракт, production, прежние 99 клеток и их ожидания не меняются. По заданию добавлены три клетки для двух классов отказа; допустимость усиления дублей policy задана task-architect231x.md, не выведена из JSON Schema.
+
+| Новая клетка | Ожидание: rc 1, тега нет | Production до ремонта: RAW_RC / ошибка оракула |
+| --- | --- | --- |
+| review-unicode-digit-second | VERDICT_ROUND_MISSING; второй независимый носитель impl-v١.md с U+0661, тот же OBJECT | 0 / RC,DIAGNOSIS,TAG_ON_REFUSAL |
+| review-cr-name | VERDICT_ROUND_INVALID; имя impl-v1\<CR\>.md, где \<CR\> обозначает настоящий U+000D перед расширением | 1 / DIAGNOSIS: вместо INVALID дверь сообщает «вердикт ревьюера не найден» |
+| config-duplicate-key | done: DONE_FORMS_CONFIG; version=2 перед штатным version=1 в одном объекте | 0 / RC,DIAGNOSIS,TAG_ON_REFUSAL |
+
+Н-39: привязка исполняется в build.py PRODUCTION_STABS → source.json/stabs.tsv. Новый stabs/quoted-carriers/done_contract.sh — production с сохранённым прежним чтением имён и исправленным только разбором дублей; оба адресных входа красны отдельно (RAW_RC 0 и 1 соответственно). Новый stabs/config-duplicate-accepted/done_contract.sh — production с исправленным только чтением имён, принимающий дубль (RAW_RC 0). Мутанты получены из закреплённого production_base, не из имитации CLI; прочие адресные связи сохранены.
+
+Reference получает NUL-чтение Git-имён до существующего селектора и json object_pairs_hook до прежнего настоящего JSON Schema-валидатора. Минимальный одноразовый патч production применён только для доказательства: новые три клетки GREEN RAW_RC 1, честные review-v-no-call/review-bare/config-equivalent GREEN RAW_RC 0; scoped rc 0, 6 клеток, 0 красных. Затем `git checkout -- scripts/done_contract.sh`: production-патч не сдаётся. До патча scoped rc 1, 3 клетки, 3 красных. Полный `--repo .` повторно не запускался; до реализации новые отказы ожидаемо красные, обещание CI не ослаблено.
+
+Один проход каждой команды B: --catalog rc 0 (KLETKI 102 STABY 27 SVJAZI 72); --model rc 0 (102/0); --stabs rc 0 (27/72/ZHIVYH 0); --sintaksis rc 0 (SINTAKSIS 29 SHELLCHECK 2). Явно заданы PYTHONDONTWRITEBYTECODE=1 и VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck; TMPDIR внутри копии. Сырые логи: tmp/results-arch231x/{catalog,model,stabs,sintaksis}.{stdout,stderr}.
+
+Независимый census: старые CASES с базы через exec сохранены все (99→102, REMOVED []); WORLDS и PRODUCTS структурно равны прежним Python-литералам; файлов стабов 27, строк TSV 72. Перегенерированы reference, прежние адресные мутанты и хеши носителей: это общий честный контроль, не смена старых ожиданий.
+
+Кандидат наблюдения для main-журнала (без номера и без записи из wip): Git quotePath меняет представление пути раньше грамматического селектора и может скрывать независимый носитель; Schema после last-key-wins разбора не видит повторов ключа. Цена — FAIL Adv231; класс — конструкция входного контроля. Закрыто тремя адресными клетками, двумя production-мутантами и честным эквивалентным JSON/ASCII-контролем. Основной ремонт остаётся implementer.
 
 ## Обещание и наблюдение
 

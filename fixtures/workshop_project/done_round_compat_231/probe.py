@@ -59,6 +59,10 @@ WORLDS = {
     'invalid-call': ([('v1', 'accept', '02')], 1, 'VERDICT_ROUND_CONFLICT'),
     'live227': ([('v1', 'accept', '2')], 0, ''),
 }
+REVIEW_WORLDS = {
+    'unicode-digit-second': ([('v1', 'accept', None), ('v\u0661', 'accept', None)], 1, 'VERDICT_ROUND_MISSING'),
+    'cr-name': ([('v1\r', 'accept', None)], 1, 'VERDICT_ROUND_INVALID'),
+}
 PRODUCTS = {
     'product-station': ('ПРОДУКТ: станция', 0, ''),
     'product-live215': ('ПРОДУКТ: станция.', 0, ''),
@@ -82,14 +86,15 @@ PRODUCTS.update({
     'product-config-removed': ('ПРОДУКТ: станция.', 1, 'GRAMMAR'),
 })
 CONFIG_REFUSALS = ('config-broken', 'config-empty', 'config-missing', 'config-schema',
-                   'config-version', 'config-control')
+                   'config-version', 'config-control', 'config-duplicate-key')
 CONFIG_CASES = ('config-broken', 'config-empty', 'config-missing', 'config-schema',
                 'config-worktree', 'config-index', 'config-author', 'config-environment',
-                'config-equivalent')
+                'config-equivalent', 'config-duplicate-key')
 CASES = tuple(role + '-' + name for role in ('review', 'adversary') for name in WORLDS) + tuple(PRODUCTS)
 CASES += CONFIG_CASES
 CASES += ('config-version', 'config-control')
 CASES += install224.CASES
+CASES += tuple('review-' + name for name in REVIEW_WORLDS)
 
 
 def blob(ref, path):
@@ -118,7 +123,7 @@ def make_world(work, case):
         line, expected, marker = PRODUCTS[case]
         body = body.replace('ПРОДУКТ: станция', line)
     else:
-        entries, expected, marker = WORLDS[name]
+        entries, expected, marker = (REVIEW_WORLDS if name in REVIEW_WORLDS else WORLDS)[name]
     if case == 'product-live215':
         target = 'contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md'
         body = blob('frozen/contracts/215/1^{commit}', target)
@@ -232,6 +237,9 @@ def prepare_policy(subject, root, case):
         text = ''
     elif case == 'config-schema':
         text = '{}\n'
+    elif case == 'config-duplicate-key':
+        # Last-key-wins readers still see the valid version; schema alone misses it.
+        text = '{"version": 2, ' + text[1:]
     put(tools, POLICY_PATH, text)
     if case == 'config-missing':
         (tools / POLICY_PATH).unlink()

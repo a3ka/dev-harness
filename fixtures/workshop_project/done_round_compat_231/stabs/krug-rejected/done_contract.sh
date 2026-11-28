@@ -305,6 +305,19 @@ _new_done_tmp || die "done: DONE_FORMS_CONFIG"
 _forms_schema="$_DONE_TMP_LAST"
 git -C "$_forms_root" show HEAD:config/done_forms.json > "$_forms_file" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
 git -C "$_forms_root" show HEAD:config/done_forms.schema.json > "$_forms_schema" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
+python3 - "$_forms_file" <<'PY_DONE_FORMS' >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
+import json
+import sys
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate policy key")
+    return obj
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    json.load(stream, object_pairs_hook=unique)
+PY_DONE_FORMS
 VALIDATE_STD_PINS="$_forms_root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$_forms_schema" "$_forms_file" >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
 _forms_rows="$(jq -r '.verdicts[:3][] | [.pattern, .version_group, .number_group, .default_version, .mode, (.reject_on_miss // "-")] | map(tostring) | join("\t")' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 _forms_reserved="$(jq -r '.reserved[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
@@ -411,7 +424,7 @@ work_blob="$(cd "$ROOT" && git hash-object -- "$TARGET_REL")"
 # `accept` (НЕ префикс; «Acceptance criteria met», «accepted» → вне грамматики).
 # ОДНОВРЕМЕННО: первая строка ОБЯЗАНА быть `ACCEPT` | `FAIL` | `ESCALATE`.
 vmax=0
-vfiles="$(cd "$ROOT" && git ls-tree -r --name-only HEAD -- "${_PROFILE_VERDICTS_DIR%/}/" 2>/dev/null | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
+vfiles="$(cd "$ROOT" && git ls-tree -r --name-only -z HEAD -- "${_PROFILE_VERDICTS_DIR%/}/" 2>/dev/null | while IFS= read -r -d '' _carrier; do printf '%s\n' "$_carrier"; done | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
 if [ -z "$vfiles" ]; then
   die "done: вердикт ревьюера не найден: ${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-*.md"
 fi
@@ -913,7 +926,7 @@ fi
 afresh=""
 if [ "$risk_class" = "рисковый" ]; then
   _adir="${_PROFILE_VERDICTS_DIR%/review}/adversary"
-  _afiles="$(cd "$ROOT" && git ls-tree -r --name-only HEAD -- "$_adir/" 2>/dev/null | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
+  _afiles="$(cd "$ROOT" && git ls-tree -r --name-only -z HEAD -- "$_adir/" 2>/dev/null | while IFS= read -r -d '' _carrier; do printf '%s\n' "$_carrier"; done | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
   if [ -z "$_afiles" ]; then
     die "done: предмет рисковый, accept адверсария не найден: $_adir/contracts-$NNN-*.md"
   fi
