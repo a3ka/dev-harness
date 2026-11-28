@@ -1715,6 +1715,18 @@ while IFS=$'\t' read -r nnn since; do
               ;;
           esac
           ;;
+        # Слово владельца 2026-11-28 (R-0198, канал консультанта): Complior-agent, исторический SHA b8444543
+        # (автор implementer, контракт 137) — все 6 путей лежат в ЗОНА implementer frozen/contracts/137/1
+        # (.harness/contracts/137-ag100-karkas-fixtures.md:84), отказ только по форме строки (backticks и «;»).
+        # Только этот SHA и ровно эти пути; зоны не расширяются, грамматика не меняется.
+        b8444543c059ed16b335f83c0075fb544bd7429c)
+          case "$f" in
+            STRUCTURE.md|harness/boot.js|harness/runtime/controller.js|worker/app-ports/fake-backend.js|worker/app-ports/fixtures-loader.js|worker/model/fake-provider.js)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
         # Слово владельца 2026-10-25 (канал консультанта, HANDOFF «ЗАПРОС КОНСУЛЬТАНТУ» ~17:30 UTC):
         # a99ef2dc внёс строки 138/139 в registry/plan.tsv по слову владельца 25.10 ~16:05, 990d3706
         # регенерировал блок ROADMAP.md после них; оба — оркестратор вне зоны. Только эти два SHA и
