@@ -66,6 +66,8 @@ W = `bash fixtures/workshop_project/zashivki_otchet_227/red_zashivki_otchet_227.
 - Правило допуска: `bash scripts/pre_critic.sh contracts/227-sh5f-zashivki-otchet.md` и `bash scripts/check_sdacha.sh . contracts/227-sh5f-zashivki-otchet.md --run` → каждый rc 0.
 - Правило done: после своей CI-проводки `bash scripts/gen_ci_steps.sh --check` и `bash scripts/check_provodka.sh . contracts/227-sh5f-zashivki-otchet.md` → каждый rc 0. До подключения guard полный check_provodka ожидаемо rc 1 «guard не подключён»; грамматика зелена. Вес/секунды orchestrator измеряет реальными командами, не выдаёт модельный ноль за production-замер.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/227-sh5f-zashivki-otchet.md
+
 ## Не входит и следующие ходы потока
 
 Реализуется ТОЛЬКО Ш-5ф report. Никаких changes scripts/check_ci_gate.sh, make_task.sh, profile_resolver.sh, архитектурных/мобильных скриптов или проектов в 227. Ш-3=228, judges.policy=229, Ш-7/Ш-8 и переход Ш-5ф к отказу — вне предмета. Каждый следующий ход — отдельный номер/v+1 по слову владельца, а не расширение текущей раздачи.
@@ -172,3 +174,5 @@ W = `bash fixtures/workshop_project/zashivki_otchet_227/red_zashivki_otchet_227.
 
 ## Незаполненные требования:
 нет
+
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
