@@ -251,8 +251,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      # 231: jsonschema по пину ops/server/validators.tsv (composite action: uses, не run — К5 087).
-      - uses: ./.github/actions/pin-jsonschema
       - name: Анти-плацебо · шард ${{ matrix.shard }}
         run: npm run check:antiplacebo -- --scope ${{ matrix.keys }}
 
@@ -295,8 +293,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      # 231: jsonschema по пину ops/server/validators.tsv (composite action: uses, не run — К5 087).
-      - uses: ./.github/actions/pin-jsonschema
       - name: Lane ${{ matrix.lane }}
         run: bash scripts/run_ci_lane.sh ${{ matrix.keys }}
 
