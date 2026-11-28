@@ -103,6 +103,8 @@
 # пуст, строка владельца не расходуется): «нет паузы» из ошибки чтения НЕ
 # следует. Проверка и чтение — ОДНО открытие (TOCTOU). Прежние упрощения
 # v8…v12 — как прежде.
+# R-0210: закрытие без done освобождает слот; недоступный источник не
+# означает «не закрыт» (трёхзначное чтение по прецеденту na_pauze).
 # v208 (контракт 208, допуск судьи по предковому OBJECT — блоки D9/D11
 # режима --sudit) поверх v8…v13. [D9a] OBJECT-предок кандидата и [D9b]
 # OBJECT-потомок (кодовая граница) допускаются при опубликованности (main
@@ -642,6 +644,44 @@ na_pauze() {  # <NNN> → 0 пауза | 1 нет паузы | 2 недосту�
   done < "$f"
   return 1
 }
+# R-0210: корневой реестр приоритетен; проектный — только при отсутствии.
+predmet_zakryt() {  # <NNN> → 0 закрыт | 1 нет | 2 недоступно
+  local f l d koren osnovnoj
+  osnovnoj="$(reestr_put "$REPO" closed-without-done.tsv)" || return 2
+  koren="$(cd "$REPO" 2>/dev/null && pwd -P)" || return 2
+  for f in "$osnovnoj" "$koren/.harness/registry/closed-without-done.tsv"; do
+    if [ -e "$f" ] || [ -L "$f" ]; then
+      d="${f%/*}"
+      while [ "$d" != "$koren" ]; do
+        case "$d" in "$koren"/*) ;; *) return 2 ;; esac
+        [ ! -L "$d" ] && [ -d "$d" ] && [ -x "$d" ] || return 2
+        d="${d%/*}"
+      done
+      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2
+      case "$l" in "$koren"/*) ;; *) return 2 ;; esac
+      [ -f "$l" ] && [ -r "$l" ] || return 2
+      while IFS= read -r l || [ -n "$l" ]; do
+        case "$l" in '#'*|'') continue ;; esac
+        [ "${l%%$'\t'*}" = "$1" ] && return 0
+      done < "$l"
+      return 1
+    fi
+    d="${f%/*}"
+    while [ "$d" != "$koren" ]; do
+      case "$d" in /) return 2 ;; esac
+      [ ! -L "$d" ] || return 2
+      if [ -d "$d" ]; then
+        [ -x "$d" ] || return 2
+      elif [ -e "$d" ]; then
+        return 2
+      fi
+      d="${d%/*}"
+    done
+    # Не заменяем пользовательский workflowPaths.registry запасным путём.
+    [ "$osnovnoj" = "$koren/registry/closed-without-done.tsv" ] || return 1
+  done
+  return 1
+}
 # [D18 done-uchet] done-тег закрывает слот предмета (локальные теги чекаута).
 predmet_done() { [ -n "$(git -C "$REPO" tag -l "done/contracts/$1/*")" ]; }
 # [D13 klass-riska] строка «КЛАСС РИСКА:» обязательна: нет декларации — класс
@@ -1098,7 +1138,7 @@ zhivye_subekty_gruppy() {  # <group> → «repoId/subjectId» построчно
     ) | to_entries | map(select(.value != null and .value == $g)) | map(.key) | .[]' \
     "$LEDGER" 2>/dev/null
 }
-zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число (без done и ПАУЗ);
+zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число без done/ПАУЗ/закрытых
   # смена держателя предмета слот НЕ занимает второй раз (исключается сам предмет)
   local n s cnt=0 iskl="${2:-}"
   n="$(zhivye_subekty_gruppy "$1")"
@@ -1107,6 +1147,11 @@ zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число (без done и 
     [ "${s#*/}" = "$iskl" ] && continue
     predmet_done "${s#*/}" && continue
     na_pauze "${s#*/}" && continue
+    if predmet_zakryt "${s#*/}"; then
+      continue
+    else
+      case "$?" in 1) ;; *) return 2 ;; esac
+    fi
     cnt=$((cnt + 1))
   done <<EOF
 $n
@@ -1558,7 +1603,8 @@ EOF
         *)       cap=0 ;;
       esac
       if [ "$cap" -gt 0 ]; then
-        zhivo="$(zhivykh_v_gruppe "$grp" "$sv")"
+        zhivo="$(zhivykh_v_gruppe "$grp" "$sv")" \
+          || { mutexi_snyat_vse; otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"; }
         # [D25 limit-gruppy] слот 3/3/3 (слово владельца 2026-11-07 «по 3-4»); СЛОВО и done — в учёте (реестр).
         if [ "$zhivo" -ge "$cap" ] && ! slovo_vladelca "$sv"; then
           # Превышение лимита группы — ПРЕДУПРЕЖДЕНИЕ с записью (слово владельца
@@ -1722,7 +1768,10 @@ osvobodit() {
 
 # ══════════════════════════════ --uchet ══════════════════════════════════════
 uchet() {
-  local aktiven r s g h k st
+  local aktiven r s g h k st nh nm nb
+  nh="$(zhivykh_v_gruppe harness)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
+  nm="$(zhivykh_v_gruppe mob)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
+  nb="$(zhivykh_v_gruppe back)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
   aktiven="$(jq -rs '
     reduce .[] as $l (
       {};
@@ -1740,9 +1789,9 @@ uchet() {
   done <<EOF
 $aktiven
 EOF
-  printf 'GRP\tharness\t%s\t%s\n' "$(zhivykh_v_gruppe harness)" "$CAP_HARNESS"
-  printf 'GRP\tmob\t%s\t%s\n'    "$(zhivykh_v_gruppe mob)"     "$CAP_MOB"
-  printf 'GRP\tback\t%s\t%s\n'   "$(zhivykh_v_gruppe back)"    "$CAP_BACK"
+  printf 'GRP\tharness\t%s\t%s\n' "$nh" "$CAP_HARNESS"
+  printf 'GRP\tmob\t%s\t%s\n'    "$nm" "$CAP_MOB"
+  printf 'GRP\tback\t%s\t%s\n'   "$nb" "$CAP_BACK"
   exit 0
 }
 
