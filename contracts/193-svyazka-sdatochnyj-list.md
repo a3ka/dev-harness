@@ -616,3 +616,8 @@ registry/ci-steps.tsv и её замер в registry/ci-zamery.tsv коммит�
 в окне freeze..done (норма «Проводка CI — оркестратором», слово владельца
 2026-10-25), затем `bash scripts/gen_ci_steps.sh --check` → rc 0; до подключения
 строки rc 1 «guard не подключён» — заявленное состояние черновика.
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: python3 fixtures/check_check_contract_ready/_doc027.py lifecycle
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash scripts/drill_contract_change.sh
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash fixtures/spawn_agent/red_gejt_javnogo_nomera.sh
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/193-svyazka-sdatochnyj-list.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
