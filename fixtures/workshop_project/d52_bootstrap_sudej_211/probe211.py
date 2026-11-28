@@ -353,7 +353,7 @@ PROFIL_SLOJ = dict(schemaVersion=1, version='1', projectId='toy211',
                    workspaceId='toy', defaults={})
 
 
-def profil_proekta(repo, kontrakty='x'):
+def profil_proekta(repo, kontrakty='x', registry='registry'):
     # валидный профиль проекта (та же грамматика profile_resolver.sh, что в
     # мирах 140): workflowPaths.contracts = kontrakty, слой .profile/project.json
     (Path(repo) / '.profile').mkdir(parents=True, exist_ok=True)
@@ -363,7 +363,7 @@ def profil_proekta(repo, kontrakty='x'):
               projectLayer=dict(version='1',
                                 profilePath='.profile/project.json'),
               workflowPaths=dict(contracts=kontrakty, verdicts='verdicts',
-                                 registry='registry', fixtures='fixtures'))
+                                 registry=registry, fixtures='fixtures'))
     (Path(repo) / 'harness.project.json').write_text(json.dumps(vp),
                                                      encoding='utf-8')
 
@@ -1271,6 +1271,55 @@ def kejsy():
                     k_uchet_ne_izmenen(m, do, 'закрытие граница')]
         return case
 
+    def zakrytie_cepochka(tip):
+        # Только публичный --uchet. Профиль оставляет лексический путь:
+        # next_id.sh проверяет realpath на границу, но возвращает исходный.
+        def case(m, door):
+            for n in ('081', '082', '084'):
+                m.start(n, 'Live' + n)
+            if tip in ('middle', 'top', 'real'):
+                profil_proekta(m.repo, kontrakty='contracts',
+                               registry='a/b/registry')
+                registry = m.repo / 'a/b/registry'
+                registry.mkdir(parents=True)
+                # na_pauze принимает существующий файл с внутренней целью.
+                # Иначе отсутствующая pauzy.tsv отказала бы ДО predmet_zakryt,
+                # и клетка не различала бы мутацию цепочки закрытия.
+                (registry / 'pauzy.tsv').write_bytes(b'')
+                (registry / 'closed-without-done.tsv').write_text(
+                    '084\tclosed\n', encoding='utf-8')
+                if tip == 'middle':
+                    (m.repo / 'a/b').rename(m.repo / 'real-b')
+                    (m.repo / 'a/b').symlink_to('../real-b', target_is_directory=True)
+                elif tip == 'top':
+                    (m.repo / 'a').rename(m.repo / 'real-a')
+                    (m.repo / 'a').symlink_to('real-a', target_is_directory=True)
+            else:
+                outside = tip in ('outside-absolute', 'outside-relative')
+                target = (m.root / 'outside-project' if outside
+                          else m.repo / 'real-project')
+                (target / 'registry').mkdir(parents=True)
+                (target / 'registry/closed-without-done.tsv').write_text(
+                    '084\tclosed\n', encoding='utf-8')
+                link = (target if tip == 'outside-absolute' else
+                        Path('../outside-project') if outside else Path('real-project'))
+                (m.repo / '.harness').symlink_to(link, target_is_directory=True)
+            expected = (0, bajty(''.join(
+                'UCHET\tdev-harness\t%s\tharness\tLive%s\trabochij\tnet_fajla\n' % (n, n)
+                for n in ('081', '082', '084'))
+                + 'GRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'), b'') \
+                if tip == 'real' else (1, b'', bajty(
+                    'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'))
+            do = m.ledger.read_bytes()
+            r = run(['bash', str(door), '--uchet', '--sostojanie', str(m.sost),
+                     '--zhurnaly', str(m.zhurnaly), '--repo', str(m.repo)],
+                    cwd=str(KOREN))
+            return [k_rc(r, expected[0], 'цепочка ' + tip),
+                    k_stdout(r, expected[1], 'цепочка ' + tip),
+                    k_text(r, expected[2], 'цепочка ' + tip),
+                    k_uchet_ne_izmenen(m, do, 'цепочка ' + tip)]
+        return case
+
     reg('b01-bootstrap-adversary',
         'тег /1 на предке, байты равны, строки на main нет — адверсарий без предупреждения',
         b01)
@@ -1469,6 +1518,24 @@ def kejsy():
         zakrytie_granicy(done=True))
     reg('b74-zakryt-roditel-ssylka', 'R-0210 Б-2: ссылка registry внутри репо — отказ без GRP',
         zakrytie_granicy())
+    reg('b75-zakryt-zapasnoj-verhnjaja-ssylka',
+        'цепочка: .harness -> real-project внутри репо, registry настоящий — отказ',
+        zakrytie_cepochka('fallback'))
+    reg('b76-zakryt-profil-promezhutochnaja-ssylka',
+        'цепочка: профиль a/b/registry, b (глубина 2) ссылка внутри репо — отказ',
+        zakrytie_cepochka('middle'))
+    reg('b77-zakryt-profil-verhnjaja-ssylka',
+        'цепочка: профиль a/b/registry, a (первый компонент) ссылка внутри репо — отказ',
+        zakrytie_cepochka('top'))
+    reg('b78-zakryt-vneshnjaja-absoljutnaja-ssylka',
+        'цепочка: .harness абсолютная ссылка вне репо, registry настоящий — отказ',
+        zakrytie_cepochka('outside-absolute'))
+    reg('b79-zakryt-vneshnjaja-otnositelnaja-ssylka',
+        'цепочка: .harness относительная ссылка вне репо, registry настоящий — отказ',
+        zakrytie_cepochka('outside-relative'))
+    reg('b80-zakryt-profil-glubokij-realnyj',
+        'цепочка: профиль a/b/registry, три настоящих каталога — GRP harness 2/3',
+        zakrytie_cepochka('real'))
     return K
 
 
@@ -1676,6 +1743,23 @@ STAB_MUTACII = {
         '    na_pauze "${s#*/}" && continue\n' + ZAKRYT_PROVERKA
         + '    predmet_done "${s#*/}" && continue\n'),
     'st74-zakryt-roditel-ssylka': lambda t: _mut(t, ZAKRYT_RODITELI, ''),
+    'st75-zakryt-tolko-neposredstvennyj': lambda t: _mut(
+        t, ZAKRYT_RODITELI,
+        '      d="${f%/*}"\n'
+        '      [ ! -L "$d" ] && [ -d "$d" ] && [ -x "$d" ] || return 2\n'),
+    'st76-zakryt-tolko-pervyj': lambda t: _mut(
+        t, ZAKRYT_RODITELI,
+        '      d="${f#"$koren"/}"\n'
+        '      d="$koren/${d%%/*}"\n'
+        '      [ ! -L "$d" ] && [ -d "$d" ] && [ -x "$d" ] || return 2\n'),
+    'st77-zakryt-glubina-zapreschena': lambda t: _mut(
+        t, ZAKRYT_RODITELI,
+        '      [ "${f%/*}" = "$koren/registry" ] || return 2\n' + ZAKRYT_RODITELI),
+    'st78-zakryt-realpath-bez-granicy': lambda t: _mut(
+        t, ZAKRYT_RODITELI
+        + '      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2\n'
+        + '      case "$l" in "$koren"/*) ;; *) return 2 ;; esac\n',
+        '      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2\n'),
 }
 
 STAB_VHOD = {
@@ -1738,6 +1822,15 @@ STAB_VHOD = {
                                  'b72-zakryt-proektnyj-katalog-otkaz'],
     'st73-zakryt-do-done': ['b73-zakryt-posle-done'],
     'st74-zakryt-roditel-ssylka': ['b74-zakryt-roditel-ssylka'],
+    'st75-zakryt-tolko-neposredstvennyj': [
+        'b75-zakryt-zapasnoj-verhnjaja-ssylka',
+        'b76-zakryt-profil-promezhutochnaja-ssylka',
+        'b77-zakryt-profil-verhnjaja-ssylka'],
+    'st76-zakryt-tolko-pervyj': ['b76-zakryt-profil-promezhutochnaja-ssylka'],
+    'st77-zakryt-glubina-zapreschena': ['b80-zakryt-profil-glubokij-realnyj'],
+    'st78-zakryt-realpath-bez-granicy': [
+        'b78-zakryt-vneshnjaja-absoljutnaja-ssylka',
+        'b79-zakryt-vneshnjaja-otnositelnaja-ssylka'],
 }
 STAB_VHOD['st57-ordered-by-name-only'].append('b54-d52-ravnye-katalogi-prefiks')
 PRODUCTION_STABY = frozenset(imja for imja in STAB_MUTACII
@@ -2132,9 +2225,14 @@ def main():
                     problemy = prognot_kletku(kfn, dvor)
                     if problemy:
                         pojmali.append(vhod)
-                    if imja.startswith(('st70-', 'st71-', 'st72-', 'st73-', 'st74-')):
+                    if imja.startswith(('st70-', 'st71-', 'st72-', 'st73-', 'st74-',
+                                        'st75-', 'st76-', 'st77-', 'st78-')):
                         print('ZAKRYT STAB %s VХOD %s RC %d' %
                               (imja, vhod, 1 if problemy else 0))
+                        if imja.startswith(('st75-', 'st76-', 'st77-', 'st78-')):
+                            for problem in problemy:
+                                print('ZAKRYT NABLJUDENIE %s %s: %s'
+                                      % (imja, vhod, problem))
                         if not problemy:
                             zhivyh += 1
             finally:

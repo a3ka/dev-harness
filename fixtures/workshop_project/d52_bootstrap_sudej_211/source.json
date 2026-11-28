@@ -82,7 +82,13 @@
   "b71-zakryt-pobeg-otkaz": "R-0210: ссылка за репозиторий не источник закрытия",
   "b72-zakryt-proektnyj-katalog-otkaz": "R-0210: проектный каталог вместо реестра — именованный отказ",
   "b73-zakryt-posle-done": "R-0210 Б-1: done исключает три START до чтения недоступного реестра",
-  "b74-zakryt-roditel-ssylka": "R-0210 Б-2: ссылка registry внутри репо — отказ без GRP"
+  "b74-zakryt-roditel-ssylka": "R-0210 Б-2: ссылка registry внутри репо — отказ без GRP",
+  "b75-zakryt-zapasnoj-verhnjaja-ssylka": "цепочка: .harness -> real-project внутри репо, registry настоящий — отказ",
+  "b76-zakryt-profil-promezhutochnaja-ssylka": "цепочка: профиль a/b/registry, b (глубина 2) ссылка внутри репо — отказ",
+  "b77-zakryt-profil-verhnjaja-ssylka": "цепочка: профиль a/b/registry, a (первый компонент) ссылка внутри репо — отказ",
+  "b78-zakryt-vneshnjaja-absoljutnaja-ssylka": "цепочка: .harness абсолютная ссылка вне репо, registry настоящий — отказ",
+  "b79-zakryt-vneshnjaja-otnositelnaja-ssylka": "цепочка: .harness относительная ссылка вне репо, registry настоящий — отказ",
+  "b80-zakryt-profil-glubokij-realnyj": "цепочка: профиль a/b/registry, три настоящих каталога — GRP harness 2/3"
  },
  "stab_vhod": {
   "st01-rol-tolko-sudi": [
@@ -323,6 +329,21 @@
   ],
   "st74-zakryt-roditel-ssylka": [
    "b74-zakryt-roditel-ssylka"
+  ],
+  "st75-zakryt-tolko-neposredstvennyj": [
+   "b75-zakryt-zapasnoj-verhnjaja-ssylka",
+   "b76-zakryt-profil-promezhutochnaja-ssylka",
+   "b77-zakryt-profil-verhnjaja-ssylka"
+  ],
+  "st76-zakryt-tolko-pervyj": [
+   "b76-zakryt-profil-promezhutochnaja-ssylka"
+  ],
+  "st77-zakryt-glubina-zapreschena": [
+   "b80-zakryt-profil-glubokij-realnyj"
+  ],
+  "st78-zakryt-realpath-bez-granicy": [
+   "b78-zakryt-vneshnjaja-absoljutnaja-ssylka",
+   "b79-zakryt-vneshnjaja-otnositelnaja-ssylka"
   ]
  },
  "nositeli": {
@@ -400,7 +421,11 @@
   "stabs/st71-zakryt-ljubaja-stroka/zamok_predmeta.sh": "6fa2c534b1e0f8734fbb36114374a485c0ad99b5cad4f42baeef1303c849137a",
   "stabs/st72-zakryt-oshibka-kak-net/zamok_predmeta.sh": "aafcb3351ff3b73729fa5c64caa46ccff9708d2b0691a1a0580aa80e6724871e",
   "stabs/st73-zakryt-do-done/zamok_predmeta.sh": "707da03554a6c33445ae60e78cb728fb43135678654e6650284acaddfaa7fe05",
-  "stabs/st74-zakryt-roditel-ssylka/zamok_predmeta.sh": "7df4efa5be6340408596dd89f03a803ac3ab01c6b40199cc4070fe2e681c90f8"
+  "stabs/st74-zakryt-roditel-ssylka/zamok_predmeta.sh": "7df4efa5be6340408596dd89f03a803ac3ab01c6b40199cc4070fe2e681c90f8",
+  "stabs/st75-zakryt-tolko-neposredstvennyj/zamok_predmeta.sh": "1d03a87dbc2d524734766bbc8607747a156f80c8ea746e7c9a9883692d98b5ee",
+  "stabs/st76-zakryt-tolko-pervyj/zamok_predmeta.sh": "ac27174f2cdaf088225bac0937f9f103b99c0f0d340efe66bd7768c2a4a27414",
+  "stabs/st77-zakryt-glubina-zapreschena/zamok_predmeta.sh": "f2ff7554d36c06dcb65c9c9596b8b72bae27336959abf07e4b2b5710a62d119c",
+  "stabs/st78-zakryt-realpath-bez-granicy/zamok_predmeta.sh": "ccc68c54700d547c1b3c1ecc5e9fbe614d3b182685907713ae609fd1ffcf2007"
  },
  "zametki": "привязки стаб↔клетка — единственный источник (Н-39); якорь каждой мутации — кратность 1; st58–st63 — pinned production 5131664ec, st64–st67 — pinned production 23bdfb3ba (Adv211d: имя в ключе), st68 — pinned production 07cd89297 (Rev211 Б-1: класс по пути), st69 — pinned production 51665ada0 (Rev211b Б-1: mode вне сверки); все пины — предки носителя; остальные — модель"
 }
