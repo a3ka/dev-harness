@@ -251,13 +251,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      # 231: done-дверь читает конфиг форм через validate_std.sh json (jsonschema по пину
-      # ops/server/validators.tsv, строка jsonschema 4.26.0); в образе runner'а движка нужной
-      # версии нет → DONE_FORMS_CONFIG. Шаг uses (не run): К9 батареи 087 считает run-шаги.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          pip-install: jsonschema==4.26.0
+      # 231: jsonschema по пину ops/server/validators.tsv (composite action: uses, не run — К5 087).
+      - uses: ./.github/actions/pin-jsonschema
       - name: Анти-плацебо · шард ${{ matrix.shard }}
         run: npm run check:antiplacebo -- --scope ${{ matrix.keys }}
 
@@ -300,11 +295,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-      # 231: jsonschema 4.26.0 для validate_std.sh json (пин ops/server/validators.tsv); uses, не run (К9 087).
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          pip-install: jsonschema==4.26.0
+      # 231: jsonschema по пину ops/server/validators.tsv (composite action: uses, не run — К5 087).
+      - uses: ./.github/actions/pin-jsonschema
       - name: Lane ${{ matrix.lane }}
         run: bash scripts/run_ci_lane.sh ${{ matrix.keys }}
 
