@@ -9,6 +9,34 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = '568f0ea63271e3461b574105cba8faec7563a8fd'
 PRODUCTION_BASE = 'bf342bc1776db1ca0fbb376c990897f1ace4fda7'
+LINE_CARRIERS_BASE = '81be45ff8293a0045727d726b92bf6213e41fef3'
+NAME_GUARD = '''# Reject unrepresentable candidates before any line-oriented filtering.
+_validate_carrier_names() {
+  python3 - "$ROOT" "$1" "$NNN" "$2" <<'PY_CARRIER_NAMES'
+import os
+import subprocess
+import sys
+
+root, directory, number, role = sys.argv[1:]
+prefix = os.fsencode(directory.rstrip("/") + "/contracts-" + number + "-")
+names = subprocess.run(["git", "-C", root, "ls-tree", "-r", "--name-only", "-z",
+                        "HEAD", "--", directory.rstrip("/") + "/"],
+                       capture_output=True, check=True).stdout.split(b"\\0")
+for path in names:
+    if not path.startswith(prefix) or not path.endswith(b".md") or b"/" in path[len(prefix):]:
+        continue
+    try:
+        path.decode("utf-8")
+        invalid = b"\\n" in path or b"\\r" in path
+    except UnicodeDecodeError:
+        invalid = True
+    if invalid:
+        sys.stderr.buffer.write(b"done: VERDICT_ROUND_INVALID: " + role.encode() + b": " + path + b"\\n")
+        sys.exit(1)
+PY_CARRIER_NAMES
+}
+_validate_carrier_names "${_PROFILE_VERDICTS_DIR%/}/" review || exit 1
+'''
 DUPLICATE_GUARD = '''python3 - "$_forms_file" <<'PY_DONE_FORMS' >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
 import json
 import sys
@@ -26,6 +54,7 @@ PY_DONE_FORMS
 PRODUCTION_STABS = {
     'quoted-carriers': ['review-unicode-digit-second', 'review-cr-name'],
     'config-duplicate-accepted': ['config-duplicate-key'],
+    'line-carriers': ['review-lf-name', 'review-lf-ascii-name', 'review-nonutf8-name'],
 }
 LOAD = '''# 231: installation HEAD is authoritative, never author cwd/index/environment.
 _forms_root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "done: DONE_FORMS_CONFIG"
@@ -117,6 +146,12 @@ def repair_policy(text):
     return one(text, anchor, DUPLICATE_GUARD + anchor)
 
 
+def repair_byte_names(text):
+    text = one(text, '\nvmax=0\n', '\n' + NAME_GUARD + 'vmax=0\n')
+    anchor = '  _adir="${_PROFILE_VERDICTS_DIR%/review}/adversary"\n'
+    return one(text, anchor, anchor + '  _validate_carrier_names "$_adir/" adversary || exit 1\n')
+
+
 def reference():
     text = blob(BASE, 'scripts/done_contract.sh').decode()
     start = text.index('    if [[ "$name" =~ -impl-v')
@@ -131,7 +166,7 @@ def reference():
     end = text.index('    else\n', start)
     text = text[:start] + PRODUCT + text[end:]
     text = one(text, 'TARGET="${1:', LOAD + '\nTARGET="${1:')
-    text = repair_policy(repair_names(text))
+    text = repair_byte_names(repair_policy(repair_names(text)))
     return one(text, '#!/usr/bin/env bash\n', '#!/usr/bin/env bash\n# shellcheck disable=SC2034,SC2295,SC1010\n')
 
 
@@ -192,8 +227,10 @@ def main():
     links.extend(install224.LINKS)
     production = blob(PRODUCTION_BASE, 'scripts/done_contract.sh').decode()
     for name, cases in PRODUCTION_STABS.items():
-        # Each production mutant retains exactly the other class's repair.
-        mutant = repair_policy(production) if name == 'quoted-carriers' else repair_names(production)
+        if name == 'line-carriers':
+            mutant = blob(LINE_CARRIERS_BASE, 'scripts/done_contract.sh').decode()
+        else:
+            mutant = repair_policy(production) if name == 'quoted-carriers' else repair_names(production)
         path = 'stabs/' + name + '/done_contract.sh'
         carriers[path] = mutant.encode()
         for case in cases:
@@ -204,7 +241,7 @@ def main():
         dest = HERE / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
-    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
+    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'line_carriers_base': LINE_CARRIERS_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
     (HERE / 'stabs.tsv').write_text(''.join(x['stab'] + '\t' + x['case'] + '\n' for x in links))
     print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + len(PRODUCTION_STABS) + 1, 'SVJAZI', len(links))
 

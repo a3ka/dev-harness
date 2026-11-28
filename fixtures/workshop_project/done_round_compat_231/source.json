@@ -1,35 +1,37 @@
 {
   "base": "568f0ea63271e3461b574105cba8faec7563a8fd",
   "production_base": "bf342bc1776db1ca0fbb376c990897f1ace4fda7",
+  "line_carriers_base": "81be45ff8293a0045727d726b92bf6213e41fef3",
   "nositeli": {
-    "model/done_contract.sh": "71914e727197b8591dafc4ea3e75ba50d3e70668a1d62c27f7c464c2e3f07d89",
-    "stabs/lexical/done_contract.sh": "15f79916801870de78a716b947de92e3144ec7e9814c87b018472429728eac31",
-    "stabs/bare-zero/done_contract.sh": "a80cdb58ce236305cd6805f1d24bc1304cc39338833ef1026239e89f7195b895",
-    "stabs/bare-skipped/done_contract.sh": "ce941e452b3b704a652a11e8253ca1acdad27105391f48780dc1ae932e7233e6",
-    "stabs/krug-rejected/done_contract.sh": "c24161afb13021deabf5cba47d9f9b5f377a41c0dc5ce02ecd695e251490d870",
-    "stabs/unchecked-call/done_contract.sh": "8eb1f6960539496458c6518c724a5fca7199c43a83708250294028bfa3f98c4c",
-    "stabs/always-conflict/done_contract.sh": "ec19d82149a25e1e79f64567ed8bf21c43b8fee9ced8380dfc5eb2810ab478c7",
-    "stabs/old-rejected/done_contract.sh": "c24161afb13021deabf5cba47d9f9b5f377a41c0dc5ce02ecd695e251490d870",
-    "stabs/call-instead-name/done_contract.sh": "edc312b18425c55b48460c13d37b2c95095c140396fde6030b7345bf243f7a19",
-    "stabs/v-call-required/done_contract.sh": "8b1769cb15b2ae03bd9f0c75f47fe5e7b0502be5f0acd1310ed4d68df3133eaa",
-    "stabs/explicit-unchecked/done_contract.sh": "00f1bbc56b70dd55b7d4b43fc91858785d1f087a0366e31ee419306c0fa20908",
-    "stabs/duplicates-allowed/done_contract.sh": "41a1b6bdfb073c67c5dfaec56be0c857aa79419ba47f25f5a7356b07c7ba89e2",
-    "stabs/dot-rejected/done_contract.sh": "189cbffc77dd885aef5e9f1d75fdbe646112d30c3e1c720ea6009c5bf90a8f37",
-    "stabs/dot-tail-allowed/done_contract.sh": "0743d3e72cbb8910032073f6d0d06d5c3b7a2b98f80a279cbe1fdd8ce0b32eab",
-    "stabs/zero-allowed/done_contract.sh": "5aec98c56588188fcebd4a25e9c7c610dd6be1b95eec5df93465be214a08d27a",
-    "stabs/hardcoded-names/done_contract.sh": "62152c0d84a38281e8c7be899e7a5c0544cb8cd7298272bc860f6a2222a68203",
-    "stabs/hardcoded-products/done_contract.sh": "701838905054ebab351e19093ec9f0e0efa6ea81b3a9e4ae6d73ebdc1b8c8e37",
-    "stabs/hardcoded-call-rule/done_contract.sh": "ad97155054cf31dcbdadf703026fbd40999b902fec06530b1cc0be170022f7ca",
-    "stabs/config-ignored/done_contract.sh": "62152c0d84a38281e8c7be899e7a5c0544cb8cd7298272bc860f6a2222a68203",
-    "stabs/config-worktree/done_contract.sh": "20bcd8cba8fa5a7e04f7f9a3ba8dda75eace2015c82a09f61ad604b0659d0e43",
-    "stabs/config-author-tree/done_contract.sh": "83a3cd5fae4769b8fab321c972d742f1c429f435c964f4cce886532b13eb4fbe",
-    "stabs/config-environment/done_contract.sh": "775fdf6accc36e0d01e8335f3347f548bba5202c40dce03b798ae7535cc5d474",
-    "stabs/config-dirty-install/done_contract.sh": "330e66342050699454e490bbf33323cfc41dfe20252825ab80d831d39ae66d10",
-    "stabs/config-fail-open/done_contract.sh": "be492f0606c8f2e8efd26c9f5d02bd247ba8a022e6932222a36e0353f9f4c1f4",
-    "stabs/config-schema-ignored/done_contract.sh": "d9b294459920f4cac8ffb88752cb3f87672f9018f588ee27edf1c2bc32ed90ec",
+    "model/done_contract.sh": "93a707add37ddf9e020547dedc45644fcbd20ef053a0a38318fa4fa97dc52f11",
+    "stabs/lexical/done_contract.sh": "a57e014cd77fdf848861977259635edd13e3e7a6df1ae5ae92663aa1f0fd6bf3",
+    "stabs/bare-zero/done_contract.sh": "55edd2dee7007c3e2a9109cb044dd231c7f608d4d51803796b130d00a706384c",
+    "stabs/bare-skipped/done_contract.sh": "e7cb84d3d526473cd7706cf2a5a280ec59ebc8c5dbe4124fd964cdfc34411609",
+    "stabs/krug-rejected/done_contract.sh": "25be49b9115bd06e0f4c8c64a990454342a80fdf5e90ed383f2a6d203c0899a0",
+    "stabs/unchecked-call/done_contract.sh": "3e0d44823adadc695baaa921ca6725164774492ecd7fdb62b3683512f03bafb0",
+    "stabs/always-conflict/done_contract.sh": "1144931595a39120c68a8ad72c2cefd1193c73da4295e97b860f80d4db0a969e",
+    "stabs/old-rejected/done_contract.sh": "25be49b9115bd06e0f4c8c64a990454342a80fdf5e90ed383f2a6d203c0899a0",
+    "stabs/call-instead-name/done_contract.sh": "684510298f1ce95027effcb60ea64757bd7d2409ad405cd20a2392cdbc5132e4",
+    "stabs/v-call-required/done_contract.sh": "1bbcb0c1192f7d784624c410ca5cc961f62693957e89da13423669a476c706e7",
+    "stabs/explicit-unchecked/done_contract.sh": "48156e4b1b8f89ffe2b0270b95321a30d0c52c8dac5b70fdf3a15bccb2c70953",
+    "stabs/duplicates-allowed/done_contract.sh": "fed54a20761035cdada9e57a3e8d7cbd01f2f93e5dd7736a9215488026b22845",
+    "stabs/dot-rejected/done_contract.sh": "d0e7544223a4236312d443db7d9df8508be80409b173082c3d32896fe41a7fac",
+    "stabs/dot-tail-allowed/done_contract.sh": "6da869d8aff8f094130d5c22a9797810c12fa2a2cdb7960206e91c8b42bf9ee0",
+    "stabs/zero-allowed/done_contract.sh": "1fa6f3cadf13934fec515bb30daf4309b037c9f38904dc914bfa987adb2091b5",
+    "stabs/hardcoded-names/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
+    "stabs/hardcoded-products/done_contract.sh": "99d3ceff1a8533cf910c111ac6bbd8e8d58b0dccd256b1436f0f56956645fce3",
+    "stabs/hardcoded-call-rule/done_contract.sh": "617269e5adcd9d62ce8db048854577883eafd96e1ff78d2d6b2daf378de64cc8",
+    "stabs/config-ignored/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
+    "stabs/config-worktree/done_contract.sh": "b3fa5bd2a4b5b0391255c88301b941b91c044867c88709e9903516f2d7c333cd",
+    "stabs/config-author-tree/done_contract.sh": "fd025590ea39f16356e9ed8a8156a11ec13c5c97df43f78c84728fea066d327b",
+    "stabs/config-environment/done_contract.sh": "97369892f8c1aa64e76b3b7698cb4a31b6950530da5f9bbc89e8ba14ab7d0c46",
+    "stabs/config-dirty-install/done_contract.sh": "b26441e6f7ec118d42e29463d91a14ddbf7b4374400613442854b968797d139d",
+    "stabs/config-fail-open/done_contract.sh": "7a68e052d4b5eeff7bafbfccb8954e82a7f4c99ff556f0cdf80f1d455f63b000",
+    "stabs/config-schema-ignored/done_contract.sh": "fbce49c2e47670ca7abd2667ba37a17828dc9d6bf0098bdc165738419f32cfa1",
     "stabs/scripts-only/install.py": "9701ddf2b59b39bd19e6e28a39508cc3a5fb0ce7018b869aa10ad5940c590369",
     "stabs/quoted-carriers/done_contract.sh": "53fb69ee0b269240a8d3d7b6e4564e8da63a7200b073dc84093a5be702bf4120",
-    "stabs/config-duplicate-accepted/done_contract.sh": "3a914a40da02b1c80cab5d40aa1d171a9610a587144be84c4f221a63ec15adc3"
+    "stabs/config-duplicate-accepted/done_contract.sh": "3a914a40da02b1c80cab5d40aa1d171a9610a587144be84c4f221a63ec15adc3",
+    "stabs/line-carriers/done_contract.sh": "32fc0893397447641c0edb0f4501dd1c241c72287f0f4275eb2138db0a1a0ecc"
   },
   "stab_vhod": [
     {
@@ -319,6 +321,18 @@
     {
       "stab": "stabs/config-duplicate-accepted/done_contract.sh",
       "case": "config-duplicate-key"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-lf-name"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-lf-ascii-name"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-nonutf8-name"
     }
   ]
 }
