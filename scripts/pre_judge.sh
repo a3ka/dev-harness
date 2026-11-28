@@ -49,6 +49,11 @@
 #   NE_NA_MAIN            — checkout не на ветке main
 #   VERDIKT_V_MAIN        — вердикт уже staged либо committed в main
 #   NE_SUDJSKAJA_VETKA    — ветка не судейская
+#   KARTA_NE_SHTATNA      — карта классов вердикта не штатна (контракт 232 И7):
+#                           установленная дверь карты отказала на РАБОЧЕМ файле
+#                           до коммита (новый нештатный файл, нештатная замена
+#                           корректного HEAD, файл вне critic-каталога или индекс,
+#                           не совпадающий с проверенными байтами)
 #   VERDIKT_VNE_REPO      — --file вне репозитория
 #   ARCHIVE_WORKTREE      — на refs/heads/archive/* висит worktree
 #
@@ -184,9 +189,9 @@ timeout_ms() {
 # sync-main других входов нет; авторская ветка предпочтительнее судейской,
 # уже занятое имя не переиспользуется (на конце — порядковый хвост).
 save_branch_name() {
-  local ts name role base n
+  local _ts name role base n
   local -a plain=() judge=()
-  while read -r ts name; do
+  while read -r _ts name; do
     [ -n "$name" ] || continue
     case "$name" in
       wip/*/*) ;;
@@ -414,6 +419,25 @@ if [ "$MODE" = 'verdict' ]; then
   # Ветка судьи: wip/<NNN>/<critic|adversary|reviewer|arbiter>.
   printf '%s' "$head_branch" | grep -Eq '^wip/[0-9]{3}/(critic|adversary|reviewer|arbiter)$' \
     || refuse NE_SUDJSKAJA_VETKA "ветка '${head_branch:-отсоединённый HEAD}' не судейская"
+
+  # 232 (И7): каждая материализация critic-судьи судится ДО коммита. Карта
+  # берётся из РАБОЧЕГО файла VREL (сырые байты), а не из прежнего HEAD и не
+  # из другого пути. Дверь — установленная рядом scripts/check_verdict_karta.sh,
+  # не скрипт проверяемого проекта; любой её ненулевой rc — fail-closed.
+  if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
+    map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+    if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
+      refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
+    fi
+    # Уже существующая индексная запись обязана называть ровно проверенные
+    # СЫРЫЕ рабочие байты (без clean/text/eol-преобразований).
+    index_blob="$(git -C "$R" rev-parse --verify ":$VREL" 2>/dev/null)" || index_blob=''
+    file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
+    if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
+      refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+    fi
+  fi
 
   printf 'VERDICT_BRANCH=%s\n' "$head_branch"
   exit 0
