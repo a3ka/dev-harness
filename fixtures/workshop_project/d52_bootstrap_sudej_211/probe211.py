@@ -214,9 +214,9 @@ class Mir:
         f.write_text(body, encoding='utf-8')
 
     def start(self, nnn, holder, klass='rabochij', rol='architect',
-              wt='-', branch='-', obj='-', zanyat=True):
+              wt='-', branch='-', obj='-', zanyat=True, group='harness'):
         line = {'t': 'START', 'repoId': REPO_ID, 'subjectId': nnn,
-                'group': 'harness', 'holder': holder, 'klass': klass,
+                'group': group, 'holder': holder, 'klass': klass,
                 'rol': rol, 'object': obj, 'worktree': wt, 'branch': branch,
                 'at': '2026-11-23T10:00:00Z'}
         with self.ledger.open('a', encoding='utf-8') as fh:
@@ -1187,7 +1187,8 @@ def kejsy():
                 k_start(m, 'Rev211', W, 'D64 mode menshego blob')]
 
     def zakrytie(registry='registry', stroki='084\tзакрыт\n',
-                 spawn=False, kolvo=2, nedostupen=None, prioritet=False):
+                 spawn=False, kolvo=2, nedostupen=None, prioritet=False,
+                 vosstanovit=False):
         # Публичные границы: --uchet и --sudit, не source/private helpers.
         # Литералы ожидаемого счёта/вывода снимаются ДО вызова субъекта.
         def case(m, door):
@@ -1203,6 +1204,11 @@ def kejsy():
                 outside = m.root / 'outside.tsv'
                 outside.write_text(stroki, encoding='utf-8')
                 f.symlink_to(outside)
+            elif nedostupen == 'parent':
+                f.write_text(stroki, encoding='utf-8')
+                (f.parent / 'pauzy.tsv').write_bytes(b'')
+                f.parent.rename(m.repo / 'real-registry')
+                f.parent.symlink_to('real-registry', target_is_directory=True)
             elif stroki is not None:
                 f.write_text(stroki, encoding='utf-8')
             if prioritet:
@@ -1218,6 +1224,7 @@ def kejsy():
                     'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия '
                     'предмета 211 не удостоверен\n')) if nedostupen else (
                         0, b'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n', b'')
+                retry_expected = (0, b'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n', b'')
                 r = sudit(door, m, m.sobytie('spawn.json', [task]))
                 checks = [k_rc(r, expected[0], 'закрытие spawn'),
                           k_stdout(r, expected[1], 'закрытие spawn'),
@@ -1226,6 +1233,24 @@ def kejsy():
                               if nedostupen else k_start(m, 'ArchNew', '-', 'слот свободен'))
                 if nedostupen and (m.sost / 'zamki' / REPO_ID / SUBJ / 'zanyat').exists():
                     checks.append('закрытие отказ: создано занятие')
+                if vosstanovit:
+                    mutex = m.sost / 'zamki' / REPO_ID / SUBJ / 'mutex'
+                    if mutex.exists() or mutex.is_symlink():
+                        checks.append('закрытие отказ: мьютекс решения не снят')
+                    if nedostupen == 'parent':
+                        f.parent.unlink()
+                        (m.repo / 'real-registry').rename(f.parent)
+                    elif f.is_symlink():
+                        f.unlink()
+                    else:
+                        f.rmdir()
+                    f.write_text(stroki, encoding='utf-8')
+                    retry = sudit(door, m, m.sobytie('retry.json', [task]))
+                    checks.extend([
+                        k_rc(retry, retry_expected[0], 'повтор после починки'),
+                        k_stdout(retry, retry_expected[1], 'повтор после починки'),
+                        k_text(retry, retry_expected[2], 'повтор после починки'),
+                        k_start(m, 'ArchNew', '-', 'повтор после починки')])
                 return checks
             expected = bajty(''.join(
                 'UCHET\tdev-harness\t%s\tharness\tLive%s\trabochij\tnet_fajla\n' % (n, n)
@@ -1319,6 +1344,54 @@ def kejsy():
                     k_text(r, expected[2], 'цепочка ' + tip),
                     k_uchet_ne_izmenen(m, do, 'цепочка ' + tip)]
         return case
+
+    def zakrytie_otsutstvie(profil=False, ssylka=False, zapasnoj=False):
+        def case(m, door):
+            for n in ('081', '082', '084'):
+                m.start(n, 'Live' + n)
+            registry = m.repo / ('a/b/registry' if profil else 'registry')
+            if profil:
+                profil_proekta(m.repo, kontrakty='contracts', registry='a/b/registry')
+            registry.mkdir(parents=True, exist_ok=True)
+            # Исключаем отказ na_pauze: наблюдаем именно отсутствующий лист закрытия.
+            (registry / 'pauzy.tsv').write_bytes(b'')
+            if zapasnoj:
+                fallback = m.repo / '.harness/registry'
+                fallback.mkdir(parents=True)
+                (fallback / 'closed-without-done.tsv').write_bytes(b'084\tclosed\n')
+            if ssylka:
+                registry.rename(m.repo / 'real-registry')
+                registry.symlink_to(m.repo / 'real-registry', target_is_directory=True)
+            expected = (1, b'', bajty(
+                'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n')) \
+                if ssylka else (0, bajty(''.join(
+                    'UCHET\tdev-harness\t%s\tharness\tLive%s\trabochij\tnet_fajla\n' % (n, n)
+                    for n in ('081', '082', '084'))
+                    + 'GRP\tharness\t3\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'), b'')
+            do = m.ledger.read_bytes()
+            r = run(['bash', str(door), '--uchet', '--sostojanie', str(m.sost),
+                     '--zhurnaly', str(m.zhurnaly), '--repo', str(m.repo)],
+                    cwd=str(KOREN))
+            return [k_rc(r, expected[0], 'отсутствующий лист'),
+                    k_stdout(r, expected[1], 'отсутствующий лист'),
+                    k_text(r, expected[2], 'отсутствующий лист'),
+                    k_uchet_ne_izmenen(m, do, 'отсутствующий лист')]
+        return case
+
+    def zakrytie_mob(m, door):
+        for n in ('081', '084'):
+            m.start(n, 'Live' + n, group='mob')
+        (m.repo / 'registry/closed-without-done.tsv').mkdir()
+        expected = (1, b'', bajty(
+            'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'))
+        do = m.ledger.read_bytes()
+        r = run(['bash', str(door), '--uchet', '--sostojanie', str(m.sost),
+                 '--zhurnaly', str(m.zhurnaly), '--repo', str(m.repo)],
+                cwd=str(KOREN))
+        return [k_rc(r, expected[0], 'закрытие mob'),
+                k_stdout(r, expected[1], 'закрытие mob'),
+                k_text(r, expected[2], 'закрытие mob'),
+                k_uchet_ne_izmenen(m, do, 'закрытие mob')]
 
     reg('b01-bootstrap-adversary',
         'тег /1 на предке, байты равны, строки на main нет — адверсарий без предупреждения',
@@ -1536,6 +1609,40 @@ def kejsy():
     reg('b80-zakryt-profil-glubokij-realnyj',
         'цепочка: профиль a/b/registry, три настоящих каталога — GRP harness 2/3',
         zakrytie_cepochka('real'))
+    reg('b81-zakryt-otkaz-snimaet-mutex',
+        'реестр-каталог: отказ снимает мьютекс; после починки spawn PUSCHEM',
+        zakrytie(spawn=True, nedostupen='directory', vosstanovit=True))
+    reg('b82-zakryt-bitaja-ssylka-snimaet-mutex',
+        'висячая ссылка: отказ снимает мьютекс; после починки spawn PUSCHEM',
+        zakrytie(spawn=True, nedostupen='dangling', vosstanovit=True))
+    reg('b83-zakryt-pobeg-snimaet-mutex',
+        'цель вне репо: отказ снимает мьютекс; после починки spawn PUSCHEM',
+        zakrytie(spawn=True, nedostupen='escape', vosstanovit=True))
+    reg('b84-zakryt-proektnyj-otkaz-snimaet-mutex',
+        'запасной реестр-каталог: отказ снимает мьютекс; повтор PUSCHEM',
+        zakrytie(registry='.harness/registry', spawn=True,
+                 nedostupen='directory', vosstanovit=True))
+    reg('b85-zakryt-roditel-snimaet-mutex',
+        'registry-ссылка: отказ снимает мьютекс; после починки spawn PUSCHEM',
+        zakrytie(spawn=True, nedostupen='parent', vosstanovit=True))
+    reg('b86-zakryt-profil-ne-zamenjaetsja-zapasnym',
+        'профиль a/b/registry без листа, запасной закрывает 084: GRP harness 3/3',
+        zakrytie_otsutstvie(profil=True, zapasnoj=True))
+    reg('b87-zakryt-poslednjaja-stroka-bez-lf',
+        'последняя строка 084 без LF закрывает слот: GRP harness 2/3',
+        zakrytie(stroki='084\tclosed'))
+    reg('b88-zakryt-mob-otkaz',
+        'START группы mob, реестр-каталог: отказ без GRP и изменения учёта',
+        zakrytie_mob)
+    reg('b89-zakryt-net-lista-roditel-ssylka',
+        'корневой лист отсутствует, registry-ссылка: PROFIL_NEDOSTUPEN',
+        zakrytie_otsutstvie(ssylka=True))
+    reg('b90-zakryt-net-lista-profil-ssylka',
+        'профильный лист отсутствует, registry-ссылка: PROFIL_NEDOSTUPEN',
+        zakrytie_otsutstvie(profil=True, ssylka=True))
+    reg('b91-zakryt-net-lista-profil-realnyj',
+        'профильный лист отсутствует, настоящая цепочка: GRP harness 3/3',
+        zakrytie_otsutstvie(profil=True))
     return K
 
 
@@ -1760,6 +1867,30 @@ STAB_MUTACII = {
         + '      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2\n'
         + '      case "$l" in "$koren"/*) ;; *) return 2 ;; esac\n',
         '      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2\n'),
+    'st79-zakryt-otkaz-ostavljaet-mutex': lambda t: _mut(
+        t, '          || { mutexi_snyat_vse; otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"; }',
+        '          || otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"'),
+    'st80-zakryt-profil-zamenen-zapasnym': lambda t: _mut(
+        t, '    [ "$osnovnoj" = "$koren/registry/closed-without-done.tsv" ] || return 1\n', ''),
+    'st81-zakryt-net-poslednej-stroki': lambda t: _mut(
+        t, '      while IFS= read -r l || [ -n "$l" ]; do',
+        '      while IFS= read -r l; do'),
+    'st82-zakryt-mob-bez-proverki-rc': lambda t: _mut(
+        t, '  nm="$(zhivykh_v_gruppe mob)" || otp PROFIL_NEDOSTUPEN \'путь реестра закрытия не удостоверен\'',
+        '  nm="$(zhivykh_v_gruppe mob)"'),
+    'st83-zakryt-net-lista-bez-cepochki': lambda t: _mut(
+        t, '''    d="${f%/*}"
+    while [ "$d" != "$koren" ]; do
+      case "$d" in /) return 2 ;; esac
+      [ ! -L "$d" ] || return 2
+      if [ -d "$d" ]; then
+        [ -x "$d" ] || return 2
+      elif [ -e "$d" ]; then
+        return 2
+      fi
+      d="${d%/*}"
+    done
+''', ''),
 }
 
 STAB_VHOD = {
@@ -1831,6 +1962,17 @@ STAB_VHOD = {
     'st78-zakryt-realpath-bez-granicy': [
         'b78-zakryt-vneshnjaja-absoljutnaja-ssylka',
         'b79-zakryt-vneshnjaja-otnositelnaja-ssylka'],
+    'st79-zakryt-otkaz-ostavljaet-mutex': [
+        'b81-zakryt-otkaz-snimaet-mutex',
+        'b82-zakryt-bitaja-ssylka-snimaet-mutex',
+        'b83-zakryt-pobeg-snimaet-mutex',
+        'b84-zakryt-proektnyj-otkaz-snimaet-mutex',
+        'b85-zakryt-roditel-snimaet-mutex'],
+    'st80-zakryt-profil-zamenen-zapasnym': ['b86-zakryt-profil-ne-zamenjaetsja-zapasnym'],
+    'st81-zakryt-net-poslednej-stroki': ['b87-zakryt-poslednjaja-stroka-bez-lf'],
+    'st82-zakryt-mob-bez-proverki-rc': ['b88-zakryt-mob-otkaz'],
+    'st83-zakryt-net-lista-bez-cepochki': [
+        'b89-zakryt-net-lista-roditel-ssylka', 'b90-zakryt-net-lista-profil-ssylka'],
 }
 STAB_VHOD['st57-ordered-by-name-only'].append('b54-d52-ravnye-katalogi-prefiks')
 PRODUCTION_STABY = frozenset(imja for imja in STAB_MUTACII
@@ -2226,10 +2368,12 @@ def main():
                     if problemy:
                         pojmali.append(vhod)
                     if imja.startswith(('st70-', 'st71-', 'st72-', 'st73-', 'st74-',
-                                        'st75-', 'st76-', 'st77-', 'st78-')):
+                                        'st75-', 'st76-', 'st77-', 'st78-', 'st79-',
+                                        'st80-', 'st81-', 'st82-', 'st83-')):
                         print('ZAKRYT STAB %s VХOD %s RC %d' %
                               (imja, vhod, 1 if problemy else 0))
-                        if imja.startswith(('st75-', 'st76-', 'st77-', 'st78-')):
+                        if imja.startswith(('st75-', 'st76-', 'st77-', 'st78-', 'st79-',
+                                            'st80-', 'st81-', 'st82-', 'st83-')):
                             for problem in problemy:
                                 print('ZAKRYT NABLJUDENIE %s %s: %s'
                                       % (imja, vhod, problem))
