@@ -329,15 +329,60 @@ PY
   p84_g "$r" tag "frozen/contracts/$2/1" || return 1
 }
 
+# пф8: короткий H1, но большой HEAD-список contracts/; объекты общие, не тысячи
+# копий файлов. Нужный числовой id сортируется раньше всех zzz-имён.
+p84_pipefail_tree_world() {  # <root> <id> <title>
+  local r="$1"
+  mkdir -p "$r" || return 1
+  p84_g "$r" init -q -b main || return 1
+  python3 - "$r" "$2" "$3" <<'PY'
+from pathlib import Path
+import subprocess, sys
+root, wanted, title = sys.argv[1:]
+def git(*args, data=None):
+    return subprocess.check_output(["git", "-C", root, *args], input=data)
+limit = int(Path("/proc/sys/fs/pipe-max-size").read_text())
+if limit != 1048576:
+    raise SystemExit("NOT_IMPLEMENTED: пф8 требует pipe-max-size=1048576")
+target = f"contracts/{wanted}-pipefail.md"
+heading = git("hash-object", "-w", "--stdin", data=("# " + title + "\n").encode()).strip()
+padding = git("hash-object", "-w", "--stdin", data=b"# padding\n").strip()
+names = [target] + [f"contracts/zzz-{i:05}-" + "x" * 220 + ".md" for i in range(16384)]
+entries = [b"100644 " + (heading if name == target else padding) + b"\t" + name.encode() + b"\n"
+           for name in names]
+git("update-index", "--index-info", data=b"".join(entries))
+PY
+  [ "$?" -eq 0 ] || return 1
+  p84_g "$r" commit -q -m 'R-0207: большой HEAD-список contracts' || return 1
+  python3 - "$r" "$2" <<'PY'
+import subprocess, sys
+root, wanted = sys.argv[1:]
+stream = subprocess.check_output(
+    ["git", "-C", root, "ls-tree", "-z", "-r", "--name-only", "HEAD", "--", "contracts/"])
+if len(stream) <= 3 * 1048576 or stream.split(b"\0", 1)[0] != f"contracts/{wanted}-pipefail.md".encode():
+    raise SystemExit("NOT_IMPLEMENTED: пф8 требует поток >3 MiB и совпадение первым")
+print(f"084 пф8 мир: ls_tree_bytes={len(stream)} pipe_max_size=1048576")
+PY
+}
+
 # Честная модель только швов R-0207: весь вход дочитывается; остальные определения
 # импортируются из настоящей библиотеки. Модель НЕ устанавливается в scripts/.
 # Стабы отличаются от модели ровно одним ранним выходом; соответствие клетке — в коде
 # red_plan_084.sh. Патчи замкнуты на этот канон модели, не на форму будущей реализации.
-p84_pipefail_lib() {  # <subject-lib> <output> <model|closed|done|frozen|reason|title>
+p84_pipefail_lib() {  # <subject-lib> <output> <model|closed|done|frozen|reason|title|title_tree>
   python3 - "$@" <<'PY'
 from pathlib import Path
 import sys
 source, output, variant = sys.argv[1:]
+# Адресная мутация НАСТОЯЩЕЙ библиотеки: меняется только ls-tree/awk, не cat-file.
+if variant == "title_tree":
+    text = Path(source).read_text(encoding="utf-8")
+    old = """'index($0, "contracts/" w "-") == 1 && !f {print; f=1}'"""
+    new = """'index($0, "contracts/" w "-") == 1 {print; exit}'"""
+    if text.count(old) != 1:
+        raise SystemExit("NOT_IMPLEMENTED: анкор title_tree не единственный")
+    Path(output).write_text(text.replace(old, new), encoding="utf-8")
+    raise SystemExit(0)
 model = r'''
 plan_status() {
   local id="$1" root="$2" head="${3:-0}" blob='' reg="${LIB_PLAN_REGISTRY:-registry}"
