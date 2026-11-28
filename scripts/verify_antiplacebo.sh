@@ -94,6 +94,12 @@ done
 ROOT="$(cd "${ROOT_ARG:-"$(dirname "${BASH_SOURCE[0]}")/.."}" && pwd)"
 SCRIPTS="$ROOT/scripts"
 FIXTURES="$ROOT/fixtures"
+# 231: среда CI — движок jsonschema по пину ops/server/validators.tsv ставится ДО фикстур
+# (done-дверь читает конфиг форм через validate_std.sh json); вне CI скрипт ничего не делает,
+# в тестовых корнях без скрипта — пропуск.
+if [ -f "$SCRIPTS/ci_sreda_jsonschema.sh" ]; then
+  bash "$SCRIPTS/ci_sreda_jsonschema.sh"
+fi
 
 # canonicalize_path <лекс. путь> — канонический путь БЕЗ mkdir (мера каноникализации
 # едина: спуск до существующего предка + pwd -P, как у действующего стража
