@@ -129,6 +129,21 @@
 # (одинаковое содержимое) разбирает ИМЯ, а не порядок записей дерева Git
 # (каталог сравнивается как «имя/», а «/» больше «.» — каталоги-близнецы
 # 211-a.md/ и 211-a.md.md/ на базе идут «211-a.md 211-a.md.md»).
+# R-0210 (слово владельца — закрытие без done освобождает слот группы):
+# предмет, закрытый без done-тега, слот группы НЕ занимает — как done и
+# пауза. Источник закрытия — реестр владельца closed-without-done.tsv (путь
+# reestr_put: workflowPaths.registry профиля; без профиля — registry/
+# репозитория); при СТАНДАРТНОМ корневом пути и его удостоверенном
+# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv
+# (путь workflowPaths.registry пользователя запасным НЕ заменяется; пустой
+# корневой файл приоритетен). Чтение ТРЁХЗНАЧНОЕ, как na_pauze (D63): 0 —
+# закрыт без done; 1 — закрытия нет (реестр прочитан, записи нет); 2 —
+# реестр НЕ УДОСТОВЕРЕН (висячая ссылка, каталог вместо файла, побег из
+# репо, нет прав) — ошибка чтения НЕ есть «не закрыт» (fail-closed): счётчик
+# группы возвращает 2, --sudit отказывает PROFIL_NEDOSTUPEN (rc 1, без
+# START/занятия), --uchet не печатает ложное число. Первое поле строки —
+# номер предмета (TAB), сравнение литеральное: префикс, пробел и номер в
+# другом поле закрытия не дают.
 #
 # ПИНЫ (инвариант 1): дверь вызывается расширением .omp/extensions/
 # spawn-guard.ts по расположению расширения, а не по env; корни состояний
@@ -654,6 +669,60 @@ na_pauze() {  # <NNN> → 0 пауза | 1 нет паузы | 2 недосту�
   done < "$f"
   return 1
 }
+# [R-0210 zakryt-bez-done] Предмет, закрытый без done-тега, слот группы НЕ
+# занимает (слово владельца R-0210) — как done и пауза. Источник закрытия —
+# реестр владельца closed-without-done.tsv: путь reestr_put (workflowPaths.
+# registry профиля; без профиля — registry/ репозитория). Чтение ТРЁХЗНАЧНОЕ,
+# как na_pauze (D63): 0 — закрыт без done; 1 — закрытия нет (реестр прочитан,
+# записи нет); 2 — реестр НЕ УДОСТОВЕРЕН — ошибка чтения НЕ есть «не
+# закрыт» (fail-closed).
+# [R-0210 pust-lek] Лист удостоверен по замкнутому правилу na_pauze: читаемый
+# ФАЙЛ, цель всех ссылок внутри репо (readlink -f); лист заведомо отсутствует
+# — -e и -L ложь по листу И вся цепочка родителей до корня репо — настоящие
+# каталоги без ссылок и с правом обхода; всё иное (висячая ссылка, цикл,
+# побег из репо, каталог вместо файла, нет прав) — НЕДОСТУПНО. Проверка и
+# чтение — ОДНО открытие (TOCTOU).
+# [R-0210 zapasnoj-put] При СТАНДАРТНОМ корневом пути и его удостоверенном
+# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv;
+# путь workflowPaths.registry пользователя запасным НЕ заменяется. Существующий
+# (даже пустой) корневой файл приоритетен: проектный лист тогда не читается.
+# [R-0210 pole-nomera] Номер предмета — ПЕРВОЕ поле строки (TAB-разделитель),
+# сравнение литеральное: префикс, пробел и номер в другом поле закрытия не
+# дают.
+predmet_zakryt() {  # <NNN> → 0 закрыт | 1 нет | 2 недоступно
+  local f l d koren osnovnoj stroka
+  osnovnoj="$(reestr_put "$REPO" closed-without-done.tsv)" || return 2
+  koren="$(cd "$REPO" 2>/dev/null && pwd -P)" || return 2
+  for f in "$osnovnoj" "$koren/.harness/registry/closed-without-done.tsv"; do
+    if [ -e "$f" ] || [ -L "$f" ]; then
+      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2
+      case "$l" in "$koren"/*) ;; *) return 2 ;; esac
+      [ -f "$l" ] || return 2
+      [ -r "$l" ] || return 2
+      while IFS= read -r stroka || [ -n "$stroka" ]; do
+        case "$stroka" in '#'*|'') continue ;; esac
+        [ "${stroka%%$'\t'*}" = "$1" ] && return 0
+      done < "$l"
+      return 1
+    fi
+    d="${f%/*}"
+    while [ "$d" != "$koren" ]; do
+      case "$d" in
+        /) return 2 ;;
+      esac
+      if [ -L "$d" ]; then return 2; fi
+      if [ -d "$d" ]; then
+        [ -x "$d" ] || return 2
+      elif [ -e "$d" ]; then
+        return 2
+      fi
+      d="${d%/*}"
+    done
+    # Пользовательский путь workflowPaths.registry запасным не заменяется.
+    [ "$osnovnoj" = "$koren/registry/closed-without-done.tsv" ] || return 1
+  done
+  return 1
+}
 # [D18 done-uchet] done-тег закрывает слот предмета (локальные теги чекаута).
 predmet_done() { [ -n "$(git -C "$REPO" tag -l "done/contracts/$1/*")" ]; }
 # [D13 klass-riska] строка «КЛАСС РИСКА:» обязательна: нет декларации — класс
@@ -1172,7 +1241,10 @@ zhivye_subekty_gruppy() {  # <group> → «repoId/subjectId» построчно
     ) | to_entries | map(select(.value != null and .value == $g)) | map(.key) | .[]' \
     "$LEDGER" 2>/dev/null
 }
-zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число (без done и ПАУЗ);
+# [R-0210 zakryt-bez-done] Счётчик группы: done, ПАУЗА и закрытый без done
+# предмет слот НЕ занимают. Недоступный реестр закрытия — НЕ «не закрыт»:
+# счётчик возвращает 2 (вызывающий отказывает), счёт не печатается.
+zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число (без done, ПАУЗ и закрытых);
   # смена держателя предмета слот НЕ занимает второй раз (исключается сам предмет)
   local n s cnt=0 iskl="${2:-}"
   n="$(zhivye_subekty_gruppy "$1")"
@@ -1181,6 +1253,11 @@ zhivykh_v_gruppe() {  # <group> [iskljuchit-NNN] → число (без done и 
     [ "${s#*/}" = "$iskl" ] && continue
     predmet_done "${s#*/}" && continue
     na_pauze "${s#*/}" && continue
+    if predmet_zakryt "${s#*/}"; then
+      continue
+    else
+      case "$?" in 1) ;; *) return 2 ;; esac
+    fi
     cnt=$((cnt + 1))
   done <<EOF
 $n
@@ -1633,7 +1710,11 @@ EOF
         *)       cap=0 ;;
       esac
       if [ "$cap" -gt 0 ]; then
-        zhivo="$(zhivykh_v_gruppe "$grp" "$sv")"
+        # [R-0210 zakryt-bez-done] Реестр закрытия недоступен — отказ
+        # PROFIL_NEDOSTUPEN (rc 1, без START/занятия), как при неудостоверенной
+        # паузе (D63).
+        zhivo="$(zhivykh_v_gruppe "$grp" "$sv")" \
+          || otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"
         # [D25 limit-gruppy] слот 3/3/3 (слово владельца 2026-11-07 «по 3-4»); СЛОВО и done — в учёте (реестр).
         if [ "$zhivo" -ge "$cap" ] && ! slovo_vladelca "$sv"; then
           # Превышение лимита группы — ПРЕДУПРЕЖДЕНИЕ с записью (слово владельца
@@ -1797,7 +1878,12 @@ osvobodit() {
 
 # ══════════════════════════════ --uchet ══════════════════════════════════════
 uchet() {
-  local aktiven r s g h k st
+  local aktiven r s g h k st nh nm nb
+  # [R-0210 zakryt-bez-done] Реестр закрытия недоступен — отказ до вывода:
+  # ложное число слотов не печатается (как при неудостоверенной паузе, D63).
+  nh="$(zhivykh_v_gruppe harness)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
+  nm="$(zhivykh_v_gruppe mob)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
+  nb="$(zhivykh_v_gruppe back)" || otp PROFIL_NEDOSTUPEN 'путь реестра закрытия не удостоверен'
   aktiven="$(jq -rs '
     reduce .[] as $l (
       {};
@@ -1815,9 +1901,9 @@ uchet() {
   done <<EOF
 $aktiven
 EOF
-  printf 'GRP\tharness\t%s\t%s\n' "$(zhivykh_v_gruppe harness)" "$CAP_HARNESS"
-  printf 'GRP\tmob\t%s\t%s\n'    "$(zhivykh_v_gruppe mob)"     "$CAP_MOB"
-  printf 'GRP\tback\t%s\t%s\n'   "$(zhivykh_v_gruppe back)"    "$CAP_BACK"
+  printf 'GRP\tharness\t%s\t%s\n' "$nh" "$CAP_HARNESS"
+  printf 'GRP\tmob\t%s\t%s\n'    "$nm" "$CAP_MOB"
+  printf 'GRP\tback\t%s\t%s\n'   "$nb" "$CAP_BACK"
   exit 0
 }
 
