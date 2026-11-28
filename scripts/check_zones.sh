@@ -1727,6 +1727,18 @@ while IFS=$'\t' read -r nnn since; do
               ;;
           esac
           ;;
+        # Слово владельца 2026-11-28 (R-0212 «все остальное по твоим перепроверенным рекомендациям», канал
+        # консультанта; ЖДУ станции 2910): SHA 1571fb7a и 75a2e142 (автор architect, контракт 231) — оба пути
+        # лежат в ЗОНА architect и ЗОНА implementer frozen-текста 231/1 (contracts/231-sovmestimost-doski-224.md:93-94);
+        # тег frozen/contracts/231/1 публикуется после ленда текста (контракт 130). Только эти SHA и ровно эти пути.
+        1571fb7a732816068ee4de0b2b5afc5939557239|75a2e142fe1fba917780f3857b6f2549d8aa2a61)
+          case "$f" in
+            config/done_forms.json|config/done_forms.schema.json)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
         # Слово владельца 2026-10-25 (канал консультанта, HANDOFF «ЗАПРОС КОНСУЛЬТАНТУ» ~17:30 UTC):
         # a99ef2dc внёс строки 138/139 в registry/plan.tsv по слову владельца 25.10 ~16:05, 990d3706
         # регенерировал блок ROADMAP.md после них; оба — оркестратор вне зоны. Только эти два SHA и
