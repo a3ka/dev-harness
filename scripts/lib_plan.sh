@@ -348,7 +348,10 @@ plan_status() {
   # умолчанию «registry» — прежнее поведение харнесса как проекта).
   local reg="${LIB_PLAN_REGISTRY:-registry}"
   # done: ∃ refs/tags/done/contracts/<id>/*
-  if git -C "$root" for-each-ref --format='%(refname)' "refs/tags/done/contracts/${id}/" 2>/dev/null | grep -q .; then
+  # R-0207: `grep . >/dev/null` вместо `grep -q .` — читатель дочитывает поток ЦЕЛИКОМ.
+  # Прежний `grep -q` выходил на первой строке, писатель (git) получал SIGPIPE (rc 141),
+  # и под `set -o pipefail` «∃ тег done» читалось как «тега нет».
+  if git -C "$root" for-each-ref --format='%(refname)' "refs/tags/done/contracts/${id}/" 2>/dev/null | grep . >/dev/null; then
     st="$P84_ST_DONE"
   else
     local blob=''
@@ -357,9 +360,12 @@ plan_status() {
     elif [ -f "$root/${reg%/}/closed-without-done.tsv" ]; then
       blob="$(cat "$root/${reg%/}/closed-without-done.tsv" 2>/dev/null || true)"
     fi
-    if [ -n "$blob" ] && printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {f=1; exit} END{exit !f}'; then
+    # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f` + `END{exit !f}`, без `exit` в теле):
+    # прежний `exit` в теле убивал printf по SIGPIPE (rc 141) на большом файле, и под
+    # `set -o pipefail` «закрыт без done» читалось как «заморожен».
+    if [ -n "$blob" ] && printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {f=1} END{exit !f}'; then
       st="$P84_ST_CLOSED"
-    elif git -C "$root" for-each-ref --format='%(refname)' "refs/tags/frozen/contracts/${id}/" 2>/dev/null | grep -q .; then
+    elif git -C "$root" for-each-ref --format='%(refname)' "refs/tags/frozen/contracts/${id}/" 2>/dev/null | grep . >/dev/null; then
       st="$P84_ST_FROZEN"
     else
       st="$P84_ST_ISSUED"
@@ -391,18 +397,24 @@ p84_closed_reason() {
     blob="$(cat "$root/${reg%/}/closed-without-done.tsv" 2>/dev/null || true)"
   fi
   [ -n "$blob" ] || return 1
-  printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {sub("^[^\t]+\t",""); print; exit}'
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f`, без `exit`) — прежний `exit` убивал
+  # printf по SIGPIPE (rc 141) на большом файле, и функция отдавала rc 141 вместо 0.
+  printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w && !f {sub("^[^\t]+\t",""); print; f=1}'
 }
 
 # ── p84_h1_title <id> <root> — заголовок H1 файла contracts/<id>-*.md из HEAD ──
 # Без «# »; печатает строку и rc 0; rc 1, если файла нет.
 p84_h1_title() {
   local id="$1" root="$2" f
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f`, без `exit`) — прежний `exit` убивал
+  # git ls-tree по SIGPIPE (rc 141) на длинном списке файлов.
   f="$(git -C "$root" ls-tree -r --name-only HEAD -- 'contracts/' 2>/dev/null \
-       | awk -v w="$id" 'index($0, "contracts/" w "-") == 1 {print; exit}')"
+       | awk -v w="$id" 'index($0, "contracts/" w "-") == 1 && !f {print; f=1}')"
   [ -n "$f" ] || return 1
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (без `exit`) — прежний `exit` убивал
+  # git cat-file по SIGPIPE (rc 141) на большом блобе контракта.
   git -C "$root" cat-file -p "HEAD:${f}" 2>/dev/null \
-    | awk 'NR==1 { sub(/^#[[:space:]]*/, ""); print; exit }'
+    | awk 'NR==1 { sub(/^#[[:space:]]*/, ""); print }'
 }
 
 # ── p84_order — индексы 1-based в порядке (пара числом, порядок файла) ──────────

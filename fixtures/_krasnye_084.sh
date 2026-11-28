@@ -6,6 +6,8 @@
 # Использование:
 #   bash fixtures/_krasnye_084.sh              # прогон из корня worktree
 #   bash fixtures/_krasnye_084.sh <корень>     # альтернативный корень дерева
+#   bash fixtures/_krasnye_084.sh --pipefail [<корень>] [пф1…пф8] # R-0207, реальный предмет
+#   bash fixtures/_krasnye_084.sh --model|--stabs [<корень>]       # контроль проверки R-0207
 #
 # Семантика (контракт 084 §Приёмка): нет любого из субъектов P84_SUBJECTS
 # (fixtures/plan_084/_toy.sh — единственный список: scripts/lib_plan.sh, gen_plan.sh,
@@ -16,6 +18,10 @@
 # (строка registry/ci-steps.tsv `step plan-family-084 …`, И-11).
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+case "${1:-}" in
+  --pipefail|--model|--stabs)
+    exec bash "$HERE/plan_084/red_plan_084.sh" "$@" ;;
+esac
 ROOT="${1:-$(cd "$HERE/.." && pwd)}"
 TOY="$HERE/plan_084/_toy.sh"
 BATTERY="$HERE/plan_084/red_plan_084.sh"

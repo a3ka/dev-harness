@@ -114,6 +114,12 @@
 # Использование: bash fixtures/plan_084/red_plan_084.sh [<корень>]   (обычно — через
 # fixtures/_krasnye_084.sh). KEEP084=1 — миры остаются для вскрытия.
 #                bash fixtures/plan_084/red_plan_084.sh --perenos [<корень>]   — ж6.
+# R-0207 (без изменения прежних клеток):
+#   --pipefail [<корень>] [пф1…пф8] — настоящий lib_plan.sh, rc 1 до починки;
+#   --model [<корень>]              — честная дочитывающая модель этих швов, rc 0;
+#   --stabs [<корень>]              — честный контроль + адресные ранние выходы, rc 0.
+# Отдельные режимы сохраняют прежний CI-вход без ожидаемого красного. Приёмка починки —
+# --pipefail, НЕ --model/--stabs. Связки стабов и клеток заданы ниже, не в контракте.
 #
 # Коды возврата: 0 — все клетки (59) зелёные; 1 — есть красная (включая «предмет
 # отсутствует» — предъявляемое красное ДО реализации); 2 — нечем проверить (нет git,
@@ -123,7 +129,10 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODE=cells
-if [ "${1:-}" = --perenos ]; then MODE=perenos; shift; fi
+case "${1:-}" in
+  --perenos) MODE=perenos; shift ;;
+  --pipefail|--model|--stabs) MODE="${1#--}"; shift ;;
+esac
 ROOT="${1:-$(cd "$HERE/../.." && pwd)}"
 [ -d "$ROOT" ] || { printf 'NOT_IMPLEMENTED: корня нет: %s\n' "$ROOT" >&2; exit 2; }
 ROOT="$(cd "$ROOT" && pwd)"
@@ -135,6 +144,125 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
       GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_AUTHOR_DATE GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL GIT_COMMITTER_DATE
 
+
+# R-0207: реальные git/awk/grep и HEAD; большие хвосты превышают pipe-max-size
+# станции, совпадения в первой строке. Никаких sleep/retry и подмены PATH.
+# Каждая клетка судится отдельно: rc команды И побайтовый stdout, не только текст.
+pipefail_suite() (
+  local lib="$1" only="${2:-}" w id reason title c got rc expected bad=0 seen=0
+  w="$(mktemp -d "${TMPDIR:-/tmp}/pipefail084.XXXXXX")" || return 2
+  trap 'rm -rf "$w"' EXIT
+  p84_world_reset; p84_num; id="$P84_N"; p84_sfx 8
+  reason="причина R-0207 $P84_S"; title="Контракт $id — R-0207 $P84_S"
+  p84_pipefail_world "$w/repo" "$id" "$reason" "$title" || return 2
+  local cells=(пф1 пф2 пф3 пф4 пф5 пф6 пф7 пф8)
+  for c in "${cells[@]}"; do
+    [ -z "$only" ] || [ "$c" = "$only" ] || continue
+    seen=$((seen + 1))
+    case "$c" in
+      пф1|пф2) expected="$P84_ST_CLOSED" ;;
+      пф3) expected="$P84_ST_DONE" ;;
+      пф4) expected="$P84_ST_FROZEN" ;;
+      пф5|пф6) expected="$reason" ;;
+      пф7|пф8) expected="$title" ;;
+    esac
+    # Для done/frozen — 4096 настоящих тегов, вывод refs >1 MiB.
+    # Длинные компоненты допустимы в refname; каждый короче NAME_MAX.
+    if [ "$c" = пф3 ] || [ "$c" = пф4 ]; then
+      python3 - "$w/repo" "$id" "$c" <<'PY'
+import subprocess, sys
+r, wanted, cell = sys.argv[1:]
+sha = subprocess.check_output(["git", "-C", r, "rev-parse", "HEAD"], text=True).strip()
+kind = "done" if cell == "пф3" else "frozen"
+refs = [f"refs/tags/{kind}/contracts/{wanted}/" + "a"*150 + "/" + "b"*150 + f"/{i}"
+        for i in range(4096)]
+assert sum(len(s) + 1 for s in refs) > 1048576
+subprocess.run(["git", "-C", r, "update-ref", "--stdin"],
+               input="".join(f"create {ref} {sha}\n" for ref in refs),
+               text=True, check=True, stdout=subprocess.DEVNULL)
+PY
+      [ "$?" -eq 0 ] || return 2
+    fi
+    # Разные миры для tag-клеток: closed не должен маскировать frozen,
+    # done не должен маскировать ни один следующий вызов.
+    if [ "$c" = пф3 ] || [ "$c" = пф4 ]; then
+      if [ "$c" = пф4 ]; then
+        printf '' > "$w/repo/registry/closed-without-done.tsv"
+        p84_commit "$w/repo" 'R-0207: только frozen' || return 2
+      fi
+    fi
+    case "$c" in
+      пф1)
+        # Незакоммиченный файл не истина для head=1.
+        printf '%s\tрабочий декой\n' "$id" > "$w/repo/registry/closed-without-done.tsv"
+        bash -c '. "$1"; plan_status "$2" "$3" 1' _ "$lib" "$id" "$w/repo" > "$w/got"; rc=$?
+        p84_g "$w/repo" restore -- registry/closed-without-done.tsv || return 2 ;;
+      пф2)
+        bash -c '. "$1"; plan_status "$2" "$3" 0' _ "$lib" "$id" "$w/repo" > "$w/got"; rc=$? ;;
+      пф3|пф4)
+        bash -c '. "$1"; plan_status "$2" "$3" 1' _ "$lib" "$id" "$w/repo" > "$w/got"; rc=$? ;;
+      пф5|пф6)
+        # После tag-клеток вернуть большие HEAD/дерево исходного коммита.
+        if [ "$c" = пф5 ]; then
+          p84_g "$w/repo" restore --source="$(p84_g "$w/repo" rev-list --max-parents=0 HEAD)" \
+            --staged --worktree registry/closed-without-done.tsv || return 2
+          p84_g "$w/repo" diff --cached --quiet || p84_commit "$w/repo" 'R-0207: вернуть причины' || return 2
+        fi
+        local head=1; [ "$c" != пф6 ] || head=0
+        bash -c '. "$1"; p84_closed_reason "$2" "$3" "$4"' _ "$lib" "$id" "$w/repo" "$head" > "$w/got"; rc=$? ;;
+      пф7)
+        bash -c '. "$1"; p84_h1_title "$2" "$3"' _ "$lib" "$id" "$w/repo" > "$w/got"; rc=$? ;;
+      пф8)
+        p84_pipefail_tree_world "$w/tree" "$id" "$title" || return 2
+        # Прямой вызов в строгом shell: иначе rc присваивания f теряется внутри
+        # функции, а успешный cat-file маскирует SIGPIPE от ls-tree.
+        # Не if/|| вокруг вызова: они отключили бы errexit внутри функции.
+        bash -e -c '. "$1"; p84_h1_title "$2" "$3" 1' _ "$lib" "$id" "$w/tree" > "$w/got"; rc=$? ;;
+    esac
+    printf '%s\n' "$expected" > "$w/expected"
+    if [ "$rc" -eq 0 ] && cmp -s "$w/expected" "$w/got"; then
+      printf '084 %s: ЗЕЛЁНАЯ command_rc=%s cell_rc=0\n' "$c" "$rc"
+    else
+      got="$(cat "$w/got")"
+      printf '084 %s: КРАСНАЯ command_rc=%s cell_rc=1 expected=«%s» actual=«%s»\n' "$c" "$rc" "$expected" "$got"
+      bad=$((bad + 1))
+    fi
+    if [ "$c" = пф3 ]; then
+      # Удалить только построенные done-теги; иначе пф4 мерила бы приоритет done.
+      p84_g "$w/repo" for-each-ref --format='delete %(refname)' "refs/tags/done/contracts/$id/" \
+        | p84_g "$w/repo" update-ref --stdin || return 2
+    fi
+  done
+  [ "$seen" -gt 0 ] || { printf 'NOT_IMPLEMENTED: нет клетки %s\n' "$only" >&2; return 2; }
+  [ "$bad" -eq 0 ]
+)
+
+if [ "$MODE" = pipefail ]; then
+  unset LIB_PLAN_REGISTRY
+  pipefail_suite "$ROOT/scripts/lib_plan.sh" "${2:-}"
+  exit $?
+elif [ "$MODE" = model ] || [ "$MODE" = stabs ]; then
+  unset LIB_PLAN_REGISTRY
+  PF_WORK="$(mktemp -d "${TMPDIR:-/tmp}/model084.XXXXXX")" || exit 2
+  trap 'rm -rf "$PF_WORK"' EXIT
+  p84_pipefail_lib "$ROOT/scripts/lib_plan.sh" "$PF_WORK/model.sh" model || exit 2
+  pipefail_suite "$PF_WORK/model.sh" || exit $?
+  [ "$MODE" = stabs ] || exit 0
+  # Н-39: исполняем СВОЮ различающую клетку каждого мутанта; честный контроль —
+  # та же батарея выше. Ненулевой инфраструктурный rc 2 НЕ считается пойманным стабом.
+  PF_STABS=(closed done frozen reason title title_tree)
+  PF_CELLS=(пф1 пф3 пф4 пф5 пф7 пф8)
+  PF_BAD=0
+  for i in "${!PF_STABS[@]}"; do
+    s="${PF_STABS[$i]}"; c="${PF_CELLS[$i]}"
+    p84_pipefail_lib "$ROOT/scripts/lib_plan.sh" "$PF_WORK/$s.sh" "$s" || exit 2
+    pipefail_suite "$PF_WORK/$s.sh" "$c"; rc=$?
+    printf '084 стаб %s → %s: raw_rc=%s\n' "$s" "$c" "$rc"
+    [ "$rc" -eq 1 ] || PF_BAD=$((PF_BAD + 1))
+  done
+  [ "$PF_BAD" -eq 0 ]
+  exit $?
+fi
 # ── ж6 (И-12): коммит, ПЕРВЫМ добавивший registry/plan.tsv, — против таблицы §Перенос контракта
 # В ТОМ ЖЕ коммите и против ROADMAP.md его родителя. Отдельная rc-проверка СОСТАВА переноса, не
 # check_plan: тот судит грамматику, ссылки и блоки текущего дерева, а не таблицу контракта.

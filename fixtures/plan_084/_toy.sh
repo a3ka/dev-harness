@@ -305,6 +305,145 @@ p84_g_hooked() {  # <корень> <git…> — тот же git, но хук toy
 p84_tag() { p84_g "$1" tag -a "$2" -m "фикстура 084: $2"; }        # <корень> <ref>
 p84_commit() { p84_g "$1" add -A && p84_g "$1" commit -q -m "$2"; }   # <корень> <сообщение>
 
+# R-0207: большой конформный вход для plan_status/reason/title. Номер и ожидаемые
+# строки задаёт вызывающая батарея ДО построения; git-объекты настоящие, PATH не подменён.
+p84_pipefail_world() {  # <root> <id> <reason> <title>
+  local r="$1"
+  mkdir -p "$r/registry" "$r/contracts" || return 1
+  p84_g "$r" init -q -b main || return 1
+  python3 - "$r" "$2" "$3" "$4" <<'PY'
+from pathlib import Path
+import sys
+root, wanted, reason, title = sys.argv[1:]
+r = Path(root)
+# >3 MiB; первое совпадение короткое, хвост больше pipe-max-size станции (1 MiB).
+# Номера уникальны, у каждой строки ровно id TAB причина; padding — данные причины.
+rows = [f"{wanted}\t{reason}\n"]
+rows += [f"{n:03}\t" + "x" * 4096 + "\n" for n in range(1000) if f"{n:03}" != wanted]
+(r / "registry/closed-without-done.tsv").write_text("".join(rows), encoding="utf-8")
+(r / f"contracts/{wanted}-pipefail.md").write_text(
+    "# " + title + "\n" + "body\n" * 1048576, encoding="utf-8")
+PY
+  [ "$?" -eq 0 ] || return 1
+  p84_commit "$r" 'R-0207: большие HEAD-блобы' || return 1
+  p84_g "$r" tag "frozen/contracts/$2/1" || return 1
+}
+
+# пф8: короткий H1, но большой HEAD-список contracts/; объекты общие, не тысячи
+# копий файлов. Нужный числовой id сортируется раньше всех zzz-имён.
+p84_pipefail_tree_world() {  # <root> <id> <title>
+  local r="$1"
+  mkdir -p "$r" || return 1
+  p84_g "$r" init -q -b main || return 1
+  python3 - "$r" "$2" "$3" <<'PY'
+from pathlib import Path
+import subprocess, sys
+root, wanted, title = sys.argv[1:]
+def git(*args, data=None):
+    return subprocess.check_output(["git", "-C", root, *args], input=data)
+limit = int(Path("/proc/sys/fs/pipe-max-size").read_text())
+if limit != 1048576:
+    raise SystemExit("NOT_IMPLEMENTED: пф8 требует pipe-max-size=1048576")
+target = f"contracts/{wanted}-pipefail.md"
+heading = git("hash-object", "-w", "--stdin", data=("# " + title + "\n").encode()).strip()
+padding = git("hash-object", "-w", "--stdin", data=b"# padding\n").strip()
+names = [target] + [f"contracts/zzz-{i:05}-" + "x" * 220 + ".md" for i in range(16384)]
+entries = [b"100644 " + (heading if name == target else padding) + b"\t" + name.encode() + b"\n"
+           for name in names]
+git("update-index", "--index-info", data=b"".join(entries))
+PY
+  [ "$?" -eq 0 ] || return 1
+  p84_g "$r" commit -q -m 'R-0207: большой HEAD-список contracts' || return 1
+  python3 - "$r" "$2" <<'PY'
+import subprocess, sys
+root, wanted = sys.argv[1:]
+stream = subprocess.check_output(
+    ["git", "-C", root, "ls-tree", "-z", "-r", "--name-only", "HEAD", "--", "contracts/"])
+if len(stream) <= 3 * 1048576 or stream.split(b"\0", 1)[0] != f"contracts/{wanted}-pipefail.md".encode():
+    raise SystemExit("NOT_IMPLEMENTED: пф8 требует поток >3 MiB и совпадение первым")
+print(f"084 пф8 мир: ls_tree_bytes={len(stream)} pipe_max_size=1048576")
+PY
+}
+
+# Честная модель только швов R-0207: весь вход дочитывается; остальные определения
+# импортируются из настоящей библиотеки. Модель НЕ устанавливается в scripts/.
+# Стабы отличаются от модели ровно одним ранним выходом; соответствие клетке — в коде
+# red_plan_084.sh. Патчи замкнуты на этот канон модели, не на форму будущей реализации.
+p84_pipefail_lib() {  # <subject-lib> <output> <model|closed|done|frozen|reason|title|title_tree>
+  python3 - "$@" <<'PY'
+from pathlib import Path
+import sys
+source, output, variant = sys.argv[1:]
+# Адресная мутация НАСТОЯЩЕЙ библиотеки: меняется только ls-tree/awk, не cat-file.
+if variant == "title_tree":
+    text = Path(source).read_text(encoding="utf-8")
+    old = """'index($0, "contracts/" w "-") == 1 && !f {print; f=1}'"""
+    new = """'index($0, "contracts/" w "-") == 1 {print; exit}'"""
+    if text.count(old) != 1:
+        raise SystemExit("NOT_IMPLEMENTED: анкор title_tree не единственный")
+    Path(output).write_text(text.replace(old, new), encoding="utf-8")
+    raise SystemExit(0)
+model = r'''
+plan_status() {
+  local id="$1" root="$2" head="${3:-0}" blob='' reg="${LIB_PLAN_REGISTRY:-registry}"
+  if ! p84_is_num_id "$id"; then printf '%s\n' "$P84_ST_NEW"; return 0; fi
+  if git -C "$root" for-each-ref --format='%(refname)' "refs/tags/done/contracts/${id}/" | grep . >/dev/null; then
+    printf '%s\n' "$P84_ST_DONE"; return 0
+  fi
+  if [ "$head" = 1 ]; then
+    blob="$(git -C "$root" cat-file -p "HEAD:${reg%/}/closed-without-done.tsv")" || return
+  elif [ -f "$root/${reg%/}/closed-without-done.tsv" ]; then
+    blob="$(cat "$root/${reg%/}/closed-without-done.tsv")" || return
+  fi
+  if [ -n "$blob" ] && printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {f=1} END{exit !f}'; then
+    printf '%s\n' "$P84_ST_CLOSED"
+  elif git -C "$root" for-each-ref --format='%(refname)' "refs/tags/frozen/contracts/${id}/" | grep . >/dev/null; then
+    printf '%s\n' "$P84_ST_FROZEN"
+  else
+    printf '%s\n' "$P84_ST_ISSUED"
+  fi
+}
+p84_closed_reason() {
+  local id="$1" root="$2" head="${3:-0}" blob='' reg="${LIB_PLAN_REGISTRY:-registry}"
+  if [ "$head" = 1 ]; then
+    blob="$(git -C "$root" cat-file -p "HEAD:${reg%/}/closed-without-done.tsv")" || return
+  elif [ -f "$root/${reg%/}/closed-without-done.tsv" ]; then
+    blob="$(cat "$root/${reg%/}/closed-without-done.tsv")" || return
+  fi
+  [ -n "$blob" ] || return 1
+  printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w && !f {sub("^[^\t]+\t",""); print; f=1}'
+}
+p84_h1_title() {
+  local id="$1" root="$2" f
+  f="$(git -C "$root" ls-tree -r --name-only HEAD -- contracts/ \
+    | awk -v w="$id" 'index($0, "contracts/" w "-") == 1 && !f {print; f=1}')"
+  [ -n "$f" ] || return 1
+  git -C "$root" cat-file -p "HEAD:${f}" \
+    | awk 'NR==1 {sub(/^#[[:space:]]*/, ""); print}'
+}
+'''
+mutations = {
+    "closed": ("'$1==w {f=1} END{exit !f}'", "'$1==w {f=1; exit} END{exit !f}'"),
+    "done": ('"refs/tags/done/contracts/${id}/" | grep . >/dev/null',
+             '"refs/tags/done/contracts/${id}/" | grep -q .'),
+    "frozen": ('"refs/tags/frozen/contracts/${id}/" | grep . >/dev/null',
+               '"refs/tags/frozen/contracts/${id}/" | grep -q .'),
+    "reason": ('''$1==w && !f {sub("^[^\t]+\t",""); print; f=1}''',
+               '''$1==w {sub("^[^\t]+\t",""); print; exit}'''),
+    "title": ('NR==1 {sub(/^#[[:space:]]*/, ""); print}',
+              'NR==1 {sub(/^#[[:space:]]*/, ""); print; exit}'),
+}
+# raw-строка модели несёт буквальные backslash-t, как bash/awk исходник.
+mutations["reason"] = tuple(s.replace("\t", r"\t") for s in mutations["reason"])
+if variant != "model":
+    old, new = mutations[variant]
+    if model.count(old) != 1:
+        raise SystemExit("NOT_IMPLEMENTED: анкор стаба не единственный")
+    model = model.replace(old, new)
+Path(output).write_text(Path(source).read_text(encoding="utf-8") + model, encoding="utf-8")
+PY
+}
+
 p84_docs_write() {  # <корень> — docs/owner/*.md: заголовок на КАЖДЫЙ раздел источников модели
   # Формы заголовка ПЕРЕБИРАЮТСЯ по кругу (не случайно): уровни «#»…«####» и три терминатора
   # раздела И-7(3) — пробел, «.», конец строки; мир с ≥4 разделами несёт их все в КАЖДОМ прогоне.
