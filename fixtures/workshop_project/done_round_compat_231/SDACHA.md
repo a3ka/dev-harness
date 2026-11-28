@@ -1,8 +1,42 @@
 # СДАЧА 231 — формы done из закоммиченного конфига (R-0162)
 
-ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиления по FAIL Adv231/Adv231b (Unicode/CR/LF/не-UTF-8 имена носителей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежние исправительные круги сохранены ниже.
+ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиления по FAIL Adv231/Adv231b/Adv231c (Unicode/CR/LF/не-UTF-8 имена носителей обеих ролей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежние исправительные круги сохранены ниже.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-231-v1.md
+
+## Усиление по FAIL Adv231c, вызов 3
+
+База: 186d524e9d660c1099ad74fba03be64a17b0c648; вердикт 977ab1c7c:verdicts/adversary/contracts-231-impl-v3.md прочитан. К-08 закрывается адресными клетками второй обязательной роли, не изменением production или frozen. Существующие make_world/suite создают настоящий рисковый контракт, независимый review и adversary-коммиты с общим OBJECT, проверяют параллельность merge-base в обе стороны и сливают их до CLI.
+
+| Новая клетка | Adversary-носители | Ожидание |
+| --- | --- | --- |
+| adversary-lf-name | impl-v1.md и impl-v١\<LF\>x.md (U+0661) | rc 1, VERDICT_ROUND_INVALID |
+| adversary-lf-ascii-name | impl-v1.md и impl-v1\<LF\>x.md | rc 1, VERDICT_ROUND_INVALID |
+| adversary-nonutf8-name | impl-v1.md и impl-v\<FF\>.md (байт 0xFF) | rc 1, VERDICT_ROUND_INVALID |
+| adversary-cr-name | impl-v1.md и cr\<CR\>-v2.md, второй путь без guard соответствует существующей v2-форме | rc 1, VERDICT_ROUND_INVALID |
+| adversary-parallel-accept | impl-v1.md и impl-v2.md, оба accept | rc 0, annotated done на исходном HEAD |
+
+Четыре отказные клетки используют прежний побайтовый оракул BYTE_NAME_CASES: stderr ровно `done: VERDICT_ROUND_INVALID: adversary: <исходный путь>\n`, stdout пуст; тега нет, HEAD неизменён. Положительный контроль требует пустые трубы, единственный annotated done на исходном HEAD и неизменность HEAD. Значения LF/CR/FF — настоящие байты пути, не текстовые escape-последовательности. Демаркация прежняя: непосредственные HEAD-кандидаты нужного номера в реальном Git; невозможные Git-пути не добавлялись.
+
+Н-39: build.py PRODUCTION_STABS привязывает stabs/names-review-only/done_contract.sh к каждой из четырёх adversary-клеток; stabs/names-adversary-only/done_contract.sh — отдельно к review-lf-name, review-lf-ascii-name, review-nonutf8-name. Оба стаба получены из честного role_carriers_base 186d524e9d660c1099ad74fba03be64a17b0c648 удалением ровно одного вызова проверки соответствующей роли. Все прежние стабы/связи сохранены, source.json/stabs.tsv пересозданы тем же генератором. Reference не меняется.
+
+Первый --stabs обнаружил две неразличимые CR-привязки: impl-v1\<CR\>.md и без guard отказывает INVALID через reserved-грамматику. Прежняя review-cr-name не меняется и не привязывается к names-adversary-only. Новая adversary-cr-name использует второй cr\<CR\>-v2.md: без guard он принимается по существующей v2-грамматике; с guard отвергается по полному пути. Это исправление входа и привязки, не ослабление оракула. Проверки выполняются с TMPDIR="$PWD/tmp/scratch-arch231z", PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
+
+Итоговый генератор: NOSITELI 31 STABY 30 SVJAZI 82. Независимый census через загрузку probe.py из базы и сравнение с текущим модулем: OLD_CASES 105 NEW_CASES 110 REMOVED []; прежние WORLDS/REVIEW_WORLDS/PRODUCTS/CONFIG_CASES/CONFIG_REFUSALS равны базе. FS_STABS 30, TSV_LINKS 82. Scoped-проверка другой роли на каждом одно-ролевом стабе: четыре чужих имени GREEN RAW_RC 1 и чистые параллельные adversary GREEN RAW_RC 0; ROLE_CONTROLS_KRASNYH 0, rc 0. Одноразовый runner — tmp/scratch-arch231z/check_role_controls.py, удаляется перед сдачей.
+
+Результаты: B --model rc 0, KLETKI 110 KRASNYH 0 (до адресного исправления CR-входа); итоговый полный model-контроль внутри B --stabs — все 110 клеток GREEN, включая исправленный adversary-cr-name RAW_RC 1. Итоговый B --stabs rc 0, STABY 30 SVJAZI 82 ZHIVYH 0; B --sintaksis rc 0, SINTAKSIS 32 SHELLCHECK 2; B --repo . rc 0, KLETKI 110 KRASNYH 0. Каждый из четырёх adversary-входов на names-review-only красен отдельно с RAW_RC 0 и RC,DIAGNOSIS,TAG_ON_REFUSAL; три review LF/FF-входа на names-adversary-only красны с теми же RAW_RC 0 и причинами. Первый полный --stabs был rc 1 (ZHIVYH 2); после исправления CR-входа/связи повторён только этот полный режим, а не --model. --repo . и --sintaksis выполнены по одному разу.
+
+Итоговый B --catalog rc 0: KLETKI 110 STABY 30 SVJAZI 82; первый каталог до исправления связи был 110/30/83. Одноразовый scoped-runner удалён. Production, контракты, вердикты и реестры не изменялись.
+
+| Блок | Способ | Команда | rc |
+| --- | --- | --- | --- |
+| К-08 Adv231c | клетка существующего suite, зеркальная роль | B --stabs | 0 |
+| К-08 Adv231c, честный контроль | прежний model-контроль перед каждым адресным предъявлением | B --stabs | 0 |
+| К-08 Adv231c, настоящий кандидат | настоящий CLI без production-правок | B --repo . | 0 |
+
+
+Кандидат наблюдения для main-журнала, без номера и записи из wip: симметричный production-вызов не доказывается клетками только одной роли; удаление вызова adversary сохраняло зелень всего прежнего каталога. Цена — FAIL Adv231c, вызов 3; источник — его К-08; класс — конструкция покрытия общего механизма по независимым потребителям. Закрыто зеркальными адресными клетками и двумя одно-ролевыми production-мутантами.
+
 
 ## Усиление по FAIL Adv231b, вызов 2
 

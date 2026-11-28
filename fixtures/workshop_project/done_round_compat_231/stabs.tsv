@@ -73,3 +73,10 @@ stabs/config-duplicate-accepted/done_contract.sh	config-duplicate-key
 stabs/line-carriers/done_contract.sh	review-lf-name
 stabs/line-carriers/done_contract.sh	review-lf-ascii-name
 stabs/line-carriers/done_contract.sh	review-nonutf8-name
+stabs/names-review-only/done_contract.sh	adversary-lf-name
+stabs/names-review-only/done_contract.sh	adversary-lf-ascii-name
+stabs/names-review-only/done_contract.sh	adversary-nonutf8-name
+stabs/names-review-only/done_contract.sh	adversary-cr-name
+stabs/names-adversary-only/done_contract.sh	review-lf-name
+stabs/names-adversary-only/done_contract.sh	review-lf-ascii-name
+stabs/names-adversary-only/done_contract.sh	review-nonutf8-name
