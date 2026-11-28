@@ -123,7 +123,15 @@ def prepare(base, case, source):
     scripts = root / 'scripts'
     scripts.mkdir()
     subject = CASES[case][0]
-    for name in (subject, 'next_id.sh', 'lib_registry.sh', 'ci_klass.sh'):
+    # 231: done_contract.sh читает формы вердиктов из HEAD Git-репозитория СВОЕЙ
+    # установки (git -C scripts rev-parse --show-toplevel; frozen 231 :43/:187) и
+    # проверяет их validate_std.sh json по пинам установки. Мир 992 — самостоятельный
+    # Git (init выше), поэтому для двери в него кладутся validate_std.sh/.py рядом со
+    # скриптом, а config/schema/pins КОММИТЯТСЯ в HEAD этого мира (ниже, до первого commit).
+    installed = (subject, 'next_id.sh', 'lib_registry.sh', 'ci_klass.sh')
+    if subject == 'done_contract.sh':
+        installed += ('validate_std.sh', 'validate_std_json.py')
+    for name in installed:
         shutil.copy2(ROOT / 'scripts' / name, scripts / name)
     put(scripts / subject, source, True)
     # Unrelated prerequisite gates are isolated, as in the original reviewer probe.
@@ -142,6 +150,9 @@ def prepare(base, case, source):
             # текстом класса/места, тег frozen/contracts/001/1 на F и ОТДЕЛЬНЫЙ
             # accept после F с OBJECT=F (F ⊆ OBJECT, вердикт свежее заморозки).
             put(root / 'contracts/001-x.md', '# fixture\n\nКЛАСС РИСКА: обычный\nПРОДУКТ: станция\n')
+            for path in ('config/done_forms.json', 'config/done_forms.schema.json',
+                         'ops/server/validators.tsv'):
+                put(root / path, (ROOT / path).read_text())
             put(root / 'verdicts/critic/contracts-001-v1.md', 'accept\n')
             commit(root)
             f_sha = git(root, 'rev-parse', 'HEAD')
