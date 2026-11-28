@@ -651,6 +651,12 @@ predmet_zakryt() {  # <NNN> → 0 закрыт | 1 нет | 2 недоступн
   koren="$(cd "$REPO" 2>/dev/null && pwd -P)" || return 2
   for f in "$osnovnoj" "$koren/.harness/registry/closed-without-done.tsv"; do
     if [ -e "$f" ] || [ -L "$f" ]; then
+      d="${f%/*}"
+      while [ "$d" != "$koren" ]; do
+        case "$d" in "$koren"/*) ;; *) return 2 ;; esac
+        [ ! -L "$d" ] && [ -d "$d" ] && [ -x "$d" ] || return 2
+        d="${d%/*}"
+      done
       l="$(readlink -f -- "$f" 2>/dev/null)" || return 2
       case "$l" in "$koren"/*) ;; *) return 2 ;; esac
       [ -f "$l" ] && [ -r "$l" ] || return 2
