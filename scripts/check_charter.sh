@@ -321,6 +321,13 @@
 #   (28.11: merge origin/main в wip/187 и wip/122 (норма 167) принесли к первому родителю текст контракта 140;
 #   блоб = 8e7d5364d = блоб frozen/contracts/140/5, diff ко второму родителю (main) пуст (сверено консультантом);
 #   нового содержания нет; по стоячему слову владельца 2026-11-22 выше и R-0212 п.2.)
+#   52a60801aa27cb73b4e548ef0785f6662aeb62ce  contracts/193-svyazka-sdatochnyj-list.md
+#   2d0c5bfb32075d4ab061c831c6f23fc33f5632e5  contracts/193-svyazka-sdatochnyj-list.md
+#   856763e41ba924d35a854a470351651a224966a6  contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md
+#   (28.11: те же два merge норма-167 принесли к первому родителю текст 193: блоб = 7761b9cd9 = блоб
+#   frozen/contracts/193/3; GitHub-merge #1387 (wip/215/orchestrator-f1) принёс текст 215: блоб = 145dc8987 =
+#   блоб frozen/contracts/215/1; diff ко второму родителю по пути пуст во всех трёх (сверено консультантом);
+#   нового содержания нет; по стоячему слову владельца 2026-11-22 выше и R-0212 п.2.)
 #
 # НЕ добавлять новые записи без прямого слова владельца в НОВОМ коммите с обоснованием.
 #
@@ -450,7 +457,9 @@ grandfather_pair() {
   local c="$1" p="$2"
   case "$c" in
     52a60801aa27cb73b4e548ef0785f6662aeb62ce|2d0c5bfb32075d4ab061c831c6f23fc33f5632e5)
-      [ "$p" = "contracts/140-odin-agent-na-predmet.md" ] && return 0 ;;
+      { [ "$p" = "contracts/140-odin-agent-na-predmet.md" ] || [ "$p" = "contracts/193-svyazka-sdatochnyj-list.md" ]; } && return 0 ;;
+    856763e41ba924d35a854a470351651a224966a6)
+      [ "$p" = "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md" ] && return 0 ;;
     1fb51dc3378087bcfc9143d9e2a6aad103a00485)
       [ "$p" = "contracts/217-incr-pustoe-okno.md" ] && return 0 ;;
     8f2dc6c24f5b54425eb3e3a0106984f5edffc44c)
