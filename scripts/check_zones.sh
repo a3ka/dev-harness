@@ -1739,6 +1739,27 @@ while IFS=$'\t' read -r nnn since; do
               ;;
           esac
           ;;
+        # Слово владельца 2026-11-28 (R-0212 «все остальное по твоим перепроверенным рекомендациям», продолжение
+        # R-0198; канал консультанта, ЖДУ агента 147-zones-137-era-fails): Complior-agent, SHA эпохи контракта 137
+        # (21–23.11) — все пути лежат в ЗОНА architect / ЗОНА implementer frozen/contracts/137/1
+        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»).
+        # Только эти SHA и ровно пути их зоны; зоны не расширяются, грамматика не меняется.
+        20a1ebb07234de99668eaa7e4a14451967514f0d|27d9ce1494c4de2b0854070ce8e1eefd63ae7f26|3b2bcac66381ef1de344f429a2826f36499873a6|49738b44c522b688714142cc012ec36e7d059036|91bd2fb0b2acd83657f216ea9cd3e9f08a516e0f)
+          case "$f" in
+            .harness/contracts/137-ag100-karkas-fixtures.md|.harness/fixtures/private-ports/*|.harness/fixtures/agent-local/cases.json|.harness/fixtures/ag100/*|test/private-ports-fixtures.test.js|test/fake-backend.test.js|test/fake-provider.test.js|test/run-controller.test.js|test/dialogue-shell.test.js|.harness/scripts/lint.cjs)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
+        b3455bae1a707c619593953a5d92cb11bdc67dad)
+          case "$f" in
+            harness/boot.js|harness/runtime/controller.js)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
         # Слово владельца 2026-10-25 (канал консультанта, HANDOFF «ЗАПРОС КОНСУЛЬТАНТУ» ~17:30 UTC):
         # a99ef2dc внёс строки 138/139 в registry/plan.tsv по слову владельца 25.10 ~16:05, 990d3706
         # регенерировал блок ROADMAP.md после них; оба — оркестратор вне зоны. Только эти два SHA и
