@@ -9,6 +9,8 @@
 #   * идемпотентно: движок нужной версии уже виден python3 — rc 0, ничего не ставит;
 #   * иначе ставит СИСТЕМНО (`sudo -n pip --break-system-packages`): миры батарей и шарды
 #     анти-плацебо подменяют HOME, `--user`-установка им не видна;
+#   * `--ignore-installed`: на раннере jsonschema стоит пакетом debian (без RECORD), pip не может
+#     его снять — ставим пин поверх, не трогая пакет дистрибутива;
 #   * версия — только из файла пинов (второго источника нет); нет строки пина или установка
 #     не удалась — именованный отказ rc 2, не молчаливый успех.
 # Вызывается из scripts/run_ci_lane.sh и scripts/verify_antiplacebo.sh ДО прогона ключей
@@ -25,7 +27,7 @@ fi
 if python3 -c 'import sys, jsonschema; from importlib.metadata import version; sys.exit(0 if version("jsonschema") == sys.argv[1] else 1)' "$ver" >/dev/null 2>&1; then
   exit 0
 fi
-if sudo -n python3 -m pip install -q --break-system-packages "jsonschema==$ver" >&2; then
+if sudo -n python3 -m pip install -q --break-system-packages --ignore-installed "jsonschema==$ver" >&2; then
   exit 0
 fi
 printf 'ci_sreda_jsonschema: ОТКАЗ: jsonschema==%s не установлен (sudo -n pip)\n' "$ver" >&2
