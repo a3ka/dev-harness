@@ -124,7 +124,8 @@ _json_one_object() {
 _select_round_verdict() {
   local carriers="$1" role="$2"
   local f name text cid cid_rc anc_rc key
-  local version number declared call denominator phase_version explicit
+  local version number declared call denominator phase_version explicit legacy plain
+  local _fpat _fvg _fng _fdef _fmode _freject _rpat
   local day name_day field kind token rest
   local count=0 best=0 seen=' ' dated='' prior_key prior_day
 
@@ -138,28 +139,45 @@ _select_round_verdict() {
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     name="${f##*/}"
-    version='' number=0 declared='' explicit=0
+    version='' number=0 declared='' explicit=0 legacy=0 plain=0
 
-    # ── координата круга из имени носителя ───────────────────────────────
-    if [[ "$name" =~ -impl-v([1-9][0-9]*)-vyzov([1-9][0-9]*)\.md$ ]]; then
-      # Явная пара «поколение-вызов» — разбирается ПЕРЕД общей формой.
-      version="${BASH_REMATCH[1]}" number="${BASH_REMATCH[2]}"
-      declared="$number" explicit=1
-    elif [[ "$name" == *-impl-v*-vyzov*.md ]]; then
-      # Префикс -impl-v…-vyzov… зарезервирован: неконформный вызов — не «произвольный S».
-      die "done: VERDICT_ROUND_INVALID: $role: $f"
-    elif [[ "$name" =~ -v([1-9][0-9]*)(-[A-Za-z0-9._-]+)?\.md$ ]]; then
-      version="${BASH_REMATCH[1]}" declared="$version"
-    elif [[ "$name" =~ -impl-a([1-9][0-9]*)\.md$ ]]; then
-      version="${BASH_REMATCH[1]}" declared="$version"
-    elif [[ "$name" =~ -(v|impl-v|impl-a)[0-9] ]]; then
-      # Неканоничный номер (ведущий ноль и т.п.).
-      die "done: VERDICT_ROUND_INVALID: $role: $f"
-    elif [ "$count" -eq 1 ]; then
-      # Единственный носитель без номера — тривиально свежий.
-      version=1
-    else
-      die "done: VERDICT_ROUND_MISSING: $role: $f"
+    # ── координата круга из имени носителя (грамматика — конфиг установки) ──
+    # Формы имён НЕ зашиты в код: упорядоченные ERE-правила приходят из
+    # config/done_forms.json (HEAD репозитория установки). Побеждает ПЕРВОЕ
+    # совпадение; reject_on_miss резервирует префикс перед следующим правилом;
+    # reserved отказывает после списка. Новая форма и удаление формы — только
+    # изменение конфига (R-0162).
+    while IFS=$'\t' read -r _fpat _fvg _fng _fdef _fmode _freject; do
+      if [[ "$name" =~ $_fpat ]]; then
+        version="$_fdef"
+        if [ "$_fvg" -ne 0 ]; then version="${BASH_REMATCH[$_fvg]-}"; fi
+        if [ "$_fng" -ne 0 ]; then number="${BASH_REMATCH[$_fng]-}"; fi
+        declared="$version"
+        case "$_fmode" in
+          explicit) explicit=1 declared="$number" ;;
+          plain)    plain=1 ;;
+          legacy)   legacy=1 ;;
+          numbered) : ;;
+        esac
+        break
+      elif [ "$_freject" != '-' ] && [[ "$name" =~ $_freject ]]; then
+        # Префикс зарезервирован правилом: неконформный вызов — не «произвольный S».
+        die "done: VERDICT_ROUND_INVALID: $role: $f"
+      fi
+    done <<< "$_forms_rows"
+    if [ -z "$version" ]; then
+      # Ни одно правило не подошло: зарезервированные префиксы — отказ.
+      while IFS= read -r _rpat; do
+        if [[ "$name" =~ $_rpat ]]; then
+          die "done: VERDICT_ROUND_INVALID: $role: $f"
+        fi
+      done <<< "$_forms_reserved"
+      if [ "$count" -eq 1 ]; then
+        # Единственный носитель без номера — тривиально свежий.
+        version=1
+      else
+        die "done: VERDICT_ROUND_MISSING: $role: $f"
+      fi
     fi
     [ "${#version}" -le 9 ] && [ "${#number}" -le 9 ] \
       || die "done: VERDICT_ROUND_INVALID: $role: $f"
@@ -220,6 +238,17 @@ _select_round_verdict() {
     done <<< "$text"
 
     # ── сверка объявлений с именем носителя ──────────────────────────────
+    if [ "$legacy" -eq 1 ] && [ -n "$call" ] && [ "$call" != "$declared" ]; then
+      # Legacy-форма: объявленный вызов обязан БУКВАЛЬНО равняться номеру
+      # имени (для impl.md — 1); иначе объявление противоречит имени.
+      die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+    fi
+    if [ "$plain" -eq 1 ] && [ "$_forms_plain" = true ] && [ -n "$call" ]; then
+      # Общая v-форма при plain_call_from_record: вызов берётся из СУД — имя
+      # вызова не объявляет; поколение фазы вызов не отменяет.
+      declared=''
+      if [ -z "$phase_version" ]; then version="$call"; fi
+    fi
     if [ -n "$phase_version" ]; then
       # Поколение требует вызова и совпадает с явной версией имени.
       [ "${#phase_version}" -le 9 ] && [ -n "$call" ] \
@@ -298,6 +327,31 @@ _arch_ci_service_path() {
     *) return 1 ;;
   esac
 }
+
+# ── 231: ДОПУСТИМЫЕ ФОРМЫ — ИЗ КОНФИГА УСТАНОВКИ (R-0162) ─────────────────────
+# Грамматика имени носителя, допустимые строки ПРОДУКТ и правило вызова НЕ
+# зашиты в код: единственный источник — config/done_forms.json версии 1, канон
+# формы — config/done_forms.schema.json (Draft 2020-12). Читаются ОБА blob-а из
+# HEAD репозитория УСТАНОВЛЕННОГО скрипта (git -C SELF_DIR rev-parse
+# --show-toplevel), а НЕ корень авторского продукта, НЕ индекс, НЕ рабочая
+# копия, НЕ переменная окружения. JSON Schema проверяется существующим
+# validate_std json с пинами установки. Отсутствие/нечитаемость/синтаксическая
+# ошибка/несоответствие схеме — rc 1, самостоятельная строка «done:
+# DONE_FORMS_CONFIG», тег не ставится. Пустой конфиг не включает прежнюю
+# грамматику и не разрешает всё.
+_forms_root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "done: DONE_FORMS_CONFIG"
+_new_done_tmp || die "done: DONE_FORMS_CONFIG"
+_forms_file="$_DONE_TMP_LAST"
+_new_done_tmp || die "done: DONE_FORMS_CONFIG"
+_forms_schema="$_DONE_TMP_LAST"
+git -C "$_forms_root" show "HEAD:config/done_forms.json" > "$_forms_file" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
+git -C "$_forms_root" show "HEAD:config/done_forms.schema.json" > "$_forms_schema" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
+VALIDATE_STD_PINS="$_forms_root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$_forms_schema" "$_forms_file" >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
+_forms_rows="$(jq -r '.verdicts[] | [.pattern, .version_group, .number_group, .default_version, .mode, (.reject_on_miss // "-")] | map(tostring) | join("\t")' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_reserved="$(jq -r '.reserved[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_station="$(jq -r '.station_lines[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_external="$(jq -r '.external_pattern' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_plain="$(jq -r '.plain_call_from_record' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 
 TARGET="${1:?использование: $0 <contracts/NNN-*.md> \"<причина>\" [корень]}"
 REASON="${2-}"  # пустая причина допустима — проверяется ниже отдельной веткой
@@ -797,10 +851,18 @@ else
     die "done: строка ПРОДУКТ: неоднозначна: $_pvals"
   elif [ "${#plines[@]}" -eq 1 ]; then
     _pdecl="${plines[0]}"
-    if [ "$_pdecl" = "ПРОДУКТ: станция" ]; then
+    # Допустимые строки ПРОДУКТ — данные конфига установки: сравнение
+    # ЛИТЕРАЛЬНОЕ всей строки (хвост, пробелы, регистр, двойная точка — мимо).
+    # Внешний вид owner/repo. НЕ нормализуется: точка допустима в буквальном
+    # ASCII-имени репозитория, её удаление меняет адрес.
+    _station=0
+    while IFS= read -r _literal; do
+      if [ "$_pdecl" = "$_literal" ]; then _station=1; fi
+    done <<< "$_forms_station"
+    if [ "$_station" -eq 1 ]; then
       place="станция"
-    elif printf '%s' "$_pdecl" | grep -Eq '^ПРОДУКТ: [A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'; then
-      place="$(printf '%s' "$_pdecl" | sed -nE 's/^ПРОДУКТ: ([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)$/\1/p')"
+    elif [[ "$_pdecl" =~ $_forms_external ]]; then
+      place="${BASH_REMATCH[1]}"
     else
       die "done: строка ПРОДУКТ: вне грамматики: $_pdecl"
     fi
