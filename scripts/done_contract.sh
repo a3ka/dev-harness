@@ -340,6 +340,55 @@ _git_names_z() {
     | while IFS= read -r -d '' _name; do printf '%s\n' "$_name"; done
 }
 
+# ── ИМЕНА НОСИТЕЛЕЙ: ПРОВЕРКА ДО ПОСТРОЧНЫХ ФИЛЬТРОВ (231) ──────────────────
+# Построчный конвейер (`printf '%s\n'` → grep → sort) для проверки имён
+# НЕПРИГОДЕН: LF внутри имени разрывает строку на две (обе половины перестают
+# быть именем носителя), байты вне UTF-8 ломают сравнение в grep, CR выживает
+# вовсе. Носитель с таким именем МОЛЧА выпадает из множества кандидатов — вместо
+# отказа получается done-тег (FAIL Adv231b).
+#
+# Поэтому ДО любых построчных фильтров каждое имя носителя проверяется на
+# байтах: имя обязано быть корректным UTF-8 и НЕ содержать LF/CR. Имена, которые
+# носителями предмета НЕ являются (чужой предмет, неканоническое расширение),
+# не проверяются: их вид не меняется.
+#
+# ВЫЗОВ: _validate_carrier_names <каталог> <роль>
+#   rc 0 — имена приемлемы; либо список имён не читается (тогда отказ даёт
+#          прежняя ветка «вердикт не найден» — правдивая и без новых слов);
+#   rc 1 — отказ: в stderr «done: VERDICT_ROUND_INVALID: <роль>: <путь>», где
+#          путь — ИСХОДНЫЕ байты имени, без нормализации и без экранирования.
+_validate_carrier_names() {
+  python3 - "$ROOT" "$1" "$NNN" "$2" <<'PY_CARRIER_NAMES'
+import os
+import subprocess
+import sys
+
+root, directory, number, role = sys.argv[1:]
+prefix = os.fsencode(directory.rstrip("/") + "/contracts-" + number + "-")
+try:
+    listing = subprocess.run(["git", "-C", root, "ls-tree", "-r", "--name-only", "-z",
+                              "HEAD", "--", directory.rstrip("/") + "/"],
+                             capture_output=True, check=False)
+except OSError:
+    listing = None
+if listing is None or listing.returncode != 0:
+    # Список имён не читается — это не «имя неприемлемо»: прежняя ветка
+    # «вердикт ревьюера не найден» остаётся единственным отказом.
+    sys.exit(0)
+for path in listing.stdout.split(b"\0"):
+    if not path.startswith(prefix) or not path.endswith(b".md") or b"/" in path[len(prefix):]:
+        continue
+    try:
+        path.decode("utf-8")
+        invalid = b"\n" in path or b"\r" in path
+    except UnicodeDecodeError:
+        invalid = True
+    if invalid:
+        sys.stderr.buffer.write(b"done: VERDICT_ROUND_INVALID: " + role.encode() + b": " + path + b"\n")
+        sys.exit(1)
+PY_CARRIER_NAMES
+}
+
 # ── 231: ДОПУСТИМЫЕ ФОРМЫ — ИЗ КОНФИГА УСТАНОВКИ (R-0162) ─────────────────────
 # Грамматика имени носителя, допустимые строки ПРОДУКТ и правило вызова НЕ
 # зашиты в код: единственный источник — config/done_forms.json версии 1, канон
@@ -484,6 +533,9 @@ work_blob="$(cd "$ROOT" && git hash-object -- "$TARGET_REL")"
 # `accept` (НЕ префикс; «Acceptance criteria met», «accepted» → вне грамматики).
 # ОДНОВРЕМЕННО: первая строка ОБЯЗАНА быть `ACCEPT` | `FAIL` | `ESCALATE`.
 vmax=0
+# Имена носителей проверяются ДО построчного конвейера: неприемлемое имя —
+# отказ, а не молчаливое выпадение из множества кандидатов.
+_validate_carrier_names "${_PROFILE_VERDICTS_DIR%/}/" review || exit 1
 vfiles="$(cd "$ROOT" && _git_names_z "${_PROFILE_VERDICTS_DIR%/}/" | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
 if [ -z "$vfiles" ]; then
   die "done: вердикт ревьюера не найден: ${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-*.md"
@@ -996,6 +1048,9 @@ fi
 afresh=""
 if [ "$risk_class" = "рисковый" ]; then
   _adir="${_PROFILE_VERDICTS_DIR%/review}/adversary"
+  # Имена носителей проверяются ДО построчного конвейера — тем же правилом,
+  # что у роли ревьюера.
+  _validate_carrier_names "$_adir/" adversary || exit 1
   _afiles="$(cd "$ROOT" && _git_names_z "$_adir/" | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
   if [ -z "$_afiles" ]; then
     die "done: предмет рисковый, accept адверсария не найден: $_adir/contracts-$NNN-*.md"
