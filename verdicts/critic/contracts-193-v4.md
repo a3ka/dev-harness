@@ -1,7 +1,7 @@
 accept
 OBJECT=1eac9b927baa02741e12640e2267865c7c99010c
 
-СУД: repo=dev-harness; предмет=193; фаза=контракт v+1/v4, узкий26строкR0168; роль=critic; вызов=11; модель-план=openai-codex/gpt-6.1-terra; сессия=Crit193V4Scoped11; модель-факт=openai-codex/gpt-6.1-terra; SHA=1eac9b927baa02741e12640e2267865c7c99010c; предыдущий=verdicts/critic/contracts-193-v3.md (Crit193V9 accept); исключение=SANKCIJAК2026-11-27T21:49:05Z ADR2026-11-24/m2696.
+СУД: repo=dev-harness; предмет=193; фаза=контракт v+1/v4, узкий26строкR0168; роль=critic; вызов=11; модель-план=openai-codex/gpt-6.1-terra; сессия=Crit193V4Scoped11; модель-факт=openai-codex/gpt-6.1-terra; SHA=1eac9b927baa02741e12640e2267865c7c99010c; предыдущий=verdicts/critic/contracts-193-v3.md (Crit193V9 accept); исключение=SANKCIJAК2026-11-27T21:49:05Z ADR2026-11-24/m2696; карта переиздана прямой, SANKCIJA m2857; прямой К-06 — вызов 12 (`contracts-193-v4-vyzov12.md`).
 
 ## Область
 
@@ -18,7 +18,7 @@ OBJECT=1eac9b927baa02741e12640e2267865c7c99010c
 К-03: чисто — вход: неизменённые HEAD-only И5/И7, принятые свидетелем Crit232cDay регрессии 193/224.
 К-04: чисто — вход: frozen/contracts/193/3 зона critic и зона перехода contracts/232:78.
 К-05: чисто — вход: contracts/193:99 ссылается на исполняемую приёмку contracts/232:48–60.
-К-06: без изменений с вызова 9.
+К-06: н/п — узкая дельта 193 v4 не меняет классификацию отказов среды; прямой статус вызова 9 также н/п.
 К-07: чисто — вход: свои честные unstaged/staged LF и CRLF ниже, ранее принятые Crit232cDay соседние сценарии.
 К-08: чисто — вход: собственная мутация индексной сверки ниже и binding st29/st30 в build.py.
 К-09: чисто — вход: индекс/current/last FAIL и точный blob в contracts/232:33–40, адресные клетки probe.py.
