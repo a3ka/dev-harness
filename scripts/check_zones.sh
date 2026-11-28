@@ -1731,7 +1731,9 @@ while IFS=$'\t' read -r nnn since; do
         # консультанта; ЖДУ станции 2910): SHA 1571fb7a и 75a2e142 (автор architect, контракт 231) — оба пути
         # лежат в ЗОНА architect и ЗОНА implementer frozen-текста 231/1 (contracts/231-sovmestimost-doski-224.md:93-94);
         # тег frozen/contracts/231/1 публикуется после ленда текста (контракт 130). Только эти SHA и ровно эти пути.
-        1571fb7a732816068ee4de0b2b5afc5939557239|75a2e142fe1fba917780f3857b6f2549d8aa2a61)
+        # Дополнение (ЖДУ станции 2919): eb126fbf и 838de8f4 — пересборка тех же коммитов cherry-pick'ом на main,
+        # git patch-id --stable равен 1571fb7a/75a2e142 (ea973ae6c8c9 / 176c0a299d40), автор architect.
+        1571fb7a732816068ee4de0b2b5afc5939557239|75a2e142fe1fba917780f3857b6f2549d8aa2a61|eb126fbf8d0f096b3c50d534cb5dec8b64cd9145|838de8f43d94499db6a0edb81a0b4238e8db14e0)
           case "$f" in
             config/done_forms.json|config/done_forms.schema.json)
               printf '%s\n' "$f" >> "$TMP/process_excluded"
