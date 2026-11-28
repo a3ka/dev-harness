@@ -83,6 +83,8 @@
 6. Правило происхождения/формы: `python3 fixtures/workshop_project/otkaz_po_soderzhaniyu_215/catalog.py`, `bash scripts/pre_critic.sh contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md` и `bash scripts/check_sdacha.sh . contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md --run` → rc 0. Последовательные прогоны, без оплачиваемого провайдера и без правки registry/plan.tsv.
 7. Дано завершённая реализация и приземлённая проводка роли; когда `npm run gen:harness -- --check` и `bash scripts/check_provodka.sh . contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md`; тогда rc 0. До проводки это не зелёный done. Рисковый суд реализации — adversary, затем reviewer на одном OBJECT; в задании каждого — команды и rc обеих станционных батарей.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md
+
 ## Зоны и порядок
 
 ЗОНА architect: contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md fixtures/workshop_project/otkaz_po_soderzhaniyu_215/
@@ -174,3 +176,5 @@
 
 ## Незаполненные требования:
 нет
+
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
