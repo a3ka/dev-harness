@@ -316,7 +316,7 @@ from pathlib import Path
 import sys
 root, wanted, reason, title = sys.argv[1:]
 r = Path(root)
-# >4 MiB; первое совпадение короткое, хвост больше pipe-max-size станции (1 MiB).
+# >3 MiB; первое совпадение короткое, хвост больше pipe-max-size станции (1 MiB).
 # Номера уникальны, у каждой строки ровно id TAB причина; padding — данные причины.
 rows = [f"{wanted}\t{reason}\n"]
 rows += [f"{n:03}\t" + "x" * 4096 + "\n" for n in range(1000) if f"{n:03}" != wanted]
