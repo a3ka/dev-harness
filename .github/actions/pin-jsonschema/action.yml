@@ -1,0 +1,12 @@
+# 231: jsonschema по пину ops/server/validators.tsv для тяжёлых CI-джоб.
+# done-дверь читает конфиг форм через scripts/validate_std.sh json; в образе runner'а движка
+# этой версии нет → DONE_FORMS_CONFIG. Композитный action (а не run-шаг ci.yml): К5 батареи 087
+# требует в джобе ci ровно два run-шага (strip + lane), а грамматика шагов реестра 083 допускает
+# только `npm run` / `bash <путь>`. Версия берётся из пина, второго источника нет.
+name: pin-jsonschema
+description: Поставить jsonschema по пину ops/server/validators.tsv (231)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 -m pip install -q --user --break-system-packages "jsonschema==$(awk -F'\t' '$1=="jsonschema"{print $2}' ops/server/validators.tsv)"
