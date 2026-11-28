@@ -68,8 +68,11 @@ P84_ST_NEW='не начат'
 # сами по себе (диапазон только из ASCII, collation его не расширяет) — оставляем bash.
 p84_is_num_id() { [[ "$1" =~ ^[0-9]{3}$ ]]; }
 p84_is_sym_id() {
-  printf '%s\n' "$1" | LC_ALL=C grep -qP \
-    '(*UTF8)^[\x{0041}-\x{005A}\x{0061}-\x{007A}\x{0401}\x{0410}-\x{042F}\x{0430}-\x{044F}\x{0451}][\x{0041}-\x{005A}\x{0061}-\x{007A}\x{0030}-\x{0039}\x{002E}\x{002D}\x{0401}\x{0410}-\x{042F}\x{0430}-\x{044F}\x{0451}]*$'
+  # R-0207: here-string вместо `printf … | grep -q` — конвейера нет вовсе. Под
+  # `set -o pipefail` ранний выход читателя (`grep -q`) убивает ПИСАТА (SIGPIPE,
+  # rc 141) — и проверка «символьный id» читалась как «не символьный».
+  LC_ALL=C grep -qP \
+    '(*UTF8)^[\x{0041}-\x{005A}\x{0061}-\x{007A}\x{0401}\x{0410}-\x{042F}\x{0430}-\x{044F}\x{0451}][\x{0041}-\x{005A}\x{0061}-\x{007A}\x{0030}-\x{0039}\x{002E}\x{002D}\x{0401}\x{0410}-\x{042F}\x{0430}-\x{044F}\x{0451}]*$' <<< "$1"
 }
 p84_is_pair()   { [[ "$1" =~ ^[1-9][0-9]*$ ]]; }
 p84_is_stage()  { [ "$1" = "до V-2" ] || [ "$1" = "параллельно с V-2" ]; }
@@ -77,7 +80,9 @@ p84_is_track()  {
   # §И-1: трек — `[A-Za-z][A-Za-z0-9-]*`. Под en_US.UTF-8 bash regex `[[ =~ ^[A-Za-z]… ]]`
   # ложно матчит `ß` (U+00DF — лежит в collation-расширении диапазона a-z в en_US);
   # под LC_ALL=C — корректно NOMATCH. Фикс аналогичен p84_is_sym_id.
-  printf '%s\n' "$1" | LC_ALL=C grep -qP '(*UTF8)^[A-Za-z][A-Za-z0-9-]*$'
+  # R-0207: here-string вместо `printf … | grep -q` — конвейера нет вовсе (ранний выход
+  # читателя под `set -o pipefail` убивает писателя: SIGPIPE, rc 141).
+  LC_ALL=C grep -qP '(*UTF8)^[A-Za-z][A-Za-z0-9-]*$' <<< "$1"
 }
 # Источник: форма docs/owner/<путь>.md#<раздел> либо [0-9a-f]{7,40}. ЗАМКНУТЫЕ алфавиты И-1:
 # TAB не пропустил p84_split_tsv (TAB = разделитель полей); «,» и «|» — ни в один байт
@@ -123,16 +128,19 @@ p84_split_tsv() {
 # трека) → `mapfile` даёт строку `id⇥para⇥…⇥CI`, `p84_split_tsv` разбивает на 6 полей
 # (последнее = `CI`), `p84_is_track` валидирует `CI` — OK; NUL проглочен. Единственный
 # надёжный способ — искать NUL в СЫРЫХ БАЙТАХ ФАЙЛА через инструмент, читающий байты
-# напрямую. Используем `grep -naP '\x00' | head -1 | cut -d: -f1` (PCRE `(*UTF8)` тут
+# напрямую. Используем `grep -naP -m1 '\x00' | cut -d: -f1` (PCRE `(*UTF8)` тут
 # НЕ нужен: `\x00` — ASCII, в обоих режимах совпадает с байтом 0x00; главное — мы не
-# кладём файл в bash-переменную). `head -1` гарантирует, что `cut -d: -f1` видит только
-# первую строку grep (а не строку после NUL, если grep сам не отрезал). grep -P доступен
+# кладём файл в bash-переменную). `-m1` останавливает grep на ПЕРВОМ совпадении, так
+# что `cut -d: -f1` видит только первую строку grep (а не строку после NUL, если grep
+# сам не отрезал). R-0207: прежний `head -1` был ранним выходом ЧИТАТЕЯ конвейера —
+# под `set -o pipefail` grep получал SIGPIPE (rc 141) и функция отдавала неверный код
+# возврата; `-m1` читает сам файл и завершает конвейер без SIGPIPE. grep -P доступен
 # на этом раннере; без него разбор отказывает на первом id (примитивы алфавита И-1
 # используют grep -P без запасной ветви) — запасная ветвь не защищает ничего и
 # даёт неверный номер строки на busybox awk.
 p84_nul_line_in() {
   local file=$1
-  LC_ALL=C grep -naP '\x00' "$file" 2>/dev/null | head -1 | cut -d: -f1
+  LC_ALL=C grep -naP -m1 '\x00' "$file" 2>/dev/null | cut -d: -f1
 }
 
 # ── p84_utf8_invalid_line_in <file> → номер первой строки с невалидным UTF-8 байтом | пусто ─
@@ -151,8 +159,8 @@ p84_nul_line_in() {
 # `-x` требует совпадения всей строки; `(?…)*` — якорь (нуль и более валидных
 # последовательностей: нуль покрывает пустую строку, иначе вся строка должна
 # разобраться как валидный UTF-8); `-v` инвертирует — печатает строки, в которых
-# байтовый regex не совпал целиком, т. е. строки с невалидным UTF-8. `head -1 |
-# cut -d: -f1` — первое совпадение, 1-индексированный номер строки (побайтово,
+# байтовый regex не совпал целиком, т. е. строки с невалидным UTF-8. `-m1 | cut -d: -f1` —
+# первое совпадение, 1-индексированный номер строки (побайтово,
 # как и `p84_nul_line_in`); пусто при валидном файле. Покрывает overlong/
 # surrogates/код-точки >U+10FFFF/0xFE/0xFF и одиночный `\x80` (проверено живо:
 # 0xFF/0xFE/ED A0 80/C0 AF/E2 82/F4 90 80 80/80/ — верные номера строк и для
@@ -165,7 +173,9 @@ p84_nul_line_in() {
 # fail-closed. Возвращаем ПУСТО при валидном файле (как `p84_nul_line_in`).
 p84_utf8_invalid_line_in() {
   local file=$1
-  LC_ALL=C grep -naxvP '(?:[\x00-\x7F]|[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF]|\xF0[\x90-\xBF][\x80-\xBF]{2}|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2})*' "$file" 2>/dev/null | head -1 | cut -d: -f1
+  # R-0207: `-m1` вместо `head -1` — прежний ранний выход ЧИТАТЕЯ конвейера убивал grep
+  # по SIGPIPE (rc 141) под `set -o pipefail` и отдавал неверный код возврата.
+  LC_ALL=C grep -naxvP -m1 '(?:[\x00-\x7F]|[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF]|\xF0[\x90-\xBF][\x80-\xBF]{2}|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2})*' "$file" 2>/dev/null | cut -d: -f1
 }
 
 # ── plan_parse <file> ─────────────────────────────────────────────────────────────
@@ -348,7 +358,10 @@ plan_status() {
   # умолчанию «registry» — прежнее поведение харнесса как проекта).
   local reg="${LIB_PLAN_REGISTRY:-registry}"
   # done: ∃ refs/tags/done/contracts/<id>/*
-  if git -C "$root" for-each-ref --format='%(refname)' "refs/tags/done/contracts/${id}/" 2>/dev/null | grep -q .; then
+  # R-0207: `grep . >/dev/null` вместо `grep -q .` — читатель дочитывает поток ЦЕЛИКОМ.
+  # Прежний `grep -q` выходил на первой строке, писатель (git) получал SIGPIPE (rc 141),
+  # и под `set -o pipefail` «∃ тег done» читалось как «тега нет».
+  if git -C "$root" for-each-ref --format='%(refname)' "refs/tags/done/contracts/${id}/" 2>/dev/null | grep . >/dev/null; then
     st="$P84_ST_DONE"
   else
     local blob=''
@@ -357,9 +370,12 @@ plan_status() {
     elif [ -f "$root/${reg%/}/closed-without-done.tsv" ]; then
       blob="$(cat "$root/${reg%/}/closed-without-done.tsv" 2>/dev/null || true)"
     fi
-    if [ -n "$blob" ] && printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {f=1; exit} END{exit !f}'; then
+    # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f` + `END{exit !f}`, без `exit` в теле):
+    # прежний `exit` в теле убивал printf по SIGPIPE (rc 141) на большом файле, и под
+    # `set -o pipefail` «закрыт без done» читалось как «заморожен».
+    if [ -n "$blob" ] && printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {f=1} END{exit !f}'; then
       st="$P84_ST_CLOSED"
-    elif git -C "$root" for-each-ref --format='%(refname)' "refs/tags/frozen/contracts/${id}/" 2>/dev/null | grep -q .; then
+    elif git -C "$root" for-each-ref --format='%(refname)' "refs/tags/frozen/contracts/${id}/" 2>/dev/null | grep . >/dev/null; then
       st="$P84_ST_FROZEN"
     else
       st="$P84_ST_ISSUED"
@@ -391,18 +407,24 @@ p84_closed_reason() {
     blob="$(cat "$root/${reg%/}/closed-without-done.tsv" 2>/dev/null || true)"
   fi
   [ -n "$blob" ] || return 1
-  printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w {sub("^[^\t]+\t",""); print; exit}'
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f`, без `exit`) — прежний `exit` убивал
+  # printf по SIGPIPE (rc 141) на большом файле, и функция отдавала rc 141 вместо 0.
+  printf '%s\n' "$blob" | awk -F'\t' -v w="$id" '$1==w && !f {sub("^[^\t]+\t",""); print; f=1}'
 }
 
 # ── p84_h1_title <id> <root> — заголовок H1 файла contracts/<id>-*.md из HEAD ──
 # Без «# »; печатает строку и rc 0; rc 1, если файла нет.
 p84_h1_title() {
   local id="$1" root="$2" f
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (флаг `f`, без `exit`) — прежний `exit` убивал
+  # git ls-tree по SIGPIPE (rc 141) на длинном списке файлов.
   f="$(git -C "$root" ls-tree -r --name-only HEAD -- 'contracts/' 2>/dev/null \
-       | awk -v w="$id" 'index($0, "contracts/" w "-") == 1 {print; exit}')"
+       | awk -v w="$id" 'index($0, "contracts/" w "-") == 1 && !f {print; f=1}')"
   [ -n "$f" ] || return 1
+  # R-0207: awk дочитывает поток ЦЕЛИКОМ (без `exit`) — прежний `exit` убивал
+  # git cat-file по SIGPIPE (rc 141) на большом блобе контракта.
   git -C "$root" cat-file -p "HEAD:${f}" 2>/dev/null \
-    | awk 'NR==1 { sub(/^#[[:space:]]*/, ""); print; exit }'
+    | awk 'NR==1 { sub(/^#[[:space:]]*/, ""); print }'
 }
 
 # ── p84_order — индексы 1-based в порядке (пара числом, порядок файла) ──────────
