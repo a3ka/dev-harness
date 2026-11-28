@@ -1731,9 +1731,32 @@ while IFS=$'\t' read -r nnn since; do
         # консультанта; ЖДУ станции 2910): SHA 1571fb7a и 75a2e142 (автор architect, контракт 231) — оба пути
         # лежат в ЗОНА architect и ЗОНА implementer frozen-текста 231/1 (contracts/231-sovmestimost-doski-224.md:93-94);
         # тег frozen/contracts/231/1 публикуется после ленда текста (контракт 130). Только эти SHA и ровно эти пути.
-        1571fb7a732816068ee4de0b2b5afc5939557239|75a2e142fe1fba917780f3857b6f2549d8aa2a61)
+        # Дополнение (ЖДУ станции 2919): eb126fbf и 838de8f4 — пересборка тех же коммитов cherry-pick'ом на main,
+        # git patch-id --stable равен 1571fb7a/75a2e142 (ea973ae6c8c9 / 176c0a299d40), автор architect.
+        1571fb7a732816068ee4de0b2b5afc5939557239|75a2e142fe1fba917780f3857b6f2549d8aa2a61|eb126fbf8d0f096b3c50d534cb5dec8b64cd9145|838de8f43d94499db6a0edb81a0b4238e8db14e0)
           case "$f" in
             config/done_forms.json|config/done_forms.schema.json)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
+        # Слово владельца 2026-11-28 (R-0212 «все остальное по твоим перепроверенным рекомендациям», продолжение
+        # R-0198; канал консультанта, ЖДУ агента 147-zones-137-era-fails): Complior-agent, SHA эпохи контракта 137
+        # (21–23.11) — все пути лежат в ЗОНА architect / ЗОНА implementer frozen/contracts/137/1
+        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»).
+        # Только эти SHA и ровно пути их зоны; зоны не расширяются, грамматика не меняется.
+        20a1ebb07234de99668eaa7e4a14451967514f0d|27d9ce1494c4de2b0854070ce8e1eefd63ae7f26|3b2bcac66381ef1de344f429a2826f36499873a6|49738b44c522b688714142cc012ec36e7d059036|91bd2fb0b2acd83657f216ea9cd3e9f08a516e0f)
+          case "$f" in
+            .harness/contracts/137-ag100-karkas-fixtures.md|.harness/fixtures/private-ports/*|.harness/fixtures/agent-local/cases.json|.harness/fixtures/ag100/*|test/private-ports-fixtures.test.js|test/fake-backend.test.js|test/fake-provider.test.js|test/run-controller.test.js|test/dialogue-shell.test.js|.harness/scripts/lint.cjs)
+              printf '%s\n' "$f" >> "$TMP/process_excluded"
+              continue
+              ;;
+          esac
+          ;;
+        b3455bae1a707c619593953a5d92cb11bdc67dad)
+          case "$f" in
+            harness/boot.js|harness/runtime/controller.js)
               printf '%s\n' "$f" >> "$TMP/process_excluded"
               continue
               ;;
