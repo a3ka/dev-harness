@@ -347,6 +347,62 @@ def merge_carrier(subject, work, mode):
 CARRIER = 'registry/owner-overrides.tsv'
 
 
+SECOND_PARENT_CASES = {
+    'merge-second-parent-only': (False, ()),
+    'merge-second-parent-only-oracle': (False, ('--oracle',)),
+    'merge-second-parent-only-side-denied': (True, ()),
+    'merge-second-parent-only-side-denied-oracle': (True, ('--oracle',)),
+}
+
+
+def second_parent_carrier(subject, work, mode):
+    """A first-parent no-op is not a carrier; side offences remain visible."""
+    side_denied, opts = SECOND_PARENT_CASES[mode]
+    world = work / mode
+    base = new_world(world)
+    main = git(world, 'symbolic-ref', '--short', 'HEAD')
+    git(world, 'checkout', '-q', '-b', 'side', base)
+    put(world / 'README.md', 'side divergence\n')
+    if side_denied:
+        put(world / CARRIER, registry([ROWS[1]]))
+    side = commit(world, 'side without carrier approval\n')
+    git(world, 'checkout', '-q', main)
+    put(world / CARRIER, registry([ROWS[0]]))
+    parent = commit(world, 'main carrier change\n\n'
+                    'РАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv fixture approval\n')
+    # The denied side has a conflicting registry; a real ours merge keeps ^1.
+    strategy = ('-s', 'ours') if side_denied else ()
+    body = 'merge without carrier approval'
+    if side_denied:
+        # Isolate the side offence: even a permitted merge cannot authorize it.
+        body = ('merge with carrier approval\n\n'
+                'РАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv fixture approval\n')
+    git(world, 'merge', '--no-ff', *strategy, '-m', body, 'side')
+    head = git(world, 'rev-parse', 'HEAD')
+    if git(world, 'show', '-s', '--format=%P', head).split() != [parent, side]:
+        raise RuntimeError('SECOND_PARENT_MERGE_PARENTS')
+    first = run(['git', '-C', world, 'diff', '--quiet', head + '^1', head, '--', CARRIER])
+    second = run(['git', '-C', world, 'diff', '--quiet', head + '^2', head, '--', CARRIER])
+    enumerated = git(world, 'log', '--format=%H', '-s', '--no-renames',
+                     '--diff-merges=first-parent', 'ustav/1..HEAD', '--', CARRIER).splitlines()
+    expected_commits = {head, parent, side} if side_denied else {head, parent}
+    if (first != (0, b'', b'') or second != (1, b'', b'')
+            or len(enumerated) != len(expected_commits) or set(enumerated) != expected_commits):
+        raise RuntimeError('SECOND_PARENT_MERGE_ENVIRONMENT: '
+                           + repr((first, second, enumerated, expected_commits)))
+    before = (world / CARRIER).read_bytes()
+    offender = side if side_denied else None
+    got = cli(subject, world, 'check_charter', opts)
+    ok = carrier_diagnostics(got, offender)
+    ok &= git(world, 'rev-parse', 'HEAD') == head
+    ok &= (world / CARRIER).read_bytes() == before
+    return check(ok, json.dumps({'mode': 'oracle' if opts else 'normal', 'merge': head,
+                                'side': side, 'first_parent_diff_rc': first[0],
+                                'second_parent_diff_rc': second[0], 'raw_rc': got[0],
+                                'stdout': got[1].decode(), 'stderr': got[2].decode()},
+                               ensure_ascii=False))
+
+
 # Adv228c К-08 / Arb228 §Исполнение. Both case arms are observable: junk and
 # CRLF have a bad length, while Rev228b's uppercase value has legal length 40.
 CARRIER_FAULTS = {
@@ -757,6 +813,8 @@ def cells():
         result[mode] = lambda s, w, m=mode: authority(s, w, m)
     for mode in ('linear-sanctioned-carrier', 'merge-sanctioned-carrier', 'merge-branch-only-carrier'):
         result[mode] = lambda s, w, m=mode: merge_carrier(s, w, m)
+    for mode in SECOND_PARENT_CASES:
+        result[mode] = lambda s, w, m=mode: second_parent_carrier(s, w, m)
     for mode in CARRIER_FAULTS:
         result[mode] = lambda s, w, m=mode: carrier_protocol(s, w, m)
     for mode in AMNESTY_MODES:
@@ -795,7 +853,7 @@ def execute(subject, selected, verbose=True):
             results[name] = ok
             if verbose:
                 print(('ZELENO ' if ok else 'KRASNO ') + name
-                      + (': ' + detail if not ok or name in CARRIER_FAULTS else ''))
+                      + (': ' + detail if not ok or name in CARRIER_FAULTS or name in SECOND_PARENT_CASES else ''))
     return results
 
 

@@ -100,6 +100,13 @@ while IFS= read -r owner_c; do
     40:*|64:*) case "$owner_c" in *[!0-9a-f]*) bad "неверный коммит git log носителя: «$owner_c»"; continue ;; esac ;;
     *) bad "неверный коммит git log носителя: «$owner_c»"; continue ;;
   esac
+  case "$(g show -s --format=%P "$owner_c")" in
+    *" "*)
+      if g diff --quiet "$owner_c^1" "$owner_c" -- registry/owner-overrides.tsv; then
+        continue
+      fi
+      ;;
+  esac
   if ! razreshil "$owner_c" registry/owner-overrides.tsv; then
     bad "уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в ${owner_c:0:8}"
   fi

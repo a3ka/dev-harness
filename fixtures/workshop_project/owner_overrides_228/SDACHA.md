@@ -1,6 +1,6 @@
 # СДАЧА 228 — owner-overrides
 
-Лист architect; прежние до-реализационные замеры сохранены как история, актуальный ремонт К-08 и его замер — в дельте 228i. Машинные ряды задают ожидаемые rc, check_sdacha перепроверяет их исполнением. Production, CI и реестры не изменены. SHA базы и актуальный census — source.json; адресная привязка — stabs/mutations.json; историческая — код historical_checks.py/historical_snapshot_checks.py.
+Лист architect; прежние до-реализационные замеры сохранены как история, актуальная красная пачка первого родителя — дельта 228j ниже. Машинные ряды задают ожидаемые rc, check_sdacha перепроверяет их исполнением. Production, CI и реестры не изменены. SHA базы и актуальный census — source.json; адресная привязка — stabs/mutations.json; историческая — код historical_checks.py/historical_snapshot_checks.py.
 
 ## Двери
 
@@ -311,4 +311,82 @@ bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_te
 --stabs предъявил все пять новых связей отдельно (две carrier-log-rc-off и три carrier-log-sha-off), каждую POIMAN после честного контроля. Нормальный реальный SHA-список и все соседи зелёны на обоих мутантах. Независимая мера по AST ключам CARRIER_FAULTS и JSON связям (не запуск --catalog): AST_NEW_CELLS=5, JSON_NEW_STABS=2, JSON_STABS=56, JSON_BINDINGS=132; итог — прежние 144 + 5 клеток, 54 + 2 стаба, 127 + 5 связей. Снимок неизменён: 78 SHA / 4 исключения / 312 решений / MISMATCHES=0; намеренное KRASNO snapshot остаётся прежним негативным контролем.
 
 Рефлексия: модель без новой production-операции не доказывает её сохранность, даже если общий --stabs зелён. Здесь обе операции внесены в reference и отдельно удалены в настоящих production-клонах. Первая независимая AST-мера через literal_eval дала rc 1 на выражении повторения строки; исправлен только способ счёта (число ключей AST), итоговая независимая мера rc 0, никаких порогов/ожиданий не менялось. Новых наблюдений для общего журнала сверх уже названного К-08 нет; NABLIUDENIA_ARCHITECT.md в wip не правится.
+
+## Дельта 228j — фактическая merge-дельта относительно первого родителя
+
+§Существующее: reference в build.py уже перечисляет carrier SHA с проверкой rc и грамматики; carrier_world/merge_carrier проверяют настоящие diverged merge, а stabs/mutations.json задаёт адресные связи с единственным якорем. База этой пачки — 7f56322e5b18d80ec46f9ffe8a80daecac88a580 (ccf5a7df2 + 228i). Frozen 228/2 И5 требует санкцию дельты, И7 сохраняет прежние решения; SHA/rc-протокол и все прежние клетки не менялись.
+
+Обещание и наблюдение: merge с несколькими родителями, но пустым `git diff --quiet c^1 c -- registry/owner-overrides.tsv`, не carrier. Положительный мир: side ответвлена от ustav/1 до санкционированного введения реестра на main, меняет только README; обычный настоящий --no-ff merge не имеет санкции. Оба режима CLI обязаны дать rc 0. До субъекта настоящий Git подтверждает родителей, rc 0 первого diff, rc 1 второго и полный carrier-перечень, включая ложного кандидата merge.
+
+| Клетка | Ожидание | Адресный стаб |
+| --- | --- | --- |
+| merge-second-parent-only | обычный CLI rc 0, без FAIL | carrier-first-parent-filter-off |
+| merge-second-parent-only-oracle | --oracle rc 0, без FAIL | carrier-first-parent-filter-off |
+| merge-branch-only-carrier (прежняя) | оба режима rc 1, SHA изменённого merge без санкции | carrier-first-parent-filter-all-merges |
+| merge-second-parent-only-side-denied | обычный CLI rc 1, ровно один FAIL с SHA side | carrier-first-parent-history-only |
+| merge-second-parent-only-side-denied-oracle | --oracle rc 1, тот же SHA side | carrier-first-parent-history-only |
+
+Отрицательная side-пара сохраняет ту же топологию и пустой diff против ^1: side сама вводит другой валидный реестр без санкции; настоящий merge со стратегией ours сохраняет реестр main. Тело этого merge намеренно санкционировано, чтобы отказ относился ТОЛЬКО к side и не зависел от нового фильтра: разрешение merge не разрешает side. Прежние merge-sanctioned-carrier/merge-branch-only-carrier отдельно сохраняют суд настоящей merge-дельты по И5.
+
+Ожидания SHA и байты реестра сняты до CLI; после вызова сверяются HEAD/реестр. FAIL проверяется структурно и побайтово carrier_diagnostics, без patch/fatal; положительные/отрицательные режимы — самостоятельные клетки. Предусловия графа не судят реализацию: Git-мир имеет собственный .git, Git не подменяется.
+
+Reference добавляет только проверку числа родителей и канонический first-parent diff после прежнего SHA-case и до razreshil. Стаб удаления фильтра различим на двух положительных клетках; стаб отбрасывания всех merge — на прежней отрицательной merge-дельте; стаб отбрасывания истории вне предков HEAD^1 после перечисления — на двух side-отказах. --no-patch и -s остаются эквивалентными честными записями. Новые якоря — спецификация reference, не утверждение об их наличии в текущем production.
+
+production_mutations.py теперь несёт эти три спецификации вместе с прежними двумя; `--reference` явно материализует reference-кандидат в одноразовых git clone с собственным .git и запускает полные W --repo на мутантах. Без флага используется production-кандидат (после реализации фильтра; якорь обязан быть единственным). ROOT/scripts и другие production-файлы не меняются; мутантные клоны удаляются автоматически. Прежние rc/SHA-мутанты по-прежнему требуют точного прежнего перечня красных; у новых требуется каждая адресная красная связь, возможные дополнительные красные печатаются явно.
+
+## Замер 228j
+
+```text
+W = bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh
+W --model      RAW_RC=0 KLETKI=153 ZELENYE=153 KRASNYE=0
+W --stabs      RAW_RC=0 STABS=59 BINDINGS=137 ZHIVYH=0
+W --catalog    RAW_RC=0 CELLS=153 STABS=59 BINDINGS=137 ROWS=148 MATRIX=586
+W --parsing    RAW_RC=0 итог 4/4 классов закрыто
+VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck W --sintaksis
+               RAW_RC=0 SYNTAX rc=0
+W --repo .     RAW_RC=1 KLETKI=153 ZELENYE=151 KRASNYE=2
+  KRASNO merge-second-parent-only
+  KRASNO merge-second-parent-only-oracle
+```
+
+Все прежние 149 клеток зелёные; две новые отрицательные side-клетки тоже зелёные. Обе красные возвращают исходный CLI rc 1 вместо ожидаемого 0 с самостоятельной строкой:
+
+```text
+  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в b1e079b7
+```
+
+merge SHA b1e079b75d646679500fd82f71148c2f20d3875e; side SHA c4e7fbf331239768c5ea236616f07e5b7f36cd60; first_parent_diff_rc=0, second_parent_diff_rc=1. В отрицательном соседе offender — side 2c8a38109106f92464a575f97fbf1002a4eff067, не merge 717b3ca0a4af4fb2b8d69bc7b853210140706f38. Сырой полный W --repo вывод: artifact://808; модель: artifact://793. Артефакты — свидетельства этого вызова, воспроизведение — командами выше.
+
+Счёт --catalog сверяет source.json; пять новых связей --stabs предъявлены отдельно и каждая POIMAN. Исторический снимок неизменён: 78 SHA / 4 исключения / 312 решений / MISMATCHES=0; намеренный KRASNO snapshot остаётся прежним негативным контролем, не новой красной клеткой.
+
+Рефлексия: перечисление git log с --diff-merges=first-parent не доказывает фактическую дельту первого родителя; положительный merge без дельты нужен отдельно от положительного санкционированного merge. Side-отказ изолирован санкцией merge, иначе текущий ложный merge-отказ скрывает, какой SHA действительно судится. Нового процессного наблюдения вне этой конструкции нет; общий журнал А-NN в wip не правится.
+
+Независимая мера по AST словаря SECOND_PARENT_CASES и JSON реестру: AST_NEW_CELLS=4, JSON_NEW_STABS=3, JSON_NEW_BINDINGS=5, JSON_STABS=59, JSON_BINDINGS=137 (rc 0). Это прежние 149 + 4 клетки, 56 + 3 стаба, 132 + 5 связей; числа не выводятся из source.json.
+
+Регресс 210: `TMPDIR=<своя-копия>/tmp/scratch-arch228 bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_tega_210.sh --repo .` → RAW_RC=0, KLETKI=342 ZELENYE=342 KRASNYE=0.
+
+Изолированные reference-кандидаты (`production_mutations.py --reference`, artifact://812):
+
+```text
+carrier-log-rc-off                  ANCHORS=1 RAW_RC=1 RED=[carrier-log-rc-1, carrier-log-rc-127] MATCH=1
+carrier-log-sha-off                 ANCHORS=1 RAW_RC=1 RED=[carrier-log-junk, carrier-log-crlf, carrier-log-nonhex] MATCH=1
+carrier-first-parent-filter-off     ANCHORS=1 RAW_RC=1 RED=[merge-second-parent-only, merge-second-parent-only-oracle] MATCH=1
+carrier-first-parent-filter-all-merges ANCHORS=1 RAW_RC=1 RED=[merge-branch-only-carrier, authority-self-permit-merge] MATCH=1
+```
+
+Первый общий прогон runner дал RAW_RC=1: первоначальный пятый стаб добавлял --first-parent прямо в argv перечисления и сломал адресную инъекцию прежних protocol-клеток (W RAW_RC=2, CARRIER_INJECTION_NOT_TARGETED). Это дефект спецификации стаба, не поимка и не дефект production. Он заменён на carrier-first-parent-history-only: отбрасывание не-предков HEAD^1 ПОСЛЕ неизменённого перечисления/SHA-case. Тем самым тот же запрещённый пропуск side наблюдаем без изменения измерительного шва. Адресный `--mutation` runner позволяет предъявить исправленный кандидат отдельно, не повторять уже предъявленные четыре.
+
+Исправленная пачка (artifact://819), одна последовательная цепь, итог RAW_RC=0:
+
+```text
+W --stabs  RAW_RC=0 STABS=59 BINDINGS=137 ZHIVYH=0
+python3 fixtures/workshop_project/owner_overrides_228/production_mutations.py --reference --mutation carrier-first-parent-history-only
+  RAW_RC=0; внутри полный W --repo <одноразовый reference-кандидат>:
+  ANCHORS=1 RAW_RC=1 KLETKI=153 ZELENYE=149 KRASNYE=4 MATCH=1
+  RED=[merge-branch-only-carrier, merge-second-parent-only-side-denied, merge-second-parent-only-side-denied-oracle, authority-self-permit-merge]
+VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck W --sintaksis
+  RAW_RC=0 SYNTAX rc=0
+```
+
+У исправленного мутанта обе side-клетки наблюдают CLI rc 0 вместо обязательного rc 1; все пять прежних protocol-клеток зелёны, NOT_IMPLEMENTED отсутствует. Честные positive-контроли зелёны. Весь актуальный --stabs повторно предъявил 137 связей после честного контроля, включая две связи нового history-стаба; ZHIVYH=0. Production исходной копии остаётся намеренно красным ровно на двух positive-клетках.
 
