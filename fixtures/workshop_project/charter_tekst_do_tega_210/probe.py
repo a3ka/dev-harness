@@ -21,6 +21,7 @@ import transport
 HERE = Path(__file__).resolve().parent
 TREE = HERE.parents[2]
 MODEL = HERE / 'model'
+OWNER_SOURCES = ('scripts/lib_owner.sh', 'registry/owner-overrides.tsv')
 TAG = 'refs/tags/frozen/contracts/{number}/1'
 IDENTITY = ['-c', 'user.name=architect', '-c', 'user.email=architect@dev-harness.local']
 
@@ -522,6 +523,8 @@ def observe_empty(cell, sources, scratch, override):
 
 
 def observe(cell, sources, scratch, override=None):
+    if cell.mode != 'library':
+        sources = {name: data for name, data in sources.items() if name not in OWNER_SOURCES}
     if cell.shape.startswith('empty-'):
         return observe_empty(cell, sources, scratch, override)
     if cell.mode == 'seam':
@@ -561,6 +564,8 @@ printf '74=%s\\n' "$?"
 grandfather_pair 3f313c37cd336905a7a6621034889f8b9d0622c9 contracts/204-karta-vyzova-po-faze.md
 printf 'wrongpath=%s\\n' "$?"
 '''
+            # Library import skips CLI initialization; the caller supplies its judged root.
+            program = 'ROOT="$PWD"\n' + program
             argv = ['bash', '-c', program, 'library-210', world.root / 'scripts/check_charter.sh']
             stdin = None
         elif cell.mode == 'push':
@@ -723,6 +728,8 @@ def sources(root, model):
              'scripts/check_contract_frozen.sh', 'scripts/check_zones.sh',
              'scripts/check_staged.sh', 'scripts/lib_zones.sh', 'scripts/mint_line.sh',
              '.githooks/pre-commit')
+    if not model:
+        names += OWNER_SOURCES
     result = {}
     for name in names:
         source = root / name
