@@ -250,6 +250,8 @@ omp-сессии меняет mtime в окне 1.5-2с (красный на п�
 (фикс не трогает пользовательский контекст вызова lib_session.sh); `UHOME` без `ORCH_UHOME`
 в окружении вычисляется ПОБАЙТОВО как раньше (`getent passwd "$U" | cut -d: -f6`).
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/090-fix-orch-peak-home-install-safe-dir.md
+
 ## ПРОВОДКА
 
 ПРОВОДКА:
