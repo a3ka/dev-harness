@@ -20,6 +20,7 @@ check_charter/grandfather	2c7abb6e6ac30cc7c848a0e1172a30ed94ebc54c	contracts/162
 check_charter/grandfather	2d0c5bfb32075d4ab061c831c6f23fc33f5632e5	contracts/140-odin-agent-na-predmet.md	*	R-0212	never
 check_charter/grandfather	2d0c5bfb32075d4ab061c831c6f23fc33f5632e5	contracts/193-svyazka-sdatochnyj-list.md	*	R-0212	never
 check_charter/grandfather	2defcc46a1e2b3bfe5d22cdbaf90912d64246f20	contracts/147-gespraech-vhod-menu.md	*	R-0114	never
+check_charter/grandfather	349d358c8f139acdf8c6013cd385b6e8d3143eb8	contracts/193-svyazka-sdatochnyj-list.md	*	R-0242	never
 check_charter/grandfather	3718851c9ac1cedd1ccd360007423cce3c61f93c	contracts/197-mob-ci-artefakty-lokalno.md	*	R-0114	never
 check_charter/grandfather	3e8db2655d08dcdfbf0fffaf4fb0d6f0a293b95d	contracts/206-sreda-sudji.md	*	R-0114	never
 check_charter/grandfather	3f25b7e6da54750e511dbd154f1d98d6c5e89765	contracts/208-zamok-object-predok.md	*	R-0114	never
@@ -68,6 +69,7 @@ check_charter/grandfather	a60dfde5370ffd66f0f4faf15aecd956758143af	contracts/995
 check_charter/grandfather	abc4c60626ce0d3f89f41082f9092d0d6dcb9187	contracts/080-dver-bugfiks-perezapuska.md	*	R-0114	never
 check_charter/grandfather	ae8836c6b2bc930d6aa9a36a0d97a276aecbb431	contracts/095-profil-i-vhod-agenta-contextpack.md	*	R-0114	never
 check_charter/grandfather	b0c39a58347eb5a8479473a05fd44b8be1ba2f15	ROADMAP.md	*	R-0114	never
+check_charter/grandfather	b3b94976db61d121ba3060b55fc76486c4dd6f17	contracts/224-svezhest-verdikta-done.md	*	R-0270	never
 check_charter/grandfather	b428ff6d03f254f02a8ed3319f01abcf06f775e2	contracts/154-schet-vyzovov-kritika.md	*	R-0114	never
 check_charter/grandfather	b7a0c27612438b9768a084abe775baf12d9e4989	contracts/094-prinyatie-i-publikatsiya-kandidata.md	*	R-0114	never
 check_charter/grandfather	be50743754cffbcd4e5a4741e9b9bd38838327c7	contracts/197-mob-ci-artefakty-lokalno.md	*	R-0114	never
@@ -134,6 +136,8 @@ check_zones/process	0678a94962bd86aaea6d79883e02dd9dd56087a6	*	*	R-0114	never
 check_zones/process	0bf2fecf58ed5e74cfa42b257d0877a8efc2743d	contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md	*	R-0114	never
 check_zones/process	1571fb7a732816068ee4de0b2b5afc5939557239	config/done_forms.json	*	R-0212	never
 check_zones/process	1571fb7a732816068ee4de0b2b5afc5939557239	config/done_forms.schema.json	*	R-0212	never
+check_zones/process	18194d4ca97397bdd6420488363068941d73e2c9	config/done_forms.json	*	R-0270	never
+check_zones/process	18194d4ca97397bdd6420488363068941d73e2c9	config/done_forms.schema.json	*	R-0270	never
 check_zones/process	1c787a9d5429f751258a2ee311ce3dc058cee2bd	contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md	*	R-0114	never
 check_zones/process	20a1ebb07234de99668eaa7e4a14451967514f0d	.harness/contracts/137-ag100-karkas-fixtures.md	*	R-0212	never
 check_zones/process	20a1ebb07234de99668eaa7e4a14451967514f0d	.harness/fixtures/ag100/*	*	R-0212	never
@@ -216,4 +220,6 @@ check_zones/process	de609555d63c4a272d49ab6b7525668eccd5829c	ROADMAP.md	*	R-0114
 check_zones/process	de609555d63c4a272d49ab6b7525668eccd5829c	registry/plan.tsv	*	R-0114	never
 check_zones/process	eb126fbf8d0f096b3c50d534cb5dec8b64cd9145	config/done_forms.json	*	R-0212	never
 check_zones/process	eb126fbf8d0f096b3c50d534cb5dec8b64cd9145	config/done_forms.schema.json	*	R-0212	never
+check_zones/process	ef9c46f93fbcda8c6eb53601776b2c6c06ee9582	config/done_forms.json	*	R-0270	never
+check_zones/process	ef9c46f93fbcda8c6eb53601776b2c6c06ee9582	config/done_forms.schema.json	*	R-0270	never
 check_zones/skip-version	-	contracts/148/4	*	R-0114	never
