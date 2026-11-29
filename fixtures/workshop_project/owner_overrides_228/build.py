@@ -88,9 +88,25 @@ def reference():
     t = replace_once(t, 'for f in AGENTS.md ROADMAP.md; do', 'for f in AGENTS.md ROADMAP.md registry/owner-overrides.tsv; do')
     # Validate the authority-file delta separately, including additions/deletions;
     # no grant from the candidate registry may authorize its own carrier.
-    authority = '''owner_file_commits="$(g log --format=%H --no-patch --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
+    authority = '''owner_log_rc=0
+owner_file_commits="$(g log --format=%H --no-patch --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv 2>/dev/null)" || owner_log_rc=$?
+if [ "$owner_log_rc" -ne 0 ]; then
+  bad "перечисление коммитов носителя не читается (git log rc=$owner_log_rc): проверить невозможно — git fsck и повтор"
+  owner_file_commits=""
+fi
 while IFS= read -r owner_c; do
   [ -n "$owner_c" ] || continue
+  case "${#owner_c}:$owner_c" in
+    40:*|64:*) case "$owner_c" in *[!0-9a-f]*) bad "неверный коммит git log носителя: «$owner_c»"; continue ;; esac ;;
+    *) bad "неверный коммит git log носителя: «$owner_c»"; continue ;;
+  esac
+  case "$(g show -s --format=%P "$owner_c")" in
+    *" "*)
+      if g diff --quiet "$owner_c^1" "$owner_c" -- registry/owner-overrides.tsv; then
+        continue
+      fi
+      ;;
+  esac
   if ! razreshil "$owner_c" registry/owner-overrides.tsv; then
     bad "уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в ${owner_c:0:8}"
   fi
