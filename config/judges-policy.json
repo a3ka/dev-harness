@@ -1,6 +1,6 @@
 {
   "station": {
-    "criticCalls": 2,
+    "criticCalls": 3,
     "reviewerCalls": 2,
     "adversaryCalls": 2,
     "environmentRetries": 2,
