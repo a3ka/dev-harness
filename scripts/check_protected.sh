@@ -159,6 +159,33 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 # молчаливый зелёный «нечем отказать».
 export PATH=/usr/bin:/bin
 
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# РЕШЕНИЯ ВЛАДЕЛЬЦА — ДАННЫЕ, А НЕ SHA-ЛИТЕРАЛЫ В КОДЕ (контракт 228, Ш-3): исторические
+# исключения читает scripts/lib_owner.sh из registry/owner-overrides.tsv. Импорт библиотеки
+# определяет функции и ничего не запускает (ни чтения чужого ROOT, ни CLI).
+if [ -f "$SELF_DIR/lib_owner.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_owner.sh"
+else
+  # БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ЧТЕНИЯ (инструмент 992, проба слабых реализаций и
+  # проба 083 копируют барьер со СВОИМ списком библиотек): молчать о носителе ПОЛНОМОЧИЯ
+  # нельзя. Реестр в судимом дереве ЕСТЬ — ОТКАЗ (fail-closed, И1/И3); реестра нет —
+  # исключений нет (как при пустом файле). Это НЕ второй читатель: файл реестра здесь
+  # не открывается — проверяется только его наличие.
+  owner_override_stub() {  # <has|validate>
+    if [ -e "${ROOT:-}/registry/owner-overrides.tsv" ]; then
+      printf 'OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:0: библиотека чтения реестра недоступна\n' >&2
+      return 2
+    fi
+    if [ "${1:-}" = "validate" ]; then
+      return 0
+    fi
+    return 1
+  }
+  owner_override_has()      { owner_override_stub has; }
+  owner_override_validate() { owner_override_stub validate; }
+fi
+
 # Общая грамматика `--incr <кеш>` (контракт 083, инв. 6) — один источник для
 # всех четырёх чеков. INCR_NAME обязан быть задан ДО source.
 INCR_NAME=check_protected
@@ -187,6 +214,11 @@ set -- "${INCR_REST[@]}"
 ROOT="$(cd "${1:-"$(dirname "${BASH_SOURCE[0]}")/.."}" && pwd)"
 INCR_GIT_ROOT="$ROOT"
 cd "$ROOT"
+
+# ИСТОЧНИК ПОЛНОМОЧИЯ ПРОВЕРЯЕТСЯ ДО СУДА (контракт 228, И3): битый или нечитаемый
+# реестр — ОТКАЗ, а не «исключений нет». Проверка идёт ДО применения любого
+# исключения, и поздняя ошибка не скрывается ранним совпадением.
+owner_override_validate || exit 1
 
 fails=0
 ok()   { printf '  ok   %s\n' "$*" >&2; }
@@ -461,6 +493,12 @@ comm -23 "$TMP/existed" "$TMP/head" > "$TMP/missing"
 # этом дереве нет (риск назван в контракте), и ошибаться здесь безопаснее в сторону «требует
 # ALLOW», а не в сторону «прощает».
 #
+# РЕЕСТР ИСКЛЮЧЕНИЙ (контракт 228, Ш-3): прежние пары (SHA, путь) перенесены 1:1 в
+# registry/owner-overrides.tsv (ключ check_protected/delete), читает их
+# scripts/lib_owner.sh; SHA-литералы из кода дверей вынесены в данные (R-0102). Ниже —
+# ИСТОРИЧЕСКОЕ ОБОСНОВАНИЕ каждой пары (слово владельца, дата) и её путь; сам SHA
+# каждой пары — в строке реестра по этому пути.
+#
 # ГРАНДФАЗЕР-АЛЛОУЛИСТ (контракт 046, ветвь 1 — образец в `check_charter.sh:razreshil`,
 # экстраполяция на ALLOW-ARTIFACT-DELETE) — 3 пары (SHA, путь), санкционированных владельцем
 # текстом в сессии 2026-09-25 (первые 2), 2026-10-08 (третья, Н-220), 2026-10-13
@@ -529,40 +567,13 @@ excuse_for() {  # <путь> → 0, если удаление разрешено
     [ -n "$c" ] || continue
     # ── ГРАНДФАЗЕР-АЛЛОУЛИСТ (см. шапку функции, контракт 046, ветвь 1) ──────────
     # Проверяется ДО обычного разбора тела коммита и ДО is_lagging_merge_artifact.
-    # Возврат 0, если пара (SHA, путь) входит в ровно эти 2 строки; иначе — падение
-    # в основную грамматику (не бланкет: тот же SHA с другим путём идёт в ALLOW-проверку).
-    case "$c" in
-      31fcb46bd3e6e9faf11868ea766e083ea7b32069)
-        [ "$p" = "verdicts/critic/contracts-043-v2-spaseno-draft.md" ] && return 0 ;;
-      aace01dd1f1b4959bcea061fc54c3e5e485934ba)
-        [ "$p" = "verdicts/critic/contracts-044-v2.md" ] && return 0 ;;
-      4aa5e0a345752a70e418625a54ef30ef5b09efde)
-        [ "$p" = "verdicts/critic/contracts-090-v3.md" ] && return 0 ;;
-      66e3a0b950264d4be597eb0d4e5722b9c98e4186)
-        case "$p" in
-          verdicts/consultant/263-grandfather-b7a0c276-klass-v1.md|verdicts/consultant/263-grandfather-b7a0c276-v1.md|verdicts/consultant/266-orch-loop-test-mode-soreview-v1.md)
-            return 0 ;;
-        esac ;;
-      2ac0f5f2e7250bf90cd4569a1b52bf03f188f32d)
-        case "$p" in
-          verdicts/consultant/fork-093-v2c-otkrytie-i-a908-razreshenie-klass-v1.md|verdicts/consultant/fork-093-v2c-otkrytie-i-a908-razreshenie-v1.md)
-            return 0 ;;
-        esac ;;
-      # n994-protected-grandfather-4 (консультант по мандату docs/owner/2026-10-18-tri-slota.md, 2026-10-18):
-      # rename без ALLOW (023f7daf) и три ALLOW с несколькими путями в строке, которые парсер не признаёт (Н-310).
-      023f7dafcd444daf5d47dbccf9dde7642cd1b5cd)
-        [ "$p" = "verdicts/consultant/993-krug5-stop-klass-v1.md" ] && return 0 ;;
-      230c43376d27ae754d525f8109f0f6068170963b)
-        [ "$p" = "verdicts/critic/contracts-993-v2.md" ] && return 0 ;;
-      96e01e91c760b7f231d3adb27e09190c43b8f010)
-        [ "$p" = "verdicts/critic/contracts-994-v3.md" ] && return 0 ;;
-      08ce2e7f33f9374368da5c12ef3c5f729c04f376)
-        [ "$p" = "verdicts/review/contracts-105-land-v2.md" ] && return 0 ;;
-      # 189-v4-rename (слово владельца 2026-11-11 ~22:10 UTC): переименование вердикта 189 под канон freeze
-      # (accept лежит в verdicts/critic/contracts-189-v1.md) без строки ALLOW-ARTIFACT-DELETE.
-      0a4e9c490acb7c01d6d32b55b4d8f787e34959a8)
-        [ "$p" = "verdicts/critic/contracts-189-v4.md" ] && return 0 ;;
-    esac
+    # СПИСОК ПАР ПЕРЕНЕСЁН В ДАННЫЕ (контракт 228, Ш-3): пары лежат в
+    # registry/owner-overrides.tsv (ключ check_protected/delete), читает их
+    # scripts/lib_owner.sh. Не бланкет: тот же SHA с другим путём идёт в
+    # ALLOW-проверку как и прежде.
+    local owner_rc=0
+    owner_override_has check_protected/delete "$c" "$p" && return 0 || owner_rc=$?
+    [ "$owner_rc" -eq 1 ] || return "$owner_rc"
     is_lagging_merge_artifact "$c" "$p" && continue
     body="$(git log -1 --format=%B "$c")"
     while IFS= read -r line; do

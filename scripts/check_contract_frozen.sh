@@ -39,6 +39,31 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# РЕШЕНИЯ ВЛАДЕЛЬЦА — ДАННЫЕ, А НЕ SHA-ЛИТЕРАЛЫ В КОДЕ (контракт 228, Ш-3): исторические
+# исключения читает scripts/lib_owner.sh из registry/owner-overrides.tsv. Импорт библиотеки
+# определяет функции и ничего не запускает (ни чтения чужого ROOT, ни CLI).
+if [ -f "$SELF_DIR/lib_owner.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_owner.sh"
+else
+  # БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ЧТЕНИЯ (инструмент 992, проба слабых реализаций и
+  # проба 083 копируют барьер со СВОИМ списком библиотек): молчать о носителе ПОЛНОМОЧИЯ
+  # нельзя. Реестр в судимом дереве ЕСТЬ — ОТКАЗ (fail-closed, И1/И3); реестра нет —
+  # исключений нет (как при пустом файле). Это НЕ второй читатель: файл реестра здесь
+  # не открывается — проверяется только его наличие.
+  owner_override_stub() {  # <has|validate>
+    if [ -e "${ROOT:-}/registry/owner-overrides.tsv" ]; then
+      printf 'OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:0: библиотека чтения реестра недоступна\n' >&2
+      return 2
+    fi
+    if [ "${1:-}" = "validate" ]; then
+      return 0
+    fi
+    return 1
+  }
+  owner_override_has()      { owner_override_stub has; }
+  owner_override_validate() { owner_override_stub validate; }
+fi
 # Библиотеки — от СВОЕГО каталога, а не от проверяемого дерева: иначе код барьера приходил бы из
 # предмета проверки.
 NEXT_ID_LIB=1
@@ -66,6 +91,11 @@ git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 || skip "$ROOT не репо�
 git -C "$ROOT" rev-parse --verify HEAD >/dev/null 2>&1 || skip "в $ROOT нет ни одного коммита"
 
 g() { git -C "$ROOT" "$@"; }
+
+# ИСТОЧНИК ПОЛНОМОЧИЯ ПРОВЕРЯЕТСЯ ДО СУДА (контракт 228, И3): битый или нечитаемый
+# реестр — ОТКАЗ, а не «исключений нет». Проверка идёт ДО применения любого
+# исключения, и поздняя ошибка не скрывается ранним совпадением.
+owner_override_validate || exit 1
 
 # ── реестр ────────────────────────────────────────────────────────────────────
 state="$(registry_state "$ROOT" 'frozen/')"
@@ -269,7 +299,10 @@ while IFS= read -r f; do
     if ! grep -qxF "refs/tags/frozen/$dir/$NNN/$k" "$TMP/tags"; then
       # Единственное допущение пропуска (слово владельца 2026-11-15 через консультанта): 148 v4 вытеснена
       # v5 до публикации (удержание refs/frozen-hold/contracts/148/4 не предок main; 148/5 опубликован).
-      if [ "$dir/$NNN/$k" = "contracts/148/4" ]; then
+      # Допущение — ДАННЫЕ (контракт 228, Ш-3): строка check_contract_frozen/skip-version
+      # в registry/owner-overrides.tsv (область contracts/148/4), читает её
+      # scripts/lib_owner.sh.
+      if owner_override_has check_contract_frozen/skip-version - "$dir/$NNN/$k"; then
         ok "$f: v4 не опубликована — вытеснена v5 (допущение пропуска, слово владельца 2026-11-15)"
         k=$((k + 1))
         continue

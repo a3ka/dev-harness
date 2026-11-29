@@ -50,6 +50,12 @@
 # родителю. Грамматика razreshil() и вердикты НЕ меняются: разрешённый merge несёт строку
 # РАЗРЕШИЛ в теле merge-коммита, evil merge без строки — «изменён без разрешения владельца».
 #
+# РЕЕСТР ИСКЛЮЧЕНИЙ (контракт 228, Ш-3): прежние пары (SHA, путь) перенесены 1:1 в
+# registry/owner-overrides.tsv (ключ check_charter/grandfather), читает их
+# scripts/lib_owner.sh; SHA-литералы из кода дверей вынесены в данные (R-0102). Ниже —
+# ИСТОРИЧЕСКОЕ ОБОСНОВАНИЕ каждой пары (слово владельца, контракт, дата) и её путь;
+# сам SHA каждой пары — в строке реестра по этому пути.
+#
 # ГРАНДФАЗЕР-АЛЛОУЛИСТ (контракт 046, ветвь 1, узкий non-rewriteable; 8-я пара — контракт
 # 065; 9-я/10-я — контракт 074; 11-я/12-я/13-я — Н-192, контракт 080; 14-я — squash-ленд
 # 080, Б-6 ревьюера, слово владельца 2026-10-04; 15-я/16-я — Н-213, sync-merge 2c01b1e,
@@ -326,7 +332,7 @@
 #   856763e41ba924d35a854a470351651a224966a6  contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md
 #   (28.11: те же два merge норма-167 принесли к первому родителю текст 193: блоб = 7761b9cd9 = блоб
 #   frozen/contracts/193/3; GitHub-merge #1387 (wip/215/orchestrator-f1) принёс текст 215: блоб = 145dc8987 =
-#   блоб frozen/contracts/215/1; diff ко второму родителю по пути пуст во всех трёх (сверено консультантом);
+#   blob frozen/contracts/215/1; diff ко второму родителю по пути пуст во всех трёх (сверено консультантом);
 #   нового содержания нет; по стоячему слову владельца 2026-11-22 выше и R-0212 п.2.)
 #
 # НЕ добавлять новые записи без прямого слова владельца в НОВОМ коммите с обоснованием.
@@ -349,6 +355,31 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# РЕШЕНИЯ ВЛАДЕЛЬЦА — ДАННЫЕ, А НЕ SHA-ЛИТЕРАЛЫ В КОДЕ (контракт 228, Ш-3): исторические
+# исключения читает scripts/lib_owner.sh из registry/owner-overrides.tsv. Импорт библиотеки
+# определяет функции и ничего не запускает (ни чтения чужого ROOT, ни CLI).
+if [ -f "$SELF_DIR/lib_owner.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_owner.sh"
+else
+  # БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ЧТЕНИЯ (инструмент 992, проба слабых реализаций и
+  # проба 083 копируют барьер со СВОИМ списком библиотек): молчать о носителе ПОЛНОМОЧИЯ
+  # нельзя. Реестр в судимом дереве ЕСТЬ — ОТКАЗ (fail-closed, И1/И3); реестра нет —
+  # исключений нет (как при пустом файле). Это НЕ второй читатель: файл реестра здесь
+  # не открывается — проверяется только его наличие.
+  owner_override_stub() {  # <has|validate>
+    if [ -e "${ROOT:-}/registry/owner-overrides.tsv" ]; then
+      printf 'OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:0: библиотека чтения реестра недоступна\n' >&2
+      return 2
+    fi
+    if [ "${1:-}" = "validate" ]; then
+      return 0
+    fi
+    return 1
+  }
+  owner_override_has()      { owner_override_stub has; }
+  owner_override_validate() { owner_override_stub validate; }
+fi
 NEXT_ID_LIB=1
 # shellcheck disable=SC1091
 . "$SELF_DIR/next_id.sh"
@@ -450,178 +481,13 @@ charter_diff_paths() {
 # а починка требовала бы перенести чтение мимо `$( )`, то есть менять эту строку. Быстрый
 # режим (в) обходится без него: повторных `git log -1` на живой истории единицы, а кеш
 # состояния противоречит варианту (в) «не несёт состояния» (контракт 113, строка про (г)).
-# grandfather_pair <коммит> <путь> → 0, если пара входит в grandfather-аллоулист (см. шапку).
-# Вынесено из razreshil без изменения списка: тот же список читает check_contract_frozen.sh
+# grandfather_pair <коммит> <путь> → 0, если пара входит в grandfather-аллоулист.
+# СПИСОК ПЕРЕЕХАЛ В ДАННЫЕ (контракт 228, Ш-3): пары лежат в
+# registry/owner-overrides.tsv (ключ check_charter/grandfather), читает их
+# scripts/lib_owner.sh — тот же список читает check_contract_frozen.sh
 # (условие (в) предстоящего v+1 не судит исторические grandfather-коммиты; слово владельца 2026-11-10).
 grandfather_pair() {
-  local c="$1" p="$2"
-  case "$c" in
-    52a60801aa27cb73b4e548ef0785f6662aeb62ce|2d0c5bfb32075d4ab061c831c6f23fc33f5632e5)
-      { [ "$p" = "contracts/140-odin-agent-na-predmet.md" ] || [ "$p" = "contracts/193-svyazka-sdatochnyj-list.md" ]; } && return 0 ;;
-    856763e41ba924d35a854a470351651a224966a6)
-      [ "$p" = "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md" ] && return 0 ;;
-    1fb51dc3378087bcfc9143d9e2a6aad103a00485)
-      [ "$p" = "contracts/217-incr-pustoe-okno.md" ] && return 0 ;;
-    8f2dc6c24f5b54425eb3e3a0106984f5edffc44c)
-      [ "$p" = "contracts/143-mob-ci-razdelenie.md" ] && return 0 ;;
-    11e4aaadbdfe99b993860a41b6106f32d20c4f15)
-      { [ "$p" = "contracts/209-zasev-trassy-proekta.md" ]; } && return 0 ;;
-    1c2d1c1e2b45679f93121215ef06c272b5462317)
-      { [ "$p" = "contracts/206-sreda-sudji.md" ] || [ "$p" = "contracts/207-check-zones-incr-odin-sud-okna.md" ]; } && return 0 ;;
-    3e8db2655d08dcdfbf0fffaf4fb0d6f0a293b95d)
-      { [ "$p" = "contracts/206-sreda-sudji.md" ]; } && return 0 ;;
-    71384784ddfa74a78e55dc7c2e19157ffa88460b)
-      { [ "$p" = "contracts/205-provodka-gate-profilja.md" ]; } && return 0 ;;
-    78579513c3c40833fc4af321514925a441f20738)
-      { [ "$p" = "contracts/212-replace-posle-lenda.md" ]; } && return 0 ;;
-    90365f1054c34911d577bdcc68a9c7ee7e6fd01a)
-      { [ "$p" = "contracts/207-check-zones-incr-odin-sud-okna.md" ]; } && return 0 ;;
-    a1654418fef324ab4ee5cb0ec3e9f70db6a7c33d)
-      { [ "$p" = "contracts/210-charter-tekst-do-tega.md" ]; } && return 0 ;;
-    c25196f6cb8245759f20788cf91ee8293216d4d8)
-      { [ "$p" = "contracts/211-d52-bootstrap-sudej.md" ]; } && return 0 ;;
-    ef7ce55f313bf563e1242f4e91bc4cf1037b6931)
-      { [ "$p" = "contracts/206-sreda-sudji.md" ] || [ "$p" = "contracts/207-check-zones-incr-odin-sud-okna.md" ]; } && return 0 ;;
-    0872189c654c9728f2753c36a48f99a0322ad2fd)
-      [ "$p" = "contracts/037-samodostatochnyj-cwd-i-priemnik-task.md" ] && return 0 ;;
-    19678a0034fba8906a4103965516494de2ae58d2)
-      [ "$p" = "contracts/037-samodostatochnyj-cwd-i-priemnik-task.md" ] && return 0 ;;
-    02f7b0cd0ce0172c66bdfe783648fa37cf853920)
-      [ "$p" = "contracts/043-precizionnyj-prefriz-gejt.md" ] && return 0 ;;
-    9906f63122278ba28ffd4fee9741ef94c5466a5a)
-      [ "$p" = "contracts/043-precizionnyj-prefriz-gejt.md" ] && return 0 ;;
-    4de64aa195acc309dd6d4cee876515ebeed28725)
-      [ "$p" = "contracts/043-precizionnyj-prefriz-gejt.md" ] && return 0 ;;
-    8766e76946658b548bb9d4be870dfcf0b97ef288)
-      [ "$p" = "contracts/043-precizionnyj-prefriz-gejt.md" ] && return 0 ;;
-    cea3a8f0c8194a8813b7d24503acc4e1686fbab0)
-      [ "$p" = "contracts/045-pre-exchange-guard-gitw.md" ] && return 0 ;;
-    f2b911fbcf00225416cf8e9ad79958f9543c3cdd)
-      [ "$p" = "contracts/060-samodostatochnost-repo-mint-reestr-boli.md" ] && return 0 ;;
-    9bf62dd40a82328a08eab7d6bcf0b9c3ebe299f8)
-      [ "$p" = "contracts/074-server-obvjazka-edinyy-istochnik.md" ] && return 0 ;;
-    a1957624004ec18025f3c681e5ece505a7e01288)
-      [ "$p" = "contracts/074-server-obvjazka-edinyy-istochnik.md" ] && return 0 ;;
-    27b1f05eec6bc8ac883f18f2943560c017a746a3)
-      [ "$p" = "contracts/080-dver-bugfiks-perezapuska.md" ] && return 0 ;;
-    152b97a3b52e63e4bf555d9dd9b2dacaf308a1fd)
-      [ "$p" = "contracts/080-dver-bugfiks-perezapuska.md" ] && return 0 ;;
-    abc4c60626ce0d3f89f41082f9092d0d6dcb9187)
-      [ "$p" = "contracts/080-dver-bugfiks-perezapuska.md" ] && return 0 ;;
-    c672f2b3d32c92023be4a0740842b1b2c3ee3bf5)
-      [ "$p" = "contracts/080-dver-bugfiks-perezapuska.md" ] && return 0 ;;
-    2c01b1ed9c93f2ad14959f99511581de5526f68d)
-      case "$p" in
-        ROADMAP.md|contracts/082-per-kejsnyj-dedlajn-verify-antiplacebo.md) return 0 ;;
-      esac
-      ;;
-    6609f708e7a35a384308245b6f21522868ab8313)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    797a3129410411f6e478c938e5218ada8ac1769d)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    50e020e92007aa3b91ca42f48393e0b198700028)
-      [ "$p" = "contracts/026-zhnec-tmp.md" ] && return 0 ;;
-    d5da7c9d7c37cb8843b0a8f7dc08e6b9001deb9f)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    4734ef880e0f7d2cb5f756c98f17033c17fa9d54)
-      [ "$p" = "contracts/090-fix-orch-peak-home-install-safe-dir.md" ] && return 0 ;;
-    743f0e07cf6b2711ff686400a7b5c4f59e5652ff)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    41f80d3bcd41a9d73233689a39e329e9e034168e)
-      [ "$p" = "contracts/094-prinyatie-i-publikatsiya-kandidata.md" ] && return 0 ;;
-    b7a0c27612438b9768a084abe775baf12d9e4989)
-      [ "$p" = "contracts/094-prinyatie-i-publikatsiya-kandidata.md" ] && return 0 ;;
-    f946702428ec89df4cfdf6af7f1f2702d4e44ee0)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    ae8836c6b2bc930d6aa9a36a0d97a276aecbb431)
-      [ "$p" = "contracts/095-profil-i-vhod-agenta-contextpack.md" ] && return 0 ;;
-    5c4752bc57c269f47fad43143c84d1acf2b53365)
-      [ "$p" = "contracts/095-profil-i-vhod-agenta-contextpack.md" ] && return 0 ;;
-    6d1d23d4320d126d7cdce048d7fee519aff74a5a)
-      [ "$p" = "contracts/095-profil-i-vhod-agenta-contextpack.md" ] && return 0 ;;
-    f97044d064d9022939db6e0a339eba0004b653b3)
-      [ "$p" = "contracts/094-prinyatie-i-publikatsiya-kandidata.md" ] && return 0 ;;
-    8c734d93b91fb3ff38528d6591d519a5145de325)
-      [ "$p" = "contracts/098-proizvodstvennye-dokazatelstva-do-publikacii.md" ] && return 0 ;;
-    f53ce955b5adef6d389df790d5ef3b48cf333504)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    b0c39a58347eb5a8479473a05fd44b8be1ba2f15)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    59ae3562ed8bda92a5e7d5e30d38d7bffcc63fcb)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    7597534f9859dc19b4f5089a6a182722fb4be96c)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    78d8e785181e07e11c222c197b993f2bc87f0ed5)
-      case "$p" in
-        contracts/157-spawn-guard-proektnye-sessii.md|contracts/162-standart-koda-mob.md) return 0 ;;
-      esac
-      ;;
-    241bff9933cc1382f7ddf3c7a38c4eb34e681275)
-      [ "$p" = "contracts/195-potrebiteli-116-okno-pr-sliyanij.md" ] && return 0 ;;
-    97de545dd67a363e2b018204620ddaa01263f17a)
-      [ "$p" = "contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md" ] && return 0 ;;
-    f9846bcaa3d609639d3b5de75869104e6cd1220e)
-      [ "$p" = "contracts/158-ekrannyj-nabor.md" ] && return 0 ;;
-    2c7abb6e6ac30cc7c848a0e1172a30ed94ebc54c)
-      case "$p" in
-        contracts/158-ekrannyj-nabor.md|contracts/162-standart-koda-mob.md) return 0 ;;
-      esac
-      ;;
-    0c7883891b14442963adf7fe9466ab8a5a0d2472)
-      case "$p" in
-        contracts/158-ekrannyj-nabor.md|contracts/162-standart-koda-mob.md) return 0 ;;
-      esac
-      ;;
-    5d48155f2623b6f6cdc7b112fe42510c54f96b71)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    c1cf214080a5cf7bfc5bfa1060394543f05125be)
-      [ "$p" = "contracts/162-standart-koda-mob.md" ] && return 0 ;;
-    056c4c6a748f25330e200357488240b995b26b14)
-      [ "$p" = "contracts/162-standart-koda-mob.md" ] && return 0 ;;
-    9a27066e9aedb4dbf8ee15288ba6000a373a969d)
-      [ "$p" = "contracts/140-odin-agent-na-predmet.md" ] && return 0 ;;
-    698060db450009698b3b9946552429a41f405871)
-      [ "$p" = "contracts/999-cmp-mob-002-navigatsiya.md" ] && return 0 ;;
-    2defcc46a1e2b3bfe5d22cdbaf90912d64246f20)
-      [ "$p" = "contracts/147-gespraech-vhod-menu.md" ] && return 0 ;;
-    be50743754cffbcd4e5a4741e9b9bd38838327c7)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    e642c62099a417a98149900ca8e4cb321e237912)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    4150211f935d0a0268c56387ec70f3d7d5d4ece9)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    649777a14caebbf660931a2cfc97bf0fdacbadcb)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    8a01ad9996b5c5ee9300f446f5ec5fd20d0cb792)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    3718851c9ac1cedd1ccd360007423cce3c61f93c)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    123d63c7bff0a98778b4b138a78986609e2e9a5d)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    47a12d46a95dc8434c9bc759a43d479b412417e2)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    f1e7b54e0036ffc83fe7cd7b7e1d2cd4972213fd)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    735af7f633fce73bbd64dcba12f78ed8617f23d6)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    236c860415cdebd55df75bdf732e5f38aa9025e1)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    c4286a3b19ceb41667b6a8461fe0caa79b033fe9)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    e6371ce8caa91e9a275e49ecee5140870832d9e5)
-      [ "$p" = "contracts/197-mob-ci-artefakty-lokalno.md" ] && return 0 ;;
-    f59fd2e82f9633a351e60f7be9217822e835e78d)
-      [ "$p" = "ROADMAP.md" ] && return 0 ;;
-    b428ff6d03f254f02a8ed3319f01abcf06f775e2)
-      [ "$p" = "contracts/154-schet-vyzovov-kritika.md" ] && return 0 ;;
-    40a93f1da02d18d7323764007aac094989ee8c74|8ef0e9b971993f079f65cd78f595fbbafcb37985|a3665a5691bb6b6a85e6b703c10406bc05e10ca9|a60dfde5370ffd66f0f4faf15aecd956758143af|cf3742d171a0c2a0c672edfbad7a8402c7201573)
-      [ "$p" = "contracts/995-cmp-mob-001-android-pilot.md" ] && return 0 ;;
-    409836ed5d918d4ecb16f132b8f6e26d287b32cc|66a37efff06a1da72febe8e36b9bb37f8ff6d3eb)
-      [ "$p" = "contracts/204-karta-vyzova-po-faze.md" ] && return 0 ;;
-    3f313c37cd336905a7a6621034889f8b9d0622c9|c8711daa62892b1833472f6d54ac7e5a3d7d15c7|3f25b7e6da54750e511dbd154f1d98d6c5e89765)
-      [ "$p" = "contracts/208-zamok-object-predok.md" ] && return 0 ;;
-  esac
-  return 1
+  owner_override_has check_charter/grandfather "$1" "$2"
 }
 
 razreshil() {  # <коммит> <путь> → 0, если разрешение выдано ИМЕННО этим коммитом
@@ -630,47 +496,30 @@ razreshil() {  # <коммит> <путь> → 0, если разрешение 
   # ── ГРАНДФАЗЕР-АЛЛОУЛИСТ (см. шапку, контракт 046, ветвь 1; 8-я пара — 065;
   # 9-я/10-я — 074, слово владельца 2026-10-03, двойники арбитража 074-k1b;
   # 11-я/12-я/13-я — Н-192, контракт 080, слово владельца 2026-10-03) ──
-  # Проверяется ДО обычного разбора тела коммита. Возврат 0, если пара (SHA, путь)
-  # входит в ровно эти 14 строк; иначе — падение в основную грамматику.
-  grandfather_pair "$c" "$p" && return 0
+  # Проверяется ДО обычного разбора тела коммита. Список пар перенесён в ДАННЫЕ
+  # (контракт 228, Ш-3): registry/owner-overrides.tsv, ключ check_charter/grandfather.
+  # САМ НОСИТЕЛЬ РЕЕСТРА ЭТИМ СПИСКОМ НЕ РАЗРЕШАЕТСЯ: носитель полномочия не снимает
+  # защиту с себя сам (И5) — для него нужна строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ в теле коммита.
+  if [ "$p" != "registry/owner-overrides.tsv" ]; then
+    local owner_rc=0
+    grandfather_pair "$c" "$p" && return 0 || owner_rc=$?
+    [ "$owner_rc" -eq 1 ] || return "$owner_rc"
+  fi
 
   # ГРАНДФАЗЕР 116-цепочка (слово владельца 2026-10-23 ~10:00 UTC пункт 3 плана
   # пятницы, канал консультанта: «минт/уставные коммиты привести к тому, что
-  # принимает CI, при необходимости отдельным коммитом»). Восемь main-копий правок
-  # contracts/116-*.md (ленд #319, cherry-pick с s39): текст 116 заморожен их
-  # потомком (freeze 9f89c3785 в s39; merge 6a18fafd5 привёл ветку в main, сломав
-  # линейный порядок суда — правки ДО заморозки своей ветки читаются как M
-  # уставного). Только пара (sha, contracts/116-cmp-mob-005-mission.md);
-  # зоны не расширять.
-  case "$c" in
-    a8a58d9a6b9d456d776152ed86b42ae8a51b765f)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    3a5f2458afc17b71b83fb5f049796a8991ee1eb0)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    2db6345a2abceb7f2aeb87fb882358adb4dfba77)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    6f468ef8acf73ce56d31bff7aa0f0302c237c98a)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    c99a7a1d6d35cea2741b5b4a300422b4288d1bc0)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    1af9e1730ac5511a65b473342e8a1160fdfb3db3)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    1ec4f3da673f8e6e11dfa92da6520a8284a17479)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-    87d416e1b3a047fc57cb96f5acc3cc063d552ec0)
-      [ "$p" = "contracts/116-cmp-mob-005-mission.md" ] && return 0 ;;
-  esac
-
-  # ГРАНДФАЗЕР 117 (слово владельца 2026-10-24 «да» через консультанта): исторический
-  # merge-коммит land wip/127/architect принёс в main текст 117 v2 без строки
-  # РАЗРЕШИЛ в теле; переписать историю main нельзя, пока блоб 117 на HEAD != тегу
-  # frozen/contracts/117/2 этот merge судится всегда и блокирует CI для 117 v3.
-  # Только пара (sha, contracts/117-cmp-mob-vkhod-splash.md); грамматику razreshil()
-  # и зоны не менять.
-  case "$c" in
-    f0b30673668318b38dcfa6c1e36eae424ce2059f)
-      [ "$p" = "contracts/117-cmp-mob-vkhod-splash.md" ] && return 0 ;;
-  esac
+  # принимает CI, при необходимости отдельным коммитом») и ГРАНДФАЗЕР 117 (слово
+  # владельца 2026-10-24 «да» через консультанта) — ПЕРЕНЕСЕНЫ В ДАННЫЕ
+  # (контракт 228, Ш-3): пары лежат в registry/owner-overrides.tsv (ключ
+  # check_charter/permit), читает их scripts/lib_owner.sh. Области прежние:
+  # contracts/116-cmp-mob-005-mission.md и contracts/117-cmp-mob-vkhod-splash.md;
+  # грамматика razreshil() и зоны не меняются.
+  local permit_rc=0
+  owner_override_has check_charter/permit "$c" "$p" && permit_rc=0 || permit_rc=$?
+  if [ "$permit_rc" -eq 0 ]; then
+    return 0
+  fi
+  [ "$permit_rc" -eq 1 ] || return "$permit_rc"
 
   local body line path reason
   body="$(g log -1 --format=%B "$c")"
@@ -860,6 +709,11 @@ git -C "$ROOT" rev-parse --verify HEAD >/dev/null 2>&1 || skip "в $ROOT нет 
 
 g() { git -C "$ROOT" "$@"; }
 
+# ИСТОЧНИК ПОЛНОМОЧИЯ ПРОВЕРЯЕТСЯ ДО СУДА (контракт 228, И3): битый или нечитаемый
+# реестр — ОТКАЗ, а не «исключений нет». Проверка идёт ДО применения любого
+# исключения, и поздняя ошибка не скрывается ранним совпадением.
+owner_override_validate || exit 1
+
 # Устав не введён — «нечем проверить», а не «проверено». Это ЕДИНСТВЕННАЯ законная двойка барьера:
 # до акта введения у него нет точки, с которой считать историю.
 g rev-parse --verify --quiet 'refs/tags/ustav/1' >/dev/null \
@@ -919,7 +773,9 @@ trap 'rm -rf "$TMP"' EXIT
 # NUL-записями подряд. Имя пути с TAB/LF/кавычкой не может разорвать пару и не
 # может стать вторым полем: читается `IFS= read -r -d ''` по записям.
 : > "$TMP/pairs"
-for f in AGENTS.md ROADMAP.md; do
+# Реестр решений владельца — ТОЖЕ уставный документ (контракт 228, И5): его правка
+# требует разрешения владельца, как правка любого другого устава.
+for f in AGENTS.md ROADMAP.md registry/owner-overrides.tsv; do
   g cat-file -e "HEAD:$f" 2>/dev/null || continue
   printf '%s\0%s\0' "$f" 'ustav/1' >> "$TMP/pairs"
 done
@@ -961,6 +817,19 @@ done < "$TMP/docs"
 # --diff-merges=first-parent HEAD` с матчингом per-document (зеркало 083:
 # окно кеша ПО ДОКУМЕНТУ, глобальная обрезка запрещена). Общая пред-разведка
 # (пары, реестр, ustav/1) — выше, без изменений: она ОБЩАЯ для обоих режимов.
+# УСТАВНЫЙ ИСТОЧНИК ПОЛНОМОЧИЯ (контракт 228, И5): registry/owner-overrides.tsv —
+# не данные, а уставный документ. Его добавление, изменение, удаление, переименование
+# и merge-дельта требуют строки РАЗРЕШИЛ-ВЛАДЕЛЕЦ, НАЗЫВАЮЩЕЙ ЭТОТ ПУТЬ, в теле
+# ТОГО ЖЕ коммита; разрешение другого пути не годится. Проверка ОТДЕЛЬНАЯ от пар-списка:
+# строка данных о самом носителе разрешением НЕ является — носитель полномочия не
+# снимает защиту с себя сам.
+owner_file_commits="$(g log --format=%H --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
+while IFS= read -r owner_c; do
+  [ -n "$owner_c" ] || continue
+  if ! razreshil "$owner_c" registry/owner-overrides.tsv; then
+    bad "уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в ${owner_c:0:8}"
+  fi
+done <<<"$owner_file_commits"
 docs=0; changes=0; excused=0
 if [ "$ORACLE" = "1" ]; then
   # ── оракул: побайтово прежний (медленный) цикл по парам × коммиты ──
