@@ -57,8 +57,8 @@ console.log(JSON.stringify({result:result??null,calls}));
 CASES = {
     'honest': (None, 0), 'flat': (None, 0), 'ssh': (None, 0),
     'title-header': (None, 0), 'other-name': (None, 0),
-    'prose-only': ('SUBJECT_NET_V_ZADANII', 1),
-    'ordinary': ('SUBJECT_NET_V_ZADANII', 1),
+    'prose-only': ('BITYJ_VHOD', 1),
+    'ordinary': ('BITYJ_VHOD', 1),
     'foreign': ('PROCESS_EKRANY_REMOTE', 0),
     'policy-forged': ('PROCESS_EKRANY_POLICY', 0),
     'policy-mode': ('PROCESS_EKRANY_POLICY', 0),
