@@ -36,7 +36,15 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ "$MODE" = stabs ]; then
-  exec python3 "$BATT/roots_probe.py" --repo "$REPO" --stabs
+  roots_rc=0; witness_rc=0
+  python3 "$BATT/roots_probe.py" --repo "$REPO" --stabs || roots_rc=$?
+  python3 "$BATT/witness_probe.py" --repo "$REPO" --stabs || witness_rc=$?
+  [ "$roots_rc" = 0 ] && [ "$witness_rc" = 0 ]; exit $?
+fi
+if [ "$CELL" = w7 ]; then
+  WITNESS_ARGS=()
+  if [ "$MODE" = model ]; then WITNESS_ARGS+=(--model); fi
+  exec python3 "$BATT/witness_probe.py" --repo "$REPO" "${WITNESS_ARGS[@]}"
 fi
 if [ "$CELL" = r12 ] || [ "$CELL" = r13 ]; then
   ROOTS_ARGS=()
@@ -1101,4 +1109,10 @@ if [ "$MODE" = model ]; then
 else
   python3 "$BATT/roots_probe.py" --repo "$REPO" || roots_rc=$?
 fi
-[ "$RED" = 0 ] && [ "$roots_rc" = 0 ]; exit $?
+witness_rc=0
+if [ "$MODE" = model ]; then
+  python3 "$BATT/witness_probe.py" --repo "$REPO" --model || witness_rc=$?
+else
+  python3 "$BATT/witness_probe.py" --repo "$REPO" || witness_rc=$?
+fi
+[ "$RED" = 0 ] && [ "$roots_rc" = 0 ] && [ "$witness_rc" = 0 ]; exit $?
