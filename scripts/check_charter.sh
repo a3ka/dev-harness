@@ -409,13 +409,19 @@ fi
 # is_charter_path <ПУТЬ> <КОРЕНЬ> — предикат уставного класса (rc 0/1/2).
 #   AGENTS.md/ROADMAP.md при живом теге ustav/1;
 #   plans/NNN-*.md/contracts/NNN-*.md при живом теге frozen/<dir>/<NNN>/1
-#   (NNN — parse_artifact_basename rc 0, ровно три цифры).
+#   (NNN — parse_artifact_basename rc 0, ровно три цифры);
+#   registry/owner-overrides.tsv — уставной ИСТОЧНИК ПОЛНОМОЧИЯ (контракт 228,
+#   И5): носитель устава уставен безусловно, теги для него не спрашиваются —
+#   его правка требует строки РАЗРЕШИЛ-ВЛАДЕЛЕЦ (см. razreshil()).
 #   Реализация — та же логика, что в построении $TMP/pairs ниже, вынесена чтобы
 #   check_staged мог делегировать устав без своей копии кольца.
 is_charter_path() {
   local path="$1" root="$2"
   local dir base nnn ARTIFACT_NUMBER_SAVED
   case "$path" in
+    registry/owner-overrides.tsv)
+      return 0
+      ;;
     AGENTS.md|ROADMAP.md)
       git -C "$root" rev-parse --git-dir >/dev/null 2>&1 || return 2
       git -C "$root" rev-parse --verify --quiet 'refs/tags/ustav/1' >/dev/null
@@ -493,33 +499,39 @@ grandfather_pair() {
 razreshil() {  # <коммит> <путь> → 0, если разрешение выдано ИМЕННО этим коммитом
   local c="$1" p="$2"
 
-  # ── ГРАНДФАЗЕР-АЛЛОУЛИСТ (см. шапку, контракт 046, ветвь 1; 8-я пара — 065;
-  # 9-я/10-я — 074, слово владельца 2026-10-03, двойники арбитража 074-k1b;
-  # 11-я/12-я/13-я — Н-192, контракт 080, слово владельца 2026-10-03) ──
-  # Проверяется ДО обычного разбора тела коммита. Список пар перенесён в ДАННЫЕ
-  # (контракт 228, Ш-3): registry/owner-overrides.tsv, ключ check_charter/grandfather.
-  # САМ НОСИТЕЛЬ РЕЕСТРА ЭТИМ СПИСКОМ НЕ РАЗРЕШАЕТСЯ: носитель полномочия не снимает
-  # защиту с себя сам (И5) — для него нужна строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ в теле коммита.
+  # ── НОСИТЕЛЬ ПОЛНОМОЧИЯ НЕ САМОАМНИСТИЯЕТСЯ (контракт 228, И5) ──
+  # Решение, взятое ИЗ САМОГО registry/owner-overrides.tsv, не снимает защиту с
+  # самого носителя: носитель полномочия не выдаёт разрешение сам себе. Guard
+  # стоит ДО обеих ветвей реестра (grandfather и permit) и не смотрит на область
+  # строки — «*», префикс «registry/*» или точный путь: носитель отстраивается от
+  # реестра целиком, по ЛЮБОМУ ключу. Для носителя нужна строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ,
+  # НАЗЫВАЮЩАЯ registry/owner-overrides.tsv, в теле ТОГО ЖЕ коммита (грамматика
+  # разбора тела — ниже, она прежняя).
   if [ "$p" != "registry/owner-overrides.tsv" ]; then
+    # ── ГРАНДФАЗЕР-АЛЛОУЛИСТ (см. шапку, контракт 046, ветвь 1; 8-я пара — 065;
+    # 9-я/10-я — 074, слово владельца 2026-10-03, двойники арбитража 074-k1b;
+    # 11-я/12-я/13-я — Н-192, контракт 080, слово владельца 2026-10-03) ──
+    # Проверяется ДО обычного разбора тела коммита. Список пар перенесён в ДАННЫЕ
+    # (контракт 228, Ш-3): registry/owner-overrides.tsv, ключ check_charter/grandfather.
     local owner_rc=0
     grandfather_pair "$c" "$p" && return 0 || owner_rc=$?
     [ "$owner_rc" -eq 1 ] || return "$owner_rc"
-  fi
 
-  # ГРАНДФАЗЕР 116-цепочка (слово владельца 2026-10-23 ~10:00 UTC пункт 3 плана
-  # пятницы, канал консультанта: «минт/уставные коммиты привести к тому, что
-  # принимает CI, при необходимости отдельным коммитом») и ГРАНДФАЗЕР 117 (слово
-  # владельца 2026-10-24 «да» через консультанта) — ПЕРЕНЕСЕНЫ В ДАННЫЕ
-  # (контракт 228, Ш-3): пары лежат в registry/owner-overrides.tsv (ключ
-  # check_charter/permit), читает их scripts/lib_owner.sh. Области прежние:
-  # contracts/116-cmp-mob-005-mission.md и contracts/117-cmp-mob-vkhod-splash.md;
-  # грамматика razreshil() и зоны не меняются.
-  local permit_rc=0
-  owner_override_has check_charter/permit "$c" "$p" && permit_rc=0 || permit_rc=$?
-  if [ "$permit_rc" -eq 0 ]; then
-    return 0
+    # ГРАНДФАЗЕР 116-цепочка (слово владельца 2026-10-23 ~10:00 UTC пункт 3 плана
+    # пятницы, канал консультанта: «минт/уставные коммиты привести к тому, что
+    # принимает CI, при необходимости отдельным коммитом») и ГРАНДФАЗЕР 117 (слово
+    # владельца 2026-10-24 «да» через консультанта) — ПЕРЕНЕСЕНЫ В ДАННЫЕ
+    # (контракт 228, Ш-3): пары лежат в registry/owner-overrides.tsv (ключ
+    # check_charter/permit), читает их scripts/lib_owner.sh. Области прежние:
+    # contracts/116-cmp-mob-005-mission.md и contracts/117-cmp-mob-vkhod-splash.md;
+    # грамматика razreshil() и зоны не меняются.
+    local permit_rc=0
+    owner_override_has check_charter/permit "$c" "$p" && permit_rc=0 || permit_rc=$?
+    if [ "$permit_rc" -eq 0 ]; then
+      return 0
+    fi
+    [ "$permit_rc" -eq 1 ] || return "$permit_rc"
   fi
-  [ "$permit_rc" -eq 1 ] || return "$permit_rc"
 
   local body line path reason
   body="$(g log -1 --format=%B "$c")"
