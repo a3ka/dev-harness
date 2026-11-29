@@ -79,7 +79,6 @@
 ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash scripts/verify_antiplacebo.sh --scope drill_contract_change
 ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash scripts/verify_antiplacebo.sh --scope spawn_agent
 ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/122-ci-proekta.md
-замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
 
 ## Зоны и раздача
 
@@ -234,3 +233,4 @@ steps исчерпывающе несут job/index/runSha256/status=executed|no
 ЗАЩИЩАЕТ v7: от пропуска исходного run/mandatory lane, дрейфа source/revisions/project, ложного локального success, смешения sourceHead с GHA execution checkout и подмены whole-source declarations; rc/RESULT/effects/NOT_RUN наблюдаются независимо.
 НЕ ЗАЩИЩАЕТ v7: от семантической неверности продуктового scope/lanes, лжи уполномоченного поставщика disposable-среды/канонического профиля и враждебного кода с доступом uid за пределы копии, от гонки после сверки и от результатов будущего GHA; ловец — реальные product lane-проверки, изоляция станции, ревью и actual required на точном публикуемом HEAD (124). В частности arch event/PR-merge precondition и uses/services/preparation остаются NOT_RUN; нельзя продавать неполное локальное свидетельство как весь CI.
 
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
