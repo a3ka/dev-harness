@@ -63,6 +63,7 @@ class Cell:
     batch: int = -1
     override: bool = False
     process: bool = False
+    layout: str = 'normal'
 
 
 def cells():
@@ -73,6 +74,13 @@ def cells():
             out.append(Cell(f'check-{world}-{state}', world=world, state=state))
     out += [Cell('check-alternate-values', n='872'),
             Cell('check-profile-broken', world='project', state='profile-broken')]
+    for world in ('station', 'project'):
+        for state in ('closed', 'open', 'absent'):
+            out.append(Cell(f'check-{world}-fallback-{state}', world=world,
+                            state=state, layout='fallback'))
+        for state in ('open', 'empty'):
+            out.append(Cell(f'check-{world}-standard-priority-{state}', world=world,
+                            state=state, layout='standard-priority'))
     for world in ('station', 'project'):
         for role in ROLES:
             for state in ('closed', 'open'):
@@ -103,7 +111,11 @@ def setup(base, c):
     reg = 'registry' if c.world == 'station' else '.harness/registry'
     if c.world == 'custom':
         reg = 'workflow/reg'
-    if c.world != 'station':
+    if c.layout == 'fallback':
+        reg = '.harness/registry'
+    elif c.layout == 'standard-priority':
+        reg = 'registry'
+    if c.world != 'station' and c.layout == 'normal':
         (repo / '.harness').mkdir(exist_ok=True)
         (repo / '.harness/project-layer.json').write_text(json.dumps({
             'schemaVersion': 1, 'version': 'v1', 'projectId': 'world235',
@@ -132,6 +144,10 @@ def setup(base, c):
     elif c.state == 'other-field': content = f'903\t{c.n}\n'
     if c.state != 'absent':
         sheet.write_text(content)
+    if c.layout == 'standard-priority':
+        reserve = repo / '.harness/registry/closed-without-done.tsv'
+        reserve.parent.mkdir(parents=True, exist_ok=True)
+        reserve.write_text(f'{c.n}\t{REASON}\n')
     if c.state in ('dangling', 'directory', 'escape', 'inside-link'):
         sheet.unlink()
         if c.state == 'directory': sheet.mkdir()
@@ -365,6 +381,12 @@ def mutations():
          "if (item.task.includes('PROCESS=PROCESS-EKRANY')) continue;\n        const subjects = item.task.match"),
         ('prefix-match', 'check-station-prefix', 'scripts/lib_closed_subject.sh',
          '[ "${stroka%%$\'\\t\'*}" = "$1" ]', '[[ "${stroka%%$\'\\t\'*}" = "$1"* ]]'),
+        ('fallback-removed-station', 'check-station-fallback-closed', 'scripts/lib_closed_subject.sh',
+         'zapasnoj="$koren/$KATALOG_SLOYA_PROEKTA/registry/closed-without-done.tsv"',
+         'zapasnoj="$osnovnoj"'),
+        ('fallback-removed-project', 'check-project-fallback-closed', 'scripts/lib_closed_subject.sh',
+         'zapasnoj="$koren/$KATALOG_SLOYA_PROEKTA/registry/closed-without-done.tsv"',
+         'zapasnoj="$osnovnoj"'),
     )
 
 
