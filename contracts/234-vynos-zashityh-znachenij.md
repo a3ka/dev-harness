@@ -4,7 +4,7 @@
 КЛАСС РИСКА: рисковый — авторизация специального обхода замка, доверенные источники политики и управление жизненным циклом агентов.
 ПРОДУКТ: станция
 АРХИТЕКТУРА: н/п — станция не объявляет продуктовую модель 188.
-КОНТЕКСТ: R-0231, слово владельца 29.11 12:23 UTC через консультанта m2906 «1…7 — да»; затравка 234 и полный audit-station.md (main@349d358c8). База конструкции 369ab0e1e84f14a6b510d7aadbde468b66900756. sourceCanon не объявлен. Очередь исполнения — kontrol.
+КОНТЕКСТ: R-0231, слово владельца 29.11 12:23 UTC через консультанта m2906 «1…7 — да»; затравка 234 и полный `fixtures/workshop_project/vynos_znachenij_234/audit-station.md` об объекте main@349d358c8, sha256 `4b9b96b58ef6b5209ebd152ba6d0f943545399f44d8af7f49d9610c52f750147`. База конструкции 369ab0e1e84f14a6b510d7aadbde468b66900756. sourceCanon не объявлен. Очередь исполнения — kontrol.
 СДАЧА: fixtures/workshop_project/vynos_znachenij_234/SDACHA.md
 
 ## Существующее
@@ -16,7 +16,7 @@
 - make_task/spawn_agent уже имеют доверенные Git/sha256, ключ общего .git, внешнее state и safe-path 161a. Меняется база, не идентичность проекта. Legacy main-flow 095 сохраняет .omp/context — отдельный сохраняемый поток, не /tmp-fallback внешнего state.
 - orch_restart уже понимает ORCH_RESTART_MARKER, loop/peak — ORCH_MARK. Сохраняются дверь постановки, FD-свидетель scope, singleton lock и транзакция следа.
 - Проверены contracts/, registry/plan.tsv, scripts/, fixtures/, локальные wip/234 и `gh pr list -R a3ka/dev-harness`: повторного механизма 234 не найдено. wip/234 при старте — затравки; открытые PR 231/232 — другие двери. У копии нет remote origin, но локальные опубликованные refs/теги доступны.
-- audit.json повторно снимает реальные строки литералов из полного audit-station.md, не его старые номера строк. context.py читает высшие frozen через `git show <tag>^{commit}:<contract>`; frozen.json хранит commit/цитаты, intersections.txt — полный census.
+- audit-station.md — неизменяемый полный первоисточник; audit_source.py распределяет каждую непустую строку между пятью пунктами и обоснованным остатком, включая смешанные строки. source.json хранит проверяемую карту строк → пункт → потребители/клетки и sha256. audit.json — отдельно повторная локализация литералов кода, не доказательство полноты аудита. context.py читает высшие frozen через `git show <tag>^{commit}:<contract>`; frozen.json хранит commit/цитаты, intersections.txt — полный census.
 - Используются настоящие Git-миры World 161a/Mir 140 и runtime-мир 997. build.py — reference-накладка на реальные двери базы, НЕ эталон побайтового переноса production. Каталог мутаций и связей порождается из probe.py.
 
 Обещание: смена данных без смены кода меняет решение/размещение соответствующего потребителя; возврат зашитого значения даёт красное предъявление. Наблюдение: решение специального gate с настоящим Git; stdout/запросы gh табло; GRP/START/предупреждение замка; MANIFEST/WORKTREE/BRANCH/HEAD настоящих make_task/spawn; постановка маркера полной restart-дверью, постановка peak ctx через штатный ORCH_PEAK_TEST и перезапуск scoped toy-процесса полной loop-дверью в мире 997. У restart контролируется только сторонний leak-detector, не субъект; у peak подменяются сигналы/tmux штатным швом, не маркерная транзакция. Проверка начальной shell-экспансии предшествует эффекту, чтобы старая реализация не писала в живой /tmp. Это не остановка настоящей станции. Зависимость от источника — смена config/ENV плюс возврат литерала, не совпадение default.
@@ -39,39 +39,39 @@
 - 157/1 `bb344b215f735411b41c350fd2f7f5dbdb15d15d`: sessionFile/stateRoots не меняются. 167/2 `587b04f787339a52a51ccba31844812f853dd7b7`, 208/1 `03ffef9eacf1ce17482cd1448d18e410e02eb02b`, 211/1 `22ecc955c7aecca3fcd26700c6bc3299dcb881c3`, 229/1 `f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b`: OBJECT, прозрачный хвост, счёт судей/исходов/риска сохраняются. Пересекается файл, не предмет.
 - 095/1 `ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8` И15 и 161/1 `6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0` И2: MANIFEST обязателен и принадлежит проекту; 161 фиксирует внешность state, НЕ имя TMPDIR. Legacy main-flow 095 сохранён. Старым клеткам 161 нужна механическая миграция ENV выбора внешней базы без снятия отрицательных путей, не изменение этих frozen-текстов.
 - 016/4 `7d00e820f0f89ba9bb272c72405994aa8677a344`, §Предмет/срез 2: отказ повторного spawn при живой ветке того же имени. **Требуется v+1 владельца 016** для явного recovery отсутствующего worktree при сохранившейся ветке. Обычный spawn по-прежнему отказывает; 023/1 `854d15163f84c297dda1a544ca5005f48e331b79` dual-control сохраняется. 018/1 `67c613c25ae0fda93c02d384cc47c227b48b797a` Q2/срез 2 — доставка WORKTREE/BRANCH и своя ветка; её смысл не меняется.
-- 085/2 `f382d8df3b679a0aa8a7e990d81822bb63dd2469`, 090/1 `6a4bb8cacdaed7d4c4ec50141928d96c765708fe` (строки 82/125 прямо называют ORCH_MARK), 997/1 `d67c32a458956539d8672234f9394721384de04c`: clean cutover ENV несовместим со старыми вызывающими тестами. **Требуется v+1 владельца для нормативно закреплённого ORCH_MARK и адресная миграция входов 085/090/997**, не отключение тестов. FD/lock/ранние маркеры сохраняются. Pin-оракулы 074/085/090 обновляются только штатным перепином авторизованного перехода.
+- 085/2 `f382d8df3b679a0aa8a7e990d81822bb63dd2469`, 090/1 `6a4bb8cacdaed7d4c4ec50141928d96c765708fe`, 997/1 `d67c32a458956539d8672234f9394721384de04c`: implementer мигрирует вызывающие входы маркера без снятия FD/lock/ранних сценариев. **Требуются полномочные v+1 090** (82/125: нормативный ORCH_MARK) **и 085** (151–163: буквальная подпоследовательность исторических снимков с ORCH_MARK): разрешить каноническую замену только имени ENV в ожидаемых строках/исполняемых копиях, сохранив исходные исторические снимки и их пины. В 997 (50/57/71) имя ENV не закреплено; правка его frozen-текста по этой дельте не требуется. Перепин 074 user/orch-loop и root/orch-peak, а также производного оракула 090 — implementer после реализации в объявленных зонах по полномочному переходу; прочие пины/сценарии неизменны.
 
 ПРЕДПОСЫЛКИ:
-- setting до freeze/production — полномочные v+1 140/016 и переход ORCH_MARK; архитектор не сочиняет санкцию владельца.
+- setting до freeze/production — полномочные v+1 140/016/085/090; архитектор не сочиняет санкцию владельца.
 - setting bash, Git, jq, Python 3, Node с нативным TypeScript, pinned shellcheck и JSON Schema среды 189; новых secrets/variables/environments/settings GitHub нет. Батарея не читает живые ops.env и не ходит в сеть.
 - setting orchestrator регистрирует свою батарею/замер CI; исполнитель переносит профильные данные, оператор устанавливает машинные ops.env штатным install.
 
 ## Нарезка и порядок
 
-Зависимость одна: схема и начальные данные профиля (интеграционный владелец A) перед сборкой общего кандидата. Далее зоны кода непересекающиеся:
+Схема и начальные данные профиля (подпачка A) предшествуют сборке общего кандидата. Единственный implementer 234 последовательно исполняет код и миграцию вызывающих клеток:
 
-| Подпачка | Единственный писатель production | Наблюдаемый результат |
+| Подпачка | Писатель и граница | Наблюдаемый результат |
 |---|---|---|
-| A экран/профиль | spawn-guard.ts, profile_resolver.sh, harness.project.json (оба раздела данных) | изменение model/policy меняет gate; все профильные поля объявлены существующим resolver |
-| B табло | ops/server/user/orch-tablo | другие журналы/токены/PR дают строки выбранного потока |
-| C группы | scripts/zamok_predmeta.sh, config/subject-groups.json | другой cap/group в GRP/START и прежняя граница предупреждения |
-| D state | scripts/lib_agent_state.sh, scripts/make_task.sh, scripts/spawn_agent.sh | пакет→spawn после очистки TMPDIR, восстановление утраченного worktree с прежнего tip |
-| E маркер/операционная документация | scripts/orch_restart.sh, ops/server/user/orch-loop, ops/server/root/orch-peak, ops/server/README.md | один канонический ENV во всех трёх участниках и примерах |
+| A экран/профиль | implementer: spawn-guard.ts, profile_resolver.sh, harness.project.json (оба раздела данных) | изменение model/policy меняет gate; профильные поля объявлены существующим resolver |
+| B табло | implementer: ops/server/user/orch-tablo | другие журналы/токены/PR меняют решение обоих потоков независимо от имён продуктов |
+| C группы | implementer: scripts/zamok_predmeta.sh, config/subject-groups.json | другой cap/group в GRP/START и прежняя граница предупреждения |
+| D state и его вызывающие клетки | implementer: scripts/lib_agent_state.sh, scripts/make_task.sh, scripts/spawn_agent.sh; fixtures/workshop_project/proektnaja_raskladka_161/ | пакет→spawn после очистки TMPDIR, recovery с прежнего tip; миграция тестовой базы ENV без снятия отрицательных путей |
+| E маркер, документация и вызывающие клетки | implementer: scripts/orch_restart.sh, ops/server/user/orch-loop, ops/server/root/orch-peak, ops/server/README.md; fixtures/fix_090_orch_peak_home/, fixtures/ops_server/orch_loop_997/, fixtures/ops_server/red_cikl_perezapuska_085.sh, fixtures/dver_bugfiks_080/, fixtures/ops_granica/, fixtures/ops_server/red_server_obvjazka_074.sh | канонический ENV в трёх участниках/примерах/активных тестах; полномочные перепины и полные прежние сценарии, не только маркерная инициализация |
 
-Раздача нескольких одновременных implementer под одним SUBJECT=234 противоречит 140/6 (строка 9): один рабочий на предмет. Поэтому в текущем номере подпачки исполняются одним рабочим либо последовательно. Для реального параллельного запуска рекомендуется выделить A/B/C/D/E в отдельные предметы механизмом резерва, НЕ назначая здесь номера. Этот доклад не уменьшает объём 234 и не разрешает обход замка.
+140/6 (строка 9) запрещает нескольких рабочих на один SUBJECT=234. Подпачки — порядок одного рабочего, не разрешение параллельного обхода замка.
 
-Порядок: модель/стабы/форма → critic → полномочные v+1 и миграция старых вызывающих клеток → freeze 234 → реализация подпачек → один общий CI/регресс → adversary → reviewer → done. Production, реестры и CI архитектор не меняет.
+Порядок: модель/стабы/форма → critic → полномочные v+1 → freeze 234 → после ленда 231 и 228 implementer выполняет A/B/C/D/E, включая миграцию старых вызывающих клеток и перепины → один общий CI/полный регресс → adversary → reviewer → done. Миграция принадлежит реализации ПОСЛЕ freeze; architect не меняет production, чужие фикстуры, frozen-тексты, реестры и CI.
 
 ## Приёмочный критерий
 
 W = `bash fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh`.
 Н-39 дословно: стабы к ветвям привязывает architect по коду, НЕ проза контракта; контракт несёт инварианты + rc-команды.
 
-1. Дано реальные двери базы с reference-накладкой, частные Git/журналы и ожидания в памяти; когда W --model; тогда rc 0, KRASNYH 0. Каталог source.json задаёт полный список, пустой каталог — rc 2. Изменение config/ENV проверяется на значениях, отличных от default; обычный запрос/чужой remote/чужая модель, отсутствующий пакет/живой recovery — парные отрицательные входы.
+1. Дано реальные двери базы с reference-накладкой, частные Git/журналы и ожидания в памяти; когда W --model; тогда rc 0, KRASNYH 0. Каталог source.json задаёт полный список, пустой каталог — rc 2. Изменение config/ENV проверяется на недефолтных значениях; признаки обоих потоков табло — также после переименования проекта и с прежним признаком-приманкой. Обычный запрос/чужой remote/чужая модель, отсутствующий пакет/живой recovery — парные отрицательные входы.
 2. Дано полный честный контроль и исполняемые адресные мутации; когда W --stabs; тогда rc 0, ZHIVYH 0. Каждая связь предъявляется отдельно; исключение/timeout/битый stdout/неприменимый якорь — rc 2, НЕ поимка.
 3. Дано production базы без реализации; когда W --repo .; тогда rc 1 на целевых клетках (сырые результаты — СДАЧА); после реализации всей дельты та же команда → rc 0. Отдельная `--cell <имя>` судит ту же клетку, не другой сокращённый оракул.
-4. Правило каталога: W --catalog; `python3 -B fixtures/workshop_project/vynos_znachenij_234/check.py` → rc 0: канонические JSON-парсеры/схема данных, Python compile без кеша, bash -n и shellcheck новой shell-точки. Генерируемые каталог/связи совпадают с кодом побайтно; числа из фактического вывода.
-5. Правило регресса: после разрешённой миграции вызывающих входов `bash fixtures/_krasnye_104.sh`, `bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh`, `bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo .`, `bash fixtures/_krasnye_090.sh`, `bash fixtures/ops_server/orch_loop_997/probe.sh --cases` → rc 0 на общем кандидате. На архитекторской базе они не выдаются за проверенную реализацию; отключение/снятие клеток ради нового ENV запрещено.
+4. Правило источника/каталога: W --catalog; W --sintaksis → rc 0: sha256 полного audit-station.md совпадает с пином выше, каждая непустая строка представлена выборкой или обоснованным исключением; смешанные строки несут оба решения. Подмена байтов/пина или пропуск строки в source.json → ненулевой rc. `fixtures/workshop_project/vynos_znachenij_234/corrections.py` → rc 0: эти мутации отвергнуты, эквивалентный JSON зелён. JSON Schema, Python compile, bash -n и shellcheck судят форматы; каталог/связи совпадают с кодом.
+5. Правило регресса: после разрешённой implementer-миграции `bash fixtures/_krasnye_104.sh`, `bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh`, `bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo .`, `bash fixtures/_krasnye_090.sh`, `bash fixtures/ops_server/orch_loop_997/probe.sh --cases`, `bash fixtures/_krasnye_080.sh`, `bash fixtures/ops_server/red_cikl_perezapuska_085.sh`, `bash scripts/run_ci_lane.sh check:granica-ispolneniya-093-family-selftest`, `bash fixtures/_krasnye_074.sh` → rc 0 на общем кандидате. Полные 085/093 — только CI/изолированный host, не живая станция (997/1:57). На архитекторской базе они не выдаются за проверенную реализацию; отключение/снятие клеток ради нового ENV запрещено.
 6. Правило формы: `bash scripts/check_sdacha.sh . contracts/234-vynos-zashityh-znachenij.md --run`; `bash scripts/pre_critic.sh --repo . contracts/234-vynos-zashityh-znachenij.md`; `bash scripts/check_provodka.sh --grammar . contracts/234-vynos-zashityh-znachenij.md` → rc 0 перед платным судом. До подключения в CI обычный done-гейт проводки не объявляется зелёным.
 
 ## Модель угроз
@@ -95,7 +95,7 @@ W = `bash fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.
 ## Зоны
 
 ЗОНА architect: contracts/234-vynos-zashityh-znachenij.md fixtures/workshop_project/vynos_znachenij_234/
-ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/profile_resolver.sh harness.project.json ops/server/user/orch-tablo config/subject-groups.json scripts/zamok_predmeta.sh scripts/lib_agent_state.sh scripts/spawn_agent.sh scripts/make_task.sh scripts/orch_restart.sh ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md
+ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/profile_resolver.sh harness.project.json ops/server/user/orch-tablo config/subject-groups.json scripts/zamok_predmeta.sh scripts/lib_agent_state.sh scripts/spawn_agent.sh scripts/make_task.sh scripts/orch_restart.sh ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md fixtures/workshop_project/proektnaja_raskladka_161/ fixtures/fix_090_orch_peak_home/ fixtures/ops_server/orch_loop_997/ fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/dver_bugfiks_080/ fixtures/ops_granica/ fixtures/ops_server/red_server_obvjazka_074.sh
 ЗОНА critic: verdicts/critic/
 ЗОНА adversary: verdicts/adversary/
 ЗОНА reviewer: verdicts/review/
@@ -113,6 +113,21 @@ W = `bash fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/extensions/spawn-guard.ts — 199 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
 ПЕРЕСЕЧЕНИЕ implementer: config/subject-groups.json — 002 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
 ПЕРЕСЕЧЕНИЕ implementer: config/subject-groups.json — 003 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/dver_bugfiks_080/ — 080 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/fix_090_orch_peak_home/ — 090 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_granica/ — 093 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_granica/ — 997 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/orch_loop_997/ — 074 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/orch_loop_997/ — 997 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/red_cikl_perezapuska_085.sh — 074 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/red_cikl_perezapuska_085.sh — 085 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/red_cikl_perezapuska_085.sh — 997 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/red_server_obvjazka_074.sh — 074 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/ops_server/red_server_obvjazka_074.sh — 085 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/proektnaja_raskladka_161/ — 054 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/proektnaja_raskladka_161/ — 055 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/proektnaja_raskladka_161/ — 105 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/proektnaja_raskladka_161/ — 161 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
 ПЕРЕСЕЧЕНИЕ implementer: harness.project.json — 095 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
 ПЕРЕСЕЧЕНИЕ implementer: harness.project.json — 097 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
 ПЕРЕСЕЧЕНИЕ implementer: harness.project.json — 162 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость
@@ -256,4 +271,4 @@ W = `bash fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.
 ПРОВОДКА-ЭНФОРСМЕНТ: перенос источников уже существующих механизмов, не новая поведенческая норма роли. После реализации orchestrator подключает свою семью с --repo . и --stabs, замеряет и материализует gen_ci_steps.sh; чужие строки CI не меняются. До этого guard ещё не подключён, что не выдаётся за done.
 
 ## Незаполненные требования:
-- До freeze требуется прямое полномочное оформление перечисленных v+1 и адресной миграции старых вызывающих батарей; чужие frozen-тексты не правятся этой пачкой. Production/CI — после freeze своими исполнителями, не незавершённая часть архитекторского кода.
+- До freeze требуется прямое полномочное оформление v+1 140/016/085/090; чужие frozen-тексты не правятся этой пачкой. Production/CI, миграция старых вызывающих клеток и перепины — после freeze и ленда 231/228 своими исполнителями.

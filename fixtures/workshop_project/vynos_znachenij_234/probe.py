@@ -91,6 +91,13 @@ def dashboard(install,world,axis):
  put(journals,'parent/Arch741.jsonl',json.dumps(body)+'\n')
  cfg['projects']['mob'].update(repo='example/Tablet-Q',tokens=['Tablet-Q','Source-Q'],sessions=[str(world/'project/*.jsonl')])
  cfg['projects']['back'].update(repo='example/Service-Q',tokens=['Service-Q'])
+ if axis.startswith('back-'):
+  if axis=='back-renamed':
+   cfg['stationRepo']='another/Station-Z'
+   cfg['projects']['back'].update(repo='another/Engine-Z',tokens=['Engine-Z'])
+  token='Complior-back' if axis=='back-legacy-negative' else cfg['projects']['back']['tokens'][0]
+  body['message']['content'][0]['text']=token
+  put(journals,'parent/Arch741.jsonl',json.dumps(body)+'\n')
  if axis=='project-session':
   (journals/'parent/Arch741.jsonl').unlink(); put(journals,'parent/Lead.jsonl',json.dumps(body)+'\n'); put(world,'project/Lead.jsonl','{}\n')
  config=world/'dashboard.json'; config.write_text(json.dumps({'opsDashboard':cfg})); env['ORCH_TABLO_CONFIG']=str(config)
@@ -111,6 +118,17 @@ def dashboard(install,world,axis):
  queries=[json.loads(row) for row in calls.read_text().splitlines()]
  if axis=='repos': return any('example/Station-Q' in q for q in queries) and any('example/Tablet-Q' in q for q in queries) and not any('a3ka/Complior-mob' in q for q in queries)
  if axis=='project-session': return '  mob: ведёт сессия проекта' in p.stdout
+ if axis.startswith('back-'):
+  # The backend UI is intentionally a fixed fact, not an active-count row.
+  # Classification is observable through absence/presence of harness activity
+  # and the complete flow/idle summary, not that always-printed backend fact.
+  flows=p.stdout.split('ПОТОКИ:\n',1)[1].splitlines()
+  harness_active=axis=='back-legacy-negative'
+  return (flows[0]=='  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет'
+          and (flows[1]=='  харнесс: в работе предметов — 1' if harness_active else flows[1].startswith('  СТОИТ ПОТОК харнесс: ни один предмет не в работе — '))
+          and flows[2].startswith('  СТОИТ ПОТОК mob: ни один предмет не в работе — ')
+          and flows[3]==f'итог: стоит без хода — {1 if harness_active else 2}  → сделай следующий шаг по каждой строке СТОИТ до wait'
+          and len(flows)==4)
  return '  mob: в работе предметов — 1' in p.stdout
 
 def groups(install,world,axis):
@@ -240,7 +258,7 @@ def marker(install,world,axis):
  p=run(['bash',install/path,'--as','architect'],install,env,check=False)
  return p.returncode==0 and p.stdout.splitlines()==['ПЕРЕЗАПУСК: маркер поставлен'] and (world/'new-marker').exists() and not (world/'obsolete-bait').exists()
 
-CELLS={**{'screen-'+a:('screen',a) for a in ('model','family','remote','ssh','scp','foreign','oldmodel','missing','badblob','ordinary')}, **{'dashboard-'+a:('dashboard',a) for a in ('tokens','repos','project-session','plan','default-file')}, **{'groups-'+a:('groups',a) for a in ('caps','harness','mob','back','bad','duplicate','limit-low','limit-high')}, **{'state-'+a:('state',a) for a in ('default','xdg','override','recover','live','missing-manifest','inside')}, **{'marker-'+a:('marker',a) for a in ('restart','loop','peak')}}
+CELLS={**{'screen-'+a:('screen',a) for a in ('model','family','remote','ssh','scp','foreign','oldmodel','missing','badblob','ordinary')}, **{'dashboard-'+a:('dashboard',a) for a in ('tokens','repos','project-session','plan','default-file','back-tokens','back-renamed','back-legacy-negative')}, **{'groups-'+a:('groups',a) for a in ('caps','harness','mob','back','bad','duplicate','limit-low','limit-high')}, **{'state-'+a:('state',a) for a in ('default','xdg','override','recover','live','missing-manifest','inside')}, **{'marker-'+a:('marker',a) for a in ('restart','loop','peak')}}
 CELLS['profile-schema']=('profile','schema')
 # Each entry is a separate assertion on an observable divergent input (Н-39).
 MUTANTS={
@@ -253,6 +271,8 @@ MUTANTS={
  'fixed-project':((build.LOCK,'GRP_MOB_REPO="$(jq -r \'.mob.repo\' "$_groups_file")"',"GRP_MOB_REPO='Complior-mob'"),['groups-mob']),
  'duplicate-groups':((build.LOCK,'and ([.[].repo]|unique|length)==3 ',' '),['groups-duplicate']),
  'fixed-dashboard-tokens':((build.TABLO,"tokens('mob', txt)","txt.count('Complior-mob')"),['dashboard-tokens']),
+ 'fixed-dashboard-back':((build.TABLO,"tokens('back', txt)","txt.count('Complior-back')"),['dashboard-back-tokens','dashboard-back-renamed','dashboard-back-legacy-negative']),
+ 'fixed-dashboard-probe-back':((build.TABLO,"tokens('back', txt)","txt.count('Service-Q')"),['dashboard-back-renamed']),
  'fixed-dashboard-pr':((build.TABLO,"p['repo'] for p in CONFIG['projects'].values() if p['pr']","'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']"),['dashboard-repos']),
  'tmp-state':(('scripts/lib_agent_state.sh','${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}','${TMPDIR:-/tmp}'),['state-default','state-override']),
  'no-recovery':(('scripts/spawn_agent.sh','if [ "$recover" = 1 ]; then\n  [ "$branch_exists" = 1 ]','if [ "$recover" = never ]; then\n  [ "$branch_exists" = 1 ]'),['state-recover']),
@@ -279,6 +299,8 @@ def main():
  ap=argparse.ArgumentParser(); g=ap.add_mutually_exclusive_group(); g.add_argument('--repo',type=Path); g.add_argument('--model',action='store_true'); g.add_argument('--stabs',action='store_true'); g.add_argument('--catalog',action='store_true'); ap.add_argument('--cell',choices=CELLS)
  a=ap.parse_args()
  if a.catalog:
+  import audit_source
+  audit_source.validate(catalog=readjson(HERE,'source.json')['audit'])
   if not CELLS or not MUTANTS or any(not cases or any(c not in CELLS for c in cases) for _,cases in MUTANTS.values()): return 2
   print(json.dumps({'cells':CELLS,'mutants':MUTANTS},ensure_ascii=False,indent=2)); return 0
  selected=[a.cell] if a.cell else list(CELLS)

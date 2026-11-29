@@ -11,6 +11,7 @@ import tempfile
 import jsonschema
 import build
 import probe
+import audit_source
 HERE=Path(__file__).resolve().parent
 ROOT=build.ROOT
 STRING={'type':'string','minLength':1}
@@ -27,7 +28,7 @@ def main():
  jsonschema.validate(canonical,SCHEMA)
  equivalent=json.loads(json.dumps(canonical,sort_keys=True))
  jsonschema.validate(equivalent,SCHEMA)
- source={'base':build.BASE,'cells':probe.CELLS,'mutants':probe.MUTANTS}
+ source={'base':build.BASE,'audit':audit_source.validate(),'cells':probe.CELLS,'mutants':probe.MUTANTS}
  if json.loads((HERE/'source.json').read_text())!=json.loads(json.dumps(source)): raise RuntimeError('CATALOG_DRIFT')
  expected=''.join(f'{name}\t{cell}\n' for name,(_,cells) in probe.MUTANTS.items() for cell in cells)
  if (HERE/'stabs.tsv').read_text()!=expected: raise RuntimeError('LINK_CATALOG_DRIFT')

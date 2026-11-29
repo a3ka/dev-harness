@@ -9,6 +9,10 @@ fixed-cap	groups-limit-low
 fixed-project	groups-mob
 duplicate-groups	groups-duplicate
 fixed-dashboard-tokens	dashboard-tokens
+fixed-dashboard-back	dashboard-back-tokens
+fixed-dashboard-back	dashboard-back-renamed
+fixed-dashboard-back	dashboard-back-legacy-negative
+fixed-dashboard-probe-back	dashboard-back-renamed
 fixed-dashboard-pr	dashboard-repos
 tmp-state	state-default
 tmp-state	state-override

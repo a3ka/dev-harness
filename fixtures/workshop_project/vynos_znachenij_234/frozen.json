@@ -727,6 +727,10 @@
       {
         "line": 288,
         "text": "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      },
+      {
+        "line": 288,
+        "text": "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
       }
     ],
     "obligations": [
@@ -741,6 +745,10 @@
     "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
     "path": "contracts/055-izoljacija-sostojanija-po-projectid.md",
     "zones": [
+      {
+        "line": 281,
+        "text": "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      },
       {
         "line": 281,
         "text": "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
@@ -1034,6 +1042,18 @@
         "text": "ЗОНА architect: contracts/074-server-obvjazka-edinyy-istochnik.md fixtures/ops_server/ fixtures/_krasnye_074.sh ops/server/user/ ops/server/root/ NABLIUDENIA_ARCHITECT.md"
       },
       {
+        "line": 250,
+        "text": "ЗОНА architect: contracts/074-server-obvjazka-edinyy-istochnik.md fixtures/ops_server/ fixtures/_krasnye_074.sh ops/server/user/ ops/server/root/ NABLIUDENIA_ARCHITECT.md"
+      },
+      {
+        "line": 250,
+        "text": "ЗОНА architect: contracts/074-server-obvjazka-edinyy-istochnik.md fixtures/ops_server/ fixtures/_krasnye_074.sh ops/server/user/ ops/server/root/ NABLIUDENIA_ARCHITECT.md"
+      },
+      {
+        "line": 250,
+        "text": "ЗОНА architect: contracts/074-server-obvjazka-edinyy-istochnik.md fixtures/ops_server/ fixtures/_krasnye_074.sh ops/server/user/ ops/server/root/ NABLIUDENIA_ARCHITECT.md"
+      },
+      {
         "line": 252,
         "text": "ЗОНА implementer: ops/server/install.sh ops/server/README.md ops/server/user/orch-loop ops/server/root/ roles/orchestrator.md HANDOFF.md AGENTS.md"
       },
@@ -1082,6 +1102,10 @@
     "commit": "2d6deb6c9fd987c28cc4804dee13b2bba0ade265",
     "path": "contracts/080-dver-bugfiks-perezapuska.md",
     "zones": [
+      {
+        "line": 700,
+        "text": "ЗОНА architect: contracts/080-dver-bugfiks-perezapuska.md fixtures/dver_bugfiks_080/ fixtures/_krasnye_080.sh fixtures/perezapusk_sessii/red_dver_perezapuska_072.sh fixtures/check_staged/ fixtures/orch_restart/case_01_honest_green.sh"
+      },
       {
         "line": 702,
         "text": "ЗОНА implementer: scripts/orch_restart.sh scripts/lib_session.sh scripts/check_staged.sh ops/server/root/orch-peak scripts/check_hooks.sh"
@@ -1170,6 +1194,14 @@
     "path": "contracts/085-cikl-perezapuska-repo.md",
     "zones": [
       {
+        "line": 390,
+        "text": "ЗОНА architect: contracts/085-cikl-perezapuska-repo.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_server/cikl_085/ fixtures/ops_server/red_server_obvjazka_074.sh NABLIUDENIA_ARCHITECT.md"
+      },
+      {
+        "line": 390,
+        "text": "ЗОНА architect: contracts/085-cikl-perezapuska-repo.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_server/cikl_085/ fixtures/ops_server/red_server_obvjazka_074.sh NABLIUDENIA_ARCHITECT.md"
+      },
+      {
         "line": 392,
         "text": "ЗОНА implementer: ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md"
       },
@@ -1229,6 +1261,10 @@
     "commit": "6a4bb8cacdaed7d4c4ec50141928d96c765708fe",
     "path": "contracts/090-fix-orch-peak-home-install-safe-dir.md",
     "zones": [
+      {
+        "line": 157,
+        "text": "ЗОНА architect: fixtures/fix_090_orch_peak_home/ fixtures/_krasnye_090.sh contracts/090-fix-orch-peak-home-install-safe-dir.md"
+      },
       {
         "line": 158,
         "text": "ЗОНА implementer: ops/server/root/orch-peak ops/server/install.sh registry/ci-steps.tsv .github/workflows/ci.yml"
@@ -1343,6 +1379,10 @@
     "commit": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
     "path": "contracts/093-granica-ispolneniya-i-postavka-ops.md",
     "zones": [
+      {
+        "line": 72,
+        "text": "ЗОНА architect: contracts/093-granica-ispolneniya-i-postavka-ops.md fixtures/ops_granica/ fixtures/_krasnye_093.sh NABLIUDENIA_ARCHITECT.md"
+      },
       {
         "line": 73,
         "text": "ЗОНА implementer: ops/server/install.sh ops/server/root/orch-peak ops/server/user/orch-loop ops/server/README.md ops/server/root/systemd/ registry/ci-steps.tsv .github/workflows/ci.yml"
@@ -1674,6 +1714,23 @@
       {
         "line": 101,
         "text": "- Строка `OBJECT=` в задании — норма оркестратора (role-канал); забытая строка даёт `-` и rc 1 двери — отказ громкий, не тихий, но цена — повтор суда."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/105/1",
+    "commit": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e",
+    "path": "contracts/105-lanuncher-politika-proekta.md",
+    "zones": [
+      {
+        "line": 108,
+        "text": "ЗОНА architect: contracts/105-lanuncher-politika-proekta.md fixtures/workshop_project/ fixtures/_krasnye_105.sh NABLIUDENIA_ARCHITECT.md"
+      }
+    ],
+    "obligations": [
+      {
+        "line": 117,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: workshop — 028 implementer-зона: формула дев-зоны ПОТРЕБЛЯЕТСЯ, не правится; канонический guard 028 не переступается"
       }
     ]
   },
@@ -2226,6 +2283,10 @@
     "commit": "6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0",
     "path": "contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md",
     "zones": [
+      {
+        "line": 36,
+        "text": "ЗОНА architect: contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md fixtures/workshop_project/proektnaja_raskladka_161/"
+      },
       {
         "line": 37,
         "text": "ЗОНА implementer: scripts/make_task.sh scripts/spawn_agent.sh"
@@ -2991,6 +3052,22 @@
     "commit": "d67c32a458956539d8672234f9394721384de04c",
     "path": "contracts/997-orch-loop-metka-perezapuska.md",
     "zones": [
+      {
+        "line": 75,
+        "text": "ЗОНА architect: contracts/997-orch-loop-metka-perezapuska.md fixtures/ops_server/orch_loop_997/"
+      },
+      {
+        "line": 76,
+        "text": "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv"
+      },
+      {
+        "line": 76,
+        "text": "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv"
+      },
+      {
+        "line": 76,
+        "text": "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv"
+      },
       {
         "line": 76,
         "text": "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv"

@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import context
 import probe
+import audit_source
 ROOT=probe.ROOT
 HERE=Path(__file__).resolve().parent
-# Exact strings from the audit, re-located against this checkout, not stale line numbers.
+# Re-located code literals; audit_source separately accounts for every audit line.
 AUDIT={
  '.omp/extensions/spawn-guard.ts':['openai-codex/gpt-6.1-sol','https://github.com/a3ka/Complior-mob.git','ssh://git@github.com/a3ka/Complior-mob.git','git@github.com:a3ka/Complior-mob.git','docs/context/OWNER-DECISIONS-F0.md','215246a1f0ddbe374797bc845dc8c5ea5aa65ff0','timeout: 5000'],
  'ops/server/user/orch-tablo':['/home/harness/.local/state/dev-harness-sessions/','--home-harness-dev-harness--','complior-mob','--home-harness-projects-Complior-mob--',"'a3ka/dev-harness'","'a3ka/Complior-mob'","txt.count('Complior-mob')","txt.count('Complior-back')","t.count('Complior-mob')","t.count('Complior-back')",'registry/pauzy.tsv'],
@@ -48,7 +49,7 @@ def main():
  (HERE/'audit.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
  (HERE/'frozen.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
  (HERE/'intersections.txt').write_text('\n'.join(declarations)+'\n')
- (HERE/'source.json').write_text(json.dumps({'base':probe.build.BASE,'cells':probe.CELLS,'mutants':probe.MUTANTS},ensure_ascii=False,indent=2)+'\n')
+ (HERE/'source.json').write_text(json.dumps({'base':probe.build.BASE,'audit':audit_source.snapshot(),'cells':probe.CELLS,'mutants':probe.MUTANTS},ensure_ascii=False,indent=2)+'\n')
  (HERE/'stabs.tsv').write_text(''.join(f'{name}\t{cell}\n' for name,(_,cells) in probe.MUTANTS.items() for cell in cells))
  print('AUDIT',len(rows),'FOUND',sum(bool(r['matches']) for r in rows),'DRIFT',[r['path']+': '+r['literal'] for r in rows if not r['matches']])
  print('CELLS',len(probe.CELLS),'STABS',len(probe.MUTANTS),'LINKS',sum(len(c) for _,c in probe.MUTANTS.values()),'INTERSECTIONS',len(declarations))
