@@ -203,6 +203,19 @@ MUTATIONS = {
     'config-schema-ignored': (LOAD.splitlines()[8], ': # schema ignored', ['config-version', 'config-control']),
 }
 
+# Rev231 Б-1: exact mutations, materialized only in runner memory (Н-39).
+EXPLICIT_GENERATION = '''        [ "$version" = "$phase_version" ] \\
+          || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+'''
+MEMORY_MUTATIONS = {
+    'mutations/mP/done_contract.sh': (
+        EXPLICIT_GENERATION, EXPLICIT_GENERATION + "        declared=''\n",
+        ['review-gen-explicit-conflict']),
+    'mutations/mN/done_contract.sh': (
+        '          numbered) : ;;', "          numbered) declared='' ;;",
+        ['review-numbered-conflict']),
+}
+
 
 def main():
     import sys
@@ -248,13 +261,21 @@ def main():
             if case not in CASES:
                 raise RuntimeError('UNKNOWN_CASE ' + case)
             links.append({'stab': path, 'case': case})
+    for path, (old, new, cases) in MEMORY_MUTATIONS.items():
+        carriers[path] = one(model, old, new).encode()
+        for case in cases:
+            if case not in CASES:
+                raise RuntimeError('UNKNOWN_CASE ' + case)
+            links.append({'stab': path, 'case': case})
     for path, content in carriers.items():
+        if path in MEMORY_MUTATIONS:
+            continue
         dest = HERE / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
-    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'line_carriers_base': LINE_CARRIERS_BASE, 'role_carriers_base': ROLE_CARRIERS_BASE, 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
+    (HERE / 'source.json').write_text(json.dumps({'base': BASE, 'production_base': PRODUCTION_BASE, 'line_carriers_base': LINE_CARRIERS_BASE, 'role_carriers_base': ROLE_CARRIERS_BASE, 'kletki': len(CASES), 'nositeli': {p: hashlib.sha256(c).hexdigest() for p, c in carriers.items()}, 'stab_vhod': links}, indent=2) + '\n')
     (HERE / 'stabs.tsv').write_text(''.join(x['stab'] + '\t' + x['case'] + '\n' for x in links))
-    print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + len(PRODUCTION_STABS) + 1, 'SVJAZI', len(links))
+    print('NOSITELI', len(carriers), 'STABY', len(MUTATIONS) + len(PRODUCTION_STABS) + len(MEMORY_MUTATIONS) + 1, 'SVJAZI', len(links))
 
 
 if __name__ == '__main__':

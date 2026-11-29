@@ -4,6 +4,32 @@
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-231-v1.md
 
+## Б-1 Rev231 — две клетки, R-0270 (29.11)
+
+База: 10250ffd9087ae8df244fbfee5fcbb49d7497e3f. Полностью прочитаны a4f0edffa:verdicts/review/contracts-231-impl-v1.md и a4f0edffa:.review/2026-11-29-2311.md. Production и frozen не меняются; исправляется только различимость двух названных мутантов.
+
+В WORLDS добавлены ровно две записи: gen-explicit-conflict (impl-v2-vyzov2, поколение v2, вызов=3) и numbered-conflict (impl-a1, вызов=2). Каждая предъявляется через review: ровно две новые клетки review-gen-explicit-conflict и review-numbered-conflict, не четыре зеркальные клетки. Ожидание обеих — rc 1, VERDICT_ROUND_CONFLICT, отсутствие done-тега, неизменный HEAD; применяется прежний оракул полного CLI. Старые клетки и ожидания сохранены.
+
+Н-39: build.py MEMORY_MUTATIONS задаёт точные якорь/замену/адресную клетку для mP и mN; build.one требует единственного якоря. Мутанты reference вычисляются в памяти, хешируются в source.json и включены в stabs.tsv; probe.carriers восстанавливает их из reference до вызова субъекта. Новых файлов-копий двери нет. Существующие 29 полных файлов стабов, хеши всех прежних носителей и все 82 прежние связи сохранены. Итог: source.json kletki=112, NOSITELI 33, STABY 32, SVJAZI 84.
+
+W = bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh. Прогоны выполнены последовательно с TMPDIR внутри копии, VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck и VALIDATE_STD_PYTHON=/usr/bin/python3. Полные stdout/stderr и сырые rc: tmp/b1-evidence-231/{repo,mP,mN,model,stabs,catalog,sintaksis,regression224}.{stdout,stderr}, results.json.
+
+| Команда | Сырой rc | Наблюдение |
+| --- | --- | --- |
+| W --repo . | 0 | KLETKI 112 KRASNYH 0; обе новые клетки GREEN RAW_RC 1 |
+| W --repo "$PWD/tmp/b1-evidence-231/mP" | 1 | ANCHORS=1; review-gen-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0; numbered-конфликт GREEN RAW_RC 1; KLETKI 112 KRASNYH 1 |
+| W --repo "$PWD/tmp/b1-evidence-231/mN" | 1 | ANCHORS=1; review-numbered-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0; explicit-конфликт GREEN RAW_RC 1; KLETKI 112 KRASNYH 1 |
+| W --model | 0 | KLETKI 112 KRASNYH 0; обе новые клетки GREEN RAW_RC 1 |
+| W --stabs | 0 | STABY 32 SVJAZI 84 ZHIVYH 0; каждый новый мутант красен на своей клетке с RAW_RC 0 |
+| W --catalog | 0 | KLETKI 112 STABY 32 SVJAZI 84 |
+| W --sintaksis | 0 | SINTAKSIS 34 SHELLCHECK 2 |
+| bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . | 0 | KLETKI 100 KRASNYH 0 |
+
+Мутанты production проверены в отдельных git clone --no-hardlinks со своей .git, без GIT_DIR/GIT_WORK_TREE на основную копию; каждый якорь найден ровно один раз. Независимый census по модулю базы: OLD_CASES 110 NEW_CASES 112, ADDED только две именованные клетки, REMOVED []; WORLDS базы сохранён побуквенно по значениям. Все старые хеши и префикс 82 связей source.json совпали с базой. Временный драйвер удалён после измерений; ниже — история прежних сдач.
+
+Наблюдение для main-журнала, без номера и записи из wip: общий селектор требует отдельных предъявлений ветвей explicit с поколением и numbered; прежний explicit без поколения не различал ни один из этих регрессов. Цена — Б-1 Rev231; источник — a4f0edffa; класс — конструкция покрытия. Закрыто двумя адресными клетками и вычисляемыми в памяти мутациями, без новых копий двери.
+
+
 ## Усиление по FAIL Adv231c, вызов 3
 
 База: 186d524e9d660c1099ad74fba03be64a17b0c648; вердикт 977ab1c7c:verdicts/adversary/contracts-231-impl-v3.md прочитан. К-08 закрывается адресными клетками второй обязательной роли, не изменением production или frozen. Существующие make_world/suite создают настоящий рисковый контракт, независимый review и adversary-коммиты с общим OBJECT, проверяют параллельность merge-base в обе стороны и сливают их до CLI.

@@ -12,6 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import build
 import install224
 
 sys.dont_write_bytecode = True
@@ -55,6 +56,8 @@ WORLDS = {
     'same-call': ([('v1', 'accept', '2'), ('v2', 'accept', '2')], 1, 'VERDICT_ROUND_DUPLICATE'),
     'explicit-conflict': ([('v1-vyzov2', 'accept', '3')], 1, 'VERDICT_ROUND_CONFLICT'),
     'explicit-equal': ([('v1-vyzov2', 'accept', '2')], 0, ''),
+    'gen-explicit-conflict': ([('v2-vyzov2', 'accept', '3; фаза=реализация v2')], 1, 'VERDICT_ROUND_CONFLICT'),
+    'numbered-conflict': ([('a1', 'accept', '2')], 1, 'VERDICT_ROUND_CONFLICT'),
     'repeat-call': ([('v1', 'accept', '2; вызов=2')], 1, 'VERDICT_ROUND_CONFLICT'),
     'invalid-call': ([('v1', 'accept', '02')], 1, 'VERDICT_ROUND_CONFLICT'),
     'live227': ([('v1', 'accept', '2')], 0, ''),
@@ -105,7 +108,9 @@ CONFIG_REFUSALS = ('config-broken', 'config-empty', 'config-missing', 'config-sc
 CONFIG_CASES = ('config-broken', 'config-empty', 'config-missing', 'config-schema',
                 'config-worktree', 'config-index', 'config-author', 'config-environment',
                 'config-equivalent', 'config-duplicate-key')
-CASES = tuple(role + '-' + name for role in ('review', 'adversary') for name in WORLDS) + tuple(PRODUCTS)
+# The two scoped Б-1 cells exercise the shared selector through review only.
+CASES = tuple(role + '-' + name for role in ('review', 'adversary') for name in WORLDS
+              if role == 'review' or name not in ('gen-explicit-conflict', 'numbered-conflict')) + tuple(PRODUCTS)
 CASES += CONFIG_CASES
 CASES += ('config-version', 'config-control')
 CASES += install224.CASES
@@ -328,7 +333,11 @@ def carriers():
     source = json.loads((HERE / 'source.json').read_text())
     saved = {}
     for path, sha in source['nositeli'].items():
-        data = (HERE / path).read_bytes()
+        if path in build.MEMORY_MUTATIONS:
+            old, new, _ = build.MEMORY_MUTATIONS[path]
+            data = build.one(saved['model/done_contract.sh'].decode(), old, new).encode()
+        else:
+            data = (HERE / path).read_bytes()
         if hashlib.sha256(data).hexdigest() != sha:
             raise RuntimeError('CARRIER_CHANGED ' + path)
         saved[path] = data
@@ -367,7 +376,7 @@ def main():
             if path.endswith('.py'):
                 compile(saved[path], path, 'exec')
             else:
-                checked(['bash', '-n', HERE / path])
+                subprocess.run(['bash', '-n'], input=saved[path], capture_output=True, check=True)
         for path in ('model/done_contract.sh', 'red_done_round_compat_231.sh'):
             checked(['bash', ROOT / 'scripts/validate_std.sh', 'bash', HERE / path])
         for path in HERE.glob('*.py'):
