@@ -382,6 +382,38 @@ if [ "$rc" -ne 0 ] || [ -z "${ARTIFACT_NUMBER:-}" ]; then
 fi
 NNN="$(printf '%03d' "$ARTIFACT_NUMBER")"
 
+# ── КОНТРАКТ 168: ИЗВЕЩЕНИЕ О НЕПРИЗНАТЫХ ИЗМЕНЕНИЯХ ОБЩИХ МЕХАНИЗМОВ ─────
+# Изменённый общий скрипт, который проект объявил используемым, обязан иметь
+# запись в журнале станции: с тем же именем script И с номером ЭТОГО контракта
+# (совпадение только с исторической строкой другого контракта не засчитывается).
+# Кандидат — из РЕАЛЬНОГО git-диапазона: от последней заморозки ПРЕДМЕТА до
+# HEAD (не весь старый HEAD). Проверка стоит ДО первого изменения Git: тег
+# done/…, индекс и дерево остаются как были.
+#
+# Станция здесь — сам ROOT (done-писатель единственный у станции): журнал и
+# индекс зарегистрированных проектов лежат в его registry/. Разбор — ЕДИНЫЙ,
+# в scripts/next_id.sh (подключён выше).
+_pm_changed=()
+_pm_frozen="$(cd "$ROOT" && git tag -l "frozen/contracts/$NNN/*" 2>/dev/null | LC_ALL=C sort -V | tail -n 1)"
+if [ -n "$_pm_frozen" ]; then
+  while IFS= read -r _pm_path; do
+    [ -n "$_pm_path" ] || continue
+    case "$_pm_path" in scripts/*.sh) _pm_changed+=("$_pm_path") ;; esac
+  done < <(cd "$ROOT" && git diff --name-only "$_pm_frozen..HEAD" 2>/dev/null)
+fi
+if [ "${#_pm_changed[@]}" -gt 0 ]; then
+  if ! declare -F project_mechanism_notices >/dev/null 2>&1; then
+    printf 'NOT_IMPLEMENTED: разбор журнала изменений общих механизмов недоступен (scripts/next_id.sh)\n' >&2
+    exit 2
+  fi
+  _pm_rc=0
+  project_mechanism_notices gate "$ROOT" "$ROOT" "$_PROFILE_REGISTRY_PATH" "$NNN" "${_pm_changed[@]}" || _pm_rc=$?
+  if [ "$_pm_rc" -ne 0 ]; then
+    exit "$_pm_rc"
+  fi
+fi
+unset _pm_changed _pm_frozen
+
 # ── 4. контракт закоммичен на HEAD ────────────────────────────────────────────
 # TARGET: если абсолютный — отрезать ROOT-префикс.
 case "$TARGET" in
