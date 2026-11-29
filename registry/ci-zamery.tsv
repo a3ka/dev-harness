@@ -142,3 +142,4 @@ check:sverka-maketa-123-family-selftest	68	11	45827746401
 check:arch-door-profile-key-226-family-selftest	200	150	0
 check:arch-door-profile-key-226-family-selftest	240	150	0
 check:arch-door-profile-key-226-family-selftest	700	150	0
+check:owner-overrides-228-family-selftest	150	140	0
