@@ -79,14 +79,16 @@ def reference():
     a, b, c, d, e, f, g, h, i, j = indexes
     # Preserve live parser/CLI semantics; replace only the historical decisions.
     t = texts['check_charter']
-    t = t[:c] + '  owner_override_has check_charter/permit "$c" "$p" || [ "$?" -eq 1 ] || return 2\n  if owner_override_has check_charter/permit "$c" "$p"; then return 0; fi\n' + t[d:]
+    # И5 (Adv228 БЛОК 1): the carrier is never judged by its own rows — the
+    # permit branch carries the same carrier guard as the grandfather branch.
+    t = t[:c] + '  if [ "$p" != "registry/owner-overrides.tsv" ]; then\n    owner_override_has check_charter/permit "$c" "$p" || [ "$?" -eq 1 ] || return 2\n    if owner_override_has check_charter/permit "$c" "$p"; then return 0; fi\n  fi\n' + t[d:]
     t = t[:a] + 'grandfather_pair() {\n  owner_override_has check_charter/grandfather "$1" "$2"\n}\n' + t[b:]
     t = replace_once(t, '  grandfather_pair "$c" "$p" && return 0', '  if [ "$p" != registry/owner-overrides.tsv ]; then\n    local owner_rc=0\n    grandfather_pair "$c" "$p" && return 0 || owner_rc=$?\n    [ "$owner_rc" -eq 1 ] || return "$owner_rc"\n  fi')
     t = replace_once(t, '    AGENTS.md|ROADMAP.md)', '    registry/owner-overrides.tsv)\n      return 0\n      ;;\n    AGENTS.md|ROADMAP.md)')
     t = replace_once(t, 'for f in AGENTS.md ROADMAP.md; do', 'for f in AGENTS.md ROADMAP.md registry/owner-overrides.tsv; do')
     # Validate the authority-file delta separately, including additions/deletions;
     # no grant from the candidate registry may authorize its own carrier.
-    authority = '''owner_file_commits="$(g log --format=%H --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
+    authority = '''owner_file_commits="$(g log --format=%H --no-patch --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
 while IFS= read -r owner_c; do
   [ -n "$owner_c" ] || continue
   if ! razreshil "$owner_c" registry/owner-overrides.tsv; then

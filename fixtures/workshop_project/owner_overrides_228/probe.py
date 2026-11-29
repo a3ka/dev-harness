@@ -290,6 +290,150 @@ def authority(subject, work, mode):
     return check(ok, repr(results))
 
 
+def carrier_diagnostics(result, offender=None, single=True):
+    """Only named charter records; patch/fatal lines are never diagnostics."""
+    rc, out, err = result
+    lines = err.splitlines()
+    failures = [line for line in lines if line.startswith(b'  FAIL ')]
+    expected = ('  FAIL уставной документ изменён без разрешения владельца: '
+                + CARRIER + ' в ' + offender[:8]).encode() if offender else None
+    clean = all(not line or line.startswith((b'  ok   ', b'  FAIL ',
+                'уставных документов: '.encode())) for line in lines)
+    if offender:
+        suffix = (' — тело коммита обязано нести строку «РАЗРЕШИЛ-ВЛАДЕЛЕЦ: '
+                  + CARRIER + ' <причина>» в первой колонке').encode()
+        denied = failures == ([expected] if single else [expected, expected + suffix])
+        return rc == 1 and not out and clean and denied
+    return rc == 0 and not out and clean and not failures
+
+
+def merge_carrier(subject, work, mode):
+    """Real --no-ff introduction: side approval never approves the merge."""
+    world = work / mode
+    base = new_world(world)
+    main = git(world, 'symbolic-ref', '--short', 'HEAD')
+    approval = '\n\nРАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv fixture approval\n'
+    git(world, 'checkout', '-q', '-b', 'side', base)
+    put(world / CARRIER, registry([ROWS[0]]))
+    branch = commit(world, 'carrier introduction' + approval)
+    if mode == 'linear-sanctioned-carrier':
+        head = branch
+    else:
+        git(world, 'checkout', '-q', main)
+        put(world / 'README.md', 'main divergence\n')
+        parent = commit(world, 'main\n')
+        body = 'merge carrier' + (approval if mode == 'merge-sanctioned-carrier' else '\n')
+        git(world, 'merge', '--no-ff', '-m', body, 'side')
+        head = git(world, 'rev-parse', 'HEAD')
+        if git(world, 'show', '-s', '--format=%P', head).split() != [parent, branch]:
+            raise RuntimeError('MERGE_PARENTS_ENVIRONMENT')
+    offender = head if mode == 'merge-branch-only-carrier' else None
+    results = [cli(subject, world, 'check_charter', opts) for opts in ((), ('--oracle',))]
+    ok = all(carrier_diagnostics(r, offender) for r in results)
+    ok &= git(world, 'rev-parse', 'HEAD') == head
+    return check(ok, repr(results))
+
+CARRIER = 'registry/owner-overrides.tsv'
+# Adv228 БЛОК 1: no closed-alphabet data row amnesties its own carrier (И5).
+AMNESTY_MODES = {
+    'authority-self-permit': ('check_charter/permit', CARRIER),
+    'authority-self-permit-star': ('check_charter/permit', '*'),
+    'authority-self-permit-prefix': ('check_charter/permit', 'registry/*'),
+    'authority-self-permit-allowed': ('check_charter/permit', CARRIER),
+    'authority-self-grandfather-star': ('check_charter/grandfather', '*'),
+    'authority-self-grandfather-prefix': ('check_charter/grandfather', 'registry/*'),
+    'authority-self-key-delete': ('check_protected/delete', '*'),
+    'authority-self-key-mint': ('check_zones/mint', '*'),
+    'authority-self-key-process': ('check_zones/process', '*'),
+    'authority-self-key-zones-skip': ('check_zones/skip-version', '*'),
+    'authority-self-key-frozen-skip': ('check_contract_frozen/skip-version', '*'),
+}
+
+
+def authority_amnesty(subject, work, mode):
+    """One carrier commit plus a data row naming it: the row never approves it."""
+    world = work / mode
+    new_world(world)
+    key, scope = AMNESTY_MODES[mode]
+    allowed = mode == 'authority-self-permit-allowed'
+    put(world / CARRIER, registry([ROWS[0]]))
+    body = 'approval\n\nРАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv fixture approval\n' if allowed else 'unauthorized\n'
+    sha = commit(world, body)
+    put(world / CARRIER, registry([[key, sha, scope, '*', 'R-0114', 'never']]))
+    results = [cli(subject, world, 'check_charter', opts) for opts in ((), ('--oracle',))]
+    expected = 0 if allowed else 1
+    ok = all(r[0] == expected and not r[1] for r in results)
+    if not allowed:
+        ok &= all('без разрешения владельца: registry/owner-overrides.tsv'.encode() in r[2] for r in results)
+    ok &= git(world, 'rev-parse', 'HEAD') == sha
+    return check(ok, repr(results))
+
+
+def authority_carrier_history(subject, work, mode):
+    """Carrier offence inside history: committed row, deletion, rename, merge delta."""
+    world = work / mode
+    new_world(world)
+    carrier = world / CARRIER
+    approval = 'approval\n\nРАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv fixture approval\n'
+    if mode == 'authority-self-permit-committed':
+        put(carrier, registry([ROWS[0]]))
+        offender = commit(world, 'unauthorized\n')
+        put(carrier, registry([['check_charter/permit', offender, CARRIER, '*', 'R-0114', 'never']]))
+        head = commit(world, approval)
+    elif mode == 'authority-self-permit-delete':
+        put(carrier, b'')
+        commit(world, approval)
+        put(carrier, registry([ROWS[0]]))
+        carrier.unlink()
+        head = offender = commit(world, 'unauthorized\n')
+    elif mode == 'authority-self-permit-rename':
+        put(carrier, registry([ROWS[0]]))
+        commit(world, approval)
+        carrier.unlink()
+        put(world / 'registry/owner-moved.tsv', 'moved\n')
+        head = offender = commit(world, 'rename registry\n')
+    elif mode == 'authority-self-permit-merge':
+        put(carrier, registry([ROWS[0]]))
+        a = commit(world, approval)
+        put(world / 'README.md', 'side\n')
+        side = commit(world, 'side\n')
+        git(world, 'update-ref', 'HEAD', a)
+        put(carrier, registry([ROWS[0], ['check_charter/grandfather', 'a' * 40, 'AGENTS.md', '*', 'R-0114', 'never']]))
+        git(world, 'add', '-A')
+        tree = git(world, 'write-tree')
+        head = offender = git(world, 'commit-tree', tree, '-p', a, '-p', side, data='merge registry\n'.encode())
+        git(world, 'update-ref', 'HEAD', head)
+    else:
+        raise RuntimeError(mode)
+    put(carrier, registry([['check_charter/permit', offender, CARRIER, '*', 'R-0114', 'never']]))
+    results = [cli(subject, world, 'check_charter', opts) for opts in ((), ('--oracle',))]
+    # Only the offender may be refused; patch lines are not commit identities.
+    # The ordinary MD pass may repeat the same named refusal in this world.
+    amnesty = ('с разрешения владельца: registry/owner-overrides.tsv в ' + offender[:8]).encode()
+    ok = all(r[0] == 1 and not r[1] for r in results)
+    ok &= all(carrier_diagnostics(r, offender, single=mode != 'authority-self-permit-merge') for r in results)
+    ok &= all(amnesty not in r[2] for r in results)
+    ok &= git(world, 'rev-parse', 'HEAD') == head
+    return check(ok, repr(results))
+
+
+def staged_carrier(subject, work, control):
+    """Adv228 БЛОК 2: a staged carrier edit delegates to check_charter (И5)."""
+    world = work / ('staged-charter-control' if control else 'staged-carrier')
+    new_world(world)
+    # The shared-config identity canary (080 (д')) forbids local user.* keys.
+    git(world, 'config', '--local', '--unset', 'user.name')
+    git(world, 'config', '--local', '--unset', 'user.email')
+    path = 'AGENTS.md' if control else CARRIER
+    put(world / path, 'changed\n' if control else b'')
+    git(world, 'add', path)
+    before = git(world, 'rev-parse', 'HEAD')
+    got = run(['bash', subject / 'scripts/check_staged.sh', world], cwd=world)
+    marker = ('judged: %s (делегировано check_charter)\n' % path).encode()
+    ok = got[0] == 0 and marker in got[1]
+    ok &= git(world, 'rev-parse', 'HEAD') == before
+    return check(ok, repr(got))
+
 def integration(subject, work, mode):
     world = work / mode
     new_world(world)
@@ -529,6 +673,15 @@ def cells():
         result[mode] = lambda s, w, m=mode: raw_case(s, w, m)
     for mode in ('authority-add', 'authority-add-allowed', 'authority-other-path', 'authority-self', 'delete-denied', 'delete-allowed'):
         result[mode] = lambda s, w, m=mode: authority(s, w, m)
+    for mode in ('linear-sanctioned-carrier', 'merge-sanctioned-carrier', 'merge-branch-only-carrier'):
+        result[mode] = lambda s, w, m=mode: merge_carrier(s, w, m)
+    for mode in AMNESTY_MODES:
+        result[mode] = lambda s, w, m=mode: authority_amnesty(s, w, m)
+    for mode in ('authority-self-permit-committed', 'authority-self-permit-delete',
+                 'authority-self-permit-rename', 'authority-self-permit-merge'):
+        result[mode] = lambda s, w, m=mode: authority_carrier_history(s, w, m)
+    result['check_staged:carrier'] = lambda s, w: staged_carrier(s, w, False)
+    result['check_staged:charter-control'] = lambda s, w: staged_carrier(s, w, True)
     for gate in GATES:
         if gate != 'check_contract_frozen':
             for polarity in ('allow', 'deny'):

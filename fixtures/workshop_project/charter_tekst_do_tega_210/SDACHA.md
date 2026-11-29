@@ -333,3 +333,31 @@ MD-коммитов. Ловец следующей пачки — сохранё
 различила прямой строковый вывод производителя и ноль записей потребителя:
 ошибка контрфактического оракула исправлена без изменения клетки production.
 Журнал А-NNN на main вне зоны не менялся; наблюдение передаётся этим листом.
+
+## Совместимость доставки с 228
+
+База реализации: 27bf388a2. В production-набор sources() включены реальные
+scripts/lib_owner.sh и registry/owner-overrides.tsv; observe() оставляет их только
+library-клеткам a2/a3-grandfather. Модель, стабы и ожидания не изменены.
+Library-вызов задаёт ROOT="$PWD": импорт CHARTER_LIB пропускает CLI-инициализацию,
+а читатель 228 требует корень судимого мира. Одна доставка файлов без ROOT дала
+KLETKI=342 ZELENYE=340 KRASNYE=2, rc 1, OWNER_OVERRIDES_INVALID с причиной
+«корень судимого репозитория не задан»; после задания ROOT:
+
+```text
+210 a2-grandfather-70-71 ok rc=0
+210 a3-grandfather-72-74 ok rc=0
+ИТОГ 210: KLETKI=342 ZELENYE=342 KRASNYE=0
+REPO_RC=0
+```
+
+Команды: `TMPDIR=<scratch внутри копии> bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_tega_210.sh <режим>`.
+ДО — файлы main a0d3ee3dd через git archive в одноразовом каталоге с собственным
+.git; ПОСЛЕ — рабочая копия на базе 27bf388a2 с этой правкой.
+
+| Режим | ДО: сырой итог; rc | ПОСЛЕ: сырой итог; rc |
+|---|---|---|
+| --model | KLETKI=342 ZELENYE=342 KRASNYE=0; 0 | KLETKI=342 ZELENYE=342 KRASNYE=0; 0 |
+| --stabs | MUTACII=46 SVJAZI=60 POIMANY=60 ZHIVYH=0; 0 | MUTACII=46 SVJAZI=60 POIMANY=60 ZHIVYH=0; 0 |
+| --syntax | 210 SYNTAX: bash=4 python=2; 0 | 210 SYNTAX: bash=4 python=2; 0 |
+| --repo . | не переснимался: исходная краснота дана заданием | KLETKI=342 ZELENYE=342 KRASNYE=0; 0 |
