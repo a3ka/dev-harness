@@ -3,6 +3,7 @@ st01-no-registry	config-add-only
 st02-hardcoded	live-empty
 st02-hardcoded	config-remove-only
 st03-prefix	foreign-sha-prefix
+st03-prefix	foreign-sha-last-hex
 st04-uppercase	uppercase-sha
 st05-no-identity	changed-blob
 st05-no-identity	changed-other-path
@@ -43,3 +44,14 @@ st27-new-only	pj-replace-invalid
 st28-after-commit	pj-new-invalid
 st29-wrong-commit-bytes	pj-index-different
 st30-filtered-index-hash	pj-index-text-normalized
+st31-splitlines	registry-cr-head
+st31-splitlines	registry-cr-file
+st31-splitlines	registry-cr-pj
+st31-splitlines	registry-crlf-head
+st31-splitlines	registry-crlf-file
+st31-splitlines	registry-crlf-pj
+st31-splitlines	registry-u2028-head
+st31-splitlines	registry-u2028-file
+st31-splitlines	registry-u2028-pj
+st32-prefix12	foreign-sha-last-hex
+st33-prefix39	foreign-sha-last-hex
