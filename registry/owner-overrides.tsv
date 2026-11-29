@@ -44,6 +44,7 @@ check_charter/grandfather	66a37efff06a1da72febe8e36b9bb37f8ff6d3eb	contracts/204
 check_charter/grandfather	698060db450009698b3b9946552429a41f405871	contracts/999-cmp-mob-002-navigatsiya.md	*	R-0114	never
 check_charter/grandfather	6d1d23d4320d126d7cdce048d7fee519aff74a5a	contracts/095-profil-i-vhod-agenta-contextpack.md	*	R-0114	never
 check_charter/grandfather	71384784ddfa74a78e55dc7c2e19157ffa88460b	contracts/205-provodka-gate-profilja.md	*	R-0114	never
+check_charter/grandfather	72baa4ffb06352002020bde6f60ed91976bb851d	registry/owner-overrides.tsv	*	R-0285	never
 check_charter/grandfather	735af7f633fce73bbd64dcba12f78ed8617f23d6	contracts/197-mob-ci-artefakty-lokalno.md	*	R-0114	never
 check_charter/grandfather	743f0e07cf6b2711ff686400a7b5c4f59e5652ff	ROADMAP.md	*	R-0114	never
 check_charter/grandfather	7597534f9859dc19b4f5089a6a182722fb4be96c	ROADMAP.md	*	R-0114	never
@@ -81,6 +82,7 @@ check_charter/grandfather	c8711daa62892b1833472f6d54ac7e5a3d7d15c7	contracts/208
 check_charter/grandfather	cea3a8f0c8194a8813b7d24503acc4e1686fbab0	contracts/045-pre-exchange-guard-gitw.md	*	R-0114	never
 check_charter/grandfather	cf3742d171a0c2a0c672edfbad7a8402c7201573	contracts/995-cmp-mob-001-android-pilot.md	*	R-0114	never
 check_charter/grandfather	d5da7c9d7c37cb8843b0a8f7dc08e6b9001deb9f	ROADMAP.md	*	R-0114	never
+check_charter/grandfather	d7aa2f6eaf768f90f72c644dfeaa28225bf2c993	ROADMAP.md	*	R-0285	never
 check_charter/grandfather	e6371ce8caa91e9a275e49ecee5140870832d9e5	contracts/197-mob-ci-artefakty-lokalno.md	*	R-0114	never
 check_charter/grandfather	e642c62099a417a98149900ca8e4cb321e237912	contracts/197-mob-ci-artefakty-lokalno.md	*	R-0114	never
 check_charter/grandfather	ef7ce55f313bf563e1242f4e91bc4cf1037b6931	contracts/206-sreda-sudji.md	*	R-0114	never
