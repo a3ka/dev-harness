@@ -1,0 +1,286 @@
+{
+  "base": "369ab0e1e84f14a6b510d7aadbde468b66900756",
+  "cells": {
+    "screen-model": [
+      "screen",
+      "model"
+    ],
+    "screen-family": [
+      "screen",
+      "family"
+    ],
+    "screen-remote": [
+      "screen",
+      "remote"
+    ],
+    "screen-ssh": [
+      "screen",
+      "ssh"
+    ],
+    "screen-scp": [
+      "screen",
+      "scp"
+    ],
+    "screen-foreign": [
+      "screen",
+      "foreign"
+    ],
+    "screen-oldmodel": [
+      "screen",
+      "oldmodel"
+    ],
+    "screen-missing": [
+      "screen",
+      "missing"
+    ],
+    "screen-badblob": [
+      "screen",
+      "badblob"
+    ],
+    "screen-ordinary": [
+      "screen",
+      "ordinary"
+    ],
+    "dashboard-tokens": [
+      "dashboard",
+      "tokens"
+    ],
+    "dashboard-repos": [
+      "dashboard",
+      "repos"
+    ],
+    "dashboard-project-session": [
+      "dashboard",
+      "project-session"
+    ],
+    "dashboard-plan": [
+      "dashboard",
+      "plan"
+    ],
+    "dashboard-default-file": [
+      "dashboard",
+      "default-file"
+    ],
+    "groups-caps": [
+      "groups",
+      "caps"
+    ],
+    "groups-harness": [
+      "groups",
+      "harness"
+    ],
+    "groups-mob": [
+      "groups",
+      "mob"
+    ],
+    "groups-back": [
+      "groups",
+      "back"
+    ],
+    "groups-bad": [
+      "groups",
+      "bad"
+    ],
+    "groups-duplicate": [
+      "groups",
+      "duplicate"
+    ],
+    "groups-limit-low": [
+      "groups",
+      "limit-low"
+    ],
+    "groups-limit-high": [
+      "groups",
+      "limit-high"
+    ],
+    "state-default": [
+      "state",
+      "default"
+    ],
+    "state-xdg": [
+      "state",
+      "xdg"
+    ],
+    "state-override": [
+      "state",
+      "override"
+    ],
+    "state-recover": [
+      "state",
+      "recover"
+    ],
+    "state-live": [
+      "state",
+      "live"
+    ],
+    "state-missing-manifest": [
+      "state",
+      "missing-manifest"
+    ],
+    "state-inside": [
+      "state",
+      "inside"
+    ],
+    "marker-restart": [
+      "marker",
+      "restart"
+    ],
+    "marker-loop": [
+      "marker",
+      "loop"
+    ],
+    "marker-peak": [
+      "marker",
+      "peak"
+    ],
+    "profile-schema": [
+      "profile",
+      "schema"
+    ]
+  },
+  "mutants": {
+    "unregistered-profile": [
+      [
+        "scripts/profile_resolver.sh",
+        "  repo:processEkrany:optional\n  repo:processEkrany:remotes:optional\n  repo:processEkrany:policyPath:optional\n  repo:processEkrany:policyBlob:optional\n  repo:processEkrany:modelFamily:optional\n  repo:opsDashboard:optional\n  repo:opsDashboard:stationRepo:optional\n  repo:opsDashboard:stationSessions:optional\n  repo:opsDashboard:projects:optional\n  repo:opsDashboard:projects:mob:optional\n  repo:opsDashboard:projects:mob:repo:optional\n  repo:opsDashboard:projects:mob:tokens:optional\n  repo:opsDashboard:projects:mob:sessions:optional\n  repo:opsDashboard:projects:mob:pr:optional\n  repo:opsDashboard:projects:back:optional\n  repo:opsDashboard:projects:back:repo:optional\n  repo:opsDashboard:projects:back:tokens:optional\n  repo:opsDashboard:projects:back:sessions:optional\n  repo:opsDashboard:projects:back:pr:optional\n",
+        ""
+      ],
+      [
+        "profile-schema"
+      ]
+    ],
+    "fixed-screen-model": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "model:models[p.modelFamily]",
+        "model:'openai-codex/gpt-6.1-sol'"
+      ],
+      [
+        "screen-model",
+        "screen-family"
+      ]
+    ],
+    "fixed-screen-remote": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "policy.remotes.includes(remote)",
+        "['https://github.com/a3ka/Complior-mob.git'].includes(remote)"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-screen-path": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "git('ls-tree', object, '--', policy.policyPath)",
+        "git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-screen-blob": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "${policy.policyBlob}",
+        "${\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\"}"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "CAP_MOB=\"$(jq -r '.mob.cap' \"$_groups_file\")\"",
+        "CAP_MOB=3"
+      ],
+      [
+        "groups-caps",
+        "groups-limit-low"
+      ]
+    ],
+    "fixed-project": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "GRP_MOB_REPO=\"$(jq -r '.mob.repo' \"$_groups_file\")\"",
+        "GRP_MOB_REPO='Complior-mob'"
+      ],
+      [
+        "groups-mob"
+      ]
+    ],
+    "duplicate-groups": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and ([.[].repo]|unique|length)==3 ",
+        " "
+      ],
+      [
+        "groups-duplicate"
+      ]
+    ],
+    "fixed-dashboard-tokens": [
+      [
+        "ops/server/user/orch-tablo",
+        "tokens('mob', txt)",
+        "txt.count('Complior-mob')"
+      ],
+      [
+        "dashboard-tokens"
+      ]
+    ],
+    "fixed-dashboard-pr": [
+      [
+        "ops/server/user/orch-tablo",
+        "p['repo'] for p in CONFIG['projects'].values() if p['pr']",
+        "'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']"
+      ],
+      [
+        "dashboard-repos"
+      ]
+    ],
+    "tmp-state": [
+      [
+        "scripts/lib_agent_state.sh",
+        "${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}",
+        "${TMPDIR:-/tmp}"
+      ],
+      [
+        "state-default",
+        "state-override"
+      ]
+    ],
+    "no-recovery": [
+      [
+        "scripts/spawn_agent.sh",
+        "if [ \"$recover\" = 1 ]; then\n  [ \"$branch_exists\" = 1 ]",
+        "if [ \"$recover\" = never ]; then\n  [ \"$branch_exists\" = 1 ]"
+      ],
+      [
+        "state-recover"
+      ]
+    ],
+    "legacy-loop": [
+      [
+        "ops/server/user/orch-loop",
+        "${ORCH_RESTART_MARKER:-",
+        "${ORCH_MARK:-"
+      ],
+      [
+        "marker-loop"
+      ]
+    ],
+    "legacy-peak": [
+      [
+        "ops/server/root/orch-peak",
+        "${ORCH_RESTART_MARKER:-",
+        "${ORCH_MARK:-"
+      ],
+      [
+        "marker-peak"
+      ]
+    ]
+  }
+}

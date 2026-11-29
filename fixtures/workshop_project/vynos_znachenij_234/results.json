@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Model",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--model"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 37.717,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nKLETKI 34 KRASNYH 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "Stabs",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--stabs"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 60.981,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 14 SVJAZI 17 ZHIVYH 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "Catalog",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--catalog"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.081,
+    "stdout": "{\n  \"cells\": {\n    \"screen-model\": [\n      \"screen\",\n      \"model\"\n    ],\n    \"screen-family\": [\n      \"screen\",\n      \"family\"\n    ],\n    \"screen-remote\": [\n      \"screen\",\n      \"remote\"\n    ],\n    \"screen-ssh\": [\n      \"screen\",\n      \"ssh\"\n    ],\n    \"screen-scp\": [\n      \"screen\",\n      \"scp\"\n    ],\n    \"screen-foreign\": [\n      \"screen\",\n      \"foreign\"\n    ],\n    \"screen-oldmodel\": [\n      \"screen\",\n      \"oldmodel\"\n    ],\n    \"screen-missing\": [\n      \"screen\",\n      \"missing\"\n    ],\n    \"screen-badblob\": [\n      \"screen\",\n      \"badblob\"\n    ],\n    \"screen-ordinary\": [\n      \"screen\",\n      \"ordinary\"\n    ],\n    \"dashboard-tokens\": [\n      \"dashboard\",\n      \"tokens\"\n    ],\n    \"dashboard-repos\": [\n      \"dashboard\",\n      \"repos\"\n    ],\n    \"dashboard-project-session\": [\n      \"dashboard\",\n      \"project-session\"\n    ],\n    \"dashboard-plan\": [\n      \"dashboard\",\n      \"plan\"\n    ],\n    \"dashboard-default-file\": [\n      \"dashboard\",\n      \"default-file\"\n    ],\n    \"groups-caps\": [\n      \"groups\",\n      \"caps\"\n    ],\n    \"groups-harness\": [\n      \"groups\",\n      \"harness\"\n    ],\n    \"groups-mob\": [\n      \"groups\",\n      \"mob\"\n    ],\n    \"groups-back\": [\n      \"groups\",\n      \"back\"\n    ],\n    \"groups-bad\": [\n      \"groups\",\n      \"bad\"\n    ],\n    \"groups-duplicate\": [\n      \"groups\",\n      \"duplicate\"\n    ],\n    \"groups-limit-low\": [\n      \"groups\",\n      \"limit-low\"\n    ],\n    \"groups-limit-high\": [\n      \"groups\",\n      \"limit-high\"\n    ],\n    \"state-default\": [\n      \"state\",\n      \"default\"\n    ],\n    \"state-xdg\": [\n      \"state\",\n      \"xdg\"\n    ],\n    \"state-override\": [\n      \"state\",\n      \"override\"\n    ],\n    \"state-recover\": [\n      \"state\",\n      \"recover\"\n    ],\n    \"state-live\": [\n      \"state\",\n      \"live\"\n    ],\n    \"state-missing-manifest\": [\n      \"state\",\n      \"missing-manifest\"\n    ],\n    \"state-inside\": [\n      \"state\",\n      \"inside\"\n    ],\n    \"marker-restart\": [\n      \"marker\",\n      \"restart\"\n    ],\n    \"marker-loop\": [\n      \"marker\",\n      \"loop\"\n    ],\n    \"marker-peak\": [\n      \"marker\",\n      \"peak\"\n    ],\n    \"profile-schema\": [\n      \"profile\",\n      \"schema\"\n    ]\n  },\n  \"mutants\": {\n    \"unregistered-profile\": [\n      [\n        \"scripts/profile_resolver.sh\",\n        \"  repo:processEkrany:optional\\n  repo:processEkrany:remotes:optional\\n  repo:processEkrany:policyPath:optional\\n  repo:processEkrany:policyBlob:optional\\n  repo:processEkrany:modelFamily:optional\\n  repo:opsDashboard:optional\\n  repo:opsDashboard:stationRepo:optional\\n  repo:opsDashboard:stationSessions:optional\\n  repo:opsDashboard:projects:optional\\n  repo:opsDashboard:projects:mob:optional\\n  repo:opsDashboard:projects:mob:repo:optional\\n  repo:opsDashboard:projects:mob:tokens:optional\\n  repo:opsDashboard:projects:mob:sessions:optional\\n  repo:opsDashboard:projects:mob:pr:optional\\n  repo:opsDashboard:projects:back:optional\\n  repo:opsDashboard:projects:back:repo:optional\\n  repo:opsDashboard:projects:back:tokens:optional\\n  repo:opsDashboard:projects:back:sessions:optional\\n  repo:opsDashboard:projects:back:pr:optional\\n\",\n        \"\"\n      ],\n      [\n        \"profile-schema\"\n      ]\n    ],\n    \"fixed-screen-model\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"model:models[p.modelFamily]\",\n        \"model:'openai-codex/gpt-6.1-sol'\"\n      ],\n      [\n        \"screen-model\",\n        \"screen-family\"\n      ]\n    ],\n    \"fixed-screen-remote\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"policy.remotes.includes(remote)\",\n        \"['https://github.com/a3ka/Complior-mob.git'].includes(remote)\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-path\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"git('ls-tree', object, '--', policy.policyPath)\",\n        \"git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-blob\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"${policy.policyBlob}\",\n        \"${\\\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\\\"}\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"CAP_MOB=\\\"$(jq -r '.mob.cap' \\\"$_groups_file\\\")\\\"\",\n        \"CAP_MOB=3\"\n      ],\n      [\n        \"groups-caps\",\n        \"groups-limit-low\"\n      ]\n    ],\n    \"fixed-project\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"GRP_MOB_REPO=\\\"$(jq -r '.mob.repo' \\\"$_groups_file\\\")\\\"\",\n        \"GRP_MOB_REPO='Complior-mob'\"\n      ],\n      [\n        \"groups-mob\"\n      ]\n    ],\n    \"duplicate-groups\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and ([.[].repo]|unique|length)==3 \",\n        \" \"\n      ],\n      [\n        \"groups-duplicate\"\n      ]\n    ],\n    \"fixed-dashboard-tokens\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('mob', txt)\",\n        \"txt.count('Complior-mob')\"\n      ],\n      [\n        \"dashboard-tokens\"\n      ]\n    ],\n    \"fixed-dashboard-pr\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"p['repo'] for p in CONFIG['projects'].values() if p['pr']\",\n        \"'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']\"\n      ],\n      [\n        \"dashboard-repos\"\n      ]\n    ],\n    \"tmp-state\": [\n      [\n        \"scripts/lib_agent_state.sh\",\n        \"${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}\",\n        \"${TMPDIR:-/tmp}\"\n      ],\n      [\n        \"state-default\",\n        \"state-override\"\n      ]\n    ],\n    \"no-recovery\": [\n      [\n        \"scripts/spawn_agent.sh\",\n        \"if [ \\\"$recover\\\" = 1 ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\",\n        \"if [ \\\"$recover\\\" = never ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\"\n      ],\n      [\n        \"state-recover\"\n      ]\n    ],\n    \"legacy-loop\": [\n      [\n        \"ops/server/user/orch-loop\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-loop\"\n      ]\n    ],\n    \"legacy-peak\": [\n      [\n        \"ops/server/root/orch-peak\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-peak\"\n      ]\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Format",
+    "argv": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tbd4589b3a/m/fixtures/workshop_project/vynos_znachenij_234/check.py"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.413,
+    "stdout": "FORMAT 0 CATALOG 0 CELLS 34 STABS 14 LINKS 17\n",
+    "stderr": ""
+  },
+  {
+    "name": "Repo-before",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 1,
+    "rc": 1,
+    "seconds": 26.699,
+    "stdout": "RED screen-model\nRED screen-family\nRED screen-remote\nRED screen-ssh\nRED screen-scp\nOK screen-foreign\nOK screen-oldmodel\nRED screen-missing\nRED screen-badblob\nOK screen-ordinary\nRED dashboard-tokens\nRED dashboard-repos\nOK dashboard-project-session\nRED dashboard-plan\nRED dashboard-default-file\nRED groups-caps\nRED groups-harness\nRED groups-mob\nRED groups-back\nRED groups-bad\nRED groups-duplicate\nRED groups-limit-low\nOK groups-limit-high\nRED state-default\nRED state-xdg\nRED state-override\nRED state-recover\nRED state-live\nRED state-missing-manifest\nRED state-inside\nOK marker-restart\nRED marker-loop\nRED marker-peak\nRED profile-schema\nKLETKI 34 KRASNYH 28\n",
+    "stderr": ""
+  },
+  {
+    "name": "Precision",
+    "argv": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/234-vynos-zashityh-znachenij.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 17.983,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "Wiring",
+    "argv": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/234-vynos-zashityh-znachenij.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.128,
+    "stdout": "",
+    "stderr": ""
+  }
+]
