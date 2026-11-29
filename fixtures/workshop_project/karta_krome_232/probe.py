@@ -27,6 +27,7 @@ CASES = {
     'live-absent': dict(live=True, config='absent', rc=1, reason='К-05: ссылка вне грамматики'),
     'foreign-sha': dict(live=True, config='foreign', rc=1, reason='К-05: ссылка вне грамматики'),
     'foreign-sha-prefix': dict(live=True, config='foreign-prefix', rc=1, reason='К-05: ссылка вне грамматики'),
+    'foreign-sha-last-hex': dict(live=True, config='foreign-last-hex', rc=1, reason='К-05: ссылка вне грамматики'),
     'changed-blob': dict(live=True, changed=True, rc=1, reason='К-05: ссылка вне грамматики'),
     'changed-other-path': dict(live=True, changed=True, other=True, rc=1, reason='К-05: ссылка вне грамматики'),
     'identical-other-path': dict(live=True, other=True),
@@ -99,6 +100,18 @@ CASES = {
     'content-changed-byte': dict(content=True, live=True, changed=True, rc=1, reason='К-05: ссылка вне грамматики'),
     'content-replacement-invalid': dict(content=True, replace=True, status='чисто', rc=1, reason='статус вне алфавита'),
 }
+for separator_name, separator in (('lf', '\n'), ('cr', '\r'), ('crlf', '\r\n'), ('u2028', '\u2028')):
+    for seam in ('head', 'file', 'pj'):
+        spec = dict(normalization_separator=separator)
+        if seam == 'file':
+            spec['content'] = True
+        elif seam == 'pj':
+            spec['pj'] = True
+        if separator_name != 'lf':
+            spec.update(rc=1, reason='KARTA_NE_SHTATNA' if seam == 'pj' else 'KARTA_REGISTRY_INVALID:')
+            if seam == 'pj':
+                spec['detail'] = 'KARTA_REGISTRY_INVALID:'
+        CASES['registry-' + separator_name + '-' + seam] = spec
 
 
 def run(args, cwd=None):
@@ -169,6 +182,20 @@ def world(work, spec, tools, saved):
     if spec.get('index_bytes'):
         body = verdict('1') + (b'\n## Other\nline\r\n' if spec['index_bytes'] == 'crlf'
                                else b'\n## Other\nline\n')
+    if 'normalization_separator' in spec:
+        clean_map = ['К-%02d: чисто — вход: честный контроль' % k for k in range(1, 18)]
+        separator = spec['normalization_separator']
+        if separator == '\n':
+            body = verdict()
+        else:
+            # CR/U+2028 hide a clean map inside a single LF line. LF
+            # extraction sees the real blocks K-02/03/07 below it;
+            # splitlines instead closes the section after the forged clean map.
+            body = verdict(statuses={k: 'блок — вход: исходный блок' for k in (2, 3, 7)})
+            hidden = 'пояснение' + separator
+            hidden += separator.join(clean_map) + separator + '## Конец скрытой карты\n'
+            body = body.replace('## Карта классов\n'.encode(),
+                                ('## Карта классов\n' + hidden).encode(), 1)
     if spec.get('text'):
         put(root, '.gitattributes', 'verdicts/critic/*.md text\n')
     precommit = spec.get('pj') or spec.get('content')
@@ -194,9 +221,15 @@ def world(work, spec, tools, saved):
         if spec.get('new_map'):
             entry['map'] = verdict(statuses={5: 'чисто — новый вход'}).decode().split('## Карта классов\n')[1].splitlines()
     entry = policy['exceptions'][0]
+    if 'normalization_separator' in spec:
+        entry['blob'] = git(root, 'hash-object', '-w', '--no-filters', '--', str(root / target)).decode().strip()
+        entry['call'] = '6'
+        entry['map'] = clean_map
     if mode == 'empty': policy['exceptions'] = []
     if mode == 'foreign': entry['blob'] = 'f' * 40
     if mode == 'foreign-prefix': entry['blob'] = entry['blob'][:8] + '1' * 32
+    if mode == 'foreign-last-hex':
+        entry['blob'] = entry['blob'][:-1] + ('0' if entry['blob'][-1] != '0' else '1')
     if mode == 'version': policy['version'] = 2
     if mode == 'duplicate': policy['exceptions'].append(copy.deepcopy(entry))
     if mode == 'prefix': entry['blob'] = entry['blob'][:8]
