@@ -15,7 +15,7 @@ BASE = '5fa6b2c294c2dfd677febb200c73dc27467461e6'
 SELECTOR = r'''# 224: round numbers order verdicts; commit ancestry still binds OBJECT/F.
 _select_round_verdict() {
   local files="$1" role="$2" f name text cid number call field day name_day key
-  local version declared rest token kind denominator phase_version explicit count=0
+  local version declared rest token kind denominator phase_version explicit plain count=0
   local best=0 seen=' ' metadata='' prior_n prior_d
   _rv_file='' _rv_cid='' _rv_first=''
   while IFS= read -r f; do
@@ -23,14 +23,14 @@ _select_round_verdict() {
   done <<< "$files"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    name="${f##*/}" version='' declared='' explicit=0
+    name="${f##*/}" version='' declared='' explicit=0 plain=0
     if [[ "$name" =~ -impl-v([1-9][0-9]*)-vyzov([1-9][0-9]*)\.md$ ]]; then
       version="${BASH_REMATCH[1]}" number="${BASH_REMATCH[2]}" explicit=1
       declared="$number"
     elif [[ "$name" == *-impl-v*-vyzov*.md ]]; then
       die "done: VERDICT_ROUND_INVALID: $role: $f"
     elif [[ "$name" =~ -v([1-9][0-9]*)(-[A-Za-z0-9._-]+)?\.md$ ]]; then
-      version="${BASH_REMATCH[1]}" number=0 declared="$version"
+      version="${BASH_REMATCH[1]}" number=0 declared="$version" plain=1
     elif [[ "$name" =~ -impl-a([1-9][0-9]*)\.md$ ]]; then
       version="${BASH_REMATCH[1]}" number=0 declared="$version"
     elif [[ "$name" =~ -(v|impl-v|impl-a)[0-9] ]]; then
@@ -95,6 +95,12 @@ _select_round_verdict() {
         esac
       done
     done <<< "$text"
+    if [ "$plain" -eq 1 ] && [ -n "$call" ] && [ -z "$phase_version" ]; then
+      # 231: a plain v-name does not declare a call; without a phase generation the
+      # call comes from the record and keys the round (config plain_call_from_record),
+      # so a repeat of an earlier key is DUPLICATE before any call/name comparison.
+      declared='' version="$call"
+    fi
     if [ -n "$phase_version" ]; then
       [ "${#phase_version}" -le 9 ] && [ -n "$call" ] \
         || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
@@ -161,7 +167,10 @@ MUTATIONS = {
     'st03-first-file': ('key=$((version * 1000000000 + number))', 'key=1', ['review-parallel', 'adversary-parallel']),
     'st04-duplicate-allowed': ('*" $key "*) die "done: VERDICT_ROUND_DUPLICATE: $role: $key: $f" ;;', '*" $key "*) : ;;', ['review-duplicate', 'adversary-duplicate']),
     'st05-missing-default': ('die "done: VERDICT_ROUND_MISSING: $role: $f"', 'version=4 number=0', ['review-missing', 'adversary-missing']),
-    'st06-metadata-ignored': ('[ "$call" = "$declared" ]', '[ -n "$declared" ]', ['review-conflict', 'adversary-conflict']),
+    # 231: a plain-name call comes from the record; the old mutant on the call/declared
+    # comparison is not observable by any 224 cell after the DUPLICATE expectation, so the
+    # same two cells now judge the record call being ignored.
+    'st06-metadata-ignored': ('declared='"''"' version="$call"', ': # record call ignored', ['review-conflict', 'adversary-conflict']),
     'st07-date-ignored': ('die "done: VERDICT_ROUND_ORDER: $role: $f"', ': # inverted date accepted', ['review-date-order', 'adversary-date-order']),
     'st08-object-bind-removed': ('( cd "$ROOT" && git merge-base --is-ancestor "$frozen_commit" "$object_sha" ) || bind_rc=$?', ': # old OBJECT accepted', ['review-old-object']),
     'st09-adverse-object-removed': ('[ "$_aobject" = "$object_sha" ] || die', 'true || die', ['adversary-other-object']),
