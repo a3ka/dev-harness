@@ -1,6 +1,6 @@
 # СДАЧА 228 — owner-overrides
 
-Лист architect до реализации. Машинные ряды задают ожидаемые rc, check_sdacha перепроверяет их исполнением. Production, CI и реестры не изменены. SHA базы и исходный census — source.json; прежняя адресная привязка — stabs/mutations.json; историческая — код historical_checks.py/historical_snapshot_checks.py.
+Лист architect; прежние до-реализационные замеры сохранены как история, актуальный ремонт К-08 и его замер — в дельте 228i. Машинные ряды задают ожидаемые rc, check_sdacha перепроверяет их исполнением. Production, CI и реестры не изменены. SHA базы и актуальный census — source.json; адресная привязка — stabs/mutations.json; историческая — код historical_checks.py/historical_snapshot_checks.py.
 
 ## Двери
 
@@ -26,7 +26,7 @@
 - К-05 · чисто · вход: приёмка задаёт команды и rc; исторический живой пересъём явно ручной, не обязательная дверь · - · -
 - К-06 · чисто · вход: historical-missing-tools запускает настоящий historical.py с PATH=/nonexistent и требует rc 2; timeout/SIGPIPE ручного check_zones явно записываются, не объявляются полным доказательством · - · -
 - К-07 · чисто · вход: настоящие Bash API, Git и четыре CLI; parsing — runner 041; baseline-identity сравнивает материализованные двери с pinned git show, не двойник инструмента · - · -
-- К-08 · чисто · вход: прежние клетки и стабы сохранены; actor-name проверяет близкие неравные имена на настоящих CLI process exact/prefix и mint; каждый мир сначала отказывает без grant, затем проверяет буквальный actor; пять адресных мутаций сравнения — stabs/mutations.json; ошибки чтения 228d неизменны · - · -
+- К-08 · чисто · вход: прежние клетки и стабы сохранены; actor-name проверяет буквальный actor; ошибки чтения TSV неизменны; carrier-log-rc-1/rc-127 и carrier-log-junk/crlf/nonhex различают две ветви a2227996c, каждая своим стабом и полным --repo на production-мутанте; см. дельту 228i · - · -
 - К-09 · чисто · вход: все 148 строк/586 старых предикатных ответов и живые allow/deny миры сохранены; snapshot требует все 312 пар четырёх CLI на 78 SHA · - · -
 - К-10 · чисто · вход: snapshot сверяет rc и хеши обеих труб, покрытие, закрытый перечень четырёх исключений и complete=false; реальный live replay вынесен в ручной --historical · - · -
 - К-11 · чисто · вход: все oracle-байты снимаются до субъекта; equality-log и хеши закоммичены; реконструкция reference из измеренного равенства указана явно, не выдана за отдельно сохранённые actual-трубы · - · -
@@ -241,7 +241,7 @@ charter_tekst_do_tega_210 --repo .: rc=0  KLETKI=342 ZELENYE=342 KRASNYE=0
 
 Другие production-двери проверены адресным поиском: `check_zones.sh:505` использует `--format=%H -s --diff-merges=first-parent`, `check_contract_frozen.sh:219` — `-s --format=%H --diff-merges=first-parent`; `-s` уже подавляет patch. В `check_protected.sh` есть `--format=%H -m`, но нет `--diff-merges=first-parent`; `-m` без `-p` patch не включает. В `lib_owner.sh` такого Git-прохода нет. Достижимого второго места данного дефекта в этих четырёх файлах нет, новых клеток для них не добавлено.
 
-С-3 оставлен остатком: ошибочный `git log` завершает носитель по set -e без именованного FAIL. Frozen демаркация требует читаемых Git-объектов; И5 не задаёт новое имя отказа при нечитаемой истории. Не вводим ещё одно обязательство/инъекцию Git-ошибки в пачку Б-1; ловец — reviewer/отдельный предмет 992. Production-исправление Б-1 (implementer): `scripts/check_charter.sh:838`, подавить patch в перечне коммитов (`--no-patch` либо строгий SHA-протокол), не убирать merge-дельты из суда. Ленд-merge с изменением носителя сам обязан нести санкцию, не только его side-коммит.
+С-3 закрыт в production a2227996c: захват rc и именованный FAIL чтения, затем SHA-case до razreshil. Прежнее утверждение о set -e больше неприменимо: удаление if при сохранённом захвате rc даёт fail-open. Rev228b С-5 (`d339bb4de:verdicts/review/contracts-228-impl-v2.md`) отметил отсутствие клеток; Adv228c К-08 (`wip/228/adversary:verdicts/adversary/contracts-228-impl-v3.md`) показал живой обход rc-ветви и ложный диагноз SHA-мутанта. Arb228 (`wip/228/arbiter:verdicts/arbitration/predmet-228-232-granica-obekta.md`, §Исполнение/1) требует две адресные клетки; их исполнение и свидетельства — в дельте 228i ниже. Ленд-merge с изменением носителя по-прежнему сам обязан нести санкцию, не только side-коммит.
 
 Рефлексия: прежний reference воспроизводил дефект production, а отрицательный merge-контроль принимал любой rc 1; это скрыло ложный отказ на санкционированном входе. Положительный merge и точная именованная отрицательная пара закрывают данный класс. Запись А-NN в wip запрещена; журнал main в этой копии не меняется.
 
@@ -262,3 +262,53 @@ bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_te
 Все шесть новых связей предъявлены отдельно: три `carrier-log-patch`, две `authority-body-off`, одна `authority-skip`; каждая POIMAN. Снимок: 78 SHA / 4 исключения / 312 решений / MISMATCHES=0; snapshot-стабы 6/6 и historical-стабы 4/4 пойманы. Намеренная строка KRASNO snapshot — прежний негативный контроль снимка, не красная клетка мира.
 
 Первый собственный полный --model выявил неточность нового оракула: штатный MD-отказ несёт пояснение грамматики после SHA8; короткая и полная формы не побайтово равны. Исправлен только ожидаемый канонический перечень для прежнего merge-мира, без ослабления до подстроки или произвольного отказа. Повторный полный прогон выше зелён. Финальный `W --repo .` выполняется на коммите этой пачки; ожидаемые красные Б-1: merge-sanctioned-carrier, merge-branch-only-carrier, усиленная authority-self-permit-merge; остальные 141 (включая новый линейный контроль) должны быть зелёными. Его фактический rc и SHA — в докладе оркестратору.
+
+## Дельта 228i — Arb228 §Исполнение/1, Adv228c К-08
+
+§Существующее: build.py::reference строит цикл носителя на pinned baseline; probe.py вызывает настоящие Bash CLI в независимых Git-мирах, stabs/mutations.json задаёт адресные связи с проверкой единственного якоря. Production a2227996c уже несёт rc-capture/if и SHA-case. Ремонт только в семье 228; frozen 228/2, production, baseline.json, historical/reproducibility и семья 210 не менялись.
+
+Обещание и наблюдение: оба режима CLI на ошибке перечисления возвращают rc 1 с причиной чтения, на не-SHA — rc 1 с причиной протокола ДО razreshil, не ложное обвинение в отсутствии санкции. Это существующие И5/И7 и решение Arb228, не новый суд формата Git. Reference теперь выражает тот же протокол; --no-patch остаётся честным эквивалентом production -s.
+
+| Клетка (обычный CLI и --oracle отдельно) | Инъекция только перечисления | Ожидаемая причина / стаб |
+| --- | --- | --- |
+| carrier-log-rc-1 | stdout пуст, rc 1 | перечисление коммитов носителя не читается (git log rc=1) / carrier-log-rc-off |
+| carrier-log-rc-127 | stdout пуст, rc 127 | перечисление коммитов носителя не читается (git log rc=127) / carrier-log-rc-off |
+| carrier-log-junk | rc 0, not-a-sha-line + LF | неверный коммит git log носителя / carrier-log-sha-off |
+| carrier-log-crlf | rc 0, 40 lowercase a + CRLF | та же причина; неверная длина с сохранённым CR / carrier-log-sha-off |
+| carrier-log-nonhex | rc 0, ABCDEF0123456789ABCDEF0123456789ABCDEF01 + LF | та же причина; допустимая длина, неверный символ / carrier-log-sha-off |
+
+Связи назначены по коду, не новой таблицей frozen-контракта. Первый стаб удаляет только if owner_log_rc…fi; второй — только SHA-case. Захват rc сохранён у обоих. Старые authority-skip/carrier-log-patch перенесены на присваивание с подавлением stderr, их операции/связи сохранены.
+
+carrier_git.py — измерительный shim, не подмена Git как источника истины: точное равенство полного argv единственной команды перечисления (включая -C конкретного мира, диапазон и путь); прочие вызовы exec настоящего Git. До инъекции настоящий Git подтверждает перечень [merge, side] и родителей merge. Трасса каждого режима обязана содержать ровно одно совпадение с ожидаемыми rc/stdout; непопадание — rc 2 батареи CARRIER_INJECTION_NOT_TARGETED, не поимка. Вызов log -1 --format=%B с malformed-аргументом отдельно наблюдается; у честного субъекта таких вызовов нет. FAIL сравнивается побайтово самостоятельной строкой, CR не нормализуется; fatal/посторонние строки недопустимы. Ожидания сняты до субъекта. HEAD и байты реестра сравниваются с памятью после КАЖДОГО режима. Shim не изменяет ни историю, ни реестр.
+
+Каждый новый мир — реальный diverged --no-ff merge с санкцией только side. Честные соседи linear-sanctioned-carrier/merge-sanctioned-carrier дают CLI rc 0; merge-branch-only-carrier — прежний точный отказ на настоящий SHA8 merge. Самоамнистия и все старые клетки сохранены. Компрометация доверенного Git/PATH не принимается в модель угроз: shim доставляет операционный отказ, а не полномочия атакующего.
+
+## Замер 228i
+
+Собственная изолированная копия на базе ccf5a7df2, TMPDIR/SCRATCH внутри копии. Все команды последовательно одной цепью; полный сырой вывод — artifact://699 текущего вызова. Один прогон всей цепи: 404.70 с, итоговый rc 0; это НЕ новый вес шести режимов CI (включает клонирование, две мутантные батареи и 210).
+
+```text
+W = bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh
+python3 fixtures/workshop_project/owner_overrides_228/production_mutations.py
+  RAW_RC=0; внутри два отдельных W --repo <одноразовый-клон>:
+  carrier-log-rc-off  ANCHORS=1 RAW_RC=1 KLETKI=149 ZELENYE=147 KRASNYE=2
+    KRASNO carrier-log-rc-1; KRASNO carrier-log-rc-127
+  carrier-log-sha-off ANCHORS=1 RAW_RC=1 KLETKI=149 ZELENYE=146 KRASNYE=3
+    KRASNO carrier-log-junk; KRASNO carrier-log-crlf; KRASNO carrier-log-nonhex
+W --repo .     RAW_RC=0 KLETKI=149 ZELENYE=149 KRASNYE=0
+W --model      RAW_RC=0 KLETKI=149 ZELENYE=149 KRASNYE=0
+W --stabs      RAW_RC=0 STABS=56 BINDINGS=132 ZHIVYH=0
+W --catalog    RAW_RC=0 CELLS=149 STABS=56 BINDINGS=132 ROWS=148 MATRIX=586
+W --parsing    RAW_RC=0 итог 4/4 классов закрыто
+VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck W --sintaksis
+               RAW_RC=0 SYNTAX rc=0
+bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_tega_210.sh --repo .
+               RAW_RC=0 KLETKI=342 ZELENYE=342 KRASNYE=0
+```
+
+Оба production-мутанта — отдельные git clone --no-hardlinks с собственными .git, автоматически удалённые по завершении; production основной копии не менялся. production_mutations.py — воспроизводимая ручная команда этого доказательства, не новая дверь/CI-шаг. На rc-мутанте исходные CLI дали [0,0] на обоих сбоях; на SHA-мутанте CLI остались [1,1], но с fatal/ложным обвинением, а malformed_body_reads=1 в каждом режиме. Поэтому это разные доказательства: fail-open и утрата правильного протокольного отказа, НЕ два обхода допуска. Ни одного rc 2 за поимку не засчитано.
+
+--stabs предъявил все пять новых связей отдельно (две carrier-log-rc-off и три carrier-log-sha-off), каждую POIMAN после честного контроля. Нормальный реальный SHA-список и все соседи зелёны на обоих мутантах. Независимая мера по AST ключам CARRIER_FAULTS и JSON связям (не запуск --catalog): AST_NEW_CELLS=5, JSON_NEW_STABS=2, JSON_STABS=56, JSON_BINDINGS=132; итог — прежние 144 + 5 клеток, 54 + 2 стаба, 127 + 5 связей. Снимок неизменён: 78 SHA / 4 исключения / 312 решений / MISMATCHES=0; намеренное KRASNO snapshot остаётся прежним негативным контролем.
+
+Рефлексия: модель без новой production-операции не доказывает её сохранность, даже если общий --stabs зелён. Здесь обе операции внесены в reference и отдельно удалены в настоящих production-клонах. Первая независимая AST-мера через literal_eval дала rc 1 на выражении повторения строки; исправлен только способ счёта (число ключей AST), итоговая независимая мера rc 0, никаких порогов/ожиданий не менялось. Новых наблюдений для общего журнала сверх уже названного К-08 нет; NABLIUDENIA_ARCHITECT.md в wip не правится.
+

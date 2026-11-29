@@ -32,9 +32,9 @@ GATES = build.GATES
 CODE = 'source "$1"; ROOT="$2"; shift 2; owner_override_has "$@"'
 
 
-def run(argv, cwd=None, data=None):
+def run(argv, cwd=None, data=None, env=None):
     p = subprocess.run([str(a) for a in argv], cwd=cwd, input=data, stdout=subprocess.PIPE,
-                       stderr=subprocess.PIPE, env=ENV, timeout=SOURCE['runner']['timeout_seconds'])
+                       stderr=subprocess.PIPE, env=ENV if env is None else env, timeout=SOURCE['runner']['timeout_seconds'])
     if p.returncode < 0 or p.returncode in (126, 127):
         raise RuntimeError('SUBJECT_TOOL_FAILURE: ' + repr((argv, p.returncode, p.stderr)))
     if b'Traceback (most recent call last)' in p.stderr or b'SyntaxError:' in p.stderr or b'syntax error near unexpected token' in p.stderr:
@@ -134,8 +134,8 @@ def commit(world, body):
     return sha
 
 
-def cli(subject, world, gate, extra=()):
-    return run(['bash', subject / 'scripts' / (gate + '.sh'), *extra, world], cwd=world)
+def cli(subject, world, gate, extra=(), env=None):
+    return run(['bash', subject / 'scripts' / (gate + '.sh'), *extra, world], cwd=world, env=env)
 
 
 def check(condition, detail):
@@ -307,7 +307,7 @@ def carrier_diagnostics(result, offender=None, single=True):
     return rc == 0 and not out and clean and not failures
 
 
-def merge_carrier(subject, work, mode):
+def carrier_world(work, mode):
     """Real --no-ff introduction: side approval never approves the merge."""
     world = work / mode
     base = new_world(world)
@@ -327,13 +327,95 @@ def merge_carrier(subject, work, mode):
         head = git(world, 'rev-parse', 'HEAD')
         if git(world, 'show', '-s', '--format=%P', head).split() != [parent, branch]:
             raise RuntimeError('MERGE_PARENTS_ENVIRONMENT')
+    return world, head
+
+
+def merge_carrier(subject, work, mode):
+    world, head = carrier_world(work, mode)
+    before = (world / CARRIER).read_bytes()
     offender = head if mode == 'merge-branch-only-carrier' else None
-    results = [cli(subject, world, 'check_charter', opts) for opts in ((), ('--oracle',))]
-    ok = all(carrier_diagnostics(r, offender) for r in results)
-    ok &= git(world, 'rev-parse', 'HEAD') == head
+    results = []
+    ok = True
+    for opts in ((), ('--oracle',)):
+        result = cli(subject, world, 'check_charter', opts)
+        results.append(result)
+        ok &= carrier_diagnostics(result, offender)
+        ok &= git(world, 'rev-parse', 'HEAD') == head
+        ok &= (world / CARRIER).read_bytes() == before
     return check(ok, repr(results))
 
 CARRIER = 'registry/owner-overrides.tsv'
+
+
+# Adv228c К-08 / Arb228 §Исполнение. Both case arms are observable: junk and
+# CRLF have a bad length, while Rev228b's uppercase value has legal length 40.
+CARRIER_FAULTS = {
+    'carrier-log-rc-1': (1, ''),
+    'carrier-log-rc-127': (127, ''),
+    'carrier-log-junk': (0, 'not-a-sha-line\n'),
+    'carrier-log-crlf': (0, 'a' * 40 + '\r\n'),
+    'carrier-log-nonhex': (0, 'ABCDEF0123456789ABCDEF0123456789ABCDEF01\n'),
+}
+
+
+def carrier_protocol(subject, work, mode):
+    world, head = carrier_world(work, mode)
+    before = (world / CARRIER).read_bytes()
+    # Establish the actual two-commit SHA stream independently of the shim.
+    tail = ['--format=%H', '-s', '--no-renames', '--diff-merges=first-parent',
+            'ustav/1..HEAD', '--', CARRIER]
+    actual = git(world, 'log', *tail).splitlines()
+    branch = git(world, 'rev-parse', 'side')
+    if actual != [head, branch] or not all(re.fullmatch('[0-9a-f]{40}', c) for c in actual):
+        raise RuntimeError('CARRIER_HISTORY_ENVIRONMENT: ' + repr(actual))
+    fault_rc, payload = CARRIER_FAULTS[mode]
+    if fault_rc:
+        reason = (f'  FAIL перечисление коммитов носителя не читается (git log rc={fault_rc}): '
+                  'проверить невозможно — git fsck и повтор').encode()
+    else:
+        reason = ('  FAIL неверный коммит git log носителя: «' + payload.removesuffix('\n') + '»').encode()
+    # Capture every expected byte before calling the subject, including CR.
+    injection = work / (mode + '-injection')
+    injection.mkdir()
+    shim = injection / 'git'
+    put(shim, (HERE / 'carrier_git.py').read_bytes())
+    shim.chmod(0o755)
+    trace = injection / 'trace.jsonl'
+    config = injection / 'config.json'
+    real_git = shutil.which('git', path=ENV.get('PATH'))
+    if not real_git:
+        raise RuntimeError('CARRIER_GIT_UNAVAILABLE')
+    put(config, json.dumps({'world': str(world), 'git': real_git, 'trace': str(trace),
+                            'rc': fault_rc, 'stdout': payload}))
+    env = dict(ENV, PATH=str(injection) + os.pathsep + ENV.get('PATH', ''),
+               OWNER_228_GIT_INJECTION=str(config))
+    targets = [['-C', str(world), 'log', *[flag if arg == '-s' else arg for arg in tail]]
+               for flag in ('-s', '--no-patch')]
+    results = []
+    observations = []
+    ok = True
+    for opts in ((), ('--oracle',)):
+        put(trace, b'')
+        got = cli(subject, world, 'check_charter', opts, env=env)
+        events = [json.loads(line) for line in trace.read_text().splitlines()]
+        hits = [e for e in events if e['event'] == 'enumeration']
+        if (len(hits) != 1 or hits[0]['argv'] not in targets
+                or hits[0]['rc'] != fault_rc or hits[0]['stdout'] != payload):
+            raise RuntimeError('CARRIER_INJECTION_NOT_TARGETED: ' + repr(events))
+        # A protocol mutant may still return 1 from razreshil: that is a wrong
+        # diagnosis, NOT a fictitious successful bypass or a broken test rig.
+        lines = got[2].split(b'\n')
+        failures = [line for line in lines if line.startswith(b'  FAIL ')]
+        clean = all(not line or line.startswith((b'  ok   ', b'  FAIL ',
+                    'уставных документов: '.encode())) for line in lines)
+        body_reads = [e for e in events if e['event'] == 'malformed-body-read']
+        ok &= got[0] == 1 and not got[1] and clean and failures == [reason] and not body_reads
+        ok &= git(world, 'rev-parse', 'HEAD') == head
+        ok &= (world / CARRIER).read_bytes() == before
+        results.append(got)
+        observations.append({'mode': 'oracle' if opts else 'normal', **hits[0],
+                             'malformed_body_reads': len(body_reads)})
+    return check(ok, repr({'injection': observations, 'results': results}))
 # Adv228 БЛОК 1: no closed-alphabet data row amnesties its own carrier (И5).
 AMNESTY_MODES = {
     'authority-self-permit': ('check_charter/permit', CARRIER),
@@ -675,6 +757,8 @@ def cells():
         result[mode] = lambda s, w, m=mode: authority(s, w, m)
     for mode in ('linear-sanctioned-carrier', 'merge-sanctioned-carrier', 'merge-branch-only-carrier'):
         result[mode] = lambda s, w, m=mode: merge_carrier(s, w, m)
+    for mode in CARRIER_FAULTS:
+        result[mode] = lambda s, w, m=mode: carrier_protocol(s, w, m)
     for mode in AMNESTY_MODES:
         result[mode] = lambda s, w, m=mode: authority_amnesty(s, w, m)
     for mode in ('authority-self-permit-committed', 'authority-self-permit-delete',
@@ -710,7 +794,8 @@ def execute(subject, selected, verbose=True):
             ok, detail = cells()[name](subject, Path(tmp))
             results[name] = ok
             if verbose:
-                print(('ZELENO ' if ok else 'KRASNO ') + name + ('' if ok else ': ' + detail))
+                print(('ZELENO ' if ok else 'KRASNO ') + name
+                      + (': ' + detail if not ok or name in CARRIER_FAULTS else ''))
     return results
 
 
