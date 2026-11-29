@@ -404,11 +404,11 @@ C0–C3 и новые языковые паки (по появлению пот�
 |---|---|---|---|---|---|
 | 1 | 082 | до V-2 | CI | - | e46ccf9 |
 | 1 | 083 | до V-2 | CI | - | docs/owner/2026-10-03-done-i-instrumenty.md#9.2 |
-| 1 | 090 | до V-2 | git-safety | - | fbf7f86 |
 | 2 | 084 | до V-2 | plan-infra | - | docs/owner/2026-10-03-done-i-instrumenty.md#10.5 |
 | 2 | 091 | до V-2 | plan-infra | 090 | 78c1d66 |
 | 3 | 085 | до V-2 | git-safety | 082 | a68156a |
 | 3 | 079 | до V-2 | CI | - | 9606609 |
+| 3 | 090 | до V-2 | git-safety | - | fbf7f86 |
 | 3 | 093 | до V-2 | autonomy | 091 | docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 1 |
 | 3 | 092 | до V-2 | autonomy | 093 | docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 2 |
 | 3 | 094 | до V-2 | autonomy | 098 | docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 3 |
@@ -507,6 +507,7 @@ C0–C3 и новые языковые паки (по появлению пот�
 | 3 | 233 | до V-2 | autonomy | - | d151f80408364e716bd19b9423a0842e4fc70f85 |
 | 3 | 234 | до V-2 | autonomy | - | d151f80408364e716bd19b9423a0842e4fc70f85 |
 | 3 | 235 | до V-2 | autonomy | - | defe01c6b300682610a64dd02cd99054cc97e160 |
+| 3 | 016 | до V-2 | git-safety | - | d151f80408364e716bd19b9423a0842e4fc70f85 |
 | 4 | 095 | до V-2 | context | 094 | docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 4 |
 | 4 | 110 | параллельно с V-2 | done | 087 | docs/owner/2026-10-08-roadmap-dovedenie.md#Этап 5 |
 | 4 | 993 | до V-2 | complior | - | docs/owner/2026-10-17-resheniya-back-992-993.md#4 |
