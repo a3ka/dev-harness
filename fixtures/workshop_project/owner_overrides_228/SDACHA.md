@@ -202,9 +202,7 @@ SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=2400. --repo . намеренно к
 | БЛОК 2: staged-делегирование носителя уставу | check_staged:carrier | carrier-out-of-charter-predicate — удаление ветви носителя из is_charter_path | Да: «вне зоны» rc 1 вместо делегирования |
 | БЛОК 2: контроль шва делегирования | check_staged:charter-control (staged AGENTS.md) | staged-charter-predicate-off | Нет: AGENTS.md делегируется и на production |
 
-Клетки merge: rc на production и модели равен 1 (шум owner-file лога, см. ниже), амнистия предъявлена отсутствием ok-строки «с разрешения владельца», именующей offender; легитивная ok-строка санкционированного introducer (committed-мир) не считается амнистией.
-
-Наблюдение вне предмета (доложено оркестратору, отдельного контракта требует решением владельца): `git log --format=%H --diff-merges=first-parent -- <путь>` для merge-коммита, меняющего путь, печатает patch (флаг включает -p), и мусорные строки диффа судятся как sha → rc 2 OWNER_OVERRIDES_INVALID и FAIL с обрывками диффа. Поведение fail-closed, амнистией не является; класс — качество диагностики, не обход.
+Прежний обход merge-шума снят по Б-1 Rev228/1: `authority-self-permit-merge` требует только именованного отказа на offender, без patch/fatal-мусора; штатный MD-проход вправе повторить тот же отказ. Санкционированный merge обязан допускаться. Новые адресные контроли и исправление reference описаны в дельте 228h ниже.
 
 ## Замер 228g
 
@@ -223,3 +221,44 @@ charter_tekst_do_tega_210 --repo .: rc=0  KLETKI=342 ZELENYE=342 KRASNYE=0
 ```
 
 Исправление production (implementer, по этим красным клеткам): guard носителя до обеих ветвей razreshil() — permit-ветвь получает тот же предикат `p != registry/owner-overrides.tsv`, что grandfather-ветвь; для БЛОК 2 — ветвь `registry/owner-overrides.tsv)` в is_charter_path (как в замороженном reference build.py), чтобы staged-дверь делегировала носитель уставу. Ожидаемый результат: W --repo . → rc 0, KRASNYE=0 при неизменных --model/--stabs.
+
+## Дельта 228h — Rev228/1 Б-1: merge-дельта носителя
+
+§Существующее: `probe.py` строит настоящие Git-миры и вызывает обе формы `check_charter`; `build.py::reference` вводит отдельный цикл носителя; `stabs/mutations.json` — единственный реестр связей. Frozen 228/2 И5 допускает санкционированную merge-дельту и требует строку в теле ТОГО ЖЕ коммита; И7 сохраняет допуск валидного входа. Контракт, production и baseline не меняются.
+
+До правки reference на 732e9db9a собственные адресные `W --repo . --cell merge-sanctioned-carrier` и `--cell merge-branch-only-carrier` дали rc 1 батареи: оба CLI-режима дали rc 1, ложные FAIL по patch-строкам и `fatal: ambiguous argument`. `--cell linear-sanctioned-carrier` дал rc 0. Это тот же класс входа 1 судьи: `ustav/1`, санкционированное добавление в side, расходящийся main и настоящий `git merge --no-ff`, с собственным `.git`.
+
+| Клетка | Обязательство / ожидаемый CLI-результат в обоих режимах | Различимый стаб |
+| --- | --- | --- |
+| linear-sanctioned-carrier | Та же side-ветка без merge: rc 0, без FAIL/мусора | authority-body-off |
+| merge-sanctioned-carrier | Санкция в side и merge: rc 0, без FAIL/мусора | carrier-log-patch; authority-body-off |
+| merge-branch-only-carrier | Санкция только в side: rc 1, ровно один FAIL с SHA8 merge-коммита | carrier-log-patch; authority-skip |
+| authority-self-permit-merge (усилена) | Самоамнистия не действует; только отказ с SHA8 offender, без patch/fatal | carrier-log-patch; прежний authority-self-permit-amnesty |
+
+Негативный контроль следует И5 буквально: строка side не разрешает merge, даже если деревья side и merge равны. В положительных контролях разрешены штатные ok/итоговые записи, stdout пуст; в отрицательном новом контроле перечень FAIL побайтово равен одной ожидаемой строке, снятой в память до вызова. Усиленные прежние history-клетки требуют точный перечень: один отказ на offender, а в прежнем merge-мире — два канонических отказа на того же offender (отдельный цикл носителя и обычный MD-проход с прежним пояснением грамматики). Внешние строки stderr, включая fatal, запрещены; ожидаемые строки не считываются из мира после вызова.
+
+Способ Б-1 — клетка плюс штатный Git-канон: reference добавляет `--no-patch` к единственному перечислению SHA носителя, сохраняя `--diff-merges=first-parent`. Новый стаб `carrier-log-patch` удаляет только `--no-patch` из этого вызова, восстанавливая дефект production; все три связи предъявляются отдельно после честного контроля. Существующие `authority-body-off` и `authority-skip` расширены только на различимые входы. Каталог встроен в `probe.py`; отдельного catalog.py в семье нет. `model/lib_owner.sh` не меняется: дефект в протоколе обхода Git, не в TSV-reader.
+
+Другие production-двери проверены адресным поиском: `check_zones.sh:505` использует `--format=%H -s --diff-merges=first-parent`, `check_contract_frozen.sh:219` — `-s --format=%H --diff-merges=first-parent`; `-s` уже подавляет patch. В `check_protected.sh` есть `--format=%H -m`, но нет `--diff-merges=first-parent`; `-m` без `-p` patch не включает. В `lib_owner.sh` такого Git-прохода нет. Достижимого второго места данного дефекта в этих четырёх файлах нет, новых клеток для них не добавлено.
+
+С-3 оставлен остатком: ошибочный `git log` завершает носитель по set -e без именованного FAIL. Frozen демаркация требует читаемых Git-объектов; И5 не задаёт новое имя отказа при нечитаемой истории. Не вводим ещё одно обязательство/инъекцию Git-ошибки в пачку Б-1; ловец — reviewer/отдельный предмет 992. Production-исправление Б-1 (implementer): `scripts/check_charter.sh:838`, подавить patch в перечне коммитов (`--no-patch` либо строгий SHA-протокол), не убирать merge-дельты из суда. Ленд-merge с изменением носителя сам обязан нести санкцию, не только его side-коммит.
+
+Рефлексия: прежний reference воспроизводил дефект production, а отрицательный merge-контроль принимал любой rc 1; это скрыло ложный отказ на санкционированном входе. Положительный merge и точная именованная отрицательная пара закрывают данный класс. Запись А-NN в wip запрещена; журнал main в этой копии не меняется.
+
+## Замер 228h
+
+Собственная изолированная копия на базе 732e9db9a; TMPDIR внутри неё; pinned shellcheck 0.11.0. Команды исполнены последовательно одной цепью `&&`, итоговый rc 0 за 193.84 с:
+
+```text
+W --model       rc=0 KLETKI=144 ZELENYE=144 KRASNYE=0
+W --stabs       rc=0 STABS=54 BINDINGS=127 ZHIVYH=0
+W --catalog     rc=0 CELLS=144 STABS=54 BINDINGS=127 ROWS=148 MATRIX=586
+W --parsing     rc=0 итог 4/4 классов закрыто
+W --sintaksis   rc=0 SYNTAX rc=0
+bash fixtures/workshop_project/charter_tekst_do_tega_210/red_charter_tekst_do_tega_210.sh --repo .
+                rc=0 KLETKI=342 ZELENYE=342 KRASNYE=0
+```
+
+Все шесть новых связей предъявлены отдельно: три `carrier-log-patch`, две `authority-body-off`, одна `authority-skip`; каждая POIMAN. Снимок: 78 SHA / 4 исключения / 312 решений / MISMATCHES=0; snapshot-стабы 6/6 и historical-стабы 4/4 пойманы. Намеренная строка KRASNO snapshot — прежний негативный контроль снимка, не красная клетка мира.
+
+Первый собственный полный --model выявил неточность нового оракула: штатный MD-отказ несёт пояснение грамматики после SHA8; короткая и полная формы не побайтово равны. Исправлен только ожидаемый канонический перечень для прежнего merge-мира, без ослабления до подстроки или произвольного отказа. Повторный полный прогон выше зелён. Финальный `W --repo .` выполняется на коммите этой пачки; ожидаемые красные Б-1: merge-sanctioned-carrier, merge-branch-only-carrier, усиленная authority-self-permit-merge; остальные 141 (включая новый линейный контроль) должны быть зелёными. Его фактический rc и SHA — в докладе оркестратору.

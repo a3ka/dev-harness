@@ -88,7 +88,7 @@ def reference():
     t = replace_once(t, 'for f in AGENTS.md ROADMAP.md; do', 'for f in AGENTS.md ROADMAP.md registry/owner-overrides.tsv; do')
     # Validate the authority-file delta separately, including additions/deletions;
     # no grant from the candidate registry may authorize its own carrier.
-    authority = '''owner_file_commits="$(g log --format=%H --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
+    authority = '''owner_file_commits="$(g log --format=%H --no-patch --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
 while IFS= read -r owner_c; do
   [ -n "$owner_c" ] || continue
   if ! razreshil "$owner_c" registry/owner-overrides.tsv; then
