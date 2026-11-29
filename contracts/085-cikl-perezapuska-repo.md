@@ -441,5 +441,7 @@ NABLIUDENIA_ARCHITECT.md — коммитом в main (арбитраж merge-wi
   (`install.sh user`); `install.sh verify`/k5b на станции красны в этом окне — та же
   схема, что И-7 v1. Следование агента тексту MSG — cognitive-only (модель угроз).
 
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
+
 ## Незаполненные требования:
 нет
