@@ -1,0 +1,18 @@
+{
+  "provenance": "gh api repos/a3ka/Complior-back/contents/.github/workflows/ci.yml?ref=c5f6a522b83539ef2b645d30051d9d2e974e8ef7 (2026-11-29); source workflow sha256 e0a83a6ae9fc8770f421632637c88f717a14c64c9cd8a6007082a5702db8e443; entries are exact YAML run scalars, not shell predicates",
+  "station": [
+    {"reason":"runner-artifacts","run":"python3 tests/tools/publish_ci_artifacts.py --root \"$CI_ARTIFACTS_ROOT\" --run \"$CI_RUN_TAG\" --name \"$CI_ARTIFACT_NAME\" --sources \"$CI_ARTIFACT_SOURCES\""},
+    {"reason":"runner-artifacts","run":"python3 tests/tools/publish_ci_artifacts.py --root \"$CI_ARTIFACTS_ROOT\" --run \"$CI_RUN_TAG\" --name \"$CI_ARTIFACT_NAME\" --sources \"$CI_ARTIFACT_SOURCES\" --require"},
+    {"reason":"gha-needs","run":"python3 tests/tools/run_backend_ci.py --aggregate --harness-only \"$HARNESS_ONLY\" --results \"$RESULTS\""},
+    {"reason":"gha-context","run":"[[ \"$ARCH_BASELINE_DIGEST\" =~ ^[a-f0-9]{64}$ ]]\n[[ \"$ARCH_CONFORMANCE_BASE_SHA\" =~ ^[a-f0-9]{40}$ ]]\ngit cat-file -e \"$ARCH_CONFORMANCE_BASE_SHA^{commit}\"\ngit merge-base --is-ancestor \"$ARCH_CONFORMANCE_BASE_SHA\" HEAD\nif [[ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]]; then\n  git merge-base --is-ancestor \"$ARCH_CONFORMANCE_BASE_SHA\" origin/main\nfi\n"}
+  ],
+  "expressions": {
+    "${{ github.token }}": "gh-read-auth",
+    "${{ github.event.pull_request.base.sha || github.event.before }}": "base",
+    "${{ github.event.pull_request.head.sha || github.sha }}": "head",
+    "${{ github.event.pull_request.base.sha || github.event.before || inputs.arch_base_sha }}": "base",
+    "${{ github.workspace }}": "workspace"
+  },
+  "ambient": {"GITHUB_REPOSITORY":"repository","GITHUB_WORKSPACE":"workspace","RUNNER_TEMP":"scratch","GITHUB_OUTPUT":"output"},
+  "notAuthority": ["CI_SUCCESS","required","freeze","merge","done"]
+}
