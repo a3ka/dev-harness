@@ -835,9 +835,31 @@ done < "$TMP/docs"
 # ТОГО ЖЕ коммита; разрешение другого пути не годится. Проверка ОТДЕЛЬНАЯ от пар-списка:
 # строка данных о самом носителе разрешением НЕ является — носитель полномочия не
 # снимает защиту с себя сам.
-owner_file_commits="$(g log --format=%H --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv)"
+# ПЕРЕЧИСЛЕНИЕ НОСИТЕЛЯ — СТРОГИЙ SHA-ПРОТОКОЛ (контракт 228, Б-1):
+# `-s` ОБЯЗАТЕЛЕН: `--diff-merges=first-parent` включает печать патчей merge-коммитов
+# к %H, и патчные строки попадали бы в перечень носителей мусором — каждая no-op'ом
+# (rev-parse отказа: «fatal: ambiguous argument …»), но перечень обязан быть перечнем
+# КОММИТОВ, а не «строк, из которых выживают только похожие на хеш». Тот же флаг и та
+# же причина — в scripts/check_zones.sh и scripts/check_contract_frozen.sh.
+# `--diff-merges=first-parent` сохранён: merge-дельта носителя обязана пройти суд
+# носителем — своя строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ в теле ТОГО ЖЕ merge-коммита (И5);
+# дельта из суда НЕ исключается.
+# Протокол перечисления — тот же, что в быстром режиме ниже: строка записи = ПОЛНЫЙ
+# SHA коммита (40 hex sha1 либо 64 hex sha256); строка, которая не SHA, — не
+# идентичность коммита: судить её как коммит нельзя, и молчать о ней нельзя (сломанный
+# протокол перечисления — непроверенная история, а не «история без нарушений»).
+owner_log_rc=0
+owner_file_commits="$(g log --format=%H -s --no-renames --diff-merges=first-parent ustav/1..HEAD -- registry/owner-overrides.tsv 2>/dev/null)" || owner_log_rc=$?
+if [ "$owner_log_rc" -ne 0 ]; then
+  bad "перечисление коммитов носителя не читается (git log rc=$owner_log_rc): проверить невозможно — git fsck и повтор"
+  owner_file_commits=""
+fi
 while IFS= read -r owner_c; do
   [ -n "$owner_c" ] || continue
+  case "${#owner_c}:$owner_c" in
+    40:*|64:*) case "$owner_c" in *[!0-9a-f]*) bad "неверный коммит git log носителя: «$owner_c»"; continue ;; esac ;;
+    *) bad "неверный коммит git log носителя: «$owner_c»"; continue ;;
+  esac
   if ! razreshil "$owner_c" registry/owner-overrides.tsv; then
     bad "уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в ${owner_c:0:8}"
   fi
