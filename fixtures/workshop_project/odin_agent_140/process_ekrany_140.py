@@ -195,7 +195,29 @@ def main():
             return target.read_text() if target.is_file() else None
         result = run(['git', '-C', str(ROOT), 'show', CURRENT + ':' + path], ROOT, check=False)
         return result.stdout if result.returncode == 0 else None
+    def model_door():
+        """The battery's own reference door — a sha256-pinned carrier."""
+        p = HERE / 'model/zamok_predmeta.sh'
+        data = p.read_bytes()
+        src = json.loads((HERE / 'source.json').read_text(encoding='utf-8'))
+        pin = src['nositeli'].get('model/zamok_predmeta.sh')
+        if pin is None or hashlib.sha256(data).hexdigest() != pin:
+            raise ValueError('ORACLE_TAMPERED: sha256 of carrier model/zamok_predmeta.sh')
+        return data.decode('utf-8')
     hook, door, config = map(source, (HOOK, 'scripts/zamok_predmeta.sh', 'config/agent_models.json'))
+    baseline = args.model or args.stabs
+    if baseline:
+        # --model/--stabs: the MODEL world carries the model's own carriers —
+        # the reference screen (model/process_ekrany_140.ts) and the reference
+        # door (model/zamok_predmeta.sh, sha256-pinned). The published snapshot
+        # CURRENT predates 229: ITS door still refuses with the former format
+        # diagnoses (SUBJECT_NET_V_ZADANII and the like) while the cells
+        # require the merged BITYJ_VHOD, so a world built from that snapshot
+        # judged the publication lag instead of the subject. The flagless mode
+        # still judges the published current installation and --repo the
+        # assembled one (contract 140 §acceptance criterion 10: F --model and
+        # F --stabs → rc 0, BAD=0).
+        door = model_door()
     # 229 (Г-8): the door asks for the effective judges.policy through the
     # module scripts/judges_policy.py placed NEXT TO IT; that module reads the
     # policy data config/judges-policy.json and, when the repository carries a
@@ -336,7 +358,6 @@ def main():
         print(f'F0 {label} {name} {"OK" if ok else "KRASNO"} {reason}', flush=True)
         records.append({'label':label,'case':name,'ok':bool(ok),'argv':['node',str(driver),str(install/HOOK),str(eventfile),str(session)],'rc':result.returncode})
         return bool(ok)
-    baseline = args.model or args.stabs
     outcomes = [cell('baseline', 'model' if baseline else 'production', name, reference if baseline else None) for name in CASES]
     if args.stabs and all(outcomes):
         for label, (old, new, targets) in MUTATIONS.items():
