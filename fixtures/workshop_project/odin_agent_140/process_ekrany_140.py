@@ -188,7 +188,26 @@ def main():
         if args.repo:
             return (args.repo.resolve() / path).read_text()
         return git(ROOT, 'show', CURRENT + ':' + path) + '\n'
+    def source_optional(path):
+        """Installation file the published snapshot may not ship at all."""
+        if args.repo:
+            target = args.repo.resolve() / path
+            return target.read_text() if target.is_file() else None
+        result = run(['git', '-C', str(ROOT), 'show', CURRENT + ':' + path], ROOT, check=False)
+        return result.stdout if result.returncode == 0 else None
     hook, door, config = map(source, (HOOK, 'scripts/zamok_predmeta.sh', 'config/agent_models.json'))
+    # 229 (Г-8): the door asks for the effective judges.policy through the
+    # module scripts/judges_policy.py placed NEXT TO IT; that module reads the
+    # policy data config/judges-policy.json and, when the repository carries a
+    # profile, the existing resolver scripts/profile_resolver.sh. The install
+    # world ships that closure: without it the door dies on a missing module
+    # BEFORE it reads the task, so a spawn cell would judge that crash instead
+    # of the subject lock. The published snapshot CURRENT predates 229 and
+    # ships none of them: there the door never asks, so the world stays as it
+    # was (absent source → file not copied).
+    policy_module = source_optional('scripts/judges_policy.py')
+    policy_config = source_optional('config/judges-policy.json')
+    profile_resolver = source_optional('scripts/profile_resolver.sh')
     reference = (HERE / 'model/process_ekrany_140.ts').read_text()
     policy = (HERE / 'materialy/owner-decisions-f0-r0191.md').read_bytes()
     # All expectations, policies and input bytes are captured before any hook executes.
@@ -208,7 +227,12 @@ def main():
         base.mkdir(parents=True)
         install = base / 'install'
         for path, content in ((HOOK, hook), ('scripts/zamok_predmeta.sh', door),
-                              ('config/agent_models.json', config)):
+                              ('config/agent_models.json', config),
+                              ('scripts/judges_policy.py', policy_module),
+                              ('config/judges-policy.json', policy_config),
+                              ('scripts/profile_resolver.sh', profile_resolver)):
+            if content is None:
+                continue
             dest = install / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             if name != 'missing-install-config' or not path.startswith('config/'):
