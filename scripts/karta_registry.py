@@ -23,7 +23,8 @@
 # файла, OBJECT и первая строка решения (FAIL/accept) НЕ переписываются.
 # rc 0 — текст выдан; rc 1 — «KARTA_REGISTRY_INVALID: <причина>» в stdout (дверь
 # переносит сообщение в свой именованный отказ): реестр не читается, не проходит
-# схему, содержит дубли, либо нормализация не совпадает с исходным blob.
+# схему, содержит дубли, несёт элемент карты не как одну LF-строку, либо
+# нормализация не совпадает с исходным blob.
 import json
 from pathlib import Path
 import re
@@ -33,6 +34,21 @@ import sys
 HOME = Path(__file__).resolve().parents[1]
 POLICY = HOME / 'registry/karta-exceptions.json'
 SCHEMA = HOME / 'registry/karta-exceptions.schema.json'
+
+# 232 (Б-1): граница строки — ТОЛЬКО LF. Python считает разделителем строки ещё
+# CR, CRLF, VT, FF, FS/GS/RS, NEL, U+2028, U+2029: разбиение по ним выдаёт
+# карту, которой в исходных байтах нет (17 «К-NN» прячутся в одной LF-строке),
+# — это перекраска. Поэтому исходник и карта реестра режутся строго по '\n', а
+# элемент карты с иным разделителем — отказ.
+RAZDELITELY = '\r\x0b\x0c\x1c\x1d\x1e\x85' + chr(0x2028) + chr(0x2029)
+
+
+def stroki_lf(text):
+    """Строки текста — строго по LF ('\\n'); хвостовой LF — не строка."""
+    lines = text.split('\n')
+    if lines and lines[-1] == '':
+        lines.pop()
+    return lines
 
 
 def fail(why):
@@ -65,8 +81,12 @@ def normalize(body):
       «без изменений с вызова N, кроме X» → «без изменений с вызова N — кроме X»;
       «без изменений с вызова N; X»         → «без изменений с вызова N — X»;
       «чисто в измеренных границах — X»      → «чисто — X».
+
+    Граница строки — ТОЛЬКО LF (232, Б-1): иной разделитель строк Python
+    (CR, CRLF, VT, FF, FS/GS/RS, NEL, U+2028, U+2029) внутри исходной
+    К-строки означает, что это не строка карты, а спрятанные классы.
     """
-    lines = body.splitlines()
+    lines = stroki_lf(body)
     active = False
     result = []
     for line in lines:
@@ -76,6 +96,8 @@ def normalize(body):
         if line.startswith('## '):
             active = False
         if active and re.match(r'^К-[0-9]{2}: ', line):
+            if any(ch in line for ch in RAZDELITELY):
+                fail('source map line carries a non-LF line separator')
             line = re.sub(r'^(К-[0-9]{2}: без изменений с вызова [0-9]+)(?:, (?=кроме )|; )(.+)$',
                           r'\1 — \2', line)
             line = re.sub(r'^(К-[0-9]{2}: чисто) в измеренных границах( — .+)$', r'\1\2', line)
@@ -113,6 +135,13 @@ def main():
         if entry['blob'] in seen:
             fail('duplicate blob')
         seen.add(entry['blob'])
+        # 232 (Б-1): элемент карты — ровно одна строка LF. Иной разделитель
+        # строк внутри элемента (CR, CRLF, VT, FF, FS/GS/RS, NEL, U+2028,
+        # U+2029) — отказ: иначе карта прячет классы в одной строке.
+        for element in entry['map']:
+            if not isinstance(element, str) or '\n' in element \
+                    or any(ch in element for ch in RAZDELITELY):
+                fail('map element is not a single LF line')
     entry = next((x for x in entries if x['blob'] == blob), None)
     if entry is None:
         print(body, end='')
@@ -121,14 +150,14 @@ def main():
     # перекраска, смена ссылки, цели, хвоста или класса не наследуются.
     if entry['map'] != normalize(body):
         fail('normalization differs from deterministic source')
-    meta = next((x for x in body.splitlines() if x.startswith('СУД: ')), '')
+    lines = stroki_lf(body)
+    meta = next((x for x in lines if x.startswith('СУД: ')), '')
     current = re.search(r'(?:^|;)\s*вызов=([0-9]+)', meta)
     if current and str(int(current[1])) != entry['call']:
         fail('call changes numeric source')
     # Исторический нечисловой вызов получает адресную идентичность из реестра;
     # числовой вызов исходника заменять нельзя (проверка выше).
     effective = re.sub(r'(?<=; )вызов=[^;]*', 'вызов=' + entry['call'], meta, count=1)
-    lines = body.splitlines()
     start = lines.index('## Карта классов')
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith('## ')), len(lines))
     lines[start + 1:end] = [''] + entry['map']
