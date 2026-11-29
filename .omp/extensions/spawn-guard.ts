@@ -45,6 +45,25 @@
 // (NE_IZOLIROVAN, до START и любых записей). Требование на судей НЕ
 // распространяется.
 //
+// СПЕЦИАЛЬНЫЙ КОНТЕКСТ PROCESS-EKRANY (контракт 140, инвариант 1а; R0191) —
+// ИСКЛЮЧЕНИЕ к вызову двери: аутентифицированный экранный reviewer
+// PROCESS-EKRANY проходит БЕЗ вызова общего замка и БЕЗ записей его учёта;
+// обычное событие идёт через прежнюю дверь без изменения D9/D11/208,
+// изоляции, порядка и счёта. Запрос — самостоятельная строка `PROCESS=` в
+// задании (слово «Ф0»/цитата запросом НЕ являются); подлинность —
+// КОНЪЮНКЦИЯ ФАКТОВ, а не название: origin cwd = канонический Complior-mob,
+// fetched refs/remotes/origin/f0/<LINE> и HEAD cwd ОБА равны запрошенному
+// OBJECT, в дереве OBJECT ровно mode100644 blob опубликованных R-0136/R-0139
+// с точным pin POLICY, SESSION = basename живого ctx.sessionFile без .jsonl,
+// первый нетитульный runtime-record — session с cwd, realpath которого равен
+// cwd процесса и WORKTREE. Проверка идёт ПОСЛЕ алфавита 104 и проверки живых
+// корней, ДО создания event/state. Пакет со специальным запросом и числом
+// items ≠ 1 — PROCESS_EKRANY_PAKET целиком, без вызова двери и записей.
+// Реализация живёт здесь (расширение — единая точка перехвата
+// tool_call('task')); источник констант — эталон R0191
+// fixtures/workshop_project/odin_agent_140/model/process_ekrany_140.ts
+// (материал R-0136/R-0139: materialy/owner-decisions-f0-r0191.md).
+//
 // КОРНИ состояний — из ЖИВОГО контекста сессии omp (ctx.sessionManager.
 // getSessionFile(), прецедент wait-guard.ts): корень журналов — каталог
 // agent/sessions над файлом сессии; корень состояний (формула 028) — префикс
@@ -62,9 +81,9 @@
 // 1); двери в установке нет — предметного слоя в этой установке нет и вердикт
 // алфавита 104 остаётся в силе. Без этой оговорки `bash fixtures/_krasnye_104.sh`
 // → rc 1 (красны red_huk_task_spavna и red_huk_alfavit_ustanovki).
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Харнесные типы, не являющиеся ролями config/agent_models.json — замкнутый
@@ -205,6 +224,145 @@ function taskItems(input: unknown): TaskItem[] {
   return out;
 }
 
+// ── R0191: специальный контекст PROCESS-EKRANY (инвариант 1а) ──────────────
+// Константы — эталон R0191 (fixtures/workshop_project/odin_agent_140/model/
+// process_ekrany_140.ts:POLICY); материал опубликованных решений R-0136/R-0139
+// с точным pin — fixtures/workshop_project/odin_agent_140/materialy/
+// owner-decisions-f0-r0191.md. Три транспортные записи origin — сам канон
+// подлинности: слово «Ф0»/цитата подлинность не удостоверяют.
+const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';
+const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';
+const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';
+const EK_POLICY_PATH = 'docs/context/OWNER-DECISIONS-F0.md';
+const EK_POLICY_BLOB = '215246a1f0ddbe374797bc845dc8c5ea5aa65ff0';
+const EK_MODEL = 'openai-codex/gpt-6.1-sol';
+
+type EkranyDecision =
+  | { kind: 'ordinary' | 'pass' }
+  | { kind: 'block'; reason: string };
+
+// Решение по специальному контексту: 'ordinary' — обычное событие (дверь
+// дальше), 'pass' — подлинный экранный reviewer (пропуск без вызова двери и
+// без записей учёта), 'block' — именованный отказ.
+function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision {
+  const raw: unknown[] =
+    isObject(input) && Array.isArray(input.tasks) ? input.tasks : [input];
+  // Запрос — самостоятельная строка `PROCESS=`; цитата и слово «Ф0» запросом
+  // не являются. Любая строка `PROCESS=` выбирает проверку специального
+  // контекста (не молчаливый fallback при ошибке).
+  const requested = raw.filter((item) => {
+    if (!isObject(item)) return false;
+    const task = item.task;
+    if (typeof task !== 'string') return false;
+    return task.split('\n').some((line) => line.startsWith('PROCESS='));
+  });
+  if (requested.length === 0) return { kind: 'ordinary' };
+  const refuse = (code: string): EkranyDecision => ({
+    kind: 'block',
+    reason: `ОТКАЗ: ${code}`,
+  });
+  // Пакет со специальным запросом и числом items ≠ 1 — отказ целиком,
+  // независимо от позиции специального item; одноэлементные batch/flat
+  // эквивалентны.
+  if (raw.length !== 1) return refuse('PROCESS_EKRANY_PAKET');
+  const item = raw[0];
+  if (!isObject(item)) return refuse('PROCESS_EKRANY_KONTEKST');
+  const task = item.task;
+  if (typeof task !== 'string') return refuse('PROCESS_EKRANY_KONTEKST');
+  // Поле задания — РОВНО ОДНА самостоятельная строка `NAME=значение`;
+  // сравнения литеральные, LF — разделитель, TAB/CR/LF внутри значений
+  // исключены.
+  const field = (name: string, pattern: RegExp): string | null => {
+    const rows = task.split('\n').filter((line) => line.startsWith(`${name}=`));
+    if (rows.length !== 1) return null;
+    const value = rows[0].slice(name.length + 1);
+    return pattern.test(value) ? value : null;
+  };
+  if (field('PROCESS', /^PROCESS-EKRANY$/) === null) {
+    return refuse('PROCESS_EKRANY_KONTEKST');
+  }
+  // Роль и модель — из РЕАЛЬНОГО ПОЛЯ item (omp task wire schema), не из
+  // текста задания; модель R-0139 — из закреплённого POLICY.
+  const agent = item.agent;
+  const model = item.model;
+  if (agent !== 'reviewer' || model !== EK_MODEL) {
+    return refuse('PROCESS_EKRANY_MODEL');
+  }
+  const itemName = item.name;
+  if (typeof itemName !== 'string' || !/^[A-Za-z0-9._-]+$/.test(itemName)) {
+    return refuse('PROCESS_EKRANY_KONTEKST');
+  }
+  const object = field('OBJECT', /^[0-9a-f]{40}$/);
+  const line = field('LINE', /^L[0-9]+[a-z]?$/);
+  const branch = field('BRANCH', /^f0\/L[0-9]+[a-z]?$/);
+  const worktree = field('WORKTREE', /^\/[^\t\r\n]+$/);
+  const session = field('SESSION', /^[A-Za-z0-9._-]+$/);
+  if (
+    object === null ||
+    line === null ||
+    branch !== `f0/${line}` ||
+    worktree === null ||
+    session === null
+  ) {
+    return refuse('PROCESS_EKRANY_PIN');
+  }
+  try {
+    // Живой файл сессии — источник факта; заголовок session внутри сообщения
+    // свидетельством не является.
+    const records: unknown[] = readFileSync(sessionFile, 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => JSON.parse(line));
+    const header = records.find((value) => !isObject(value) || value.type !== 'title');
+    if (!isObject(header)) return refuse('PROCESS_EKRANY_SESSION');
+    const headerCwd = header.cwd;
+    const headerId = header.id;
+    if (
+      header.type !== 'session' ||
+      typeof headerId !== 'string' ||
+      basename(sessionFile) !== `${session}.jsonl` ||
+      typeof headerCwd !== 'string' ||
+      realpathSync(headerCwd) !== realpathSync(process.cwd()) ||
+      realpathSync(worktree) !== realpathSync(process.cwd())
+    ) {
+      return refuse('PROCESS_EKRANY_SESSION');
+    }
+    const git = (...args: string[]): string => {
+      const r = spawnSync('git', ['-C', process.cwd(), ...args], {
+        encoding: 'utf8',
+        timeout: 5000,
+      });
+      if (r.status !== 0) throw new Error('git unavailable');
+      return r.stdout.trim();
+    };
+    const remote = git('remote', 'get-url', 'origin');
+    if (![EK_REMOTE, EK_REMOTE_SSH, EK_REMOTE_SCP].includes(remote)) {
+      return refuse('PROCESS_EKRANY_REMOTE');
+    }
+    // Та же граница доверия, что у D9: FETCHED origin-view (никакого fetch,
+    // никакого wip-псевдонима); точный tip исключает старый опубликованный
+    // OBJECT. HEAD cwd — тот же OBJECT: носитель и канон сходятся.
+    if (
+      git('rev-parse', '--verify', `refs/remotes/origin/${branch}^{commit}`) !== object ||
+      git('rev-parse', '--verify', 'HEAD^{commit}') !== object
+    ) {
+      return refuse('PROCESS_EKRANY_OBJECT');
+    }
+    // Опубликованный policy-blob в ДЕРЕВЕ OBJECT: грязный checkout не
+    // источник, mode — ровно 100644.
+    if (
+      git('ls-tree', object, '--', EK_POLICY_PATH) !==
+      `100644 blob ${EK_POLICY_BLOB}\t${EK_POLICY_PATH}`
+    ) {
+      return refuse('PROCESS_EKRANY_POLICY');
+    }
+    return { kind: 'pass' };
+  } catch {
+    // Отсутствие/битый источник — отказ, не пропуск.
+    return refuse('PROCESS_EKRANY_NEDOSTUPEN');
+  }
+}
+
 // Именованная причина двери — первая непустая строка её stderr.
 function firstLine(text: string): string {
   for (const line of text.split('\n')) {
@@ -266,6 +424,16 @@ export default function register(pi: unknown): void {
       // Событие — во временный файл ВНУТРИ корня состояний: писатель —
       // процесс расширения (сессия вне null-allowlist на диск не пишет,
       // Н-85/Н-212). Файл удаляется сразу после суда.
+      //
+      // [R0191] Специальный контекст PROCESS-EKRANY (инвариант 1а) — слот
+      // ПОСЛЕ алфавита 104 и проверки живых корней, ДО создания event/state:
+      // подлинный экранный reviewer проходит БЕЗ вызова общего замка и без
+      // записей его учёта; обычное событие — обычное событие (дверь ниже).
+      const ekranyDecision = processEkranyGate(call.input, sessionFile);
+      if (ekranyDecision.kind === 'block') {
+        return { block: true, reason: ekranyDecision.reason };
+      }
+      if (ekranyDecision.kind === 'pass') return undefined;
       const eventFile = join(
         roots.sost,
         `.zamok140-event-${process.pid}-${Math.random().toString(36).slice(2)}.json`,
