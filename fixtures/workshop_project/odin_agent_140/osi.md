@@ -162,9 +162,9 @@ frozen 140/5 :46). Отказы изоляции, живого автора/ра
 | w04b-gluboko-broshennyj | оборван; 100000 мин; учёт без новых записей | rc 1 ZAMOK_BROSHEN; нет RELEASE/START, занятие прежнего |
 | w05-osvobodit-broshennyj | оборван; --osvobodit | rc 0 + RELEASE; повтор rc 0 |
 | w06-osvobodit-zhivoj | бежит; --osvobodit | rc 1 ZAMOK_ZHIV |
-| w07-subject-net | форма | rc 1 SUBJECT_NET_V_ZADANII |
-| w08-subject-vne-grammatiki | форма 1404 | rc 1 SUBJECT_NET_V_ZADANII |
-| w09-imja-net | форма | rc 1 IMJA_NET |
+| w07-subject-net | форма | rc 1 BITYJ_VHOD |
+| w08-subject-vne-grammatiki | форма 1404 | rc 1 BITYJ_VHOD |
+| w09-imja-net | форма | rc 1 BITYJ_VHOD |
 | w10-pauza | реестр ПАУЗА | rc 1 PAUZA_VLADELTSA |
 | w11-scout-propusk | роль вне классов | rc 0 PROPUST, записей нет |
 | w12-arbiter-propusk | арбитр процесса | rc 0 PROPUST |
@@ -189,7 +189,7 @@ frozen 140/5 :46). Отказы изоляции, живого автора/ра
 | s01-sudja-posle-yield | судья; автор сдал; OBJECT== | rc 0 + судейское занятие |
 | s02-kritik-pri-zhivom-rabochem | судья; рабочий бежит | rc 1 RABOCHIJ_ZHIV |
 | s03-object-rashoditsja | OBJECT чужой | rc 1 OBJECT_RASHODITSJA |
-| s04-object-net | OBJECT нет | rc 1 OBJECT_OTSTUTSVUET |
+| s04-object-net | OBJECT нет | rc 1 BITYJ_VHOD |
 | s05-vtoroj-sudja-zhiv | живой судья | rc 1 SUDJA_ZHIV |
 | s06-object-uzhe-suzhen | та же роль + тот же sha | rc 1 OBJECT_UZHE_SUZHEN |
 | s07-ispravitelnyj-novyj-object | новая роль/новый sha | rc 0 |
@@ -199,7 +199,7 @@ frozen 140/5 :46). Отказы изоляции, живого автора/ра
 | s11-obychnyj-bez-adv | обычный | rc 0 |
 | s12-vetka-nedostupna | ветка утеряна | rc 1 VETKA_NEDOSTUPNA |
 | s13-klass-riska-net | строки риска нет | rc 1 KLASS_RISKA_NET |
-| s14-pin-rashozhdenie | пин ≠ предмет | rc 1 RASHOZHDENIE_PINA |
+| s14-pin-rashozhdenie | пин ≠ предмет | rc 1 BITYJ_VHOD |
 | s22-avtor-zhiv-bez-zamka | автор бежит; замок снят вручную | rc 1 AVTOR_ESHCHO_RABOTAET (журнал) |
 | s23-klass-riska-konflikt-ab | два файла: обычный + рисковый | rc 1 KLASS_RISKA_NET |
 | s24-klass-riska-konflikt-ba | два файла: рисковый + обычный (обратный порядок) | rc 1 KLASS_RISKA_NET |
@@ -237,11 +237,11 @@ frozen 140/5 :46). Отказы изоляции, живого автора/ра
 | u01-uchet-svod | учёт состояний | UCHET-строки + GRP harness 2/3 |
 | u02-uchet-pust | пустой учёт | только GRP 0/3 0/3 0/3 |
 | g01-prefiks-kollizija | XSUBJECT | rc 1 SUBJECT_NET (якорь) |
-| g02-dve-stroki-subject | инъекция второй строкой | rc 1 SUBEKT_DVA_V_ZADANII |
-| g03-tab-v-imeni | разделитель в имени | rc 1 IMJA_NET |
+| g02-dve-stroki-subject | инъекция второй строкой | rc 1 BITYJ_VHOD |
+| g03-tab-v-imeni | разделитель в имени | rc 1 BITYJ_VHOD |
 | g04-bityj-vhod | три формы битого | rc 1 BITYJ_VHOD (не молча) |
 | g05-samo-prolozhenie | собственный предмет 140 | rc 0 (механизм себе не мешает) |
-| g06-podstroka-pina | пин подстрокой | rc 1 PIN_NET (якорь) |
+| g06-podstroka-pina | пин подстрокой | rc 1 BITYJ_VHOD (якорь) |
 | w31-otkaz-bez-fajla-ucheta | нет файла; isolated отсутствует | rc 1 NE_IZOLIROVAN, снимок долговечных файлов неизменён |
 | w32-pervyj-start-sozdaet-uchet | нет файла; isolated=true | rc 0, собственные START и занятие |
 | w33-neobychnyj-uchet-do-zanjatija | каталог вместо учёта | rc 2 «учёт не создать», занятия нет |
@@ -269,7 +269,7 @@ zashchita_main_104; omp не нужен, корни — из подложног�
 |---|---|---|
 | p01-int-dubl-rabochego | дубль живого рабочего через tool_call (приёмка 5а) | block RABOCHIJ_ZHIV |
 | p02-int-sudja-do-yield | судья до yield автора (класс свидетеля критика) | block RABOCHIJ_ZHIV |
-| p03-int-sudja-bez-object | судья без OBJECT= (приёмка 5б) | block OBJECT_OTSTUTSVUET |
+| p03-int-sudja-bez-object | судья без OBJECT= (приёмка 5б) | block BITYJ_VHOD |
 | p04-int-object-rashoditsja | OBJECT ≠ tip ветки автора | block OBJECT_RASHODITSJA |
 | p05-int-porjadok-adv-rev | рисковый: ревьюер раньше адверсария | block ADVERSARIJ_DO_REVJUERA |
 | p06-int-limit-harness | лимит harness 3/3 занято (слово владельца 2026-10-28) | block LIMIT_GRUPPY |
