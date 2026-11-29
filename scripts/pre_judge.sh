@@ -6,11 +6,12 @@
 # утечки ПЕРЕД КАЖДЫМ спавном судьи; fast-forward'ит основной чекаут после
 # fetch; проверяет границу судейского вердикта; требует чистоты archive/*.
 #
-# ВЫЗОВ (грамматика argv замкнута, четыре формы):
+# ВЫЗОВ (грамматика argv замкнута, пять форм):
 #   bash scripts/pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T]
 #   bash scripts/pre_judge.sh sync-main --repo R
 #   bash scripts/pre_judge.sh verdict   --repo R --file V
 #   bash scripts/pre_judge.sh archive   --repo R
+#   bash scripts/pre_judge.sh setup     --repo R --object O --subject N --role ROLE
 #
 # Коды возврата:
 #   0 — преддверие готово. Машинный вывод — stdout (OBJECT=, RUNTIME_WORKTREE=,
@@ -20,6 +21,12 @@
 #        готовая команда или пояснение (никогда в той же строке).
 #   2 — нечем проверить (NOT_IMPLEMENTED): нет git/bash, нет репозитория, нет
 #        детектора утечки, git не отдал нужный ref. Фиктивного зелёного не бывает.
+#
+# ФОРМА setup (контракт 229, Г-1) — отдельная ветка: своя грамматика argv и свои
+# коды. Готовая среда — stdout в три строки (OBJECT=, JUDGE_SCRATCH=,
+# JUDGE_BRANCH=); отказ hook — rc 2 с «БЛОК-СРЕДЫ: hooks.judgeSetup rc=<rc>»
+# (среда, не дефект продукта); неверный OBJECT/ветка/роль/предмет — rc 1 с
+# «POLICY_INVALID: <причина>».
 #
 # ИМЕНОВАННЫЕ ОТКАЗЫ (rc 1):
 #   NE_POLNYJ_VHOD        — неполный/некорректный вход: нет --branch/--sostojanie/
@@ -57,6 +64,18 @@ set -uo pipefail
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES
 
+# 229 (Г-1): новая форма `setup` — подготовка среды судьи В ЕГО СОБСТВЕННОЙ
+# копии (HEAD=OBJECT, ветка wip/NNN/роль, JUDGE_SCRATCH=<копия>/tmp/j, запуск
+# hooks.judgeSetup). Исполнение — argv-массивом в scripts/judges_policy.py
+# (политика и учёт — данные, конфиг один); отказ hook — rc 2 с БЛОК-СРЕДЫ.
+# Ветка стоит ДО разбора argv: её грамматика — argv самого setup, а не общий
+# разбор преддверия. Нулевой hook rc — готовая среда (stdout: OBJECT=,
+# JUDGE_SCRATCH=, JUDGE_BRANCH=).
+if [ "${1:-}" = setup ]; then
+  shift
+  exec python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" setup "$@"
+fi
+
 # ── грамматика отказа ────────────────────────────────────────────────────────
 # Первая строка отказа несёт ТОЛЬКО код: «ОТКАЗ: <КОД>». Пояснение и готовая
 # команда — следующими строками (иначе код перестаёт быть разбираемым).
@@ -81,6 +100,7 @@ usage() {
   pre_judge.sh sync-main --repo R
   pre_judge.sh verdict   --repo R --file V
   pre_judge.sh archive   --repo R
+  pre_judge.sh setup     --repo R --object O --subject N --role ROLE
 rc 0 — преддверие готово; rc 1 — именованный отказ; rc 2 — нечем проверить.
 USAGE
   exit 2
