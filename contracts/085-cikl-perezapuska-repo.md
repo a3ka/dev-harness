@@ -20,6 +20,10 @@
 отсутствовала — добавлена v2 по норме слова владельца 2026-10-24).
 
 КОНТЕКСТ: docs/owner/2026-11-17-remonty-avtonomnost-plan.md (слово владельца 2026-11-17), ops/server/user/orch-loop, ops/server/README.md, fixtures/ops_server/red_cikl_perezapuska_085.sh, fixtures/ops_server/cikl_085/stancija.orch-loop, roles/orchestrator.md (стартап-протокол; §Автоперезапуск orch-loop и два слота), registry/plan.tsv, registry/pauzy.tsv, scripts/lib_plan.sh (p84_render_handoff_block)
+СДАЧА: fixtures/ops_server/cikl_085/SDACHA.md
+
+ПРЕДПОСЫЛКИ:
+- setting bash, git, python3, jq и действующая среда батареи 085; документальная дельта не вводит новых secrets/variables/environments и не меняет настройки CI.
 
 ## Существующее
 
