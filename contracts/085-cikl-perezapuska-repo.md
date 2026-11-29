@@ -411,6 +411,8 @@ NABLIUDENIA_ARCHITECT.md — коммитом в main (арбитраж merge-wi
 
 РАБОТА НЕ РАЗДАЁТСЯ: установка строки MSG v2 на станцию (`bash ops/server/install.sh user`, root-часть не меняется) — консультант по слову владельца; указатель HANDOFF (k7 074) — оркестратор. CI-шаг батареи 085 уже подключён (`check:cikl-perezapuska-085-family-selftest`, registry/ci-steps.tsv:75) — редакция реестра не нужна; окно красноты шага до реализации — Остаточный риск.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/085-cikl-perezapuska-repo.md
+
 ## ПРОВОДКА
 
 ПРОВОДКА:
