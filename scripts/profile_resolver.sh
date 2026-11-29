@@ -1163,7 +1163,11 @@ _judges="$(jq -nc --slurpfile r "$REPO_JSON_FD" --slurpfile p "$PROJECT_JSON_FD"
   if ($r[0].judges // {} | has("policy")) then {"judges.policy":{value:$r[0].judges.policy,origin:"repo"}}
   elif ($p[0].defaults.judges // {} | has("policy")) then {"judges.policy":{value:$p[0].defaults.judges.policy,origin:"project"}}
   else {} end')"
-MERGED="$(jq -nc --argjson old "$MERGED" --argjson judges "$_judges" '$old + $judges')"
+# Большой MERGED идёт в jq ЧЕРЕЗ stdin, а не через argv: свыше ARG_MAX
+# `--argjson old "$MERGED"` даёт «jq: Argument list too long» (замер 229: sweep
+# nul_istochnika_153). Семантика слияния та же — jq складывает объекты: значение
+# правого перекрывает левое, порядок ключей — левый, затем новые из правого.
+MERGED="$(printf '%s' "$MERGED" | jq -c --argjson judges "$_judges" '. + $judges')"
 # Форма hooks.judgeSetup — argv-массив строк (Г-1). Сам ключ относится к потоку
 # 227; здесь — аддитивный контроль формы поверх его шва, второй читатель ключа
 # не заводится.
@@ -1172,7 +1176,8 @@ _hook="$(jq -nc --slurpfile r "$REPO_JSON_FD" --slurpfile p "$PROJECT_JSON_FD" '
  elif ($p[0].defaults.hooks // {} | has("judgeSetup")) then {"hooks.judgeSetup":{value:$p[0].defaults.hooks.judgeSetup,origin:"project"}}
  else {} end')"
 printf '%s' "$_hook" | jq -e 'all(.[]; (.value|type)=="array" and (.value|length)>0 and all(.value[]; type=="string" and (contains("\u0000")|not)))' >/dev/null || die_p 'hooks.judgeSetup: argv required'
-MERGED="$(jq -nc --argjson old "$MERGED" --argjson hook "$_hook" '$old + $hook')"
+# Тот же шов: MERGED — через stdin (см. выше про ARG_MAX), слияние — то же.
+MERGED="$(printf '%s' "$MERGED" | jq -c --argjson hook "$_hook" '. + $hook')"
 
 _BAD_KIND_ROW="$(printf '%s' "$MERGED" | jq -r '
   if .contextPack and (.contextPack.value|type)=="object" and (.contextPack.value.rows|type)=="array"

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# НЕ БАРЬЕР: модуль данных и учёта (контракт 229, Г-1…Г-9), а не дверь: право
+# владения, атомарность и проверки OBJECT остаются в scripts/zamok_predmeta.sh,
+# среда судьи — в scripts/pre_judge.sh; приёмка предмета — батарея
+# fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh, а не этот
+# модуль; коды возврата перечислены в докстринге ниже.
 """Политика судей: данные и учёт (контракт 229, Г-1…Г-9).
 
 Модуль НЕ дверь: право владения, атомарность и проверки OBJECT остаются в
@@ -13,6 +18,13 @@ scripts/zamok_predmeta.sh. Здесь только источник чисел (
   * предупреждение Г-4 — НЕ отказ: rc 0, запись JUDGES_POLICY_WARNING в тот же
     журнал и самостоятельная диагностика; запрос арбитра — не accept и не
     модельный вызов.
+
+Коды возврата: 0 — успех (значение/счёт/среда готовы),
+                1 — именованный отказ (JUDGE_SETUP_INPUT, JUDGE_OBJECT_MISMATCH,
+                    JUDGE_BRANCH_MISMATCH, JUDGE_SCRATCH_OUTSIDE, JUDGE_PROFILE,
+                    POLICY_INVALID),
+                2 — NOT_IMPLEMENTED (нет jsonschema) либо БЛОК-СРЕДЫ (непустой
+                    rc hooks.judgeSetup).
 """
 import argparse
 import json
