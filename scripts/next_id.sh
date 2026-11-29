@@ -494,10 +494,541 @@ project_paths_resolve() {
        roadmap:$roadmap,forks:$forks,sourceCanon:$source_canon}'
 }
 
+# ── КОНТРАКТ 168: ЖУРНАЛ ИЗМЕНЕНИЙ ОБЩИХ МЕХАНИЗМОВ ─────────────────────────
+#
+# ЗАЧЕМ. Общий механизм (scripts/*.sh) меняется, а проект, который его
+# использует, об этом не узнаёт: HANDOFF — не канал передачи новых правил.
+# Поэтому источник истины — ЖУРНАЛ СТАНЦИИ `registry/mechanism-changes.tsv`
+# (append-only) плюс ИНДЕКС зарегистрированных проектов
+# `registry/project-mechanisms.tsv` (projectId<TAB>script). Проект объявляет
+# фактически используемые общие скрипты у себя в
+# `<workflowPaths.registry>/mechanisms.tsv`, а признанные записи — в
+# `<workflowPaths.registry>/mechanism-notices.ack`.
+#
+# РАЗБОР ОДИН. Вся грамматика журнала, индекса, usage и ack живёт ЗДЕСЬ; все
+# писатели (make_task / done_contract / land_agent / land_project) берут
+# разбор отсюда. Второй разбор того же формата — две правки одной грамматики
+# (прецедент `parse_artifact_basename`: находка 5 второго круга — два разбора
+# одного имени разошлись молча).
+#
+# ФОРМАТЫ (грамматика закрыта).
+#   журнал: заголовок ровно
+#     record_id<TAB>date<TAB>contract<TAB>affected_scripts<TAB>change<TAB>correct_invocation
+#     далее — самостоятельные строки с шестью НЕПУСТЫМИ полями; record_id —
+#     целое без ведущих нулей, строго возрастающее (у записи не ноль);
+#     date — календарно валидная YYYY-MM-DD; contract — ровно три цифры;
+#     affected_scripts — список путей scripts/*.sh через запятую (без пустых
+#     элементов); change/correct_invocation — непустой UTF-8 без TAB/CR/LF.
+#   индекс: заголовок ровно `projectId<TAB>script`; далее пары.
+#   usage:  заголовок ровно `script`; далее по одному пути.
+#   ack:    ОДНО десятичное целое (0 — «ничего не признано»).
+#
+# ПОМЕХИ, КОТОРЫЕ ПАРСЕР ОБЯЗАН ОТЛОВИТЬ: неполная/лишняя колонка, дубль
+# ключа, обрыв строки без завершающего LF, негодная дата, пустой элемент
+# списка скриптов, CR в поле, ведущий ноль в record_id/ack. Сравнение двух
+# недоверенных значений (projectId, script, contract) — ЛИТЕРАЛЬНОЕ: ни
+# regex, ни glob по значению.
+#
+# ОТКАЗЫ (именованные, на stderr; stdout пуст):
+#   NOTICE_ACK_INVALID      — ack отсутствует или не десятичное целое;
+#   NOTICE_USAGE_INVALID    — usage отсутствует при признанном ack либо не по
+#                             грамматике;
+#   NOTICE_LEDGER_INVALID   — журнал не по грамматике;
+#   MECHANISM_USAGE_INVALID — индекс станции не по грамматике;
+#   MECHANISM_USAGE_DRIFT   — зарегистрированный проект объявил usage, не
+#                             совпадающий с индексом станции;
+#   MECHANISM_NOTICE_MISSING:<путь> — изменён используемый скрипт, а записи
+#                             с тем же именем script и номером контракта в
+#                             журнале нет;
+#   NOT_IMPLEMENTED         — судить нечем: журнал станции недоступен (бриф)
+#                             либо индекс зарегистрированных проектов пуст/
+#                             отсутствует (сверка sync). Это НЕ тихое разрешение.
+_PM_TAB=$'\t'
+_PM_LF=$'\n'
+_PM_CR=$'\r'
+
+# _pm_script_ok <путь> — 0, если путь по грамматике `scripts/<…>.sh`
+# (алфавит без пробелов, без сегментов `.`/`..`).
+_pm_script_ok() {
+  local p="${1:-}" head rest seg oldifs
+  case "$p" in
+    scripts/*.sh) ;;
+    *) return 1 ;;
+  esac
+  case "$p" in *[!A-Za-z0-9_./-]*) return 1 ;; esac
+  head="${p%.sh}"
+  [ "$head" != "$p" ] || return 1
+  case "$head" in scripts/?*) ;; *) return 1 ;; esac
+  rest="${head#scripts/}"
+  oldifs="$IFS"; IFS='/'
+  for seg in $rest; do
+    case "$seg" in
+      .|..) IFS="$oldifs"; return 1 ;;
+    esac
+  done
+  IFS="$oldifs"
+  return 0
+}
+
+# _pm_split_char <разделитель> <строка> — раскладывает строку в массив _PM_F.
+# Разделитель НЕ пробельный: тогда пустые поля сохраняются («a<TAB><TAB>b» —
+# три поля, а не два; с TAB в IFS bash схлопывает пустые поля).
+_pm_split_char() {
+  local sep="${1:-}" rest="${2:-}" field
+  _PM_F=()
+  while :; do
+    if [ "${rest#*"$sep"*}" != "$rest" ]; then
+      field="${rest%%"$sep"*}"
+      rest="${rest#*"$sep"}"
+    else
+      field="$rest"
+      rest=""
+    fi
+    _PM_F+=("$field")
+    [ -n "$rest" ] || break
+  done
+}
+
+# _pm_read_lines <файл> — _PM_LINES: строки файла без завершающего LF.
+# rc 1 — файл нечитаем или оборван без завершающего LF (обрыв строки).
+_pm_read_lines() {
+  local file="${1:-}" line
+  _PM_LINES=()
+  [ -f "$file" ] || return 1
+  while :; do
+    if IFS= read -r line; then
+      _PM_LINES+=("$line")
+    else
+      [ -z "$line" ] || return 1
+      break
+    fi
+  done < "$file"
+  return 0
+}
+
+# _pm_date_ok <дата> — 0, если календарно валидная ISO YYYY-MM-DD
+_pm_date_ok() {
+  local d="${1:-}" y m dd max
+  case "$d" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
+    *) return 1 ;;
+  esac
+  y="${d:0:4}"; m="${d:5:2}"; dd="${d:8:2}"
+  case "$m" in
+    01|03|05|07|08|10|12) max=31 ;;
+    04|06|09|11) max=30 ;;
+    02) max=28 ;;
+    *) return 1 ;;
+  esac
+  if [ "$m" = "02" ] \
+    && [ $((10#$y % 4)) -eq 0 ] \
+    && { [ $((10#$y % 100)) -ne 0 ] || [ $((10#$y % 400)) -eq 0 ]; }; then
+    max=29
+  fi
+  [ "$((10#$dd))" -ge 1 ] && [ "$((10#$dd))" -le "$max" ] || return 1
+  return 0
+}
+
+# _pm_ledger_parse <файл> — _PM_LEDGER: строки записей журнала (исходные строки).
+# rc 1 — журнал не по грамматике.
+_pm_ledger_parse() {
+  local file="${1:-}" prev=0 i line
+  local f_id f_date f_contract f_scripts f_change f_inv s
+  _PM_LEDGER=()
+  _pm_read_lines "$file" || return 1
+  [ "${#_PM_LINES[@]}" -ge 1 ] || return 1
+  [ "${_PM_LINES[0]}" = "record_id${_PM_TAB}date${_PM_TAB}contract${_PM_TAB}affected_scripts${_PM_TAB}change${_PM_TAB}correct_invocation" ] \
+    || return 1
+  for (( i=1; i<${#_PM_LINES[@]}; i++ )); do
+    line="${_PM_LINES[$i]}"
+    _pm_split_char "$_PM_TAB" "$line"
+    [ "${#_PM_F[@]}" -eq 6 ] || return 1
+    f_id="${_PM_F[0]}"; f_date="${_PM_F[1]}"; f_contract="${_PM_F[2]}"
+    f_scripts="${_PM_F[3]}"; f_change="${_PM_F[4]}"; f_inv="${_PM_F[5]}"
+    case "$f_id" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$f_id" != "0" ] || return 1
+    case "$f_id" in 0*) return 1 ;; esac
+    [ "${#f_id}" -le 18 ] || return 1
+    [ "$((10#$f_id))" -gt "$prev" ] || return 1
+    prev="$((10#$f_id))"
+    _pm_date_ok "$f_date" || return 1
+    case "$f_contract" in [0-9][0-9][0-9]) ;; *) return 1 ;; esac
+    [ -n "$f_scripts" ] || return 1
+    _pm_split_char ',' "$f_scripts"
+    for s in "${_PM_F[@]}"; do
+      _pm_script_ok "$s" || return 1
+    done
+    [ -n "$f_change" ] || return 1
+    [ -n "$f_inv" ] || return 1
+    case "${f_change}${f_inv}" in *"$_PM_CR"*) return 1 ;; esac
+    _PM_LEDGER+=("$line")
+  done
+  return 0
+}
+
+# _pm_index_parse <файл> — _PM_INDEX_ROWS: строки «projectId<TAB>script».
+# rc 1 — индекс не по грамматике.
+_pm_index_parse() {
+  local file="${1:-}" i line pid script seen
+  _PM_INDEX_ROWS=()
+  _pm_read_lines "$file" || return 1
+  [ "${#_PM_LINES[@]}" -ge 1 ] || return 1
+  [ "${_PM_LINES[0]}" = "projectId${_PM_TAB}script" ] || return 1
+  for (( i=1; i<${#_PM_LINES[@]}; i++ )); do
+    line="${_PM_LINES[$i]}"
+    _pm_split_char "$_PM_TAB" "$line"
+    [ "${#_PM_F[@]}" -eq 2 ] || return 1
+    pid="${_PM_F[0]}"; script="${_PM_F[1]}"
+    case "$pid" in ''|*[!A-Za-z0-9_-]*) return 1 ;; esac
+    _pm_script_ok "$script" || return 1
+    for seen in "${_PM_INDEX_ROWS[@]+"${_PM_INDEX_ROWS[@]}"}"; do
+      [ "$seen" = "$pid${_PM_TAB}${script}" ] && return 1
+    done
+    _PM_INDEX_ROWS+=("$pid${_PM_TAB}${script}")
+  done
+  return 0
+}
+
+# _pm_usage_parse <файл> — _PM_USAGE: пути объявленных скриптов.
+# rc 1 — usage не по грамматике.
+_pm_usage_parse() {
+  local file="${1:-}" i line script seen
+  _PM_USAGE=()
+  _pm_read_lines "$file" || return 1
+  [ "${#_PM_LINES[@]}" -ge 1 ] || return 1
+  [ "${_PM_LINES[0]}" = "script" ] || return 1
+  for (( i=1; i<${#_PM_LINES[@]}; i++ )); do
+    line="${_PM_LINES[$i]}"
+    _pm_split_char "$_PM_TAB" "$line"
+    [ "${#_PM_F[@]}" -eq 1 ] || return 1
+    script="${_PM_F[0]}"
+    _pm_script_ok "$script" || return 1
+    for seen in "${_PM_USAGE[@]+"${_PM_USAGE[@]}"}"; do
+      [ "$seen" = "$script" ] && return 1
+    done
+    _PM_USAGE+=("$script")
+  done
+  return 0
+}
+
+# _pm_project_id <корень> — projectId профиля (пусто, если профиля нет).
+# Источник — тот же резолвер профиля, что и пути; второго источника
+# идентичности не заводим.
+_pm_project_id() {
+  local root="${1:-}" lib_dir resolver out
+  lib_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)" || return 0
+  resolver="$lib_dir/profile_resolver.sh"
+  [ -x "$resolver" ] || return 0
+  out="$(HARNESS_PROJECT_LAYER_ROOT="${HARNESS_PROJECT_LAYER_ROOT:-$root}" bash "$resolver" --repo "$root" 2>/dev/null)" || return 0
+  printf '%s' "$out" | jq -r '.projectId.value // empty' 2>/dev/null || true
+}
+
+# _pm_contract_number <корень> <ветка> — номер контракта, под которым
+# приземляется ветка. Основание — соглашение станции wip/<NNN>/<автор> ПЛЮС
+# живая заморозка этого контракта в репозитории: заморозка доказывает, что
+# контракт существует. Если у ветки своей заморозки нет, предмет — единственный
+# замороженный контракт репозитория (проектная нумерация ветки и контракта не
+# обязана совпадать). rc 1 — номер не определён.
+_pm_contract_number() {
+  local root="${1:-}" branch="${2:-}" nnn="" frozen all count
+  case "$branch" in
+    wip/[0-9][0-9][0-9]/*) nnn="${branch#wip/}"; nnn="${nnn%%/*}" ;;
+  esac
+  if [ -n "$nnn" ]; then
+    frozen="$(cd "$root" && git tag -l "frozen/contracts/$nnn/*" 2>/dev/null | LC_ALL=C sort -V | tail -n 1)"
+    if [ -n "$frozen" ]; then printf '%s' "$nnn"; return 0; fi
+  fi
+  all="$(cd "$root" && git for-each-ref --format='%(refname)' 'refs/tags/frozen/contracts/' 2>/dev/null \
+    | awk -F/ '/^refs\/tags\/frozen\/contracts\// { print $5 }' | sort -u)"
+  count="$(printf '%s\n' "$all" | grep -c . || true)"
+  if [ "$count" = "1" ]; then
+    printf '%s' "$all"
+    return 0
+  fi
+  [ -n "$nnn" ] && { printf '%s' "$nnn"; return 0; }
+  return 1
+}
+
+# _pm_index_scripts <projectId> — скрипты, объявленные индексом для проекта.
+_pm_index_scripts() {
+  local pid="${1:-}" row
+  _PM_INDEX_SCRIPTS=()
+  for row in "${_PM_INDEX_ROWS[@]+"${_PM_INDEX_ROWS[@]}"}"; do
+    case "$row" in
+      "$pid${_PM_TAB}"*) _PM_INDEX_SCRIPTS+=("${row#*"$_PM_TAB"}") ;;
+    esac
+  done
+}
+
+# _pm_ledger_covers <контракт> <скрипт> — 0, если в журнале есть запись с тем
+# же номером контракта И тем же именем скрипта. Совпадение только с
+# исторической строкой ДРУГОГО контракта не засчитывается.
+_pm_ledger_covers() {
+  local contract="${1:-}" script="${2:-}" line c scripts s
+  for line in "${_PM_LEDGER[@]+"${_PM_LEDGER[@]}"}"; do
+    _pm_split_char "$_PM_TAB" "$line"
+    c="${_PM_F[2]}"; scripts="${_PM_F[3]}"
+    [ "$c" = "$contract" ] || continue
+    _pm_split_char ',' "$scripts"
+    for s in "${_PM_F[@]}"; do
+      [ "$s" = "$script" ] && return 0
+    done
+  done
+  return 1
+}
+
+# _pm_drift_check <projectId> — 0, если usage проекта совпадает с индексом
+# станции; 1 — расхождение (MECHANISM_USAGE_DRIFT). Сравнение ЛИТЕРАЛЬНОЕ.
+_pm_drift_check() {
+  local pid="${1:-}" idx_script own_script found
+  _pm_index_scripts "$pid"
+  for idx_script in "${_PM_INDEX_SCRIPTS[@]+"${_PM_INDEX_SCRIPTS[@]}"}"; do
+    found=0
+    for own_script in "${_PM_USAGE[@]+"${_PM_USAGE[@]}"}"; do
+      [ "$own_script" = "$idx_script" ] && { found=1; break; }
+    done
+    [ "$found" = "1" ] || return 1
+  done
+  for own_script in "${_PM_USAGE[@]+"${_PM_USAGE[@]}"}"; do
+    found=0
+    for idx_script in "${_PM_INDEX_SCRIPTS[@]+"${_PM_INDEX_SCRIPTS[@]}"}"; do
+      [ "$idx_script" = "$own_script" ] && { found=1; break; }
+    done
+    [ "$found" = "1" ] || return 1
+  done
+  return 0
+}
+
+# project_mechanism_notices <команда> [<аргументы>…]
+#
+#   brief <корень-проекта> <корень-станции> <реестр-проекта>
+#       Печатает в stdout ПОЛНЫЕ строки `NOTICE<TAB>…` непринятых записей
+#       журнала: запись с id строго больше ack проекта И с пересечением
+#       affected_scripts ∩ usage проекта. Порядок — из реестра. stdout пуст
+#       при отказе.
+#
+#   gate <корень-станции> <корень-проекта> <реестр-проекта> <NNN> <скрипт>…
+#       Для каждого ИЗМЕНЁННОГО скрипта, который проект объявил используемым,
+#       требуется запись журнала с тем же именем script И с номером контракта
+#       NNN. Нет записи — rc 1 `MECHANISM_NOTICE_MISSING:<скрипт>`.
+#
+#   sync <корень-станции> <корень-проекта> <реестр-проекта>
+#       Сверка usage проекта с индексом станции (акт синхронизации): пустой
+#       или отсутствующий индекс — NOT_IMPLEMENTED (сверять нечем, и это НЕ
+#       зелёный исход); зарегистрированный проект с расхождением —
+#       MECHANISM_USAGE_DRIFT.
+#
+# Коды возврата: 0 — ок; 1 — именованный отказ; 2 — NOT_IMPLEMENTED.
+project_mechanism_notices() {
+  local cmd="${1:-}"
+  [ $# -gt 0 ] && shift
+  case "$cmd" in
+    brief) _pm_notices_brief "$@" ;;
+    gate)  _pm_notices_gate "$@" ;;
+    sync)  _pm_notices_sync "$@" ;;
+    *) printf 'project_mechanism_notices: команда вне алфавита: %s\n' "$cmd" >&2; return 2 ;;
+  esac
+}
+
+# _pm_notices_brief <корень-проекта> <корень-станции> <реестр-проекта>
+_pm_notices_brief() {
+  local project_root="${1:-}" station_root="${2:-}" registry="${3:-}"
+  local usage_file="$registry/mechanisms.tsv"
+  local ack_file="$registry/mechanism-notices.ack"
+  local ledger_file="$station_root/registry/mechanism-changes.tsv"
+  local index_file="$station_root/registry/project-mechanisms.tsv"
+  local ack_content line id scripts s pending project_id local_usage
+
+  # Разборы обнуляются явно: значения ПРОШЛОГО разбора в том же процессе не
+  # должны подменять решение (библиотеку можно звать дважды).
+  _PM_LEDGER=(); _PM_INDEX_ROWS=(); _PM_USAGE=()
+
+  # ── ЛЕНТА ПРОЕКТА: usage + ack ────────────────────────────────────────────
+  if [ ! -f "$usage_file" ]; then
+    if [ -f "$ack_file" ]; then
+      printf 'NOTICE_USAGE_INVALID: usage отсутствует при признанном ack: %s\n' "$usage_file" >&2
+      return 1
+    fi
+    # Ленты нет: проект не объявляет используемых общих механизмов — нечего
+    # уведомлять. Отказ даёт только ПОРОЧНЫЙ usage/ack (нечитаемый или не по
+    # грамматике): молчаливая пустая лента при сломанном признании закрыла бы
+    # уведомления.
+    return 0
+  fi
+  _pm_usage_parse "$usage_file" \
+    || { printf 'NOTICE_USAGE_INVALID: usage не по грамматике: %s\n' "$usage_file" >&2; return 1; }
+  if [ ! -f "$ack_file" ]; then
+    printf 'NOTICE_ACK_INVALID: ack отсутствует: %s\n' "$ack_file" >&2
+    return 1
+  fi
+  ack_content="$(cat -- "$ack_file" 2>/dev/null; printf 'X')" \
+    || { printf 'NOTICE_ACK_INVALID: ack не читается: %s\n' "$ack_file" >&2; return 1; }
+  ack_content="${ack_content%X}"
+  case "$ack_content" in
+    *"$_PM_LF") ack_content="${ack_content%"$_PM_LF"}" ;;
+  esac
+  case "$ack_content" in
+    ''|*[!0-9]*) printf 'NOTICE_ACK_INVALID: ack не одно десятичное целое: %s\n' "$ack_content" >&2; return 1 ;;
+  esac
+  case "$ack_content" in
+    0) ;;
+    0*) printf 'NOTICE_ACK_INVALID: ack с ведущим нулём: %s\n' "$ack_content" >&2; return 1 ;;
+  esac
+
+  # ── ЖУРНАЛ СТАНЦИИ ────────────────────────────────────────────────────────
+  if [ ! -f "$ledger_file" ]; then
+    printf 'NOT_IMPLEMENTED: журнал изменений механизмов недоступен: %s\n' "$ledger_file" >&2
+    return 2
+  fi
+  _pm_ledger_parse "$ledger_file" \
+    || { printf 'NOTICE_LEDGER_INVALID: журнал не по грамматике: %s\n' "$ledger_file" >&2; return 1; }
+
+  # ── СВЕРКА С ИНДЕКСОМ СТАНЦИИ (зарегистрированный проект) ───────────────
+  if [ -f "$index_file" ]; then
+    _pm_index_parse "$index_file" \
+      || { printf 'MECHANISM_USAGE_INVALID: индекс станции не по грамматике: %s\n' "$index_file" >&2; return 1; }
+    project_id="$(_pm_project_id "$project_root")"
+    if [ -n "$project_id" ]; then
+      _pm_index_scripts "$project_id"
+      if [ "${#_PM_INDEX_SCRIPTS[@]}" -gt 0 ]; then
+        _pm_drift_check "$project_id" \
+          || { printf 'MECHANISM_USAGE_DRIFT: usage проекта %s не совпадает с индексом станции\n' "$project_id" >&2; return 1; }
+      fi
+    fi
+  fi
+
+  # ── ОТБОР НЕПРИНЯТЫХ ЗАПИСЕЙ ─────────────────────────────────────────────
+  for line in "${_PM_LEDGER[@]+"${_PM_LEDGER[@]}"}"; do
+    _pm_split_char "$_PM_TAB" "$line"
+    id="${_PM_F[0]}"; scripts="${_PM_F[3]}"
+    [ "$((10#$id))" -gt "$((10#$ack_content))" ] || continue
+    _pm_split_char ',' "$scripts"
+    pending=0
+    for s in "${_PM_F[@]}"; do
+      for local_usage in "${_PM_USAGE[@]+"${_PM_USAGE[@]}"}"; do
+        [ "$local_usage" = "$s" ] && { pending=1; break; }
+      done
+      [ "$pending" = "1" ] && break
+    done
+    [ "$pending" = "1" ] || continue
+    printf 'NOTICE\t%s\n' "$line"
+  done
+  return 0
+}
+
+# _pm_notices_gate <корень-станции> <корень-проекта> <реестр-проекта> <NNN> <скрипт>…
+_pm_notices_gate() {
+  local station_root="${1:-}" project_root="${2:-}" registry="${3:-}" contract="${4:-}"
+  local index_file="$station_root/registry/project-mechanisms.tsv"
+  local ledger_file="$station_root/registry/mechanism-changes.tsv"
+  local usage_file="$registry/mechanisms.tsv"
+  local n=$# i script row used project_id
+  local -a used_scripts=()
+
+  # ── ИСПОЛЬЗУЕМЫЕ ПРОЕКТОМ СКРИПТЫ ────────────────────────────────────────
+  # Станция судит ИНДЕКС зарегистрированных проектов (она не видит чужие
+  # checkout'ы по файловой системе); проектная дверь добавляет собственное
+  # объявление проекта. Неиспользуемый механизм уведомления не вызывает.
+  # Разборы обнуляются явно: иначе значения ПРОШЛОГО разбора (тот же процесс
+  # может звать библиотеку дважды) попали бы в решение.
+  _PM_INDEX_ROWS=(); _PM_USAGE=(); _PM_LEDGER=()
+  if [ -f "$index_file" ]; then
+    _pm_index_parse "$index_file" \
+      || { printf 'MECHANISM_USAGE_INVALID: индекс станции не по грамматике: %s\n' "$index_file" >&2; return 1; }
+    for row in "${_PM_INDEX_ROWS[@]+"${_PM_INDEX_ROWS[@]}"}"; do
+      used_scripts+=("${row#*"$_PM_TAB"}")
+    done
+  fi
+  if [ -f "$usage_file" ]; then
+    _pm_usage_parse "$usage_file" \
+      || { printf 'NOTICE_USAGE_INVALID: usage не по грамматике: %s\n' "$usage_file" >&2; return 1; }
+    for row in "${_PM_USAGE[@]+"${_PM_USAGE[@]}"}"; do
+      used_scripts+=("$row")
+    done
+  fi
+  if [ "${#used_scripts[@]}" -eq 0 ]; then
+    # Судить нечего: ни один зарегистрированный проект не объявил механизм.
+    return 0
+  fi
+  # Журнал — источник признания изменения. ОТСУТСТВУЮЩИЙ журнал — это не
+  # «записей нет и всё в порядке», а «изменение не записано»: гейт отказывает
+  # именем MECHANISM_NOTICE_MISSING (тихого разрешения здесь быть не может).
+  if [ -f "$ledger_file" ]; then
+    _pm_ledger_parse "$ledger_file" \
+      || { printf 'NOTICE_LEDGER_INVALID: журнал не по грамматике: %s\n' "$ledger_file" >&2; return 1; }
+  fi
+
+  # ── СВЕРКА С ИНДЕКСОМ СТАНЦИИ (зарегистрированный проект) ───────────────
+  project_id="$(_pm_project_id "$project_root")"
+  if [ -n "$project_id" ]; then
+    _pm_index_scripts "$project_id"
+    if [ "${#_PM_INDEX_SCRIPTS[@]}" -gt 0 ] && [ -f "$usage_file" ]; then
+      _pm_drift_check "$project_id" \
+        || { printf 'MECHANISM_USAGE_DRIFT: usage проекта %s не совпадает с индексом станции\n' "$project_id" >&2; return 1; }
+    fi
+  fi
+
+  # ── ПРОВЕРКА ЗАПИСЕЙ ──────────────────────────────────────────────────────
+  for (( i=5; i<=n; i++ )); do
+    script="${!i}"
+    [ -n "$script" ] || continue
+    _pm_script_ok "$script" || continue
+    used=0
+    for row in "${used_scripts[@]}"; do
+      [ "$row" = "$script" ] && { used=1; break; }
+    done
+    [ "$used" = "1" ] || continue
+    _pm_ledger_covers "$contract" "$script" && continue
+    printf 'MECHANISM_NOTICE_MISSING:%s\n' "$script" >&2
+    return 1
+  done
+  return 0
+}
+
+# _pm_notices_sync <корень-станции> <корень-проекта> <реестр-проекта>
+_pm_notices_sync() {
+  local station_root="${1:-}" project_root="${2:-}" registry="${3:-}"
+  local index_file="$station_root/registry/project-mechanisms.tsv"
+  local usage_file="$registry/mechanisms.tsv"
+  local project_id
+
+  if [ ! -f "$index_file" ]; then
+    printf 'NOT_IMPLEMENTED: индекс зарегистрированных проектов недоступен: %s\n' "$index_file" >&2
+    return 2
+  fi
+  _pm_index_parse "$index_file" \
+    || { printf 'MECHANISM_USAGE_INVALID: индекс станции не по грамматике: %s\n' "$index_file" >&2; return 1; }
+  if [ "${#_PM_INDEX_ROWS[@]}" -eq 0 ]; then
+    printf 'NOT_IMPLEMENTED: индекс зарегистрированных проектов пуст — сверка использования невозможна\n' >&2
+    return 2
+  fi
+  project_id="$(_pm_project_id "$project_root")"
+  if [ -z "$project_id" ]; then
+    printf 'MECHANISM_USAGE_INVALID: профиль проекта без projectId — сверка невозможна\n' >&2
+    return 1
+  fi
+  _pm_index_scripts "$project_id"
+  if [ "${#_PM_INDEX_SCRIPTS[@]}" -eq 0 ]; then
+    # Незарегистрированный проект: собственный usage, публикация в станции не
+    # требуется (toy-проект).
+    return 0
+  fi
+  if [ ! -f "$usage_file" ]; then
+    printf 'NOTICE_USAGE_INVALID: usage зарегистрированного проекта отсутствует: %s\n' "$usage_file" >&2
+    return 1
+  fi
+  _pm_usage_parse "$usage_file" \
+    || { printf 'NOTICE_USAGE_INVALID: usage не по грамматике: %s\n' "$usage_file" >&2; return 1; }
+  _pm_drift_check "$project_id" \
+    || { printf 'MECHANISM_USAGE_DRIFT: usage проекта %s не совпадает с индексом станции\n' "$project_id" >&2; return 1; }
+  return 0
+}
+
 # ── ИМПОРТ КАК БИБЛИОТЕКА ────────────────────────────────────────────────────
 # Когда скрипт импортируется (`NEXT_ID_LIB=1 source next_id.sh`), определяются функции
-# `parse_artifact_basename`, `next_id_locations_for_class`, `next_id_max_for_class`
-# и `project_paths_resolve` (см. выше) и работа завершается. Иначе — основной код.
+# `parse_artifact_basename`, `next_id_locations_for_class`, `next_id_max_for_class`,
+# `project_paths_resolve` и `project_mechanism_notices` (см. выше) и работа
+# завершается. Иначе — основной код.
 # Так одна реализация разбора имени и одна реализация max+1 живут ровно в одном
 # месте, и расхождение двух разборов одного формата невозможно по построению.
 #
