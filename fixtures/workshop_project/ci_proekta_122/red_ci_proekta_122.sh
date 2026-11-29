@@ -24,22 +24,49 @@ mkdir -p "$WORLDS"
 RUNDIR=$(mktemp -d "$WORLDS/run-XXXX") || exit 2
 trap 'rm -rf "$RUNDIR"' EXIT
 
+# Measurement errors dominate subject-red regardless of child ordering.
+aggregate_rc() {
+  local rc
+  for rc in "$@"; do [ "$rc" != 2 ] || return 2; done
+  for rc in "$@"; do [ "$rc" = 0 ] || return 1; done
+  return 0
+}
+
 MODE=red; CELL=
 while [ $# -gt 0 ]; do
   case "$1" in
     --model) MODE=model ;;
     --repo) REPO=$2; shift ;;
     --stabs) MODE=stabs ;;
+    --catalog) MODE=catalog ;;
+    --sintaksis) MODE=sintaksis ;;
     --cell) CELL=$2; shift ;;
     *) printf 'ci122 ОТКАЗ: неизвестный ключ: %s\n' "$1" >&2; exit 2 ;;
   esac
   shift
 done
+if [ "$MODE" = catalog ]; then
+  catalog_rc=0
+  python3 -c 'import runpy,sys; p=runpy.run_path(sys.argv[1]); print("ROOTS122 CASES=%d STABS=%d" % (len(p["CASES"]),len(p["STABS"])))' "$BATT/roots_probe.py" || exit 2
+  for probe in witness aggregate; do
+    python3 "$BATT/${probe}_probe.py" --census || catalog_rc=$?
+    [ "$catalog_rc" = 0 ] || exit "$catalog_rc"
+  done
+  exit 0
+fi
+if [ "$MODE" = sintaksis ]; then
+  for script in "$BATT"/*.sh "$BATT"/model/*.sh "$BATT"/stabs/*.sh; do
+    bash -n "$script" || exit 2
+  done
+  python3 -c 'import ast,pathlib,sys; files=sorted(pathlib.Path(sys.argv[1]).glob("*.py")); [ast.parse(p.read_text(),filename=str(p)) for p in files]; print("SINTAKSIS122 PYTHON=%d" % len(files))' "$BATT" || exit 2
+  exit 0
+fi
 if [ "$MODE" = stabs ]; then
-  roots_rc=0; witness_rc=0
+  roots_rc=0; witness_rc=0; aggregate_probe_rc=0
   python3 "$BATT/roots_probe.py" --repo "$REPO" --stabs || roots_rc=$?
   python3 "$BATT/witness_probe.py" --repo "$REPO" --stabs || witness_rc=$?
-  [ "$roots_rc" = 0 ] && [ "$witness_rc" = 0 ]; exit $?
+  python3 "$BATT/aggregate_probe.py" --stabs || aggregate_probe_rc=$?
+  aggregate_rc "$roots_rc" "$witness_rc" "$aggregate_probe_rc"; exit $?
 fi
 if [ "$CELL" = w7 ]; then
   WITNESS_ARGS=()
@@ -1115,4 +1142,6 @@ if [ "$MODE" = model ]; then
 else
   python3 "$BATT/witness_probe.py" --repo "$REPO" || witness_rc=$?
 fi
-[ "$RED" = 0 ] && [ "$roots_rc" = 0 ] && [ "$witness_rc" = 0 ]; exit $?
+legacy_rc=0
+[ "$RED" = 0 ] || legacy_rc=1
+aggregate_rc "$legacy_rc" "$roots_rc" "$witness_rc"; exit $?

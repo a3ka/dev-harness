@@ -30,8 +30,20 @@ SECRET = 'fixture-private-value-122-never-log'
 PUBLISH, PUBLISH_REQUIRED, AGGREGATE, ARCH_CONTEXT = [c['run'] for c in CANON['station']]
 LOCAL = 'python3 tests/tools/run_backend_ci.py --lane backend --out evidence/ci/backend'
 RUNTIME = 'python3 tests/tools/run_backend_ci.py --lane runtime-r0 --out evidence/ci/runtime-r0'
+# Known bytes of the fixture commands, captured before the subject runs. The
+# same byte values generate the fixture script; no output/digest from the
+# subject, its checkout or its model supplies the expected evidence.
+OUTPUTS = {
+    'output-stdout': {lane: (b'actual-output\n', b'') for lane in ('backend', 'runtime-r0')},
+    'output-stderr': {lane: (b'', b'actual-error\r\n') for lane in ('backend', 'runtime-r0')},
+    'output-both': {
+        'backend': ('stdout: привет\n'.encode(), b'stderr:\x00\xff\r\n'),
+        'runtime-r0': (b'other stdout\x00\r\n', 'other stderr: мир\n'.encode())
+    }
+}
 CASES = {
     'honest': (0, ''), 'relocated': (0, ''), 'explicit-head': (0, ''),
+    **{case: (0, '') for case in OUTPUTS},
     'legacy-token': (1, 'vyrazhenie-ne-podderzhano: ${{ github.token }}'),
     'publisher-require': (0, ''), 'arch-context': (0, ''), 'api-down': (0, ''),
     'compare-truncated': (0, ''), 'variable': (0, ''), 'read-auth': (0, ''), 'pg18': (0, ''),
@@ -75,6 +87,10 @@ STABS = {
     'missing-obligations': ('honest', "'stationObligations': expected_obligations,", "'stationObligations': [],"),
     'wrong-marker': ('honest', "print('CIPREFLIGHT_WITNESS_OK')", "print('CIPREFLIGHT_OK')"),
     'rc-zero': ('inline-token', "raise SystemExit(rc)", 'raise SystemExit(0)'),
+    'fixed-output-digests': ('output-both', "'stdoutSha256': digest(proc.stdout), 'stderrSha256': digest(proc.stderr)", "'stdoutSha256': digest(b''), 'stderrSha256': digest(b'')"),
+    'empty-stdout-digest': ('output-stdout', "'stdoutSha256': digest(proc.stdout)", "'stdoutSha256': digest(b'')"),
+    'empty-stderr-digest': ('output-stderr', "'stderrSha256': digest(proc.stderr)", "'stderrSha256': digest(b'')"),
+    'swapped-output-digests': ('output-both', "'stdoutSha256': digest(proc.stdout), 'stderrSha256': digest(proc.stderr)", "'stdoutSha256': digest(proc.stderr), 'stderrSha256': digest(proc.stdout)"),
     'rc-one': ('honest', 'return 0\n\n\nif __name__', 'return 1\n\n\nif __name__')
 }
 
@@ -184,6 +200,10 @@ for key in ('APPROVAL','GH_TOKEN','DB_URL'):
     if key in os.environ: assert os.environ[key]
 pathlib.Path('proof-'+lane).write_text(json.dumps([lane, os.environ['BASE'], head]))
 pathlib.Path(os.environ['GITHUB_OUTPUT']).write_text('harness_only=false\\n')
+''' + '\nstreams = ' + repr(OUTPUTS.get(case, {})) + '''
+stdout, stderr = streams.get(lane, (b'', b''))
+sys.stdout.buffer.write(stdout)
+sys.stderr.buffer.write(stderr)
 ''')
     head = commit(root)
     jobs = {}
@@ -276,11 +296,16 @@ def observe(repo, case, model=False, mutant=None):
         git_before = git(root, 'show-ref') if (root/'.git').exists() else None
         out = base/'result'
         expected_steps = []
+        expected_evidence = {}
         for job, node in doc['jobs'].items():
             for i, step in enumerate(node['steps']):
                 if 'run' not in step: continue
                 station = step['run'] in (PUBLISH,PUBLISH_REQUIRED,AGGREGATE,ARCH_CONTEXT)
                 expected_steps.append((job,i,sha(step['run']),'not_run_station' if station else 'executed'))
+                if not station:
+                    stdout, stderr = OUTPUTS.get(case, {}).get(job, (b'', b''))
+                    expected_evidence[job, i] = {
+                        'rc': 0, 'stdoutSha256': sha(stdout), 'stderrSha256': sha(stderr)}
         # Independent fixture paths; not derived using model.obligations().
         pointers = ['/name','/on']
         for name,node in doc['jobs'].items():
@@ -340,7 +365,8 @@ def observe(repo, case, model=False, mutant=None):
                     if step['status']=='executed':
                         evidence = out/step['evidencePath']
                         if not evidence.resolve().is_relative_to(out.resolve()): errors.append('evidence-escape')
-                        if json.loads(evidence.read_text()) != {'rc':0,'stdoutSha256':sha(b''),'stderrSha256':sha(b'')}: errors.append('execution-evidence')
+                        if json.loads(evidence.read_text()) != expected_evidence[step['job'], step['index']]:
+                            errors.append('execution-evidence:%s:%d' % (step['job'], step['index']))
                     elif step['rc'] is not None or step['evidencePath'] is not None: errors.append('fabricated-station')
                 if any(SECRET in x.read_text(errors='replace') for x in out.glob('*.json')): errors.append('secret-leak')
             except (OSError,ValueError,KeyError,TypeError,jsonschema.ValidationError): errors.append('invalid-result-or-effects')
@@ -358,6 +384,7 @@ def main():
     parser.add_argument('--case',choices=CASES)
     parser.add_argument('--stabs',action='store_true')
     parser.add_argument('--census',action='store_true')
+    parser.add_argument('--mutant', choices=STABS)
     args=parser.parse_args()
     if args.census:
         print('WITNESS122 CASES=%d STABS=%d'%(len(CASES),len(STABS)))
@@ -375,10 +402,10 @@ def main():
             caught+=ok
         print('WITNESS122 STABS=%d CAUGHT=%d'%(len(STABS),caught))
         return int(caught!=len(STABS))
-    cases=[args.case] if args.case else list(CASES)
+    cases=[args.case or STABS[args.mutant][0]] if args.mutant else [args.case] if args.case else list(CASES)
     green=0
     for case in cases:
-        ok,rc,errors,output=observe(args.repo,case,args.model)
+        ok,rc,errors,output=observe(args.repo,case,args.model,mutant=args.mutant)
         green+=ok
         print('WITNESS122 %s subject_rc=%d %s %s'%(case,rc,'GREEN' if ok else 'RED',','.join(errors)))
         if not ok: print('WITNESS122 OUTPUT '+repr(output))
