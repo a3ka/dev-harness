@@ -516,7 +516,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['задание без строки предмета', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина'),
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
                 k_net_startov(mir, 'учёт')]
     reg('w07-subject-net', 'форма=SUBJECT-отсутствует', w07)
 
@@ -525,7 +525,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=1404', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('w08-subject-vne-grammatiki', 'форма=SUBJECT-вне-грамматики', w08)
 
     def w09(mir, door):
@@ -533,7 +533,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', '',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'IMJA_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('w09-imja-net', 'форма=имя-отсутствует', w09)
 
     def w10(mir, door):
@@ -930,7 +930,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('critic', 'Critic141',
                         ['SUBJECT=141', 'без строки объекта'])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'OBJECT_OTSTUTSVUET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('s04-object-net', 'OBJECT=отсутствует', s04)
 
     def s05(mir, door):
@@ -1039,7 +1039,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'RASHOZHDENIE_PINA', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('s14-pin-rashozhdenie', 'форма=пин-расходится-с-предметом', s14)
 
     # B2. источник класса риска: несколько contracts/<NNN>-*.md (D29; вердикт
@@ -1709,7 +1709,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['XSUBJECT=140 приманка', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина'),
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
                 k_net_startov(mir, 'учёт')]
     reg('g01-prefiks-kollizija', 'форма=префикс-коллизия;класс=delimiter-collision', g01)
 
@@ -1718,7 +1718,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=140', 'SUBJECT=141', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBEKT_DVA_V_ZADANII', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('g02-dve-stroki-subject', 'форма=две-строки;класс=regex-injection', g02)
 
     def g03(mir, door):
@@ -1726,7 +1726,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Ar' + TAB + 'ch',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'IMJA_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('g03-tab-v-imeni', 'форма=разделитель-в-имени;класс=delimiter-collision', g03)
 
     def g04(mir, door):
@@ -1760,7 +1760,7 @@ def kejsy():
                         ['SUBJECT=140',
                          'см. pin:WORKTREE=%s:BRANCH=%s в середине строки' % (wt, br)])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'PIN_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('g06-podstroka-pina', 'форма=пин-подстрокой;класс=delimiter-collision', g06)
 
     produkt_140.dobavit(K, SimpleNamespace(**globals()))
@@ -2076,7 +2076,7 @@ def m_sudi_propusk(t):
 def m_bez_pin_rashozhdenija(t):
     return _z(t, '''      # [D6 pin-rashozhdenie] номер ветки == номер предмета.
       [ "$(printf '%s' "${br#wip/}" | cut -c1-3)" = "$sv" ] \\
-        || otp RASHOZHDENIE_PINA "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"''',
+        || otp BITYJ_VHOD "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"''',
               '''      : # стаб: расхождение пина не проверяем''')
 
 
