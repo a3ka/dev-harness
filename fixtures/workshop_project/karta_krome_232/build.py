@@ -98,6 +98,7 @@ fi''')
              "    entries = data['exceptions'] or " + repr([entry])), ['live-empty', 'config-remove-only'])
     mutation('st03-prefix', 'karta_registry.py', replace(helper, "x['blob'] == blob",
              "x['blob'][:8] == blob[:8]"), ['foreign-sha-prefix'])
+    mutations['st03-prefix'][2].append('foreign-sha-last-hex')
     mutation('st04-uppercase', 'karta_registry.py', replace(helper, "x['blob'] == blob",
              "x['blob'].lower() == blob.lower()"), ['uppercase-sha'])
     mutation('st05-no-identity', 'karta_registry.py', replace(helper, "x['blob'] == blob", "(x['blob'] == blob or 'в измеренных границах' in body)"),
@@ -171,6 +172,14 @@ fi''')
     mutation('st30-filtered-index-hash', 'pre_judge.sh', replace(pj,
              'hash-object --no-filters -- "$R/$VREL"', 'hash-object -- "$R/$VREL"'),
              ['pj-index-text-normalized'])
+    mutation('st31-splitlines', 'karta_registry.py', replace(helper,
+             "body.split('\\n')", 'body.splitlines()', 3),
+             ['registry-' + separator + '-' + seam
+              for separator in ('cr', 'crlf', 'u2028') for seam in ('head', 'file', 'pj')])
+    for length, name in ((12, 'st32-prefix12'), (39, 'st33-prefix39')):
+        mutation(name, 'karta_registry.py', replace(helper, "x['blob'] == blob",
+                 "x['blob'][:" + str(length) + "] == blob[:" + str(length) + "]"),
+                 ['foreign-sha-last-hex'])
     # Schema case weakening must accompany the identity mutation to expose the
     # actual acceptance path; otherwise the grammar rejects before comparison.
     weakened = json.loads(schema)
