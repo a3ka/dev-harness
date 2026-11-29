@@ -1,6 +1,10 @@
 # Контракт 090 — fix-085: станционные скрипты под root без HOME (Н-217 orch-peak source'ит lib_session.sh; Н-216 install.sh ложно отказывает на `git config --local`)
 
 КОНТЕКСТ: v2: дельта по контракту 234 (R-0231) — единое ENV-имя маркера; слово владельца R-0281 (2026-11-29) на v+1 получено.
+СДАЧА: fixtures/fix_090_orch_peak_home/SDACHA.md
+
+ПРЕДПОСЫЛКИ:
+- setting bash, git и действующая среда батареи 090; документальная дельта не вводит новых secrets/variables/environments и не меняет настройки CI.
 
 ## Существующее
 
