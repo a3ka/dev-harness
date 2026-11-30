@@ -236,7 +236,7 @@ frozen 140/5 :46). Отказы изоляции, живого автора/ра
 | b08-paket-fakt-kazhdogo-itema | пакет: рабочий др. предмета (true) + судья (false), судья не первый | rc 0, START каждого item со СВОИМ фактом isolated |
 | u01-uchet-svod | учёт состояний | UCHET-строки + GRP harness 2/3 |
 | u02-uchet-pust | пустой учёт | только GRP 0/3 0/3 0/3 |
-| g01-prefiks-kollizija | XSUBJECT | rc 1 SUBJECT_NET (якорь) |
+| g01-prefiks-kollizija | XSUBJECT | rc 1 BITYJ_VHOD: строка ^SUBJECT=[0-9]{3}$ отсутствует (якорь) |
 | g02-dve-stroki-subject | инъекция второй строкой | rc 1 BITYJ_VHOD |
 | g03-tab-v-imeni | разделитель в имени | rc 1 BITYJ_VHOD |
 | g04-bityj-vhod | три формы битого | rc 1 BITYJ_VHOD (не молча) |
