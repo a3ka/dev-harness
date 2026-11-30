@@ -14,6 +14,33 @@ import glob, json, os, pwd, re, subprocess, sys, datetime as dt
 WINDOW = int(sys.argv[1]) if len(sys.argv) > 1 else 360
 ACTIVE_MIN = 5            # агент без yield, писавший в журнал не позже N мин назад, — работает
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # корень чекаута: ops/server/user/orch-tablo
+# Данные табло — КОНФИГУРАЦИЯ, а не литералы в коде (234): раздел opsDashboard
+# профиля. Источник — ORCH_TABLO_CONFIG (операционный ops.env/ORCH_ENV/ORCH_CONF
+# могут задать путь к JSON-профилю), иначе профиль чекаута табло. mob/back —
+# устойчивые идентификаторы потоков и UI, НЕ имена продуктов: смена другого
+# журнала/признака/PR меняет решение табло без правки Python.
+with open(os.environ.get('ORCH_TABLO_CONFIG', os.path.join(REPO, 'harness.project.json')), encoding='utf-8') as _f:
+    CONFIG = json.load(_f)['opsDashboard']
+
+
+def patterns(values):
+    """Glob-шаблоны профиля → раскрытые пути: переменные окружения (${HOME})
+    подставляются для каждого из двух домов (дом запускающего и дом из passwd)."""
+    from string import Template
+    homes = {os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir}
+    return sorted({Template(p).safe_substitute(dict(os.environ, HOME=h)) for p in values for h in homes})
+
+
+def matches(values):
+    """Файлы, найденные по шаблонам профиля (пустой список — нет журналов)."""
+    return sorted({p for pattern in patterns(values) for p in glob.glob(pattern)})
+
+
+def tokens(stream, text):
+    """Счёт признаков потока в тексте: признаки — данные профиля, сравнение буквальное."""
+    return sum(text.count(t) for t in CONFIG['projects'][stream]['tokens'])
+
+
 NOW = dt.datetime.now(dt.timezone.utc)
 NUM = re.compile(r'(?<![0-9])(0[0-9]{2}|[1-9][0-9]{2})(?![0-9])')
 
@@ -56,11 +83,11 @@ def _gh_main_file(repo, path):
 
 
 # ── журналы субагентов ────────────────────────────────────────────────────────
-base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')
+base = sorted({os.path.dirname(os.path.dirname(p)) for p in matches(CONFIG['stationSessions'])})
 if not base:
     sys.exit('нет журналов сессий оркестратора')
 agents = {}   # nnn -> [(имя, последняя запись, сдал результат)]
-task_repo = {}  # nnn -> Counter упоминаний Complior-mob / Complior-back в заданиях агентов
+task_repo = {}  # nnn -> Counter упоминаний признаков потоков mob / бэкенд в заданиях агентов
 for b in base:
     for f in glob.glob(b + '/*/*.jsonl'):
         if NOW.timestamp() - os.path.getmtime(f) > WINDOW * 60:
@@ -80,8 +107,8 @@ for b in base:
             if (r.get('message') or {}).get('role') == 'user':
                 txt = json.dumps(r['message'].get('content'), ensure_ascii=False)
                 c = task_repo.setdefault(n, {'mob': 0, 'бэкенд': 0})
-                c['mob'] += txt.count('Complior-mob')
-                c['бэкенд'] += txt.count('Complior-back')
+                c['mob'] += tokens('mob', txt)
+                c['бэкенд'] += tokens('back', txt)
             for c in (r.get('message') or {}).get('content') or []:
                 if isinstance(c, dict) and c.get('type') == 'toolCall' and c.get('name') == 'yield':
                     finished = True
@@ -118,10 +145,8 @@ frozen = set(re.findall(r'frozen/contracts/([0-9]{3})/', sh('git', '-C', REPO, '
 # passwd (pwd.getpwuid) — оркестратор и wait-guard 128 зовут табло под omp,
 # где HOME — каталог зоны (088 И-1), а журналы лежат в настоящем доме станции;
 # совпавшие корни дают один и тот же каталог, дубликат не считается дважды.
-mob_ses = sorted({p for h in (os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir)
-                  for p in glob.glob(h + '/.local/state/dev-harness-projects/complior-mob'
-                                     '/home/.omp/profiles/dev/agent/sessions'
-                                     '/--home-harness-projects-Complior-mob--')})
+# Корни журналов проекта — данные профиля (opsDashboard.projects.mob.sessions).
+mob_ses = sorted({os.path.dirname(p) for p in matches(CONFIG['projects']['mob']['sessions'])})
 mob_last = []
 for b in mob_ses:
     for f in glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl'):
@@ -134,7 +159,7 @@ mob_vedet = bool(mob_last) and max(mob_last) >= NOW.timestamp() - WINDOW * 60
 # ── открытые PR ───────────────────────────────────────────────────────────────
 prs = []   # (репо, номер, ветка, состояние, обновлён)
 # Complior-back ведёт сессия проекта (scripts/connect_project.sh, контракт 125) — её PR не строки станции.
-PR_REPOS = ('a3ka/dev-harness', 'a3ka/Complior-mob')   # станция + репозитории проектов; список как был
+PR_REPOS = (CONFIG['stationRepo'],) + tuple(p['repo'] for p in CONFIG['projects'].values() if p['pr'])   # станция + репозитории проектов; список — из профиля
 for repo in PR_REPOS:
     out = sh('gh', 'pr', 'list', '-R', repo, '--json', 'number,headRefName,title,statusCheckRollup,updatedAt')
     try:
@@ -177,7 +202,7 @@ pauzy = pauzy_parse(sh('git', '-C', REPO, 'show', 'origin/main:registry/pauzy.ts
 # нет: неизвестность ≠ пауза, PR показывается прежним «СТОИТ» (fail-open показа, не паузы).
 pauzy_pr = {}   # репо проекта → {номер предмета: поля строки паузы}
 for _repo in PR_REPOS:
-    if _repo == 'a3ka/dev-harness' or not any(p[0] == _repo.split('/')[1] for p in prs):
+    if _repo == CONFIG['stationRepo'] or not any(p[0] == _repo.split('/')[1] for p in prs):
         continue   # станция — своим registry/pauzy.tsv выше; проект без открытых PR не читаем
     try:
         _reg = ((json.loads(_gh_main_file(_repo, 'harness.project.json')) or {})
@@ -201,7 +226,7 @@ for n in subjects:
         cands.append((events[n][0], 'main: ' + events[n][1]))
     last_t, last_what = max(cands) if cands else (NOW, '—')
     head = f'{n} [{"frozen" if n in frozen else "до заморозки"}]'
-    pr_run = [p for p in prs if p[0] == 'dev-harness' and nnn_of(p[2]) == n and p[3] == 'идёт']
+    pr_run = [p for p in prs if p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт']
     if working:
         print(f'  РАБОТАЕТ {head}: ' + ', '.join(f'{a[0]} ({mins(a[1])} мин)' for a in working))
     elif pr_run:
@@ -211,7 +236,7 @@ for n in subjects:
         print(f'  СТОИТ {mins(last_t)} мин {head}: последнее — {last_what}')
 for repo, num, br, state, upd in prs:
     n = nnn_of(br)
-    if repo == 'dev-harness' and n and n not in subjects:
+    if repo == CONFIG['stationRepo'].split('/')[1] and n and n not in subjects:
         continue   # ветки предметов вне работы (давние PR) — не поток; PR без номера (поезд, owner/*) — показываются
     busy = n and any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))
     if state in ('зелёный', 'красный') and not busy:
@@ -243,13 +268,13 @@ def stream_of(n):
                 if g.startswith(f'contracts/{n}-'):
                     texts.append(sh('git', '-C', REPO, 'show', f'{ref}:{g}'))
     for t in texts:
-        mob, back = t.count('Complior-mob'), t.count('Complior-back')
+        mob, back = tokens('mob', t), tokens('back', t)
         if mob or back:
             return 'mob' if mob >= back else 'бэкенд'
     src = (plan_rows.get(n) or ['', '', '', '', ''])[4]
-    if 'Слот 2' in src:
+    if tokens('mob', src):
         return 'mob'
-    if 'back' in src or 'beka' in src:
+    if tokens('back', src):
         return 'бэкенд'
     if n in plan_rows:
         return 'харнесс'   # строка плана есть, источник не продуктовый
@@ -269,7 +294,7 @@ for n in seen:
         last[s] = max(last.get(s, ts_n[0]), max(ts_n))
     if n not in done:
         working = any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))
-        pr_run = any(p[0] == 'dev-harness' and nnn_of(p[2]) == n and p[3] == 'идёт' for p in prs)
+        pr_run = any(p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт' for p in prs)
         if working or pr_run:
             active[s] = active.get(s, 0) + 1
 print('ПОТОКИ:')
