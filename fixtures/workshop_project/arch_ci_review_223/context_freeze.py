@@ -104,11 +104,18 @@ def main():
                 'tag', '-a', tag, '-m', 'census boundary',
                 env=dict(env, GIT_COMMITTER_DATE=f'@{date} +0000'))
 
+        extra = 'ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 000 только пути SHA*, остальные гейты сохранены'
+        tag = 'frozen/contracts/000/1'
         for state in ('before-freeze', 'own-frozen', 'own-highest-frozen'):
             args = ('--live',) if state == 'before-freeze' else ()
             if state != 'before-freeze':
                 version = '1' if state == 'own-frozen' else '999'
-                annotated(f'frozen/contracts/{SUBJECT}/{version}', 946684801)
+                annotated(f'frozen/contracts/{SUBJECT}/{version}',
+                          946684801 if state == 'own-frozen' else 946684803)
+            if state == 'own-highest-frozen':
+                # A later own version must not move the first-freeze cutoff:
+                # this foreign tag lies strictly between the two own dates.
+                annotated(tag, 946684802)
             result = invoke(root, source, helper, *args)
             if not check(result, expected):
                 print(f'CONTEXT {state} RED rc={result.returncode}', file=sys.stderr)
@@ -121,10 +128,28 @@ def main():
                     print(f'CONTEXT missing-snapshot RED rc={missing.returncode}', file=sys.stderr)
                     return 1
                 print('CONTEXT missing-snapshot rc=2 expected=2')
+            if state == 'own-highest-frozen':
+                anchor = '        snapshot = int(created)\n'
+                if helper.count(anchor) != 1:
+                    raise RuntimeError('CONTEXT_ANCHOR_MUTATION_ANCHOR')
+                highest = (
+                    "        own = git('for-each-ref',\n"
+                    "                  '--format=%(refname:short) %(creatordate:unix)',\n"
+                    "                  f'refs/tags/frozen/contracts/{subject}/')\n"
+                    "        snapshot = max((int(ref.rsplit('/', 1)[1]), int(date))\n"
+                    "                       for ref, date in (line.split() for line in own.splitlines()))[1]\n"
+                )
+                # Н-39: highest-own-version-anchor is observable on this world,
+                # not on own-frozen, where both anchor choices coincide.
+                result = invoke(root, source, helper.replace(anchor, highest))
+                print('CONTEXT highest-own-version-anchor -> own-highest-frozen '
+                      f'rc={result.returncode} expected=1 RED')
+                if not check(result, expected, 1, extra):
+                    return 1
+                git(root, 'tag', '-d', tag)
 
         boundary = 'int(created) > snapshot'
-        extra = 'ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 000 только пути SHA*, остальные гейты сохранены'
-        tag = 'frozen/contracts/000/1'
+        # The boundary worlds reuse the now-free foreign tag name.
         # Н-39: >= is judged ONLY on equal-date-annotated; ignore-filter ONLY
         # on later-date-annotated. Both worlds have an actual annotated tag.
         for cell, date, wanted, mutant in (
@@ -160,6 +185,15 @@ def main():
                 (root / CONTRACT).write_text(contract + '\n')
             git(root, 'tag', '-d', tag)
         print('CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)')
+        # Distinct self-exclusion world: keep 999 inside the true snapshot so
+        # the time filter cannot neutralize only-first-self-excluded.
+        git(root, 'tag', '-d', f'frozen/contracts/{SUBJECT}/999')
+        annotated(f'frozen/contracts/{SUBJECT}/999', 946684800)
+        result = invoke(root, source, helper)
+        if not check(result, expected):
+            print(f'CONTEXT own-highest-in-snapshot RED rc={result.returncode}', file=sys.stderr)
+            return 1
+        print('CONTEXT own-highest-in-snapshot rc=0 DECLARATIONS=75')
         guard = '            if n == SUBJECT:\n                continue\n'
         if source.count(guard) != 1:
             raise RuntimeError('CONTEXT_MUTATION_ANCHOR')
@@ -173,7 +207,7 @@ def main():
             print(f'CONTEXT {name} rc={result.returncode} expected={wanted}')
             if not check(result, expected, wanted):
                 return 1
-    print('CONTEXT KLETKI 6 STABY 4 EKVIVALENTY 2 ZHIVYH 0')
+    print('CONTEXT KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0')
     return 0
 
 
