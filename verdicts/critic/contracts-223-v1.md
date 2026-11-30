@@ -1,67 +1,119 @@
 accept
-OBJECT=6c2c9bd45eeb71c684a60d4cced633a5523b0794
-СУД: репо=dev-harness; предмет=223; фаза=контракт; роль=critic; вызов=2 (узкий, по дельте Architect223b); сессия=Crit223b; модель-факт=openai-codex/gpt-6.1-terra; автор Architect223b — openai-codex/gpt-6.1-sol.
+OBJECT=867aaad7117a73f97f4fcbf9ef4b9124c2df46e2
+СУД: репо=dev-harness; предмет=223; фаза=контракт; роль=critic; вызов=5 (последний узкий; R-0341, SANKCIJA 14:03Z; только Б-1/Б-2 вызова 4); модель-план=openai-codex/gpt-6.1-terra; сессия=Crit223j; предыдущий=FAIL вызова 4 (d374a6a1e, тот же путь)
 
-Содержательный вердикт относится только к дельте от 862ed947bd9a760d33e84b074b51bd42f405c4fd и закрытию К-08, не к новому полному проходу. `models_actual.sh --bind` подтвердил обе модели и отдельные сессии. Задание утверждает счёт 1 FAIL + этот вызов 2 и санкцию на OBJECT, но строка учёта в HANDOFF с фактической сессией не предъявлена и поиском в доступных HANDOFF не найдена. По норме §Счёт до восстановления и сверки записи оркестратором содержательный accept не материализован; утверждение задания об исключении не подменяет обязательную запись.
+## Область и решение
 
-Блок К-08 закрыт: дословное удаление существующей проверки пустоты на достижимом двухродительском merge теперь различается двумя клетками, включая HEAD-success, и входит в s09. Четыре соседние изменения исходных операций также различены; эквиваленты не маскируют этот дефект. Новых содержательных блоков в дельте не обнаружено.
+Последний узкий суд по Б-1 и Б-2 вызова 4 и зависимому регрессу; прочие поверхности не пересуживались. Основание и санкция переданы заданием; сверка первичных трасс, счёта, фактической модели и независимости до материализации остаётся оркестратору. Вердикт не разрешает done или публикацию и не заменяет требуемые суды реализации.
+
+Б-1 закрыт: разнесены даты 223/1, 000/1 и 223/999; на прежнем OBJECT внешняя замена даты на дату высшей собственной версии проходит батарею, на новом краснит именно own-highest-frozen предметным CONTRACT_OVERLAPS_INCOMPLETE. Внутренняя адресная связь проверяет точное множество 75 + объявление 000, то есть это не служебный отказ. Отдельное состояние с 999 внутри снимка сохраняет self-стабы.
+
+Б-2 закрыт: SDACHA.md:301–309 перечисляет будущие пересечения и --live/reviewer, проводку 236 без заявления готовности, метаданные creatordate не как журнал refs и adversary/reviewer/CI, конечность клеток и их ловцов; установленный обход равенства не принят остатком. Здесь же историческая приёмка объяснена без v+1. Строка машинной дельты К-16 исполняет штатный check_threat_model rc 0; содержательная граница отдельно сверена с арбитражем 0976a866c, машинная проверка сама её не доказывает.
+
+`git diff --stat d374a6a1e 867aaad71` rc 0: только SDACHA.md и context_freeze.py (+88/−10); `git diff --exit-code d374a6a1e 867aaad71 -- contracts scripts registry .github` rc 0; `git diff --exit-code frozen/contracts/223/1 867aaad71 -- contracts/223-arch-ci-review.md` rc 0. Тег 223/1 указывает на 59719f4043d2eb6a11d9151bb65b98251669acc4. Теги дельтой коммитов не изменяются; изменение ref 223/1 отдельно не заявляется как исторически измеренное.
 
 ## Карта классов
-К-01: чисто — check_sdacha --run rc 0, pre_critic rc 0, precision rc 0.
-К-02: без изменений с вызова 1.
-К-03: без изменений с вызова 1.
-К-04: без изменений с вызова 1.
-К-05: без изменений с вызова 1.
-К-06: без изменений с вызова 1.
-К-07: чисто — --stabs rc 0: контрольные 47 клеток зелены.
-К-08: чисто — вход: дословный мутант красен в обоих режимах; четыре соседних изменения красны, вывод ниже.
-К-09: чисто — вход: новые empty-first, empty-second и octopus-предпосылки в probe.py; предыдущие клетки сохранены.
-К-10: чисто — вход: пустая дельта проверяет запрос SHA и тег; octopus проверяет отсутствие запроса и полный stderr.
-К-11: без изменений с вызова 1.
-К-12: без изменений с вызова 1.
-К-13: без изменений с вызова 1.
-К-14: чисто — --stabs rc 0: e03/e04 зелены; вход: неотрицательный счётчик и целое число родителей.
-К-15: чисто — вход: diff probe.py 59 добавлений, 0 удалений; мутант 47 клеток, 2 красных; --stabs 43 связи.
-К-16: без изменений с вызова 1.
-К-17: без изменений с вызова 1.
+К-01: без изменений с вызова 4.
+К-02: без изменений с вызова 4.
+К-03: без изменений с вызова 4.
+К-04: без изменений с вызова 4.
+К-05: без изменений с вызова 4.
+К-06: чисто — вход: missing-snapshot rc 2; при включении 000 ожидается CONTRACT_OVERLAPS_INCOMPLETE и точная лишняя декларация.
+К-07: чисто — вход: честный context_freeze.py rc 0, 7/5/2/0.
+К-08: чисто — вход: внешний мутант высшей собственной версии до rc 0, после rc 1 own-highest-frozen; внутренняя адресная проверка 000 предметная.
+К-09: без изменений с вызова 4.
+К-10: без изменений с вызова 4.
+К-11: без изменений с вызова 4.
+К-12: без изменений с вызова 4.
+К-13: без изменений с вызова 4.
+К-14: чисто — вход: boundary-equivalent и literal-equality-equivalent зелены в context_freeze.py.
+К-15: чисто — вход: context_freeze.py rc 0, 7/5/2/0.
+К-16: чисто — вход: SDACHA.md:301–309 и арбитраж 0976a866c; check_threat_model.sh rc 0.
+К-17: без изменений с вызова 4.
 
-## Мутации
+## Сырые проверки и атаки
 
-В одноразовом клоне на OBJECT команда из прежнего вердикта буквально: `python3 -c 'from pathlib import Path; r=Path("fixtures/workshop_project/arch_ci_review_223/model/done_contract.sh").read_text(); a="[ \"$_a187_npaths\" -eq 0 ] || [ \"$_a187_only\" -ne 1 ]"; b="[ \"$_a187_only\" -ne 1 ]"; assert r.count(a)==1; Path("scripts/done_contract.sh").write_text(r.replace(a,b,1))'`; затем `B --repo .`, rc 1. Для `B --model` тот же носитель помещён в model, контрольная сумма model в source.json обновлена, rc 1. В обоих случаях остальные 45 клеток GREEN; сырой отличающийся вывод:
+`python3 -B fixtures/workshop_project/arch_ci_review_223/context.py` rc 0, `ДЕКЛАРАЦИИ 75`; `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py --live` rc 1, `ДЕКЛАРАЦИИ 76`, `ИСТОЧНИК frozen/contracts/231/1`, `RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE`. Команды исполнялись на OBJECT без изменения тегов. `bash scripts/check_threat_model.sh . contracts/223-arch-ci-review.md` rc 0:
 ```
-REPO empty-first-parent-success RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_ON_REFUSAL rc=0
-REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
-KLETKI 47 KRASNYH 2
-MODEL empty-first-parent-success RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_ON_REFUSAL rc=0
-MODEL empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
-KLETKI 47 KRASNYH 2
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
 ```
 
-Отдельный скрипт в одноразовом клоне предъявил через `probe.suite` четыре изменения, отсутствующих в stabs.tsv: удаление инкремента `_a187_npaths`; замена `-eq 0` на `-eq 1`; замена `-gt 2` на `-ge 2`; пустая инициализация счётчика вместо нуля. Команда `TMPDIR=<scratch> python3 -B attack_neighbor.py`, rc 0, сырой вывод:
+В одноразовом клоне на новом OBJECT `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` rc 0:
 ```
-ATTACK deleted-counter-increment
-deleted-counter-increment empty-second-review RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_TARGET rc=1
-deleted-counter-increment empty-second-harness RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_TARGET rc=1
-RED 2
-ATTACK wrong-empty-comparison
-wrong-empty-comparison empty-first-parent-success RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_ON_REFUSAL rc=0
-wrong-empty-comparison empty-second-harness RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_TARGET rc=1
-RED 2
-ATTACK wrong-octopus-boundary
-wrong-octopus-boundary empty-first-head-success RED RC,QUERY_SHA,SUCCESS_DIAGNOSIS,TAG_TARGET rc=1
-wrong-octopus-boundary empty-second-harness RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_TARGET rc=1
-RED 2
-ATTACK missing-counter-initialization
-missing-counter-initialization empty-first-parent-success RED RC,QUERY_SHA,SHA_DIAGNOSIS,TAG_ON_REFUSAL rc=0
-missing-counter-initialization empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
-RED 2
+CONTEXT before-freeze rc=0 DECLARATIONS=75
+CONTEXT missing-snapshot rc=2 expected=2
+CONTEXT own-frozen rc=0 DECLARATIONS=75
+CONTEXT own-highest-frozen rc=0 DECLARATIONS=75
+CONTEXT highest-own-version-anchor -> own-highest-frozen rc=1 expected=1 RED
+CONTEXT equal-date-annotated rc=1 expected=1
+CONTEXT boundary-mutant -> equal-date-annotated rc=0 expected=0 RED
+CONTEXT later-date-annotated rc=0 expected=0
+CONTEXT boundary-mutant -> later-date-annotated rc=1 expected=1 RED
+CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)
+CONTEXT own-highest-in-snapshot rc=0 DECLARATIONS=75
+CONTEXT self-included rc=1 expected=1
+CONTEXT only-first-self-excluded rc=1 expected=1
+CONTEXT literal-equality-equivalent rc=0 expected=0
+CONTEXT KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0
 ```
 
-`git diff --no-index` модели с e03/e04 показал только соответствующие сравнения. e03 честен: счётчик инициализирован 0 и только увеличивается, поэтому `< 1` равносилен `== 0`, а дизъюнкция коммутативна. e04 честен: нормализованное целое число родителей `> 2` равносильно `>= 3`.
+В одноразовых клонах временный attack.py заменял единственную строку `snapshot = int(created)` после проверки наличия 223/1 на выбор `(версия, дата)` максимальной собственной версии; остальной код не менялся, helper восстанавливался. `python3 -B attack.py own`, старый OBJECT 46dd72f80: команда rc 0, внутри MUTANT own RC 0:
+```
+CONTEXT before-freeze rc=0 DECLARATIONS=75
+CONTEXT missing-snapshot rc=2 expected=2
+CONTEXT own-frozen rc=0 DECLARATIONS=75
+CONTEXT own-highest-frozen rc=0 DECLARATIONS=75
+CONTEXT equal-date-annotated rc=1 expected=1
+CONTEXT boundary-mutant -> equal-date-annotated rc=0 expected=0 RED
+CONTEXT later-date-annotated rc=0 expected=0
+CONTEXT boundary-mutant -> later-date-annotated rc=1 expected=1 RED
+CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)
+CONTEXT self-included rc=1 expected=1
+CONTEXT only-first-self-excluded rc=1 expected=1
+CONTEXT literal-equality-equivalent rc=0 expected=0
+CONTEXT KLETKI 6 STABY 4 EKVIVALENTY 2 ZHIVYH 0
+```
+На новом OBJECT `python3 -B ../../scratch-223-old/attack.py own` rc 0:
+```
+MUTANT own RC 1
+STDOUT:
+CONTEXT before-freeze rc=0 DECLARATIONS=75
+CONTEXT missing-snapshot rc=2 expected=2
+CONTEXT own-frozen rc=0 DECLARATIONS=75
+STDERR:
+CONTEXT own-highest-frozen RED rc=1
+Traceback (most recent call last):
+  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tba33a90c3/m/scratch-223-new/scratch-223-lane/tmp/context223-siwrvr15/fixtures/workshop_project/arch_ci_review_223/context.py", line 87, in <module>
+    main()
+  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tba33a90c3/m/scratch-223-new/scratch-223-lane/tmp/context223-siwrvr15/fixtures/workshop_project/arch_ci_review_223/context.py", line 82, in main
+    raise RuntimeError('CONTRACT_OVERLAPS_INCOMPLETE')
+RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
+```
+Условие `check(..., 1, extra)` в клетке требует не только rc 1, но ровно ожидаемые объявления плюс 000 и эту ошибку. Отдельное диагностическое добавление вывода в `check` на одноразовой копии `context_freeze.py` (`python3 -B ../../scratch-223-old/inspect_world.py`, rc 0) подтвердило непосредственно для этой связи:
+```
+CONTEXT highest-own-version-anchor -> own-highest-frozen rc=1 expected=1 RED
+RAW-000-STDOUT ['ИСТОЧНИК frozen/contracts/000/1 8cbf0137722070d5b7f44a9537dd23a06331b9cd contracts/000-equal-date.md', 'ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 000 только пути SHA*, остальные гейты сохранены']
+RAW-000-STDERR ['RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE']
+```
+Диагностика печатала также остальные клетки и завершилась `BATTERY RC 0`; логи не подменяют исходную немодифицированную батарею выше.
 
-## Проверки
+Соседняя замена той же операции на максимальную версию среди всех предметов, с сохранением проверки существования 223/1: `python3 -B ../../scratch-223-old/attack.py all` rc 0:
+```
+MUTANT all RC 1
+STDOUT:
+STDERR:
+CONTEXT before-freeze RED rc=1
+Traceback (most recent call last):
+  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tba33a90c3/m/scratch-223-new/scratch-223-lane/tmp/context223-buzyu25d/fixtures/workshop_project/arch_ci_review_223/context.py", line 87, in <module>
+    main()
+  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tba33a90c3/m/scratch-223-new/scratch-223-lane/tmp/context223-buzyu25d/fixtures/workshop_project/arch_ci_review_223/context.py", line 82, in main
+    raise RuntimeError('CONTRACT_OVERLAPS_INCOMPLETE')
+RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
+```
+Общий helper используется и при подготовке исходного мира, поэтому результат не следует приписывать поимке именно own-highest-frozen.
 
-`check_sdacha.sh "$PWD" contracts/223-arch-ci-review.md --run` с SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=2400 и пинованным shellcheck, rc 0: `СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=1)`.
-`pre_critic.sh contracts/223-arch-ci-review.md`, rc 0: `КРИТИК: дверь зелёная`. `check_precision_gate.sh "$PWD" contracts/223-arch-ci-review.md`, rc 0: `OK`.
-`B --stabs`, rc 0: `ZHIVYH 0 SVJAZI 43`; все 47 контрольных клеток GREEN, s09 красит обе пустые клетки, e03 и e04 дают GREEN на всех своих предъявлениях.
-Регрессы по командам контракта: 187 rc 0 `CELLS=111 STABS=0 FAILURES=0`; 201 rc 0 `CELLS=62 STABS=0 FAILURES=0`; 224 rc 0 `KLETKI 100 KRASNYH 0`. `git diff --numstat 862ed947b 6c2c9bd45 -- fixtures/workshop_project/arch_ci_review_223/probe.py`: `59 0`.
+`bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest` в одноразовом клоне rc 0, 293 с: REPO/MODEL/CONTROL 51 зелёных, `ZHIVYH 0 SVJAZI 55`, census 7/5/2/0, `SINTAKSIS 20 SHELLCHECK 2`. `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run` rc 0, 589 с:
+```
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=7)
+```
+`bash scripts/check_verdict_karta.sh . verdicts/critic/contracts-223-v1.md` rc 0: `КАРТА: 17/17 зелёный` (карта не изменялась при записи сырых результатов). Одноразовые клоны удалены.
