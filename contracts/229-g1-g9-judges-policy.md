@@ -84,6 +84,10 @@ W означает `bash fixtures/workshop_project/judges_policy_229/red_judges_
 - Проводка orchestrator: CI check:judges-policy-229-family-selftest до реализации выполняет --model/--stabs/--sintaksis; после — --repo ./--stabs/--sintaksis. `bash scripts/gen_ci_steps.sh --check` и `bash scripts/check_provodka.sh . contracts/229-g1-g9-judges-policy.md` → rc 0 после подключения.
 - Rollout до done: orchestrator предъявляет три последовательных настоящих суда одноразового проекта с setup и нулём RELEASE obryv_bez_verdikta на вспомогательной операции; отдельно БЛОК-СРЕДЫ → ремонт → автоматический повтор, исчерпание → ровно один task arbiter, тестовый ОСТАТОК при честном коде и production-FAIL, обычный/рисковый порядок, пропуск ожидающего owner предмета. Фактические СУД/START/RELEASE/task-трассы и команды/rc прикладываются к review. Это живая поведенческая приёмка cognitive-only норм, не выдаётся за уже исполненную локальной статикой.
 
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: bash fixtures/check_check_contract_ready/doc_048/probe_zhivoy_vyzov_048.sh
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash fixtures/workshop_project/judges_policy_229/probe_consumers_229.sh drill_contract_change
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash fixtures/workshop_project/judges_policy_229/probe_consumers_229.sh spawn_agent
+
 ## Модель угроз
 
 ЗАЩИЩАЕТ:
@@ -295,3 +299,4 @@ W означает `bash fixtures/workshop_project/judges_policy_229/red_judges_
 
 ## Незаполненные требования:
 - Адресное слово на role-канал и живая приёмка rollout не получены/не исполнены architect-пачкой; до реализации/установки их предъявляет orchestrator. Это не разрешение заморозить конфликтующие нормы молча.
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
