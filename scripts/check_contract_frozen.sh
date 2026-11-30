@@ -119,6 +119,9 @@ owner_override_validate || exit 1
 if [ "$PR_ACTIVE" = "1" ]; then
   mkdir -p "$ROOT/tmp"
   pr_prepare check_contract_frozen
+  # НОСИТЕЛЬ ПОЛНОМОЧИЯ — суд 228 И5 в окне PR (Rev218 Б-1): самовнесённый
+  # реестр не выдаёт permit через razreshil этому CLI, пока не разрешён сам.
+  pr_owner_carriers || exit 1
 fi
 
 # ── реестр ────────────────────────────────────────────────────────────────────

@@ -780,6 +780,71 @@ pr_prepare() {
   printf 'pr: %s main=%s base=%s head=%s\n' "$name" "$PR_MAIN" "$PR_BASE" "$PR_HEAD" >&2
 }
 
+# pr_owner_carriers — СУД НОСИТЕЛЯ ПОЛНОМОЧИЯ В ОКНЕ PR (контракт 228, И5; Rev218 Б-1).
+# registry/owner-overrides.tsv — уставный источник полномочия: его добавление,
+# изменение, удаление, переименование и merge-дельта требуют строки РАЗРЕШИЛ-ВЛАДЕЛЕЦ
+# с ЭТИМ путём в теле ТОГО ЖЕ коммита. Суд — ТЕМ ЖЕ предикатом razreshil, что и вне PR:
+# для носителя razreshil не смотрит grandfather/permit самого реестра (guard выше), а
+# публикационное освобождение 210 здесь не применяется вовсе. pr_charter носитель НЕ
+# дублирует (там он пропущен): этот суд идёт БЕЗ MD-фильтра, поэтому добавление (A) и
+# промежуточное внесение с последующим удалением не ускользают, как ускользали в
+# pr_charter (Rev218 Б-1: ветка сама вносила реестр с permit на свою неразрешённую
+# правку устава и амнистировала себя).
+#
+# ДЕЛЬТА MERGE — ГЛАВНАЯ-РОДИТЕЛЬ-ОТНОСИТЕЛЬНАЯ: если у merge есть родитель-предок
+# origin/main, носитель судится по разнице с ЭТИМ деревом, а не по combined-дельте.
+# Результат, равный main-родителю, — импорт (не собственная правка, инвариант 3);
+# результат, отличающийся от main-родителя, — собственная дельта, даже если равен
+# своей ветке (update-branch оставил свой реестр поверх main). Merge без
+# main-родителя и обычные коммиты судятся дельтой к родителю (combined — к КАЖДОМУ
+# родителю), как у pr_prepare. Ошибки git — именованный отказ (инвариант 2), никогда
+# не чистое окно.
+#
+# Имя отказа суда — СВОЁ (PR_WINDOW_CARRIER_UNREADABLE, а не DELTA_UNREADABLE
+# pr_prepare): не прочитан ПЕРЕЧЕНЬ ДЕЛЬТЫ НОСИТЕЛЯ — другой предмет, чем перечисление
+# окна в pr_prepare. Разные чтения не делят один диагноз: отказ суда не делает
+# неотличимым мутант, снимающий отказ перечисления окна (production_mutants
+# delta-errors-clean), и точнее называет свой предмет.
+pr_owner_carriers() {
+  local c parents parent main_parent owner_row p
+  local carrier=registry/owner-overrides.tsv
+  g rev-parse --verify --quiet refs/tags/ustav/1 >/dev/null || return 0
+  while IFS= read -r c; do
+    [ -n "$c" ] || continue
+    if g merge-base --is-ancestor "$c" refs/tags/ustav/1; then continue; fi
+    parents="$(g show -s --format=%P "$c")" || pr_refuse HISTORY_UNREADABLE
+    main_parent=""
+    case "$parents" in
+      *" "*)
+        for parent in $parents; do
+          if g merge-base --is-ancestor "$parent" "$PR_MAIN"; then main_parent="$parent"; break; fi
+        done
+        ;;
+    esac
+    owner_row="$(mktemp "$ROOT/tmp/pr-owner.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
+    if [ -n "$main_parent" ]; then
+      if ! g diff-tree -r --no-commit-id --no-renames --name-only -z "$main_parent" "$c" -- "$carrier" > "$owner_row"; then
+        rm -f "$owner_row"; pr_refuse CARRIER_UNREADABLE
+      fi
+    elif ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
+      rm -f "$owner_row"; pr_refuse CARRIER_UNREADABLE
+    fi
+    # Отказ удаляет приватный временный файл и выходит; вход он не переписывает.
+    # shellcheck disable=SC2094
+    while IFS= read -r -d '' p; do
+      # Pathspec ограничен носителем: любая иная запись — сломанный протокол, не вердикт.
+      [ "$p" = "$carrier" ] || { rm -f "$owner_row"; pr_refuse CARRIER_UNREADABLE; }
+      if ! razreshil "$c" "$carrier"; then
+        bad "уставной документ изменён без разрешения владельца: $carrier в ${c:0:8}"
+      fi
+    done < "$owner_row"
+    rm -f "$owner_row"
+  done <<< "$PR_COMMITS"
+  # fails — счётчик отказов вызывающего барьера.
+  # shellcheck disable=SC2154
+  [ "$fails" -eq 0 ]
+}
+
 # pr_collect <каталог> <номер> [дерево] — пути замороженных артефактов этого
 # номера в указанном дереве (по умолчанию — HEAD ветки; уже сужено до
 # документов каталога и номера). Третий аргумент — дерево коммита-основания
@@ -877,6 +942,10 @@ pr_charter() {
   while IFS= read -r c; do
     [ -n "$c" ] || continue
     for p in "${!PR_PATHS[@]}"; do
+      # НОСИТЕЛЬ ПОЛНОМОЧИЯ (контракт 228, И5) здесь НЕ судится: у него отдельный
+      # суд pr_owner_carriers — без MD-фильтра (A/M/D и main-relative merge) и без
+      # публикационного освобождения, которое этому пути запрещено.
+      [ "$p" != registry/owner-overrides.tsv ] || continue
       [ -n "${PR_MD[$c:$p]+set}" ] || continue
       membership_rc=0; is_charter_path "$p" "$ROOT" || membership_rc=$?
       [ "$membership_rc" -ne 2 ] || pr_refuse SCOPE_UNREADABLE
@@ -994,6 +1063,10 @@ owner_override_validate || exit 1
 if [ "$PR_ACTIVE" = "1" ]; then
   mkdir -p "$ROOT/tmp"
   pr_prepare check_charter
+  # НОСИТЕЛЬ ПОЛНОМОЧИЯ — ДО обычного уставного суда (контракт 228, И5): отказ
+  # его суда выходит сразу, суд pr_charter поверх амнистированного носителя
+  # не начинается.
+  pr_owner_carriers || exit 1
   pr_charter
   exit $?
 fi
