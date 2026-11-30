@@ -5,6 +5,7 @@ import ast
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,11 @@ import integration
 # Привязки Н-39 принадлежат исполняемому коду, не контракту.
 MUTATIONS = {
     'skip-identity': ('push/split', 'push/split-tag', 'push/stale-tracking'),
+    'identity-marker-only': ('push/split', 'push/split-tag', 'push/stale-tracking'),
+    'identity-no-ref': ('push/split', 'push/split-tag', 'push/stale-tracking'),
+    'identity-short-sha': ('push/split', 'push/split-tag', 'push/stale-tracking'),
+    'identity-no-author': ('push/split', 'push/split-tag', 'push/stale-tracking'),
+    'identity-no-committer': ('push/split', 'push/split-tag', 'push/stale-tracking'),
     'reject-merge': ('push/merge-live',),
     'allow-ours': ('push/merge-ours',),
     'old-window': ('window/own-land', 'window/foreign-owner'),
@@ -44,6 +50,13 @@ CONTROLS = {
     'no-consumer-wire': ('consumer/no-land',), 'no-charter-wire': ('charter/owner-new-local',),
     'no-live-collision': ('live/declared-overlap',), 'no-zones-wire': ('zones/new-local-full',),
     'empty-on-error': ('window/no-land',),
+    'identity-marker-only': ('push/linear', 'push/public-split'),
+    'identity-no-ref': ('push/linear', 'push/public-split'),
+    'identity-short-sha': ('push/linear', 'push/public-split'),
+    'identity-no-author': ('push/linear', 'push/public-split'),
+    'identity-no-committer': ('push/linear', 'push/public-split'),
+    'disabled-import': ('charter/owner-new-local', 'charter/owner-new-local-oracle'),
+    'bypass-charter-import': ('charter/owner-path', 'charter/owner-path-oracle'),
 }
 
 
@@ -261,9 +274,12 @@ def push_world(root, kind):
     expected_rc = 1 if kind in ('split', 'split-tag', 'stale-tracking', 'merge-ours', 'merge-reversed', 'merge-stale') else 0
     before = g(origin, 'show-ref')
     before_local = g(root, 'show-ref'), g(root, 'rev-parse', 'HEAD')
+    # Все конкретные значения оракула сняты до вызова hook; tag-object не SHA коммита.
+    diagnostic = (ref, c, g(root, 'show', '-s', '--format=%an', c),
+                  g(root, 'show', '-s', '--format=%cn', c))
     p = run(['bash', root / '.githooks/pre-push', 'origin', str(origin)], cwd=root,
             data=f'{ref} {sha} {ref} {"0" * 40}\n'.encode())
-    return p, expected_rc, before == g(origin, 'show-ref') and before_local == (g(root, 'show-ref'), g(root, 'rev-parse', 'HEAD'))
+    return p, expected_rc, before == g(origin, 'show-ref') and before_local == (g(root, 'show-ref'), g(root, 'rev-parse', 'HEAD')), diagnostic
 
 
 def import_world(root, kind):
@@ -298,17 +314,28 @@ def install_model(source, target, mutation=None):
     text = lib.read_text()
     text += '\n# Только исполняемый контроль батареи 236.\n'
     text += 'delivery_window() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" window "$@"; }\n'
-    text += 'delivery_import() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" import "$@"; }\n'
+    text += ('delivery_import() { return 1; }\n' if mutation == 'disabled-import' else
+             'delivery_import() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" import "$@"; }\n')
     lib.write_text(text)
     hook = target / '.githooks/pre-push'
     text = hook.read_text()
     anchor = '    delta_file="$(mktemp)" || exit 1\n'
     if text.count(anchor) != 1:
         raise RuntimeError('ANCHOR_PREPUSH')
+    diagnostic = 'ref=%s %s author=%s committer=%s\\n" "$lref" "$c" "$identity_an" "$identity_cn"'
+    diagnostics = {
+        'identity-marker-only': '\\n"',
+        'identity-no-ref': '%s author=%s committer=%s\\n" "$c" "$identity_an" "$identity_cn"',
+        'identity-short-sha': 'ref=%s %s author=%s committer=%s\\n" "$lref" "${c:0:12}" "$identity_an" "$identity_cn"',
+        'identity-no-author': 'ref=%s %s committer=%s\\n" "$lref" "$c" "$identity_cn"',
+        'identity-no-committer': 'ref=%s %s author=%s\\n" "$lref" "$c" "$identity_an"',
+        'identity-equivalent': 'committer=%s author=%s commit=%s ref=%s\\n" "$identity_cn" "$identity_an" "$c" "$lref"',
+    }
+    diagnostic = diagnostics.get(mutation, diagnostic)
     addition = ('    identity_an="$(git -C "$ROOT" log -1 --format=%an "$c")"\n'
                 '    identity_cn="$(git -C "$ROOT" log -1 --format=%cn "$c")"\n'
                 '    if [ "$identity_an" != "$identity_cn" ]; then\n'
-                '      printf "ОТКАЗ: pre-push: identity расщеплена: %s author=%s committer=%s\\n" "$c" "$identity_an" "$identity_cn" >&2\n'
+                '      printf "ОТКАЗ: pre-push: identity расщеплена: ' + diagnostic + ' >&2\n'
                 '      rc=1\n'
                 '    fi\n')
     if mutation != 'skip-identity':
@@ -370,12 +397,17 @@ def suite(source, selected=None, red_before=False):
                 valid = valid and not p.stderr
             elif family == 'push':
                 head = g(root, 'rev-parse', 'HEAD')
-                p, expected_rc, unchanged = push_world(root, kind)
+                p, expected_rc, unchanged, diagnostic = push_world(root, kind)
                 head = g(root, 'rev-parse', 'HEAD')
                 valid = p.returncode == expected_rc and unchanged
                 if expected_rc == 1:
                     token = b'identity ' if kind in ('split', 'split-tag', 'stale-tracking') else 'merge main'.encode()
                     valid = valid and token in p.stderr and p.stdout == b''
+                    if kind in ('split', 'split-tag', 'stale-tracking'):
+                        # Имя роли в конце ref не заменяет отдельное значение identity.
+                        valid = valid and all(re.search(rb'(?<![\w/.-])' + re.escape(value.encode()) +
+                                                        rb'(?![\w/.-])', p.stderr)
+                                              for value in diagnostic)
                 else:
                     valid = valid and p.stdout == p.stderr == b''
             elif family == 'import':
@@ -469,6 +501,11 @@ def main():
         if failures:
             return 1
         if args.stabs:
+            equivalent = source / 'identity-equivalent'
+            install_model(ROOT, equivalent, 'identity-equivalent')
+            _, failed = suite(equivalent, {'push/split', 'push/split-tag', 'push/stale-tracking'})
+            if failed:
+                return 1
             for name, cases in MUTATIONS.items():
                 target = source / name
                 install_model(ROOT, target, name)

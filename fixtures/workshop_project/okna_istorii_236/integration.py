@@ -9,12 +9,16 @@ CASES += ('charter/owner-path-oracle', 'charter/owner-new-local-oracle',
           'zones/owner-import-full', 'zones/owner-import-incr',
           'zones/new-local-full', 'zones/new-local-incr')
 CASES += ('basis/missing-main', 'basis/missing-freeze')
+CASES += ('charter/seam-fast', 'charter/seam-oracle')
 LINKS = {
     'no-consumer-wire': ('consumer/own-land', 'consumer/foreign-owner'),
     'no-charter-wire': ('charter/owner-path', 'charter/owner-path-oracle'),
     'no-live-collision': ('live/missing-overlap',),
     'no-zones-wire': ('zones/owner-import-full', 'zones/owner-import-incr'),
     'empty-on-error': ('basis/missing-main', 'basis/missing-freeze'),
+    'disabled-import': ('import/owner-path', 'charter/owner-path', 'charter/owner-path-oracle',
+                        'zones/owner-import-full', 'zones/owner-import-incr'),
+    'bypass-charter-import': ('charter/seam-fast', 'charter/seam-oracle'),
 }
 
 
@@ -41,11 +45,15 @@ def install(source, target, mutation):
     old = '  local c="$1" p="$2"\n'
     new = old + ('  if [ "${DELIVERY_REFERENCE_CHECK:-0}" != 1 ]; then\n'
                  '    local delivery_main delivery_rc=0\n'
+                 '    . "$SELF_DIR/lib_zones.sh"\n'
                  '    delivery_main="$(git -C "$ROOT" ls-remote origin refs/heads/main)" || return 2\n'
                  '    delivery_main="${delivery_main%%[[:space:]]*}"\n'
-                 '    python3 -B "$SELF_DIR/_reference236.py" import "$ROOT" "$c" "$p" "$delivery_main" && return 0 || delivery_rc=$?\n'
+                 '    delivery_import "$ROOT" "$c" "$p" "$delivery_main" && return 0 || delivery_rc=$?\n'
                  '    [ "$delivery_rc" = 1 ] || return "$delivery_rc"\n'
                  '  fi\n')
+    if mutation == 'bypass-charter-import':
+        new = new.replace('delivery_import "$ROOT" "$c" "$p" "$delivery_main"',
+                          'python3 -B "$SELF_DIR/_reference236.py" import "$ROOT" "$c" "$p" "$delivery_main"')
     if text.count(old) != 1:
         raise RuntimeError('ANCHOR_CHARTER_IMPORT')
     if mutation != 'no-charter-wire':
@@ -91,13 +99,20 @@ def execute(root, name, api):
         command = ['bash', root / 'scripts/check_consumers.sh', root, api.CONTRACT]
         token = 'нет ПОТРЕБИТЕЛЬ-пробы'.encode() if expected else None
     elif family == 'charter':
+        disabled = kind.startswith('seam-')
+        if disabled:
+            # Меняем реальный общий шов, не маркер вызова; оба CLI должны потерять импорт.
+            lib = root / 'scripts/lib_zones.sh'
+            lib.write_text(lib.read_text() + '\ndelivery_import() { return 1; }\n')
         oracle = kind.endswith('-oracle')
         if oracle:
             kind = kind[:-len('-oracle')]
+        if disabled:
+            kind = 'owner-path'
         _, _, unchanged = api.import_world(root, kind)
         if not unchanged:
             raise RuntimeError('IMPORT_CHANGED_REFS')
-        expected = 0 if kind == 'owner-path' else 1
+        expected = 0 if kind == 'owner-path' and not disabled else 1
         command = ['bash', root / 'scripts/check_charter.sh', root]
         if oracle:
             command.append('--oracle')
