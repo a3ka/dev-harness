@@ -124,7 +124,8 @@ _json_one_object() {
 _select_round_verdict() {
   local carriers="$1" role="$2"
   local f name text cid cid_rc anc_rc key
-  local version number declared call denominator phase_version explicit
+  local version number declared call denominator phase_version explicit legacy plain
+  local _fpat _fvg _fng _fdef _fmode _freject _rpat
   local day name_day field kind token rest
   local count=0 best=0 seen=' ' dated='' prior_key prior_day
 
@@ -138,28 +139,45 @@ _select_round_verdict() {
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     name="${f##*/}"
-    version='' number=0 declared='' explicit=0
+    version='' number=0 declared='' explicit=0 legacy=0 plain=0
 
-    # ── координата круга из имени носителя ───────────────────────────────
-    if [[ "$name" =~ -impl-v([1-9][0-9]*)-vyzov([1-9][0-9]*)\.md$ ]]; then
-      # Явная пара «поколение-вызов» — разбирается ПЕРЕД общей формой.
-      version="${BASH_REMATCH[1]}" number="${BASH_REMATCH[2]}"
-      declared="$number" explicit=1
-    elif [[ "$name" == *-impl-v*-vyzov*.md ]]; then
-      # Префикс -impl-v…-vyzov… зарезервирован: неконформный вызов — не «произвольный S».
-      die "done: VERDICT_ROUND_INVALID: $role: $f"
-    elif [[ "$name" =~ -v([1-9][0-9]*)(-[A-Za-z0-9._-]+)?\.md$ ]]; then
-      version="${BASH_REMATCH[1]}" declared="$version"
-    elif [[ "$name" =~ -impl-a([1-9][0-9]*)\.md$ ]]; then
-      version="${BASH_REMATCH[1]}" declared="$version"
-    elif [[ "$name" =~ -(v|impl-v|impl-a)[0-9] ]]; then
-      # Неканоничный номер (ведущий ноль и т.п.).
-      die "done: VERDICT_ROUND_INVALID: $role: $f"
-    elif [ "$count" -eq 1 ]; then
-      # Единственный носитель без номера — тривиально свежий.
-      version=1
-    else
-      die "done: VERDICT_ROUND_MISSING: $role: $f"
+    # ── координата круга из имени носителя (грамматика — конфиг установки) ──
+    # Формы имён НЕ зашиты в код: упорядоченные ERE-правила приходят из
+    # config/done_forms.json (HEAD репозитория установки). Побеждает ПЕРВОЕ
+    # совпадение; reject_on_miss резервирует префикс перед следующим правилом;
+    # reserved отказывает после списка. Новая форма и удаление формы — только
+    # изменение конфига (R-0162).
+    while IFS=$'\t' read -r _fpat _fvg _fng _fdef _fmode _freject; do
+      if [[ "$name" =~ $_fpat ]]; then
+        version="$_fdef"
+        if [ "$_fvg" -ne 0 ]; then version="${BASH_REMATCH[$_fvg]-}"; fi
+        if [ "$_fng" -ne 0 ]; then number="${BASH_REMATCH[$_fng]-}"; fi
+        declared="$version"
+        case "$_fmode" in
+          explicit) explicit=1 declared="$number" ;;
+          plain)    plain=1 ;;
+          legacy)   legacy=1 ;;
+          numbered) : ;;
+        esac
+        break
+      elif [ "$_freject" != '-' ] && [[ "$name" =~ $_freject ]]; then
+        # Префикс зарезервирован правилом: неконформный вызов — не «произвольный S».
+        die "done: VERDICT_ROUND_INVALID: $role: $f"
+      fi
+    done <<< "$_forms_rows"
+    if [ -z "$version" ]; then
+      # Ни одно правило не подошло: зарезервированные префиксы — отказ.
+      while IFS= read -r _rpat; do
+        if [[ "$name" =~ $_rpat ]]; then
+          die "done: VERDICT_ROUND_INVALID: $role: $f"
+        fi
+      done <<< "$_forms_reserved"
+      if [ "$count" -eq 1 ]; then
+        # Единственный носитель без номера — тривиально свежий.
+        version=1
+      else
+        die "done: VERDICT_ROUND_MISSING: $role: $f"
+      fi
     fi
     [ "${#version}" -le 9 ] && [ "${#number}" -le 9 ] \
       || die "done: VERDICT_ROUND_INVALID: $role: $f"
@@ -220,6 +238,17 @@ _select_round_verdict() {
     done <<< "$text"
 
     # ── сверка объявлений с именем носителя ──────────────────────────────
+    if [ "$legacy" -eq 1 ] && [ -n "$call" ] && [ "$call" != "$declared" ]; then
+      # Legacy-форма: объявленный вызов обязан БУКВАЛЬНО равняться номеру
+      # имени (для impl.md — 1); иначе объявление противоречит имени.
+      die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+    fi
+    if [ "$plain" -eq 1 ] && [ "$_forms_plain" = true ] && [ -n "$call" ]; then
+      # Общая v-форма при plain_call_from_record: вызов берётся из СУД — имя
+      # вызова не объявляет; поколение фазы вызов не отменяет.
+      declared=''
+      if [ -z "$phase_version" ]; then version="$call"; fi
+    fi
     if [ -n "$phase_version" ]; then
       # Поколение требует вызова и совпадает с явной версией имени.
       [ "${#phase_version}" -le 9 ] && [ -n "$call" ] \
@@ -298,6 +327,112 @@ _arch_ci_service_path() {
     *) return 1 ;;
   esac
 }
+
+# ── ИМЕНА ФАЙЛОВ ИЗ GIT — БЕЗ ЦИТИРОВАНИЯ (231) ─────────────────────────────
+# Git при построчном выводе экранирует «необычные» пути (core.quotePath):
+# не-ASCII байты — октальным \NNN, CR — как \r. Такой носитель МОЛЧА выпадает
+# из множества кандидатов (К-09/К-10), а путь в отказе приходит искажённым.
+# Читаем имена NUL-разбором (`ls-tree -z`): байт в байт, без кавычек Git.
+#
+# ВЫЗОВ: _git_names_z <каталог> — пути по одному в строке (как они в Git).
+_git_names_z() {
+  git ls-tree -r --name-only -z HEAD -- "$1" 2>/dev/null \
+    | while IFS= read -r -d '' _name; do printf '%s\n' "$_name"; done
+}
+
+# ── ИМЕНА НОСИТЕЛЕЙ: ПРОВЕРКА ДО ПОСТРОЧНЫХ ФИЛЬТРОВ (231) ──────────────────
+# Построчный конвейер (`printf '%s\n'` → grep → sort) для проверки имён
+# НЕПРИГОДЕН: LF внутри имени разрывает строку на две (обе половины перестают
+# быть именем носителя), байты вне UTF-8 ломают сравнение в grep, CR выживает
+# вовсе. Носитель с таким именем МОЛЧА выпадает из множества кандидатов — вместо
+# отказа получается done-тег (FAIL Adv231b).
+#
+# Поэтому ДО любых построчных фильтров каждое имя носителя проверяется на
+# байтах: имя обязано быть корректным UTF-8 и НЕ содержать LF/CR. Имена, которые
+# носителями предмета НЕ являются (чужой предмет, неканоническое расширение),
+# не проверяются: их вид не меняется.
+#
+# ВЫЗОВ: _validate_carrier_names <каталог> <роль>
+#   rc 0 — имена приемлемы; либо список имён не читается (тогда отказ даёт
+#          прежняя ветка «вердикт не найден» — правдивая и без новых слов);
+#   rc 1 — отказ: в stderr «done: VERDICT_ROUND_INVALID: <роль>: <путь>», где
+#          путь — ИСХОДНЫЕ байты имени, без нормализации и без экранирования.
+_validate_carrier_names() {
+  python3 - "$ROOT" "$1" "$NNN" "$2" <<'PY_CARRIER_NAMES'
+import os
+import subprocess
+import sys
+
+root, directory, number, role = sys.argv[1:]
+prefix = os.fsencode(directory.rstrip("/") + "/contracts-" + number + "-")
+try:
+    listing = subprocess.run(["git", "-C", root, "ls-tree", "-r", "--name-only", "-z",
+                              "HEAD", "--", directory.rstrip("/") + "/"],
+                             capture_output=True, check=False)
+except OSError:
+    listing = None
+if listing is None or listing.returncode != 0:
+    # Список имён не читается — это не «имя неприемлемо»: прежняя ветка
+    # «вердикт ревьюера не найден» остаётся единственным отказом.
+    sys.exit(0)
+for path in listing.stdout.split(b"\0"):
+    if not path.startswith(prefix) or not path.endswith(b".md") or b"/" in path[len(prefix):]:
+        continue
+    try:
+        path.decode("utf-8")
+        invalid = b"\n" in path or b"\r" in path
+    except UnicodeDecodeError:
+        invalid = True
+    if invalid:
+        sys.stderr.buffer.write(b"done: VERDICT_ROUND_INVALID: " + role.encode() + b": " + path + b"\n")
+        sys.exit(1)
+PY_CARRIER_NAMES
+}
+
+# ── 231: ДОПУСТИМЫЕ ФОРМЫ — ИЗ КОНФИГА УСТАНОВКИ (R-0162) ─────────────────────
+# Грамматика имени носителя, допустимые строки ПРОДУКТ и правило вызова НЕ
+# зашиты в код: единственный источник — config/done_forms.json версии 1, канон
+# формы — config/done_forms.schema.json (Draft 2020-12). Читаются ОБА blob-а из
+# HEAD репозитория УСТАНОВЛЕННОГО скрипта (git -C SELF_DIR rev-parse
+# --show-toplevel), а НЕ корень авторского продукта, НЕ индекс, НЕ рабочая
+# копия, НЕ переменная окружения. JSON Schema проверяется существующим
+# validate_std json с пинами установки. Отсутствие/нечитаемость/синтаксическая
+# ошибка/несоответствие схеме — rc 1, самостоятельная строка «done:
+# DONE_FORMS_CONFIG», тег не ставится. Пустой конфиг не включает прежнюю
+# грамматику и не разрешает всё.
+_forms_root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || die "done: DONE_FORMS_CONFIG"
+_new_done_tmp || die "done: DONE_FORMS_CONFIG"
+_forms_file="$_DONE_TMP_LAST"
+_new_done_tmp || die "done: DONE_FORMS_CONFIG"
+_forms_schema="$_DONE_TMP_LAST"
+git -C "$_forms_root" show "HEAD:config/done_forms.json" > "$_forms_file" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
+git -C "$_forms_root" show "HEAD:config/done_forms.schema.json" > "$_forms_schema" 2>/dev/null || die "done: DONE_FORMS_CONFIG"
+# Повтор ключа в объекте политики — ВНЕ грамматики политики: json и jq схему
+# повторов не видят (последний ключ молча побеждает), и дубль принимался как
+# будто политика обычная. Отдельная проверка на стороне ЧТЕНИЯ: дубль —
+# именованный отказ, rc 1, без тега (231, К-09). Схема и прежние проверки
+# политики не меняются.
+python3 - "$_forms_file" <<'PY_DONE_FORMS' >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
+import json
+import sys
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate policy key")
+    return obj
+
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    json.load(stream, object_pairs_hook=unique)
+PY_DONE_FORMS
+VALIDATE_STD_PINS="$_forms_root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$_forms_schema" "$_forms_file" >/dev/null 2>&1 || die "done: DONE_FORMS_CONFIG"
+_forms_rows="$(jq -r '.verdicts[] | [.pattern, .version_group, .number_group, .default_version, .mode, (.reject_on_miss // "-")] | map(tostring) | join("\t")' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_reserved="$(jq -r '.reserved[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_station="$(jq -r '.station_lines[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_external="$(jq -r '.external_pattern' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+_forms_plain="$(jq -r '.plain_call_from_record' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 
 TARGET="${1:?использование: $0 <contracts/NNN-*.md> \"<причина>\" [корень]}"
 REASON="${2-}"  # пустая причина допустима — проверяется ниже отдельной веткой
@@ -398,7 +533,10 @@ work_blob="$(cd "$ROOT" && git hash-object -- "$TARGET_REL")"
 # `accept` (НЕ префикс; «Acceptance criteria met», «accepted» → вне грамматики).
 # ОДНОВРЕМЕННО: первая строка ОБЯЗАНА быть `ACCEPT` | `FAIL` | `ESCALATE`.
 vmax=0
-vfiles="$(cd "$ROOT" && git ls-tree -r --name-only HEAD -- "${_PROFILE_VERDICTS_DIR%/}/" 2>/dev/null | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
+# Имена носителей проверяются ДО построчного конвейера: неприемлемое имя —
+# отказ, а не молчаливое выпадение из множества кандидатов.
+_validate_carrier_names "${_PROFILE_VERDICTS_DIR%/}/" review || exit 1
+vfiles="$(cd "$ROOT" && _git_names_z "${_PROFILE_VERDICTS_DIR%/}/" | grep -E "^${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
 if [ -z "$vfiles" ]; then
   die "done: вердикт ревьюера не найден: ${_PROFILE_VERDICTS_DIR%/}/contracts-$NNN-*.md"
 fi
@@ -797,10 +935,18 @@ else
     die "done: строка ПРОДУКТ: неоднозначна: $_pvals"
   elif [ "${#plines[@]}" -eq 1 ]; then
     _pdecl="${plines[0]}"
-    if [ "$_pdecl" = "ПРОДУКТ: станция" ]; then
+    # Допустимые строки ПРОДУКТ — данные конфига установки: сравнение
+    # ЛИТЕРАЛЬНОЕ всей строки (хвост, пробелы, регистр, двойная точка — мимо).
+    # Внешний вид owner/repo. НЕ нормализуется: точка допустима в буквальном
+    # ASCII-имени репозитория, её удаление меняет адрес.
+    _station=0
+    while IFS= read -r _literal; do
+      if [ "$_pdecl" = "$_literal" ]; then _station=1; fi
+    done <<< "$_forms_station"
+    if [ "$_station" -eq 1 ]; then
       place="станция"
-    elif printf '%s' "$_pdecl" | grep -Eq '^ПРОДУКТ: [A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'; then
-      place="$(printf '%s' "$_pdecl" | sed -nE 's/^ПРОДУКТ: ([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)$/\1/p')"
+    elif [[ "$_pdecl" =~ $_forms_external ]]; then
+      place="${BASH_REMATCH[1]}"
     else
       die "done: строка ПРОДУКТ: вне грамматики: $_pdecl"
     fi
@@ -902,7 +1048,10 @@ fi
 afresh=""
 if [ "$risk_class" = "рисковый" ]; then
   _adir="${_PROFILE_VERDICTS_DIR%/review}/adversary"
-  _afiles="$(cd "$ROOT" && git ls-tree -r --name-only HEAD -- "$_adir/" 2>/dev/null | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
+  # Имена носителей проверяются ДО построчного конвейера — тем же правилом,
+  # что у роли ревьюера.
+  _validate_carrier_names "$_adir/" adversary || exit 1
+  _afiles="$(cd "$ROOT" && _git_names_z "$_adir/" | grep -E "^${_adir}/contracts-$NNN-[^/]*\.md$" | sort -V || true)"
   if [ -z "$_afiles" ]; then
     die "done: предмет рисковый, accept адверсария не найден: $_adir/contracts-$NNN-*.md"
   fi
@@ -928,19 +1077,36 @@ if [ "$frozen_commit" = "$freshest_cid" ] && [ "$object_local" = "1" ]; then
 $afresh"
   fi
   _dt_rc=0
-  _dt_out="$(cd "$ROOT" && git -c diff.renames=false diff-tree -r --raw --no-renames "$object_sha" "$frozen_commit" 2>/dev/null)" || _dt_rc=$?
-  _residue=""
-  [ "$_dt_rc" -eq 0 ] && _residue="$(printf '%s\n' "$_dt_out" | awk -F'\t' '/^:/ && NF>=2 {print $2}')"
+  # Имена файлов дельты читаются NUL-разбором (`-z`): при построчном выводе
+  # Git экранирует не-ASCII/CR-имя, и носитель с таким именем сравнивался бы
+  # с вычетом как чужой файл (ложный отказ). Неразборчивый вывод Git — не
+  # доказанное равенство: тот же отказ, что и при ошибке Git.
+  _dt_file=""
+  if ! _new_done_tmp; then
+    _dt_rc=1
+  else
+    _dt_file="$_DONE_TMP_LAST"
+    ( cd "$ROOT" && git -c diff.renames=false diff-tree -r --raw --no-renames -z "$object_sha" "$frozen_commit" ) > "$_dt_file" 2>/dev/null || _dt_rc=$?
+  fi
   _bad=""
-  while IFS= read -r _p; do
-    [ -n "$_p" ] || continue
-    _ok=0
-    while IFS= read -r _e; do
-      [ -n "$_e" ] || continue
-      [ "$_p" = "$_e" ] && { _ok=1; break; }
-    done <<< "$_exempt"
-    [ "$_ok" -eq 1 ] || _bad="$_bad$_p"$'\n'
-  done <<< "$_residue"
+  if [ "$_dt_rc" -eq 0 ]; then
+    # Поток -z: запись ':…' — заголовок (режим, OID, статус), следующая запись
+    # — путь файла (без кавычек Git).
+    _dt_header=0
+    while IFS= read -r -d '' _dt_rec; do
+      if [ "$_dt_header" -eq 1 ]; then
+        _dt_header=0
+        _ok=0
+        while IFS= read -r _e; do
+          [ -n "$_e" ] || continue
+          [ "$_dt_rec" = "$_e" ] && { _ok=1; break; }
+        done <<< "$_exempt"
+        [ "$_ok" -eq 1 ] || _bad="$_bad$_dt_rec"$'\n'
+      elif [[ "$_dt_rec" == :* ]]; then
+        _dt_header=1
+      fi
+    done < "$_dt_file"
+  fi
   if [ "$_dt_rc" -ne 0 ] || [ -n "$_bad" ]; then
     die "done: OBJECT $object_sha не связан с последней заморозкой $frozen_tag — вердикт судит объект старой версии"
   fi

@@ -1,0 +1,380 @@
+{
+  "base": "568f0ea63271e3461b574105cba8faec7563a8fd",
+  "production_base": "bf342bc1776db1ca0fbb376c990897f1ace4fda7",
+  "line_carriers_base": "81be45ff8293a0045727d726b92bf6213e41fef3",
+  "role_carriers_base": "186d524e9d660c1099ad74fba03be64a17b0c648",
+  "kletki": 112,
+  "nositeli": {
+    "model/done_contract.sh": "93a707add37ddf9e020547dedc45644fcbd20ef053a0a38318fa4fa97dc52f11",
+    "stabs/lexical/done_contract.sh": "a57e014cd77fdf848861977259635edd13e3e7a6df1ae5ae92663aa1f0fd6bf3",
+    "stabs/bare-zero/done_contract.sh": "55edd2dee7007c3e2a9109cb044dd231c7f608d4d51803796b130d00a706384c",
+    "stabs/bare-skipped/done_contract.sh": "e7cb84d3d526473cd7706cf2a5a280ec59ebc8c5dbe4124fd964cdfc34411609",
+    "stabs/krug-rejected/done_contract.sh": "25be49b9115bd06e0f4c8c64a990454342a80fdf5e90ed383f2a6d203c0899a0",
+    "stabs/unchecked-call/done_contract.sh": "3e0d44823adadc695baaa921ca6725164774492ecd7fdb62b3683512f03bafb0",
+    "stabs/always-conflict/done_contract.sh": "1144931595a39120c68a8ad72c2cefd1193c73da4295e97b860f80d4db0a969e",
+    "stabs/old-rejected/done_contract.sh": "25be49b9115bd06e0f4c8c64a990454342a80fdf5e90ed383f2a6d203c0899a0",
+    "stabs/call-instead-name/done_contract.sh": "684510298f1ce95027effcb60ea64757bd7d2409ad405cd20a2392cdbc5132e4",
+    "stabs/v-call-required/done_contract.sh": "1bbcb0c1192f7d784624c410ca5cc961f62693957e89da13423669a476c706e7",
+    "stabs/explicit-unchecked/done_contract.sh": "48156e4b1b8f89ffe2b0270b95321a30d0c52c8dac5b70fdf3a15bccb2c70953",
+    "stabs/duplicates-allowed/done_contract.sh": "fed54a20761035cdada9e57a3e8d7cbd01f2f93e5dd7736a9215488026b22845",
+    "stabs/dot-rejected/done_contract.sh": "d0e7544223a4236312d443db7d9df8508be80409b173082c3d32896fe41a7fac",
+    "stabs/dot-tail-allowed/done_contract.sh": "6da869d8aff8f094130d5c22a9797810c12fa2a2cdb7960206e91c8b42bf9ee0",
+    "stabs/zero-allowed/done_contract.sh": "1fa6f3cadf13934fec515bb30daf4309b037c9f38904dc914bfa987adb2091b5",
+    "stabs/hardcoded-names/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
+    "stabs/hardcoded-products/done_contract.sh": "99d3ceff1a8533cf910c111ac6bbd8e8d58b0dccd256b1436f0f56956645fce3",
+    "stabs/hardcoded-call-rule/done_contract.sh": "617269e5adcd9d62ce8db048854577883eafd96e1ff78d2d6b2daf378de64cc8",
+    "stabs/config-ignored/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
+    "stabs/config-worktree/done_contract.sh": "b3fa5bd2a4b5b0391255c88301b941b91c044867c88709e9903516f2d7c333cd",
+    "stabs/config-author-tree/done_contract.sh": "fd025590ea39f16356e9ed8a8156a11ec13c5c97df43f78c84728fea066d327b",
+    "stabs/config-environment/done_contract.sh": "97369892f8c1aa64e76b3b7698cb4a31b6950530da5f9bbc89e8ba14ab7d0c46",
+    "stabs/config-dirty-install/done_contract.sh": "b26441e6f7ec118d42e29463d91a14ddbf7b4374400613442854b968797d139d",
+    "stabs/config-fail-open/done_contract.sh": "7a68e052d4b5eeff7bafbfccb8954e82a7f4c99ff556f0cdf80f1d455f63b000",
+    "stabs/config-schema-ignored/done_contract.sh": "fbce49c2e47670ca7abd2667ba37a17828dc9d6bf0098bdc165738419f32cfa1",
+    "stabs/scripts-only/install.py": "9701ddf2b59b39bd19e6e28a39508cc3a5fb0ce7018b869aa10ad5940c590369",
+    "stabs/quoted-carriers/done_contract.sh": "53fb69ee0b269240a8d3d7b6e4564e8da63a7200b073dc84093a5be702bf4120",
+    "stabs/config-duplicate-accepted/done_contract.sh": "3a914a40da02b1c80cab5d40aa1d171a9610a587144be84c4f221a63ec15adc3",
+    "stabs/line-carriers/done_contract.sh": "32fc0893397447641c0edb0f4501dd1c241c72287f0f4275eb2138db0a1a0ecc",
+    "stabs/names-review-only/done_contract.sh": "1276071bc534eb4fe98b0d7a1c2262d22a6e6634ee0131cf558ebb30cea45e93",
+    "stabs/names-adversary-only/done_contract.sh": "bcf17341a2f22d4044dd2e6e75586e17164b272b268de355329e89dc9e5a53d9",
+    "mutations/mP/done_contract.sh": "1512f47379513b60277af4a4175a9864ea456d3309cfa81a4b2e3e53407c64f8",
+    "mutations/mN/done_contract.sh": "2b911a38f0a3e52f171786b292570a0005ab4a379dc620590c882f6236f4573a"
+  },
+  "stab_vhod": [
+    {
+      "stab": "stabs/lexical/done_contract.sh",
+      "case": "review-numeric-fail"
+    },
+    {
+      "stab": "stabs/lexical/done_contract.sh",
+      "case": "adversary-numeric-fail"
+    },
+    {
+      "stab": "stabs/lexical/done_contract.sh",
+      "case": "review-numeric-accept"
+    },
+    {
+      "stab": "stabs/lexical/done_contract.sh",
+      "case": "adversary-numeric-accept"
+    },
+    {
+      "stab": "stabs/bare-zero/done_contract.sh",
+      "case": "review-bare-duplicate"
+    },
+    {
+      "stab": "stabs/bare-zero/done_contract.sh",
+      "case": "adversary-bare-duplicate"
+    },
+    {
+      "stab": "stabs/bare-skipped/done_contract.sh",
+      "case": "review-bare-fail"
+    },
+    {
+      "stab": "stabs/bare-skipped/done_contract.sh",
+      "case": "adversary-bare-fail"
+    },
+    {
+      "stab": "stabs/krug-rejected/done_contract.sh",
+      "case": "review-krug"
+    },
+    {
+      "stab": "stabs/krug-rejected/done_contract.sh",
+      "case": "adversary-krug"
+    },
+    {
+      "stab": "stabs/unchecked-call/done_contract.sh",
+      "case": "review-old-conflict-low"
+    },
+    {
+      "stab": "stabs/unchecked-call/done_contract.sh",
+      "case": "adversary-old-conflict-low"
+    },
+    {
+      "stab": "stabs/unchecked-call/done_contract.sh",
+      "case": "review-old-conflict-high"
+    },
+    {
+      "stab": "stabs/unchecked-call/done_contract.sh",
+      "case": "adversary-old-conflict-high"
+    },
+    {
+      "stab": "stabs/always-conflict/done_contract.sh",
+      "case": "review-old-call-equal"
+    },
+    {
+      "stab": "stabs/always-conflict/done_contract.sh",
+      "case": "adversary-old-call-equal"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "review-back181"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "adversary-back181"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "review-back179"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "adversary-back179"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "review-mobile218"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "adversary-mobile218"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "review-krug"
+    },
+    {
+      "stab": "stabs/old-rejected/done_contract.sh",
+      "case": "adversary-krug"
+    },
+    {
+      "stab": "stabs/call-instead-name/done_contract.sh",
+      "case": "review-old-conflict-low"
+    },
+    {
+      "stab": "stabs/call-instead-name/done_contract.sh",
+      "case": "adversary-old-conflict-low"
+    },
+    {
+      "stab": "stabs/call-instead-name/done_contract.sh",
+      "case": "review-old-conflict-high"
+    },
+    {
+      "stab": "stabs/call-instead-name/done_contract.sh",
+      "case": "adversary-old-conflict-high"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "review-live227"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "adversary-live227"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "review-plain-call-high"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "adversary-plain-call-high"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "review-plain-call-low"
+    },
+    {
+      "stab": "stabs/v-call-required/done_contract.sh",
+      "case": "adversary-plain-call-low"
+    },
+    {
+      "stab": "stabs/explicit-unchecked/done_contract.sh",
+      "case": "review-explicit-conflict"
+    },
+    {
+      "stab": "stabs/explicit-unchecked/done_contract.sh",
+      "case": "adversary-explicit-conflict"
+    },
+    {
+      "stab": "stabs/duplicates-allowed/done_contract.sh",
+      "case": "review-same-call"
+    },
+    {
+      "stab": "stabs/duplicates-allowed/done_contract.sh",
+      "case": "adversary-same-call"
+    },
+    {
+      "stab": "stabs/duplicates-allowed/done_contract.sh",
+      "case": "review-bare-duplicate"
+    },
+    {
+      "stab": "stabs/duplicates-allowed/done_contract.sh",
+      "case": "adversary-bare-duplicate"
+    },
+    {
+      "stab": "stabs/dot-rejected/done_contract.sh",
+      "case": "product-live215"
+    },
+    {
+      "stab": "stabs/dot-tail-allowed/done_contract.sh",
+      "case": "product-double-dot"
+    },
+    {
+      "stab": "stabs/dot-tail-allowed/done_contract.sh",
+      "case": "product-dot-x"
+    },
+    {
+      "stab": "stabs/zero-allowed/done_contract.sh",
+      "case": "review-old-zero"
+    },
+    {
+      "stab": "stabs/zero-allowed/done_contract.sh",
+      "case": "adversary-old-zero"
+    },
+    {
+      "stab": "stabs/zero-allowed/done_contract.sh",
+      "case": "review-old-leading-zero"
+    },
+    {
+      "stab": "stabs/zero-allowed/done_contract.sh",
+      "case": "adversary-old-leading-zero"
+    },
+    {
+      "stab": "stabs/hardcoded-names/done_contract.sh",
+      "case": "review-config-name-added"
+    },
+    {
+      "stab": "stabs/hardcoded-names/done_contract.sh",
+      "case": "adversary-config-name-added"
+    },
+    {
+      "stab": "stabs/hardcoded-products/done_contract.sh",
+      "case": "product-config-added"
+    },
+    {
+      "stab": "stabs/hardcoded-call-rule/done_contract.sh",
+      "case": "review-config-call-disabled"
+    },
+    {
+      "stab": "stabs/hardcoded-call-rule/done_contract.sh",
+      "case": "adversary-config-call-disabled"
+    },
+    {
+      "stab": "stabs/config-ignored/done_contract.sh",
+      "case": "review-config-name-added"
+    },
+    {
+      "stab": "stabs/config-ignored/done_contract.sh",
+      "case": "adversary-config-name-added"
+    },
+    {
+      "stab": "stabs/config-ignored/done_contract.sh",
+      "case": "review-config-name-removed"
+    },
+    {
+      "stab": "stabs/config-ignored/done_contract.sh",
+      "case": "adversary-config-name-removed"
+    },
+    {
+      "stab": "stabs/config-worktree/done_contract.sh",
+      "case": "config-index"
+    },
+    {
+      "stab": "stabs/config-author-tree/done_contract.sh",
+      "case": "config-author"
+    },
+    {
+      "stab": "stabs/config-environment/done_contract.sh",
+      "case": "config-environment"
+    },
+    {
+      "stab": "stabs/config-dirty-install/done_contract.sh",
+      "case": "config-worktree"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-broken"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-empty"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-missing"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-schema"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-version"
+    },
+    {
+      "stab": "stabs/config-fail-open/done_contract.sh",
+      "case": "config-control"
+    },
+    {
+      "stab": "stabs/config-schema-ignored/done_contract.sh",
+      "case": "config-version"
+    },
+    {
+      "stab": "stabs/config-schema-ignored/done_contract.sh",
+      "case": "config-control"
+    },
+    {
+      "stab": "stabs/scripts-only/install.py",
+      "case": "install224-independent"
+    },
+    {
+      "stab": "stabs/quoted-carriers/done_contract.sh",
+      "case": "review-unicode-digit-second"
+    },
+    {
+      "stab": "stabs/quoted-carriers/done_contract.sh",
+      "case": "review-cr-name"
+    },
+    {
+      "stab": "stabs/config-duplicate-accepted/done_contract.sh",
+      "case": "config-duplicate-key"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-lf-name"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-lf-ascii-name"
+    },
+    {
+      "stab": "stabs/line-carriers/done_contract.sh",
+      "case": "review-nonutf8-name"
+    },
+    {
+      "stab": "stabs/names-review-only/done_contract.sh",
+      "case": "adversary-lf-name"
+    },
+    {
+      "stab": "stabs/names-review-only/done_contract.sh",
+      "case": "adversary-lf-ascii-name"
+    },
+    {
+      "stab": "stabs/names-review-only/done_contract.sh",
+      "case": "adversary-nonutf8-name"
+    },
+    {
+      "stab": "stabs/names-review-only/done_contract.sh",
+      "case": "adversary-cr-name"
+    },
+    {
+      "stab": "stabs/names-adversary-only/done_contract.sh",
+      "case": "review-lf-name"
+    },
+    {
+      "stab": "stabs/names-adversary-only/done_contract.sh",
+      "case": "review-lf-ascii-name"
+    },
+    {
+      "stab": "stabs/names-adversary-only/done_contract.sh",
+      "case": "review-nonutf8-name"
+    },
+    {
+      "stab": "mutations/mP/done_contract.sh",
+      "case": "review-gen-explicit-conflict"
+    },
+    {
+      "stab": "mutations/mN/done_contract.sh",
+      "case": "review-numbered-conflict"
+    }
+  ]
+}
