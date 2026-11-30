@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import tarfile
@@ -27,8 +28,8 @@ ENV.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
            GIT_AUTHOR_DATE=SOURCE['worlds']['date'], GIT_COMMITTER_DATE=SOURCE['worlds']['date'])
 
 
-def run(args, cwd=None, data=None):
-    p = subprocess.run([str(a) for a in args], cwd=cwd, env=ENV, input=data,
+def run(args, cwd=None, data=None, env=None):
+    p = subprocess.run([str(a) for a in args], cwd=cwd, env=ENV if env is None else env, input=data,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=SOURCE['runner']['timeout_seconds'])
     if p.returncode < 0 or p.returncode in (126, 127) or b'syntax error' in p.stderr or b'Traceback (' in p.stderr:
         raise RuntimeError('SUBJECT_TOOL_FAILURE: ' + repr((args, p.returncode, p.stderr)))
@@ -118,6 +119,82 @@ def lookup(subject, root, sha, path, actor='architect', key='check_zones/process
     return run(['bash', '-c', code, 'lookup177', subject / 'scripts/lib_owner.sh', root, key, sha, path, actor])
 
 
+def cache_lookup(subject, root, work, sha, path, cell):
+    # Trace the real Git process; jq's transparent exec wrapper only counts
+    # starts and preserves argv, streams and exit status of the real binary.
+    trace = work / 'git-trace.jsonl'
+    jq_log = work / 'jq-starts'
+    statuses = work / 'statuses'
+    bindir = work / 'bin'
+    wrapper = bindir / 'jq'
+    real_jq = shutil.which('jq', path=ENV.get('PATH'))
+    if not real_jq:
+        raise RuntimeError('CACHE_TOOL_MISSING: jq')
+    put(wrapper, '#!/bin/bash\nif [ "${CACHE177_QUERY:-}" = 1 ]; then\n'
+        + '  printf "jq\\n" >> ' + shlex.quote(str(jq_log))
+        + '\nfi\nexec ' + shlex.quote(real_jq) + ' "$@"\n')
+    wrapper.chmod(0o755)
+    env = dict(ENV, PATH=str(bindir) + os.pathsep + ENV.get('PATH', ''))
+    second_root = root
+    switch = ''
+    if cell == 'api-cache-denied':
+        put(root / 'harness.project.json', profile('Other-project'))
+    elif cell == 'api-cache-profile':
+        replacement = work / 'foreign-profile.json'
+        put(replacement, profile('Other-project'))
+        switch = 'cp "$8" "$ROOT/harness.project.json"; init177 || exit 2;'
+    elif cell == 'api-cache-root':
+        second_root = work / 'other-project'
+        shutil.copytree(root, second_root, ignore=shutil.ignore_patterns('.git'))
+        git(second_root, 'init', '-q')
+        commit(second_root, 'independent project root')
+        # Same current repoId, different Git object database: the sanctioned
+        # SHA is unavailable here. Reusing the first root's cached yes is wrong.
+        switch = 'ROOT="$8"; init177 || exit 2;'
+    expected_rcs = [1, 1] if cell == 'api-cache-denied' else [0, 0]
+    expected_git, expected_jq = 1, 1
+    if switch:
+        expected_rcs = [0, 1, 1]
+        expected_git, expected_jq = 2, 2
+    # Initialize once per context, not per lookup: calls stay in one Bash
+    # process, so both successful and unsuccessful memory-cache hits matter.
+    code = '''
+source "$1"; ROOT="$2"
+init177() {
+  if declare -F owner_override_project_init >/dev/null; then
+    owner_override_project_init
+  fi
+}
+init177 || exit 2
+: > "$6"
+query177() {
+  GIT_TRACE2_EVENT="$7" CACHE177_QUERY=1 owner_override_has check_zones/process "$3" "$4" architect
+  printf '%s\\n' "$?" >> "$5"
+}
+query177 "$@"
+''' + switch + '''
+query177 "$@"
+''' + ('query177 "$@"\n' if switch else '')
+    arg = replacement if cell == 'api-cache-profile' else second_root
+    got = run(['bash', '-c', code, 'cache177', subject / 'scripts/lib_owner.sh',
+               root, sha, path, statuses, jq_log, trace, arg], env=env)
+    ok, detail = result(got, 0, None)
+    if not ok:
+        return ok, detail
+    actual_rcs = [int(x) for x in statuses.read_text().splitlines()]
+    if actual_rcs != expected_rcs:
+        return False, f'RESULT_RC: expected={expected_rcs} actual={actual_rcs}'
+    events = [json.loads(x) for x in trace.read_text().splitlines()] if trace.exists() else []
+    starts = [x['argv'] for x in events if x.get('event') == 'start']
+    shows = [argv for argv in starts if 'show' in argv and sha + ':harness.project.json' in argv]
+    jq_starts = jq_log.read_text().splitlines()
+    # All Git starts count, not only show: extra per-path Git is forbidden too.
+    if (len(starts), len(shows), jq_starts) != (expected_git, expected_git, ['jq'] * expected_jq):
+        return False, (f'RESULT_CACHE: expected_git={expected_git} expected_jq={expected_jq}'
+                       f' git={len(starts)} git_show={len(shows)} jq={len(jq_starts)}')
+    return True, f'rcs={actual_rcs} git_show={len(shows)} jq={len(jq_starts)}'
+
+
 def cli(subject, root):
     return run(['bash', subject / 'scripts/check_zones.sh', root], cwd=root)
 
@@ -128,7 +205,8 @@ def cells():
             'api-foreign', 'api-foreign-case', 'api-path-prefix', 'api-path-case', 'api-sha-prefix',
             'api-sha-case', 'api-actor', 'api-mint', 'api-other-door', 'station-unchanged', 'historical-seven',
             'api-local-conflict', 'api-station-conflict', 'api-unbound', 'api-missing', 'station-cli',
-            'cli-foreign', 'api-foreign-newline', 'api-repo-prefix', 'api-repo-newline-exact']
+            'cli-foreign', 'api-foreign-newline', 'api-repo-prefix', 'api-repo-newline-exact',
+            'api-cache-repeat', 'api-cache-denied', 'api-cache-profile', 'api-cache-root']
 
 
 def check_cell(subject, work, cell):
@@ -143,6 +221,8 @@ def check_cell(subject, work, cell):
     actor = 'architect'
     key = 'check_zones/process'
     diag = None
+    if cell.startswith('api-cache-'):
+        return cache_lookup(subject, root, work, target_sha, target_path, cell)
     if cell == 'cli-unlisted':
         put(station, b''.join(data.splitlines(keepends=True)[1:]))
         expected, diag = 1, 'коммит вне зоны:'

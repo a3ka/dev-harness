@@ -104,4 +104,10 @@ MUTATIONS = [
     ('init-off', 'scripts/check_zones.sh', 'owner_override_project_init || exit 1', ':', 'cli-listed', 'RESULT_RC'),
     ('missing-profile-allow', 'scripts/lib_owner.sh', '      __OWNER_REPO_MATCH[$sha]=1', '      __OWNER_REPO_MATCH[$sha]=0', 'api-unbound', 'RESULT_RC'),
     ('raw-repo-id', 'scripts/lib_owner.sh', INIT, INIT.replace('jq -ec', 'jq -er'), 'api-foreign-newline', 'RESULT_RC'),
+    ('no-cache', 'scripts/lib_owner.sh', 'if [ -z "${__OWNER_REPO_MATCH[$sha]+set}" ]; then', 'if true; then', 'api-cache-repeat', 'RESULT_CACHE'),
+    ('no-negative-cache', 'scripts/lib_owner.sh', 'if [ -z "${__OWNER_REPO_MATCH[$sha]+set}" ]; then', 'if [ "${__OWNER_REPO_MATCH[$sha]-1}" != 0 ]; then', 'api-cache-denied', 'RESULT_CACHE'),
+    ('cache-sha-only', 'scripts/lib_owner.sh', '  __OWNER_REPO_MATCH=()\n}', '  :\n}', 'api-cache-profile', 'RESULT_RC'),
+    ('cache-profile-only', 'scripts/lib_owner.sh', INIT,
+     INIT.replace('  local install\n', '  local install previous_id="$__OWNER_PROJECT_ID"\n').replace('  __OWNER_REPO_MATCH=()\n}', '  if [ "$previous_id" != "$__OWNER_PROJECT_ID" ]; then __OWNER_REPO_MATCH=(); fi\n}'),
+     'api-cache-root', 'RESULT_RC'),
 ]
