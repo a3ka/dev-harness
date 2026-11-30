@@ -4,7 +4,7 @@ id	пара	этап	зависит	источник	трек
 085	3	до V-2	082	a68156a	git-safety
 084	2	до V-2	-	docs/owner/2026-10-03-done-i-instrumenty.md#10.5	plan-infra
 079	3	до V-2	-	9606609	CI
-090	1	до V-2	-	fbf7f86	git-safety
+090	3	до V-2	-	fbf7f86	git-safety
 091	2	до V-2	090	78c1d66	plan-infra
 093	3	до V-2	091	docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 1	autonomy
 092	3	до V-2	093	docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 2	autonomy
@@ -155,3 +155,4 @@ sessii-proektov	4	до V-2	122	docs/owner/2026-10-21-uskorenie-mob.md#Поряд
 233	3	до V-2	-	d151f80408364e716bd19b9423a0842e4fc70f85	autonomy
 234	3	до V-2	-	d151f80408364e716bd19b9423a0842e4fc70f85	autonomy
 235	3	до V-2	-	defe01c6b300682610a64dd02cd99054cc97e160	autonomy
+016	3	до V-2	-	d151f80408364e716bd19b9423a0842e4fc70f85	git-safety
