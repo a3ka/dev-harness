@@ -511,6 +511,7 @@ C0–C3 и новые языковые паки (по появлению пот�
 | 3 | 171 | до V-2 | autonomy | - | aaf59bc7b64e9016a60bee0dc04877386c5dca72 |
 | 3 | 236 | до V-2 | autonomy | - | 6f361094134dee29a382360ad327ab5cf26c8d77 |
 | 3 | 177 | до V-2 | autonomy | - | 51c1c391861e40c05653ea29f2043ef62fdffe0b |
+| 3 | 237 | до V-2 | autonomy | - | 93d83038e389edbf66f8c5011572b02e0d9ac298 |
 | 4 | 095 | до V-2 | context | 094 | docs/owner/2026-10-08-roadmap-dovedenie.md#Контракт 4 |
 | 4 | 110 | параллельно с V-2 | done | 087 | docs/owner/2026-10-08-roadmap-dovedenie.md#Этап 5 |
 | 4 | 993 | до V-2 | complior | - | docs/owner/2026-10-17-resheniya-back-992-993.md#4 |
