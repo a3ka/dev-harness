@@ -9,6 +9,39 @@
   "ci": { "workflow": ".github/workflows/ci.yml" },
   "barriers": { "mandatory": [], "optional": [] },
   "judges": { "policy": "station" },
+  "processEkrany": {
+    "remotes": [
+      "https://github.com/a3ka/Complior-mob.git",
+      "ssh://git@github.com/a3ka/Complior-mob.git",
+      "git@github.com:a3ka/Complior-mob.git"
+    ],
+    "policyPath": "docs/context/OWNER-DECISIONS-F0.md",
+    "policyBlob": "215246a1f0ddbe374797bc845dc8c5ea5aa65ff0",
+    "modelFamily": "gpt-sol"
+  },
+  "opsDashboard": {
+    "stationRepo": "a3ka/dev-harness",
+    "stationSessions": [
+      "${HOME}/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*/*.jsonl"
+    ],
+    "projects": {
+      "mob": {
+        "repo": "a3ka/Complior-mob",
+        "tokens": ["Complior-mob", "Слот 2"],
+        "sessions": [
+          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness-projects-Complior-mob--/*.jsonl",
+          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness-projects-Complior-mob--/*/*.jsonl"
+        ],
+        "pr": true
+      },
+      "back": {
+        "repo": "a3ka/Complior-back",
+        "tokens": ["Complior-back", "back", "beka"],
+        "sessions": [],
+        "pr": false
+      }
+    }
+  },
   "contextPack": {
     "rows": [
       { "kind": "rules", "path": "AGENTS.md", "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter", "mandatory": true, "why": "нормы ролей и практик харнеса" },
