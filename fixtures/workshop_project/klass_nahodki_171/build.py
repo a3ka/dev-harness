@@ -68,6 +68,9 @@ MUTATIONS = {
     'receipt-any-class': ('scripts/lib_klass_nahodki.py', "record['class'] == klass and len(subjects) == 2", 'len(subjects) == 2', [('wrong-class', 'RESULT_RC')]),
     'wrong-diagnosis': ('scripts/lib_klass_nahodki.py', "'ОТКАЗ: ODIN_KLASS '", "'ОТКАЗ: OBJECT_UZHE_SUZHEN '", [('repeat', 'RESULT_DIAG')]),
     'receipt-any-path': ('scripts/lib_klass_nahodki.py', "if Path(path).is_relative_to(Path(verdict_dir) / 'arbitration'):  # receipt-path", 'if True:  # receipt-path', [('off-path-receipt', 'RESULT_RC'), ('project-off-path-receipt', 'RESULT_RC')]),
+    'receipt-prefix-path': ('scripts/lib_klass_nahodki.py', "Path(path).is_relative_to(Path(verdict_dir) / 'arbitration')", "str(path).startswith(str(Path(verdict_dir) / 'arbitration'))", [
+        ('prefix-dir-receipt', 'RESULT_RC'), ('prefix-file-receipt', 'RESULT_RC'),
+        ('project-prefix-dir-receipt', 'RESULT_RC'), ('project-prefix-file-receipt', 'RESULT_RC')]),
     'prejudge-unwired': ('scripts/pre_judge.sh', '# klass171-prepare\n  klass171 "$R" "$SOSTOJANIE" "$ROLE171" || exit "$?"', '# klass171-prepare\n  :', [('prepare', 'RESULT_DIAG')]),
     'precritic-unwired': ('scripts/pre_critic.sh', '# klass171-precritic\nif [ -n "$SOSTOJANIE" ]; then klass171 "$BASE" "$SOSTOJANIE" critic || exit "$?"; fi', '# klass171-precritic\n:', [('precritic', 'RESULT_DIAG')]),
     'spawn-unwired': ('scripts/zamok_predmeta.sh', 'if [ "$in_j" -eq 1 ]; then klass171 "$REPO" "$SOST" "$agent" || exit "$?"; fi', ':', [('spawn-wiring', 'RESULT_DIAG')]),

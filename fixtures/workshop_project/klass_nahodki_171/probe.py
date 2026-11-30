@@ -19,7 +19,9 @@ ENV = {**os.environ, 'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_SYSTEM': '/de
        'GIT_CONFIG_NOSYSTEM': '1', 'HARNESS_PROJECT_LAYER_ROOT': ''}
 CASES = ('repeat', 'same-subject', 'clean', 'accept', 'foreign-repo', 'other-session',
          'outside-section', 'arbiter', 'receipt', 'off-path-receipt', 'project-receipt',
-         'project-off-path-receipt', 'wrong-author', 'wrong-scope', 'wrong-class',
+         'project-off-path-receipt', 'prefix-dir-receipt', 'prefix-file-receipt', 'nested-receipt',
+         'project-prefix-dir-receipt', 'project-prefix-file-receipt', 'project-nested-receipt',
+         'wrong-author', 'wrong-scope', 'wrong-class',
          'uncommitted-receipt', 'wrong-evidence', 'prepare', 'precritic', 'spawn-wiring',
          'behind-below', 'behind-equal', 'behind-above', 'behind-layer', 'behind-invalid',
          'behind-absent', 'ledger-broken', 'prepare-arbiter', 'repeat-reviewer', 'repeat-adversary', 'project-paths')
@@ -106,8 +108,17 @@ def receipt(repo, state, ids, name):
         record['verdicts'] = [ids[0], git(repo, 'rev-list', '--max-parents=0', 'HEAD')]
     profile = json.loads((repo / 'harness.project.json').read_text())
     directory = repo / profile['workflowPaths']['verdicts']
-    path = directory / ('critic/not-arbitration.md' if name in ('off-path-receipt', 'project-off-path-receipt')
-                        else 'arbitration/klass-171.md')
+    paths = {
+        'off-path-receipt': 'critic/not-arbitration.md',
+        'project-off-path-receipt': 'critic/not-arbitration.md',
+        'prefix-dir-receipt': 'arbitration-fake/klass.md',
+        'project-prefix-dir-receipt': 'arbitration-fake/klass.md',
+        'prefix-file-receipt': 'arbitration-klass.md',
+        'project-prefix-file-receipt': 'arbitration-klass.md',
+        'nested-receipt': 'arbitration/sub/klass.md',
+        'project-nested-receipt': 'arbitration/sub/klass.md',
+    }
+    path = directory / paths.get(name, 'arbitration/klass-171.md')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text('РЕШЕНИЕ\nОДИН-КЛАСС: ' + json.dumps(record, ensure_ascii=False) + '\n')
     if name != 'uncommitted-receipt':
@@ -133,7 +144,9 @@ def assertion(p, rc, stdout, stderr):
 
 def cell(source, name, base):
     repo, state = world(base, '.harness/court' if name in
-                        ('project-paths', 'project-receipt', 'project-off-path-receipt') else 'verdicts')
+                        ('project-paths', 'project-receipt', 'project-off-path-receipt',
+                         'project-prefix-dir-receipt', 'project-prefix-file-receipt',
+                         'project-nested-receipt') else 'verdicts')
     if name.startswith('behind-'):
         profile = json.loads((repo / 'harness.project.json').read_text())
         if name in ('behind-layer', 'behind-absent'):
@@ -172,6 +185,8 @@ def cell(source, name, base):
                      outcome='accept' if name == 'accept' else 'FAIL',
                      foreign=name == 'foreign-repo', outside=name == 'outside-section')
     if name in ('receipt', 'off-path-receipt', 'project-receipt', 'project-off-path-receipt',
+                'prefix-dir-receipt', 'prefix-file-receipt', 'nested-receipt',
+                'project-prefix-dir-receipt', 'project-prefix-file-receipt', 'project-nested-receipt',
                 'wrong-author', 'wrong-scope', 'wrong-class', 'uncommitted-receipt', 'wrong-evidence'):
         receipt(repo, state, [first, second], name)
     if name == 'other-session':
@@ -204,7 +219,8 @@ def cell(source, name, base):
                           'repeat-adversary': 'adversary'}.get(name, 'critic')]
     p = run(cmd, env={'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
     green = name in ('same-subject', 'clean', 'accept', 'foreign-repo', 'outside-section',
-                     'other-session', 'receipt', 'project-receipt', 'arbiter')
+                     'other-session', 'receipt', 'project-receipt', 'nested-receipt',
+                     'project-nested-receipt', 'arbiter')
     if name == 'prepare-arbiter':
         assertion(p, 1, '', f'ОТКАЗ: VETKA_NET_LOKALNO\nлокальной ветки wip/363/architect нет: {repo}\n')
     elif name == 'ledger-broken':

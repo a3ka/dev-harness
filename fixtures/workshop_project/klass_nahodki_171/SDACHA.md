@@ -4,7 +4,7 @@
 
 Швы: общий helper, pre_critic с state, prepare, настоящий --sudit, CLI отставания; штатные Git/profile_resolver/lib_karta_sdachi, не их двойники. --repo не патчит субъект. Binding мутанта задаётся кодом MUTATIONS: каждая собственная клетка после честного контроля обязана упасть именно RESULT_RC/RESULT_DIAG/RESULT_STDOUT. Crash/timeout/ошибка окружения — rc 2, не поимка. Ожидания/HEAD/ledger в памяти до субъекта. CAPABILITY_ABSENT до реализации честно именует отсутствие функции, не повтор класса.
 
-Наблюдение исправительного круга: --model rc 0, KLETKI=31 ZELENYE=31 KRASNYE=0; --stabs rc 0, STABS=17 BINDINGS=18 ZHIVYH=0; --catalog rc 0, CELLS=31 STABS=17 BINDINGS=18; --sintaksis rc 0. --repo . rc 1, KLETKI=31 ZELENYE=0 KRASNYE=31; живая красная spawn-wiring: baseline --sudit даёт rc 0 PUSCHEM вместо rc 1 ODIN_KLASS. Строки ниже — проверяемые rc, не объявление непрогнанных дверей зелёными; итоговые фактические результаты передаются с SHA в докладе.
+Наблюдение исправления по арбитражу К-09: --model rc 0, KLETKI=37 ZELENYE=37 KRASNYE=0; --stabs rc 0, STABS=18 BINDINGS=22 ZHIVYH=0; --catalog rc 0, CELLS=37 STABS=18 BINDINGS=22; --sintaksis rc 0. --repo . rc 1, KLETKI=37 ZELENYE=0 KRASNYE=37; живая красная spawn-wiring: baseline --sudit даёт rc 0 PUSCHEM вместо rc 1 ODIN_KLASS. Строки ниже — проверяемые rc, не объявление непрогнанных дверей зелёными; итоговые фактические результаты передаются с SHA в докладе.
 
 ## Двери
 
@@ -29,7 +29,7 @@
 - К-06 · чисто · вход: Infrastructure отдельно от Red; точная причина каждого стаба; полные stdout/stderr; ledger-broken и behind-invalid — ожидаемый rc 2 · - · -
 - К-07 · чисто · вход: настоящие Git/Bash/профиль/карта, честный reference; prepare-arbiter доказывает только продолжение до прежнего отказа, не lifecycle · - · -
 - К-08 · чисто · вход: MUTATIONS, свои клетки для пропуска проверки/ложного диагноза/неподключённых дверей/границы порога · - · -
-- К-09 · чисто · вход: subject/repo/session/role, значения статуса, секция карты, committed/рабочий арбитраж; off-path-receipt/project-off-path-receipt и честные receipt/project-receipt; repo/default/отсутствующий порог · - · -
+- К-09 · чисто · вход: subject/repo/session/role, значения статуса, секция карты, committed/рабочий арбитраж; off-path и prefix-dir/prefix-file в обоих профилях, честные receipt/nested-receipt в обоих профилях; repo/default/отсутствующий порог · - · -
 - К-10 · чисто · вход: rc и полные потоки, неизменность HEAD/ledger, фактический PUSCHEM baseline --sudit · - · -
 - К-11 · чисто · вход: литеральные ожидаемые результаты и исходные байты в памяти до субъекта; не его диск-оракул · - · -
 - К-12 · чисто · вход: karta_proverit — единственная грамматика карты, JSON Schema записи, штатный resolver, Git plumbing, AST/bash -n/pinned shellcheck · - · -
@@ -41,26 +41,46 @@
 
 ## Дельта
 
-- К-09 · канон/инструмент · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --stabs · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --stabs · 0 · 0
 
-Блок 1 Crit171b: модель ограничивает committed-запись каталогом `Path(verdict_dir) / 'arbitration'`, где verdict_dir получен штатным resolver; принадлежность проверяет стандартный `Path.is_relative_to`, не разбор строк/префикс. Снятие обещания и граница изменили бы заданное обязательство; новых предикатов проверяющего нет — используются прежние assertion(rc, stdout, stderr). Адресный receipt-any-path выключает только ограничение пути и красен RESULT_RC на off-path-receipt и соседнем project-off-path-receipt. Честные эквивалентные записи receipt и project-receipt зелены. Все четыре входа несут два committed FAIL разных предметов одного scope, а профильная пара использует `.harness/court` с самого создания FAIL, не перенос с потерей SHA доказательств.
+Решение Arb171 по блоку 1 Crit171c исполнено без изменения контракта или reference.py. Стандартный `Path.is_relative_to` уже обеспечивал компонентную границу; прежние клетки не отличали его от строкового префикса. Снятие обещания и граница изменили бы заданное обязательство; один канон без различающего входа пропустил точную мутацию критика. Поэтому способ — клетка: добавлены соседний каталог `arbitration-fake/klass.md`, соседний файл `arbitration-klass.md` и честная вложенная запись `arbitration/sub/klass.md`, каждый в обычном `verdicts` и проектном `.harness/court`. Прежние receipt/project-receipt сохранены. Все записи committed автором arbiter с двумя настоящими SHA FAIL разных subjectId одного scope; сверяются rc, полные stdout/stderr, HEAD и ledger. Новых предикатов проверяющего нет: прежний assertion и память исходного состояния.
 
-Красное до исправления модели: `W --model --case off-path-receipt` → rc 1, сырой вывод:
-```
-KRASNO off-path-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KLETKI=1 ZELENYE=0 KRASNYE=1
-```
-После исправления тот же Git-сценарий записи arbiter в `verdicts/critic/not-arbitration.md` → субъект rc 1; replay/assertion rc 0, сырой вывод:
-```
-off-path-receipt rc= 1 stdout= '' stderr= 'ОТКАЗ: ODIN_KLASS К-06\n'
-```
+Код MUTATIONS связывает точную замену `Path(path).is_relative_to(Path(verdict_dir) / 'arbitration')` → `str(path).startswith(str(Path(verdict_dir) / 'arbitration'))` с каждым из четырёх префиксных входов и причиной RESULT_RC. Прежний receipt-any-path по-прежнему красен на off-path-receipt и project-off-path-receipt. Каталог: клетки 31 → 37, стабы 17 → 18, связи 18 → 22.
 
+Собственный replay точной мутации до правки батареи (временный `tmp/replay171.py`, удалён после замеров), rc 0, сырой вывод:
+```text
+KLETKI=31 ZELENYE=31 KRASNYE=0
+```
+Тот же replay после правки батареи, rc 1, сырой вывод:
+```text
+KRASNO prefix-dir-receipt RESULT_RC 0!=1; stdout=''; stderr=''
+KRASNO prefix-file-receipt RESULT_RC 0!=1; stdout=''; stderr=''
+KRASNO project-prefix-dir-receipt RESULT_RC 0!=1; stdout=''; stderr=''
+KRASNO project-prefix-file-receipt RESULT_RC 0!=1; stdout=''; stderr=''
+KLETKI=37 ZELENYE=33 KRASNYE=4
+```
+Честный контроль `W --model`, rc 0, сырой вывод:
+```text
+KLETKI=37 ZELENYE=37 KRASNYE=0
+```
+Адресные строки `W --stabs`, полный прогон rc 0:
+```text
+POIMAN receipt-any-path off-path-receipt RESULT_RC
+POIMAN receipt-any-path project-off-path-receipt RESULT_RC
+POIMAN receipt-prefix-path prefix-dir-receipt RESULT_RC
+POIMAN receipt-prefix-path prefix-file-receipt RESULT_RC
+POIMAN receipt-prefix-path project-prefix-dir-receipt RESULT_RC
+POIMAN receipt-prefix-path project-prefix-file-receipt RESULT_RC
+STABS=18 BINDINGS=22 ZHIVYH=0
+```
 
 ## Наблюдение процесса
 
 Без А-номера в wip: переданный WORKTREE — адрес доставки, реальная isolated-копия другая; это уже нормировано 206. Новая конструкционная опасность: после остановки содержательных судей сам prepare арбитра мог бы попасть под общий стоп; контроль prepare-arbiter и отдельный адресный мутант проверяют выход до старой двери. Цена — собственная проверка до суда, не новый механизм. Общий NABLIUDENIA_ARCHITECT.md не правится из wip; при необходимости запись делает orchestrator в main.
 
 Исправительный круг: прежняя клетка project-paths переносила FAIL после их коммитов, поэтому не доказывала сохранение SHA-доказательств для арбитража в профиле. Честный project-receipt выявил это собственным красным результатом; мир теперь создаётся с профильными путями до FAIL. Цена — один локальный красный прогон модели; новых предметов/обязательств не добавлено. Общий журнал не меняется из wip.
+
+Арбитражный круг К-09: канонический path-инструмент без различающих входов не доказывал достаточность батареи — startswith прошёл все прежние клетки. Закрыто адресным стабом и обеими профильными парами; цена — один узкий арбитраж и локальный replay, не новый предмет. Общий журнал/А-нумерация не меняются из wip.
 
 ## Границы
 
