@@ -1,52 +1,78 @@
-# СДАЧА 218 — реальный источник полномочия в PR (Architect218e)
+# СДАЧА 218 — собственный carrier реестра в истории PR (Architect218f)
 
-OBJECT=e60a0bf35753399fee6b21b2e21ca5ea6709f4de
-Вход: Adv218c, FAIL /tmp/dev-harness-verify/s2-adv218c-v3-fail.md, Б-1 К-08/К-03.
-Зона — только fixtures/workshop_project/okno_frozen_v_pr_218/.
-Frozen 218/1, production, CI, registry и фикстуры 228 не изменяются.
-Предыдущая сдача Architect218d сохранена в родительском коммите OBJECT.
+OBJECT=1b8b32d1d8776021f0965420aba305a803f33832; production=e60a0bf35753399fee6b21b2e21ca5ea6709f4de.
+Вход: Rev218 FAIL, Б-1; /tmp/dev-harness-verify/s2-rev218-v1-fail.md и s2-rev218-review-2322.md.
+Зона: только fixtures/workshop_project/okno_frozen_v_pr_218/.
+Frozen-контракт, scripts/*, CI, registry и семья 228 не изменены.
 
 ## Обещание и существующее
 
-218 И1/И5/И7 сохраняют в PR обязательство 228 И1/И3/И7: весь настоящий
-registry/owner-overrides.tsv проверяется до признания пустого окна. Наблюдаем
-rc, самостоятельную диагностику OWNER_OVERRIDES_INVALID и отсутствие чистого
-PR-окна при invalid LF; пустой и непустой валидный источник допускаются.
-Оба CLI production вызывают owner_override_validate до PR-ветвления.
+218 И3/И5 и 228 И5: собственный carrier registry/owner-overrides.tsv
+требует текстового разрешения ТОГО ЖЕ коммита, независимо от permit в TSV.
+Переиспользованы World/commit-tree, настоящий bare origin, CLI, Trace2,
+observe, JSON-привязки и штатный разбор разрешения reference_razreshil.
+Модель сохраняет прежний baseline; lib_owner.sh теперь пинован на main
+51c1c391861e40c05653ea29f2043ef62fdffe0b, не на кандидата реализации (С-4).
 
-Переиспользованы World, observe, реальный bare origin/Git/Trace2, pinned legacy
-оракул, JSON-привязки и production_mutants.py. sources() теперь доставляет
-lib_owner.sh из кандидата, а reference — ту же настоящую библиотеку из
-owner_baseline=OBJECT (до-228 baseline её не содержит). Reference сохраняет
-прежнюю модель окна и подключает API 228; валидатор не заменяется стабом.
-Библиотечный импорт charter сохраняет razreshil для frozen-потребителя.
+Новые миры history-registry-*:
+- e1: main без реестра, собственные X (правка) и Y (добавление permit на X);
+- e3: main добавляет пустой реестр с разрешением; PR от прежней основы
+  добавляет свой permit и настоящим двухродительским merge сохраняет его;
+- rename: байт-в-байт переименование incoming.tsv в owner-overrides.tsv;
+- transient: неразрешённое добавление, затем разрешённое удаление; сама
+  правка AGENTS/frozen разрешена, поэтому отсутствие permit не маскирует дефект;
+- merge: добавление разрешено, отдельный merge отличается от main-parent
+  без своей строки разрешения; отказ должен указывать именно SHA merge.
 
-Новые миры: оба CLI × event/явный --pr × empty/valid/invalid; отдельно
-charter grandfather/permit × точный путь/сосед. Матчевые строки разрешения
-содержат настоящий SHA собственного carrier; реестр импортируется из main,
-не разрешает свой собственный carrier. Ожидания — литеральные rc/причины
-в памяти до субъекта; прежние наблюдения состояния/кеша/истории сохранены.
+У каждого маршрута есть честный allowed: отдельный X с РАЗРЕШИЛ для
+изменяемого документа, затем разрешённый Y (и разрешённые merge/delete).
+Для e1/e3 есть none: без собственного реестра неразрешённый X по-прежнему
+отвергается. Charter меняет AGENTS.md; frozen — свой контракт с accept v2,
+чтобы действительно различать самоамнистию через permit, а не пустое окно.
+Charter: event/explicit × full/incr(cache=HEAD). Frozen: event/explicit;
+этот CLI не поддерживает --incr, расширение его интерфейса не входит в Б-1.
+
+ДО субъекта non-PR production charter судит ТОТ ЖЕ HEAD; rc/диагноз
+сверяются с литеральными ожиданиями, не снимаются как новый оракул.
+E1/E3/rename/transient denied: rc 1, carrier без разрешения; allowed: rc 0;
+none: rc 1 за исходную правку. Merge-only: non-PR rc 0 (его first-parent
+дельта пуста), PR rc 1 по main-relative дельте — это не заявляется паритетом.
+Non-PR frozen не судит carrier отдельно: его разрешение TSV не доказывает
+полномочие источника, поэтому независимый carrier-контроль всегда charter.
+
+Reference pr_owner_carriers обходит PR_COMMITS без полного обхода main,
+судит A/M/D без MD-фильтра и main-relative merge. Для carrier используется
+только прежняя грамматика тела коммита, без grandfather/permit/publication.
+В pr_charter carrier не проходит повторно через обычный MD/publication суд.
+Ожидания SHA и байтов находятся в памяти до субъекта; строка отказа каждого
+неразрешённого carrier сравнивается целой самостоятельной FAIL-строкой.
+HEAD/index/cache и ограниченность истории наблюдаются прежним observe.
 
 ## Дельта
 
-- К-08 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
-- К-03 · канон/инструмент · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --repo . · 0 · 0
+- Б-1 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
+- Б-1 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
 
-Снятие/граница ослабили бы действующие frozen-обязательства; канон для
-парсинга уже есть — настоящий lib_owner.sh. Нового парсера нет. Клетки
-необходимы для наблюдения результата публичных CLI и различения PR-only
-мутаций. Адреса исполнения задают stabs/*.json, не замороженный контракт.
+Снятие/граница ослабили бы frozen 218/228; Git и прежняя грамматика — канон,
+нового парсера нет. Поведенческие клетки нужны для различения публичных CLI.
+z36 отключает carrier-суд только charter, z37 только frozen; каждый связан
+с denied e1/e3/rename/transient/merge. z38 оставляет только combined merge,
+его различают отдельные merge-denied обоих CLI. Привязки — stabs/*.json,
+stabs.tsv побайтово производен. Честные эквиваленты — allowed каждой формы.
 
-Предикаты наблюдения: точный адрес ошибки строкой OWNER_OVERRIDES_INVALID:
-registry/owner-overrides.tsv:1: и отсутствие pr:/чистого окна. Их красит
-PR-only bypass валидации; честные event/explicit invalid отказывают до окна,
-а empty/valid остаются зелёными. Путь/режим/состояние — независимые клетки.
-Соседние PR-only мутации отключают grandfather и permit только в PR;
-матчевые честные клетки зелены, соседние пути честно отвергаются.
+Старый s21 подавлял только первую ошибку diff-tree: новый независимый
+carrier diff всё равно отказывал. Его мутация теперь подавляет именованный
+DELTA_UNREADABLE на общей функции отказа; обе прежние fault-клетки и их
+ожидания неизменны. Остальные прежние стабы и все 180 клеток сохранены.
 
 ## Двери
 
-- production · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --repo . · 0 · 0
+Команды ниже запускались последовательно с env -u GIT_AUTHOR_NAME
+-u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL.
+TMPDIR/scratch — внутри копии; shellcheck 0.11.0:
+VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
+
+- production-красное · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --repo . · 1 · 1
 - модель · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
 - стабы · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
 - каталог · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --catalog · 0 · 0
@@ -54,92 +80,75 @@ PR-only bypass валидации; честные event/explicit invalid отк�
 - регресс-228 · bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh --repo . · 0 · 0
 - pre-critic · bash scripts/pre_critic.sh --repo . contracts/218-okno-frozen-v-pr.md · 0 · 0
 
-Каждая дверь запускалась отдельно с env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL
--u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL. TMPDIR — tmp внутри своей копии;
-probe дополнительно использует собственный tmp/scratch-arch218.
-Для синтаксиса: VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
-Pre-critic запускался с SDACHA_OKRUG=1; сырой итог: «КРИТИК: дверь зелёная».
+Pre-critic запускался с SDACHA_OKRUG=1 и вернул rc 0,
+дословный итог: «КРИТИК: дверь зелёная».
 
-## Измерения и производственные мутации
+## Измерения
 
-Было CELLS=164 MUTATIONS=35 BINDINGS=68.
-Стало CELLS=180 MUTATIONS=39 BINDINGS=74.
-Независимые меры: partitions клеток OLD_CELLS=164 SOURCE_CELLS=12
-DECISION_CELLS=4 TOTAL=180; JSON_FILES=39 JSON_BINDINGS=74;
-TSV_ROWS=74 TSV_NAMES=39. Первое широкое startswith(owner-) ошибочно
-включало прежние owner-update миры (157/12/11); исправленный селектор
-называет owner-source-/owner-grandfather-/owner-permit- и даёт 164/12/4.
+Было 180 клеток / 39 стабов / 74 связи; стало 252 / 42 / 86.
+Независимый census: AST извлекает Cell/cells/GUARDS без catalog/source.census;
+JSON-файлы и TSV пересчитаны отдельно:
+OLD 180 NEW 72 TOTAL 252 NEW_CHARTER 48 NEW_FROZEN 24;
+DENIED 30 ALLOWED 30 NONE 12;
+JSON_FILES 42 JSON_BINDINGS 86 TSV_ROWS 86 TSV_NAMES 42.
 
 ```text
---repo .: KLETKI=180 ZELENYE=180 KRASNYE=0 (rc 0)
---model: KLETKI=180 ZELENYE=180 KRASNYE=0 (rc 0)
---stabs: STABY=39 SVJAZI=74 POIMANY=74 ZHIVYH=0 (rc 0)
---sintaksis: SYNTAX rc=0 (rc 0)
-228 --repo .: KLETKI=153 ZELENYE=153 KRASNYE=0 (rc 0)
+--repo . rc=1: KLETKI=252 ZELENYE=222 KRASNYE=30
+--model rc=0: KLETKI=252 ZELENYE=252 KRASNYE=0
+--stabs rc=0: STABY=42 SVJAZI=86 POIMANY=86 ZHIVYH=0
+--catalog rc=0: CELLS=252 MUTATIONS=42 BINDINGS=86
+--sintaksis rc=0: SYNTAX rc=0
+228 --repo . rc=0: KLETKI=153 ZELENYE=153 KRASNYE=0
+pre_critic SDACHA_OKRUG=1 rc=0: КРИТИК: дверь зелёная
 ```
 
-Команда производственного доказательства (с очищенным GIT_* окружением):
-`python3 fixtures/workshop_project/okno_frozen_v_pr_218/production_mutants.py --candidate e60a0bf35753399fee6b21b2e21ca5ea6709f4de --adv218c-owner`
-Драйвер rc 0, PRODUCTION_MUTANTS=4; каждый мутант — отдельный --no-hardlinks
-клон внутри scratch, после честного контроля; полный --repo мутанта rc 1.
+В production прежние 180 зелёные; из новых 30 denied красные (subject rc 0),
+30 allowed и 12 none зелёные. Полный сырой production-вывод: artifact://2802;
+финальная модель: bg_589; окончательные стабы: третий --stabs этой сессии.
+CLI --raw печатает обе трубы и сохранённый non-PR контроль без пересъёма.
+Адресная команда для raw: W --repo . --cell charter-history-registry-e3-denied-event --raw;
+после: W --model --cell charter-history-registry-e3-denied-event --raw.
+W = bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh.
 
+Сырые строки E3 (stdout пуст в обоих CLI, обе трубы сохранены в RAW repr):
 ```text
-frozen-owner-source-invalid-event GREEN rc=1
-frozen-owner-source-invalid-event RED rc=0 DIAGNOSIS,OWNER_SOURCE_CLEAN_WINDOW,OWNER_SOURCE_DIAGNOSIS,RC
-KLETKI=180 ZELENYE=178 KRASNYE=2
-charter-owner-grandfather-match GREEN rc=0
-charter-owner-grandfather-match RED rc=1 RC
-KLETKI=180 ZELENYE=179 KRASNYE=1
-charter-owner-source-invalid-event GREEN rc=1
-charter-owner-source-invalid-event RED rc=0 DIAGNOSIS,OWNER_SOURCE_CLEAN_WINDOW,OWNER_SOURCE_DIAGNOSIS,RC
-KLETKI=180 ZELENYE=178 KRASNYE=2
-charter-owner-permit-match GREEN rc=0
-charter-owner-permit-match RED rc=1 RC
-KLETKI=180 ZELENYE=179 KRASNYE=1
-PRODUCTION_MUTANTS=4
+NONPR rc=1
+  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в 77f3a686
+production PR rc=0
+pr: check_charter main=41c5ad5298e11f7c685bf3ebd937fd06c0386edf base=41c5ad5298e11f7c685bf3ebd937fd06c0386edf head=4186a27c5112e5fe03083ea0a6fd30bc4698dde4
+  ok   уставной документ изменён с разрешения владельца: AGENTS.md в 3525079c
+reference PR rc=1
+pr: check_charter main=41c5ad5298e11f7c685bf3ebd937fd06c0386edf base=41c5ad5298e11f7c685bf3ebd937fd06c0386edf head=4186a27c5112e5fe03083ea0a6fd30bc4698dde4
+  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в 77f3a686
 ```
-
-Оба validate-off меняют ровно `owner_override_validate || exit 1` на
-`if [ "$PR_ACTIVE" = 1 ]; then :; else owner_override_validate || exit 1; fi`.
-Честный invalid: stdout пуст, stderr начинается самостоятельной строкой
-OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:1: нужно ровно шесть TAB-полей.
-Мутант charter: stdout пуст, rc 0, stderr несёт pr: check_charter и
-«уставных документов в окне PR: 0 · изменений в них: 0 · с разрешения: 0».
-Мутант frozen: rc 0, pr: check_contract_frozen и нулевой итог реестра.
-Честные empty/valid клетки обоих режимов остаются зелёными на всех мутантах;
-grandfather/permit соседние пути отвергаются и на честном кандидате.
-Полные RAW bytes обеих труб печатает драйвер до и после каждой мутации.
-
-Первый --model дал 178/180: hooks razreshil оказались после library-return,
-из-за чего frozen потерял импорт функции. Hooks перенесены перед возвратом;
-повторный полный --model 180/180. Это ремонт инструмента, не поимка продукта.
+Полные RAW repr адресной пары: artifact://2819 и artifact://2820.
 
 ## Карта классов
 
-- К-01 · чисто · вход: исправительный Б-1 Adv218c, предмет/контракт не расширены · - · -
-- К-02 · чисто · вход: frozen 218/1 и контракт 228, вердикт с драйвером прочитаны · - · -
-- К-03 · чисто · вход: оба настоящих CLI и реальный lib_owner.sh, не fallback · - · -
-- К-04 · чисто · вход: только семья 218; мутации production в одноразовых клонах · - · -
-- К-05 · чисто · вход: назначенные двери и rc перечислены выше · - · -
-- К-06 · чисто · вход: настоящий Git; ошибки инструмента не считаются поимкой · - · -
-- К-07 · чисто · вход: полные --model/--stabs зелены · - · -
-- К-08 · чисто · вход: четыре производственные PR-only мутации пойманы полным --repo · - · -
-- К-09 · чисто · вход: invalid/empty/valid, event/explicit, оба CLI, match/neighbor · - · -
-- К-10 · чисто · вход: отдельные Cell и литеральные rc/причины до субъекта · - · -
-- К-11 · чисто · вход: ожидания в памяти; TSV субъекта не перечитывается как оракул · - · -
-- К-12 · чисто · вход: штатный валидатор 228, JSON, Git, bash -n/pinned shellcheck · - · -
-- К-13 · н/п · вход: нет секретов/owner-identity, только синтетические полномочия · - · -
-- К-14 · чисто · вход: empty/valid/match зелены, neighbor/invalid честно отказывают · - · -
-- К-15 · чисто · вход: catalog и независимые JSON/TSV/partition подсчёты согласованы · - · -
-- К-16 · чисто · вход: доверенная среда/PATH/event не расширяются · - · -
+- К-01 · чисто · вход: назначенные двери выше, production намеренно красен до implementer · - · -
+- К-02 · чисто · вход: полный Rev218 FAIL, findings, E1/E3, frozen 218 и 228 И5 · - · -
+- К-03 · чисто · вход: прежние 180 и регресс 228, main-relative остаток явно отличён от non-PR · - · -
+- К-04 · чисто · вход: только разрешённая семья; scripts/contract/registry не меняются · - · -
+- К-05 · чисто · вход: публичные CLI rc/именованные причины и команды дверей · - · -
+- К-06 · чисто · вход: Git/CLI ошибки среды дают NOT_IMPLEMENTED, не поимку · - · -
+- К-07 · чисто · вход: --model, честные allowed и none каждого CLI · - · -
+- К-08 · чисто · вход: --stabs, z36/z37/z38; честный контроль перед каждой мутацией · - · -
+- К-09 · чисто · вход: E1/E3/rename/transient/merge, оба CLI, event/explicit и charter incr · - · -
+- К-10 · чисто · вход: целая FAIL-строка carrier SHA, rc, обе трубы, состояние дерева/cache · - · -
+- К-11 · чисто · вход: ожидаемые SHA/rc/причины в памяти до субъекта, non-PR тоже проверяется · - · -
+- К-12 · чисто · вход: Git plumbing, прежняя грамматика разрешений, JSON/TSV, pinned shellcheck · - · -
+- К-13 · н/п · вход: секретов нет, синтетические разрешения только во временных мирах · - · -
+- К-14 · чисто · вход: allowed пары всех маршрутов зелёные, none по-прежнему отвергается · - · -
+- К-15 · чисто · вход: независимый census AST/JSON/TSV согласован с --catalog · - · -
+- К-16 · чисто · вход: риск авторизации, доверенные origin/event/PATH не расширены · - · -
 - К-17 · н/п · вход: станционный guard, продуктовой модели 188 нет · - · -
 
 ## Граница и процесс
 
-Полный CI, новые судьи, done-гейты, соседние 200/207/210/217 и повтор прежних
-production_mutants не запускались: назначен Б-1 и регресс 228. Публикационный
-предикат отдельно не мутировался: соседями выбраны grandfather и permit.
-Новых находок продукта вне задания нет. Журнал А-NN только main — здесь не
-меняется. Процессное наблюдение: библиотечный early-return необходимо
-сохранять при усилении reference; потерю импорта обнаружили прежние парные
-frozen-клетки, без ослабления ожиданий. Push не выполнялся.
+Production не исправлялся; зелёное-после — reference, не заявление о готовой реализации.
+Батарея 103 не запускалась; полный CI, другие регрессы и новые судьи не назначены.
+Новых классов отказа вне Б-1 не добавлено; советы С-1/С-2/С-3 оставлены владельцам.
+Процессное наблюдение: независимый carrier-суд сделал старую точечную мутацию
+первого diff нечувствительной; расширена только мутация того же класса ошибки,
+не ослаблен ни инжектор, ни ожидания клеток. Общий А-NN журнал только в main,
+здесь не изменяется. Push не выполнялся.

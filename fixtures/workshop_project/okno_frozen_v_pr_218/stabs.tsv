@@ -73,3 +73,15 @@ s34-relative-tree	frozen-evidence-contracts-v2-head-accept
 s34-relative-tree	frozen-evidence-plans-v3-anchor-accept
 s35-catfile-empty-fallback	frozen-evidence-contracts-v2-head-missingblob
 s35-catfile-empty-fallback	frozen-evidence-plans-v3-head-empty
+z36-pr-ignores-history-added-registry	charter-history-registry-e1-denied-event
+z36-pr-ignores-history-added-registry	charter-history-registry-e3-denied-explicit-cache
+z36-pr-ignores-history-added-registry	charter-history-registry-rename-denied-explicit
+z36-pr-ignores-history-added-registry	charter-history-registry-transient-denied-cache
+z36-pr-ignores-history-added-registry	charter-history-registry-merge-denied-event
+z37-frozen-ignores-history-added-registry	frozen-history-registry-e1-denied-explicit
+z37-frozen-ignores-history-added-registry	frozen-history-registry-e3-denied-event
+z37-frozen-ignores-history-added-registry	frozen-history-registry-rename-denied-event
+z37-frozen-ignores-history-added-registry	frozen-history-registry-transient-denied-explicit
+z37-frozen-ignores-history-added-registry	frozen-history-registry-merge-denied-event
+z38-registry-combined-merge-only	charter-history-registry-merge-denied-explicit-cache
+z38-registry-combined-merge-only	frozen-history-registry-merge-denied-explicit

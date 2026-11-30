@@ -67,6 +67,47 @@ pr_prepare() {
   printf 'pr: %s main=%s base=%s head=%s\n' "$PR_NAME" "$PR_MAIN" "$PR_BASE" "$PR_HEAD" >&2
 }
 
+# 228 I5: carrier authority is never supplied by the carrier's own TSV data.
+# Compare merge results with a main-side parent when present; inherited main
+# content is harmless, but keeping own registry against main is an own delta.
+pr_owner_carriers() {
+  local c parents parent main_parent owner_row p
+  local carrier=registry/owner-overrides.tsv
+  g rev-parse --verify --quiet refs/tags/ustav/1 >/dev/null || return 0
+  while IFS= read -r c; do
+    [ -n "$c" ] || continue
+    if g merge-base --is-ancestor "$c" refs/tags/ustav/1; then continue; fi
+    parents="$(g show -s --format=%P "$c")" || pr_refuse HISTORY_UNREADABLE
+    main_parent=""
+    case "$parents" in
+      *" "*)
+        for parent in $parents; do
+          if g merge-base --is-ancestor "$parent" "$PR_MAIN"; then main_parent="$parent"; break; fi
+        done
+        ;;
+    esac
+    owner_row="$(mktemp "$ROOT/tmp/pr-owner.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
+    if [ -n "$main_parent" ]; then
+      if ! g diff-tree -r --no-commit-id --no-renames --name-only -z "$main_parent" "$c" -- "$carrier" > "$owner_row"; then
+        rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE
+      fi
+    elif ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
+      rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE
+    fi
+    # Refusal unlinks the private input and exits; it never rewrites the stream.
+    # shellcheck disable=SC2094
+    while IFS= read -r -d '' p; do
+      [ "$p" = "$carrier" ] || { rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE; }
+      if ! reference_razreshil "$c" "$carrier"; then
+        bad "уставной документ изменён без разрешения владельца: $carrier в ${c:0:8}"
+      fi
+    done < "$owner_row"
+    rm -f "$owner_row"
+  done <<< "$PR_COMMITS"
+  # shellcheck disable=SC2154
+  [ "$fails" -eq 0 ]
+}
+
 pr_collect() {
   local dir="$1" number="$2" row path tree="${3:-$PR_HEAD}"
   row="$(mktemp "$ROOT/tmp/pr-scope.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
@@ -144,6 +185,7 @@ pr_charter() {
   while IFS= read -r c; do
     [ -n "$c" ] || continue
     for p in "${!PR_PATHS[@]}"; do
+      [ "$p" != registry/owner-overrides.tsv ] || continue
       [ -n "${PR_MD[$c:$p]+set}" ] || continue
       membership_rc=0; is_charter_path "$p" "$ROOT" || membership_rc=$?
       [ "$membership_rc" -ne 2 ] || pr_refuse SCOPE_UNREADABLE

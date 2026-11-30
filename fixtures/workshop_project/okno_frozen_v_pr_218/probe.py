@@ -94,6 +94,7 @@ unset __pr_args __pr_arg
   owner_override_has check_charter/grandfather "$1" "$2"
 }
 razreshil() {
+  if [ "$2" = registry/owner-overrides.tsv ]; then reference_razreshil "$@"; return $?; fi
   local permit_rc=0
   owner_override_has check_charter/permit "$1" "$2" && permit_rc=0 || permit_rc=$?
   if [ "$permit_rc" -eq 0 ]; then return 0; fi
@@ -121,6 +122,7 @@ incr_parse "$@"
 . "$SELF_DIR/pr_window.sh"
 mkdir -p "$ROOT/tmp"
 pr_prepare
+pr_owner_carriers || exit 1
 '''
     charter = replace(charter, start, start + b'owner_override_validate || exit 1\nif [ "$PR_ACTIVE" -eq 1 ]; then\nPR_NAME=check_charter\n' + common + b'pr_charter\nexit $?\nfi\n')
     result['check_charter.sh'] = charter
@@ -286,6 +288,21 @@ def cells():
                                f'owner-{key}-{scope}', 'charter',
                                int(scope == 'neighbor'),
                                'без разрешения владельца' if scope == 'neighbor' else ''))
+    # Rev218 B-1: the authority carrier is judged independently of its permits.
+    for guard in GUARDS:
+        for route in ('e1', 'e3', 'rename', 'transient', 'merge'):
+            states = ('denied', 'allowed', 'none') if route in ('e1', 'e3') else ('denied', 'allowed')
+            for state in states:
+                world = f'history-registry-{route}-{state}'
+                denied = state != 'allowed'
+                reason = ('без разрешения владельца: registry/owner-overrides.tsv'
+                          if state == 'denied' else
+                          ('без новой заморозки' if guard == 'frozen' else 'без разрешения владельца')
+                          if state == 'none' else '')
+                modes = ('event', 'explicit', 'cache', 'explicit-cache') if guard == 'charter' else ('event', 'explicit')
+                for mode in modes:
+                    result.append(Cell(f'{guard}-{world}-{mode}', world, guard,
+                                       int(denied), reason, mode=mode))
     return result
 
 
@@ -403,6 +420,8 @@ class World:
 
     def build(self, kind):
         self.head = self.commit({'code.txt': b'own work\n'}, (self.seed,), 'own PR')
+        if kind.startswith('history-registry-'):
+            self.build_registry_history(kind)
         if kind.startswith(('owner-grandfather-', 'owner-permit-')):
             _, key, scope = kind.split('-')
             self.head = self.commit({'ROADMAP.md': b'own roadmap\n'}, (self.head,),
@@ -603,6 +622,50 @@ class World:
             imported['code.txt'] = b'own work\n'
             self.head = self.commit(imported, (self.main, self.carrier), 'carrier main first')
 
+    def build_registry_history(self, kind):
+        _, _, route, state = kind.split('-')
+        registry = 'registry/owner-overrides.tsv'
+        permitted = state == 'allowed'
+        target = self.path if self.cell.guard == 'frozen' else 'AGENTS.md'
+        updates = {target: b'own charter revision\n'}
+        if self.cell.guard == 'frozen':
+            updates[f'verdicts/critic/contracts-{self.number:03d}-v2.md'] = b'accept\n'
+        # A transient carrier is isolated from unrelated failures after deletion.
+        message = self.allowed(target) if permitted or route == 'transient' else 'own unauthorized edit'
+        self.head = self.commit(updates, (self.head,), message)
+        edit = self.head
+        record = f'check_charter/permit\t{edit}\t{target}\t*\tR-0114\tnever\n'.encode()
+        self.registry_denied = []
+        if route in ('e3', 'merge'):
+            self.main = self.commit({registry: b''}, (self.main,), self.allowed(registry))
+        if state != 'none':
+            if route == 'rename':
+                self.head = self.commit({'registry/incoming.tsv': record}, (self.head,), 'prepare rename')
+                updates = {'registry/incoming.tsv': None, registry: record}
+            else:
+                updates = {registry: record}
+            # Merge-only counterexample: the addition is honest; only the merge
+            # differs from main without its own permission.
+            addition_allowed = permitted or route == 'merge'
+            self.head = self.commit(updates, (self.head,),
+                                    self.allowed(registry) if addition_allowed else 'own unauthorized registry')
+            if not addition_allowed:
+                self.registry_denied.append(self.head)
+            if route == 'transient':
+                self.head = self.commit({registry: None}, (self.head,), self.allowed(registry))
+        if route in ('e3', 'merge'):
+            # Keep own content, unlike the main parent's empty registry. The
+            # no-registry control imports main's empty, authorized carrier.
+            updates = {registry: b''} if state == 'none' else {}
+            merge_allowed = permitted or route == 'e3'
+            self.head = self.commit(updates, (self.head, self.main),
+                                    self.allowed(registry) if merge_allowed else 'unauthorized merge registry')
+            if not merge_allowed:
+                self.registry_denied.append(self.head)
+        self.registry_nonpr_rc = int(state != 'allowed' and route != 'merge')
+        self.registry_nonpr_reason = (f'без разрешения владельца: {registry}' if state == 'denied' and route != 'merge'
+                                     else f'без разрешения владельца: {target}' if state == 'none' else '')
+
     def run(self, selected, directory, trace, fault=True):
         tool = directory / 'scripts'
         tool.mkdir()
@@ -677,14 +740,14 @@ exec "$REAL_GIT" "$@"
                          EVIDENCE_OID=self.evidence_oid, FAULT_MARKER=str(directory / 'injected'))
         if self.cell.mode in ('event', 'oracle', 'cache'):
             extra['GITHUB_EVENT_NAME'] = 'pull_request'
-        elif self.cell.mode == 'explicit':
+        elif self.cell.mode in ('explicit', 'explicit-cache'):
             args += ['--pr']
         else:
             extra['GITHUB_EVENT_NAME'] = 'push'
         if self.cell.mode == 'oracle' or self.cell.world == 'push-oracle':
             if self.cell.guard == 'charter':
                 args += ['--oracle']
-        if self.cell.mode == 'cache' or self.cell.world == 'push-incr-empty':
+        if self.cell.mode in ('cache', 'explicit-cache') or self.cell.world == 'push-incr-empty':
             if self.cell.guard == 'charter':
                 args += ['--incr', self.cache]
         args += [self.root]
@@ -718,6 +781,28 @@ def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
             expected = world.run(baseline, oracle_dir, directory / 'oracle.trace')
             # Oracle is saved before the tested process; reset only the known cache.
             world.cache.write_bytes(world.original_cache)
+        registry_history = cell.world.startswith('history-registry-')
+        if registry_history:
+            # The independent current non-PR charter court is run first on the
+            # SAME HEAD, not on a rebuilt approximation or the pre-228 baseline.
+            control_dir = directory / 'nonpr'
+            control_dir.mkdir()
+            nonpr_cell = dataclasses.replace(cell, guard='charter', mode='push')
+            world.cell = nonpr_cell
+            nonpr = world.run(sources(TREE), control_dir, directory / 'nonpr.trace')
+            world.cell = cell
+            if nonpr[0] != world.registry_nonpr_rc or nonpr[1] or (
+                    world.registry_nonpr_reason and world.registry_nonpr_reason.encode() not in nonpr[2]):
+                raise Prerequisite('REGISTRY_NONPR_CONTROL: ' + repr(nonpr))
+            for commit in world.registry_denied:
+                reason = f'  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в {commit[:8]}'.encode()
+                if reason not in nonpr[2].splitlines():
+                    # The merge-only case is deliberately main-relative: the
+                    # existing non-PR first-parent court cannot see this merge.
+                    if '-merge-' not in cell.world:
+                        raise Prerequisite('REGISTRY_NONPR_CARRIER: ' + repr(nonpr))
+            if raw:
+                print('NONPR RAW ' + repr(nonpr), flush=True)
         if cell.world.startswith('evidence-') and world.evidence_fault:
             control_dir = directory / 'intact'
             control_dir.mkdir()
@@ -745,6 +830,11 @@ def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
                 errors.append('RC')
             if cell.diagnosis and cell.diagnosis.encode() not in result[2]:
                 errors.append('DIAGNOSIS')
+            if registry_history:
+                for commit in world.registry_denied:
+                    reason = f'  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в {commit[:8]}'.encode()
+                    if reason not in result[2].splitlines():
+                        errors.append('REGISTRY_CARRIER_' + commit[:8])
             owner_invalid = cell.diagnosis == 'OWNER_OVERRIDES_INVALID'
             if owner_invalid:
                 lines = result[2].splitlines()
@@ -862,6 +952,7 @@ def main(argv=None):
     for name in ('model', 'stabs', 'catalog', 'sintaksis', 'context'):
         modes.add_argument('--' + name, action='store_true')
     parser.add_argument('--cell')
+    parser.add_argument('--raw', action='store_true', help='print both CLI pipes, including the saved non-PR control')
     args = parser.parse_args(argv)
     try:
         cases, changes = catalog()
@@ -904,7 +995,7 @@ def main(argv=None):
                     print(f"{change['name']} -> {name}: {'POIMAN' if dead else 'ZHIV'}", flush=True)
             print(f'STABY={len(changes)} SVJAZI={count} POIMANY={caught} ZHIVYH={count-caught}')
             return int(caught != count)
-        green = sum(observe(c, selected, baseline, scratch) for c in cases)
+        green = sum(observe(c, selected, baseline, scratch, raw=args.raw) for c in cases)
         print(f'KLETKI={len(cases)} ZELENYE={green} KRASNYE={len(cases)-green}')
         return int(green != len(cases))
     except (OSError, ValueError, KeyError, Prerequisite) as exc:
