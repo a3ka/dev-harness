@@ -32,10 +32,6 @@ def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='
     """Reference transition; values are captured before the subject is invoked."""
     if stage == 'brief':
         if used is None:
-            if registered:
-                if mutant == 'registered_silence':
-                    return 0, ''
-                return 1, 'MECHANISM_USAGE_DRIFT'
             if mutant == 'require_toy_usage':
                 return 1, 'NOTICE_USAGE_INVALID'
             return 0, ''

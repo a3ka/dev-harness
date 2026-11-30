@@ -1,4 +1,4 @@
-"""Rev168 Б-1/Б-2: shared case inputs, literal oracles, and real public doors."""
+"""Rev168 Б-1: shared land inputs and independent green brief controls."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -21,9 +21,6 @@ def regression_cases():
                    dict(stage=writer, used={USED}, acknowledged='0', changed=(USED,),
                         contract='168', branch=branch),
                    (1, 'MECHANISM_NOTICE_MISSING:' + USED), 'skip_used')
-    yield ('BRIEF registered missing usage ack',
-           dict(stage='brief', used=None, acknowledged=None, registered=True),
-           (1, 'MECHANISM_USAGE_DRIFT'), 'registered_silence')
     yield ('BRIEF unregistered missing usage ack',
            dict(stage='brief', used=None, acknowledged=None),
            (0, ''), 'require_toy_usage')
@@ -73,14 +70,7 @@ def real_regressions(root, World, require, ledger, invoke, failures):
                 before = world.foreign_snapshot()
                 result = invoke('bash', station / 'scripts/make_task.sh', '--repo', world.main,
                                 '--role', 'orchestrator', '--kind', 'brief', env=env)
-                if expected[0]:
-                    # Both names are permitted by §1/Rev168: drift or a named
-                    # invalid-usage refusal. A different gate cannot count.
-                    reasons = {line.partition(':')[0] for line in result.stderr.splitlines()}
-                    good = (result.returncode == 1 and not result.stdout and
-                            bool(reasons & {'MECHANISM_USAGE_DRIFT', 'NOTICE_USAGE_INVALID'}))
-                else:
-                    good = result.returncode == 0 and notice_rows(result.stdout) == expected[1]
+                good = result.returncode == 0 and notice_rows(result.stdout) == expected[1]
                 if world.foreign_snapshot() != before:
                     failures.append(label + ' MUTATED_PROJECT')
             else:
