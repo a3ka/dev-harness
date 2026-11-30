@@ -1,0 +1,757 @@
+{
+  "base": "369ab0e1e84f14a6b510d7aadbde468b66900756",
+  "audit": {
+    "path": "fixtures/workshop_project/vynos_znachenij_234/audit-station.md",
+    "sha256": "4b9b96b58ef6b5209ebd152ba6d0f943545399f44d8af7f49d9610c52f750147",
+    "lines": [
+      {
+        "line": 1,
+        "text": "# Аудит вшитых значений — станция dev-harness (29.11, ~11:45–11:52 UTC)",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок источника, не требование"
+      },
+      {
+        "line": 3,
+        "text": "Объект: dev-harness main@349d358c8f139acdf8c6013cd385b6e8d3143eb8. Станция не продукт и в архитектуре CompliorOS не описана; норма — её собственные единые источники: config/agent_models.json (AGENTS.md §Модели ролей: версия вне `models` запрещена), /etc/dev-harness/ops.env, harness.project.json (workflowPaths), ops/server/README.md.",
+        "points": [],
+        "selected": null,
+        "remainder": "Объект и нормы источника; не добавляет шестой пункт"
+      },
+      {
+        "line": 4,
+        "text": "Метод: статическое чтение `git archive main` (audit-src/dev-harness); исполнитель — scout AuditStation3. Живые конфиги станции не читались.",
+        "points": [],
+        "selected": null,
+        "remainder": "Метод статического аудита; не свидетельство живой установки"
+      },
+      {
+        "line": 6,
+        "text": "| область/модуль | ветка@sha | источник данных/значений | вшитые данные и значения (счёт, примеры путь:строка) | сверка с нормой | вердикт |",
+        "points": [],
+        "selected": null,
+        "remainder": "Шапка таблицы"
+      },
+      {
+        "line": 7,
+        "text": "|---|---|---|---|---|---|",
+        "points": [],
+        "selected": null,
+        "remainder": "Разделитель таблицы"
+      },
+      {
+        "line": 8,
+        "text": "| Модели: основной механизм | main@349d358c | Проверено: agent_models.json → gen-harness → производные; fallback-route читает реестр | Проверено: генератор разворачивает семейства, версий не задаёт: scripts/gen-harness.ts:238–242,299–328; .omp/extensions/fallback-route.ts:45,97–100 | Проверено: совпало с AGENTS.md:45–52 | ✔ |",
+        "points": [],
+        "selected": null,
+        "remainder": "Основной генератор/models уже согласован; сохраняется"
+      },
+      {
+        "line": 9,
+        "text": "| Модель экранного процесса | main@349d358c | Проверено: вместо реестра — константа EK_MODEL | Проверено: 1 полный селектор `openai-codex/gpt-6.1-sol` в .omp/extensions/spawn-guard.ts:238,299–302 (в реестре отдельно config/agent_models.json:14) | Проверено: НЕ совпало с запретом версии вне models; реестр здесь не читается | ✖ |",
+        "points": [
+          1
+        ],
+        "selected": "EK_MODEL -> models установочного реестра",
+        "remainder": "нет"
+      },
+      {
+        "line": 10,
+        "text": "| Имена провайдеров | main@349d358c | Проверено: реестр + логика интеграций | Проверено: исключения metering `anthropic`, `openai-codex` — scripts/overlay.sh:175–178; ключи ZAI/MINIMAX — scripts/connect_project.sh:188 | Проверено: имена API-переменных — интерфейс; список исключений — политика в коде | частично |",
+        "points": [],
+        "selected": null,
+        "remainder": "Provider exceptions и API variable names вне пяти утверждённых пунктов"
+      },
+      {
+        "line": 11,
+        "text": "| Репозитории/организации | main@349d358c | Проверено: canonicalRemote профиля используется не везде | Проверено: `a3ka/CompliorOS-architecture` default — scripts/check_architecture_pin.sh:45, scripts/merge_architecture_pr.sh:69; fallback канона — scripts/gitw:194; 2 адреса PR — ops/server/user/orch-tablo:137; 3 адреса Complior-mob — spawn-guard.ts:233–235 | Проверено: gitw сначала читает профиль; ARCH_REPO допускает ENV; табло и экранный гард сравнивают литералы | частично |",
+        "points": [
+          1,
+          2
+        ],
+        "selected": "remote экранного гарда; station/project PR repositories табло",
+        "remainder": "architecture defaults и gitw уже имеют профиль/ENV; не утверждённые пункты"
+      },
+      {
+        "line": 12,
+        "text": "| Машинные пути и журналы | main@349d358c | Проверено: /etc/dev-harness/ops.env для peak; отдельный пользовательский ops.env для loop | Проверено: безусловный путь `/home/harness/...--home-harness-dev-harness--` — orch-tablo:59; суффикс сессии mob — :121–124; дубли default — scripts/lib_session.sh:18, ops/server/root/orch-peak:60 | Проверено: peak читает конфиг; табло — нет, привязано к машине | частично |",
+        "points": [
+          2
+        ],
+        "selected": "машинный glob станции и суффиксы журналов mob табло",
+        "remainder": "lib_session/peak defaults уже операционные ENV; их унификация не утверждена"
+      },
+      {
+        "line": 13,
+        "text": "| Системные каталоги | main@349d358c | Проверено: OPS_SERVER_*/ORCH_* и drop-in | Проверено: /var/lib/orch-agent, /var/lib/ci-artifacts, /var/lib/ci-runner — ops/server/install.sh:174,189,210; drop-in root/gh-runner-complior*-tmpdir.conf:2, gh-runner-complior-ci-artifacts.conf:2 | Проверено: операционные настройки с override | частично |",
+        "points": [],
+        "selected": null,
+        "remainder": "Системные каталоги уже операционные override; не новое state агентов"
+      },
+      {
+        "line": 14,
+        "text": "| Хосты/IP/порты | main@349d358c | Проверено: config/metering.json для прокси | Проверено: прокси читает порт из config/metering.json:3,8 (8765, 127.0.0.1:9999) — scripts/proxy/metering_proxy.ts:297–298,369,633–634; GitHub API литералом — scripts/check_ci_gate.sh:114,197; GITHUB_API_URL поддержан лишь частично (scripts/ci_klass.sh:159,164); IP станции — только в README:469 | Проверено: порт прокси совпало; 80/443 — протокол | частично |",
+        "points": [],
+        "selected": null,
+        "remainder": "Metering, GitHub API, IP и протоколы вне утверждённых пунктов"
+      },
+      {
+        "line": 15,
+        "text": "| Лимиты групп и проекты в общих скриптах | main@349d358c | Проверено: литеральная политика замка | Проверено: 3 лимита по 3 и имена Complior-mob/back — scripts/zamok_predmeta.sh:252–258; группировка по basename remote :1333–1341; выбор caps :1747–1751 | Проверено: изменение требует правки кода | ✖ |",
+        "points": [
+          3
+        ],
+        "selected": "caps, repo basename и выбор группы замка",
+        "remainder": "нет"
+      },
+      {
+        "line": 16,
+        "text": "| Таймауты и пороги | main@349d358c | Проверено: смесь ENV, профиля, defaults, литералов | Проверено: orch-peak 9 defaults (GRACE/POLL/CTX_SOFT/CTX_HARD/IDLE/IDLE_MAX/SUB_LIVE/HARD_GRACE/HARD_POLL) :49–55,62–63; orch-loop 5 defaults 20/120/60/3/32G :19–24; wait-guard 8 мин/20000 мс/8 MiB — .omp/extensions/wait-guard.ts:26–28; git timeout 5000 мс — spawn-guard:330–333; check_sdacha.sh:77–99 — ENV > профиль > 300/900 | Проверено: ENV-швы есть не для всех; единого стартового профиля нет | частично |",
+        "points": [],
+        "selected": null,
+        "remainder": "Timeouts/thresholds не утверждены; перенос caps не переносит таймауты"
+      },
+      {
+        "line": 17,
+        "text": "| tmux | main@349d358c | Проверено: peak ищет панель по PID, ORCH_TMUX_SOCK | Проверено: `orch` — документированное имя (orch-loop:8, README:32,403–405) | Проверено: буквальное имя не требуется | ✔ |",
+        "points": [],
+        "selected": null,
+        "remainder": "tmux имя документировано, не требуется литерально"
+      },
+      {
+        "line": 18,
+        "text": "| /tmp: worktree и манифесты | main@349d358c | Проверено: TMPDIR, иначе /tmp | Проверено: рабочие worktree и context TSV — scripts/spawn_agent.sh:211,286,292,343,576,582; scripts/make_task.sh:428,503,1205; scratch path-guard.ts:108–109 | Проверено: это сохраняемое рабочее состояние, а не одноразовые файлы; постоянной базы по умолчанию нет | ✖ для устойчивости |",
+        "points": [
+          4
+        ],
+        "selected": "постоянная база MANIFEST/worktree make_task и spawn_agent",
+        "remainder": "path-guard scratch остаётся временным, это не сохраняемое state"
+      },
+      {
+        "line": 19,
+        "text": "| /tmp: маркер перезапуска | main@349d358c | Проверено: ENV-швы с одинаковыми литеральными defaults | Проверено: scripts/orch_restart.sh:56–57; дубли ops/server/user/orch-loop:17, ops/server/root/orch-peak:44; разные имена переменных ORCH_RESTART_MARKER vs ORCH_MARK | Проверено: нет единого ключа; потеря следа → «сейчас» (restart:351–354) | ✖ / частично |",
+        "points": [
+          5
+        ],
+        "selected": "одно ENV-имя маркера для restart/loop/peak",
+        "remainder": "default пути, ORCH_SESSION_START и fallback следа сейчас не меняются"
+      },
+      {
+        "line": 20,
+        "text": "| Тест-миры, формат, UI-копирайт | main@349d358c | Проверено | Проверено: stub порт 0 — check_metering.sh:93–103,133; фиктивный URL — check_approval.sh:115; CI-мир run-ops093-ci.sh:39,49–54; selftest прокси :944–1014; строки табло :275–289 | Проверено: не доменные данные | ✔ |",
+        "points": [],
+        "selected": null,
+        "remainder": "Тест-миры, формат и UI-текст сохраняются, не доменные данные"
+      },
+      {
+        "line": 22,
+        "text": "## ДОКАЗАТЕЛЬСТВА",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок доказательств"
+      },
+      {
+        "line": 23,
+        "text": "Относительно audit-src/dev-harness. «Проверено» = статическое чтение.",
+        "points": [],
+        "selected": null,
+        "remainder": "Граница статического чтения"
+      },
+      {
+        "line": 25,
+        "text": "### 1. Где источник внешний — проверено",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок свидетельств внешних источников"
+      },
+      {
+        "line": 26,
+        "text": "- AGENTS.md:45–52 — models → семейства; производные генерируются.",
+        "points": [],
+        "selected": null,
+        "remainder": "models -> семейства уже генерируются; потребитель пункта 1 в строках 9/27"
+      },
+      {
+        "line": 27,
+        "text": "- config/agent_models.json:14 содержит GPT-Sol; spawn-guard.ts:299–302 сравнивает `item.model !== EK_MODEL`, реестр не читает; :338–340 — 3 remote-литерала; :236–237,350–356 — закреплённые policy path/blob (проектные данные в общем расширении).",
+        "points": [
+          1
+        ],
+        "selected": "model, три remote, policy path/blob специального допуска",
+        "remainder": "нет"
+      },
+      {
+        "line": 28,
+        "text": "- install.sh:158–161,917–926 — пишет 3 машинных ключа ops.env; orch-peak:30–36 читает только ORCH_USER/ORCH_REPO/ORCH_SESS_GLOB. Живое содержимое /etc/dev-harness/ops.env — не проверено.",
+        "points": [],
+        "selected": null,
+        "remainder": "Install/peak уже читают машинные ops.env; живые конфиги не проверены"
+      },
+      {
+        "line": 29,
+        "text": "- orch-loop:12–15 + install.sh:750–753 — отдельный пользовательский ops.env.",
+        "points": [],
+        "selected": null,
+        "remainder": "Операционный канал loop уже существует и сохраняется"
+      },
+      {
+        "line": 30,
+        "text": "- profile_resolver.sh:6–11,131–135,175–179,329–330 — workflowPaths; check_merge_gate.sh:50–52 использует verdicts.",
+        "points": [],
+        "selected": null,
+        "remainder": "workflowPaths resolver и verdicts уже существуют, сохраняются"
+      },
+      {
+        "line": 31,
+        "text": "- orch-tablo:183–189 читает registry проекта, но :59,121–124,137,169,230–243 — собственная зашитая раскладка; :83–84,246 выбор потоков по `txt.count('Complior-mob')`/`Complior-back` — проектная логика.",
+        "points": [
+          2
+        ],
+        "selected": "station/project журналы, PR repositories, признаки потоков и plan в табло",
+        "remainder": "registry/workflowPaths уже читается; механизм сохраняется"
+      },
+      {
+        "line": 33,
+        "text": "### 2. /tmp — проверено / не проверено",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок /tmp свидетельств"
+      },
+      {
+        "line": 34,
+        "text": "- Проверено: spawn_agent.sh:211,284–292,576–582 — state и worktree под TMPDIR (по умолчанию /tmp); make_task.sh:428,501–503,1205 — манифесты туда же.",
+        "points": [
+          4
+        ],
+        "selected": "постоянное размещение пакета и рабочего worktree",
+        "remainder": "нет"
+      },
+      {
+        "line": 35,
+        "text": "- Проверено: нет манифеста → попытка старого $ROOT/.omp/context/<N>.tsv → отказ «нет манифеста make_task» (spawn_agent.sh:343–354).",
+        "points": [
+          4
+        ],
+        "selected": "MANIFEST обязателен; утрата пакета остаётся отказом",
+        "remainder": "legacy .omp/context main-flow 095 сохраняется, не новый внешний fallback"
+      },
+      {
+        "line": 36,
+        "text": "- Проверено: ветка с тем же именем запрещает новый spawn (spawn_agent.sh:562–566) — потеря worktree не пересоздаётся тем же вызовом (сегодня моб пересоздавал вручную `git worktree add --force`).",
+        "points": [
+          4
+        ],
+        "selected": "явный recovery отсутствующего worktree из существующей ветки",
+        "remainder": "обычный повтор и живой worktree остаются отказом; нужен owner v+1 016"
+      },
+      {
+        "line": 37,
+        "text": "- Проверено: peak state уже в /var/lib/orch-peak, lock loop — $HOME/.local/state/dev-harness (orch-peak:45, orch-loop:65–67) — не всё временно.",
+        "points": [],
+        "selected": null,
+        "remainder": "Существующее постоянное ops state, не MANIFEST/worktree агентов"
+      },
+      {
+        "line": 38,
+        "text": "- Не проверено: какие именно указатели исчезли в 03:32, tmpfiles policy.",
+        "points": [],
+        "selected": null,
+        "remainder": "Непроверенное исчезновение указателей и tmpfiles policy не добавляются в предмет"
+      },
+      {
+        "line": 40,
+        "text": "### 3. Не нарушения — проверено",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок не-нарушений"
+      },
+      {
+        "line": 41,
+        "text": "- `odelixhq` — комментарий о снятии ODELIX_GITHUB_TOKEN (orch-loop:31–38).",
+        "points": [],
+        "selected": null,
+        "remainder": "Исторический комментарий токена, не доменное значение"
+      },
+      {
+        "line": 42,
+        "text": "- /root/*, consultant-*, порты 8770/8771 — README:708–717, ручные механизмы вне установки (их тела не проверены).",
+        "points": [],
+        "selected": null,
+        "remainder": "Ручные механизмы README вне установки и не проверены"
+      },
+      {
+        "line": 43,
+        "text": "- 40-hex SHA, mode 100644, .jsonl, порты 80/443 — константы формата.",
+        "points": [],
+        "selected": null,
+        "remainder": "Константы формата/протокола сохраняются"
+      },
+      {
+        "line": 45,
+        "text": "### 4. Журнал поисков — проверено",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок методики поиска"
+      },
+      {
+        "line": 46,
+        "text": "read audit-L1.md; glob ops/**, .omp/extensions/**, scripts/**; grep `a3ka/|odelixhq|/home/harness|/tmp/dev-harness-verify|/root|/var/lib|Complior-|ORCH_USER|ORCH_REPO|ORCH_SESS_GLOB`; grep AGENTS.md `agent_models|models|workflowPaths`; grep `gpt-|claude-|gemini-|glm-|minimax|anthropic|openai|zai|deepseek|https?://|localhost|127\\.0\\.0\\.1` + IP-шаблон; grep `timeout|slot|tmux|port|/tmp/|workflowPaths`; grep install.sh ops.env/ORCH_*; grep metering_proxy/metering.json хост/порт; grep make_task/connect_project/path-guard/README `/tmp/|TMPDIR|dev-harness-worktrees|pointer`; grep profile_resolver workflowPaths; точечные read spawn-guard:210–370, orch-peak:20–90, orch-loop:1–160, orch-tablo, zamok:240–285/1320–1345, gitw:166–195, spawn_agent:272–295/562–584, orch_restart:110–156, README:360–421/708–717.",
+        "points": [],
+        "selected": null,
+        "remainder": "Журнал поисков, не новое обязательство"
+      },
+      {
+        "line": 48,
+        "text": "## Что придётся переделывать, если оставить",
+        "points": [],
+        "selected": null,
+        "remainder": "Заголовок последствий; пункты ниже отдельно распределены"
+      },
+      {
+        "line": 49,
+        "text": "- Смена версии GPT-Sol в реестре не меняет EK_MODEL — правка общего гарда.",
+        "points": [
+          1
+        ],
+        "selected": "смена модели в реестре без правки gate",
+        "remainder": "нет"
+      },
+      {
+        "line": 50,
+        "text": "- Перенос checkout/пользователя, новый проект или переименование Complior-mob/back — правка литералов табло, группировки замка, spawn-guard.",
+        "points": [
+          1,
+          2,
+          3
+        ],
+        "selected": "переименование repo/checkout меняет gate, табло и группы через данные",
+        "remainder": "нет"
+      },
+      {
+        "line": 51,
+        "text": "- Изменение caps и части таймаутов — только через код.",
+        "points": [
+          3
+        ],
+        "selected": "caps через конфигурацию групп",
+        "remainder": "часть таймаутов вне пяти утверждённых пунктов"
+      },
+      {
+        "line": 52,
+        "text": "- Потеря TMPDIR: манифесты и worktree заново, существующая ветка блокирует штатный повтор spawn.",
+        "points": [
+          4
+        ],
+        "selected": "сохранённый пакет после потери scratch и явный recovery",
+        "remainder": "нет"
+      },
+      {
+        "line": 53,
+        "text": "- Маркер перезапуска: два разных ENV-имени у трёх участников.",
+        "points": [
+          5
+        ],
+        "selected": "единое ENV-имя трёх участников",
+        "remainder": "нет"
+      }
+    ],
+    "requirements": {
+      "1": {
+        "consumers": [
+          ".omp/extensions/spawn-guard.ts",
+          "config/agent_models.json",
+          "harness.project.json"
+        ],
+        "cells": [
+          "screen-model",
+          "screen-family",
+          "screen-remote",
+          "screen-ssh",
+          "screen-scp",
+          "screen-foreign",
+          "screen-oldmodel",
+          "screen-missing",
+          "screen-badblob",
+          "screen-ordinary"
+        ]
+      },
+      "2": {
+        "consumers": [
+          "ops/server/user/orch-tablo",
+          "harness.project.json"
+        ],
+        "cells": [
+          "dashboard-tokens",
+          "dashboard-repos",
+          "dashboard-project-session",
+          "dashboard-plan",
+          "dashboard-default-file",
+          "dashboard-back-tokens",
+          "dashboard-back-renamed",
+          "dashboard-back-legacy-negative"
+        ]
+      },
+      "3": {
+        "consumers": [
+          "scripts/zamok_predmeta.sh",
+          "config/subject-groups.json"
+        ],
+        "cells": [
+          "groups-caps",
+          "groups-harness",
+          "groups-mob",
+          "groups-back",
+          "groups-bad",
+          "groups-duplicate",
+          "groups-limit-low",
+          "groups-limit-high"
+        ]
+      },
+      "4": {
+        "consumers": [
+          "scripts/lib_agent_state.sh",
+          "scripts/make_task.sh",
+          "scripts/spawn_agent.sh"
+        ],
+        "cells": [
+          "state-default",
+          "state-xdg",
+          "state-override",
+          "state-recover",
+          "state-live",
+          "state-missing-manifest",
+          "state-inside"
+        ]
+      },
+      "5": {
+        "consumers": [
+          "scripts/orch_restart.sh",
+          "ops/server/user/orch-loop",
+          "ops/server/root/orch-peak"
+        ],
+        "cells": [
+          "marker-restart",
+          "marker-loop",
+          "marker-peak"
+        ]
+      }
+    }
+  },
+  "cells": {
+    "screen-model": [
+      "screen",
+      "model"
+    ],
+    "screen-family": [
+      "screen",
+      "family"
+    ],
+    "screen-remote": [
+      "screen",
+      "remote"
+    ],
+    "screen-ssh": [
+      "screen",
+      "ssh"
+    ],
+    "screen-scp": [
+      "screen",
+      "scp"
+    ],
+    "screen-foreign": [
+      "screen",
+      "foreign"
+    ],
+    "screen-oldmodel": [
+      "screen",
+      "oldmodel"
+    ],
+    "screen-missing": [
+      "screen",
+      "missing"
+    ],
+    "screen-badblob": [
+      "screen",
+      "badblob"
+    ],
+    "screen-ordinary": [
+      "screen",
+      "ordinary"
+    ],
+    "dashboard-tokens": [
+      "dashboard",
+      "tokens"
+    ],
+    "dashboard-repos": [
+      "dashboard",
+      "repos"
+    ],
+    "dashboard-project-session": [
+      "dashboard",
+      "project-session"
+    ],
+    "dashboard-plan": [
+      "dashboard",
+      "plan"
+    ],
+    "dashboard-default-file": [
+      "dashboard",
+      "default-file"
+    ],
+    "dashboard-back-tokens": [
+      "dashboard",
+      "back-tokens"
+    ],
+    "dashboard-back-renamed": [
+      "dashboard",
+      "back-renamed"
+    ],
+    "dashboard-back-legacy-negative": [
+      "dashboard",
+      "back-legacy-negative"
+    ],
+    "groups-caps": [
+      "groups",
+      "caps"
+    ],
+    "groups-harness": [
+      "groups",
+      "harness"
+    ],
+    "groups-mob": [
+      "groups",
+      "mob"
+    ],
+    "groups-back": [
+      "groups",
+      "back"
+    ],
+    "groups-bad": [
+      "groups",
+      "bad"
+    ],
+    "groups-duplicate": [
+      "groups",
+      "duplicate"
+    ],
+    "groups-limit-low": [
+      "groups",
+      "limit-low"
+    ],
+    "groups-limit-high": [
+      "groups",
+      "limit-high"
+    ],
+    "state-default": [
+      "state",
+      "default"
+    ],
+    "state-xdg": [
+      "state",
+      "xdg"
+    ],
+    "state-override": [
+      "state",
+      "override"
+    ],
+    "state-recover": [
+      "state",
+      "recover"
+    ],
+    "state-live": [
+      "state",
+      "live"
+    ],
+    "state-missing-manifest": [
+      "state",
+      "missing-manifest"
+    ],
+    "state-inside": [
+      "state",
+      "inside"
+    ],
+    "marker-restart": [
+      "marker",
+      "restart"
+    ],
+    "marker-loop": [
+      "marker",
+      "loop"
+    ],
+    "marker-peak": [
+      "marker",
+      "peak"
+    ],
+    "profile-schema": [
+      "profile",
+      "schema"
+    ]
+  },
+  "mutants": {
+    "unregistered-profile": [
+      [
+        "scripts/profile_resolver.sh",
+        "  repo:processEkrany:optional\n  repo:processEkrany:remotes:optional\n  repo:processEkrany:policyPath:optional\n  repo:processEkrany:policyBlob:optional\n  repo:processEkrany:modelFamily:optional\n  repo:opsDashboard:optional\n  repo:opsDashboard:stationRepo:optional\n  repo:opsDashboard:stationSessions:optional\n  repo:opsDashboard:projects:optional\n  repo:opsDashboard:projects:mob:optional\n  repo:opsDashboard:projects:mob:repo:optional\n  repo:opsDashboard:projects:mob:tokens:optional\n  repo:opsDashboard:projects:mob:sessions:optional\n  repo:opsDashboard:projects:mob:pr:optional\n  repo:opsDashboard:projects:back:optional\n  repo:opsDashboard:projects:back:repo:optional\n  repo:opsDashboard:projects:back:tokens:optional\n  repo:opsDashboard:projects:back:sessions:optional\n  repo:opsDashboard:projects:back:pr:optional\n",
+        ""
+      ],
+      [
+        "profile-schema"
+      ]
+    ],
+    "fixed-screen-model": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "model:models[p.modelFamily]",
+        "model:'openai-codex/gpt-6.1-sol'"
+      ],
+      [
+        "screen-model",
+        "screen-family"
+      ]
+    ],
+    "fixed-screen-remote": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "policy.remotes.includes(remote)",
+        "['https://github.com/a3ka/Complior-mob.git'].includes(remote)"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-screen-path": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "git('ls-tree', object, '--', policy.policyPath)",
+        "git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-screen-blob": [
+      [
+        ".omp/extensions/spawn-guard.ts",
+        "${policy.policyBlob}",
+        "${\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\"}"
+      ],
+      [
+        "screen-remote"
+      ]
+    ],
+    "fixed-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "CAP_MOB=\"$(jq -r '.mob.cap' \"$_groups_file\")\"",
+        "CAP_MOB=3"
+      ],
+      [
+        "groups-caps",
+        "groups-limit-low"
+      ]
+    ],
+    "fixed-project": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "GRP_MOB_REPO=\"$(jq -r '.mob.repo' \"$_groups_file\")\"",
+        "GRP_MOB_REPO='Complior-mob'"
+      ],
+      [
+        "groups-mob"
+      ]
+    ],
+    "duplicate-groups": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and ([.[].repo]|unique|length)==3 ",
+        " "
+      ],
+      [
+        "groups-duplicate"
+      ]
+    ],
+    "fixed-dashboard-tokens": [
+      [
+        "ops/server/user/orch-tablo",
+        "tokens('mob', txt)",
+        "txt.count('Complior-mob')"
+      ],
+      [
+        "dashboard-tokens"
+      ]
+    ],
+    "fixed-dashboard-back": [
+      [
+        "ops/server/user/orch-tablo",
+        "tokens('back', txt)",
+        "txt.count('Complior-back')"
+      ],
+      [
+        "dashboard-back-tokens",
+        "dashboard-back-renamed",
+        "dashboard-back-legacy-negative"
+      ]
+    ],
+    "fixed-dashboard-probe-back": [
+      [
+        "ops/server/user/orch-tablo",
+        "tokens('back', txt)",
+        "txt.count('Service-Q')"
+      ],
+      [
+        "dashboard-back-renamed"
+      ]
+    ],
+    "fixed-dashboard-pr": [
+      [
+        "ops/server/user/orch-tablo",
+        "p['repo'] for p in CONFIG['projects'].values() if p['pr']",
+        "'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']"
+      ],
+      [
+        "dashboard-repos"
+      ]
+    ],
+    "tmp-state": [
+      [
+        "scripts/lib_agent_state.sh",
+        "${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}",
+        "${TMPDIR:-/tmp}"
+      ],
+      [
+        "state-default",
+        "state-override"
+      ]
+    ],
+    "no-recovery": [
+      [
+        "scripts/spawn_agent.sh",
+        "if [ \"$recover\" = 1 ]; then\n  [ \"$branch_exists\" = 1 ]",
+        "if [ \"$recover\" = never ]; then\n  [ \"$branch_exists\" = 1 ]"
+      ],
+      [
+        "state-recover"
+      ]
+    ],
+    "legacy-loop": [
+      [
+        "ops/server/user/orch-loop",
+        "${ORCH_RESTART_MARKER:-",
+        "${ORCH_MARK:-"
+      ],
+      [
+        "marker-loop"
+      ]
+    ],
+    "legacy-peak": [
+      [
+        "ops/server/root/orch-peak",
+        "${ORCH_RESTART_MARKER:-",
+        "${ORCH_MARK:-"
+      ],
+      [
+        "marker-peak"
+      ]
+    ]
+  }
+}

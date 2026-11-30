@@ -1,0 +1,1262 @@
+[
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "openai-codex/gpt-6.1-sol",
+    "matches": [
+      {
+        "line": 238,
+        "text": "const EK_MODEL = 'openai-codex/gpt-6.1-sol';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "https://github.com/a3ka/Complior-mob.git",
+    "matches": [
+      {
+        "line": 233,
+        "text": "const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "ssh://git@github.com/a3ka/Complior-mob.git",
+    "matches": [
+      {
+        "line": 234,
+        "text": "const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "git@github.com:a3ka/Complior-mob.git",
+    "matches": [
+      {
+        "line": 235,
+        "text": "const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "docs/context/OWNER-DECISIONS-F0.md",
+    "matches": [
+      {
+        "line": 236,
+        "text": "const EK_POLICY_PATH = 'docs/context/OWNER-DECISIONS-F0.md';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "215246a1f0ddbe374797bc845dc8c5ea5aa65ff0",
+    "matches": [
+      {
+        "line": 237,
+        "text": "const EK_POLICY_BLOB = '215246a1f0ddbe374797bc845dc8c5ea5aa65ff0';"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/spawn-guard.ts",
+    "sha256": "d04682846b7d0d06db3da9dc36cb7c5057bbea28d622cd31ab9bed8501c14aa6",
+    "literal": "timeout: 5000",
+    "matches": [
+      {
+        "line": 333,
+        "text": "        timeout: 5000,"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "/home/harness/.local/state/dev-harness-sessions/",
+    "matches": [
+      {
+        "line": 59,
+        "text": "base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "--home-harness-dev-harness--",
+    "matches": [
+      {
+        "line": 59,
+        "text": "base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "complior-mob",
+    "matches": [
+      {
+        "line": 122,
+        "text": "                  for p in glob.glob(h + '/.local/state/dev-harness-projects/complior-mob'"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "--home-harness-projects-Complior-mob--",
+    "matches": [
+      {
+        "line": 124,
+        "text": "                                     '/--home-harness-projects-Complior-mob--')})"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "'a3ka/dev-harness'",
+    "matches": [
+      {
+        "line": 137,
+        "text": "PR_REPOS = ('a3ka/dev-harness', 'a3ka/Complior-mob')   # станция + репозитории проектов; список как был"
+      },
+      {
+        "line": 180,
+        "text": "    if _repo == 'a3ka/dev-harness' or not any(p[0] == _repo.split('/')[1] for p in prs):"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "'a3ka/Complior-mob'",
+    "matches": [
+      {
+        "line": 137,
+        "text": "PR_REPOS = ('a3ka/dev-harness', 'a3ka/Complior-mob')   # станция + репозитории проектов; список как был"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "txt.count('Complior-mob')",
+    "matches": [
+      {
+        "line": 83,
+        "text": "                c['mob'] += txt.count('Complior-mob')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "txt.count('Complior-back')",
+    "matches": [
+      {
+        "line": 84,
+        "text": "                c['бэкенд'] += txt.count('Complior-back')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "t.count('Complior-mob')",
+    "matches": [
+      {
+        "line": 83,
+        "text": "                c['mob'] += txt.count('Complior-mob')"
+      },
+      {
+        "line": 246,
+        "text": "        mob, back = t.count('Complior-mob'), t.count('Complior-back')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "t.count('Complior-back')",
+    "matches": [
+      {
+        "line": 84,
+        "text": "                c['бэкенд'] += txt.count('Complior-back')"
+      },
+      {
+        "line": 246,
+        "text": "        mob, back = t.count('Complior-mob'), t.count('Complior-back')"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-tablo",
+    "sha256": "5b762f52b44f0483b8f3c627663651c3130bc03649aa3ae676be5f303739123d",
+    "literal": "registry/pauzy.tsv",
+    "matches": [
+      {
+        "line": 168,
+        "text": "# ПАУЗЫ владельца (registry/pauzy.tsv на origin/main): строка ПАУЗА вместо СТОИТ, в итог «стоит без хода» не входят."
+      },
+      {
+        "line": 169,
+        "text": "pauzy = pauzy_parse(sh('git', '-C', REPO, 'show', 'origin/main:registry/pauzy.tsv'))"
+      },
+      {
+        "line": 181,
+        "text": "        continue   # станция — своим registry/pauzy.tsv выше; проект без открытых PR не читаем"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "CAP_HARNESS=3",
+    "matches": [
+      {
+        "line": 252,
+        "text": "CAP_HARNESS=3"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "CAP_MOB=3",
+    "matches": [
+      {
+        "line": 253,
+        "text": "CAP_MOB=3"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "CAP_BACK=3",
+    "matches": [
+      {
+        "line": 254,
+        "text": "CAP_BACK=3"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "GRP_MOB_REPO='Complior-mob'",
+    "matches": [
+      {
+        "line": 257,
+        "text": "GRP_MOB_REPO='Complior-mob'"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "GRP_BACK_REPO='Complior-back'",
+    "matches": [
+      {
+        "line": 258,
+        "text": "GRP_BACK_REPO='Complior-back'"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "base=\"${url##*/}\"",
+    "matches": [
+      {
+        "line": 1337,
+        "text": "  base=\"${url##*/}\"; base=\"${base%.git}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "cap=\"$CAP_HARNESS\"",
+    "matches": [
+      {
+        "line": 1748,
+        "text": "        harness) cap=\"$CAP_HARNESS\" ;;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "cap=\"$CAP_MOB\"",
+    "matches": [
+      {
+        "line": 1749,
+        "text": "        mob)     cap=\"$CAP_MOB\" ;;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/zamok_predmeta.sh",
+    "sha256": "106f0c1b38ac4ee0633a9f5180ede842fdece2f957df17104b8188b3189231c5",
+    "literal": "cap=\"$CAP_BACK\"",
+    "matches": [
+      {
+        "line": 1750,
+        "text": "        back)    cap=\"$CAP_BACK\" ;;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "${TMPDIR:-/tmp}",
+    "matches": [
+      {
+        "line": 211,
+        "text": "  local base=\"${TMPDIR:-/tmp}\" canon"
+      },
+      {
+        "line": 279,
+        "text": "    PROJECT_STATE_ERROR=\"TMPDIR_UNAVAILABLE: непригодный TMPDIR: ${TMPDIR:-/tmp}\"; return 1; }"
+      },
+      {
+        "line": 569,
+        "text": "# путь — нет. Префикс по умолчанию — ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8 корня>;"
+      },
+      {
+        "line": 585,
+        "text": "# «вход в worktree» — инструкция в задании, omp-принуждения нет). Префикс ${TMPDIR:-/tmp}"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "dev-harness-project-state/$PROJECT_STATE_KEY",
+    "matches": [
+      {
+        "line": 286,
+        "text": "  PROJECT_STATE_DIR=\"$base/dev-harness-project-state/$PROJECT_STATE_KEY\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "PROJECT_STATE_DIR/context",
+    "matches": [
+      {
+        "line": 292,
+        "text": "  PROJECT_STATE_CONTEXT=\"$PROJECT_STATE_DIR/context\""
+      },
+      {
+        "line": 343,
+        "text": "    mf=\"${PROJECT_STATE_CONTEXT_CANON:-$PROJECT_STATE_DIR/context}/$p.tsv\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "PROJECT_STATE_BASE/dev-harness-worktrees/",
+    "matches": [
+      {
+        "line": 576,
+        "text": "wt_base=\"$PROJECT_STATE_BASE/dev-harness-worktrees/$hash8\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "$ROOT/.omp/context/$p.tsv",
+    "matches": [
+      {
+        "line": 351,
+        "text": "      mf=\"$ROOT/.omp/context/$p.tsv\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/spawn_agent.sh",
+    "sha256": "edd5ba5a08ab5071232d8027b2c420e0130ec8bfa20931bf918cb996c29a25e2",
+    "literal": "повторный спавн запрещён",
+    "matches": [
+      {
+        "line": 564,
+        "text": "  printf 'ОТКАЗ: ветка %s уже существует — повторный спавн запрещён\\n' \"$branch\" >&2"
+      },
+      {
+        "line": 597,
+        "text": "  printf 'ОТКАЗ: каталог worktree %s уже существует — повторный спавн запрещён\\n' \"$wt_path\" >&2"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/make_task.sh",
+    "sha256": "11f9b388f571ede02c99d78130a3557ce8160b1611b21109c96211170bbf41f5",
+    "literal": "${TMPDIR:-/tmp}",
+    "matches": [
+      {
+        "line": 428,
+        "text": "  local base=\"${TMPDIR:-/tmp}\" canon"
+      },
+      {
+        "line": 496,
+        "text": "    PROJECT_STATE_ERROR=\"TMPDIR_UNAVAILABLE: непригодный TMPDIR: ${TMPDIR:-/tmp}\"; return 1; }"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/make_task.sh",
+    "sha256": "11f9b388f571ede02c99d78130a3557ce8160b1611b21109c96211170bbf41f5",
+    "literal": "dev-harness-project-state/$PROJECT_STATE_KEY",
+    "matches": [
+      {
+        "line": 503,
+        "text": "  PROJECT_STATE_DIR=\"$base/dev-harness-project-state/$PROJECT_STATE_KEY\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/make_task.sh",
+    "sha256": "11f9b388f571ede02c99d78130a3557ce8160b1611b21109c96211170bbf41f5",
+    "literal": "PROJECT_STATE_DIR/context",
+    "matches": [
+      {
+        "line": 509,
+        "text": "  PROJECT_STATE_CONTEXT=\"$PROJECT_STATE_DIR/context\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/make_task.sh",
+    "sha256": "11f9b388f571ede02c99d78130a3557ce8160b1611b21109c96211170bbf41f5",
+    "literal": "$_man_dir/$_man_num.tsv",
+    "matches": [
+      {
+        "line": 1205,
+        "text": "    _man_file=\"$_man_dir/$_man_num.tsv\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/orch_restart.sh",
+    "sha256": "e1a362ebd4fbb56e95c05a184fb7238851fc9033c7c0bcc45a613d8ba02ce547",
+    "literal": "${ORCH_RESTART_MARKER:-/tmp/dev-harness-verify/orch-restart}",
+    "matches": [
+      {
+        "line": 56,
+        "text": "MARKER=\"${ORCH_RESTART_MARKER:-/tmp/dev-harness-verify/orch-restart}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/orch_restart.sh",
+    "sha256": "e1a362ebd4fbb56e95c05a184fb7238851fc9033c7c0bcc45a613d8ba02ce547",
+    "literal": "${ORCH_SESSION_START:-/tmp/dev-harness-verify/orch-session-start}",
+    "matches": [
+      {
+        "line": 57,
+        "text": "TRACE=\"${ORCH_SESSION_START:-/tmp/dev-harness-verify/orch-session-start}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_MARK:-/tmp/dev-harness-verify/orch-restart}",
+    "matches": [
+      {
+        "line": 17,
+        "text": "MARK=\"${ORCH_MARK:-/tmp/dev-harness-verify/orch-restart}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_GRACE:-20}",
+    "matches": [
+      {
+        "line": 19,
+        "text": "GRACE=\"${ORCH_GRACE:-20}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_MIN_LIFE:-120}",
+    "matches": [
+      {
+        "line": 20,
+        "text": "MIN_LIFE=\"${ORCH_MIN_LIFE:-120}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_EARLY_WAIT:-60}",
+    "matches": [
+      {
+        "line": 21,
+        "text": "EARLY_WAIT=\"${ORCH_EARLY_WAIT:-60}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_EARLY_MAX:-3}",
+    "matches": [
+      {
+        "line": 22,
+        "text": "EARLY_MAX=\"${ORCH_EARLY_MAX:-3}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "${ORCH_MEM_MAX:-32G}",
+    "matches": [
+      {
+        "line": 24,
+        "text": "MEM_MAX=\"${ORCH_MEM_MAX:-32G}\"   # потолок памяти сессии omp (контракт 085, И-5)"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/user/orch-loop",
+    "sha256": "d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692",
+    "literal": "odelixhq",
+    "matches": [
+      {
+        "line": 31,
+        "text": "# А-3 (adversary 093-v2, круг 5): ODELIX_GITHUB_TOKEN — токен org odelixhq"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_MARK:-/tmp/dev-harness-verify/orch-restart}",
+    "matches": [
+      {
+        "line": 44,
+        "text": "MARK=\"${ORCH_MARK:-/tmp/dev-harness-verify/orch-restart}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_PEAK_GRACE:-900}",
+    "matches": [
+      {
+        "line": 49,
+        "text": "GRACE=\"${ORCH_PEAK_GRACE:-900}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_PEAK_POLL:-60}",
+    "matches": [
+      {
+        "line": 50,
+        "text": "POLL=\"${ORCH_PEAK_POLL:-60}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_CTX_SOFT:-500000}",
+    "matches": [
+      {
+        "line": 51,
+        "text": "CTX_SOFT=\"${ORCH_CTX_SOFT:-500000}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_CTX_HARD:-600000}",
+    "matches": [
+      {
+        "line": 52,
+        "text": "CTX_HARD=\"${ORCH_CTX_HARD:-600000}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_IDLE:-1800}",
+    "matches": [
+      {
+        "line": 53,
+        "text": "IDLE=\"${ORCH_IDLE:-1800}\"          # простой сессии (с) до перезапуска; > прогона CI (~23 мин)"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_IDLE_MAX:-3}",
+    "matches": [
+      {
+        "line": 54,
+        "text": "IDLE_MAX=\"${ORCH_IDLE_MAX:-3}\"     # перезапусков по простою подряд при неизменном origin/main"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_SUB_LIVE:-300}",
+    "matches": [
+      {
+        "line": 55,
+        "text": "SUB_LIVE=\"${ORCH_SUB_LIVE:-300}\"   # субагент «жив», если его журнал моложе (с)"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_HARD_GRACE:-1800}",
+    "matches": [
+      {
+        "line": 62,
+        "text": "HARD_GRACE=\"${ORCH_HARD_GRACE:-1800}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "${ORCH_HARD_POLL:-60}",
+    "matches": [
+      {
+        "line": 63,
+        "text": "HARD_POLL=\"${ORCH_HARD_POLL:-60}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "/var/lib/orch-peak",
+    "matches": [
+      {
+        "line": 45,
+        "text": "STATE=\"${ORCH_STATE:-/var/lib/orch-peak}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/orch-peak",
+    "sha256": "5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6",
+    "literal": "--home-harness-dev-harness--",
+    "matches": [
+      {
+        "line": 60,
+        "text": "SESS_GLOB=\"${ORCH_SESS_GLOB:-$UHOME/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*.jsonl}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/overlay.sh",
+    "sha256": "f9a11073744ca4e3e625ce44ee338e8ae9f3149ed01c06ee1808246e69f109d9",
+    "literal": "anthropic|openai-codex",
+    "matches": [
+      {
+        "line": 176,
+        "text": "    anthropic|openai-codex) continue ;;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/connect_project.sh",
+    "sha256": "e2f5c3945a191c79e26757cb49b87348aad396abc69ebf7c709428716f693504",
+    "literal": "ZAI_API_KEY|MINIMAX_API_KEY",
+    "matches": [
+      {
+        "line": 188,
+        "text": "  ( umask 077; grep -E '^(ZAI_API_KEY|MINIMAX_API_KEY|METERING_PROXY_URL|METERING_PROXY_TOKEN)=' \"$DOM_SEKRETOV\" > .harness/.env || true )"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_architecture_pin.sh",
+    "sha256": "42e8a2914a41ada5ee1fba62a9a048a1e12cb258e44e07eecdfd07363e95e86e",
+    "literal": "a3ka/CompliorOS-architecture",
+    "matches": [
+      {
+        "line": 45,
+        "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/merge_architecture_pr.sh",
+    "sha256": "d95e790bee91d0ccf27afe51426ad84d9c0fa0f80578e34b9e5457a6ce84671b",
+    "literal": "a3ka/CompliorOS-architecture",
+    "matches": [
+      {
+        "line": 49,
+        "text": "#   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`"
+      },
+      {
+        "line": 69,
+        "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/gitw",
+    "sha256": "00033e0d83349e066bd8f55efaeb38becf01c97c9a402226ff2ff9a74539acc5",
+    "literal": "ssh://git@github.com/a3ka/dev-harness.git",
+    "matches": [
+      {
+        "line": 194,
+        "text": "[ -n \"$CANON\" ] || CANON=\"ssh://git@github.com/a3ka/dev-harness.git\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/lib_session.sh",
+    "sha256": "ad8a0292474aa0c607d629d77615105440bb1f0ab943bc8320464906cfdfc5a2",
+    "literal": "--home-harness-dev-harness--",
+    "matches": [
+      {
+        "line": 18,
+        "text": ": \"${ORCH_SESS_GLOB:=$HOME/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*.jsonl}\""
+      },
+      {
+        "line": 23,
+        "text": "# `<...>/sessions/--home-harness-dev-harness--/<TS>_<UUID>`. Пусто (rc 0)"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "/var/lib/orch-agent",
+    "matches": [
+      {
+        "line": 29,
+        "text": "#           (идемпотентно, БЕЗ группы harness — Рв2-6), /var/lib/orch-agent"
+      },
+      {
+        "line": 49,
+        "text": "#           /var/lib/orch-agent. Шов OPS_SERVER_AGENT_ROOT переопределяет"
+      },
+      {
+        "line": 174,
+        "text": "AGENT_HOME=\"${OPS_SERVER_AGENT_HOME-/var/lib/orch-agent}\""
+      },
+      {
+        "line": 364,
+        "text": "# Создаёт system-user если отсутствует, /var/lib/orch-agent (владелец агент),"
+      },
+      {
+        "line": 420,
+        "text": "# $AGENT_HOME (/var/lib/orch-agent), НЕ здесь. Постусловие: каталог на"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "/var/lib/ci-artifacts",
+    "matches": [
+      {
+        "line": 93,
+        "text": "#           .service/.timer → <ETC_DST> (644 root:root); корни /var/lib/ci-artifacts"
+      },
+      {
+        "line": 129,
+        "text": "# /var/lib/ci-artifacts), OPS_SERVER_CI_ARTIFACTS_MOB_OWNER (harness),"
+      },
+      {
+        "line": 189,
+        "text": "CIART_ROOT=\"${OPS_SERVER_CI_ARTIFACTS-/var/lib/ci-artifacts}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "/var/lib/ci-runner",
+    "matches": [
+      {
+        "line": 210,
+        "text": "MOBTMP_ROOT=\"${OPS_SERVER_MOB_TMP-/var/lib/ci-runner}\""
+      },
+      {
+        "line": 638,
+        "text": "    # по симлинку (chown -h): родитель /var/lib/ci-runner принадлежит harness,"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "ORCH_USER=%s",
+    "matches": [
+      {
+        "line": 923,
+        "text": "        printf 'ORCH_USER=%s\\nORCH_REPO=%s\\nORCH_SESS_GLOB=%s\\n' \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\" >\"$MACHINE_CONF.new.$$\" \\"
+      },
+      {
+        "line": 926,
+        "text": "        printf 'конфиг: %s (ORCH_USER=%s ORCH_REPO=%s ORCH_SESS_GLOB=%s)\\n' \"$MACHINE_CONF\" \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "ORCH_REPO=%s",
+    "matches": [
+      {
+        "line": 753,
+        "text": "      printf 'конфиг: %s (ORCH_REPO=%s)\\n' \"$USER_CONF\" \"$REPO_ROOT\""
+      },
+      {
+        "line": 923,
+        "text": "        printf 'ORCH_USER=%s\\nORCH_REPO=%s\\nORCH_SESS_GLOB=%s\\n' \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\" >\"$MACHINE_CONF.new.$$\" \\"
+      },
+      {
+        "line": 926,
+        "text": "        printf 'конфиг: %s (ORCH_USER=%s ORCH_REPO=%s ORCH_SESS_GLOB=%s)\\n' \"$MACHINE_CONF\" \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/install.sh",
+    "sha256": "68a7b4ef1599b2857fbd152bb6787a453e6a2a829598cc047fefa8b15e5ad2ba",
+    "literal": "ORCH_SESS_GLOB=%s",
+    "matches": [
+      {
+        "line": 923,
+        "text": "        printf 'ORCH_USER=%s\\nORCH_REPO=%s\\nORCH_SESS_GLOB=%s\\n' \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\" >\"$MACHINE_CONF.new.$$\" \\"
+      },
+      {
+        "line": 926,
+        "text": "        printf 'конфиг: %s (ORCH_USER=%s ORCH_REPO=%s ORCH_SESS_GLOB=%s)\\n' \"$MACHINE_CONF\" \"$TARGET_USER\" \"$REPO_ROOT\" \"$SESS_GLOB_M\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/gh-runner-complior-tmpdir.conf",
+    "sha256": "d6d69577b93e0aa8fa1bdf22598336f7da4c4e33dc0efed29e095375fa19b3ce",
+    "literal": "/var/lib/ci-runner/tmp1",
+    "matches": [
+      {
+        "line": 2,
+        "text": "Environment=TMPDIR=/var/lib/ci-runner/tmp1"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/gh-runner-complior-ci-artifacts.conf",
+    "sha256": "17bb28ac2a3aca724d0c0fb230baf77edabd8a571f72b18fa74b9804758d87d5",
+    "literal": "/var/lib/ci-artifacts/Complior-mob",
+    "matches": [
+      {
+        "line": 2,
+        "text": "ReadWritePaths=/var/lib/ci-artifacts/Complior-mob"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "config/metering.json",
+    "sha256": "44163a97f0c3e05fcf510f579cf0cb603f317993a822cf7bf6b99015702ba226",
+    "literal": "8765",
+    "matches": [
+      {
+        "line": 2,
+        "text": "  \"_comment\": \"Конфиг прокси учёта для харнеса. Токены НЕ лежат в файле: secrets_env указывает на дом секретов (~/.config/dev-harness/secrets.env), прокси читает строки METERING_TOKEN_<ROLE>=… НА КАЖДЫЙ запрос. Порт 8765 — умолчание, лаунчер читает из файла; лаунчер workshop --check-metering ждёт healthz окно healthz_window_sec.\","
+      },
+      {
+        "line": 3,
+        "text": "  \"port\": 8765,"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "config/metering.json",
+    "sha256": "44163a97f0c3e05fcf510f579cf0cb603f317993a822cf7bf6b99015702ba226",
+    "literal": "127.0.0.1:9999",
+    "matches": [
+      {
+        "line": 8,
+        "text": "    \"minimax\": \"http://127.0.0.1:9999/v1\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_ci_gate.sh",
+    "sha256": "e2ee9ab3e1fa9cd8ec824fbd1f0ae16ed224657fc79b83b09096c52591e4bb23",
+    "literal": "https://api.github.com/repos/",
+    "matches": [
+      {
+        "line": 114,
+        "text": "        \"https://api.github.com/repos/${repo}/commits/${MSHA}/check-runs?per_page=100\" 2>&1)\"; then"
+      },
+      {
+        "line": 197,
+        "text": "        \"https://api.github.com/repos/${repo}/commits/${sha}/check-runs?per_page=100\" 2>&1)\"; then"
+      },
+      {
+        "line": 261,
+        "text": "dk=\"$(cd \"$ROOT\" && CI_KLASS_API=\"https://api.github.com/repos/${repo}\" bash \"$SELF_DIR/ci_klass.sh\" dokaz \"$sha\" 2>&1)\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/ci_klass.sh",
+    "sha256": "ed5d799470e2fbc84b2bdd0f167336dbdf9f301820c71495e52c36acd2612792",
+    "literal": "GITHUB_API_URL",
+    "matches": [
+      {
+        "line": 159,
+        "text": "        return '%s/repos/%s' % (os.environ.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/'), gr)"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/ci_klass.sh",
+    "sha256": "ed5d799470e2fbc84b2bdd0f167336dbdf9f301820c71495e52c36acd2612792",
+    "literal": "https://api.github.com/repos/",
+    "matches": [
+      {
+        "line": 164,
+        "text": "        return 'https://api.github.com/repos/%s/%s' % (m.group(1), m.group(2))"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/wait-guard.ts",
+    "sha256": "f968834edfbdb5f6fe656bcf63163c966a5cbc2b3871fdff083b9126434d78c8",
+    "literal": "DEFAULT_MIN = 8",
+    "matches": [
+      {
+        "line": 26,
+        "text": "const DEFAULT_MIN = 8;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/wait-guard.ts",
+    "sha256": "f968834edfbdb5f6fe656bcf63163c966a5cbc2b3871fdff083b9126434d78c8",
+    "literal": "TIMEOUT_MS = 20000",
+    "matches": [
+      {
+        "line": 27,
+        "text": "const TIMEOUT_MS = 20000;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/wait-guard.ts",
+    "sha256": "f968834edfbdb5f6fe656bcf63163c966a5cbc2b3871fdff083b9126434d78c8",
+    "literal": "MAX_BUFFER = 8 * 1024 * 1024",
+    "matches": [
+      {
+        "line": 28,
+        "text": "const MAX_BUFFER = 8 * 1024 * 1024;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_sdacha.sh",
+    "sha256": "9943ca3988968b3adaec56558b321771419fa40d60484bab234c8903b4b6f014",
+    "literal": "TIMEOUT_SEK=\"${TIMEOUT_SEK:-300}\"",
+    "matches": [
+      {
+        "line": 97,
+        "text": "TIMEOUT_SEK=\"${TIMEOUT_SEK:-300}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_sdacha.sh",
+    "sha256": "9943ca3988968b3adaec56558b321771419fa40d60484bab234c8903b4b6f014",
+    "literal": "BUDZHET_SEK=\"${BUDZHET_SEK:-900}\"",
+    "matches": [
+      {
+        "line": 98,
+        "text": "BUDZHET_SEK=\"${BUDZHET_SEK:-900}\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": ".omp/extensions/path-guard.ts",
+    "sha256": "beced4c59d6d653d497c6716e842be3474c65dcefcdfc08c2c95bb1133aa06e5",
+    "literal": "process.env.TMPDIR || '/tmp'",
+    "matches": [
+      {
+        "line": 109,
+        "text": "  return `${process.env.TMPDIR || '/tmp'}/dev-harness-verify`;"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_metering.sh",
+    "sha256": "c52b46922de4e1014ee9b5f8f98530f8bcf49353024fbd1de1ec755851504a5d",
+    "literal": "PORT=\"0\"",
+    "matches": [
+      {
+        "line": 102,
+        "text": "  PORT=\"0\" DIR=\"$dir\" \\"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "scripts/check_approval.sh",
+    "sha256": "2f61c951d06eeb91e65215f19efc577842eeb20d4352bec308c7fa8d2ea2f19f",
+    "literal": "http://check-approval.invalid",
+    "matches": [
+      {
+        "line": 115,
+        "text": "      METERING_PROXY_URL=\"http://check-approval.invalid\" \\"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/systemd/run-ops093-ci.sh",
+    "sha256": "7a80ecdbcddd03c47c713031b8109eaad7829595b1c233333e8bdd69618f764e",
+    "literal": "/tmp/dev-harness-verify",
+    "matches": [
+      {
+        "line": 21,
+        "text": "# /tmp/dev-harness-verify (sticky 1777 — обязательный скратч семейных клеток)"
+      },
+      {
+        "line": 49,
+        "text": "sudo -n install -d -o root -g root -m 1777 /tmp/dev-harness-verify"
+      },
+      {
+        "line": 53,
+        "text": "scratch=\"$(mktemp -d /tmp/dev-harness-verify/ci093-XXXXXX)\""
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/systemd/run-ops093-ci.sh",
+    "sha256": "7a80ecdbcddd03c47c713031b8109eaad7829595b1c233333e8bdd69618f764e",
+    "literal": "/var/lib/orch-peak",
+    "matches": [
+      {
+        "line": 22,
+        "text": "# и закрытый root:root 0700 /var/lib/orch-peak (защищаемый путь И-3/И-8 —"
+      },
+      {
+        "line": 50,
+        "text": "sudo -n install -d -o root -g root -m 700 /var/lib/orch-peak"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/root/systemd/run-ops093-ci.sh",
+    "sha256": "7a80ecdbcddd03c47c713031b8109eaad7829595b1c233333e8bdd69618f764e",
+    "literal": "/var/lib/ci093-agent",
+    "matches": [
+      {
+        "line": 46,
+        "text": "       --home-dir /var/lib/ci093-agent --shell /usr/sbin/nologin ci093-agent"
+      },
+      {
+        "line": 61,
+        "text": "  PATH=/usr/bin:/bin HOME=/var/lib/ci093-agent LC_ALL=C.UTF-8 \\"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/README.md",
+    "sha256": "f813b1932565ddab1b44c897ffa00cd6688b83c0af7ef87fcc85ed4d3829fb6b",
+    "literal": "/root/",
+    "matches": [
+      {
+        "line": 199,
+        "text": "  `ops/server/root/gh-runner-complior-tmpdir.conf` →"
+      },
+      {
+        "line": 202,
+        "text": "  `ops/server/root/gh-runner-complior-2-tmpdir.conf` →"
+      },
+      {
+        "line": 712,
+        "text": "| второй раннер android-e2e `station-complior-2` | `/var/lib/ci-runner/runner2`, юнит `gh-runner-complior-2.service`, сеть `ci2-netns.service` (`/root/ci2-netns.sh`); свои `HOME=/var/lib/ci-runner/home2` (`.android`, `.maestro`, `.npm`), `ANDROID_USER_HOME=…/home2/.android`, `ANDROID_AVD_HOME=/var/lib/ci-runner/avd2`, Gradle `gradle2` (скрипт `/root/runner2-split.sh`, 27.10) | второй параллельный эмулятор: раннер живёт в сетевом пространстве `ci2`, поэтому фиксированные порты 5560/5562 скриптов `mobile.yml`/`ci-e2e.sh` не конфликтуют с основным раннером; HOME/AVD-состояние не делит с основным (27.10, слово владельца); лимит 6 CPU / 16 ГБ. Проверено 25.10: две android-e2e одновременно, на раннере 2 загрузился эмулятор и прошли шаги 995/117/123. Проверено 27.10 после разведения HOME/AVD: пара android-e2e на main mob `d014010` одновременно, обе success (run 40591482453 на `station-complior`, 40591487816 на `station-complior-2`) | `systemctl stop gh-runner-complior-2`; вернуть общий HOME: юнит из `/root/gh-runner-complior-2.service.bak-*`, `systemctl daemon-reload`; полное снятие: `./config.sh remove` в runner2, `bash /root/ci2-netns.sh down` |"
+      },
+      {
+        "line": 714,
+        "text": "| `glm-guard` | `/root/glm-guard.sh`, tmux `consultant-glmguard`, журнал `/root/glm-guard.log` | раз в 5 мин читает недельную квоту обоих ключей z.ai; ≥ 90% доступных ключей сессии → сообщение сессии «доведи шаг, запушь, жди», флаг `/root/glm-stop.<сторона>`, будильник сессии выключается | `touch /root/glm-guard.off`; снять остановку: `rm /root/glm-stop.* /root/orch-nudge.off /root/back-nudge.off` |"
+      },
+      {
+        "line": 716,
+        "text": "| `wip-guard` v2 | `/root/wip-guard.sh`, tmux `consultant-wipguard`, журнал `/root/wip-guard.log` | лимиты начатых предметов (сообщение сессии); пересечения агентов по имени — только запись `SUSPECT` в журнал (табло не отличает завершённого агента); сбой источника — `WIP_UNKNOWN` | `touch /root/wip-guard.off` |"
+      },
+      {
+        "line": 717,
+        "text": "| будильники `orch-nudge`/`back-nudge` | `/root/orch-nudge.sh`, `/root/back-nudge.sh` | толкают сессию, простаивающую в `wait` при строках СТОИТ | `touch /root/orch-nudge.off` / `/root/back-nudge.off` |"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/README.md",
+    "sha256": "f813b1932565ddab1b44c897ffa00cd6688b83c0af7ef87fcc85ed4d3829fb6b",
+    "literal": "consultant-",
+    "matches": [
+      {
+        "line": 713,
+        "text": "| переключатель ключей z.ai `zai-failover` | `~harness/consultant/zai-failover.js`, tmux `consultant-zfA` (порт 8770: ключ А→Б, станция), `consultant-zfB` (8771: Б→А, бэкенд) | при квотном 429 (1308/1309/1310/1113) уводит запрос на второй ключ; оба исчерпаны → 429 клиенту → автофолбек omp на Sonnet. Включается для сессии через `models.yml` в её доме (`.omp/profiles/dev/agent/models.yml`, `providers.zai.baseUrl=http://127.0.0.1:<порт>/api/anthropic`) — работающий процесс подхватит только после перезапуска | удалить `models.yml` в доме сессии (копия `*.before-zf`) |"
+      },
+      {
+        "line": 714,
+        "text": "| `glm-guard` | `/root/glm-guard.sh`, tmux `consultant-glmguard`, журнал `/root/glm-guard.log` | раз в 5 мин читает недельную квоту обоих ключей z.ai; ≥ 90% доступных ключей сессии → сообщение сессии «доведи шаг, запушь, жди», флаг `/root/glm-stop.<сторона>`, будильник сессии выключается | `touch /root/glm-guard.off`; снять остановку: `rm /root/glm-stop.* /root/orch-nudge.off /root/back-nudge.off` |"
+      },
+      {
+        "line": 715,
+        "text": "| толкатель тегов бэкенда | `~harness/consultant/tag-pusher.sh`, tmux `consultant-tagpush`, журнал `~harness/consultant/tag-pusher.log` | раз в 10 мин публикует в `a3ka/Complior-back` локальные теги `frozen/contracts/N/V` из клонов, если такого тега в origin нет и коммит достижим из веток origin (у проекта нет двери пуша тегов, НАБЛ-П26) | `touch ~harness/consultant/tag-pusher.off` |"
+      },
+      {
+        "line": 716,
+        "text": "| `wip-guard` v2 | `/root/wip-guard.sh`, tmux `consultant-wipguard`, журнал `/root/wip-guard.log` | лимиты начатых предметов (сообщение сессии); пересечения агентов по имени — только запись `SUSPECT` в журнал (табло не отличает завершённого агента); сбой источника — `WIP_UNKNOWN` | `touch /root/wip-guard.off` |"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/README.md",
+    "sha256": "f813b1932565ddab1b44c897ffa00cd6688b83c0af7ef87fcc85ed4d3829fb6b",
+    "literal": "8770",
+    "matches": [
+      {
+        "line": 713,
+        "text": "| переключатель ключей z.ai `zai-failover` | `~harness/consultant/zai-failover.js`, tmux `consultant-zfA` (порт 8770: ключ А→Б, станция), `consultant-zfB` (8771: Б→А, бэкенд) | при квотном 429 (1308/1309/1310/1113) уводит запрос на второй ключ; оба исчерпаны → 429 клиенту → автофолбек omp на Sonnet. Включается для сессии через `models.yml` в её доме (`.omp/profiles/dev/agent/models.yml`, `providers.zai.baseUrl=http://127.0.0.1:<порт>/api/anthropic`) — работающий процесс подхватит только после перезапуска | удалить `models.yml` в доме сессии (копия `*.before-zf`) |"
+      }
+    ],
+    "status": "found"
+  },
+  {
+    "path": "ops/server/README.md",
+    "sha256": "f813b1932565ddab1b44c897ffa00cd6688b83c0af7ef87fcc85ed4d3829fb6b",
+    "literal": "8771",
+    "matches": [
+      {
+        "line": 713,
+        "text": "| переключатель ключей z.ai `zai-failover` | `~harness/consultant/zai-failover.js`, tmux `consultant-zfA` (порт 8770: ключ А→Б, станция), `consultant-zfB` (8771: Б→А, бэкенд) | при квотном 429 (1308/1309/1310/1113) уводит запрос на второй ключ; оба исчерпаны → 429 клиенту → автофолбек omp на Sonnet. Включается для сессии через `models.yml` в её доме (`.omp/profiles/dev/agent/models.yml`, `providers.zai.baseUrl=http://127.0.0.1:<порт>/api/anthropic`) — работающий процесс подхватит только после перезапуска | удалить `models.yml` в доме сессии (копия `*.before-zf`) |"
+      }
+    ],
+    "status": "found"
+  }
+]
