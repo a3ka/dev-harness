@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 TREE = HERE.parents[2]
 SOURCE = json.loads((HERE / 'source.json').read_bytes())
 FILES = ('check_contract_frozen.sh', 'check_charter.sh', 'lib_incr.sh',
-         'next_id.sh', 'lib_registry.sh')
+         'next_id.sh', 'lib_registry.sh', 'lib_owner.sh')
 GUARDS = ('frozen', 'charter')
 SCRIPT = dict(zip(GUARDS, FILES))
 
@@ -68,7 +68,7 @@ def replace(data, old, new):
 
 
 def sources(root, pinned=False):
-    return {name: (git(root, 'show', f"{SOURCE['baseline']}:scripts/{name}")
+    return {name: (git(root, 'show', f"{SOURCE['owner_baseline'] if name == 'lib_owner.sh' else SOURCE['baseline']}:scripts/{name}")
                    if pinned else (root / 'scripts' / name).read_bytes()) for name in FILES}
 
 
@@ -85,8 +85,26 @@ for __pr_arg in "$@"; do
 done
 set -- "${__pr_args[@]}"
 unset __pr_args __pr_arg
+# shellcheck disable=SC1091
+. "$SELF_DIR/lib_owner.sh"
+'''
+    # Keep the old reference window, but use the real 228 reader and scoped
+    # decisions. The pinned pre-228 guard otherwise has only historical cases.
+    owner_hooks = b'''grandfather_pair() {
+  owner_override_has check_charter/grandfather "$1" "$2"
+}
+razreshil() {
+  local permit_rc=0
+  owner_override_has check_charter/permit "$1" "$2" && permit_rc=0 || permit_rc=$?
+  if [ "$permit_rc" -eq 0 ]; then return 0; fi
+  [ "$permit_rc" -eq 1 ] || return "$permit_rc"
+  reference_razreshil "$@"
+}
 '''
     charter = result['check_charter.sh']
+    charter = replace(charter, b'razreshil() {', b'reference_razreshil() {')
+    library_return = b'if [ "${CHARTER_LIB:-}" = "1" ]; then\n'
+    charter = replace(charter, library_return, owner_hooks + library_return)
     charter = replace(charter, b'ORACLE=0\n', header + b'ORACLE=0\n')
     # PR checks the entire own DAG even when CI restored an incr cache at HEAD.
     charter = replace(charter, b'incr_parse "$@"\n', b'''if [ "$PR_ACTIVE" -eq 1 ]; then
@@ -104,10 +122,10 @@ incr_parse "$@"
 mkdir -p "$ROOT/tmp"
 pr_prepare
 '''
-    charter = replace(charter, start, start + b'if [ "$PR_ACTIVE" -eq 1 ]; then\nPR_NAME=check_charter\n' + common + b'pr_charter\nexit $?\nfi\n')
+    charter = replace(charter, start, start + b'owner_override_validate || exit 1\nif [ "$PR_ACTIVE" -eq 1 ]; then\nPR_NAME=check_charter\n' + common + b'pr_charter\nexit $?\nfi\n')
     result['check_charter.sh'] = charter
     frozen = replace(result['check_contract_frozen.sh'], b'ROOT="$(cd "${1:-"$SELF_DIR/.."}" && pwd)"\n', header + b'ROOT="$(cd "${1:-"$SELF_DIR/.."}" && pwd)"\n')
-    frozen = replace(frozen, start, start + b'if [ "$PR_ACTIVE" -eq 1 ]; then\nPR_NAME=check_contract_frozen\n' + common + b'fi\n')
+    frozen = replace(frozen, start, start + b'owner_override_validate || exit 1\nif [ "$PR_ACTIVE" -eq 1 ]; then\nPR_NAME=check_contract_frozen\n' + common + b'fi\n')
     old = b"g ls-tree -r -z --name-only HEAD -- ':(literal)plans/' ':(literal)contracts/' > \"$TMP/ls-raw\" 2>/dev/null || true\n"
     frozen = replace(frozen, old, b'''if [ "$PR_ACTIVE" -eq 1 ]; then
   pr_files > "$TMP/pr-files"
@@ -253,6 +271,21 @@ def cells():
                     reason = f'заморозка v{version} без вердикта критика'
                 world = f'evidence-{directory}-v{version}-{state}'
                 result.append(Cell('frozen-' + world, world, 'frozen', rc, reason))
+    # Adv218c: the real 228 source must be validated even for a clean PR.
+    for guard in GUARDS:
+        for mode in ('event', 'explicit'):
+            for state in ('empty', 'valid', 'invalid'):
+                result.append(Cell(f'{guard}-owner-source-{state}-{mode}',
+                                   'owner-source-' + state, guard,
+                                   int(state == 'invalid'),
+                                   'OWNER_OVERRIDES_INVALID' if state == 'invalid' else '',
+                                   mode=mode))
+    for key in ('grandfather', 'permit'):
+        for scope in ('match', 'neighbor'):
+            result.append(Cell(f'charter-owner-{key}-{scope}',
+                               f'owner-{key}-{scope}', 'charter',
+                               int(scope == 'neighbor'),
+                               'без разрешения владельца' if scope == 'neighbor' else ''))
     return result
 
 
@@ -270,6 +303,13 @@ class World:
         git(self.root, 'init', '-q', '-b', 'main')
         self.files = {'AGENTS.md': b'charter\n', 'ROADMAP.md': b'roadmap\n',
                       self.path: b'frozen one\n', self.foreign: b'draft\n', self.verdict: b'accept\n'}
+        if cell.world.startswith('owner-'):
+            content = b''
+            if cell.world == 'owner-source-invalid':
+                content = b'invalid\n'
+            elif cell.world == 'owner-source-valid':
+                content = b'check_contract_frozen/skip-version\t-\tcontracts/148/4\t*\tR-0114\tnever\n'
+            self.files['registry/owner-overrides.tsv'] = content
         self.seed = self.commit(self.files, (), 'seed')
         git(self.root, 'tag', '-a', 'ustav/1', self.seed, '-m', 'fixture charter')
         git(self.root, 'tag', '-a', f'frozen/contracts/{self.number:03d}/1', self.seed, '-m', 'fixture freeze')
@@ -363,6 +403,15 @@ class World:
 
     def build(self, kind):
         self.head = self.commit({'code.txt': b'own work\n'}, (self.seed,), 'own PR')
+        if kind.startswith(('owner-grandfather-', 'owner-permit-')):
+            _, key, scope = kind.split('-')
+            self.head = self.commit({'ROADMAP.md': b'own roadmap\n'}, (self.head,),
+                                    'own charter authorized only by registry')
+            path = 'ROADMAP.md' if scope == 'match' else 'AGENTS.md'
+            record = f'check_charter/{key}\t{self.head}\t{path}\t*\tR-0114\tnever\n'.encode()
+            updates = {'registry/owner-overrides.tsv': record}
+            self.main = self.commit(updates, (self.main,), self.allowed('registry/owner-overrides.tsv'))
+            self.head = self.commit(updates, (self.head, self.main), 'import owner authority')
         if kind in ('late-tag', 'neighbor-after', 'owner-update', 'owner-update-allowed',
                     'own-charter', 'reverted-charter', 'evil-merge', 'retroactive-frozen',
                     'main-merges', 'long-main'):
@@ -657,7 +706,7 @@ def history_calls(path):
     return [e['argv'] for e in starts if e.get('event') == 'start' and 'argv' in e]
 
 
-def observe(cell, selected, baseline, scratch, mutant=False):
+def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
     with tempfile.TemporaryDirectory(prefix=cell.name + '-', dir=scratch) as temporary:
         directory = Path(temporary)
         world = World(directory, cell)
@@ -696,7 +745,14 @@ def observe(cell, selected, baseline, scratch, mutant=False):
                 errors.append('RC')
             if cell.diagnosis and cell.diagnosis.encode() not in result[2]:
                 errors.append('DIAGNOSIS')
-            if not cell.diagnosis.startswith('PR_WINDOW_'):
+            owner_invalid = cell.diagnosis == 'OWNER_OVERRIDES_INVALID'
+            if owner_invalid:
+                lines = result[2].splitlines()
+                if not any(line.startswith(b'OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:1: ') for line in lines):
+                    errors.append('OWNER_SOURCE_DIAGNOSIS')
+                if any(line.startswith(b'pr: ') or 'в окне PR:'.encode() in line for line in lines):
+                    errors.append('OWNER_SOURCE_CLEAN_WINDOW')
+            if not owner_invalid and not cell.diagnosis.startswith('PR_WINDOW_'):
                 marker = b'pr: ' + ('check_contract_frozen' if cell.guard == 'frozen' else 'check_charter').encode() + b' '
                 if not any(line.startswith(marker) for line in result[2].splitlines()):
                     errors.append('PR_MODE')
@@ -741,7 +797,7 @@ def observe(cell, selected, baseline, scratch, mutant=False):
             raise Prerequisite('SUBJECT_ENVIRONMENT: ' + repr(result))
         status = 'RED' if errors else 'GREEN'
         print(f'{cell.name} {status} rc={result[0]} {",".join(sorted(set(errors)))}', flush=True)
-        if errors and not mutant:
+        if raw or (errors and not mutant):
             print('RAW ' + repr(result), flush=True)
         return not errors
 

@@ -1,4 +1,10 @@
 name	cell
+pr-only-frozen-owner-validate-off	frozen-owner-source-invalid-event
+pr-only-frozen-owner-validate-off	frozen-owner-source-invalid-explicit
+pr-only-grandfather-off	charter-owner-grandfather-match
+pr-only-owner-validate-off	charter-owner-source-invalid-event
+pr-only-owner-validate-off	charter-owner-source-invalid-explicit
+pr-only-permit-off	charter-owner-permit-match
 s01-main-history	charter-owner-update
 s01-main-history	frozen-main-merges-1284
 s02-first-parent	charter-side-charter

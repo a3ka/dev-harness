@@ -44,6 +44,8 @@ def main():
     parser.add_argument('--candidate', default=OBJECT)
     parser.add_argument('--adv218b-priority', action='store_true',
                         help='also reproduce the exact Adv218b mutation (original candidate)')
+    parser.add_argument('--adv218c-owner', action='store_true',
+                        help='reproduce PR-only 228 validation/decision mutations')
     parser.add_argument('--only', help='select one named mutation for isolated reproduction')
     args = parser.parse_args()
     candidate = probe.git(probe.TREE, 'rev-parse', '--verify', args.candidate + '^{commit}').decode().strip()
@@ -59,6 +61,10 @@ def main():
                         b'if [ "$PR_ACTIVE" -eq 1 ] && [ -z "$body" ]; then',
                         b'if [ "$PR_ACTIVE" -eq 1 ]; then',
                         'frozen-evidence-contracts-v2-head-fail'))
+    if args.adv218c_owner:
+        changes = [(row['file'], row['name'], row['old'].encode(),
+                    row['new'].encode(), row['cells'][0])
+                   for row in probe.mutations().values() if row['name'].startswith('pr-only-')]
     if args.only:
         changes = [row for row in changes if row[1] == args.only]
         if not changes:
@@ -72,14 +78,14 @@ def main():
             honest = probe.sources(clone)
             control = directory / 'control'
             control.mkdir()
-            if not probe.observe(cases[witness], honest, baseline, control):
+            if not probe.observe(cases[witness], honest, baseline, control, raw=args.adv218c_owner):
                 raise probe.Prerequisite('PRODUCTION_HONEST_CONTROL_RED: ' + witness)
             path = clone / 'scripts' / filename
             path.write_bytes(probe.replace(path.read_bytes(), old, new))
             altered = probe.sources(clone)
             attack = directory / 'attack'
             attack.mkdir()
-            if probe.observe(cases[witness], altered, baseline, attack, mutant=True):
+            if probe.observe(cases[witness], altered, baseline, attack, mutant=True, raw=args.adv218c_owner):
                 raise probe.Prerequisite('PRODUCTION_MUTANT_SURVIVED: ' + name)
             # The whole battery has per-process deadlines already. Invoke its
             # same public argument dispatch without nesting a 60s CLI deadline.

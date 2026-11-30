@@ -1,0 +1,1 @@
+{"name":"pr-only-frozen-owner-validate-off","file":"check_contract_frozen.sh","old":"owner_override_validate || exit 1\n","new":"if [ \"$PR_ACTIVE\" = 1 ]; then :; else owner_override_validate || exit 1; fi\n","cells":["frozen-owner-source-invalid-event","frozen-owner-source-invalid-explicit"]}
