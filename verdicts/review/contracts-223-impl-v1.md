@@ -1,3 +1,241 @@
+FAIL
+OBJECT=3b197a5eefd08c14985a4c99b9fab6a4f477280b
+СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=reviewer; вызов=2 (scoped; ремонт census по арбитражу 0976a866c; блок Adv4 a33374309 закрыт без адверсария по R-0347; critic вызова 5 accept 419e9494a); сессия=Rev223b
+
+# Reviewer 223 — ремонт census, вызов 2 (scoped)
+
+**БЛОКИРУЕТ: 1 (Б-1).** **СОВЕТ: 1 (С-1).** Находки с чекбоксами лежат в `.review/2026-11-30-2232.md` (`status: ready`).
+
+- **Б-1 (блок, architect, К-08/К-09).** Клетка `numeric-highest-frozen` не различает порядок по ширине строки версии. Затронуты три мутанта:
+  - R11: `int(v) > tags[n][0]` → `len(v) > len(str(tags[n][0]))`;
+  - R15: то же с `>=`;
+  - R10: `max(v, str(tags[n][0]), key=len) == v`.
+
+  На всех трёх батарея даёт rc 2 `CONTEXT_VERSION_MUTATION_ANCHOR`, а клетка на мутанте зелёная. На реальных refs OBJECT R11 даёт census 73 вместо 75: две frozen-декларации (008, 021) потеряны, источники переезжают на `/1`. На достижимом мире `002/1…7` + `002/8` честный код даёт rc 1, а R11 — rc 0.
+- **С-1 (совет, architect, К-15).** Строка счёта `CONTEXT KLETKI 8 STABY 12 EKVIVALENTY 3 ZHIVYH 0` задана литералом, а не посчитана.
+
+Блок Adv4 (`a33374309`: усечение `int(v[-2:])`) **закрыт**. Это проверено моими мутациями по слову владельца R-0347: все три усечения и все строковые порядки, названные в задании, краснят `numeric-highest-frozen` предметным rc 1.
+
+## Среда
+
+- pwd: `/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2a5ffd1a2/m`.
+- `git switch -C wip/223/reviewer 3b197a5eefd08c14985a4c99b9fab6a4f477280b && git rev-parse HEAD` → rc 0, `3b197a5eefd08c14985a4c99b9fab6a4f477280b`.
+- Эксперименты шли в одноразовых клонах `git clone --no-hardlinks` внутри копии: `tmp/rev223b-{A,B,C,D,E,F}`, у каждого свой `.git`. TMPDIR для каждого — отдельный `tmp/rev223b-t*` вне клона.
+- Refs и файлы копии не менялись. Клоны и scratch-скрипты удалены перед коммитом.
+
+## Область правки
+
+`git diff --name-only 123b525d7 3b197a5ee`:
+
+```
+fixtures/workshop_project/arch_ci_review_223/SDACHA.md
+fixtures/workshop_project/arch_ci_review_223/context.py
+fixtures/workshop_project/arch_ci_review_223/context_freeze.py
+fixtures/workshop_project/arch_ci_review_223/context_world.py
+verdicts/adversary/contracts-223-impl-v1.md
+verdicts/critic/contracts-223-v1.md
+```
+
+- Файлы вердиктов внесены коммитами судей под их собственными identity: `61bd7d0b5`/`d374a6a1e` critic, `73f0328f3`/`a33374309` adversary.
+- Все коммиты architect — `46dd72f80`, `867aaad71`, `0f452dcf7`, `97d878712`, `3b197a5ee` — `architect|architect@dev-harness.local|architect` и трогают только `fixtures/workshop_project/arch_ci_review_223/`. Проверено через `git log --format='%h %an|%ae|%cn' 123b525d7..3b197a5ee -- fixtures/`.
+- `git diff --stat 123b525d7 3b197a5ee -- scripts/ registry/ .github/ model/ contracts/ verdicts/` затрагивает только два файла вердиктов судей: production, реестр, CI и model пусты.
+- `git diff --exit-code frozen/contracts/223/1 3b197a5ee -- contracts/223-arch-ci-review.md` → rc 0.
+- Дельта последних правок (`git diff --stat 867aaad71 3b197a5ee`): `SDACHA.md`, `context_freeze.py` и вердикт adversary.
+- Вне зоны правок нет.
+
+## Стена RC (собственные прогоны на OBJECT, все 384 тега `frozen/contracts/*`)
+
+| Команда | Сырой rc | Наблюдение |
+|---|---:|---|
+| `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py` (клон A) | 0 | `ДЕКЛАРАЦИИ 75`. sha256 отсортированных строк `ПЕРЕСЕЧЕНИЕ` совпадает с frozen 223/1: `e7afb6a7…03e1` = `e7afb6a7…03e1` |
+| `… context.py --live` | 1 | `ДЕКЛАРАЦИИ 76`, `RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE` (231) |
+| `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` | 0 | `CONTEXT KLETKI 8 STABY 12 EKVIVALENTY 3 ZHIVYH 0`; `numeric-highest-frozen rc=1 expected=1 SOURCE=frozen/contracts/000/1000` |
+| `bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest` (клон B) | 0 | `RC=0 SEC=309`. REPO/MODEL `KLETKI 51 KRASNYH 0`, `ZHIVYH 0 SVJAZI 55`, census `8/12/3/0`, `KLETKI 51 STABY 15 EKVIVALENTY 4 SVJAZI 55`, `SINTAKSIS 20 SHELLCHECK 2` |
+| `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=… VALIDATE_STD_PYTHON=/usr/bin/python3 bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run` (клон C) | 0 | `СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=7)`, `RC=0 SEC=621` |
+
+Счёт census проверен моей мерой по строкам вывода, а не по итоговой строке:
+- 8 клеток: before-freeze, missing-snapshot, own-frozen, own-highest-frozen, equal-date-annotated, later-date-annotated, numeric-highest-frozen, own-highest-in-snapshot;
+- 12 стабов: 10 строк с меткой `RED` плюс self-included и only-first-self-excluded;
+- 3 эквивалента: boundary, numeric-version, literal-equality.
+
+Совпадает с литералом. Литерал при этом не вычисляется — это С-1.
+
+## Мутации самому (по одной, клон A, затем `python3 -B …/context_freeze.py`; файлы восстанавливались, после серии `git status --porcelain` пуст)
+
+Справа указан также прямой `context.py` на реальных refs.
+
+| # | Мутация | rc батареи | Клетка / отказ | прямой context.py |
+|---|---|---:|---|---|
+| R01 | хранение `int(v)` → `int(v[-1:])` | 1 | `CONTEXT numeric-highest-frozen RED rc=0` | 0, 75 |
+| R02 | → `int(v[-2:])` (блок Adv4) | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R03 | → `int(v[-3:])` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R04 | сравнение → `v > str(tags[n][0])` (блок Adv3) | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R05 | → `v.zfill(2) > str(tags[n][0]).zfill(2)` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R06 | `int(v)` → `len(v)` (оба места) | 1 | `numeric-highest-frozen RED rc=0` | 0, **73** |
+| R07 | helper `int(created) > snapshot` → `>=` (даты) | 1 | `CONTEXT equal-date-annotated RED rc=0` | 0, 75 |
+| R08 | helper: якорь → дата высшей собственной версии (дословный highest-own-version-anchor) | 1 | `CONTEXT own-highest-frozen RED rc=1`, `CONTRACT_OVERLAPS_INCOMPLETE` | 0, 75 |
+| R09 | сравнение → `sorted([v, str(tags[n][0])], key=str)[-1] == v` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R10 | → `max(v, str(tags[n][0]), key=len) == v` | **2** | клетка зелёная (`rc=1 expected=1`), затем `CONTEXT_VERSION_MUTATION_ANCHOR` → **Б-1** | 0, 75 |
+| R11 | → `len(v) > len(str(tags[n][0]))` | **2** | клетка зелёная, затем якорь → **Б-1** | 0, **73** |
+| R12 | первая цифра: `int(v)` → `int(v[0])` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R13 | префикс `int(v[:2])` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R14 | префикс `int(v[:3])` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R15 | → `len(v) >= len(str(tags[n][0]))` | **2** | клетка зелёная, затем якорь → **Б-1** | 0, 75 |
+| R16 | последний побеждает (`True`) | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R17 | первый побеждает (`False`) | 1 | `numeric-highest-frozen RED rc=0` | 0, 73 |
+| R18 | ведущие нули срезаны, лексически: `v.lstrip('0') > str(…)` | 1 | `numeric-highest-frozen RED rc=0` | 0, 75 |
+| R19 | хранение `int(v[-4:])` | 2 | якорь; k=4 ≥ d=4 — вне объявленной границы, не находка | 0, 75 |
+| R20 | `int(v) >= tags[n][0]` | 2 | якорь; различает только равные числа (`/0009` и `/9`), порядок написаний одного числа обещанием не задан — эквивалент, не находка | 0, 75 |
+| R21 | минимум `int(v) < tags[n][0]` | 1 | `numeric-highest-frozen RED rc=0` | 0, 73 |
+
+R01–R09, R12–R14, R16–R18 и R21 дают предметный rc 1 названной клетки ДО статических якорей: не rc 2 якоря и не отказ среды.
+
+### Б-1 — воспроизведение
+
+- **Реальные refs (клон A), прямая дверь.** Честный код: rc 0, 75. R11: rc 0, 73.
+  - Источники переезжают на `/1`: `002/7→002/1`, `003/6→003/1`, `005/2→005/1`, `016/4→016/1`, `027/3→027/1` и далее.
+  - Потеряны `ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 …` и `… — 021 …`.
+- **Мир W3a (клон F).** Реальные `002/1…7` плюс настоящий annotated `002/8` с датой 946684800. Его коммит добавляет `ЗОНА implementer: scripts/done_contract.sh`. Ожидание задано до CLI: высшая версия `/8`.
+
+  ```
+  W3a honest | rc=1 ['ДЕКЛАРАЦИИ 76'] source002=['frozen/contracts/002/8'] incomplete=True
+  W3a R11 len(v) > len(str(cur)) | rc=0 ['ДЕКЛАРАЦИИ 73'] source002=['frozen/contracts/002/1'] incomplete=False
+  ```
+
+- **Мир W3b.** Вместо `/8` взят `002/09` с той же зоной.
+
+  ```
+  W3b honest | rc=1 ['ДЕКЛАРАЦИИ 76'] source002=['frozen/contracts/002/09'] incomplete=True
+  W3b R10 max(key=len) tie->new | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/7'] incomplete=False
+  W3b R15 len(v) >= len(str(cur)) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/7'] incomplete=False
+  ```
+
+- **Батарея на R10/R11/R15.** Строка `CONTEXT numeric-highest-frozen rc=1 expected=1 SOURCE=frozen/contracts/000/1000` показывает, что мутант выбрал `/1000` верно. Затем идёт `NOT_IMPLEMENTED: CONTEXT223: CONTEXT_VERSION_MUTATION_ANCHOR`, rc 2.
+  - Причина: в порядке refname `0009, 10, 100, 1000, 9, 99` строка `/0009` хранится как 9 (ширина 1), и каждая более широкая версия по очереди заменяет текущую. Конкурента равной ширины, где большая версия идёт не первой, в мире нет.
+  - На реальных refs `002/1…7` такие конкуренты есть, но реальные миры батареи реконструируют только высшую версию номера.
+- **Почему это блок, а не совет.**
+  - Обход воспроизведён на достижимом Git-состоянии, в том числе на самих refs OBJECT.
+  - Операция — замена существующего числового сравнения, тот же класс, что лексические блоки Adv3/Adv4.
+  - Стаб `version-width-max` и комментарий клетки («Width alone must not choose /0009») показывают, что ширинный порядок автор сам считал покрываемым.
+  - SDACHA §Остаточные риски: установленные обходы числового выбора «НЕ принимаются остатком и должны быть закрыты до accept».
+- **Простая форма.** Привязку выбирает architect, Н-39. В мире `000` нужны:
+  - конкурент равной ширины с отличающейся зоной, где высшая версия идёт не первой (форма реальных `/1…/7`);
+  - ведущий ноль выше более поздней канонической записи той же ширины (`/09` против `/7`).
+
+  R10, R11 и R15 должны краснить `numeric-highest-frozen` предметным rc 1.
+
+### Честность границы SDACHA §Architect223l
+
+Строка `Honest-граница` (SDACHA.md:408):
+- усечение до k цифр различимо только при версии длиннее k и различающем конкуренте;
+- мир с d=4 различает k=1,2,3;
+- k ≥ 4 не различается;
+- «не доказывает «любой не-числовой порядок»».
+
+Граница честна и не заявляет «любой порядок»: R19 (k=4) стоит ровно за ней. Мои мутанты R01–R03 и R13/R14 её подтверждают.
+
+Выбор стабов я пересчитал независимой симуляцией того же цикла по порядку refname:
+- оба лексических, три усечения и `string-pad-two` → `/99`;
+- `version-width-max` → `/0009`;
+- честный → `/1000`.
+
+Это совпадает с прозой §Architect223l. Б-1 честности границы не опровергает. Б-1 — установленный обход за её пределами. Ловцом таких обходов SDACHA называет reviewer дельты, и этот ловец сработал.
+
+## Подгонка (п. 4)
+
+- **Мутанты и проверяемый код — один и тот же код.** Стабы строятся `source.replace(...)` от `(HERE / 'context.py').read_text()`, клетки исполняют тот же `source`/`helper`. Моя внешняя правка `context.py` меняет и честный прогон, и базу стабов.
+- **Ожидание задано независимо от кода:**
+  - 75 строк взяты из `git show frozen/contracts/223/1^{commit}:contracts/223-arch-ci-review.md` до вызова CLI;
+  - дополнительная декларация — литерал;
+  - источник `/1000` взят из `git rev-parse` plumbing.
+
+  Селектор `latest` в `context_freeze.py` реконструирует только чужие исходные blob'ы. Оракулом синтетического `000` он не служит.
+- **Именованные мутанты на ДРУГОМ входе (W2, клон D).** Реальный контракт 002 и настоящие annotated `002/00001`, `002/08`, `002/99` (исходный текст) и `002/1050` (с пересекающейся зоной). Ожидание задано до CLI: `/1050`.
+
+  ```
+  W2 honest | rc=1 ['ДЕКЛАРАЦИИ 76'] source002=['frozen/contracts/002/1050'] source_is_1050=True incomplete=True
+  W2 R01 store int(v[-1:]) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R02 store int(v[-2:]) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R03 store int(v[-3:]) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R04 cmp v > str(cur) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R04b cmp max(v,str(cur))==v | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R05 cmp zfill(2) | rc=0 ['ДЕКЛАРАЦИИ 75'] source002=['frozen/contracts/002/99'] …
+  W2 R06 int(v)->len(v) both | rc=0 ['ДЕКЛАРАЦИИ 73'] source002=['frozen/contracts/002/00001'] …
+  W2 EQ numeric max | rc=1 ['ДЕКЛАРАЦИИ 76'] source002=['frozen/contracts/002/1050'] source_is_1050=True incomplete=True
+  ```
+
+  Все семь именованных стабов ошибаются на входе, не подобранном под них. Честный код и эквивалент правы. Подгонки нет.
+- **`ZHIVYH 0`.** Это литерал, который печатается только после прохождения всех проверок: любая непойманная связь даёт `return 1` раньше. Само по себе это не самоподтверждение. Числа счёта не вычисляются — С-1.
+
+## CI и чистый клон (п. 5)
+
+- **Workflow.** `.github/workflows/ci.yml`: job `ci`, matrix `l5` — ключ `check:arch-ci-review-223-family-selftest` первым (`:280`), checkout с `fetch-depth: 0` и `fetch-tags: true` (`:290–291`).
+- **Клон E без тегов.** `git clone --no-hardlinks --no-tags`: `tags=0`, `context.py` → rc 2, `NOT_IMPLEMENTED: CONTEXT223: MISSING_SNAPSHOT_TAG frozen/contracts/223/1`.
+- **После `git fetch --tags origin`.** 384 тега, `context.py` → rc 0, `ДЕКЛАРАЦИИ 75`.
+- **Поздние теги в census не входят.** В копии есть теги позже 223/1 (1795689140): 228/1, 140/6, 229/1, 215/2, 227/2, 228/2, 232/1, 201/2, 224/2, 231/1, 140/7. Тега 236 в копии нет. Ни один источник census не имеет `creatordate` > 223/1 (`sources_after_223_1=0`); 201 и 224 взяты в версии `/1`.
+- **Синтетический будущий тег.** В клоне E создан annotated `frozen/contracts/236/1` с текущей датой 1796057533 и `ЗОНА implementer: scripts/done_contract.sh`.
+  - default: rc 0, 75;
+  - `--live`: rc 1, 77 (231 и 236), `CONTRACT_OVERLAPS_INCOMPLETE`;
+  - `context_freeze.py` с этим тегом: rc 0, `8/12/3/0`.
+- **Полный CI-ключ.** Прогон в клоне B со всеми поздними тегами: rc 0. Census не зависит от тегов, опубликованных после 223/1. [INFERENCE] После ленда это снимает красный l5 на main, если CI main получает те же теги; сам прогон GitHub CI я не наблюдал.
+
+## Остаточный риск и сверка с арбитражем 0976a866c
+
+- **Б-1 арбитража** — исполнено:
+  - дверь `context.py` без аргументов (SDACHA:20, :32) даёт исторический census, rc 0, 75;
+  - общий фильтр `context_world.frozen_refs` используется в `context.py` и `context_freeze.py`: дата → затем максимум;
+  - без якоря rc 2 NOT_IMPLEMENTED;
+  - `--live` и `--write` сохранены (`--write` исполняется в мире клетки later-date);
+  - оракул снимается из frozen до CLI.
+
+  Пункт 2 («высшая числовая версия») не закрыт для ширинного порядка — Б-1 этого вердикта.
+- **Б-2 арбитража** — исполнено: настоящий annotated-тег на равной секунде, мутант `>=` назван клеткой `equal-date-annotated` (R07 rc 1), +1 секунда исключается.
+- **Без v+1 текста 223.** Frozen-текст не тронут (rc 0 выше). Строк `РАЗРЕШИЛ-ВЛАДЕЛЕЦ` в дельте нет.
+- **Ловцы.** adversary, reviewer и CI названы в SDACHA §Остаточные риски и ловцы (SDACHA.md:301–309). Постоянная проводка отнесена к 236, готовность 236 не заявлена: «её реализация и готовность здесь НЕ утверждаются».
+
+ОСТАТОК: К-16 — укусил, не блок: остаток принят арбитражем. В клоне E после `git tag -d frozen/contracts/224/1` прямая `context.py` → rc 0, `ДЕКЛАРАЦИИ 74`, а `context_freeze.py` → rc 1 `CONTEXT before-freeze RED rc=0`. После `git update-ref` ref восстановлен, census снова 75. Место в диффе — `context_world.py` (состав refs как вход).
+ОСТАТОК: К-03 — не укусил: production `scripts/done_contract.sh` дельтой не тронут, `git diff 123b525d7 3b197a5ee -- scripts/` пуст.
+ОСТАТОК: К-13 — не укусил: подмены Git/PATH/API дельта не вводит, помощник вызывает `git` по имени, как и прежде.
+
+## Сверки
+
+СВЕРКА-СТАНДАРТОВ: н/п — `AGENTS.md` станции не объявляет `docs/ARCHITECTURE.md`/`docs/CODING-STANDARDS.md` (`grep -cE 'ARCHITECTURE.md|CODING-STANDARDS' AGENTS.md` = 0).
+
+СВЕРКА-АРХИТЕКТУРЫ: н/п по модели 188 — frozen 223:7 «АРХИТЕКТУРА: н/п — станционный механизм». По существу:
+- размещение: только семья `arch_ci_review_223/`;
+- новых зависимостей нет, только stdlib и `git`;
+- писатели: `--write` пишет рабочий контракт, как прежде; остальное только читает;
+- `bindings.json` не тронут;
+- долг не расширен;
+- уровень diff модели — L0.
+
+sourceCanon в `harness.project.json` не объявлен.
+
+ПАРАЗИТНАЯ СЛОЖНОСТЬ (050):
+- **`context_world.py`** (24 строки, новый) — ESSENTIAL.
+  1. Арбитраж Б-1 п. 3: один источник отбора для `context.py` и `context_freeze.py`.
+  2. Состояния нет: на входе `root`, `subject`, `live`, на выходе список refs; отказ — исключение `MISSING_SNAPSHOT_TAG`, видимое в rc 2.
+  3. При смене правила отбора меняется 1 файл; без помощника было бы 2.
+  4. Интерфейс — 3 аргумента, флагов и env нет; модуль глубокий.
+  5. Потребители — `context.py` и `context_freeze.py` (CI `--catalog`). Грамматику не повторяет.
+- **`context_freeze.py`** (273 строки, раздут ремонтом) — ESSENTIAL.
+  1. Арбитраж Б-1/Б-2 и К-08: клетки времени, якоря и версий с независимым оракулом.
+  2. Состояние — временные Git-миры в `ROOT/tmp/context223-*`, явные в выводе, удаляются через `TemporaryDirectory`.
+  3. При правке выбора версий меняются `context.py` и `context_freeze.py`, как и до дельты.
+  4. Флагов и env нет, rc 0/1/2.
+  5. Потребитель — `probe.py:350` (`--catalog` в CI-ключе 223) и SDACHA К-08.
+
+  Более простая форма той же приёмки не видна: каждая клетка исполняется хотя бы одним мутантом таблицы выше. Литерал счёта — совет С-1, не ACCIDENTAL-блок: свойство, которого не хватает, — вычисленный счёт.
+- **Флаг `--live` в `context.py`** — ESSENTIAL. Арбитраж Б-1 п. 5 требует сохранить живой режим. Наблюдаемое поведение: rc 1, 76.
+
+Проверку после исправления назначаю main-агенту:
+- `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` на исправленном OBJECT и внешние мутанты R10/R11/R15 из этой таблицы — каждый обязан дать предметный rc 1 `numeric-highest-frozen`;
+- регресс R01–R09, R12–R14, R16–R18, R21;
+- `bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest`;
+- `check_sdacha.sh --run`.
+
+## Сохранённый вердикт вызова 1 (полностью)
+
 accept
 OBJECT=c1a83c1ad4acf7b4fb2c69f4a505202232cf8c37
 СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=reviewer; вызов=1 (полный); сессия=c907157c/Rev223; модель-факт=anthropic/claude-opus-5-5 (метаданные станции, поле Model); автор Impl223 — implementer (MiniMax); Architect223c; предыдущие адверсарные: archive/223/adversary-v1-fail-3deff003a, archive/223/adversary-v2-accept-437a65794

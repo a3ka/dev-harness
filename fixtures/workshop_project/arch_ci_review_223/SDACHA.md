@@ -2,7 +2,7 @@
 
 Предмет: полный done CLI обходит только непустые дельты корневых `.harness/**` + `.review/**`, сохраняет продуктовую границу, check-run arch и done-тег на HEAD. Тип доказательства — поведение настоящей двери и Git, не статическая подстановка строки. Production/CI/реестры/прежние семьи не меняются. Шов, обещание и frozen-обязательства — §Предмет контракта; correction не добавляет нового отказа.
 
-Текущая пачка Architect223d: советы С-1/С-2 Rev223 (оба К-08), база c7707242161a559c95f95b79c29a4960c9a579f2. Production, frozen-контракт и С-3 вне зоны. Текущий каталог: 51 клетка / 15 стабов / 4 эквивалента / 55 связей; ниже сохранена история прежних замеров 223b/223c, актуальный замер — §Architect223d.
+Текущая пачка Architect223l: доводка R-0347 на базе 97d87871264d1a0eee6af55418cecb0198bcc021. numeric-highest-frozen различает числовой максимум /1000 на версиях 0009/9/10/99/100/1000 с разными зонами; именованные усечения до одной, двух и трёх цифр, лексические, дополненный и ширинный селекторы связаны с клеткой по коду. Конечный мир не доказывает любой ошибочный порядок: граница усечения приведена в §Architect223l. Прежние клетки, эквиваленты и границы арбитража сохранены; предыдущие пачки ниже — история.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-223-v1.md
 
@@ -10,7 +10,7 @@
 
 ## Двери
 
-Команды исполняются последовательно; TMPDIR находится внутри своей копии. VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck; SDACHA_TIMEOUT_SEK=1200; SDACHA_BUDZHET_SEK=2400. Поля — ожидаемый и измеренный rc; сырые результаты — §Замер исправления.
+Команды исполняются последовательно в одноразовом клоне; TMPDIR находится внутри своей рабочей копии, вне клона. VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck; VALIDATE_STD_PYTHON=/usr/bin/python3; SDACHA_TIMEOUT_SEK=1200; SDACHA_BUDZHET_SEK=3000. Поля — ожидаемый и измеренный rc; текущие сырые результаты — §Architect223l.
 
 - Model · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --stabs · 0 · 0
@@ -29,6 +29,9 @@
 - К-01 · канон/инструмент · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --catalog · 0 · 0
 - К-08 · клетка · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --repo . · 0 · 0
 - К-08 · клетка · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --stabs · 0 · 0
+- К-03 · канон/инструмент · fixtures/workshop_project/arch_ci_review_223/context.py · 0 · 0
+- К-08 · клетка · fixtures/workshop_project/arch_ci_review_223/context_freeze.py · 0 · 0
+- К-16 · граница · bash scripts/check_threat_model.sh . contracts/223-arch-ci-review.md · 0 · 0
 
 ## Блок → клетка → стаб
 
@@ -72,7 +75,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | B --catalog | 0 | KLETKI 47 STABY 12 EKVIVALENTY 4 SVJAZI 43 | 0.05 |
 | B --repo . | 1 | KLETKI 47 KRASNYH 23, предметный red до реализации | 30.26 |
 | python3 -B fixtures/workshop_project/arch_ci_review_223/empty223.py | 0 | honest-empty RED 0; mutant-empty RED 1 | 2.00 |
-| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 | 0.85 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py (исторический живой census — информационный, не дверь листа) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире | 0.85 |
 | bash scripts/pre_critic.sh contracts/223-arch-ci-review.md | 0 | КРИТИК: дверь зелёная | 219.11 |
 | bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | двери=10 карта=17/17 дельта=1 | 235.04 |
 | bash scripts/check_precision_gate.sh . contracts/223-arch-ci-review.md | 0 | OK | 23.72 |
@@ -90,20 +93,20 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 
 - К-01 · чисто · вход: десять дверей формы, отдельная исполняемая дельта; pre_critic/check_sdacha/precision — итоговые scoped-прогоны · - · -
 - К-02 · чисто · вход: исходное задание, дельта-пакет, полный FAIL Crit223, слово «ARCH_CI v2 да» и письмо back-1190; sourceCanon не объявлен · - · -
-- К-03 · чисто · вход: context.py читает высшие frozen-блобы, 187/3 и 201/1 сохранены; scoped 224/187/201 включены · - · -
+- К-03 · чисто · вход: context.py проверяет исторический census 223/1; context_freeze.py сохраняет три состояния по 75, missing-snapshot и границы; census 8/12/3/0 · - · -
 - К-04 · чисто · вход: зона — контракт 223 и arch_ci_review_223/, production/CI/прежние семьи неизменны · - · -
 - К-05 · чисто · вход: приёмка — B-режимы, empty223.py и scoped-команды с rc; новый смысл не добавлен · - · -
 - К-06 · чисто · вход: исключение/синтаксис/таймаут/сторонний отказ дают NOT_IMPLEMENTED rc 2, не поимку · - · -
 - К-07 · чисто · вход: --model и полный CONTROL перед --stabs; empty223.py предъявляет честный контроль до мутанта · - · -
-- К-08 · чисто · вход: адресные s09/s10/s11/s12 на настоящих пустых/p2/octopus-мирах плюс e03/e04; точный мутант до 39/0, после 47/2 · - · -
+- К-08 · чисто · вход: адресные done CLI s09/s10/s11/s12 и эквиваленты сохранены; highest-own-version-anchor связан с own-highest-frozen; lexical-version-comparison, lexical-version-max, truncate-one-digit, truncate-two-digits, truncate-three-digits, string-pad-two, version-width-max связаны с numeric-highest-frozen по коду; внешние подмены краснят клетку предметным rc 1; конечная граница усечения — §Architect223l · - · -
 - К-09 · чисто · вход: прежние 39 клеток сохранены; добавлены 8 по К-08; root/depth/gitlink защищает неизменная 187 · - · -
 - К-10 · чисто · вход: rc, трубы, SHA-запрос/отсутствие API у octopus, оба SHA, annotated-тег и HEAD; empty HEAD-success ловит ложный выбор даже при совпавшем rc · - · -
 - К-11 · чисто · вход: литералы CASES, HEAD/selected/carrier сняты в память до субъекта; файл ожиданий внутри мира не перечитывается · - · -
 - К-12 · чисто · вход: настоящий Git plumbing, jq двери, bash -n и стандартный shellcheck, manifest/TSV из единого build.py · - · -
 - К-13 · н/п · секретные входы и сеть не вводятся; токены батарее не нужны · - · -
 - К-14 · чисто · вход: e01/e02 сохранены; e03/e04 на тех же пустых/непустых/octopus-входах, парные продуктовые отказы и служебные допуски · - · -
-- К-15 · чисто · вход: build/catalog/TSV и фактический --stabs проверяют 47/12/4/43, носителей 17; нулевая выборка запрещена · - · -
-- К-16 · чисто · вход: класс рисковый — авторизация приёмки; содержимое служебных каталогов и single-uid компрометация вне защиты, ловцы названы в контракте · - · -
+- К-15 · чисто · вход: build/catalog/TSV и --stabs проверяют 51/15/4/55; census 8/12/3/0 по context_freeze.py; нулевая выборка запрещена · - · -
+- К-16 · чисто · вход: §Остаточные риски и ловцы — конечная граница по арбитражу 0976a866c; будущие пересечения ловят --live/reviewer, метаданные и операции — adversary/reviewer/CI; 236 не объявлена готовой · - · -
 - К-17 · н/п · станционный механизм, модель продукта и новые writers/isolationKeys не объявляются · - · -
 
 ## Наблюдение процесса
@@ -134,7 +137,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 |---|---:|---|
 | context.py до правки | 1 | CONTRACT_OVERLAPS_INCOMPLETE, собственная декларация |
 | context_freeze.py до правки | 1 | before-freeze зелён; own-frozen красен |
-| context.py после правки | 0 | ДЕКЛАРАЦИИ 75 |
+| context.py после прежней правки (исторический живой census — информационный) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире, не текущая дверь |
 | B --model | 0 | KLETKI 47 KRASNYH 0 |
 | B --stabs | 0 | ZHIVYH 0 SVJAZI 43 |
 | B --sintaksis | 0 | SINTAKSIS 17 SHELLCHECK 2 |
@@ -147,7 +150,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | 187 --repo . | 0 | CELLS=111 STABS=0 FAILURES=0 |
 | 201 --repo . | 0 | CELLS=62 STABS=0 FAILURES=0 |
 
-К-01 → канон/инструмент → context.py / B --catalog / check_sdacha --run / pre_critic → rc 0. В новом catalog три состояния честного CLI дали rc 0 и тот же точный набор из 75 строк; self-included и only-first-self-excluded дали rc 1 с собственной декларацией; literal-equality-equivalent дал rc 0. Прежние клетки/стабы и frozen-контракт не менялись.
+Историческая сдача Architect223c: К-01 → канон/инструмент → context.py / B --catalog / check_sdacha --run / pre_critic → rc 0 на тогдашнем мире. В том catalog три состояния честного CLI дали rc 0 и тот же точный набор из 75 строк; self-included и only-first-self-excluded дали rc 1 с собственной декларацией; literal-equality-equivalent дал rc 0. Текущая дверь census — context_freeze.py по снимку; живой census — информационный, не вызывается листом. Прежние клетки/стабы и frozen-контракт не менялись.
 
 ## Отдельно orchestrator — сравнение 22x
 
@@ -176,7 +179,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | B --stabs | 0 | CONTROL 51/0; ZHIVYH 0 SVJAZI 55 |
 | B --sintaksis | 0 | SINTAKSIS 20 SHELLCHECK 2 |
 | B --catalog | 0 | KLETKI 51 STABY 15 EKVIVALENTY 4 SVJAZI 55; CONTEXT 3/2/1, ZHIVYH 0 |
-| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py (исторический живой census — информационный) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире, не текущая дверь |
 | pre_critic | 0 | КРИТИК: дверь зелёная |
 | check_sdacha --run | 0 | СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=4) |
 | check_precision_gate | 0 | OK |
@@ -208,3 +211,227 @@ after-m05 RC=1
 ```
 
 Честный CLI на новых входах: review-titlecase/harness-titlecase GREEN rc=1; review-hidden/harness-hidden GREEN rc=0. s13/s14/s15 красны на всех четырёх своих связях; e01/e02 зелены на всех восьми новых эквивалентных связях. С-1 → клетка → B --repo / B --stabs → rc 0; С-2 → клетка → те же команды → rc 0. Контракт, production и совет С-3 не менялись.
+
+## Architect223f — снимок мира census
+
+Существующее: context.py строит живой census высших чужих frozen-версий; context_freeze.py воспроизводит его на настоящем Git-мире и сравнивает результат с 75 строками frozen/contracts/223/1, снятыми до CLI. Позднейший frozen/contracts/231/1 расширил мир, но не замороженный оракул. Это неисправность клетки, не done CLI и не изменение обязательства 223.
+
+Выбран канон/инструмент: граница снимка — `%(creatordate:unix)` frozen/contracts/223/1. В context_freeze.py теги с большей датой исключаются ДО выбора высшей версии каждого номера; равная дата включается. Высшая версия выбирается среди тегов снимка, не среди всех тегов с последующим отбрасыванием. Сами frozen-блобы, оракул, проверка ровно 75 уникальных деклараций, три состояния, два адресных стаба и честный эквивалент не изменены.
+
+context.py намеренно не меняется: живой census — информационный; он намеренно красен при новых frozen-тегах с не объявленными в frozen 223 пересечениями и не вызывается листом. Клетка испытывает тот же код в реконструированном историческом мире. Перенос фильтра в context.py сузил бы его живое назначение и мог бы скрыть новые пересечения. Текст contracts/223-arch-ci-review.md, production, CI, реестры, build/source/stabs не меняются.
+
+В этой изолированной копии реальные теги оказались lightweight, а не annotated: 223/1 — commit 59719f4043d2eb6a11d9151bb65b98251669acc4, creatordate 1795689140; 231/1 — commit 6081ed201c732a15bbe61f5a59f6c36aa8c23e28, creatordate 1795956258. Одноразовый `git clone --no-hardlinks` сохранил эти значения. Дополнительная проба настоящего транспорта `git clone --no-hardlinks --no-local` сохранила побайтно ref/type/creatordate/objectname для annotated-тега (978307200) и lightweight-тега (946684800), rc 0. У annotated дата принадлежит объекту тега; у lightweight — коммиту. Fetch/publish того же объекта не меняет его содержимое; время получения ref не используется. Проба транспорта удалена вместе с клоном, не является новой батареей.
+
+### Сдача и сырые результаты
+
+Команды выполнены в одноразовом клоне `tmp/verify-223f` со своей .git. Полный ключ сдаётся отдельно на закоммиченном кандидате; его окончательный сырой rc и вывод прилагаются к докладу коммита. B — прежняя red_arch_ci_review_223.sh; команда ключа неизменна и берётся из registry/ci-steps.tsv.
+
+| Команда | Сырой rc | Наблюдение |
+|---|---:|---|
+| `bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest` до правки | 2 | 513 с; REPO/MODEL/CONTROL 51/0, ZHIVYH 0 SVJAZI 55; CONTEXT before-freeze RED rc=1, CONTRACT_OVERLAPS_INCOMPLETE |
+| `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` после правки | 0 | три состояния rc 0, по 75 деклараций; self-included и only-first-self-excluded rc 1 expected=1; literal-equality-equivalent rc 0 expected=0; ZHIVYH 0 |
+| `VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md` | 1 | точный отказ ниже; не объявляется зелёной дверью |
+
+```text
+ОТКАЗ: сдаточный лист красен (rc=1): ОТКАЗ: строка 20: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/arch_ci_review_223/context.py
+```
+
+Это прежняя строка машинного листа о ЖИВОМ census, а не провал отремонтированной исторической клетки. Architect223g заменил её на context_freeze.py: тот же census проверяется по снимку, без добавления декларации 231 в frozen-контракт и без изменения трёх состояний, двух стабов, эквивалента и счёта 75. Приведённый отказ — история сдачи Architect223f, не результат текущей двери.
+
+ДЕЛЬТА:
+`fixtures/workshop_project/arch_ci_review_223/context_freeze.py`: только историческая граница по creatordate и фильтрация до выбора высшей версии. Узкому critic проверить включение равной даты, исключение поздних тегов, сохранение выбора высшей допустимой версии и прежних 75/3/2/1.
+
+`fixtures/workshop_project/arch_ci_review_223/SDACHA.md`: текущий указатель, обоснование границы, фактическая форма тегов, сырые результаты и точный отказ pre_critic. Узкому critic проверить отсутствие изменения frozen-обязательств и честность отчёта; прежний предмет повторно не судить.
+
+Рефлексия для main-журнала, без А-номера: независимый замороженный оракул требует такого же исторического мира входов; живой census не является воспроизводимым входом фиксированного снимка. Цена — красный тяжёлый ключ на последующих кодовых PR; закрыто ограничением мира клетки, не дописыванием замороженного оракула. Общий журнал в wip не меняется.
+
+## Architect223g — дверь листа по снимку
+
+Строка Context вызывает исполняемый `fixtures/workshop_project/arch_ci_review_223/context_freeze.py`: грамматика `scripts/check_sdacha.sh` допускает `bash <файл>` либо `<файл>`, но не префикс `python3 -B`. У клетки сохранены shebang Python и запрет pycache. Код клетки, живой context.py и контракт не менялись; сохраняются 75 деклараций, три состояния, два адресных стаба и честный эквивалент.
+
+Обе двери выполнены последовательно в одноразовом `git clone --no-hardlinks` `tmp/verify-223g` на базе b70019c2b7476f4aa0da3261270494ed4141b693 с перенесённым листом. Окружение обеих команд: `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3`.
+
+| Команда | Сырой rc | Наблюдение | Секунды |
+|---|---:|---|---:|
+| bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=4) | 821.46 |
+| bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md | 0 | КРИТИК: дверь зелёная | 919.22 |
+
+Рефлексия для main-журнала, без А-номера: исторический rc живого census нельзя переносить в текущую обязательную дверь снимка. Цена — одна корректировка листа и два тяжёлых прогона. Закрыто выбором существующей клетки снимка и пометками исторических замеров; два прозаических пункта ДЕЛЬТА оформлены без маркера машинного ряда `- `, запрещённого грамматикой вне машинных секций. Общий журнал в wip не меняется.
+
+## Architect223h — Б-1 и Б-2 Crit223h
+
+§Существующее: context.py уже выбирает высшие frozen-версии, пропускает SUBJECT и печатает буквальные декларации; context_freeze.py снимает оракул frozen 223/1 в память до CLI. probe.py --catalog вызывает эту клетку; red_arch_ci_review_223.sh делегирует probe.py. build.py не вызывает context.py/--write, генерирует только носители done CLI. Поэтому новая общая функция меняет только входной мир census, не production, frozen-контракт, CI и существующие носители.
+
+Б-1 → канон/инструмент: context.py без аргументов использует общий снимок context_world.py (creatordate ≤ 223/1, фильтр ДО выбора высшей версии); лист возвращён к исходной команде без аргументов. Запись bare executable в листе — грамматика check_sdacha; её shebang запускает тот же Python CLI, что явная команда `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py`. --live оставляет все высшие чужие frozen-блобы; --write также использует живой мир и по-прежнему записывает раздел «Пересечения». Отсутствие 223/1 в режиме снимка — rc 2 NOT_IMPLEMENTED/MISSING_SNAPSHOT_TAG, а не допуск всех тегов.
+
+Б-2 → клетка: equal-date-annotated создаёт настоящий annotated frozen/contracts/000/1 с датой ровно как у annotated 223/1. До CLI ожидается дополнительная буквальная декларация 000 и rc 1 CONTRACT_OVERLAPS_INCOMPLETE; мутант `>` → `>=` даёт rc 0 и прежние 75 строк, то есть красен именно на equal-date-annotated. Соседняя later-date-annotated датирована следующей секундой: честный код rc 0/75, удалённый фильтр rc 1 с декларацией 000. Привязки этих двух стабов к своим клеткам заданы циклом в context_freeze.py, не только этим текстом. Эквивалент `snapshot < int(created)` зелён на обеих границах; прежний SUBJECT == n и два self-стаба сохранены.
+
+Три прежних состояния сохранены с точным оракулом 75: before-freeze использует разрешённый живой режим (тега снимка ещё нет), own-frozen и own-highest-frozen — исходный CLI без аргументов. Отдельная клетка missing-snapshot проверяет честный отказ rc 2. Всего census: 6 клеток, 4 стаба, 2 эквивалента. Проверка --write производится только в одноразовом мире и восстанавливает текст до следующих вызовов.
+
+ДО правки: оба блока воспроизведены Crit223h на OBJECT 123b525d71dd2fe5c3cc08859419593f75c1839a; полный сырой протокол — verdicts/critic/contracts-223-v1.md в базе 61bd7d0b5. Б-1: исходная команда context.py rc 1 CONTRACT_OVERLAPS_INCOMPLETE; замена двери только скрывала этот отказ. Б-2: мутант >= на прежней клетке rc 0 3/2/1; настоящий annotated-тег равной даты даёт честный rc 1 и мутантный rc 0. Уже сообщённые ошибки повторно не запускались «для подтверждения».
+
+Рефлексия для main-журнала без А-номера: замена двери листа не ремонтирует явно названную frozen-команду; одинаковые входы без граничного annotated-тега не различают > и >=. Цена — FAIL третьего узкого круга; закрыто общей функцией выбора мира и адресной парой равной/следующей секунды. Журнал в wip не менялся.
+
+### Сырые результаты Architect223h
+
+Прямые context.py/--live запущены на текущем дереве со всеми локальными тегами (в том числе 231/1, 201/2 и 224/2); теги не менялись. Тяжёлые команды выполнены последовательно в `git clone --no-hardlinks` tmp/verify-223h; TMPDIR=tmp/verify-223h-temp находится внутри рабочей копии, вне клона. Окружение дверей: SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3.
+
+| Команда | Сырой rc | Наблюдение | Секунды |
+|---|---:|---|---:|
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75, реальные frozen-источники снимка | 2.55 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py --live | 1 | ДЕКЛАРАЦИИ 76; CONTRACT_OVERLAPS_INCOMPLETE по 231, ожидаемая информационная краснота | 2.68 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py | 0 | KLETKI 6 STABY 4 EKVIVALENTY 2 ZHIVYH 0; три состояния по 75 строк | 23.08 |
+| bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest | 0 | REPO/MODEL/CONTROL 51/0; ZHIVYH 0 SVJAZI 55; census 6/4/2/0; SINTAKSIS 20 SHELLCHECK 2 | 461.94 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py с внешним мутантом helper >= | 1 | CONTEXT equal-date-annotated RED rc=0; ожидается rc=1, а не служебный отказ по якорю мутации | 6.87 |
+| bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=6), исходная дверь Context | 678.00 |
+| bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md | 0 | КРИТИК: дверь зелёная; без раскрытого отказа Context | 660.95 |
+
+После полного ключа порядок внутри census уточнён: честная граничная клетка исполняется до self-стабов, чтобы внешний >= краснил именно equal-date-annotated по имени. Тот же окончательный код затем прошёл --catalog и Context внутри обеих тяжёлых дверей. Внешняя мутация изменяла только оператор helper в одноразовом клоне; честный helper восстановлен до check_sdacha/pre_critic. Внутренняя связь >= → equal-date-annotated даёт rc 0 вместо ожидаемого 1; соседняя ignore-filter → later-date-annotated даёт rc 1 вместо 0. --live/--write и честный эквивалент также исполнены в этих настоящих annotated-мирах.
+
+## Architect223i
+
+§Существующее: context_world.py уже получает дату именно 223/1 и фильтрует реальные refs до выбора версии; context_freeze.py снимает 75 уникальных строк frozen-контракта до CLI и использует настоящие annotated-теги. Внешний обход Crit223i и отсутствующая граница листа прочитаны целиком в d374a6a1e:verdicts/critic/contracts-223-v1.md; арбитраж 0976a866c прочитан целиком. Сообщённый обход на старом кандидате повторно не запускался.
+
+Б-1 → клетка: own-highest-frozen теперь содержит якорь 223/1 с epoch 946684801, чужой 000/1 с 946684802 и свою высшую 223/999 с 946684803. Честный CLI сохраняет точные 75 строк. highest-own-version-anchor сохраняет проверку наличия 223/1, но выбирает дату максимальной числовой собственной версии: CLI ошибочно включает объявление 000 и отказывает rc 1 CONTRACT_OVERLAPS_INCOMPLETE. Эта адресная связь задана в context_freeze.py; before-freeze и own-frozen не предъявляют этот стаб, поскольку там ошибка якоря не наблюдаема.
+
+Сохранены три состояния по 75, missing-snapshot rc 2, equal-date-annotated, later-date-annotated, четыре прежних стаба и оба эквивалента. Отдельный честный мир own-highest-in-snapshot помещает 999 внутрь границы 223/1 перед self-стабами: временной фильтр не обезвреживает only-first-self-excluded. Используется прежний структурный оракул check, новых предикатов результата нет. Итог census: 7 клеток, 5 стабов, 2 эквивалента; каталог done CLI остаётся 51/15/4/55.
+
+Б-2 → граница: обязательные остатки и ловцы приведены ниже; это не ослабление канона и не принятие установленного обхода. Контракт, frozen-теги, production и CI не меняются.
+
+### Остаточные риски и ловцы
+
+НЕ ЗАЩИЩАЕТ: исторический census 223/1 не обнаруживает пересечения, впервые возникшие после его временной границы. Ловцы — reviewer фактического интеграционного diff и информационный context.py --live. Постоянная живая проводка отнесена к предмету 236; её реализация и готовность здесь НЕ утверждаются. CI 223 подтверждает воспроизводимость исторической клетки, а не полноту будущего мира.
+
+НЕ ЗАЩИЩАЕТ: creatordate — метаданные Git-объекта, не журнал публикации refs. Backdated/переставленные/удалённые теги могут изменить доступный исторический census. Ловцы — adversary границы реальных Git-тегов, reviewer происхождения refs и CI, который обязан оставаться красным при нарушении канона. Криптографический архив состава refs и защита от компрометации Git в ремонт не входят.
+
+НЕ ЗАЩИЩАЕТ: конечные клетки времени не доказывают корректность произвольной злонамеренной реализации census или достоверность backdated-метаданных. Ловцы — scoped adversary операций отбора, reviewer дельты и CI с именованными различающими клетками. Установленные обходы равенства (`>` → `>=`), якоря высшей собственной версии и лексического выбора числовых версий НЕ принимаются остатком и должны быть закрыты до accept.
+
+Допустимость без v+1 текста 223: это историческая приёмка, не постоянный мониторинг будущих пересечений; сохраняются исходная команда, реальный census и полнота в контексте frozen 223/1. Конечная граница ремонта: исправлены различимость ошибочного якоря и описание остаточных рисков; прежнее различение равной/следующей секунды сохранено. Мониторинг будущих пересечений, механизм 236, архив публикации refs и доказательство произвольной реализации не добавлены. Зелёные клетки не заменяют требуемые свежие adversary/reviewer-подписи.
+
+Рефлексия для main-журнала без А-номера: одинаковые даты собственного первого и высшего тегов маскировали подмену якоря. Цена — FAIL узкого круга Crit223i; закрыто разнесёнными датами и чужим тегом между ними на существующем шве CLI. Отдельный мир self-exclusion сохраняет наблюдаемость прежних стабов. Общий журнал в wip не меняется.
+
+Строка К-16 в машинной дельте использует штатный check_threat_model для сохранённой модели угроз контракта; содержательная сверка новой границы в листе — cognitive-only, ловец reviewer по арбитражному перечню. Новый самописный проверяющий код для прозы не добавляется.
+
+### Сырые результаты Architect223i
+
+Прямые census-команды выполнены в рабочей копии без изменения тегов. Остальные прогоны — последовательно в одноразовом tmp/verify-223i, созданном git clone --no-hardlinks из этой копии на базе d374a6a1e с переносом только двух изменённых файлов семьи. TMPDIR=tmp/verify-223i-temp вне клона; окружение — как в §Двери. Внешние мутации меняли только helper клона; честный helper восстановлен перед тяжёлыми дверями.
+
+| Команда | Сырой rc | Наблюдение |
+|---|---:|---|
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py --live | 1 | ДЕКЛАРАЦИИ 76; CONTRACT_OVERLAPS_INCOMPLETE по 231 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py | 0 | KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0; три прежних состояния по 75 |
+| context_freeze.py с внешней заменой якоря на высшую свою версию | 1 | CONTEXT own-highest-frozen RED rc=1; CONTRACT_OVERLAPS_INCOMPLETE |
+| context_freeze.py с внешним `>` → `>=` | 1 | CONTEXT equal-date-annotated RED rc=0, expected=1 |
+| bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest | 0 | 308 с; REPO/MODEL/CONTROL 51/0; SVJAZI 55 ZHIVYH 0; census 7/5/2/0; SINTAKSIS 20 SHELLCHECK 2 |
+| check_sdacha.sh --run, первый прогон | 1 | блок К-16 предыдущего вердикта не закрыт в «## Дельта»; добавлена машинная строка К-16, без изменения клеток |
+| check_sdacha.sh --run, второй прогон | 1 | строка К-16 ошибочно использовала check_sdacha без обязательного --run (rc 1: использование); заменена на штатную проверку сохранённой модели угроз, текст границы проверяет reviewer |
+| SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | 639.09 с; СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=7) |
+| bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md (то же окружение) | 0 | 625.16 с; КРИТИК: дверь зелёная |
+
+Итоговые двери выполнены после исправления машинной строки К-16; затем добавлены только эти записи результатов. Мутант якоря остановлен собственной клеткой до проверки якоря внутренней мутации, внешний >= — равной датой, не SyntaxError/NOT_IMPLEMENTED. Клон и его отдельный TMPDIR удаляются перед сдачей; временных носителей в поставке нет.
+
+## Architect223j
+
+§Существующее: context.py выбирает версии реальным `int(v) > tags[n][0]`; context_world.py отбирает refs по дате, но версии не сравнивает. context_freeze.py реконструировал лишь высший чужой ref и потому не различал лексическую замену. Полный FAIL Adv223c и арбитраж 0976a866c прочитаны; сообщённая ложная зелень старой батареи повторно не запускалась. Производственный код, frozen-текст/теги, CI и вердикты не меняются.
+
+К-08 → клетка: numeric-highest-frozen создаёт настоящие annotated frozen/contracts/000/9 и /10 одного предмета, оба строго раньше якоря 223/1. У /9 нет зоны пересечения, у /10 есть `ЗОНА implementer: scripts/done_contract.sh`. До CLI в памяти фиксируются буквальная дополнительная декларация и полная строка источника /10 с SHA, снятым через Git plumbing. Честный CLI обязан дать rc 1 CONTRACT_OVERLAPS_INCOMPLETE, точные 76 деклараций и именно источник /10. Это конформные числовые версии, не утверждение об origin или времени публикации.
+
+Связи по коду: lexical-version-comparison несёт дословную замену Adv223c `int(v) > tags[n][0]` → `v > str(tags[n][0])`; соседний lexical-version-max выбирает строковый `max(v, str(tags[n][0])) == v`. Оба теряют /10 в пользу /9, дают rc 0 с прежними 75 строками и различаются только на numeric-highest-frozen. numeric-version-equivalent использует числовой max и остаётся честным на той же клетке (rc 1, /10, точные 76). Снятие/граница не закрывают обещанный числовой максимум; Git задаёт канон входа, но не эффект CLI, поэтому добавлена клетка.
+
+Счёт census: 8 клеток, 7 стабов, 3 эквивалента, ZHIVYH 0; добавлены одна клетка, два стаба и один эквивалент к прежним 7/5/2. Три прежних мира по 75, равная/+1 секунда, missing-snapshot, own-highest-frozen и highest-own-version-anchor сохраняются. Каталог done CLI не меняется (51/15/4/55). К-16: удаление доступного ref остаётся принятым арбитражем риском состава входов, не новым блоком и не обещанием защиты прямого census; историческая клетка с независимым каноном и CI остаются ловцами. Раздел остаточных рисков выше не ослаблен.
+
+Рефлексия для main-журнала без А-номера: реконструкция только высшей версии удаляла конкуренцию до испытуемой операции и скрывала числовой/лексический дефект. Цена — FAIL Adv223c и ремонт клетки. Закрыто одним реальным Git-миром с двумя версиями и независимым ожиданием источника, а не ещё одной копией селектора или расширением frozen-предмета. Общий журнал в wip не меняется.
+
+### Сырые результаты Architect223j
+
+Прямые context.py/--live выполнены в своей копии без изменения refs. Остальные команды — последовательно в одноразовом `git clone --no-hardlinks . tmp/verify-223j` на базе 73f0328f3 с перенесёнными только context_freeze.py и SDACHA.md. TMPDIR=tmp/verify-223j-temp вне клона; окружение — §Двери. Внешние мутации вносились по одной в context.py/helper клона и полностью восстановлены до тяжёлых дверей. После проверки добавлен только этот протокол; клон и TMPDIR удалены.
+
+| Блок → способ | Команда / внешний вход | Сырой rc | Наблюдение |
+|---|---|---:|---|
+| Контроль | python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| Живой остаток | та же команда --live | 1 | ДЕКЛАРАЦИИ 76; CONTRACT_OVERLAPS_INCOMPLETE |
+| К-08 → клетка | python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py | 0 | KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0; три прежних мира по 75; numeric-highest-frozen rc=1 SOURCE=frozen/contracts/000/10 |
+| К-08 → клетка | context_freeze.py, внешний `v > str(tags[n][0])` | 1 | CONTEXT numeric-highest-frozen RED rc=0, не rc 2 среды |
+| К-08 → клетка | context_freeze.py, внешний `sorted((v, str(tags[n][0])))[-1] == v` | 1 | та же именованная клетка RED rc=0; соседний строковый селектор |
+| Прежняя граница | context_freeze.py, внешний helper `>` → `>=` | 1 | CONTEXT equal-date-annotated RED rc=0 |
+| Прежний якорь | context_freeze.py, внешний highest-own-version-anchor | 1 | CONTEXT own-highest-frozen RED rc=1; CONTRACT_OVERLAPS_INCOMPLETE |
+| CI-потребитель | bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest | 0 | 324.76 с; REPO/MODEL/CONTROL 51/0; SVJAZI 55 ZHIVYH 0; census 8/7/3/0; SINTAKSIS 20 SHELLCHECK 2 |
+| Сдаточный лист | bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | 634.60 с; двери=10 карта=17/17 дельта=7 |
+| Преддверие | bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md | 0 | 642.88 с; КРИТИК: дверь зелёная |
+
+Внутренние lexical-version-comparison и lexical-version-max получили ожидаемый rc 0 (ошибочно не обнаружили пересечение), числовой эквивалент — предметный rc 1 с точным источником /10. Батарея rc 0 означает, что различающие наблюдения совпали с независимыми ожиданиями; внешняя подмена той же операции даёт общий rc 1 на новой клетке до проверки якоря внутренней мутации. Прежние пять стабов и два эквивалента также исполнены с прежними наблюдениями. К-08 Adv223c закрыт клеткой, не перенесён в остатки.
+
+## Architect223k
+
+§Существующее: полный FAIL Adv223d на a333743093e1d2e92b6842f16937279f28414144 прочитан. context.py допускает версии `[0-9]+` и сравнивает/сохраняет int(v); поэтому ведущие нули конформны, а ограничение до двух цифр — нет. context_freeze.py уже несёт numeric-highest-frozen и независимый frozen-оракул, расширена только эта клетка. Обещание — высшая числовая версия после фильтра даты; наблюдение — полный rc CLI, точные декларации и источник. Frozen-обязательства и граница К-16 не меняются.
+
+К-08/К-09 → клетка: реальные annotated frozen/contracts/000/0009, /9, /10, /99, /100, все с датой 946684800 до якоря 223/1. Каждый указывает на отдельный коммит с отличающейся ЗОНА: нижние версии — docs/version-<версия>/, /100 — scripts/done_contract.sh. Только /100 добавляет пересечение 000. До CLI фиксируются 75 frozen-деклараций, буквальная дополнительная строка и точный источник /100 с commit SHA. Честный код и numeric-version-equivalent дают rc 1 CONTRACT_OVERLAPS_INCOMPLETE, точные 76 и источник /100; неверный выбор теряет пересечение и даёт rc 0/75.
+
+Н-39: связи заданы versions в context_freeze.py. lexical-version-comparison и lexical-version-max выбирают /99, как string-pad-two (`v.zfill(2) > str(tags[n][0]).zfill(2)`). truncate-two-digits сохраняет `int(v[-2:])`, теряет значение 100 и выбирает /99. version-width-max заменяет числовой ключ на длину и выбирает /0009, а не /100. Все пять различаются только на этой клетке и проверяются честным контролем до внутренних якорей; внешние подмены обязаны дать rc 1 numeric-highest-frozen RED, не rc 2 CONTEXT_VERSION_MUTATION_ANCHOR.
+
+Поиск int(/sorted(/max( по семье: в context.py выбор версии только в сравнении и сохранении tags[n]; обе операции предъявлены клеткой. Остальные sorted сортируют номера/декларации, не версии. context_world.py сравнивает даты, не версии. В context_freeze.py числовой latest реконструирует чужие исходные blobs; max в highest-own-version-anchor — заведомо ошибочный адресный стаб, не ещё один production-селектор. Подготовка не служит оракулом максимума синтетического предмета 000: /100 задан литералом, SHA снят до вызова.
+
+Счёт census: KLETKI 8 STABY 10 EKVIVALENTY 3 ZHIVYH 0 (прежние 8/7/3 плюс три стаба). Три мира по 75, missing-snapshot, own-highest-frozen, highest-own-version-anchor, равная/+1 секунда и >= сохранены. Каталог done CLI остаётся 51/15/4/55. К-16: удаление доступного ref — принятый арбитражем остаток состава входов, ловцы независимый frozen-канон клетки, CI и reviewer/adversary; прямой census не объявляется защитой. §Остаточные риски и ловцы не ослаблен.
+
+Рефлексия для main-журнала без А-номера: только переход 9/10 различал лексическое сравнение, но оставлял усечение хранения до двух цифр честным на всех входах. Цена — FAIL Adv223d и ремонт той же клетки. Закрыто разными ширинами, реальными различающимися зонами и адресными мутациями обеих операций; общий журнал в wip не меняется.
+
+### Сырые результаты Architect223k
+
+Все команды ниже выполнены в одноразовом `git clone --no-hardlinks . tmp/verify-223k` на a333743093e1d2e92b6842f16937279f28414144 с перенесёнными только context_freeze.py и SDACHA.md. TMPDIR=tmp/verify-223k-temp вне клона; shellcheck/Python/1200/3000 — §Двери. Внешние подмены внесены edit по одной в context.py/context_world.py клона, полностью восстановлены до CI и дверей формы. Refs рабочей копии не менялись. После прогонов добавлен только этот протокол; клон и TMPDIR удалены.
+
+| Блок → способ | Команда / внешний вход | Сырой rc | Наблюдение |
+|---|---|---:|---|
+| Честный контроль | python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| Живой остаток | та же команда --live | 1 | ДЕКЛАРАЦИИ 76; CONTRACT_OVERLAPS_INCOMPLETE |
+| К-08/К-09 → клетка | python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py | 0 | 20.34 с; KLETKI 8 STABY 10 EKVIVALENTY 3 ZHIVYH 0; numeric-highest-frozen rc=1 SOURCE=frozen/contracts/000/100 |
+| Adv3 → клетка | context_freeze.py, внешний `int(v) > tags[n][0]` → `v > str(tags[n][0])` | 1 | 12.42 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Adv4 → клетка | context_freeze.py, внешний `tags[n] = int(v), ref` → `tags[n] = int(v[-2:]), ref` | 1 | 12.64 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Соседний порядок → клетка | context_freeze.py, внешний `v.zfill(2) > str(tags[n][0]).zfill(2)` | 1 | 13.20 с; CONTEXT numeric-highest-frozen RED rc=0, не CONTEXT_VERSION_MUTATION_ANCHOR |
+| Ширина → клетка | context_freeze.py, внешний `int(v)` → `len(v)` в сравнении и хранении | 1 | 12.66 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Прежняя граница | context_freeze.py, внешний helper `>` → `>=` | 1 | 5.58 с; CONTEXT equal-date-annotated RED rc=0 |
+| Прежний якорь | context_freeze.py, внешний highest-own-version-anchor | 1 | 4.00 с; CONTEXT own-highest-frozen RED rc=1; CONTRACT_OVERLAPS_INCOMPLETE |
+| CI-потребитель | bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest | 0 | 314.52 с; REPO/MODEL/CONTROL 51/0; SVJAZI 55 ZHIVYH 0; census 8/10/3/0; SINTAKSIS 20 SHELLCHECK 2 |
+| Сдаточный лист | bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | 616.46 с; двери=10 карта=17/17 дельта=7 |
+| Преддверие | bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md | 0 | 640.93 с; КРИТИК: дверь зелёная |
+
+Внутренние пять version-мутантов дали каждый rc 0/75, честный numeric-version-equivalent — rc 1 с точными 76 и источником /100. Внешняя батарея каждого ошибочного носителя дала предметный rc 1 по имени клетки ДО статических якорей; rc 2 не засчитан ни за одну поимку. Прежние три мира по 75 и все прежние адресные стабы/эквиваленты исполнились. Независимый AST-подсчёт `versions` дал VERSION_MUTANTS 5 и имена lexical-version-comparison, lexical-version-max, truncate-two-digits, string-pad-two, version-width-max; вместе с прежними пятью стабами это STABY 10. Два блока вердикта закрыты одной расширенной клеткой, не перенесены в остатки; К-16 остаётся в прежней принятой границе.
+
+## Architect223l
+
+§Существующее: прочитаны полный FAIL Adv4 a33374309 и дельта Architect223k a33374309..97d878712. context.py уже сравнивает и хранит числовые версии; context_freeze.py строит настоящий Git-мир numeric-highest-frozen, снимает frozen-оракул и точный источник до CLI. Меняется только этот мир и его адресные стабы, не production, frozen-обязательства, CI или вердикты.
+
+К-08 → клетка: добавлен annotated frozen/contracts/000/1000 с отдельным коммитом и единственной пересекающейся зоной scripts/done_contract.sh; прежний /100 теперь имеет отличающуюся непересекающуюся docs/version-100/. Прежние /0009, /9, /10, /99 сохранены. До CLI источник /1000 и его SHA заданы независимо; честный CLI и numeric-version-equivalent обязаны дать rc 1 CONTRACT_OVERLAPS_INCOMPLETE, точные 76 деклараций и источник /1000.
+
+Н-39: truncate-one-digit (`int(v[-1:])`), truncate-two-digits (`int(v[-2:])`) и truncate-three-digits (`int(v[-3:])`) меняют сохранение версии и теряют /1000, выбирая /99. Оба лексических селектора и string-pad-two также выбирают /99; version-width-max выбирает /0009 при равной ширине /1000. Все семь связаны с numeric-highest-frozen в versions; честная клетка вызывается до статических якорей.
+
+Honest-граница: для положительной версии v длины d без ведущих нулей при k < d выполняется int(v[-k:]) = v mod 10**k < v. Любое усечение до k цифр различимо, если в мире есть версия длиной > k и конкурирующая версия с отличающейся зоной, на которой усечение меняет выбор; сама длина без различающего конкурента недостаточна. Здесь максимум 1000 имеет d=4, конкуренты различают k=1,2,3. Конечный набор не отличает усечение при k ≥ d (здесь k ≥ 4) и не доказывает «любой не-числовой порядок». Ловцы вне конечного набора — scoped adversary операций и reviewer дельты; это не принятие установленных обходов.
+
+Прежние три мира по 75, missing-snapshot, own-highest-frozen, highest-own-version-anchor, равная/+1 секунда, >=, --live и --write сохранены. Счёт census растёт только на два стаба: KLETKI 8 STABY 12 EKVIVALENTY 3 ZHIVYH 0. §Остаточные риски и ловцы и К-16 не изменены.
+
+Рефлексия для main-журнала без А-номера: мир с максимумом из трёх цифр не предъявлял усечению до трёх цифр различающего входа. Цена — доводка по R-0347; закрыто /1000 и именованными усечениями с явной конечной границей, не обещанием универсальной полноты. Общий журнал в wip не меняется.
+
+### Сырые результаты Architect223l
+
+Прогоны выполнены последовательно в одноразовом `git clone --no-hardlinks . tmp/verify-223l` на базе 97d878712 с перенесёнными только context_freeze.py и SDACHA.md. TMPDIR=tmp/verify-223l-temp вне клона. Внешние подмены внесены edit по одной в context.py/context_world.py клона; перед тяжёлыми дверями оба файла восстановлены. Refs рабочей копии не менялись.
+
+| Блок → способ | Команда / внешний вход | Сырой rc | Наблюдение |
+|---|---|---:|---|
+| Честный контроль | python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| Живой остаток | та же команда --live | 1 | ДЕКЛАРАЦИИ 76; CONTRACT_OVERLAPS_INCOMPLETE |
+| К-08 → клетка | python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py | 0 | KLETKI 8 STABY 12 EKVIVALENTY 3 ZHIVYH 0; SOURCE=frozen/contracts/000/1000; три прежних мира по 75 |
+| Усечение одной цифры → клетка | context_freeze.py, context.py: `tags[n] = int(v), ref` → `tags[n] = int(v[-1:]), ref` | 1 | 12.27 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Усечение двух цифр → клетка | та же замена хранения на `int(v[-2:])` | 1 | 12.39 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Усечение трёх цифр → клетка | та же замена хранения на `int(v[-3:])` | 1 | 12.55 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Adv3 → клетка | context_freeze.py, `int(v) > tags[n][0]` → `v > str(tags[n][0])` | 1 | 12.37 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Дополнение → клетка | то же сравнение → `v.zfill(2) > str(tags[n][0]).zfill(2)` | 1 | 12.42 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Ширина → клетка | context_freeze.py, `int(v)` → `len(v)` в сравнении и хранении context.py | 1 | 12.50 с; CONTEXT numeric-highest-frozen RED rc=0 |
+| Прежняя граница | context_freeze.py, helper `int(created) > snapshot` → `int(created) >= snapshot` | 1 | 5.68 с; CONTEXT equal-date-annotated RED rc=0 |
+| Прежний якорь | context_freeze.py, helper `snapshot = int(created)` → выбор даты максимальной числовой собственной версии, дословно highest-own-version-anchor из клетки | 1 | 4.09 с; CONTEXT own-highest-frozen RED rc=1; CONTRACT_OVERLAPS_INCOMPLETE |
+| CI-потребитель | bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest | 0 | 310.59 с; REPO/MODEL/CONTROL 51/0; ZHIVYH 0 SVJAZI 55; census 8/12/3/0; SINTAKSIS 20 SHELLCHECK 2 |
+| Сдаточный лист | SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | 637.86 с; СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=7) |
+| Преддверие | bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md (то же окружение) | 0 | 646.36 с; КРИТИК: дверь зелёная |
+
+Каждый внешний version-мутант пойман по имени numeric-highest-frozen до статических якорей, не через rc 2. Внутренние семь version-мутантов дали rc 0 с прежними 75, numeric-version-equivalent — rc 1 с точным источником /1000 и дополнительной декларацией; прочие стабы и эквиваленты также исполнены. Независимый AST-подсчёт versions дал VERSION_MUTANTS 7 с именами lexical-version-comparison, lexical-version-max, truncate-one-digit, truncate-two-digits, truncate-three-digits, string-pad-two, version-width-max; вместе с прежними пятью это STABY 12.
+
+После тяжёлых дверей добавлены только строки их результатов в этот лист; испытуемый код не менялся. Клон и его отдельный TMPDIR удалены перед сдачей, временных носителей в поставке нет. К-08 закрыт расширением той же клетки; раздел остаточных рисков и К-16 оставлены побайтно.
