@@ -2559,6 +2559,39 @@ def sloj_subjekta(K, stab_vhod):
     zhivye = 0
     vrem = tempfile.mkdtemp(prefix='odin140-subjekt-')
     try:
+        # 229 (Adv229b, блок 1): копия двери обязана быть РАБОТОСПОСОБНОЙ.
+        # Дверь резолвит judges.policy соседним модулем (zamok_predmeta.sh:
+        # python3 "$(dirname $0)/judges_policy.py" resolve), а модуль читает
+        # свой INSTALL (parents[1]): scripts/profile_resolver.sh и config/
+        # judges-policy.json. Копия одного текста двери без соседей отказывает
+        # POLICY_INVALID ДО своей проверки входа — отказ среды, не поимка.
+        # Замыкание копируем из того же дерева, которым базовая развёртка
+        # выше прошла зелено: сосед байт-в-байт тот же, копия ведёт себя
+        # как честная дверь (next_id.sh двери донаходит сама — запасной путь
+        # по рабочему каталогу, комментарий в zamok_predmeta.sh).
+        for otn in ('scripts/judges_policy.py', 'scripts/profile_resolver.sh',
+                    'config/judges-policy.json'):
+            istok = REEPOR / otn
+            if not istok.is_file():
+                return oshibka_orakula('сосед двери не найден: %s' % istok)
+            cel = Path(vrem) / otn
+            cel.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(str(istok), str(cel))
+        # Самоконтроль слоя (Adv229b): тождественная «мутация» (lambda text:
+        # text) обязана НЕ быть поймана ни на одной связи слоя — пойманная
+        # тождественная копия значит отказ среды копии, и тогда все KRASEN
+        # слоя фиктивны (нечем проверить), а не «стабы пойманы».
+        tozhdestvo = Path(vrem) / 'scripts' / 'tozhdestvennaja.sh'
+        tozhdestvo.write_text(baza, encoding='utf-8')
+        tozhdestvo.chmod(0o755)
+        vhody_sloja = sorted({v for spisok in stab_vhod.values() for v in spisok})
+        for vhod in vhody_sloja:
+            problems = progon(tozhdestvo, vhod, K[vhod]['run'])
+            if problems:
+                print('SUBJEKT_TOZHDESTVO %s POJMAN: %s' % (vhod, '; '.join(problems)))
+                return oshibka_orakula(
+                    'тождественная копия субъекта поймана на входе %s — отказ среды не поимка' % vhod)
+        print('SUBJEKT_TOZHDESTVO %d POJMANO 0' % len(vhody_sloja))
         for stab in sorted(STAB_MUTACII):
             try:
                 tekst = STAB_MUTACII[stab](baza)
@@ -2566,12 +2599,17 @@ def sloj_subjekta(K, stab_vhod):
                 zhivye += 1
                 print('STAB_ZHIV: %s якорь мутации не найден в субъекте: %s' % (stab, e))
                 continue
-            f = Path(vrem) / (stab + '.sh')
+            f = Path(vrem) / 'scripts' / (stab + '.sh')
             f.write_text(tekst, encoding='utf-8')
             f.chmod(0o755)
             for vhod in stab_vhod[stab]:
                 problems = progon(f, vhod, K[vhod]['run'])
                 svjazi += 1
+                if POLICY_OTKAZ_ZAKAZ in problems:
+                    # вердикт недействителен: копия не дошла до своей проверки
+                    print('SUBJEKT_STAB_SREDA %s %s: %s' % (stab, vhod, POLICY_OTKAZ_ZAKAZ))
+                    return oshibka_orakula(
+                        'копия стаба %s отказала по judges.policy на входе %s — не поимка' % (stab, vhod))
                 if not problems:
                     zhivye += 1
                     print('STAB_ZHIV: %s прошёл вход %s (над реальным субъектом)' % (stab, vhod))
