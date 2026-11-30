@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from regressions import regression_cases, real_regressions
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -26,9 +27,20 @@ def emit(record):
         'record_id', 'date', 'contract', 'affected_scripts', 'change', 'correct_invocation'))
 
 
-def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='161'):
+def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='161',
+          registered=False, branch='wip/161/architect'):
     """Reference transition; values are captured before the subject is invoked."""
     if stage == 'brief':
+        if used is None:
+            if registered:
+                if mutant == 'registered_silence':
+                    return 0, ''
+                return 1, 'MECHANISM_USAGE_DRIFT'
+            if mutant == 'require_toy_usage':
+                return 1, 'NOTICE_USAGE_INVALID'
+            return 0, ''
+        if registered and mutant == 'reject_registered':
+            return 1, 'MECHANISM_USAGE_DRIFT'
         if not acknowledged.isascii() or not acknowledged.isdecimal():
             if mutant == 'ack_zero_default':
                 acknowledged = '0'
@@ -54,6 +66,10 @@ def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='
     if mutant == 'land_only' and stage == 'done':
         return 0, ''
     changed_used = used.intersection(changed)
+    if mutant == 'eager_contract' and not changed_used and not branch.split('/')[1].isdigit():
+        return 2, 'NOT_IMPLEMENTED'
+    if mutant == 'skip_used':
+        return 0, ''
     covered = {script for row in ledger if row['contract'] == contract
                for script in row['affected_scripts'].split(',')}
     if changed_used - covered:
@@ -304,19 +320,36 @@ def real_world(ledger, failures):
 
 
 def main():
+    global ROOT
     args = sys.argv[1:]
-    if len(args) != 1 or args[0] not in ('--repo', '--model', '--stabs'):
-        print('usage: probe.py --repo|--model|--stabs', file=sys.stderr)
+    if (not args or args[0] not in ('--repo', '--model', '--stabs')
+            or len(args) > (2 if args[0] == '--repo' else 1)):
+        print('usage: probe.py --repo [root]|--model|--stabs', file=sys.stderr)
         return 2
+    if len(args) == 2:
+        ROOT = Path(args[1]).resolve()
     ledger = records()
     failures = []
     if args[0] == '--model':
         honest(ledger, failures)
+        for label, inputs, expected, _ in regression_cases():
+            check(label, model(ledger=ledger, **inputs), expected, failures)
     elif args[0] == '--stabs':
         honest(ledger, failures)
         stabs(ledger, failures)
+        live = sum('STAB_ZHIV ' in message for message in failures)
+        for label, inputs, expected, mutant in regression_cases():
+            check(label, model(ledger=ledger, **inputs), expected, failures)
+            wrong = model(ledger=ledger, mutant=mutant, **inputs)
+            if wrong == expected:
+                live += 1
+                failures.append(f'STAB_ZHIV {mutant}: {label}')
+            else:
+                print(f'STAB {mutant} caught: {label}')
+        print(f'ZHIVYH {live}')
     else:
         real_world(ledger, failures)
+        real_regressions(ROOT, World, world_module.require, ledger, invoke, failures)
     for message in failures:
         print(message, file=sys.stderr)
     return int(bool(failures))
