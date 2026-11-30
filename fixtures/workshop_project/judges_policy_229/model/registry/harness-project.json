@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "version": "1",
+  "projectId": "dev-harness",
+  "workspaceId": "main",
+  "defaults": {
+    "language": "bash",
+    "workflowPaths": {
+      "contracts": "contracts",
+      "verdicts": "verdicts",
+      "registry": "registry",
+      "fixtures": "fixtures"
+    },
+    "commands": {
+      "test": "true",
+      "build": "true",
+      "typecheck": "true",
+      "lint": "true"
+    },
+    "git": {
+      "canonicalRemote": "ssh://git@example.invalid/dev-harness.git"
+    },
+    "ci": {
+      "workflow": "ci.yml"
+    },
+    "barriers": {
+      "mandatory": [],
+      "optional": []
+    }
+  }
+}

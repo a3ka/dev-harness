@@ -57,8 +57,8 @@ console.log(JSON.stringify({result:result??null,calls}));
 CASES = {
     'honest': (None, 0), 'flat': (None, 0), 'ssh': (None, 0),
     'title-header': (None, 0), 'other-name': (None, 0),
-    'prose-only': ('SUBJECT_NET_V_ZADANII', 1),
-    'ordinary': ('SUBJECT_NET_V_ZADANII', 1),
+    'prose-only': ('BITYJ_VHOD', 1),
+    'ordinary': ('BITYJ_VHOD', 1),
     'foreign': ('PROCESS_EKRANY_REMOTE', 0),
     'policy-forged': ('PROCESS_EKRANY_POLICY', 0),
     'policy-mode': ('PROCESS_EKRANY_POLICY', 0),
@@ -188,7 +188,48 @@ def main():
         if args.repo:
             return (args.repo.resolve() / path).read_text()
         return git(ROOT, 'show', CURRENT + ':' + path) + '\n'
+    def source_optional(path):
+        """Installation file the published snapshot may not ship at all."""
+        if args.repo:
+            target = args.repo.resolve() / path
+            return target.read_text() if target.is_file() else None
+        result = run(['git', '-C', str(ROOT), 'show', CURRENT + ':' + path], ROOT, check=False)
+        return result.stdout if result.returncode == 0 else None
+    def model_door():
+        """The battery's own reference door — a sha256-pinned carrier."""
+        p = HERE / 'model/zamok_predmeta.sh'
+        data = p.read_bytes()
+        src = json.loads((HERE / 'source.json').read_text(encoding='utf-8'))
+        pin = src['nositeli'].get('model/zamok_predmeta.sh')
+        if pin is None or hashlib.sha256(data).hexdigest() != pin:
+            raise ValueError('ORACLE_TAMPERED: sha256 of carrier model/zamok_predmeta.sh')
+        return data.decode('utf-8')
     hook, door, config = map(source, (HOOK, 'scripts/zamok_predmeta.sh', 'config/agent_models.json'))
+    baseline = args.model or args.stabs
+    if baseline:
+        # --model/--stabs: the MODEL world carries the model's own carriers —
+        # the reference screen (model/process_ekrany_140.ts) and the reference
+        # door (model/zamok_predmeta.sh, sha256-pinned). The published snapshot
+        # CURRENT predates 229: ITS door still refuses with the former format
+        # diagnoses (SUBJECT_NET_V_ZADANII and the like) while the cells
+        # require the merged BITYJ_VHOD, so a world built from that snapshot
+        # judged the publication lag instead of the subject. The flagless mode
+        # still judges the published current installation and --repo the
+        # assembled one (contract 140 §acceptance criterion 10: F --model and
+        # F --stabs → rc 0, BAD=0).
+        door = model_door()
+    # 229 (Г-8): the door asks for the effective judges.policy through the
+    # module scripts/judges_policy.py placed NEXT TO IT; that module reads the
+    # policy data config/judges-policy.json and, when the repository carries a
+    # profile, the existing resolver scripts/profile_resolver.sh. The install
+    # world ships that closure: without it the door dies on a missing module
+    # BEFORE it reads the task, so a spawn cell would judge that crash instead
+    # of the subject lock. The published snapshot CURRENT predates 229 and
+    # ships none of them: there the door never asks, so the world stays as it
+    # was (absent source → file not copied).
+    policy_module = source_optional('scripts/judges_policy.py')
+    policy_config = source_optional('config/judges-policy.json')
+    profile_resolver = source_optional('scripts/profile_resolver.sh')
     reference = (HERE / 'model/process_ekrany_140.ts').read_text()
     policy = (HERE / 'materialy/owner-decisions-f0-r0191.md').read_bytes()
     # All expectations, policies and input bytes are captured before any hook executes.
@@ -208,7 +249,12 @@ def main():
         base.mkdir(parents=True)
         install = base / 'install'
         for path, content in ((HOOK, hook), ('scripts/zamok_predmeta.sh', door),
-                              ('config/agent_models.json', config)):
+                              ('config/agent_models.json', config),
+                              ('scripts/judges_policy.py', policy_module),
+                              ('config/judges-policy.json', policy_config),
+                              ('scripts/profile_resolver.sh', profile_resolver)):
+            if content is None:
+                continue
             dest = install / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             if name != 'missing-install-config' or not path.startswith('config/'):
@@ -312,7 +358,6 @@ def main():
         print(f'F0 {label} {name} {"OK" if ok else "KRASNO"} {reason}', flush=True)
         records.append({'label':label,'case':name,'ok':bool(ok),'argv':['node',str(driver),str(install/HOOK),str(eventfile),str(session)],'rc':result.returncode})
         return bool(ok)
-    baseline = args.model or args.stabs
     outcomes = [cell('baseline', 'model' if baseline else 'production', name, reference if baseline else None) for name in CASES]
     if args.stabs and all(outcomes):
         for label, (old, new, targets) in MUTATIONS.items():

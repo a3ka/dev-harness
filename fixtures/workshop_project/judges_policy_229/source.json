@@ -2,9 +2,9 @@
   "base": "78672b79bac88b9c3765b3d9b53cd983d4a13728",
   "frozen": {
     "140": {
-      "ref": "refs/tags/frozen/contracts/140/5",
+      "ref": "refs/tags/frozen/contracts/140/7",
       "file": "contracts/140-odin-agent-na-predmet.md",
-      "commit": "a59decb01866627d31fe196ac0ab3be9c41ca11d",
+      "commit": "73f515549a53516eb5115ac32ecd03ba1befffe4",
       "zones": [
         "ЗОНА architect: contracts/140-odin-agent-na-predmet.md fixtures/workshop_project/odin_agent_140/",
         "ЗОНА critic: verdicts/critic/",
@@ -780,9 +780,9 @@
       ]
     },
     "224": {
-      "ref": "refs/tags/frozen/contracts/224/1",
+      "ref": "refs/tags/frozen/contracts/224/2",
       "file": "contracts/224-svezhest-verdikta-done.md",
-      "commit": "69b88241882320d67c007830dfdc343cf5739d14",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
       "zones": [
         "ЗОНА architect: contracts/224-svezhest-verdikta-done.md fixtures/workshop_project/svezhest_verdikta_done_224/",
         "ЗОНА implementer: scripts/done_contract.sh",
@@ -1121,28 +1121,32 @@
     "ZAMOK_ZHIV": "ZAMOK_ZHIV"
   },
   "nositeli": {
+    "model/ci.yml": "0af6a6b64794de7e02c5e17c7d532d8fa22b7e5fce51b803a46439e6637cb269",
     "model/config/judges-policy.json": "ec9523de01438182ddb5b37a482e93248859ddcc0293d03bee051fb0d91c452f",
-    "model/judges_policy.py": "aab8c2f1b071c145368ebe4bf2287b7843721bf5d0d85f6d92007f503f7861df",
+    "model/harness.project.json": "2f27139740ad416375f0360f3f536218b31001c7aca64b1293ae758b2d5319c4",
+    "model/judges_policy.py": "f7bbe74e7a5ffd9931daa537e3ceb2fa1057ebada7d4f22615b6e6d5c95da3dc",
+    "model/registry/harness-project.json": "fbcfe0f448b5fecbd7bcf9c15a6c6560c5efe6ce4a34f4f92ca80946ea1dae16",
     "model/roles/adversary.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
     "model/roles/architect.md": "0efd78489d3135ff38f4d47a12e3e4befcd60aaa40fc324b53ebc1889798484f",
     "model/roles/critic.md": "ecb6f98321d3398134df934c78195558be2a4c3b1ccf24d202b86369ba660d2c",
     "model/roles/orchestrator.md": "79b95f36de6b4777c2b63c551548e4926c43babc2e144e8b3aae66eec6fd0891",
     "model/roles/reviewer.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
-    "model/scripts/judges_policy.py": "c0bfbb9f489cf52fb042d6a22b410a20fa1ed8795929c95978d62fb97d37edd7",
+    "model/scripts/judges_policy.py": "0f239db63a808c92c18fb0ad021d4b93610e1a00916cea7c91cd1293cc0fc997",
     "model/scripts/pre_judge.sh": "31220c3f3ad5cd4ef2d5d478def25cc1f42857ca58f9def746678ce88c275697",
     "model/scripts/profile_resolver.sh": "caaea5efe1d8b3264a0a32cf5ca62c30ba6553ae0798f2f69b01e99ebacf4781",
     "model/scripts/zamok_predmeta.sh": "9073eb056cc7dace15caabdee6fd2baafa6651799c8f66ba18476a13cbc30230",
-    "stabs/bad-is-missing/scripts/judges_policy.py": "fe01865b850f63d5862a057421868e46dd41c6b4af639b0dc483a911a2cc03e1",
+    "stabs/bad-is-missing/scripts/judges_policy.py": "3e8bc3304cbe232d0c02f39ac2e4a4fbddaf2d5eca5348a0b2e94f39756c8167",
     "stabs/env-counts-as-court/scripts/zamok_predmeta.sh": "cfebf1b41db7dd454017ddb26138e45fcc1f40f49675e070a551659e9ec6047c",
     "stabs/env-is-interruption/scripts/zamok_predmeta.sh": "4f31e8321cf9647a44518e854e24c550f7d56b183a48ba924cd092dec9422927",
     "stabs/env-opens-reviewer/scripts/zamok_predmeta.sh": "7619bff194bb390504517748770788eab289c46170e6e06c3bf04cfa061f9df7",
-    "stabs/g4-freeze-skips-open/scripts/judges_policy.py": "c0314ad97d7ffb70b3cdbb5ab6555b35312c8c3e2c3a77c1d325e45f8178b1c2",
-    "stabs/g4-no-account/scripts/judges_policy.py": "cb5756c027aa1985393bd83ef0cd036ddf6f92fd6f6d90a29eb3e7ad4f6f4b47",
-    "stabs/g4-no-arbiter/scripts/judges_policy.py": "a8467a208b8dcea788c4fc211afe5acec72b07d36c54f76e646494061493414e",
-    "stabs/g4-refuses-freeze/scripts/judges_policy.py": "66c13762cc6c787a848a2e404454cad6472e2937ae8de58c341fc7e794147b74",
+    "stabs/g4-freeze-skips-open/scripts/judges_policy.py": "72e36a74713fa757c631f60f37739e6460cad105f26d43972cd768875b03ecee",
+    "stabs/g4-no-account/scripts/judges_policy.py": "0a57ea4a56592f664a0afc62a0b5a5d9e6224abe6a181292ea621fe77fc06011",
+    "stabs/g4-no-arbiter/scripts/judges_policy.py": "d656d8f4ab417377a55925e86c89e2535781bd09fe9252a277e0da33297a97e0",
+    "stabs/g4-refuses-freeze/scripts/judges_policy.py": "e4263f67d0814aeda259b541e44a669822687747d40b1fff5e185b8648c09aa4",
     "stabs/g4-refuses-spawn/scripts/zamok_predmeta.sh": "72c2335f5d73507cd3584c32fec2849d8490ecbc89351facdd90ba0b11e0cfb2",
-    "stabs/ignore-exhaustion-action/scripts/judges_policy.py": "4c2491b986d5baa60c25a18752d9abec52afc36f9f2d1b24cc1070a4438d0293",
-    "stabs/ignore-scope/scripts/judges_policy.py": "3b364cb5f45b5d7457bc4808ddc8da063f4c4d094c62783badef76e1436d2053",
+    "stabs/hook-launch-policy-invalid/scripts/judges_policy.py": "509d56a025463dfa85a2512e62a0099e8c8a3b7857b89417aa3e00716282f256",
+    "stabs/ignore-exhaustion-action/scripts/judges_policy.py": "6cf52218aa35740efeef07a3bc32a8585fe2a8e0ec24e40be05307cbf7f23fd9",
+    "stabs/ignore-scope/scripts/judges_policy.py": "56b9ed55bea1a8f76b00c1603b07ea775301c09bb516d67d73a9f5ef939d7cbd",
     "stabs/norm-Г-1-orchestrator/roles/orchestrator.md": "bb1e7ea31f318366f71c6005fe80a1636d8c740ace312dbee5fb2bca5ccff4bc",
     "stabs/norm-Г-2-adversary/roles/adversary.md": "7cc16f7afd315bce2574a12c9461e4d2b539d88a8b88575d4c0a2870e7545ebe",
     "stabs/norm-Г-2-critic/roles/critic.md": "87674d4532eaf1cbf1ef8998559aecc0901d8d23942880ef5a4c66ea713d3159",
@@ -1156,21 +1160,22 @@
     "stabs/norm-Г-7-orchestrator/roles/orchestrator.md": "d0ebd159c8bc5fe7d4e6ae40c3305dc14eceacdba5e194cc77aa94da90cf3c01",
     "stabs/norm-Г-8-critic/roles/critic.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
     "stabs/norm-Г-9-orchestrator/roles/orchestrator.md": "caa520b13b158b8691aa3c960c70b902a4ce230b2a79298940b38d0402b72ce2",
-    "stabs/one-not-two/scripts/judges_policy.py": "71d044f8617ffa3889078b9e667bae9ece1cdb6a908b906b6e53ea2783b0e24f",
-    "stabs/phase-counts-technical/scripts/judges_policy.py": "c5db180d94cfec5d9b06cedd277b3503c4abe06f0d3c005c1d494a1c9b803628",
-    "stabs/phase-ignores-role/scripts/judges_policy.py": "56882b4a09e7783a64f6fd93ef8519c0af50ccb48e59b43532bf2425cf7219b7",
-    "stabs/phase-no-limit/scripts/judges_policy.py": "72cedf58e5565b3c57e7acc2874342d1d60fd6a0da8f5b18be99959b30a1660b",
-    "stabs/phase-off-by-one/scripts/judges_policy.py": "b5a904441928b2d40dd4b092c1b66ac786e7091cfab633636b6c220e38b610b2",
-    "stabs/phase-resets-on-object/scripts/judges_policy.py": "76b4dffd3ff0e290eff5a4fe179c443529e2bc303bc83e4833228bcef7819be9",
-    "stabs/release-oldest/scripts/judges_policy.py": "e0135a3048a4a14c1c2d01b4d84fff6355def49c8c16065217b3cee9e510c861",
+    "stabs/one-not-two/scripts/judges_policy.py": "e833df59c13936e8b72fedb7902a0fc5a5db21cc05e92ba75bb58ec3d20beff1",
+    "stabs/phase-counts-technical/scripts/judges_policy.py": "976d0197ec21913892b863718f05b3eaeb5cabd63e35d3bf446eb3e54ab35a4c",
+    "stabs/phase-ignores-role/scripts/judges_policy.py": "3141e2ef36439ddea79db90d6ef514f3d748d8e6a81d10e4e2f5b95818f180f8",
+    "stabs/phase-no-limit/scripts/judges_policy.py": "f37d6e5c04693acaa7f418da770ebd43a1c614eda320052a7776375873ceffbd",
+    "stabs/phase-off-by-one/scripts/judges_policy.py": "3bb479abea7a2ce571caea4670dbd3f7b5f2e73035e8315c799d436ea989d5d5",
+    "stabs/phase-resets-on-object/scripts/judges_policy.py": "2d880f9400d441933b59ef917cb620f654ce8a43d7074dee5c4daf193b8693b6",
+    "stabs/release-oldest/scripts/judges_policy.py": "72a2c6442a40299d4c224ab405294601aaef6039cdf7fd392536223e5e9280e9",
     "stabs/remove-exhaustion-enum/config/judges-policy.json": "9f49eac592ac9ab2ad8b9a011ac8856374bcddb4511c4319fa88800cdfd55ad8",
-    "stabs/retry-counts-substantive/scripts/judges_policy.py": "c5db180d94cfec5d9b06cedd277b3503c4abe06f0d3c005c1d494a1c9b803628",
+    "stabs/retry-counts-substantive/scripts/judges_policy.py": "976d0197ec21913892b863718f05b3eaeb5cabd63e35d3bf446eb3e54ab35a4c",
     "stabs/retry-renames-position/scripts/zamok_predmeta.sh": "a0cf6b88b7ad0ec7f374a9632516c176774753af29df77304b1c899197f6927e",
     "stabs/retry-without-start/scripts/zamok_predmeta.sh": "40461b6ef9d40d435285b895f04b181a65b3a880abf5fd985691fa0ff6db3101",
-    "stabs/skip-branch/scripts/judges_policy.py": "05206a873c17218fc8c33341f30ee70e151b37ae779c86d118ebadc8d0e100e1",
-    "stabs/skip-hook/scripts/judges_policy.py": "4fcf42efb3c1b87c4915145dcaa95ec6ce30b34a02a61d4ff03c2ce058d705da",
-    "stabs/skip-object/scripts/judges_policy.py": "83b2f43b572b5d583eb23d368c2d0d2072769c94de287185eba1e2db151d8999",
-    "stabs/unlimited-retries/scripts/judges_policy.py": "babc4cfd5cb5768228922f5ca6ee34d129bed486f153d98474f1ee4aa6cd9e2a"
+    "stabs/skip-branch/scripts/judges_policy.py": "cfac01d53aff0fa28335670c3a4bfefbfd793eb12758a4d5a95342a334f7d00c",
+    "stabs/skip-hook/scripts/judges_policy.py": "b2a38a0a66f54e565dc9cd80613623253e1b1938e39463bfb8617be291ad20d8",
+    "stabs/skip-object/scripts/judges_policy.py": "64c8acb2ee59c972f939b6c4d7dede2b79ae7da01ee1ce99b4d3d6df546b4cc5",
+    "stabs/station-policy-absent/harness.project.json": "caf6faac1b668e2facc75e45f092b34caddd5cb1f9a2814f347265d89178613b",
+    "stabs/unlimited-retries/scripts/judges_policy.py": "11d88a9001754de282517755a8a6a25de824f959c2bbffad03d53b71e4042bcc"
   },
   "stab_vhod": {
     "env-counts-as-court": [
@@ -1263,6 +1268,13 @@
     "retry-renames-position": [
       "own229-retries-interruption",
       "own229-retries-environment"
+    ],
+    "station-policy-absent": [
+      "station-policy"
+    ],
+    "hook-launch-policy-invalid": [
+      "setup-hook-missing",
+      "setup-hook-not-executable"
     ],
     "norm-Г-2-critic": [
       "norm-Г-2-critic"

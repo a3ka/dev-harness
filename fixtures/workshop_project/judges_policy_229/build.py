@@ -180,6 +180,18 @@ MUTATIONS.update({
         'jq -nc --arg t internal_retry --arg r "$REPO_ID"',
         ['own229-retries-interruption', 'own229-retries-environment']),
 })
+MUTATIONS.update({
+    'station-policy-absent': (
+        'harness.project.json', '"judges": {\n    "policy": "station"\n  }',
+        '"judges": {}', ['station-policy']),
+    'hook-launch-policy-invalid': (
+        'scripts/judges_policy.py',
+        "        except OSError as error:\n            hook_rc = 127 if isinstance(error, FileNotFoundError) else 126\n"
+        "            print(f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={hook_rc}', file=sys.stderr)\n"
+        "            print(f'HOOK_COMMAND={json.dumps(hook)}: {error}', file=sys.stderr)\n            return 2",
+        "        except OSError:\n            raise",
+        ['setup-hook-missing', 'setup-hook-not-executable']),
+})
 for _path, _rules in DATA['norms'].items():
     for _g, _line in _rules.items():
         _case = f'norm-{_g}-{Path(_path).stem}'
@@ -193,6 +205,17 @@ def build():
                  "    if value == 'station':\n        value = load_config()['defaults']\n    from jsonschema import Draft202012Validator\n")
     put(model / 'scripts/judges_policy.py', helper)
     put(model / 'config/judges-policy.json', json.dumps(DATA, ensure_ascii=False, indent=2) + '\n')
+    station = json.loads((ROOT / 'harness.project.json').read_bytes())
+    station.pop('contextPack', None)
+    station['ci'] = {'workflow': 'ci.yml'}
+    station['judges'] = {'policy': 'station'}
+    put(model / 'harness.project.json', json.dumps(station, ensure_ascii=False, indent=2) + '\n')
+    layer = json.loads((ROOT / 'registry/harness-project.json').read_bytes())
+    layer['defaults'].pop('contextPack', None)
+    layer['defaults'].pop('judges', None)
+    layer['defaults']['ci'] = {'workflow': 'ci.yml'}
+    put(model / 'registry/harness-project.json', json.dumps(layer, ensure_ascii=False, indent=2) + '\n')
+    put(model / 'ci.yml', 'name: fixture\n')
     resolver = original('scripts/profile_resolver.sh')
     resolver = one(resolver, "  repo:pack:maxBytes:optional\n", "  repo:pack:maxBytes:optional\n  repo:judges:optional\n  repo:judges:policy:optional\n  project:defaults:judges:optional\n  project:defaults:judges:policy:optional\n  repo:hooks:optional\n  repo:hooks:judgeSetup:optional\n  project:defaults:hooks:optional\n  project:defaults:hooks:judgeSetup:optional\n")
     resolver = one(resolver, ' sourceCanon pack"', ' sourceCanon pack judges hooks"')

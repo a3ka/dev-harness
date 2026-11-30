@@ -62,6 +62,7 @@ def profile(repo, value='station', hook=None, layer_value=None):
     # Real minimal two-layer resolver input; no fake resolver or fake Git.
     src = json.loads((ROOT / 'harness.project.json').read_bytes())
     src.pop('contextPack', None)
+    src.pop('judges', None)
     src['repoId'] = 'dev-harness'
     src['ci'] = {'workflow': 'ci.yml'}
     if value != 'ABSENT':
@@ -70,6 +71,7 @@ def profile(repo, value='station', hook=None, layer_value=None):
         src['hooks'] = {'judgeSetup': hook}
     layer = json.loads((ROOT / 'registry/harness-project.json').read_bytes())
     layer['defaults'].pop('contextPack', None)
+    layer['defaults'].pop('judges', None)
     layer['defaults']['ci'] = {'workflow': 'ci.yml'}
     if layer_value is not None:
         layer['defaults']['judges'] = {'policy': layer_value}
@@ -223,6 +225,18 @@ def grammar_case(source, code):
         check(m.ledger.read_bytes() == before, 'GRAMMAR_WROTE_LEDGER')
 
 
+def station_case(source):
+    # --repo . reads the actual station profile, never profile()'s test world.
+    expected = dict(DATA['defaults'])
+    declared = json.loads((source / 'harness.project.json').read_bytes()).get('judges', {})
+    r = run(['python3', str(source / 'scripts/judges_policy.py'), 'resolve',
+             '--repo', str(source)], env={'HARNESS_PROJECT_LAYER_ROOT': str(source)})
+    command(r, 0)
+    check(isinstance(declared, dict) and declared.get('policy') == 'station',
+          'STATION_POLICY_NOT_EXPLICIT ' + repr(declared))
+    check(json.loads(r.stdout) == expected, 'STATION_POLICY_VALUE ' + repr(r.stdout))
+
+
 def setup_case(source, name):
     with tempfile.TemporaryDirectory(prefix='jp229-', dir=old.GIT_ENV['TMPDIR']) as tmp:
         m = old.Mir(tmp)
@@ -249,13 +263,25 @@ def setup_case(source, name):
         profile(m.repo, hook=['python3', 'setup.py'])
         if name == 'setup-hook-fails':
             hook.write_text('raise SystemExit(7)\n')
+        elif name == 'setup-hook-missing':
+            profile(m.repo, hook=[str(m.repo / 'nonexistent-229-hook')])
+        elif name == 'setup-hook-not-executable':
+            hook.write_text('#!/bin/sh\nexit 0\n')
+            hook.chmod(0o600)
+            profile(m.repo, hook=[str(hook)])
         if name == 'setup-wrong-branch':
             m.git(['checkout', '-qb', 'wip/141/author'])
         expected_obj = 'f' * 40 if name == 'setup-wrong-object' else obj
         r = run(['bash', str(source / 'scripts/pre_judge.sh'), 'setup', '--repo', str(m.repo),
                  '--object', expected_obj, '--subject', '141', '--role', 'critic'])
-        rc = 2 if name == 'setup-hook-fails' else (1 if name in ('setup-wrong-object', 'setup-wrong-branch') else 0)
-        command(r, rc, 'БЛОК-СРЕДЫ: hooks.judgeSetup rc=7' if name == 'setup-hook-fails' else None)
+        failure_rc = {'setup-hook-fails': 7, 'setup-hook-missing': 127,
+                      'setup-hook-not-executable': 126}.get(name)
+        rc = 2 if failure_rc else (1 if name in ('setup-wrong-object', 'setup-wrong-branch') else 0)
+        command(r, rc)
+        if failure_rc:
+            line = f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={failure_rc}'.encode()
+            check(line in r.stderr.splitlines(), 'HOOK_ENV_DIAGNOSIS ' + repr(r.stderr))
+            check(b'POLICY_INVALID' not in r.stderr, 'HOOK_LAUNCH_IS_POLICY ' + repr(r.stderr))
         if rc == 0:
             expected = f'OBJECT={obj}\nJUDGE_SCRATCH={m.repo}/tmp/j\nJUDGE_BRANCH={br}\n'.encode()
             check(r.stdout == expected, 'SETUP_OUTPUT ' + repr(r.stdout))
@@ -269,13 +295,14 @@ def setup_case(source, name):
 LOCK_CASES = ('env-release', 'env-no-evidence', 'court-release', 'env-not-adversary', 'env-retry', 'second-retry',
               'environment-cap', 'interruption-cap', 'foreign-scope', 'reused-holder', 'policy-invalid',
               'policy-limit-effect', 'policy-stop-action', *INVALID_POLICIES)
-SETUP_CASES = ('setup-hook', 'setup-hook-fails', 'setup-wrong-object', 'setup-wrong-branch',
+SETUP_CASES = ('setup-hook', 'setup-hook-fails', 'setup-hook-missing',
+               'setup-hook-not-executable', 'setup-wrong-object', 'setup-wrong-branch',
                'policy-absent', 'policy-causal', 'policy-layer')
 NORMS = {f'norm-{g}-{Path(path).stem}': (path, line)
          for path, rules in DATA['norms'].items() for g, line in rules.items()}
 CASES = (*LOCK_CASES, *SETUP_CASES, *PHASE_CASES, *('grammar-' + x for x in INPUTS),
          'grammar-GRAMMATIKA_IMENI', 'grammar-GRAMMATIKA_SUBEKTA', 'code-budget', *NORMS)
-CASES += OWN_CASES
+CASES += (*OWN_CASES, 'station-policy')
 
 
 def cell(source, name):
@@ -285,6 +312,8 @@ def cell(source, name):
             return None
         if name in LOCK_CASES:
             lock_case(source, name)
+        elif name == 'station-policy':
+            station_case(source)
         elif name in SETUP_CASES:
             setup_case(source, name)
         elif name in PHASE_CASES:
@@ -383,6 +412,11 @@ def main():
                     for case in links:
                         error = cell(dest, case)
                         live += error is None
+                        if name in ('station-policy-absent', 'hook-launch-policy-invalid'):
+                            tokens = (('STATION_POLICY_NOT_EXPLICIT',) if name == 'station-policy-absent'
+                                      else ('RC 1!=2', 'POLICY_INVALID'))
+                            check(error is not None and all(token in error for token in tokens),
+                                  'STAB_WRONG_REASON ' + name + ' ' + case + ': ' + repr(error))
                         print('STAB', name, case, 'ZHIV' if error is None else 'RED ' + error)
             print('STABY', len(MUTATIONS), 'SVJAZI', sum(len(v[3]) for v in MUTATIONS.values()), 'ZHIVYH', live)
             return int(bool(live))
