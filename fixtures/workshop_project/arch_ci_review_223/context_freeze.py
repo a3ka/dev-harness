@@ -1,34 +1,38 @@
 #!/usr/bin/env python3
-"""223 catalog cell: real frozen refs; canonical declarations captured before CLI."""
+"""223 catalog: real Git worlds, frozen oracle and addressed census mutants."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import sys
 import tempfile
 
 sys.dont_write_bytecode = True
+from context_world import frozen_refs
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SUBJECT = '223'
 CONTRACT = 'contracts/223-arch-ci-review.md'
 
 
-def command(args, cwd):
-    result = subprocess.run(args, cwd=cwd, capture_output=True, timeout=90)
+def command(args, cwd, env=None):
+    result = subprocess.run(args, cwd=cwd, env=env, capture_output=True, timeout=90)
     if result.returncode:
         raise RuntimeError(f'CONTEXT_WORLD {args!r}: {result.stderr!r}')
     return result.stdout.decode().strip()
 
 
-def git(root, *args):
-    return command(['git', '-C', str(root), *args], root)
+def git(root, *args, env=None):
+    return command(['git', '-C', str(root), *args], root, env)
 
 
-def invoke(root, source):
+def invoke(root, source, helper, *args):
     path = root / 'fixtures/workshop_project/arch_ci_review_223/context.py'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(source)
-    return subprocess.run([sys.executable, '-B', str(path)], cwd=root,
+    path.with_name('context_world.py').write_text(helper)
+    return subprocess.run([sys.executable, '-B', str(path), *args], cwd=root,
                           capture_output=True, timeout=90)
 
 
@@ -37,25 +41,30 @@ def declarations(result):
     return [line for line in lines if line.startswith('ПЕРЕСЕЧЕНИЕ ')], lines
 
 
+def check(result, expected, wanted=0, extra=None):
+    actual, lines = declarations(result)
+    if wanted == 2:
+        return (result.returncode == 2 and b'NOT_IMPLEMENTED' in result.stderr and
+                b'MISSING_SNAPSHOT_TAG' in result.stderr)
+    if wanted == 1:
+        return (result.returncode == 1 and b'CONTRACT_OVERLAPS_INCOMPLETE' in result.stderr and
+                (actual == sorted(expected + [extra]) if extra else
+                 any(f' — {SUBJECT} ' in line for line in actual)))
+    return (result.returncode == 0 and actual == expected and
+            lines.count('ДЕКЛАРАЦИИ 75') == 1 and
+            not any(line.startswith(f'ИСТОЧНИК frozen/contracts/{SUBJECT}/') for line in lines))
+
+
 def main():
     source = (HERE / 'context.py').read_text()
+    helper = (HERE / 'context_world.py').read_text()
     # Frozen contract, not subject output, is the independent pre-call oracle.
     contract = git(ROOT, 'show', f'frozen/contracts/{SUBJECT}/1^{{commit}}:{CONTRACT}')
     expected = sorted(line for line in contract.splitlines() if line.startswith('ПЕРЕСЕЧЕНИЕ '))
     if len(expected) != 75 or len(set(expected)) != 75:
         raise RuntimeError('CONTEXT_CANON_NOT_75')
-    # Снимок census на момент 223/1, без позднейших заморозок.
-    # creatordate хранится в объекте тега (коммита для lightweight-тега);
-    # публикация и fetch того же объекта не сдвигают границу снимка.
-    snapshot = int(git(ROOT, 'for-each-ref', '--format=%(creatordate:unix)',
-                       f'refs/tags/frozen/contracts/{SUBJECT}/1'))
     latest = {}
-    for entry in git(ROOT, 'for-each-ref',
-                     '--format=%(refname:short) %(creatordate:unix)',
-                     'refs/tags/frozen/contracts/').splitlines():
-        tag, created = entry.split()
-        if int(created) > snapshot:
-            continue
+    for tag in frozen_refs(ROOT, SUBJECT):
         match = re.fullmatch(r'frozen/contracts/([0-9]{3})/([0-9]+)', tag)
         if match:
             number, version = match.groups()
@@ -68,6 +77,8 @@ def main():
         if len(paths) != 1:
             raise RuntimeError('CONTEXT_AMBIGUOUS_CANON ' + tag)
         blobs.append((tag, paths[0], git(ROOT, 'show', tag + '^{commit}:' + paths[0])))
+    if '000' in latest:
+        raise RuntimeError('CONTEXT_BOUNDARY_NUMBER_OCCUPIED')
     scratch = ROOT / 'tmp'
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='context223-', dir=scratch) as temporary:
@@ -77,24 +88,78 @@ def main():
             target = root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text + '\n')
+        # Independent fixture clock: base refs strictly older than the snapshot;
+        # annotated boundary and later refs have explicit Git tagger dates.
+        (root / 'contracts/000-equal-date.md').write_text('ЗОНА implementer: scripts/done_contract.sh\n')
+        env = dict(os.environ, GIT_AUTHOR_DATE='@946684800 +0000',
+                   GIT_COMMITTER_DATE='@946684800 +0000')
         git(root, 'add', 'contracts')
         git(root, '-c', 'user.name=architect', '-c', 'user.email=architect@dev-harness.local',
-            'commit', '-qm', 'frozen census world')
+            'commit', '-qm', 'frozen census world', env=env)
         for tag, _, _ in blobs:
             git(root, 'tag', tag)
+
+        def annotated(tag, date):
+            git(root, '-c', 'user.name=architect', '-c', 'user.email=architect@dev-harness.local',
+                'tag', '-a', tag, '-m', 'census boundary',
+                env=dict(env, GIT_COMMITTER_DATE=f'@{date} +0000'))
+
         for state in ('before-freeze', 'own-frozen', 'own-highest-frozen'):
+            args = ('--live',) if state == 'before-freeze' else ()
             if state != 'before-freeze':
                 version = '1' if state == 'own-frozen' else '999'
-                git(root, 'tag', f'frozen/contracts/{SUBJECT}/{version}')
-            result = invoke(root, source)
-            actual, lines = declarations(result)
-            if (result.returncode != 0 or actual != expected or
-                    lines.count('ДЕКЛАРАЦИИ 75') != 1 or
-                    any(line.startswith(f'ИСТОЧНИК frozen/contracts/{SUBJECT}/') for line in lines)):
+                annotated(f'frozen/contracts/{SUBJECT}/{version}', 946684801)
+            result = invoke(root, source, helper, *args)
+            if not check(result, expected):
                 print(f'CONTEXT {state} RED rc={result.returncode}', file=sys.stderr)
                 sys.stderr.buffer.write(result.stderr)
                 return 1
             print(f'CONTEXT {state} rc=0 DECLARATIONS=75')
+            if state == 'before-freeze':
+                missing = invoke(root, source, helper)
+                if not check(missing, expected, 2):
+                    print(f'CONTEXT missing-snapshot RED rc={missing.returncode}', file=sys.stderr)
+                    return 1
+                print('CONTEXT missing-snapshot rc=2 expected=2')
+
+        boundary = 'int(created) > snapshot'
+        extra = 'ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 000 только пути SHA*, остальные гейты сохранены'
+        tag = 'frozen/contracts/000/1'
+        # Н-39: >= is judged ONLY on equal-date-annotated; ignore-filter ONLY
+        # on later-date-annotated. Both worlds have an actual annotated tag.
+        for cell, date, wanted, mutant in (
+                ('equal-date-annotated', 946684801, 1, helper.replace(boundary, 'int(created) >= snapshot')),
+                ('later-date-annotated', 946684802, 0, helper.replace(boundary, 'False'))):
+            annotated(tag, date)
+            if git(root, 'cat-file', '-t', tag) != 'tag' or int(git(
+                    root, 'for-each-ref', '--format=%(creatordate:unix)', 'refs/tags/' + tag)) != date:
+                raise RuntimeError('CONTEXT_BOUNDARY_WORLD')
+            result = invoke(root, source, helper)
+            print(f'CONTEXT {cell} rc={result.returncode} expected={wanted}')
+            if not check(result, expected, wanted, extra):
+                print(f'CONTEXT {cell} RED rc={result.returncode}', file=sys.stderr)
+                return 1
+            if helper.count(boundary) != 1:
+                raise RuntimeError('CONTEXT_BOUNDARY_MUTATION_ANCHOR')
+            result = invoke(root, source, mutant)
+            opposite = 0 if wanted else 1
+            print(f'CONTEXT boundary-mutant -> {cell} rc={result.returncode} expected={opposite} RED')
+            if not check(result, expected, opposite, extra):
+                return 1
+            equivalent = helper.replace(boundary, 'snapshot < int(created)')
+            if not check(invoke(root, source, equivalent), expected, wanted, extra):
+                return 1
+            if not wanted:
+                # --live stays informative; --write keeps its pre-freeze/live
+                # authoring role and is never used as the acceptance door.
+                if not check(invoke(root, source, helper, '--live'), expected, 1, extra):
+                    return 1
+                written = invoke(root, source, helper, '--write')
+                if written.returncode != 0 or extra not in (root / CONTRACT).read_text().splitlines():
+                    return 1
+                (root / CONTRACT).write_text(contract + '\n')
+            git(root, 'tag', '-d', tag)
+        print('CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)')
         guard = '            if n == SUBJECT:\n                continue\n'
         if source.count(guard) != 1:
             raise RuntimeError('CONTEXT_MUTATION_ANCHOR')
@@ -104,17 +169,11 @@ def main():
             ('literal-equality-equivalent', source.replace('if n == SUBJECT:', 'if SUBJECT == n:'), 0),
         )
         for name, candidate, wanted in variants:
-            result = invoke(root, candidate)
-            actual, lines = declarations(result)
-            if wanted:
-                valid = (result.returncode == 1 and b'CONTRACT_OVERLAPS_INCOMPLETE' in result.stderr and
-                         any(f' — {SUBJECT} ' in line for line in actual))
-            else:
-                valid = result.returncode == 0 and actual == expected and lines.count('ДЕКЛАРАЦИИ 75') == 1
+            result = invoke(root, candidate, helper)
             print(f'CONTEXT {name} rc={result.returncode} expected={wanted}')
-            if not valid:
+            if not check(result, expected, wanted):
                 return 1
-    print('CONTEXT KLETKI 3 STABY 2 EKVIVALENTY 1 ZHIVYH 0')
+    print('CONTEXT KLETKI 6 STABY 4 EKVIVALENTY 2 ZHIVYH 0')
     return 0
 
 
