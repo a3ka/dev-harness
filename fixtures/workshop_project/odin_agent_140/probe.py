@@ -318,21 +318,38 @@ def item(agent, name, stroki, isolated=None):
     return d
 
 
+# Отказы двери за один заход клетки: вердикт клетки действителен, только если
+# дверь ДОШЛА до своей проверки. 229 научил дверь резолвить judges.policy
+# модулем РЯДОМ с собой; копия двери в слое субъекта (временный каталог —
+# только текст двери) модуля рядом не несёт → дверь отказывает по политике,
+# НЕ про вход клетки. Такой вердикт недействителен: клетка краснеет
+# (fail-closed).
+STDERKI_DVERI = []
+POLICY_OTKAZ = 'POLICY_INVALID'
+POLICY_OTKAZ_ZAKAZ = ('вердикт недействителен: дверь отказала по judges.policy '
+                      '(не дошла до своей проверки)')
+
+
+def sohrani_stderr(r):
+    STDERKI_DVERI.append(r.stderr)
+    return r
+
+
 def sudit(door, mir, event):
-    return run([BASH, str(door), '--sudit', '--sostojanie', str(mir.sost),
+    return sohrani_stderr(run([BASH, str(door), '--sudit', '--sostojanie', str(mir.sost),
                 '--zhurnaly', str(mir.zhurnaly), '--repo', str(mir.repo),
-                str(event)])
+                str(event)]))
 
 
 def osvobodit(door, mir, nnn, holder):
-    return run([BASH, str(door), '--osvobodit', '--sostojanie', str(mir.sost),
+    return sohrani_stderr(run([BASH, str(door), '--osvobodit', '--sostojanie', str(mir.sost),
                 '--zhurnaly', str(mir.zhurnaly), '--repo', str(mir.repo),
-                nnn, holder])
+                nnn, holder]))
 
 
 def uchet(door, mir):
-    return run([BASH, str(door), '--uchet', '--sostojanie', str(mir.sost),
-                '--zhurnaly', str(mir.zhurnaly), '--repo', str(mir.repo)])
+    return sohrani_stderr(run([BASH, str(door), '--uchet', '--sostojanie', str(mir.sost),
+                '--zhurnaly', str(mir.zhurnaly), '--repo', str(mir.repo)]))
 
 
 # ── проверки: каждая возвращает None (ок) либо строку-причину ───────────────
@@ -345,6 +362,20 @@ def k_prichina(r, imja, chto):
     if ('ОТКАЗ: %s:' % imja) not in r.stderr:
         return '%s: причины %s нет в stderr: %s' % (chto, imja, r.stderr.strip()[:160])
     return None
+
+
+def k_prichina_det(r, imja, det, chto):
+    """Деталь причины — поле ПОСЛЕ кода отказа, не только сам код.
+
+    Слитые ветви BITYJ_VHOD несут разные детали: сверки одного кода
+    недостаточно, чтобы отличить честную дверь от стаба без якоря (стаб
+    отказывает другой ветвью — с другой деталью). Сверяем и деталь.
+    """
+    prefix = 'ОТКАЗ: %s: ' % imja
+    for line in r.stderr.splitlines():
+        if line.startswith(prefix) and det in line:
+            return None
+    return '%s: детали «%s» нет в «%s»: %s' % (chto, det, prefix, r.stderr.strip()[:160])
 
 
 def k_otkaz_bez_effektov(r, mir, kod, before):
@@ -516,7 +547,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['задание без строки предмета', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина'),
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
                 k_net_startov(mir, 'учёт')]
     reg('w07-subject-net', 'форма=SUBJECT-отсутствует', w07)
 
@@ -525,7 +556,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=1404', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('w08-subject-vne-grammatiki', 'форма=SUBJECT-вне-грамматики', w08)
 
     def w09(mir, door):
@@ -533,7 +564,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', '',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'IMJA_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('w09-imja-net', 'форма=имя-отсутствует', w09)
 
     def w10(mir, door):
@@ -930,7 +961,10 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('critic', 'Critic141',
                         ['SUBJECT=141', 'без строки объекта'])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'OBJECT_OTSTUTSVUET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
+                k_prichina_det(r, 'BITYJ_VHOD',
+                               'строка ^OBJECT=[0-9a-f]{40}$ отсутствует',
+                               'деталь-причины')]
     reg('s04-object-net', 'OBJECT=отсутствует', s04)
 
     def s05(mir, door):
@@ -1039,7 +1073,10 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'RASHOZHDENIE_PINA', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
+                k_prichina_det(r, 'BITYJ_VHOD',
+                               'BRANCH=wip/139/… ≠ SUBJECT=140',
+                               'деталь-причины')]
     reg('s14-pin-rashozhdenie', 'форма=пин-расходится-с-предметом', s14)
 
     # B2. источник класса риска: несколько contracts/<NNN>-*.md (D29; вердикт
@@ -1709,7 +1746,9 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['XSUBJECT=140 приманка', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBJECT_NET_V_ZADANII', 'причина'),
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
+                k_prichina_det(r, 'BITYJ_VHOD', 'строка ^SUBJECT=[0-9]{3}$ отсутствует',
+                               'деталь-причины'),
                 k_net_startov(mir, 'учёт')]
     reg('g01-prefiks-kollizija', 'форма=префикс-коллизия;класс=delimiter-collision', g01)
 
@@ -1718,7 +1757,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Arch140',
                         ['SUBJECT=140', 'SUBJECT=141', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'SUBEKT_DVA_V_ZADANII', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('g02-dve-stroki-subject', 'форма=две-строки;класс=regex-injection', g02)
 
     def g03(mir, door):
@@ -1726,7 +1765,7 @@ def kejsy():
         ev = mir.sobytie('e.json', [item('architect', 'Ar' + TAB + 'ch',
                         ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'IMJA_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина')]
     reg('g03-tab-v-imeni', 'форма=разделитель-в-имени;класс=delimiter-collision', g03)
 
     def g04(mir, door):
@@ -1760,7 +1799,10 @@ def kejsy():
                         ['SUBJECT=140',
                          'см. pin:WORKTREE=%s:BRANCH=%s в середине строки' % (wt, br)])])
         r = sudit(door, mir, ev)
-        return [k_rc(r, 1, 'rc'), k_prichina(r, 'PIN_NET', 'причина')]
+        return [k_rc(r, 1, 'rc'), k_prichina(r, 'BITYJ_VHOD', 'причина'),
+                k_prichina_det(r, 'BITYJ_VHOD',
+                               'пара ^WORKTREE=/… ^BRANCH=wip/<NNN>/… отсутствует',
+                               'деталь-причины')]
     reg('g06-podstroka-pina', 'форма=пин-подстрокой;класс=delimiter-collision', g06)
 
     produkt_140.dobavit(K, SimpleNamespace(**globals()))
@@ -2076,7 +2118,7 @@ def m_sudi_propusk(t):
 def m_bez_pin_rashozhdenija(t):
     return _z(t, '''      # [D6 pin-rashozhdenie] номер ветки == номер предмета.
       [ "$(printf '%s' "${br#wip/}" | cut -c1-3)" = "$sv" ] \\
-        || otp RASHOZHDENIE_PINA "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"''',
+        || otp BITYJ_VHOD "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"''',
               '''      : # стаб: расхождение пина не проверяем''')
 
 
@@ -2517,6 +2559,39 @@ def sloj_subjekta(K, stab_vhod):
     zhivye = 0
     vrem = tempfile.mkdtemp(prefix='odin140-subjekt-')
     try:
+        # 229 (Adv229b, блок 1): копия двери обязана быть РАБОТОСПОСОБНОЙ.
+        # Дверь резолвит judges.policy соседним модулем (zamok_predmeta.sh:
+        # python3 "$(dirname $0)/judges_policy.py" resolve), а модуль читает
+        # свой INSTALL (parents[1]): scripts/profile_resolver.sh и config/
+        # judges-policy.json. Копия одного текста двери без соседей отказывает
+        # POLICY_INVALID ДО своей проверки входа — отказ среды, не поимка.
+        # Замыкание копируем из того же дерева, которым базовая развёртка
+        # выше прошла зелено: сосед байт-в-байт тот же, копия ведёт себя
+        # как честная дверь (next_id.sh двери донаходит сама — запасной путь
+        # по рабочему каталогу, комментарий в zamok_predmeta.sh).
+        for otn in ('scripts/judges_policy.py', 'scripts/profile_resolver.sh',
+                    'config/judges-policy.json'):
+            istok = REEPOR / otn
+            if not istok.is_file():
+                return oshibka_orakula('сосед двери не найден: %s' % istok)
+            cel = Path(vrem) / otn
+            cel.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(str(istok), str(cel))
+        # Самоконтроль слоя (Adv229b): тождественная «мутация» (lambda text:
+        # text) обязана НЕ быть поймана ни на одной связи слоя — пойманная
+        # тождественная копия значит отказ среды копии, и тогда все KRASEN
+        # слоя фиктивны (нечем проверить), а не «стабы пойманы».
+        tozhdestvo = Path(vrem) / 'scripts' / 'tozhdestvennaja.sh'
+        tozhdestvo.write_text(baza, encoding='utf-8')
+        tozhdestvo.chmod(0o755)
+        vhody_sloja = sorted({v for spisok in stab_vhod.values() for v in spisok})
+        for vhod in vhody_sloja:
+            problems = progon(tozhdestvo, vhod, K[vhod]['run'])
+            if problems:
+                print('SUBJEKT_TOZHDESTVO %s POJMAN: %s' % (vhod, '; '.join(problems)))
+                return oshibka_orakula(
+                    'тождественная копия субъекта поймана на входе %s — отказ среды не поимка' % vhod)
+        print('SUBJEKT_TOZHDESTVO %d POJMANO 0' % len(vhody_sloja))
         for stab in sorted(STAB_MUTACII):
             try:
                 tekst = STAB_MUTACII[stab](baza)
@@ -2524,12 +2599,17 @@ def sloj_subjekta(K, stab_vhod):
                 zhivye += 1
                 print('STAB_ZHIV: %s якорь мутации не найден в субъекте: %s' % (stab, e))
                 continue
-            f = Path(vrem) / (stab + '.sh')
+            f = Path(vrem) / 'scripts' / (stab + '.sh')
             f.write_text(tekst, encoding='utf-8')
             f.chmod(0o755)
             for vhod in stab_vhod[stab]:
                 problems = progon(f, vhod, K[vhod]['run'])
                 svjazi += 1
+                if POLICY_OTKAZ_ZAKAZ in problems:
+                    # вердикт недействителен: копия не дошла до своей проверки
+                    print('SUBJEKT_STAB_SREDA %s %s: %s' % (stab, vhod, POLICY_OTKAZ_ZAKAZ))
+                    return oshibka_orakula(
+                        'копия стаба %s отказала по judges.policy на входе %s — не поимка' % (stab, vhod))
                 if not problems:
                     zhivye += 1
                     print('STAB_ZHIV: %s прошёл вход %s (над реальным субъектом)' % (stab, vhod))
@@ -2551,7 +2631,10 @@ def progon(door, imja, kejs):
     tmp = tempfile.mkdtemp(prefix='odin140-')
     try:
         mir = Mir(tmp)
+        del STDERKI_DVERI[:]
         problems = [p for p in kejs(mir, Path(door)) if p]
+        if any(POLICY_OTKAZ in s for s in STDERKI_DVERI):
+            problems.append(POLICY_OTKAZ_ZAKAZ)
         return problems
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

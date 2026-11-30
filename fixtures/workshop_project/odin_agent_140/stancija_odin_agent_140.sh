@@ -280,7 +280,7 @@ begi() {  # <хук> <cases> → вывод драйвера
   mir_start "$ST" 141 Avtor141 rabochij architect harness "$SHA" "$WT" wip/141/avtor
   mir_zhurnal "$ST" Avtor141 1 -
   sobytie "$W/p03/ev.json" critic Critic141 missing 'SUBJECT=141' 'суд без строки объекта' > /dev/null
-  kejs "$W/p03/c.json" p03 'block:OBJECT_OTSTUTSVUET' "$W/p03/ev.json" "$(mir_sess "$ST")" "$RE"
+  kejs "$W/p03/c.json" p03 'block:BITYJ_VHOD' "$W/p03/ev.json" "$(mir_sess "$ST")" "$RE"
   out="$(begi "$HUK" "$W/p03/c.json")" && proba p03-int-sudja-bez-object ok || proba p03-int-sudja-bez-object krasno "$(printf '%s' "$out" | grep '^GOT' | head -1)"
 }
 

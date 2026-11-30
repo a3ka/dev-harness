@@ -677,6 +677,34 @@ if [ "$KIND" = "task" ]; then
 "
 fi
 
+# ── 229 (Г-1): СРЕДА судьи — готовая команда setup и сводка политики ────────
+# Пакет несёт СРЕДУ; числа политики приезжают ДАННЫМИ (config/judges-policy.json
+# через тот же резолвер профиля, что и весь пак) — в ролях чисел нет.
+# Фактический pwd — ПОСЛЕ клонирования: адрес доставки WORKTREE его не
+# подменяет, поэтому setup зовётся с "$PWD" (каталог собственной копии).
+ENV_SEC=""
+case "$LOGICAL_ROLE" in
+  critic|adversary|reviewer|arbiter)
+    _env_policy="$(python3 "$(cd "$(dirname "$0")" && pwd)/judges_policy.py" resolve --repo "$REPO_ABS" 2>/dev/null || true)"
+    case "$_env_policy" in
+      ''|null) _env_policy='legacy — эффективного judges.policy нет, пределы не действуют' ;;
+      *) _env_policy="$(printf '%s' "$_env_policy" | jq -c . 2>/dev/null || printf '%s' "$_env_policy")" ;;
+    esac
+    ENV_SEC="=== СРЕДА ===
+"
+    ENV_SEC="${ENV_SEC}setup: bash scripts/pre_judge.sh setup --repo \"\$PWD\" --object \"\$OBJECT\" --subject ${CONTRACT:-<NNN-из-задания>} --role ${LOGICAL_ROLE}
+"
+    ENV_SEC="${ENV_SEC}  \$PWD — ТВОЯ копия после клонирования; \$OBJECT — 40-hex из строки «OBJECT=…» твоего задания.
+"
+    ENV_SEC="${ENV_SEC}JUDGE_SCRATCH: <твоя копия>/tmp/j — создаётся setup; ссылка наружу запрещена.
+"
+    ENV_SEC="${ENV_SEC}policy: judges.policy=${_env_policy}
+"
+    ENV_SEC="${ENV_SEC}БЛОК-СРЕДЫ: setup вернул rc 2 — это среда, не FAIL продукта: вердикт первой строкой «БЛОК-СРЕДЫ», затем «СРЕДА-КОМАНДА: <команда>» и «СРЕДА-RC: <rc>».
+"
+    ;;
+esac
+
 MAP_LINES=""; RULES_LINES=""; REUSE_LINES=""; MAP_MAN=""
 NROWS="$(printf '%s' "$CP" | jq -r 'if . == null then 0 else (.rows // []) | length end')"
 if [ "$NROWS" = "0" ]; then
@@ -1131,6 +1159,7 @@ pack_body() {
   [ -z "$ARCH_SEC" ] || printf '=== ARCHITECTURE BRIEF ===\n%s' "$ARCH_SEC"
   if [ -n "$SKILLS" ]; then printf '=== SKILLS ===\n%s' "$SKILLS"; fi
 if [ -n "$PROJECT_SEC" ]; then printf '%s' "$PROJECT_SEC"; fi
+if [ -n "$ENV_SEC" ]; then printf '%s' "$ENV_SEC"; fi
   if [ "$SKIP_TASK" = "0" ]; then
     printf '=== CONTEXT ===\n%s\n' "$CONTEXT_SEC"
     printf '=== ZONES ===\n%s\n' "$ZONES_SEC"

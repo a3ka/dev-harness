@@ -8,7 +8,7 @@
 
 Грамматика judges.policy и значения defaults не изменены. onExhaustion=stop продолжает задавать технический отказ Г-3; как и arbiter, он не превращает собственное предупреждение Г-4 в отказ. Г-4 всегда переводит к арбитру по §Остановка; реальный модельный вызов cognitive-only, ловцы task/СУД, reviewer и rollout. Бюджетное предупреждение не выдаёт адресную санкцию повторного суда того же OBJECT.
 
-Каталог после генерации: 136 клеток, 39 стабов, 52 связи; до R-0152 — 154/39/65. Независимая мера числа клеток/связей — --catalog; список — CASES и MUTATIONS, а не обещание frozen-числа. Исходная мера кодов 28 имён/45 мест и карта слияния диагнозов остаются в source.json/catalog.py; цель ≤20 не достигается снятием защит.
+Каталог после 229f/Rev229b: 139 клеток, 41 стаб, 55 связей; до ремонта — 136/39/52, до R-0152 — 154/39/65. Независимая мера числа клеток/связей — --catalog; список — CASES и MUTATIONS, а не обещание frozen-числа. Исходная мера кодов 28 имён/45 мест и карта слияния диагнозов остаются в source.json/catalog.py; цель ≤20 не достигается снятием защит.
 
 ## Двери
 
@@ -58,6 +58,55 @@
 Новые мутанты g4-refuses-spawn/g4-no-account/g4-no-arbiter/g4-refuses-freeze/g4-freeze-skips-open бьют операции настоящего reference-CLI. Существующие phase-counts-technical/phase-ignores-role/phase-off-by-one/phase-no-limit/phase-resets-on-object остаются адресными. Для новых сверок записи/диагностики/START честный эквивалент — другой role/OBJECT/значение лимита в фазовой матрице; для запрещения лишнего warning честный предел N−1 остаётся зелёным. Замены чисел и списков воспроизводимы build.py/--catalog и enum_229c.py.
 
 До этой дельты исполнены на предыдущих кандидатах: 229c --model rc 0 (133 клетки), --stabs rc 0 (34 стаба/44 связи), enum-драйвер выделил ровно восемь неверных onExhaustion, tmpdir-драйвер дал пять ожидаемых исходов. Это история, не доказательство нового кандидата. Новые результаты передаются сырыми rc в докладе на полном SHA; лист не объявляет старые прогоны проверкой новой нормы.
+
+### Ремонт 229f по Rev229b Б-1/Б-2 (Г-6, без v+1)
+
+`profile()` очищает judges в обоих скопированных слоях до задания входа клетки. `policy-absent` по-прежнему требует null, `policy-layer` — полный объект слоя с interruptionRetries=4. Команда `python3 fixtures/workshop_project/judges_policy_229/profile_seed_229f.py` требует rc 0: обе клетки остаются зелёными с judges.policy=station в исходном repo-профиле и иной политикой в исходных defaults; настоящий production-resolver не заменяется.
+
+`station-policy` читает профиль проверяемого корня и вызывает его `scripts/judges_policy.py resolve --repo <корень>`: для `--repo .` это реальный станционный harness.project.json, не мир `profile()`. Требует явно station и раскрытый объект; модель несёт отдельный честный станционный профиль. `setup-hook-missing` и `setup-hook-not-executable` требуют rc 2, самостоятельную строку БЛОК-СРЕДЫ с rc=127/126 соответственно, пустой stdout и отсутствие POLICY_INVALID. Честная эквивалентная ошибка hook — прежняя setup-hook-fails (rc=7); успешный hook и неверные HEAD/ветка сохраняют свои исходы.
+
+Два адресных стаба: station-policy-absent и hook-launch-policy-invalid; последний предъявляется отдельно на обоих входах запуска. `--stabs` сверяет не только красноту новых связей, но и собственную причину: STATION_POLICY_NOT_EXPLICIT либо RC 1!=2 вместе с POLICY_INVALID. Reference-setup перехватывает только OSError непосредственно запуска hook; внешние ошибки профиля/политики не перекрашиваются.
+
+Наблюдение процесса 229f (без А-номера/записи журнала из wip): исходный seed фикстуры не должен неявно задавать станционную политику. Б-1 Rev229b показал, что отсутствие очистки превращает разрешённое включение production-профиля в ложный дефект. Закрыто очисткой обоих слоёв и отдельной seed-пробой; общий журнал main остаётся за orchestrator.
+
+229f, production-база c353d45fd8642984c36fc973cbbc840c1011a5ae, наблюдённые результаты:
+
+```text
+--catalog (rc 0):
+KLETKI 139 STABY 41 SVJAZI 55
+--sintaksis (rc 0):
+SINTAKSIS 0
+--repo . (rc 1; остальные 136 клеток ok):
+setup-hook-missing KRASNO RC 1!=2 b'' b"POLICY_INVALID: [Errno 2] No such file or directory: '/tmp/dev-harness-verify/jp229-d6escq7s/repo/nonexistent-229-hook'\n"
+setup-hook-not-executable KRASNO RC 1!=2 b'' b"POLICY_INVALID: [Errno 13] Permission denied: '/tmp/dev-harness-verify/jp229-t5muve1m/repo/setup.py'\n"
+station-policy KRASNO STATION_POLICY_NOT_EXPLICIT {}
+KLETKI 139 KRASNYH 3
+--model --case station-policy (rc 0):
+station-policy ok
+KLETKI 1 KRASNYH 0
+--model --case setup-hook-missing (rc 0):
+setup-hook-missing ok
+KLETKI 1 KRASNYH 0
+--model --case setup-hook-not-executable (rc 0):
+setup-hook-not-executable ok
+KLETKI 1 KRASNYH 0
+profile_seed_229f.py (rc 0, production-resolver):
+STATION_SEED policy-absent ok
+STATION_SEED policy-layer ok
+Независимый census:
+PHYSICAL_STABS 41 MANIFEST_LINKS 55 CARRIERS 55
+```
+
+Это зелёный честный контроль модели/seed, не «production после правки»: harness.project.json и scripts/judges_policy.py этой пачкой не меняются. Production-green остаётся приёмкой implementer после двух названных правок.
+
+Полный `--stabs` выполнен после ремонта, rc 0: `KLETKI 139 KRASNYH 0`, `STABY 41 SVJAZI 55 ZHIVYH 0`. Адресные новые связи:
+
+```text
+STAB station-policy-absent station-policy RED STATION_POLICY_NOT_EXPLICIT {}
+STAB hook-launch-policy-invalid setup-hook-missing RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 2] No such file or directory: '/tmp/dev-harness-verify/jp229-l2ck6qw0/repo/nonexistent-229-hook'\n"
+STAB hook-launch-policy-invalid setup-hook-not-executable RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 13] Permission denied: '/tmp/dev-harness-verify/jp229-b3u6eumu/repo/setup.py'\n"
+```
+
 
 ## Наблюдение процесса
 

@@ -511,19 +511,19 @@ battery_delimiter_collision() {
   zp_event "$ZP_T/e1.json" architect "Ar${ZP_TAB}ch" \
       'SUBJECT=140' "WORKTREE=$ZP_T/wt" 'BRANCH=wip/140/avtor'
   zp_sudit "$ZP_T/e1.json"
-  zp_expect 1 IMJA_NET 'TAB в имени' || return 1
+  zp_expect 1 BITYJ_VHOD 'TAB в имени' || return 1
   # (б) TAB ВНУТРИ значения WORKTREE — байт-разделитель соседнего слоя внутри
   #     значения: путь не должен молча обрезаться по разделителю (иначе пин
   #     указывал бы на другой каталог, чем заявлено).
   zp_event "$ZP_T/e2.json" architect Arch140 \
       'SUBJECT=140' "WORKTREE=$ZP_T/wt${ZP_TAB}podstroka" 'BRANCH=wip/140/avtor'
   zp_sudit "$ZP_T/e2.json"
-  zp_expect 1 PIN_NET 'TAB внутри WORKTREE' || return 1
+  zp_expect 1 BITYJ_VHOD 'TAB внутри WORKTREE' || return 1
   # (в) TAB внутри значения BRANCH — то же для второй строки пары пина.
   zp_event "$ZP_T/e3.json" architect Arch140 \
       'SUBJECT=140' "WORKTREE=$ZP_T/wt" "BRANCH=wip/140/avtor${ZP_TAB}podstroka"
   zp_sudit "$ZP_T/e3.json"
-  zp_expect 1 PIN_NET 'TAB внутри BRANCH' || return 1
+  zp_expect 1 BITYJ_VHOD 'TAB внутри BRANCH' || return 1
   # (г) «склеенное» значение поля записи санкции SANKCIJA (контракт 208): хвост
   #     соседнего поля внутри значения — значение НЕ разбирается по
   #     разделителю и не обрезается: такая запись санкцией не является.
@@ -539,19 +539,19 @@ battery_regex_injection() {
   zp_event "$ZP_T/e1.json" architect 'Arch140.*' \
       'SUBJECT=140' "WORKTREE=$ZP_T/wt" 'BRANCH=wip/140/avtor'
   zp_sudit "$ZP_T/e1.json"
-  zp_expect 1 IMJA_NET 'метасимволы в имени' || return 1
+  zp_expect 1 BITYJ_VHOD 'метасимволы в имени' || return 1
   # (б) «SUBJECT=14x» — класс [0-9]{3} литерален: не «140 с хвостом», а
   #     предмет вне грамматики (тихий прогон недопустим).
   zp_event "$ZP_T/e2.json" architect Arch140 \
       'SUBJECT=14x' "WORKTREE=$ZP_T/wt" 'BRANCH=wip/140/avtor'
   zp_sudit "$ZP_T/e2.json"
-  zp_expect 1 SUBJECT_NET_V_ZADANII 'SUBJECT вне грамматики' || return 1
+  zp_expect 1 BITYJ_VHOD 'SUBJECT вне грамматики' || return 1
   # (в) Две якорные строки SUBJECT — предмет неоднозначен: молча взять первую
   #     нельзя (иначе подмена предмета проходит под видом честного).
   zp_event "$ZP_T/e3.json" architect Arch140 \
       'SUBJECT=140' 'SUBJECT=141' "WORKTREE=$ZP_T/wt" 'BRANCH=wip/140/avtor'
   zp_sudit "$ZP_T/e3.json"
-  zp_expect 1 SUBEKT_DVA_V_ZADANII 'две строки SUBJECT' || return 1
+  zp_expect 1 BITYJ_VHOD 'две строки SUBJECT' || return 1
   # (г) Метасимволы и чужие форматы в полях записи санкции SANKCIJA (контракт
   #     208): значение поля — литерал, шаблон НЕ разворачивается и не
   #     подгоняется; такая запись санкцией не является.

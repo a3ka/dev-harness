@@ -63,10 +63,13 @@
 #             не попадают в regex/glob.
 #
 # ОТКАЗЫ rc 1 (именованные; первая причина; stderr «ОТКАЗ: <ИМЯ>: <детали>»):
-#   SUBJECT_NET_V_ZADANII SUBEKT_DVA_V_ZADANII GRAMMATIKA_SUBEKTA
-#   OBJECT_OTSTUTSVUET SUBEKT_DVA_OBJECTA GRAMMATIKA_OBJECTA
-#   PIN_NET GRAMMATIKA_PINA RASHOZHDENIE_PINA
-#   IMJA_NET GRAMMATIKA_IMENI AGENT_NET BITYJ_VHOD
+#   BITYJ_VHOD — отказ ФОРМЫ задания/пина/имени/OBJECT. 229: двенадцать
+#     прежних диагнозов формы (AGENT_NET, IMJA_NET, GRAMMATIKA_IMENI,
+#     SUBJECT_NET_V_ZADANII, SUBEKT_DVA_V_ZADANII, GRAMMATIKA_SUBEKTA,
+#     PIN_NET, GRAMMATIKA_PINA, RASHOZHDENIE_PINA, OBJECT_OTSTUTSVUET,
+#     SUBEKT_DVA_OBJECTA, GRAMMATIKA_OBJECTA) объединены в ОДИН код: условия
+#     отказа, rc и подробность в тексте отказа прежние — снятия защиты нет,
+#     сжат АЛФАВИТ кодов, а не поведение.
 #   DUBL_V_PAKETE RABOCHIJ_ZHIV SUDJA_ZHIV ZAMOK_BROSHEN ZANYATO_RESHENIEM
 #   AVTOR_ESHCHO_RABOTAET ADVERSARIJ_DO_REVJUERA PAUZA_VLADELTSA NE_IZOLIROVAN
 #   ZAMOK_ZHIV DERZHATEL_RASHODITSJA NET_ZAMKA PEREDACHA_NEDOSTOVERNA PEREDACHA_REMOTE
@@ -648,7 +651,7 @@ sys.exit(1 if next(Draft202012Validator(schema).iter_errors(document), None) els
 }
 
 peredat() {
-  [[ "$NNN_ARG" =~ ^[0-9]{3}$ ]] || otp GRAMMATIKA_SUBEKTA 'передача без NNN'
+  [[ "$NNN_ARG" =~ ^[0-9]{3}$ ]] || otp BITYJ_VHOD 'передача без NNN'
   SUBJS="$NNN_ARG"
   mutex_zajavit "$NNN_ARG" || otp ZANYATO_RESHENIEM 'передача: предмет занят решением'
   na_pauze "$NNN_ARG" && perenos_otkaz PAUZA_VLADELTSA 'предмет на паузе'
@@ -862,7 +865,7 @@ sudit() {
       || otp BITYJ_VHOD "item $i: name не читается"
     task="$(jq -r "(.tasks // [.])[$i].task // \"\"" "$EVENT" 2>/dev/null)" \
       || otp BITYJ_VHOD "item $i: task не читается"
-    [ -n "$agent" ] || otp AGENT_NET "item $i: agent отсутствует"
+    [ -n "$agent" ] || otp BITYJ_VHOD "item $i: agent отсутствует"
     # [D28 proch-agent] роли вне классов (scout/task/sonic/arbiter/…) — пропуск.
     in_w=0; in_j=0
     for r in $WORKERS; do [ "$r" = "$agent" ] && in_w=1; done
@@ -870,25 +873,25 @@ sudit() {
     if [ "$in_w" -eq 0 ] && [ "$in_j" -eq 0 ]; then i=$((i + 1)); continue; fi
     # [D4 imja] holder обязан быть именован — иначе журнал состояний нечитаем.
     case "$name" in
-      ''|*[!A-Za-z0-9._-]*) otp IMJA_NET "item $i: имя «$name» пусто/вне [A-Za-z0-9._-]" ;;
+      ''|*[!A-Za-z0-9._-]*) otp BITYJ_VHOD "item $i: имя «$name» пусто/вне [A-Za-z0-9._-]" ;;
     esac
     s="$(predmet_iz "$task")"
     case "$s" in
       ok:*) sv="${s#ok:}" ;;
-      net)  otp SUBJECT_NET_V_ZADANII "item $i: строка ^SUBJECT=[0-9]{3}\$ отсутствует" ;;
-      dva)  otp SUBEKT_DVA_V_ZADANII "item $i: строк SUBJECT= больше одной" ;;
-      *)    otp GRAMMATIKA_SUBEKTA "item $i: SUBJECT вне грамматики [0-9]{3}" ;;
+      net)  otp BITYJ_VHOD "item $i: строка ^SUBJECT=[0-9]{3}\$ отсутствует" ;;
+      dva)  otp BITYJ_VHOD "item $i: строк SUBJECT= больше одной" ;;
+      *)    otp BITYJ_VHOD "item $i: SUBJECT вне грамматики [0-9]{3}" ;;
     esac
     if [ "$in_w" -eq 1 ]; then
       p="$(pin_iz "$task")"
       case "$p" in
         ok:*) wt="${p#ok:}"; wt="${wt%%|*}"; br="${p#ok:}"; br="${br#*|}" ;;
-        net)  otp PIN_NET "item $i: пара ^WORKTREE=/… ^BRANCH=wip/<NNN>/… отсутствует" ;;
-        *)    otp GRAMMATIKA_PINA "item $i: пара пина вне грамматики (дубли строк)" ;;
+        net)  otp BITYJ_VHOD "item $i: пара ^WORKTREE=/… ^BRANCH=wip/<NNN>/… отсутствует" ;;
+        *)    otp BITYJ_VHOD "item $i: пара пина вне грамматики (дубли строк)" ;;
       esac
       # [D6 pin-rashozhdenie] номер ветки == номер предмета.
       [ "$(printf '%s' "${br#wip/}" | cut -c1-3)" = "$sv" ] \
-        || otp RASHOZHDENIE_PINA "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"
+        || otp BITYJ_VHOD "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"
       [ -d "$wt" ] || skip "worktree пина нет: $wt"
       git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || skip "worktree пина не репо: $wt"
       # [D32 izolirovan-rabochego] v5 (слово владельца 2026-11-18 ~14:05 UTC,
@@ -907,9 +910,9 @@ sudit() {
       o="$(object_iz "$task")"
       case "$o" in
         ok:*) obj="${o#ok:}" ;;
-        net)  otp OBJECT_OTSTUTSVUET "item $i: строка ^OBJECT=[0-9a-f]{40}\$ отсутствует" ;;
-        dva)  otp SUBEKT_DVA_OBJECTA "item $i: строк OBJECT= больше одной" ;;
-        *)    otp GRAMMATIKA_OBJECTA "item $i: OBJECT вне грамматики 40-hex" ;;
+        net)  otp BITYJ_VHOD "item $i: строка ^OBJECT=[0-9a-f]{40}\$ отсутствует" ;;
+        dva)  otp BITYJ_VHOD "item $i: строк OBJECT= больше одной" ;;
+        *)    otp BITYJ_VHOD "item $i: OBJECT вне грамматики 40-hex" ;;
       esac
       wt='-'; br='-'; klass='sudja'; rol="$agent"
     fi
@@ -1216,10 +1219,10 @@ osvobodit() {
   [ -n "$NNN_ARG" ] && [ -n "$HOLDER_ARG" ] || usage
   case "$NNN_ARG" in
     [0-9][0-9][0-9]) ;;
-    *) otp GRAMMATIKA_SUBEKTA "NNN «$NNN_ARG» вне [0-9]{3}" ;;
+    *) otp BITYJ_VHOD "NNN «$NNN_ARG» вне [0-9]{3}" ;;
   esac
   case "$HOLDER_ARG" in
-    ''|*[!A-Za-z0-9._-]*) otp GRAMMATIKA_IMENI "holder «$HOLDER_ARG» вне алфавита" ;;
+    ''|*[!A-Za-z0-9._-]*) otp BITYJ_VHOD "holder «$HOLDER_ARG» вне алфавита" ;;
   esac
   zdir="$(zamok_dir "$NNN_ARG")"
   [ -d "$zdir/zanyat" ] || otp NET_ZAMKA "предмет $NNN_ARG замка не держит"

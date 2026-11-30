@@ -220,6 +220,21 @@ SCHEMA_LEVELS='
   # как любой неизвестный ключ: ПРЕДУПРЕЖДЕНИЕ и rc 0 (М-0), scan_levels ниже.
   repo:hooks:optional
   repo:hooks:archBrief:optional
+  # 227/229: hooks.judgeSetup — argv-массив подготовки среды судьи (Г-1).
+  repo:hooks:judgeSetup:optional
+  project:defaults:hooks:optional
+  project:defaults:hooks:judgeSetup:optional
+
+  # 229: judges.policy — юнит политики судей (Г-8). Ключ репо-слоя либо
+  # defaults слоя проекта; значение — строка «station» (раскрывается из
+  # config/judges-policy.json установки) либо полный JSON-объект политики.
+  # Грамматику значения судит scripts/judges_policy.py (JSON Schema) ДО
+  # слияния; неизвестное ИМЯ внутри judges — как любой другой неизвестный
+  # ключ: ПРЕДУПРЕЖДЕНИЕ и rc 0 (М-0), scan_levels выше.
+  repo:judges:optional
+  repo:judges:policy:optional
+  project:defaults:judges:optional
+  project:defaults:judges:policy:optional
 
   repo:pack:optional
   repo:pack:maxBytes:optional
@@ -482,7 +497,7 @@ scan_levels() {
   # ТОЛЬКО из него (родитель — scan_levels — продолжал бы работу молча; см.
   # отладочную историю). Поэтому обход — здесь же, через одну переменную-список.
   # Каждая ветвь — если она задана как объект, проверяются её ключи.
-local known_branches="projectLayer workflowPaths commands git ci barriers contextPack sourceCanon hooks pack"
+local known_branches="projectLayer workflowPaths commands git ci barriers contextPack sourceCanon hooks pack judges"
   if [ "$level" = "project" ]; then
     known_branches="$known_branches defaults.workflowPaths defaults.commands defaults.git defaults.ci defaults.barriers defaults.contextPack defaults.sourceCanon"
     if jq -e 'has("defaults") and (.defaults|type)=="object"' "$file" >/dev/null 2>&1; then
@@ -1120,6 +1135,50 @@ MERGED=$(jq -n \
 # Строка-не-объект — тоже вне алфавита («<не объект>»); ошибка jq — отказ, а не пропуск
 # (аудит 2026-10-16: `|| true` пропускал запрещённый kind и строку "not-an-object").
 _KIND_RC=0
+
+# ── 229: judges.policy и hooks.judgeSetup — юниты из ТЕХ ЖЕ открытых и уже
+# проверенных дескрипторов профиля ────────────────────────────────────────────
+# Г-8: политика судей — ДАННЫЕ, а не литералы в ролях. Значение юнита: строка
+# «station» (раскрывается из config/judges-policy.json установки) либо полный
+# JSON-объект политики. Грамматику значения судит scripts/judges_policy.py
+# (JSON Schema) ДО слияния: известное неверное значение — fail-closed
+# (POLICY_INVALID), отсутствие эффективного ключа — не ошибка (прежний режим).
+# Репо-юнит перекрывает defaults слоя проекта ЦЕЛИКОМ (юнит, не поле).
+_judge_self="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+for _src in repo project; do
+  if [ "$_src" = repo ]; then _file="$REPO_JSON_FD"; _prefix=''; else _file="$PROJECT_JSON_FD"; _prefix='defaults.'; fi
+  jq -e "(.${_prefix}judges == null or (.${_prefix}judges | type) == \"object\")" "$_file" >/dev/null || die_p 'judges: object required'
+  if jq -e ".${_prefix}judges | has(\"policy\")" "$_file" >/dev/null 2>&1; then
+    [ -f "$_judge_self/judges_policy.py" ] || die_p 'judges.policy: нет валидатора scripts/judges_policy.py'
+    _policy="$(jq -c ".${_prefix}judges.policy" "$_file")"
+    # Отказ резолвера — ЕГО словарём (P6 «значение вне алфавита»), как у любого
+    # известного юнита профиля. Слово POLICY_INVALID принадлежит шву политики
+    # (scripts/judges_policy.py и дверь) и в резолвере не повторяется: иначе
+    # отказ одного слоя маскировал бы отказ другого в том же журнале.
+    _policy_msg="$(printf '%s' "$_policy" | python3 "$_judge_self/judges_policy.py" validate 2>&1 >/dev/null | tr '\n' ' ')"
+    [ -z "$_policy_msg" ] || die_p "значение вне алфавита: judges.policy: ${_policy_msg#POLICY_INVALID: }"
+  fi
+done
+_judges="$(jq -nc --slurpfile r "$REPO_JSON_FD" --slurpfile p "$PROJECT_JSON_FD" '
+  if ($r[0].judges // {} | has("policy")) then {"judges.policy":{value:$r[0].judges.policy,origin:"repo"}}
+  elif ($p[0].defaults.judges // {} | has("policy")) then {"judges.policy":{value:$p[0].defaults.judges.policy,origin:"project"}}
+  else {} end')"
+# Большой MERGED идёт в jq ЧЕРЕЗ stdin, а не через argv: свыше ARG_MAX
+# `--argjson old "$MERGED"` даёт «jq: Argument list too long» (замер 229: sweep
+# nul_istochnika_153). Семантика слияния та же — jq складывает объекты: значение
+# правого перекрывает левое, порядок ключей — левый, затем новые из правого.
+MERGED="$(printf '%s' "$MERGED" | jq -c --argjson judges "$_judges" '. + $judges')"
+# Форма hooks.judgeSetup — argv-массив строк (Г-1). Сам ключ относится к потоку
+# 227; здесь — аддитивный контроль формы поверх его шва, второй читатель ключа
+# не заводится.
+_hook="$(jq -nc --slurpfile r "$REPO_JSON_FD" --slurpfile p "$PROJECT_JSON_FD" '
+ if ($r[0].hooks // {} | has("judgeSetup")) then {"hooks.judgeSetup":{value:$r[0].hooks.judgeSetup,origin:"repo"}}
+ elif ($p[0].defaults.hooks // {} | has("judgeSetup")) then {"hooks.judgeSetup":{value:$p[0].defaults.hooks.judgeSetup,origin:"project"}}
+ else {} end')"
+printf '%s' "$_hook" | jq -e 'all(.[]; (.value|type)=="array" and (.value|length)>0 and all(.value[]; type=="string" and (contains("\u0000")|not)))' >/dev/null || die_p 'hooks.judgeSetup: argv required'
+# Тот же шов: MERGED — через stdin (см. выше про ARG_MAX), слияние — то же.
+MERGED="$(printf '%s' "$MERGED" | jq -c --argjson hook "$_hook" '. + $hook')"
+
 _BAD_KIND_ROW="$(printf '%s' "$MERGED" | jq -r '
   if .contextPack and (.contextPack.value|type)=="object" and (.contextPack.value.rows|type)=="array"
   then (.contextPack.value.rows | to_entries[]
@@ -1200,7 +1259,14 @@ fi
 # делит по NUL, но execvp делит cmdline по whitespace/LF); сентинел `printf x;
 # ${VAR%x}"` режет ровно один завершающий LF — недостаточно для `z/ok.yml\n`
 # (теряет решающий байт). Поэтому — `readlink -f -z | IFS= read -r -d ''`.
-_CW_PATH_TMP=$(mktemp)
+# 229: временный файл резолвера — ВНУТРИ своей копии (TMPDIR по умолчанию —
+# <репозиторий>/tmp; запись вне копии нарушала бы изоляцию исполнителя).
+# Резолвер теперь зовёт и дверь замка из копии судьи, поэтому правило записи
+# действует и здесь. Недоступное хранилище — отказ, а не падение mktemp.
+TMPDIR="${TMPDIR:-$REPO_ABS/tmp}"
+mkdir -p -- "$TMPDIR" || die_p 'TMPDIR_UNWRITABLE'
+export TMPDIR
+_CW_PATH_TMP=$(mktemp) || die_p 'TMPDIR_UNWRITABLE'
 trap 'rm -f "$_CW_PATH_TMP"' EXIT
 
 # Один jq-фильтр по MERGED (рекомендация арбитра п.8): судит и печатает байты.

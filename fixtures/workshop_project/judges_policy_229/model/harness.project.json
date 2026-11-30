@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "repoId": "dev-harness",
+  "language": "bash",
+  "projectLayer": {
+    "version": "1",
+    "profilePath": "registry/harness-project.json"
+  },
+  "workflowPaths": {
+    "contracts": "contracts",
+    "verdicts": "verdicts",
+    "registry": "registry",
+    "fixtures": "fixtures",
+    "state": "."
+  },
+  "commands": {
+    "test": "true",
+    "build": "true",
+    "typecheck": "true",
+    "lint": "true"
+  },
+  "git": {
+    "canonicalRemote": "ssh://git@github.com/a3ka/dev-harness.git"
+  },
+  "ci": {
+    "workflow": "ci.yml"
+  },
+  "barriers": {
+    "mandatory": [],
+    "optional": []
+  },
+  "judges": {
+    "policy": "station"
+  }
+}
