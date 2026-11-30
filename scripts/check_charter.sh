@@ -385,6 +385,29 @@ NEXT_ID_LIB=1
 . "$SELF_DIR/next_id.sh"
 # shellcheck disable=SC1091
 . "$SELF_DIR/lib_registry.sh"
+# ШОВ ОКНА ПРИНЯТОЙ ИСТОРИИ (контракт 236, Б5/Б6): полномочный owner-импорт
+# освобождает пару «коммит-путь» — тем же швом, что и окно потребителей
+# (delivery_window/delivery_import в scripts/lib_zones.sh). Второй читатель
+# основания запрещён: отключение шва лишает полномочного импорта оба режима
+# устава (быстрый и --oracle) и окно потребителей.
+#
+# БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ОКНА (те же пробы, что и для lib_owner.sh
+# выше): без библиотеки основания импорта нет — пара не освобождается.
+if [ -f "$SELF_DIR/lib_zones.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_zones.sh"
+  # lib_zones.sh снимает `set -e` своим `set -uo pipefail` — возвращаем флаг,
+  # чтобы поведение импортирующих (check_zones, check_contract_frozen,
+  # check_staged, pre-push) не изменилось.
+  set -e
+else
+  delivery_main_sha()     { return 2; }
+  delivery_main_cached()  { return 2; }
+  delivery_window()       { return 2; }
+  delivery_import()       { return 1; }
+  delivery_import_pair()  { return 1; }
+  delivery_identity_exempt_sha() { return 1; }
+fi
 # Общая грамматика `--incr <кеш>` (контракт 083, инв. 6) — один источник
 # для всех четырёх чеков. INCR_NAME обязан быть задан ДО source.
 INCR_NAME=check_charter
@@ -498,6 +521,22 @@ grandfather_pair() {
 
 razreshil() {  # <коммит> <путь> → 0, если разрешение выдано ИМЕННО этим коммитом
   local c="$1" p="$2"
+
+  # ── ПОЛНОМОЧНЫЙ OWNER-ИМПОРТ (контракт 236, Б3/Б6) ──
+  # Пара (коммит, путь) может быть привезена полномочной owner-поставкой:
+  # поставка в ЖИВОМ main, принёсшая этот коммит, и строка разрешения в теле
+  # поставки называет ЭТОТ ЖЕ путь. Основание — ОДИН шов (delivery_import из
+  # scripts/lib_zones.sh); обход шва запрещён.
+  #
+  # Неизвестное основание (rc 2 — remote/объект недоступен) — НЕ освобождение:
+  # суд продолжается прежней грамматикой (пара без санкции остаётся без
+  # санкции). Освобождение даёт только rc 0.
+  if [ "${DELIVERY_IMPORT_INNER:-0}" != "1" ]; then
+    local delivery_main=""
+    if delivery_main="$(delivery_main_cached "$ROOT")"; then
+      delivery_import "$ROOT" "$c" "$p" "$delivery_main" && return 0 || :
+    fi
+  fi
 
   # ── НОСИТЕЛЬ ПОЛНОМОЧИЯ НЕ САМОАМНИСТИЯЕТСЯ (контракт 228, И5) ──
   # Решение, взятое ИЗ САМОГО registry/owner-overrides.tsv, не снимает защиту с
