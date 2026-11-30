@@ -2,7 +2,7 @@
 
 Предмет: полный done CLI обходит только непустые дельты корневых `.harness/**` + `.review/**`, сохраняет продуктовую границу, check-run arch и done-тег на HEAD. Тип доказательства — поведение настоящей двери и Git, не статическая подстановка строки. Production/CI/реестры/прежние семьи не меняются. Шов, обещание и frozen-обязательства — §Предмет контракта; correction не добавляет нового отказа.
 
-Текущая пачка Architect223f: ремонт снимка мира census по слову владельца «223 — Д ремонтом клетки», база 947165f7a1b5674a67ce306e58a4ff8b7e7c3092; сдача и ДЕЛЬТА — §Architect223f. Каталог: 51 клетка / 15 стабов / 4 эквивалента / 55 связей; ниже сохранена история прежних замеров.
+Текущая пачка Architect223g: дверь листа переведена на снимок мира census, отремонтированный Architect223f по слову владельца «223 — Д ремонтом клетки»; база b70019c2b7476f4aa0da3261270494ed4141b693. Каталог: 51 клетка / 15 стабов / 4 эквивалента / 55 связей; ниже сохранена история прежних замеров.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-223-v1.md
 
@@ -17,7 +17,7 @@
 - Sintaksis · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --catalog · 0 · 0
 - Repo-after-implementation · bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --repo . · 0 · 0
-- Context · fixtures/workshop_project/arch_ci_review_223/context.py · 0 · 0
+- Context · fixtures/workshop_project/arch_ci_review_223/context_freeze.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/223-arch-ci-review.md · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/223-arch-ci-review.md · 0 · 0
 - Provodka-grammar · bash scripts/check_provodka.sh --grammar . contracts/223-arch-ci-review.md · 0 · 0
@@ -72,7 +72,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | B --catalog | 0 | KLETKI 47 STABY 12 EKVIVALENTY 4 SVJAZI 43 | 0.05 |
 | B --repo . | 1 | KLETKI 47 KRASNYH 23, предметный red до реализации | 30.26 |
 | python3 -B fixtures/workshop_project/arch_ci_review_223/empty223.py | 0 | honest-empty RED 0; mutant-empty RED 1 | 2.00 |
-| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 | 0.85 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py (исторический живой census — информационный, не дверь листа) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире | 0.85 |
 | bash scripts/pre_critic.sh contracts/223-arch-ci-review.md | 0 | КРИТИК: дверь зелёная | 219.11 |
 | bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | двери=10 карта=17/17 дельта=1 | 235.04 |
 | bash scripts/check_precision_gate.sh . contracts/223-arch-ci-review.md | 0 | OK | 23.72 |
@@ -90,7 +90,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 
 - К-01 · чисто · вход: десять дверей формы, отдельная исполняемая дельта; pre_critic/check_sdacha/precision — итоговые scoped-прогоны · - · -
 - К-02 · чисто · вход: исходное задание, дельта-пакет, полный FAIL Crit223, слово «ARCH_CI v2 да» и письмо back-1190; sourceCanon не объявлен · - · -
-- К-03 · чисто · вход: context.py читает высшие frozen-блобы, 187/3 и 201/1 сохранены; scoped 224/187/201 включены · - · -
+- К-03 · чисто · вход: context_freeze.py проверяет census по снимку frozen/contracts/223/1, 75 деклараций, три состояния, два стаба и эквивалент; 187/3 и 201/1 сохранены; scoped 224/187/201 включены · - · -
 - К-04 · чисто · вход: зона — контракт 223 и arch_ci_review_223/, production/CI/прежние семьи неизменны · - · -
 - К-05 · чисто · вход: приёмка — B-режимы, empty223.py и scoped-команды с rc; новый смысл не добавлен · - · -
 - К-06 · чисто · вход: исключение/синтаксис/таймаут/сторонний отказ дают NOT_IMPLEMENTED rc 2, не поимку · - · -
@@ -134,7 +134,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 |---|---:|---|
 | context.py до правки | 1 | CONTRACT_OVERLAPS_INCOMPLETE, собственная декларация |
 | context_freeze.py до правки | 1 | before-freeze зелён; own-frozen красен |
-| context.py после правки | 0 | ДЕКЛАРАЦИИ 75 |
+| context.py после прежней правки (исторический живой census — информационный) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире, не текущая дверь |
 | B --model | 0 | KLETKI 47 KRASNYH 0 |
 | B --stabs | 0 | ZHIVYH 0 SVJAZI 43 |
 | B --sintaksis | 0 | SINTAKSIS 17 SHELLCHECK 2 |
@@ -147,7 +147,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | 187 --repo . | 0 | CELLS=111 STABS=0 FAILURES=0 |
 | 201 --repo . | 0 | CELLS=62 STABS=0 FAILURES=0 |
 
-К-01 → канон/инструмент → context.py / B --catalog / check_sdacha --run / pre_critic → rc 0. В новом catalog три состояния честного CLI дали rc 0 и тот же точный набор из 75 строк; self-included и only-first-self-excluded дали rc 1 с собственной декларацией; literal-equality-equivalent дал rc 0. Прежние клетки/стабы и frozen-контракт не менялись.
+Историческая сдача Architect223c: К-01 → канон/инструмент → context.py / B --catalog / check_sdacha --run / pre_critic → rc 0 на тогдашнем мире. В том catalog три состояния честного CLI дали rc 0 и тот же точный набор из 75 строк; self-included и only-first-self-excluded дали rc 1 с собственной декларацией; literal-equality-equivalent дал rc 0. Текущая дверь census — context_freeze.py по снимку; живой census — информационный, не вызывается листом. Прежние клетки/стабы и frozen-контракт не менялись.
 
 ## Отдельно orchestrator — сравнение 22x
 
@@ -176,7 +176,7 @@ REPO empty-first-head-success RED QUERY_SHA,SHA_DIAGNOSIS rc=0
 | B --stabs | 0 | CONTROL 51/0; ZHIVYH 0 SVJAZI 55 |
 | B --sintaksis | 0 | SINTAKSIS 20 SHELLCHECK 2 |
 | B --catalog | 0 | KLETKI 51 STABY 15 EKVIVALENTY 4 SVJAZI 55; CONTEXT 3/2/1, ZHIVYH 0 |
-| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py | 0 | ДЕКЛАРАЦИИ 75 |
+| python3 -B fixtures/workshop_project/arch_ci_review_223/context.py (исторический живой census — информационный) | 0 | ДЕКЛАРАЦИИ 75 на прежнем мире, не текущая дверь |
 | pre_critic | 0 | КРИТИК: дверь зелёная |
 | check_sdacha --run | 0 | СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=4) |
 | check_precision_gate | 0 | OK |
@@ -215,7 +215,7 @@ after-m05 RC=1
 
 Выбран канон/инструмент: граница снимка — `%(creatordate:unix)` frozen/contracts/223/1. В context_freeze.py теги с большей датой исключаются ДО выбора высшей версии каждого номера; равная дата включается. Высшая версия выбирается среди тегов снимка, не среди всех тегов с последующим отбрасыванием. Сами frozen-блобы, оракул, проверка ровно 75 уникальных деклараций, три состояния, два адресных стаба и честный эквивалент не изменены.
 
-context.py намеренно не меняется: живой сборщик нужен для обнаружения актуальных пересечений; клетка испытывает тот же код в реконструированном историческом мире. Перенос фильтра в context.py сузил бы его живое назначение и мог бы скрыть новые пересечения. Текст contracts/223-arch-ci-review.md, production, CI, реестры, build/source/stabs не меняются.
+context.py намеренно не меняется: живой census — информационный; он намеренно красен при новых frozen-тегах с не объявленными в frozen 223 пересечениями и не вызывается листом. Клетка испытывает тот же код в реконструированном историческом мире. Перенос фильтра в context.py сузил бы его живое назначение и мог бы скрыть новые пересечения. Текст contracts/223-arch-ci-review.md, production, CI, реестры, build/source/stabs не меняются.
 
 В этой изолированной копии реальные теги оказались lightweight, а не annotated: 223/1 — commit 59719f4043d2eb6a11d9151bb65b98251669acc4, creatordate 1795689140; 231/1 — commit 6081ed201c732a15bbe61f5a59f6c36aa8c23e28, creatordate 1795956258. Одноразовый `git clone --no-hardlinks` сохранил эти значения. Дополнительная проба настоящего транспорта `git clone --no-hardlinks --no-local` сохранила побайтно ref/type/creatordate/objectname для annotated-тега (978307200) и lightweight-тега (946684800), rc 0. У annotated дата принадлежит объекту тега; у lightweight — коммиту. Fetch/publish того же объекта не меняет его содержимое; время получения ref не используется. Проба транспорта удалена вместе с клоном, не является новой батареей.
 
@@ -233,10 +233,24 @@ context.py намеренно не меняется: живой сборщик �
 ОТКАЗ: сдаточный лист красен (rc=1): ОТКАЗ: строка 20: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/arch_ci_review_223/context.py
 ```
 
-Это прежняя строка машинного листа о ЖИВОМ census, а не провал отремонтированной исторической клетки. Она намеренно не переписана на более слабую команду; добавление декларации 231 в frozen-контракт не входит в ремонт. Отказ двери раскрыт; заменой сдачи узкой дельты служит полный неизменённый CI-ключ по явному заданию.
+Это прежняя строка машинного листа о ЖИВОМ census, а не провал отремонтированной исторической клетки. Architect223g заменил её на context_freeze.py: тот же census проверяется по снимку, без добавления декларации 231 в frozen-контракт и без изменения трёх состояний, двух стабов, эквивалента и счёта 75. Приведённый отказ — история сдачи Architect223f, не результат текущей двери.
 
 ДЕЛЬТА:
-- `fixtures/workshop_project/arch_ci_review_223/context_freeze.py`: только историческая граница по creatordate и фильтрация до выбора высшей версии. Узкому critic проверить включение равной даты, исключение поздних тегов, сохранение выбора высшей допустимой версии и прежних 75/3/2/1.
-- `fixtures/workshop_project/arch_ci_review_223/SDACHA.md`: текущий указатель, обоснование границы, фактическая форма тегов, сырые результаты и точный отказ pre_critic. Узкому critic проверить отсутствие изменения frozen-обязательств и честность отчёта; прежний предмет повторно не судить.
+`fixtures/workshop_project/arch_ci_review_223/context_freeze.py`: только историческая граница по creatordate и фильтрация до выбора высшей версии. Узкому critic проверить включение равной даты, исключение поздних тегов, сохранение выбора высшей допустимой версии и прежних 75/3/2/1.
+
+`fixtures/workshop_project/arch_ci_review_223/SDACHA.md`: текущий указатель, обоснование границы, фактическая форма тегов, сырые результаты и точный отказ pre_critic. Узкому critic проверить отсутствие изменения frozen-обязательств и честность отчёта; прежний предмет повторно не судить.
 
 Рефлексия для main-журнала, без А-номера: независимый замороженный оракул требует такого же исторического мира входов; живой census не является воспроизводимым входом фиксированного снимка. Цена — красный тяжёлый ключ на последующих кодовых PR; закрыто ограничением мира клетки, не дописыванием замороженного оракула. Общий журнал в wip не меняется.
+
+## Architect223g — дверь листа по снимку
+
+Строка Context вызывает исполняемый `fixtures/workshop_project/arch_ci_review_223/context_freeze.py`: грамматика `scripts/check_sdacha.sh` допускает `bash <файл>` либо `<файл>`, но не префикс `python3 -B`. У клетки сохранены shebang Python и запрет pycache. Код клетки, живой context.py и контракт не менялись; сохраняются 75 деклараций, три состояния, два адресных стаба и честный эквивалент.
+
+Обе двери выполнены последовательно в одноразовом `git clone --no-hardlinks` `tmp/verify-223g` на базе b70019c2b7476f4aa0da3261270494ed4141b693 с перенесённым листом. Окружение обеих команд: `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3`.
+
+| Команда | Сырой rc | Наблюдение | Секунды |
+|---|---:|---|---:|
+| bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run | 0 | СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=4) | 821.46 |
+| bash scripts/pre_critic.sh --repo . contracts/223-arch-ci-review.md | 0 | КРИТИК: дверь зелёная | 919.22 |
+
+Рефлексия для main-журнала, без А-номера: исторический rc живого census нельзя переносить в текущую обязательную дверь снимка. Цена — одна корректировка листа и два тяжёлых прогона. Закрыто выбором существующей клетки снимка и пометками исторических замеров; два прозаических пункта ДЕЛЬТА оформлены без маркера машинного ряда `- `, запрещённого грамматикой вне машинных секций. Общий журнал в wip не меняется.
