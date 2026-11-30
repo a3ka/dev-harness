@@ -106,6 +106,13 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const CFG_PATH = join(HERE, '..', '..', 'config', 'agent_models.json');
 // Дверь предмета — ТОЖЕ по расположению расширения (инвариант 1), не по env.
 const DOOR_PATH = join(HERE, '..', '..', 'scripts', 'zamok_predmeta.sh');
+// Дверь closure-слоя (контракт 235 «ZAKRYT-SPAWN») — ТОЖЕ по расположению
+// расширения (тот же пин, что у двери предмета): closure-слой развёрнут ТОГДА,
+// когда дверь в установке есть. Двери в установке нет — closure-слоя в этой
+// установке нет (ровно как предметного слоя, чья дверь тоже смотрится по
+// расположению), вердикт алфавита 104 и предметный суд остаются в силе.
+// Дверь ЕСТЬ, но не отвечает — fail-closed блок стража, не тихий пропуск.
+const CLOSED_DOOR_PATH = join(HERE, '..', '..', 'scripts', 'check_closed_subject.sh');
 
 type Block = { block: true; reason: string };
 
@@ -394,6 +401,33 @@ export default function register(pi: unknown): void {
       const verdict = judgeTaskInput(call.input, alphabet);
       if (verdict !== undefined) return verdict;
       // [ZAMOK140] начало блока вызова двери
+      // [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И3): предмет,
+      // адресованный закрытому номеру, не начинается ни одной ролью — ни
+      // рабочим, ни судьёй, ни особым процессом. Проверка идёт ПЕРВОЙ: до
+      // создания event/state и до особого прохода PROCESS-EKRANY, поэтому
+      // отказ одного закрытого item закрывает весь batch и не оставляет
+      // частичного START. Общая дверь — установочная (scripts/
+      // check_closed_subject.sh рядом с расширением — тот же пин по
+      // расположению, что у алфавита 104 и у двери предмета); сведения о
+      // закрытии берутся из СВОЕГО проекта (каталог вызова), а не из
+      // установки и не из чужого проекта. Строка SUBJECT вне грамматики
+      // [0-9]{3} — не адресация закрытого предмета: прежние отказы грамматики
+      // остаются в силе (шаг continue), обходом они не становятся.
+      // closure-слой развёрнут ТОГДА, когда дверь в установке есть (пин по
+      // расположению, как у двери предмета); двери нет — слоя в этой
+      // установке нет, остальные слои остаются в силе.
+      if (existsSync(CLOSED_DOOR_PATH)) {
+        for (const item of taskItems(call.input)) {
+          const subjects = item.task.match(/^SUBJECT=[0-9]{3}$/gm) ?? [];
+          if (subjects.length !== 1) continue; // old grammar gates remain authoritative
+          const subject = subjects[0].slice(8);
+          const closed = spawnSync('bash', [CLOSED_DOOR_PATH,
+            '--repo', process.cwd(), '--subject', subject], { encoding: 'utf8' });
+          if (closed.error || closed.signal || closed.status === null || closed.status === 2)
+            return { block: true, reason: 'ОТКАЗ: страж закрытия сломан (fail-closed)' };
+          if (closed.status !== 0) return { block: true, reason: firstLine(closed.stderr ?? '') };
+        }
+      }
       // Предметный суд (контракт 140, инвариант 1) — ПОСЛЕ алфавита 104:
       // алфавит не прошёл — вызова двери нет (семантика 104 не ослаблена).
       // Корни состояний — из ЖИВОГО ctx сессии omp; дверь — по расположению
