@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""223: highest frozen blobs and literal overlap declarations, no repository edits."""
+"""223: snapshot census by default; --live/--write use all highest frozen blobs."""
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from context_world import frozen_refs
 
 ROOT = Path(__file__).resolve().parents[3]
 SUBJECT = '223'
@@ -20,9 +23,9 @@ def git(*args):
                           capture_output=True, text=True).stdout.strip()
 
 
-def census():
+def census(live=False):
     tags = {}
-    for ref in git('for-each-ref', '--format=%(refname:short)', 'refs/tags/frozen/contracts/').splitlines():
+    for ref in frozen_refs(ROOT, SUBJECT, live=live):
         match = re.fullmatch(r'frozen/contracts/([0-9]{3})/([0-9]+)', ref)
         if match:
             n, v = match.groups()
@@ -62,7 +65,7 @@ def census():
 
 
 def main():
-    declarations, sources = census()
+    declarations, sources = census(live=sys.argv[1:] in (['--live'], ['--write']))
     for tag, sha, path, lines in sources:
         print('ИСТОЧНИК', tag, sha, path)
         print('\n'.join(lines))
@@ -80,4 +83,13 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print('NOT_IMPLEMENTED: CONTEXT223: ' + str(error), file=sys.stderr)
+        sys.exit(2)
+    except RuntimeError as error:
+        if str(error).startswith('MISSING_SNAPSHOT_TAG '):
+            print('NOT_IMPLEMENTED: CONTEXT223: ' + str(error), file=sys.stderr)
+            sys.exit(2)
+        raise
