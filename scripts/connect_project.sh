@@ -106,7 +106,10 @@ ORCH_MODEL="$(jq -er '.roles.orchestrator as $r | .tiers[$r].model as $m | .mode
 # и пара WORKTREE=/BRANCH= в его задание. Повторная выдача того же <автор> —
 # существующий worktree, без дублирования (И-7).
 mkdir -p "$PSTATE/bin"
-if [ ! -e "$PSTATE/bin/subagent-pin.sh" ]; then
+# [235] Хелпер пина переписывается КАЖДЫЙ раз: копия прежнего ядра (без
+# допуска закрытия) обходным путём оставаться не должна. Обновляется копия
+# хелпера ядра, а не .harness/** продукта; выданный worktree и пин прежние.
+if true; then
   {
     printf '#!/usr/bin/env bash\n'
     printf '# 136: пин субагента сессии проекта (НАБЛ-П11). Usage: subagent-pin.sh <NNN> <avtor>\n'
@@ -114,6 +117,14 @@ if [ ! -e "$PSTATE/bin/subagent-pin.sh" ]; then
     printf '[ $# -eq 2 ] || { printf "subagent-pin ОТKAZ: NNN avtor\\n" >&2; exit 2; }\n'
     printf 'BASE="${S136_PSTATE_BASE:-$HOME/dev-harness-projects}/%s"\n' "$PID"
     printf 'WT="$BASE/wt/wip-$1-$2"; BR="wip/$1/$2"\n'
+    # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): пин субагента
+    # по закрытому номеру не выдаётся. Общая дверь — та же установочная, что у
+    # прочих входов (scripts/check_closed_subject.sh ядра), и сведения о
+    # закрытии берутся из СВОЕГО проекта (--repo), а не из установки.
+    printf '_closed_gate="%s/scripts/check_closed_subject.sh"\n' "$HERE"
+    printf '[ -r "$_closed_gate" ] || _closed_gate="$(git rev-parse --show-toplevel 2>/dev/null)/scripts/check_closed_subject.sh"\n'
+    printf '[ -r "$_closed_gate" ] || { printf "subagent-pin NOT_IMPLEMENTED: нет общей двери закрытия предмета\\n" >&2; exit 2; }\n'
+    printf 'bash "$_closed_gate" --repo "%s" --subject "$1" || exit $?\n' "$KOREN"
     printf 'mkdir -p "$BASE/wt"\n'
     printf '[ -e "$WT" ] || git -C "%s" worktree add -q -b "$BR" "$WT" || { printf "subagent-pin OTKAZ: worktree\\n" >&2; exit 1; }\n' "$KOREN"
     printf 'printf "WORKTREE=%%s\\nBRANCH=%%s\\n" "$WT" "$BR"\n'
