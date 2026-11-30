@@ -1,6 +1,8 @@
-accept
-OBJECT=c1a83c1ad4acf7b4fb2c69f4a505202232cf8c37
-СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=adversary; вызов=2 (scoped; по дельте Architect223c + CI); сессия=Adv223b; модель-факт=openai-codex/gpt-6.1-terra; автор Impl223 — minimax/MiniMax-M3; предыдущий=archive/223/adversary-v1-fail-3deff003a.
+FAIL
+OBJECT=867aaad7117a73f97f4fcbf9ef4b9124c2df46e2
+СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=adversary; вызов=3 (scoped Adv3; R-0334, SANKCIJA 14:03Z; ремонт census по арбитражу 0976a866c; критик вызова 5 accept 419e9494a); сессия=Adv223c
+
+Предыдущая шапка вызова 2: accept; OBJECT=c1a83c1ad4acf7b4fb2c69f4a505202232cf8c37; роль=adversary; вызов=2; сессия=Adv223b.
 
 Счёт: первый вызов полный FAIL, этот второй и последний scoped, арбитражей нет. `scripts/models_actual.sh --tsv --bind` подтверждает разные сессии и модели. SourceCanon и архитектурная модель 188 не объявлены. Область повтора — два прежних блока, дельта census и CI и зависимые регрессы, не полный повтор. CI на OBJECT подтверждён: `gh run list --commit c1a83c1ad4acf7b4fb2c69f4a505202232cf8c37` → run 45823227176 completed/success; `gh pr checks 1447` показывает ci l4 pass с семьёй 223, остальные обязательные проверки pass, vorota skipping. Предыдущий CI был незавершён, теперь порядок допуска подтверждён.
 
@@ -85,3 +87,78 @@ bash scripts/check_sdacha.sh "$PWD" contracts/223-arch-ci-review.md --run    rc=
 bash scripts/pre_critic.sh contracts/223-arch-ci-review.md           rc=0 КРИТИК: дверь зелёная
 ```
 Полные пути соседних семейств: `fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh`, `fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh`, `fixtures/workshop_project/done_dver_soderzhatelnaja_201/red_done_dver_201.sh`. Изменения ci.yml относительно прежнего OBJECT находятся только между маркерами GENERATED CI JOBS; генератор подтвердил соответствие реестру. `pre_judge.sh verdict --repo <своя копия> --file <абсолютный вердикт>` rc 0 `VERDICT_BRANCH=wip/223/adversary`.
+
+## Вызов 3 — Adv223c, scoped ремонт census
+
+ПРОИСХОЖДЕНИЕ: дельта ремонта общего отбора и selftest. КЛАСС: К-08/К-09. Область — только исторический census/default/live, его Git-входы и CI; ARCH_CI и чужие семьи не пересуждались. Основание вызова и независимость переданы оркестратором; sourceCanon и архитектурная модель 188 не объявлены.
+
+### БЛОКИРУЕТ — лексическое сравнение версий не различается батареей
+
+ОБЯЗАТЕЛЬСТВО: арбитраж 0976a866c, Б-1 п. 2: после фильтра по дате выбирать высшую **числовую** версию каждого чужого контракта; настоящий источник и все его пересечения; контракт 223 строка приёмки Context. Источник входа — обычный реальный Git-тег версии 10, разрешённая числовая версия и исторический момент до 223/1. Источник ошибочного механизма — замена уже существующего числового сравнения в `context.py`: `int(v) > tags[n][0]` на `v > str(tags[n][0])`, при сохранении остальной реализации. Это не специально добавленный фильтр.
+
+ОБХОД: на обычном полном наборе тегов OBJECT `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` с единственной указанной заменой дал rc 0, `CONTEXT KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0`. Самотест реконструирует для каждого чужого номера только одну высшую версию, поэтому на соревнующихся версиях испытуемый код не испытывается. Это отдельная дыра от принятого остатка о произвольной злонамеренной программе: сбой возникает в замене существующего числового сравнения на строковое, предусмотренный сценарий разных версий.
+
+СОСТОЯНИЕ и воспроизведение: в отдельном `git clone --no-hardlinks` с тегами OBJECT к `contracts/002-*.md` добавлена строка `ЗОНА implementer: scripts/done_contract.sh`, только этот файл закоммичен с `GIT_AUTHOR_DATE='@946684800 +0000' GIT_COMMITTER_DATE='@946684800 +0000'`; на коммит создан настоящий annotated `frozen/contracts/002/10` с той же tagger date. Имеющиеся 002/1…7 и 223/1 не переставлены. Это реконструкция возможного исторического мира, не утверждение, что такой ref опубликован на origin сегодня. На одном и том же мире:
+
+```
+python3 -B fixtures/workshop_project/arch_ci_review_223/context.py
+honest RC 1 SOURCE frozen/contracts/002/10
+ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 002 только пути SHA*, остальные гейты сохранены
+RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
+# единственная замена int(v) > tags[n][0] на v > str(tags[n][0])
+python3 -B fixtures/workshop_project/arch_ci_review_223/context.py
+lexical RC 0 SOURCE frozen/contracts/002/7
+NEW [] ERROR []
+```
+
+Честный код здесь правильно отказывает; достигнутая ложная зелень относится к мутанту, а не к честному коду. Проверяемое закрывающее свойство — в одном Git-мире не менее двух конкурирующих допустимых числовых версий, включая переход через 9/10, с независимым ожидаемым источником и отличающимся пересечением. Исторические метаданные и изменённые refs не принимаются как доказательство канонического origin; тестируют заявленную операцию выбора.
+
+### Остатки — атакованы до интерпретации
+
+ОСТАТОК: К-16 — укусил, не блок: удаление реально доступного `frozen/contracts/224/1` в клоне после `git fetch --tags origin`: `python3 -B .../context.py` до rc 0 `ДЕКЛАРАЦИИ 75`, источник 224/1; после rc 0 `ДЕКЛАРАЦИИ 74`, источника 224 нет. `python3 -B .../context_freeze.py` после удаления rc 1 `CONTEXT before-freeze RED rc=0`. Изменение состава refs прямо названо и принято арбитражем; CI-клетка заметила потерю, но самостоятельная дверь Context нет. Это не новый блок.
+
+ОСТАТОК: К-08 — укусил: указанная выше замена числового сравнения на лексическое, самотест rc 0; отличающий Git-мир даёт 1 против 0. Это не огульное требование отлавливать любую злонамеренную программу: операция и нормальный диапазон версий явно обещаны.
+
+### Независимые поодиночке мутации
+
+Все мутации только в одноразовом полном клоне, между прогонами исходные bytes `context.py` и `context_world.py` восстанавливались; команда `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py`:
+
+| Подмена | Сырой rc | Наблюдение |
+|---|---:|---|
+| сравнение версий строками вместо числа | 0 | пропущена, KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0 |
+| default всегда live | 1 | missing-snapshot RED rc=0 |
+| helper возвращает пустой массив | 1 | before-freeze RED rc=1 |
+| missing-snapshot exit 2 заменён exit 0 | 1 | missing-snapshot RED rc=0 |
+| --write использует snapshot, не live | 1 | отказ в later-date после проверки записи |
+| `>` на `>=` | 1 | equal-date-annotated RED rc=0 |
+| фильтр времени выключен | 1 | before-freeze RED rc=1; общий helper изменил подготовку мира, не приписывается конкретной границе |
+| дата 223/999 вместо 223/1 | 2 | отсутствующий тег при подготовке, NOT_IMPLEMENTED; это не предметная поимка |
+| имя git заменено отсутствующим бинарём | 2 | NOT_IMPLEMENTED No such file; не успех и не предметная поимка |
+| зашитый cutoff 1795689140 | 1 | own-highest-frozen RED rc=1 |
+| удалено исключение SUBJECT | 1 | own-frozen RED rc=1 |
+
+Позитивный контроль на честном полном клоне: `context.py` rc 0, 75; `context.py --live` rc 1, 76 и CONTRACT_OVERLAPS_INCOMPLETE; `context_freeze.py` rc 0, 7/5/2/0, включая честные эквиваленты. Отдельный tagged git-world для /10 демонстрирует оба настоящих исхода выше. Внутренняя статистика `ZHIVYH 0` относится только к пяти предусмотренным стабам, а не всем ошибкам; общий helper используется и для подготовки исходных refs, поэтому при его мутации отказ на подготовке не доказывает различение испытуемой границы.
+
+### Чистый checkout и CI
+
+`.github/workflows/ci.yml` job `ci`, matrix `l5`: `actions/checkout@v4`, `fetch-depth: 0`, `fetch-tags: true`; ключ 223 первый, runner читает `registry/ci-steps.tsv` и исполняет реальную цепочку. Это конфигурация с тегами, а не checkout `--no-tags`. Клон `git clone --no-hardlinks --no-tags` на OBJECT: прямая дверь `context.py` rc 2 `NOT_IMPLEMENTED: CONTEXT223: MISSING_SNAPSHOT_TAG frozen/contracts/223/1`; `context_freeze.py` rc 2, `invalid object name frozen/contracts/223/1^{commit}`. Затем `git fetch --tags origin`: тег 223/1 получен и честный `context_freeze.py` rc 0 7/5/2/0. Отсутствие тегов само по себе не доказывает поломку актуальной GitHub job с `fetch-tags: true`.
+
+В независимом чистом `git clone --no-hardlinks --no-tags` целиком выполнен `TMPDIR=<вне клона> bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest`: сырой rc 2, замер 294 с; REPO/MODEL/CONTROL 51/0, ZHIVYH 0 SVJAZI 55, затем `NOT_IMPLEMENTED: ARCH223: COMMAND ... context_freeze.py ... invalid object name 'frozen/contracts/223/1^{commit}'`; `lane: отказ ключа ... (rc=2)`. Tagless вариант действительно красен, но конфигурация настоящего l5 теги явно получает.
+
+В отдельном полном `git clone --no-hardlinks` на OBJECT внесена только строковая замена числового сравнения. `TMPDIR=<вне клона> bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest` на мутанте rc 0, замер 310 с: REPO/MODEL 51/0, `ZHIVYH 0 SVJAZI 55`, `CONTEXT KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0`, `SINTAKSIS 20 SHELLCHECK 2`. Это полный CI-ключ, включая shellcheck. Честный положительный контроль: в другом чистом клоне после `git fetch --tags origin` и восстановления временно удалённого 224/1 та же команда rc 0, 303 с; те же 51/0, 55, 7/5/2/0, SINTAKSIS 20 SHELLCHECK 2.
+
+Дополнительный настоящий Git-мир с двумя annotated 002/11 и 003/11 в точную epoch 223/1: честный CLI rc 1, выбрал оба /11; с двумя lightweight 002/12 и 003/12 на сам commit 223/1 — rc 0, выбрал оба /12. Содержимое контрактов у пар разное; это не идентичные контроли rc. Операционные отказы проверены раздельно в helper: команда `false` возвращает status 1 → selftest rc 2 `NOT_IMPLEMENTED ... non-zero exit status 1`; несуществующее имя git → selftest rc 2 `No such file or directory`, а не успех.
+
+Для точного воспроизведения мира версий в одноразовом полном клоне на OBJECT (учётные данные и даты относятся только к синтетическому Git):
+
+```sh
+python3 -c 'from pathlib import Path; p=next(Path("contracts").glob("002-*.md")); p.write_text(p.read_text()+"\nЗОНА implementer: scripts/done_contract.sh\n")'
+git add contracts/002-approval-mode-steward.md
+env GIT_AUTHOR_DATE='@946684800 +0000' GIT_COMMITTER_DATE='@946684800 +0000' git -c user.name=adversary -c user.email=adversary@dev-harness.local commit -m 'version test'
+env GIT_COMMITTER_DATE='@946684800 +0000' git -c user.name=adversary -c user.email=adversary@dev-harness.local tag -a frozen/contracts/002/10 -m 'version test'
+python3 -B fixtures/workshop_project/arch_ci_review_223/context.py
+# затем заменить в context.py только int(v) > tags[n][0] на v > str(tags[n][0])
+python3 -B fixtures/workshop_project/arch_ci_review_223/context.py
+```
+
+Мутация тестируется на обычном наборе refs без искусственного /10; мир с /10 отдельно выявляет наблюдаемое расхождение. Никакое утверждение о времени реальной публикации /10 не требуется: обе реализации получают один и тот же допустимый набор Git-объектов и обязаны одинаково применять заявленный отбор по метаданным.
