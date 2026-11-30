@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Scoped 234 correction evidence; run before and after the battery repair."""
+import argparse
+import copy
+import json
+import sys
+import build
+import probe
+
+BACK=(build.TABLO,"tokens('back', txt)","txt.count('Complior-back')")
+
+def main():
+ ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); a=ap.parse_args()
+ if a.back_attack:
+  result=probe.execute(build.ROOT,True,list(probe.CELLS),BACK)
+  print('MUTATION back configured tokens -> legacy literal; KLETKI',len(result),'KRASNYH',sum(not x for x in result.values()))
+  return int(not all(result.values()))
+ import audit_source
+ canonical=audit_source.snapshot()
+ # JSON key order and escaping are not semantically significant.
+ equivalent=json.loads(json.dumps(canonical,sort_keys=True,ensure_ascii=True))
+ audit_source.validate(catalog=equivalent)
+ print('AUDIT equivalent JSON GREEN')
+ for name,blob,catalog in (
+  ('changed-source',audit_source.PATH.read_bytes()+b'\n',canonical),
+  ('omitted-selected-line',None,{**canonical,'lines':[r for r in canonical['lines'] if r['line']!=31]}),
+  ('omitted-residual-line',None,{**canonical,'lines':[r for r in canonical['lines'] if r['line']!=16]}),
+  ('changed-source-pin',None,{**canonical,'sha256':'0'*64}),
+ ):
+  try: audit_source.validate(data=blob,catalog=catalog)
+  except ValueError as e: print('AUDIT',name,'RED',str(e))
+  else: raise RuntimeError('AUDIT_MUTATION_ALIVE '+name)
+ return 0
+
+if __name__=='__main__':
+ try: raise SystemExit(main())
+ except Exception as e: print('NOT_IMPLEMENTED:',e,file=sys.stderr); raise SystemExit(2)
