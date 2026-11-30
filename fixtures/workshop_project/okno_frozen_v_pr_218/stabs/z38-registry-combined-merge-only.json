@@ -1,1 +1,0 @@
-{"name":"z38-registry-combined-merge-only","file":"pr_window.sh","old":"if [ -n \"$main_parent\" ]; then\n","new":"if false; then\n","cells":["charter-history-registry-merge-denied-explicit-cache","frozen-history-registry-merge-denied-explicit"]}
