@@ -28,7 +28,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - Catalog · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --model · 0 · 0
 - Mutations · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --stabs · 0 · 0
-- Red-before · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 1 · 1
+- Red-posle · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 0 · 0
 - Context · fixtures/workshop_project/okna_istorii_236/context.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/236-okna-istorii.md · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/236-okna-istorii.md · 0 · 0
