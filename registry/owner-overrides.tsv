@@ -135,6 +135,7 @@ check_zones/mint	fd81f057a709e1a7751bda285022fbd522c6f747	registry/contracts.tsv
 check_zones/process	056be22d116da8f0e26b155534f16b7d7e2f969a	registry/plan.tsv	*	R-0114	never
 check_zones/process	0678a94962bd86aaea6d79883e02dd9dd56087a6	*	*	R-0114	never
 check_zones/process	0bf2fecf58ed5e74cfa42b257d0877a8efc2743d	contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md	*	R-0114	never
+check_zones/process	0e98f2f3a4bd414a02b17b1f10226c0e46460d89	.harness/fixtures/stend/readiness-149.md	*	R-0330	never
 check_zones/process	1571fb7a732816068ee4de0b2b5afc5939557239	config/done_forms.json	*	R-0212	never
 check_zones/process	1571fb7a732816068ee4de0b2b5afc5939557239	config/done_forms.schema.json	*	R-0212	never
 check_zones/process	18194d4ca97397bdd6420488363068941d73e2c9	config/done_forms.json	*	R-0270	never
