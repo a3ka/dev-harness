@@ -39,6 +39,12 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 . "$SELF_DIR/lib_zones.sh"
+# КОНТРАКТ 168: разбор журнала изменений общих механизмов и резолвер путей
+# профиля живут в scripts/next_id.sh — подключаем ЯВНО (lib_zones.sh тянет его
+# лениво, а гейту 168 нужен доступ при любом раскладе).
+NEXT_ID_LIB=1
+# shellcheck disable=SC1091
+. "$SELF_DIR/next_id.sh" 2>/dev/null || true
 
 usage() {
   cat >&2 <<USAGE
@@ -172,6 +178,48 @@ while IFS= read -r sha; do
     exit 1
   fi
 done < <(g rev-list "$range")
+
+# ── КОНТРАКТ 168: ИЗВЕЩЕНИЕ О НЕПРИЗНАТЫХ ИЗМЕНЕНИЯХ ОБЩИХ МЕХАНИЗМОВ ─────
+# Изменённый общий скрипт, который проект объявил используемым, обязан иметь
+# запись в журнале станции: с тем же именем script И с номером ИЗМЕНЯЕМОГО
+# контракта (совпадение только с исторической строкой другого контракта не
+# засчитывается). Кандидат — из РЕАЛЬНОГО git-диапазона ветки, не из строки
+# задания. Проверка стоит ДО первого изменения Git: HEAD, теги, индекс и
+# дерево целевого репозитория остаются как были.
+#
+# Станция здесь — сам целевой репозиторий (land_agent приземляет ветку в
+# станцию): журнал и индекс зарегистрированных проектов лежат в его
+# registry/. Разбор — ЕДИНЫЙ, в scripts/next_id.sh.
+_pm_changed=()
+while IFS= read -r _pm_path; do
+  [ -n "$_pm_path" ] || continue
+  case "$_pm_path" in scripts/*.sh) _pm_changed+=("$_pm_path") ;; esac
+done < <(g diff --name-only "main...$tip_sha" 2>/dev/null)
+if [ "${#_pm_changed[@]}" -gt 0 ]; then
+  if ! declare -F project_mechanism_notices >/dev/null 2>&1; then
+    printf 'NOT_IMPLEMENTED: разбор журнала изменений общих механизмов недоступен (scripts/next_id.sh)\n' >&2
+    exit 2
+  fi
+  if ! command -v jq >/dev/null 2>&1; then
+    printf 'NOT_IMPLEMENTED: нет jq — профильные пути не разрешить\n' >&2
+    exit 2
+  fi
+  _pm_paths="$(project_paths_resolve "$ROOT" 2>/dev/null)" || _pm_paths=""
+  _pm_registry="$(printf '%s' "$_pm_paths" | jq -r '.registry // empty' 2>/dev/null || true)"
+  unset _pm_paths
+  _pm_nnn="$(_pm_contract_number "$ROOT" "$branch_arg" || true)"
+  if [ -z "$_pm_registry" ] || [ -z "$_pm_nnn" ]; then
+    printf 'NOT_IMPLEMENTED: предмет контракта приземления не определён (профиль/заморозка)\n' >&2
+    exit 2
+  fi
+  _pm_rc=0
+  project_mechanism_notices gate "$ROOT" "$ROOT" "$_pm_registry" "$_pm_nnn" "${_pm_changed[@]}" || _pm_rc=$?
+  if [ "$_pm_rc" -ne 0 ]; then
+    exit "$_pm_rc"
+  fi
+  unset _pm_registry _pm_nnn
+fi
+unset _pm_changed
 
 # Замороженные теги (И-3): ДО merge фиксируем blob-имена всех frozen/* файлов, чтобы после
 # merge убедиться, что они НЕ изменились. Побайтовая сверка с блобом высшей заморозки — то же,
