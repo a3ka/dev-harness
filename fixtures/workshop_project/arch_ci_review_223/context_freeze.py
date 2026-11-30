@@ -44,8 +44,18 @@ def main():
     expected = sorted(line for line in contract.splitlines() if line.startswith('ПЕРЕСЕЧЕНИЕ '))
     if len(expected) != 75 or len(set(expected)) != 75:
         raise RuntimeError('CONTEXT_CANON_NOT_75')
+    # Снимок census на момент 223/1, без позднейших заморозок.
+    # creatordate хранится в объекте тега (коммита для lightweight-тега);
+    # публикация и fetch того же объекта не сдвигают границу снимка.
+    snapshot = int(git(ROOT, 'for-each-ref', '--format=%(creatordate:unix)',
+                       f'refs/tags/frozen/contracts/{SUBJECT}/1'))
     latest = {}
-    for tag in git(ROOT, 'tag', '-l', 'frozen/contracts/*').splitlines():
+    for entry in git(ROOT, 'for-each-ref',
+                     '--format=%(refname:short) %(creatordate:unix)',
+                     'refs/tags/frozen/contracts/').splitlines():
+        tag, created = entry.split()
+        if int(created) > snapshot:
+            continue
         match = re.fullmatch(r'frozen/contracts/([0-9]{3})/([0-9]+)', tag)
         if match:
             number, version = match.groups()
