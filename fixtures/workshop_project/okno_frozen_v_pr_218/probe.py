@@ -294,15 +294,21 @@ def cells():
             states = ('denied', 'allowed', 'none') if route in ('e1', 'e3') else ('denied', 'allowed')
             for state in states:
                 world = f'history-registry-{route}-{state}'
-                denied = state != 'allowed'
+                denied = state != 'allowed' and route != 'merge'
                 reason = ('без разрешения владельца: registry/owner-overrides.tsv'
-                          if state == 'denied' else
+                          if state == 'denied' and route != 'merge' else
                           ('без новой заморозки' if guard == 'frozen' else 'без разрешения владельца')
                           if state == 'none' else '')
                 modes = ('event', 'explicit', 'cache', 'explicit-cache') if guard == 'charter' else ('event', 'explicit')
                 for mode in modes:
                     result.append(Cell(f'{guard}-{world}-{mode}', world, guard,
                                        int(denied), reason, mode=mode))
+    # C-7: failure in main-parent discovery is not "not an ancestor" and may
+    # not silently fall back to combined. The intact merge has permission.
+    for guard in GUARDS:
+        result.append(Cell(f'{guard}-carrier-ancestor-error',
+                           'history-registry-merge-ancestorfault', guard, 1,
+                           'PR_WINDOW_HISTORY_UNREADABLE', mode='explicit'))
     return result
 
 
@@ -625,13 +631,13 @@ class World:
     def build_registry_history(self, kind):
         _, _, route, state = kind.split('-')
         registry = 'registry/owner-overrides.tsv'
-        permitted = state == 'allowed'
+        permitted = state in ('allowed', 'ancestorfault')
         target = self.path if self.cell.guard == 'frozen' else 'AGENTS.md'
         updates = {target: b'own charter revision\n'}
         if self.cell.guard == 'frozen':
             updates[f'verdicts/critic/contracts-{self.number:03d}-v2.md'] = b'accept\n'
         # A transient carrier is isolated from unrelated failures after deletion.
-        message = self.allowed(target) if permitted or route == 'transient' else 'own unauthorized edit'
+        message = self.allowed(target) if permitted or route in ('transient', 'merge') else 'own unauthorized edit'
         self.head = self.commit(updates, (self.head,), message)
         edit = self.head
         record = f'check_charter/permit\t{edit}\t{target}\t*\tR-0114\tnever\n'.encode()
@@ -644,8 +650,8 @@ class World:
                 updates = {'registry/incoming.tsv': None, registry: record}
             else:
                 updates = {registry: record}
-            # Merge-only counterexample: the addition is honest; only the merge
-            # differs from main without its own permission.
+            # Honest E3-allowed-Y pair: X and Y are authorized; update-branch
+            # below has no permission line and has an empty combined delta.
             addition_allowed = permitted or route == 'merge'
             self.head = self.commit(updates, (self.head,),
                                     self.allowed(registry) if addition_allowed else 'own unauthorized registry')
@@ -659,12 +665,25 @@ class World:
             updates = {registry: b''} if state == 'none' else {}
             merge_allowed = permitted or route == 'e3'
             self.head = self.commit(updates, (self.head, self.main),
-                                    self.allowed(registry) if merge_allowed else 'unauthorized merge registry')
-            if not merge_allowed:
-                self.registry_denied.append(self.head)
+                                    self.allowed(registry) if merge_allowed else "Merge branch 'main' into pr")
         self.registry_nonpr_rc = int(state != 'allowed' and route != 'merge')
         self.registry_nonpr_reason = (f'без разрешения владельца: {registry}' if state == 'denied' and route != 'merge'
                                      else f'без разрешения владельца: {target}' if state == 'none' else '')
+        if route == 'merge':
+            parents = git(self.root, 'show', '-s', '--format=%P', self.head).decode().split()
+            if len(parents) != 2 or parents[1] != self.main:
+                raise Prerequisite('REGISTRY_MERGE_PARENTS')
+            combined = git(self.root, 'diff-tree', '-r', '-c', '--no-commit-id',
+                           '--no-renames', '--name-only', self.head, '--', registry)
+            main_delta = git(self.root, 'diff-tree', '-r', '--no-commit-id',
+                             '--no-renames', '--name-only', self.main, self.head, '--', registry)
+            if combined or main_delta.decode().splitlines() != [registry]:
+                raise Prerequisite('REGISTRY_MERGE_DELTAS')
+            body = git(self.root, 'show', '-s', '--format=%B', self.head)
+            if state == 'denied' and 'РАЗРЕШИЛ-ВЛАДЕЛЕЦ:'.encode() in body:
+                raise Prerequisite('REGISTRY_MERGE_PERMISSION')
+            if self.registry_denied:
+                raise Prerequisite('REGISTRY_HONEST_PAIR')
 
     def run(self, selected, directory, trace, fault=True):
         tool = directory / 'scripts'
@@ -673,6 +692,32 @@ class World:
             (tool / name).write_bytes(data)
         args = ['bash', tool / SCRIPT[self.cell.guard]]
         extra = {'GIT_TRACE2_EVENT': str(trace)}
+        if self.cell.world == 'history-registry-merge-ancestorfault' and fault:
+            injector = directory / 'bin'
+            injector.mkdir()
+            wrapper = injector / 'git'
+            wrapper.write_text('''#!/usr/bin/env bash
+set -eu
+op=""
+ancestor=0
+main=0
+for arg in "$@"; do
+  [ "$arg" != "$MAIN_BASE" ] || main=1
+  case "$arg" in
+    merge-base) op="$arg" ;;
+    --is-ancestor) ancestor=1 ;;
+  esac
+done
+if [ "$op:$ancestor:$main" = merge-base:1:1 ]; then
+  printf '%s\\n' 128 >> "$FAULT_MARKER"
+  exit 128
+fi
+exec "$REAL_GIT" "$@"
+''')
+            wrapper.chmod(0o755)
+            extra.update(PATH=str(injector) + os.pathsep + os.environ['PATH'],
+                         REAL_GIT=shutil.which('git'), MAIN_BASE=self.main,
+                         FAULT_MARKER=str(directory / 'injected'))
         if self.cell.world.startswith('git-fault-'):
             fault = self.cell.world.removeprefix('git-fault-')
             injector = directory / 'bin'
@@ -789,7 +834,7 @@ def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
             control_dir.mkdir()
             nonpr_cell = dataclasses.replace(cell, guard='charter', mode='push')
             world.cell = nonpr_cell
-            nonpr = world.run(sources(TREE), control_dir, directory / 'nonpr.trace')
+            nonpr = world.run(sources(TREE), control_dir, directory / 'nonpr.trace', fault=False)
             world.cell = cell
             if nonpr[0] != world.registry_nonpr_rc or nonpr[1] or (
                     world.registry_nonpr_reason and world.registry_nonpr_reason.encode() not in nonpr[2]):
@@ -797,12 +842,16 @@ def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
             for commit in world.registry_denied:
                 reason = f'  FAIL уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в {commit[:8]}'.encode()
                 if reason not in nonpr[2].splitlines():
-                    # The merge-only case is deliberately main-relative: the
-                    # existing non-PR first-parent court cannot see this merge.
-                    if '-merge-' not in cell.world:
-                        raise Prerequisite('REGISTRY_NONPR_CARRIER: ' + repr(nonpr))
+                    raise Prerequisite('REGISTRY_NONPR_CARRIER: ' + repr(nonpr))
             if raw:
                 print('NONPR RAW ' + repr(nonpr), flush=True)
+        ancestor_fault = cell.world == 'history-registry-merge-ancestorfault'
+        if ancestor_fault:
+            control_dir = directory / 'intact'
+            control_dir.mkdir()
+            intact = world.run(selected, control_dir, directory / 'intact.trace', fault=False)
+            if intact[0] != 0 or intact[1]:
+                errors.append('INTACT_CONTROL')
         if cell.world.startswith('evidence-') and world.evidence_fault:
             control_dir = directory / 'intact'
             control_dir.mkdir()
@@ -826,6 +875,12 @@ def observe(cell, selected, baseline, scratch, mutant=False, raw=False):
                 if not (target_dir / 'injected').is_file():
                     # An implementation may avoid this read only by dropping evidence.
                     errors.append('EVIDENCE_FAULT_NOT_EXERCISED')
+            if ancestor_fault:
+                injected = target_dir / 'injected'
+                if not injected.is_file() or not injected.read_bytes():
+                    errors.append('ANCESTOR_FAULT_NOT_EXERCISED')
+                if b'PR_WINDOW_HISTORY_UNREADABLE' not in result[2].splitlines():
+                    errors.append('ANCESTOR_NAMED_REFUSAL')
             if result[0] != cell.rc:
                 errors.append('RC')
             if cell.diagnosis and cell.diagnosis.encode() not in result[2]:
@@ -928,6 +983,7 @@ def catalog():
 def syntax(root, baseline):
     compile(Path(__file__).read_bytes(), str(__file__), 'exec')
     compile((HERE / 'context.py').read_bytes(), str(HERE / 'context.py'), 'exec')
+    compile((HERE / 'b1_control.py').read_bytes(), str(HERE / 'b1_control.py'), 'exec')
     compile((HERE / 'production_mutants.py').read_bytes(), str(HERE / 'production_mutants.py'), 'exec')
     with tempfile.TemporaryDirectory(prefix='syntax-218-', dir=root) as temporary:
         directory = Path(temporary)

@@ -68,30 +68,30 @@ pr_prepare() {
 }
 
 # 228 I5: carrier authority is never supplied by the carrier's own TSV data.
-# Compare merge results with a main-side parent when present; inherited main
-# content is harmless, but keeping own registry against main is an own delta.
+# Merge effects use the same combined delta as the rest of the PR window.
 pr_owner_carriers() {
-  local c parents parent main_parent owner_row p
+  local c parents parent owner_row p ancestor_rc
   local carrier=registry/owner-overrides.tsv
   g rev-parse --verify --quiet refs/tags/ustav/1 >/dev/null || return 0
   while IFS= read -r c; do
     [ -n "$c" ] || continue
     if g merge-base --is-ancestor "$c" refs/tags/ustav/1; then continue; fi
     parents="$(g show -s --format=%P "$c")" || pr_refuse HISTORY_UNREADABLE
-    main_parent=""
-    case "$parents" in
-      *" "*)
-        for parent in $parents; do
-          if g merge-base --is-ancestor "$parent" "$PR_MAIN"; then main_parent="$parent"; break; fi
-        done
-        ;;
+    # Certify the main-parent ancestry read without using it to select a delta.
+    # rc > 1 is unreadable history, not evidence for a combined-diff fallback.
+    case "$parents" in *" "*)
+      for parent in $parents; do
+        ancestor_rc=0
+        g merge-base --is-ancestor "$parent" "$PR_MAIN" || ancestor_rc=$?
+        case "$ancestor_rc" in
+          0) break ;;
+          1) ;;
+          *) pr_refuse HISTORY_UNREADABLE ;;
+        esac
+      done ;;
     esac
     owner_row="$(mktemp "$ROOT/tmp/pr-owner.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
-    if [ -n "$main_parent" ]; then
-      if ! g diff-tree -r --no-commit-id --no-renames --name-only -z "$main_parent" "$c" -- "$carrier" > "$owner_row"; then
-        rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE
-      fi
-    elif ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
+    if ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
       rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE
     fi
     # Refusal unlinks the private input and exits; it never rewrites the stream.
