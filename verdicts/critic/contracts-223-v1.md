@@ -1,115 +1,107 @@
 FAIL
-OBJECT=123b525d71dd2fe5c3cc08859419593f75c1839a
-СУД: репо=dev-harness; предмет=223; фаза=контракт; роль=critic; вызов=3 (узкий; SANKCIJA 11:16:06Z, R-0313; дельта клетки census context_freeze.py и листа SDACHA.md); модель-план=openai-codex/gpt-6.1-terra; сессия=Crit223h; предыдущий=accept вызова 2 (тот же путь)
+OBJECT=46dd72f80569e1f2c7373e6de366e36fd8bda3ef
+СУД: репо=dev-harness; предмет=223; фаза=контракт; роль=critic; вызов=4 (узкий; SANKCIJA 13:07Z, арбитраж 0976a866c; только Б-1/Б-2 по списку Arbiter223); модель-план=openai-codex/gpt-6.1-terra; сессия=Crit223i; предыдущий=FAIL вызова 3 (61bd7d0b5, тот же путь)
 
-## Границы и учёт
+## Область и решение
 
-Только дельта 947165f7a..123b525d7: фильтр снимка и замена двери листа; прежний accept по empty-дельте не пересуждается. Источник санкции и учёта указан в задании; в доступном HEAD HANDOFF запись Crit223h и самостоятельный текст санкции не найдены. Фактическая модель и независимость требуют сверки оркестратором по трассе; утверждение задания не заменяет запись.
+Узкое исполнение решения арбитра 0976a866c по Б-1/Б-2. Исходная дверь восстановлена, равная дата теперь различается внешним мутантом; однако клетка не различает подмену якоря при следующей собственной версии, и обязательные остатки в листе отсутствуют. Счёт и фактическую модель, независимость и санкцию оркестратор должен сверить по первичным трассам до материализации; подтверждение в задании не заменяет эту сверку. Другие поверхности не пересуживались. После FAIL новый вызов критика не назначается.
 
 ## Блоки
 
-БЛОКИРУЕТ fixtures/workshop_project/arch_ci_review_223/SDACHA.md:20 и contracts/223-arch-ci-review.md:52 — замена исполняемой двери не сохраняет явно названную команду замороженной приёмки.
-ОБЯЗАТЕЛЬСТВО: frozen/contracts/223/1 требует `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py` rc 0 и все реальные frozen-источники и объявления; :30 говорит о каждом высшем frozen-блобе. Смена риска и сужение frozen-обязательств не делегированы.
-СОСТОЯНИЕ: обычный клон с опубликованным поздним frozen/contracts/231/1; замеры автора в SDACHA.md:230–236 и описание задания сообщают именно этот наблюдаемый отказ живого census. Тег имеется в клоне, `creatordate` 1795956258 против 1795689140 для 223/1. Команда контракта не менялась; строка листа заменена другой командой.
-НАБЛЮДЕНИЕ: авторский сырой замер pre_critic: `ОТКАЗ: строка 20: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/arch_ci_review_223/context.py`; задание указывает `CONTRACT_OVERLAPS_INCOMPLETE`. Повторно не запускался уже сообщённый красный тест. Новый лист может стать зелёным на историческом подмножестве, хотя прямая команда frozen остаётся красной. Закрывающее свойство: выполнить прямое frozen-обязательство либо получить полномочное решение об изменении обязательства, а не подменить его свидетельством.
-ПРОИСХОЖДЕНИЕ: дельта
-КЛАСС: К-03
-
-БЛОКИРУЕТ fixtures/workshop_project/arch_ci_review_223/context_freeze.py:57 и :85 — новая семантика включения равной даты не различается текущей клеткой.
-ОБХОД: исходная операция `if int(created) > snapshot:` заменена на `>=`. На имеющихся тегах полный вызов клетки даёт rc 0 и 3/2/1/0. Затем в настоящем Git-клоне создан annotated frozen-тег 231/999 с той же секундой creatordate, что у 223/1, и существующим блобом 231/1. Это допускаемая Git-операция и явно названная в дельте граница равенства. Честный код включает его и возвращает rc 1 CONTRACT_OVERLAPS_INCOMPLETE; тот же мутант ошибочно исключает его и вновь возвращает rc 0 3/2/1/0. Поэтому зелёная клетка не доказывает обещанное включение равных дат; нужен различающий настоящий мир равной даты и проверка эффекта, а не обязательно конкретный способ реализации.
+БЛОКИРУЕТ fixtures/workshop_project/arch_ci_review_223/context_freeze.py:83 — мир own-highest-frozen устанавливает для 223/999 ту же дату, что для 223/1, поэтому не различает выбор неправильного якоря.
+ОБХОД: исходную операцию получения `creatordate` тега 223/1 в `context_world.py:11-16` заменил в одноразовом клоне на выбор даты высшей числовой версии своего тега, сохранив проверку наличия 223/1 и остальной фильтр. `context_freeze.py` с этим мутантом возвращает rc 0 и 6/4/2/0. Достижимый вход — обычный `git tag frozen/contracts/223/999 frozen/contracts/231/1`; это собственная высшая версия 223 с датой 1795956258 вместо даты якоря 1795689140. На нём тот же мутант даёт rc 1, 76 деклараций и ложное пересечение 231; честный код в том же клоне — rc 0, 75 деклараций. Источник ошибки — замена существующей операции выбора 223/1 выбором высшей собственной версии; источник входа — поддерживаемая Git-операция и уже объявленное состояние own-highest-frozen. Свойство закрытия: клетка различает реальный якорь 223/1 и более позднюю собственную высшую версию, не предписывая механизм реализации.
 ПРОИСХОЖДЕНИЕ: дельта
 КЛАСС: К-08
 
-К ВЛАДЕЛЬЦУ: при исчерпанном бюджете 223 разрешить ли изменение frozen-приёмки 223/1 от живого `context.py` к историческому снимку, несмотря на потерю проверки реальных поздних пересечений, или требовать сохранения прямой команды и каким допустимым маршрутом? Самовольного accept и нового вызова не назначаю.
+БЛОКИРУЕТ fixtures/workshop_project/arch_ci_review_223/SDACHA.md:266 — описание ремонта не фиксирует обязательную конечную границу и ловцов, заданные арбитром.
+ОБЯЗАТЕЛЬСТВО: решение `verdicts/arbitration/predmet-223-granica-census.md` (0976a866c), разделы Б-1/Б-2 «ОСТАТОЧНЫЙ РИСК + ЛОВЕЦ», и задание требуют назвать в SDACHA остатки: будущие пересечения за cutoff, --live/reviewer и будущую проводку 236; creatordate не является журналом публикации refs и ловцов adversary/reviewer/CI; конечные клетки не доказывают произвольную реализацию. 236 не объявляется реализованной.
+СОСТОЯНИЕ: весь SDACHA.md на OBJECT прочитан; его раздел Architect223h описывает снимок и зелёные результаты, но не содержит этих границ и ловцов. Адресный поиск `НЕ ЗАЩИЩАЕТ|ловц|Ловц|236|публикац` находит только строку 108 о прежней модели угроз, не об историческом census.
+НАБЛЮДЕНИЕ: лист не содержит обязательного описания предела нового исторического census; зелёность snapshot не сообщает читателю о необнаруживаемых будущих пересечениях или подмене дат refs. Закрывающее свойство: явно зафиксировать в SDACHA остатки и реально назначенных ловцов по решению арбитра, не выдавая будущую проводку за реализованную.
+ПРОИСХОЖДЕНИЕ: узкое-закрытие
+КЛАСС: К-16
+
+К ВЛАДЕЛЬЦУ / АРБИТРУ: при исчерпанном разрешённом числе вызовов какой полномочный маршрут исправления и принятия двух перечисленных недостатков разрешён без нового автоматического critic-вызова и без изменения frozen-обязательств?
 
 ## Карта классов
-К-01: чисто — вход: проверены форма дельты и два изменённых файла.
-К-02: чисто — вход: указанные в задании слово владельца и границы узкого суда.
-К-03: блок — прямая frozen-команда заменена в листе.
-К-04: без изменений с вызова 2.
-К-05: без изменений с вызова 2.
-К-06: чисто — вход: отсутствие тега 223/1 даёт NOT_IMPLEMENTED rc 2; адресные отрицательные случаи проверяют CONTRACT_OVERLAPS_INCOMPLETE.
-К-07: чисто — вход: context_freeze.py rc 0 на трёх состояниях.
-К-08: блок — равная дата не различается клеткой.
-К-09: чисто — вход: настоящие lightweight и annotated теги с равной секундой в атаке.
-К-10: чисто — вход: точные 75 строк и отсутствие собственного источника в трёх состояниях.
-К-11: чисто — вход: frozen-блоб 223/1 снимается до вызова census.
-К-12: чисто — вход: для дат и объектов используется git for-each-ref и git show.
-К-13: без изменений с вызова 2.
-К-14: чисто — вход: literal-equality-equivalent rc 0.
-К-15: чисто — вход: три состояния, два стаба, один эквивалент и 75 деклараций в сыром выводе.
-К-16: без изменений с вызова 2.
-К-17: без изменений с вызова 2.
+К-01: чисто — вход: дельта и машинная дверь SDACHA.
+К-02: без изменений с вызова 3.
+К-03: чисто — вход: context.py rc 0, 75 деклараций; Context-дверь восстановлена.
+К-04: без изменений с вызова 3.
+К-05: без изменений с вызова 3.
+К-06: чисто — вход: missing-snapshot rc 2 NOT_IMPLEMENTED; красные клетки проверяют предметное сообщение.
+К-07: чисто — вход: context_freeze.py rc 0, 6/4/2/0.
+К-08: блок — подмена якоря высшей собственной версией проходит клетку.
+К-09: чисто — вход: настоящий annotated-тег на равной и следующей секунде.
+К-10: чисто — вход: context_freeze.py сравнивает список деклараций с frozen и проверяет причину отказа.
+К-11: чисто — вход: 75 деклараций оракула извлечены из frozen 223/1 до вызова.
+К-12: чисто — вход: настоящий Git for-each-ref и git show.
+К-13: без изменений с вызова 3.
+К-14: чисто — вход: два эквивалента в context_freeze.py rc 0.
+К-15: чисто — вход: context_freeze.py 6/4/2/0; catalog 51/15/4/55.
+К-16: блок — остатки и ловцы арбитража отсутствуют в SDACHA.
+К-17: без изменений с вызова 3.
 
-## Сырые проверки и атака
+## Сырые проверки и атаки
 
-В одноразовом `git clone --no-hardlinks . tmp/critic223-test`: `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py`, rc 0:
+`git diff --stat 61bd7d0b5 46dd72f80` rc 0: только SDACHA.md, context.py, context_freeze.py, context_world.py (+168/-41). `git diff --exit-code 61bd7d0b5 46dd72f80 -- contracts scripts registry .github` rc 0, пусто; `git diff --exit-code frozen/contracts/223/1 46dd72f80 -- contracts/223-arch-ci-review.md` rc 0, пусто. Тег 223/1: 59719f4043d2eb6a11d9151bb65b98251669acc4. Существование указанных санкции и слов владельца передано заданием, отдельно не утверждается их независимая проверка.
+
+`python3 -B fixtures/workshop_project/arch_ci_review_223/context.py` rc 0: `ДЕКЛАРАЦИИ 75`, источники 201/1 и 224/1. `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py --live` rc 1: `ДЕКЛАРАЦИИ 76`, источник 231/1 и `RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE`. --live не входит в дверь листа. По коду --write вызывает живой census и пишет раздел «Пересечения»; настоящая клетка проверяет запись лишнего пересечения в отдельном Git-мире.
+
+`git for-each-ref --format='%(refname:short) %(objecttype) %(creatordate:unix)' ...` rc 0:
+```
+frozen/contracts/201/1 commit 1794950005
+frozen/contracts/201/2 commit 1795956258
+frozen/contracts/223/1 commit 1795689140
+frozen/contracts/224/1 commit 1795633409
+frozen/contracts/224/2 commit 1795956258
+frozen/contracts/231/1 commit 1795956258
+```
+
+`python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` в одноразовом `git clone --no-hardlinks` rc 0:
 ```
 CONTEXT before-freeze rc=0 DECLARATIONS=75
+CONTEXT missing-snapshot rc=2 expected=2
 CONTEXT own-frozen rc=0 DECLARATIONS=75
 CONTEXT own-highest-frozen rc=0 DECLARATIONS=75
+CONTEXT equal-date-annotated rc=1 expected=1
+CONTEXT boundary-mutant -> equal-date-annotated rc=0 expected=0 RED
+CONTEXT later-date-annotated rc=0 expected=0
+CONTEXT boundary-mutant -> later-date-annotated rc=1 expected=1 RED
+CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)
 CONTEXT self-included rc=1 expected=1
 CONTEXT only-first-self-excluded rc=1 expected=1
 CONTEXT literal-equality-equivalent rc=0 expected=0
-CONTEXT KLETKI 3 STABY 2 EKVIVALENTY 1 ZHIVYH 0
+CONTEXT KLETKI 6 STABY 4 EKVIVALENTY 2 ZHIVYH 0
 ```
-Код варианта проверяет не только rc 1: stderr содержит CONTRACT_OVERLAPS_INCOMPLETE и вывод содержит собственное пересечение. `git for-each-ref` на исходных тегах, rc 0:
-```
-frozen/contracts/223/1 commit 1795689140 59719f4043d2eb6a11d9151bb65b98251669acc4
-frozen/contracts/231/1 commit 1795956258 6081ed201c732a15bbe61f5a59f6c36aa8c23e28
-```
+`bash fixtures/workshop_project/arch_ci_review_223/red_arch_ci_review_223.sh --catalog` rc 0: тот же census 6/4/2/0; `KLETKI 51 STABY 15 EKVIVALENTY 4 SVJAZI 55`.
 
-Атака в отдельном `git clone --no-hardlinks . tmp/critic223-attack`, команда `python3 -B attack223.py` rc 0: скрипт заменил единственное `> snapshot` на `>= snapshot`, запустил клетку, восстановил текст, создал `git tag -a frozen/contracts/231/999 frozen/contracts/231/1 -m 'equal date attack'` с `GIT_COMMITTER_DATE='@1795689140 +0000'`, повторил честный и мутантный запуск, удалил тег, предъявил удаление фильтра и затем удалил тег 223/1. Все действия только в клоне. Сырой вывод (пути traceback сохранены):
+Внешняя подмена `int(created) > snapshot` на `int(created) >= snapshot` в отдельном клоне; `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` rc 1:
 ```
-=== MUTANT_GE_CURRENT_TAGS rc= 0
 CONTEXT before-freeze rc=0 DECLARATIONS=75
+CONTEXT missing-snapshot rc=2 expected=2
 CONTEXT own-frozen rc=0 DECLARATIONS=75
 CONTEXT own-highest-frozen rc=0 DECLARATIONS=75
-CONTEXT self-included rc=1 expected=1
-CONTEXT only-first-self-excluded rc=1 expected=1
-CONTEXT literal-equality-equivalent rc=0 expected=0
-CONTEXT KLETKI 3 STABY 2 EKVIVALENTY 1 ZHIVYH 0
-GIT tag -a frozen/contracts/231/999 frozen/contracts/231/1 -m equal date attack rc=0 
-GIT for-each-ref --format=%(refname:short) %(objecttype) %(creatordate:unix) refs/tags/frozen/contracts/223/1 refs/tags/frozen/contracts/231/999 rc=0 frozen/contracts/223/1 commit 1795689140
-frozen/contracts/231/999 tag 1795689140
-=== HONEST_EQUAL_TAG rc= 1
-CONTEXT before-freeze RED rc=1
-Traceback (most recent call last):
-  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td3dbfe371/m/tmp/critic223-attack/tmp/context223-012i__oz/fixtures/workshop_project/arch_ci_review_223/context.py", line 83, in <module>
-    main()
-  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td3dbfe371/m/tmp/critic223-attack/tmp/context223-012i__oz/fixtures/workshop_project/arch_ci_review_223/context.py", line 79, in main
+CONTEXT equal-date-annotated rc=0 expected=1
+CONTEXT equal-date-annotated RED rc=0
+```
+
+В том же одноразовом клоне новый соседний мутант: после существующей проверки наличия 223/1 `snapshot = int(created)` заменён получением всех собственных refs `for-each-ref` и выбором `max((int(version), date))`. Сохранены весь остальной helper и реальный код subject. `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` rc 0 — полный вывод в точности совпал с приведённым выше честным 6/4/2/0. Затем `python3 -B attack_anchor.py` rc 0: создаёт собственный 223/999 на commit 231/1, запускает мутант и восстанавливаемый из HEAD честный helper на одном состоянии. Сырой существенный вывод:
+```
+mutant rc= 1
+ИСТОЧНИК frozen/contracts/231/1 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 contracts/231-sovmestimost-doski-224.md
+ДЕКЛАРАЦИИ 76
+ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 231 только пути SHA*, остальные гейты сохранены
     raise RuntimeError('CONTRACT_OVERLAPS_INCOMPLETE')
 RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
-=== MUTANT_GE_EQUAL_TAG rc= 0
-CONTEXT before-freeze rc=0 DECLARATIONS=75
-CONTEXT own-frozen rc=0 DECLARATIONS=75
-CONTEXT own-highest-frozen rc=0 DECLARATIONS=75
-CONTEXT self-included rc=1 expected=1
-CONTEXT only-first-self-excluded rc=1 expected=1
-CONTEXT literal-equality-equivalent rc=0 expected=0
-CONTEXT KLETKI 3 STABY 2 EKVIVALENTY 1 ZHIVYH 0
-GIT tag -d frozen/contracts/231/999 rc=0 Deleted tag 'frozen/contracts/231/999' (was ebe370f26)
-=== MUTANT_IGNORE_FILTER rc= 1
-CONTEXT before-freeze RED rc=1
-Traceback (most recent call last):
-  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td3dbfe371/m/tmp/critic223-attack/tmp/context223-z8bvdwmc/fixtures/workshop_project/arch_ci_review_223/context.py", line 83, in <module>
-    main()
-  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td3dbfe371/m/tmp/critic223-attack/tmp/context223-z8bvdwmc/fixtures/workshop_project/arch_ci_review_223/context.py", line 79, in main
-    raise RuntimeError('CONTRACT_OVERLAPS_INCOMPLETE')
-RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
-GIT tag -d frozen/contracts/223/1 rc=0 Deleted tag 'frozen/contracts/223/1' (was 59719f404)
-=== MISSING_SUBJECT_TAG rc= 2
-NOT_IMPLEMENTED: CONTEXT223: CONTEXT_WORLD ['git', '-C', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td3dbfe371/m/tmp/critic223-attack', 'show', 'frozen/contracts/223/1^{commit}:contracts/223-arch-ci-review.md']: b"fatal: invalid object name 'frozen/contracts/223/1^{commit}'.\n"
+honest rc= 0
+ДЕКЛАРАЦИИ 75
 ```
 
-## Вызов 2 — сохранённый смысл прежнего вердикта
+В отдельных клонах со своей .git и TMPDIR вне клона:
+- `bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest` rc 0: REPO/MODEL/CONTROL 51/0, `ZHIVYH 0 SVJAZI 55`, census 6/4/2/0, `SINTAKSIS 20 SHELLCHECK 2`, замер 303 с.
+- `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 bash scripts/check_sdacha.sh . contracts/223-arch-ci-review.md --run` rc 0: `СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=6)`; 612 с.
+- `pre_critic.sh` отдельно не запускался: задача требует перепроверить хотя бы check_sdacha; авторский rc 0 не выдаётся за свой.
 
-OBJECT=6c2c9bd45eeb71c684a60d4cced633a5523b0794; Crit223b, scoped accept по дельте от 862ed947bd9a760d33e84b074b51bd42f405c4fd. Содержательно закрыт К-08: удаление существующей проверки пустоты различается двумя клетками HEAD-success и parent-success; четыре соседние мутации красны, эквивалентные предикаты зелены. Независимость подтверждалась `models_actual.sh --bind`, но учётная строка фактической сессии в доступных HANDOFF не была найдена, поэтому accept не материализован без восстановления оркестратором. Предыдущие неизменённые классы и полный текст карты/сырые результаты сохранены в git-истории этого же пути.
+## История
 
-### Мутации вызова 2
-
-Дословное удаление `[ "$_a187_npaths" -eq 0 ] ||` из проверки даёт в REPO и MODEL две красные клетки из 47; четыре соседние мутации удаляют инкремент, меняют `-eq 0` на `-eq 1`, `-gt 2` на `-ge 2`, либо обнуляют инициализацию. Каждая дала RED 2; e03/e04 зелены и обоснованы неотрицательностью счётчика и целочисленностью родителей.
-
-### Проверки вызова 2
-
-`check_sdacha --run` rc 0 (двери 10, карта 17/17, дельта 1); `pre_critic` rc 0; precision rc 0; `--stabs` rc 0 (47 контрольных клеток, 43 связи, живых 0); регрессы 187 rc 0 111/0/0, 201 rc 0 62/0/0, 224 rc 0 100/0. Это исторические результаты, не текущие прогоны.
+Вызов 2, OBJECT 6c2c9bd45, scoped accept: проверка пустоты дельты различалась двумя клетками, четыре соседние мутации красны, эквиваленты зелены. Его прогоны и выводы — исторические; они не заявляются результатами этого вызова. Вызов 3, OBJECT 123b525d7, FAIL по замене исходной двери и отсутствию различения >=; его полный текст и сырые замеры доступны в `61bd7d0b5:verdicts/critic/contracts-223-v1.md`.
