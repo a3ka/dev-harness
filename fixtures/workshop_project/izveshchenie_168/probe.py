@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 from regressions import regression_cases, real_regressions
+from index_cases import index_cases, live_index_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -28,8 +29,24 @@ def emit(record):
 
 
 def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='161',
-          registered=False, branch='wip/161/architect'):
+          registered=False, branch='wip/161/architect', local_used=None, index_state='valid'):
     """Reference transition; values are captured before the subject is invoked."""
+    if index_state not in ('valid', 'header-only'):
+        if mutant != 'accept_' + index_state:
+            return 2, 'NOT_IMPLEMENTED'
+    if index_state == 'header-only' and mutant == 'reject_explicit_zero':
+        return 2, 'NOT_IMPLEMENTED'
+    if registered:
+        if mutant == 'registered_silence' and local_used is None:
+            return 0, ''
+        if mutant == 'require_registered_usage' and local_used is None:
+            return 1, 'NOTICE_USAGE_INVALID'
+        if mutant == 'validate_registered_usage' and local_used == 'malformed':
+            return 1, 'NOTICE_USAGE_INVALID'
+        if mutant == 'local_usage_source':
+            used = local_used
+        if mutant == 'skip_registered_land' and stage == 'land_project':
+            return 0, ''
     if stage == 'brief':
         if used is None:
             if mutant == 'require_toy_usage':
@@ -37,8 +54,8 @@ def model(stage, ledger, used, acknowledged, changed=(), mutant=None, contract='
             return 0, ''
         if registered and mutant == 'reject_registered':
             return 1, 'MECHANISM_USAGE_DRIFT'
-        if not acknowledged.isascii() or not acknowledged.isdecimal():
-            if mutant == 'ack_zero_default':
+        if acknowledged is None or not acknowledged.isascii() or not acknowledged.isdecimal():
+            if mutant in ('ack_zero_default', 'registered_ack_default'):
                 acknowledged = '0'
             else:
                 return 1, 'NOTICE_ACK_INVALID'
@@ -330,6 +347,8 @@ def main():
         honest(ledger, failures)
         for label, inputs, expected, _ in regression_cases():
             check(label, model(ledger=ledger, **inputs), expected, failures)
+        for label, inputs, expected, _ in index_cases(ledger, emit):
+            check(label, model(ledger=ledger, **inputs), expected, failures)
     elif args[0] == '--stabs':
         honest(ledger, failures)
         stabs(ledger, failures)
@@ -342,10 +361,19 @@ def main():
                 failures.append(f'STAB_ZHIV {mutant}: {label}')
             else:
                 print(f'STAB {mutant} caught: {label}')
+        for label, inputs, expected, mutant in index_cases(ledger, emit):
+            check(label, model(ledger=ledger, **inputs), expected, failures)
+            wrong = model(ledger=ledger, mutant=mutant, **inputs)
+            if wrong == expected:
+                live += 1
+                failures.append(f'STAB_ZHIV {mutant}: {label}')
+            else:
+                print(f'STAB {mutant} caught: {label}')
         print(f'ZHIVYH {live}')
     else:
         real_world(ledger, failures)
         real_regressions(ROOT, World, world_module.require, ledger, invoke, failures)
+        live_index_cases(ROOT, World, world_module.require, ledger, emit, invoke, failures)
     for message in failures:
         print(message, file=sys.stderr)
     return int(bool(failures))
