@@ -549,8 +549,22 @@ delivery_supplies() {
   fi
   local -a found=()
   local m parents author committer subject nnn tag v path blobs b1 b2 b3 auto tree
-  local owner_candidate nnn_list p1 p2 cand
+  local owner_candidate nnn_list p1 p2 cand tags_by_nnn
   local -a parents_a
+  # СПИСОК ЗАМОРОЗОК — ОДИН вызов на всю поставку, не один на merge (в живой
+  # истории станции first-parent merge'ей сотни): группируем версии по номеру.
+  declare -A tags_by_nnn=()
+  local tagline nnn_t v_t
+  while IFS= read -r tagline; do
+    case "$tagline" in
+      frozen/contracts/[0-9][0-9][0-9]/[0-9]*) ;;
+      *) continue ;;
+    esac
+    nnn_t="${tagline#frozen/contracts/}"; nnn_t="${nnn_t%%/*}"
+    v_t="${tagline##*/}"
+    tags_by_nnn["$nnn_t"]="${tags_by_nnn[$nnn_t]:-}$v_t "
+  done < <(git -C "$root" for-each-ref --format='%(refname:short)' \
+             'refs/tags/frozen/contracts/' 2>/dev/null)
   while IFS=$'\x1f' read -r m parents author committer subject; do
     [ -n "$m" ] || continue
     IFS=' ' read -r -a parents_a <<< "$parents"
@@ -571,8 +585,9 @@ delivery_supplies() {
     [ -n "$nnn_list" ] || continue
     # shellcheck disable=SC2086
     for nnn in $nnn_list; do
-      for tag in $(git -C "$root" for-each-ref --format='%(refname:short)' \
-                     "refs/tags/frozen/contracts/$nnn/" 2>/dev/null); do
+      # shellcheck disable=SC2086
+      for v in ${tags_by_nnn[$nnn]:-}; do
+        tag="frozen/contracts/$nnn/$v"
         git -C "$root" merge-base --is-ancestor "$tag" "$p2" 2>/dev/null || continue
         path="$(delivery_tag_contract_path "$root" "$tag" "$nnn")" || {
           delivery_error "заморозка $tag: нет единственного контракта contracts/$nnn-*.md"
@@ -587,7 +602,6 @@ delivery_supplies() {
         auto="$(git -C "$root" merge-tree --write-tree "$p1" "$p2" 2>/dev/null)" || continue
         tree="$(git -C "$root" rev-parse --verify --quiet "$m^{tree}" 2>/dev/null)" || continue
         [ "${auto%%$'\n'*}" = "$tree" ] || continue
-        v="${tag##*/}"
         if [ "$owner_candidate" = "1" ]; then
           # ПРИЗНАННЫЕ пути поставки решает НАСТОЯЩИЙ razreshil; строки тела дают
           # только кандидатов. Набор считается один раз на поставку.
@@ -657,12 +671,12 @@ delivery_window() {
       while IFS= read -r sha; do
         [ -n "$sha" ] || continue
         unset "sel[$sha]"
-      done < <(git -C "$root" rev-list "$merge" --not "$frozen" 2>/dev/null)
+      done < <(git -C "$root" rev-list "$merge" 2>/dev/null)
     else
       while IFS= read -r sha; do
         [ -n "$sha" ] || continue
         unset "sel[$sha]"
-      done < <(git -C "$root" rev-list "$p2" --not "$p1" --not "$frozen" 2>/dev/null)
+      done < <(git -C "$root" rev-list "$p2" --not "$p1" 2>/dev/null)
       unset "sel[$merge]"
     fi
   done
