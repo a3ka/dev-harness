@@ -185,6 +185,46 @@ def main():
                 (root / CONTRACT).write_text(contract + '\n')
             git(root, 'tag', '-d', tag)
         print('CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)')
+        # One foreign subject has competing conforming versions 9 and 10.
+        # Neither the declarations nor the required source come from the CLI.
+        version_path = root / 'contracts/000-equal-date.md'
+        for version, text in (
+                ('9', '# Lower frozen version without an overlap\n'),
+                ('10', 'ЗОНА implementer: scripts/done_contract.sh\n')):
+            version_path.write_text(text)
+            git(root, 'add', str(version_path))
+            git(root, '-c', 'user.name=architect', '-c', 'user.email=architect@dev-harness.local',
+                'commit', '-qm', 'competing numeric version ' + version, env=env)
+            annotated('frozen/contracts/000/' + version, 946684800)
+        cell = 'numeric-highest-frozen'
+        highest = 'frozen/contracts/000/10'
+        highest_sha = git(root, 'rev-parse', highest + '^{commit}')
+        required_source = f'ИСТОЧНИК {highest} {highest_sha} contracts/000-equal-date.md'
+        result = invoke(root, source, helper)
+        if (not check(result, expected, 1, extra) or
+                declarations(result)[1].count(required_source) != 1):
+            print(f'CONTEXT {cell} RED rc={result.returncode}', file=sys.stderr)
+            return 1
+        print(f'CONTEXT {cell} rc=1 expected=1 SOURCE={highest}')
+        comparison = 'int(v) > tags[n][0]'
+        if source.count(comparison) != 1:
+            raise RuntimeError('CONTEXT_VERSION_MUTATION_ANCHOR')
+        # Н-39: both lexical selectors lose /10 to /9 only on this cell.
+        for name, selection in (
+                ('lexical-version-comparison', 'v > str(tags[n][0])'),
+                ('lexical-version-max', 'max(v, str(tags[n][0])) == v')):
+            result = invoke(root, source.replace(comparison, selection), helper)
+            print(f'CONTEXT {name} -> {cell} rc={result.returncode} expected=0 RED')
+            if not check(result, expected):
+                return 1
+        equivalent = source.replace(comparison, 'max(int(v), tags[n][0]) == int(v)')
+        result = invoke(root, equivalent, helper)
+        if (not check(result, expected, 1, extra) or
+                declarations(result)[1].count(required_source) != 1):
+            return 1
+        print(f'CONTEXT numeric-version-equivalent -> {cell} rc=1 expected=1')
+        for version in ('9', '10'):
+            git(root, 'tag', '-d', 'frozen/contracts/000/' + version)
         # Distinct self-exclusion world: keep 999 inside the true snapshot so
         # the time filter cannot neutralize only-first-self-excluded.
         git(root, 'tag', '-d', f'frozen/contracts/{SUBJECT}/999')
@@ -207,7 +247,7 @@ def main():
             print(f'CONTEXT {name} rc={result.returncode} expected={wanted}')
             if not check(result, expected, wanted):
                 return 1
-    print('CONTEXT KLETKI 7 STABY 5 EKVIVALENTY 2 ZHIVYH 0')
+    print('CONTEXT KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0')
     return 0
 
 
