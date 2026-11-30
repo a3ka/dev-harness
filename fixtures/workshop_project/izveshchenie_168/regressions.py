@@ -9,24 +9,24 @@ UNUSED = 'scripts/notice_unconsumed.sh'
 BRANCHES = ('wip/int-999/architect', 'fix/notice-168')
 
 
-def regression_cases():
+def regression_cases(ledger, emit):
     for writer in ('land_agent', 'land_project'):
         for branch in BRANCHES:
             yield (f'{writer} unused {branch}',
-                   dict(stage=writer, used={USED}, acknowledged='0', changed=(UNUSED,),
+                   dict(stage=writer, used={USED}, changed=(UNUSED,),
                         contract='168', branch=branch), (0, ''), 'eager_contract')
             # Same branch shape, with one determinate frozen subject. Historical
             # records 161/166 must not authorize this contract's used-path change.
             yield (f'{writer} used missing {branch}',
-                   dict(stage=writer, used={USED}, acknowledged='0', changed=(USED,),
+                   dict(stage=writer, used={USED}, changed=(USED,),
                         contract='168', branch=branch),
                    (1, 'MECHANISM_NOTICE_MISSING:' + USED), 'skip_used')
-    yield ('BRIEF unregistered missing usage ack',
-           dict(stage='brief', used=None, acknowledged=None),
+    yield ('BRIEF unregistered missing usage',
+           dict(stage='brief', used=None),
            (0, ''), 'require_toy_usage')
-    yield ('BRIEF registered valid usage ack',
-           dict(stage='brief', used={USED}, acknowledged='3', registered=True),
-           (0, ''), 'reject_registered')
+    yield ('BRIEF registered indexed usage',
+           dict(stage='brief', used={USED}, registered=True),
+           (0, '\n'.join(emit(row) for row in ledger[:2])), 'reject_registered')
 
 
 def notice_rows(output):
@@ -38,9 +38,12 @@ def notice_rows(output):
 
 
 def real_regressions(root, World, require, ledger, invoke, failures):
+    from calendar_cases import fixed_clock
     # Snapshot all expectations before any subject runs. Production is copied
     # unchanged; only the station's input data differs in this disposable world.
-    cases = tuple(regression_cases())
+    def emit(row):
+        return 'NOTICE\t' + '\t'.join(row.values())
+    cases = tuple(regression_cases(ledger, emit))
     ledger_text = '\t'.join(ledger[0]) + '\n' + ''.join(
         '\t'.join(row.values()) + '\n' for row in ledger)
     with tempfile.TemporaryDirectory(prefix='fixture-168-review-') as tmp:
@@ -60,11 +63,11 @@ def real_regressions(root, World, require, ledger, invoke, failures):
             (station / 'registry/project-mechanisms.tsv').write_text(index_text, encoding='utf-8')
             if inputs['used'] is not None:
                 world.put('.harness/registry/mechanisms.tsv', 'script\n' + USED + '\n')
-                world.put('.harness/registry/mechanism-notices.ack', inputs['acknowledged'] + '\n')
             world.put('.harness/registry/trace.tsv',
                       'architect\topenai-codex/gpt-6-sol\tdenied\n'
                       'orchestrator\topenai-codex/gpt-6-sol\tdenied\n')
             if inputs['stage'] == 'brief':
+                env = fixed_clock(base, env)
                 require(world.git('add', '-A'), label + ' stage')
                 require(world.git('commit', '-qm', 'brief fixture inputs'), label + ' commit')
                 before = world.foreign_snapshot()

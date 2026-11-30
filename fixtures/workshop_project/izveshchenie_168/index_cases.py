@@ -13,32 +13,30 @@ INDEX_STATES = {'header-only': HEADER, 'absent': None, 'zero-byte': '',
 
 def index_cases(ledger, emit):
     pending = '\n'.join(emit(row) for row in ledger[:2])
-    for suffix, ack, local, expected, mutant in (
-        ('missing usage ack', None, None, (1, 'NOTICE_ACK_INVALID'), 'registered_silence'),
-        ('ack zero no usage', '0', None, (0, pending), 'require_registered_usage'),
-        ('ack latest no usage', '3', None, (0, ''), 'require_registered_usage'),
-        ('foreign local usage', '0', {'scripts/zamok_predmeta.sh'}, (0, pending), 'local_usage_source'),
-        ('malformed local usage', '0', 'malformed', (0, pending), 'validate_registered_usage'),
-        ('invalid ack no usage', 'invalid', None, (1, 'NOTICE_ACK_INVALID'), 'registered_silence'),
-        ('missing ack valid usage', None, {SCRIPT}, (1, 'NOTICE_ACK_INVALID'), 'registered_ack_default'),
+    for suffix, local, expected, mutant in (
+        ('index without product files', None, (0, pending), 'registered_silence'),
+        ('index without local usage', None, (0, pending), 'require_registered_usage'),
+        ('foreign local usage', {'scripts/zamok_predmeta.sh'}, (0, pending), 'local_usage_source'),
+        ('malformed local usage', 'malformed', (0, pending), 'validate_registered_usage'),
     ):
         yield ('BRIEF registered ' + suffix,
-               dict(stage='brief', used={SCRIPT}, acknowledged=ack, registered=True,
+               dict(stage='brief', used={SCRIPT}, registered=True,
                     local_used=local), expected, mutant)
     for stage in ('station_land', 'station_done'):
         for state in INDEX_STATES:
             yield (stage + ' index ' + state,
-                   dict(stage=stage, used=set(), acknowledged='0', changed=(SCRIPT,),
+                   dict(stage=stage, used=set(), changed=(SCRIPT,),
                         contract='168', index_state=state),
                    (0, '') if state == 'header-only' else (2, 'NOT_IMPLEMENTED'),
                    'reject_explicit_zero' if state == 'header-only' else 'accept_' + state)
     yield ('LAND registered no local usage missing record',
-           dict(stage='land_project', used={SCRIPT}, acknowledged='0', changed=(SCRIPT,),
+           dict(stage='land_project', used={SCRIPT}, changed=(SCRIPT,),
                 contract='168', registered=True, local_used=None),
            (1, 'MECHANISM_NOTICE_MISSING:' + SCRIPT), 'skip_registered_land')
 
 
 def live_index_cases(root, World, require, ledger, emit, invoke, failures):
+    from calendar_cases import fixed_clock
     cases = tuple(index_cases(ledger, emit))  # independent literal oracles in memory
     ledger_text = '\t'.join(ledger[0]) + '\n' + ''.join(
         '\t'.join(row.values()) + '\n' for row in ledger)
@@ -64,13 +62,11 @@ def live_index_cases(root, World, require, ledger, emit, invoke, failures):
                 if local is not None:
                     content = 'broken local file\n' if local == 'malformed' else 'script\n' + '\n'.join(sorted(local)) + '\n'
                     world.put('.harness/registry/mechanisms.tsv', content)
-                ack = inputs['acknowledged']
-                if ack is not None:
-                    world.put('.harness/registry/mechanism-notices.ack', ack + '\n')
             world.put('.harness/registry/trace.tsv',
                       'architect\topenai-codex/gpt-6-sol\tdenied\n'
                       'orchestrator\topenai-codex/gpt-6-sol\tdenied\n')
             if stage == 'brief':
+                env = fixed_clock(base, env)
                 require(world.git('add', '-A'), label + ' stage')
                 require(world.git('commit', '-qm', 'brief index fixture'), label + ' commit')
                 before = world.foreign_snapshot()
