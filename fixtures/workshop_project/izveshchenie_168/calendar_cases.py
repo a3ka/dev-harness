@@ -103,6 +103,8 @@ def live_calendar_cases(root, World, require, ledger, emit, invoke, failures):
             (station / 'registry/mechanism-changes.tsv').write_text(content, encoding='utf-8')
             world.put('.harness/registry/mechanisms.tsv',
                       'broken local file\n' if inputs['used'] == 'malformed' else 'script\n' + SCRIPT + '\n')
+            # Keep HEALTH invariant while the legacy file is added/removed.
+            world.put('.gitignore', '.harness/registry/mechanism-notices.ack\n')
             if inputs['acknowledged'] is not None:
                 world.put('.harness/registry/mechanism-notices.ack', inputs['acknowledged'] + '\n')
             require(world.git('add', '-A'), label + ' stage')

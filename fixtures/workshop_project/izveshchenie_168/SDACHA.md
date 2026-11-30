@@ -1,6 +1,6 @@
 # Сдача 168 — v+1 (iv), календарное извещение без ack
 
-База: 2dfde0d0b4ed79051d64a84dc2b358b8ab57eebb, ветка wip/168/v7/architect.
+База: 1c04489bc6b12b16a295eb31257949efe43e18d1, ветка wip/168/v8/architect.
 Основание: прямое слово R-0381 через консультанта m3263. Текст варианта —
 V2-PREDLOZHENIE-iv.md; НЕ ЗАЩИЩАЕТ перенесён дословно. Будущая T+1 исключается:
 предложение §2 прямо ограничивает окно сверху датой T («после T не выводятся»).
@@ -18,6 +18,11 @@ TMPDIR=<корень копии>/.git/tmp168 (каталог создан вну
 PYTHONDONTWRITEBYTECODE=1,
 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
 Check_sdacha наследует окружение и выставляет SDACHA_OKRUG=1 против рекурсии.
+Дверь запускает прямой argv, без shell expansion: `"$PWD"` оставался
+литеральным аргументом (включая кавычки), не корнем копии. Поэтому 095
+вызывался с несуществующим субъектом и возвращал rc 1, не таймаут.
+Без аргумента 095 сам определяет абсолютный корень от своего пути;
+состав батареи и проверяемый production не меняются.
 Таблица — ожидаемые rc до/после архитектурной пачки, не после реализации:
 production обязан остаться красным. Итог живого исполнения дверей — stdout
 check_sdacha --run и доклад на коммите сдачи.
@@ -28,7 +33,7 @@ check_sdacha --run и доклад на коммите сдачи.
 - Модель · bash fixtures/workshop_project/izveshchenie_168/red_izveshchenie_168.sh --model · 0 · 0
 - Стабы · bash fixtures/workshop_project/izveshchenie_168/red_izveshchenie_168.sh --stabs · 0 · 0
 - Независимый счёт · fixtures/workshop_project/izveshchenie_168/census.py · 0 · 0
-- Сосед 095 · bash fixtures/_krasnye_095.sh "$PWD" · 0 · 0
+- Сосед 095 · bash fixtures/_krasnye_095.sh · 0 · 0
 - Сосед 161 · bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo . · 0 · 0
 - Сосед 166 · bash fixtures/workshop_project/model_choice_166/red_model_choice_166.sh --repo . · 0 · 0
 - Спецификация · bash scripts/check_spec_ready.sh . contracts/168-izveshchenie-proektov-o-mekhanizmakh.md · 0 · 0
@@ -95,6 +100,9 @@ GNU date форматирует/считает, каждый мир провер
 Legacy arbitrary/cursor сравниваются с отсутствием файла в ТОМ ЖЕ проекте,
 по полным rc/stdout/stderr; каждый успешный brief повторяется. Снимки проекта
 проверяются до внесения harness-изменений и после каждого вызова.
+В календарных мирах отслеживаемый .gitignore исключает legacy ack до git add:
+файл не становится tracked, его удаление не меняет HEALTH. Полный вывод
+по-прежнему сравнивается с/без ack при неизменных остальных входах.
 
 Новые календарные входы на production красны из-за обязательного старого ack
 либо пустого вывода с legacy-курсором. Уже существующий отказ invalid usage
