@@ -691,8 +691,8 @@
     "phantom-back-session": [
       [
         "ops/server/user/orch-tablo",
-        "project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60",
-        "project_vedet = key == 'back' or (bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60)"
+        "for s in ('бэкенд', 'харнесс', 'mob'):",
+        "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"
       ],
       [
         "back-sessions-absent"

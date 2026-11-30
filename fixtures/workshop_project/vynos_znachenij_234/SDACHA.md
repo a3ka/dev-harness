@@ -28,6 +28,38 @@ OBJECT: `4049723533017e014730c82ee2ac57c15c884e8c`. Основание: `origin/
 
 Числа и rc окончательного прогона — results.json; исторические результаты прежнего critic-круга не выдаются за новую приёмку. Двери precision/census/consumers/sdacha/pre_critic в эту scoped-пачку не добавлены; 103 недоступна, 085/090/093 не запускались.
 
+При подготовке стаба обнаружена ошибка самой проверки: принудительный boolean ведущего без журналов приводил к `max([])` при печати возраста. Строгий контроль CLI вернул rc 2, а не засчитал это как поимку. Стаб заменён на самостоятельную постоянную строку back с **правильным профильным именем** и исключением back из счётного цикла: на present/renamed он честен, absent/stale/removed различают дефект без исключений. `verify.py --repair-stabs` сохраняет прежний отказ в results.json и дописывает отдельные окончательные Stabs-repaired/Catalog-repaired/Format-repaired; production-регрессы не повторяются, поскольку изменены только стаб/каталог/измеритель.
+
+
+## Двери и итоговые rc
+
+Все команды W ниже исполнены в одноразовом клоне, не на живой станции. W = `bash fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh`. Полные выводы и прежний rc 2 дефектного стаба сохранены в results.json; окончательные строки имеют суффикс `-repaired`.
+
+| Дверь | Наблюдаемый rc | Наблюдение |
+|---|---:|---|
+| W --repo . | 1 | KLETKI 39 KRASNYH 1; красна ровно back-sessions-absent, остальные 38 зелены |
+| W --model | 0 | KLETKI 39 KRASNYH 0 |
+| W --stabs (Stabs-repaired) | 0 | STABY 19 SVJAZI 24 ZHIVYH 0; полный честный контроль 39/39 |
+| W --catalog (Catalog-repaired) | 0 | каталог совпадает с окончательным кодом |
+| W --sintaksis (Format-repaired) | 0 | FORMAT 0 CATALOG 0 CELLS 39 STABS 19 LINKS 24 |
+| W --repo . --cell cap-zero, честный | 0 | KLETKI 1 KRASNYH 0 |
+| Та же команда после удаления `and .cap>=1 ` в клоне | 1 | RED cap-zero; KLETKI 1 KRASNYH 1 |
+| Та же команда после восстановления байтов | 0 | OK cap-zero; KLETKI 1 KRASNYH 0 |
+| python3 -B fixtures/workshop_project/vynos_znachenij_234/corrections.py --sessions-equivalent | 0 | EQUIVALENT_CONTROLS 3 KRASNYH 0 |
+| bash fixtures/_krasnye_104.sh | 0 | ИТОГ 104: rc=0 |
+| bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh | 0 | KLETKI 245 KRASNYH 0 |
+| bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo . | 0 | отказов нет |
+| bash fixtures/ops_server/orch_loop_997/probe.sh --cases | 0 | observed=34 mismatches=0 |
+| bash fixtures/_krasnye_080.sh | 0 | стабы 9/9, дифф 9/9, честные 31/31 |
+| bash fixtures/_krasnye_074.sh | 0 | красных клеток=0 стабы=8/8 |
+| git diff --exit-code OBJECT -- scripts/ ops/ | 0 | пустой diff production исходной копии |
+
+| Блок | Способ | Доказательство |
+|---|---|---|
+| К-10/К-09 | клетка | OBJECT красен только back-sessions-absent; reference зелён на всех фазах; phantom-back-session красен на absent/stale/removed и зелён на present/renamed; fixed-back-label — противоположные различающие фазы |
+| К-08 | клетка | cap-zero: честный 0 → мутант 1 → восстановленный 0; отдельная связь zero-cap |
+| К-14 | канон/инструмент | три честных эквивалента зелены, точный текст неактивности и полный owner/repo не обязательны |
+
 ## Карта классов
 
 - К-01 · чисто · вход: verify.py --scoped-v2, адресные команды и проверяемые rc/наблюдения в results.json · - · -

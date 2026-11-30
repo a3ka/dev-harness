@@ -29,9 +29,10 @@ COMMANDS=[
  ('Sdacha',['bash','scripts/check_sdacha.sh','.',CONTRACT,'--run'],0),
 ]
 
-def scoped_v2():
+def scoped_v2(repair_stabs=False):
  """Run the scoped impl-v2 acceptance only in a disposable candidate clone."""
- records=[]; failures=[]
+ records=json.loads((HERE/'results.json').read_text()) if repair_stabs else []
+ failures=[]
  def command(name,argv,cwd,env,expected=0,contains=()):
   start=time.monotonic()
   p=subprocess.run(argv,cwd=cwd,env=env,capture_output=True,text=True,timeout=1500)
@@ -48,11 +49,20 @@ def scoped_v2():
   scratch=Path(directory); repo=scratch/'repo'; temp=scratch/'scratch'; temp.mkdir()
   env={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
   env.update(TMPDIR=str(temp),ORCH_RESTART_MARKER=str(temp/'restart'),ORCH_MARK=str(temp/'obsolete'),PYTHONDONTWRITEBYTECODE='1')
-  p=command('Clone',['git','clone','--quiet','--no-hardlinks',str(ROOT),str(repo)],ROOT,env)
+  p=command('Clone-repair' if repair_stabs else 'Clone',['git','clone','--quiet','--no-hardlinks',str(ROOT),str(repo)],ROOT,env)
   if p.returncode: return 2
   # Include the exact pending fixture revision without changing production.
   shutil.copytree(HERE,repo/HERE.relative_to(ROOT),dirs_exist_ok=True)
   rel=HERE.relative_to(ROOT)
+  if repair_stabs:
+   for name,arg,contains in [
+    ('Stabs-repaired','--stabs',['STABY 19 SVJAZI 24 ZHIVYH 0']),
+    ('Catalog-repaired','--catalog',[]),
+    ('Format-repaired','--sintaksis',['CELLS 39 STABS 19 LINKS 24']),
+   ]:
+    command(name,['bash',BAT,arg],repo,env,0,contains)
+   print('REPAIR_OBSERVED 3 MISMATCHES',len(failures),flush=True)
+   return int(bool(failures))
   for name,args,expected,contains in [
    ('Repo-before',['--repo','.'],1,['RED back-sessions-absent','OK cap-zero','KLETKI 39 KRASNYH 1']),
    ('Model',['--model'],0,['KLETKI 39 KRASNYH 0']),
@@ -99,4 +109,7 @@ def main():
   if p.returncode!=expected: failures.append(name)
  print('OBSERVED',len(records),'MISMATCHES',len(failures))
  return int(bool(failures))
-if __name__=='__main__': raise SystemExit(scoped_v2() if sys.argv[1:]==['--scoped-v2'] else main())
+if __name__=='__main__':
+ if sys.argv[1:]==['--scoped-v2']: raise SystemExit(scoped_v2())
+ if sys.argv[1:]==['--repair-stabs']: raise SystemExit(scoped_v2(repair_stabs=True))
+ raise SystemExit(main())

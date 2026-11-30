@@ -321,7 +321,7 @@ MUTANTS={
  'fixed-project':((build.LOCK,'GRP_MOB_REPO="$(jq -r \'.mob.repo\' "$_groups_file")"',"GRP_MOB_REPO='Complior-mob'"),['groups-mob']),
  'duplicate-groups':((build.LOCK,'and ([.[].repo]|unique|length)==3 ',' '),['groups-duplicate']),
  'zero-cap':((build.LOCK,'and .cap>=1 ',''),['cap-zero']),
- 'phantom-back-session':((build.TABLO,"project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60","project_vedet = key == 'back' or (bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60)"),['back-sessions-absent']),
+ 'phantom-back-session':((build.TABLO,"for s in ('бэкенд', 'харнесс', 'mob'):", "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"),['back-sessions-absent']),
  'fixed-back-label':((build.TABLO,"CONFIG['projects'][key]['repo']","'a3ka/Complior-back'"),['back-sessions-absent']),
  'fixed-dashboard-tokens':((build.TABLO,"tokens('mob', txt)","txt.count('Complior-mob')"),['dashboard-tokens']),
  'fixed-dashboard-back':((build.TABLO,"tokens('back', txt)","txt.count('Complior-back')"),['dashboard-back-tokens','dashboard-back-renamed','dashboard-back-legacy-negative']),
