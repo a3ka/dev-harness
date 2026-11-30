@@ -1,4 +1,10 @@
 FAIL
+OBJECT=0f452dcf7d96ef6c896e4c82fb8fa6fb4ba545ec
+СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=adversary; вызов=4 (scoped Adv4; R-0345, SANKCIJA 15:13Z; только блок лексического сравнения версий Adv3 73f0328f3); сессия=Adv223d
+
+## Сохранённый вердикт предыдущего вызова (полностью)
+
+FAIL
 OBJECT=867aaad7117a73f97f4fcbf9ef4b9124c2df46e2
 СУД: репо=dev-harness; предмет=223; фаза=реализация; роль=adversary; вызов=3 (scoped Adv3; R-0334, SANKCIJA 14:03Z; ремонт census по арбитражу 0976a866c; критик вызова 5 accept 419e9494a); сессия=Adv223c
 
@@ -162,3 +168,80 @@ python3 -B fixtures/workshop_project/arch_ci_review_223/context.py
 ```
 
 Мутация тестируется на обычном наборе refs без искусственного /10; мир с /10 отдельно выявляет наблюдаемое расхождение. Никакое утверждение о времени реальной публикации /10 не требуется: обе реализации получают один и тот же допустимый набор Git-объектов и обязаны одинаково применять заявленный отбор по метаданным.
+
+
+## Вызов 4 — Adv223d, только лексический порядок Adv3
+
+ПРОИСХОЖДЕНИЕ: узкое закрытие К-08/К-09, `context_freeze.py`, новая клетка `numeric-highest-frozen`. SourceCanon и модель 188 не объявлены. Работа на неизменяемом OBJECT; мутации и теги — только в отдельных `git clone --no-hardlinks` со своей `.git`, TMPDIR вне каждого клона. Предыдущий полный вердикт вызова 3 сохранён выше; его выводы не переобъявляются собственными замерами. Адресный допуск R-0345 и SANKCIJA 15:13Z переданы назначением; по нему после FAIL нового вызова adversary нет.
+
+`git show --stat 0f452dcf7` относительно родителя 73f0328f3: только `SDACHA.md` и `context_freeze.py`. `git diff 867aaad71 0f452dcf7 --name-status`: эти два файла **и вердикт adversary** (83 строки истории суда); это отличается от двухфайлового stat, переданного в задании, но не является изменением предмета Architect223j. Контракт, production, CI и прочие файлы не изменены. `frozen/contracts/223/1` присутствует; refs своей копии при эксперименте не менялись.
+
+### ОСТАТОК, прежде атак
+
+ОСТАТОК: К-16 — укусил, не блок по принятому арбитражем остатку: в экспериментальном клоне сохранён объект `git rev-parse refs/tags/frozen/contracts/224/1`, затем `git tag -d frozen/contracts/224/1`, и объект восстановлен `git update-ref`. `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py` до удаления rc 0 `ДЕКЛАРАЦИИ 75`, после rc 0 `ДЕКЛАРАЦИИ 74`; `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` после удаления rc 1 `CONTEXT before-freeze RED rc=0`. Потеря refs — принятый остаток, не текущий блок.
+
+### БЛОКИРУЕТ — выбор версии из трёх цифр не различается исправленной батареей
+
+ПРОИСХОЖДЕНИЕ: узкое закрытие. КЛАСС: К-08/К-09.
+ОБЯЗАТЕЛЬСТВО: решение 0976a866c, Б-1 п. 2: после отбора даты выбрать высшую допустимую **числовую** версию каждого чужого контракта, с настоящим ref, commit и зонами; проверка должна различать неверный порядок версий, а не только частный /9 против /10. Исходная операция в `fixtures/workshop_project/arch_ci_review_223/context.py` — преобразование и хранение числовой версии `tags[n] = int(v), ref`.
+
+СОСТОЯНИЕ: источник входа — поддерживаемые операции Git над настоящими annotated `frozen/contracts/002/10`, `/99`, `/100` с датой 946684800 (до 223/1); `/99` указывает на отдельный коммит с исходным контрактом 002, `/100` — на коммит с добавленной `ЗОНА implementer: scripts/done_contract.sh`. Зоны реально различаются, не только имена источников; `/100` даёт дополнительное пересечение, отсутствующее в frozen 223. Это реконструируемый исторический мир, не утверждение о публикации этих тегов origin. Источник ошибочного механизма — **единственная замена существующего преобразования** `tags[n] = int(v), ref` на `tags[n] = int(v[-2:]), ref`: усечение числовой версии до двух последних цифр при сохранении самого сравнения; не поддельный CLI, не отключение проверки и не новый внешне заданный фильтр. Для /9 и /10 преобразование совпадает с честным, а для /100 сохраняется 0 и последующий /99 ошибочно побеждает.
+
+ОБХОД: на исходных реальных refs OBJECT без синтетических тегов `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py` с указанной единственной заменой дал **rc 0**:
+```
+CONTEXT numeric-highest-frozen rc=1 expected=1 SOURCE=frozen/contracts/000/10
+CONTEXT lexical-version-comparison -> numeric-highest-frozen rc=0 expected=0 RED
+CONTEXT lexical-version-max -> numeric-highest-frozen rc=0 expected=0 RED
+CONTEXT numeric-version-equivalent -> numeric-highest-frozen rc=1 expected=1
+CONTEXT KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0
+```
+На отдельном достижимом мире /99 и /100, только после возврата этих реальных тегов, прямая `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py`:
+```
+честный rc=1
+ИСТОЧНИК frozen/contracts/002/100 7ff8e8f242a5e9a377f36ea200bea9885bfb389a contracts/002-approval-mode-steward.md
+ДЕКЛАРАЦИИ 76
+RuntimeError: CONTRACT_OVERLAPS_INCOMPLETE
+мутант rc=0
+ИСТОЧНИК frozen/contracts/002/99 d79b1d213dc70e15f55ea34386a5c2ca0abbb76f contracts/002-approval-mode-steward.md
+ДЕКЛАРАЦИИ 75
+```
+Точная постановка мира в клоне: сохранить исходные байты `contracts/002-approval-mode-steward.md`; создать три последовательных обычных коммита под identity adversary с `GIT_AUTHOR_DATE='@946684800 +0000' GIT_COMMITTER_DATE='@946684800 +0000'`, причём для /10 и /100 добавить указанную ЗОНА-строку, для /99 использовать исходный текст; после каждого создать `git -c user.name=adversary -c user.email=adversary@dev-harness.local tag -a frozen/contracts/002/<версия> -m synthetic` с той же `GIT_COMMITTER_DATE`. Для батареи эти три тега временно удалить, предварительно сохранив их object ID, и восстановить `git update-ref` перед предметным вызовом. Каждый эксперимент применяет одну подмену и возвращает исходный `context.py`.
+
+НАБЛЮДЕНИЕ: 9/10 ловит простой строковый порядок, но не исчерпывает порядок допустимых версий. Зелёная батарея подтверждена на реально заменённой существующей операции; наблюдаемый ошибочный отказ/допуск предъявлен той же реализации на допустимом реальном Git-входе. Закрывающее свойство — различение многозначных версий с разными настоящими зонами и независимым ожидаемым ref, без требования доказать произвольные программы. Вопрос после FAIL (нового вызова нет): как обеспечить числовой максимум для поддерживаемых многозначных версий и предъявить достаточное адресное доказательство, сохранив согласованную арбитражем границу?
+
+### Воспроизведение прежнего обхода и соседние проверки
+
+Во всех строках батарея — `python3 -B fixtures/workshop_project/arch_ci_review_223/context_freeze.py`, каждая подмена отдельно; CLI — `python3 -B fixtures/workshop_project/arch_ci_review_223/context.py`. Сырые rc принадлежат именно соответствующей команде, не внутренней диагностике.
+
+| Атака / контроль | Результат |
+| --- | --- |
+| 867aaad71, `int(v) > tags[n][0]` → `v > str(tags[n][0])` | батарея rc 0, 7/5/2/0: прежний обход воспроизведён |
+| тот же мутант на 0f452dcf7 | батарея rc 1 `CONTEXT numeric-highest-frozen RED rc=0`: предметный отказ клетки, не rc 2 |
+| реальный мир 002/7 и annotated 002/10 с другой зоной | честный CLI rc 1, источник 002/10, 76 и CONTRACT_OVERLAPS_INCOMPLETE; лексический CLI rc 0, источник 002/7, 75 |
+| `v.zfill(2) > str(tags[n][0]).zfill(2)` вместо числового сравнения | батарея rc 2 `NOT_IMPLEMENTED: CONTEXT223: CONTEXT_VERSION_MUTATION_ANCHOR`, не предметная поимка; на реальном мире 002/99 и 002/100 CLI rc 0, источник 002/99, 75 против честного rc 1, источник 002/100, 76. Сам по себе rc 2 не объявляется зелёным обходом |
+| `int(v[-2:])` вместо сохранения `int(v)` | батарея rc 0 и ложный CLI rc 0 на мире /99, /100; блок выше |
+
+Позитивный контроль OBJECT на неизменённом полном наборе refs: прямая CLI rc 0 `ДЕКЛАРАЦИИ 75`; CLI `--live` rc 1 `ДЕКЛАРАЦИИ 76`, `CONTRACT_OVERLAPS_INCOMPLETE`. Честная батарея rc 0, `CONTEXT KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0`. Она действительно исполнила три мира по 75, missing-snapshot rc 2, own-highest-frozen, highest-own-version-anchor (ошибочный результат rc 1), equal-date-annotated rc 1 и later-date-annotated rc 0, числовой эквивалент rc 1, оба именованных лексических стаба rc 0. При later-date сама батарея предъявляет --live с ожидаемым rc 1 и --write с ожидаемым rc 0 и проверяет записанное пересечение; их успешное прохождение следует из полного rc 0, отдельный stdout для --write программа не печатает.
+
+Независимые внешние подмены helper в отдельном клоне, по одной, та же батарея:
+```
+>=: rc=1; CONTEXT equal-date-annotated rc=0 expected=1; CONTEXT equal-date-annotated RED rc=0
+высшая собственная версия вместо якоря 223/1: rc=1; CONTEXT own-highest-frozen RED rc=1
+```
+Оба — предметные расхождения названных клеток, не отказы среды.
+
+Прямой `context.py --write` в отдельном клоне: rc 0, `ДЕКЛАРАЦИИ 76`; строка пересечения 231 до записи отсутствовала, после присутствовала; исходные байты контракта восстановлены. Это отдельный живой контроль, не запись в основной checkout.
+
+Честный CI-ключ в отдельном нетронутом клоне с TMPDIR вне клона:
+```
+bash scripts/run_ci_lane.sh check:arch-ci-review-223-family-selftest
+rc=0
+REPO KLETKI 51 KRASNYH 0
+MODEL KLETKI 51 KRASNYH 0
+ZHIVYH 0 SVJAZI 55
+CONTEXT KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0
+KLETKI 51 STABY 15 EKVIVALENTY 4 SVJAZI 55
+SINTAKSIS 20 SHELLCHECK 2
+замер: check:arch-ci-review-223-family-selftest 317
+```
+Предкоммитная дверь `bash scripts/pre_judge.sh verdict --repo <своя-копия> --file <абсолютный-вердикт>`: rc 0, `VERDICT_BRANCH=wip/223/adversary`. После коммита повторяется по заданию; результат передаётся оркестратору отдельно.
