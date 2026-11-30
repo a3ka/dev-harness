@@ -24,6 +24,11 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GATE="$SELF_DIR/check_merge_gate.sh"
+# КОНТРАКТ 168: разбор журнала изменений общих механизмов и резолвер путей
+# профиля живут в scripts/next_id.sh — подключаем ЯВНО.
+NEXT_ID_LIB=1
+# shellcheck disable=SC1091
+. "$SELF_DIR/next_id.sh" 2>/dev/null || true
 
 usage() {
   printf 'land project ОТКАЗ: usage: bash scripts/land_project.sh --repo <корень> --branch <ветка>\n' >&2
@@ -70,6 +75,48 @@ if [ "$GATE_RC" -ne 0 ]; then
   printf '%s\n' "$GATE_OUT" >&2
   exit 1
 fi
+
+# ── КОНТРАКТ 168: ИЗВЕЩЕНИЕ О НЕПРИЗНАТЫХ ИЗМЕНЕНИЯХ ОБЩИХ МЕХАНИЗМОВ ─────
+# Изменённый общий скрипт, который проект объявил используемым, обязан иметь
+# запись в журнале станции: с тем же именем script И с номером ИЗМЕНЯЕМОГО
+# контракта. Кандидат — из РЕАЛЬНОГО git-диапазона ветки, не из строки
+# задания. Проверка стоит ДО первого изменения Git (merge не выполнен): HEAD,
+# теги, индекс и дерево проекта остаются как были.
+#
+# Станция для скриптов проекта — расположение УСТАНОВЛЕННОГО СЛОЯ (каталог
+# этой двери), не аргумент задания; её журнал и индекс — в registry/.
+# Разбор — ЕДИНЫЙ, в scripts/next_id.sh.
+_pm_changed=()
+while IFS= read -r _pm_path; do
+  [ -n "$_pm_path" ] || continue
+  case "$_pm_path" in scripts/*.sh) _pm_changed+=("$_pm_path") ;; esac
+done < <(git -C "$REPO" diff --name-only "main...$BRANCH" 2>/dev/null)
+if [ "${#_pm_changed[@]}" -gt 0 ]; then
+  if ! declare -F project_mechanism_notices >/dev/null 2>&1; then
+    printf 'land project ОТКАЗ: NOT_IMPLEMENTED: разбор журнала изменений общих механизмов недоступен (scripts/next_id.sh)\n' >&2
+    exit 2
+  fi
+  if ! command -v jq >/dev/null 2>&1; then
+    printf 'land project ОТКАЗ: NOT_IMPLEMENTED: нет jq — профильные пути не разрешить\n' >&2
+    exit 2
+  fi
+  _pm_station="$(cd "$SELF_DIR/.." && pwd -P)"
+  _pm_paths="$(project_paths_resolve "$REPO" 2>/dev/null)" || _pm_paths=""
+  _pm_registry="$(printf '%s' "$_pm_paths" | jq -r '.registry // empty' 2>/dev/null || true)"
+  unset _pm_paths
+  _pm_nnn="$(_pm_contract_number "$REPO" "$BRANCH" || true)"
+  if [ -z "$_pm_registry" ] || [ -z "$_pm_nnn" ]; then
+    printf 'land project ОТКАЗ: NOT_IMPLEMENTED: предмет контракта приземления не определён (профиль/заморозка)\n' >&2
+    exit 2
+  fi
+  _pm_rc=0
+  project_mechanism_notices gate "$_pm_station" "$REPO" "$_pm_registry" "$_pm_nnn" "${_pm_changed[@]}" || _pm_rc=$?
+  if [ "$_pm_rc" -ne 0 ]; then
+    exit "$_pm_rc"
+  fi
+  unset _pm_station _pm_registry _pm_nnn
+fi
+unset _pm_changed
 
 # Merge ТОЛЬКО --no-ff, identity оркестратора литералом в ОДНОЙ СТРОКЕ с
 # `git merge` (канарейка 016 И-5: `grep -nE 'user\.(name|email)'` обязана

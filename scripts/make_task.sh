@@ -634,6 +634,26 @@ esac
 WP_VERDICT_CANON=""
 [ -n "$WP_VERDICT_SUFFIX" ] && WP_VERDICT_CANON="$WP_V/$WP_VERDICT_SUFFIX"
 
+# ── КОНТРАКТ 168: секция NOTICES проектного брифа ──────────────────────────
+# Секция печатает ПОЛНЫЕ строки `NOTICE<TAB>…` непринятых записей журнала
+# изменений общих механизмов: запись с id строго больше ack проекта И с
+# пересечением affected_scripts ∩ usage проекта. Журнал и индекс зарегистри-
+# рованных проектов — на СТАНЦИИ (расположение установленного слоя, не
+# аргумент задания); usage и ack — у проекта (профильный
+# workflowPaths.registry). Разбор — ЕДИНЫЙ, в scripts/next_id.sh.
+# Пакет не выдаётся частично: негодный журнал/usage/ack отказывают ДО печати
+# пака (stdout пуст).
+NOTICES_SEC=""
+if [ "$KIND" = "brief" ]; then
+  _PM_STATION_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+  _PM_RC=0
+  NOTICES_SEC="$(project_mechanism_notices brief "$REPO_ABS" "$_PM_STATION_ROOT" "$WP_G")" || _PM_RC=$?
+  if [ "$_PM_RC" -ne 0 ]; then
+    exit "$_PM_RC"
+  fi
+  unset _PM_STATION_ROOT _PM_RC
+fi
+
 # PROJECT-секция — рабочий шов §D для ролей (шесть игл: sourceCanon,
 # источник SOURCE.md (ПУТЬ, не тело — Р3-2 круг 3), каталог вердикта/
 # role-suffix, каталог контрактов, реестр, фикстуры, HANDOFF). Тот же
@@ -1142,6 +1162,11 @@ if [ -n "$PROJECT_SEC" ]; then printf '%s' "$PROJECT_SEC"; fi
     if [ -n "$WORK_SEC" ]; then printf '=== WORK ===\n%s' "$WORK_SEC"; fi
     if [ -n "$DEC_SEC" ]; then printf '=== DECISIONS ===\n%s' "$DEC_SEC"; fi
     printf '=== HEALTH ===\n%s\n' "$HEALTH_SEC"
+    # КОНТРАКТ 168: уведомления о НЕПРИНЯТЫХ изменениях общих механизмов.
+    # Секция ограничена двумя точными заголовками (структурный якорь NOTICE,
+    # а не совпадение подстроки в остальных полях брифа); при отсутствии
+    # новых записей секция пустая, но существует.
+    printf '=== NOTICES ===\n%s=== END NOTICES ===\n' "$NOTICES_SEC"
   fi
 }
 # Бюджет вклейки брифа: WORK — обзор работы, который может не поместиться
