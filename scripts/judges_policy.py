@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+# НЕ БАРЬЕР: модуль данных и учёта (контракт 229, Г-1…Г-9), а не дверь: право
+# владения, атомарность и проверки OBJECT остаются в scripts/zamok_predmeta.sh,
+# среда судьи — в scripts/pre_judge.sh; приёмка предмета — батарея
+# fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh, а не этот
+# модуль; коды возврата перечислены в докстринге ниже.
+"""Политика судей: данные и учёт (контракт 229, Г-1…Г-9).
+
+Модуль НЕ дверь: право владения, атомарность и проверки OBJECT остаются в
+scripts/zamok_predmeta.sh. Здесь только источник чисел (config/judges-policy.json)
+и учёт: разбор эффективного judges.policy, счёт технических исходов и
+содержательных вызовов, предупреждение Г-4 и подготовка среды судьи (Г-1).
+
+Правила файла:
+  * значения политики живут ТОЛЬКО в конфиге; потребители чисел не дублируют;
+  * известный неверный value — fail-closed (POLICY_INVALID) ДО любой записи;
+  * отсутствие эффективного ключа — не ошибка (прежний режим, печать «legacy»);
+  * предупреждение Г-4 — НЕ отказ: rc 0, запись JUDGES_POLICY_WARNING в тот же
+    журнал и самостоятельная диагностика; запрос арбитра — не accept и не
+    модельный вызов.
+
+Коды возврата: 0 — успех (значение/счёт/среда готовы),
+                1 — именованный отказ (JUDGE_SETUP_INPUT, JUDGE_OBJECT_MISMATCH,
+                    JUDGE_BRANCH_MISMATCH, JUDGE_SCRATCH_OUTSIDE, JUDGE_PROFILE,
+                    POLICY_INVALID),
+                2 — NOT_IMPLEMENTED (нет jsonschema) либо БЛОК-СРЕДЫ (непустой
+                    rc hooks.judgeSetup).
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+INSTALL = Path(__file__).resolve().parents[1]
+ROLES = ('critic', 'adversary', 'reviewer', 'arbiter')
+JUDGE_ROLES = ('critic', 'adversary', 'reviewer')
+
+
+class SetupError(ValueError):
+    """Именованный отказ подготовки среды судьи (rc 1, не POLICY_INVALID)."""
+
+
+def load_config():
+    return json.loads((INSTALL / 'config/judges-policy.json').read_bytes())
+
+
+def validate(value):
+    """Политика из профиля → проверенный объект.
+
+    Строка 'station' раскрывается в юнит 'station' конфигурации установки;
+    полный объект проверяется той же схемой. Неизвестное имя/поле/тип —
+    POLICY_INVALID (fail-closed), а не молчаливое умолчание.
+    """
+    if isinstance(value, str):
+        if value != 'station':
+            raise ValueError('judges.policy: unknown unit: ' + value)
+        value = load_config()['station']
+    from jsonschema import Draft202012Validator
+    Draft202012Validator(load_config()['schema']).validate(value)
+    return value
+
+
+def policy(repo):
+    """Эффективный judges.policy репозитория или None (прежний режим).
+
+    Профиль читается существующим резолвером (не raw-чтением и не fallback на
+    битый JSON). Отсутствие профиля или неудостоверенная запись профиля —
+    эффективного ключа нет (прежний режим). Отказ резолвера с признаком
+    POLICY_INVALID — известное неверное значение политики: fail-closed.
+    Прочие отказы резолвера (нечитаемый профиль, отсутствующий слой проекта) —
+    не ошибка политики: кап и пороги просто не действуют.
+    """
+    profile = repo / 'harness.project.json'
+    if not profile.is_file():
+        return None
+    result = subprocess.run(['bash', str(INSTALL / 'scripts/profile_resolver.sh'),
+                             '--repo', str(repo)], capture_output=True,
+                            env={**os.environ, 'HARNESS_PROJECT_LAYER_ROOT':
+                                 os.environ.get('HARNESS_PROJECT_LAYER_ROOT', str(repo))})
+    if result.returncode:
+        message = result.stderr.decode(errors='replace').strip()
+        # Отказ резолвера про сам юнит judges.policy — известное неверное
+        # значение политики: fail-closed. Прочие отказы резолвера (нечитаемый
+        # профиль, отсутствующий слой проекта) — не ошибка политики: кап и
+        # пороги просто не действуют.
+        if 'judges.policy' in message:
+            raise ValueError(message)
+        return None
+    merged = json.loads(result.stdout)
+    value = merged.get('judges.policy', {}).get('value')
+    return None if value is None else validate(value)
+
+
+def rounds(ledger, repo_id, subject, role, obj):
+    """Круги суда роли ROLE на предмете: START со своим состоянием.
+
+    RELEASE (роли и OBJECT не несёт) закрывает ПОСЛЕДНИЙ открытый START своего
+    holder в том же repoId/subjectId — соотнесение идёт ДО фильтра роли/OBJECT
+    (иначе чужое освобождение закрыло бы чужой круг). Фильтр klass/роль/OBJECT
+    — после соотнесения.
+    """
+    starts = []
+    for row in (json.loads(line) for line in ledger.read_bytes().splitlines() if line):
+        if row.get('repoId') != repo_id or row.get('subjectId') != subject:
+            continue
+        if row.get('t') == 'START':
+            starts.append({**row, 'state': 'open'})
+        elif row.get('t') == 'RELEASE':
+            for start in reversed(starts):
+                if start['holder'] == row.get('holder') and start['state'] == 'open':
+                    start['state'] = row.get('prichina')
+                    break
+    return [s for s in starts if s.get('klass') == 'sudja' and
+            s.get('rol') == role and (obj is None or s.get('object') == obj)]
+
+
+def accounting(args):
+    """Учётная точка: технические исходы (Г-3) и содержательный предел (Г-4).
+
+    Печать на stdout — статус для двери:
+      legacy               — эффективного judges.policy нет (прежний режим);
+      ARBITRATION_REQUIRED / BUDGET_EXHAUSTED — технический предел исчерпан;
+      WARNING <диагностика> — содержательный предел превышен (предупреждение);
+      retry                — пределы не тронуты.
+    """
+    value = policy(Path(args.repo))
+    if value is None:
+        print('legacy')
+        return 0
+    states = rounds(Path(args.ledger), args.repo_id, args.subject, args.role, args.object)
+    interruptions = sum(s['state'] == 'obryv_bez_verdikta' for s in states)
+    environment = sum(s['state'] == 'blok_sredy' for s in states)
+    # Два повтора означают исходный запуск + два последующих; после третьего
+    # такого исхода новый запуск просит арбитра. Независимые причины не
+    # стирают счётчик друг друга.
+    if args.phase == 'spawn' and (interruptions > value['interruptionRetries']
+                                  or environment > value['environmentRetries']):
+        print('ARBITRATION_REQUIRED' if value['onExhaustion'] == 'arbiter'
+              else 'BUDGET_EXHAUSTED')
+        return 0
+    # Содержательный предел — по repoId/subjectId/роли, НЕ по сессии и НЕ по
+    # OBJECT: смена OBJECT не обнуляет счёт. Открытый содержательный START на
+    # точке заморозки (freeze) входит в факт.
+    phase = rounds(Path(args.ledger), args.repo_id, args.subject, args.role, None)
+    substantive = sum(s['state'] == 'verdikt_zakommiten' for s in phase)
+    if args.phase == 'freeze':
+        substantive += sum(s['state'] == 'open' for s in phase)
+    limit = value.get(args.role + 'Calls')
+    if limit is not None and substantive + (args.phase == 'spawn') > limit:
+        action = 'ARBITRATION_REQUIRED'
+        record = {'t': 'JUDGES_POLICY_WARNING', 'repoId': args.repo_id,
+                  'subjectId': args.subject, 'rol': args.role, 'object': args.object,
+                  'limit': limit, 'fact': substantive, 'phase': args.phase, 'action': action}
+        with Path(args.ledger).open('a') as stream:
+            stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + '\n')
+        message = (f'{action} repo={args.repo_id} subject={args.subject} role={args.role} '
+                   f'object={args.object} limit={limit} fact={substantive} phase={args.phase}')
+        print('ПРЕДУПРЕЖДЕНИЕ: ' + message, file=sys.stderr)
+        print('WARNING ' + message)
+    else:
+        print('retry')
+    return 0
+
+
+def setup(args):
+    """Г-1: среда судьи в ЕГО собственной копии.
+
+    HEAD=OBJECT, ветка ровно wip/NNN/роль, JUDGE_SCRATCH=копия/tmp/j (короткий
+    путь, ссылка наружу запрещена), hooks.judgeSetup исполняется argv-массивом
+    с JUDGE_SCRATCH/HARNESS_HEAD/HARNESS_CONTRACT/HARNESS_STAGE=judgeSetup.
+    Ненулевой hook — среда (rc 2, БЛОК-СРЕДЫ с командой/rc), не частичный
+    готовый блок. Отсутствие эффективного judges.policy — не ошибка: пределы
+    политики в силу не входят, среда готовится прежним порядком.
+    """
+    repo = Path(args.repo).resolve(strict=True)
+    if not re.fullmatch(r'[0-9]{3}', args.subject) or not re.fullmatch(r'[0-9a-f]{40}', args.object):
+        raise SetupError('JUDGE_SETUP_INPUT: предмет — три ASCII-цифры, OBJECT — 40 hex в нижнем регистре')
+    if args.role not in ROLES:
+        raise SetupError('JUDGE_SETUP_INPUT: роль вне алфавита (critic|adversary|reviewer|arbiter)')
+    def git(*argv):
+        return subprocess.run(['git', '-C', str(repo), *argv], check=True,
+                              capture_output=True).stdout.decode().strip()
+    if git('rev-parse', 'HEAD') != args.object:
+        raise SetupError('JUDGE_OBJECT_MISMATCH: HEAD копии ≠ заданный OBJECT')
+    try:
+        branch = git('symbolic-ref', '--short', 'HEAD')
+    except subprocess.CalledProcessError as error:
+        raise SetupError('JUDGE_BRANCH_MISMATCH: ветка не отделена (detached HEAD)') from error
+    if branch != f'wip/{args.subject}/{args.role}':
+        raise SetupError(f'JUDGE_BRANCH_MISMATCH: ветка {branch} ≠ wip/{args.subject}/{args.role}')
+    scratch = repo / 'tmp/j'
+    if not scratch.resolve().is_relative_to(repo):
+        raise SetupError('JUDGE_SCRATCH_OUTSIDE: JUDGE_SCRATCH обязан лежать внутри копии')
+    scratch.mkdir(parents=True, exist_ok=True)
+    merged_run = subprocess.run(['bash', str(INSTALL / 'scripts/profile_resolver.sh'),
+                                '--repo', str(repo)], capture_output=True,
+                               env={**os.environ, 'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
+    if merged_run.returncode:
+        raise SetupError('JUDGE_PROFILE: профиль копии не прочитан — '
+                         + merged_run.stderr.decode(errors='replace').strip())
+    merged = json.loads(merged_run.stdout)
+    hook = merged.get('hooks.judgeSetup', {}).get('value', [])
+    env = {**os.environ, 'JUDGE_SCRATCH': str(scratch), 'HARNESS_HEAD': args.object,
+           'HARNESS_CONTRACT': args.subject, 'HARNESS_STAGE': 'judgeSetup'}
+    if hook:
+        try:
+            done = subprocess.run(hook, cwd=repo, env=env, capture_output=True)
+        except OSError as error:
+            hook_rc = 127 if isinstance(error, FileNotFoundError) else 126
+            print(f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={hook_rc}', file=sys.stderr)
+            print(f'HOOK_COMMAND={json.dumps(hook)}: {error}', file=sys.stderr)
+            return 2
+        if done.returncode:
+            sys.stderr.buffer.write(done.stderr)
+            print(f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={done.returncode}', file=sys.stderr)
+            return 2
+    print(f'OBJECT={args.object}\nJUDGE_SCRATCH={scratch}\nJUDGE_BRANCH=wip/{args.subject}/{args.role}')
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', choices=('validate', 'resolve', 'accounting', 'setup'))
+    parser.add_argument('--repo')
+    parser.add_argument('--ledger')
+    parser.add_argument('--repo-id')
+    parser.add_argument('--subject')
+    parser.add_argument('--role')
+    parser.add_argument('--object')
+    parser.add_argument('--phase', choices=('spawn', 'freeze'), default='spawn')
+    args = parser.parse_args()
+    try:
+        if args.mode == 'validate':
+            print(json.dumps(validate(json.load(sys.stdin)), ensure_ascii=False))
+        elif args.mode == 'resolve':
+            print(json.dumps(policy(Path(args.repo)), ensure_ascii=False))
+        elif args.mode == 'accounting':
+            return accounting(args)
+        else:
+            return setup(args)
+        return 0
+    except SetupError as error:
+        print('ОТКАЗ: ' + str(error), file=sys.stderr)
+        return 1
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        print('POLICY_INVALID: ' + str(error), file=sys.stderr)
+        return 1
+    except ImportError as error:
+        print('NOT_IMPLEMENTED: ' + str(error), file=sys.stderr)
+        return 2
+    except Exception as error:
+        # jsonschema.ValidationError намеренно не дублируется своим парсером.
+        if error.__class__.__module__.startswith('jsonschema'):
+            print('POLICY_INVALID: ' + str(error), file=sys.stderr)
+            return 1
+        raise
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

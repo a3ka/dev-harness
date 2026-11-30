@@ -221,10 +221,15 @@
 #             не попадают в regex/glob.
 #
 # ОТКАЗЫ rc 1 (именованные; первая причина; stderr «ОТКАЗ: <ИМЯ>: <детали>»):
-#   SUBJECT_NET_V_ZADANII SUBEKT_DVA_V_ZADANII GRAMMATIKA_SUBEKTA
-#   OBJECT_OTSTUTSVUET SUBEKT_DVA_OBJECTA GRAMMATIKA_OBJECTA
-#   PIN_NET GRAMMATIKA_PINA RASHOZHDENIE_PINA
-#   IMJA_NET GRAMMATIKA_IMENI AGENT_NET BITYJ_VHOD
+#   BITYJ_VHOD — отказ ФОРМЫ задания/пина/имени/OBJECT. 229: двенадцать
+#     прежних диагнозов формы (AGENT_NET, IMJA_NET, GRAMMATIKA_IMENI,
+#     SUBJECT_NET_V_ZADANII, SUBEKT_DVA_V_ZADANII, GRAMMATIKA_SUBEKTA,
+#     PIN_NET, GRAMMATIKA_PINA, RASHOZHDENIE_PINA, OBJECT_OTSTUTSVUET,
+#     SUBEKT_DVA_OBJECTA, GRAMMATIKA_OBJECTA) объединены в ОДИН код: условия
+#     отказа, rc и подробность в тексте отказа прежние — снятия защиты нет,
+#     сжат АЛФАВИТ кодов, а не поведение. Тот же код несёт отказ
+#     «judges.policy: POLICY_INVALID» (известное неверное значение политики
+#     — fail-closed ДО START) и «judges.policy accounting unavailable».
 #   DUBL_V_PAKETE RABOCHIJ_ZHIV SUDJA_ZHIV ZAMOK_BROSHEN ZANYATO_RESHENIEM
 #   AVTOR_ESHCHO_RABOTAET
 #   ADVERSARIJ_DO_REVJUERA PAUZA_VLADELTSA NE_IZOLIROVAN
@@ -521,6 +526,14 @@ fi
 REPO_URL="$(git -C "$REPO" remote get-url origin 2>/dev/null)" || REPO_URL=''
 REPO_ID="${REPO_URL##*/}"; REPO_ID="${REPO_ID%.git}"
 [ -n "$REPO_ID" ] || REPO_ID="$(basename "$REPO")"
+
+# 229 (Г-8): эффективный judges.policy — из профиля, через существующий
+# резолвер (не raw profile_get и не чтение битого JSON). Известное неверное
+# значение — fail-closed ДО любой записи в учёт; отсутствие эффективного
+# ключа — прежний режим (JUDGE_POLICY=null: кап и пороги не действуют).
+# Числа политики — данные (config/judges-policy.json), в коде двери не зашиты.
+JUDGE_POLICY="$(python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" resolve --repo "$REPO")" \
+  || otp BITYJ_VHOD 'judges.policy: POLICY_INVALID'
 
 ts_now() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
 
@@ -1156,7 +1169,7 @@ sys.exit(1 if next(Draft202012Validator(schema).iter_errors(document), None) els
 }
 
 peredat() {
-  [[ "$NNN_ARG" =~ ^[0-9]{3}$ ]] || otp GRAMMATIKA_SUBEKTA 'передача без NNN'
+  [[ "$NNN_ARG" =~ ^[0-9]{3}$ ]] || otp BITYJ_VHOD 'передача без NNN'
   SUBJS="$NNN_ARG"
   mutex_zajavit "$NNN_ARG" || otp ZANYATO_RESHENIEM 'передача: предмет занят решением'
   na_pauze "$NNN_ARG" && perenos_otkaz PAUZA_VLADELTSA 'предмет на паузе'
@@ -1197,6 +1210,15 @@ subekt_suzhen_sudej() {  # <NNN> <rol>
   [ -n "$holders" ] || return 1
   while IFS= read -r h; do
     [ -n "$h" ] || continue
+    # 229 (Г-2): вердикт «БЛОК-СРЕДЫ» — не содержательный суд: такой держатель
+    # не закрывает круг и не открывает reviewer после adversary. Проверка идёт
+    # по ПОСЛЕДНЕМУ START этого держателя в том же repo/subject (до фильтра
+    # роли/OBJECT) — тем же соотнесением, что и RELEASE в учёте.
+    if [ "$JUDGE_POLICY" != null ]; then
+      _judge_obj="$(jq -rs --arg h "$h" --arg r "$REPO_ID" --arg n "$1" '[.[] | select(.t=="START" and .holder==$h and .repoId==$r and .subjectId==$n)] | last | .object' "$LEDGER")"
+      verdict_sessii "$1" "$h" "$2" "$_judge_obj"; _judge_rc=$?
+      [ "$_judge_rc" = 3 ] && continue
+    fi
     [ "$(stare_holder "$h")" = 'yield' ] && return 0
   done <<EOF
 $holders
@@ -1222,7 +1244,9 @@ subekt_suzhen_sudej_obj() {  # <NNN> <rol> <object>
 }
 # [D11 uzhe-suzhen] Круги суда роли ROL на OBJECT по предмету NNN — ЧИСЛОМ
 # (учёт: START + его собственный RELEASE; оборванный судья — release
-# `obryv_bez_verdikta` — круг не тратит, контракт 167). 1 — повтор ещё не
+# `obryv_bez_verdikta` — круг не тратит, контракт 167; 229 (Г-2): и release
+# `blok_sredy` — доказанный блок среды — круг содержательного суда тоже не
+# тратит: это не суд, а невозможность суда). 1 — повтор ещё не
 # использован (слово владельца 21.11 00:55 разрешает ровно один); 2 и больше —
 # разрешение исчерпано. Счёт по учёту, не по наличию замка.
 #
@@ -1247,7 +1271,7 @@ krugov_suda() {  # <NNN> <rol> <object> → число кругов
           ([ to_entries[] | select(.value.h == $l.holder and .value.s == "open") ]
            | last | .key) as $i
           | if $i == null then .
-            else .[$i].s = (if $l.prichina == "obryv_bez_verdikta" then "obryv" else "sud" end)
+            else .[$i].s = (if $l.prichina == "obryv_bez_verdikta" or $l.prichina == "blok_sredy" then "obryv" else "sud" end)
             end
         else . end
       )
@@ -1410,7 +1434,7 @@ sudit() {
       || otp BITYJ_VHOD "item $i: name не читается"
     task="$(jq -r "(.tasks // [.])[$i].task // \"\"" "$EVENT" 2>/dev/null)" \
       || otp BITYJ_VHOD "item $i: task не читается"
-    [ -n "$agent" ] || otp AGENT_NET "item $i: agent отсутствует"
+    [ -n "$agent" ] || otp BITYJ_VHOD "item $i: agent отсутствует"
     # [D28 proch-agent] роли вне классов (scout/task/sonic/arbiter/…) — пропуск.
     in_w=0; in_j=0
     for r in $WORKERS; do [ "$r" = "$agent" ] && in_w=1; done
@@ -1418,25 +1442,25 @@ sudit() {
     if [ "$in_w" -eq 0 ] && [ "$in_j" -eq 0 ]; then i=$((i + 1)); continue; fi
     # [D4 imja] holder обязан быть именован — иначе журнал состояний нечитаем.
     case "$name" in
-      ''|*[!A-Za-z0-9._-]*) otp IMJA_NET "item $i: имя «$name» пусто/вне [A-Za-z0-9._-]" ;;
+      ''|*[!A-Za-z0-9._-]*) otp BITYJ_VHOD "item $i: имя «$name» пусто/вне [A-Za-z0-9._-]" ;;
     esac
     s="$(predmet_iz "$task")"
     case "$s" in
       ok:*) sv="${s#ok:}" ;;
-      net)  otp SUBJECT_NET_V_ZADANII "item $i: строка ^SUBJECT=[0-9]{3}\$ отсутствует" ;;
-      dva)  otp SUBEKT_DVA_V_ZADANII "item $i: строк SUBJECT= больше одной" ;;
-      *)    otp GRAMMATIKA_SUBEKTA "item $i: SUBJECT вне грамматики [0-9]{3}" ;;
+      net)  otp BITYJ_VHOD "item $i: строка ^SUBJECT=[0-9]{3}\$ отсутствует" ;;
+      dva)  otp BITYJ_VHOD "item $i: строк SUBJECT= больше одной" ;;
+      *)    otp BITYJ_VHOD "item $i: SUBJECT вне грамматики [0-9]{3}" ;;
     esac
     if [ "$in_w" -eq 1 ]; then
       p="$(pin_iz "$task")"
       case "$p" in
         ok:*) wt="${p#ok:}"; wt="${wt%%|*}"; br="${p#ok:}"; br="${br#*|}" ;;
-        net)  otp PIN_NET "item $i: пара ^WORKTREE=/… ^BRANCH=wip/<NNN>/… отсутствует" ;;
-        *)    otp GRAMMATIKA_PINA "item $i: пара пина вне грамматики (дубли строк)" ;;
+        net)  otp BITYJ_VHOD "item $i: пара ^WORKTREE=/… ^BRANCH=wip/<NNN>/… отсутствует" ;;
+        *)    otp BITYJ_VHOD "item $i: пара пина вне грамматики (дубли строк)" ;;
       esac
       # [D6 pin-rashozhdenie] номер ветки == номер предмета.
       [ "$(printf '%s' "${br#wip/}" | cut -c1-3)" = "$sv" ] \
-        || otp RASHOZHDENIE_PINA "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"
+        || otp BITYJ_VHOD "item $i: BRANCH=wip/$(printf '%s' "${br#wip/}" | cut -c1-3)/… ≠ SUBJECT=$sv"
       [ -d "$wt" ] || skip "worktree пина нет: $wt"
       git -C "$wt" rev-parse --git-dir >/dev/null 2>&1 || skip "worktree пина не репо: $wt"
       # [D32 izolirovan-rabochego] v5 (слово владельца 2026-11-18 ~14:05 UTC,
@@ -1455,9 +1479,9 @@ sudit() {
       o="$(object_iz "$task")"
       case "$o" in
         ok:*) obj="${o#ok:}" ;;
-        net)  otp OBJECT_OTSTUTSVUET "item $i: строка ^OBJECT=[0-9a-f]{40}\$ отсутствует" ;;
-        dva)  otp SUBEKT_DVA_OBJECTA "item $i: строк OBJECT= больше одной" ;;
-        *)    otp GRAMMATIKA_OBJECTA "item $i: OBJECT вне грамматики 40-hex" ;;
+        net)  otp BITYJ_VHOD "item $i: строка ^OBJECT=[0-9a-f]{40}\$ отсутствует" ;;
+        dva)  otp BITYJ_VHOD "item $i: строк OBJECT= больше одной" ;;
+        *)    otp BITYJ_VHOD "item $i: OBJECT вне грамматики 40-hex" ;;
       esac
       wt='-'; br='-'; klass='sudja'; rol="$agent"
     fi
@@ -1540,6 +1564,21 @@ EOF
           otp ZAMOK_BROSHEN "предмет $sv: holder $h_holder без сдачи и без записей >${BROSHEN_TTL_MIN} мин — только --osvobodit, НЕ авто-перезапуск"
           ;;
       esac
+    fi
+    # 229 (Г-3): технический предел повторов и предупреждающий содержательный
+    # предел (Г-4) считаются по адресу repoId/subjectId/роль/OBJECT — ДО
+    # записи START. Исчерпание технического предела — отказ БЕЗ START (запрос
+    # арбитра), а не бесконечный retry. Превышение содержательного предела —
+    # предупреждение с записью в тот же журнал (rc 0, spawn не отказывается);
+    # диагностику «ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED …» печатает помощник.
+    if [ "$klass" = sudja ] && [ "$JUDGE_POLICY" != null ]; then
+      retry_status="$(python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" accounting \
+        --repo "$REPO" --ledger "$LEDGER" --repo-id "$REPO_ID" --subject "$sv" --role "$rol" --object "$obj")" || {
+          mutexi_snyat_vse; otp BITYJ_VHOD 'judges.policy accounting unavailable'; }
+      if [ "$retry_status" = ARBITRATION_REQUIRED ] || [ "$retry_status" = BUDGET_EXHAUSTED ]; then
+        mutexi_snyat_vse
+        otp OBJECT_UZHE_SUZHEN "$retry_status repo=$REPO_ID subject=$sv role=$rol object=$obj"
+      fi
     fi
     # [D11 uzhe-suzhen] повторный круг ТОЙ ЖЕ РОЛИ на ТОМ ЖЕ OBJECT (208):
     # допуск ТОЛЬКО по записанной в учёте санкции SANKCIJA (полный адрес:
@@ -1823,6 +1862,10 @@ EOF
 # без коммита доказательством не является. Локальные и опубликованные судейские
 # refs синхронизируются ДО классификации (вызывающий освобождает — судья уже не
 # пишет); недоступность refs — отказ NOT_IMPLEMENTED, а не разрешение повтора.
+# 229 (Г-2): третья первая строка — `БЛОК-СРЕДЫ` (среда, а не содержательный
+# суд): обязательны самостоятельные строки `СРЕДА-КОМАНДА: <команда>` и
+# `СРЕДА-RC: <1…255>`. Возврат: 0 — вердикт закоммичен, 3 — доказанный
+# БЛОК-СРЕДЫ, 1 — доказательства нет. Команду читатель не исполняет.
 verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
   local c path blob sud fields first dir
   case "$3" in critic|critic-sol) dir=critic ;; reviewer) dir=review ;; adversary) dir=adversary ;; *) return 1 ;; esac
@@ -1833,12 +1876,23 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
       case "$path" in verdicts/"$dir"/contracts-"$1"-v[0-9]*.md) ;; *) continue ;; esac
       blob="$(git -C "$REPO" show "$c:$path" 2>/dev/null)" || continue
       IFS= read -r first <<< "$blob"
-      case "$first" in accept|FAIL) ;; *) continue ;; esac
+      case "$first" in accept|FAIL|БЛОК-СРЕДЫ) ;; *) continue ;; esac
       printf '%s\n' "$blob" | grep -Fxq "OBJECT=$4" || continue
       sud="$(printf '%s\n' "$blob" | grep '^СУД: ')" || continue
       fields="${sud#СУД: }"
       printf '%s\n' "$fields" | tr ';' '\n' | sed 's/^ *//;s/ *$//' | grep -Fxq "роль=$3" || continue
       printf '%s\n' "$fields" | tr ';' '\n' | sed 's/^ *//;s/ *$//' | grep -Fxq "сессия=$2" || continue
+      # 229 (Г-2): третий исход — «БЛОК-СРЕДЫ»: вердикт первой строкой, при
+      # нём обязательны самостоятельные строки СРЕДА-КОМАНДА (непустая) и
+      # СРЕДА-RC (1…255). Команду читатель НЕ исполняет: происхождение отказа
+      # оценивает судья/reviewer. Без доказанной привязки (коммит/автор/роль/
+      # сессия/OBJECT) это не БЛОК-СРЕДЫ — обычный отказ прежнего вида.
+      if [ "$first" = 'БЛОК-СРЕДЫ' ]; then
+        [ "$JUDGE_POLICY" != null ] || continue
+        printf '%s\n' "$blob" | grep -Eq '^СРЕДА-КОМАНДА: .+$' || continue
+        printf '%s\n' "$blob" | grep -Eq '^СРЕДА-RC: ([1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$' || continue
+        return 3
+      fi
       return 0
     done < <(git -C "$REPO" diff-tree --root --no-commit-id --name-only -r "$c" -- "verdicts/$dir/")
   done < <(git -C "$REPO" log --all --format=%H -- "verdicts/$dir/")
@@ -1849,10 +1903,10 @@ osvobodit() {
   [ -n "$NNN_ARG" ] && [ -n "$HOLDER_ARG" ] || usage
   case "$NNN_ARG" in
     [0-9][0-9][0-9]) ;;
-    *) otp GRAMMATIKA_SUBEKTA "NNN «$NNN_ARG» вне [0-9]{3}" ;;
+    *) otp BITYJ_VHOD "NNN «$NNN_ARG» вне [0-9]{3}" ;;
   esac
   case "$HOLDER_ARG" in
-    ''|*[!A-Za-z0-9._-]*) otp GRAMMATIKA_IMENI "holder «$HOLDER_ARG» вне алфавита" ;;
+    ''|*[!A-Za-z0-9._-]*) otp BITYJ_VHOD "holder «$HOLDER_ARG» вне алфавита" ;;
   esac
   zdir="$(zamok_dir "$NNN_ARG")"
   [ -d "$zdir/zanyat" ] || otp NET_ZAMKA "предмет $NNN_ARG замка не держит"
@@ -1897,8 +1951,14 @@ osvobodit() {
     fi
     h_rol="$(jq -r '.rol // ""' "$zdir/zanyat/holder.json" 2>/dev/null)"
     h_obj="$(jq -r '.object // ""' "$zdir/zanyat/holder.json" 2>/dev/null)"
-    if verdict_sessii "$NNN_ARG" "$h_holder" "$h_rol" "$h_obj"; then
+    verdict_sessii "$NNN_ARG" "$h_holder" "$h_rol" "$h_obj"; verdict_rc=$?
+    if [ "$verdict_rc" = 0 ]; then
       prichina='verdikt_zakommiten'
+    elif [ "$verdict_rc" = 3 ]; then
+      # 229 (Г-2): доказанный БЛОК-СРЕДЫ — ОТДЕЛЬНАЯ причина освобождения:
+      # круг содержательного суда не тратится (как при обрыве), но и ошибкой
+      # судьи не является — предмет ждёт повторного суда.
+      prichina='blok_sredy'
     else
       prichina='obryv_bez_verdikta'
     fi

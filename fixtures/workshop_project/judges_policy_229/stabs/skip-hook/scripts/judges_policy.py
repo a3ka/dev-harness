@@ -121,7 +121,13 @@ def setup(args):
     env = {**os.environ, 'JUDGE_SCRATCH': str(scratch), 'HARNESS_HEAD': args.object,
            'HARNESS_CONTRACT': args.subject, 'HARNESS_STAGE': 'judgeSetup'}
     if False:
-        done = subprocess.run(hook, cwd=repo, env=env, capture_output=True)
+        try:
+            done = subprocess.run(hook, cwd=repo, env=env, capture_output=True)
+        except OSError as error:
+            hook_rc = 127 if isinstance(error, FileNotFoundError) else 126
+            print(f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={hook_rc}', file=sys.stderr)
+            print(f'HOOK_COMMAND={json.dumps(hook)}: {error}', file=sys.stderr)
+            return 2
         if done.returncode:
             sys.stderr.buffer.write(done.stderr)
             print(f'БЛОК-СРЕДЫ: hooks.judgeSetup rc={done.returncode}', file=sys.stderr)
