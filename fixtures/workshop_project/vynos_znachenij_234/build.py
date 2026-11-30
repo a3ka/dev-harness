@@ -158,7 +158,22 @@ NOW = dt.datetime.now(dt.timezone.utc)''')
  text=replace(text,"if 'Слот 2' in src:", "if tokens('mob', src):")
  text=replace(text,"if 'back' in src or 'beka' in src:", "if tokens('back', src):")
  text=replace(text,"if c.get('mob') or c.get('бэкенд'):","if c.get('mob') or c.get('бэкенд'):")
- # Display labels are UI, intentionally not configuration.
+ # Reference leadership is derived from each project's own current journals.
+ text=replace(text,"print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')\n",'')
+ text=replace(text,"for s in ('харнесс', 'mob'):", "for s in ('бэкенд', 'харнесс', 'mob'):")
+ text=replace(text,"    if active.get(s):", """    key = {'бэкенд': 'back', 'mob': 'mob'}.get(s)
+    project_last = []
+    if key:
+        for path in matches(CONFIG['projects'][key]['sessions']):
+            try:
+                project_last.append(os.path.getmtime(path))
+            except OSError:
+                continue
+    project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60
+    if active.get(s):""")
+ text=replace(text,"elif s == 'mob' and mob_vedet:", "elif project_vedet:")
+ text=replace(text,"print(f'  mob: ведёт сессия проекта Complior-mob (журнал '", "print(f\"  {s}: ведёт сессия проекта {CONFIG['projects'][key]['repo']} (журнал \"")
+ text=replace(text,"f'{int((NOW.timestamp() - max(mob_last))", "f'{int((NOW.timestamp() - max(project_last))")
  put(dest,TABLO,text)
  if mutation:
   path,old,new = mutation

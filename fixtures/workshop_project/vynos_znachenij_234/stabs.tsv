@@ -8,6 +8,9 @@ fixed-cap	groups-caps
 fixed-cap	groups-limit-low
 fixed-project	groups-mob
 duplicate-groups	groups-duplicate
+zero-cap	cap-zero
+phantom-back-session	back-sessions-absent
+fixed-back-label	back-sessions-absent
 fixed-dashboard-tokens	dashboard-tokens
 fixed-dashboard-back	dashboard-back-tokens
 fixed-dashboard-back	dashboard-back-renamed

@@ -10,7 +10,17 @@ import probe
 BACK=(build.TABLO,"tokens('back', txt)","txt.count('Complior-back')")
 
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); a=ap.parse_args()
+ ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); ap.add_argument('--sessions-equivalent',action='store_true'); a=ap.parse_args()
+ if a.sessions_equivalent:
+  controls=[
+   ((build.TABLO,'ни один предмет не в работе —','нет активных предметов; '),'back-sessions-absent'),
+   ((build.TABLO,"CONFIG['projects'][key]['repo']","CONFIG['projects'][key]['repo'].split('/')[-1]"),'back-sessions-absent'),
+   ((build.LOCK,'and .cap>=1 ','and .cap>0 '),'cap-zero'),
+  ]
+  for mutation,cell in controls:
+   if not probe.execute(build.ROOT,True,[cell],mutation)[cell]: return 1
+  print('EQUIVALENT_CONTROLS',len(controls),'KRASNYH 0')
+  return 0
  if a.back_attack:
   result=probe.execute(build.ROOT,True,list(probe.CELLS),BACK)
   print('MUTATION back configured tokens -> legacy literal; KLETKI',len(result),'KRASNYH',sum(not x for x in result.values()))

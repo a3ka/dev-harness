@@ -585,6 +585,14 @@
     "profile-schema": [
       "profile",
       "schema"
+    ],
+    "back-sessions-absent": [
+      "dashboard_sessions",
+      "back"
+    ],
+    "cap-zero": [
+      "groups",
+      "cap-zero"
     ]
   },
   "mutants": {
@@ -668,6 +676,36 @@
       ],
       [
         "groups-duplicate"
+      ]
+    ],
+    "zero-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and .cap>=1 ",
+        ""
+      ],
+      [
+        "cap-zero"
+      ]
+    ],
+    "phantom-back-session": [
+      [
+        "ops/server/user/orch-tablo",
+        "project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60",
+        "project_vedet = key == 'back' or (bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60)"
+      ],
+      [
+        "back-sessions-absent"
+      ]
+    ],
+    "fixed-back-label": [
+      [
+        "ops/server/user/orch-tablo",
+        "CONFIG['projects'][key]['repo']",
+        "'a3ka/Complior-back'"
+      ],
+      [
+        "back-sessions-absent"
       ]
     ],
     "fixed-dashboard-tokens": [
