@@ -185,19 +185,23 @@ def main():
                 (root / CONTRACT).write_text(contract + '\n')
             git(root, 'tag', '-d', tag)
         print('CONTEXT boundary-equivalent rc=0 expected=0 (equal/later)')
-        # One foreign subject has competing conforming versions 9 and 10.
+        # One foreign subject has competing widths, including a conforming
+        # leading-zero spelling ([0-9]+). Width alone must not choose /0009.
         # Neither the declarations nor the required source come from the CLI.
         version_path = root / 'contracts/000-equal-date.md'
         for version, text in (
-                ('9', '# Lower frozen version without an overlap\n'),
-                ('10', 'ЗОНА implementer: scripts/done_contract.sh\n')):
+                ('0009', 'ЗОНА implementer: docs/version-0009/\n'),
+                ('9', 'ЗОНА implementer: docs/version-9/\n'),
+                ('10', 'ЗОНА implementer: docs/version-10/\n'),
+                ('99', 'ЗОНА implementer: docs/version-99/\n'),
+                ('100', 'ЗОНА implementer: scripts/done_contract.sh\n')):
             version_path.write_text(text)
             git(root, 'add', str(version_path))
             git(root, '-c', 'user.name=architect', '-c', 'user.email=architect@dev-harness.local',
                 'commit', '-qm', 'competing numeric version ' + version, env=env)
             annotated('frozen/contracts/000/' + version, 946684800)
         cell = 'numeric-highest-frozen'
-        highest = 'frozen/contracts/000/10'
+        highest = 'frozen/contracts/000/100'
         highest_sha = git(root, 'rev-parse', highest + '^{commit}')
         required_source = f'ИСТОЧНИК {highest} {highest_sha} contracts/000-equal-date.md'
         result = invoke(root, source, helper)
@@ -207,13 +211,20 @@ def main():
             return 1
         print(f'CONTEXT {cell} rc=1 expected=1 SOURCE={highest}')
         comparison = 'int(v) > tags[n][0]'
-        if source.count(comparison) != 1:
+        storage = 'tags[n] = int(v), ref'
+        if source.count(comparison) != 1 or source.count(storage) != 1:
             raise RuntimeError('CONTEXT_VERSION_MUTATION_ANCHOR')
-        # Н-39: both lexical selectors lose /10 to /9 only on this cell.
-        for name, selection in (
-                ('lexical-version-comparison', 'v > str(tags[n][0])'),
-                ('lexical-version-max', 'max(v, str(tags[n][0])) == v')):
-            result = invoke(root, source.replace(comparison, selection), helper)
+        # Н-39: lexical/padded selectors and truncated storage choose /99;
+        # a width selector chooses /0009. Only /100 has an overlap.
+        versions = (
+            ('lexical-version-comparison', source.replace(comparison, 'v > str(tags[n][0])')),
+            ('lexical-version-max', source.replace(comparison, 'max(v, str(tags[n][0])) == v')),
+            ('truncate-two-digits', source.replace(storage, 'tags[n] = int(v[-2:]), ref')),
+            ('string-pad-two', source.replace(comparison, 'v.zfill(2) > str(tags[n][0]).zfill(2)')),
+            ('version-width-max', source.replace('int(v)', 'len(v)')),
+        )
+        for name, candidate in versions:
+            result = invoke(root, candidate, helper)
             print(f'CONTEXT {name} -> {cell} rc={result.returncode} expected=0 RED')
             if not check(result, expected):
                 return 1
@@ -223,7 +234,7 @@ def main():
                 declarations(result)[1].count(required_source) != 1):
             return 1
         print(f'CONTEXT numeric-version-equivalent -> {cell} rc=1 expected=1')
-        for version in ('9', '10'):
+        for version in ('0009', '9', '10', '99', '100'):
             git(root, 'tag', '-d', 'frozen/contracts/000/' + version)
         # Distinct self-exclusion world: keep 999 inside the true snapshot so
         # the time filter cannot neutralize only-first-self-excluded.
@@ -247,7 +258,7 @@ def main():
             print(f'CONTEXT {name} rc={result.returncode} expected={wanted}')
             if not check(result, expected, wanted):
                 return 1
-    print('CONTEXT KLETKI 8 STABY 7 EKVIVALENTY 3 ZHIVYH 0')
+    print('CONTEXT KLETKI 8 STABY 10 EKVIVALENTY 3 ZHIVYH 0')
     return 0
 
 
