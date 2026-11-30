@@ -64,11 +64,12 @@ def check(root, repo, state, role):
                 continue
             text = git(repo, 'show', commit + ':' + path)
             if author == 'arbiter':  # arbiter-author
-                for line in text.splitlines():
-                    if line.startswith('ОДИН-КЛАСС: '):
-                        record = json.loads(line.removeprefix('ОДИН-КЛАСС: '))
-                        Draft202012Validator(RECORD).validate(record)
-                        receipts.append((commit, record))
+                if Path(path).is_relative_to(Path(verdict_dir) / 'arbitration'):  # receipt-path
+                    for line in text.splitlines():
+                        if line.startswith('ОДИН-КЛАСС: '):
+                            record = json.loads(line.removeprefix('ОДИН-КЛАСС: '))
+                            Draft202012Validator(RECORD).validate(record)
+                            receipts.append((commit, record))
             if text.splitlines()[0:1] != ['FAIL']:  # fail-only
                 continue
             fields = {}
