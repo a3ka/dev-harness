@@ -184,6 +184,40 @@ g() {
     "$@"
 }
 
+# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): спавн по закрытому
+# номеру не начинается. Проверка идёт ДО сверок 023 (тег/реестр/dual-control),
+# ДО чтения манифеста, ДО создания ветки и worktree и ДО печати пина: отказ
+# не оставляет ни ветки, ни worktree, ни записей. Общая дверь — та же, что у
+# прочих входов (scripts/check_closed_subject.sh); своего читателя спавн не
+# заводит. Номер — канонический трёхзначный (прежняя нормация номера: 10#
+# без октального сдвига), как его дальше судит сама дверь.
+if [ -n "$nnn" ]; then
+  # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+  # (спавн запущен копией вне своей scripts/) — сосед берётся из репозитория
+  # рабочего каталога, как у соседа next_id.sh. Соседа нет — нечем проверить
+  # (rc 2), а не тихий пропуск.
+  _closed_gate="$SELF_DIR/check_closed_subject.sh"
+  if [ ! -r "$_closed_gate" ]; then
+    _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+    [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+      && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+  fi
+  [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+  # Ответ двери — поимённо: «закрыт» (PREDMET_ZAKRYT) отменяет спавн;
+  # «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может
+  # ответить ни «закрыт», ни «открыт»: прежние отказы (манифест/дуал-контроль/
+  # изоляция) решают, как до 235. Прочие ответы (дверь сломана) — fail-closed.
+  _closed_rc=0
+  _closed_out="$(bash "$_closed_gate" --repo "$ROOT" --subject "$(printf '%03d' "$((10#$nnn))")" 2>&1)" || _closed_rc=$?
+  _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+  case "${_closed_rc}:$_closed_line" in
+    0:*) ;;
+    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+    1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+    *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+  esac
+fi
+
 # ── КОНТРАКТ 161a: слой проекта — СВОЙ git-проект целевого корня ──────────
 # Профиль и реестр dual-control определяются проектом ЦЕЛЕВОГО корня, а не
 # HARNESS_PROJECT_LAYER_ROOT станции или другого проекта. Конфликт слоёв
@@ -552,6 +586,25 @@ if [ -z "$nnn" ]; then
     [ "$n" -gt "$max_nnn" ] && max_nnn="$n"
   done < <(g for-each-ref --format='%(refname)' 'refs/heads/wip/' 2>/dev/null)
   nnn=$((max_nnn + 1))
+  # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): авто-номер —
+  # такой же предмет, и он тоже закрытым быть не может. Проверка — ДО ноги
+  # И-15 (нет манифеста make_task) и ДО создания ветки/worktree.
+  _closed_gate="$SELF_DIR/check_closed_subject.sh"
+  if [ ! -r "$_closed_gate" ]; then
+    _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+    [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+      && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+  fi
+  [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+  _closed_rc=0
+  _closed_out="$(bash "$_closed_gate" --repo "$ROOT" --subject "$(printf '%03d' "$nnn")" 2>&1)" || _closed_rc=$?
+  _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+  case "${_closed_rc}:$_closed_line" in
+    0:*) ;;
+    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+    1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+    *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+  esac
   # И-15 — нога в авто-режиме: авто-номер определяется здесь, и нога срабатывает
   # в конце ветви, перед общим продолжением (rc-1 «нет манифеста make_task»).
   i15_gate "$(printf '%03d' "$((10#$nnn))")"
