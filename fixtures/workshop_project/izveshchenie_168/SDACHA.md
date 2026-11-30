@@ -27,7 +27,7 @@ check_sdacha --run и доклад на коммите сдачи.
 - Красное production до cutover · bash fixtures/workshop_project/izveshchenie_168/red_izveshchenie_168.sh --repo . · 1 · 1
 - Модель · bash fixtures/workshop_project/izveshchenie_168/red_izveshchenie_168.sh --model · 0 · 0
 - Стабы · bash fixtures/workshop_project/izveshchenie_168/red_izveshchenie_168.sh --stabs · 0 · 0
-- Независимый счёт · python3 fixtures/workshop_project/izveshchenie_168/census.py · 0 · 0
+- Независимый счёт · fixtures/workshop_project/izveshchenie_168/census.py · 0 · 0
 - Сосед 095 · bash fixtures/_krasnye_095.sh "$PWD" · 0 · 0
 - Сосед 161 · bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo . · 0 · 0
 - Сосед 166 · bash fixtures/workshop_project/model_choice_166/red_model_choice_166.sh --repo . · 0 · 0
