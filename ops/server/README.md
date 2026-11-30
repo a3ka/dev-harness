@@ -458,7 +458,11 @@ root-проходом `install.sh root`, что и `orch-ctx.timer`; вручн�
   Маркер при этом не ставится — цикл сам проверяет наличие процесса и при
   отсутствии выходит. `kill_session` ДО сигналов ставит стоп-файл цикла
   `ORCH_LOOP_STOP` (И-4д), чтобы цикл завершился «останов», а не «падение».
-- **маркер** — `/tmp/dev-harness-verify/orch-restart`. Ставится
+- **маркер** — `/tmp/dev-harness-verify/orch-restart`. Путь маркера задаётся
+  ЕДИНСТВЕННЫМ именем окружения `ORCH_RESTART_MARKER` (дверь
+  `scripts/orch_restart.sh`, цикл `orch-loop`, сторож `orch-peak`); прежнее
+  имя `ORCH_MARK` в production не читается и на выбор пути не влияет.
+  Ставится
   ЕДИНСТВЕННОЙ дверью `scripts/orch_restart.sh` (контракт 072) либо
   сторожем контекста `orch-peak ctx` при CTX_HARD (после polling
   живых субагентов и атомарной записи отчёта о погибших — контракт

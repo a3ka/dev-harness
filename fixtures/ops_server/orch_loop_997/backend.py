@@ -161,7 +161,7 @@ elif name == 'omp':
     event('agent_start', scoped=os.environ.get('TOY_SCOPED', ''), argv=args, fd_targets=fd_census())
     n = count('agent_start')
     case = os.environ['TOY_CASE']
-    mark = Path(os.environ['ORCH_MARK'])
+    mark = Path(os.environ['ORCH_RESTART_MARKER'])
     # Delete new objects throughout the same space allowed by Landlock.
     # Only the canonical lock inode survives; its bytes are not a receipt.
     baseline = set(json.loads(os.environ['TOY_BASELINE']))
