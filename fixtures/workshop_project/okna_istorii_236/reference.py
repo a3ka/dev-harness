@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Исполняемый контроль 236: настоящий Git; не устанавливается в production."""
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def git(root, *args):
+    p = subprocess.run(['git', '-C', str(root), *args], capture_output=True)
+    if p.returncode:
+        raise RuntimeError(('git', args, p.returncode, p.stderr))
+    return p.stdout
+
+
+def ancestor(root, a, b):
+    p = subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', a, b], capture_output=True)
+    if p.returncode not in (0, 1):
+        raise RuntimeError(('ancestry', p.stderr))
+    return p.returncode == 0
+
+
+def reach(root, sha):
+    return set(git(root, 'rev-list', sha).decode().splitlines())
+
+
+def sanctioned(root, sha, path):
+    # Грамматику разрешения читает настоящий lib-канал, не двойник парсера.
+    p = subprocess.run(['bash', '-c',
+        'CHARTER_LIB=1; . "$1/scripts/check_charter.sh"; ROOT="$1"; '
+        'g() { git -C "$ROOT" "$@"; }; bad() { :; }; razreshil "$2" "$3"',
+        '236', str(root), sha, path], capture_output=True,
+        env=dict(os.environ, DELIVERY_REFERENCE_CHECK='1'))
+    if p.returncode not in (0, 1):
+        raise RuntimeError(('sanction', p.returncode, p.stderr))
+    return p.returncode == 0
+
+
+def supplies(root, main):
+    # MAIN передаёт вызывающий, однажды удостоверив живым ls-remote.
+    result = []
+    tags = git(root, 'for-each-ref', '--format=%(refname:short)', 'refs/tags/frozen/contracts/').decode().splitlines()
+    for merge in git(root, 'rev-list', '--first-parent', '--merges', main).decode().splitlines():
+        parents = git(root, 'show', '-s', '--format=%P', merge).decode().split()
+        if len(parents) != 2:
+            continue
+        p1, p2 = parents
+        auto = subprocess.run(['git', '-C', str(root), 'merge-tree', '--write-tree', p1, p2], capture_output=True)
+        if auto.returncode != 0 or auto.stdout.splitlines()[0] != git(root, 'rev-parse', merge + '^{tree}').strip():
+            continue
+        author, committer, subject = git(root, 'show', '-s', '--format=%an%n%cn%n%s', merge).decode().splitlines()
+        regular = re.fullmatch(r'land: wip/([0-9]{3})/[^\s/]+', subject)
+        for tag in tags:
+            m = re.fullmatch(r'frozen/contracts/([0-9]{3})/([1-9][0-9]*)', tag)
+            if not m or not ancestor(root, tag, p2):
+                continue
+            n, v = m.groups()
+            paths = [p for p in git(root, 'ls-tree', '-r', '-z', '--name-only', tag, '--', 'contracts/').split(b'\0')
+                     if re.fullmatch(rb'contracts/' + n.encode() + rb'-[^/]+\.md', p)]
+            if len(paths) != 1:
+                raise RuntimeError('DELIVERY_BASIS_INVALID')
+            path = os.fsdecode(paths[0])
+            blob = git(root, 'rev-parse', tag + ':' + path).strip()
+            if git(root, 'rev-parse', p2 + ':' + path).strip() != blob or git(root, 'rev-parse', merge + ':' + path).strip() != blob:
+                continue
+            normal = bool(regular and regular.group(1) == n and author == committer == 'orchestrator')
+            owner = author == 'owner' and committer in ('owner', 'GitHub') and sanctioned(root, merge, path)
+            if normal or owner:
+                result.append((merge, p1, p2, n, v, owner))
+    return result
+
+
+def window(root, n, v, head, main):
+    frozen = f'frozen/contracts/{n}/{v}'
+    selected = reach(root, head) - reach(root, frozen)
+    for merge, p1, p2, other, version, _ in supplies(root, main):
+        if not ancestor(root, merge, head):
+            continue
+        if other == n:
+            if version == v:
+                selected -= reach(root, merge)
+        else:
+            selected -= reach(root, p2) - reach(root, p1)
+            selected.discard(merge)
+    return sorted(selected)
+
+
+def imported(root, commit, path, main):
+    for merge, p1, p2, _, _, owner in supplies(root, main):
+        if owner and commit in reach(root, p2) - reach(root, p1) and sanctioned(root, merge, path):
+            return True
+    return False
+
+
+def main():
+    operation, root, *args = sys.argv[1:]
+    if operation == 'window':
+        n, v, head, main_sha = args
+        for commit in window(Path(root), n, v, head, main_sha):
+            sys.stdout.buffer.write(commit.encode() + b'\0')
+        return 0
+    if operation == 'import':
+        commit, path, main_sha = args
+        return 0 if imported(Path(root), commit, path, main_sha) else 1
+    raise RuntimeError('DELIVERY_ARGUMENT_INVALID')
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, RuntimeError, ValueError) as error:
+        print('DELIVERY_BASIS_INVALID:', error, file=sys.stderr)
+        sys.exit(2)
