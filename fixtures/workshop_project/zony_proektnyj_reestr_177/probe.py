@@ -152,10 +152,10 @@ def cache_lookup(subject, root, work, sha, path, cell):
         # SHA is unavailable here. Reusing the first root's cached yes is wrong.
         switch = 'ROOT="$8"; init177 || exit 2;'
     expected_rcs = [1, 1] if cell == 'api-cache-denied' else [0, 0]
-    expected_git, expected_jq = 1, 1
+    repeated_query = 2
     if switch:
         expected_rcs = [0, 1, 1]
-        expected_git, expected_jq = 2, 2
+        repeated_query = 3
     # Initialize once per context, not per lookup: calls stay in one Bash
     # process, so both successful and unsuccessful memory-cache hits matter.
     code = '''
@@ -166,10 +166,14 @@ init177() {
   fi
 }
 init177 || exit 2
-: > "$6"
+query_number=0
+: > "$6"; : > "$7"
 query177() {
   GIT_TRACE2_EVENT="$7" CACHE177_QUERY=1 owner_override_has check_zones/process "$3" "$4" architect
   printf '%s\\n' "$?" >> "$5"
+  query_number=$((query_number + 1))
+  cp "$7" "$7.$query_number"
+  cp "$6" "$6.$query_number"
 }
 query177 "$@"
 ''' + switch + '''
@@ -184,15 +188,24 @@ query177 "$@"
     actual_rcs = [int(x) for x in statuses.read_text().splitlines()]
     if actual_rcs != expected_rcs:
         return False, f'RESULT_RC: expected={expected_rcs} actual={actual_rcs}'
-    events = [json.loads(x) for x in trace.read_text().splitlines()] if trace.exists() else []
-    starts = [x['argv'] for x in events if x.get('event') == 'start']
-    shows = [argv for argv in starts if 'show' in argv and sha + ':harness.project.json' in argv]
-    jq_starts = jq_log.read_text().splitlines()
-    # All Git starts count, not only show: extra per-path Git is forbidden too.
-    if (len(starts), len(shows), jq_starts) != (expected_git, expected_git, ['jq'] * expected_jq):
-        return False, (f'RESULT_CACHE: expected_git={expected_git} expected_jq={expected_jq}'
-                       f' git={len(starts)} git_show={len(shows)} jq={len(jq_starts)}')
-    return True, f'rcs={actual_rcs} git_show={len(shows)} jq={len(jq_starts)}'
+    def counts(query):
+        events = [json.loads(x) for x in Path(f'{trace}.{query}').read_text().splitlines()]
+        starts = [x['argv'] for x in events if x.get('event') == 'start']
+        shows = [argv for argv in starts if 'show' in argv and sha + ':harness.project.json' in argv]
+        return (len(starts), len(shows), len(Path(f'{jq_log}.{query}').read_text().splitlines()))
+
+    snapshots = [(0, 0, 0)] + [counts(n) for n in range(1, len(expected_rcs) + 1)]
+    # A miss must really read the historical profile, but its Git/jq pipeline
+    # is not prescribed. Only a repeated query must start no new processes.
+    for query in range(1, repeated_query):
+        if snapshots[query][1] - snapshots[query - 1][1] < 1:
+            return False, f'RESULT_CACHE: missing_git_show query={query} counts={snapshots[query]}'
+    before, after = snapshots[repeated_query - 1:repeated_query + 1]
+    delta = tuple(end - start for start, end in zip(before, after))
+    detail = f'before={before} after={after} repeat_delta={delta} (git,git_show,jq)'
+    if delta != (0, 0, 0):
+        return False, 'RESULT_CACHE: ' + detail
+    return True, f'rcs={actual_rcs} ' + detail
 
 
 def cli(subject, root):
@@ -420,6 +433,12 @@ def main():
         print(f'KLETKI={len(results)} KRASNYE={red}')
         if red:
             return 1
+        for control in build.HONEST_CONTROLS if model else ():
+            honest = suite(repo, True, mutation=control)
+            honest_red = sum(not ok for ok, _ in honest.values())
+            print(f'{control[0]} KLETKI={len(honest)} KRASNYE={honest_red}')
+            if honest_red:
+                return 1
         if mode == ['--stabs']:
             alive = 0
             for mutation in build.MUTATIONS:

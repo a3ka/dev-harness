@@ -89,6 +89,18 @@ def reference():
     return {'scripts/lib_owner.sh': lib, 'scripts/check_zones.sh': zones}
 
 
+HONEST_CONTROLS = [
+    ('HONEST_DOUBLE_JQ', 'scripts/lib_owner.sh',
+     'show "$sha:harness.project.json" 2>/dev/null | jq -ec',
+     'show "$sha:harness.project.json" 2>/dev/null | jq -c . | jq -ec',
+     None, None),
+    ('HONEST_CONTEXT_KEY', 'scripts/lib_owner.sh', INIT,
+     INIT.replace('  __OWNER_REPO_MATCH=()\n}', '  :\n}')
+     .replace('  local sha="$1" historical', '  local sha="$ROOT|$__OWNER_PROJECT_ID|$1" historical')
+     .replace('show "$sha:harness.project.json"', 'show "$1:harness.project.json"'),
+     None, None),
+]
+
 # Each mutation is tied to its distinguishing input and assertion, never to a
 # generic nonzero exit. Honest controls run before any mutant is materialized.
 MUTATIONS = [
@@ -110,4 +122,10 @@ MUTATIONS = [
     ('cache-profile-only', 'scripts/lib_owner.sh', INIT,
      INIT.replace('  local install\n', '  local install previous_id="$__OWNER_PROJECT_ID"\n').replace('  __OWNER_REPO_MATCH=()\n}', '  if [ "$previous_id" != "$__OWNER_PROJECT_ID" ]; then __OWNER_REPO_MATCH=(); fi\n}'),
      'api-cache-root', 'RESULT_RC'),
+    ('extra-git-repeat', 'scripts/lib_owner.sh', '  return "${__OWNER_REPO_MATCH[$sha]}"',
+     '  git -C "$ROOT" rev-parse --verify HEAD >/dev/null\n  return "${__OWNER_REPO_MATCH[$sha]}"',
+     'api-cache-repeat', 'RESULT_CACHE'),
+    ('extra-jq-repeat', 'scripts/lib_owner.sh', '  return "${__OWNER_REPO_MATCH[$sha]}"',
+     '  jq -n null >/dev/null\n  return "${__OWNER_REPO_MATCH[$sha]}"',
+     'api-cache-repeat', 'RESULT_CACHE'),
 ]
