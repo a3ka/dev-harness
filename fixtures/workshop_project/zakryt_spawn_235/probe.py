@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""235: actual core doors, immutable per-cell oracle, autonomous Git worlds."""
+import argparse
+import ast
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+import build
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ROLES = ('architect', 'implementer', 'critic', 'adversary', 'reviewer', 'arbiter')
+REASON = 'ЗАКРЫТ-НЕНУЖЕН: за ненадобностью — разработка всех экранов давно перенесена в сессию моба (Complior-mob, линия «Экраны моба»); станция экраны моба не ведёт и к ним не возвращается; v+1 по R-0232 отменён; слово владельца 2026-11-29 R-0247 (прежде: ЗАКРЫТ-ЗАМЕНЁН, R-0113)'
+
+
+def run(argv, cwd, env=None):
+    return subprocess.run([str(x) for x in argv], cwd=cwd, env=env,
+                          capture_output=True, text=True, timeout=45)
+
+
+def required(r):
+    if r.returncode:
+        raise RuntimeError(f'NOT_IMPLEMENTED: setup rc={r.returncode}: {r.stderr}')
+    return r.stdout
+
+
+def git(repo, *args):
+    return run(['git', '-C', repo, '-c', 'user.name=architect', '-c',
+                'user.email=architect@dev-harness.local', '-c', 'commit.gpgsign=false', *args], repo)
+
+
+def fingerprint(root):
+    entries = []
+    if not root.exists():
+        return ()
+    for p in sorted(root.rglob('*')):
+        if p.is_symlink():
+            val = ('link', os.readlink(p))
+        elif p.is_file():
+            val = ('file', p.stat().st_mode, hashlib.sha256(p.read_bytes()).hexdigest()
+                   if os.access(p, os.R_OK) else 'unreadable')
+        else:
+            val = ('dir',)
+        entries.append((str(p.relative_to(root)), val))
+    return tuple(entries)
+
+
+@dataclass(frozen=True)
+class Cell:
+    name: str
+    door: str = 'check'
+    world: str = 'station'
+    state: str = 'closed'
+    role: str = 'architect'
+    n: str = '118'
+    batch: int = -1
+    override: bool = False
+    process: bool = False
+    layout: str = 'normal'
+
+
+def cells():
+    out = []
+    for world in ('station', 'project', 'custom'):
+        for state in ('closed', 'open', 'absent', 'empty', 'no-lf', 'dangling',
+                      'directory', 'escape', 'unreadable', 'parent-link', 'prefix', 'other-field', 'inside-link'):
+            out.append(Cell(f'check-{world}-{state}', world=world, state=state))
+    out += [Cell('check-alternate-values', n='872'),
+            Cell('check-profile-broken', world='project', state='profile-broken')]
+    for world in ('station', 'project'):
+        for state in ('closed', 'open', 'absent'):
+            out.append(Cell(f'check-{world}-fallback-{state}', world=world,
+                            state=state, layout='fallback'))
+        for state in ('open', 'empty'):
+            out.append(Cell(f'check-{world}-standard-priority-{state}', world=world,
+                            state=state, layout='standard-priority'))
+    for world in ('station', 'project'):
+        for role in ROLES:
+            for state in ('closed', 'open'):
+                out.append(Cell(f'hook-{world}-{role}-{state}', 'hook', world, state, role))
+                out.append(Cell(f'sudit-{world}-{role}-{state}', 'sudit', world, state, role))
+        for pos in range(3):
+            out.append(Cell(f'hook-{world}-batch-{pos}', 'hook', world, batch=pos))
+        out += [Cell(f'hook-{world}-override', 'hook', world, override=True),
+                Cell(f'hook-{world}-unreadable', 'hook', world, 'unreadable'),
+                Cell(f'make-{world}-closed', 'make', world),
+                Cell(f'spawn-{world}-closed', 'spawn', world),
+                Cell(f'prepare-{world}-closed', 'prepare', world, role='critic'),
+                Cell(f'pin-{world}-closed', 'pin', world),
+                Cell(f'pin-{world}-stale', 'pin', world, 'stale'),
+                Cell(f'pin-{world}-open', 'pin', world, 'open')]
+    out += [Cell('project-pack-spawn-open', 'flow', 'project', 'open')]
+    out += [Cell(f'hook-project-process-{state}', 'hook', 'project', state,
+                 'reviewer', process=True) for state in ('closed', 'open')]
+    out += [Cell(f'spawn-auto-{world}-closed', 'spawn-auto', world, n='001')
+            for world in ('station', 'project')]
+    out += [Cell('spawn-auto-station-open', 'spawn-auto', state='open', n='001')]
+    return tuple(out)
+
+
+def setup(base, c):
+    repo = base / 'repo'
+    required(run(['git', 'init', '-q', '-b', 'main', repo], base))
+    reg = 'registry' if c.world == 'station' else '.harness/registry'
+    if c.world == 'custom':
+        reg = 'workflow/reg'
+    if c.layout == 'fallback':
+        reg = '.harness/registry'
+    elif c.layout == 'standard-priority':
+        reg = 'registry'
+    if c.world != 'station' and c.layout == 'normal':
+        (repo / '.harness').mkdir(exist_ok=True)
+        (repo / '.harness/project-layer.json').write_text(json.dumps({
+            'schemaVersion': 1, 'version': 'v1', 'projectId': 'world235',
+            'workspaceId': 'world235-workspace', 'defaults': {}}))
+        (repo / '.github/workflows').mkdir(parents=True)
+        (repo / '.github/workflows/ci.yml').write_text('name: fixture\non: [push]\njobs: {}\n')
+        profile = {'schemaVersion': 1, 'repoId': 'world235', 'language': 'typescript',
+                   'projectLayer': {'version': 'v1', 'profilePath': '.harness/project-layer.json'},
+                   'ci': {'workflow': '.github/workflows/ci.yml'},
+                   'commands': {'test': 'true', 'build': 'true', 'typecheck': 'true', 'lint': 'true'},
+                   'workflowPaths': {'contracts': '.harness/contracts', 'verdicts': '.harness/verdicts',
+                                     'registry': reg, 'fixtures': '.harness/fixtures', 'state': '.harness'}}
+        (repo / 'harness.project.json').write_text(json.dumps(profile))
+    sheet = repo / reg / 'closed-without-done.tsv'
+    sheet.parent.mkdir(parents=True)
+    # The negative expectation is a literal chosen BEFORE invoking any subject.
+    closed = c.state in ('closed', 'no-lf', 'inside-link', 'stale')
+    bad = c.state in ('dangling', 'directory', 'escape', 'unreadable', 'parent-link', 'profile-broken')
+    expected = ('ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: ' + c.n if bad else
+                f'ОТКАЗ: PREDMET_ZAKRYT: {c.n}: {REASON}' if closed else None)
+    content = f'{c.n}\t{REASON}\n'
+    if c.state == 'no-lf': content = content.rstrip('\n')
+    elif c.state == 'open': content = f'903\t{REASON}\n'
+    elif c.state == 'empty': content = ''
+    elif c.state == 'prefix': content = f'{c.n}0\t{REASON}\n'
+    elif c.state == 'other-field': content = f'903\t{c.n}\n'
+    if c.state != 'absent':
+        sheet.write_text(content)
+    if c.layout == 'standard-priority':
+        reserve = repo / '.harness/registry/closed-without-done.tsv'
+        reserve.parent.mkdir(parents=True, exist_ok=True)
+        reserve.write_text(f'{c.n}\t{REASON}\n')
+    if c.state in ('dangling', 'directory', 'escape', 'inside-link'):
+        sheet.unlink()
+        if c.state == 'directory': sheet.mkdir()
+        else:
+            target = base / 'outside.tsv' if c.state == 'escape' else repo / 'inside.tsv'
+            if c.state != 'dangling': target.write_text(content)
+            sheet.symlink_to(target)
+    if c.state == 'unreadable':
+        sheet.chmod(0)
+        if os.access(sheet, os.R_OK):
+            raise RuntimeError('NOT_IMPLEMENTED: unreadable cell needs non-root uid')
+    if c.state == 'parent-link':
+        actual = repo / 'real-registry'
+        sheet.parent.rename(actual)
+        sheet.parent.symlink_to(actual, target_is_directory=True)
+    if c.state == 'profile-broken':
+        (repo / 'harness.project.json').unlink()
+        (repo / 'harness.project.json').symlink_to(repo / 'missing-profile')
+    required(git(repo, 'commit', '--allow-empty', '-qm', 'autonomous world'))
+    state = base / 'state'
+    state.mkdir()
+    sessions = base / 'sessions'
+    sessions.mkdir()
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_') and
+           k not in ('HARNESS_PROJECT_LAYER_ROOT', 'HARNESS_TOOLS_ROOT')}
+    env.update(HOME=str(base / 'home'), TMPDIR=str(base), GIT_CONFIG_GLOBAL='/dev/null',
+               GIT_CONFIG_SYSTEM='/dev/null', HARNESS_PROJECT_LAYER_ROOT=str(repo))
+    return repo, state, sessions, env, expected
+
+
+def item(c, repo, n=None, name='Agent235'):
+    n = n or c.n
+    task = f'SUBJECT={n}\nWORKTREE={repo}\nBRANCH=wip/{n}/architect\nOBJECT=' + 'a' * 40
+    if c.override:
+        task += f'\nРАЗРЕШИЛ-ВЛАДЕЛЕЦ-ЗАМОК: {n} PREDMET_ZAKRYT\n--force --allow-closed\n'
+    return {'agent': c.role, 'name': name, 'task': task, 'isolated': True}
+
+
+def exercise(install, c, base):
+    if c.door == 'flow':
+        return flow(install, base)
+    repo, state, sessions, env, expected = setup(base, c)
+    args = ['bash', install / 'scripts/check_closed_subject.sh', '--repo', repo, '--subject', c.n]
+    event = base / 'input.json'
+    tasks = [item(c, repo)]
+    if c.batch >= 0:
+        tasks = [item(c, repo, c.n if i == c.batch else '903', f'Agent235-{i}') for i in range(3)]
+    event.write_text(json.dumps({'tasks': tasks}))
+    if c.door == 'make':
+        args = ['bash', install / 'scripts/make_task.sh', '--repo', repo, '--role', c.role, '--contract', c.n]
+    elif c.door == 'spawn':
+        args = ['bash', install / 'scripts/spawn_agent.sh', '--root', repo, '--author', c.role, '--nnn', c.n]
+    elif c.door == 'spawn-auto':
+        args = ['bash', install / 'scripts/spawn_agent.sh', '--root', repo, '--author', c.role]
+    elif c.door == 'prepare':
+        args = ['bash', install / 'scripts/pre_judge.sh', 'prepare', '--repo', repo,
+                '--branch', f'wip/{c.n}/architect', '--sostojanie', state]
+    elif c.door == 'sudit':
+        args = ['bash', install / 'scripts/zamok_predmeta.sh', '--sudit', '--repo', repo,
+                '--sostojanie', state, '--zhurnaly', sessions, event]
+    elif c.door == 'hook':
+        if c.world == 'station':
+            sf = base / 'runtime/zones/dev/.omp/profiles/dev/agent/sessions/parent/Live235.jsonl'
+        else:
+            sf = base / 'runtime/home/.omp/profiles/dev/agent/sessions/parent/Live235.jsonl'
+        sf.parent.mkdir(parents=True)
+        sf.write_text('{}\n')
+        if c.process:
+            policy = (ROOT / 'fixtures/workshop_project/odin_agent_140/materialy/owner-decisions-f0-r0191.md').read_bytes()
+            if hashlib.sha1(b'blob ' + str(len(policy)).encode() + b'\0' + policy).hexdigest() != '215246a1f0ddbe374797bc845dc8c5ea5aa65ff0':
+                raise RuntimeError('NOT_IMPLEMENTED: policy fixture drift')
+            dest = repo / 'docs/context/OWNER-DECISIONS-F0.md'
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(policy)
+            required(git(repo, 'add', 'docs/context/OWNER-DECISIONS-F0.md'))
+            required(git(repo, 'commit', '-qm', 'published special process policy'))
+            required(git(repo, 'remote', 'add', 'origin', 'https://github.com/a3ka/Complior-mob.git'))
+            obj = required(git(repo, 'rev-parse', 'HEAD')).strip()
+            required(git(repo, 'update-ref', 'refs/remotes/origin/f0/L1', obj))
+            sf.write_text(json.dumps({'type': 'session', 'version': 3, 'id': 'runtime235', 'cwd': str(repo)}) + '\n')
+            tasks = [{'agent': 'reviewer', 'name': 'Agent235', 'model': 'openai-codex/gpt-6.1-sol',
+                      'task': f'SUBJECT={c.n}\nPROCESS=PROCESS-EKRANY\nLINE=L1\nOBJECT={obj}\nSESSION=Live235\nWORKTREE={repo}\nBRANCH=f0/L1'}]
+        # Fixed parent cwd alias avoids matching an enclosing checkout's /zones/.
+        # Unlike /proc/self/cwd this alias cannot change in a child's cd/subshell.
+        env['CELL235_SESSION'] = f'/proc/{os.getpid()}/cwd/' + os.path.relpath(sf, Path.cwd())
+        address = env['CELL235_SESSION']
+        prefix = (address.split('/zones/', 1)[0] if '/zones/' in address else
+                  address.split('/home/.omp/profiles/', 1)[0] + '/state')
+        journal = address.rsplit('/agent/sessions/', 1)[0] + '/agent/sessions'
+        for dest in (prefix, prefix + '/zamok', journal, str(sf), str(event)):
+            if not Path(dest).resolve().is_relative_to(base.resolve()):
+                raise RuntimeError('NOT_IMPLEMENTED: UNSAFE_SESSION_ROOT: ' + dest)
+        env['CELL235_INPUT'] = json.dumps({'tasks': tasks} if c.batch >= 0 else tasks[0])
+        args = ['node', HERE / 'driver.mjs', install / '.omp/extensions/spawn-guard.ts']
+    elif c.door == 'pin':
+        text = (install / 'scripts/connect_project.sh').read_text()
+        start = text.index('mkdir -p "$PSTATE/bin"')
+        end = text.index('# Стартовое сообщение', start)
+        generated = text[start:end]
+        pstate = base / 'pins/project235'
+        env.update(HERE=str(install), PSTATE=str(pstate), KOREN=str(repo), PID='project235',
+                   S136_PSTATE_BASE=str(base / 'pins'))
+        if c.state == 'stale':
+            old = build.blob(ROOT, 'scripts/connect_project.sh')
+            old = old[old.index('mkdir -p "$PSTATE/bin"'):old.index('# Стартовое сообщение')]
+            required(run(['bash', '-c', old], repo, env))
+        required(run(['bash', '-c', generated], repo, env))
+        args = ['bash', pstate / 'bin/subagent-pin.sh', c.n, c.role]
+    if c.role == 'reviewer' and c.state == 'open' and not c.process:
+        lockstate = state if c.door == 'sudit' else (
+            base / ('runtime/zamok' if c.world == 'station' else 'runtime/state/zamok'))
+        logs = sessions if c.door == 'sudit' else sf.parent
+        lockstate.mkdir(parents=True, exist_ok=True)
+        (lockstate / 'uchet.jsonl').write_text(json.dumps({
+            't': 'START', 'repoId': 'repo', 'subjectId': c.n, 'klass': 'sudja',
+            'rol': 'adversary', 'holder': 'PriorAdversary'}) + '\n')
+        (logs / 'PriorAdversary.jsonl').write_text(
+            '{"type":"custom","customType":"session_exit","data":{"kind":"normal"}}\n')
+    before = (fingerprint(repo), fingerprint(state), fingerprint(base / 'pins'), fingerprint(base / 'runtime'))
+    r = run(args, repo, env)
+    if r.returncode == 2 or r.returncode < 0:
+        raise RuntimeError(f'NOT_IMPLEMENTED: {c.name}: rc={r.returncode} {r.stderr}')
+    after = (fingerprint(repo), fingerprint(state), fingerprint(base / 'pins'), fingerprint(base / 'runtime'))
+    errors = []
+    if c.door == 'hook':
+        if r.returncode:
+            raise RuntimeError(f'NOT_IMPLEMENTED: node driver: {r.stderr}')
+        answer = json.loads(r.stdout)
+        if expected is not None:
+            if answer != {'block': True, 'reason': expected}: errors.append(f'verdict={answer!r}')
+        elif 'PREDMET_ZAKRYT' in answer.get('reason', '') or 'REESTR_ZAKRYTIJ' in answer.get('reason', ''):
+            errors.append(f'false closure={answer!r}')
+        elif c.state == 'open':
+            if answer != {'pass': True}: errors.append(f'open spawn={answer!r}')
+    elif expected is not None:
+        # pre_judge may retain its first-line-only convention, but must carry full reason.
+        lines = r.stderr.splitlines()
+        exact = r.stderr == expected + '\n'
+        split = (c.door == 'prepare' and lines == ['ОТКАЗ: ' + expected.split(': ')[1],
+                   ': '.join(expected.split(': ')[2:])])
+        if r.returncode != 1 or r.stdout or not (exact or split):
+            errors.append(f'rc={r.returncode} stdout={r.stdout!r} stderr={r.stderr!r}')
+    elif c.door in ('check', 'pin', 'spawn-auto'):
+        if r.returncode != 0 or (c.door == 'check' and (r.stdout or r.stderr)):
+            errors.append(f'open rc={r.returncode} out={r.stdout!r} err={r.stderr!r}')
+        if c.door == 'pin':
+            expected_pin = base / f'pins/project235/wt/wip-{c.n}-{c.role}'
+            if r.stdout != f'WORKTREE={expected_pin}\nBRANCH=wip/{c.n}/{c.role}\n' or not expected_pin.is_dir():
+                errors.append('pin not materialized')
+        elif c.door == 'spawn-auto':
+            output = r.stdout.splitlines()
+            if (len(output) != 2 or not output[0].startswith('WORKTREE=') or
+                    output[1] != f'BRANCH=wip/{c.n}/{c.role}' or not Path(output[0][9:]).is_dir()):
+                errors.append('auto spawn did not materialize worktree')
+    elif c.door == 'sudit':
+        if r.returncode != 0:
+            errors.append(f'open sudit rc={r.returncode} stderr={r.stderr!r}')
+        elif c.role == 'arbiter' and r.stdout != 'PROPUST: gated items нет\n':
+            errors.append('arbiter lock-class changed')
+        elif c.role != 'arbiter' and r.stdout != f'PUSCHEM Agent235 repo/{c.n} ({"rabochij" if c.role in ("architect", "implementer") else "sudja"}/{c.role})\n':
+            errors.append('open sudit did not admit actual item')
+    if expected is not None and after != before:
+        errors.append('SIDE_EFFECT_BEFORE_DENIAL')
+    return errors
+
+
+def flow(install, base):
+    spec = importlib.util.spec_from_file_location('world161', ROOT / 'fixtures/workshop_project/proektnaja_raskladka_161/probe.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    w = module.World(base, 'project235')
+    w.env['HARNESS_PROJECT_LAYER_ROOT'] = str(w.draft)
+    pack = run(['bash', install / 'scripts/make_task.sh', '--repo', w.draft, '--role', 'architect',
+                '--kind', 'task', '--contract', module.NUMBER], w.draft, w.env)
+    if pack.returncode == 2:
+        raise RuntimeError('NOT_IMPLEMENTED: positive pack: ' + pack.stderr)
+    if pack.returncode:
+        return [f'positive pack rc={pack.returncode} {pack.stderr}']
+    w.mint()
+    w.env['HARNESS_PROJECT_LAYER_ROOT'] = str(w.main)
+    spawn = run(['bash', install / 'scripts/spawn_agent.sh', '--root', w.main, '--nnn', module.NUMBER,
+                 '--author', 'architect'], w.main, w.env)
+    if spawn.returncode:
+        return [f'positive spawn rc={spawn.returncode} {spawn.stderr}']
+    lines = spawn.stdout.splitlines()
+    if len(lines) != 2 or lines[1] != f'BRANCH=wip/{module.NUMBER}/architect' or not Path(lines[0][9:]).is_dir():
+        return ['positive spawn missing actual worktree']
+    return []
+
+
+# Every named link is an executable mutation at an observable input, never contract prose.
+def mutations():
+    return (
+        ('architect-only', 'hook-project-critic-closed', '.omp/extensions/spawn-guard.ts',
+         'const subjects = item.task.match', "if (item.agent !== 'architect') continue;\n        const subjects = item.task.match"),
+        ('station-only', 'check-project-closed', 'scripts/check_closed_subject.sh',
+         'rc=0; predmet_zakryt', '[ ! -e "$REPO/harness.project.json" ] || exit 0\nrc=0; predmet_zakryt'),
+        ('missing-is-error', 'check-project-absent', 'scripts/check_closed_subject.sh',
+         '1) exit 0', '1) exit 1'),
+        ('unreadable-is-open', 'check-station-unreadable', 'scripts/check_closed_subject.sh',
+         '*) printf', '*) exit 0 ;;\n  never) printf'),
+        ('no-reason', 'check-station-closed', 'scripts/check_closed_subject.sh',
+         '"$CLOSED_REASON"', '""'),
+        ('hook-bypass', 'hook-station-architect-closed', '.omp/extensions/spawn-guard.ts',
+         'const subjects = item.task.match', 'continue;\n        const subjects = item.task.match'),
+        ('hook-first-only', 'hook-project-batch-2', '.omp/extensions/spawn-guard.ts',
+         'taskItems(call.input)) {', 'taskItems(call.input).slice(0, 1)) {'),
+        ('make-bypass', 'make-project-closed', 'scripts/make_task.sh',
+         'if [ -n "$CONTRACT" ]; then', 'if false; then'),
+        ('spawn-bypass', 'spawn-station-closed', 'scripts/spawn_agent.sh',
+         'if [ -n "$nnn" ]; then\n  bash "$SELF_DIR/check_closed_subject.sh"',
+         'if false; then\n  bash "$SELF_DIR/check_closed_subject.sh"'),
+        ('auto-bypass', 'spawn-auto-station-closed', 'scripts/spawn_agent.sh',
+         '  bash "$SELF_DIR/check_closed_subject.sh" --repo "$ROOT" --subject "$(printf \'%03d\' "$nnn")" || exit $?',
+         '  : auto-closure-skipped'),
+        ('prepare-bypass', 'prepare-project-closed', 'scripts/pre_judge.sh',
+         'if [[ "$_closed_n" =~ ^[0-9]{3}$ ]]; then', 'if false; then'),
+        ('arbiter-bypass', 'sudit-station-arbiter-closed', 'scripts/zamok_predmeta.sh',
+         'if [[ "$s" = ok:* ]]; then', 'if [[ "$s" = ok:* ]] && [ "$agent" != arbiter ]; then'),
+        ('pin-bypass', 'pin-project-closed', 'scripts/connect_project.sh',
+         ' --subject "$1" || exit $?', ' --subject "903" || exit $?'),
+        ('stale-pin-bypass', 'pin-project-stale', 'scripts/connect_project.sh',
+         'if true; then', 'if [ ! -e "$PSTATE/bin/subagent-pin.sh" ]; then'),
+        ('write-before-denial', 'hook-project-architect-closed', '.omp/extensions/spawn-guard.ts',
+         'const subject = subjects[0].slice(8);',
+         "mkdirSync(join(process.cwd(), '.omp/context'), {recursive:true});\n        const subject = subjects[0].slice(8);"),
+        ('override-bypass', 'hook-station-override', '.omp/extensions/spawn-guard.ts',
+         'const subjects = item.task.match', "if (item.task.includes('--allow-closed')) continue;\n        const subjects = item.task.match"),
+        ('special-bypass', 'hook-project-process-closed', '.omp/extensions/spawn-guard.ts',
+         'const subjects = item.task.match',
+         "if (item.task.includes('PROCESS=PROCESS-EKRANY')) continue;\n        const subjects = item.task.match"),
+        ('prefix-match', 'check-station-prefix', 'scripts/lib_closed_subject.sh',
+         '[ "${stroka%%$\'\\t\'*}" = "$1" ]', '[[ "${stroka%%$\'\\t\'*}" = "$1"* ]]'),
+        ('fallback-removed-station', 'check-station-fallback-closed', 'scripts/lib_closed_subject.sh',
+         'zapasnoj="$koren/$KATALOG_SLOYA_PROEKTA/registry/closed-without-done.tsv"',
+         'zapasnoj="$osnovnoj"'),
+        ('fallback-removed-project', 'check-project-fallback-closed', 'scripts/lib_closed_subject.sh',
+         'zapasnoj="$koren/$KATALOG_SLOYA_PROEKTA/registry/closed-without-done.tsv"',
+         'zapasnoj="$osnovnoj"'),
+    )
+
+
+def execute(install, chosen, temp):
+    failures = 0
+    for c in chosen:
+        base = temp / c.name
+        base.mkdir()
+        errors = exercise(install, c, base)
+        print(f'CELL {c.name} ' + ('KRASNO ' + '; '.join(errors) if errors else 'rc=0'))
+        failures += bool(errors)
+    print(f'CELLS={len(chosen)} KRASNYE={failures}')
+    return failures
+
+
+def main():
+    p = argparse.ArgumentParser()
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--repo', type=Path)
+    mode.add_argument('--model', action='store_true')
+    mode.add_argument('--stabs', action='store_true')
+    mode.add_argument('--catalog', action='store_true')
+    mode.add_argument('--sintaksis', action='store_true')
+    p.add_argument('--cell')
+    a = p.parse_args()
+    all_cells = cells()
+    if a.catalog:
+        names = {c.name for c in all_cells}
+        if not names or len(names) != len(all_cells): raise RuntimeError('catalog invalid')
+        for c in all_cells: print('CELL', c.name)
+        for name, cell, *_ in mutations():
+            if cell not in names: raise RuntimeError('link endpoint absent')
+            print('LINK', name, cell)
+        print(f'CELLS={len(all_cells)} MUTANTS={len(mutations())} LINKS={len(mutations())}')
+        return 0
+    if a.sintaksis:
+        for f in HERE.glob('*.py'): ast.parse(f.read_text(), filename=str(f))
+        required(run(['bash', ROOT / 'scripts/validate_std.sh', 'bash', HERE / 'red_zakryt_spawn_235.sh'], ROOT))
+        with tempfile.TemporaryDirectory(prefix='syntax-', dir=HERE) as td:
+            install = build.install(ROOT, Path(td) / 'core', True)
+            for f in install.glob('scripts/*closed_subject.sh'):
+                required(run(['bash', '-n', f], ROOT))
+            for f in build.FILES:
+                if f.endswith('.sh'): required(run(['bash', '-n', install / f], ROOT))
+        return 0
+    chosen = tuple(c for c in all_cells if not a.cell or c.name == a.cell)
+    if not chosen: raise RuntimeError('NOT_IMPLEMENTED: empty sample')
+    repo = (a.repo or ROOT).resolve()
+    if a.repo and not (repo / 'scripts/check_closed_subject.sh').is_file():
+        # Do not hide existing target doors behind the absent common gate.
+        print('SUBJECT_ABSENT: scripts/check_closed_subject.sh')
+        chosen = tuple(c for c in chosen if c.door not in ('check',))
+    with tempfile.TemporaryDirectory(prefix='run-', dir=HERE) as td:
+        temp = Path(td)
+        install = build.install(repo, temp / 'core', not a.repo)
+        failures = execute(install, chosen, temp)
+        if a.stabs:
+            if failures: return 1
+            alive = 0
+            by_name = {c.name: c for c in all_cells}
+            for name, cell, path, old, new in mutations():
+                mutant = temp / ('mutant-' + name)
+                shutil.copytree(install, mutant)
+                text = (mutant / path).read_text()
+                (mutant / path).write_text(build.replace(text, old, new))
+                if path.endswith('.sh'): required(run(['bash', '-n', mutant / path], ROOT))
+                casebase = temp / ('link-' + name)
+                casebase.mkdir()
+                errors = exercise(mutant, by_name[cell], casebase)
+                caught = bool(errors)
+                alive += not caught
+                print(f'LINK {name} {cell} ' + ('rc=1' if caught else 'STAB_ZHIV'))
+            print(f'MUTANTS={len(mutations())} LINKS={len(mutations())} ZHIVYH={alive}')
+            return int(bool(alive))
+        return int(bool(failures) or (bool(a.repo) and not (repo / 'scripts/check_closed_subject.sh').is_file()))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as e:
+        print('NOT_IMPLEMENTED:', e, file=sys.stderr)
+        sys.exit(2)

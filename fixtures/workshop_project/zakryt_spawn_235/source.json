@@ -1,0 +1,38 @@
+{
+  "subject": "235",
+  "base": "0d64363cae59ebafa840360becfb795a6387616a",
+  "critic": "bf57d6879:verdicts/critic/contracts-235-v1.md",
+  "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
+  "catalog": {"cells": 127, "mutants": 20, "links": 20},
+  "addedCells": [
+    "check-station-fallback-closed",
+    "check-station-fallback-open",
+    "check-station-fallback-absent",
+    "check-station-standard-priority-open",
+    "check-station-standard-priority-empty",
+    "check-project-fallback-closed",
+    "check-project-fallback-open",
+    "check-project-fallback-absent",
+    "check-project-standard-priority-open",
+    "check-project-standard-priority-empty"
+  ],
+  "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
+  "modelObservation": {"rc": 0, "cells": 127, "red": 0},
+  "cellsByWorld": {"station": 56, "project": 58, "custom": 13},
+  "cellsByDoor": {"check": 51, "hook": 36, "sudit": 24, "make": 2, "spawn": 2, "prepare": 2, "pin": 6, "flow": 1, "spawn-auto": 3},
+  "stabsObservation": {
+    "rc": 0,
+    "mutants": 20,
+    "links": 20,
+    "alive": 0,
+    "fallbackLines": [
+      "LINK fallback-removed-station check-station-fallback-closed rc=1",
+      "LINK fallback-removed-project check-project-fallback-closed rc=1"
+    ]
+  },
+  "syntaxObservation": {"rc": 0},
+  "productionObservation": {"rc": 1, "subjectAbsent": true, "cells": 76, "red": 47},
+  "sdachaObservation": {"rc": 0, "doors": 12, "classMap": "17/17", "delta": 2},
+  "preCriticObservation": {"rc": 0, "output": "КРИТИК: дверь зелёная"},
+  "frozen140": "A duly authorized v+1 remains required before freeze; not granted by this correction."
+}
