@@ -68,6 +68,11 @@
 - Правило формы перед судом: `bash scripts/pre_critic.sh contracts/226-arch-door-profile-key.md` → rc 0; `bash scripts/check_sdacha.sh . contracts/226-arch-door-profile-key.md --run` → rc 0. `python3 fixtures/workshop_project/arch_door_profile_key_226/context.py` → rc 0, пустой выборки нет.
 - Дано CI-проводка orchestrator; когда `bash scripts/check_provodka.sh . contracts/226-arch-door-profile-key.md` и `bash scripts/gen_ci_steps.sh --check`; тогда rc 0. Свой step `check:arch-door-profile-key-226-family-selftest` исполняет W --repo ., --stabs, --sintaksis после реализации; до неё --model, --stabs, --sintaksis. Реальный замер — в ci-zamery.tsv.
 - Дано отдельный PR профиля backend в его main и установка станции с 226; когда W-мир backend-equivalent и проектный make_task без --arch-component; тогда rc 1 ARCH_COMPONENT_NET. Коммит профиля и живая проектная команда/rc фиксируются orchestrator до done; без доставки ключа backend cutover не завершён (cognitive-only порядок межрепозиторной доставки; ловец reviewer и orchestrator, риск преждевременной установки).
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: bash fixtures/check_check_contract_ready/doc_048/probe_zhivoy_vyzov_048.sh
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash scripts/verify_antiplacebo.sh --scope drill_contract_change
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash scripts/verify_antiplacebo.sh --scope spawn_agent
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/226-arch-door-profile-key.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
 
 ## Модель угроз
 
