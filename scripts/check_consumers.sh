@@ -209,24 +209,22 @@ trap 'rm -f "$_commits_tmp" "$_excl_tmp"; __lib_zones_cleanup' EXIT
 delivery_main=""
 delivery_main_rc=0
 delivery_main="$(delivery_main_sha "$ROOT")" || delivery_main_rc=$?
-case "$delivery_main_rc" in
-  0) ;;
-  3)
-    # origin ОТВЕТИЛ, но refs/heads/main не опубликован: принятых поставок нет.
-    # Основание «поставок нет» передаётся шву заморозкой F — всё, что в её
-    # истории, и так вне окна (Reach(F) вычтено), поэтому вычитания поставок
-    # из окна — пустые операции, и окно остаётся ПОЛНЫМ (Reach(H) ∖ Reach(F)),
-    # а не пустым.
-    delivery_main="$(git -C "$ROOT" rev-parse --verify --quiet "${last_frozen}^{commit}" 2>/dev/null)" \
-      || { rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
-           die "потребители 116: список судимых коммитов окна недоступен"; }
-    ;;
-  *)
-    rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
-    die "потребители 116: DELIVERY_BASIS_INVALID: живой origin/main недоступен — окно принятой истории не удостоверено"
-    ;;
-esac
-if ! delivery_window "$ROOT" "$n" "${last_frozen##*/}" "$(git -C "$ROOT" rev-parse HEAD)" "$delivery_main" \
+if [ "$delivery_main_rc" -eq 0 ]; then
+  window_main="$delivery_main"
+else
+  # ЖИВОЙ origin/main не получен (remote ошибся ИЛИ refs/heads/main не
+  # опубликован). Основание «принятых поставок нет»: окно остаётся ПОЛНЫМ
+  # (Reach(H) ∖ Reach(F)) — НЕ пустым — и НЕ подменяется старыми исключениями
+  # по строке land. Деградация именуется на stderr, но суд продолжается:
+  # судить больше, а не меньше — безопасное направление (ошибочное исключение
+  # скрыло бы несанкционированную правку; «основания нет» означает лишь, что
+  # ни одна поставка не может освободить чужую историю).
+  window_main="$(git -C "$ROOT" rev-parse --verify --quiet "${last_frozen}^{commit}" 2>/dev/null)" \
+    || { rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
+         die "потребители 116: список судимых коммитов окна недоступен"; }
+  printf 'потребители 116: ОКНО ПРИНЯТОЙ ИСТОРИИ не удостоверено (живой origin/main недоступен): судится вся история после заморозки без вычета поставок\n' >&2
+fi
+if ! delivery_window "$ROOT" "$n" "${last_frozen##*/}" "$(git -C "$ROOT" rev-parse HEAD)" "$window_main" \
      | tr '\0' '\n' | sort -u > "$_commits_tmp"; then
   rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
   die "потребители 116: список судимых коммитов окна недоступен"
