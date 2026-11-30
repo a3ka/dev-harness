@@ -71,6 +71,11 @@ MUTATIONS = {
     'receipt-prefix-path': ('scripts/lib_klass_nahodki.py', "Path(path).is_relative_to(Path(verdict_dir) / 'arbitration')", "str(path).startswith(str(Path(verdict_dir) / 'arbitration'))", [
         ('prefix-dir-receipt', 'RESULT_RC'), ('prefix-file-receipt', 'RESULT_RC'),
         ('project-prefix-dir-receipt', 'RESULT_RC'), ('project-prefix-file-receipt', 'RESULT_RC')]),
+    'receipt-case-insensitive-path': ('scripts/lib_klass_nahodki.py', "Path(path).is_relative_to(Path(verdict_dir) / 'arbitration')", "str(path).lower().startswith(str(Path(verdict_dir) / 'arbitration').lower() + '/')", [
+        ('case-title-receipt', 'RESULT_RC'), ('case-upper-receipt', 'RESULT_RC'),
+        ('project-case-title-receipt', 'RESULT_RC'), ('project-case-upper-receipt', 'RESULT_RC')]),
+    'receipt-parts-anywhere': ('scripts/lib_klass_nahodki.py', "Path(path).is_relative_to(Path(verdict_dir) / 'arbitration')", "'arbitration' in Path(path).parts", [
+        ('misplaced-component-receipt', 'RESULT_RC'), ('project-misplaced-component-receipt', 'RESULT_RC')]),
     'prejudge-unwired': ('scripts/pre_judge.sh', '# klass171-prepare\n  klass171 "$R" "$SOSTOJANIE" "$ROLE171" || exit "$?"', '# klass171-prepare\n  :', [('prepare', 'RESULT_DIAG')]),
     'precritic-unwired': ('scripts/pre_critic.sh', '# klass171-precritic\nif [ -n "$SOSTOJANIE" ]; then klass171 "$BASE" "$SOSTOJANIE" critic || exit "$?"; fi', '# klass171-precritic\n:', [('precritic', 'RESULT_DIAG')]),
     'spawn-unwired': ('scripts/zamok_predmeta.sh', 'if [ "$in_j" -eq 1 ]; then klass171 "$REPO" "$SOST" "$agent" || exit "$?"; fi', ':', [('spawn-wiring', 'RESULT_DIAG')]),

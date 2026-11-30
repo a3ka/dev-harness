@@ -21,6 +21,8 @@ CASES = ('repeat', 'same-subject', 'clean', 'accept', 'foreign-repo', 'other-ses
          'outside-section', 'arbiter', 'receipt', 'off-path-receipt', 'project-receipt',
          'project-off-path-receipt', 'prefix-dir-receipt', 'prefix-file-receipt', 'nested-receipt',
          'project-prefix-dir-receipt', 'project-prefix-file-receipt', 'project-nested-receipt',
+         'case-title-receipt', 'case-upper-receipt', 'misplaced-component-receipt',
+         'project-case-title-receipt', 'project-case-upper-receipt', 'project-misplaced-component-receipt',
          'wrong-author', 'wrong-scope', 'wrong-class',
          'uncommitted-receipt', 'wrong-evidence', 'prepare', 'precritic', 'spawn-wiring',
          'behind-below', 'behind-equal', 'behind-above', 'behind-layer', 'behind-invalid',
@@ -117,6 +119,12 @@ def receipt(repo, state, ids, name):
         'project-prefix-file-receipt': 'arbitration-klass.md',
         'nested-receipt': 'arbitration/sub/klass.md',
         'project-nested-receipt': 'arbitration/sub/klass.md',
+        'case-title-receipt': 'Arbitration/klass.md',
+        'project-case-title-receipt': 'Arbitration/klass.md',
+        'case-upper-receipt': 'ARBITRATION/klass.md',
+        'project-case-upper-receipt': 'ARBITRATION/klass.md',
+        'misplaced-component-receipt': 'critic/arbitration/klass.md',
+        'project-misplaced-component-receipt': 'critic/arbitration/klass.md',
     }
     path = directory / paths.get(name, 'arbitration/klass-171.md')
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -146,7 +154,8 @@ def cell(source, name, base):
     repo, state = world(base, '.harness/court' if name in
                         ('project-paths', 'project-receipt', 'project-off-path-receipt',
                          'project-prefix-dir-receipt', 'project-prefix-file-receipt',
-                         'project-nested-receipt') else 'verdicts')
+                         'project-nested-receipt', 'project-case-title-receipt',
+                         'project-case-upper-receipt', 'project-misplaced-component-receipt') else 'verdicts')
     if name.startswith('behind-'):
         profile = json.loads((repo / 'harness.project.json').read_text())
         if name in ('behind-layer', 'behind-absent'):
@@ -187,6 +196,8 @@ def cell(source, name, base):
     if name in ('receipt', 'off-path-receipt', 'project-receipt', 'project-off-path-receipt',
                 'prefix-dir-receipt', 'prefix-file-receipt', 'nested-receipt',
                 'project-prefix-dir-receipt', 'project-prefix-file-receipt', 'project-nested-receipt',
+                'case-title-receipt', 'case-upper-receipt', 'misplaced-component-receipt',
+                'project-case-title-receipt', 'project-case-upper-receipt', 'project-misplaced-component-receipt',
                 'wrong-author', 'wrong-scope', 'wrong-class', 'uncommitted-receipt', 'wrong-evidence'):
         receipt(repo, state, [first, second], name)
     if name == 'other-session':
