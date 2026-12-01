@@ -532,9 +532,12 @@ razreshil() {  # <коммит> <путь> → 0, если разрешение 
   # суд продолжается прежней грамматикой (пара без санкции остаётся без
   # санкции). Освобождение даёт только rc 0.
   if [ "${DELIVERY_IMPORT_INNER:-0}" != "1" ]; then
-    local delivery_main=""
-    if delivery_main="$(delivery_main_cached "$ROOT")"; then
-      delivery_import "$ROOT" "$c" "$p" "$delivery_main" && return 0 || :
+    # ОСНОВАНИЕ — БЕЗ ПОДСТАНОВКИ: `delivery_main="$(delivery_main_cached …)"`
+    # исполнил бы функцию в ПОДОБОЛОЧКЕ, где запись кеша теряется, и тогда
+    # основание добывалось бы заново на КАЖДУЮ пару (коммит, путь) — тот же
+    # класс Н-126, что и в окне зон (delivery_import_pair в lib_zones.sh).
+    if delivery_main_cached "$ROOT" >/dev/null; then
+      delivery_import "$ROOT" "$c" "$p" "$DELIVERY_MAIN" && return 0 || :
     fi
   fi
 
