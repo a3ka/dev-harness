@@ -22,6 +22,12 @@ change the output. v3 also pins the minute arithmetic of the fact line:
 partial minutes floor (N min 59 s reads as N) and the NEWEST of several
 journals is named (С-2 Rev175b).
 
+Migration 234 (R-0406): BACK_LINE is not mandatory. A missing backend line
+and an idle backend are valid; each printed idle backend adds one to the
+summary. A fresh backend journal permits the project-session fact. The
+profile belongs to the virtual world, including its backend journal paths;
+neither the checkout profile nor ambient ORCH_TABLO_CONFIG defines the world.
+
 Modes: bare / --repo R judge a real
 tree; --model the honest controls of every search form (must be green);
 --stabs runs every deceptive stub against its own bound input (Н-39: a stub
@@ -43,7 +49,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from model import (MOB_MINS_EXPR, MOB_VEDET_LINE, MOB_VEDET_LINES, honest,
+from model import (BACK_CURRENT, MOB_MINS_EXPR, MOB_VEDET_LINE, MOB_VEDET_LINES,
+                   honest, honest_backend_current, honest_backend_omitted,
                    honest_v2, honest_v2_find, honest_v2_fullpath, honest_v2_walk,
                    replace_once)
 
@@ -210,6 +217,8 @@ CONTROLS = [
     ('ctl-fullpath', honest_v2_fullpath),
     ('ctl-find', honest_v2_find),
     ('ctl-walk', honest_v2_walk),
+    ('ctl-backend-current', honest_backend_current),
+    ('ctl-backend-omitted', honest_backend_omitted),
 ]
 
 POTOK_HARNESS = re.compile(
@@ -218,7 +227,10 @@ POTOK_HARNESS = re.compile(
 POTOK_MOB = re.compile(
     r'^  СТОИТ ПОТОК mob: ни один предмет не в работе — (?:больше )?\d+ мин; '
     r'возьми следующую задачу потока$')
-BACK_LINE = '  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет'
+POTOK_BACK = re.compile(
+    r'^  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — (?:больше )?\d+ мин; '
+    r'возьми следующую задачу потока$')
+LEGACY_BACK_FACT = '  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет'
 
 
 def vedet_line(minutes):
@@ -269,6 +281,29 @@ def run_case(source, name, tag=''):
     calls = []
     files = vfiles(world)
     roots = world_roots(world)
+    # 234 reads paths from a profile. Supply the profile of THIS world, not
+    # the station's profile (whose back.sessions may legitimately be empty).
+    profile_path = '/synthetic-tablo-175-profile.json'
+    profile = {'opsDashboard': {
+        'stationRepo': 'a3ka/dev-harness',
+        'stationSessions': [],
+        'projects': {
+            key: {'repo': repo, 'tokens': [repo.rsplit('/', 1)[-1]],
+                  'sessions': [home.replace('~', '${HOME}', 1) + '/' + glob_
+                               for glob_ in ('*.jsonl', '*/*.jsonl')],
+                  'pr': key == 'mob'}
+            for key, repo, home in (
+                ('mob', 'a3ka/Complior-mob', MOB_HOME),
+                ('back', 'a3ka/Complior-back', BACK_HOME))
+        },
+    }}
+    profile_json = json.dumps(profile)
+    real_open = open
+
+    def fake_open(path, *args, **kwargs):
+        if os.fspath(path) == profile_path:
+            return io.StringIO(profile_json)
+        return real_open(path, *args, **kwargs)
 
     def fake_run(argv, **kwargs):
         calls.append(tuple(argv))
@@ -377,6 +412,8 @@ def run_case(source, name, tag=''):
         patch('os.walk', side_effect=fake_walk),
         patch('subprocess.run', side_effect=fake_run),
         patch.object(sys, 'argv', [BOARD, str(WINDOW_ARG)]),
+        patch('builtins.open', side_effect=fake_open),
+        patch.dict(os.environ, {'ORCH_TABLO_CONFIG': profile_path}),
     ]
     if 'home_root' in world or 'pw_root' in world:
         # v3 (Б-1): корни дома задаёт МИР, а не окружение прогона — HOME среды
@@ -418,7 +455,20 @@ def run_case(source, name, tag=''):
     else:
         stream_ok = (len(potok_mob) == 1 and not mob_facts)
         total = 2 + count
-    stream_ok = stream_ok and len([l for l in lines if POTOK_HARNESS.match(l)]) == 1 and BACK_LINE in lines
+    stream_ok = stream_ok and len([l for l in lines if POTOK_HARNESS.match(l)]) == 1
+    back_idle = [line for line in lines if POTOK_BACK.fullmatch(line)]
+    back_lines = [line for line in lines if line.startswith(
+        ('  бэкенд:', '  СТОИТ ПОТОК бэкенд:'))]
+    allowed_back = [LEGACY_BACK_FACT]
+    back_age = world.get('back_age_s')
+    if back_age is not None and back_age <= WINDOW_ARG * 60:
+        allowed_back.append(
+            f'  бэкенд: ведёт сессия проекта Complior-back '
+            f'(журнал {int(back_age // 60)} мин назад) — станция поток не требует')
+    stream_ok = stream_ok and (not back_lines or (
+        len(back_lines) == 1 and (back_lines[0] in allowed_back or (
+            back_age is None and back_idle == back_lines))))
+    total += len(back_idle)
     summary = f'итог: стоит без хода — {total}'
     summary += '  → сделай следующий шаг по каждой строке СТОИТ до wait'
     query = [call for call in calls if call[:3] == ('gh', 'pr', 'list')]
@@ -426,8 +476,9 @@ def run_case(source, name, tag=''):
              and lines[-1:] == [summary] and len(pr_lines) == count
              and 'НЕ МЕРЖИТЬ' not in stdout.getvalue())
     ok = valid and all(observations) and stream_ok
-    detail = ('' if ok else f' pr={len(pr_lines)}/{count} mob_facts={len(mob_facts)}'
-              f' potok_mob={len(potok_mob)} err={stderr.getvalue()[:120]!r}')
+    detail = ('' if ok else f' pr={len(pr_lines)}/{count} mob_facts={mob_facts!r}'
+              f' potok_mob={len(potok_mob)} back={back_lines!r}'
+              f' summary={lines[-1:]!r}/{summary!r} err={stderr.getvalue()[:120]!r}')
     status = 'ok' if ok else 'KRASNO' + (detail or ' rasxozhdenie')
     print(f'175 {tag}{name} {status} rc={code}')
     return ok
@@ -540,6 +591,17 @@ def main():
             ('break_filter', replace_once(source, "            continue\n        st = [c.get",
                                               "            break\n        st = [c.get"), 'multirow'),
         ] + v2_stabs(source)
+        migrated = honest_backend_current()
+        mutants += [
+            ('backend_idle_not_counted', replace_once(migrated, BACK_CURRENT,
+             BACK_CURRENT.replace('    stoit += 1\n', '')), 'mob_bez_sessii'),
+            ('backend_fact_counted', replace_once(migrated, BACK_CURRENT,
+             BACK_CURRENT.replace('    print(f', '    stoit += 1\n    print(f', 1)),
+             'chuzhaja_sessija'),
+            ('backend_idle_bad_shape', replace_once(migrated, BACK_CURRENT,
+             BACK_CURRENT.replace('возьми следующую задачу потока', 'возьми задачу')),
+             'mob_bez_sessii'),
+        ]
         failed = False
         for label, mutated, target in mutants:
             caught = not run_case(mutated, target)
