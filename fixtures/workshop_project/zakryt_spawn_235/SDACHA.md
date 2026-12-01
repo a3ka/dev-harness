@@ -1,6 +1,6 @@
 # Сдаточный лист 235
 
-Кандидат: OBJECT 98f00e3f7ff81c94e1ebeebb30c430db7ce64f69 плюс исправление семьи по Adv235 К-01/К-02. Frozen-контракт, production, чужие frozen, CI и основной checkout не редактируются. Команды исполняются из корня своей копии; временные миры внутри семьи. Среда: VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3. Колонки rc сверяет исполнением check_sdacha --run; рекурсию pre_critic разрывает штатный SDACHA_OKRUG.
+Кандидат ПОСЛЕ: 0113a6bd890ffc250eb06373e57ecb2176f1a4f2 (Impl235w) поверх 9715435f7 (семья по Adv235 К-01/К-02) и OBJECT 98f00e3f7ff81c94e1ebeebb30c430db7ce64f69. Здесь редактируется только лист; frozen-контракт, production, клетки/мутанты/эталон, чужие frozen и CI неизменны. Замеры выполнены последовательно в нейтральном одноразовом клоне ssh://git@github.com/a3ka/dev-harness.git: /tmp/dev-harness-verify/architect235h-20261201-t94c819897; два коммита кандидата и frozen-refs перенесены из своей копии без push. Команды — от корня клона. Среда: VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3; SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000. Колонки rc — текущие исполняемые ожидания, сверяемые check_sdacha --run; рекурсию pre_critic разрывает штатный SDACHA_OKRUG. Историческое ДО ниже не является ожиданием на кандидате ПОСЛЕ.
 
 ## Двери
 
@@ -10,12 +10,14 @@
 - threats · bash scripts/check_threat_model.sh . contracts/235-zakryt-spawn.md · 0 · 0
 - ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - provodka_grammar · bash scripts/check_provodka.sh --grammar . contracts/235-zakryt-spawn.md · 0 · 0
+- product_after · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 0 · 0
 - model · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model · 0 · 0
 - stabs · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs · 0 · 0
 - catalog · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog · 0 · 0
 - syntax · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis · 0 · 0
 - context · fixtures/workshop_project/zakryt_spawn_235/context.py · 0 · 0
 - parsing_selfapplication · bash fixtures/parsing_hygiene_battery/run_battery.sh zamok_predmeta · 0 · 0
+- frozen_140_residue · bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh · 1 · 1
 
 ## Карта классов
 
@@ -54,11 +56,17 @@ Live census обновляется в context.json/intersections.txt; истор
 
 ## Состояние доставки
 
---repo . на OBJECT намеренно красен по Adv235: неудостоверенность молча пропускается четырьмя CLI, дубли SUBJECT проходят специальные роли hook/arbiter, отсутствующая дверь пропускает PROCESS-EKRANY. Прежние клетки и исправные остатки не объявляются красными искусственно. Reference не подставляется вместо product. Живые четыре сессии/тег остаются операторской приёмкой; здесь не заявлены.
+ДО — историческое измерение Architect235g на OBJECT 98f00e3f7, не текущая исполняемая приёмка: `--repo .` → rc 1, `CELLS=366 KRASNYE=167`. Неудостоверенность молча пропускалась CLI, дубли SUBJECT проходили специальные роли hook/arbiter, отсутствующая дверь пропускала PROCESS-EKRANY. Reference был `CELLS=366 KRASNYE=0`, rc 0; прежний лист прошёл check_sdacha --run с `двери=12 карта=17/17 дельта=2`, но product тогда не был его исполняемой дверью.
 
-Измерено на OBJECT: product `CELLS=366 KRASNYE=167`, rc 1; все прежние клетки зелёные. Reference: `CELLS=366 KRASNYE=0`, rc 0. Адресный прогон `--stabs --cell known-prepare-critic-open`: `MUTANTS=34 LINKS=34 ZHIVYH=0`, rc 0; полный model/stabs также исполнен дверями и дельтой check_sdacha --run, rc 0 (`двери=12 карта=17/17 дельта=2`). Каталог: `CELLS=366 MUTANTS=34 LINKS=34`; синтаксис с указанным shellcheck — rc 0; context.py — `FROZEN_SOURCES=130 INTERSECTIONS=335`, rc 0.
+ПОСЛЕ — измерено на кандидате 0113a6bd8 в указанном нейтральном клоне: `--repo .` → rc 0, `CELLS=366 KRASNYE=0`; `--model` → rc 0, `CELLS=366 KRASNYE=0`; полный `--stabs` → rc 0, `MUTANTS=34 LINKS=34 ZHIVYH=0` (мутации эталона, не product). `--catalog` → rc 0, `CELLS=366 MUTANTS=34 LINKS=34`; `--sintaksis` → rc 0; `python3 -B fixtures/workshop_project/zakryt_spawn_235/context.py` → rc 0, `FROZEN_SOURCES=130 INTERSECTIONS=335`. Product теперь отдельная исполняемая дверь листа, reference вместо него не подставляется. Живые четыре сессии/тег остаются операторской приёмкой и здесь не заявлены.
 
-Регресс-линия 104/161/095/136/parsing запущена последовательно через &&, общий rc 0: `ИТОГ 104: rc=0`; 161/095 без вывода; `sessii_136: клеток 87, зелёных 87, красных 0`; `БАТАРЕЯ zamok_predmeta: итог 4/4 классов закрыто`. Нейтральные 157/140 не запускались: выделенная копия имеет /zones/ в физическом пути, этот ложный красный уже измерен Adv235, повтор не выполнялся; создание требуемого внешнего нейтрального клона конфликтует с границей «не изменять файлы вне своей isolated-копии». Их результат не заявлен; требуется запуск ведущим в разрешённом нейтральном clone.
+Регресс ПОСЛЕ в том же клоне, последовательно: `bash fixtures/_krasnye_104.sh` → rc 0, `ИТОГ 104: rc=0`; `bash fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh --repo .` → rc 0, без вывода; `bash fixtures/context_pack_095/red_dver_spawn_manifest.sh` → rc 0, без вывода; `bash fixtures/workshop_project/sessii_136/red_sessii_136.sh` → rc 0, `sessii_136: клеток 87, зелёных 87, красных 0`; `bash fixtures/parsing_hygiene_battery/run_battery.sh zamok_predmeta` → rc 0, `БАТАРЕЯ zamok_predmeta: итог 4/4 классов закрыто`. Нейтральный `python3 -B fixtures/workshop_project/spawn_guard_157/probe.py` → rc 0, `KLETKI subject 59 KRASNYH 0`; `python3 -B fixtures/workshop_project/odin_agent_140/process_ekrany_140.py --repo . --evidence fixtures/workshop_project/zakryt_spawn_235/.235h-process-evidence` → rc 0, `F0_RESULTS CHECKS=33 BAD=0` (production.json в каталоге evidence клона).
+
+ОСТАТОК frozen 140: `bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh` → rc 1, `KLETKI 245 KRASNYH 21`. Closure-допуск 235 возвращает `REESTR_ZAKRYTIJ_NEDOSTUPEN` раньше прежнего ожидания `PROFIL_NEDOSTUPEN` в мирах битого профиля/реестра; это не зелёный регресс 140. Исполняемая строка frozen_140_residue фиксирует фактический rc 1, не ослабляет frozen-обязательство. По входному свидетельству Impl235w возврат ТОЛЬКО ветви REESTR в zamok_predmeta.sh давал 245/0; здесь откат не выполнялся и 245/0 не заявляется результатом кандидата. Ловец остатка — санкционированный владельцем v+1 140, носитель #1507 после поездов С2: адресная миграция противоречащих клеток, не отключение семьи; этот лист production/клетки/контракты 140 не меняет.
+
+Форма ПОСЛЕ — блокер, не зелёная сдача: `SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 bash scripts/check_sdacha.sh . contracts/235-zakryt-spawn.md --run` → rc 1, `ОТКАЗ: строка 8: фактический rc=1 ≠ заявленного 0: bash scripts/check_precision_gate.sh . contracts/235-zakryt-spawn.md`. Прямое адресное раскрытие причины precision → rc 1, `precision-гейт 043: реестр заморозок не читается: missing-remote`. `bash scripts/pre_critic.sh --repo . contracts/235-zakryt-spawn.md` → rc 1, `ОТКАЗ: precision-gate красен: contracts/235-zakryt-spawn.md`. Ожидания дверей формы rc 0 не подменены на 1 ради зелёного листа.
+
+Причина вне разрешённой правки листа: origin несёт отсутствующие в переданном frozen-наборе `frozen/contracts/016/5`, `frozen/contracts/122/7`, `frozen/contracts/233/1` (измерено `git ls-remote --tags --refs origin` и разностью с локальными именами). Замер context 130/335 относится именно к перенесённому набору refs. Для устранения missing-remote требуется синхронизация frozen-refs и адресная сверка/обновление context.json/intersections.txt; оба артефакта менять этой раздачей запрещено. Origin не удалён, сеть не отключена, гейты/контракт не изменены; полный check_sdacha/pre_critic rc 0 не заявляется. Ловец — orchestrator: отдельная разрешённая актуализация контекстных свидетельств 235 до повторной сдачи.
 
 ## Рефлексия процесса
 
@@ -67,6 +75,8 @@ Live census обновляется в context.json/intersections.txt; истор
 Исправительный круг: профильный проектный мир не покрывал поддерживаемое отсутствие профиля с резервным листом; декларация сохранения fallback не имела различающего входа (К-08/К-09). Цена — один FAIL критика. Источник — bf57d6879 и его мутация zapasnoj. Класс — конструкция батареи, пропущенная ветвь прежнего читателя. Закрыто клетками без профиля в обоих мирах и адресными мутациями; дополнительных workflow/production-обязательств не введено. Общий А-журнал не изменён: запись только в main вне зоны этого исправления.
 
 Исправление Adv235: независимость состояния реестра от двери не была выражена клетками, поэтому прежняя зелень пропускала К-01; кардинальность SUBJECT была отдана «старой грамматике», которая не судит специальные роли (К-02). Цена — FAIL adversary на зелёной семье. Закрыто произведением входов и адресными мутантами. Дополнительно измерено: generic continue в мутанте sudit не продвигает ручной цикл чтения и приводит к timeout, а не к наблюдаемому обходу; мутант заменён конечным пропуском, timeout не засчитан поимкой. Общий А-журнал в wip не изменён; свидетельство для переноса в main.
+
+Финализация листа: перенос pinned frozen-набора в нейтральный клон оставил три более новых frozen-ref только на origin; precision отказал missing-remote, хотя context.py был зелёным на локальном наборе. Цена — прерванный check_sdacha после 711.18 с и адресная диагностика. Класс — предпосылка сдачи/актуальность контекста, не дефект closure-продукта. ОТКРЫТО: синхронизация refs и контекстных свидетельств требует зоны шире SDACHA.md/source.json; молчаливого расширения зоны и ослабления гейта нет. Общий А-журнал в wip не изменён; свидетельство для переноса в main.
 
 ## Путь вердикта critic
 
