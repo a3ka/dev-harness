@@ -2,6 +2,9 @@
 
 Кандидат: ветка wip/177/v3/architect, вход ac9eec3703ff3444c5dcdda6ff0622744dd9eba4, база reference 51c1c391861e40c05653ea29f2043ef62fdffe0b.
 Production и контракт не менялись; честное после — reference, не установленное ядро 12.
+
+После реализации 72cd15694e4d8263ec3e67b97554cac09f6adebe (Implementer177) строка двери --repo . описывает реализованное дерево: W --repo . дал rc 0 (KLETKI=35 KRASNYE=0, 12.13 с).
+
 TMPDIR=/tmp/dev-harness-verify; миры батареи — tmp/zony177 внутри собственной копии.
 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
 W = bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh.
@@ -12,7 +15,7 @@ W = bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_
 - Стабы · bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh --stabs · 0 · 0
 - Каталог · bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh --catalog · 0 · 0
 - Синтаксис · bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh --sintaksis · 0 · 0
-- Красное-до · bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh --repo . · 1 · 1
+- Репо после реализации · bash fixtures/workshop_project/zony_proektnyj_reestr_177/red_zony_proektnyj_reestr_177.sh --repo . · 0 · 0
 - Спецификация · bash scripts/check_spec_ready.sh . contracts/177-zones-proektnyj-reestr.md · 0 · 0
 - Проводка-грамматика · bash scripts/check_provodka.sh --grammar . contracts/177-zones-proektnyj-reestr.md · 0 · 0
 - Потребители · bash scripts/check_consumers.sh . contracts/177-zones-proektnyj-reestr.md · 0 · 0
