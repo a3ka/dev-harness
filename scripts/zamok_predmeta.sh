@@ -1341,6 +1341,15 @@ sudit() {
     task="$(jq -r "(.tasks // [.])[$i].task // \"\"" "$EVENT" 2>/dev/null)" \
       || otp BITYJ_VHOD "item $i: task не читается"
     [ -n "$agent" ] || otp BITYJ_VHOD "item $i: agent отсутствует"
+    # [235] КАРДИНАЛЬНОСТЬ SUBJECT (контракт 235 «ZAKRYT-SPAWN», И3/И5): item с
+    # несколькими строками SUBJECT= не адресует предмет однозначно — отказ
+    # ВСЕХ ролей, включая арбитра и особый процесс: «строки задания,
+    # отменяющей закрытие», не существует (И5). Проверка — ДО отбора ролей
+    # ([D28 proch-agent]): старой грамматикой (BITYJ_VHOD «строк SUBJECT=
+    # больше одной») арбитр и PROCESS-EKRANY проходили мимо.
+    if [ "$(kolvo_strok "$task" '^SUBJECT=[0-9]{3}$')" -gt 1 ]; then
+      otp BITYJ_VHOD "item $i: строк SUBJECT= больше одной"
+    fi
     # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И3/И4): предмет,
     # адресованный закрытому номеру, не начинается ни одной ролью. Проверка
     # идёт ПЕРВОЙ — до отбора ролей, до любых записей учёта и до особого
@@ -1355,19 +1364,17 @@ sudit() {
       # а не пропуск и не чужой отказ: предмет с адресом закрытия не начинается.
       _closed_door="$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh"
       [ -r "$_closed_door" ] || skip "нет общей двери закрытия предмета: $_closed_door"
-      # Ответ двери — поимённо: «закрыт» (PREDMET_ZAKRYT) отменяет вызов
-      # целиком (отказ одного item закрывает весь batch); «реестр не
-      # удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь закрытия не может
-      # ответить ни «закрыт», ни «открыт»: тогда говорят прежние отказы двери
-      # (PROFIL_NEDOSTUPEN по профилю/паузе) — они и fail-closed. Прочие
-      # ответы (дверь сломана) — fail-closed блок.
+      # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает вызов
+      # целиком (отказ одного item закрывает весь batch): «закрыт»
+      # (PREDMET_ZAKRYT) и «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN)
+      # — неудостоверенное НЕ есть отсутствующее (И2, модель угроз), предмет в
+      # работу не идёт. Прочие ответы (дверь сломана) — fail-closed блок.
       _closed_rc=0
       _closed_out="$(bash "$_closed_door" --repo "$REPO" --subject "${s#ok:}" 2>&1)" || _closed_rc=$?
       _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
       case "${_closed_rc}:$_closed_line" in
         0:*) ;;
-        1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) : ;;
-        1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+        1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
         *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
       esac
     fi
@@ -1380,7 +1387,8 @@ sudit() {
     case "$name" in
       ''|*[!A-Za-z0-9._-]*) otp BITYJ_VHOD "item $i: имя «$name» пусто/вне [A-Za-z0-9._-]" ;;
     esac
-    s="$(predmet_iz "$task")"
+    # s — разбор SUBJECT уже сделан выше (кардинальность проверена ДО отбора
+    # ролей); повторный разбор не нужен.
     case "$s" in
       ok:*) sv="${s#ok:}" ;;
       net)  otp BITYJ_VHOD "item $i: строка ^SUBJECT=[0-9]{3}\$ отсутствует" ;;

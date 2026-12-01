@@ -219,50 +219,6 @@ _hash_sha256_text "" || die "HASH_TOOL_UNUSABLE: $HASH_TOOL_ERROR"
 
 REPO_ABS="$(cd "$REPO" && pwd -P)"
 
-# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): пак задания по
-# закрытому предмету не собирается. Проверка идёт ДО placeholder'а, пака,
-# манифеста и контекста: отказ не оставляет ни одного байта состояния.
-# Общая дверь — та же, что у прочих входов (scripts/check_closed_subject.sh);
-# своего читателя сборщик не заводит. Сведения о закрытии берутся из СВОЕГО
-# репозитория (--repo), не из установки и не из чужого проекта.
-# Номер вне грамматики [0-9]{3} — не адресация закрытого предмета: прежний
-# отказ грамматики номера (ниже) сохраняется, неконформная адресация прежних
-# отказов не меняет.
-if [ -n "$CONTRACT" ]; then
-  if [[ "$CONTRACT" =~ ^[0-9]{3}$ ]]; then
-    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
-    # (сборщик запущен копией вне своей scripts/) — сосед берётся из
-    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
-    # нечем проверить (rc 2), а не тихий пропуск.
-    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
-    if [ ! -r "$_closed_gate" ]; then
-      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
-      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
-        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
-    fi
-    [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
-    # Ответ двери — поимённо: «закрыт» (PREDMET_ZAKRYT) отменяет сборку
-    # пака; «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не
-    # может ответить ни «закрыт», ни «открыт»: прежние отказы (профиль,
-    # пак, дуал-контроль) решают, как до 235. Прочие ответы (дверь сломана) —
-    # fail-closed.
-    # На «реестр не удостоверен» сборщик МОЛЧИТ и идёт дальше — как замок
-    # (scripts/zamok_predmeta.sh): этот ответ не его словарь, вердидом
-    # остаётся отказ прежних проверок (И6: открытый номер/отсутствующий
-    # реестр прежние проверки не обходят). Печать чужого отказа в stderr
-    # ломала бы наблюдаемый вердикт прежних проверок.
-    _closed_rc=0
-    _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
-    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
-    case "${_closed_rc}:$_closed_line" in
-      0:*) ;;
-      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) : ;;
-      1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
-      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
-    esac
-  fi
-fi
-
 # ── 996 §Публичный шов без запуска omp: --print-context ────────────────────
 # Стоит ДО любых внутренних vars (REPO_ABS и т.п.). Печатает один JSON и выходит.
 # Используется workshop для передачи контекста в роль, а make_task — для печати
@@ -360,6 +316,80 @@ fi
 # этом НЕ меняется: след берётся из строки трассы физического имени, семейная
 # строка его не заменяет.
 [ -z "$AUTHOR_ROLE" ] || case "$AUTHOR_ROLE" in orchestrator|architect|critic|implementer|implementer-glm|adversary|reviewer|arbiter) ;; *) die "автор вне алфавита: $AUTHOR_ROLE" ;; esac
+
+# HEALTH — СНИМАЕМ ДО создания placeholder ci.yml (он грязнит дерево).
+# HEALTH описывает мир в момент ВХОДА, не в момент выхода. Это согласуется
+# с контрактом 095: «HEALTH: branch=<живой git> dirty=<N>» — N считается по
+# состоянию репо на момент сборки пакета, до наших локальных артефактов.
+HEALTH_BRANCH="$("$GIT_BIN" -C "$REPO" rev-parse --abbrev-ref HEAD 2>/dev/null || printf '?')"
+HEALTH_DIRTY="$("$GIT_BIN" -C "$REPO" status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
+
+_CW_PLACEHOLDER=""
+_CW_VALUE="$(jq -r '.ci.workflow // empty' "$REPO/harness.project.json" 2>/dev/null || true)"
+if [ -n "$_CW_VALUE" ] && [ ! -e "$REPO/$_CW_VALUE" ]; then
+  case "$_CW_VALUE" in
+    /*)    die "ci.workflow обязан быть относительным: $_CW_VALUE" ;;
+    *../*) die "ci.workflow содержит ..: $_CW_VALUE" ;;
+  esac
+  mkdir -p "$(dirname "$REPO/$_CW_VALUE")" || die "нет каталога для ci.workflow: $_CW_VALUE"
+  : > "$REPO/$_CW_VALUE" || die "не удалось создать placeholder: $_CW_VALUE"
+  _CW_PLACEHOLDER="$_CW_VALUE"
+fi
+_MT_ERR_FILE="$(mktemp 2>/dev/null || echo /tmp/mt_err.$$.$RANDOM)"
+# КОНТРАКТ 187а: в ловушку добавлены развёрнутое дерево закреплённой модели и
+# временный файл текста контракта — иначе дверь оставляет мусор в /tmp.
+trap '[ -n "${_CW_PLACEHOLDER:-}" ] && [ -e "$REPO/$_CW_PLACEHOLDER" ] && rm -f "$REPO/$_CW_PLACEHOLDER"; rm -f "${_MT_ERR_FILE:-}"; rm -f "${_A187_FILE:-}"; if [ -n "${_NPM_ERR_FILE:-}" ]; then rm -f "$_NPM_ERR_FILE"; fi; if [ -n "${ARCH187_MODEL_TMP:-}" ]; then rm -rf "$ARCH187_MODEL_TMP"; fi' EXIT
+
+# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): пак задания по
+# закрытому предмету не собирается. Проверка идёт ДО трассы, до сверок
+# профиля/слоя, ДО пака, манифеста и контекста: отказ не оставляет ни одного
+# байта состояния (placeholder ci.workflow убирает ловушка EXIT).
+# Общая дверь — та же, что у прочих входов (scripts/check_closed_subject.sh);
+# своего читателя сборщик не заводит. Сведения о закрытии берутся из СВОЕГО
+# репозитория (--repo), не из установки и не из чужого проекта.
+# Номер вне грамматики [0-9]{3} — не адресация закрытого предмета: прежний
+# отказ грамматики номера (ниже) сохраняется, неконформная адресация прежних
+# отказов не меняет.
+#
+# ПОСЛЕДОВАТЕЛЬНОСТЬ: placeholder'а ci.workflow — ДО допуска, потому что дверь
+# закрытия читает реестр ТОТ ЖЕ резолвером (next_id.sh → profile_resolver.sh),
+# а резолвер требует на диске объявленный ci.workflow. Без placeholder'а профиль
+# проекта без CI-файла не резолвится → реестр неудостоверен → ложный
+# fail-closed (toy-мир семьи 095 объявляет ci.yml и не имеет его на диске —
+# пак там обязан строиться). С placeholder'ом дверь судит тот же профиль тем же
+# резолвером, что и сам сборщик, — вердикт реестра не расходится с вердиктом
+# пака; сам placeholder снимает ловушка EXIT.
+if [ -n "$CONTRACT" ]; then
+  if [[ "$CONTRACT" =~ ^[0-9]{3}$ ]]; then
+    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+    # (сборщик запущен копией вне своей scripts/) — сосед берётся из
+    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
+    # нечем проверить (rc 2), а не тихий пропуск.
+    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
+    if [ ! -r "$_closed_gate" ]; then
+      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+    fi
+    [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+    # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает сборку ДО
+    # эффекта (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет сборку пака;
+    # «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может
+    # ответить ни «закрыт», ни «открыт», а неудостоверенное НЕ есть
+    # отсутствующее (И2, модель угроз): предмет в работу не идёт. Прежние
+    # отказы (профиль, пак, дуал-контроль) по открытым номерам остаются в
+    # силе (И6) — их не обходит ни этот отказ, ни пропуск двери.
+    # Прочие ответы (дверь сломана) — fail-closed.
+    _closed_rc=0
+    _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
+    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+    case "${_closed_rc}:$_closed_line" in
+      0:*) ;;
+      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+    esac
+  fi
+fi
 
 # КОНТРАКТ 103 (Решение 1) / 996: пути — ЕДИНЫЙ вызов `project_paths_resolve`
 # (живёт в next_id.sh). Ранний вызов — ТОЛЕРАНТНЫЙ (136, И-7/НАБЛ-П5): его
@@ -585,29 +615,6 @@ if [ -n "$_layer_root_abs" ] && [ "$_layer_root_abs" != "$REPO_ABS" ]; then
     die "LAYER_FOREIGN: слой проекта из чужого git-проекта: $_layer_root_abs (целевой проект: $REPO_ABS)"
   fi
 fi
-
-# HEALTH — СНИМАЕМ ДО создания placeholder ci.yml (он грязнит дерево).
-# HEALTH описывает мир в момент ВХОДА, не в момент выхода. Это согласуется
-# с контрактом 095: «HEALTH: branch=<живой git> dirty=<N>» — N считается по
-# состоянию репо на момент сборки пакета, до наших локальных артефактов.
-HEALTH_BRANCH="$("$GIT_BIN" -C "$REPO" rev-parse --abbrev-ref HEAD 2>/dev/null || printf '?')"
-HEALTH_DIRTY="$("$GIT_BIN" -C "$REPO" status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
-
-_CW_PLACEHOLDER=""
-_CW_VALUE="$(jq -r '.ci.workflow // empty' "$REPO/harness.project.json" 2>/dev/null || true)"
-if [ -n "$_CW_VALUE" ] && [ ! -e "$REPO/$_CW_VALUE" ]; then
-  case "$_CW_VALUE" in
-    /*)    die "ci.workflow обязан быть относительным: $_CW_VALUE" ;;
-    *../*) die "ci.workflow содержит ..: $_CW_VALUE" ;;
-  esac
-  mkdir -p "$(dirname "$REPO/$_CW_VALUE")" || die "нет каталога для ci.workflow: $_CW_VALUE"
-  : > "$REPO/$_CW_VALUE" || die "не удалось создать placeholder: $_CW_VALUE"
-  _CW_PLACEHOLDER="$_CW_VALUE"
-fi
-_MT_ERR_FILE="$(mktemp 2>/dev/null || echo /tmp/mt_err.$$.$RANDOM)"
-# КОНТРАКТ 187а: в ловушку добавлены развёрнутое дерево закреплённой модели и
-# временный файл текста контракта — иначе дверь оставляет мусор в /tmp.
-trap '[ -n "${_CW_PLACEHOLDER:-}" ] && [ -e "$REPO/$_CW_PLACEHOLDER" ] && rm -f "$REPO/$_CW_PLACEHOLDER"; rm -f "${_MT_ERR_FILE:-}"; rm -f "${_A187_FILE:-}"; if [ -n "${_NPM_ERR_FILE:-}" ]; then rm -f "$_NPM_ERR_FILE"; fi; if [ -n "${ARCH187_MODEL_TMP:-}" ]; then rm -rf "$ARCH187_MODEL_TMP"; fi' EXIT
 
 MERGED=""
 if ! MERGED="$("$PROFILE_RESOLVER" --repo "$REPO" 2>"$_MT_ERR_FILE")"; then

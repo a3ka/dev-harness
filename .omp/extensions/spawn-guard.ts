@@ -256,7 +256,9 @@ function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision 
     isObject(input) && Array.isArray(input.tasks) ? input.tasks : [input];
   // Запрос — самостоятельная строка `PROCESS=`; цитата и слово «Ф0» запросом
   // не являются. Любая строка `PROCESS=` выбирает проверку специального
-  // контекста (не молчаливый fallback при ошибке).
+  // контекста (не молчаливый fallback при ошибке). Признак относится к
+  // ЗАДАНИЮ СВОЕГО item (в batch запрос особого контекста относится к своему
+  // item, а не ко всему событию) — так же и closure-проход ниже.
   const requested = raw.filter((item) => {
     if (!isObject(item)) return false;
     const task = item.task;
@@ -415,18 +417,31 @@ export default function register(pi: unknown): void {
       // остаются в силе (шаг continue), обходом они не становятся.
       // closure-слой развёрнут ТОГДА, когда дверь в установке есть (пин по
       // расположению, как у двери предмета); двери нет — слоя в этой
-      // установке нет, остальные слои остаются в силе.
-      if (existsSync(CLOSED_DOOR_PATH)) {
-        for (const item of taskItems(call.input)) {
-          const subjects = item.task.match(/^SUBJECT=[0-9]{3}$/gm) ?? [];
-          if (subjects.length !== 1) continue; // old grammar gates remain authoritative
-          const subject = subjects[0].slice(8);
-          const closed = spawnSync('bash', [CLOSED_DOOR_PATH,
-            '--repo', process.cwd(), '--subject', subject], { encoding: 'utf8' });
-          if (closed.error || closed.signal || closed.status === null || closed.status === 2)
+      // установке нет, остальные слои остаются в силе; ОСОБЫЙ процесс без
+      // closure-прохода ушёл бы в обход проверки закрытия — fail-closed.
+      for (const item of taskItems(call.input)) {
+        const subjects = item.task.match(/^SUBJECT=[0-9]{3}$/gm) ?? [];
+        // [235] Кардинальность SUBJECT: item с несколькими строками SUBJECT=
+        // не адресует предмет однозначно — именованный отказ ВСЕХ ролей
+        // (арбитр и особый процесс — не исключение): «строки задания,
+        // отменяющей закрытие», не существует (И5).
+        if (subjects.length > 1)
+          return { block: true, reason: 'ОТКАЗ: BITYJ_VHOD: строк SUBJECT= больше одной' };
+        if (subjects.length !== 1) continue;
+        if (!existsSync(CLOSED_DOOR_PATH)) {
+          // Признак особого контекста — по ЗАДАНИЮ ЭТОГО item (как в особом
+          // проходе): запрос PROCESS= в другом item не делает этот item
+          // особым — он судится обычным порядком.
+          if (item.task.split('\n').some((line) => line.startsWith('PROCESS=')))
             return { block: true, reason: 'ОТКАЗ: страж закрытия сломан (fail-closed)' };
-          if (closed.status !== 0) return { block: true, reason: firstLine(closed.stderr ?? '') };
+          continue;
         }
+        const subject = subjects[0].slice(8);
+        const closed = spawnSync('bash', [CLOSED_DOOR_PATH,
+          '--repo', process.cwd(), '--subject', subject], { encoding: 'utf8' });
+        if (closed.error || closed.signal || closed.status === null || (closed.status !== 0 && closed.status !== 1))
+          return { block: true, reason: 'ОТКАЗ: страж закрытия сломан (fail-closed)' };
+        if (closed.status !== 0) return { block: true, reason: firstLine(closed.stderr ?? '') };
       }
       // Предметный суд (контракт 140, инвариант 1) — ПОСЛЕ алфавита 104:
       // алфавит не прошёл — вызова двери нет (семантика 104 не ослаблена).
