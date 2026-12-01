@@ -50,10 +50,13 @@
 #   VERDIKT_V_MAIN        — вердикт уже staged либо committed в main
 #   NE_SUDJSKAJA_VETKA    — ветка не судейская
 #   KARTA_NE_SHTATNA      — карта классов вердикта не штатна (контракт 232 И7/И8):
-#                           дверь карты обязательна по ПРЕДМЕТУ (контракт предмета
-#                           со «СДАЧА:» в effective contracts/<NNN>-*.md) либо по
-#                           прежнему HEAD-блобу вердикта со штатным заголовком
-#                           карты; отказ — нештатная карта, путь вердикта вне
+#                           дверь карты обязательна по ПРЕДМЕТУ ПРЕДЪЯВЛЕННОГО
+#                           вердикта (имя файла contracts-<NNN>-… либо строка
+#                           «СУД: … предмет=<NNN>»; имя ветки предметом НЕ
+#                           является) — контракт предмета со «СДАЧА:» в
+#                           effective contracts/<NNN>-*.md — либо по прежнему
+#                           HEAD-блобу вердикта со штатным заголовком карты;
+#                           отказ — нештатная карта, путь вердикта вне
 #                           effective critic-грамматики, нечитаемый/не-файл,
 #                           непрочитанный контракт или HEAD, либо индекс, не
 #                           совпадающий с проверенными байтами
@@ -473,24 +476,47 @@ if [ "$MODE" = 'verdict' ]; then
     # Обычный читаемый файл: каталог, отсутствие или нечитаемость — отказ.
     [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \
       || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем: $VREL"
-    # Предикат обязательности. СДАЧА: читается из effective-контрактов ПРЕДМЕТА
-    # (номер N — из уже проверенной судейской ветки wip/NNN/роль). Код grep
-    # разбирается РАЗДЕЛЬНО: 0 — совпадение, 1 — отсутствия нет, ≥2 — отказ
-    # (не «нет заголовка»): подмена или поломка grep не превращается в пропуск.
+    # Предикат обязательности. ПРЕДМЕТ берётся из ПРЕДЪЯВЛЕННОГО вердикта:
+    # из имени файла (contracts-<NNN>-…) ИЛИ из строки «СУД: … предмет=<NNN>»;
+    # имя ветки предметом НЕ является. Обязательность несёт ЛЮБАЯ из двух
+    # идентичностей (расхождение между ними — не отказ), отсутствие обеих —
+    # тоже не отказ. СДАЧА: читается из effective-контрактов найденного
+    # предмета. Код grep разбирается РАЗДЕЛЬНО: 0 — совпадение, 1 — отсутствия
+    # нет, ≥2 — отказ (не «нет заголовка»): подмена или поломка grep не
+    # превращается в пропуск.
     karta_predmet=0
-    map_subject="${head_branch#wip/}"
-    map_subject="${map_subject%%/*}"
-    for map_contract in "$map_contracts/$map_subject"-*.md; do
-      [ -e "$map_contract" ] || continue
-      [ -f "$map_contract" ] && [ -r "$map_contract" ] \
-        || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан: $map_contract"
-      command grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
-      map_rc=$?
-      case "$map_rc" in
-        0) karta_predmet=1 ;;
-        1) : ;;
-        *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан: $map_contract" ;;
-      esac
+    map_file_subject='' map_court_subject=''
+    map_name="${VREL##*/}"
+    if [[ "$map_name" =~ ^contracts-([0-9]{3})- ]]; then
+      map_file_subject="${BASH_REMATCH[1]}"
+    fi
+    # Те же поля прозы СУД, что и в karta_metadannye: «;» — разделитель,
+    # ведущие пробелы поля снимаются, предмет — строго «предмет=<NNN>».
+    while IFS= read -r map_line || [ -n "$map_line" ]; do
+      [[ "$map_line" == 'СУД: '* ]] || continue
+      IFS=';' read -r -a map_fields <<<"${map_line#СУД: }"
+      for map_field in "${map_fields[@]}"; do
+        map_field="${map_field#"${map_field%%[![:space:]]*}"}"
+        if [[ "$map_field" =~ ^предмет=([0-9]{3})$ ]]; then
+          map_court_subject="${BASH_REMATCH[1]}"
+        fi
+      done
+    done < "$R/$VREL"
+    map_subjects=("$map_file_subject" "$map_court_subject")
+    for map_subject in "${map_subjects[@]}"; do
+      [ -n "$map_subject" ] || continue
+      for map_contract in "$map_contracts/$map_subject"-*.md; do
+        [ -e "$map_contract" ] || continue
+        [ -f "$map_contract" ] && [ -r "$map_contract" ] \
+          || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан: $map_contract"
+        command grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+        map_rc=$?
+        case "$map_rc" in
+          0) karta_predmet=1 ;;
+          1) : ;;
+          *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан: $map_contract" ;;
+        esac
+      done
     done
     # HEAD-обязательство: прежний блоб нёс карту — обязанность сохраняется,
     # даже если заголовок убран из рабочего файла. Блоб читается потоком, а
