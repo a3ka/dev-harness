@@ -2,7 +2,7 @@
 
 Основание: 6a7479b6d918ac2fb58efba20168ba3c0814e482 и переданный выбор m3101 п.2. Production, реестр CI, чужие frozen и семья 223 не изменяются. Исполняемый контроль разворачивает scripts/.githooks из Git-объекта source.json:base, затем применяет модель только в одноразовой копии. Поэтому после реализации новый production не становится источником старого эталона и его якорей.
 
-B = bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh. Текущий режим сдачи — после реализации Impl236v (afce2e829): --repo . ожидает rc 0; red-before сохранён ниже только как историческое измерение на названной базе. Таблица дверей декларирует ожидаемые rc; check_sdacha --run сравнивает их с настоящими rc. До вызова листа задаются VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3, SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000.
+B = bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh. Текущая сдача Architect236i — ДО ремонта К-06 по арбитражу contracts-236-b1: production fc0c9bff828ce82b37082bb3c82f674e7879c3ff, --repo . даёт rc 1 (70 клеток, 4 красных). Дверь Posle-Adv236 сохраняет целевое ожидание rc 0 ПОСЛЕ реализации; её зелёный результат для нового ремонта не предъявляется. Прежние измерения после Impl236v ниже исторические. До вызова листа задаются VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3, SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000.
 
 ## Измерения исходной авторской пачки (исторические)
 
@@ -44,7 +44,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - К-04 · чисто · вход: точные ЗОНА-строки, source.json tagObject/blob/zoneLines, CI только orchestrator; запись только contracts/236 и семье · - · -
 - К-05 · чисто · вход: --repo/--model/--stabs/--catalog/--sintaksis/--regression, context, двери формы — все критерии имеют команду и rc · - · -
 - К-06 · чисто · вход: suite отказывает rc 2 на сбое среды/якоря; отдельные заранее сконструированные missing-basis клетки проверяют свой DELIVERY_BASIS_INVALID · - · -
-- К-07 · чисто · вход: model 60/0; check_charter обоих режимов вызывает общий delivery_import из lib_zones; cache/charter-a-b-a судит один процесс и разные ROOT · - · -
+- К-07 · чисто · вход: model 70/0; check_charter обоих режимов вызывает общий delivery_import из lib_zones; cache/charter-a-b-a судит один процесс и разные ROOT; commit-cold-a/b — честные контроли каждого нового стаба · - · -
 - К-08 · чисто · вход: MUTATIONS/integration.LINKS и CONTROLS в probe.py, каждая связь проверена по отдельности, живых мутаций 0 · - · -
 - К-09 · чисто · вход: owner/GitHub и обычный ленд; чужой номер/версия; боковая работа; edit-revert; ветка/tag; live/ours/reversed/stale merge; full/incr/oracle · - · -
 - К-10 · чисто · вход: точные множества SHA, NUL-терминатор, stdout/stderr и rc; ref/полный commit SHA/author/committer сняты до hook, каждое значение матчится отдельно с границами токена; HEAD/refs неизменны · - · -
@@ -52,7 +52,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - К-12 · чисто · вход: разбор разрешений настоящим razreshil, граф/дерево настоящим Git, форматы bash/Python штатными parser/shellcheck, done существующим suite 224 · - · -
 - К-13 · н/п · новых credentials, сети API и проверки секретов нет; ls-remote работает с настоящим локальным bare-origin тестового мира · - · -
 - К-14 · чисто · вход: CONTROLS выполняется на каждом мутанте; empty-window, owner/GitHub, поздний main, copied-sanctions merge и declared-overlap зелены · - · -
-- К-15 · чисто · вход: --catalog: 60/25/49 (runtime и независимый AST); context: 131/129; исторические измерения выше помечены отдельно · - · -
+- К-15 · чисто · вход: --catalog: 70/30/59 (runtime и независимый AST); context: прежнее измерение 131/129; исторические измерения выше помечены отдельно · - · -
 - К-16 · чисто · вход: рисковый класс, ограниченный owner-импорт, Г только накопленное, отдельные cognitive-only остатки каждого механизма · - · -
 - К-17 · н/п · продуктовая модель 188 и её операции/writers/scope_id не объявлены; изменяется процесс станции · - · -
 
@@ -161,7 +161,7 @@ bash scripts/verify_antiplacebo.sh <клон> --scope check_charter -> rc 0
 барьеров: 1 · фикстур: 13 · предъявлено красным повторным прогоном: 13
 ```
 
-## После реализации Impl236v — измерение Architect236h
+## Историческое: после реализации Impl236v — измерение Architect236h
 
 База кандидата: 7048b4732 + 8d76cc24b + afce2e829. Одноразовый сетевой клон ssh://git@github.com/a3ka/dev-harness.git с отдельной .git; оба коммита перенесены Git bundle без локального clone/fetch и без переподписывания. Все двери запускались последовательно; pinned shellcheck/Python и бюджеты — как в начале листа. Production, клетки, мутации и frozen-контракт этой правкой листа не изменены.
 
@@ -191,3 +191,70 @@ real 0.05
 ```
 
 Рефлексия Architect236h для main-журнала (без номера, журнал вне зоны): исполняемая строка red-before после реализации становится ложным ожиданием листа. Закрыто разделением исторического замера с точной базой и текущей двери Posle-Adv236; нового обязательства и новой клетки нет.
+
+## Architect236i — К-06, ДО ремонта разрешимости ROOT+C
+
+Основание — verdicts/arbitration/contracts-236-b1.md, разделы «Решение (а)», пять пунктов узкой проверки и «Решение (б)»; первичные вердикты Adv236/Adv236f прочитаны из wip/236/adversary-v1 и wip/236/adversary-d. База ветки wip/236/n5/architect удостоверена до переключения: fc0c9bff828ce82b37082bb3c82f674e7879c3ff. Production, frozen-контракт и чужие семьи этой пачкой не меняются.
+
+### Существующее и граница доказательства
+
+integration.execute_cache уже проверяет MAIN/rc в одном процессе, но все его A/B/U/T разделяют разрешимый DAG. Эти клетки, повтор A, many-pairs и их предел ls-remote сохранены. Новые клетки идут через настоящие delivery_import/delivery_commits_resolve из scripts/lib_zones.sh; модель остаётся независимым контролем из source.json:base с reference.commit_cache_shell, а не исправлением production.
+
+Обещание — изоляция разрешимости полного C по ROOT у читателя и обоих писателей, с сохранением батча и rc Б1/Б5. Наблюдение — точные rc/stdout/stderr каждого шага и журнал настоящих Git-вызовов. Frozen-обязательства Б1/Б5 и Н-126 не меняются. Git удостоверяет C=HEAD A, MA/MB и матрицу наличия C/HEAD B до source субъекта; B создаётся git init, не клоном A. Ожидания и снимки HEAD/refs остаются в памяти Python. Каждый case запускает новый bash; внутри case кеш не очищается.
+
+Обёртка git передаёт аргументы настоящему command git неизменными. Она считает cat-file --batch-check и Git-вызовы из стека delivery_commit_ok, с номером шага и ROOT; проверка MAIN в delivery_supplies не выдаётся за точечную проверку C. Это адресный счётчик существующих швов, не замена Git. Подготовленный ROOT не должен иметь точечных Git-вызовов даже после обращения к другому ROOT; на resolve приходится один cat-file независимо от наличия SHA.
+
+### Новые клетки и контрольные дефекты
+
+Во всех import используется несанкционированный путь x. В столбце rc перечислены последовательные операции; resolve отделён точкой с запятой.
+
+| Клетка | Ожидание честного контроля | Наблюдаемое свойство |
+| --- | --- | --- |
+| cache/commit-cold-a | 1 | C разрешим в A; stdout/stderr пусты |
+| cache/commit-cold-b | 2 | C отсутствует в B; stdout пуст, DELIVERY_BASIS_INVALID с полным C |
+| cache/commit-point-a-b-a | 1,2,1 | положительный точечный прогрев не переносится в B |
+| cache/commit-point-b-a-b | 2,1,2 | отрицательный точечный прогрев не переносится в A |
+| cache/commit-batch-a-b-a | 0;2,1,1 | resolve A, затем B/A/A; подготовленный A без точечного Git |
+| cache/commit-batch-b-a-b | 0;1,2,2 | resolve B с missing даёт 0, затем A/B/B; подготовленный B без точечного Git |
+| cache/commit-repeat-a | 1,1,1 | повтор разрешимого ROOT+C — одна точечная проверка |
+| cache/commit-repeat-b | 2,2,2 | повтор неразрешимого ROOT+C — одна точечная проверка |
+| cache/commit-point-two-commits | 1,2,1 | один ROOT, разные полные C; ключ только ROOT недостаточен |
+| cache/commit-batch-two-commits | 0;1,2,1 | файл C и отсутствующий HEAD B: один cat-file, без точечного Git |
+
+Привязки Н-39 определены MUTATIONS/CONTROLS в probe.py. Каждый новый стаб имеет зелёные холодные контроли commit-cold-a и commit-cold-b; честная модель проходит все перечисленные клетки.
+
+| Стаб | Дефект ключа/писателя | Собственные красные клетки |
+| --- | --- | --- |
+| commit-point-c-only | читатель и точечный писатель только C, batch ROOT+C | commit-point-a-b-a, commit-point-b-a-b |
+| commit-batch-c-only | читатель/точечный ROOT+C, batch только C | commit-batch-a-b-a, commit-batch-b-a-b (лишний точечный Git) |
+| commit-all-c-only | читатель и оба писателя только C | commit-batch-a-b-a, commit-batch-b-a-b (чужой rc) |
+| commit-no-cache | чтение кеша отключено, per-pair Git | commit-repeat-a, commit-batch-a-b-a |
+| commit-root-only | читатель и оба писателя только ROOT, C игнорируется | commit-point-two-commits, commit-batch-two-commits |
+
+### Фактическое измерение ДО
+
+Все команды выполнены последовательно в собственной изолированной копии; TMPDIR внутри .a236i-scratch, временные миры семьи — её штатный tmp/. Production на базе fc0c9bff8 не исправлялся.
+
+| Команда | rc | Наблюдение |
+| --- | --- | --- |
+| B --repo . | 1 | КЛЕТКИ 70 КРАСНЫХ 4; все прежние 60 зелёные |
+| B --model | 0 | КЛЕТКИ 70 КРАСНЫХ 0 |
+| B --stabs | 0 | МУТАЦИИ 30 ЖИВЫХ 0; все адресные связи красны, контроли зелёные |
+| B --catalog | 0 | АСТ_КЛЕТКИ 70 АСТ_МУТАЦИИ 30 АСТ_СВЯЗИ 59; runtime совпадает |
+| B --sintaksis с pinned shellcheck/Python | 0 | штатные AST/bash -n/shellcheck |
+| bash fixtures/check_zones/red_predel_git_vyzovov.sh | 0 | LOW=154, HIGH=154, дифференциал 0 <= 15; нарушение поймано в обоих мирах |
+| bash fixtures/check_consumers/krasnye_062.sh | 0 | честных 8/8, стабов поймано 6/6, диффпроб 6/6 |
+
+Четыре красные на production: cache/commit-point-a-b-a (1,1,1 вместо 1,2,1), cache/commit-point-b-a-b (2,2,2 вместо 2,1,2), cache/commit-batch-a-b-a (0;1,1,1 вместо 0;2,1,1), cache/commit-batch-b-a-b (0;2,2,2 вместо 0;1,2,2). Новые холодные, повторные и два входа с разными C зелёные. Положительные полномочные import/owner-path и прежние cache/k01/k02 также зелёные; безусловный отказ не принимается.
+
+Первый локальный прогон счётчика захватил также удостоверение MAIN и дал лишние красные при верных rc. Исправлена область наблюдения — стек delivery_commit_ok, не порог и не ожидание батча; итоговая таблица относится к исправленной батарее. Смена формата/ключа production для получения этих измерений не делалась.
+
+### Передача implementer и остаток
+
+Implementer меняет только DELIVERY_COMMIT_OK в scripts/lib_zones.sh: единый ключ ROOT+полный C у чтения, точечной записи успеха/отказа и обеих записей delivery_commits_resolve; комментарии обновляются. Один cat-file на список, использование подготовленного результата без per-pair Git, MAIN-кеш, публичные rc, полномочия поставки и остальные кеши сохраняются. После реализации — отдельное измерение и обновление листа; результат ПОСЛЕ нового ремонта здесь не заявлен.
+
+НЕ ЗАЩИЩАЕТ: текущая батарея 236 не различает удаление проверки принадлежности DELIVERY_MAIN_ROOT в прямом вызове delivery_main_sha для чужого ROOT; production на OBJECT сохраняет эту проверку. Ловец — reviewer при изменении этого шва; остаток покрытия передаётся architect в существующий учёт семьи.
+
+Рефлексия Architect236i для main-журнала (без номера, журнал вне зоны): одинаковые Git-аргументы проверки MAIN и C при MAIN=C делают общий rev-parse-счётчик ложным красным. Цена — один локальный прогон до контроля; класс — конструкция измерения; закрыто адресной областью наблюдения существующего шва и зелёным независимым контролем, без роста обязательств. Запись А-NNN из wip не делается.
+
+check_sdacha с обязательным штатным флагом --run, pinned tools и бюджетами выше: rc 1, «ОТКАЗ: строка 31: фактический rc=1 ≠ заявленного 0: bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo .». Разбор формы и карты выполнен до этой двери; причиной остаётся именно незавершённый production-ремонт, а не скрытое изменение ожидаемого rc. Последующие двери этим прогоном не проверялись.

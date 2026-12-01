@@ -60,6 +60,45 @@ delivery_import_pair() {
         text = text.replace(old, new)
     return text
 
+
+def commit_cache_shell(mutation=None):
+    """Контроль двух писателей разрешимости, не production-патч."""
+    reader, point, batch = '$root|$c', '$root|$c', '$root|$sha'
+    if mutation in ('commit-point-c-only', 'commit-all-c-only'):
+        reader, point = '$c', '$c'
+    if mutation in ('commit-batch-c-only', 'commit-all-c-only'):
+        batch = '$sha'
+    if mutation == 'commit-root-only':
+        reader = point = batch = '$root'
+    text = r'''
+declare -A DELIVERY_REF_COMMIT=()
+delivery_commit_ok() {
+  local root="$1" c="$2"
+  local reader="__READER__" point="__POINT__" rc=0
+  if [ -n "${DELIVERY_REF_COMMIT[$reader]+x}" ]; then
+    [ "${DELIVERY_REF_COMMIT[$reader]}" = 1 ]; return $?
+  fi
+  git -C "$root" rev-parse --verify --quiet "${c}^{commit}" >/dev/null 2>&1 || rc=1
+  DELIVERY_REF_COMMIT[$point]="$((1 - rc))"
+  return "$rc"
+}
+delivery_commits_resolve() {
+  local root="$1" file="$2" sha rest key
+  [ -s "$file" ] || return 0
+  while read -r sha rest; do
+    [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+    key="__BATCH__"
+    DELIVERY_REF_COMMIT[$key]=0
+    if [ "${rest%% *}" = commit ]; then DELIVERY_REF_COMMIT[$key]=1; fi
+  done < <(git -C "$root" cat-file --batch-check < "$file" 2>/dev/null)
+  return 0
+}
+'''
+    text = text.replace('__READER__', reader).replace('__POINT__', point).replace('__BATCH__', batch)
+    if mutation == 'commit-no-cache':
+        text = text.replace('if [ -n "${DELIVERY_REF_COMMIT[$reader]+x}" ]; then', 'if false; then')
+    return text
+
 def git(root, *args):
     p = subprocess.run(['git', '-C', str(root), *args], capture_output=True)
     if p.returncode:

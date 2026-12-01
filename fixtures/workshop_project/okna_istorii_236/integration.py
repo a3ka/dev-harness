@@ -14,6 +14,11 @@ CASES += ('cache/k01-a-b', 'cache/k02-success-unavailable-success',
           'cache/k02-failure-success', 'cache/reverse-b-a', 'cache/return-a-b-a',
           'cache/repeat-a-a', 'cache/many-pairs', 'cache/same-main-two-roots',
           'cache/charter-a-b-a', 'cache/charter-repeat')
+CASES += ('cache/commit-cold-a', 'cache/commit-cold-b',
+          'cache/commit-point-a-b-a', 'cache/commit-point-b-a-b',
+          'cache/commit-batch-a-b-a', 'cache/commit-batch-b-a-b',
+          'cache/commit-repeat-a', 'cache/commit-repeat-b',
+          'cache/commit-point-two-commits', 'cache/commit-batch-two-commits')
 LINKS = {
     'no-consumer-wire': ('consumer/own-land', 'consumer/foreign-owner'),
     'no-charter-wire': ('charter/owner-path', 'charter/owner-path-oracle'),
@@ -90,6 +95,8 @@ def install(source, target, mutation):
 
 
 def execute(root, name, api):
+    if name.startswith('cache/commit-'):
+        return execute_commit_cache(root, name, api)
     if name.startswith('cache/'):
         return execute_cache(root, name, api)
     family, kind = name.split('/')
@@ -274,4 +281,105 @@ git() {
         valid = valid and snapshots[label] == (api.g(r, 'show-ref'), api.g(r, 'rev-parse', 'HEAD'))
         if label in origins:
             valid = valid and origins[label] == api.g(r.parent / (r.name + '-origin'), 'show-ref')
+    return p, valid
+
+
+def execute_commit_cache(root, name, api):
+    """Независимые Git A/B: C есть только в A, ожидания — до source субъекта."""
+    roots = {'A': root, 'B': root.parent / (root.name + '-B')}
+    api.checked(['git', 'init', '-q', '-b', 'main', roots['B']])
+    api.g(roots['B'], '-c', 'user.name=fixture', '-c', 'user.email=fixture@local',
+          '-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '-m', 'independent B')
+    mains = {label: api.g(r, 'rev-parse', '--verify', 'HEAD^{commit}')
+             for label, r in roots.items()}
+    c, missing = mains['A'], mains['B']
+    # Git удостоверяет матрицу разрешимости ДО субъекта, без клона/общих объектов.
+    present = {}
+    for label, r in roots.items():
+        for sha in (c, missing):
+            probe = api.run(['git', '-C', r, 'rev-parse', '--verify', '--quiet', sha + '^{commit}'])
+            if probe.returncode not in (0, 1):
+                raise RuntimeError('COMMIT_WORLD_GIT_FAILURE')
+            present[label, sha] = probe.returncode == 0
+    if (len(c) != 40 or len(missing) != 40 or c == missing or
+            present != {('A', c): True, ('A', missing): False,
+                        ('B', c): False, ('B', missing): True}):
+        raise RuntimeError('COMMIT_WORLD_NOT_INDEPENDENT')
+    sequences = {
+        'cache/commit-cold-a': (('A', c),),
+        'cache/commit-cold-b': (('B', c),),
+        'cache/commit-point-a-b-a': (('A', c), ('B', c), ('A', c)),
+        'cache/commit-point-b-a-b': (('B', c), ('A', c), ('B', c)),
+        'cache/commit-batch-a-b-a': (('B', c), ('A', c), ('A', c)),
+        'cache/commit-batch-b-a-b': (('A', c), ('B', c), ('B', c)),
+        'cache/commit-repeat-a': (('A', c),) * 3,
+        'cache/commit-repeat-b': (('B', c),) * 3,
+        'cache/commit-point-two-commits': (('A', c), ('A', missing), ('A', c)),
+        'cache/commit-batch-two-commits': (('A', c), ('A', missing), ('A', c)),
+    }
+    sequence = sequences[name]
+    prepared = {}
+    if name == 'cache/commit-batch-a-b-a':
+        prepared = {'A': (c,)}
+    elif name == 'cache/commit-batch-b-a-b':
+        prepared = {'B': (c,)}
+    elif name == 'cache/commit-batch-two-commits':
+        prepared = {'A': (c, missing)}
+    expected, expected_errors, expected_calls = [], [], []
+    seen = set()
+    operations = []
+    for label, shas in prepared.items():
+        file = root.parent / (root.name + '-commits')
+        file.write_text(''.join(sha + '\n' for sha in shas))
+        operations.append(('resolve', label, file))
+        seen.update((label, sha) for sha in shas)
+    operations += [('import', label, sha) for label, sha in sequence]
+    for i, (operation, label, value) in enumerate(operations):
+        if operation == 'resolve':
+            rc = 0  # missing в обработанном списке НЕ ошибка самого resolve.
+            expected_calls.append(f'{i} batch {roots[label]}\n')
+        else:
+            rc = 1 if present[label, value] else 2  # x не имеет санкции.
+            if (label, value) not in seen:
+                expected_calls.append(f'{i} point {roots[label]}\n')
+                seen.add((label, value))
+            if rc == 2:
+                expected_errors.append(f'DELIVERY_BASIS_INVALID: коммит не разрешим: {value}\n')
+        expected.append(f'STEP {i} RC {rc} STDOUT 0\n')
+    snapshots = {label: (api.g(r, 'show-ref'), api.g(r, 'rev-parse', 'HEAD'))
+                 for label, r in roots.items()}
+    log = root.parent / (root.name + '-commit-calls')
+    out = root.parent / (root.name + '-stdout')
+    log.write_text('')
+    script = r'''
+log="$2"; out="$3"
+git() {
+  if [ "${1:-}" = -C ]; then
+    if [ "${3:-}" = cat-file ] && [ "${4:-}" = --batch-check ]; then
+      printf '%s batch %s\n' "$step" "$2" >> "$log"
+    elif [[ " ${FUNCNAME[*]} " == *" delivery_commit_ok "* ]]; then
+      printf '%s point %s\n' "$step" "$2" >> "$log"
+    fi
+  fi
+  command git "$@"
+}
+. "$1/scripts/lib_zones.sh" || exit 2
+'''
+    arguments = [root, log, out]
+    for i, (operation, label, value) in enumerate(operations):
+        arguments.extend((roots[label], value, mains[label]))
+        rpos, vpos, mpos = len(arguments) - 2, len(arguments) - 1, len(arguments)
+        call = (f'delivery_commits_resolve "${{{rpos}}}" "${{{vpos}}}"' if operation == 'resolve'
+                else f'delivery_import "${{{rpos}}}" "${{{vpos}}}" x "${{{mpos}}}"')
+        script += f'step={i}; rc=0; {call} > "$out" || rc=$?\n'
+        script += f'bytes="$(wc -c < "$out")"; printf "STEP {i} RC %s STDOUT %s\\n" "$rc" "$bytes"\n'
+    # Каждый case — новый bash; внутри последовательности кеш не очищается.
+    p = api.run(['bash', '-c', script, '236', *arguments], cwd=root)
+    valid = (p.returncode == 0 and p.stdout == ''.join(expected).encode() and
+             p.stderr == ''.join(expected_errors).encode() and
+             log.read_text() == ''.join(expected_calls))
+    if log.read_text() != ''.join(expected_calls):
+        print('COMMIT_CALLS', name, repr(log.read_text()), 'EXPECTED', repr(''.join(expected_calls)))
+    for label, r in roots.items():
+        valid = valid and snapshots[label] == (api.g(r, 'show-ref'), api.g(r, 'rev-parse', 'HEAD'))
     return p, valid
