@@ -113,11 +113,44 @@ for separator_name, separator in (('lf', '\n'), ('cr', '\r'), ('crlf', '\r\n'), 
                 spec['detail'] = 'KARTA_REGISTRY_INVALID:'
         CASES['registry-' + separator_name + '-' + seam] = spec
 
+# Adv232c: obligation comes from the subject, never a self-declared section.
+for variant, heading in (
+        ('missing', ''), ('trailing', '## Карта классов '),
+        ('case', '## карта классов'), ('nbsp', '##\u00a0Карта классов'),
+        ('no-space', '##Карта классов'), ('double-space', '##  Карта классов'),
+        ('quote', '> ## Карта классов'), ('crlf', '## Карта классов\r')):
+    CASES['pj-required-' + variant] = dict(
+        pj=True, heading=heading, rc=1, reason='KARTA_NE_SHTATNA')
+CASES.update({
+    'pj-required-honest': dict(pj=True),
+    'pj-legacy-new': dict(pj=True, legacy=True, heading=''),
+    'pj-legacy-committed': dict(pj=True, legacy=True, heading='', committed=True),
+    'pj-legacy-contract-no-sdacha': dict(pj=True, legacy=True, heading='', plain_contract=True),
+    'pj-foreign-critic-missing': dict(pj=True, foreign=True, legacy=True, heading='',
+        rc=1, reason='KARTA_NE_SHTATNA', detail='путь вердикта вне грамматики'),
+    'pj-foreign-critic-map': dict(pj=True, foreign=True,
+        rc=1, reason='KARTA_NE_SHTATNA', detail='путь вердикта вне грамматики'),
+    'pj-directory': dict(pj=True, legacy=True, directory=True,
+        rc=1, reason='KARTA_NE_SHTATNA'),
+    'pj-unreadable': dict(pj=True, unreadable=True,
+        rc=1, reason='KARTA_NE_SHTATNA'),
+    'pj-grep-error': dict(pj=True, legacy=True, replace=True, grep_error=True, status='недопустимо',
+        rc=1, reason='KARTA_NE_SHTATNA'),
+    'pj-head-obligation': dict(pj=True, legacy=True, replace=True, heading='',
+        rc=1, reason='KARTA_NE_SHTATNA'),
+    'pj-effective-honest': dict(pj=True, profile=True),
+    'pj-effective-missing': dict(pj=True, profile=True, heading='',
+        rc=1, reason='KARTA_NE_SHTATNA'),
+    'pj-effective-root-bait': dict(pj=True, profile=True, root_bait=True, legacy=True, heading='',
+        rc=1, reason='KARTA_NE_SHTATNA', detail='путь вердикта вне грамматики'),
+})
 
-def run(args, cwd=None):
+
+def run(args, cwd=None, extra_env=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
     env.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
                PYTHONDONTWRITEBYTECODE='1', SDACHA_OKRUG='1')
+    env.update(extra_env or {})
     return subprocess.run([str(x) for x in args], cwd=cwd, env=env,
                           capture_output=True, timeout=90)
 
@@ -164,6 +197,22 @@ def world(work, spec, tools, saved):
     root.mkdir()
     role = spec.get('role', 'reviewer' if spec.get('other_role') else 'critic')
     git(root, 'init', '-q', '-b', 'wip/178/' + role)
+    if not spec.get('legacy'):
+        put(root, 'contracts/178-fixture.md', '# Subject\nСДАЧА: fixtures/list.md\n')
+    elif spec.get('plain_contract'):
+        put(root, 'contracts/178-fixture.md', '# Subject\nКЛАСС РИСКА: обычный\n')
+    if spec.get('profile'):
+        paths = {key: '.workflow/' + key for key in ('contracts', 'verdicts', 'fixtures', 'registry')}
+        put(root, 'harness.project.json', json.dumps(dict(
+            schemaVersion=1, repoId='toy232', language='bash', workflowPaths=paths,
+            projectLayer=dict(version='1', profilePath='project-layer.json'))))
+        put(root, 'project-layer.json', json.dumps(dict(
+            schemaVersion=1, version='1', projectId='toy232', workspaceId='w232', defaults={})))
+        for path in paths.values():
+            (root / path).mkdir(parents=True, exist_ok=True)
+        if not spec.get('legacy'):
+            (root / '.workflow/contracts').mkdir(parents=True, exist_ok=True)
+            (root / 'contracts/178-fixture.md').rename(root / '.workflow/contracts/178-fixture.md')
     put(root, 'verdicts/critic/contracts-178-v1-source.md', verdict('5'))
     git(root, 'add', '-A')
     git(root, 'commit', '-qm', 'source call 5')
@@ -174,6 +223,10 @@ def world(work, spec, tools, saved):
         target = 'verdicts/review/contracts-178-impl-v1.md'
     if spec.get('outside'):
         target = 'verdicts/review/contracts-178-impl-v1.md'
+    if spec.get('profile') and not spec.get('root_bait'):
+        target = '.workflow/' + target
+    if spec.get('foreign'):
+        target = 'tmp/probes/critic/foreign.md'
     body = (saved['live178.md'] if spec.get('live') else
             verdict(spec.get('call', '6'), {5: spec.get('status', 'чисто — вход: контроль')},
                     spec.get('decision', 'accept')))
@@ -196,6 +249,9 @@ def world(work, spec, tools, saved):
             hidden += separator.join(clean_map) + separator + '## Конец скрытой карты\n'
             body = body.replace('## Карта классов\n'.encode(),
                                 ('## Карта классов\n' + hidden).encode(), 1)
+    if 'heading' in spec:
+        body = body.replace('## Карта классов\n'.encode(),
+                            (spec['heading'] + '\n').encode())
     if spec.get('text'):
         put(root, '.gitattributes', 'verdicts/critic/*.md text\n')
     precommit = spec.get('pj') or spec.get('content')
@@ -276,8 +332,24 @@ def world(work, spec, tools, saved):
         put(root, target, verdict('6', {5: 'чисто'}))
         git(root, 'add', target)
         put(root, target, body)
+    if spec.get('committed'):
+        git(root, 'add', target)
+        git(root, 'commit', '-qm', 'legacy committed verdict without map')
     if spec.get('missing'):
         (root / target).unlink()
+    if spec.get('directory'):
+        (root / target).unlink()
+        (root / target).mkdir()
+    if spec.get('unreadable'):
+        (root / target).chmod(0)
+        if os.access(root / target, os.R_OK):
+            raise RuntimeError('WORLD_ERROR: chmod 000 still readable; run as unprivileged user')
+    if spec.get('grep_error'):
+        real_grep = shutil.which('grep')
+        put(work, 'bin/grep', '#!/bin/bash\nfor arg in "$@"; do\n'
+            '  if [ "$arg" = \'^## Карта классов$\' ]; then exit 127; fi\n'
+            'done\nexec ' + real_grep + ' "$@"\n')
+        (work / 'bin/grep').chmod(0o755)
     expected = ''.join('К-%02d\t%s\n' %
                       (k, 'блок' if spec.get('live') and k in (2, 3, 7) else 'чисто')
                       for k in range(1, 18)).encode()
@@ -299,8 +371,10 @@ def observe(tools, root, target, spec, expected):
             errors.append('CONTENT_REASON')
         return errors, p
     if spec.get('pj'):
+        extra_env = ({'PATH': str(root.parent / 'bin') + os.pathsep + os.environ['PATH']}
+                     if spec.get('grep_error') else None)
         p = run(['bash', tools / 'scripts/pre_judge.sh', 'verdict', '--repo', root,
-                 '--file', target, *spec.get('flags', [])])
+                 '--file', target, *spec.get('flags', [])], extra_env=extra_env)
         if rc != 2 and p.returncode not in (0, 1):
             raise RuntimeError('SUBJECT_ERROR: ' + repr(p.stderr))
         if p.returncode != rc: errors.append('PJ_RC')
@@ -339,6 +413,20 @@ def observe(tools, root, target, spec, expected):
     return errors, p
 
 
+def file_snapshot(path):
+    if path.is_dir():
+        return ('directory', path.stat().st_mode)
+    if path.exists():
+        # A chmod-000 input stays genuinely unreadable to the subject.
+        mode = path.stat().st_mode
+        path.chmod(mode | 0o400)
+        try:
+            return (path.read_bytes(), mode)
+        finally:
+            path.chmod(mode)
+    return None
+
+
 def suite(overlay, names, tools_repo, saved, label):
     red = 0
     for name in names:
@@ -347,13 +435,13 @@ def suite(overlay, names, tools_repo, saved, label):
             work = Path(temp)
             tools = installed(work, tools_repo, overlay)
             root, target, body, head, expected = world(work, spec, tools, saved)
-            original_file = (root / target).read_bytes() if (root / target).exists() else None
+            original_file = file_snapshot(root / target)
             original_index = git(root, 'ls-files', '--stage', '--', target)
             before = {p.name: p.read_bytes() for p in (tools / 'scripts').iterdir() if p.is_file()}
             if spec.get('stage_sequence'):
                 first_errors, first = observe(tools, root, target, dict(spec, rc=0, detail=''), expected)
                 if (git(root, 'rev-parse', 'HEAD') != head or
-                        (root / target).read_bytes() != original_file or
+                        file_snapshot(root / target) != original_file or
                         git(root, 'ls-files', '--stage', '--', target) != original_index):
                     first_errors.append('INPUT_MUTATED')
                 git(root, 'add', '--', target)
@@ -381,7 +469,7 @@ def suite(overlay, names, tools_repo, saved, label):
                 errors, p = observe(tools, root, target, spec, expected)
             if before != {p.name: p.read_bytes() for p in (tools / 'scripts').iterdir() if p.is_file()}:
                 errors.append('CODE_MUTATED')
-            actual_file = (root / target).read_bytes() if (root / target).exists() else None
+            actual_file = file_snapshot(root / target)
             if git(root, 'rev-parse', 'HEAD') != head or actual_file != original_file:
                 errors.append('INPUT_MUTATED')
             if git(root, 'ls-files', '--stage', '--', target) != original_index:
@@ -398,6 +486,9 @@ def suite(overlay, names, tools_repo, saved, label):
                 if head_result.returncode != 0:
                     errors.append('COMMITTED_RC')
             if errors:
+                # Restore read permission only for TemporaryDirectory cleanup.
+                if spec.get('unreadable'):
+                    (root / target).chmod(0o600)
                 red += 1
                 print(label, name, 'RED', ','.join(errors), 'rc=', p.returncode,
                       'stdout=', repr(p.stdout), 'stderr=', repr(p.stderr), flush=True)
@@ -455,6 +546,8 @@ def main():
             for name in FILES:
                 path = 'stabs/' + link['stab'] + '/' + name
                 if path in saved: candidate[name] = saved[path]
+            print('LINK', link['stab'], link['case'], flush=True)
+            if suite(model, [link['case']], tools_repo, saved, 'CONTROL'): return 1
             alive += suite(candidate, [link['case']], tools_repo, saved, link['stab']) == 0
         print('STABY', len(stabs), 'SVJAZI', len(source['stab_vhod']), 'ZHIVYH', alive)
         return int(alive != 0)
