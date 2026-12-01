@@ -226,3 +226,4 @@ check_zones/process	eb126fbf8d0f096b3c50d534cb5dec8b64cd9145	config/done_forms.s
 check_zones/process	ef9c46f93fbcda8c6eb53601776b2c6c06ee9582	config/done_forms.json	*	R-0270	never
 check_zones/process	ef9c46f93fbcda8c6eb53601776b2c6c06ee9582	config/done_forms.schema.json	*	R-0270	never
 check_zones/skip-version	-	contracts/148/4	*	R-0114	never
+check_charter/grandfather	dc8d553f9783966a797b0abc0170a40026f02e68	contracts/229-g1-g9-judges-policy.md	*	R-0114	never
