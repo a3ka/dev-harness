@@ -207,12 +207,15 @@ if [ -n "$nnn" ]; then
   # «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может
   # ответить ни «закрыт», ни «открыт»: прежние отказы (манифест/дуал-контроль/
   # изоляция) решают, как до 235. Прочие ответы (дверь сломана) — fail-closed.
+  # На «реестр не удостоверен» спавн МОЛЧИТ и идёт дальше — как замок
+  # (scripts/zamok_predmeta.sh): этот ответ не его словарь, вердиктом
+  # остаётся отказ прежних проверок (И6).
   _closed_rc=0
   _closed_out="$(bash "$_closed_gate" --repo "$ROOT" --subject "$(printf '%03d' "$((10#$nnn))")" 2>&1)" || _closed_rc=$?
   _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
   case "${_closed_rc}:$_closed_line" in
     0:*) ;;
-    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) : ;;
     1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
     *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
   esac
@@ -601,7 +604,7 @@ if [ -z "$nnn" ]; then
   _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
   case "${_closed_rc}:$_closed_line" in
     0:*) ;;
-    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) : ;;
     1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
     *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
   esac

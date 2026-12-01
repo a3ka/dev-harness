@@ -246,12 +246,17 @@ if [ -n "$CONTRACT" ]; then
     # может ответить ни «закрыт», ни «открыт»: прежние отказы (профиль,
     # пак, дуал-контроль) решают, как до 235. Прочие ответы (дверь сломана) —
     # fail-closed.
+    # На «реестр не удостоверен» сборщик МОЛЧИТ и идёт дальше — как замок
+    # (scripts/zamok_predmeta.sh): этот ответ не его словарь, вердидом
+    # остаётся отказ прежних проверок (И6: открытый номер/отсутствующий
+    # реестр прежние проверки не обходят). Печать чужого отказа в stderr
+    # ломала бы наблюдаемый вердикт прежних проверок.
     _closed_rc=0
     _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
     _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
     case "${_closed_rc}:$_closed_line" in
       0:*) ;;
-      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) : ;;
       1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
       *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
     esac
