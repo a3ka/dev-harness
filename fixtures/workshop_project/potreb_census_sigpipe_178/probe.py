@@ -22,6 +22,7 @@ OLD_TREE = 'git -C "$ROOT" ls-tree -r --name-only "$last_frozen" -- scripts/cons
 NEW_BODY = 'grep -Eq "$census_pattern" <<< "$body"'
 NEW_TREE = 'git -C "$ROOT" ls-tree -r --name-only "$last_frozen" -- scripts/consumers.d/ 2>/dev/null | grep . >/dev/null'
 CASES = {
+    'large-start': (CENSUS + PAD, 0, False, 20, True),
     'large-middle': (PAD + CENSUS + PAD, 0, False, 20, True),
     'short-middle': ('before\n' + CENSUS + 'after\n', 0, False, 1, True),
     'large-end': (PAD + CENSUS, 0, False, 1, True),
@@ -143,7 +144,8 @@ def exercise(subject, selected=None):
                 # Listing a ref succeeds, resolving its boundary fails: real git, not a double.
                 run(['git', 'update-ref', '-d', 'refs/tags/frozen/contracts/178/1'], root)
                 put(root, '.git/refs/tags/frozen/contracts/178/1', 'a' * 40 + '\n')
-            put(root, CONTRACT, PROBE + body)
+            # Keep the census literally first without dropping the live consumer probe.
+            put(root, CONTRACT, body + PROBE if name == 'large-start' else PROBE + body)
             before = len((root / 'calls').read_text()) if (root / 'calls').exists() else 0
             results = []
             outputs = []
@@ -220,10 +222,34 @@ def stabs():
     # Two semantically equivalent full-draining/no-pipeline implementations.
     equivalents = [honest, replace(honest, NEW_BODY, 'printf \'%s\\n\' "$body" | grep -E "$census_pattern" >/dev/null')]
     for i, subject in enumerate(equivalents):
-        if exercise(subject, ['short-middle', 'large-middle', 'missing', 'tree-required', 'tree-valid']):
+        if exercise(subject, ['large-start', 'short-middle', 'large-middle', 'large-end', 'missing', 'tree-required', 'tree-valid']):
             living.append('equivalent-' + str(i))
     print(f'СТАБЫ {len(mutations)} ЖИВЫХ {len(living)}', flush=True)
     return bool(living)
+
+
+def first_line():
+    honest = model()
+    mutant = replace(honest, NEW_BODY, 'sed \'1d\' <<< "$body" | grep -E "$census_pattern" >/dev/null')
+    with tempfile.TemporaryDirectory(prefix='first-line178-', dir=os.environ.get('TMPDIR', ROOT)) as tmp:
+        gate = install(Path(tmp), mutant)
+        p = run(['bash', str(HERE / 'red_potreb_census_sigpipe_178.sh'),
+                 '--repo', str(gate.parent.parent)], check=False)
+        print(p.stdout, end='', flush=True)
+        if p.stderr:
+            print(p.stderr, file=sys.stderr, end='', flush=True)
+        rows = [json.loads(line) for line in p.stdout.splitlines() if line.startswith('{')]
+        red = [row['cell'] for row in rows if row['red']]
+        if p.returncode != 1 or len(rows) != len(CASES) + 2 or red != ['large-start']:
+            raise RuntimeError(f'FIRST_LINE_MUTANT_NOT_DISTINGUISHED rc={p.returncode} red={red}')
+        print('FIRST_LINE_MUTANT --repo rc=1 red=large-start', flush=True)
+    # Neighboring equivalent omission, not a second production obligation.
+    neighbor = replace(honest, NEW_BODY, 'tail -n +2 <<< "$body" | grep -E "$census_pattern" >/dev/null')
+    red = exercise(neighbor, ['large-start', 'large-middle', 'large-end'])
+    if red != ['large-start']:
+        raise RuntimeError(f'FIRST_LINE_NEIGHBOR_NOT_DISTINGUISHED red={red}')
+    print('FIRST_LINE_NEIGHBOR red=large-start', flush=True)
+    return 0
 
 
 def main():
@@ -235,6 +261,8 @@ def main():
         return diagnose()
     if mode == '--stabs':
         return stabs()
+    if mode == '--first-line':
+        return first_line()
     if mode == '--model':
         return bool(exercise(model()))
     if mode == '--repo':
