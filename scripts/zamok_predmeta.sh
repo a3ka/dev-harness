@@ -1873,7 +1873,13 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
     [ -n "$c" ] || continue
     [ "$(git -C "$REPO" log -1 --format=%an "$c")" = "$3" ] || continue
     while IFS= read -r path; do
-      case "$path" in verdicts/"$dir"/contracts-"$1"-v[0-9]*.md) ;; *) continue ;; esac
+      # 233 (И1): вторая форма имени — вердикт фазы реализации
+      # `contracts-<NNN>-impl-v<K>.md` рядом с прежней `contracts-<NNN>-v<K>.md`.
+      # Шаблон АЛЬТЕРНАТИВНЫЙ: прежний glob не ужесточён и прежние вердикты не
+      # переименованы; доказательство (коммит автора-роли, blob по пути, первая
+      # строка accept|FAIL, самостоятельная OBJECT=<sha>, поля роли/сессии в СУД)
+      # — прежнее и то же для обеих форм имени.
+      case "$path" in verdicts/"$dir"/contracts-"$1"-v[0-9]*.md|verdicts/"$dir"/contracts-"$1"-impl-v[0-9]*.md) ;; *) continue ;; esac
       blob="$(git -C "$REPO" show "$c:$path" 2>/dev/null)" || continue
       IFS= read -r first <<< "$blob"
       case "$first" in accept|FAIL|БЛОК-СРЕДЫ) ;; *) continue ;; esac
