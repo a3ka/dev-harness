@@ -45,6 +45,11 @@ MUTATIONS = {
     'main-cache-sha-only': ('cache/same-main-two-roots',),
     'main-cache-none': ('cache/many-pairs',),
     'main-root-change-stale': ('cache/return-a-b-a',),
+    'commit-point-c-only': ('cache/commit-point-a-b-a', 'cache/commit-point-b-a-b'),
+    'commit-batch-c-only': ('cache/commit-batch-a-b-a', 'cache/commit-batch-b-a-b'),
+    'commit-all-c-only': ('cache/commit-batch-a-b-a', 'cache/commit-batch-b-a-b'),
+    'commit-no-cache': ('cache/commit-repeat-a', 'cache/commit-batch-a-b-a'),
+    'commit-root-only': ('cache/commit-point-two-commits', 'cache/commit-batch-two-commits'),
     'no-import': ('import/owner-path',),
 }
 MUTATIONS.update(integration.LINKS)
@@ -67,6 +72,11 @@ CONTROLS = {
     'main-cache-sha-only': ('cache/repeat-a-a',),
     'main-cache-none': ('cache/k01-a-b',),
     'main-root-change-stale': ('cache/repeat-a-a',),
+    'commit-point-c-only': ('cache/commit-cold-a', 'cache/commit-cold-b'),
+    'commit-batch-c-only': ('cache/commit-cold-a', 'cache/commit-cold-b'),
+    'commit-all-c-only': ('cache/commit-cold-a', 'cache/commit-cold-b'),
+    'commit-no-cache': ('cache/commit-cold-a', 'cache/commit-cold-b'),
+    'commit-root-only': ('cache/commit-cold-a', 'cache/commit-cold-b'),
     'bypass-charter-import': ('charter/owner-path', 'charter/owner-path-oracle'),
 }
 
@@ -326,8 +336,11 @@ def install_model(source, target, mutation=None):
     text += '\n# Только исполняемый контроль батареи 236.\n'
     text += 'delivery_window() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" window "$@"; }\n'
     text += ('delivery_import() { return 1; }\n' if mutation == 'disabled-import' else
-             'delivery_import() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" import "$@"; }\n')
+             'delivery_import() { delivery_commit_ok "$1" "$2" || { '
+             'printf "DELIVERY_BASIS_INVALID: коммит не разрешим: %s\\n" "$2" >&2; return 2; }; '
+             'python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" import "$@"; }\n')
     text += reference.cache_shell(mutation)
+    text += reference.commit_cache_shell(mutation)
     lib.write_text(text)
     hook = target / '.githooks/pre-push'
     text = hook.read_text()
