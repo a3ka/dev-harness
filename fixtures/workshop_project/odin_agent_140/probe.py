@@ -60,6 +60,7 @@ import object_140
 import uproshchenie_140
 import reestr_140
 import matrix_nedostupnosti_140
+import closure_235
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'zamok_predmeta.sh'
@@ -454,7 +455,7 @@ def snimok_fajlov(root):
 
 
 # ── КЕЙСЫ (таблица осей; каждая клетка — свой вход и своё предъявление) ──────
-def kejsy():
+def kejsy(closure=False):
     K = {}
 
     def reg(imja, os, fn):
@@ -1808,8 +1809,8 @@ def kejsy():
     produkt_140.dobavit(K, SimpleNamespace(**globals()))
     uproshchenie_140.dobavit(K, SimpleNamespace(**globals()))
     object_140.dobavit(K, SimpleNamespace(**globals()))
-    reestr_140.dobavit(K, SimpleNamespace(**globals()))
-    matrix_nedostupnosti_140.dobavit(K, SimpleNamespace(**globals()))
+    reestr_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
+    matrix_nedostupnosti_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
     return K
 
 
@@ -2644,6 +2645,8 @@ def main():
     ap = argparse.ArgumentParser(add_help=True)
     ap.add_argument('--model', action='store_true')
     ap.add_argument('--stabs', '--matrix', dest='stabs', action='store_true')
+    ap.add_argument('--closure-stabs', action='store_true',
+                    help='140/7: адресные стабы closure-допуска на живой двери')
     ap.add_argument('--sintaksis', action='store_true')
     ap.add_argument('--sgeneriruj-staby', action='store_true')
     ap.add_argument('--owner-before', action='store_true')
@@ -2692,7 +2695,8 @@ def main():
             return oshibka_orakula('sha256 носителя %s' % imja)
     if set(src['stab_vhod']) != set(STAB_MUTACII):
         return oshibka_orakula('stab_vhod != STAB_MUTACII')
-    K = kejsy()
+    # Historical model/stabs retain their pre-235 oracle; live cells use 140/7.
+    K = kejsy(closure=not (a.model or a.stabs))
     if set(src['kejsy']) != set(K):
         return oshibka_orakula('список kejsy != кейсам батареи')
     for stab, vhody in src['stab_vhod'].items():
@@ -2707,13 +2711,18 @@ def main():
         return oshibka_orakula('литерал yield разошёлся')
     if a.owner_before or a.owner_check:
         return produkt_140.owner_check(SimpleNamespace(**globals()), before=a.owner_before)
+    if a.closure_stabs:
+        return closure_235.stabs(SimpleNamespace(**globals()), K)
     if a.domain:
         K = {k:v for k,v in K.items() if k.startswith('r')}
 
     if not (a.model or a.stabs):
         # безфлаговый режим судит ПОСТАВЛЕННУЮ дверь дерева (вердикт критика
         # 1/2: батарея обязана судить реализацию, не только модель/стабы)
-        return rezhim_plain(K)
+        result = rezhim_plain(K)
+        if result or a.domain:
+            return result
+        return closure_235.stabs(SimpleNamespace(**globals()), K)
 
     # --model: контроль входов на эталоне
     vse_ok = True
