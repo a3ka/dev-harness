@@ -2,7 +2,7 @@
 
 Основание: 6a7479b6d918ac2fb58efba20168ba3c0814e482 и переданный выбор m3101 п.2. Production, реестр CI, чужие frozen и семья 223 не изменяются. Исполняемый контроль разворачивает scripts/.githooks из Git-объекта source.json:base, затем применяет модель только в одноразовой копии. Поэтому после реализации новый production не становится источником старого эталона и его якорей.
 
-B = bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh. Режим сдачи — red-before по прецеденту 231, а не зелёный токен вместо отсутствующей реализации. Таблица дверей декларирует ожидаемые rc; check_sdacha --run сравнивает их с настоящими rc. До вызова листа задаются VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3, SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000.
+B = bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh. Текущий режим сдачи — после реализации Impl236v (afce2e829): --repo . ожидает rc 0; red-before сохранён ниже только как историческое измерение на названной базе. Таблица дверей декларирует ожидаемые rc; check_sdacha --run сравнивает их с настоящими rc. До вызова листа задаются VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3, SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000.
 
 ## Измерения исходной авторской пачки (исторические)
 
@@ -28,7 +28,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - Catalog · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --model · 0 · 0
 - Mutations · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --stabs · 0 · 0
-- Red-do-Adv236 · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 1 · 1
+- Posle-Adv236 · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 0 · 0
 - Context · fixtures/workshop_project/okna_istorii_236/context.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/236-okna-istorii.md · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/236-okna-istorii.md · 0 · 0
@@ -85,7 +85,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 step	check:okna-istorii-236-family-selftest	132	bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --catalog && SC=$(mktemp -d) && trap 'rm -rf "$SC"' EXIT && curl -fsSL https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.gz | tar -xz -C "$SC" && VALIDATE_STD_SHELLCHECK="$SC/shellcheck-v0.11.0/shellcheck" VALIDATE_STD_PYTHON="$(command -v python3)" bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --sintaksis && bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . && bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --model && bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --stabs && fixtures/workshop_project/okna_istorii_236/context.py
 ```
 
-## Остаток и рефлексия
+## Остаток и рефлексия исходной авторской пачки (исторические)
 
 Открыта именно реализация после critic/freeze, CI-проводка orchestrator и отдельный ремонт 223; не скрытая недоделка production этой авторской пачки. Реальные owner-перечни ремонта Г этой сдачей не выдаются.
 
@@ -99,7 +99,7 @@ step	check:okna-istorii-236-family-selftest	132	bash fixtures/workshop_project/o
 
 Ожидания rc, числа обращений и HEAD/refs фиксируются в памяти до субъекта. Обёртка shell-функции git только пишет факт ls-remote в журнал и без изменения аргументов вызывает command git; все миры, origin и вычисления Git настоящие. У repeat/many-pairs ожидается один ls-remote, у A/T — по одному для каждого ROOT даже при равных SHA. На A→B→A повторный ls-remote при возвращении к A разрешён: батарея допускает и keyed single-slot, и многокорневой кеш. Razreshil проверяется тем же способом, не отдельным CLI-процессом на каждый ROOT.
 
-На production --repo rc 1, КЛЕТКИ 60 КРАСНЫХ 7; все прежние клетки зелёные. Поимённо красны cache/k01-a-b, cache/k02-success-unavailable-success, cache/k02-failure-success, cache/reverse-b-a, cache/return-a-b-a, cache/same-main-two-roots, cache/charter-a-b-a. Зелёные соседи — cache/repeat-a-a, cache/many-pairs, cache/charter-repeat.
+Историческое красное ДО реализации, на production 7048b4732: --repo rc 1, КЛЕТКИ 60 КРАСНЫХ 7; все прежние клетки зелёные. Поимённо красны cache/k01-a-b, cache/k02-success-unavailable-success, cache/k02-failure-success, cache/reverse-b-a, cache/return-a-b-a, cache/same-main-two-roots, cache/charter-a-b-a. Зелёные соседи — cache/repeat-a-a, cache/many-pairs, cache/charter-repeat. Прежняя строка Red-do-Adv236 с ожиданием 1 · 1 относилась только к этому дереву, не к текущему кандидату.
 
 Сырой вывод новых красных:
 
@@ -125,7 +125,7 @@ cache/charter-a-b-a КРАСНЫЙ СЫРОЙ_RC 0
 
 Новые привязки LINK определены в probe.py, не в frozen-контракте. Эталон reference.cache_shell использует отдельный keyed кеш shell-состояния; независимый Python-оракул DAG не меняет своего смысла. Мутация без кеша поймана адресной счётной клеткой (FETCH A 6 вместо 1), не оставлена только общему call-budget.
 
-Реализация после этой пачки: scripts/lib_zones.sh delivery_main_cached (на базе строки 802–816) должен проверять ключ ROOT и для успешного MAIN, и для DELIVERY_MAIN_RC; при смене ROOT нельзя передавать старый DELIVERY_MAIN в short-circuit delivery_main_sha (416–426). delivery_import_pair (774–778) должен сохранять rc 2 неизвестного основания, а не превращать его в 1. Вызов без подстановки и батч delivery_import_prepare сохранить. Check_charter razreshil уже вызывает этот кеш напрямую; второго читателя не нужно. После реализации строку Red-do-Adv236 вернуть к ожидаемому 0 и снять red-before только по фактическому зелёному --repo.
+Историческая передача реализации после Architect236g: привязать delivery_main_cached к ROOT для MAIN и DELIVERY_MAIN_RC, не передавать старый MAIN при смене ROOT; сохранить rc 2 неизвестного основания, вызов без подстановки и батч delivery_import_prepare. Impl236v (afce2e829) реализовал исправление; строка Posle-Adv236 теперь ожидает rc 0 по фактическому зелёному --repo, измеренному ниже.
 
 Рефлексия для общего main-журнала (без номера, журнал вне зоны): кеш, проверенный только одиночными CLI-процессами, не наблюдается как состояние общего библиотечного процесса. Класс — конструкция батареи; цена — пропуск кеша без ROOT до adversary; закрыто последовательностями нескольких настоящих корней в одном shell и отдельным счётчиком честного повторного обращения. Нового обязательства в контракт не добавлено.
 
@@ -160,3 +160,34 @@ bash scripts/verify_antiplacebo.sh <клон> --scope check_zones -> rc 0
 bash scripts/verify_antiplacebo.sh <клон> --scope check_charter -> rc 0
 барьеров: 1 · фикстур: 13 · предъявлено красным повторным прогоном: 13
 ```
+
+## После реализации Impl236v — измерение Architect236h
+
+База кандидата: 7048b4732 + 8d76cc24b + afce2e829. Одноразовый сетевой клон ssh://git@github.com/a3ka/dev-harness.git с отдельной .git; оба коммита перенесены Git bundle без локального clone/fetch и без переподписывания. Все двери запускались последовательно; pinned shellcheck/Python и бюджеты — как в начале листа. Production, клетки, мутации и frozen-контракт этой правкой листа не изменены.
+
+```text
+bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . -> rc 0
+cache/charter-repeat ЗЕЛЁНЫЙ СЫРОЙ_RC 0
+КЛЕТКИ 60 КРАСНЫХ 0
+real 13.99
+
+bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --model -> rc 0
+cache/charter-repeat ЗЕЛЁНЫЙ СЫРОЙ_RC 0
+КЛЕТКИ 60 КРАСНЫХ 0
+real 18.82
+
+bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --stabs -> rc 0
+LINK bypass-charter-import charter/seam-fast charter/seam-oracle
+МУТАЦИИ 25 ЖИВЫХ 0
+real 40.49
+
+bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --catalog -> rc 0
+АСТ_КЛЕТКИ 60 АСТ_МУТАЦИИ 25 АСТ_СВЯЗИ 49
+КЛЕТКИ 60 МУТАЦИИ 25 СВЯЗИ 49
+real 0.04
+
+bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --sintaksis -> rc 0
+real 0.05
+```
+
+Рефлексия Architect236h для main-журнала (без номера, журнал вне зоны): исполняемая строка red-before после реализации становится ложным ожиданием листа. Закрыто разделением исторического замера с точной базой и текущей двери Posle-Adv236; нового обязательства и новой клетки нет.
