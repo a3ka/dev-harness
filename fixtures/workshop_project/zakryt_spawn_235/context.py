@@ -75,15 +75,16 @@ if __name__ == '__main__':
     contract = ROOT / 'contracts/235-zakryt-spawn.md'
     begin, end = '<!-- BEGIN FROZEN CENSUS -->', '<!-- END FROZEN CENSUS -->'
     text = contract.read_text()
-    before, rest = text.split(begin)
-    _, after = rest.split(end)
-    generated = before + begin + '\n' + '\n'.join(rows) + '\n' + end + after
+    _, rest = text.split(begin, 1)
     if args.write:
         (HERE / 'context.json').write_text(payload)
         (HERE / 'intersections.txt').write_text('\n'.join(rows) + '\n')
-        contract.write_text(generated)
+        # A frozen contract's historical census is immutable. New freezes belong
+        # in the live evidence files, never in the already-frozen contract.
     else:
         assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'
         assert (HERE / 'intersections.txt').read_text() == '\n'.join(rows) + '\n', 'intersection drift'
-        assert text == generated, 'contract intersection drift'
+        frozen = g('show', 'frozen/contracts/235/1^{commit}:contracts/235-zakryt-spawn.md')
+        canonical = frozen.split(begin, 1)[1].split(end, 1)[0]
+        assert rest.split(end, 1)[0] == canonical, 'frozen contract intersection drift'
     print(f'FROZEN_SOURCES={len(records)} INTERSECTIONS={len(rows)}')
