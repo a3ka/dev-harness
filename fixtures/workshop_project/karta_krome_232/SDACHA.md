@@ -375,3 +375,34 @@ stage_sequence и неполный проектный профиль без proj
 до окончательного предъявления; свежий SSH-прогон выше не несёт этих
 ложных красных. Производство для исправления проверки не менялось.
 
+
+### Финальная сдача 0a3b1eee9
+
+Кодовая пачка: `0a3b1eee90734fbedfb2ecea34de006963ba8b77`,
+author==committer `architect <architect@dev-harness.local>`.
+Финальные команды выполнены последовательно в том же SSH-клоне на
+785401a49, с последней семьёй; production и старые батареи не менялись.
+`VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck`,
+`SDACHA_TIMEOUT_SEK=1200`, `SDACHA_BUDZHET_SEK=2400`.
+
+| Команда | rc | Сырой итог | Секунды |
+|---|---:|---|---:|
+| B --model | 0 | KLETKI 107 KRASNYH 0 | 52.67 |
+| B --stabs | 0 | STABY 40 SVJAZI 74 ZHIVYH 0 | 111.20 |
+| B --catalog | 0 | KLETKI 107 STABY 40 SVJAZI 74 | 0.04 |
+| B --sintaksis | 0 | SINTAKSIS 27 SHELLCHECK 4 JSON_SCHEMA 1 | 0.83 |
+| bash scripts/check_sdacha.sh . contracts/232-gramm-karta-krome.md --run | 0 | СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=7) | 906.39 |
+
+`verify.py --only model stabs catalog sintaksis sdacha` → rc 0,
+`EVIDENCE tmp/verify232f-results.json UNEXPECTED 0`. Лист проверен с
+сохранёнными дверями Precision/Pre-critic, не с ослабленным списком.
+Регресс 206 также явно напечатал `verdict-critic-committed: ZELEN`.
+
+Implementer переносит предметный предикат, безусловную effective-путевую
+проверку и обычный читаемый файл в `scripts/pre_judge.sh:423–459`,
+заменяя нынешнее выключение по отсутствию заголовка в рабочих байтах.
+HEAD-ветвь и различение rc 1/rc≥2 обязательны; установленная --file-дверь,
+проверка raw-byte индекса, прежние отказы ветки и остальные операции
+сохраняются. Итоговый production этой пачкой намеренно остаётся красен
+на перечисленных 13 новых клетках: его исправляет отдельный implementer.
+
