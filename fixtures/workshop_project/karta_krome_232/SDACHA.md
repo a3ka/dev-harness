@@ -30,7 +30,7 @@
 - Stabs · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --stabs · 0 · 0
 - Sintaksis · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --catalog · 0 · 0
-- Repo-before · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/232-gramm-karta-krome.md · 0 · 0
 - Pre-critic · bash scripts/pre_critic.sh contracts/232-gramm-karta-krome.md · 0 · 0
 
@@ -262,7 +262,9 @@ st33-prefix39 foreign-sha-last-hex RED API_RC,API_REASON,CLI_RC,CLI_REASON rc= 0
 База производства: `785401a49b0f01365a347179f20a83fe90548880`.
 Изменяется только семья 232, не frozen-текст, production или подписанные вердикты.
 Все прежние секции «красное ДО» — исторические измерения названных там баз.
-Текущий Repo-before в разделе «Двери» относится к этой базе и новым клеткам.
+Исторический Repo-before на этой базе: rc 1, KLETKI 107 KRASNYH 13.
+После реализации a75651231 исполняемая дверь Repo-after ожидает rc 0;
+свежие измерения приведены в секции Architect232g ниже.
 
 §Существующее: probe.py строит настоящие Git-миры с отдельной установкой;
 build.py генерирует полные адресные носители и source.json; штатная дверь 193
@@ -406,3 +408,39 @@ HEAD-ветвь и различение rc 1/rc≥2 обязательны; ус
 сохраняются. Итоговый production этой пачкой намеренно остаётся красен
 на перечисленных 13 новых клетках: его исправляет отдельный implementer.
 
+
+## Architect232g — измеренное ПОСЛЕ Impl232w
+
+Кандидат: `a75651231137002bce58d1a68f2c09330e588a03`, ровно три коммита
+поверх `785401a49b0f01365a347179f20a83fe90548880`: 2d3662285, 765c774e5,
+a75651231. Изолированный клон `tmp/verify232g-ssh-vOZuzKfx/repo` создан
+из `ssh://git@github.com/a3ka/dev-harness.git`; три точных коммита перенесены
+через bundle. Поверх кандидата скопирован только этот лист с Repo-after
+и пояснением исторического Repo-before; production, клетки, стабы и
+frozen-контракт при измерении не изменялись.
+
+B = `bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh`.
+Команды выполнены последовательно, тяжёлые двери — по одной.
+`VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck`;
+для последней команды `SDACHA_TIMEOUT_SEK=1200`, `SDACHA_BUDZHET_SEK=2400`.
+
+| Команда | rc | Сырой итог |
+|---|---:|---|
+| B --repo . | 0 | KLETKI 107 KRASNYH 0 |
+| B --model | 0 | KLETKI 107 KRASNYH 0 |
+| B --stabs | 0 | STABY 40 SVJAZI 74 ZHIVYH 0 |
+| B --catalog | 0 | KLETKI 107 STABY 40 SVJAZI 74 |
+| B --sintaksis | 0 | SINTAKSIS 27 SHELLCHECK 4 JSON_SCHEMA 1 |
+| python3 -B fixtures/workshop_project/karta_krome_232/context.py | 0 | ДЕКЛАРАЦИИ 82 |
+| bash scripts/check_precision_gate.sh . contracts/232-gramm-karta-krome.md | 0 | OK |
+| bash scripts/check_sdacha.sh . contracts/232-gramm-karta-krome.md --run | 0 | СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=7) |
+
+Полный check_sdacha --run занял 1109.17 с. Исполняемое ожидание Repo-after —
+rc 0; прежние rc 1 и 13 красных Adv232c сохранены выше только как история
+базы 785401a49, а не ожидание текущего production.
+
+Наблюдение процесса для main-журнала (без А-номера в wip): историческая
+красная дверь оставалась исполняемым ожиданием после ремонта production.
+Источник — Repo-before и Impl232w; цена — финализация листа и полный
+последовательный прогон сдачи. Класс — проводка измерения; закрыто разделением
+исторического «до» и исполняемого «после». Общий журнал здесь не изменяется.
