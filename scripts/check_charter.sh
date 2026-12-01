@@ -791,14 +791,14 @@ pr_prepare() {
 # pr_charter (Rev218 Б-1: ветка сама вносила реестр с permit на свою неразрешённую
 # правку устава и амнистировала себя).
 #
-# ДЕЛЬТА MERGE — ГЛАВНАЯ-РОДИТЕЛЬ-ОТНОСИТЕЛЬНАЯ: если у merge есть родитель-предок
-# origin/main, носитель судится по разнице с ЭТИМ деревом, а не по combined-дельте.
-# Результат, равный main-родителю, — импорт (не собственная правка, инвариант 3);
-# результат, отличающийся от main-родителя, — собственная дельта, даже если равен
-# своей ветке (update-branch оставил свой реестр поверх main). Merge без
-# main-родителя и обычные коммиты судятся дельтой к родителю (combined — к КАЖДОМУ
-# родителю), как у pr_prepare. Ошибки git — именованный отказ (инвариант 2), никогда
-# не чистое окно.
+# ДЕЛЬТА MERGE — COMBINED КО ВСЕМ РОДИТЕЛЯМ (инвариант 3, И3): носитель судится
+# той же combined-дельтой, что и перечисление окна в pr_prepare. У честной пары
+# «разрешённая собственная правка + update-branch поверх main» combined-дельта
+# merge пуста — rc 0 (И5): строка РАЗРЕШИЛ в теле такого merge не требуется.
+# Чтение предковости родителей против main СОХРАНЯЕТСЯ fail-closed (С-7): rc > 1
+# у merge-base --is-ancestor — именованный отказ PR_WINDOW_HISTORY_UNREADABLE,
+# не молчаливый combined-fallback; сам результат предковости выбор дельты не
+# меняет. Ошибки git — именованный отказ (инвариант 2), никогда не чистое окно.
 #
 # Имя отказа суда — СВОЁ (PR_WINDOW_CARRIER_UNREADABLE, а не DELTA_UNREADABLE
 # pr_prepare): не прочитан ПЕРЕЧЕНЬ ДЕЛЬТЫ НОСИТЕЛЯ — другой предмет, чем перечисление
@@ -806,27 +806,31 @@ pr_prepare() {
 # неотличимым мутант, снимающий отказ перечисления окна (production_mutants
 # delta-errors-clean), и точнее называет свой предмет.
 pr_owner_carriers() {
-  local c parents parent main_parent owner_row p
+  local c parents parent owner_row p ancestor_rc
   local carrier=registry/owner-overrides.tsv
   g rev-parse --verify --quiet refs/tags/ustav/1 >/dev/null || return 0
   while IFS= read -r c; do
     [ -n "$c" ] || continue
     if g merge-base --is-ancestor "$c" refs/tags/ustav/1; then continue; fi
     parents="$(g show -s --format=%P "$c")" || pr_refuse HISTORY_UNREADABLE
-    main_parent=""
+    # Предковость родителей против main читается fail-closed (С-7): rc > 1 —
+    # именованный отказ, не молчаливый combined-fallback. Результат предковости
+    # дельту НЕ выбирает — носитель судится combined ко ВСЕМ родителям (И3).
     case "$parents" in
       *" "*)
         for parent in $parents; do
-          if g merge-base --is-ancestor "$parent" "$PR_MAIN"; then main_parent="$parent"; break; fi
+          ancestor_rc=0
+          g merge-base --is-ancestor "$parent" "$PR_MAIN" || ancestor_rc=$?
+          case "$ancestor_rc" in
+            0) break ;;
+            1) ;;
+            *) pr_refuse HISTORY_UNREADABLE ;;
+          esac
         done
         ;;
     esac
     owner_row="$(mktemp "$ROOT/tmp/pr-owner.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
-    if [ -n "$main_parent" ]; then
-      if ! g diff-tree -r --no-commit-id --no-renames --name-only -z "$main_parent" "$c" -- "$carrier" > "$owner_row"; then
-        rm -f "$owner_row"; pr_refuse CARRIER_UNREADABLE
-      fi
-    elif ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
+    if ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
       rm -f "$owner_row"; pr_refuse CARRIER_UNREADABLE
     fi
     # Отказ удаляет приватный временный файл и выходит; вход он не переписывает.
@@ -943,7 +947,7 @@ pr_charter() {
     [ -n "$c" ] || continue
     for p in "${!PR_PATHS[@]}"; do
       # НОСИТЕЛЬ ПОЛНОМОЧИЯ (контракт 228, И5) здесь НЕ судится: у него отдельный
-      # суд pr_owner_carriers — без MD-фильтра (A/M/D и main-relative merge) и без
+      # суд pr_owner_carriers — без MD-фильтра (A/M/D, combined-дельта merge) и без
       # публикационного освобождения, которое этому пути запрещено.
       [ "$p" != registry/owner-overrides.tsv ] || continue
       [ -n "${PR_MD[$c:$p]+set}" ] || continue
