@@ -1,0 +1,1 @@
+{"name":"pr-only-permit-off","file":"check_charter.sh","old":"owner_override_has check_charter/permit","new":"[ \"${PR_ACTIVE:-0}\" != 1 ] && owner_override_has check_charter/permit","cells":["charter-owner-permit-match"]}

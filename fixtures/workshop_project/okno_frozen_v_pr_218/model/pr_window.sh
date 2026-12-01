@@ -3,6 +3,36 @@
 # The caller supplies existing g/bad/razreshil/publication predicates.
 pr_refuse() { printf 'PR_WINDOW_%s\n' "$1" >&2; exit 1; }
 
+# Tree absence, read failure, and an existing empty blob are distinct states.
+# Globals avoid losing pr_refuse's status in a command-substitution subshell.
+# PR_VERDICT_BODY is consumed by the calling frozen CLI.
+# shellcheck disable=SC2034
+pr_verdict() {
+  local tree="$1" path="$2" row record metadata found_path mode type oid extra
+  PR_VERDICT_PRESENT=0
+  PR_VERDICT_BODY=""
+  row="$(mktemp "$ROOT/tmp/pr-verdict.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
+  if ! g ls-tree -r -z --full-tree "$tree" -- ":(literal)$path" > "$row"; then
+    rm -f "$row"; pr_refuse TAG_UNREADABLE
+  fi
+  # Refusal deletes the private temporary and exits; it never rewrites input.
+  # shellcheck disable=SC2094
+  while IFS= read -r -d '' record; do
+    [ "$PR_VERDICT_PRESENT" -eq 0 ] || { rm -f "$row"; pr_refuse TAG_UNREADABLE; }
+    case "$record" in *$'\t'*) ;; *) rm -f "$row"; pr_refuse TAG_UNREADABLE ;; esac
+    metadata="${record%%$'\t'*}"; found_path="${record#*$'\t'}"
+    IFS=' ' read -r mode type oid extra <<< "$metadata"
+    if [ "$found_path" != "$path" ] || [ "$type" != blob ] || [ -n "$extra" ] ||
+       [[ ! "$oid" =~ ^[0-9a-f]{40,64}$ ]]; then
+      rm -f "$row"; pr_refuse TAG_UNREADABLE
+    fi
+    case "$mode" in 100644|100755) ;; *) rm -f "$row"; pr_refuse TAG_UNREADABLE ;; esac
+    PR_VERDICT_PRESENT=1
+    PR_VERDICT_BODY="$(g cat-file -p "$oid")" || { rm -f "$row"; pr_refuse TAG_UNREADABLE; }
+  done < "$row"
+  rm -f "$row"
+}
+
 pr_prepare() {
   local shallow remote base head bases c row p
   local merge_mode=-c
@@ -37,10 +67,51 @@ pr_prepare() {
   printf 'pr: %s main=%s base=%s head=%s\n' "$PR_NAME" "$PR_MAIN" "$PR_BASE" "$PR_HEAD" >&2
 }
 
+# 228 I5: carrier authority is never supplied by the carrier's own TSV data.
+# Merge effects use the same combined delta as the rest of the PR window.
+pr_owner_carriers() {
+  local c parents parent owner_row p ancestor_rc
+  local carrier=registry/owner-overrides.tsv
+  g rev-parse --verify --quiet refs/tags/ustav/1 >/dev/null || return 0
+  while IFS= read -r c; do
+    [ -n "$c" ] || continue
+    if g merge-base --is-ancestor "$c" refs/tags/ustav/1; then continue; fi
+    parents="$(g show -s --format=%P "$c")" || pr_refuse HISTORY_UNREADABLE
+    # Certify the main-parent ancestry read without using it to select a delta.
+    # rc > 1 is unreadable history, not evidence for a combined-diff fallback.
+    case "$parents" in *" "*)
+      for parent in $parents; do
+        ancestor_rc=0
+        g merge-base --is-ancestor "$parent" "$PR_MAIN" || ancestor_rc=$?
+        case "$ancestor_rc" in
+          0) break ;;
+          1) ;;
+          *) pr_refuse HISTORY_UNREADABLE ;;
+        esac
+      done ;;
+    esac
+    owner_row="$(mktemp "$ROOT/tmp/pr-owner.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
+    if ! g diff-tree --root -r -c --no-commit-id --no-renames --name-only -z "$c" -- "$carrier" > "$owner_row"; then
+      rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE
+    fi
+    # Refusal unlinks the private input and exits; it never rewrites the stream.
+    # shellcheck disable=SC2094
+    while IFS= read -r -d '' p; do
+      [ "$p" = "$carrier" ] || { rm -f "$owner_row"; pr_refuse DELTA_UNREADABLE; }
+      if ! reference_razreshil "$c" "$carrier"; then
+        bad "уставной документ изменён без разрешения владельца: $carrier в ${c:0:8}"
+      fi
+    done < "$owner_row"
+    rm -f "$owner_row"
+  done <<< "$PR_COMMITS"
+  # shellcheck disable=SC2154
+  [ "$fails" -eq 0 ]
+}
+
 pr_collect() {
-  local dir="$1" number="$2" row path
+  local dir="$1" number="$2" row path tree="${3:-$PR_HEAD}"
   row="$(mktemp "$ROOT/tmp/pr-scope.XXXXXX")" || pr_refuse TEMP_UNAVAILABLE
-  if ! g ls-tree -r -z --name-only "$PR_HEAD" -- "$dir/" > "$row"; then
+  if ! g ls-tree -r -z --name-only "$tree" -- "$dir/" > "$row"; then
     rm -f "$row"; pr_refuse SCOPE_UNREADABLE
   fi
   while IFS= read -r -d '' path; do
@@ -58,6 +129,10 @@ pr_files() {
       verdicts/critic/contracts-*-v*.md|verdicts/critic/plans-*-v*.md)
         n="${p#verdicts/critic/}"; dir="${n%%-*}"; n="${n#*-}"; n="${n%%-*}"
         pr_collect "$dir" "$n"
+        pr_collect "$dir" "$n" "$PR_BASE"
+        while IFS= read -r c; do
+          [ -z "$c" ] || pr_collect "$dir" "$n" "$c"
+        done <<< "$PR_COMMITS"
         ;;
     esac
   done
@@ -69,7 +144,7 @@ pr_files() {
     c="$(g rev-parse --verify "$t^{commit}")" || pr_refuse TAG_UNREADABLE
     case $'\n'"$PR_COMMITS"$'\n' in *$'\n'"$c"$'\n'*)
       n="${t#refs/tags/frozen/}"; dir="${n%%/*}"; n="${n#*/}"; n="${n%%/*}"
-      pr_collect "$dir" "$n"
+      pr_collect "$dir" "$n" "$c"
       ;;
     esac
   done <<< "$tags"
@@ -110,6 +185,7 @@ pr_charter() {
   while IFS= read -r c; do
     [ -n "$c" ] || continue
     for p in "${!PR_PATHS[@]}"; do
+      [ "$p" != registry/owner-overrides.tsv ] || continue
       [ -n "${PR_MD[$c:$p]+set}" ] || continue
       membership_rc=0; is_charter_path "$p" "$ROOT" || membership_rc=$?
       [ "$membership_rc" -ne 2 ] || pr_refuse SCOPE_UNREADABLE

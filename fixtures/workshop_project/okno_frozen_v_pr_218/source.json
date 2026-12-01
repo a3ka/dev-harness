@@ -2,9 +2,11 @@
   "versija": 1,
   "kontrakt": "contracts/218-okno-frozen-v-pr.md",
   "baseline": "a32c577f292a2e925417d78a85cdb00abf25fae3",
+  "owner_baseline": "51c1c391861e40c05653ea29f2043ef62fdffe0b",
+  "b1_before": "32c6de8eac5689a710f6ed2a29c3901d0c54a10d",
   "subjekty": ["scripts/check_contract_frozen.sh", "scripts/check_charter.sh"],
   "model": "model/pr_window.sh",
-  "census": {"cells": 71, "mutations": 15, "bindings": 32},
+  "census": {"cells": 254, "mutations": 43, "bindings": 88},
   "runner": {"timeout_seconds": 60},
   "worlds": {"number": 701, "alternate_number": 809, "foreign_number": 702, "history_commits": 96, "main_merges": 16}
 }
