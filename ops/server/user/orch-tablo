@@ -2,7 +2,8 @@
 """orch-tablo — табло потоков ведущей сессии: что работает и что СТОИТ без хода.
 
 Запуск из чекаута: python3 ops/server/user/orch-tablo [минут-окна, по умолчанию 360]. Читает только: журналы субагентов сессий
-оркестратора, origin/main и теги dev-harness, открытые PR (gh), профиль и паузы владельца репозиториев проекта (gh). Ничего не пишет.
+оркестратора, журналы сессий проектов по профильным путям, origin/main и теги dev-harness, открытые PR (gh), профиль и паузы
+владельца репозиториев проекта (gh). Ничего не пишет.
 
 Предмет (номер контракта) попадает в табло, если за окно по нему работал агент или по его форку
 пришло решение (ОТВЕЧЕНО), и он ещё не done. Вердикт: РАБОТАЕТ (агент пишет в журнал),
@@ -134,31 +135,37 @@ for line in sh('git', '-C', REPO, 'log', 'origin/main', f'--since={WINDOW} minut
 done = set(re.findall(r'done/contracts/([0-9]{3})/', sh('git', '-C', REPO, 'tag', '-l', 'done/contracts/*')))
 frozen = set(re.findall(r'frozen/contracts/([0-9]{3})/', sh('git', '-C', REPO, 'tag', '-l', 'frozen/contracts/*')))
 
-# ── ведущий потока mob: отдельная сессия проекта Complior-mob (175 v2) ───────
-# Поток mob ведёт отдельная сессия проекта Complior-mob (контракт 125, дом 055 И-2):
-# её журнал лежит вне дерева станции и вне дерева проекта, запись в дереве его не
-# подделает. Ведущий есть, когда самый свежий jsonl — журнал самой сессии или её
-# субагента — не старше окна табло включительно; мера та же, что у журналов станции.
-# Состояние проекта (bin/wt/архив) и чужая сессия (Complior-back) ведущими не
+# ── ведущие потоков проектов: журналы сессий по профилю ──────────────────────
+# Потоки mob и бэкенд ведут отдельные сессии своих проектов (контракт 125, дом
+# 055 И-2): их журналы лежат вне дерева станции и вне дерева проекта, запись в
+# дереве их не подделает. Ведущий есть, когда самый свежий jsonl — журнал самой
+# сессии или её субагента — не старше окна табло включительно; мера та же, что у
+# журналов станции. Состояние проекта (bin/wt/архив) и чужая сессия ведущими не
 # считаются. Табло ничего не пишет.
 # Дом сессии ищется по объединению двух корней: $HOME запускающего и дом из
 # passwd (pwd.getpwuid) — оркестратор и wait-guard 128 зовут табло под omp,
 # где HOME — каталог зоны (088 И-1), а журналы лежат в настоящем доме станции;
 # совпавшие корни дают один и тот же каталог, дубликат не считается дважды.
-# Корни журналов проекта — данные профиля (opsDashboard.projects.mob.sessions).
-mob_ses = sorted({os.path.dirname(p) for p in matches(CONFIG['projects']['mob']['sessions'])})
-mob_last = []
-for b in mob_ses:
-    for f in glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl'):
+# Корни журналов проекта — данные профиля (opsDashboard.projects.<поток>.sessions):
+# путей нет или журнал устарел — ведущего нет, поток стоит честно, как харнесс.
+PROJECT_KEYS = {'бэкенд': 'back', 'mob': 'mob'}
+
+
+def project_journal_mtime(key):
+    """Время последней записи журналов сессии проекта (0 — журналов нет)."""
+    last = []
+    for path in matches(CONFIG['projects'][key]['sessions']):
         try:
-            mob_last.append(os.path.getmtime(f))
+            last.append(os.path.getmtime(path))
         except OSError:
             continue   # журнал исчез между поиском и замером — как его отсутствие
-mob_vedet = bool(mob_last) and max(mob_last) >= NOW.timestamp() - WINDOW * 60
+    return max(last) if last else 0
 
 # ── открытые PR ───────────────────────────────────────────────────────────────
 prs = []   # (репо, номер, ветка, состояние, обновлён)
-# Complior-back ведёт сессия проекта (scripts/connect_project.sh, контракт 125) — её PR не строки станции.
+# Список репозиториев — из профиля: станция + проекты с участием в PR (профиль: pr).
+# Проект без участия в PR (бэкенд — ведёт сессия проекта, scripts/connect_project.sh,
+# контракт 125) в строки станции не попадает.
 PR_REPOS = (CONFIG['stationRepo'],) + tuple(p['repo'] for p in CONFIG['projects'].values() if p['pr'])   # станция + репозитории проектов; список — из профиля
 for repo in PR_REPOS:
     out = sh('gh', 'pr', 'list', '-R', repo, '--json', 'number,headRefName,title,statusCheckRollup,updatedAt')
@@ -298,16 +305,21 @@ for n in seen:
         if working or pr_run:
             active[s] = active.get(s, 0) + 1
 print('ПОТОКИ:')
-print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')
-for s in ('харнесс', 'mob'):
+for s in ('бэкенд', 'харнесс', 'mob'):
+    # Ведущий потока — по его собственным профильным журналам: нет журнала или
+    # журнал устарел — ведущего нет, и поток стоит честно, как харнесс.
+    key = PROJECT_KEYS.get(s)
+    proj_last = project_journal_mtime(key) if key else 0
+    proj_vedet = bool(proj_last) and proj_last >= NOW.timestamp() - WINDOW * 60
     if active.get(s):
         print(f'  {s}: в работе предметов — {active[s]}')
-    elif s == 'mob' and mob_vedet:
+    elif proj_vedet:
         # Ведущий поток ведёт отдельная сессия проекта: станция его предметы НЕ
         # исполняет и хода потока не требует — строка-факт, в счёт «стоит без хода»
         # не входит (wait-guard контракта 128: строка без «СТОИТ» хода не требует).
-        print(f'  mob: ведёт сессия проекта Complior-mob (журнал '
-              f'{int((NOW.timestamp() - max(mob_last)) // 60)} мин назад) — станция поток не требует')
+        # Имя проекта — из профиля, не литерал.
+        print(f"  {s}: ведёт сессия проекта {CONFIG['projects'][key]['repo']} (журнал "
+              f"{int((NOW.timestamp() - proj_last) // 60)} мин назад) — станция поток не требует")
     else:
         stoit += 1
         idle = f'{mins(last[s])} мин' if s in last else f'больше {WINDOW} мин'
