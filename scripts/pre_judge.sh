@@ -420,22 +420,42 @@ if [ "$MODE" = 'verdict' ]; then
   printf '%s' "$head_branch" | grep -Eq '^wip/[0-9]{3}/(critic|adversary|reviewer|arbiter)$' \
     || refuse NE_SUDJSKAJA_VETKA "ветка '${head_branch:-отсоединённый HEAD}' не судейская"
 
-  # 232 (И7): каждая материализация critic-судьи судится ДО коммита. Карта
-  # берётся из РАБОЧЕГО файла VREL (сырые байты), а не из прежнего HEAD и не
-  # из другого пути. Дверь — установленная рядом scripts/check_verdict_karta.sh,
-  # не скрипт проверяемого проекта; любой её ненулевой rc — fail-closed.
+  # 232 (И7): материализация critic-судьи судится ДО коммита — дверью КАРТЫ,
+  # не любого судейского текста. Карта берётся из РАБОЧЕГО файла VREL (сырые
+  # байты), а не из прежнего HEAD и не из другого пути. Дверь обязательна,
+  # когда вердикт несёт секцию «## Карта классов» в рабочем файле или
+  # заменяет несший её HEAD (нештатная замена корректного HEAD), а также для
+  # нечитаемого/отсутствующего файла и critic-ветки с файлом вне
+  # critic-каталога — эти случаи fail-closed. Вердикт без карты ни в рабочем
+  # файле, ни в HEAD картой не материализуется: rc 0 и прежний
+  # VERDICT_BRANCH= (И7 «штатный новый файл»; семьи 140/172/185/206
+  # материализуют именно такие вердикты). Дверь — установленная рядом
+  # scripts/check_verdict_karta.sh, не скрипт проверяемого проекта; любой её
+  # ненулевой rc — fail-closed.
   if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
-    map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-    if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
-      refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
+    # Предметность карты: секция в рабочих байтах либо в заменяемом HEAD-блобе;
+    # неразрешимое (файл не читается) остаётся двери — fail-closed.
+    karta_predmet=1
+    if [[ "$VREL" == */critic/* ]] && [ -r "$R/$VREL" ] \
+        && ! grep -q '^## Карта классов$' -- "$R/$VREL"; then
+      karta_predmet=0
+      if karta_head="$(git -C "$R" cat-file -p "HEAD:$VREL" 2>/dev/null)"; then
+        grep -q '^## Карта классов$' <<<"$karta_head" && karta_predmet=1
+      fi
     fi
-    # Уже существующая индексная запись обязана называть ровно проверенные
-    # СЫРЫЕ рабочие байты (без clean/text/eol-преобразований).
-    index_blob="$(git -C "$R" rev-parse --verify ":$VREL" 2>/dev/null)" || index_blob=''
-    file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" \
-        || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
-    if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
-      refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+    if [ "$karta_predmet" -eq 1 ]; then
+      map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+      if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
+        refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
+      fi
+      # Уже существующая индексная запись обязана называть ровно проверенные
+      # СЫРЫЕ рабочие байты (без clean/text/eol-преобразований).
+      index_blob="$(git -C "$R" rev-parse --verify ":$VREL" 2>/dev/null)" || index_blob=''
+      file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" \
+          || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
+      if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
+        refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+      fi
     fi
   fi
 
