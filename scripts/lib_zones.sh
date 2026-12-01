@@ -402,7 +402,7 @@ declare -A DELIVERY_OWNER_PATHS=() # "merge|путь" → 1 (путь, разр�
 declare -A DELIVERY_OWNER_DONE=()  # поставка → 1 (набор её путей уже посчитан)
 declare -A DELIVERY_OWNER_SET=()  # поставка → 1 (набор привезённых коммитов посчитан)
 declare -A DELIVERY_OWNER_COMMITS=() # "merge|коммит" → 1 (привезённый коммит)
-declare -A DELIVERY_COMMIT_OK=()   # коммит → 1 (разрешим) | 0 (не разрешим)
+declare -A DELIVERY_COMMIT_OK=()   # "корень|коммит" → 1 (разрешим) | 0 (не разрешим)
 declare -A DELIVERY_MAIN_BY_ROOT=()  # корень → MAIN (основание ЭТОГО корня)
 declare -A DELIVERY_MAIN_RC_BY_ROOT=() # корень → rc добывания (2 — отказ)
 DELIVERY_MAIN_ROOT=""             # корень, которому принадлежит DELIVERY_MAIN
@@ -701,16 +701,25 @@ delivery_window() {
 # каждую пару (коммит, путь) — иначе окно платило бы О(коммитов×путей)
 # git-вызовов (класс Н-126: барьер судит историю повторными git-subprocess
 # вызовами вместо одного батченного прохода).
+#
+# КЛЮЧ КЕША — КОРЕНЬ|ПОЛНЫЙ C (контракт 236, Б1/Б5): разрешимость коммита
+# принадлежит ТОМУ репозиторию, в котором она проверена. Ключ только по C
+# переносил бы ЧУЖОЙ результат в пределах одного процесса: успех в корне A
+# освобождал бы тот же C в корне B (где такого объекта нет) — точечная проверка
+# в B не была бы вовсе проведена; отказ в корне B, наоборот, отвергал бы
+# разрешимый объект корня A. Образец ключа — DELIVERY_SUPPLIES_KEY="$root|$main".
+# Граница ключа однозначна: полный C — фиксированная грамматика (40 hex).
 delivery_commit_ok() {
   local root="$1" c="$2"
-  if [ -n "${DELIVERY_COMMIT_OK[$c]+x}" ]; then
-    [ "${DELIVERY_COMMIT_OK[$c]}" = "1" ]; return $?
+  local key="$root|$c"
+  if [ -n "${DELIVERY_COMMIT_OK[$key]+x}" ]; then
+    [ "${DELIVERY_COMMIT_OK[$key]}" = "1" ]; return $?
   fi
   if git -C "$root" rev-parse --verify --quiet "${c}^{commit}" >/dev/null 2>&1; then
-    DELIVERY_COMMIT_OK["$c"]=1
+    DELIVERY_COMMIT_OK["$key"]=1
     return 0
   fi
-  DELIVERY_COMMIT_OK["$c"]=0
+  DELIVERY_COMMIT_OK["$key"]=0
   return 1
 }
 
@@ -724,17 +733,26 @@ delivery_commit_ok() {
 # (delivery_commit_ok): неразрешимый объект — «missing», не-коммит — не
 # «commit», и оба случая дают «основание не удостоверено» (rc 2), а не
 # освобождение.
+#
+# КЛЮЧ ЗАПИСИ — ТОТ ЖЕ, что у читателя и точечного писателя: КОРЕНЬ|ПОЛНЫЙ C
+# (контракт 236, Б1/Б5). Разрешимость, добытая батчем в одном корне, НЕ
+# обслуживает другой корень: иначе подготовленный список (один cat-file на
+# весь список) переносил бы чужое основание — и в корне, где коммита нет,
+# пара считалась бы привезённой без единой проверки. При этом батч СОХРАНЯЕТСЯ:
+# один cat-file на список, и подготовленные значения читаются точечной
+# проверкой того же корня БЕЗ повторного git-вызова на каждую пару (Н-126).
 delivery_commits_resolve() {
-  local root="$1" file="$2" sha rest
+  local root="$1" file="$2" sha rest key
   [ -f "$file" ] || return 0
   [ -s "$file" ] || return 0
   while read -r sha rest; do
     [ -n "$sha" ] || continue
     [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+    key="$root|$sha"
     if [ "${rest%% *}" = "commit" ]; then
-      DELIVERY_COMMIT_OK["$sha"]=1
+      DELIVERY_COMMIT_OK["$key"]=1
     else
-      DELIVERY_COMMIT_OK["$sha"]=0
+      DELIVERY_COMMIT_OK["$key"]=0
     fi
   done < <(git -C "$root" cat-file --batch-check < "$file" 2>/dev/null)
   return 0
