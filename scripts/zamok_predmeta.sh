@@ -588,7 +588,8 @@ stare_holder() {  # <holder> → yield|bezhit|broshen|net_fajla
 # Сосед берётся по расположению (тот же пин, что у соседа next_id.sh); если
 # дверь запущена КОПИЕЙ вне своего scripts/ (обманные копии батареи 140) —
 # сосед берётся из репозитория рабочего каталога, как у соседа next_id.sh.
-# Соседа нет — дверь без читателя закрытия не отвечает (rc 2), а не пропускает.
+# Соседа нет — дверь продолжает судить то, что от читателя НЕ зависит, и
+# отвечает fail-closed там, где ВЕРДИКТ читателя нужен (заглушки ниже).
 _closed_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/lib_closed_subject.sh"
 if [ ! -r "$_closed_lib" ]; then
   _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
@@ -596,12 +597,38 @@ if [ ! -r "$_closed_lib" ]; then
     _closed_lib="$_closed_top/scripts/lib_closed_subject.sh"
   fi
 fi
-if [ ! -r "$_closed_lib" ]; then
-  printf 'NOT_IMPLEMENTED: нет общего читателя закрытия предмета: %s\n' "$_closed_lib" >&2
-  exit 2
+# [235-fix] ЧИТАТЕЛЬ НЕ ОБЯЗАТЕЛЕН ДЛЯ ЗАГРУЗКИ ДВЕРИ. Прежний отказ на
+# загрузке (нет соседа-читателя → rc 2) ломал ГРАММАТИКУ двери в копии без
+# соседа (обманные копии батареи 140: install без scripts/lib_closed_subject.sh):
+# вместо отказа двери о предмету наблюдался чужой отказ «страж сломан».
+# Читатель нужен не всюду: грамматика входа (BITYJ_VHOD и подобные) от него
+# НЕ зависит, а там, где нужен его ВЕРДИКТ (пауза, класс риска, счёт
+# слотов), дверь отвечает fail-closed. ЗАГЛУШКИ НИ ОДНОГО ФАЙЛА НЕ ЧИТАЮТ:
+# каждая отвечает тем же знаком, что и общий читатель при недостоверенном
+# реестре (2 — «недоступно»), поэтому второй парсер листа/профиля в дереве не
+# заводится (И2): чтение — только в scripts/lib_closed_subject.sh.
+_closed_reader=0
+if [ -r "$_closed_lib" ]; then
+  # shellcheck source=/dev/null
+  . "$_closed_lib"
+  # Читатель, который не подключился (битый сосед), — тот же случай, что его
+  # нет: заглушки ниже, fail-closed там, где нужен вердикт.
+  if command -v predmet_zakryt >/dev/null 2>&1 && command -v list_sheet >/dev/null 2>&1 \
+     && command -v reestr_put >/dev/null 2>&1 && command -v profile_paths >/dev/null 2>&1 \
+     && command -v profil_sostoyanie >/dev/null 2>&1; then
+    _closed_reader=1
+  fi
 fi
-# shellcheck source=/dev/null
-. "$_closed_lib"
+if [ "$_closed_reader" = 0 ]; then
+  profile_paths() { return 1; }      # путь реестра не выводится
+  profil_sostoyanie() { return 2; }   # профиль НЕ удостоверен
+  reestr_put() { return 1; }          # путь листа не выводится
+  list_sheet() { return 2; }          # лист НЕ удостоверен
+  predmet_zakryt() { return 2; }      # закрытие НЕ удостоверено
+fi
+# Требование читателя: 0 — читатель подключён; иначе вызывающий сам решает,
+# чем ответить (fail-closed: отказ или «нечем проверить»).
+closed_reader_trebovan() { [ "$_closed_reader" = 1 ]; }
 # [registry-profile] Каталог контрактов кандидата: workflowPaths.contracts
 # профиля владельца (без профиля — contracts/). Путь — относительный ко
 # репозиторию: по нему ищем каталог в дереве OBJECT.
@@ -1044,6 +1071,11 @@ sys.exit(1 if next(Draft202012Validator(schema).iter_errors(document), None) els
 
 peredat() {
   [[ "$NNN_ARG" =~ ^[0-9]{3}$ ]] || otp BITYJ_VHOD 'передача без NNN'
+  # [235-fix] Читатель реестра для передачи ОБЯЗАТЕЛЕН: без него пауза
+  # владельца и frozen-версия предмета не проверяются, а передача состоялась
+  # бы. Fail-closed ДО любых записей (rc 2 — «нечем проверить»), а не
+  # передача без проверок.
+  closed_reader_trebovan || skip "нет общего читателя закрытия предмета: $_closed_lib"
   SUBJS="$NNN_ARG"
   mutex_zajavit "$NNN_ARG" || otp ZANYATO_RESHENIEM 'передача: предмет занят решением'
   na_pauze "$NNN_ARG" && perenos_otkaz PAUZA_VLADELTSA 'предмет на паузе'
@@ -1319,6 +1351,10 @@ sudit() {
     # (--repo), не из установки и не из чужого проекта.
     s="$(predmet_iz "$task")"
     if [[ "$s" = ok:* ]]; then
+      # Общей двери закрытия в этой установке нет — «нечем проверить» (rc 2),
+      # а не пропуск и не чужой отказ: предмет с адресом закрытия не начинается.
+      _closed_door="$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh"
+      [ -r "$_closed_door" ] || skip "нет общей двери закрытия предмета: $_closed_door"
       # Ответ двери — поимённо: «закрыт» (PREDMET_ZAKRYT) отменяет вызов
       # целиком (отказ одного item закрывает весь batch); «реестр не
       # удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь закрытия не может
@@ -1326,7 +1362,7 @@ sudit() {
       # (PROFIL_NEDOSTUPEN по профилю/паузе) — они и fail-closed. Прочие
       # ответы (дверь сломана) — fail-closed блок.
       _closed_rc=0
-      _closed_out="$(bash "$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh" --repo "$REPO" --subject "${s#ok:}" 2>&1)" || _closed_rc=$?
+      _closed_out="$(bash "$_closed_door" --repo "$REPO" --subject "${s#ok:}" 2>&1)" || _closed_rc=$?
       _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
       case "${_closed_rc}:$_closed_line" in
         0:*) ;;
