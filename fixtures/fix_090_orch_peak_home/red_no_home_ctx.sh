@@ -25,7 +25,7 @@ ERR="$W/stderr.txt"
 
 env -u HOME -u ORCH_SESS_GLOB \
   ORCH_PEAK_TEST="$W/t" ORCH_REPO="$SUBJ" \
-  ORCH_STATE="$W/t/state" ORCH_LOG="$W/t/log" ORCH_MARK="$W/t/mark" \
+  ORCH_STATE="$W/t/state" ORCH_LOG="$W/t/log" ORCH_RESTART_MARKER="$W/t/mark" \
   ORCH_REPORT="$W/t/report" ORCH_LOOP_STOP="$W/t/loopstop" \
   bash "$SUBJ/ops/server/root/orch-peak" ctx 2>"$ERR"
 rc=$?

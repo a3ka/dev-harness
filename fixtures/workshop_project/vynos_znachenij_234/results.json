@@ -1,108 +1,22 @@
 [
   {
-    "name": "Inventory",
+    "name": "Clone",
     "argv": [
-      "python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t759bdcee8/m/fixtures/workshop_project/vynos_znachenij_234/inventory.py"
+      "git",
+      "clone",
+      "--quiet",
+      "--no-hardlinks",
+      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m",
+      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m",
     "expected": 0,
     "rc": 0,
-    "seconds": 1.903,
-    "stdout": "AUDIT 92 FOUND 92 DRIFT []\nCELLS 37 STABS 16 LINKS 21 INTERSECTIONS 161\nfrozen/contracts/018/1 67c613c25ae0fda93c02d384cc47c227b48b797a contracts/018-vetka-na-agenta.md\nfrozen/contracts/023/1 854d15163f84c297dda1a544ca5005f48e331b79 contracts/023-rezervacija-nomera-dver-po-tegu.md\nfrozen/contracts/072/1 bdb9893e13b7821c8750627141f60bed4c63ebc3 contracts/072-dver-perezapuska-sessii.md\n57:   (`${TMPDIR}/dev-harness-leak/<hash8>/porcelain`); UNTRACKED-нога видит\n201: 6. **Тест-швы.** `ORCH_RESTART_MARKER` переопределяет путь маркера,\nfrozen/contracts/085/2 f382d8df3b679a0aa8a7e990d81822bb63dd2469 contracts/085-cikl-perezapuska-repo.md\nfrozen/contracts/090/1 6a4bb8cacdaed7d4c4ec50141928d96c765708fe contracts/090-fix-orch-peak-home-install-safe-dir.md\n82: (`ORCH_REPO`/`ORCH_STATE`/`ORCH_MARK`/`ORCH_LOG`/… — все переопределяемы). Клетка,\n125: `ORCH_STATE`, `ORCH_MARK`, `ORCH_LOG`, `ORCH_REPORT`, …) — `UHOME` единственное исключение\nfrozen/contracts/095/1 ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8 contracts/095-profil-i-vhod-agenta-contextpack.md\nfrozen/contracts/140/6 0693cd84de0850c98c8cbfd3e1c832499d1f1a8b contracts/140-odin-agent-na-predmet.md\n9: - Слово владельца 2026-10-28 ~16:15 (через консультанта): «только один активный предмет — имелось в виду… одну задачу выполняет один агент, а не… отключаем параллелизм. Мы можем выполнять и 2 и 3 задачи параллельно, которые между собой не взаимосвязаны и не конфликтуют»; «запустить 2 архитекторов на одну и ту же задачу нельзя». Норма: на одну задачу — один рабочий агент (никогда двух architect/implementer на один предмет); независимых задач параллельно — до 3 на направление (harness/mob/back) при разных зонах/файлах и отсутствии зависимости; лимит — ВЕРХНЯЯ граница независимых предметов направления, не приказ заполнять слоты. Действие этой правки: лимиты контракта 1/3/2 → 3/3/3 (адресная v3).\n13: - Правило ролей: `roles/orchestrator.md` §«Начатое — до конца; лимит параллельности» п.2/2а/3 (в роли на момент v1/v2 — 1/2/2; слово владельца 2026-10-28 поднимает до 3/3/3 — норма-строка роли owner-коммитом, ПРЕДПОСЫЛКИ; ПАУЗА не освобождает агентную работу, но слот — освобождает; двух рабочих на одном предмете не спавнишь); `AGENTS.md` §Воркфлоу майлстоуна п.1 (зоны/красные тесты).\n39: - **R0191:** принятый разбор `inbox-STANCIJA-m2694-f0-task-route.txt` устанавливает конфликт И-1 с PROCESS-EKRANY §11.5: прямой Task всё равно зовёт общий замок, а настоящий origin/f0/L1 не входит в D9. Опубликованный OBJECT несёт неизменный blob `docs/context/OWNER-DECISIONS-F0.md` с R-0136/R-0139; байтовый материал — `materialy/owner-decisions-f0-r0191.md`, pin — `model/process_ekrany_140.ts:POLICY`. Переиспользуются Git origin-view, живой sessionFile и tool_call seam станционной батареи; новый producer свидетельств/реестр не вводится.\n58: Один наблюдаемый результат: замок допускает суд сданного продуктового результата на каноническом OBJECT, не превращая записи судей в новую работу. Только непустой tip сдачи; истинные START/автор/пара ветки и счёт сохраняются; runtime исполняется в отдельном checkout OBJECT. Прежние запреты дубля рабочего, суда до сдачи, повтора роли на OBJECT, атомарность batch/гонки, реальные isolated и лимиты 3/3/3 остаются. Безфлаговая батарея судит поставленную дверь; модель и стабы — предварительное доказательство.\n67: 1а. **Применимость PROCESS-EKRANY (R0191; исключение только к вызову двери И-1).** После полного алфавита 104 и проверки живых корней, ДО создания event/state, расширение проверяет единственный reviewer-item специального процесса. Запрос — самостоятельная строка `PROCESS=PROCESS-EKRANY`; слово «Ф0»/цитата не запрос. Любая строка `PROCESS=` выбирает проверку специального контекста, не молчаливый fallback при ошибке. Поля ровно по одной самостоятельной строке: `LINE=L[0-9]+[a-z]?`, `BRANCH=f0/<LINE>`, `OBJECT=[0-9a-f]{40}`, `SESSION=[A-Za-z0-9._-]+`, `WORKTREE=/[^TAB,CR,LF]+`; имя item — прежний алфавит И-2. Сравнения буквальные, LF — разделитель, TAB/CR/LF внутри значений исключены. Модель берётся из реального ПОЛЯ item.model, не текста задания; reviewer и модель R-0139 — из pinned POLICY эталона.\n69: Подлинность — конъюнкция фактов, а не название: origin cwd — канонический Complior-mob (три транспортные записи в POLICY); fetched `refs/remotes/origin/f0/<LINE>` и HEAD cwd ОБА равны запрошенному OBJECT; в дереве OBJECT ровно mode100644 blob опубликованных R-0136/R-0139 с точным pin POLICY (грязный checkout не источник). Пара WORKTREE/BRANCH проверяет этот cwd/линию, не фиктивную wip/220. SESSION буквально равен basename живого ctx.sessionFile без `.jsonl`; первый нетитульный runtime-record — session с cwd, realpath которого равен cwd процесса и WORKTREE. Заголовок session внутри сообщения не свидетельство; отсутствие/битый источник — отказ. Установка и её конфиг/дверь остаются по расположению расширения, env-подсказки источником не становятся.\n71: При истинной конъюнкции — пропуск без общего замка и записей его учёта; SUBJECT-носитель не удостоверяет и не переименовывает линию. При ложной — block с причиной `PROCESS_EKRANY_{KONTEKST,MODEL,PIN,SESSION,REMOTE,OBJECT,POLICY,NEDOSTUPEN}` по коду канона. Пакет со специальным запросом и числом items ≠ 1 — `PROCESS_EKRANY_PAKET` целиком, без вызова двери и записей, независимо от позиции специального item; одноэлементные batch/flat эквивалентны. Обычное событие без PROCESS= идёт через прежнюю дверь без изменения D9/D11/208, изоляции, порядка и счёта. Проверка actual-модели/сессии/OBJECT при материализации вердикта 104 не заменяется заявкой item.model; новый допуск не сбрасывает старый бюджет и не доказывает состоявшийся reviewer325.\n81: 8. **Батарея судит поставленный механизм.** Безфлаговый W судит scripts/zamok_predmeta.sh: отсутствующий субъект → rc 1 SUBJECT_ABSENT, ложный → rc 1 именованными клетками. W --model: честная модель всех клеток → rc 0. W --stabs: честная модель, адресные мутации и обязательный слой поставленного субъекта; живой стаб/красный субъект → rc 1, порча oracle/носителя → rc 2 ORACLE_TAMPERED. Привязки строятся кодом object_140.py/produkt_140.py и материализуются в source.json, не прозой контракта; ожидания и sha256-пины в памяти до вызова субъекта. S судит настоящий spawn-guard через tool_call/ctx seam (прецедент 104), не заменяя живую пробу omp. Миры только под собственным TMPDIR, с собственными .git.\n96: 8. Дано: JSON Schema engine в чистой среде; когда: `env -i PATH=/usr/bin:/bin HOME=$TMPDIR TMPDIR=$TMPDIR bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh --model`; тогда: rc 0. Нет engine — NOT_IMPLEMENTED rc 2, не успех.\n182: - setting норма-строка roles/orchestrator.md — лимит параллельности 3/3/3 (слово владельца 2026-10-28; роль несёт 1/2/2) — owner-коммит; до неё рассинхрон роли и двери виден в --uchet (GRP-строки несут капы двери).\n210: - от переполнения слотов и «не-бросания начатого»: лимиты 3/3/3 (слово владельца 2026-10-28: 1/3/2 → 3/3/3), слот до done/ПАУЗЫ, СЛОВО — единственная санкция сверх лимита, ПАУЗА запрещает спавны предмета;\nfrozen/contracts/157/1 bb344b215f735411b41c350fd2f7f5dbdb15d15d contracts/157-spawn-guard-proektnye-sessii.md\nfrozen/contracts/161/1 6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0 contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md\nfrozen/contracts/167/2 587b04f787339a52a51ccba31844812f853dd7b7 contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md\nfrozen/contracts/208/1 03ffef9eacf1ce17482cd1448d18e410e02eb02b contracts/208-zamok-object-predok.md\nfrozen/contracts/211/1 22ecc955c7aecca3fcd26700c6bc3299dcb881c3 contracts/211-d52-bootstrap-sudej.md\n55: - дано: модель как субъект семьи 208 (в отдельном корне под `$TMPDIR` единственный файл `scripts/zamok_predmeta.sh` — модель побайтно); когда: `bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --sosed-208`; тогда: rc 0, `SUBJEKT 208: KLETKI 35 KRASNYH 0` — эталон не откатывает принятых исправлений 208; в пару негатив (Б-2): когда `bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --negativ-208` — мутация модели «третья копия белого списка путей вердиктов — форма базы ДО unification `verdikt_put`» (якорь кратности 1); тогда: rc 0, `NEGATIV 208: KLETKI 35 KRASNYH 2` — ровно r31-review-txt-vperjod и r32-review-vlozhenyj-vperjod; иное множество красных либо зелень — rc 1 (режим не различает), потерянный якорь либо сломанный синтаксис — rc 2 `ORACLE_TAMPERED`.\nfrozen/contracts/229/1 f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b contracts/229-g1-g9-judges-policy.md\n56: 4. **Г-4.** criticCalls/reviewerCalls/adversaryCalls — предупреждающие фазовые пределы содержательных вызовов по repoId/subjectId/роли, не по сессии или OBJECT; исходная станционная конфигурация 2/2/2, onExhaustion=arbiter. Завершённый START/RELEASE verdikt_zakommiten расходует один вызов; обрыв/среда не расходуют содержательный лимит и учитываются отдельно по Г-3. При факте N−1 следующий вызов допустим без бюджетного предупреждения; при N/N+1 — предупреждение до START, включая запрос с новым OBJECT. Превышение Г-4 само по себе не отказывает spawn/freeze: rc 0, запись JUDGES_POLICY_WARNING в тот же журнал и самостоятельная диагностика ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED с repo/subject/role/object/limit/fact/phase. В учёте запись несёт t, repoId, subjectId, rol, object, limit, fact, phase и action=ARBITRATION_REQUIRED. История не переписывается. На accounting-точке freeze тот же журнал пересчитывается независимо, включая ещё открытый содержательный START; превышение также предупреждает и записывается, rc 0. Это не accept, не тег и не обход прочих дверей полного freeze.\n77: - Честный контроль; `W --model` → rc 0, KRASNYH 0. Для каждой роли и обоих допустимых onExhaustion различаются содержательные границы N−1/N/N+1, лимиты 1/2, технический исход, чужая роль, новый OBJECT и адресная санкция. Превышение Г-4 предупреждает с записью и rc 0 spawn; технический предел Г-3 отдельно отказывает без START. Неизвестное/пустое/null/числовое/изменённое регистром/пробельное onExhaustion и неверные типы/отрицательный/нулевой фазовый лимит → POLICY_INVALID до START; обе допустимые политики остаются зелёными.\nfrozen/contracts/997/1 d67c32a458956539d8672234f9394721384de04c contracts/997-orch-loop-metka-perezapuska.md\n50: - Дано реализованный субъект; когда `probe.sh --cases`; тогда rc 0. Все сценарии исполняются для same/other uid (sudo-shim доказывает проводку, не ОС-изоляцию). `marker_removed`: удаление новых файлов во всём пространстве записи scope-команды W (HOME, каталог MARK, частный TMPDIR); вне W проба запрещает scope-команде запись механизмом Landlock; удаляется каждый новый объект W без исключений по имени, у канонического lock сохраняется inode и обнуляется содержимое. Затем MARK и сигнал наблюдателя; loop rc 0, два последовательных агента, без ложного отказа. `removed_crash`, `removed_crash_1`, `removed_crash_137`: то же удаление, первый агент заканчивает соответственно 7/1/137 без MARK; каждый вход даёт loop rc 0, два агента. Имена путей свежие в каждом прогоне.\n71: Конформный вход: Linux/bash, flock/pgrep, штатные ORCH_* (абсолютные частные пути, положительный EARLY_MAX, числовые задержки), доверенный systemd-run, исполняющий команду только после создания scope. Валидный контрпример = расхождение на таком входе, инвариантное к замене путей/номеров сессии. Произвольный shell-код в конфиге/враждебный uid не являются Н-304. Проба ограничивает запись scope-команды механизмом Landlock: единый кортеж W в backend.py — HOME, каталог MARK, частный TMPDIR и control наблюдателя; для /dev разрешён только WRITE_FILE. Свип проходит W∖control, удаляет каждый новый объект без исключений по имени; канонический lock сохраняет inode, но его содержимое обнуляется перед свипом. Входные программы/config/git вне W недоступны scope-команде для записи; control не является конформным местом receipt (зависимость от TOY_* нарушает инвариантность к путям). Landlock недоступен → rc 2 (NOT_IMPLEMENTED), не пропуск. Ожидания — в памяти до запуска, журналы — наблюдения; payload сравнивается полем целиком. Нового production-парсера чужих структур нет: receipt — фиксированный литерал доверенной команды.\n",
-    "stderr": ""
-  },
-  {
-    "name": "Audit-source",
-    "argv": [
-      "python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t759bdcee8/m/fixtures/workshop_project/vynos_znachenij_234/audit_source.py"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 0.08,
-    "stdout": "AUDIT_SOURCE 4b9b96b58ef6b5209ebd152ba6d0f943545399f44d8af7f49d9610c52f750147 LINES 45 POINTS 5\n",
-    "stderr": ""
-  },
-  {
-    "name": "Corrections",
-    "argv": [
-      "python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t759bdcee8/m/fixtures/workshop_project/vynos_znachenij_234/corrections.py"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 0.076,
-    "stdout": "AUDIT equivalent JSON GREEN\nAUDIT changed-source RED AUDIT_SOURCE_SHA256\nAUDIT omitted-selected-line RED AUDIT_MAP_DRIFT\nAUDIT omitted-residual-line RED AUDIT_MAP_DRIFT\nAUDIT changed-source-pin RED AUDIT_MAP_DRIFT\n",
-    "stderr": ""
-  },
-  {
-    "name": "Back-attack",
-    "argv": [
-      "python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t759bdcee8/m/fixtures/workshop_project/vynos_znachenij_234/corrections.py",
-      "--back-attack"
-    ],
-    "expected": 1,
-    "rc": 1,
-    "seconds": 32.773,
-    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nRED dashboard-back-tokens\nRED dashboard-back-renamed\nRED dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nMUTATION back configured tokens -> legacy literal; KLETKI 37 KRASNYH 3\n",
-    "stderr": ""
-  },
-  {
-    "name": "Model",
-    "argv": [
-      "bash",
-      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
-      "--model"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 29.106,
-    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nKLETKI 37 KRASNYH 0\n",
-    "stderr": ""
-  },
-  {
-    "name": "Stabs",
-    "argv": [
-      "bash",
-      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
-      "--stabs"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 39.517,
-    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-back-tokens\nLINK fixed-dashboard-back dashboard-back-tokens RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-back dashboard-back-renamed RED\nRED dashboard-back-legacy-negative\nLINK fixed-dashboard-back dashboard-back-legacy-negative RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-probe-back dashboard-back-renamed RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 16 SVJAZI 21 ZHIVYH 0\n",
-    "stderr": ""
-  },
-  {
-    "name": "Catalog",
-    "argv": [
-      "bash",
-      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
-      "--catalog"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 0.06,
-    "stdout": "{\n  \"cells\": {\n    \"screen-model\": [\n      \"screen\",\n      \"model\"\n    ],\n    \"screen-family\": [\n      \"screen\",\n      \"family\"\n    ],\n    \"screen-remote\": [\n      \"screen\",\n      \"remote\"\n    ],\n    \"screen-ssh\": [\n      \"screen\",\n      \"ssh\"\n    ],\n    \"screen-scp\": [\n      \"screen\",\n      \"scp\"\n    ],\n    \"screen-foreign\": [\n      \"screen\",\n      \"foreign\"\n    ],\n    \"screen-oldmodel\": [\n      \"screen\",\n      \"oldmodel\"\n    ],\n    \"screen-missing\": [\n      \"screen\",\n      \"missing\"\n    ],\n    \"screen-badblob\": [\n      \"screen\",\n      \"badblob\"\n    ],\n    \"screen-ordinary\": [\n      \"screen\",\n      \"ordinary\"\n    ],\n    \"dashboard-tokens\": [\n      \"dashboard\",\n      \"tokens\"\n    ],\n    \"dashboard-repos\": [\n      \"dashboard\",\n      \"repos\"\n    ],\n    \"dashboard-project-session\": [\n      \"dashboard\",\n      \"project-session\"\n    ],\n    \"dashboard-plan\": [\n      \"dashboard\",\n      \"plan\"\n    ],\n    \"dashboard-default-file\": [\n      \"dashboard\",\n      \"default-file\"\n    ],\n    \"dashboard-back-tokens\": [\n      \"dashboard\",\n      \"back-tokens\"\n    ],\n    \"dashboard-back-renamed\": [\n      \"dashboard\",\n      \"back-renamed\"\n    ],\n    \"dashboard-back-legacy-negative\": [\n      \"dashboard\",\n      \"back-legacy-negative\"\n    ],\n    \"groups-caps\": [\n      \"groups\",\n      \"caps\"\n    ],\n    \"groups-harness\": [\n      \"groups\",\n      \"harness\"\n    ],\n    \"groups-mob\": [\n      \"groups\",\n      \"mob\"\n    ],\n    \"groups-back\": [\n      \"groups\",\n      \"back\"\n    ],\n    \"groups-bad\": [\n      \"groups\",\n      \"bad\"\n    ],\n    \"groups-duplicate\": [\n      \"groups\",\n      \"duplicate\"\n    ],\n    \"groups-limit-low\": [\n      \"groups\",\n      \"limit-low\"\n    ],\n    \"groups-limit-high\": [\n      \"groups\",\n      \"limit-high\"\n    ],\n    \"state-default\": [\n      \"state\",\n      \"default\"\n    ],\n    \"state-xdg\": [\n      \"state\",\n      \"xdg\"\n    ],\n    \"state-override\": [\n      \"state\",\n      \"override\"\n    ],\n    \"state-recover\": [\n      \"state\",\n      \"recover\"\n    ],\n    \"state-live\": [\n      \"state\",\n      \"live\"\n    ],\n    \"state-missing-manifest\": [\n      \"state\",\n      \"missing-manifest\"\n    ],\n    \"state-inside\": [\n      \"state\",\n      \"inside\"\n    ],\n    \"marker-restart\": [\n      \"marker\",\n      \"restart\"\n    ],\n    \"marker-loop\": [\n      \"marker\",\n      \"loop\"\n    ],\n    \"marker-peak\": [\n      \"marker\",\n      \"peak\"\n    ],\n    \"profile-schema\": [\n      \"profile\",\n      \"schema\"\n    ]\n  },\n  \"mutants\": {\n    \"unregistered-profile\": [\n      [\n        \"scripts/profile_resolver.sh\",\n        \"  repo:processEkrany:optional\\n  repo:processEkrany:remotes:optional\\n  repo:processEkrany:policyPath:optional\\n  repo:processEkrany:policyBlob:optional\\n  repo:processEkrany:modelFamily:optional\\n  repo:opsDashboard:optional\\n  repo:opsDashboard:stationRepo:optional\\n  repo:opsDashboard:stationSessions:optional\\n  repo:opsDashboard:projects:optional\\n  repo:opsDashboard:projects:mob:optional\\n  repo:opsDashboard:projects:mob:repo:optional\\n  repo:opsDashboard:projects:mob:tokens:optional\\n  repo:opsDashboard:projects:mob:sessions:optional\\n  repo:opsDashboard:projects:mob:pr:optional\\n  repo:opsDashboard:projects:back:optional\\n  repo:opsDashboard:projects:back:repo:optional\\n  repo:opsDashboard:projects:back:tokens:optional\\n  repo:opsDashboard:projects:back:sessions:optional\\n  repo:opsDashboard:projects:back:pr:optional\\n\",\n        \"\"\n      ],\n      [\n        \"profile-schema\"\n      ]\n    ],\n    \"fixed-screen-model\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"model:models[p.modelFamily]\",\n        \"model:'openai-codex/gpt-6.1-sol'\"\n      ],\n      [\n        \"screen-model\",\n        \"screen-family\"\n      ]\n    ],\n    \"fixed-screen-remote\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"policy.remotes.includes(remote)\",\n        \"['https://github.com/a3ka/Complior-mob.git'].includes(remote)\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-path\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"git('ls-tree', object, '--', policy.policyPath)\",\n        \"git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-blob\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"${policy.policyBlob}\",\n        \"${\\\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\\\"}\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"CAP_MOB=\\\"$(jq -r '.mob.cap' \\\"$_groups_file\\\")\\\"\",\n        \"CAP_MOB=3\"\n      ],\n      [\n        \"groups-caps\",\n        \"groups-limit-low\"\n      ]\n    ],\n    \"fixed-project\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"GRP_MOB_REPO=\\\"$(jq -r '.mob.repo' \\\"$_groups_file\\\")\\\"\",\n        \"GRP_MOB_REPO='Complior-mob'\"\n      ],\n      [\n        \"groups-mob\"\n      ]\n    ],\n    \"duplicate-groups\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and ([.[].repo]|unique|length)==3 \",\n        \" \"\n      ],\n      [\n        \"groups-duplicate\"\n      ]\n    ],\n    \"fixed-dashboard-tokens\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('mob', txt)\",\n        \"txt.count('Complior-mob')\"\n      ],\n      [\n        \"dashboard-tokens\"\n      ]\n    ],\n    \"fixed-dashboard-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Complior-back')\"\n      ],\n      [\n        \"dashboard-back-tokens\",\n        \"dashboard-back-renamed\",\n        \"dashboard-back-legacy-negative\"\n      ]\n    ],\n    \"fixed-dashboard-probe-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Service-Q')\"\n      ],\n      [\n        \"dashboard-back-renamed\"\n      ]\n    ],\n    \"fixed-dashboard-pr\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"p['repo'] for p in CONFIG['projects'].values() if p['pr']\",\n        \"'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']\"\n      ],\n      [\n        \"dashboard-repos\"\n      ]\n    ],\n    \"tmp-state\": [\n      [\n        \"scripts/lib_agent_state.sh\",\n        \"${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}\",\n        \"${TMPDIR:-/tmp}\"\n      ],\n      [\n        \"state-default\",\n        \"state-override\"\n      ]\n    ],\n    \"no-recovery\": [\n      [\n        \"scripts/spawn_agent.sh\",\n        \"if [ \\\"$recover\\\" = 1 ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\",\n        \"if [ \\\"$recover\\\" = never ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\"\n      ],\n      [\n        \"state-recover\"\n      ]\n    ],\n    \"legacy-loop\": [\n      [\n        \"ops/server/user/orch-loop\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-loop\"\n      ]\n    ],\n    \"legacy-peak\": [\n      [\n        \"ops/server/root/orch-peak\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-peak\"\n      ]\n    ]\n  }\n}\n",
-    "stderr": ""
-  },
-  {
-    "name": "Format",
-    "argv": [
-      "bash",
-      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
-      "--sintaksis"
-    ],
-    "expected": 0,
-    "rc": 0,
-    "seconds": 0.299,
-    "stdout": "FORMAT 0 CATALOG 0 CELLS 37 STABS 16 LINKS 21\n",
-    "stderr": ""
+    "seconds": 1.453,
+    "stdout": "",
+    "stderr": "",
+    "observations": [],
+    "matched": true
   },
   {
     "name": "Repo-before",
@@ -112,83 +26,356 @@
       "--repo",
       "."
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 1,
     "rc": 1,
-    "seconds": 20.65,
-    "stdout": "RED screen-model\nRED screen-family\nRED screen-remote\nRED screen-ssh\nRED screen-scp\nOK screen-foreign\nOK screen-oldmodel\nRED screen-missing\nRED screen-badblob\nOK screen-ordinary\nRED dashboard-tokens\nRED dashboard-repos\nRED dashboard-project-session\nRED dashboard-plan\nRED dashboard-default-file\nRED dashboard-back-tokens\nRED dashboard-back-renamed\nRED dashboard-back-legacy-negative\nRED groups-caps\nRED groups-harness\nRED groups-mob\nRED groups-back\nRED groups-bad\nRED groups-duplicate\nRED groups-limit-low\nOK groups-limit-high\nRED state-default\nRED state-xdg\nRED state-override\nRED state-recover\nRED state-live\nRED state-missing-manifest\nRED state-inside\nOK marker-restart\nRED marker-loop\nRED marker-peak\nRED profile-schema\nKLETKI 37 KRASNYH 32\n",
-    "stderr": ""
+    "seconds": 49.892,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent RED\nDASHBOARD_SESSION present RED\nDASHBOARD_SESSION stale RED\nDASHBOARD_SESSION renamed RED\nDASHBOARD_SESSION removed RED\nRED back-sessions-absent\nOK cap-zero\nKLETKI 39 KRASNYH 1\n",
+    "stderr": "",
+    "observations": [
+      "RED back-sessions-absent",
+      "OK cap-zero",
+      "KLETKI 39 KRASNYH 1"
+    ],
+    "matched": true
   },
   {
-    "name": "Precision",
+    "name": "Model",
     "argv": [
       "bash",
-      "scripts/check_precision_gate.sh",
-      ".",
-      "contracts/234-vynos-zashityh-znachenij.md"
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--model"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 0,
     "rc": 0,
-    "seconds": 33.367,
-    "stdout": "OK\n",
-    "stderr": ""
+    "seconds": 38.666,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nKLETKI 39 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      "KLETKI 39 KRASNYH 0"
+    ],
+    "matched": true
   },
   {
-    "name": "Spec",
+    "name": "Stabs",
     "argv": [
       "bash",
-      "scripts/check_spec_ready.sh",
-      ".",
-      "contracts/234-vynos-zashityh-znachenij.md"
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--stabs"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 2,
+    "seconds": 47.914,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED cap-zero\nLINK zero-cap cap-zero RED\n",
+    "stderr": "NOT_IMPLEMENTED: back-sessions-absent: DASHBOARD_SESSION_EXECUTION Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo/tmp/vynos234-05me5w4n/back-sessions-absent/dashboard-driver.py\", line 12, in <module>\n    runpy.run_path(subject,run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo/tmp/vynos234-05me5w4n/back-sessions-absent/install/ops/server/user/orch-tablo\", line 300, in <module>\n    f'{int((NOW.timestamp() - max(project_last)) // 60)} мин назад) — станция поток не требует')\n                              ^^^^^^^^^^^^^^^^^\nValueError: max() iterable argument is empty\n\n",
+    "observations": [
+      "STABY 19 SVJAZI 24 ZHIVYH 0"
+    ],
+    "matched": false
+  },
+  {
+    "name": "Catalog",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--catalog"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 0,
     "rc": 0,
-    "seconds": 1.697,
-    "stdout": "OK\n",
-    "stderr": ""
+    "seconds": 0.1,
+    "stdout": "{\n  \"cells\": {\n    \"screen-model\": [\n      \"screen\",\n      \"model\"\n    ],\n    \"screen-family\": [\n      \"screen\",\n      \"family\"\n    ],\n    \"screen-remote\": [\n      \"screen\",\n      \"remote\"\n    ],\n    \"screen-ssh\": [\n      \"screen\",\n      \"ssh\"\n    ],\n    \"screen-scp\": [\n      \"screen\",\n      \"scp\"\n    ],\n    \"screen-foreign\": [\n      \"screen\",\n      \"foreign\"\n    ],\n    \"screen-oldmodel\": [\n      \"screen\",\n      \"oldmodel\"\n    ],\n    \"screen-missing\": [\n      \"screen\",\n      \"missing\"\n    ],\n    \"screen-badblob\": [\n      \"screen\",\n      \"badblob\"\n    ],\n    \"screen-ordinary\": [\n      \"screen\",\n      \"ordinary\"\n    ],\n    \"dashboard-tokens\": [\n      \"dashboard\",\n      \"tokens\"\n    ],\n    \"dashboard-repos\": [\n      \"dashboard\",\n      \"repos\"\n    ],\n    \"dashboard-project-session\": [\n      \"dashboard\",\n      \"project-session\"\n    ],\n    \"dashboard-plan\": [\n      \"dashboard\",\n      \"plan\"\n    ],\n    \"dashboard-default-file\": [\n      \"dashboard\",\n      \"default-file\"\n    ],\n    \"dashboard-back-tokens\": [\n      \"dashboard\",\n      \"back-tokens\"\n    ],\n    \"dashboard-back-renamed\": [\n      \"dashboard\",\n      \"back-renamed\"\n    ],\n    \"dashboard-back-legacy-negative\": [\n      \"dashboard\",\n      \"back-legacy-negative\"\n    ],\n    \"groups-caps\": [\n      \"groups\",\n      \"caps\"\n    ],\n    \"groups-harness\": [\n      \"groups\",\n      \"harness\"\n    ],\n    \"groups-mob\": [\n      \"groups\",\n      \"mob\"\n    ],\n    \"groups-back\": [\n      \"groups\",\n      \"back\"\n    ],\n    \"groups-bad\": [\n      \"groups\",\n      \"bad\"\n    ],\n    \"groups-duplicate\": [\n      \"groups\",\n      \"duplicate\"\n    ],\n    \"groups-limit-low\": [\n      \"groups\",\n      \"limit-low\"\n    ],\n    \"groups-limit-high\": [\n      \"groups\",\n      \"limit-high\"\n    ],\n    \"state-default\": [\n      \"state\",\n      \"default\"\n    ],\n    \"state-xdg\": [\n      \"state\",\n      \"xdg\"\n    ],\n    \"state-override\": [\n      \"state\",\n      \"override\"\n    ],\n    \"state-recover\": [\n      \"state\",\n      \"recover\"\n    ],\n    \"state-live\": [\n      \"state\",\n      \"live\"\n    ],\n    \"state-missing-manifest\": [\n      \"state\",\n      \"missing-manifest\"\n    ],\n    \"state-inside\": [\n      \"state\",\n      \"inside\"\n    ],\n    \"marker-restart\": [\n      \"marker\",\n      \"restart\"\n    ],\n    \"marker-loop\": [\n      \"marker\",\n      \"loop\"\n    ],\n    \"marker-peak\": [\n      \"marker\",\n      \"peak\"\n    ],\n    \"profile-schema\": [\n      \"profile\",\n      \"schema\"\n    ],\n    \"back-sessions-absent\": [\n      \"dashboard_sessions\",\n      \"back\"\n    ],\n    \"cap-zero\": [\n      \"groups\",\n      \"cap-zero\"\n    ]\n  },\n  \"mutants\": {\n    \"unregistered-profile\": [\n      [\n        \"scripts/profile_resolver.sh\",\n        \"  repo:processEkrany:optional\\n  repo:processEkrany:remotes:optional\\n  repo:processEkrany:policyPath:optional\\n  repo:processEkrany:policyBlob:optional\\n  repo:processEkrany:modelFamily:optional\\n  repo:opsDashboard:optional\\n  repo:opsDashboard:stationRepo:optional\\n  repo:opsDashboard:stationSessions:optional\\n  repo:opsDashboard:projects:optional\\n  repo:opsDashboard:projects:mob:optional\\n  repo:opsDashboard:projects:mob:repo:optional\\n  repo:opsDashboard:projects:mob:tokens:optional\\n  repo:opsDashboard:projects:mob:sessions:optional\\n  repo:opsDashboard:projects:mob:pr:optional\\n  repo:opsDashboard:projects:back:optional\\n  repo:opsDashboard:projects:back:repo:optional\\n  repo:opsDashboard:projects:back:tokens:optional\\n  repo:opsDashboard:projects:back:sessions:optional\\n  repo:opsDashboard:projects:back:pr:optional\\n\",\n        \"\"\n      ],\n      [\n        \"profile-schema\"\n      ]\n    ],\n    \"fixed-screen-model\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"model:models[p.modelFamily]\",\n        \"model:'openai-codex/gpt-6.1-sol'\"\n      ],\n      [\n        \"screen-model\",\n        \"screen-family\"\n      ]\n    ],\n    \"fixed-screen-remote\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"policy.remotes.includes(remote)\",\n        \"['https://github.com/a3ka/Complior-mob.git'].includes(remote)\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-path\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"git('ls-tree', object, '--', policy.policyPath)\",\n        \"git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-blob\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"${policy.policyBlob}\",\n        \"${\\\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\\\"}\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"CAP_MOB=\\\"$(jq -r '.mob.cap' \\\"$_groups_file\\\")\\\"\",\n        \"CAP_MOB=3\"\n      ],\n      [\n        \"groups-caps\",\n        \"groups-limit-low\"\n      ]\n    ],\n    \"fixed-project\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"GRP_MOB_REPO=\\\"$(jq -r '.mob.repo' \\\"$_groups_file\\\")\\\"\",\n        \"GRP_MOB_REPO='Complior-mob'\"\n      ],\n      [\n        \"groups-mob\"\n      ]\n    ],\n    \"duplicate-groups\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and ([.[].repo]|unique|length)==3 \",\n        \" \"\n      ],\n      [\n        \"groups-duplicate\"\n      ]\n    ],\n    \"zero-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and .cap>=1 \",\n        \"\"\n      ],\n      [\n        \"cap-zero\"\n      ]\n    ],\n    \"phantom-back-session\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60\",\n        \"project_vedet = key == 'back' or (bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60)\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"fixed-back-label\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"CONFIG['projects'][key]['repo']\",\n        \"'a3ka/Complior-back'\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"fixed-dashboard-tokens\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('mob', txt)\",\n        \"txt.count('Complior-mob')\"\n      ],\n      [\n        \"dashboard-tokens\"\n      ]\n    ],\n    \"fixed-dashboard-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Complior-back')\"\n      ],\n      [\n        \"dashboard-back-tokens\",\n        \"dashboard-back-renamed\",\n        \"dashboard-back-legacy-negative\"\n      ]\n    ],\n    \"fixed-dashboard-probe-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Service-Q')\"\n      ],\n      [\n        \"dashboard-back-renamed\"\n      ]\n    ],\n    \"fixed-dashboard-pr\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"p['repo'] for p in CONFIG['projects'].values() if p['pr']\",\n        \"'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']\"\n      ],\n      [\n        \"dashboard-repos\"\n      ]\n    ],\n    \"tmp-state\": [\n      [\n        \"scripts/lib_agent_state.sh\",\n        \"${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}\",\n        \"${TMPDIR:-/tmp}\"\n      ],\n      [\n        \"state-default\",\n        \"state-override\"\n      ]\n    ],\n    \"no-recovery\": [\n      [\n        \"scripts/spawn_agent.sh\",\n        \"if [ \\\"$recover\\\" = 1 ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\",\n        \"if [ \\\"$recover\\\" = never ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\"\n      ],\n      [\n        \"state-recover\"\n      ]\n    ],\n    \"legacy-loop\": [\n      [\n        \"ops/server/user/orch-loop\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-loop\"\n      ]\n    ],\n    \"legacy-peak\": [\n      [\n        \"ops/server/root/orch-peak\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-peak\"\n      ]\n    ]\n  }\n}\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
   },
   {
-    "name": "Wiring",
+    "name": "Format",
     "argv": [
       "bash",
-      "scripts/check_provodka.sh",
-      "--grammar",
-      ".",
-      "contracts/234-vynos-zashityh-znachenij.md"
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--sintaksis"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 0,
     "rc": 0,
-    "seconds": 0.114,
-    "stdout": "",
-    "stderr": ""
+    "seconds": 0.418,
+    "stdout": "FORMAT 0 CATALOG 0 CELLS 39 STABS 19 LINKS 24\n",
+    "stderr": "",
+    "observations": [
+      "CELLS 39 STABS 19 LINKS 24"
+    ],
+    "matched": true
   },
   {
-    "name": "Pre-critic",
+    "name": "Cap-zero-honest",
     "argv": [
       "bash",
-      "scripts/pre_critic.sh",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
       "--repo",
       ".",
-      "contracts/234-vynos-zashityh-znachenij.md"
+      "--cell",
+      "cap-zero"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 0,
     "rc": 0,
-    "seconds": 328.355,
-    "stdout": "КРИТИК: дверь зелёная\n",
-    "stderr": "  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=3\n  ok   гейт трека: \n  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)\n  ok   модель угроз красна\n  ok   потолки красны\n  ok   проводка красна\n  ok   сдаточный лист красен\n"
+    "seconds": 0.195,
+    "stdout": "OK cap-zero\nKLETKI 1 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      "OK cap-zero",
+      "KLETKI 1 KRASNYH 0"
+    ],
+    "matched": true
   },
   {
-    "name": "Sdacha",
+    "name": "Equivalent-controls",
     "argv": [
-      "bash",
-      "scripts/check_sdacha.sh",
-      ".",
-      "contracts/234-vynos-zashityh-znachenij.md",
-      "--run"
+      "python3",
+      "-B",
+      "fixtures/workshop_project/vynos_znachenij_234/corrections.py",
+      "--sessions-equivalent"
     ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
     "expected": 0,
     "rc": 0,
-    "seconds": 352.698,
-    "stdout": "СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=4)\n",
-    "stderr": ""
+    "seconds": 1.21,
+    "stdout": "DASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nEQUIVALENT_CONTROLS 3 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      "EQUIVALENT_CONTROLS 3 KRASNYH 0"
+    ],
+    "matched": true
+  },
+  {
+    "name": "Cap-zero-mutant",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--repo",
+      ".",
+      "--cell",
+      "cap-zero"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 1,
+    "rc": 1,
+    "seconds": 0.307,
+    "stdout": "RED cap-zero\nKLETKI 1 KRASNYH 1\n",
+    "stderr": "",
+    "observations": [
+      "RED cap-zero",
+      "KLETKI 1 KRASNYH 1"
+    ],
+    "matched": true
+  },
+  {
+    "name": "Cap-zero-restored",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--repo",
+      ".",
+      "--cell",
+      "cap-zero"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.209,
+    "stdout": "OK cap-zero\nKLETKI 1 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      "OK cap-zero",
+      "KLETKI 1 KRASNYH 0"
+    ],
+    "matched": true
+  },
+  {
+    "name": "104",
+    "argv": [
+      "bash",
+      "fixtures/_krasnye_104.sh"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 8.139,
+    "stdout": "стаб-пак: 17/17 поймано\n— battery_stubs.sh: rc=0\nok 1-evil-tolko-proekt got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: evil\"}\nok 2-architect-tolko-ustanovka got=undefined\nok 3-adversary-tolko-ustanovka got=undefined\nok 4-critic-oba got=undefined\nok 5-task-default got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nслучаев 5, провалено 0\nok 1-evil-tolko-proekt got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: evil\"}\nok 2-architect-tolko-ustanovka got=undefined\nok 3-adversary-tolko-ustanovka got=undefined\nok 4-critic-oba got=undefined\nok 5-task-default got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nслучаев 5, провалено 0\nok 1-evil-tolko-proekt got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: evil\"}\nok 2-architect-tolko-ustanovka got=undefined\nok 3-adversary-tolko-ustanovka got=undefined\nok 4-critic-oba got=undefined\nok 5-task-default got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nслучаев 5, провалено 0\nЗЕЛЕНО: red_huk_alfavit_ustanovki\n— red_huk_alfavit_ustanovki.sh: rc=0\nok 1-critic got={\"block\":true,\"reason\":\"ОТКАЗ: конфиг установленного харнеса не читается: /tmp/dev-harness-verify/zashchita-104-nocfg-1292829-12471/inst/config/agent_models.json\"}\nok 2-scout got={\"block\":true,\"reason\":\"ОТКАЗ: конфиг установленного харнеса не читается: /tmp/dev-harness-verify/zashchita-104-nocfg-1292829-12471/inst/config/agent_models.json\"}\nok 3-other-tool got=undefined\nслучаев 3, провалено 0\nok 1-critic got={\"block\":true,\"reason\":\"ОТКАЗ: конфиг установленного харнеса не читается: /tmp/dev-harness-verify/zashchita-104-nocfg-1292829-12471/inst/config/agent_models.json\"}\nok 2-scout got={\"block\":true,\"reason\":\"ОТКАЗ: конфиг установленного харнеса не читается: /tmp/dev-harness-verify/zashchita-104-nocfg-1292829-12471/inst/config/agent_models.json\"}\nok 3-other-tool got=undefined\nслучаев 3, провалено 0\nЗЕЛЕНО: red_huk_bez_ustanovochnogo_konfiga\n— red_huk_bez_ustanovochnogo_konfiga.sh: rc=0\nok 1-task-default got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nok 2-flat-m1 got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: m1\"}\nok 3-flat-sonic got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: sonic\"}\nok 4-batch-one-bad got={\"block\":true,\"reason\":\"ОТКАЗ: тип агента вне алфавита: sonic\"}\nok 5-batch-task-first got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nok 6-critic got=undefined\nok 6-adversary got=undefined\nok 6-reviewer got=undefined\nok 6-arbiter got=undefined\nok 6-architect got=undefined\nok 6-implementer got=undefined\nok 6-scout got=undefined\nok 7-other-tool got=undefined\nok 8a-broken-string got={\"block\":true,\"reason\":\"ОТКАЗ: спавн-страж сломан (fail-closed, Н-270)\"}\nok 8b-tasks-not-array got={\"block\":true,\"reason\":\"ОТКАЗ: спавн-страж сломан (fail-closed, Н-270)\"}\nok 8c-element-not-object got={\"block\":true,\"reason\":\"ОТКАЗ: спавн-страж сломан (fail-closed, Н-270)\"}\nok 8d-agent-not-string got={\"block\":true,\"reason\":\"ОТКАЗ: спавн-страж сломан (fail-closed, Н-270)\"}\nok 9-flat-no-agent got={\"block\":true,\"reason\":\"ОТКАЗ: спавн без явного agent: task\"}\nслучаев 18, провалено 0\nЗЕЛЕНО: red_huk_task_spavna\n— red_huk_task_spavna.sh: rc=0\nЗЕЛЕНО: red_judge_gate_svidetelstvo_sudi\n— red_judge_gate_svidetelstvo_sudi.sh: rc=0\nЗЕЛЕНО: red_sud_model_dver_spavna\n— red_sud_model_dver_spavna.sh: rc=0\nЗЕЛЕНО: red_sud_model_materializatsija\n— red_sud_model_materializatsija.sh: rc=0\nклеток просмотрено: 6\nИТОГ 104: rc=0\n",
+    "stderr": "— t104-m1 пойман (red_huk_task_spavna.sh)\n— t104-m2 пойман (red_huk_task_spavna.sh)\n— t104-m3 пойман (red_huk_task_spavna.sh)\n— t104-m4 пойман (red_huk_task_spavna.sh)\n— t104-m5 пойман (red_huk_alfavit_ustanovki.sh)\n— t104-m6 пойман (red_huk_bez_ustanovochnogo_konfiga.sh)\n— t104-m7 пойман (red_sud_model_dver_spavna.sh)\n— t104-m8 пойман (red_sud_model_materializatsija.sh)\n— t104-m9 пойман (red_sud_model_materializatsija.sh)\n— t104-m10 пойман (red_sud_model_materializatsija.sh)\n— t104-m11 пойман (red_judge_gate_svidetelstvo_sudi.sh)\n— t104-m12 пойман (red_huk_alfavit_ustanovki.sh)\n— t104-m13 пойман (red_huk_bez_ustanovochnogo_konfiga.sh)\n— t104-m14 пойман (red_sud_model_dver_spavna.sh)\n— t104-m15 пойман (red_sud_model_materializatsija.sh)\n— t104-m16 пойман (red_judge_gate_svidetelstvo_sudi.sh)\n— t104-m17 пойман (red_sud_model_materializatsija.sh)\n",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "140",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 122.599,
+    "stdout": "CASE b01-paket-dva-predmeta ok\nCASE b02-dubl-v-pakete ok\nCASE b03-smeshannyj-otkat ok\nCASE b04-gonka-dva-protsessa ok\nCASE b05-izolirovannyj-invariant ok\nCASE b06-paket-rabochij-plus-scout ok\nCASE b07-paket-izolirovan-otkat ok\nCASE b08-paket-fakt-kazhdogo-itema ok\nCASE b09-otkat-bez-fajla-ucheta ok\nCASE g01-prefiks-kollizija ok\nCASE g02-dve-stroki-subject ok\nCASE g03-tab-v-imeni ok\nCASE g04-bityj-vhod ok\nCASE g05-samo-prolozhenie ok\nCASE g06-podstroka-pina ok\nCASE k03b01-profil-dangl-symlink ok\nCASE k03b02-profil-cikl-symlink ok\nCASE k03b03-profil-katalog ok\nCASE k03b04-profil-symlink-na-katalog ok\nCASE k03b05-profil-bez-prav ok\nCASE k03b06-profil-valid-symlink-pauza ok\nCASE k03b07-profil-valid-symlink-bez-pauzy ok\nCASE n01-registry-dangling ok\nCASE n02-registry-cycle ok\nCASE n03-registry-external-symlink ok\nCASE n04-parent-dangling ok\nCASE n05-parent-cycle ok\nCASE n06-pause-dangling ok\nCASE n07-pause-cycle ok\nCASE n08-pause-directory ok\nCASE n09-pause-chmod000 ok\nCASE n10-registry-dir-chmod000 ok\nCASE n11-registry-empty-string ok\nCASE n12-registry-number ok\nCASE n13-registry-array ok\nCASE n14-registry-dotdot ok\nCASE n15-registry-absolute-outside ok\nCASE n16-contracts-dangling ok\nCASE n17-profile-dangling ok\nCASE n18-profile-invalid-json ok\nCASE n19-profile-without-workflowpaths ok\nCASE n20-race-chitaem-potom-ischez ok\nCASE n21-registry-regular-file ok\nCASE n22-pause-external-empty ok\nCASE n23-pause-external-paused ok\nCASE o01-pauza-bound ok\nCASE o01-pauza-code ok\nCASE o01-pauza-object ok\nCASE o01-pauza-once ok\nCASE o01-pauza-subject ok\nCASE o02-neotmenjaemyj-avtor_eshcho_rabotaet ok\nCASE o02-neotmenjaemyj-dubl_v_pakete ok\nCASE o02-neotmenjaemyj-ne_izolirovan ok\nCASE o02-neotmenjaemyj-rabochij_zhiv ok\nCASE o02-neotmenjaemyj-sudja_zhiv ok\nCASE o02-neotmenjaemyj-zanyato_resheniem ok\nCASE o03-peredacha_nedostoverna-code ok\nCASE o03-peredacha_nedostoverna-object ok\nCASE o03-peredacha_nedostoverna-once ok\nCASE o03-peredacha_nedostoverna-subject ok\nCASE o03-peredacha_remote-code ok\nCASE o03-peredacha_remote-object ok\nCASE o03-peredacha_remote-once ok\nCASE o03-peredacha_remote-subject ok\nCASE o04-risk-default-critic-0 ok\nCASE o04-risk-default-reviewer-0 ok\nCASE o04-risk-default-reviewer-1 ok\nCASE p01-produktovyj-start ok\nCASE p02-produktovyj-object-chuzhoj ok\nCASE p03-peredacha-zapis ok\nCASE p04-produkt-bez-kontrakta ok\nCASE p05-frozen-riskovyj ok\nCASE p06-frozen-ne-main-ne-latest ok\nCASE p07-kontrakt-kandidata-prioritet ok\nCASE p08-kontrakt-kandidata-isporchen ok\nCASE p09-frozen-net ok\nCASE p10-frozen-podmenen ok\nCASE p11-avtor-produkta-chuzhoj ok\nCASE p12-remote-produkta-chuzhoj ok\nCASE p13-tip-produkta-sdvinut ok\nCASE p14-pustoj-rezultat ok\nCASE p15-start-ne-tot ok\nCASE p16-svidetelstvo-ne-opublikovano ok\nCASE p17-svidetelstvo-ne-orchestrator ok\nCASE p18-avtor-ne-sdal ok\nCASE p19-zhivoj-sudja ok\nCASE p20-pravka-ucheta ok\nCASE p21-pustoj-start-ne-peredacha ok\nCASE p22-povtornyj-sud ok\nCASE p23-release-ne-menjaet-object ok\nCASE p24-receipt-schema ok\nCASE p25-uchet-start-podmenen ok\nCASE p26-frozen-ne-po-reestru ok\nCASE p27-paket-frozen-otkat ok\nCASE p28-frozen-derevo-protivorechivo ok\nCASE p29-net-svidetelstva ok\nCASE p30-pravka-nositelya-posle-peredachi ok\nCASE p31-verdikt-posle-peredachi ok\nCASE p32-frozen-obychnyj-object-riskovyj ok\nCASE p33-peredacha-nepustogo-merge ok\nCASE p34-produkt-riskovyj-stancija-obychnyj ok\nCASE p35-produkt-obychnyj-stancija-riskovaja ok\nCASE p36-produkt-frozen-commit-podmenen ok\nCASE p37-produkt-pin-net ok\nCASE p38-legacy-prjamoj-obychnyj ok\nCASE p39-legacy-prjamoj-konflikt ok\nCASE p40-legacy-prjamoj-riskovyj ok\nCASE p41-legacy-peredannyj-obychnyj ok\nCASE p42-legacy-peredannyj-konflikt ok\nCASE p43-legacy-peredannyj-riskovyj ok\nCASE p44-legacy-prjamoj-net-zapisi ok\nCASE p45-legacy-peredannyj-net-zapisi ok\nCASE p46-legacy-stancija-obychnyj ok\nCASE p47-legacy-stancija-riskovyj ok\nCASE p48-override-peredacha-schema ok\nCASE q01-verdikt-ne-sdvigaet-object ok\nCASE q02-tip-verdikta-ne-novyj-object ok\nCASE q03-smeshannyj-kommit ok\nCASE q04-kod-izmenen-i-vozvrashchen ok\nCASE q05-chuzhoj-predmet ok\nCASE q06-chuzhoj-avtor ok\nCASE q07-dva-object ok\nCASE q08-symlink ok\nCASE q09-merge ok\nCASE q10-povtor-roli ok\nCASE q11-object-tolko-chitaet ok\nCASE q12-ne-predok ok\nCASE q13-novyj-kod ok\nCASE q14-chuzhoj-object-v-seredine ok\nCASE q15-ispolnimyj-verdikt ok\nCASE q16-pustoj-kommit ok\nCASE q17-object-predydushchego-verdikta ok\nCASE q18-object-root-resolver ok\nCASE q19-pustoj-finalnyj-tip ok\nCASE q20-pustoj-finalnyj-merge ok\nCASE q21-runtime-source-md ok\nCASE q22-runtime-python-md ok\nCASE q23-runtime-chestnyj-ekvivalent ok\nCASE q24-nepustoj-finalnyj-merge ok\nCASE q25-verdikt-i-review ok\nCASE q26-review-i-postoronnij-put ok\nCASE q27-review-symlink ok\nCASE q28-review-bez-verdikta ok\nCASE q29-stancija-frozen-obychnyj-object-riskovyj ok\nCASE q30-stancija-frozen-riskovyj-object-obychnyj ok\nCASE q31-stancija-frozen-net ok\nCASE r01-reestr-profil-obychnyj ok\nCASE r02-reestr-profil-riskovyj ok\nCASE r03-reestr-bez-profilja ok\nCASE r04-pauza-profil-svoj ok\nCASE r05-pauza-profil-chuzhoj ok\nCASE r06-pauza-shtatnyj-svoj ok\nCASE r07-pauza-shtatnyj-chuzhoj ok\nCASE r08-pauza-bez-profilja-svoj ok\nCASE r09-pauza-bez-profilja-chuzhoj ok\nCASE r11-noauthor-reviewer ok\nCASE r12-noauthor-adversary ok\nCASE r13-noauthor-critic ok\nCASE r14-profile-broken-pauza ok\nCASE r15-profile-broken-bez-pauzy ok\nCASE r16-override-dubl-extra ok\nCASE r17-override-dubl-object ok\nCASE r18-kontrakty-profil-obychnyj ok\nCASE r19-kontrakty-profil-riskovyj ok\nCASE s01-sudja-posle-yield ok\nCASE s02-kritik-pri-zhivom-rabochem ok\nCASE s03-object-rashoditsja ok\nCASE s04-object-net ok\nCASE s05-vtoroj-sudja-zhiv ok\nCASE s06-object-uzhe-suzhen ok\nCASE s07-ispravitelnyj-novyj-object ok\nCASE s08-rabochego-net ok\nCASE s09-adv-do-rev ok\nCASE s10-adv-do-rev-zakryt ok\nCASE s11-obychnyj-bez-adv ok\nCASE s12-vetka-nedostupna ok\nCASE s13-klass-riska-net ok\nCASE s14-pin-rashozhdenie ok\nCASE s22-avtor-zhiv-bez-zamka ok\nCASE s23-klass-riska-konflikt-ab ok\nCASE s24-klass-riska-konflikt-ba ok\nCASE s25-klass-riska-net-stroki-vo-vtorom ok\nCASE s26-klass-riska-dva-soglasny-riskovye ok\nCASE s27-klass-riska-dva-soglasny-obychnye ok\nCASE s28-klass-riska-shest-fajlov ok\nCASE s29-klass-riska-realnaja-116 ok\nCASE s30-klass-riska-realnaja-139 ok\nCASE s31-klass-riska-realnaja-140 ok\nCASE s32-klass-riska-realnaja-118 ok\nCASE s33-klass-riska-dve-deklaracii-odinakovye ok\nCASE s34-klass-riska-upominanie-bez-deklaracii ok\nCASE s35-klass-riska-vne-alfavita ok\nCASE s36-klass-riska-simlink ok\nCASE s37-klass-riska-citata-shablona ok\nCASE s38-sudja-posle-session-exit ok\nCASE s39-main-riskovyj-kandidat-obychnyj ok\nCASE s40-main-obychnyj-kandidat-riskovyj ok\nCASE s41-kandidat-bez-stroki ok\nCASE s42-risk-legacy-blob-kandidata ok\nCASE s43-klass-iz-dereva-ne-gryazi ok\nCASE s44-klass-otkaz-bez-starta ok\nCASE s45-sudja-izolirovan-ne-trebuetsja ok\nCASE s46-sudja-start-fakt-istina ok\nCASE s47-sudja-start-fakt-lozh ok\nCASE u01-uchet-svod ok\nCASE u02-uchet-pust ok\nCASE u03-chtenie-ne-sozdaet-uchet ok\nCASE u04-pervyj-release-sozdaet-uchet ok\nCASE u05-release-proverjaet-do-snjatija ok\nCASE w01-pervyj-rabochij ok\nCASE w02-vtoroj-rabochij-zhiv ok\nCASE w03-posle-yield-novyj-rabochij ok\nCASE w04-dubl-posle-restarta ok\nCASE w04b-gluboko-broshennyj ok\nCASE w05-osvobodit-broshennyj ok\nCASE w06-osvobodit-zhivoj ok\nCASE w07-subject-net ok\nCASE w08-subject-vne-grammatiki ok\nCASE w09-imja-net ok\nCASE w10-pauza ok\nCASE w11-scout-propusk ok\nCASE w12-arbiter-propusk ok\nCASE w13-limit-harness ok\nCASE w14-limit-mob-tri-ok ok\nCASE w15-limit-mob-chetyre ok\nCASE w16-limit-slovo ok\nCASE w17-limit-done-osvobozhdaet ok\nCASE w18-limit-pauza-osvobozhdaet ok\nCASE w19-gruppa-iz-pina ok\nCASE w20-limit-harness-tri-ok ok\nCASE w21-limit-back-tri-ok ok\nCASE w22-limit-back-chetyre ok\nCASE w23-posle-session-exit-novyj-rabochij ok\nCASE w24-session-exit-signal-ne-sdacha ok\nCASE w25-poddelnyj-marker-ne-sdacha ok\nCASE w26-rabochij-bez-isolated ok\nCASE w27-rabochij-isolated-lozh ok\nCASE w28-rabochij-isolated-slovo-v-tekste ok\nCASE w29-rabochij-isolated-stroka ok\nCASE w30-rabochij-start-s-faktom ok\nCASE w31-otkaz-bez-fajla-ucheta ok\nCASE w32-pervyj-start-sozdaet-uchet ok\nCASE w33-neobychnyj-uchet-do-zanjatija ok\nCASE w34-uchet-prava-zapisi ok\nCASE r10-sh2-bez-literalov ok\nSUBJEKT: /home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo/scripts/zamok_predmeta.sh\nSTANCIONNYE: 45 клеток интеграции хука (p01-p20,m01; параметры p10/p15/p16/p17/p18/p19, osi.md) — команда приёмки bash /home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo/fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh\nKLETKI 245 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "161",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/proektnaja_raskladka_161/red_proektnaja_raskladka_161.sh",
+      "--repo",
+      "."
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 37.612,
+    "stdout": "",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "997",
+    "argv": [
+      "bash",
+      "fixtures/ops_server/orch_loop_997/probe.sh",
+      "--cases"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 48.229,
+    "stdout": "SUBJECT {\"case\": \"marker_removed\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash_1\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash_137\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"scope_refused\", \"identity\": \"same\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"scope_refused_137\", \"identity\": \"same\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"second_refused\", \"identity\": \"same\", \"rc\": 1, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"duplicate\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"duplicate_mark\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"duplicate_log\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_held\", \"identity\": \"same\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 0, \"errors\": []}\nSUBJECT {\"case\": \"lock_before_update\", \"identity\": \"same\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 0, \"errors\": []}\nSUBJECT {\"case\": \"bounded\", \"identity\": \"same\", \"rc\": 3, \"second_rc\": null, \"starts\": 3, \"scope_calls\": 3, \"errors\": []}\nSUBJECT {\"case\": \"clean_exit\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_transition\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"delayed_receipt\", \"identity\": \"same\", \"rc\": 0, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_after_death\", \"identity\": \"same\", \"rc\": -9, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"marker_removed\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash_1\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"removed_crash_137\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"scope_refused\", \"identity\": \"other\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"scope_refused_137\", \"identity\": \"other\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"second_refused\", \"identity\": \"other\", \"rc\": 1, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"duplicate\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"duplicate_mark\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"duplicate_log\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": 1, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_held\", \"identity\": \"other\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 0, \"errors\": []}\nSUBJECT {\"case\": \"lock_before_update\", \"identity\": \"other\", \"rc\": 1, \"second_rc\": null, \"starts\": 0, \"scope_calls\": 0, \"errors\": []}\nSUBJECT {\"case\": \"bounded\", \"identity\": \"other\", \"rc\": 3, \"second_rc\": null, \"starts\": 3, \"scope_calls\": 3, \"errors\": []}\nSUBJECT {\"case\": \"clean_exit\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_transition\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 2, \"scope_calls\": 2, \"errors\": []}\nSUBJECT {\"case\": \"delayed_receipt\", \"identity\": \"other\", \"rc\": 0, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\nSUBJECT {\"case\": \"lock_after_death\", \"identity\": \"other\", \"rc\": -9, \"second_rc\": null, \"starts\": 1, \"scope_calls\": 1, \"errors\": []}\n997 observed=34 mismatches=0\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "080",
+    "argv": [
+      "bash",
+      "fixtures/_krasnye_080.sh"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 20.231,
+    "stdout": "  stab-s9: caught (s_rc=0 c_rc=1)\n  diff-s9: green (clean stub на чистом входе rc=0)\n── честная часть (real subjects) ──\n\nстаб-пак: 9/9 поймано, диффпроба 9/9\nчестная часть: 31/31 зелёная\nитог 080-батареи: предъявлений стабы 9/9 + дифф 9/9 + честные 31/31\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "074",
+    "argv": [
+      "bash",
+      "fixtures/_krasnye_074.sh"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 5.334,
+    "stdout": "честная часть (субъект /home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-xg0fm02c/repo/ops/server/install.sh):\n  станция: 9/9 побайтно совпали (живая сверка)\n  k1b: субъект отказался на испорченной записи (interposer испортил записей: 1)\nчестная часть: 7/7 зелёная\n  стаб s1 пойман (вход cell_k3)\n  стаб s2 пойман (вход cell_k4)\n  стаб s3 пойман (вход cell_k1)\n  стаб s4 пойман (вход cell_k1)\n  стаб s7 пойман (вход cell_k1b)\n  стаб s5 пойман (вход cell_k6)\n  стаб s6 пойман (вход cell_k7)\nстаб-пак: 7/7 поймано, диффпроба: 7/7\n  диффпроба: юниты 196, объявленные в ARTIFACTS_UNITS, зелёные на к5 (биекция №2)\n  посторонний юнит красен по имени: биекция №2 не ослаблена (UNITS ∪ ARTIFACTS_UNITS)\n  стаб s8 пойман (вход cell_k5, биекция №2): комментарий — не объявление\nбиекция №2: честная-196 зелёная 1/1, посторонний красный 1/1\n  канал cp: честный отказался, ленивый пойман\n  канал cat: честный отказался, ленивый пойман\n  канал install: честный отказался, ленивый пойман\n  канал tee: честный отказался, ленивый пойман\n  канал dd: честный отказался, ленивый пойман\n  канал python3: честный отказался, ленивый пойман\nк1b-каналы: честные 6/6, ленивые пойманы 6/6\nитог 074: красных клеток=0 стабы=8/8\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "Production-unchanged",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code",
+      "4049723533017e014730c82ee2ac57c15c884e8c",
+      "--",
+      "scripts/",
+      "ops/"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.008,
+    "stdout": "",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "Clone-repair",
+    "argv": [
+      "git",
+      "clone",
+      "--quiet",
+      "--no-hardlinks",
+      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m",
+      "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-wi2lruun/repo"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 4.275,
+    "stdout": "",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "Stabs-repaired",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--stabs"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-wi2lruun/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 94.115,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED cap-zero\nLINK zero-cap cap-zero RED\nDASHBOARD_SESSION absent RED\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale RED\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed RED\nRED back-sessions-absent\nLINK phantom-back-session back-sessions-absent RED\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present RED\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed RED\nDASHBOARD_SESSION removed OK\nRED back-sessions-absent\nLINK fixed-back-label back-sessions-absent RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-back-tokens\nLINK fixed-dashboard-back dashboard-back-tokens RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-back dashboard-back-renamed RED\nRED dashboard-back-legacy-negative\nLINK fixed-dashboard-back dashboard-back-legacy-negative RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-probe-back dashboard-back-renamed RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 19 SVJAZI 24 ZHIVYH 0\n",
+    "stderr": "",
+    "observations": [
+      "STABY 19 SVJAZI 24 ZHIVYH 0"
+    ],
+    "matched": true
+  },
+  {
+    "name": "Catalog-repaired",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--catalog"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-wi2lruun/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.117,
+    "stdout": "{\n  \"cells\": {\n    \"screen-model\": [\n      \"screen\",\n      \"model\"\n    ],\n    \"screen-family\": [\n      \"screen\",\n      \"family\"\n    ],\n    \"screen-remote\": [\n      \"screen\",\n      \"remote\"\n    ],\n    \"screen-ssh\": [\n      \"screen\",\n      \"ssh\"\n    ],\n    \"screen-scp\": [\n      \"screen\",\n      \"scp\"\n    ],\n    \"screen-foreign\": [\n      \"screen\",\n      \"foreign\"\n    ],\n    \"screen-oldmodel\": [\n      \"screen\",\n      \"oldmodel\"\n    ],\n    \"screen-missing\": [\n      \"screen\",\n      \"missing\"\n    ],\n    \"screen-badblob\": [\n      \"screen\",\n      \"badblob\"\n    ],\n    \"screen-ordinary\": [\n      \"screen\",\n      \"ordinary\"\n    ],\n    \"dashboard-tokens\": [\n      \"dashboard\",\n      \"tokens\"\n    ],\n    \"dashboard-repos\": [\n      \"dashboard\",\n      \"repos\"\n    ],\n    \"dashboard-project-session\": [\n      \"dashboard\",\n      \"project-session\"\n    ],\n    \"dashboard-plan\": [\n      \"dashboard\",\n      \"plan\"\n    ],\n    \"dashboard-default-file\": [\n      \"dashboard\",\n      \"default-file\"\n    ],\n    \"dashboard-back-tokens\": [\n      \"dashboard\",\n      \"back-tokens\"\n    ],\n    \"dashboard-back-renamed\": [\n      \"dashboard\",\n      \"back-renamed\"\n    ],\n    \"dashboard-back-legacy-negative\": [\n      \"dashboard\",\n      \"back-legacy-negative\"\n    ],\n    \"groups-caps\": [\n      \"groups\",\n      \"caps\"\n    ],\n    \"groups-harness\": [\n      \"groups\",\n      \"harness\"\n    ],\n    \"groups-mob\": [\n      \"groups\",\n      \"mob\"\n    ],\n    \"groups-back\": [\n      \"groups\",\n      \"back\"\n    ],\n    \"groups-bad\": [\n      \"groups\",\n      \"bad\"\n    ],\n    \"groups-duplicate\": [\n      \"groups\",\n      \"duplicate\"\n    ],\n    \"groups-limit-low\": [\n      \"groups\",\n      \"limit-low\"\n    ],\n    \"groups-limit-high\": [\n      \"groups\",\n      \"limit-high\"\n    ],\n    \"state-default\": [\n      \"state\",\n      \"default\"\n    ],\n    \"state-xdg\": [\n      \"state\",\n      \"xdg\"\n    ],\n    \"state-override\": [\n      \"state\",\n      \"override\"\n    ],\n    \"state-recover\": [\n      \"state\",\n      \"recover\"\n    ],\n    \"state-live\": [\n      \"state\",\n      \"live\"\n    ],\n    \"state-missing-manifest\": [\n      \"state\",\n      \"missing-manifest\"\n    ],\n    \"state-inside\": [\n      \"state\",\n      \"inside\"\n    ],\n    \"marker-restart\": [\n      \"marker\",\n      \"restart\"\n    ],\n    \"marker-loop\": [\n      \"marker\",\n      \"loop\"\n    ],\n    \"marker-peak\": [\n      \"marker\",\n      \"peak\"\n    ],\n    \"profile-schema\": [\n      \"profile\",\n      \"schema\"\n    ],\n    \"back-sessions-absent\": [\n      \"dashboard_sessions\",\n      \"back\"\n    ],\n    \"cap-zero\": [\n      \"groups\",\n      \"cap-zero\"\n    ]\n  },\n  \"mutants\": {\n    \"unregistered-profile\": [\n      [\n        \"scripts/profile_resolver.sh\",\n        \"  repo:processEkrany:optional\\n  repo:processEkrany:remotes:optional\\n  repo:processEkrany:policyPath:optional\\n  repo:processEkrany:policyBlob:optional\\n  repo:processEkrany:modelFamily:optional\\n  repo:opsDashboard:optional\\n  repo:opsDashboard:stationRepo:optional\\n  repo:opsDashboard:stationSessions:optional\\n  repo:opsDashboard:projects:optional\\n  repo:opsDashboard:projects:mob:optional\\n  repo:opsDashboard:projects:mob:repo:optional\\n  repo:opsDashboard:projects:mob:tokens:optional\\n  repo:opsDashboard:projects:mob:sessions:optional\\n  repo:opsDashboard:projects:mob:pr:optional\\n  repo:opsDashboard:projects:back:optional\\n  repo:opsDashboard:projects:back:repo:optional\\n  repo:opsDashboard:projects:back:tokens:optional\\n  repo:opsDashboard:projects:back:sessions:optional\\n  repo:opsDashboard:projects:back:pr:optional\\n\",\n        \"\"\n      ],\n      [\n        \"profile-schema\"\n      ]\n    ],\n    \"fixed-screen-model\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"model:models[p.modelFamily]\",\n        \"model:'openai-codex/gpt-6.1-sol'\"\n      ],\n      [\n        \"screen-model\",\n        \"screen-family\"\n      ]\n    ],\n    \"fixed-screen-remote\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"policy.remotes.includes(remote)\",\n        \"['https://github.com/a3ka/Complior-mob.git'].includes(remote)\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-path\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"git('ls-tree', object, '--', policy.policyPath)\",\n        \"git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-blob\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"${policy.policyBlob}\",\n        \"${\\\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\\\"}\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"CAP_MOB=\\\"$(jq -r '.mob.cap' \\\"$_groups_file\\\")\\\"\",\n        \"CAP_MOB=3\"\n      ],\n      [\n        \"groups-caps\",\n        \"groups-limit-low\"\n      ]\n    ],\n    \"fixed-project\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"GRP_MOB_REPO=\\\"$(jq -r '.mob.repo' \\\"$_groups_file\\\")\\\"\",\n        \"GRP_MOB_REPO='Complior-mob'\"\n      ],\n      [\n        \"groups-mob\"\n      ]\n    ],\n    \"duplicate-groups\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and ([.[].repo]|unique|length)==3 \",\n        \" \"\n      ],\n      [\n        \"groups-duplicate\"\n      ]\n    ],\n    \"zero-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and .cap>=1 \",\n        \"\"\n      ],\n      [\n        \"cap-zero\"\n      ]\n    ],\n    \"phantom-back-session\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"for s in ('бэкенд', 'харнесс', 'mob'):\",\n        \"print(f\\\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\\\")\\nfor s in ('харнесс', 'mob'):\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"fixed-back-label\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"CONFIG['projects'][key]['repo']\",\n        \"'a3ka/Complior-back'\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"fixed-dashboard-tokens\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('mob', txt)\",\n        \"txt.count('Complior-mob')\"\n      ],\n      [\n        \"dashboard-tokens\"\n      ]\n    ],\n    \"fixed-dashboard-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Complior-back')\"\n      ],\n      [\n        \"dashboard-back-tokens\",\n        \"dashboard-back-renamed\",\n        \"dashboard-back-legacy-negative\"\n      ]\n    ],\n    \"fixed-dashboard-probe-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Service-Q')\"\n      ],\n      [\n        \"dashboard-back-renamed\"\n      ]\n    ],\n    \"fixed-dashboard-pr\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"p['repo'] for p in CONFIG['projects'].values() if p['pr']\",\n        \"'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']\"\n      ],\n      [\n        \"dashboard-repos\"\n      ]\n    ],\n    \"tmp-state\": [\n      [\n        \"scripts/lib_agent_state.sh\",\n        \"${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}\",\n        \"${TMPDIR:-/tmp}\"\n      ],\n      [\n        \"state-default\",\n        \"state-override\"\n      ]\n    ],\n    \"no-recovery\": [\n      [\n        \"scripts/spawn_agent.sh\",\n        \"if [ \\\"$recover\\\" = 1 ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\",\n        \"if [ \\\"$recover\\\" = never ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\"\n      ],\n      [\n        \"state-recover\"\n      ]\n    ],\n    \"legacy-loop\": [\n      [\n        \"ops/server/user/orch-loop\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-loop\"\n      ]\n    ],\n    \"legacy-peak\": [\n      [\n        \"ops/server/root/orch-peak\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-peak\"\n      ]\n    ]\n  }\n}\n",
+    "stderr": "",
+    "observations": [],
+    "matched": true
+  },
+  {
+    "name": "Format-repaired",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--sintaksis"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tac272a35a/m/tmp/accept234-v2-wi2lruun/repo",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.757,
+    "stdout": "FORMAT 0 CATALOG 0 CELLS 39 STABS 19 LINKS 24\n",
+    "stderr": "",
+    "observations": [
+      "CELLS 39 STABS 19 LINKS 24"
+    ],
+    "matched": true
   }
 ]
