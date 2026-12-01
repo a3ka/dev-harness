@@ -284,6 +284,17 @@ USAGE
 otp()  { printf 'ОТКАЗ: %s: %s\n' "$1" "$2" >&2; exit 1; }
 skip() { printf 'NOT_IMPLEMENTED: %s\n' "$1" >&2; exit 2; }
 
+# ODIN-KLASS (контракт 171): общий class-check дверей. Правило (что считается
+# повтором класса, что его снимает) живёт ОДИН раз — в
+# scripts/lib_klass_nahodki.py; здесь только вызов шва. Шва в этой установке
+# нет — class-check в этой установке не стоит: спавн идёт дальше.
+klass171() {
+  local seam
+  seam="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_klass_nahodki.py" || return 0
+  [ -f "$seam" ] || return 0
+  python3 "$seam" --repo "$1" --sostojanie "$2" --role "$3"
+}
+
 # ── v8: предупреждение с записью и общая строка владельца ──────────────────
 # Слово владельца 21.11 12:06: отказ — только за реальный вред; остальное —
 # ПРЕДУПРЕЖДЕНИЕ с записью в учёт (rc 0, START пишется). Записи БУФЕРУЮТСЯ:
@@ -1451,6 +1462,18 @@ sudit() {
       dva)  otp BITYJ_VHOD "item $i: строк SUBJECT= больше одной" ;;
       *)    otp BITYJ_VHOD "item $i: SUBJECT вне грамматики [0-9]{3}" ;;
     esac
+    # klass171-spawn (контракт 171): общий class-check ДО замков, D11 и любого
+    # START — незакрытый повтор класса останавливает нового содержательного
+    # судью во всех предметах scope. Правило (что считается повтором, что его
+    # снимает) живёт ОДИН раз — в scripts/lib_klass_nahodki.py; здесь только
+    # вызов шва. Шва в этой установке нет — class-check не стоит, спавн идёт.
+    # Роль critic-sol — служебная роль харнеса (предзаморозочный гейт): судейской
+    # веткой не считается (172) и отказом класса не блокируется.
+    if [ "$in_j" -eq 1 ]; then
+      case "$agent" in
+        critic|adversary|reviewer) klass171 "$REPO" "$SOST" "$agent" || exit "$?" ;;
+      esac
+    fi
     if [ "$in_w" -eq 1 ]; then
       p="$(pin_iz "$task")"
       case "$p" in
