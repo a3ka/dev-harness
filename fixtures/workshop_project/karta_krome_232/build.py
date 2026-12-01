@@ -84,19 +84,38 @@ fi''')
     [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \\
       || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем"
     karta_predmet=0
-    map_subject="${head_branch#wip/}"
-    map_subject="${map_subject%%/*}"
-    for map_contract in "$map_contracts/$map_subject"-*.md; do
-      [ -e "$map_contract" ] || continue
-      [ -f "$map_contract" ] && [ -r "$map_contract" ] \\
-        || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
-      grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
-      map_rc=$?
-      case "$map_rc" in
-        0) karta_predmet=1 ;;
-        1) : ;;
-        *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
-      esac
+    map_file_subject='' map_court_subject=''
+    map_name="${VREL##*/}"
+    if [[ "$map_name" =~ ^contracts-([0-9]{3})- ]]; then
+      map_file_subject="${BASH_REMATCH[1]}"
+    fi
+    # Same semicolon fields as karta_metadannye; neither identity can waive
+    # the other's obligation. No branch fallback and no mismatch rejection.
+    while IFS= read -r map_line || [ -n "$map_line" ]; do
+      [[ "$map_line" == 'СУД: '* ]] || continue
+      IFS=';' read -r -a map_fields <<<"${map_line#СУД: }"
+      for map_field in "${map_fields[@]}"; do
+        map_field="${map_field#"${map_field%%[![:space:]]*}"}"
+        if [[ "$map_field" =~ ^предмет=([0-9]{3})$ ]]; then
+          map_court_subject="${BASH_REMATCH[1]}"
+        fi
+      done
+    done < "$R/$VREL"
+    map_subjects=("$map_file_subject" "$map_court_subject")
+    for map_subject in "${map_subjects[@]}"; do
+      [ -n "$map_subject" ] || continue
+      for map_contract in "$map_contracts/$map_subject"-*.md; do
+        [ -e "$map_contract" ] || continue
+        [ -f "$map_contract" ] && [ -r "$map_contract" ] \\
+          || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
+        grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+        map_rc=$?
+        case "$map_rc" in
+          0) karta_predmet=1 ;;
+          1) : ;;
+          *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
+        esac
+      done
     done
     # Existing HEAD obligation survives removal of the working section.
     if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then
@@ -258,6 +277,40 @@ fi''')
     # A missing map must not turn a foreign critic component into an allowed path.
     mutation('st40-foreign-critic-component', 'pre_judge.sh', replace(pj,
              path_boundary, ''), ['pj-foreign-critic-missing', 'pj-effective-root-bait'])
+    subject_start = gate.index("    map_file_subject=''")
+    subject_end = gate.index('    for map_subject in ')
+    subjects = gate[subject_start:subject_end]
+    mutation('st41-branch-subject-only', 'pre_judge.sh', replace(pj, subjects,
+             '    map_subject="${head_branch#wip/}"\n'
+             '    map_subjects=("${map_subject%%/*}")\n'),
+             ['pj-cross-unstaged', 'pj-cross-staged', 'pj-cross-effective-missing'])
+    mutation('st42-filename-subject-only', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_file_subject")'),
+             ['pj-subject-court-only', 'pj-subject-court-required'])
+    mutation('st43-court-subject-only', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_court_subject")'),
+             ['pj-subject-file-only', 'pj-subject-file-required'])
+    branch_and = '''    map_branch="${head_branch#wip/}"
+    map_branch="${map_branch%%/*}"
+    map_branch_required=0
+    for map_contract in "$map_contracts/$map_branch"-*.md; do
+      [ -f "$map_contract" ] || continue
+      if grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"; then
+        map_branch_required=1
+      fi
+    done
+    if [ "$map_branch_required" -eq 0 ]; then karta_predmet=0; fi
+'''
+    mutation('st44-branch-and-verdict', 'pre_judge.sh', replace(pj,
+             '    # Existing HEAD obligation', branch_and + '    # Existing HEAD obligation'),
+             ['pj-cross-unstaged', 'pj-cross-staged'])
+    mutation('st45-subject-error-absent', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_file_subject" "$map_court_subject")\n'
+             '    if [ -z "$map_file_subject" ] || [ -z "$map_court_subject" ]; then map_subjects=(); fi'),
+             ['pj-subject-court-only', 'pj-subject-file-only'])
     # Schema case weakening must accompany the identity mutation to expose the
     # actual acceptance path; otherwise the grammar rejects before comparison.
     weakened = json.loads(schema)

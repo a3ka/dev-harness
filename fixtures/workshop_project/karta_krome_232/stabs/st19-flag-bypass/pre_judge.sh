@@ -421,19 +421,38 @@ if [ "$MODE" = 'verdict' ]; then
     [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \
       || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем"
     karta_predmet=0
-    map_subject="${head_branch#wip/}"
-    map_subject="${map_subject%%/*}"
-    for map_contract in "$map_contracts/$map_subject"-*.md; do
-      [ -e "$map_contract" ] || continue
-      [ -f "$map_contract" ] && [ -r "$map_contract" ] \
-        || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
-      grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
-      map_rc=$?
-      case "$map_rc" in
-        0) karta_predmet=1 ;;
-        1) : ;;
-        *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
-      esac
+    map_file_subject='' map_court_subject=''
+    map_name="${VREL##*/}"
+    if [[ "$map_name" =~ ^contracts-([0-9]{3})- ]]; then
+      map_file_subject="${BASH_REMATCH[1]}"
+    fi
+    # Same semicolon fields as karta_metadannye; neither identity can waive
+    # the other's obligation. No branch fallback and no mismatch rejection.
+    while IFS= read -r map_line || [ -n "$map_line" ]; do
+      [[ "$map_line" == 'СУД: '* ]] || continue
+      IFS=';' read -r -a map_fields <<<"${map_line#СУД: }"
+      for map_field in "${map_fields[@]}"; do
+        map_field="${map_field#"${map_field%%[![:space:]]*}"}"
+        if [[ "$map_field" =~ ^предмет=([0-9]{3})$ ]]; then
+          map_court_subject="${BASH_REMATCH[1]}"
+        fi
+      done
+    done < "$R/$VREL"
+    map_subjects=("$map_file_subject" "$map_court_subject")
+    for map_subject in "${map_subjects[@]}"; do
+      [ -n "$map_subject" ] || continue
+      for map_contract in "$map_contracts/$map_subject"-*.md; do
+        [ -e "$map_contract" ] || continue
+        [ -f "$map_contract" ] && [ -r "$map_contract" ] \
+          || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
+        grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+        map_rc=$?
+        case "$map_rc" in
+          0) karta_predmet=1 ;;
+          1) : ;;
+          *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
+        esac
+      done
     done
     # Existing HEAD obligation survives removal of the working section.
     if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then

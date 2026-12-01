@@ -145,6 +145,31 @@ CASES.update({
         rc=1, reason='KARTA_NE_SHTATNA', detail='путь вердикта вне грамматики'),
 })
 
+# Adv232e: branch identity cannot replace the presented verdict's subjects.
+CASES.update({
+    'pj-cross-unstaged': dict(pj=True, branch_subject='140', heading='', sdacha=True,
+        rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-cross-staged': dict(pj=True, branch_subject='140', heading='', sdacha=True, staged=True,
+        rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-subject-aligned-missing': dict(pj=True, heading='', sdacha=True,
+        rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-cross-honest': dict(pj=True, branch_subject='140', sdacha=True, commit_equivalence=True),
+    'pj-cross-legacy': dict(pj=True, branch_subject='140', legacy=True, plain_contract=True,
+        file_subject='140', court_subject='140', heading=''),
+    'pj-subject-court-only': dict(pj=True, branch_subject='140', file_subject=None,
+        heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-subject-file-only': dict(pj=True, branch_subject='140', court_subject=None,
+        heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-subject-court-required': dict(pj=True, branch_subject='140', file_subject='140',
+        heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-subject-file-required': dict(pj=True, branch_subject='140', court_subject='140',
+        heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+    'pj-subject-conflict-honest': dict(pj=True, branch_subject='140', court_subject='140',
+        sdacha=True, commit_equivalence=True),
+    'pj-cross-effective-missing': dict(pj=True, profile=True, branch_subject='140',
+        heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
+})
+
 
 def run(args, cwd=None, extra_env=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
@@ -196,7 +221,7 @@ def world(work, spec, tools, saved):
     root = work / 'subject'
     root.mkdir()
     role = spec.get('role', 'reviewer' if spec.get('other_role') else 'critic')
-    git(root, 'init', '-q', '-b', 'wip/178/' + role)
+    git(root, 'init', '-q', '-b', 'wip/' + spec.get('branch_subject', '178') + '/' + role)
     if not spec.get('legacy'):
         put(root, 'contracts/178-fixture.md', '# Subject\nСДАЧА: fixtures/list.md\n')
     elif spec.get('plain_contract'):
@@ -213,6 +238,9 @@ def world(work, spec, tools, saved):
         if not spec.get('legacy'):
             (root / '.workflow/contracts').mkdir(parents=True, exist_ok=True)
             (root / 'contracts/178-fixture.md').rename(root / '.workflow/contracts/178-fixture.md')
+    if 'branch_subject' in spec:
+        contracts = '.workflow/contracts' if spec.get('profile') else 'contracts'
+        put(root, contracts + '/140-fixture.md', '# Legacy subject\nКЛАСС РИСКА: обычный\n')
     put(root, 'verdicts/critic/contracts-178-v1-source.md', verdict('5'))
     git(root, 'add', '-A')
     git(root, 'commit', '-qm', 'source call 5')
@@ -227,6 +255,10 @@ def world(work, spec, tools, saved):
         target = '.workflow/' + target
     if spec.get('foreign'):
         target = 'tmp/probes/critic/foreign.md'
+    if 'file_subject' in spec:
+        filename = ('contracts-' + spec['file_subject'] + '-cross.md'
+                    if spec['file_subject'] else 'report.md')
+        target = str(Path(target).with_name(filename))
     body = (saved['live178.md'] if spec.get('live') else
             verdict(spec.get('call', '6'), {5: spec.get('status', 'чисто — вход: контроль')},
                     spec.get('decision', 'accept')))
@@ -252,6 +284,14 @@ def world(work, spec, tools, saved):
     if 'heading' in spec:
         body = body.replace('## Карта классов\n'.encode(),
                             (spec['heading'] + '\n').encode())
+    if 'court_subject' in spec:
+        if spec['court_subject'] is None:
+            body = '\n'.join(line for line in body.decode().split('\n')
+                             if not line.startswith('СУД: ')).encode()
+        else:
+            body = body.replace('предмет=178;'.encode(), ('предмет=' + spec['court_subject'] + ';').encode())
+    if spec.get('sdacha'):
+        body = body.replace(b'\n\n', '\nСДАЧА: evidence\n\n'.encode(), 1)
     if spec.get('text'):
         put(root, '.gitattributes', 'verdicts/critic/*.md text\n')
     precommit = spec.get('pj') or spec.get('content')
@@ -380,12 +420,16 @@ def observe(tools, root, target, spec, expected):
         if p.returncode != rc: errors.append('PJ_RC')
         if rc == 0:
             role = spec.get('role', 'reviewer' if spec.get('other_role') else 'critic')
-            if p.stdout != ('VERDICT_BRANCH=wip/178/' + role + '\n').encode() or p.stderr:
+            branch = 'wip/' + spec.get('branch_subject', '178') + '/' + role
+            if p.stdout != ('VERDICT_BRANCH=' + branch + '\n').encode() or p.stderr:
                 errors.append('PJ_OUTPUT')
         elif spec['reason'].encode() not in p.stderr or p.stdout:
             errors.append('PJ_REASON')
         if rc == 1 and spec['reason'] == 'KARTA_NE_SHTATNA':
-            if not p.stderr.startswith(b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: KARTA_NE_SHTATNA\n') or 'карта не штатная'.encode() not in p.stderr:
+            lines = p.stderr.splitlines()
+            if (len(lines) < 2 or lines[0] != 'ОТКАЗ: KARTA_NE_SHTATNA'.encode()
+                    or not lines[1].startswith('карта не штатная: '.encode())
+                    or (spec.get('detail') and spec['detail'].encode() not in lines[1])):
                 errors.append('PJ_REFUSAL_FORM')
         if spec.get('detail') and spec['detail'].encode() not in p.stderr:
             errors.append('PJ_DETAIL')
