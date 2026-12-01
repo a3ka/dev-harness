@@ -219,6 +219,45 @@ _hash_sha256_text "" || die "HASH_TOOL_UNUSABLE: $HASH_TOOL_ERROR"
 
 REPO_ABS="$(cd "$REPO" && pwd -P)"
 
+# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): пак задания по
+# закрытому предмету не собирается. Проверка идёт ДО placeholder'а, пака,
+# манифеста и контекста: отказ не оставляет ни одного байта состояния.
+# Общая дверь — та же, что у прочих входов (scripts/check_closed_subject.sh);
+# своего читателя сборщик не заводит. Сведения о закрытии берутся из СВОЕГО
+# репозитория (--repo), не из установки и не из чужого проекта.
+# Номер вне грамматики [0-9]{3} — не адресация закрытого предмета: прежний
+# отказ грамматики номера (ниже) сохраняется, неконформная адресация прежних
+# отказов не меняет.
+if [ -n "$CONTRACT" ]; then
+  if [[ "$CONTRACT" =~ ^[0-9]{3}$ ]]; then
+    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+    # (сборщик запущен копией вне своей scripts/) — сосед берётся из
+    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
+    # нечем проверить (rc 2), а не тихий пропуск.
+    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
+    if [ ! -r "$_closed_gate" ]; then
+      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+    fi
+    [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+    # Ответ двери — поимённо: «закрыт» (PREDMET_ZAKRYT) отменяет сборку
+    # пака; «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не
+    # может ответить ни «закрыт», ни «открыт»: прежние отказы (профиль,
+    # пак, дуал-контроль) решают, как до 235. Прочие ответы (дверь сломана) —
+    # fail-closed.
+    _closed_rc=0
+    _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
+    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+    case "${_closed_rc}:$_closed_line" in
+      0:*) ;;
+      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*) printf '%s\n' "$_closed_out" >&2 ;;
+      1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+    esac
+  fi
+fi
+
 # ── 996 §Публичный шов без запуска omp: --print-context ────────────────────
 # Стоит ДО любых внутренних vars (REPO_ABS и т.п.). Печатает один JSON и выходит.
 # Используется workshop для передачи контекста в роль, а make_task — для печати
