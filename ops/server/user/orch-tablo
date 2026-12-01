@@ -69,6 +69,9 @@ def behind_line(branch, fact, limit):
     return None
 
 
+BEHIND_LINES_MAX = 25   # строк отставания в показе табло (остальные — счётчиком)
+
+
 if '--behind' in sys.argv:
     import argparse
     p = argparse.ArgumentParser()
@@ -304,6 +307,12 @@ for repo, num, br, state, upd in prs:
 # Ветки, которые отстают больше порога, — строки-факты табло; они не считаются
 # «стоит без хода» и не двигают счётчик итога. Недоступность профиля или refs —
 # строка «ОТСТАВАНИЕ НЕИЗВЕСТНО»: неизвестность ≠ отставание.
+#
+# Показ — по веткам предметов, которые в табло (в работе): именно их рабочую
+# линию ведущий обновляет после done. Ветки прошлых (архивных) предметов в
+# показ не идут: на станции за порогом лежит большинство из 579 refs, и полный
+# список похоронил бы строки СТОИТ, которые табло и читают; их число — одной
+# строкой-счётчиком (факт остаётся виден, шум — нет).
 try:
     limit171 = behind_limit(REPO)
     facts171 = behind_facts(REPO) if limit171 is not None else {}
@@ -311,10 +320,17 @@ except (OSError, ValueError, RuntimeError) as error:
     limit171 = None
     facts171 = {}
     print('  ОТСТАВАНИЕ НЕИЗВЕСТНО: ' + str(error))
-for ref171, fact171 in sorted(facts171.items()):
+behind_all = []
+for ref171, fact171 in facts171.items():
     line171 = behind_line(ref171, fact171, limit171)
     if line171:
-        print('  ' + line171)
+        behind_all.append((-fact171, ref171, line171))
+behind_all.sort()
+shown171 = [x for x in behind_all if x[1].startswith(tuple('origin/wip/' + n + '/' for n in subjects))]
+for _f, _r, line171 in shown171[:BEHIND_LINES_MAX]:
+    print('  ' + line171)
+if len(behind_all) > len(shown171):
+    print(f'  ОТСТАВАНИЕ: ещё {len(behind_all) - len(shown171)} станционных веток за порогом')
 
 # ── потоки: харнесс / mob / бэкенд — всегда, даже без предмета ────────────────
 # Поток предмета: по тексту контракта на origin/main (Complior-mob / Complior-back), иначе по
