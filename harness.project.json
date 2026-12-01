@@ -29,14 +29,14 @@
         "repo": "a3ka/Complior-mob",
         "tokens": ["Complior-mob", "Слот 2"],
         "sessions": [
-          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness-projects-Complior-mob--/*.jsonl",
-          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness-projects-Complior-mob--/*/*.jsonl"
+          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*.jsonl",
+          "${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*/*.jsonl"
         ],
         "pr": true
       },
       "back": {
         "repo": "a3ka/Complior-back",
-        "tokens": ["Complior-back", "back", "beka"],
+        "tokens": ["Complior-back", "beka"],
         "sessions": [],
         "pr": false
       }
