@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "contract": "contracts/177-zones-proektnyj-reestr.md",
+  "baseline": "51c1c391861e40c05653ea29f2043ef62fdffe0b",
+  "subjects": ["scripts/lib_owner.sh", "scripts/check_zones.sh"],
+  "model": "build.py:reference",
+  "oracle": "probe.py:check_cell",
+  "mutations": "build.py:MUTATIONS",
+  "census": {"cells": 35, "mutations": 18, "bindings": 18, "historical_shas": 7, "historical_rows": 58, "historical_objects": 15},
+  "historical_sha256": "3b8381f8567b3c70c652a22a3e837e0628f3af4de0c5976d732b483293a6771b",
+  "runner": {"timeout_seconds": 60},
+  "worlds": {"date": "2026-11-20T00:00:00Z"}
+}
