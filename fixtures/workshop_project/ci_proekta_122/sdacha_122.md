@@ -4,6 +4,8 @@
 
 Исправительный круг v7 по FAIL Crit122v7, OBJECT 6b7a8e82a4d5a6a7706de7ad35c2a0b0c6945f60. Вход: /tmp/dev-harness-verify/s2-crit122-v7.md, sha256 00d0660749e597f1b679a4854e9aa224a240cd86c6afc17576641672959399e3 (внешняя копия, не коммитится). Машинная ссылка выше сохраняет последний доступный HEAD-вердикт v6; дельта ниже также закрывает классы нового внешнего FAIL. Production, контракт, реестры и CI не меняются. Пакет m2713/m2721 d50882a7d5f881ac20171b51130c2dcaa10bc4e7b187e8796189d7098b754056 и обязательства frozen122/6 сохраняются.
 
+После реализации 8d2b3c4a6cf579dd6e07bcc2c03aadc4cc75dc83 машинные строки дверей описывают реализованное дерево: `--repo .` и `--repo . --cell w7` дали rc 0.
+
 Текущий каталог: прежние 74 клетки; ROOTS122 CASES=43 STABS=36 (без правок); WITNESS122 CASES=56 STABS=19 (добавлены output-stdout/output-stderr/output-both и четыре адресных digest-мутации); AGGREGATE122 CASES=11 STABS=1 (декартово произведение rc 0/1/2 на --stabs и оба порядка 1/2 на полном --model). Источник чисел — --catalog; полная --model проверяет прежние 74/ROOTS122 и все WITNESS122, --stabs также потребляет агрегаторную матрицу. Повтор полного truth table через оба CLI был избыточным: прежние 74 клетки исполнялись заново на каждом входе, и сдаточная дверь завершилась таймаутом 300 с; полный truth table сохранён на дешёвом --stabs, второй call site проверяется обоими порядками rc2/rc1 без повышения таймаута.
 
 ## Двери
@@ -15,9 +17,9 @@
 - threat-model · bash scripts/check_threat_model.sh . contracts/122-ci-proekta.md · 0 · 0
 - батарея model · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --model · 0 · 0
 - батарея stabs · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --stabs · 0 · 0
-- батарея repo honest-red · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --repo . · 1 · 1
+- батарея repo production · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --repo . · 0 · 0
 - witness model · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --model --cell w7 · 0 · 0
-- witness repo honest-red · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --repo . --cell w7 · 1 · 1
+- witness repo production · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --repo . --cell w7 · 0 · 0
 - корни repo production · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --repo . --cell r12 · 0 · 0
 - каталог · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --catalog · 0 · 0
 - синтаксис · bash fixtures/workshop_project/ci_proekta_122/red_ci_proekta_122.sh --sintaksis · 0 · 0
