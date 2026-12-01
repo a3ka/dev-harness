@@ -399,6 +399,7 @@ v+1 (слово владельца 2026-10-05, Вариант 2 docs/owner/2026-
 ## Зоны
 
 ЗОНА architect: contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md fixtures/_krasnye_083.sh fixtures/ci_gen_083/red_ci_a_083.sh fixtures/ci_gen_083/diff_verdicts_083.sh fixtures/ci_gen_083/timing_083.sh fixtures/ci_gen_083/.probe-only docs/owner/2026-10-05-a3-pr-vs-push-analiz.md
+ЗОНА architect: fixtures/ci_gen_083/SDACHA.md fixtures/ci_gen_083/proof_v4.py
 ЗОНА implementer: scripts/gen_ci_steps.sh scripts/run_ci_lane.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh
 ЗОНА implementer: scripts/lib_incr.sh scripts/check_charter.sh scripts/check_zones.sh scripts/check_ids.sh scripts/check_protected.sh fixtures/ci_gen_083/do_check_charter_083.txt fixtures/ci_gen_083/do_check_zones_083.txt fixtures/ci_gen_083/do_check_ids_083.txt fixtures/ci_gen_083/do_check_protected_083.txt
 
@@ -468,3 +469,40 @@ restore-keys `ci-incr-<check>-`, restore всегда; save — на push И pul
 - guard=fixtures/_krasnye_083.sh
 
 ПРОВОДКА-ЭНФОРСМЕНТ: раннер семьи ci_gen_083 (red_* вне case_*-глоба раннера verify_antiplacebo.sh:585, прецедент 062 guard=fixtures/check_consumers/krasnye_062.sh); подключение прямым ci-шагом `bash fixtures/_krasnye_083.sh` — реализационной пачкой (прецедент 080 §ПРОВОДКА; в этой пачке .github/workflows/ci.yml — ЗОНА implementer, коллизии носителей нет); до подключения потребителем guard-строки является строка приёмки А1 (прогон критиком при freeze и судьями на приёмке); проводка ключа check:ci-family-selftest в package.json — той же пачкой по правилу 6 verify_ci_parity.sh (четвёртая форма, прецедент 058–080).
+
+## v4 — стабильные предикаты батареи (R-0425)
+
+КЛАСС РИСКА: обычный — ремонт проверки харнесса; права, авторизация, деньги, ПД и юридически значимые действия не меняются.
+
+КОНТЕКСТ: `fixtures/ci_gen_083/red_ci_a_083.sh` — действующая батарея и единственный изменяемый предмет v4.
+КОНТЕКСТ: `fixtures/ci_gen_083/SDACHA.md` — дифференциальные наблюдения, мутационное доказательство и фактические rc.
+КОНТЕКСТ: `fixtures/ci_gen_083/proof_v4.py` — исполняемая привязка свидетельств и мутаций к операциям батареи.
+
+### Существующее v4 и совместимость
+
+База замены — `b2f1d380c9ef18b0f239af87a0e859a5c1c216c1`; принятая замена — `cb6656ff84d519787d3c8faaed57cac9b7c5c143`. Батарея уже исполняет клетки под `set -uo pipefail`. Её предикаты `printf … | grep -q` получают ненулевой статус при найденном совпадении, если ранний выход grep оставляет producer с SIGPIPE. Ранее применённый здесь паттерн — here-string в Г2; тот же приём использует `scripts/profile_resolver.sh`. Смежный предмет CHECK-CONSUMERS/178 отделён: `contracts/178-sigpipe-check-consumers.md` на ветке `origin/wip/178/architect`, принятое решение — `verdicts/critic/contracts-178-v1.md` на `origin/wip/178/critic`. Его production и батарея в 083 не меняются.
+
+Обещание v4: найденный маркер не становится отсутствующим из-за закрытия трубы. Наблюдение — rc настоящих Bash/grep на исходной и заменённой операции плюс дифференциал батареи. Frozen-инварианты 083/1–3, production, входы, таймауты, оракулы, смысл, состав и сила проверок неизменны; состав штатной батареи остаётся прежним. Прежний текст выше сохраняется как замороженная спецификация; текущая приёмка узкой дельты — ниже.
+
+### Инварианты v4 и граница
+
+1. Меняется только доставка уже вычисленного строкового вывода в grep: конвейер заменяется here-string без изменения флагов, шаблонов, логических связок, rc субъекта и проверки кеша. Ни отключения pipefail, ни подавления 141, ни ретраев вместо исправления.
+2. Найденный/отсутствующий маркер сохраняет положительную/отрицательную полярность проверки. Для каждой заменённой операции лист предъявляет адресное мутационное доказательство и честный эквивалент; привязки живут в коде, не в этом контракте.
+3. Дифференциал B после замены не содержит новых FAIL против A до неё с нормализацией окна/N у И0б/check_charter; исчезнувшие ложные FAIL при rc субъекта 0 объясняются мутацией. Изменение состава самого HEAD~1..HEAD не является изменением силы предиката.
+4. Ненулевой итог по известному main-хвосту Н-497 не выдаётся за зелёную батарею: И0б/check_charter и отказ по `registry/owner-overrides.tsv` в `02bea1aa` записываются отдельно. Иная красная — остановка с исходным выводом.
+
+Конформный вход доказательства — прежний строковый вывод соответствующей операции с присутствующим либо отсутствующим маркером; объём вывода не ограничен. Доказательство не распространяется на остальные семьи с такими конвейерами. Мутационная проба дополняет свидетельства сдачи, не добавляет/удаляет штатные клетки батареи и не меняет счётчик полного зелёного прогона `ok=142 FAIL=0`. Носители production, CI, роли и прежняя ПРОВОДКА не меняются.
+
+НЕ ЗАЩИЩАЕТ: от нарушений истории main Н-497, иных источников флейков и произвольной подмены доверенного кода проверки; ловцы — отдельный предмет main-хвоста и независимые critic/reviewer.
+
+СДАЧА: fixtures/ci_gen_083/SDACHA.md
+
+## Приёмочный критерий v4
+
+Дано дерево принятой замены и текущая пачка; мутационная проба исполняет настоящий Bash/grep и ненулевой каталог:
+
+- `fixtures/ci_gen_083/proof_v4.py` → rc 0: точная замена без посторонней дельты, честные контроли, адресные мутации и воспроизведённый SIGPIPE исходных операций.
+
+Дано A/B из листа; `bash fixtures/_krasnye_083.sh` → после устранения независимого main-хвоста rc 0, `083-батарея: ok=142 FAIL=0`. До этого для предоставленного дифференциала допустим только rc 1 с известным хвостом по инварианту v4/4; ok в B не меньше A. Данные A/B предыдущего исполнителя разрешено использовать без повторного прогона; происхождение явно указывается в листе.
+
+Дано кандидат в scratch-клоне собственной копии; последовательно `bash scripts/check_provodka.sh . contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md`, `bash scripts/pre_critic.sh --repo . contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md`, `bash scripts/check_sdacha.sh . contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md --run` и `bash scripts/check_spec_ready.sh . contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md` → rc 0. Для pre_critic задан pinned shellcheck 0.11.0 через VALIDATE_STD_SHELLCHECK. Ненулевой rc, объяснимый только известным хвостом Н-497, фиксируется как таковой, не маскируется успехом; другая причина — остановка.
