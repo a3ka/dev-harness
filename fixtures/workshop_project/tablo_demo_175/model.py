@@ -7,6 +7,9 @@ v3 (Б-1 Rev175): the session home is the UNION of the caller's $HOME and the
 passwd home (088 И-1) — the board is invoked under omp where HOME is the zone
 directory while the mob journals live in the real station home; a single-root
 form is a deceptive stub, not an honest control.
+Migration 234: the backend fact is optional; an idle backend contributes to
+the summary like the other streams. Legacy controls retain their old fact,
+while migrated and omitted-backend controls exercise both permitted forms.
 No model code is shipped to ops/server.
 """
 from pathlib import Path
@@ -120,3 +123,24 @@ def honest_v2_find():
 
 def honest_v2_walk():
     return _v2_alt(ALT_WALK_SEARCH)
+
+
+BACK_PRINT = "print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')"
+BACK_CURRENT = """back_last = [os.path.getmtime(f)
+             for f in glob.glob(os.path.expanduser(
+                 '~/.local/state/dev-harness-projects/complior-back/home/.omp'
+                 '/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl'))]
+if back_last and max(back_last) >= NOW.timestamp() - WINDOW * 60:
+    print(f'  бэкенд: ведёт сессия проекта Complior-back (журнал '
+          f'{int((NOW.timestamp() - max(back_last)) // 60)} мин назад) — станция поток не требует')
+else:
+    stoit += 1
+    print(f'  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше {WINDOW} мин; возьми следующую задачу потока')"""
+
+
+def honest_backend_current():
+    return replace_once(honest_v2(), BACK_PRINT, BACK_CURRENT)
+
+
+def honest_backend_omitted():
+    return replace_once(honest_v2(), BACK_PRINT, '')
