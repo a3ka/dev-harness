@@ -395,9 +395,58 @@ if [ "$MODE" = 'verdict' ]; then
   printf '%s' "$head_branch" | grep -Eq '^wip/[0-9]{3}/(critic|adversary|reviewer|arbiter)$' \
     || refuse NE_SUDJSKAJA_VETKA "ветка '${head_branch:-отсоединённый HEAD}' не судейская"
 
-  # 232: every critic materialization, independent of decision/invocation.
+  # 232: subject obligation and effective path precede any content judgment.
   if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
     map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+    # 996's absent-profile layout is also used by the minimal 172 installation.
+    # A present profile always goes through the installed canonical resolver.
+    map_verdicts="$R/verdicts"
+    map_contracts="$R/contracts"
+    if [ -e "$R/harness.project.json" ] || [ -L "$R/harness.project.json" ]; then
+      export NEXT_ID_LIB=1
+      # shellcheck disable=SC1091
+      . "$map_scripts/next_id.sh"
+      map_paths="$(project_paths_resolve "$R" 2>&1)" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: $map_paths"
+      map_verdicts="$(jq -er '.verdicts' <<<"$map_paths")" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.verdicts"
+      map_contracts="$(jq -er '.contracts' <<<"$map_paths")" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.contracts"
+    fi
+    case "$R/$VREL" in
+      "${map_verdicts%/}"/critic/*) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: путь вердикта вне грамматики ${map_verdicts%/}/critic/…: $VREL" ;;
+    esac
+    [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \
+      || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем"
+    karta_predmet=0
+    map_subject="${head_branch#wip/}"
+    map_subject="${map_subject%%/*}"
+    for map_contract in "$map_contracts/$map_subject"-*.md; do
+      [ -e "$map_contract" ] || continue
+      [ -f "$map_contract" ] && [ -r "$map_contract" ] \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
+      grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+      map_rc=$?
+      case "$map_rc" in
+        0) karta_predmet=1 ;;
+        1) : ;;
+        *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
+      esac
+    done
+    # Existing HEAD obligation survives removal of the working section.
+    if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then
+      map_head="$(git -C "$R" cat-file -p "HEAD:$VREL")" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан"
+      grep -q '^## Карта классов$' <<<"$map_head"
+      map_rc=$?
+      case "$map_rc" in
+        0) karta_predmet=1 ;;
+        1) : ;;
+        *) refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан" ;;
+      esac
+    fi
+    if [ "$karta_predmet" -eq 1 ]; then
     if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
       refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
     fi
@@ -406,6 +455,7 @@ if [ "$MODE" = 'verdict' ]; then
     file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
     if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
       refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+    fi
     fi
   fi
   printf 'VERDICT_BRANCH=%s\n' "$head_branch"
