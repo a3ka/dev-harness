@@ -7,6 +7,59 @@ import subprocess
 import sys
 
 
+# Shell-состояние остаётся в вызывающем процессе; Python-оракул по-прежнему
+# отвечает только за DAG. Ключ — корень, а не случайно совпавший SHA MAIN.
+def cache_shell(mutation=None):
+    text = r'''
+declare -A DELIVERY_REF_MAIN=() DELIVERY_REF_RC=()
+delivery_main_cached() {
+  local root="$1" key="$1" out rc=0
+  # MUTATION_KEY
+  if [ -n "${DELIVERY_REF_RC[$key]+x}" ]; then
+    DELIVERY_MAIN="${DELIVERY_REF_MAIN[$key]}"
+    return "${DELIVERY_REF_RC[$key]}"
+  fi
+  out="$(git -C "$root" ls-remote origin refs/heads/main 2>/dev/null)" || rc=2
+  out="${out%%[[:space:]]*}"
+  [[ "$out" =~ ^[0-9a-f]{40}$ ]] || rc=2
+  DELIVERY_REF_MAIN[$key]="$out"
+  DELIVERY_REF_RC[$key]="$rc"
+  DELIVERY_MAIN="$out"
+  return "$rc"
+}
+delivery_import_pair() {
+  delivery_main_cached "$1" >/dev/null || return $?
+  delivery_import "$1" "$2" "$3" "$DELIVERY_MAIN"
+}
+'''
+    changes = {
+        'main-cache-no-root': ('  # MUTATION_KEY', '  key=global'),
+        'main-rc-no-root': (
+            '  # MUTATION_KEY',
+            '  if [ "${DELIVERY_REF_FAILED:-0}" = 2 ]; then return 2; fi'),
+        'main-cache-sha-only': (
+            '  # MUTATION_KEY',
+            '  key="$(git -C "$root" rev-parse refs/remotes/origin/main)" || return 2'),
+        'main-cache-none': (
+            '  if [ -n "${DELIVERY_REF_RC[$key]+x}" ]; then',
+            '  if false; then'),
+        'main-root-change-stale': (
+            '  out="$(git -C "$root" ls-remote origin refs/heads/main 2>/dev/null)" || rc=2',
+            '  if [ -n "${DELIVERY_MAIN:-}" ]; then out="$DELIVERY_MAIN"; else\n'
+            '    out="$(git -C "$root" ls-remote origin refs/heads/main 2>/dev/null)" || rc=2\n'
+            '  fi'),
+    }
+    if mutation == 'main-rc-no-root':
+        text = text.replace('  DELIVERY_REF_RC[$key]="$rc"',
+                            '  DELIVERY_REF_RC[$key]="$rc"\n'
+                            '  if [ "$rc" = 2 ]; then DELIVERY_REF_FAILED=2; fi')
+    if mutation in changes:
+        old, new = changes[mutation]
+        if text.count(old) != 1:
+            raise RuntimeError('ANCHOR_' + mutation)
+        text = text.replace(old, new)
+    return text
+
 def git(root, *args):
     p = subprocess.run(['git', '-C', str(root), *args], capture_output=True)
     if p.returncode:

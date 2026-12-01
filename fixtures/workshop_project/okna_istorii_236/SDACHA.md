@@ -4,7 +4,7 @@
 
 B = bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh. Режим сдачи — red-before по прецеденту 231, а не зелёный токен вместо отсутствующей реализации. Таблица дверей декларирует ожидаемые rc; check_sdacha --run сравнивает их с настоящими rc. До вызова листа задаются VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3, SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000.
 
-## Измерения
+## Измерения исходной авторской пачки (исторические)
 
 B --repo .: rc 1, КЛЕТКИ 50 КРАСНЫХ 30, 18.09 с. Отсутствие delivery_window/delivery_import явно отмечено ПРЕДМЕТ_НЕ_РЕАЛИЗОВАН и не засчитывается адресным мутантом. Production не менялся; две новые клетки зависимости шва ожидают отказ, не выдают его за реализованный импорт.
 
@@ -28,7 +28,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - Catalog · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --model · 0 · 0
 - Mutations · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --stabs · 0 · 0
-- Red-posle · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 0 · 0
+- Red-do-Adv236 · bash fixtures/workshop_project/okna_istorii_236/red_okna_istorii_236.sh --repo . · 1 · 1
 - Context · fixtures/workshop_project/okna_istorii_236/context.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/236-okna-istorii.md · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/236-okna-istorii.md · 0 · 0
@@ -44,7 +44,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - К-04 · чисто · вход: точные ЗОНА-строки, source.json tagObject/blob/zoneLines, CI только orchestrator; запись только contracts/236 и семье · - · -
 - К-05 · чисто · вход: --repo/--model/--stabs/--catalog/--sintaksis/--regression, context, двери формы — все критерии имеют команду и rc · - · -
 - К-06 · чисто · вход: suite отказывает rc 2 на сбое среды/якоря; отдельные заранее сконструированные missing-basis клетки проверяют свой DELIVERY_BASIS_INVALID · - · -
-- К-07 · чисто · вход: model 50/0; check_charter обоих режимов вызывает общий delivery_import из lib_zones, отключение шва различимо настоящим CLI · - · -
+- К-07 · чисто · вход: model 60/0; check_charter обоих режимов вызывает общий delivery_import из lib_zones; cache/charter-a-b-a судит один процесс и разные ROOT · - · -
 - К-08 · чисто · вход: MUTATIONS/integration.LINKS и CONTROLS в probe.py, каждая связь проверена по отдельности, живых мутаций 0 · - · -
 - К-09 · чисто · вход: owner/GitHub и обычный ленд; чужой номер/версия; боковая работа; edit-revert; ветка/tag; live/ours/reversed/stale merge; full/incr/oracle · - · -
 - К-10 · чисто · вход: точные множества SHA, NUL-терминатор, stdout/stderr и rc; ref/полный commit SHA/author/committer сняты до hook, каждое значение матчится отдельно с границами токена; HEAD/refs неизменны · - · -
@@ -52,7 +52,7 @@ Syntax, Catalog, Precision, Spec, Provodka, Source(done): rc 0. Source(done) б�
 - К-12 · чисто · вход: разбор разрешений настоящим razreshil, граф/дерево настоящим Git, форматы bash/Python штатными parser/shellcheck, done существующим suite 224 · - · -
 - К-13 · н/п · новых credentials, сети API и проверки секретов нет; ls-remote работает с настоящим локальным bare-origin тестового мира · - · -
 - К-14 · чисто · вход: CONTROLS выполняется на каждом мутанте; empty-window, owner/GitHub, поздний main, copied-sanctions merge и declared-overlap зелены · - · -
-- К-15 · чисто · вход: --catalog: 50/20/44; context: 131/129; независимый AST-счёт и прочитанные ЗОНА-строки, не суммы из прозы · - · -
+- К-15 · чисто · вход: --catalog: 60/25/49 (runtime и независимый AST); context: 131/129; исторические измерения выше помечены отдельно · - · -
 - К-16 · чисто · вход: рисковый класс, ограниченный owner-импорт, Г только накопленное, отдельные cognitive-only остатки каждого механизма · - · -
 - К-17 · н/п · продуктовая модель 188 и её операции/writers/scope_id не объявлены; изменяется процесс станции · - · -
 
@@ -92,3 +92,71 @@ step	check:okna-istorii-236-family-selftest	132	bash fixtures/workshop_project/o
 Кандидат наблюдения для main-журнала, без номера и записи в wip: модель, строящаяся патчами поверх живого кандидата, после реализации теряет собственные якоря. Цена предотвращённого дефекта здесь — фиксация единственного source.json:base и разворачивание оригинальных scripts/.githooks из Git перед моделью; класс — конструкция контроля. Эта фиксация не замораживает live-ловца нового предмета. Запись в общий NABLIUDENIA_ARCHITECT.md возможна только из main; файл вне зоны не правился.
 
 Рефлексия исправления для main-журнала (без номера, журнал вне зоны): при сверке нескольких значений диагностики одно значение может уже присутствовать внутри другого (роль implementer в ref). Цена здесь — один локальный прогон стаба; класс — конструкция оракула; закрыто полным токеном и адресным identity-no-author, а не добавлением нового обещания в контракт.
+
+## Исправление батареи после Adv236, К-01/К-02
+
+Кандидат production: 7048b4732ebf2e057377e3a3f9c1a09d43404013; production и frozen-контракт не изменяются этой пачкой. Добавлены отдельные cache-клетки одного shell-процесса: A с owner-поставкой, B с тем же доступным DAG, но живым main до поставки, U без origin, T с тем же MAIN, что A, но другим ROOT. Tracking-ref всех корней намеренно одинаков: он не источник полномочия.
+
+Ожидания rc, числа обращений и HEAD/refs фиксируются в памяти до субъекта. Обёртка shell-функции git только пишет факт ls-remote в журнал и без изменения аргументов вызывает command git; все миры, origin и вычисления Git настоящие. У repeat/many-pairs ожидается один ls-remote, у A/T — по одному для каждого ROOT даже при равных SHA. На A→B→A повторный ls-remote при возвращении к A разрешён: батарея допускает и keyed single-slot, и многокорневой кеш. Razreshil проверяется тем же способом, не отдельным CLI-процессом на каждый ROOT.
+
+На production --repo rc 1, КЛЕТКИ 60 КРАСНЫХ 7; все прежние клетки зелёные. Поимённо красны cache/k01-a-b, cache/k02-success-unavailable-success, cache/k02-failure-success, cache/reverse-b-a, cache/return-a-b-a, cache/same-main-two-roots, cache/charter-a-b-a. Зелёные соседи — cache/repeat-a-a, cache/many-pairs, cache/charter-repeat.
+
+Сырой вывод новых красных:
+
+```text
+cache/k01-a-b КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 0\nSTEP 1 RC 0\n' b''
+cache/k02-success-unavailable-success КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 0\nSTEP 1 RC 0\nSTEP 2 RC 0\n' b''
+cache/k02-failure-success КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 1\nSTEP 1 RC 1\n' b''
+cache/reverse-b-a КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 1\nSTEP 1 RC 1\n' b''
+cache/return-a-b-a КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 0\nSTEP 1 RC 0\nSTEP 2 RC 0\n' b''
+cache/same-main-two-roots КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 0\nSTEP 1 RC 0\nFETCH A 1\nFETCH T 0\n' b''
+cache/charter-a-b-a КРАСНЫЙ СЫРОЙ_RC 0
+ВЫХОД b'STEP 0 RC 0\nSTEP 1 RC 0\nSTEP 2 RC 0\n' b''
+КЛЕТКИ 60 КРАСНЫХ 7
+```
+
+Честный контроль --model rc 0 (60/0). --stabs rc 0: МУТАЦИИ 25 ЖИВЫХ 0; перед каждым адресным предъявлением отдельно выполняется зелёный контроль мутанта. --catalog rc 0: АСТ_КЛЕТКИ 60 АСТ_МУТАЦИИ 25 АСТ_СВЯЗИ 49, runtime совпадает. --sintaksis с pinned shellcheck rc 0; context.py rc 0: ИСТОЧНИКИ 131 ДЕКЛАРАЦИИ 129.
+
+Новые привязки LINK определены в probe.py, не в frozen-контракте. Эталон reference.cache_shell использует отдельный keyed кеш shell-состояния; независимый Python-оракул DAG не меняет своего смысла. Мутация без кеша поймана адресной счётной клеткой (FETCH A 6 вместо 1), не оставлена только общему call-budget.
+
+Реализация после этой пачки: scripts/lib_zones.sh delivery_main_cached (на базе строки 802–816) должен проверять ключ ROOT и для успешного MAIN, и для DELIVERY_MAIN_RC; при смене ROOT нельзя передавать старый DELIVERY_MAIN в short-circuit delivery_main_sha (416–426). delivery_import_pair (774–778) должен сохранять rc 2 неизвестного основания, а не превращать его в 1. Вызов без подстановки и батч delivery_import_prepare сохранить. Check_charter razreshil уже вызывает этот кеш напрямую; второго читателя не нужно. После реализации строку Red-do-Adv236 вернуть к ожидаемому 0 и снять red-before только по фактическому зелёному --repo.
+
+Рефлексия для общего main-журнала (без номера, журнал вне зоны): кеш, проверенный только одиночными CLI-процессами, не наблюдается как состояние общего библиотечного процесса. Класс — конструкция батареи; цена — пропуск кеша без ROOT до adversary; закрыто последовательностями нескольких настоящих корней в одном shell и отдельным счётчиком честного повторного обращения. Нового обязательства в контракт не добавлено.
+
+## Сдача Architect236g и регресс на 7048b4732
+
+check_sdacha --run с указанными выше pinned tools и бюджетами: rc 0, «СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=4)», 370.49 с. Путь контракта передаётся по штатной грамматике двери относительно ROOT; абсолютный аргумент контракта дверь конкатенирует с ROOT и возвращает NOT_IMPLEMENTED rc 2 (первый запуск, не результат предмета).
+
+Регресс выполнен последовательно в отдельном сетевом клоне ssh://git@github.com/a3ka/dev-harness.git с detached HEAD 7048b4732ebf2e057377e3a3f9c1a09d43404013; рабочий production не редактировался. Клон находился внутри собственного tmp изолированной копии (не вне разрешённого дерева), после прогона удалён. Результаты команд:
+
+```text
+bash fixtures/check_zones/red_predel_git_vyzovov.sh -> rc 0
+toy LOW:  K=12 M=60 L=5 -> 133 коммитов judged, git-вызовов=154 (нарушение поймано)
+toy HIGH: K=12 M=60 L=35 -> 493 коммитов judged, git-вызовов=154 (нарушение поймано)
+дифференциал: C_high(154) - C_low(154) = 0 - граница S = 15 (Δ на окно = 30, Δ>=2S держится: 30>=30)
+ПРЕДЕЛ ДЕРЖИТСЯ: LOW=154<=452 (грубо) И дифференциал 0<=15 (решающе)
+
+bash fixtures/check_consumers/krasnye_062.sh -> rc 0
+062: честных клеток 8, зелёных 8, красных: нет
+062: стабов 6, поймано 6, ускользнуло: нет
+062: диффпроб стабов без ручки 6, зелёных 6, провал: нет
+итог 062: rc=0
+
+bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --repo <клон> -> rc 0
+KLETKI 954 KRASNYH 0 SVJAZI 0 ZHIVYH 0
+
+bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo <клон> -> rc 0
+KLETKI 100 KRASNYH 0
+
+bash scripts/verify_antiplacebo.sh <клон> --scope check_zones -> rc 0
+барьеров: 1 · фикстур: 42 · предъявлено красным повторным прогоном: 42
+
+bash scripts/verify_antiplacebo.sh <клон> --scope check_charter -> rc 0
+барьеров: 1 · фикстур: 13 · предъявлено красным повторным прогоном: 13
+```
