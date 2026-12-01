@@ -235,32 +235,56 @@
     ]
   },
   {
-    "tag": "frozen/contracts/016/4",
-    "commit": "7d00e820f0f89ba9bb272c72405994aa8677a344",
+    "tag": "frozen/contracts/016/5",
+    "commit": "f08d3bc9986684f97e71101e5c11649852b9603d",
     "path": "contracts/016-izoljacija-agenta.md",
-    "sha256": "6f3ec46ba9459078c0e7358a19a89e9391cfef503827d048fc5ee318a0703975",
+    "sha256": "0c7654ff6b9fcb6b22693503b11efe1004c9e443bc6b5d695fd00896c6d38fc9",
     "zones": [
       "ЗОНА implementer: scripts/spawn_agent.sh scripts/land_agent.sh scripts/gc_agent_branches.sh scripts/check_staged.sh scripts/check_hooks.sh scripts/lib_zones.sh scripts/check_zones.sh scripts/check_contract_frozen.sh .githooks/ .gitignore package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt fixtures/check_contract_frozen/"
     ],
     "clauses": [
       {
-        "line": 7,
+        "line": 13,
         "text": "**ЗАКРЫВАЕТ Н-68-КОРЕНЬ** (механизм изоляции агента; СИМПТОМ 0171f1b был закрыт"
       },
       {
-        "line": 46,
+        "line": 68,
+        "text": "  `contracts/235-zakryt-spawn.md` относятся к отказу спавна по закрытому номеру."
+      },
+      {
+        "line": 83,
+        "text": "документальная форма не доказывает этот эффект. Срез 2 ниже несёт адресное"
+      },
+      {
+        "line": 118,
         "text": "**Срез 2 — спавн: `scripts/spawn_agent.sh`.** Ветка `wip/<NNN>/<автор>` от main +"
       },
       {
-        "line": 143,
+        "line": 215,
         "text": "  по построению — расцепка «два судьи по разным полям одного коммита» закрыта;"
       },
       {
-        "line": 226,
+        "line": 283,
+        "text": "- **Recovery v5 — обязательная отдельная rc-команда:** `bash fixtures/spawn_agent/red_recovery_016.sh --repo .` → rc=0. Дано настоящий пакет make_task и dual-control, успешный spawn и агентский коммит с tip != main; когда зарегистрированный worktree физически утрачен и вызван `spawn_agent.sh --recover-missing`; тогда rc=0, ровно WORKTREE/BRANCH, checkout своей ветки с HEAD=сохранённый tip и агентскими байтами, прежние ref/reflog ветки, main и пакет сохранены. Та же проба требует собственный отказ rc=1 с повтором на каждом входе: обычный двойной spawn («уже существует»), явный recovery живого worktree («RECOVERY_LIVE»), recovery без пакета («нет манифеста make_task»), recovery без авторитетного тега на origin («не выдан авторитетом»); отказы сохраняют ветку и наличие/отсутствие worktree, живые файлы и регистрацию. Восстановленный пакет/dual-control снова допускает recovery из того же tip. Ожидания снимаются в память до вызова. На входном 099f4a54ea97b2ab45fecfc415d7dcce6eaa8293 команда реально дала rc=1 «RED_RECOVERY_016: RECOVERY: rc=1, expected=0; spawn_agent: неизвестный аргумент: --recover-missing» после SPAWN_CONTROL rc=0; сырой замер — СДАЧА. Существующий зелёный `--scope spawn_agent` эту команду не заменяет."
+      },
+      {
+        "line": 301,
+        "text": "## ПРОВОДКА"
+      },
+      {
+        "line": 303,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 310,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: механическая изоляция, staged-суд и установка хуков обеспечиваются"
+      },
+      {
+        "line": 316,
         "text": "- Срез 3* (прогоны судей в worktree / scoped-слепок — закрытие А-7 для прогонов) —"
       },
       {
-        "line": 252,
+        "line": 343,
         "text": "  закрыт…КОРЕНЬ ОТКРЫТО») текущему механизму не мешает — он якорь не читает вовсе."
       }
     ]
@@ -3819,6 +3843,66 @@
     ]
   },
   {
+    "tag": "frozen/contracts/171/1",
+    "commit": "772d0285478f47e14d2f4d02dc22e61bfdadb7f3",
+    "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md",
+    "sha256": "17f371b52cb90c5ba9cbffe0221b265ad3985ef75e0457e7850e52bf3cd7435f",
+    "zones": [
+      "ЗОНА implementer: scripts/lib_klass_nahodki.py scripts/pre_critic.sh scripts/pre_judge.sh scripts/zamok_predmeta.sh scripts/profile_resolver.sh ops/server/user/orch-tablo registry/harness-project.json roles/orchestrator.md .omp/agents/orchestrator.md",
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 26,
+        "text": "Один вариант: **два механизма**, общий class-check существующих дверей и расчёт отставания существующего табло. `scripts/lib_klass_nahodki.py` — общий helper, не daemon/индекс/подсистема. Источник — существующие START и committed-карты, не новая БД. Запрет всех новых содержательных судов при незакрытом повторе нужен потому, что класс будущей находки без классификатора неизвестен."
+      },
+      {
+        "line": 28,
+        "text": "**Одна строка учёта класса:** `ОДИН-КЛАСС: <JSON>` в committed-вердикте arbiter под профильным `workflowPaths.verdicts/arbitration/`. Только поля scope/repoId/class/verdicts, схема RECORD reference. Это единственная новая запись, не дублируется в ledger/реестре. scope = SHA256 UTF-8 realpath SOST из живого контекста замка; новое имя holder/OBJECT его не меняет. Отдельная ведущая сессия имеет свой SOST. JSON содержит два SHA учитываемых FAIL разных предметов. Арбитраж снимает только этот отказ, не даёт accept/санкцию D11."
+      },
+      {
+        "line": 35,
+        "text": "2. Незакрытый повтор → helper, pre_critic с `--sostojanie`, prepare и --sudit отказывают новым critic/adversary/reviewer во всех предметах scope **до START/замков**, rc 1, точная самостоятельная строка `ОТКАЗ: ODIN_KLASS К-06` (несколько ключей — сортировка, запятая). Ledger/HEAD неизменны. Arbiter и рабочие роли не блокируются. В prepare новый `--role` (штатный алфавит, default critic) открывает arbiter. Standalone pre_critic без state проверяет форму, не разрешает живой спавн: обязательный --sudit остаётся последней дверью."
+      },
+      {
+        "line": 36,
+        "text": "3. Одна committed-запись **автора arbiter** с буквальными scope/repoId/class и двумя SHA действительных FAIL разных subjectId снимает отказ этого класса до конца scope. Порядок SHA неважен. Чужие автор/класс/scope/доказательства, незакоммиченный текст, SANKCIJA/SLOVO не снимают его. Новый FAIL того же предмета не стирает старые доказательства. Содержание устранения причины cognitive-only, ловцы arbiter/reviewer."
+      },
+      {
+        "line": 49,
+        "text": "- Честный контроль `W --model` → rc 0, KRASNYE=0: повтор/неповтор, роли, repo/session, профильный путь проекта, верный/ложный арбитраж, три настоящих входа, Git-порог. prepare-arbiter доказывает продолжение до прежней VETKA_NET_LOKALNO, не полный lifecycle prepare."
+      },
+      {
+        "line": 50,
+        "text": "- Обманные операции `W --stabs` → rc 0, ZHIVYH=0, отдельное предъявление каждой связи и точная RESULT_RC/RESULT_DIAG/RESULT_STDOUT. Честные пары: один предмет/чисто/accept/другая сессия/arbiter/верная запись/равенство порогу."
+      },
+      {
+        "line": 55,
+        "text": "- До done: установленное ядро в станции/mob/back/agent; повтор двух одноразовых предметов → отказ critic/reviewer; arbiter → одна committed-запись → снят только ODIN_KLASS; свой порог табло и обновление после done. Orchestrator прикладывает команды/rc/START/commit к review. Локальная модель не выдаётся за этот rollout."
+      },
+      {
+        "line": 62,
+        "text": "- От случайной амнистии чужой строкой: JSON Schema и committed-запись arbiter с доказательствами."
+      },
+      {
+        "line": 66,
+        "text": "- От неверной классификации судьёй/необязательной отсутствующей карты: cognitive-only; ловцы 192/193, reviewer/arbiter."
+      },
+      {
+        "line": 251,
+        "text": "- setting Установка ядра/приёмка четырёх сессий и согласование старого закрытия 171 — orchestrator/владелец, не правка реестра этой копией."
+      },
+      {
+        "line": 253,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 257,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: class-check и табло — механика, role-канал — вызов арбитра/обновление после done. Доставка нормы штатной генерацией не доказывает поведение LLM."
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/172/2",
     "commit": "26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0",
     "path": "contracts/172-predverie-sudejskoj-provodki.md",
@@ -3892,6 +3976,33 @@
       {
         "line": 141,
         "text": "ПРОВОДКА:"
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/177/1",
+    "commit": "3260ccdd6d45fd9270a3e51821268fa37468c8ab",
+    "path": "contracts/177-zones-proektnyj-reestr.md",
+    "sha256": "144f33d6e86d69bacadf0b0fdc39ec56f4b000df4d9828b64e6297997e8706bf",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 13,
+        "text": "- scripts/lib_owner.sh:1–59 описывает неизменную грамматику шести TAB-полей, закрытые ключи, полный разбор до ответа и буквальное сравнение. :233–315 читает только ROOT/registry/owner-overrides.tsv и кеширует по ROOT; :323–378 — индексированный owner_override_has. Это готовый читатель, не строить второй TSV-парсер."
+      },
+      {
+        "line": 80,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_owner.sh — 228 только дополнительный источник 177; И1…И7 и прочие потребители прежние."
+      },
+      {
+        "line": 162,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 165,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистый энфорсмент существующей двери и R-0330, не новая поведенческая норма роли. Потребитель — CI selftest 177 и его --repo после реализации; полная проводка до done."
       }
     ]
   },
@@ -5622,6 +5733,34 @@
       {
         "line": 168,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистый энфорсмент существующей нормы карты, поведенческие роли не меняются. Оркестратор подключает только свою батарею/замер в CI, gen_ci_steps.sh --check rc 0. До подключения guard не подключён — состояние черновика, не разрешение done."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/233/1",
+    "commit": "970ad18afeea4825d7abc20309f6634fda2b8e7b",
+    "path": "contracts/233-zamok-verdikt-impl-v.md",
+    "sha256": "0b7aec56d6ab9c572eaaed0876c0cf3802345e9d571eabd5767e3f157a4475ea",
+    "zones": [
+      "ЗОНА implementer: scripts/zamok_predmeta.sh",
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 8,
+        "text": "КОНТЕКСТ: обещание — оба имени вердикта при одинаковом доказательстве коммита дают одинаковую причину RELEASE. Наблюдение — полный rc/stdout/stderr настоящего --osvobodit, append-only RELEASE и снятие занятия. Это поведенческое доказательство, не поиск строки в production. Frozen 140/154/167/199/208/211/229 сохраняют прочие обязательства."
+      },
+      {
+        "line": 79,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только альтернативный шаблон в verdict_sessii; мьютексы, TTL, START и прочие режимы неизменны"
+      },
+      {
+        "line": 156,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: поведенческая норма 167 уже требует учитывать закоммиченный вердикт; 233 чинит её исполнение для второго имени, новой нормы ролей нет."
+      },
+      {
+        "line": 157,
+        "text": "ПРОВОДКА:"
       }
     ]
   },
