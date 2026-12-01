@@ -593,6 +593,10 @@
     "cap-zero": [
       "groups",
       "cap-zero"
+    ],
+    "short-profile-name": [
+      "dashboard_short_profile",
+      "repo"
     ]
   },
   "mutants": {
@@ -706,6 +710,36 @@
       ],
       [
         "back-sessions-absent"
+      ]
+    ],
+    "full-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo']"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "owner-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo'].split('/')[0]"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "literal-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "'Complior-mob'"
+      ],
+      [
+        "short-profile-name"
       ]
     ],
     "fixed-dashboard-tokens": [

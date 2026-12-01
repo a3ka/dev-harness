@@ -11,6 +11,9 @@ duplicate-groups	groups-duplicate
 zero-cap	cap-zero
 phantom-back-session	back-sessions-absent
 fixed-back-label	back-sessions-absent
+full-profile-name	short-profile-name
+owner-profile-name	short-profile-name
+literal-profile-name	short-profile-name
 fixed-dashboard-tokens	dashboard-tokens
 fixed-dashboard-back	dashboard-back-tokens
 fixed-dashboard-back	dashboard-back-renamed
