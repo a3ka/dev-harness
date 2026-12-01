@@ -1,0 +1,82 @@
+[
+  {
+    "key": "235-repo",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .",
+    "rc": 1,
+    "seconds": 613.174,
+    "stdout": "00-235-repo.stdout",
+    "stderr": "00-235-repo.stderr"
+  },
+  {
+    "key": "235-model",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model",
+    "rc": 0,
+    "seconds": 315.606,
+    "stdout": "01-235-model.stdout",
+    "stderr": "01-235-model.stderr"
+  },
+  {
+    "key": "235-stabs",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs",
+    "rc": 0,
+    "seconds": 440.525,
+    "stdout": "02-235-stabs.stdout",
+    "stderr": "02-235-stabs.stderr"
+  },
+  {
+    "key": "235-catalog",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
+    "rc": 0,
+    "seconds": 0.077,
+    "stdout": "03-235-catalog.stdout",
+    "stderr": "03-235-catalog.stderr"
+  },
+  {
+    "key": "235-sintaksis",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis",
+    "rc": 0,
+    "seconds": 0.218,
+    "stdout": "04-235-sintaksis.stdout",
+    "stderr": "04-235-sintaksis.stderr"
+  },
+  {
+    "key": "check:context-pack-095-family-selftest",
+    "command": "bash fixtures/_krasnye_095.sh",
+    "rc": 0,
+    "seconds": 293.468,
+    "stdout": "05-check-context-pack-095-family-selftest.stdout",
+    "stderr": "05-check-context-pack-095-family-selftest.stderr"
+  },
+  {
+    "key": "check:arch-door-profile-key-226-family-selftest",
+    "command": "bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --repo . && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --model && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --stabs && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --catalog && SC=$(mktemp -d) && curl -fsSL https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.gz | tar -xz -C \"$SC\" && VALIDATE_STD_SHELLCHECK=\"$SC/shellcheck-v0.11.0/shellcheck\" bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --sintaksis",
+    "rc": 0,
+    "seconds": 511.546,
+    "stdout": "06-check-arch-door-profile-key-226-family-selftest.stdout",
+    "stderr": "06-check-arch-door-profile-key-226-family-selftest.stderr"
+  },
+  {
+    "key": "check:odin-agent-140-family-selftest",
+    "command": "bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh",
+    "rc": 1,
+    "seconds": 144.406,
+    "stdout": "07-check-odin-agent-140-family-selftest.stdout",
+    "stderr": "07-check-odin-agent-140-family-selftest.stderr"
+  },
+  {
+    "key": "check:d52-bootstrap-sudej-211-family-selftest",
+    "command": "bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --repo . && bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --model && bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --stabs",
+    "rc": 1,
+    "seconds": 59.089,
+    "stdout": "08-check-d52-bootstrap-sudej-211-family-selftest.stdout",
+    "stderr": "08-check-d52-bootstrap-sudej-211-family-selftest.stderr"
+  },
+  {
+    "key": "check:project-paths-103-family-selftest",
+    "command": "bash fixtures/_krasnye_103.sh",
+    "rc": 0,
+    "seconds": 159.121,
+    "stdout": "09-check-project-paths-103-family-selftest.stdout",
+    "stderr": "09-check-project-paths-103-family-selftest.stderr"
+  }
+]

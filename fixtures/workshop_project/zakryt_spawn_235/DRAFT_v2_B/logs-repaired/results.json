@@ -1,0 +1,10 @@
+[
+  {
+    "key": "235-repo",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .",
+    "rc": 1,
+    "seconds": 669.952,
+    "stdout": "00-235-repo.stdout",
+    "stderr": "00-235-repo.stderr"
+  }
+]
