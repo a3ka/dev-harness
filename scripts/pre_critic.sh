@@ -71,16 +71,26 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
 # резолвится ТОЛЬКО от R (корень проекта), никогда от cwd; без --repo —
 # поведение 072 дословно: путь от ROOT = место скрипта (харнес сам себе
 # проект). Вердикт (rc, первая строка stderr) от cwd не зависит.
+#
+# --sostojanie <S> (контракт 171): живое состояние сессии. С ним дверь перед
+# критиком спрашивает общий class-check (ODIN_KLASS): незакрытый повтор
+# класса между предметами останавливает нового критика. Без флага class-check
+# не выполняется — формой двери спавн не разрешается.
 REPO_ARG=""
+SOSTOJANIE=""
 CONTRACT=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --repo)
-      REPO_ARG="${2:?использование: pre_critic.sh [--repo R] <отн-путь-контракта>}"
+      REPO_ARG="${2:?использование: pre_critic.sh [--repo R] [--sostojanie S] <отн-путь-контракта>}"
+      shift 2
+      ;;
+    --sostojanie)
+      SOSTOJANIE="${2:?использование: pre_critic.sh [--repo R] [--sostojanie S] <отн-путь-контракта>}"
       shift 2
       ;;
     *)
-      [ -z "$CONTRACT" ] || { printf 'использование: pre_critic.sh [--repo R] <отн-путь-контракта>\n' >&2; exit 1; }
+      [ -z "$CONTRACT" ] || { printf 'использование: pre_critic.sh [--repo R] [--sostojanie S] <отн-путь-контракта>\n' >&2; exit 1; }
       CONTRACT="$1"
       shift
       ;;
@@ -104,6 +114,20 @@ command -v git >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 command -v bash >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет bash\n' >&2; exit 2; }
+
+# ODIN-KLASS (контракт 171): общий class-check дверей. Правило (что считается
+# повтором, что его снимает) живёт ОДИН раз — в scripts/lib_klass_nahodki.py;
+# здесь только вызов шва. Шва в этой установке нет — значит class-check в этой
+# установке не стоит: дверь идёт дальше (тишина, не ложный отказ).
+klass171() {
+  [ -f "$ROOT/scripts/lib_klass_nahodki.py" ] || return 0
+  python3 "$ROOT/scripts/lib_klass_nahodki.py" --repo "$1" --sostojanie "$2" --role "$3"
+}
+
+# klass171-precritic: незакрытый повтор класса останавливает нового критика
+# (все предметы scope). Без --sostojanie живого state нет — дверь проверяет
+# форму, а не разрешает живой спавн, и class-check не выполняется.
+if [ -n "$SOSTOJANIE" ]; then klass171 "$BASE" "$SOSTOJANIE" critic || exit "$?"; fi
 
 # Контракт существует и читается (отн-путь от базы: ROOT либо R)
 [ -f "$BASE/$CONTRACT" ] \
