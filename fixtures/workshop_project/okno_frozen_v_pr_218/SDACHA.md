@@ -1,197 +1,174 @@
-# СДАЧА 218 — собственное окно PR
+# СДАЧА 218 impl-v2 — И3/И5, вариант Б (Architect218i)
 
-База reference: source.json/baseline, main a32c577f292a2e925417d78a85cdb00abf25fae3.
-База исправительного круга: dcc6f2a9c5c5aac1af358b19a53846645ca2ec3f.
-Production, workflow, реестры и соседние frozen-семьи не изменяются.
---repo до реализации красен; SourceCanon не объявлен.
+OBJECT=32c6de8eac5689a710f6ed2a29c3901d0c54a10d.
+Решение: консультант m3289, вариант Б; вход — Rev218b ESCALATE,
+verdicts/review/contracts-218-impl-v2.md из origin/wip/218/reviewer.
+Зона: только fixtures/workshop_project/okno_frozen_v_pr_218/.
+Frozen-текст И3/И5, production, CI, registry и семья 228 не изменены.
 
-## Двери
+## Обещание и существующее
 
-- честная-модель · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
-- адресные-мутации · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
-- синтаксис · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --sintaksis · 0 · 0
-- каталог · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --catalog · 0 · 0
-- пре-критик · bash scripts/pre_critic.sh contracts/218-okno-frozen-v-pr.md · 0 · 0
-- готовность-спеки · bash scripts/check_spec_ready.sh . contracts/218-okno-frozen-v-pr.md · 0 · 0
-- precision · bash scripts/check_precision_gate.sh . contracts/218-okno-frozen-v-pr.md · 0 · 0
-- модель-угроз · bash scripts/check_threat_model.sh . contracts/218-okno-frozen-v-pr.md · 0 · 0
-- предпосылки · bash scripts/check_predposylki.sh . contracts/218-okno-frozen-v-pr.md · 0 · 0
-- проводка-форма · bash scripts/check_provodka.sh --grammar . contracts/218-okno-frozen-v-pr.md · 0 · 0
-- потолки · bash scripts/check_ceilings.sh . · 0 · 0
+И3 задаёт combined-дельту merge ко ВСЕМ родителям; И5 разрешает честную
+пару «разрешённая собственная правка + обычный update-branch».
+Б-1 сохраняется: собственный Y, меняющий registry/owner-overrides.tsv без
+текстового разрешения ТОГО ЖЕ коммита, отвергается независимо от permit TSV.
 
-## Карта классов
+Переиспользованы World/commit-tree, bare origin/ls-remote, публичные CLI,
+Trace2, observe, штатная грамматика reference_razreshil и JSON-привязки.
+Baseline и owner_baseline прежние; source.json дополнительно пинует b1_before.
+Модель — reference, не правка scripts/* и не заявление о готовом production.
 
-- К-01 · чисто · вход: двери листа и незаполненные требования нет, полный check_sdacha/pre_critic до вызова critic · - · -
-- К-02 · чисто · вход: затравка 218, дословная воля 23.11 и §Существующее; sourceCanon отсутствует; исправительный дельта-пакет task-architect218b.md · - · -
-- К-03 · чисто · вход: высшие frozen 200/207/195/083/210/217/992/071 прочитаны context.py; non-PR legacy сверяется с pinned-базой; внешние регрессы обязательны реализации · - · -
-- К-04 · чисто · вход: только contracts/218 и новая семья; CI, production и реестры отданы именованным исполнителям · - · -
-- К-05 · чисто · вход: раздел Приёмочный критерий, каждая дверь имеет команду и rc · - · -
-- К-06 · чисто · вход: настоящий Git/Python/Bash; отказ среды, якоря, синтаксиса и timeout дают NOT_IMPLEMENTED rc 2; старый CLI без --pr отдельно назван красным интерфейсом · - · -
-- К-07 · чисто · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
-- К-08 · чисто · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
-- К-09 · чисто · вход: event/explicit, owner update, поздний тег, own commit/revert/side/evil merge, неполная/чужая/множественная основа, парная единственная база, push full/oracle/incr и PR cache=HEAD · - · -
-- К-10 · чисто · вход: CLI rc и предметная причина, реальные HEAD/status/cache и Trace2; legacy полный stdout/stderr; PR не объявляется доказанным только по маркеру · - · -
-- К-11 · чисто · вход: ожидания/пин/исходный кеш и DAG снимаются до вызова, вне каталога subject/scripts; Git-пути/объекты задаются конструктором, не выводом субъекта · - · -
-- К-12 · чисто · вход: Git plumbing для DAG/блобов, stdlib JSON для Trace2, bash -n и validate_std для Bash; TSV-каталог сверяется побайтно с каноном из единственного реестра stabs/*.json · - · -
-- К-13 · н/п · секретов и реальных авторских данных нет; synthetic разрешения только внутри временных Git-миров · - · -
-- К-14 · чисто · вход: frozen-revert/разрешённый v+1/новая v2/code-revert, criss-cross/unique-base, late-tag/own-frozen, owner-update/own-charter/allowed, empty cache non-PR/PR cache own-violation · - · -
-- К-15 · чисто · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --catalog · 0 · 0
-- К-16 · чисто · вход: рисковый класс, раздел Модель угроз с доверенной средой и отдельными ловцами неизвестного вычисления/внешних дверей · - · -
-- К-17 · н/п · станционный guard, проектной архитектурной модели 188 нет · - · -
+## Перевёрнутые и новые клетки
+
+Исторический суффикс merge-denied означает отсутствие разрешения В MERGE,
+а не нарушение в Y. X и Y разрешены; сообщение merge — обычное update-branch
+без строки РАЗРЕШИЛ. Ожидание каждой клетки ниже теперь subject rc 0:
+
+- frozen-history-registry-merge-denied-event
+- frozen-history-registry-merge-denied-explicit
+- charter-history-registry-merge-denied-event
+- charter-history-registry-merge-denied-explicit
+- charter-history-registry-merge-denied-cache
+- charter-history-registry-merge-denied-explicit-cache
+
+До субъекта настоящий Git удостоверяет двух родителей, второй = main,
+пустую combined-дельту carrier, непустую main-relative дельту именно carrier
+и отсутствие разрешения в merge. Non-PR на том же HEAD требует rc 0.
+z38-registry-main-parent-merge-only возвращает main-relative суд и получает
+rc 1 на честной паре; оба его адресных предъявления красные.
+
+С-7 — новые frozen-carrier-ancestor-error и charter-carrier-ancestor-error.
+Это отдельная разрешённая пара, включая разрешение В MERGE: intact rc 0
+не зависит от ошибки Э-1. Только субъект получает git-обёртку: именно
+merge-base --is-ancestor с main при поиске main-parent возвращает 128.
+Маркер доказывает исполнение инъекции; отсутствие запроса — красное, не
+пустое зелёное. Ожидание: subject rc 1 и самостоятельная строка
+PR_WINDOW_HISTORY_UNREADABLE; прочий отказ не засчитывается. Без инъекции
+тот же субъект на том же DAG обязан дать rc 0. Non-PR запускается без fault.
+
+Reference сохраняет fail-closed чтение предковости родителей, но его результат
+НЕ выбирает тип дельты: carrier всегда судится combined. z39 возвращает
+прежнее поглощение rc 128; обе С-7 клетки ловят его по rc/именованной причине.
+Ремонт production должен убрать main-relative ветвь, не превратить ошибку
+чтения предковости в тихий combined-fallback или обход проверки С-7.
+
+E1/E3/rename/transient denied по-прежнему требуют rc 1 с полной отдельной
+FAIL-строкой carrier и SHA собственного неразрешённого коммита. Allowed/none
+сохранены. z36/z37 больше не привязаны к честным merge-denied: вместо этих
+связей предъявлены другие denied E1/E3 того же CLI. Обход main не расширен.
+
+## Б-1 — красный на мутанте до и после
+
+Исполняемый контроль: python3 fixtures/workshop_project/okno_frozen_v_pr_218/b1_control.py.
+Он загружает ДО-клетки вместе с ДО-reference из отдельного клона точного
+source.b1_before=OBJECT, а ПОСЛЕ — текущие клетки и reference. Это контроль
+смены батареи/reference, НЕ заявление о починенном production на OBJECT.
+
+В каждой фазе отдельно предъявлены E1-denied и E3-denied обоих CLI.
+Честный reference обязан отказать именно по carrier (зелёная клетка).
+Затем z36/z37 отключают только PR carrier-валидацию соответствующего CLI:
+субъект ошибочно даёт rc 0, клетка краснеет по rc, причине и SHA carrier.
+Синтаксис мутанта проверяется; любая зелёная мутантная клетка даёт отказ
+контроля, а не теряется в агрегате.
+
+```text
+B1 phase=before honest_rc=0 mutant_rc=1 KLETKI=4 KRASNYE=4
+B1 phase=after honest_rc=0 mutant_rc=1 KLETKI=4 KRASNYE=4
+B1_CONTROL before_mutant_rc=1 after_mutant_rc=1
+b1_control.py rc=0
+```
+
+Сырой вывод, включая обе трубы CLI и сохранённый non-PR: artifact://3305.
+Существующие PR-only стабы валидации самого источника TSV также пойманы
+на своих invalid-клетках; source-валидация не заменена carrier-контролем.
 
 ## Дельта
 
-- К-07 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model --cell frozen-frozen-revert · 0 · 0
-- К-08 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
-- К-09 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model --cell charter-ambiguous-base · 0 · 0
+- Э-1 · канон/инструмент · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
+- С-7 · клетка · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
+- Б-1 · клетка · python3 fixtures/workshop_project/okno_frozen_v_pr_218/b1_control.py · 0 · 0
 
-Источник блоков: закоммиченный вердикт Crit218 вызов 1,
-51c34b2ff3e6cdcd73e8492197058fd2927d4085:verdicts/critic/contracts-218-v1.md
-(archive/218/critic-v1-fail-51c34b2ff3). Самого пути в HEAD переданной базы нет;
-зеркало вердикта в чужую зону автор не добавляет.
+Э-1 закрыт каноном Git combined, без смены обязательства. С-7 требует
+поведенческой клетки: статическая форма shell не доказывает эффект rc 128.
+Б-1 требует живой мутации на denied-входе: один зелёный honest не различает
+отключённую валидацию. Нового парсера формата, норм и предметов не добавлено.
 
-Б-1 / К-07 — клетка: существующий суд v+1 обязан выполняться также при
-конечных равных блобах, если pr_changes содержит собственных носителей.
-Изменён только reference model_sources, production не исправлялся.
-От снятия/границы отказано: это ослабило бы И3/И4; канонического guard с
-этим исправлением на переданной базе нет. Новый проверяющий алгоритм не
-добавлен: используются прежние rc/диагноз, Git-миры и прежний observe.
-Мутация s14 возвращает прежнюю развилку; s15 вводит такую же амнистию
-в charter. Каждая красна на frozen-revert и соседнем carrier-main-first-revert.
-Честные эквивалентные по допустимости записи: разрешённые носители v+1
-с accept v2, опубликованная v2 и revert только кода остаются зелёными
-для ОБОИХ CLI. Никакого общего запрета revert нет.
+## Двери
 
-Б-2 / К-08, К-09 — клетка: criss-cross main=(A,B), PR=(B,A) и его
-собственный потомок. До субъекта настоящий git merge-base --all обязан
-дать ровно множество {A,B}; парный unique-base — ровно {B}.
-Существующий предикат И2 не менялся; s13 удаляет только --all и красен
-на обеих формах для каждого CLI. Снятие/граница ослабили бы И2; Git
-служит каноном DAG, но без поведенческого мира не доказывает отказ CLI.
-Дополнительного разбора Git-форматов или новых дверей нет.
+Команды выполнены последовательно с env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL
+-u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL. TMPDIR/scratch — внутри копии.
+Bash-валидатор: VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
 
-Совет критика: carrier-main-first и carrier-main-first-revert проверяют
-первого родителя main/вершину стека и второго — цепочку носителя через
-настоящий rev-list --parents. Импорт main зелён, собственная правка
-frozen с revert во втором родителе красна для обоих CLI.
+- production-красное · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --repo . · 1 · 1
+- модель · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --model · 0 · 0
+- стабы · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --stabs · 0 · 0
+- каталог · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --catalog · 0 · 0
+- синтаксис · bash fixtures/workshop_project/okno_frozen_v_pr_218/red_okno_frozen_v_pr_218.sh --sintaksis · 0 · 0
+- контроль-Б1 · python3 fixtures/workshop_project/okno_frozen_v_pr_218/b1_control.py · 0 · 0
 
-stabs/*.json остаётся единственным исполняемым реестром Н-39.
-Запрошенный stabs.tsv — побайтовый производный каталог этих привязок,
-проверяемый существующей --catalog, не второй писатель ожиданий.
-Новый предикат каталога использует каноническое сравнение без разбора TSV;
-допустимость представления задаёт генерация из JSON, а не ручной парсер.
-Прежние 12 стабов / 24 связи и все прежние клетки сохранены.
-
-## Наблюдавшиеся измерения
-
-ДО исправления, из вердикта Crit218 (не повторный прогон):
---repo rc 1: KLETKI=53 ZELENYE=8 KRASNYE=45.
---model rc 0: KLETKI=53 ZELENYE=53 KRASNYE=0.
---stabs rc 0: STABY=12 SVJAZI=24 POIMANY=24 ZHIVYH=0.
-
-ПОСЛЕ исправления, живые последовательные прогоны Architect218b:
---repo rc 1: KLETKI=71 ZELENYE=8 KRASNYE=63 (27.83 с).
---model rc 0: KLETKI=71 ZELENYE=71 KRASNYE=0 (24.56 с).
---stabs rc 0: STABY=15 SVJAZI=32 POIMANY=32 ZHIVYH=0 (22.16 с).
---sintaksis rc 0: SYNTAX rc=0, пинованный shellcheck 0.11.0.
-
-Каталог: rc 0, CELLS=71 MUTATIONS=15 BINDINGS=32.
-Независимый census: cells=71 stabs=15 bindings=32 nonPR=8 TSV_rows=32.
-Просмотренный diff probe.py от dcc6f2a9c: прежние ожидания и observe не
-удалены и не ослаблены; TMPDIR явно закреплён внутри копии.
-
-Последовательно после ремонта:
-pre_critic rc 0, «КРИТИК: дверь зелёная» (222.10 с).
-check_sdacha --run rc 0,
-«СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=3)» (228.10 с).
-Прогоны листа повторно исполнили модель, стабы, синтаксис и каталог
-после добавления TSV-каталога и закрепления TMPDIR.
-check_zones отдельно не запускался: суд зон остаётся оркестратору.
-
-Production ДО реализации: красны все PR-клетки ниже; прежние восемь
-non-PR клеток остаются зелёными. Отказные subject-rc 1 без режима PR или
-с неограниченным обходом не выдаются за выполненный контракт.
-
-```
-frozen-clean
-frozen-late-tag
-frozen-neighbor-before
-frozen-neighbor-after
-frozen-owner-update
-frozen-owner-update-allowed
-frozen-draft
-frozen-long-main
-frozen-frozen-revert-allowed
-frozen-frozen-revert-refrozen
-frozen-code-revert
-frozen-unique-base
-frozen-carrier-main-first
-frozen-missing-base
-frozen-shallow
-frozen-forged-base
-frozen-no-origin
-frozen-unrelated
-frozen-ambiguous-base
-frozen-ambiguous-base-descendant
-frozen-own-frozen
-frozen-retroactive-frozen
-frozen-delete-frozen
-frozen-verdict-fail
-frozen-frozen-revert
-frozen-carrier-main-first-revert
-charter-clean
-charter-late-tag
-charter-neighbor-before
-charter-neighbor-after
-charter-owner-update
-charter-owner-update-allowed
-charter-draft
-charter-long-main
-charter-frozen-revert-allowed
-charter-frozen-revert-refrozen
-charter-code-revert
-charter-unique-base
-charter-carrier-main-first
-charter-missing-base
-charter-shallow
-charter-forged-base
-charter-no-origin
-charter-unrelated
-charter-ambiguous-base
-charter-ambiguous-base-descendant
-charter-own-frozen
-charter-retroactive-frozen
-charter-delete-frozen
-charter-frozen-revert
-charter-carrier-main-first-revert
-charter-own-charter
-charter-reverted-charter
-charter-evil-merge
-charter-side-charter
-frozen-main-merges-1284
-charter-explicit-owner
-frozen-explicit-late-tag
-charter-pr-oracle
-charter-pr-cache-head
-charter-pr-cache-green
-frozen-renamed-values
-charter-renamed-values
+```text
+--model rc=0: KLETKI=254 ZELENYE=254 KRASNYE=0
+--stabs rc=0: STABY=43 SVJAZI=88 POIMANY=88 ZHIVYH=0
+--catalog rc=0: CELLS=254 MUTATIONS=43 BINDINGS=88
+--sintaksis rc=0: SYNTAX rc=0
+--repo . rc=1: KLETKI=254 ZELENYE=228 KRASNYE=26
 ```
 
-На новых frozen-revert/carrier-main-first-revert старый frozen-guard
-даёт rc 0; на неоднозначной базе оба старых CLI дают rc 0.
-На собственных отказах charter уже может отказать, но нет PR-окна;
-на чистом carrier-main-first он отказывает за импортированный AGENTS.md.
-Явный --pr старым CLI не поддержан: известный «cd: --: invalid option»
-именуется PR_INTERFACE_ABSENT; прочие ошибки среды по-прежнему rc 2.
+Финальный полный последовательный вывод всех пяти W-дверей: artifact://3306
+(сводка выдачи фоновой команды — artifact://3316). Предыдущие промежуточные
+прогоны не подменяют эти результаты. Non-PR push-клетки зелёные и в --repo,
+и в --model (сверка rc/stdout/stderr с pinned production); контроль charter
+на том же HEAD выполнен также перед каждой history-registry клеткой.
 
-## Граница и рефлексия
+## Сверка базы и чисел
 
-Вне PR поведение не заменяется reference. После реализации выполняются
-старые семьи 200/207/217/210/083/992 и check_charter; контракт не объявляет
-закрытыми Д4 и локальное pre-push копирование frozen-текста.
-Все миры и TMPDIR дочерних процессов закреплены внутри собственной копии,
-вне subject-клона; TemporaryDirectory удаляет миры. Журнал А-NN пишется
-только в main, wip его не меняет. Процессное наблюдение для оркестратора:
-вердикт передан доступным архивным коммитом, но отсутствует по своему пути
-в базе ремонта; механическую ссылку листа на HEAD нельзя честно заявить.
+Было 252 клетки / 42 стаба / 86 связей; стало 254 / 43 / 88.
+Каталог побайтно сверяет stabs.tsv с JSON и source.census с кодом.
+Независимо: wc -l stabs.tsv = 89 (заголовок + 88 связей);
+cut -f1 stabs.tsv | sort -u | wc -l = 44 (заголовок + 43 имени).
+
+ВАЖНО ДЛЯ ПРИЁМКИ: назначенный OBJECT содержит production e60a0bf35,
+а не исправление Б-1 9cf4677d3 (это следует и из прочитанного Rev218b).
+Поэтому требование «на OBJECT красны ровно перевёрнутые/новые» не совпадает
+с фактической базой. На точном OBJECT красны прежние 24 denied-клетки
+E1/E3/rename/transient и две новые С-7; шесть перевёрнутых merge-denied
+уже зелёные. Прежние 180 клеток зелёные. Ожидания denied не ослаблены ради
+нужного числа красных; scripts/* из 9cf4677d3 в architect-ветку не внесены.
+Обратный дефект main-relative доказан z38, обе его связи пойманы. Это
+расхождение базы передано orchestrator, не объявлено выполненным условием.
+
+git diff --exit-code OBJECT -- scripts contracts/218-okno-frozen-v-pr.md
+дал rc 0 и пустой вывод. Изменения production и frozen-текста отсутствуют.
+
+## Карта классов
+
+- К-01 · чисто · вход: последовательные W-двери выше, production намеренно красен · - · -
+- К-02 · чисто · вход: Rev218b, m3289 вариант Б, frozen И3/И5 · - · -
+- К-03 · чисто · вход: прежние 180, non-PR byte-oracle, явная сверка OBJECT · - · -
+- К-04 · чисто · вход: только назначенная семья, scripts/contract не меняются · - · -
+- К-05 · чисто · вход: CLI rc и именованная причина С-7, список перевёрнутых клеток · - · -
+- К-06 · чисто · вход: ошибки мира/якоря/синтаксиса остаются NOT_IMPLEMENTED · - · -
+- К-07 · чисто · вход: --model, intact-контроль С-7, allowed/none · - · -
+- К-08 · чисто · вход: --stabs и b1_control.py, honest перед каждым мутантом · - · -
+- К-09 · чисто · вход: оба CLI; charter event/explicit/cache/explicit-cache · - · -
+- К-10 · чисто · вход: самостоятельная строка причины С-7, FAIL carrier+SHA, состояние · - · -
+- К-11 · чисто · вход: ожидания SHA/rc/причин в памяти до субъекта · - · -
+- К-12 · чисто · вход: Git combined/plumbing, прежняя грамматика, JSON/TSV, shellcheck · - · -
+- К-13 · н/п · вход: секретов нет, разрешения синтетические в одноразовых мирах · - · -
+- К-14 · чисто · вход: merge-denied теперь honest rc 0; E1/E3 denied остались rc 1 · - · -
+- К-15 · чисто · вход: --catalog и независимый пересчёт TSV согласованы · - · -
+- К-16 · чисто · вход: прежняя доверенная среда, окно и источник TSV не расширены · - · -
+- К-17 · н/п · вход: станционный guard, продуктовой модели 188 нет · - · -
+
+## Граница и процесс
+
+Полный зелёный production после implementer здесь не заявляется. Другие
+семьи, pre_critic, precision/census/consumers/check_sdacha, CI и батарея 103
+в этом вызове не запускались; новые судьи не вызывались. Orch-loop/peak/restart
+не запускались. Push не выполнялся. С-1/С-5 остаются прежней границей combined,
+ловец — first-parent main и предполёт 071; frozen-текст не расширен.
+
+Процессное наблюдение: OBJECT fixtures и поздний production из соседней ветки
+нельзя считать одной базой по имени предмета; иначе сдаточный лист обещает
+ложный набор красных. Закрыто явной сверкой базы и неизменённых scripts;
+общий А-NN журнал не меняется в контрактной ветке и вне назначенной зоны.

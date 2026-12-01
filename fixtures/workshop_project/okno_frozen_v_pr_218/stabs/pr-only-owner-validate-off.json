@@ -1,0 +1,1 @@
+{"name":"pr-only-owner-validate-off","file":"check_charter.sh","old":"owner_override_validate || exit 1\n","new":"if [ \"$PR_ACTIVE\" = 1 ]; then :; else owner_override_validate || exit 1; fi\n","cells":["charter-owner-source-invalid-event","charter-owner-source-invalid-explicit"]}
