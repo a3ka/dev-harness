@@ -1,0 +1,1 @@
+{"name":"pr-only-grandfather-off","file":"check_charter.sh","old":"  owner_override_has check_charter/grandfather \"$1\" \"$2\"\n","new":"  [ \"${PR_ACTIVE:-0}\" != 1 ] && owner_override_has check_charter/grandfather \"$1\" \"$2\"\n","cells":["charter-owner-grandfather-match"]}
