@@ -7,7 +7,7 @@
     "language": "bash",
     "workflowPaths": { "contracts": "contracts", "verdicts": "verdicts", "registry": "registry", "fixtures": "fixtures" },
     "commands": { "test": "true", "build": "true", "typecheck": "true", "lint": "true" },
-    "git": { "canonicalRemote": "ssh://git@example.invalid/dev-harness.git" },
+    "git": { "canonicalRemote": "ssh://git@example.invalid/dev-harness.git", "behindWarningCommits": 50 },
     "ci": { "workflow": ".github/workflows/ci.yml" },
     "barriers": { "mandatory": [], "optional": [] },
     "contextPack": {
