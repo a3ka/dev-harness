@@ -72,3 +72,14 @@ st38-content-subject	pj-required-crlf
 st39-grep-error-absent	pj-grep-error
 st40-foreign-critic-component	pj-foreign-critic-missing
 st40-foreign-critic-component	pj-effective-root-bait
+st41-branch-subject-only	pj-cross-unstaged
+st41-branch-subject-only	pj-cross-staged
+st41-branch-subject-only	pj-cross-effective-missing
+st42-filename-subject-only	pj-subject-court-only
+st42-filename-subject-only	pj-subject-court-required
+st43-court-subject-only	pj-subject-file-only
+st43-court-subject-only	pj-subject-file-required
+st44-branch-and-verdict	pj-cross-unstaged
+st44-branch-and-verdict	pj-cross-staged
+st45-subject-error-absent	pj-subject-court-only
+st45-subject-error-absent	pj-subject-file-only
