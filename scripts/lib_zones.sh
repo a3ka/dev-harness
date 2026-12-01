@@ -403,6 +403,9 @@ declare -A DELIVERY_OWNER_DONE=()  # поставка → 1 (набор её п�
 declare -A DELIVERY_OWNER_SET=()  # поставка → 1 (набор привезённых коммитов посчитан)
 declare -A DELIVERY_OWNER_COMMITS=() # "merge|коммит" → 1 (привезённый коммит)
 declare -A DELIVERY_COMMIT_OK=()   # коммит → 1 (разрешим) | 0 (не разрешим)
+declare -A DELIVERY_MAIN_BY_ROOT=()  # корень → MAIN (основание ЭТОГО корня)
+declare -A DELIVERY_MAIN_RC_BY_ROOT=() # корень → rc добывания (2 — отказ)
+DELIVERY_MAIN_ROOT=""             # корень, которому принадлежит DELIVERY_MAIN
 
 delivery_error() { printf 'DELIVERY_BASIS_INVALID: %s\n' "$*" >&2; }
 
@@ -413,9 +416,14 @@ delivery_error() { printf 'DELIVERY_BASIS_INVALID: %s\n' "$*" >&2; }
 #         нет (пустой origin — авторитет молчит, а не ошибся).
 # DELIVERY_MAIN (заданный вызывающим, который уже снял ЖИВОЙ снимок origin) —
 # единственный путь без повторного сетевого захода.
+# Short-circuit действует только для СВОЕГО корня: DELIVERY_MAIN, принадлежащий
+# другому корню, не полномочие для этого (контракт 236, Б1/Б5). Пока основание
+# задано вызывающим (DELIVERY_MAIN_ROOT пуст), оно полномочие для запрошенного
+# корня; как только библиотека привязала своё значение к корню
+# (DELIVERY_MAIN_ROOT), чужая привязка более не срабатывает.
 delivery_main_sha() {
   local root="$1" out
-  if [ -n "${DELIVERY_MAIN:-}" ]; then
+  if [ -n "${DELIVERY_MAIN:-}" ] && [ "${DELIVERY_MAIN_ROOT:-$root}" = "$root" ]; then
     printf '%s\n' "$DELIVERY_MAIN"
     return 0
   fi
@@ -762,19 +770,23 @@ delivery_import() {
 }
 
 # delivery_import_pair <корень> <коммит> <путь> → 0 (пара привезена полномочной
-# owner-поставкой) | 1 (основания нет — в том числе неизвестного основания:
-# неизвестное основание освобождения НЕ даёт). Основание — ЖИВОЙ origin/main
-# (кеш на процесс), тот же шов, что у окна и устава.
+# owner-поставкой) | 1 (основания нет — поставка не привезена) | 2 (основание
+# НЕИЗВЕСТНО: remote/объект недоступен; освобождения НЕ даёт). Основание — ЖИВОЙ
+# origin/main (кеш на корень), тот же шов, что у окна и устава.
+#
+# РАЗЛИЧЕНИЕ 1/2 СОХРАНЯЕТСЯ (грамматика Б5): безусловное превращение отказа в
+# 1 стирало различие «основания нет» и «основание неизвестно» — на входе с
+# недоступным origin дверь обязана отказать ИМЕНОВАННО.
 #
 # ОСНОВАНИЕ ДОБЫВАЕТСЯ БЕЗ ПОДСТАНОВКИ: `main="$(delivery_main_cached …)"`
 # исполнил бы функцию в ПОДОБОЛОЧКЕ, где запись кеша (DELIVERY_MAIN /
-# DELIVERY_MAIN_RC) теряется, — и тогда основание добывалось бы заново на
+# DELIVERY_MAIN_BY_ROOT) теряется, — и тогда основание добывалось бы заново на
 # КАЖДУЮ пару (коммит, путь): О(коммитов×путей) git-вызовов на окно (Н-126).
 # Тот же класс подстановки уже назван в scripts/check_charter.sh (кеш тел).
 delivery_import_pair() {
   local root="$1" c="$2" p="$3"
-  delivery_main_cached "$root" >/dev/null || return 1
-  delivery_import "$root" "$c" "$p" "$DELIVERY_MAIN" && return 0 || return 1
+  delivery_main_cached "$root" >/dev/null || return $?
+  delivery_import "$root" "$c" "$p" "$DELIVERY_MAIN"
 }
 
 # delivery_import_prepare <корень> <файл SHA> → 0, если основание доступно и
@@ -793,24 +805,43 @@ delivery_import_prepare() {
 
 # delivery_main_cached <корень> → stdout: MAIN; rc 2 — основание недоступно
 # (remote ошибся ИЛИ main не опубликован: для импорта оба случая означают, что
-# полномочных поставок нет). Один сетевой заход на процесс: MAIN кэшируется
+# полномочных поставок нет). Один сетевой заход на КОРЕНЬ: MAIN кэшируется
 # (и отказ тоже), иначе каждый вызов судьи поднимал бы ls-remote заново.
 #
-# КЕШ ЖИВЁТ В ТЕКУЩЕМ ШЕЛЛЕ (DELIVERY_MAIN / DELIVERY_MAIN_RC): вызывать БЕЗ
-# подстановки `$( )` — в подоболочке запись кеша теряется, и основание
-# добывается заново на каждый вызов (см. delivery_import_pair).
+# КЕШ ЖИВЁТ В ТЕКУЩЕМ ШЕЛЛЕ (DELIVERY_MAIN / DELIVERY_MAIN_BY_ROOT /
+# DELIVERY_MAIN_RC_BY_ROOT): вызывать БЕЗ подстановки `$( )` — в подоболочке
+# запись кеша теряется, и основание добывается заново на каждый вызов
+# (см. delivery_import_pair).
+#
+# КЛЮЧ КЕША — КОРЕНЬ (контракт 236, Б1/Б5): основание MAIN и его отказ
+# принадлежат ТОМУ корню, для которого снят живой origin/main. Кеш без ключа
+# корня отдавал бы ЧУЖОЕ основание другому корню в одном процессе: пара
+# освобождалась бы по поставке чужого main, а отказ «основание неизвестно»
+# (rc 2) терял различение с «основания нет» (rc 1). Образец ключа —
+# DELIVERY_SUPPLIES_KEY="$root|$main|$mode".
 delivery_main_cached() {
   local root="$1" out rc=0
-  if [ -n "${DELIVERY_MAIN:-}" ]; then
-    printf '%s\n' "$DELIVERY_MAIN"
-    return 0
+  if [ -n "${DELIVERY_MAIN_RC_BY_ROOT[$root]+x}" ]; then
+    DELIVERY_MAIN="${DELIVERY_MAIN_BY_ROOT[$root]}"
+    DELIVERY_MAIN_ROOT="$root"
+    return "${DELIVERY_MAIN_RC_BY_ROOT[$root]}"
   fi
-  if [ "${DELIVERY_MAIN_RC:-0}" != "0" ]; then return 2; fi
+  # ЧУЖОЕ состояние очищается ДО delivery_main_sha: его short-circuit
+  # (DELIVERY_MAIN задан) вернул бы SHA чужого корня — основание, снятое для
+  # другого корня, не полномочие для этого.
+  if [ -n "${DELIVERY_MAIN_ROOT:-}" ] && [ "$DELIVERY_MAIN_ROOT" != "$root" ]; then
+    DELIVERY_MAIN=""
+    DELIVERY_MAIN_ROOT=""
+  fi
   out="$(delivery_main_sha "$root")" || rc=$?
   if [ "$rc" -ne 0 ]; then
-    DELIVERY_MAIN_RC=2
+    DELIVERY_MAIN_BY_ROOT["$root"]=""
+    DELIVERY_MAIN_RC_BY_ROOT["$root"]=2
     return 2
   fi
   DELIVERY_MAIN="$out"
+  DELIVERY_MAIN_ROOT="$root"
+  DELIVERY_MAIN_BY_ROOT["$root"]="$out"
+  DELIVERY_MAIN_RC_BY_ROOT["$root"]=0
   printf '%s\n' "$out"
 }
