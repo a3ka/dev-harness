@@ -402,6 +402,7 @@ declare -A DELIVERY_OWNER_PATHS=() # "merge|путь" → 1 (путь, разр�
 declare -A DELIVERY_OWNER_DONE=()  # поставка → 1 (набор её путей уже посчитан)
 declare -A DELIVERY_OWNER_SET=()  # поставка → 1 (набор привезённых коммитов посчитан)
 declare -A DELIVERY_OWNER_COMMITS=() # "merge|коммит" → 1 (привезённый коммит)
+declare -A DELIVERY_COMMIT_OK=()   # коммит → 1 (разрешим) | 0 (не разрешим)
 
 delivery_error() { printf 'DELIVERY_BASIS_INVALID: %s\n' "$*" >&2; }
 
@@ -687,6 +688,50 @@ delivery_window() {
   return 0
 }
 
+# delivery_commit_ok <корень> <коммит> → 0, если коммит разрешим как коммит.
+# Результат кэшируется на ПРОЦЕСС: коммит проверяется ОДИН раз, а не по разу на
+# каждую пару (коммит, путь) — иначе окно платило бы О(коммитов×путей)
+# git-вызовов (класс Н-126: барьер судит историю повторными git-subprocess
+# вызовами вместо одного батченного прохода).
+delivery_commit_ok() {
+  local root="$1" c="$2"
+  if [ -n "${DELIVERY_COMMIT_OK[$c]+x}" ]; then
+    [ "${DELIVERY_COMMIT_OK[$c]}" = "1" ]; return $?
+  fi
+  if git -C "$root" rev-parse --verify --quiet "${c}^{commit}" >/dev/null 2>&1; then
+    DELIVERY_COMMIT_OK["$c"]=1
+    return 0
+  fi
+  DELIVERY_COMMIT_OK["$c"]=0
+  return 1
+}
+
+# delivery_commits_resolve <корень> <файл SHA> → 0; ОДИН git-вызов на ВЕСЬ
+# список: `git cat-file --batch-check` печатает «<sha> commit <размер>» на
+# каждый разрешимый вход и «<sha> missing» на неразрешимый. Смысл — тот же
+# батчинг, что и у соседей окна (`git log --no-walk --stdin` и
+# `git diff-tree --stdin`): разрешимость коммитов окна проверяется ОДИН раз на
+# окно, а не по разу на пару (коммит, путь).
+# Семантика совпадает с точечной проверкой `rev-parse --verify "${c}^{commit}"`
+# (delivery_commit_ok): неразрешимый объект — «missing», не-коммит — не
+# «commit», и оба случая дают «основание не удостоверено» (rc 2), а не
+# освобождение.
+delivery_commits_resolve() {
+  local root="$1" file="$2" sha rest
+  [ -f "$file" ] || return 0
+  [ -s "$file" ] || return 0
+  while read -r sha rest; do
+    [ -n "$sha" ] || continue
+    [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+    if [ "${rest%% *}" = "commit" ]; then
+      DELIVERY_COMMIT_OK["$sha"]=1
+    else
+      DELIVERY_COMMIT_OK["$sha"]=0
+    fi
+  done < <(git -C "$root" cat-file --batch-check < "$file" 2>/dev/null)
+  return 0
+}
+
 # delivery_import <корень> <коммит> <путь> <MAIN> → 0 (пара привезена
 # полномочной owner-поставкой) | 1 (основания нет) | 2 (основание неизвестно).
 # stdout пуст всегда.
@@ -695,7 +740,7 @@ delivery_import() {
   local entry merge p1 p2 other version owner
   [[ "$c" =~ ^[0-9a-f]{40}$ ]] || { delivery_error "коммит не полный Git SHA: $c"; return 2; }
   [[ "$main" =~ ^[0-9a-f]{40}$ ]] || { delivery_error "MAIN не полный Git SHA: $main"; return 2; }
-  git -C "$root" rev-parse --verify --quiet "${c}^{commit}" >/dev/null 2>&1 \
+  delivery_commit_ok "$root" "$c" \
     || { delivery_error "коммит не разрешим: $c"; return 2; }
   delivery_supplies "$root" "$main" owner || return 2
   for entry in "${DELIVERY_OWNER_SUPPLIES[@]}"; do
@@ -720,16 +765,40 @@ delivery_import() {
 # owner-поставкой) | 1 (основания нет — в том числе неизвестного основания:
 # неизвестное основание освобождения НЕ даёт). Основание — ЖИВОЙ origin/main
 # (кеш на процесс), тот же шов, что у окна и устава.
+#
+# ОСНОВАНИЕ ДОБЫВАЕТСЯ БЕЗ ПОДСТАНОВКИ: `main="$(delivery_main_cached …)"`
+# исполнил бы функцию в ПОДОБОЛОЧКЕ, где запись кеша (DELIVERY_MAIN /
+# DELIVERY_MAIN_RC) теряется, — и тогда основание добывалось бы заново на
+# КАЖДУЮ пару (коммит, путь): О(коммитов×путей) git-вызовов на окно (Н-126).
+# Тот же класс подстановки уже назван в scripts/check_charter.sh (кеш тел).
 delivery_import_pair() {
-  local root="$1" c="$2" p="$3" main=""
-  main="$(delivery_main_cached "$root")" || return 1
-  delivery_import "$root" "$c" "$p" "$main" && return 0 || return 1
+  local root="$1" c="$2" p="$3"
+  delivery_main_cached "$root" >/dev/null || return 1
+  delivery_import "$root" "$c" "$p" "$DELIVERY_MAIN" && return 0 || return 1
+}
+
+# delivery_import_prepare <корень> <файл SHA> → 0, если основание доступно и
+# коммиты списка разрешены; 1 — основания нет (remote недоступен или main не
+# опубликован: полномочных поставок нет).
+# ВЫЗЫВАТЬ ОДИН РАЗ на окно, ДО горячего цикла по парам (scripts/check_zones.sh):
+# основание добывается один раз на процесс, разрешимость коммитов окна — одним
+# батченным git-вызовом. Без этого горячий цикл платил бы по одному
+# git-вызову на каждую пару (коммит, путь).
+delivery_import_prepare() {
+  local root="$1" file="$2"
+  delivery_main_cached "$root" >/dev/null || return 1
+  delivery_commits_resolve "$root" "$file" || return 1
+  return 0
 }
 
 # delivery_main_cached <корень> → stdout: MAIN; rc 2 — основание недоступно
 # (remote ошибся ИЛИ main не опубликован: для импорта оба случая означают, что
 # полномочных поставок нет). Один сетевой заход на процесс: MAIN кэшируется
 # (и отказ тоже), иначе каждый вызов судьи поднимал бы ls-remote заново.
+#
+# КЕШ ЖИВЁТ В ТЕКУЩЕМ ШЕЛЛЕ (DELIVERY_MAIN / DELIVERY_MAIN_RC): вызывать БЕЗ
+# подстановки `$( )` — в подоболочке запись кеша теряется, и основание
+# добывается заново на каждый вызов (см. delivery_import_pair).
 delivery_main_cached() {
   local root="$1" out rc=0
   if [ -n "${DELIVERY_MAIN:-}" ]; then
