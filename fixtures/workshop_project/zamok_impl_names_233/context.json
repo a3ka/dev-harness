@@ -1,0 +1,1006 @@
+{
+  "sources": {
+    "frozen/contracts/002/7:contracts/002-approval-mode-steward.md": {
+      "commit": "060b1942443f16b492a8fb62c1b996169224b03a",
+      "sha256": "abcb1d74f037c72b220e949aaba81e2f8351ba491884bea1ce7e6fcbb15e6adf",
+      "ownership": [
+        "ЗОНА implementer: .omp/config.yml workshop scripts/check_decisions.sh fixtures/check_decisions/ decisions/ roles/steward.md .omp/agents/ package.json config/ .github/workflows/ci.yml scripts/check_approval.sh fixtures/check_approval/ scripts/overlay.sh",
+        "ЗОНА architect: AGENTS.md roles/arbiter.md scripts/roles.ts plans/006-approval-mode-and-steward.md contracts/002-approval-mode-steward.md NABLIUDENIA.md .omp/agents/ HANDOFF.md scripts/check_zones.sh fixtures/check_zones/ roles/architect.md roles/implementer.md plans/008-skills-metta-adaptacija.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/003/6:contracts/003-skills-metta-adaptacija.md": {
+      "commit": "23946e6e6585bac8e8e64be97c3257a9ea09a946",
+      "sha256": "e9d8fb3b43e1059c8dd796221abfc4384d597a23ba1d63be280b70b143869de6",
+      "ownership": [
+        "ЗОНА implementer: skills/ .agents/skills/ package.json .github/workflows/ci.yml scripts/overlay.sh config/ .omp/agents/",
+        "ЗОНА architect: contracts/003-skills-metta-adaptacija.md plans/008-skills-metta-adaptacija.md NABLIUDENIA.md HANDOFF.md fixtures/check_skills/ fixtures/check_zones/ fixtures/gen-harness/ decisions/ roles/architect.md roles/implementer.md scripts/check_skills.sh scripts/check_zones.sh scripts/gen-harness.ts .omp/agents/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/004/1:contracts/004-potolki-dokumentov.md": {
+      "commit": "30f0a5ef3535227e07d2d2ac6e52ff295066760d",
+      "sha256": "09c3c45eeff9f57855d239fcb2242219c03b3e83f51714a11d738f70430728a1",
+      "ownership": [
+        "ЗОНА architect: contracts/004-potolki-dokumentov.md scripts/check_ceilings.sh fixtures/check_ceilings/ skills/writing-for-agents/ .agents/skills/writing-for-agents/ NABLIUDENIA.md HANDOFF.md",
+        "ЗОНА implementer: package.json .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/005/2:contracts/005-avtonomija-proksi.md": {
+      "commit": "ebab21d7c368a8844eb21fe8820b2d35ac6b51e7",
+      "sha256": "4f73e24d9b1853ac3139484413cec7feef73a240bd6cd84913df14f6da128da1",
+      "ownership": [
+        "ЗОНА architect: contracts/005-avtonomija-proksi.md scripts/proxy/ scripts/check_metering.sh fixtures/check_metering/ config/metering.json NABLIUDENIA.md HANDOFF.md roles/ .omp/config.yml .omp/agents/ .gitignore",
+        "ЗОНА implementer: package.json .github/workflows/ci.yml workshop .omp/models.yml config/ci_parity_exceptions.txt"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/006/1:contracts/006-scoped-izolirovannyj-gejt.md": {
+      "commit": "4775f8cc9210a25044574128c5c411b37d264a60",
+      "sha256": "0705ca1841efb5c7cb9171b42087d41269ee3cb90c88e1be65c47890bebe2dce",
+      "ownership": [
+        "ЗОНА architect: contracts/006-scoped-izolirovannyj-gejt.md scripts/check_scope_select.sh scripts/check_scoped_run.sh fixtures/check_scope_select/ fixtures/check_scoped_run/ NABLIUDENIA.md HANDOFF.md",
+        "ЗОНА implementer: scripts/scope_select.sh scripts/verify_antiplacebo.sh package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/007/1:contracts/007-scoped-ci-i-deflake-metering.md": {
+      "commit": "e8ee8569afcb1b03ea6df47a244858519d6e6da6",
+      "sha256": "598106679ba72e3f35ef3bded0fbddae44c16184589b36549b444cbb2f4c4332",
+      "ownership": [
+        "ЗОНА implementer: scripts/verify_antiplacebo.sh scripts/scope_select.sh .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt",
+        "ЗОНА architect: scripts/check_metering.sh fixtures/check_metering/ scripts/check_scoped_run.sh fixtures/check_scoped_run/ scripts/proxy/ config/metering.json NABLIUDENIA.md HANDOFF.md contracts/007-scoped-ci-i-deflake-metering.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/008/2:contracts/008-deshevye-sudejskie-krugi.md": {
+      "commit": "d1dedc8adb62383908e5d9e606aed6df08c3d519",
+      "sha256": "2ed246a9882f564c40d7f90dd8e4d2dee94b5cae69b8e18ab604f7b649383287",
+      "ownership": [
+        "ЗОНА implementer: scripts/check_contract_ready.sh scripts/judge_gate.sh package.json .github/workflows/ci.yml",
+        "ЗОНА architect: fixtures/check_check_contract_ready/ scripts/check_check_contract_ready.sh fixtures/check_judge_gate/ scripts/check_judge_gate.sh roles/ NABLIUDENIA.md HANDOFF.md contracts/008-deshevye-sudejskie-krugi.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/011/3:contracts/011-prijomka-sudi-i-gigiiena-rannera.md": {
+      "commit": "aea7c052407001a1a764505a0ffd018d8da6b776",
+      "sha256": "097b4c03dba8bb6f4da331e7cb2326a615b59c60926864a35c48452fba9d02e6",
+      "ownership": [
+        "ЗОНА architect: contracts/011-prijomka-sudi-i-gigiiena-rannera.md scripts/check_runner_hygiene.sh fixtures/check_runner_hygiene/ fixtures/check_zones/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/verify_antiplacebo.sh AGENTS.md contracts/010-topologija-orkestrator-arhitektor.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/ .omp/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/015/2:contracts/015-jadro-avtonomnosti-nabljudenij.md": {
+      "commit": "8b9def6f51270743f18c54828b26c8fdcfe8700c",
+      "sha256": "cb442e6995d12e27750d935dc8a0128291e21b0275ffe6425993fc255661408c",
+      "ownership": [
+        "ЗОНА architect: contracts/015-jadro-avtonomnosti-nabljudenij.md fixtures/check_nabludenia/ fixtures/drill_gate_draft/ fixtures/drill_startup_digest/ fixtures/drill_nabludenia_nechitaemo/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/",
+        "ЗОНА implementer: scripts/check_nabludenia.sh scripts/draft_nabludenia.sh scripts/nabludenia_digest.sh scripts/drill_gate_draft.sh scripts/drill_startup_digest.sh scripts/drill_nabludenia_nechitaemo.sh .omp/extensions/gate-draft.ts .omp/extensions/startup-digest.ts NABLIUDENIA.md NABLIUDENIA_ARCHITECT.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/016/4:contracts/016-izoljacija-agenta.md": {
+      "commit": "7d00e820f0f89ba9bb272c72405994aa8677a344",
+      "sha256": "6f3ec46ba9459078c0e7358a19a89e9391cfef503827d048fc5ee318a0703975",
+      "ownership": [
+        "ЗОНА architect: contracts/016-izoljacija-agenta.md fixtures/check_staged/ fixtures/check_hooks/ fixtures/spawn_agent/ fixtures/land_agent/ fixtures/gc_agent_branches/ NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/spawn_agent.sh scripts/land_agent.sh scripts/gc_agent_branches.sh scripts/check_staged.sh scripts/check_hooks.sh scripts/lib_zones.sh scripts/check_zones.sh scripts/check_contract_frozen.sh .githooks/ .gitignore package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt fixtures/check_contract_frozen/",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/architect.md .omp/agents/architect.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/020/2:contracts/020-shardirovanie-ci-antiplatsebo.md": {
+      "commit": "c7ca4156230d81770a4f9aa0eda36e7bade454df",
+      "sha256": "ae30711dfe0cac6b2893aa2866cafc666d11a0a46d8636e34b75a56980962b70",
+      "ownership": [
+        "ЗОНА implementer: .github/workflows/ci.yml scripts/verify_ci_parity.sh config/ci_parity_exceptions.txt fixtures/verify_ci_parity/",
+        "ЗОНА architect: contracts/020-shardirovanie-ci-antiplatsebo.md fixtures/verify_ci_parity/ NABLIUDENIA_ARCHITECT.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/021/2:contracts/021-sud-okna-svoej-vetki.md": {
+      "commit": "4b23d46feab70c2679b1d1c3d27c1f95a0072b09",
+      "sha256": "f780f7e8b0b3d1eb51e5ab9873144b8f3f8d80a6568717f9f69885246c6cefdb",
+      "ownership": [
+        "ЗОНА architect: contracts/021-sud-okna-svoej-vetki.md fixtures/check_zones/ NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/check_zones.sh scripts/lib_zones.sh scripts/measure_parallel_windows.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/027/3:contracts/027-doc-priemka.md": {
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "sha256": "4dc6eff0f906cfd22eee2ea068aa8a91283bcdfba83e9e338b5b581628be877a",
+      "ownership": [
+        "ЗОНА architect: contracts/027-doc-priemka.md fixtures/check_check_contract_ready/ fixtures/freeze_contract/ fixtures/check_document/ NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/doc_contract.ts scripts/check_document.ts scripts/render_document.ts scripts/check_document.sh scripts/render_document.sh scripts/check_contract_ready.sh scripts/check_check_contract_ready.sh scripts/freeze_contract.sh package.json .github/workflows/ci.yml (v2: обёртки .sh — барьеры приёмки для scope_select, .sh-only по построению; несут шапку с Кодами возврата + rc, делегируют вычисление в node; .ts остаются библиотекой; расширяет покрытие приёмки, не ослабляет)",
+        "ЗОНА orchestrator: AGENTS.md roles/orchestrator.md HANDOFF.md NABLIUDENIA.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: roles/reviewer.md roles/implementer.md",
+        "ЗОНА implementer: fixtures/check_document/ fixtures/render_document/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/036/4:contracts/036-spec-tochnost-prefriz-gejt.md": {
+      "commit": "6d37c306d1b141be116681d30d0c7af0862731a5",
+      "sha256": "fa570d3964bd812db83dcccc51a693f739528ea87892ed40c52fa6fa38f00d0f",
+      "ownership": [
+        "ЗОНА architect: contracts/036-spec-tochnost-prefriz-gejt.md NABLIUDENIA_ARCHITECT.md fixtures/freeze_contract/red_prichina_predmeta_036.sh fixtures/freeze_contract/red_zamer_036.sh fixtures/freeze_contract/red_spec_preflight_036.sh fixtures/check_zones/red_perenos_zony_036.sh fixtures/check_spec_ready/",
+        "ЗОНА implementer: scripts/check_spec_ready.sh scripts/check_check_spec_ready.sh scripts/freeze_contract.sh fixtures/check_check_spec_ready/ fixtures/freeze_contract/case_spec_preflight_gejt.sh .github/workflows/ci.yml package.json",
+        "ЗОНА orchestrator: roles/critic.md HANDOFF.md NABLIUDENIA.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/038/2:contracts/038-provodka-done-gejt.md": {
+      "commit": "7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3",
+      "sha256": "c489a2a39f0ef86c7a4f8f440ecfde66481ef18c24e6a071226464529d54b19c",
+      "ownership": [
+        "ЗОНА architect: contracts/038-provodka-done-gejt.md NABLIUDENIA_ARCHITECT.md fixtures/check_provodka/ fixtures/done_contract/ fixtures/check_consumers/ fixtures/_krasnye_038.sh",
+        "ЗОНА implementer: scripts/check_provodka.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ scripts/freeze_contract.sh scripts/verify_ci_parity.sh fixtures/drill_contract_change/ .github/workflows/ci.yml package.json",
+        "ЗОНА orchestrator: roles/architect.md roles/orchestrator.md roles/reviewer.md HANDOFF.md NABLIUDENIA.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА implementer: fixtures/check_provodka/ fixtures/done_contract/ fixtures/check_consumers/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/039/1:contracts/039-check-protected-rename.md": {
+      "commit": "a2d06ea51ae20bf75f9fd1c9098143bc014550b7",
+      "sha256": "92a00b079a589b56375d6cd9bdc7099c8ccb839abb0472ae779f839c2a71339b",
+      "ownership": [
+        "ЗОНА architect: contracts/039-check-protected-rename.md NABLIUDENIA_ARCHITECT.md fixtures/check_protected/ fixtures/drill_protected_rename/",
+        "ЗОНА implementer: scripts/check_protected.sh scripts/drill_protected_rename.sh .github/workflows/ci.yml package.json fixtures/drill_protected_rename/ scripts/verify_ci_parity.sh",
+        "ЗОНА orchestrator: HANDOFF.md NABLIUDENIA.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/040/2:contracts/040-batching-git-vyzovov.md": {
+      "commit": "f22542399713187eef30d9033d4cacc3eb74efda",
+      "sha256": "1f8984ae0b7b9e475d9a00d7d1c815a8fc8b1987aa5c9e66b30fbb20310ab2ac",
+      "ownership": [
+        "ЗОНА implementer: scripts/check_zones.sh scripts/check_protected.sh fixtures/check_zones/ fixtures/check_protected/ .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh",
+        "ЗОНА architect: contracts/040-batching-git-vyzovov.md NABLIUDENIA_ARCHITECT.md fixtures/check_zones/ fixtures/check_protected/",
+        "ЗОНА orchestrator: HANDOFF.md NABLIUDENIA.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/043/3:contracts/043-precizionnyj-prefriz-gejt.md": {
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "sha256": "29e26e410c2d6cc8c7932f2d5a73ab67026972089cd113a2b38a9cd0588e111b",
+      "ownership": [
+        "ЗОНА architect: contracts/043-precizionnyj-prefriz-gejt.md NABLIUDENIA_ARCHITECT.md roles/critic.md scripts/check_precision_gate.sh fixtures/check_precision_gate/ fixtures/parsing_hygiene_battery/profiles/check_precision_gate.sh fixtures/_krasnye_043.sh",
+        "ЗОНА implementer: scripts/check_precision_gate.sh fixtures/check_precision_gate/ fixtures/parsing_hygiene_battery/profiles/check_precision_gate.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/045/3:contracts/045-pre-exchange-guard-gitw.md": {
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "sha256": "2357a6f44cebbb32876f4ed0dc8b31aae39b4cc8e4302a765e86f342f6bccf81",
+      "ownership": [
+        "ЗОНА architect: contracts/045-pre-exchange-guard-gitw.md fixtures/gitw/ fixtures/_krasnye_045.sh",
+        "ЗОНА implementer: scripts/gitw .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/054/1:contracts/054-profil-dva-sloja-launcher-proekta.md": {
+      "commit": "b78d81d5e560738b772f00b777d1058d44435b9e",
+      "sha256": "f14a7049245721616652a9feb45ee38365a147ebeaf58f5fab22030452a62ad4",
+      "ownership": [
+        "ЗОНА architect: contracts/054-profil-dva-sloja-launcher-proekta.md",
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/055/1:contracts/055-izoljacija-sostojanija-po-projectid.md": {
+      "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
+      "sha256": "6b0152177f838dc1efa36f5776f3ddb28bf38f0469b22f97287169d1ec9e733c",
+      "ownership": [
+        "ЗОНА architect: contracts/055-izoljacija-sostojanija-po-projectid.md",
+        "ЗОНА architect (до-заморозочная батарея по ДЕЙСТВУЮЩЕЙ заморозке каталога):",
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/057/1:contracts/057-batareja-054-chestnyj-izmeritel.md": {
+      "commit": "939dc641863cfa22298acfd4ca3fd084f72228a2",
+      "sha256": "7218eed5b1070743bd961c1d6c8c073d154ac989fadf96af53e1284924db2740",
+      "ownership": [
+        "ЗОНА architect: contracts/057-batareja-054-chestnyj-izmeritel.md",
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/profile_resolver/ fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/_krasnye_054.sh .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/058/1:contracts/058-sharing-agentdb-dev-zona.md": {
+      "commit": "b92ca52a399932dff600cdc7bfbccef3ac0233e7",
+      "sha256": "0be5c310fb00313d87d99c68f1ce935a2f1d7f505ef5272fabcefe891b7fb99e",
+      "ownership": [
+        "ЗОНА architect: contracts/058-sharing-agentdb-dev-zona.md fixtures/workshop_project/red_sharing_agentdb.sh fixtures/workshop_project/.probe-only fixtures/_krasnye_058.sh",
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/059/1:contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md": {
+      "commit": "1e5ee7a4ec3e849b0bd749d1c1375b83be164480",
+      "sha256": "ca3b24960d28845136fd5314235150d7cf1fc48f415d97b08b45c2aff0355c5b",
+      "ownership": [
+        "ЗОНА architect: contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md fixtures/workshop_project/red_sverka_puti_profylja.sh fixtures/_krasnye_059.sh",
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/workshop_project/red_izoljacija_projectid.sh fixtures/workshop_project/red_sharing_agentdb.sh fixtures/profile_resolver/ fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh fixtures/workshop_project/_verify_055_r3.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/060/2:contracts/060-samodostatochnost-repo-mint-reestr-boli.md": {
+      "commit": "80b3bbbd51c9afeb6f4e584af84db292a245e872",
+      "sha256": "2fa775fd766a487585826aa768e09ee084160b369b7ebf0a2904d53adcaef6f6",
+      "ownership": [
+        "ЗОНА architect: contracts/060-samodostatochnost-repo-mint-reestr-boli.md fixtures/workshop_project/red_samodostatochnost_repo_060.sh fixtures/_krasnye_060.sh",
+        "ЗОНА implementer: workshop scripts/next_id.sh scripts/freeze_contract.sh scripts/draft_nabludenia.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/062/1:contracts/062-atribucija-okna-potrebitelej.md": {
+      "commit": "09f66a12842a28e2fd5d9ae2867ecadd97b328c0",
+      "sha256": "c62d8738b12479a85f7796cff73f998eb530fa9a0d18eb1e5a4c51990826b7f8",
+      "ownership": [
+        "ЗОНА architect: contracts/062-atribucija-okna-potrebitelej.md fixtures/check_consumers/red_atribucija_okna_062.sh fixtures/check_consumers/krasnye_062.sh fixtures/_krasnye_038.sh",
+        "ЗОНА implementer: scripts/check_consumers.sh fixtures/check_consumers/ .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/063/1:contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md": {
+      "commit": "10319877ce86e34f9c39eebbff41b14df7867b9b",
+      "sha256": "8ec9f5274435cc1a26e6f070d626ac44348adbf237662ebb914217b25f23256c",
+      "ownership": [
+        "ЗОНА architect: contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md",
+        "ЗОНА implementer: scripts/check_merge_gate.sh scripts/gen_ci_workflow.sh scripts/land_project.sh fixtures/check_merge_gate/ .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/070/1:contracts/070-github-chtenie-ro-token-v-sessiju.md": {
+      "commit": "602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c",
+      "sha256": "89b190cd66183d526630903c0641df55b3b2924aa9155e63b77b3f5877be6b77",
+      "ownership": [
+        "ЗОНА architect: contracts/070-github-chtenie-ro-token-v-sessiju.md fixtures/workshop_project/red_github_token_070.sh fixtures/_krasnye_070.sh fixtures/workshop_project/.probe-only NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json scripts/check_github_token_070.sh"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/071/2:contracts/071-predpolet-gitw-push-main.md": {
+      "commit": "063ee7e2ef9c1fcdb3c0402cbe14fa85365b0f2f",
+      "sha256": "8f3bef8d2a6c03315f6ca9720aba10ac2385033efae9d07398728f0e568ab035",
+      "ownership": [
+        "ЗОНА architect: contracts/071-predpolet-gitw-push-main.md fixtures/gitw_predpolet/red_predpolet_071.sh fixtures/gitw_predpolet/.probe-only fixtures/_krasnye_071.sh",
+        "ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/072/1:contracts/072-dver-perezapuska-sessii.md": {
+      "commit": "bdb9893e13b7821c8750627141f60bed4c63ebc3",
+      "sha256": "d0f44eb73a11007e1a25c160284b359ae1e22088639e3c2235503eee751fe650",
+      "ownership": [
+        "ЗОНА architect: contracts/072-dver-perezapuska-sessii.md fixtures/perezapusk_sessii/ fixtures/dver_pered_kritikom/ fixtures/_krasnye_072.sh",
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/pre_critic.sh scripts/gc_agent_branches.sh fixtures/orch_restart/ fixtures/pre_critic/ roles/orchestrator.md package.json .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/078/1:contracts/078-limit-aktivnyh-kontraktov.md": {
+      "commit": "e66f75b6c591a85714f50c87800e619f2bd18901",
+      "sha256": "429399e4c0c42ed8204f8e7f3ad187b0b390e08a16832f62ef50bc876c0a3c53",
+      "ownership": [
+        "ЗОНА architect: contracts/078-limit-aktivnyh-kontraktov.md fixtures/limit_aktivnyh/red_limit_aktivnyh_078.sh fixtures/limit_aktivnyh/mini_core_078.sh fixtures/limit_aktivnyh/.probe-only fixtures/_krasnye_078.sh fixtures/freeze_contract/_repo.sh",
+        "ЗОНА implementer: scripts/lib_active_contracts.sh scripts/next_id.sh scripts/mint_line.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/083/3:contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md": {
+      "commit": "70f8011dee645a86512448eabd8d2589cd5712ae",
+      "sha256": "c0b6a0a2eb82fe3bf4e75e3aad028bfd4397779866f50ab53bafae2a576686be",
+      "ownership": [
+        "ЗОНА architect: contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md fixtures/_krasnye_083.sh fixtures/ci_gen_083/red_ci_a_083.sh fixtures/ci_gen_083/diff_verdicts_083.sh fixtures/ci_gen_083/timing_083.sh fixtures/ci_gen_083/.probe-only docs/owner/2026-10-05-a3-pr-vs-push-analiz.md",
+        "ЗОНА implementer: scripts/gen_ci_steps.sh scripts/run_ci_lane.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh",
+        "ЗОНА implementer: scripts/lib_incr.sh scripts/check_charter.sh scripts/check_zones.sh scripts/check_ids.sh scripts/check_protected.sh fixtures/ci_gen_083/do_check_charter_083.txt fixtures/ci_gen_083/do_check_zones_083.txt fixtures/ci_gen_083/do_check_ids_083.txt fixtures/ci_gen_083/do_check_protected_083.txt"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/084/1:contracts/084-reestr-plana.md": {
+      "commit": "e64ad53076b9c045962ade01d3ecc80d54db1837",
+      "sha256": "f43bf997125de46a4232eb92dbbf0808c317969447a172c549ee629a4dd2a88b",
+      "ownership": [
+        "ЗОНА architect: contracts/084-reestr-plana.md fixtures/_krasnye_084.sh fixtures/plan_084/red_plan_084.sh fixtures/plan_084/_toy.sh fixtures/plan_084/.probe-only fixtures/parsing_hygiene_battery/profiles/check_plan.sh",
+        "ЗОНА implementer: scripts/lib_plan.sh scripts/gen_plan.sh scripts/check_plan.sh scripts/track_digest.sh scripts/freeze_contract.sh registry/plan.tsv ROADMAP.md .githooks/pre-commit",
+        "ЗОНА implementer: registry/ci-steps.tsv .github/workflows/ci.yml scripts/check_charter.sh"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/087/1:contracts/087-ci-b-klassy-izmenenij-hesh-koda.md": {
+      "commit": "650df93566436b7a23ae1c05717108b98b039617",
+      "sha256": "2cb0b3a53a1e13c8402de1d8585e2054165cd641f68e166b6848ede307e186e0",
+      "ownership": [
+        "ЗОНА architect: contracts/087-ci-b-klassy-izmenenij-hesh-koda.md fixtures/_krasnye_087.sh fixtures/ci_b_087/ fixtures/parsing_hygiene_battery/profiles/ci_klass.sh NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/ci_klass.sh scripts/ci_vesa.sh scripts/check_ci_gate.sh scripts/gitw_preflight_071.sh scripts/run_ci_lane.sh scripts/gen_ci_steps.sh scripts/verify_ci_parity.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/090/1:contracts/090-fix-orch-peak-home-install-safe-dir.md": {
+      "commit": "6a4bb8cacdaed7d4c4ec50141928d96c765708fe",
+      "sha256": "16feb16de8ca35457838494cffc68ba5e1b860df2f7b412c8b035cab2a3f52a6",
+      "ownership": [
+        "ЗОНА architect: fixtures/fix_090_orch_peak_home/ fixtures/_krasnye_090.sh contracts/090-fix-orch-peak-home-install-safe-dir.md",
+        "ЗОНА implementer: ops/server/root/orch-peak ops/server/install.sh registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/092/1:contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md": {
+      "commit": "b6daee0a0205d1e1008948e4332781dd9d10dd34",
+      "sha256": "9edc3f87d92c91eab3c0cec19a845376a9fc38df4b0141e0843d3d666db9eb59",
+      "ownership": [
+        "ЗОНА architect: contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md fixtures/orch_state/ fixtures/_krasnye_092.sh fixtures/handoff_rotate/ fixtures/_krasnye_091.sh",
+        "ЗОНА implementer: scripts/orch_checkpoint.sh scripts/orch_status.sh scripts/ci_wait.sh scripts/handoff_rotate.sh fixtures/parsing_hygiene_battery/profiles/orch_state.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/093/4:contracts/093-granica-ispolneniya-i-postavka-ops.md": {
+      "commit": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
+      "sha256": "2e63ba02f2d0a271a12c7a6fbe1227a321e4f9e0378ff27bb8e7d64d101783cd",
+      "ownership": [
+        "ЗОНА architect: contracts/093-granica-ispolneniya-i-postavka-ops.md fixtures/ops_granica/ fixtures/_krasnye_093.sh NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: ops/server/install.sh ops/server/root/orch-peak ops/server/user/orch-loop ops/server/README.md ops/server/root/systemd/ registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/094/2:contracts/094-prinyatie-i-publikatsiya-kandidata.md": {
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
+      "sha256": "f72c9e31ebe2eeee72e23c22aa57842d78c8cd8c63b0b2c69bc7c032696d59b6",
+      "ownership": [
+        "ЗОНА architect: contracts/094-prinyatie-i-publikatsiya-kandidata.md fixtures/accept_publish_094/ fixtures/_krasnye_094.sh NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/accept_publish.sh registry/candidates.tsv scripts/judge_gate.sh scripts/pre_critic.sh scripts/gitw_preflight_071.sh scripts/check_ci_gate.sh scripts/ci_klass.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md scripts/land_agent.sh scripts/land_project.sh scripts/profile_resolver.sh"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/095/1:contracts/095-profil-i-vhod-agenta-contextpack.md": {
+      "commit": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+      "sha256": "05646f5e3102c1ff2dd499314cfb7cbc9b3731560da58b4b27c60194f15f297c",
+      "ownership": [
+        "ЗОНА architect: contracts/095-profil-i-vhod-agenta-contextpack.md fixtures/context_pack_095/ fixtures/_krasnye_095.sh NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/make_task.sh scripts/profile_resolver.sh scripts/spawn_agent.sh scripts/pre_critic.sh scripts/check_skills.sh scripts/models_actual.sh harness.project.json registry/harness-project.json registry/lessons-harness.tsv registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md fixtures/profile_resolver/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/099/1:contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md": {
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "sha256": "903acbb7f3a947e32434b262dd60b5431ef2c38f2bddced5e4e2c57453a11bff",
+      "ownership": [
+        "ЗОНА architect: contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md fixtures/zashchita_main_099/ fixtures/_krasnye_099.sh .omp/extensions/spawn-guard.ts",
+        "ЗОНА implementer: scripts/pr_dopusk.sh scripts/check_sud_model.sh config/transition_defects_099.tsv config/transition_producers_099.tsv scripts/land_agent.sh scripts/gitw_preflight_071.sh scripts/check_staged.sh scripts/check_no_leak.sh .github/workflows/ci.yml package.json roles/orchestrator.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/100/1:contracts/100-doverennye-isklyucheniya-main-ci.md": {
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "sha256": "dca0895ad3405abff6c61b209a1dfb00026f798c49f3064659acce0379717a8d",
+      "ownership": [
+        "ЗОНА architect: contracts/100-doverennye-isklyucheniya-main-ci.md fixtures/main_ci_exceptions_100/ fixtures/_krasnye_100.sh",
+        "ЗОНА implementer: scripts/gitw_preflight_071.sh registry/main-ci-exceptions.json .github/workflows/ci.yml package.json fixtures/gitw_predpolet/red_predpolet_071.sh",
+        "ЗОНА orchestrator: roles/orchestrator.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/103/1:contracts/103-profilnye-puti-vmesto-harness-layout.md": {
+      "commit": "28b26c64ae94dea8ab445c90b61634bde8334e15",
+      "sha256": "5649f0153994857f44a12222dc40e3fd11720fff5b49121eb113858c99540a8d",
+      "ownership": [
+        "ЗОНА architect: contracts/103-profilnye-puti-vmesto-harness-layout.md fixtures/project_paths_103/ fixtures/_krasnye_103.sh NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/make_task.sh scripts/pre_critic.sh scripts/spawn_agent.sh scripts/check_project_standard.sh registry/ci-steps.tsv"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/109/6:contracts/109-cmp-bck-004-stend-evidence.md": {
+      "commit": "06b1424a5fc39af7a0d4dc77b1c3585a4e3bb506",
+      "sha256": "a37fc7e5b2f9e0bad5147f874ee308980e95b3f35b6455d24d234dbbacac7acf",
+      "ownership": [
+        "ЗОНА architect: contracts/109-cmp-bck-004-stend-evidence.md fixtures/workshop_project/stend_109/",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА implementer: server/infrastructure/ docs/infrastructure/ compose.dev.yml tests/helpers/harness.js tests/integration/ server/ app/config/ tests/tools/ package.json package-lock.json tests/spec-3.14/run_sql_3_9_native.py docs/evidence/runs/ docs/backend/ tests/tools/run_backend_ci.py .github/workflows/ci.yml FILES.sha256 docs/VERSION_MANIFEST.json docs/VALIDATION.json docs/README_RU.md"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/110/1:contracts/110-done-volny.md": {
+      "commit": "201805d77fd61ff74e6efaecfcddf5a778e53e92",
+      "sha256": "f7ffa18b0eb7de5d4111392d8cab5a2c389817c5028b33036ecaa495fb197ffb",
+      "ownership": [
+        "ЗОНА architect: contracts/110-done-volny.md fixtures/workshop_project/done_volny_110/",
+        "ЗОНА implementer: scripts/done_wave.sh package.json registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/112/2:contracts/112-podklyuchenie-proekta.md": {
+      "commit": "24672c6adb0df52df18a4b2a808a12471de70d23",
+      "sha256": "1acfc2e23276c6241f0a9506cb5dfe6213c63cc177c6586cefe39da7e15ab0e5",
+      "ownership": [
+        "ЗОНА architect: contracts/112-podklyuchenie-proekta.md fixtures/workshop_project/podklyuchenie_112/",
+        "ЗОНА implementer: scripts/check_project_connection.sh scripts/profile_resolver.sh registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "| D11-mob-bez-typecheck | del `.commands.typecheck` | rc 1, `komandy` (резолвер пустой ключ пропускает — замер) |"
+      ]
+    },
+    "frozen/contracts/113/1:contracts/113-bystryj-check-charter.md": {
+      "commit": "45c541701e6091c2f4a25d506daef5bb98558989",
+      "sha256": "0e4197df49db590fa1b895701e1d2034b89f0ce132a85b02a604f69b9de427e5",
+      "ownership": [
+        "ЗОНА architect: contracts/113-bystryj-check-charter.md fixtures/_krasnye_113.sh fixtures/charter_fast_113/",
+        "ЗОНА implementer: scripts/check_charter.sh registry/ci-steps.tsv"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/114/1:contracts/114-vesa-lane-ci.md": {
+      "commit": "4d07f00035de7ef925a852f4138a69001abb0ef1",
+      "sha256": "c3a069d7242622c10a02cc53ec2dee382071a1eacf9131e6404718d4cd833e1a",
+      "ownership": [
+        "ЗОНА architect: contracts/114-vesa-lane-ci.md fixtures/_krasnye_114.sh fixtures/ci_weights_114/",
+        "ЗОНА implementer: scripts/check_ci_weights.sh scripts/measure_ci_weights.sh registry/ci-zamery.tsv registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "контракт 034): Д1/Д2 — предмет существует (`$RED114_GUARD`/`$RED114_MEASURE`,",
+        "- Дано: честная модель батареи. Когда: `RED114_GUARD=$PWD/fixtures/ci_weights_114/model/guard_model.sh",
+        "  RED114_MEASURE=$PWD/fixtures/ci_weights_114/model/measure_model.sh bash",
+        "  (`RED114_MEASURE=$PWD/fixtures/ci_weights_114/stuby/s11_pisatel_po_rezhimu.sh`).",
+        "  `RED114_MEASURE=<writer> bash fixtures/_krasnye_114.sh`. Тогда: rc 1"
+      ]
+    },
+    "frozen/contracts/140/6:contracts/140-odin-agent-na-predmet.md": {
+      "commit": "0693cd84de0850c98c8cbfd3e1c832499d1f1a8b",
+      "sha256": "5604cccc9e1156c38904b63ac522c454a745c2572ac531f121a663df096997e1",
+      "ownership": [
+        "ЗОНА architect: contracts/140-odin-agent-na-predmet.md fixtures/workshop_project/odin_agent_140/",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml registry/dostavki/"
+      ],
+      "release_obligations": [
+        "КОНТЕКСТ: R-0191/m2701, прямое слово владельца 27.11: адресный вход нативного Sol-review опубликованной линии Ф0 (PR325, OBJECT=1b6095bad8def62a5656412c60c5bc16a7289864); нового бюджета суда, общей отмены 208/D9/D11 или смены 104 нет.",
+        "- **Модель батареи отстала от двери**: после ленда 167 (RELEASE `obryv_bez_verdikta`, `verdict_sessii`) и owner-правок модель `fixtures/.../model/zamok_predmeta.sh` не несла их семантики — `--stabs` на main красен дрейфом (замер ДО правки: SUBJEKT_SVJAZI 42, STAB_ZHIV 3 субъекта). v+1 сводит эталон к ПОЛНОЙ семантике поставленной двери + оба новых инварианта.",
+        "При истинной конъюнкции — пропуск без общего замка и записей его учёта; SUBJECT-носитель не удостоверяет и не переименовывает линию. При ложной — block с причиной `PROCESS_EKRANY_{KONTEKST,MODEL,PIN,SESSION,REMOTE,OBJECT,POLICY,NEDOSTUPEN}` по коду канона. Пакет со специальным запросом и числом items ≠ 1 — `PROCESS_EKRANY_PAKET` целиком, без вызова двери и записей, независимо от позиции специального item; одноэлементные batch/flat эквивалентны. Обычное событие без PROCESS= идёт через прежнюю дверь без изменения D9/D11/208, изоляции, порядка и счёта. Проверка actual-модели/сессии/OBJECT при материализации вердикта 104 не заменяется заявкой item.model; новый допуск не сбрасывает старый бюджет и не доказывает состоявшийся reviewer325."
+      ]
+    },
+    "frozen/contracts/154/2:contracts/154-schet-vyzovov-kritika.md": {
+      "commit": "a4869ca8fe2833475f307625957050048e323241",
+      "sha256": "2e34d1a0d8991db269177135d1f2e4320286d0ebcf36e1714ea42a42d8e03ce8",
+      "ownership": [
+        "ЗОНА architect: contracts/154-schet-vyzovov-kritika.md fixtures/workshop_project/schet_vyzovov_154/",
+        "ЗОНА implementer: scripts/freeze_contract.sh scripts/zamok_predmeta.sh fixtures/freeze_contract/ scripts/drill_contract_change.sh fixtures/plan_084/ fixtures/check_check_contract_ready/_doc027.py fixtures/workshop_project/red_samodostatochnost_repo_060.sh fixtures/workshop_project/rezhim_996/probe.py fixtures/workshop_project/rezhim_996/model.py",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "- `scripts/zamok_predmeta.sh` / `.omp/extensions/spawn-guard.ts`: станционная дверь до `task`; START под предметным мьютексом в `<state>/uchet.jsonl`. `repoId` — basename origin без `.git`, при отсутствии origin — basename репозитория. Точный ключ `(repoId,subjectId)` уже существует; роли `critic` и `critic-sol` — один расход. D10/D11/D21 и счёт START не заменяются.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 вставить позиционную проверку под предметным мьютексом до START и read-only режим `--schet-kritika`; D10/D11/D21 сохраняются."
+      ]
+    },
+    "frozen/contracts/167/2:contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md": {
+      "commit": "587b04f787339a52a51ccba31844812f853dd7b7",
+      "sha256": "9de883d00a52ecff34752de8756b25a8bae6223d2343e728f88fd9f66885c5c1",
+      "ownership": [
+        "ЗОНА architect: contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md fixtures/workshop_project/obryv_167/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh .githooks/pre-push roles/orchestrator.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/probe.py",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "- `scripts/zamok_predmeta.sh:219–240,437–468,557–596` уже хранит START/RELEASE, проверяет журнал yield и привязывает D11 к роли и OBJECT. Сейчас D11 считает любой START, в том числе оборванный без вердикта, и смотрит в журнал, а не в commit вердикта; после явного RELEASE D11 вовсе не исполняется (стоит внутри проверки существующего `zanyat`). `fixtures/workshop_project/odin_agent_140/` даёт стабильную модель 140 и тот же публичный CLI `--sudit`/`--osvobodit`; исправление уточняет её D11 без переписывания соседних клеток 140. Н-315 предостерегает от подмены модели/роли после отказа вместо диагностики, а не является основанием расширить этот контракт.",
+        "- `registry/contracts.tsv` уже раздаёт 167; `registry/plan.tsv` несёт 140 и старые зависимости; в дереве нет другого предмета для восстановления оборванного судьи 167. Незавершённые wip/PR 161/143/158/165/166 не служат эталоном исхода суда: существование сессии или текста scratch не равно коммиту вердикта. Норма 165 материализует только завершённый суд — здесь же речь об отсутствии завершённого суда, поэтому 165 не заменяет D11. PR #628/#632 — фактический повод, а не тестовые фикстуры.",
+        "2. Судья START без **закоммиченного** вердикта данной роли/сессии/OBJECT по завершении сессии не тратит круг D11. При явном `--osvobodit` после завершения либо брошенного holder учёт пишет RELEASE с причиной `obryv_bez_verdikta`, если доказано отсутствие коммита вердикта; при доказанном коммите `accept` или `FAIL` — `verdikt_zakommiten`. D11 судит и после освобождения замка; учитывает START той же роли и OBJECT как состоявшийся круг, пока не найден его собственный RELEASE `obryv_bez_verdikta`. Один такой release даёт ровно один повтор; новый START повторного судьи снова учитывается, и второй повтор без его собственного нового release запрещён. Судья, только вызвавший yield, но не закоммиченный, остаётся оборванным. Нельзя выводить отсутствие коммита из отсутствия файла в одном worktree: локальные и опубликованные судейские refs должны быть синхронизированы до классификации; недоступность ref/проверки вердикта = отказ `NOT_IMPLEMENTED`, а не разрешение. Истинность verdict доказывается Git-коммитом в refs судейской ветки и blob: первая строка `accept`/`FAIL`, точная самостоятельная строка `OBJECT=<sha>`, литеральные поля `роль=<роль>;` и `сессия=<holder>;` в строке `СУД:` (как в существующем `verdicts/critic/contracts-161-v3.md:1–3`), author коммита совпадает с ролью; одной подложной строки в ledger/журнале/рабочем файле недостаточно. Исходный замок и блок живого судьи (`SUDJA_ZHIV`) сохраняются; `--osvobodit` живого по-прежнему отказывает. Для уже завершённого judge с commit, даже когда замок снят, повтор отказывает `OBJECT_UZHE_SUZHEN`.",
+        "- Дано: текущие двери без 167. Когда `W --repo`; тогда rc 1: `CASE interrupted KRASNO` (RELEASE `yield` вместо `obryv_bez_verdikta`) и `MERGE separate KRASNO`/`MERGE registry KRASNO` с причиной «merge main в ветку запрещён». Дано: честная контрольная модель на независимом эталоне 140 и настоящем pre-push с узким разрешением; когда `W --model`; тогда rc 0, исходы `CASE interrupted/verdict/verdict_no_receipt/reviewer_verdict/remote_unavailable/verdict_wrong_author/verdict_wrong_path/verdict_wrong_object/verdict_wrong_session ok`, `MERGE separate/registry/overlap/registry_drop/partial/other_ref ok`.",
+        "- Дано: сессия yield без commit и вызван явный release; когда `W --repo` после реализации; тогда rc 0, `RELEASE.prichina=obryv_bez_verdikta`, один новый START на том же OBJECT проходит, следующий без нового собственного release получает rc 1 `OBJECT_UZHE_SUZHEN`. Дано: закоммиченный FAIL с совпадающими ролью, сессией и OBJECT; когда тот же CLI и явный release; тогда `RELEASE.prichina=verdikt_zakommiten`, повтор rc 1 `OBJECT_UZHE_SUZHEN`. Дано: commit есть, release ещё не сделан; когда повтор; тогда rc 1 `OBJECT_UZHE_SUZHEN`. Дано: сессия ещё жива; когда release; тогда rc 1 `ZAMOK_ZHIV` (старый инвариант 140).",
+        "- Дано: законченная сессия и commit с вердиктом `FAIL`, точным полем роли и остальными совпадающими гейтами, но отклонением ровно в одном: `%an` коммита — не роль, путь вне `verdicts/<роль>/contracts-<N>-v*`, строка `OBJECT=` содержит другой sha, либо поле `сессия=` содержит другого holder. Когда `W --repo` после реализации; тогда для каждой самостоятельной клетки `CASE verdict_wrong_author/path/object/session ok`, RELEASE имеет `prichina=obryv_bez_verdikta` и повтор того же OBJECT проходит rc 0. Удаление соответствующего гейта на каждой из этих клеток даёт `STAB ... caught` при `W --stabs`, а не ложное сжигание круга.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только D11 и причина судейского RELEASE; остальные клетки без изменений.",
+        "ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/odin_agent_140/probe.py — 140 только s06: создать настоящий закоммиченный verdict для прежнего отрицательного инварианта D11; b05: release судьи с причиной obryv_bez_verdikta вместо унаследованной yield; остальные клетки и источник модели сохраняются.",
+        "- role=roles/orchestrator.md «Судья без закоммиченного вердикта: завершивший сессию без коммита вердикта (роль/сессия/OBJECT) освобождается явным `--osvobodit`, дверь пишет причину `obryv_bez_verdikta` — круг D11 не тратится и повторный круг судьи на том же OBJECT допустим ровно один раз; при доказанном коммите вердикта (`accept`/`FAIL`) причина `verdikt_zakommiten` — круг тратится, повтор отказ; недоступность судейских refs — отказ `NOT_IMPLEMENTED`, а не разрешение повтора.»"
+      ]
+    },
+    "frozen/contracts/199/1:contracts/199-sol-v-izolyacii.md": {
+      "commit": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb",
+      "sha256": "f6541a1564a77cb7db6037890755b8610497479a9b4a1bdbc8f670cce5e29186",
+      "ownership": [
+        "ЗОНА architect: contracts/199-sol-v-izolyacii.md fixtures/workshop_project/sol_v_izolyacii_199/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/privjazka_sdachi.sh .omp/extensions/spawn-guard.ts scripts/spawn_agent.sh roles/orchestrator.md ops/server/README.md .omp/agents/orchestrator.md",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/208/1:contracts/208-zamok-object-predok.md": {
+      "commit": "03ffef9eacf1ce17482cd1448d18e410e02eb02b",
+      "sha256": "5748be12ee06a6f1d9bd5c9b854fae3b3c88c046c632644955f62aa6c1fb6b68",
+      "ownership": [
+        "ЗОНА architect: contracts/208-zamok-object-predok.md fixtures/workshop_project/zamok_object_predok_208/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "2. **Повтор роли в редакции A2** — `[D11]`: повтор той же роли на том же OBJECT — ПРЕДУПРЕЖДЕНИЕ `OBJECT_UZHE_SUZHEN` с записью номера повтора (rc 0, суд идёт); строка задания `РАЗРЕШИЛ-ВЛАДЕЛЕЦ-ПОВТОР` (слово 21.11 00:55) словом 21.11 12:06 (v8: «частная строка более не действует — её заменила общая строка») СНЯТА; общая строка `РАЗРЕШИЛ-ВЛАДЕЛЕЦ-ЗАМОК` пропускает ровно один отказ из перечня (PAUZA_VLADELTSA, PEREDACHA_NEDOSTOVERNA, PEREDACHA_REMOTE) и повтора не касается. Круги считает `krugov_suda`, обрыв `obryv_bez_verdikta` круг не тратит (контракт 167). Второй класс боли (152/177) в редакции A2 не закрыт: записанного в учёте слова дверь по-прежнему не читает.",
+        "2. Implementer: `scripts/zamok_predmeta.sh` — блок D9 и блок D11 режима `--sudit` по инвариантам ниже; эталон семантики — `fixtures/workshop_project/zamok_object_predok_208/model/zamok_predmeta.sh` = дверь A2 + блоки 208 (поведение судится батареей, не побайтовым сравнением текста); той же пачкой `fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh` пополняется клетками грамматики санкции (та же семья).",
+        "6. **Санкция повтора в учёте (D11b)**: повтор той же роли на том же OBJECT допускается ТОЛЬКО при записи в `uchet.jsonl`: `{\"t\":\"SANKCIJA\",\"repoId\":…,\"subjectId\":…,\"rol\":<роль из JUDGES>,\"object\":<40hex>}` с ПОЛНЫМ адресом, равным событию (repoId+subjectId+rol+object — чужой предмет, чужая роль, чужой repoId или чужой OBJECT санкцией НЕ являются) — и только пока круг не исчерпан (`krugov_suda == 1`). Строка задания `РАЗРЕШИЛ-ВЛАДЕЛЕЦ-ПОВТОР` (слово 21.11 00:55) снята словом 21.11 12:06 и источником повтора НЕ является; SLOVO (лимит группы) санкцией повтора не является; иных источников повтора нет; иначе — `OBJECT_UZHE_SUZHEN` с выходом в тексте. Грамматика записи — замкнутые алфавиты, сравнение литеральное.",
+        "- (а) для судейских входов предмета 208 — D9-расхождение и D11-повтор без санкции — снова отказы по правилам 208 (rc 1, коды `OBJECT_RASHODITSJA`/`OBJECT_UZHE_SUZHEN`); A2-предупреждения для этих входов отменяются реализацией 208:",
+        "  - D11-повтор судьи: без санкции SANKCIJA полного адреса — отказ `OBJECT_UZHE_SUZHEN` rc 1 (инвариант 6); A2 пускал повтор с предупреждением и номером.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только блок D9 (допуск по предковости/публикации/merge-порядку) и блок D11 (санкция SANKCIJA) режима --sudit ПОВЕРХ редакции A2 (`378e45782e`, влита в базу работы); грамматика пина, лимиты, учёт START/RELEASE, resolver --object/--snapshot/--peredat, поведение паузы/профиля (v9–v13) и именованные отказы вне блоков D9/D11 неизменны; реализация 208 — после ленда A2 в main (та же дверь — один пишущий в момент).",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 154 только блоки D9/D11 --sudit этой пачки; счёт вызовов критика и карта листа не затрагиваются.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 только блоки D9/D11 --sudit этой пачки; семантика оборванного судьи (krugov_suda, obryv_bez_verdikta) и RELEASE не меняются.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 199 только блоки D9/D11 --sudit этой пачки; isolated рабочего, привязка сдачи и факт isolated в START не затрагиваются.",
+        "- Смена разрешённого риска против слова владельца 21.11 12:06 (v8) на судейских входах D9/D11 — отказы вместо предупреждений — предметом УТВЕРЖДАЕТСЯ (затравка владельца PR #1232); согласие владельца со сменой получено (слово 22.11, вариант А — см. «Пересечение 140↔208»); остаточный риск — реализация 208 может расходиться с этим решением (отказы шире/уже); ловец — ревьюер/адверсарий реализации 208 (класс рисковый) по клеткам r02–r23."
+      ]
+    },
+    "frozen/contracts/211/1:contracts/211-d52-bootstrap-sudej.md": {
+      "commit": "22ecc955c7aecca3fcd26700c6bc3299dcb881c3",
+      "sha256": "5a0cb8b30aaf2ea0296db3a6f85f9eca459140a8e18d2bf79c4fcd0ae27c7fed",
+      "ownership": [
+        "ЗОНА architect: contracts/211-d52-bootstrap-sudej.md fixtures/workshop_project/d52_bootstrap_sudej_211/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "release_obligations": [
+        "4. **База двери** — редакция A2 контракта 140 (v8…v13) + блоки D9/D11 контракта 208 с принятым исправлением Б-1 (`verdikt_put` — один предикат вердиктных путей для резолвера и `kodovaja_granica`): допуск судьи по предковости/публикации (`obj_opublikovan`, `kodovaja_granica`), санкция повтора SANKCIJA полного адреса; семья зелена на базе: 140 `--model` 244/0, obryv_167 `--repo` rc 0, zamok_object_predok_208 `--repo` 35/0, профиль гигиены `zamok_predmeta` 4/4 (замер этой пачки на базе ветки — родителе OBJECT).",
+        "5. **Батареи-соседи** (не дублируются): `fixtures/workshop_project/odin_agent_140/` (дверь целиком, A2), `fixtures/workshop_project/zamok_object_predok_208/` (D9/D11), `fixtures/workshop_project/obryv_167/` (круги/обрыв), `fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh` (гигиена парсинга двери); новая пачка `fixtures/workshop_project/d52_bootstrap_sudej_211/` судит ТОЛЬКО поведение класса риска судей реализации и не трогает соседей.",
+        "8. **Регресс двери A2/208**: входы вне дельты D64 — без изменений: резолвер `--object/--snapshot/--peredat`, D9 (предковость/публикация/merge-порядок), D11 (SANKCIJA полного адреса), грамматики события/пина, отказы реального вреда, предупреждения v8, учёт START/RELEASE, профиль/пауза (v9–v13); семьи 140 (244/0), 167, 208 (35/0) и профиль гигиены (4/4) зелены до и после реализации (механический якорь регресса). Эталон — дверь базы плюс только дельта D64: семья 208 зелена против МОДЕЛИ как субъекта (`--sosed-208`, `SUBJEKT 208: KLETKI 35 KRASNYH 0`); откат исправления 208 Б-1 (`verdikt_put`) режим различает (`--negativ-208`: rc 0, `NEGATIV 208: KLETKI 35 KRASNYH 2` — ровно r31/r32).",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 только блок D64, его helpers и необязательный 4-й аргумент klass_riska; семантика оборванного судьи (krugov_suda, obryv_bez_verdikta) и RELEASE не меняются.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 только блок D64, его helpers и необязательный 4-й аргумент klass_riska ПОВЕРХ сданной реализации 208 (та же дверь — один пишущий в момент; реализация 211 — после ленда 208, база ветки работы уже несёт реализацию 208); блоки D9/D11 (включая verdikt_put) не меняются."
+      ]
+    },
+    "frozen/contracts/229/1:contracts/229-g1-g9-judges-policy.md": {
+      "commit": "f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b",
+      "sha256": "f5e7f585dac2017b1df7dff53f2fd6a64cb436fc865a9b0c4d84379fd5717e57",
+      "ownership": [
+        "ЗОНА architect: contracts/229-g1-g9-judges-policy.md fixtures/workshop_project/judges_policy_229/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": [
+        "КОНТЕКСТ: R-0114 владельца 25.11: Г-1…Г-9 одним контрактом с judges.policy, включая Г-2/Г-3; R-0102: настройки данными, не литералами. База 78672b79bac88b9c3765b3d9b53cd983d4a13728. Источник: принятый ADR 2026-11-21-plan-fable, полный FABLE-RECOMMENDATIONS-1121.md §(г), Ш-6 и PLAN-V9.md. sourceCanon профиля не объявлен.",
+        "Один вертикальный результат — действующая политика судей берётся из профиля и отличает содержательный суд от невозможности суда. Включены все Г-1…Г-9, без скрытого переноса Г-2/Г-3 в следующий номер. Не вводятся новые модели, второй реестр судей или новая система очереди. Перечень клеток, мутантов и якорей не замораживается: предмет — инварианты и rc-команды.",
+        "| Г-2: БЛОК-СРЕДЫ | 167 verdict_sessii сверяет коммит, автора, роль, сессию, OBJECT; --osvobodit доказывает отсутствие вердикта | распознавать третий исход с обязательными командой/rc; RELEASE blok_sredy, исключение из D11; не accept и не FAIL |",
+        "| Г-3: два автоповтора обрыва | D11/167 исключает obryv_bez_verdikta; норма разрешает один повтор | ограничить до двух по адресу роли/OBJECT и учёту, не holder; текущий механизм фактически допускает неограниченные последовательные обрывы — обнаруживается прямым чтением krugov_suda, не выдумывается прежний механический кап |",
+        "2. **Г-2.** Первая строка вердикта буквально БЛОК-СРЕДЫ; самостоятельные СРЕДА-КОМАНДА: <непустая команда> и СРЕДА-RC: <1…255>. Прежние commit/author/роль/session/OBJECT-проверки сохраняются. Команда не исполняется читателем вердикта: происхождение отказа оценивает судья/reviewer. Такой коммит даёт RELEASE blok_sredy, не тратит D11, не открывает reviewer после adversary, не даёт accept/done. Поддельная/неполная привязка не является доказанным БЛОК-СРЕДЫ; недоступность refs даёт прежний rc 2 без RELEASE. Содержательные FAIL/accept продолжают тратить круг.",
+        "3. **Г-3.** При включённой политике исходный запуск + до двух повторов для каждого из blok_sredy/obryv_bez_verdikta по адресу repoId/subjectId/роль/OBJECT. Каждый фактический запуск судьи, включая технический повтор, записывает собственный START в том же журнале; RELEASE закрывает именно его. Технический исход не расходует содержательный предел Г-4. После третьего такого исхода новый запуск запрашивает арбитра и отказывает без START, не бесконечный retry. RELEASE соотносится с последним открытым START holder в том же repo/subject ДО фильтра роли/OBJECT; переименование и чужой scope счёт не обнуляют/не расходуют. Существующая SANKCIJA для содержательного повторного суда не отменяется, адрес не расширяется. Явный onExhaustion=stop сохраняет BUDGET_EXHAUSTED вместо запроса арбитра при исчерпании технических повторов.",
+        "4. **Г-4.** criticCalls/reviewerCalls/adversaryCalls — предупреждающие фазовые пределы содержательных вызовов по repoId/subjectId/роли, не по сессии или OBJECT; исходная станционная конфигурация 2/2/2, onExhaustion=arbiter. Завершённый START/RELEASE verdikt_zakommiten расходует один вызов; обрыв/среда не расходуют содержательный лимит и учитываются отдельно по Г-3. При факте N−1 следующий вызов допустим без бюджетного предупреждения; при N/N+1 — предупреждение до START, включая запрос с новым OBJECT. Превышение Г-4 само по себе не отказывает spawn/freeze: rc 0, запись JUDGES_POLICY_WARNING в тот же журнал и самостоятельная диагностика ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED с repo/subject/role/object/limit/fact/phase. В учёте запись несёт t, repoId, subjectId, rol, object, limit, fact, phase и action=ARBITRATION_REQUIRED. История не переписывается. На accounting-точке freeze тот же журнал пересчитывается независимо, включая ещё открытый содержательный START; превышение также предупреждает и записывается, rc 0. Это не accept, не тег и не обход прочих дверей полного freeze.",
+        "Исчерпание содержательного бюджета переводит к арбитру по §Остановка, не стоп: orchestrator создаёт один arbiter-вызов на адрес с позицией автора, не следующий полный critic. Это правило Г-4 действует и для полного объекта с onExhaustion=stop; ключ и его алфавит сохраняются для технического выхода Г-3. Адресная SANKCIJA для повторного суда того же OBJECT, accept, OBJECT/авторство/изолированность и остальные защиты сохраняются: предупреждение не даёт нового полномочия на суд. «К ВЛАДЕЛЬЦУ» — единственный автоматический выход к владельцу; арбитраж сам по себе не accept. Исполнение модельного вызова cognitive-only в orchestrator, ловец журнал task/СУД и reviewer; CLI не создаёт START арбитра.",
+        "- Честный контроль; `W --model` → rc 0, KRASNYH 0. Для каждой роли и обоих допустимых onExhaustion различаются содержательные границы N−1/N/N+1, лимиты 1/2, технический исход, чужая роль, новый OBJECT и адресная санкция. Превышение Г-4 предупреждает с записью и rc 0 spawn; технический предел Г-3 отдельно отказывает без START. Неизвестное/пустое/null/числовое/изменённое регистром/пробельное onExhaustion и неверные типы/отрицательный/нулевой фазовый лимит → POLICY_INVALID до START; обе допустимые политики остаются зелёными.",
+        "- Rollout до done: orchestrator предъявляет три последовательных настоящих суда одноразового проекта с setup и нулём RELEASE obryv_bez_verdikta на вспомогательной операции; отдельно БЛОК-СРЕДЫ → ремонт → автоматический повтор, исчерпание → ровно один task arbiter, тестовый ОСТАТОК при честном коде и production-FAIL, обычный/рисковый порядок, пропуск ожидающего owner предмета. Фактические СУД/START/RELEASE/task-трассы и команды/rc прикладываются к review. Это живая поведенческая приёмка cognitive-only норм, не выдаётся за уже исполненную локальной статикой.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только слияние диагнозов формата, policy и Г-2/Г-3; условия изоляции/сдачи/атомарности сохранены.",
+        "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 только D11 среды/повторов; предковость/публикация/кодовая граница D9 и адрес SANKCIJA сохраняются."
+      ]
+    },
+    "frozen/contracts/993/1:contracts/993-cmp-bck-121-validator-5-8-3.md": {
+      "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
+      "sha256": "8ee21f53e059cc1cefedd6fdafd147870ba0c37746d858572e3dca80b00866b6",
+      "ownership": [
+        "ЗОНА architect: contracts/993-cmp-bck-121-validator-5-8-3.md fixtures/workshop_project/validator_993/",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/",
+        "ЗОНА implementer: fixtures/workshop_project/validator_993/",
+        "ЗОНА implementer: tests/validate_contract_v3_9.py contracts/ tools/generate_derived.py evidence/contracts/ README_RU.md VALIDATION.json FILES.sha256 VERSION_MANIFEST.json tools/validate_alignment_11782_31422.py tools/validate_invitation_target_31421.py data/client-field-decisions-v3_10.json tests/acceptance-ux1175.json server/mock-5_8.json server/src/mock-5_8.ts server/test/mock-5_8.test.ts Complior_Backend_Architecture_v3_14_RU.md tools/verify_handoff.py contracts/backend-5_8_3-alignment.json evidence/contracts/993/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/994/1:contracts/994-provodka-vneshnij-ci-guard.md": {
+      "commit": "1fe7d8f1fe449aa340a89a196322bc6ac9028b59",
+      "sha256": "73397c28621a574aa13d6c0544b882891978c1a08258411b2141704acb8920b1",
+      "ownership": [
+        "ЗОНА architect: contracts/994-provodka-vneshnij-ci-guard.md fixtures/check_provodka/external_ci_994/",
+        "ЗОНА implementer: scripts/check_provodka.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/996/2:contracts/996-rezhim-proekta-polnyj-cikl.md": {
+      "commit": "d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8",
+      "sha256": "cbae9a0806f38711ccfaac0b085a84df39141696acacde2e7ace5dacb82dc6d2",
+      "ownership": [
+        "ЗОНА architect: contracts/996-rezhim-proekta-polnyj-cikl.md fixtures/workshop_project/rezhim_996/",
+        "ЗОНА implementer: scripts/project_workflow.sh scripts/profile_resolver.sh harness.project.json scripts/gitw scripts/reserve_project_contract.sh scripts/next_id.sh scripts/mint_line.sh scripts/check_staged.sh scripts/check_zones.sh scripts/freeze_contract.sh scripts/done_contract.sh scripts/lib_zones.sh scripts/lib_plan.sh scripts/check_project_sources.sh scripts/pre_critic.sh scripts/make_task.sh workshop registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/997/1:contracts/997-orch-loop-metka-perezapuska.md": {
+      "commit": "d67c32a458956539d8672234f9394721384de04c",
+      "sha256": "8c6f84716907142403a69d653b4659db0e7f6d6e83d3b135762f6c7ac5353006",
+      "ownership": [
+        "ЗОНА architect: contracts/997-orch-loop-metka-perezapuska.md fixtures/ops_server/orch_loop_997/",
+        "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    },
+    "frozen/contracts/998/1:contracts/998-pravila-modelei.md": {
+      "commit": "c609c2ef5bc46497973402d49b0fbe0f959c802a",
+      "sha256": "6dc0a7eb7afbd7c869afb0fe46033a11b511dbb9dad944e295d9273c6a1e34df",
+      "ownership": [
+        "ЗОНА architect: contracts/998-pravila-modelei.md fixtures/pravila_modelei_998/",
+        "ЗОНА implementer: roles/implementer-glm.md config/agent_models.json scripts/roles.ts scripts/gen-harness.ts roles/orchestrator.md roles/consultant.md decisions/002-raskladka-modelei-dorogoe-tochechno.md decisions/005-kritik-na-top-chuzogo-semeistva.md AGENTS.md registry/ci-steps.tsv .omp/config.yml .omp/agents/implementer-glm.md .omp/agents/consultant.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: .github/workflows/ci.yml",
+        "ЗОНА critic: verdicts/critic/",
+        "ЗОНА adversary: verdicts/adversary/",
+        "ЗОНА reviewer: verdicts/review/"
+      ],
+      "release_obligations": []
+    }
+  },
+  "overlaps": [
+    [
+      "architect",
+      "contracts/233-zamok-verdikt-impl-v.md",
+      "993"
+    ],
+    [
+      "architect",
+      "fixtures/workshop_project/zamok_impl_names_233/",
+      "054"
+    ],
+    [
+      "architect",
+      "fixtures/workshop_project/zamok_impl_names_233/",
+      "055"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "002"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "003"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "004"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "005"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "006"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "007"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "008"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "011"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "015"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "016"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "020"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "021"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "027"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "036"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "038"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "039"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "040"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "043"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "045"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "057"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "058"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "059"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "060"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "062"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "063"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "070"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "071"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "072"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "078"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "083"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "084"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "087"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "090"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "092"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "093"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "094"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "095"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "099"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "100"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "109"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "110"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "112"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "114"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml",
+      "996"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "083"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "084"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "087"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "090"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "092"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "093"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "094"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "095"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "103"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "110"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "112"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "113"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "114"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "994"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "996"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "997"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv",
+      "998"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-zamery.tsv",
+      "114"
+    ]
+  ],
+  "incidents": {
+    "cb4d6a27": "object absent in supplied repository",
+    "Adversary148C2": "no match in git log --all -G over verdicts/",
+    "Reviewer149": "no match in git log --all -G over verdicts/",
+    "Reviewer225d": "no match in git log --all -G over verdicts/"
+  }
+}
