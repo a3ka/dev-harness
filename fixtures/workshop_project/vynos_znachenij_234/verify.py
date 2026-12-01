@@ -95,6 +95,54 @@ def scoped_v2(repair_stabs=False):
  print('OBSERVED',len(records),'MISMATCHES',len(failures),flush=True)
  return int(bool(failures))
 
+def scoped_v4():
+ """Prove short-profile-name red/green in one private, sequential installation."""
+ import probe
+ base='05723f926053e481ed7e3baccf04af7175db04e8'
+ production='50f3707909c2bb72106571b854298a55b61bb5a8'
+ old=json.loads(subprocess.run(['git','-C',str(ROOT),'show',base+':'+str(HERE.relative_to(ROOT)/'source.json')],check=True,capture_output=True,text=True).stdout)
+ current=json.loads(json.dumps({'cells':probe.CELLS,'mutants':probe.MUTANTS}))
+ for key in ('cells','mutants'):
+  if any(current[key].get(name)!=value for name,value in old[key].items()):
+   raise RuntimeError('PREVIOUS_COVERAGE_CHANGED '+key)
+ coverage={'unchanged_cells':len(old['cells']),'unchanged_stabs':len(old['mutants']),'unchanged_links':sum(len(v[1]) for v in old['mutants'].values())}
+ print('UNCHANGED_COVERAGE',json.dumps(coverage),flush=True)
+ records=[]; failures=[]
+ def command(name,argv,cwd,env,expected=0,contains=()):
+  start=time.monotonic()
+  p=subprocess.run([str(x) for x in argv],cwd=cwd,env=env,capture_output=True,text=True,timeout=1500)
+  matched=p.returncode==expected and all(s in p.stdout.splitlines() for s in contains)
+  records.append({'name':name,'argv':[str(x) for x in argv],'cwd':str(cwd),'expected':expected,'rc':p.returncode,'seconds':round(time.monotonic()-start,3),'stdout':p.stdout,'stderr':p.stderr,'observations':list(contains),'matched':matched})
+  (HERE/'results-v4.json').write_text(json.dumps({'base':base,'production':production,'coverage':coverage,'commands':records},ensure_ascii=False,indent=2)+'\n')
+  print('$',' '.join(str(x) for x in argv),flush=True)
+  print(p.stdout,end='',flush=True); print(p.stderr,end='',flush=True)
+  print(name,'rc',p.returncode,'expected',expected,flush=True)
+  if not matched: failures.append(name)
+  return p
+ tmpbase=ROOT/'tmp'; tmpbase.mkdir(exist_ok=True)
+ with tempfile.TemporaryDirectory(prefix='accept234-v4-',dir=tmpbase) as directory:
+  scratch=Path(directory); repo=scratch/'repo'; temp=scratch/'scratch'; temp.mkdir()
+  env={k:v for k,v in os.environ.items() if not k.startswith('GIT_')}
+  env.update(TMPDIR=str(temp),ORCH_RESTART_MARKER=str(temp/'restart'),ORCH_MARK=str(temp/'obsolete'),PYTHONDONTWRITEBYTECODE='1')
+  if command('Clone',['git','clone','--quiet','--no-hardlinks',ROOT,repo],ROOT,env).returncode: return 2
+  if command('Base',['git','-C',repo,'switch','--detach',base],repo,env).returncode: return 2
+  shutil.copytree(HERE,repo/HERE.relative_to(ROOT),dirs_exist_ok=True)
+  for name,args,expected,contains in [
+   ('Repo-before',['--repo','.'],1,['RED short-profile-name','KLETKI 40 KRASNYH 1']),
+   ('Model',['--model'],0,['KLETKI 40 KRASNYH 0']),
+   ('Stabs',['--stabs'],0,['STABY 22 SVJAZI 27 ZHIVYH 0',*[f'LINK {name} short-profile-name RED' for name in ('full-profile-name','owner-profile-name','literal-profile-name')]]),
+   ('Catalog',['--catalog'],0,[]),
+   ('Format',['--sintaksis'],0,['FORMAT 0 CATALOG 0 CELLS 40 STABS 22 LINKS 27']),
+  ]:
+   command(name,['bash',repo/BAT,*args],repo,env,expected,contains)
+  command('Equivalent-controls',['python3','-B',repo/HERE.relative_to(ROOT)/'corrections.py','--sessions-equivalent'],repo,env,0,['EQUIVALENT_CONTROLS 4 KRASNYH 0'])
+  # Apply only the separately accepted subject bytes, never the source checkout.
+  tablo=subprocess.run(['git','-C',str(ROOT),'show',production+':'+probe.build.TABLO],check=True,capture_output=True).stdout
+  (repo/probe.build.TABLO).write_bytes(tablo)
+  command('Repo-combined',['bash',repo/BAT,'--repo','.'],repo,env,0,['OK short-profile-name','KLETKI 40 KRASNYH 0'])
+ print('SCOPED_V4_MISMATCHES',len(failures),flush=True)
+ return int(bool(failures))
+
 def main():
  records=[]; failures=[]
  for name,argv,expected in COMMANDS:
@@ -112,4 +160,5 @@ def main():
 if __name__=='__main__':
  if sys.argv[1:]==['--scoped-v2']: raise SystemExit(scoped_v2())
  if sys.argv[1:]==['--repair-stabs']: raise SystemExit(scoped_v2(repair_stabs=True))
+ if sys.argv[1:]==['--scoped-v4']: raise SystemExit(scoped_v4())
  raise SystemExit(main())

@@ -145,6 +145,8 @@ def matches(values):
     return sorted({p for pattern in patterns(values) for p in glob.glob(pattern)})
 def tokens(stream, text):
     return sum(text.count(t) for t in CONFIG['projects'][stream]['tokens'])
+def short_repo(repo):
+    return repo.rsplit('/', 1)[-1]
 NOW = dt.datetime.now(dt.timezone.utc)''')
  text=replace(text,"base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')", "base = sorted({os.path.dirname(os.path.dirname(p)) for p in matches(CONFIG['stationSessions'])})")
  text=text.replace("txt.count('Complior-mob')","tokens('mob', txt)").replace("txt.count('Complior-back')","tokens('back', txt)")
@@ -172,7 +174,7 @@ NOW = dt.datetime.now(dt.timezone.utc)''')
     project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60
     if active.get(s):""")
  text=replace(text,"elif s == 'mob' and mob_vedet:", "elif project_vedet:")
- text=replace(text,"print(f'  mob: ведёт сессия проекта Complior-mob (журнал '", "print(f\"  {s}: ведёт сессия проекта {CONFIG['projects'][key]['repo']} (журнал \"")
+ text=replace(text,"print(f'  mob: ведёт сессия проекта Complior-mob (журнал '", "print(f\"  {s}: ведёт сессия проекта {short_repo(CONFIG['projects'][key]['repo'])} (журнал \"")
  text=replace(text,"f'{int((NOW.timestamp() - max(mob_last))", "f'{int((NOW.timestamp() - max(project_last))")
  put(dest,TABLO,text)
  if mutation:

@@ -16,6 +16,7 @@ def main():
    ((build.TABLO,'ни один предмет не в работе —','нет активных предметов; '),'back-sessions-absent'),
    ((build.TABLO,"CONFIG['projects'][key]['repo']","CONFIG['projects'][key]['repo'].split('/')[-1]"),'back-sessions-absent'),
    ((build.LOCK,'and .cap>=1 ','and .cap>0 '),'cap-zero'),
+   ((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo'].split('/')[-1]"),'short-profile-name'),
   ]
   for mutation,cell in controls:
    if not probe.execute(build.ROOT,True,[cell],mutation)[cell]: return 1

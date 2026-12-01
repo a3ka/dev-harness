@@ -130,6 +130,45 @@ def dashboard_sessions(install,world,axis):
   print('DASHBOARD_SESSION',phase,'OK' if valid else 'RED',flush=True)
  return all(outcomes)
 
+def dashboard_short_profile(install,world,axis):
+ # Keep journals/tokens unchanged: only profile repo values vary between runs.
+ cfg=copy.deepcopy(build.DASH)
+ cfg['stationRepo']='example/Station-Q'
+ cfg['stationSessions']=[str(world/'station/*.jsonl')]
+ journal=json.dumps({'timestamp':dt.datetime.now(dt.timezone.utc).isoformat(),'message':{'role':'user','content':[]}})+'\n'
+ put(world,'station/Lead.jsonl',journal)
+ for key in ('mob','back'):
+  cfg['projects'][key]['sessions']=[str(world/key/'*.jsonl')]
+  put(world,key+'/Lead.jsonl',journal)
+ binpath=world/'bin'; binpath.mkdir()
+ for tool in ('git','gh'):
+  put(binpath,tool,'#!/bin/sh\nexit 0\n'); (binpath/tool).chmod(0o755)
+ home=world/'home'; home.mkdir()
+ env={**ENV,'HOME':str(home),'PATH':str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin'),'ORCH_TABLO_CONFIG':str(world/'dashboard.json')}
+ outcomes=[]; observed=[]
+ for phase,owner,names in (
+  ('initial','some-owner',{'mob':'Renamed-mob','back':'Renamed-back'}),
+  ('renamed','another-owner',{'mob':'Retitled-mob','back':'Retitled-back'}),
+ ):
+  for key,name in names.items(): cfg['projects'][key]['repo']=owner+'/'+name
+  # Independent literal expectations are held above before invoking the subject.
+  dump(world,'dashboard.json',{'opsDashboard':cfg})
+  p=dashboard_run(install,world,env)
+  if p.returncode: raise RuntimeError('DASHBOARD_SHORT_PROFILE_EXECUTION '+p.stderr)
+  flows=p.stdout.partition('ПОТОКИ:\n')[2].splitlines()
+  labels={}
+  for key,label in (('mob','mob'),('back','бэкенд')):
+   rows=[row for row in flows if row.startswith('  '+label+':')]
+   match=re.fullmatch(r'  '+label+r': ведёт сессия проекта (.+?) \(журнал .*',rows[0]) if len(rows)==1 else None
+   name=match[1] if match else None
+   valid=name==names[key]
+   labels[key]=name; outcomes.append(valid)
+   print('SHORT_PROFILE',phase,key,'OK' if valid else 'RED','name='+repr(name),flush=True)
+  observed.append(labels)
+ changed=all(observed[0][key]!=observed[1][key] for key in ('mob','back'))
+ print('SHORT_PROFILE repo-only-rename','OK' if changed else 'RED',flush=True)
+ return all(outcomes) and changed
+
 def dashboard(install,world,axis):
  home=world/'home'; home.mkdir(); env={**ENV,'HOME':str(home)}
  cfg=copy.deepcopy(build.DASH)
@@ -310,6 +349,7 @@ CELLS={**{'screen-'+a:('screen',a) for a in ('model','family','remote','ssh','sc
 CELLS['profile-schema']=('profile','schema')
 CELLS['back-sessions-absent']=('dashboard_sessions','back')
 CELLS['cap-zero']=('groups','cap-zero')
+CELLS['short-profile-name']=('dashboard_short_profile','repo')
 # Each entry is a separate assertion on an observable divergent input (Н-39).
 MUTANTS={
  'unregistered-profile':(('scripts/profile_resolver.sh',build.PROFILE_SCHEMA,''),['profile-schema']),
@@ -323,6 +363,9 @@ MUTANTS={
  'zero-cap':((build.LOCK,'and .cap>=1 ',''),['cap-zero']),
  'phantom-back-session':((build.TABLO,"for s in ('бэкенд', 'харнесс', 'mob'):", "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"),['back-sessions-absent']),
  'fixed-back-label':((build.TABLO,"CONFIG['projects'][key]['repo']","'a3ka/Complior-back'"),['back-sessions-absent']),
+ 'full-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo']"),['short-profile-name']),
+ 'owner-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo'].split('/')[0]"),['short-profile-name']),
+ 'literal-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","'Complior-mob'"),['short-profile-name']),
  'fixed-dashboard-tokens':((build.TABLO,"tokens('mob', txt)","txt.count('Complior-mob')"),['dashboard-tokens']),
  'fixed-dashboard-back':((build.TABLO,"tokens('back', txt)","txt.count('Complior-back')"),['dashboard-back-tokens','dashboard-back-renamed','dashboard-back-legacy-negative']),
  'fixed-dashboard-probe-back':((build.TABLO,"tokens('back', txt)","txt.count('Service-Q')"),['dashboard-back-renamed']),

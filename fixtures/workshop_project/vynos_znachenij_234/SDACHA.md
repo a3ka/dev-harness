@@ -1,4 +1,43 @@
-# СДАЧА 234 — impl-v2 scoped
+# СДАЧА 234 — impl-v4 scoped: короткое профильное имя
+
+OBJECT: `05723f926053e481ed7e3baccf04af7175db04e8`. Решение m3352 (a): в fact-строке — часть профильного repo после последнего `/`; переименование repo меняет строку. Production этой пачкой не меняется. Для зелёного контроля в одноразовом клоне использован только `ops/server/user/orch-tablo` принятого implementer-коммита `50f3707909c2bb72106571b854298a55b61bb5a8`; это композиция байтов, не заявление о проверенном merge-коммите.
+
+## Существующее и дельта impl-v4
+
+Предварительный grep семьи: `dashboard-project-session` проверяет наличие fact-строки, `back-sessions-absent` допускает basename внутри полного owner/repo, `fixed-back-label` ловит другое имя, но не запрещает owner. Полный контроль на OBJECT подтвердил: все прежние клетки зелены при печати полного имени. Отдельной клетки на короткое имя не было.
+
+- `short-profile-name`: настоящая дверь табло, частные свежие station/mob/back-журналы, пустые Git/gh, glob только внутри мира. В первой фазе repo — `some-owner/Renamed-mob` и `some-owner/Renamed-back`; ожидаемые поля fact-строк — ровно `Renamed-mob`/`Renamed-back`, без владельца. Во второй фазе меняются только repo: `another-owner/Retitled-mob` и `another-owner/Retitled-back`; проверяются новые поля и изменение обеих строк. Обе фазы и оба потока предъявляются независимо, без раннего выхода на первом красном.
+- Оракул — литеральные имена в памяти до вызова. Сравнение полного поля своей строки секции ПОТОКИ, не поиск имени где-нибудь в stdout. Ошибка CLI/timeout — rc 2, не поимка.
+- `full-profile-name`, `owner-profile-name`, `literal-profile-name` → только `short-profile-name`: соответственно полный repo, первый сегмент owner, литерал `Complior-mob`. Каждая ловушка красна в обеих фазах на обоих потоках; литерал дополнительно краснит наблюдение переименования.
+- `build.py` меняет только reference в одноразовых установках. Новый честный эквивалент — `split('/')[-1]` вместо `short_repo`, зелёный на этой же клетке.
+- `inventory.py --catalog-only`: `CELLS 40 STABS 22 LINKS 27`. Дельта +1/+3/+3. `verify.py --scoped-v4` структурно сверил все прежние записи source.json на OBJECT: неизменны 39 клеток, 19 стабов и 24 связи; прежние функции/предъявления не ослаблены.
+
+## Измерение impl-v4
+
+Команда: `TMPDIR=<своя-копия>/tmp VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/vynos_znachenij_234/verify.py --scoped-v4` → rc 0, `SCOPED_V4_MISMATCHES 0`.
+
+Полные argv/cwd/stdout/stderr/rc — [results-v4.json](results-v4.json). Все двери последовательно в одном одноразовом клоне OBJECT внутри tmp собственной копии; TMPDIR, ORCH_RESTART_MARKER и ORCH_MARK — в scratch клона. Живая станция/живые loop и peak не затрагиваются.
+
+| Дверь | rc | Наблюдаемый вывод |
+|---|---:|---|
+| W --repo . на OBJECT | 1 | KLETKI 40 KRASNYH 1; красна ровно short-profile-name |
+| W --model | 0 | KLETKI 40 KRASNYH 0 |
+| W --stabs | 0 | STABY 22 SVJAZI 27 ZHIVYH 0; все три новые LINK … RED |
+| W --catalog | 0 | полный каталог в results-v4.json |
+| W --sintaksis | 0 | FORMAT 0 CATALOG 0 CELLS 40 STABS 22 LINKS 27 |
+| corrections.py --sessions-equivalent | 0 | EQUIVALENT_CONTROLS 4 KRASNYH 0 |
+| W --repo . с принятыми байтами табло 50f370790 | 0 | KLETKI 40 KRASNYH 0 |
+
+| Блок | Способ | Доказательство по классу |
+|---|---|---|
+| m3352 (a), К-09/К-10 | клетка | разные repo обоих потоков и повторное repo-only переименование; полный owner/repo, owner и литерал различены собственным выводом |
+| К-08 | клетка | три адресные ловушки, все LINK красны; не исключение процесса |
+| К-14 | канон/инструмент | честное альтернативное извлечение split зелено на том же входе |
+| К-15 | генерация из единого источника | код → source.json/stabs.tsv; 39/19/24 прежних записей неизменны, итог 40/22/27 |
+
+Наблюдение процесса для main, без записи общего А-журнала в wip: первая попытка новой фикстуры создавала только проектные журналы; reference требует также station-журнал и честно вернул rc 2 `нет журналов сессий оркестратора`, не ложную поимку стаба. Цена — один scoped-прогон; источник — verify.py --scoped-v4, Model/Stabs/Equivalent-controls. Класс — конструкция мира проверки. Закрыто добавлением свежего station/Lead.jsonl, как в существующей dashboard_sessions; окончательный полный прогон выше зелён.
+
+## Историческая сдача impl-v2 (не текущая приёмка)
 
 OBJECT: `4049723533017e014730c82ee2ac57c15c884e8c`. Основание: `origin/wip/234/adversary:verdicts/adversary/contracts-234-impl-v1.md`, FAIL К-10/К-09 и остаток К-08. Контракт и production не меняются; реализацию исправляет implementer.
 
