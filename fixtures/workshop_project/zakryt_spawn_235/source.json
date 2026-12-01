@@ -1,38 +1,26 @@
 {
   "subject": "235",
-  "base": "0d64363cae59ebafa840360becfb795a6387616a",
-  "critic": "bf57d6879:verdicts/critic/contracts-235-v1.md",
+  "base": "98f00e3f7ff81c94e1ebeebb30c430db7ce64f69",
+  "adversary": "4bc3e628c:verdicts/adversary/contracts-235-impl-v1.md",
   "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
-  "catalog": {"cells": 127, "mutants": 20, "links": 20},
-  "addedCells": [
-    "check-station-fallback-closed",
-    "check-station-fallback-open",
-    "check-station-fallback-absent",
-    "check-station-standard-priority-open",
-    "check-station-standard-priority-empty",
-    "check-project-fallback-closed",
-    "check-project-fallback-open",
-    "check-project-fallback-absent",
-    "check-project-standard-priority-open",
-    "check-project-standard-priority-empty"
-  ],
+  "catalog": {"cells": 366, "mutants": 34, "links": 34},
+  "cellDefinitions": "probe.py:cells (the original cells precede the Adv235 matrix)",
   "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
-  "modelObservation": {"rc": 0, "cells": 127, "red": 0},
-  "cellsByWorld": {"station": 56, "project": 58, "custom": 13},
-  "cellsByDoor": {"check": 51, "hook": 36, "sudit": 24, "make": 2, "spawn": 2, "prepare": 2, "pin": 6, "flow": 1, "spawn-auto": 3},
-  "stabsObservation": {
-    "rc": 0,
-    "mutants": 20,
-    "links": 20,
-    "alive": 0,
-    "fallbackLines": [
-      "LINK fallback-removed-station check-station-fallback-closed rc=1",
-      "LINK fallback-removed-project check-project-fallback-closed rc=1"
-    ]
+  "referenceBase": "6c154ff6e2e3d26417a1911195afd04daa4070f9",
+  "unknownMatrix": {
+    "doors": ["make", "spawn", "spawn-auto", "prepare", "sudit (all ROLES)", "hook batch", "sudit batch"],
+    "states": ["dangling", "directory", "unreadable", "profile-broken", "escape", "parent-link", "lib-empty", "lib-unreadable"],
+    "rowVariants": [true, false],
+    "honestNeighbors": ["absent", "open"],
+    "realProjectFlow": "World161 make/spawn/spawn-auto, actual packet/mint/worktree, subject 761",
+    "prepareNeighbor": "Real published author refs; closure passes, original CHECK_NO_LEAK_KRASEN remains because snapshot creation is explicitly forbidden"
   },
-  "syntaxObservation": {"rc": 0},
-  "productionObservation": {"rc": 1, "subjectAbsent": true, "cells": 76, "red": 47},
-  "sdachaObservation": {"rc": 0, "doors": 12, "classMap": "17/17", "delta": 2},
-  "preCriticObservation": {"rc": 0, "output": "КРИТИК: дверь зелёная"},
-  "frozen140": "A duly authorized v+1 remains required before freeze; not granted by this correction."
+  "duplicateMatrix": {
+    "doors": ["hook", "sudit"],
+    "roles": ["arbiter", "PROCESS-EKRANY"],
+    "values": [["118", "872"], ["118", "903"], ["903", "118"], ["118", "118"]]
+  },
+  "residuals": ["existing pin then closure", "TAB-less legacy refusal", "CRLF legacy refusal", "missing door before PROCESS-EKRANY"],
+  "honestControl": "Full reference first, then the addressed honest cell again immediately before every LINK",
+  "freezeEvidence": "Live context.json/intersections.txt; immutable contract census compared with frozen/contracts/235/1"
 }
