@@ -136,11 +136,16 @@ while IFS= read -r sha; do
   # оркестратором под identity architect/critic (author≠committer). Тег не переставляется,
   # история не переписывается. Исключение ТОЛЬКО из сравнения author/committer; членство
   # committer в реестре ролей (ниже), И-3, зоны и устав проверяются как обычно. Другие SHA — нет.
+  # ГРАНДФАЗЕР И-9 (слово владельца 2026-12-01, R-0397): три коммита контракта 217 Complior-back
+  # (48a9deb6, 67c10db0, 9c87b339) созданы оркестратором под identity architect; frozen 217/1–3
+  # стоят на их потомках. Исключение ТОЛЬКО из сравнения author/committer, как выше.
   case "$sha" in
     8bf82cbe495b7c0a9248205018e35098649c1601|84552398e40688b506a92dab35c5c6016165356d|\
     33476a1ef8d831e460497662c7688f452d1221b8|4d5fdfa275bb1f81b41f8f7c6402494b6fcb9197|\
     eb5668c6acea9d0f9232cb8ccd0d7e181f521315|b681c5e3a82802f95259f1d6273a90173d083cd0|\
-    3d0226154a3ab4be215ba08f123c99f4671a81df|f3bf76d664fb4c09d815fe4cfe4eb1a7547a7448)
+    3d0226154a3ab4be215ba08f123c99f4671a81df|f3bf76d664fb4c09d815fe4cfe4eb1a7547a7448|\
+    48a9deb60706d00ca790891a3daf5dfe5806bc2b|67c10db05370354a122b40eb8c1549aac745306e|\
+    9c87b339aec85ae599bd7cb9b640b7c2bed6c5c5)
       continue ;;
   esac
   if [ "$an" != "$cn" ]; then
