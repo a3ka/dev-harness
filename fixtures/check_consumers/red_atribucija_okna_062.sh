@@ -126,8 +126,20 @@ restore_subj() { SUBJ="$REAL_SUBJ"; }
 k1() { # (а) чужой ленд писателя — НЕ судится; КРАСНАЯ до реализации
   local T="$WORK/k1"; mkt62 "$T"
   put_draft62 "$T" "$CENSUS"
-  land_branch "$T" br_chuzhoj_090 touch_writer \
-    'chuzhaja pravka pisatelja (kontrakt 090)' 'land: wip/090/implementer'
+  # 236 Б2: чужая поставка полномочна только с frozen-блобом, полным
+  # orchestrator-merge в first-parent MAIN и настоящим живым origin/main.
+  g "$T" checkout -q -b wip/090/implementer || return 1
+  printf '# kontrakt 090\n' > "$T/contracts/090-x.md"
+  commit_all "$T" 'zamорozka kontrakta 090' || return 1
+  g "$T" tag -a frozen/contracts/090/1 -m 'granica okna 090' || return 1
+  touch_writer "$T"
+  commit_all "$T" 'chuzhaja pravka pisatelja (kontrakt 090)' || return 1
+  g "$T" checkout -q main || return 1
+  GIT_AUTHOR_NAME=orchestrator GIT_AUTHOR_EMAIL=orchestrator@fixture.local \
+  GIT_COMMITTER_NAME=orchestrator GIT_COMMITTER_EMAIL=orchestrator@fixture.local \
+    g "$T" merge --no-ff -q -m 'land: wip/090/implementer' wip/090/implementer || return 1
+  g "$T" clone -q --bare --no-hardlinks "$T" "$WORK/k1-origin.git" || return 1
+  g "$T" remote add origin "$WORK/k1-origin.git" || return 1
   run_gate "$T" contracts/062-x.md
   chk_rc0 'к1: чужой ленд (land: wip/090/…) вне окна — гейт не судит'
 }
