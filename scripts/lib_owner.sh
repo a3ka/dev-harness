@@ -69,6 +69,17 @@ __OWNER_SCOPES=()
 __OWNER_ACTORS=()
 __OWNER_UNTILS=()
 declare -A __OWNER_SEEN=()
+# ── состояние ПРОЕКТНОГО источника (контракт 177) ─────────────────────────────
+# __OWNER_STATION_ROOT — дом установки, чей реестр подключён ВТОРЫМ источником
+# (пусто — подключения нет, прежний локальный режим); __OWNER_PROJECT_ID —
+# repoId текущего проекта (JSON-идентификатор, буквальное сравнение);
+# __OWNER_SOURCES[i] — корень источника i-й строки (локальный или станционный);
+# __OWNER_REPO_MATCH[sha] — память привязки: 0 — repoId неизменяемого профиля
+# санкционированного SHA совпал с repoId проекта, 1 — не совпал (или профиля нет).
+__OWNER_STATION_ROOT=""
+__OWNER_PROJECT_ID=""
+__OWNER_SOURCES=()
+declare -A __OWNER_REPO_MATCH=()
 # Индекс строк по паре (ключ, SHA): решение ищется за O(1), а не перебором всех
 # строк на каждый запрос (в дверях запросов десятки тысяч на прогон — перебор
 # делал дверь кратно медленнее прежней, в коде стоявшей «case»-списком).
@@ -101,6 +112,65 @@ __owner_index_add() {  # <ключ> <sha> <номер строки>
   else
     __OWNER_INDEX[$ix]="$3"
   fi
+}
+
+# ── проектный источник решений владельца (контракт 177) ───────────────────────
+# СТАНЦИЯ — это установка, в которой лежит ИСПОЛНЯЕМАЯ библиотека: её собственный
+# реестр registry/owner-overrides.tsv. Дом установки определяется САМОЙ библиотекой
+# (путём к scripts/lib_owner.sh), а не cwd, не переменными окружения, не origin и не
+# workflowPaths проекта: клон проекта в другом месте сохраняет то же решение, а
+# чужой проект не наследует чужое разрешение.
+# Подключение источника — ТОЛЬКО по явному вызову двери (owner_override_project_init):
+# импорт библиотеки остаётся инертным, а проектный fallback получают только
+# check_zones/process и check_zones/mint (инвариант 3).
+__OWNER_LIBRARY_SOURCE="${BASH_SOURCE[0]}"
+
+# ВКЛЮЧЕНИЕ ПРОЕКТНОГО ИСТОЧНИКА (инвариант 1): вызов без аргументов, после задания
+# ROOT. Прежний локальный режим сохраняется, когда судимый корень и есть дом
+# установки, либо профиля проекта нет.
+owner_override_project_init() {  # 0 — источник подключён либо локальный режим; 2 — профиль проекта недоступен
+  local install root_real
+  __OWNER_STATION_ROOT=""
+  __OWNER_PROJECT_ID=""
+  __OWNER_PARSED=0
+  __OWNER_REPO_MATCH=()
+  [ -n "${ROOT:-}" ] || return 0
+  install="$(cd "$(dirname "$__OWNER_LIBRARY_SOURCE")/.." 2>/dev/null && pwd -P)" || install=""
+  [ -n "$install" ] || return 0
+  root_real="$(cd "$ROOT" 2>/dev/null && pwd -P)" || root_real="$ROOT"
+  # Судимый корень и есть дом установки: реестр один и тот же, второй источник не
+  # нужен (иначе один и тот же файл прочитывался бы дважды).
+  [ "$root_real" != "$install" ] || return 0
+  # Профиля проекта нет — прежний локальный режим (инвариант 1).
+  [ -f "$ROOT/harness.project.json" ] || return 0
+  # repoId проекта — строка JSON-идентификатора: код jq БЕЗ -r, поэтому
+  # «Complior-agent» и «Complior-agent\n» — РАЗНЫЕ значения (сравнение буквальное).
+  __OWNER_PROJECT_ID="$(jq -ec '.repoId | select(type == "string" and length > 0)' "$ROOT/harness.project.json" 2>/dev/null)" || __OWNER_PROJECT_ID=""
+  if [ -z "$__OWNER_PROJECT_ID" ]; then
+    __owner_arg_diag "repoId проекта недоступен"
+    return 2
+  fi
+  __OWNER_STATION_ROOT="$install"
+  return 0
+}
+
+# ПРИВЯЗКА СТАНЦИОННОЙ ЗАПИСИ К ПРОЕКТУ (инвариант 3): запись применяется, только
+# если repoId текущего проекта буквально равен repoId НЕИЗМЕНЯЕМОГО профиля
+# санкционированного SHA (git show <полный SHA>:harness.project.json). Профиля нет,
+# он не читается или repoId в нём не строка — запись НЕ применяется. Проверка
+# кешируется в памяти по SHA: повторный запрос не читает файл и не зовёт Git/jq
+# заново (инвариант 5).
+__owner_project_match() {  # <sha> → 0 — repoId совпал; 1 — не совпал
+  local sha="$1" historical
+  if [ -z "${__OWNER_REPO_MATCH[$sha]+set}" ]; then
+    historical="$(git -C "$ROOT" show "$sha:harness.project.json" 2>/dev/null | jq -ec '.repoId | select(type == "string" and length > 0)' 2>/dev/null)" || historical=""
+    if [ -n "$historical" ] && [ "$historical" = "$__OWNER_PROJECT_ID" ]; then
+      __OWNER_REPO_MATCH[$sha]=0
+    else
+      __OWNER_REPO_MATCH[$sha]=1
+    fi
+  fi
+  return "${__OWNER_REPO_MATCH[$sha]}"
 }
 
 # ── грамматика полей (И2) ─────────────────────────────────────────────────────
@@ -231,14 +301,18 @@ __owner_until_ok() {  # <срок>
 # заменяются на SOH, который в данных реестра не встречается, — иначе `read`
 # молча выбросил бы их, и битая строка прошла бы как годная.
 __owner_parse() {  # 0 — источник годен (пуст/отсутствует — исключений нет); 2 — отказ
-  local root="${ROOT:-}" file line lineno=0 f1 f2 f3 f4 f5 f6 rest tabs ident
-  if [ "$__OWNER_PARSED" -eq 1 ] && [ "$__OWNER_ROOT" = "$root" ]; then
+  local root="${ROOT:-}" file line lineno=0 f1 f2 f3 f4 f5 f6 rest tabs ident source
+  # Кеш разбора привязан к ОБОИМ корням: сменился судимый корень или дом установки —
+  # перечитываем (инвариант 5).
+  local cache_key="$root|$__OWNER_STATION_ROOT"
+  if [ "$__OWNER_PARSED" -eq 1 ] && [ "$__OWNER_ROOT" = "$cache_key" ]; then
     return "$__OWNER_STATE"
   fi
   __OWNER_PARSED=1
-  __OWNER_ROOT="$root"
+  __OWNER_ROOT="$cache_key"
   __OWNER_STATE=0
   __OWNER_ERR=""
+  __OWNER_SOURCES=()
   __OWNER_KEYS=()
   __OWNER_SHAS=()
   __OWNER_SCOPES=()
@@ -250,67 +324,79 @@ __owner_parse() {  # 0 — источник годен (пуст/отсутст�
     __owner_diag argument "корень судимого репозитория не задан"
     return 2
   fi
-  file="$root/registry/owner-overrides.tsv"
-  # Отсутствующий файл — исключений нет; битый symlink, каталог и нечитаемый
-  # файл — ОТКАЗ, а не пустой реестр.
-  if [ ! -e "$file" ] && [ ! -L "$file" ]; then
-    return 0
-  fi
-  if [ -d "$file" ] || [ ! -r "$file" ]; then
-    __owner_diag 0 "источник нечитаем"
-    return 2
-  fi
-  command -v tr >/dev/null 2>&1 || { __owner_diag 0 "нет tr в доверенном PATH"; return 2; }
-  local LC_ALL=C
-  while IFS= read -r line; do
-    lineno=$((lineno + 1))
-    case "$line" in
-      *$'\001'*)
-        __owner_diag "$lineno" "недопустимый байт (NUL) в строке"
+  # ИСТОЧНИКИ: реестр судимого проекта и — если подключён — реестр установки.
+  # Грамматика у них одна и та же, и оба проверяются ЦЕЛИКОМ ДО ответа: совпадение
+  # в одном не скрывает битый хвост другого.
+  local sources=("$root")
+  [ -z "$__OWNER_STATION_ROOT" ] || sources+=("$__OWNER_STATION_ROOT")
+  for source in "${sources[@]}"; do
+    lineno=0
+    # Дубликат ВНУТРИ одного файла — ошибка (файл неоднозначен); одинаковая запись
+    # в РАЗНЫХ файлах — не ошибка (у каждого источника своя грамматика целиком).
+    __OWNER_SEEN=()
+    file="$source/registry/owner-overrides.tsv"
+    # Отсутствующий файл — исключений нет; битый symlink, каталог и нечитаемый
+    # файл — ОТКАЗ, а не пустой реестр.
+    if [ ! -e "$file" ] && [ ! -L "$file" ]; then
+      continue
+    fi
+    if [ -d "$file" ] || [ ! -r "$file" ]; then
+      __owner_diag 0 "источник нечитаем"
+      return 2
+    fi
+    command -v tr >/dev/null 2>&1 || { __owner_diag 0 "нет tr в доверенном PATH"; return 2; }
+    local LC_ALL=C
+    while IFS= read -r line; do
+      lineno=$((lineno + 1))
+      case "$line" in
+        *$'\001'*)
+          __owner_diag "$lineno" "недопустимый байт (NUL) в строке"
+          return 2
+          ;;
+      esac
+      # Ровно шесть полей — ровно пять разделителей. Разбор ПО ПОЛЯМ, а не
+      # разделителем из IFS: TAB — пробельный разделитель, и пустое поле при
+      # таком разборе схлопывается (а пустое поле не годно).
+      tabs="${line//[^$'\t']/}"
+      if [ "${#tabs}" -ne 5 ]; then
+        __owner_diag "$lineno" "нужно ровно шесть TAB-полей"
         return 2
-        ;;
-    esac
-    # Ровно шесть полей — ровно пять разделителей. Разбор ПО ПОЛЯМ, а не
-    # разделителем из IFS: TAB — пробельный разделитель, и пустое поле при
-    # таком разборе схлопывается (а пустое поле не годно).
-    tabs="${line//[^$'\t']/}"
-    if [ "${#tabs}" -ne 5 ]; then
-      __owner_diag "$lineno" "нужно ровно шесть TAB-полей"
+      fi
+      f1="${line%%$'\t'*}"; rest="${line#*$'\t'}"
+      f2="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
+      f3="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
+      f4="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
+      f5="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
+      f6="$rest"
+      __owner_key_ok "$f1"   || { __owner_diag "$lineno" "неизвестный ключ"; return 2; }
+      __owner_record_sha_ok "$f2" "$f1" || { __owner_diag "$lineno" "неверный SHA"; return 2; }
+      __owner_scope_ok "$f3" || { __owner_diag "$lineno" "неверная область"; return 2; }
+      __owner_actor_ok "$f4" || { __owner_diag "$lineno" "неверный актор"; return 2; }
+      __owner_reason_ok "$f5" || { __owner_diag "$lineno" "неверное основание"; return 2; }
+      __owner_until_ok "$f6"  || { __owner_diag "$lineno" "неверный срок"; return 2; }
+      # Дубликат первых четырёх полей — тот же ключ, тот же SHA, та же область и
+      # тот же актор: повтор не добавляет полномочия, но делает файл неоднозначным.
+      ident="$f1"$'\t'"$f2"$'\t'"$f3"$'\t'"$f4"
+      if [ -n "${__OWNER_SEEN[$ident]+set}" ]; then
+        __owner_diag "$lineno" "дубликат записи"
+        return 2
+      fi
+      __OWNER_SEEN["$ident"]=1
+      __owner_index_add "$f1" "$f2" "${#__OWNER_KEYS[@]}"
+      __OWNER_SOURCES+=("$source")
+      __OWNER_KEYS+=("$f1")
+      __OWNER_SHAS+=("$f2")
+      __OWNER_SCOPES+=("$f3")
+      __OWNER_ACTORS+=("$f4")
+      __OWNER_UNTILS+=("$f6")
+      line=""
+    done < <(tr '\000' '\001' < "$file")
+    # Последняя строка без завершающего LF — битая запись (И1: запись кончается LF).
+    if [ -n "$line" ]; then
+      __owner_diag "$((lineno + 1))" "нет завершающего LF"
       return 2
     fi
-    f1="${line%%$'\t'*}"; rest="${line#*$'\t'}"
-    f2="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
-    f3="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
-    f4="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
-    f5="${rest%%$'\t'*}"; rest="${rest#*$'\t'}"
-    f6="$rest"
-    __owner_key_ok "$f1"   || { __owner_diag "$lineno" "неизвестный ключ"; return 2; }
-    __owner_record_sha_ok "$f2" "$f1" || { __owner_diag "$lineno" "неверный SHA"; return 2; }
-    __owner_scope_ok "$f3" || { __owner_diag "$lineno" "неверная область"; return 2; }
-    __owner_actor_ok "$f4" || { __owner_diag "$lineno" "неверный актор"; return 2; }
-    __owner_reason_ok "$f5" || { __owner_diag "$lineno" "неверное основание"; return 2; }
-    __owner_until_ok "$f6"  || { __owner_diag "$lineno" "неверный срок"; return 2; }
-    # Дубликат первых четырёх полей — тот же ключ, тот же SHA, та же область и
-    # тот же актор: повтор не добавляет полномочия, но делает файл неоднозначным.
-    ident="$f1"$'\t'"$f2"$'\t'"$f3"$'\t'"$f4"
-    if [ -n "${__OWNER_SEEN[$ident]+set}" ]; then
-      __owner_diag "$lineno" "дубликат записи"
-      return 2
-    fi
-    __OWNER_SEEN["$ident"]=1
-    __owner_index_add "$f1" "$f2" "${#__OWNER_KEYS[@]}"
-    __OWNER_KEYS+=("$f1")
-    __OWNER_SHAS+=("$f2")
-    __OWNER_SCOPES+=("$f3")
-    __OWNER_ACTORS+=("$f4")
-    __OWNER_UNTILS+=("$f6")
-    line=""
-  done < <(tr '\000' '\001' < "$file")
-  # Последняя строка без завершающего LF — битая запись (И1: запись кончается LF).
-  if [ -n "$line" ]; then
-    __owner_diag "$((lineno + 1))" "нет завершающего LF"
-    return 2
-  fi
+  done
   return 0
 }
 
@@ -371,6 +457,19 @@ owner_override_has() {  # <ключ> <sha> [путь] [автор] → 0 ест�
       if [ "$actor" != "*" ] && [ "$actor" != "$author" ]; then
         continue
       fi
+    fi
+    # ПРОЕКТНАЯ ПРИВЯЗКА СТАНЦИОННОЙ ЗАПИСИ (контракт 177, инвариант 3): запись из
+    # реестра установки разрешает только check_zones/process и check_zones/mint и
+    # только при буквальном совпадении repoId текущего проекта с repoId
+    # неизменяемого профиля санкционированного SHA. Станционные skip-version,
+    # charter и protected в проекты не импортируются; локальные записи прежних
+    # ключей/SHA/путей/актора/срока судятся без нормализации и расширения.
+    if [ -n "$__OWNER_STATION_ROOT" ] && [ "${__OWNER_SOURCES[$i]}" = "$__OWNER_STATION_ROOT" ]; then
+      case "$key" in
+        check_zones/process|check_zones/mint) ;;
+        *) continue ;;
+      esac
+      __owner_project_match "$sha" || continue
     fi
     return 0
   done
