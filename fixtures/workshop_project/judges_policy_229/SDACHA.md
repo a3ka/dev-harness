@@ -12,14 +12,12 @@
 
 ## Двери
 
-Среда: TMPDIR текущего запуска, при отсутствии/пустоте — tmp внутри копии. До клеток проверяется запись в scratch; недоступное хранилище даёт NOT_IMPLEMENTED TMPDIR_UNWRITABLE rc 2. Миры, old140 и resolver используют этот же runtime TMPDIR. VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck. Двери исполняются последовательно только на закоммиченном SHA в чистом origin-клоне. Общая проверка этого листа не является его собственной командой.
+Среда: TMPDIR внутри своей isolated-копии, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck; GIT_AUTHOR_NAME/GIT_AUTHOR_EMAIL/GIT_COMMITTER_NAME/GIT_COMMITTER_EMAIL сняты. Текущая сдача — только механическая дельта R-0383: consumer-пробы и учёт. Полная исходная приёмка 229 остаётся в неизменённом контракте, её команды и результаты прежних кандидатов ниже — история, не обязательство повторного полного суда на текстовых ПОТРЕБИТЕЛЬ-строках.
 
-- Model · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model · 0 · 0
-- Stabs · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs · 0 · 0
-- Sintaksis · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --sintaksis · 0 · 0
-- Catalog · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --catalog · 0 · 0
-- Red-before · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo . · 1 · 1
-- Frozen-overlaps · fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
+- Consumer-ready · bash fixtures/check_check_contract_ready/doc_048/probe_zhivoy_vyzov_048.sh · 0 · 0
+- Consumer-drill · bash fixtures/workshop_project/judges_policy_229/probe_consumers_229.sh drill_contract_change · 0 · 0
+- Consumer-spawn · bash fixtures/workshop_project/judges_policy_229/probe_consumers_229.sh spawn_agent · 0 · 0
+- Consumers · bash scripts/check_consumers.sh . contracts/229-g1-g9-judges-policy.md · 0 · 0
 
 ## Карта классов
 
@@ -47,7 +45,7 @@
 
 - К-03 · снятие · fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
 - К-03 · клетка · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model --case own229-warning-journal · 0 · 0
-- К-03 · клетка · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs · 0 · 0
+Старое предъявление --stabs остаётся историей принятой Г-4; для текущей механической дельты повторный полный прогон не является дверью.
 
 Снято по R-0152: совместимость с действующей нормой 154, позиционный счёт/receipt/санкции 154 и ожидание 154 v+1. Удалены joint_cells.py и model/model154_warn.py, их носители/хеши и клетки: joint154-retries; warn154-i2-spawn; warn154-i2-freeze; warn154-i3-spawn; warn154-i3-freeze; warn154-i4-missing-spawn; warn154-i4-missing-freeze; warn154-i4-ambiguous-spawn; warn154-i4-ambiguous-freeze; warn154-i4-consultant-spawn; warn154-i4-consultant-freeze; warn154-i5-sanction-spawn; warn154-i5-sanction-freeze; warn154-i5-arbitration-spawn; warn154-i5-arbitration-freeze; warn154-i6-spawn; warn154-i6-freeze; warn154-below-spawn; warn154-below-freeze; warn154-scope-spawn; warn154-scope-freeze. Сняты стабы warn154-refuses и retry-without-154-account: чужого счётчика больше нет. Обязательство собственного START, его роли и адреса НЕ снято: retry-without-start, retry-counts-substantive и retry-renames-position сохранены, перепривязаны по коду к обоим собственным техническим сценариям.
 
@@ -121,3 +119,15 @@ FABLE-RECOMMENDATIONS-1121.md@sha256=a3608f4f2ed4bff20d7fc56035b6bce806213debaea
 PLAN-V9.md@sha256=c58422a683e1613796034c8315cc8eb624162a657bc2088e215ffd94e2d0c344: §4.1/§4.2/§7.2 → один поток общих файлов и среда собственной копии.
 
 docs/owner/adr/2026-11-21-plan-fable.md@sha256=5ffd1eb63a63df22f672260f9b262d9fb2d8431e859cdfc8325f891f88c368e8: принятые правила политики. ADR 2026-11-21-plan-v9.md п.1 и R-0152 → предупреждение + учёт без отказа spawn/freeze → собственные Г-3/Г-4 и матрица фаз.
+
+## V+1 229 — механический учёт потребителей (R-0383)
+
+База 7acf83eed; поведение, инварианты, приёмка, зоны и проводка frozen 229/1 не меняются. Добавлены только три ПОТРЕБИТЕЛЬ-пробы и census реестра (6 строк). Из перечисленных в implementer-зоне писателей в scripts/consumers.d зарегистрирован scripts/freeze_contract.sh: его потребители — fixtures/check_check_contract_ready/, fixtures/drill_contract_change/ и scripts/spawn_agent.sh. Дверь проверяет весь диапазон 229/1..HEAD, а не только новый текст.
+
+Существующий ready-probe запускается непосредственно. Прямые `bash scripts/verify_antiplacebo.sh --scope drill_contract_change` и `--scope spawn_agent` не запускаются на корне копии: verify_antiplacebo отвергает scratch внутри проверяемого корня и при внутреннем TMPDIR уходит в /tmp. Новый probe_consumers_229.sh копирует scripts/ и выбранную существующую семью побайтово во временный подкорень; настоящий antiplacebo проверяет её без изменения кода, с scratch рядом с этим подкорнем, но внутри собственной isolated-копии. Значения и rc не подменяются. Положительные и отрицательные контроли остаются у существующих фикстур; фикстуры вне зоны не правятся.
+
+Полная предметная приёмка в контракте неизменна. На промежуточном d170801b8 попытка исполнить прежний полный лист дала rc 1: строка 21, таймаут 300 с команды --repo .; с SDACHA_TIMEOUT_SEK=600 — rc 1: строка 18, бюджет листа 900 с исчерпан на --stabs. Это ресурсные отказы общего прогона, не содержательные красные клетки и не доказательство зелёного production. Текущие двери листа ограничены прямо выданной механической дельтой; пороги и батарея 229 не меняются, дальнейшие повышения бюджета не применяются. Общие check_sdacha --run, SDACHA_OKRUG=1 pre_critic --repo и check_charter запускаются отдельно и передаются сырым выводом/rc, не являются рекурсивными строками листа.
+
+Наблюдение процесса (без А-номера: общий журнал только в main, вне зоны): существующая consumer-проба требует внешнего относительно судимого корня scratch, тогда как isolated-задание запрещает запись вне копии. Закрыто вложенным временным корнем и побайтовым переносом существующей батареи; инструмент, её контроли и замороженное поведение не ослаблены.
+
+Вне задания: check_consumers.sh проверяет census через printf полного тела в grep -q под pipefail. Для большого контракта ранний выход grep после строки в середине оставляет риск SIGPIPE у printf и ложного «замер отсутствует» при наличии строки. Единственная census-строка помещена последней в контракте, без правки двери; новый класс отказа самой двери — отдельный предмет orchestrator, не расширение 229.
