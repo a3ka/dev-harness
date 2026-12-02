@@ -173,6 +173,10 @@ def setup(base, c):
                       'profile-broken', 'lib-empty', 'lib-unreadable')
     expected = ('ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: ' + c.n if bad else
                 f'ОТКАЗ: PREDMET_ZAKRYT: {c.n}: {REASON}' if closed else None)
+    if c.state == 'profile-broken':
+        expected = profile_refusal(c)
+    if c.name == 'make-station-closed':
+        expected = 'ОТКАЗ: профиль репо не найден: harness.project.json'
     content = f'{c.n}\t{REASON}\n'
     if not c.row: content = f'903\t{REASON}\n'
     if c.state == 'tabless':
@@ -257,6 +261,8 @@ def exercise(install, c, base):
     event.write_text(json.dumps({'tasks': tasks}))
     if c.batch >= 0 and expected and 'REESTR_ZAKRYTIJ_NEDOSTUPEN' in expected:
         expected = 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 910'
+    elif c.batch >= 0 and c.state == 'profile-broken':
+        expected = profile_refusal(c, '910')
     if c.door == 'make':
         args = ['bash', install / 'scripts/make_task.sh', '--repo', repo, '--role', c.role, '--contract', c.n]
     elif c.door == 'spawn':
@@ -415,6 +421,13 @@ def exercise(install, c, base):
     return errors
 
 
+def profile_refusal(c, number=None):
+    if c.door == 'make':
+        return 'ОТКАЗ: профиль репо не найден: harness.project.json'
+    return ('ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета '
+            + (number or c.n) + ' не удостоверен')
+
+
 def refusal(c, r, expected):
     lines = r.stderr.splitlines()
     exact = r.stderr == expected + '\n'
@@ -530,7 +543,9 @@ def flow_refusal(c, result, before, base):
                   result.stderr.startswith(('ОТКАЗ:', 'NOT_IMPLEMENTED:')) else
                   [f'broken reader rc={result.returncode} {result.stdout!r} {result.stderr!r}'])
     else:
-        errors = refusal(c, result, f'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: {c.n}')
+        expected = (profile_refusal(c) if c.state == 'profile-broken' else
+                    f'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: {c.n}')
+        errors = refusal(c, result, expected)
     if fingerprint(base) != before:
         errors.append('SIDE_EFFECT_BEFORE_DENIAL')
     return errors
@@ -616,7 +631,25 @@ def mutations():
     fi
 ''', ''))
         for role in (('arbiter', 'process') if door == 'hook' else ('arbiter',)))
-    return base + unknown + duplicates + (
+    priority = tuple(
+        ('closure-first-' + c.name, c.name, '@closure-first', '', '')
+        for c in cells() if c.state == 'profile-broken' or c.name == 'make-station-closed')
+    skipped = tuple(
+        ('profile-only-' + cell, cell, 'scripts/check_closed_subject.sh',
+         'rc=0; { predmet_zakryt', 'exit 0 # closure-silently-skipped\nrc=0; { predmet_zakryt')
+        for cell in ('check-station-closed', 'check-project-dangling',
+                     'unknown-make-architect-dangling-row',
+                     'unknown-spawn-architect-dangling-row',
+                     'unknown-spawn-auto-architect-dangling-row',
+                     'unknown-prepare-critic-dangling-row',
+                     'unknown-sudit-arbiter-dangling-row',
+                     'unknown-hook-architect-batch-dangling-row',
+                     'hook-project-process-closed'))
+    unsafe = (('broken-profile-is-absent',
+               'unknown-sudit-arbiter-profile-broken-row',
+               'scripts/check_closed_subject.sh',
+               'exit 1 # profile-denial-B', 'exit 0 # unsafe-profile-is-absent'),)
+    return base + unknown + duplicates + priority + skipped + unsafe + (
         ('duplicate-sudit-process-bypass', 'duplicate-sudit-process-same', 'scripts/zamok_predmeta.sh',
          '    if [ "$(printf',
          '    if [[ "$task" = *PROCESS=PROCESS-EKRANY* ]]; then exit 0; fi\n    if [ "$(printf'),
@@ -700,8 +733,12 @@ def main():
                     raise RuntimeError('NOT_IMPLEMENTED: honest LINK control ' + name)
                 mutant = temp / ('mutant-' + name)
                 shutil.copytree(install, mutant)
-                text = (mutant / path).read_text()
-                (mutant / path).write_text(build.replace(text, old, new))
+                if path == '@closure-first':
+                    for rel, text in build.sources(ROOT, profile_first=False).items():
+                        (mutant / rel).write_text(text)
+                else:
+                    text = (mutant / path).read_text()
+                    (mutant / path).write_text(build.replace(text, old, new))
                 if path.endswith('.sh'): required(run(['bash', '-n', mutant / path], ROOT))
                 casebase = temp / ('link-' + name)
                 casebase.mkdir()

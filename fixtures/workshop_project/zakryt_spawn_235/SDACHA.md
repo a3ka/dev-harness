@@ -1,4 +1,9 @@
-# Сдаточный лист 235
+# Сдаточный лист 235/1 — историческая сдача
+
+Черновик варианта (Б) меняет oracle/reference и адресные мутации без production
+и без изменения frozen. Текущие команды, результаты и границы этой пачки:
+`DRAFT_v2_B_cells/ZAMER_B_CELLS.md`. Приведённые ниже двери и замеры относятся
+к указанному историческому кандидату 235/1, не к незамороженному v2.
 
 Кандидат ПОСЛЕ: 0113a6bd890ffc250eb06373e57ecb2176f1a4f2 (Impl235w) поверх 9715435f7 (семья по Adv235 К-01/К-02) и OBJECT 98f00e3f7ff81c94e1ebeebb30c430db7ce64f69. Здесь редактируется только лист; frozen-контракт, production, клетки/мутанты/эталон, чужие frozen и CI неизменны. Замеры выполнены последовательно в нейтральном одноразовом клоне ssh://git@github.com/a3ka/dev-harness.git: /tmp/dev-harness-verify/architect235h-20261201-t94c819897; два коммита кандидата и frozen-refs перенесены из своей копии без push. Команды — от корня клона. Среда: VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3; SDACHA_TIMEOUT_SEK=1200, SDACHA_BUDZHET_SEK=3000. Колонки rc — текущие исполняемые ожидания, сверяемые check_sdacha --run; рекурсию pre_critic разрывает штатный SDACHA_OKRUG. Историческое ДО ниже не является ожиданием на кандидате ПОСЛЕ.
 

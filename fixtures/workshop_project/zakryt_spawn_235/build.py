@@ -24,7 +24,7 @@ def section(text, start, end):
     return text.split(start, 1)[1].split(end, 1)[0]
 
 
-def sources(repo):
+def sources(repo, profile_first=True):
     out = {p: blob(repo, p) for p in FILES}
     lock = out['scripts/zamok_predmeta.sh']
     # Existing profile/path and tri-state readers, not a second TSV parser.
@@ -122,6 +122,33 @@ fi
         if (closed.status !== 0) return { block: true, reason: firstLine(closed.stderr ?? '') };
       }
 ''' + anchor)
+    if profile_first:
+        # B is derived from the same pinned pre-235 doors, not the candidate.
+        p = 'scripts/check_closed_subject.sh'
+        anchor = 'rc=0; { predmet_zakryt'
+        out[p] = replace(out[p], anchor, '''if command -v profil_sostoyanie >/dev/null 2>&1 &&
+   command -v profile_paths >/dev/null 2>&1; then
+  profile=0; profil_sostoyanie "$REPO" || profile=$?
+  if [ "$profile" = 2 ] || {
+    [ "$profile" = 1 ] && ! profile_paths "$REPO" >/dev/null 2>&1
+  }; then
+    printf 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета %s не удостоверен\\n' "$4" >&2
+    exit 1 # profile-denial-B
+  fi
+fi
+''' + anchor)
+        p = 'scripts/make_task.sh'
+        trace_start = 'TRACE_LINE=""; AUTHOR_MODEL=""\n'
+        trace_end = '# И-14: настоящий профиль'
+        trace = trace_start + section(out[p], trace_start, trace_end)
+        out[p] = replace(out[p], trace, '')
+        gate = '''if [ -n "$CONTRACT" ]; then
+  bash "$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh" --repo "$REPO_ABS" --subject "$CONTRACT" || exit $?
+fi
+'''
+        out[p] = replace(out[p], gate, '')
+        anchor = '_PP_JSON="$(project_paths_resolve "$REPO_ABS")" \\\n  || die "workflowPaths вне репо"\n'
+        out[p] = replace(out[p], anchor, anchor + gate + trace)
     return out
 
 

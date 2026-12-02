@@ -1,12 +1,14 @@
 {
   "subject": "235",
-  "base": "98f00e3f7ff81c94e1ebeebb30c430db7ce64f69",
-  "adversary": "4bc3e628c:verdicts/adversary/contracts-235-impl-v1.md",
+  "base": "25e512fc5ac0d491b06d5ccfe48250c23b170e76",
+  "status": "DRAFT v2 B; no freeze or production authorization",
   "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
-  "catalog": {"cells": 366, "mutants": 34, "links": 34},
+  "catalog": {"cells": 366, "mutants": 70, "links": 70},
   "cellDefinitions": "probe.py:cells (the original cells precede the Adv235 matrix)",
   "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
   "referenceBase": "6c154ff6e2e3d26417a1911195afd04daa4070f9",
+  "referenceOrder": "Profile/layer/workflowPaths before closure; trace after closure; pinned original closure-first doors are negative controls, never the B reference",
+  "draftEvidence": "DRAFT_v2_B_cells/ZAMER_B_CELLS.md",
   "unknownMatrix": {
     "doors": ["make", "spawn", "spawn-auto", "prepare", "sudit (all ROLES)", "hook batch", "sudit batch"],
     "states": ["dangling", "directory", "unreadable", "profile-broken", "escape", "parent-link", "lib-empty", "lib-unreadable"],
