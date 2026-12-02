@@ -1,0 +1,10 @@
+БЛОК-СРЕДЫ
+OBJECT=ac021c604fdf84e7a8fca91d1896ced85ecb209a
+
+СУД: repo=dev-harness; предмет=124; фаза=контракт v+1; роль=critic; вызов=1/3 по v+1 (повтор после обрыва Crit124v2 без вердикта); модель-план=openai-codex/gpt-6.1-terra; сессия=Crit124w; модель-факт=openai-codex/gpt-6.1-terra; SHA=ac021c604fdf84e7a8fca91d1896ced85ecb209a; предыдущий=нет вердикта; исключение=нет.
+
+Сверка `bash scripts/models_actual.sh --tsv --bind --session Crit124w`: rc 0, critic / openai-codex/gpt-6.1-terra / allowed / Crit124w / OBJECT совпадает.
+
+Среда дважды отклонила одну и ту же операцию инвентаризации зон до исполнения Python. Команда `python3 -c 'import pathlib,re; …'` сравнивала ЗОНА-строки `contracts/*.md` с пересечениями в `contracts/124-push-produkta.md`; запись не производилась. Первая попытка без cwd: «запись относительным путём без cwd запрещена — Н-85». Повтор с абсолютным cwd собственной копии `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t244236b17/m`: «запись вне пина запрещена — Н-85: путь / не входит в WORKTREE=/tmp/dev-harness-verify/dev-harness-worktrees/32bcfd57/wip-124-critic и не в allowlist». В обоих случаях shell не запущен, rc команды не предоставлен. По норме среды 206 после повторного отказа допустимой формы операция не переносится в чужой WORKTREE и страж не обходится. Суд не завершён, accept не объявлен.
+
+Проверено до остановки: HEAD совпал с OBJECT; `models_actual` rc 0; `check_spec_ready`, `check_provodka --grammar` и `check_precision_gate` совместно rc 0. В одноразовом локальном клоне старая роль дала check_provodka rc 1, обновлённая роль rc 0, старая производная check:gen rc 1; изменение других слов строки check_provodka rc 1; правка только производной check_provodka и check:gen rc 1; генерация и check:gen rc 0. Добавление старой копии отдельной строкой при новой норме check_provodka rc 0, а без регенерации check:gen rc 1; это синтетическая вставка, не доказанный исходный механизм дефекта. Локальный клон удалён. Полнота зон не установлена; карта классов и приёмочный вердикт не вынесены. Выполнение check_sdacha --run было запущено, результат к моменту отказа среды не получен.
