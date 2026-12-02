@@ -1,0 +1,1333 @@
+{
+  "base": "d77bdea2e0ac2ed612d7e80da853e90624b768e1",
+  "own": [
+    [
+      "architect",
+      "contracts/178-sigpipe-check-consumers.md"
+    ],
+    [
+      "architect",
+      "fixtures/workshop_project/potreb_census_sigpipe_178/"
+    ],
+    [
+      "implementer",
+      "scripts/check_consumers.sh"
+    ],
+    [
+      "implementer",
+      "fixtures/workshop_project/potreb_census_sigpipe_178/"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-steps.tsv"
+    ],
+    [
+      "orchestrator",
+      "registry/ci-zamery.tsv"
+    ],
+    [
+      "orchestrator",
+      ".github/workflows/ci.yml"
+    ]
+  ],
+  "sources": [
+    {
+      "ref": "frozen/contracts/002/7",
+      "tagObject": "0dc2a143d52f5f511fdfada8dc1ba3387a15f445",
+      "commit": "060b1942443f16b492a8fb62c1b996169224b03a",
+      "path": "contracts/002-approval-mode-steward.md",
+      "blob": "02fba15eb720e643941958e3aa40cf4fa0a202f9",
+      "zoneLines": [
+        "ЗОНА implementer: .omp/config.yml workshop scripts/check_decisions.sh fixtures/check_decisions/ decisions/ roles/steward.md .omp/agents/ package.json config/ .github/workflows/ci.yml scripts/check_approval.sh fixtures/check_approval/ scripts/overlay.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/003/6",
+      "tagObject": "1634905c776b09f0b822c4e94f3c56e7e1092988",
+      "commit": "23946e6e6585bac8e8e64be97c3257a9ea09a946",
+      "path": "contracts/003-skills-metta-adaptacija.md",
+      "blob": "915c99d7aeb3d7c7d83096ac4f18da67a81bfdf0",
+      "zoneLines": [
+        "ЗОНА implementer: skills/ .agents/skills/ package.json .github/workflows/ci.yml scripts/overlay.sh config/ .omp/agents/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/004/1",
+      "tagObject": "a2e08790db707d8f7858774765f63516d6bf793f",
+      "commit": "30f0a5ef3535227e07d2d2ac6e52ff295066760d",
+      "path": "contracts/004-potolki-dokumentov.md",
+      "blob": "5c8d2058a5a7ba380510a5c80508ae36f308644f",
+      "zoneLines": [
+        "ЗОНА implementer: package.json .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/005/2",
+      "tagObject": "e5c3534b3e851df95c653db3ffe574551a2c4ac6",
+      "commit": "ebab21d7c368a8844eb21fe8820b2d35ac6b51e7",
+      "path": "contracts/005-avtonomija-proksi.md",
+      "blob": "eeda5426e977472b82b285d7f25055f5ccfec369",
+      "zoneLines": [
+        "ЗОНА implementer: package.json .github/workflows/ci.yml workshop .omp/models.yml config/ci_parity_exceptions.txt"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/006/1",
+      "tagObject": "8dfa195f6daa8fd8764cbbbef2855af7686112c6",
+      "commit": "4775f8cc9210a25044574128c5c411b37d264a60",
+      "path": "contracts/006-scoped-izolirovannyj-gejt.md",
+      "blob": "eac44423fc351047f0dd3eaea044e402b9374395",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/scope_select.sh scripts/verify_antiplacebo.sh package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/007/1",
+      "tagObject": "97da381c717854c0155f06116afe45337a5b83cf",
+      "commit": "e8ee8569afcb1b03ea6df47a244858519d6e6da6",
+      "path": "contracts/007-scoped-ci-i-deflake-metering.md",
+      "blob": "307dc80342c818e228bca57094e04c2e20c1dd3b",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/verify_antiplacebo.sh scripts/scope_select.sh .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/008/2",
+      "tagObject": "ac9ea02ab5b56a424ad26ab2094870c1608fdf44",
+      "commit": "d1dedc8adb62383908e5d9e606aed6df08c3d519",
+      "path": "contracts/008-deshevye-sudejskie-krugi.md",
+      "blob": "50f81432a7dab1593031f45053698ff3391d157f",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_contract_ready.sh scripts/judge_gate.sh package.json .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/011/3",
+      "tagObject": "898e07267756bafbfae19bd2d4521ddb3e3a0aed",
+      "commit": "aea7c052407001a1a764505a0ffd018d8da6b776",
+      "path": "contracts/011-prijomka-sudi-i-gigiiena-rannera.md",
+      "blob": "82ff0929f942f3aad4d3a54a465f581bbf68e479",
+      "zoneLines": [
+        "ЗОНА architect: contracts/011-prijomka-sudi-i-gigiiena-rannera.md scripts/check_runner_hygiene.sh fixtures/check_runner_hygiene/ fixtures/check_zones/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/015/2",
+      "tagObject": "06067487c474db7b23ab2722219b9c5f695bc2d3",
+      "commit": "8b9def6f51270743f18c54828b26c8fdcfe8700c",
+      "path": "contracts/015-jadro-avtonomnosti-nabljudenij.md",
+      "blob": "4119bcdc1fae59960b24a840ebb4287a679df00d",
+      "zoneLines": [
+        "ЗОНА architect: contracts/015-jadro-avtonomnosti-nabljudenij.md fixtures/check_nabludenia/ fixtures/drill_gate_draft/ fixtures/drill_startup_digest/ fixtures/drill_nabludenia_nechitaemo/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/016/4",
+      "tagObject": "19aeb20285b4d20cce75d73659614ea7a2a451a8",
+      "commit": "7d00e820f0f89ba9bb272c72405994aa8677a344",
+      "path": "contracts/016-izoljacija-agenta.md",
+      "blob": "1f1943d5b3e681f6f082422a268deba692209814",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/spawn_agent.sh scripts/land_agent.sh scripts/gc_agent_branches.sh scripts/check_staged.sh scripts/check_hooks.sh scripts/lib_zones.sh scripts/check_zones.sh scripts/check_contract_frozen.sh .githooks/ .gitignore package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt fixtures/check_contract_frozen/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/020/2",
+      "tagObject": "cebc0cc79708f28e9489ede7ad7c4faffb9c9833",
+      "commit": "c7ca4156230d81770a4f9aa0eda36e7bade454df",
+      "path": "contracts/020-shardirovanie-ci-antiplatsebo.md",
+      "blob": "bf8dc6825c02123c10e733415177590273a46625",
+      "zoneLines": [
+        "ЗОНА implementer: .github/workflows/ci.yml scripts/verify_ci_parity.sh config/ci_parity_exceptions.txt fixtures/verify_ci_parity/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/021/2",
+      "tagObject": "a200b82a4684724e5d6d9f1067aa9c37ebcc0ebb",
+      "commit": "4b23d46feab70c2679b1d1c3d27c1f95a0072b09",
+      "path": "contracts/021-sud-okna-svoej-vetki.md",
+      "blob": "79a99f58277b79c02193555bf1a2582667fd878d",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_zones.sh scripts/lib_zones.sh scripts/measure_parallel_windows.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/027/3",
+      "tagObject": "5bd038f4f3111beae324b9e7deae612f50d69634",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/027-doc-priemka.md",
+      "blob": "5d3f9f31aaad8b7e2a70658b5f82bd4ff98bce57",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/doc_contract.ts scripts/check_document.ts scripts/render_document.ts scripts/check_document.sh scripts/render_document.sh scripts/check_contract_ready.sh scripts/check_check_contract_ready.sh scripts/freeze_contract.sh package.json .github/workflows/ci.yml (v2: обёртки .sh — барьеры приёмки для scope_select, .sh-only по построению; несут шапку с Кодами возврата + rc, делегируют вычисление в node; .ts остаются библиотекой; расширяет покрытие приёмки, не ослабляет)"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/036/4",
+      "tagObject": "d5d1e5e56e39638b0bc2dd13d9930a748ce4ae42",
+      "commit": "6d37c306d1b141be116681d30d0c7af0862731a5",
+      "path": "contracts/036-spec-tochnost-prefriz-gejt.md",
+      "blob": "7c71aa3584ee33207c4f5f94a8c09582cd3d39db",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_spec_ready.sh scripts/check_check_spec_ready.sh scripts/freeze_contract.sh fixtures/check_check_spec_ready/ fixtures/freeze_contract/case_spec_preflight_gejt.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/038/2",
+      "tagObject": "76065d0a378a6a62df8a88c1ae07f1b604e665bc",
+      "commit": "7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3",
+      "path": "contracts/038-provodka-done-gejt.md",
+      "blob": "9b1507ac800fab9c63d9c796601540f122d5cb09",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_provodka.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ scripts/freeze_contract.sh scripts/verify_ci_parity.sh fixtures/drill_contract_change/ .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/039/1",
+      "tagObject": "dc3fdb1022ecb2fe2b2fe0077dce6fbbbcce3551",
+      "commit": "a2d06ea51ae20bf75f9fd1c9098143bc014550b7",
+      "path": "contracts/039-check-protected-rename.md",
+      "blob": "bc3a38f124403d3fc3a96cc20c06464257707591",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_protected.sh scripts/drill_protected_rename.sh .github/workflows/ci.yml package.json fixtures/drill_protected_rename/ scripts/verify_ci_parity.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/040/2",
+      "tagObject": "ccabba523d1e38d057a27a821954381fc93e4bd8",
+      "commit": "f22542399713187eef30d9033d4cacc3eb74efda",
+      "path": "contracts/040-batching-git-vyzovov.md",
+      "blob": "ecca7ff30fb00f2e48cce3d10e365aca0d7b9703",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_zones.sh scripts/check_protected.sh fixtures/check_zones/ fixtures/check_protected/ .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/043/3",
+      "tagObject": "5ba44b26641041aac078c1378d58d5fb36b4aeb7",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/043-precizionnyj-prefriz-gejt.md",
+      "blob": "5be66c19162c829d5f59991bd397a2a2dc45b5df",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_precision_gate.sh fixtures/check_precision_gate/ fixtures/parsing_hygiene_battery/profiles/check_precision_gate.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/045/3",
+      "tagObject": "8a202d6a0e80fbef3f44e87dcf041c4e4a290af1",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/045-pre-exchange-guard-gitw.md",
+      "blob": "9962203c5794b590e473d7641150864e453e24e9",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/gitw .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/054/1",
+      "tagObject": "53dbc719e8305d48cc48ca01b15dec2327da52da",
+      "commit": "b78d81d5e560738b772f00b777d1058d44435b9e",
+      "path": "contracts/054-profil-dva-sloja-launcher-proekta.md",
+      "blob": "f460b4fb982602b2f4195470e456208413f4f3d7",
+      "zoneLines": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/055/1",
+      "tagObject": "c0dc5374deef5a21ee1a8d7adc2b4395bf322c21",
+      "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
+      "path": "contracts/055-izoljacija-sostojanija-po-projectid.md",
+      "blob": "41aa3235154e1d0cacdf445f51de907cf2d128e5",
+      "zoneLines": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/057/1",
+      "tagObject": "eba0f81805b09f6b46fd81ddb172b102192eaa79",
+      "commit": "939dc641863cfa22298acfd4ca3fd084f72228a2",
+      "path": "contracts/057-batareja-054-chestnyj-izmeritel.md",
+      "blob": "8b934a4ccc597c7bcff5b6b2c2c1c6ebc0bf291d",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/profile_resolver/ fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/_krasnye_054.sh .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/058/1",
+      "tagObject": "b78bffc68db15dfde0d5a09be3878b0846c84b9e",
+      "commit": "b92ca52a399932dff600cdc7bfbccef3ac0233e7",
+      "path": "contracts/058-sharing-agentdb-dev-zona.md",
+      "blob": "c31a5255aec107b461b22f703af119cc64885afc",
+      "zoneLines": [
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/059/1",
+      "tagObject": "a1ea40436be64fffe0d2fb19ef6d49eadb5aa3bf",
+      "commit": "1e5ee7a4ec3e849b0bd749d1c1375b83be164480",
+      "path": "contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md",
+      "blob": "b9f289c6dff845fda644a96ffc2de60a7bdbe57f",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/workshop_project/red_izoljacija_projectid.sh fixtures/workshop_project/red_sharing_agentdb.sh fixtures/profile_resolver/ fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh fixtures/workshop_project/_verify_055_r3.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/060/2",
+      "tagObject": "0b453a338b787e939805952eb626f95d52b57825",
+      "commit": "80b3bbbd51c9afeb6f4e584af84db292a245e872",
+      "path": "contracts/060-samodostatochnost-repo-mint-reestr-boli.md",
+      "blob": "2b6c8a416cca687df3f6bb28e4d0493081246672",
+      "zoneLines": [
+        "ЗОНА implementer: workshop scripts/next_id.sh scripts/freeze_contract.sh scripts/draft_nabludenia.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/062/1",
+      "tagObject": "daca6ec492c293d3264888228187547bde36232b",
+      "commit": "09f66a12842a28e2fd5d9ae2867ecadd97b328c0",
+      "path": "contracts/062-atribucija-okna-potrebitelej.md",
+      "blob": "2b54cf6a3abf6951c0aa6922d08c36d5e064dd46",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_consumers.sh fixtures/check_consumers/ .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/063/1",
+      "tagObject": "bb9a8b3aea2e93c6625b323daa205ac35053f7c8",
+      "commit": "10319877ce86e34f9c39eebbff41b14df7867b9b",
+      "path": "contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md",
+      "blob": "96fcbf93b34e81958d1a13f439071733d227a910",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_merge_gate.sh scripts/gen_ci_workflow.sh scripts/land_project.sh fixtures/check_merge_gate/ .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/070/1",
+      "tagObject": "474d1add149d67bd692557f63f3aef8523f45919",
+      "commit": "602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c",
+      "path": "contracts/070-github-chtenie-ro-token-v-sessiju.md",
+      "blob": "b0c222ac6de428211d0f1d4e0360a81c1dc00eab",
+      "zoneLines": [
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json scripts/check_github_token_070.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/071/2",
+      "tagObject": "e04296aad79745bc38c6004df95ba4f3bf7d8685",
+      "commit": "063ee7e2ef9c1fcdb3c0402cbe14fa85365b0f2f",
+      "path": "contracts/071-predpolet-gitw-push-main.md",
+      "blob": "69bf7ee0c960e9eecc62fae64fec1cb18dbd170e",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/072/1",
+      "tagObject": "147e6befc4084e835832cb20204561f34661044b",
+      "commit": "bdb9893e13b7821c8750627141f60bed4c63ebc3",
+      "path": "contracts/072-dver-perezapuska-sessii.md",
+      "blob": "df51340716d63a950f6c6b6ca3b2ea5ba2174a6e",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/pre_critic.sh scripts/gc_agent_branches.sh fixtures/orch_restart/ fixtures/pre_critic/ roles/orchestrator.md package.json .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/078/1",
+      "tagObject": "68e0f6a9a8074b4e808926aa8f9a3cb813dae34d",
+      "commit": "e66f75b6c591a85714f50c87800e619f2bd18901",
+      "path": "contracts/078-limit-aktivnyh-kontraktov.md",
+      "blob": "ae54ba4d0a4cfa9e12d3d76a7a5111d869dad786",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/lib_active_contracts.sh scripts/next_id.sh scripts/mint_line.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/083/3",
+      "tagObject": "9a30db60d84eb410046f06c7968137df84042982",
+      "commit": "70f8011dee645a86512448eabd8d2589cd5712ae",
+      "path": "contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md",
+      "blob": "b00f9318acd5dde4e6dcd8a05807abf5f24e6853",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/gen_ci_steps.sh scripts/run_ci_lane.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/084/1",
+      "tagObject": "e1fabb8d4a26d785c729cbf8d0e6e8216e06eb00",
+      "commit": "e64ad53076b9c045962ade01d3ecc80d54db1837",
+      "path": "contracts/084-reestr-plana.md",
+      "blob": "61137c540c8fb05b12fa2c12ee7ef15735c72237",
+      "zoneLines": [
+        "ЗОНА implementer: registry/ci-steps.tsv .github/workflows/ci.yml scripts/check_charter.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/087/1",
+      "tagObject": "7647f76b999b8d7ddc01f2653601c7199b0f61b8",
+      "commit": "650df93566436b7a23ae1c05717108b98b039617",
+      "path": "contracts/087-ci-b-klassy-izmenenij-hesh-koda.md",
+      "blob": "ef4108a5b5bfaed5344de00189c70210e11b5d37",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/ci_klass.sh scripts/ci_vesa.sh scripts/check_ci_gate.sh scripts/gitw_preflight_071.sh scripts/run_ci_lane.sh scripts/gen_ci_steps.sh scripts/verify_ci_parity.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/090/2",
+      "tagObject": "aaf8eb06969f696877d50754e10868cd94f87ec6",
+      "commit": "93c604d1f2fe2be8890bc6d408e9e55070e78de9",
+      "path": "contracts/090-fix-orch-peak-home-install-safe-dir.md",
+      "blob": "c7917cee7035f1b71375376f14a91c6af9118fb4",
+      "zoneLines": [
+        "ЗОНА implementer: ops/server/root/orch-peak ops/server/install.sh registry/ci-steps.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/092/1",
+      "tagObject": "886813a6a1780e155fcd95d566cb85429feb07af",
+      "commit": "b6daee0a0205d1e1008948e4332781dd9d10dd34",
+      "path": "contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md",
+      "blob": "f9b2704d13577d1edf8e458befb81dea0fde40a3",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/orch_checkpoint.sh scripts/orch_status.sh scripts/ci_wait.sh scripts/handoff_rotate.sh fixtures/parsing_hygiene_battery/profiles/orch_state.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/093/4",
+      "tagObject": "6f9bec41828943e1d9df27ee7d7184b1965d3767",
+      "commit": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
+      "path": "contracts/093-granica-ispolneniya-i-postavka-ops.md",
+      "blob": "fa105574cbbc883ad6dbd1029b252286923e8746",
+      "zoneLines": [
+        "ЗОНА implementer: ops/server/install.sh ops/server/root/orch-peak ops/server/user/orch-loop ops/server/README.md ops/server/root/systemd/ registry/ci-steps.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/094/2",
+      "tagObject": "f26cb7bc82c3e76ead575d37038e09bcc8fd7f96",
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
+      "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md",
+      "blob": "40e8d7909746183b2333645903decade3708fa9c",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/accept_publish.sh registry/candidates.tsv scripts/judge_gate.sh scripts/pre_critic.sh scripts/gitw_preflight_071.sh scripts/check_ci_gate.sh scripts/ci_klass.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md scripts/land_agent.sh scripts/land_project.sh scripts/profile_resolver.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/095/1",
+      "tagObject": "80a2e0df8f67f18fb51b3027ae3df805b97fde90",
+      "commit": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+      "path": "contracts/095-profil-i-vhod-agenta-contextpack.md",
+      "blob": "ccf4b28a917516745bef0ab7bab5e6405a8d19d0",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/profile_resolver.sh scripts/spawn_agent.sh scripts/pre_critic.sh scripts/check_skills.sh scripts/models_actual.sh harness.project.json registry/harness-project.json registry/lessons-harness.tsv registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md fixtures/profile_resolver/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/099/1",
+      "tagObject": "670beec364dd9adad818cba4411215d269d6e68a",
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "path": "contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md",
+      "blob": "aff103f77561a2b35942a1c893eddf5e4b32d0d3",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/pr_dopusk.sh scripts/check_sud_model.sh config/transition_defects_099.tsv config/transition_producers_099.tsv scripts/land_agent.sh scripts/gitw_preflight_071.sh scripts/check_staged.sh scripts/check_no_leak.sh .github/workflows/ci.yml package.json roles/orchestrator.md"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/100/1",
+      "tagObject": "47465d296d78688c09f7fba45bd3b778f82a8a16",
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "path": "contracts/100-doverennye-isklyucheniya-main-ci.md",
+      "blob": "5a8a654c9d16a305416a6185d8f42e5f2399bf42",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/gitw_preflight_071.sh registry/main-ci-exceptions.json .github/workflows/ci.yml package.json fixtures/gitw_predpolet/red_predpolet_071.sh"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/103/1",
+      "tagObject": "ce5b310d607361e4ca80916eaa84a30226954687",
+      "commit": "28b26c64ae94dea8ab445c90b61634bde8334e15",
+      "path": "contracts/103-profilnye-puti-vmesto-harness-layout.md",
+      "blob": "429c079daddf0dd53b3332ca285ff16ef7875896",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/pre_critic.sh scripts/spawn_agent.sh scripts/check_project_standard.sh registry/ci-steps.tsv"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/105/1",
+      "tagObject": "b28c8e4709c8c85834a7bf5637a0e1b93c561b6a",
+      "commit": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e",
+      "path": "contracts/105-lanuncher-politika-proekta.md",
+      "blob": "8fbf9e405ce126544ca1bb6b59f2cb3f1e3bbdd1",
+      "zoneLines": [
+        "ЗОНА architect: contracts/105-lanuncher-politika-proekta.md fixtures/workshop_project/ fixtures/_krasnye_105.sh NABLIUDENIA_ARCHITECT.md"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/109/6",
+      "tagObject": "f2198a2f64472f2542fdc1993a2b66ec452e3fbd",
+      "commit": "06b1424a5fc39af7a0d4dc77b1c3585a4e3bb506",
+      "path": "contracts/109-cmp-bck-004-stend-evidence.md",
+      "blob": "c430e0134eff18389436392a7639541ba94f826d",
+      "zoneLines": [
+        "ЗОНА implementer: server/infrastructure/ docs/infrastructure/ compose.dev.yml tests/helpers/harness.js tests/integration/ server/ app/config/ tests/tools/ package.json package-lock.json tests/spec-3.14/run_sql_3_9_native.py docs/evidence/runs/ docs/backend/ tests/tools/run_backend_ci.py .github/workflows/ci.yml FILES.sha256 docs/VERSION_MANIFEST.json docs/VALIDATION.json docs/README_RU.md"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/110/1",
+      "tagObject": "ea98de715a1e59ee72dfa2b568311074126e4092",
+      "commit": "201805d77fd61ff74e6efaecfcddf5a778e53e92",
+      "path": "contracts/110-done-volny.md",
+      "blob": "4dc5a957efef34a9b5e7d10721bb9a3e11c3ff9d",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/done_wave.sh package.json registry/ci-steps.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/112/2",
+      "tagObject": "b20a0bbd9addb694e3c7e189c9b2dfb123c87539",
+      "commit": "24672c6adb0df52df18a4b2a808a12471de70d23",
+      "path": "contracts/112-podklyuchenie-proekta.md",
+      "blob": "5ffdb427f97095e8651aa1fbd03ba4ef957c563c",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_project_connection.sh scripts/profile_resolver.sh registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/113/1",
+      "tagObject": "1449af551ab4628757ca1df7f8546d184abf0a76",
+      "commit": "45c541701e6091c2f4a25d506daef5bb98558989",
+      "path": "contracts/113-bystryj-check-charter.md",
+      "blob": "5539ab05ae351ebe7385821ba7aa731aa1a522c2",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_charter.sh registry/ci-steps.tsv"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/114/1",
+      "tagObject": "04264cde1037082d4cb36cf4d0226ce005f1e8d2",
+      "commit": "4d07f00035de7ef925a852f4138a69001abb0ef1",
+      "path": "contracts/114-vesa-lane-ci.md",
+      "blob": "2d9a1bc7db5f7eeaa071eff9058d6f91436feba4",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_ci_weights.sh scripts/measure_ci_weights.sh registry/ci-zamery.tsv registry/ci-steps.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/140/7",
+      "tagObject": "f334e3b76b30161e20d33d2a98531179210abc7b",
+      "commit": "73f515549a53516eb5115ac32ecd03ba1befffe4",
+      "path": "contracts/140-odin-agent-na-predmet.md",
+      "blob": "0fb2f9b8b778468d660b8fcfb0db06f88190bf06",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml registry/dostavki/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/141/3",
+      "tagObject": "4d92dab6326282eb6beb41fa39868d0327dd66c2",
+      "commit": "c31903d0d774c9a8278f886c389a92e4385a0204",
+      "path": "contracts/141-obryv-adb-diagnostika.md",
+      "blob": "300c3e8e2ad62342d1956f2d35865d14de2031e2",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/142/4",
+      "tagObject": "62fda0171abf1823a504f9e64cbc3f702a6e73e4",
+      "commit": "c6cb8a082bd69a2955f08e67147d61619d38a8ad",
+      "path": "contracts/142-skaner-sekretov.md",
+      "blob": "35004e8f0b76d7f05718e18cc334785fb15f02af",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/143/6",
+      "tagObject": "bbba13f2ea7189f8d6ae55fb7e3eeaa6a40728c1",
+      "commit": "8c1360265adcba5def1af6bd6931993b356ab495",
+      "path": "contracts/143-mob-ci-razdelenie.md",
+      "blob": "cd8547deaf89d825d406477495497d2f790571e1",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/145/4",
+      "tagObject": "3afb02aeca7733f1713cbe880fc104aba01762a3",
+      "commit": "282bbcd0cb392893f0b1d7a74007775c8ba9a698",
+      "path": "contracts/145-faden-dvizok.md",
+      "blob": "548212652117160214a171e48cdac35d69475d27",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/146/1",
+      "tagObject": "5f4863dfd8c0804edf3cc61e81548ce42ee9f7aa",
+      "commit": "fbc23ab7e8aed5021c0ff2d633f5b2222dc4c17a",
+      "path": "contracts/146-shablon-dvizhenie.md",
+      "blob": "9860349840c5b9f8dc9e6a1436d9096ab2503b38",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/147/6",
+      "tagObject": "a7c641c544a09807f65c2dc9087693d179209eec",
+      "commit": "a57ba33373638fc9eac54a33ac27f76b12136315",
+      "path": "contracts/147-gespraech-vhod-menu.md",
+      "blob": "d2f04eac13bcf2d5e193efaa61dcd9b81a76da9a",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/148/5",
+      "tagObject": "343dea21e24eb5fa36082785e45d2b0fda850264",
+      "commit": "9dfeee43eaa74468ec8ab731f89f539504c7d1f4",
+      "path": "contracts/148-vkladki-tabov.md",
+      "blob": "f1da727eb608a26c2a930ea07f85f365890a7bb6",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/149/2",
+      "tagObject": "be91cd31e884f3a0744bf19c9503b506507ebbff",
+      "commit": "926028aa3a457b84707e998018f94c65555d79eb",
+      "path": "contracts/149-gespraech-tekst-chat.md",
+      "blob": "fde3be7504f51c04223ddc0b092c56c7c8ed22de",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/153/1",
+      "tagObject": "51416d3a414411d612cc9c02b8372f77f92b61af",
+      "commit": "bda15e0ee2c2adcb3e26645d56860c1f13f8954e",
+      "path": "contracts/153-nul-v-puti-istochnika.md",
+      "blob": "8f669ffc94b3cc6dd91f9b2999857f13a65e18ff",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/154/2",
+      "tagObject": "b897c8b681a94a883f5237db16ff82b948024689",
+      "commit": "a4869ca8fe2833475f307625957050048e323241",
+      "path": "contracts/154-schet-vyzovov-kritika.md",
+      "blob": "f5411e6921c4507841cdfe4b8cc43402982c61e5",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/157/1",
+      "tagObject": "6c8a7859948121608daa7a4bc89ed2ccd7548578",
+      "commit": "bb344b215f735411b41c350fd2f7f5dbdb15d15d",
+      "path": "contracts/157-spawn-guard-proektnye-sessii.md",
+      "blob": "440310bdde5419d2ee8759edae8e5ba9d5723f1b",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/158/4",
+      "tagObject": "3fa5835f67bb12c4afa52333761e87370931db8d",
+      "commit": "bcd5b796a1e9328ba9440b358ea1f7e0068d8fec",
+      "path": "contracts/158-ekrannyj-nabor.md",
+      "blob": "955a49e67fe4c23879a7a022d261d1cfa68de891",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/159/2",
+      "tagObject": "02d72d997436c5affbd3cf900b8dfee0e02ee9fe",
+      "commit": "1a67dfb285494b9748ae548dfa1fcf9de816f9ee",
+      "path": "contracts/159-pustoj-produkt-krasnyj.md",
+      "blob": "bb850299fc7e10a7c727283ec9327bd3e8d0c30a",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/163/1",
+      "tagObject": "05c208932a1d664d0700d0084b6d0d9913aa6d66",
+      "commit": "81e8ff6333a4bca1767d0fe4057d0307d360d5bf",
+      "path": "contracts/163-revizija-ci-mob.md",
+      "blob": "b651af38c4776bd88cd8d595c1bf6771259aebd3",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/166/2",
+      "tagObject": "2fc4f8acc4d073b45d3a1d627064bce02fb5c344",
+      "commit": "8cd1a1cd6e12ee6a35c64f2d4b1ce38894c07aae",
+      "path": "contracts/166-snyatie-ogranichitelya-modelej.md",
+      "blob": "bc82672ffc1e32ebd0a69e0b26a03d59b0fbf065",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/167/2",
+      "tagObject": "98beba5fa069224cbc4944936087ecd999429966",
+      "commit": "587b04f787339a52a51ccba31844812f853dd7b7",
+      "path": "contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md",
+      "blob": "795c9fb5cd16eeb886f828ec27b7f51c1015e784",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/168/1",
+      "tagObject": "6781b5402fe9e3dc23e3244044468899fd79db2f",
+      "commit": "0c8abd952d27931e61cc4fcd2d22407b74df7f99",
+      "path": "contracts/168-izveshchenie-proektov-o-mekhanizmakh.md",
+      "blob": "76993d34734ce08cffc5ba87109b4dd76cb8e793",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/169/1",
+      "tagObject": "3b686197255261dbbd4abc3d3d4ae70038874eff",
+      "commit": "5d48155f2623b6f6cdc7b112fe42510c54f96b71",
+      "path": "contracts/169-model-trace-put-i-project-brief.md",
+      "blob": "d6326248e9299702b7d1f12ca32482055775f9e7",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/170/1",
+      "tagObject": "07581cb5fa2c19da74fe83da3416fb06c72da6fc",
+      "commit": "272e756d84ed6fe71b44d6f62682c2de5d4ea761",
+      "path": "contracts/170-arch-component-brief-vhod-zadanija.md",
+      "blob": "e6ac50a0374bebb21193dd67540f48edad6a5ec1",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/172/2",
+      "tagObject": "4392f0cdc67fe49ee7d7492a637121fc637cd3b4",
+      "commit": "26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0",
+      "path": "contracts/172-predverie-sudejskoj-provodki.md",
+      "blob": "15310adc709209c222b51cb3a57149f341ddbc66",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/173/1",
+      "tagObject": "e9ce3992699fcf39147bbe508dd362711cfa4929",
+      "commit": "06dd41c94bd423d79ea0c1c4339c446f092baf4b",
+      "path": "contracts/173-normalizaciya-imyon-modelej-sudi.md",
+      "blob": "d825acbab8f173c55b1f91e14f294b775c3c8ef4",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/174/1",
+      "tagObject": "c443240ff62cb4c734f6a5ed665df863b2616370",
+      "commit": "8ce8808a5f16ac1e0b47b87c04d72bfb58e0c898",
+      "path": "contracts/174-models-actual-session.md",
+      "blob": "fda551785d9abf3da687d6c86f99a042d399f7cf",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/175/2",
+      "tagObject": "b59c23c6bc8aa92b1630ac492c767a7e8927b60f",
+      "commit": "aef61f5ebcd24fb1cdd4b6c786b8966a4c22f4a6",
+      "path": "contracts/175-tablo-bez-demo.md",
+      "blob": "6b8484a9b759eb26d4310f7dc9a0c5d0fa003ee0",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/182/2",
+      "tagObject": "63fa9a6f8844ed3f8b334e764140512be1be86b0",
+      "commit": "d7b18b463e77c5bb8c09ef31e4b613cc56b652ce",
+      "path": "contracts/182-plan-posle-perezapuska.md",
+      "blob": "aebf985ae463f8c9f15665872312f530f2513fa2",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/184/1",
+      "tagObject": "c5b956016a7e48c60f4a62d25093be5d34419414",
+      "commit": "c3812a6e1534d2755635a9823cfc4584a6945202",
+      "path": "contracts/184-vneshnyaya-zamena-podkljucheniya-proekta.md",
+      "blob": "ae4ad828af6adbca6aee94aa905c64d3c001f764",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/185/1",
+      "tagObject": "a63ace44a149adf99c40e43d109242b1bbc466fa",
+      "commit": "b95f2abf671e7bb5c1a34a1edc83d143f80d366d",
+      "path": "contracts/185-pre-judge-proektnyj-rezhim.md",
+      "blob": "7bf9dec84c2b0ef6a4f4af49b25dd66931b2993c",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/186/2",
+      "tagObject": "66d8ea3166998972c52f6114d648e2e914461260",
+      "commit": "1b515ada88cdc7330b5be4c2b6fdf49829e90156",
+      "path": "contracts/186-hranitel-arhitektury.md",
+      "blob": "42c02f928d8303e95a7d818a680de61ea2c31da6",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/187/3",
+      "tagObject": "1088a81288f0e36ce8296ad6968c503cc37be6c7",
+      "commit": "ac91200c8cbb46dcd4a5c5737a39857940bb348b",
+      "path": "contracts/187-arhitektura-v-processe.md",
+      "blob": "7835226181aa2badcf4776e64972588a4ef3a8a5",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/188/2",
+      "tagObject": "630a180218bb6bfbe41b8e76d9cfc4e00a474e2a",
+      "commit": "857d7b11dd443303441cf06fd6f773b9594372a1",
+      "path": "contracts/188-roli-po-arhitekture.md",
+      "blob": "0db470941511928c696805b15677cffec366aae6",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/189/1",
+      "tagObject": "9bc5e61d6f4f467dcf76f28e4fb075d09f3fff01",
+      "commit": "b8d02f4997956bd75ecf70c9f5af1dc4fabfc278",
+      "path": "contracts/189-standartnye-validatory-i-kanon.md",
+      "blob": "f18d6f84d257a44dc6a07ba47100658f954ab38f",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/190/1",
+      "tagObject": "bd8b3e6a6690d7568523231197d99ecdf52fc3bc",
+      "commit": "b25edae81b4de1936f3c7f90717d7ea0f653f979",
+      "path": "contracts/190-zamer-svyazki.md",
+      "blob": "d3a20c8f581177514c3ad39b6a4b98bb216eee34",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/191/1",
+      "tagObject": "d95b7b351f6b7ba0fbe2450edee02300064fc9f6",
+      "commit": "c3f1335a7ea99872b43705a778e67d5a6b736b6e",
+      "path": "contracts/191-forma-do-kritika.md",
+      "blob": "ab660e2933673750915ce6e388796f81ba1b0779",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/192/1",
+      "tagObject": "10928a7de59baed1924c8b35b51934a54ca8c36b",
+      "commit": "2209698f861714e562afcbd793d2688de51d1861",
+      "path": "contracts/192-normy-roley-svyazki.md",
+      "blob": "b1a5b57d522dc35657fd166fe8a25a8263d2910d",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/193/3",
+      "tagObject": "f33c5f918f6a076ec0ba95e0c7d3f67b950a9285",
+      "commit": "f059ac84873eec9580359912978fa5792b349994",
+      "path": "contracts/193-svyazka-sdatochnyj-list.md",
+      "blob": "7761b9cd9f03ec68d9571794fdf29aec247b17a3",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/195/1",
+      "tagObject": "9d8e1a3884749fc4423ddd7946457c4da9b88e99",
+      "commit": "464e9e4d8514dc50626c531d37b68049b812da51",
+      "path": "contracts/195-potrebiteli-116-okno-pr-sliyanij.md",
+      "blob": "a1fece736901055cc4eb5cb1a4aa05fa071a63ca",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_consumers.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/196/1",
+      "tagObject": "28b1b714887e13adc3976bbb099288b7e1c1e42c",
+      "commit": "c0ec72e343fdbfdefadb3a8b9614966aaf619999",
+      "path": "contracts/196-lokalnye-artefakty-ci-stanciya.md",
+      "blob": "0bf21445390f4e4d97e83d067e710740442495e9",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/197/4",
+      "tagObject": "3ca6699c35a2898f2fc1960c568ae3e1289bfa01",
+      "commit": "d0ca56b83355128028c78b29b705c15d397ee93e",
+      "path": "contracts/197-mob-ci-artefakty-lokalno.md",
+      "blob": "54be75d1326ec246ea129590070bcb129ea31002",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/198/1",
+      "tagObject": "b22eb120938f9ff12beab221e1f89ceb771eee91",
+      "commit": "c2d63cb9f78f48c311d190b3fdcb7af8598c20bb",
+      "path": "contracts/198-modeli-tolko-v-reestre.md",
+      "blob": "1c4f26f700e11c469fe7fde47a0f64a0c389605b",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/199/1",
+      "tagObject": "ad8891681bf3567b1375ad5ebd5ba31cebae2679",
+      "commit": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb",
+      "path": "contracts/199-sol-v-izolyacii.md",
+      "blob": "601964ca1d188779a67cc8dd7e03aa65cad6ce15",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/200/1",
+      "tagObject": "660f30851941906c416bcc9205af272686c899b1",
+      "commit": "97eb6ed852f408136e95c6a7929ae9c28567dfb1",
+      "path": "contracts/200-okno-zamorozki-check-contract-frozen.md",
+      "blob": "11fe7e4211e872aa62d79dfd3e767d3ad9d1a472",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/201/2",
+      "tagObject": "6fca6aa4f84a2de4bae2259730890cb79ae2bf1c",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/201-done-dver-soderzhatelnaja-sverka.md",
+      "blob": "ba628aff3e4649e90e6b686bdedc899b5adb546d",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/203/1",
+      "tagObject": "5e3c98c844ecf77f3115dc906e024f873686690a",
+      "commit": "28e47b0e1d97b50ce326614b69923bb3b4563591",
+      "path": "contracts/203-dver-brifa-arhitektury.md",
+      "blob": "e562a7bc725e330caaf7276b9d6695d8c5a79fc6",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/204/1",
+      "tagObject": "58117ad6fccac6d34950dcb558641656a2a128fd",
+      "commit": "fd294feda1b08c36d08f90dd3b2d50e3f083d445",
+      "path": "contracts/204-karta-vyzova-po-faze.md",
+      "blob": "9288a6cd6979733546fade0d02efbc64445ac0b9",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/205/1",
+      "tagObject": "6c173de61aa21dfd627b54065955abf3b39016ae",
+      "commit": "1873075ec47cd79a03634ca0aa4af7e78215940b",
+      "path": "contracts/205-provodka-gate-profilja.md",
+      "blob": "1611e4d0481b2b8056d58c93e7dea79de9aff655",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/206/1",
+      "tagObject": "11ba1fd58c967b515cb971206887c1f93fede91c",
+      "commit": "6e82cf0560b5f2a61da356903edb407be90b1259",
+      "path": "contracts/206-sreda-sudji.md",
+      "blob": "7b89189a2825e7a32618e643cc67b9abb09599bc",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/207/1",
+      "tagObject": "e333a217083b5d91b84e910a71ae0057f3a4ce52",
+      "commit": "f3693b9d9e59ad1bbabb17ae1b36bd85d26446d7",
+      "path": "contracts/207-check-zones-incr-odin-sud-okna.md",
+      "blob": "1e7ce3f290dd8ceed5a5220202c5ee92fe195f3e",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/208/1",
+      "tagObject": "2901957fc3527be22ef53b36b1fafc57819feb1b",
+      "commit": "03ffef9eacf1ce17482cd1448d18e410e02eb02b",
+      "path": "contracts/208-zamok-object-predok.md",
+      "blob": "38743e669b06ace031a7cf2850f51b03441fd233",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/209/1",
+      "tagObject": "2ef442200a68270607a72d1b81afa4af93b632c0",
+      "commit": "71cf86c6fb6ae5420e04296b355b651ae3a266fb",
+      "path": "contracts/209-zasev-trassy-proekta.md",
+      "blob": "4c7a296507620e2e7cb71d347e5b6c91bcb884d3",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/210/1",
+      "tagObject": "cff2bf5dffe467a8862662484ab394389c9b285d",
+      "commit": "95aeaf386ec9b28022139d4f2ca893526cac4a25",
+      "path": "contracts/210-charter-tekst-do-tega.md",
+      "blob": "9c46a64a358109d26aa64798472fb3068135f762",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/211/1",
+      "tagObject": "9a72d48e0e40e60cb36b57f8b12944beadd55490",
+      "commit": "22ecc955c7aecca3fcd26700c6bc3299dcb881c3",
+      "path": "contracts/211-d52-bootstrap-sudej.md",
+      "blob": "788a2b7b27d32f0ddb595a1839cba34f90a1d30c",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/212/1",
+      "tagObject": "4035c367ff4d263606498548245e6f847cc218cf",
+      "commit": "0868aacc6dba067025f8481083c0f76c80ad4772",
+      "path": "contracts/212-replace-posle-lenda.md",
+      "blob": "c9eca184e11275b1b93675b988b9add795367a1b",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/217/2",
+      "tagObject": "9e6d59466c860d32f9e006c9bd1dd26c7e10ee55",
+      "commit": "71a4796f83236014d2261dce93bbdcb5967be018",
+      "path": "contracts/217-incr-pustoe-okno.md",
+      "blob": "169b0f2a0c28ef5a73c8af654c4a53e345497797",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/218/1",
+      "tagObject": "fa2dd65b049b5d10e627686839c73e7873d4a287",
+      "commit": "b3333704e7c704176b56ba2fb19f082796b1d763",
+      "path": "contracts/218-okno-frozen-v-pr.md",
+      "blob": "6002bdd79e1afb8d5dd7ecc38f6a4a2bb0b6bec9",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/219/1",
+      "tagObject": "82faeb15052a833c7c0ecfd4583121197d783848",
+      "commit": "37c1b897ef229cac61f1cf50697ae923a860f78b",
+      "path": "contracts/219-uchetnye-puti-ci-klass.md",
+      "blob": "c1544b094b9b4dcfe284752e74058a7048015dd5",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/221/1",
+      "tagObject": "c3568c86e5fc55f04dc2dc32cd42f5cfdd83adfc",
+      "commit": "67288e882139c2bf261ea593d903578d664f7792",
+      "path": "contracts/221-mint-line-proekt.md",
+      "blob": "90979c3e7f64d9c0038c956a1a66ec56f451bd33",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/222/1",
+      "tagObject": "dad14077e6ea8dde033880e93402715ff233a125",
+      "commit": "244370cb4fd21c849bbf0396561b83cb931e73c4",
+      "path": "contracts/222-sudja-ljubaja-model.md",
+      "blob": "348c38f8d36b00d278a762c454b2c9a82b23c71a",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/223/1",
+      "tagObject": "28b91abd6a304227a7849be1d30e5f22e29bc99e",
+      "commit": "59719f4043d2eb6a11d9151bb65b98251669acc4",
+      "path": "contracts/223-arch-ci-review.md",
+      "blob": "cf60b14b6cc3a1dd9e977e8899411be013e05518",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/224/2",
+      "tagObject": "60120dbd840613f2f56ede12130378194733fdd5",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/224-svezhest-verdikta-done.md",
+      "blob": "e754107ca55968628a36098b96a6149cf9dadf20",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/226/2",
+      "tagObject": "ab2d571a6204a17d13a3b739ce8752f33dfd4aee",
+      "commit": "c3a4c81fd00025c25462145dfc53791bc5f4cab6",
+      "path": "contracts/226-arch-door-profile-key.md",
+      "blob": "d26e196ad0ed0fddeda62fc0e6b118577f62a758",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/227/2",
+      "tagObject": "ec0bbb1ff5ed015f05962b3bb2127fa1b84ddcb3",
+      "commit": "058b6ff63c38fd9210e758b38fb1d4b4251f98e8",
+      "path": "contracts/227-sh5f-zashivki-otchet.md",
+      "blob": "ef44b2e991b8dc833562967ad4c8dc2b54b73725",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/228/2",
+      "tagObject": "dd1b109e16487dca72b2c09be97f0158355e62d0",
+      "commit": "f59eb0fb06ef9db67e16167963c65e5521bb850f",
+      "path": "contracts/228-sh3-owner-overrides.md",
+      "blob": "562e1d1a8bf6b56003cad6e03a03929900d19511",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/229/1",
+      "tagObject": "2987ab106f5646a1e3c269d643a85acc62a061a5",
+      "commit": "f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b",
+      "path": "contracts/229-g1-g9-judges-policy.md",
+      "blob": "b454cbd0c49844664920b8d96255456f3bff8440",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/231/1",
+      "tagObject": "06aee91f7229305ad7aee239e7b22d0dd8843c82",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/231-sovmestimost-doski-224.md",
+      "blob": "03bdd662c64a0b5b76afad405b80f597c5c2394a",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/232/1",
+      "tagObject": "15c522fe298d94f0e9e9626d0244b40391d855c9",
+      "commit": "27bdfae85bbac91feb8beebd8e1ab967a3c28c02",
+      "path": "contracts/232-gramm-karta-krome.md",
+      "blob": "270e6705c0782ff4f819ae8f7aea0198ad4e1657",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/234/1",
+      "tagObject": "5e0ebc4eb6be429927fbb85f0035d37b239f3c87",
+      "commit": "e770ea845bf4ca990b46b2d039d16c9fd6a00ffe",
+      "path": "contracts/234-vynos-zashityh-znachenij.md",
+      "blob": "5ceb5c94e04b308fea2fe8efd2548af1937aaa95",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/235/1",
+      "tagObject": "51db5120316667cc6e8568e38d28b360f3e188a0",
+      "commit": "0f16fc5ef0c4b5d464cc25079916b8c11975a5a1",
+      "path": "contracts/235-zakryt-spawn.md",
+      "blob": "9efacf5858ea6be0f9e1384d8d6474d7a6df9211",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/236/1",
+      "tagObject": "fc940fcf28942e19d9fb58fe8df00bb1631d2c22",
+      "commit": "db33fc6393b1fc4d46f14b156f8418dd562188a6",
+      "path": "contracts/236-okna-istorii.md",
+      "blob": "44799bc69840dea4e4db70c991256b3493b9128c",
+      "zoneLines": [
+        "ЗОНА implementer: .githooks/pre-push scripts/land_agent.sh scripts/check_consumers.sh scripts/check_charter.sh scripts/lib_zones.sh scripts/check_zones.sh scripts/done_contract.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/993/1",
+      "tagObject": "3265a41c247e67d699b526cce9328b2098dee9d2",
+      "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
+      "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
+      "blob": "432addae2fd202788269099117c66a293a46e63d",
+      "zoneLines": [
+        "ЗОНА implementer: tests/validate_contract_v3_9.py contracts/ tools/generate_derived.py evidence/contracts/ README_RU.md VALIDATION.json FILES.sha256 VERSION_MANIFEST.json tools/validate_alignment_11782_31422.py tools/validate_invitation_target_31421.py data/client-field-decisions-v3_10.json tests/acceptance-ux1175.json server/mock-5_8.json server/src/mock-5_8.ts server/test/mock-5_8.test.ts Complior_Backend_Architecture_v3_14_RU.md tools/verify_handoff.py contracts/backend-5_8_3-alignment.json evidence/contracts/993/"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/994/1",
+      "tagObject": "d729eebe3a44a75b1978cc5ec6d3bdccee571cae",
+      "commit": "1fe7d8f1fe449aa340a89a196322bc6ac9028b59",
+      "path": "contracts/994-provodka-vneshnij-ci-guard.md",
+      "blob": "fa683bd5f394cf1a620fc936d734ee42c1c601db",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/check_provodka.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/995/5",
+      "tagObject": "2eb6f8163fe860f892dae04c51c3391aa9f71127",
+      "commit": "ffbbc99e7fc4d6bbd390d585585d7933547508f9",
+      "path": "contracts/995-cmp-mob-001-android-pilot.md",
+      "blob": "bcb0e33fb76ee2645f66cca012a7a2a1935872ab",
+      "zoneLines": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/996/2",
+      "tagObject": "80f955a07cfed930be5701c57fccc3b4be478d27",
+      "commit": "d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8",
+      "path": "contracts/996-rezhim-proekta-polnyj-cikl.md",
+      "blob": "2ab60be618a56d07c1599a3dc8bca94dda2966af",
+      "zoneLines": [
+        "ЗОНА implementer: scripts/project_workflow.sh scripts/profile_resolver.sh harness.project.json scripts/gitw scripts/reserve_project_contract.sh scripts/next_id.sh scripts/mint_line.sh scripts/check_staged.sh scripts/check_zones.sh scripts/freeze_contract.sh scripts/done_contract.sh scripts/lib_zones.sh scripts/lib_plan.sh scripts/check_project_sources.sh scripts/pre_critic.sh scripts/make_task.sh workshop registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/997/1",
+      "tagObject": "7add134fa9d3945462b4c7fad36a1b8b29ee362f",
+      "commit": "d67c32a458956539d8672234f9394721384de04c",
+      "path": "contracts/997-orch-loop-metka-perezapuska.md",
+      "blob": "9886ed4592fe62154857c6edda60df56a05a8132",
+      "zoneLines": [
+        "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ]
+    },
+    {
+      "ref": "frozen/contracts/998/1",
+      "tagObject": "3dfce72f2f948319a503bfcd8f6c3cdccdcb4eed",
+      "commit": "c609c2ef5bc46497973402d49b0fbe0f959c802a",
+      "path": "contracts/998-pravila-modelei.md",
+      "blob": "1e602a1504d090a37a078351a55446b7f8bf01aa",
+      "zoneLines": [
+        "ЗОНА implementer: roles/implementer-glm.md config/agent_models.json scripts/roles.ts scripts/gen-harness.ts roles/orchestrator.md roles/consultant.md decisions/002-raskladka-modelei-dorogoe-tochechno.md decisions/005-kritik-na-top-chuzogo-semeistva.md AGENTS.md registry/ci-steps.tsv .omp/config.yml .omp/agents/implementer-glm.md .omp/agents/consultant.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ]
+    }
+  ],
+  "declarations": [
+    "ПЕРЕСЕЧЕНИЕ architect: contracts/178-sigpipe-check-consumers.md — 993 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/potreb_census_sigpipe_178/ — 054 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/potreb_census_sigpipe_178/ — 055 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/potreb_census_sigpipe_178/ — 105 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_consumers.sh — 038 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_consumers.sh — 062 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_consumers.sh — 094 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_consumers.sh — 195 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_consumers.sh — 236 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только устранение SIGPIPE 178; чужие инварианты и CI-строки сохранены"
+  ]
+}
