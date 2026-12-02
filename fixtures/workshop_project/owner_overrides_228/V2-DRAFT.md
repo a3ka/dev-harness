@@ -27,6 +27,7 @@
 - scripts/lib_owner.sh — готовый валидатор TSV/API 0/1/2, не источник унаследованного текста; его менять не требуется. scripts/check_contract_frozen.sh и scripts/check_zones.sh импортируют charter-предикаты: второй алгоритм наследования им не нужен. scripts/check_protected.sh обслуживает другие ALLOW-грамматики и merge-tree 042; наследование устава туда не переносится.
 - Production scripts/check_charter.sh и registry/owner-overrides.tsv принадлежат owner-правке консультанта по пути Б. Выделение parser и новый carrier-only предикат сохраняют перечисленные суды/окна и прежний И5 прочих путей. Architect не пишет ни эти файлы, ни второй production-патч.
 - Семья 228 уже имеет pinned-model/build, реальные Git-миры, CLI/--oracle, no-sha-literals, fault-инъекции carrier_git, stabs/mutations.json и census source.json. Они дорабатываются, а не заменяются. Reference — свидетельство достижимости, не инструкция откатить production к pinned-предку и потерять 218. Исторический снимок не переснимается.
+- Библиотечные ловцы Adversary228e: `inherit:carrier-library-empty-set` отличает отсутствие наследования от CLI без carrier-дельты; `inherit:carrier-library-nested-inner-noline` проверяет полный обход вложенной ветки, а не только first-parent; адресные стабы заданы кодом в stabs/mutations.json.
 
 ## Инварианты
 

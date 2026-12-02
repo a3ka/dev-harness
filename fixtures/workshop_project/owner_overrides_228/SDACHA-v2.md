@@ -1,4 +1,54 @@
-# СДАЧА 228 v2e — наследование только носителя
+# СДАЧА 228 v2f — библиотечные ловцы наследования
+
+База: OBJECT 99b4f80997c3c95b35d7c8391f197dc509d0b8c2 (production owner-правки v3). Ветка: wip/228/v2f/architect. PWD: `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t02185960c/m`. WORKTREE задания — адрес доставки. Коммит клеток: e13e4e57d; второй коммит содержит этот лист и одну строку §Существующее V2-DRAFT.md.
+
+## Ловцы по вердикту Adversary228e (К-09, К-08)
+
+| Блок | Клетка | Предъявление и ожидаемый результат | Адресный стаб и улов |
+| --- | --- | --- | --- |
+| К-09 | inherit:carrier-library-empty-set | Настоящий двухродительский merge, единственная база; ветви меняют только другие файлы, carrier-множество пусто, собственного текста merge нет. CHARTER_LIB=1 / razreshil: rc 1, пустые трубы; контроль основного CLI в том же мире: rc 0 без FAIL | inherit-empty-set-allowed: vacuous truth даёт библиотечный rc 0 вместо 1; POIMAN только на этой клетке |
+| К-08 | inherit:carrier-library-nested-inner-noline | Внутренний side-carrier без собственной строки, внутренний merge со своей строкой, внешний merge без строки. Библиотечный razreshil outer: rc 1, пустые трубы | inherit-revlist-first-parent: пропускает внутренний side-carrier и даёт rc 0 вместо 1; POIMAN только на этой клетке |
+
+Шов — тот же существующий LIBRARY в inheritance.py. HEAD/tree фиксируются до вызова и остаются неизменными. Вторая клетка не подменена полным CLI: отказ CLI по внутреннему side есть и у честного, и у first-parent мутанта, поэтому он их не различает.
+
+Reference уже отказывает обоим мирам: `model/merge_inheritance.sh` не менялся. На пустом мире он отвергает отсутствие first-parent carrier-дельты и пустое множество; на вложенном использует полный rev-list и собственный текст каждого carrier. `build.py` и `probe.py` не менялись. Новый empty-set стаб снимает оба эталонных запрета пустоты и разрешает пустой shell-список; это одна семантическая мутация vacuous truth, не отключение всего наследования. First-parent стаб меняет только обход rev-list. Исполняемая привязка — stabs/mutations.json; прежние записи сохранены.
+
+### Замеры по режимам
+
+Приёмка выполнена последовательно в scratch-клоне `R=<PWD>/.scratch-228-v2f/repo`, созданном из e13e4e57d. Каждый bash имел cwd=PWD; `W=bash R/fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh` с абсолютным R. Для всех команд: `TMPDIR=<PWD>/.scratch-228-v2f`, `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`. `W --repo R` — тот же выбранный субъект, что `--repo .` из корня scratch-клона, без смены обязательного cwd. Production не патчился.
+
+«Было» — census дерева OBJECT и результат 196/196 из задания/вердикта Adversary228e, не повторный прогон сообщённого результата. «Стало» — вывод команд этой пачки.
+
+| Режим | Было → стало | rc и итоговые строки |
+| --- | --- | --- |
+| W --model | CELLS 196 → 198 | rc 0; KLETKI=198 ZELENYE=198 KRASNYE=0 |
+| W --stabs | STABS 74 → 76; BINDINGS 179 → 181 | rc 0; STABS=76 BINDINGS=181 ZHIVYH=0 |
+| W --catalog | CELLS/STABS/BINDINGS 196/74/179 → 198/76/181 | rc 0; CELLS=198 STABS=76 BINDINGS=181 ROWS=148 MATRIX=586 |
+| W --parsing | Классы 4 → 4 | rc 0; БАТАРЕЯ owner228: итог 4/4 классов закрыто |
+| W --sintaksis | Без смены синтаксического канона | rc 0; SYNTAX rc=0 |
+| W --repo R | 196/196/0 → 198/197/1 | rc 1; KLETKI=198 ZELENYE=197 KRASNYE=1 |
+
+Новые адресные строки --stabs дословно:
+
+```text
+POIMAN inherit-empty-set-allowed inherit:carrier-library-empty-set
+POIMAN inherit-revlist-first-parent inherit:carrier-library-nested-inner-noline
+STABS=76 BINDINGS=181 ZHIVYH=0
+```
+
+Честный модельный контроль всех адресных связей прошёл перед мутациями. Обе новые клетки зелёные в --model; на production OBJECT nested-inner-noline также зелёная. Единственная красная --repo — `inherit:carrier-library-empty-set`; начало её диагностической строки: `KRASNO inherit:carrier-library-empty-set: {'library': (0, b'', b''), 'cli': (0, b'',`. Это ожидаемый дефект библиотеки, НЕ ложный отказ CLI. CLI сообщает «уставных документов: 4 · изменений в них: 0 · с разрешения: 0». Все прежние 196 клеток зелёные; иных красных нет. Ожидание библиотеки rc 1 не ослаблено под production rc 0; исправление v4 — зона консультанта.
+
+Дополнительные итоги --model/--stabs: `HISTORICAL_SNAPSHOT complete=false REPRODUCIBLE_SHAS=78 EXCLUDED_SHAS=4 DECISIONS=312 MISMATCHES=0`; `SNAPSHOT_CELLS=9 SNAPSHOT_STABS=6 ZHIVYH=0`; `HISTORICAL_POLICY_CELLS=5 KRASNYE=0`; `HISTORICAL_STABS=4 BINDINGS=4 ZHIVYH=0`. Строка KRASNO snapshot — штатная отрицательная проба проверки снимка, не красная клетка продукта. Census этих режимов не менялся.
+
+Независимая одноразовая AST/JSON-мера: rc 0; INHERIT_CASES=43->45, STABS=74->76, BINDINGS=179->181; все прежние CASES-значения и записи мутаций сохранены. Первая версия измерителя ошибочно применяла literal_eval к символу CARRIER; исправлена структурным AST-сравнением до получения этих чисел. Измеритель и scratch-клон удаляются до сдачи, в коммиты не входят.
+
+### Граница и рефлексия v2f
+
+Изменена только семья owner_overrides_228: клетки, адресные стабы, census, лист и строка §Существующее. Scripts, registry, frozen-контракт, CI, роли, docs/owner не правились; owner-identity и push не использовались. Не проверены owner-правка v4, живой historical replay, main, смежные батареи, paid critic, pre_critic/freeze/done: это не их сдача.
+
+Наблюдение процесса для main-журнала, без ручного А-номера: полный CLI может маскировать ошибку библиотечного предиката — carrier-free merge пропускается без вызова наследования, а вложенный side уже даёт общий отказ независимо от outer. Две адресные библиотечные клетки различают эти случаи; расширение production-зоны архитектора не потребовалось.
+
+## Историческая сдача v2e (ниже — прежние замеры, не состояние v2f)
 
 База: OBJECT fdbd62824f013e7c09a364c97db37c4fa86ffe2f. Ветка: wip/228/v2e/architect. PWD: `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tcaa2c45e1/m`. WORKTREE задания — адрес доставки, не место записи.
 
