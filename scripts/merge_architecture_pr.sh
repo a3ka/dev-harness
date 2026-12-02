@@ -124,7 +124,7 @@ def assigned_critic_model():
     # (`models.glm='@gpt-sol'`) — неразрешимое назначение, а не модель:
     # CRITIC_MODEL_UNRESOLVED rc 1, слияния нет. Алиасность ЧУЖОЙ семьи
     # назначение critic не ломает.
-    if model.startswith('@') or model.strip().startswith('@'):
+    if model.strip().startswith('@'):
         return None
     return model
 
