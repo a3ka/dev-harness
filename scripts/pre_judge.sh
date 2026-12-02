@@ -49,6 +49,20 @@
 #   NE_NA_MAIN            — checkout не на ветке main
 #   VERDIKT_V_MAIN        — вердикт уже staged либо committed в main
 #   NE_SUDJSKAJA_VETKA    — ветка не судейская
+#   KARTA_NE_SHTATNA      — карта классов вердикта не штатна (контракт 232 И7/И8):
+#                           дверь карты обязательна, если выполнено ЛЮБОЕ из
+#                           оснований: контракт ПРЕДЪЯВЛЕННОГО предмета (имя
+#                           файла contracts-<NNN>-… либо строка «СУД: …
+#                           предмет=<NNN>»; имя ветки предметом НЕ является) со
+#                           «СДАЧА:» в effective contracts/<NNN>-*.md — либо
+#                           прежний HEAD-блоб вердикта со штатным заголовком
+#                           карты — либо самостоятельная штатная строка
+#                           «## Карта классов» в РАБОЧИХ байтах предъявленного
+#                           файла (достаточное, НЕ необходимое основание);
+#                           отказ — нештатная карта, путь вердикта вне
+#                           effective critic-грамматики, нечитаемый/не-файл,
+#                           непрочитанный контракт, рабочий файл или HEAD,
+#                           либо индекс, не совпадающий с проверенными байтами
 #   VERDIKT_VNE_REPO      — --file вне репозитория
 #   ARCHIVE_WORKTREE      — на refs/heads/archive/* висит worktree
 #
@@ -184,9 +198,9 @@ timeout_ms() {
 # sync-main других входов нет; авторская ветка предпочтительнее судейской,
 # уже занятое имя не переиспользуется (на конце — порядковый хвост).
 save_branch_name() {
-  local ts name role base n
+  local _ts name role base n
   local -a plain=() judge=()
-  while read -r ts name; do
+  while read -r _ts name; do
     [ -n "$name" ] || continue
     case "$name" in
       wip/*/*) ;;
@@ -414,6 +428,150 @@ if [ "$MODE" = 'verdict' ]; then
   # Ветка судьи: wip/<NNN>/<critic|adversary|reviewer|arbiter>.
   printf '%s' "$head_branch" | grep -Eq '^wip/[0-9]{3}/(critic|adversary|reviewer|arbiter)$' \
     || refuse NE_SUDJSKAJA_VETKA "ветка '${head_branch:-отсоединённый HEAD}' не судейская"
+
+  # 232 (И7/И8): обязательность карты — ИЛИ прежних оснований и нового
+  # достаточного. Дверь карты обязательна, когда предмет по своему контракту
+  # несёт непустую самостоятельную «СДАЧА:» (effective contracts/<NNN>-*.md)
+  # ЛИБО прежний HEAD-блоб вердикта нёс штатный заголовок «## Карта классов»
+  # ЛИБО в РАБОЧИХ байтах предъявленного файла есть самостоятельная штатная
+  # строка «## Карта классов» (арбитраж 232 b2). Рабочий заголовок —
+  # ДОСТАТОЧНОЕ, НЕ необходимое основание: он не выключает и не заменяет
+  # прежние основания, а бескартный сосед без раздела и без прежних оснований
+  # остаётся допустимым. Убранный, искажённый или подменённый заголовок дверь
+  # не выключает (Adv232c Б-1): обязанность по СДАЧА/HEAD переживает правку
+  # рабочего файла. Путь вердикта — по эффективному workflowPaths: чужой
+  # каталог с компонентом critic разрешения не даёт (Б-2); ошибка чтения —
+  # отказ (Б-3), а не «карты нет». Дверь — установленная рядом
+  # scripts/check_verdict_karta.sh, не скрипт проверяемого проекта; любой её
+  # ненулевой rc — fail-closed.
+  if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
+    map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+    # 996: раскладка с профилем — настоящий резолвер путей (next_id.sh), его
+    # отказ — отказ, а не запасной корень. Без профиля — корневые каталоги
+    # репо: минимальные установки не знают ни профиля, ни соседних дверей.
+    map_verdicts="$R/verdicts"
+    map_contracts="$R/contracts"
+    if [ -e "$R/harness.project.json" ] || [ -L "$R/harness.project.json" ]; then
+      [ -r "$map_scripts/next_id.sh" ] \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: нет резолвера путей рядом с pre_judge.sh"
+      command -v jq >/dev/null 2>&1 \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: нет jq для чтения workflowPaths"
+      export NEXT_ID_LIB=1
+      # shellcheck disable=SC1091
+      . "$map_scripts/next_id.sh" 2>/dev/null \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: резолвер путей не подключён"
+      map_paths="$(project_paths_resolve "$R" 2>&1)" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: $map_paths"
+      map_verdicts="$(jq -er '.verdicts' <<<"$map_paths" 2>/dev/null)" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.verdicts"
+      map_contracts="$(jq -er '.contracts' <<<"$map_paths" 2>/dev/null)" \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.contracts"
+    fi
+    # Грамматика пути — та же, что у двери карты: относительный эффективный
+    # каталог вердиктов и компонент critic/ (резолвер 996 отдаёт путь внутри
+    # корня; дверь собирает critic-каталог из того же значения).
+    case "$map_verdicts" in
+      "$R"/*) map_verdicts_rel="${map_verdicts#"$R"/}" ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.verdicts вне корня: $map_verdicts" ;;
+    esac
+    map_verdicts_rel="${map_verdicts_rel%/}"
+    case "$VREL" in
+      "$map_verdicts_rel"/critic/*) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: путь вердикта вне грамматики ${map_verdicts_rel}/critic/…: $VREL" ;;
+    esac
+    # Обычный читаемый файл: каталог, отсутствие или нечитаемость — отказ.
+    [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \
+      || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем: $VREL"
+    # Предикат обязательности. ПРЕДМЕТ берётся из ПРЕДЪЯВЛЕННОГО вердикта:
+    # из имени файла (contracts-<NNN>-…) ИЛИ из строки «СУД: … предмет=<NNN>»;
+    # имя ветки предметом НЕ является. Обязательность несёт ЛЮБАЯ из двух
+    # идентичностей (расхождение между ними — не отказ), отсутствие обеих —
+    # тоже не отказ. СДАЧА: читается из effective-контрактов найденного
+    # предмета. Код grep разбирается РАЗДЕЛЬНО: 0 — совпадение, 1 — отсутствия
+    # нет, ≥2 — отказ (не «нет заголовка»): подмена или поломка grep не
+    # превращается в пропуск.
+    karta_predmet=0
+    map_file_subject='' map_court_subject=''
+    map_name="${VREL##*/}"
+    if [[ "$map_name" =~ ^contracts-([0-9]{3})- ]]; then
+      map_file_subject="${BASH_REMATCH[1]}"
+    fi
+    # Те же поля прозы СУД, что и в karta_metadannye: «;» — разделитель,
+    # ведущие пробелы поля снимаются, предмет — строго «предмет=<NNN>».
+    while IFS= read -r map_line || [ -n "$map_line" ]; do
+      [[ "$map_line" == 'СУД: '* ]] || continue
+      IFS=';' read -r -a map_fields <<<"${map_line#СУД: }"
+      for map_field in "${map_fields[@]}"; do
+        map_field="${map_field#"${map_field%%[![:space:]]*}"}"
+        if [[ "$map_field" =~ ^предмет=([0-9]{3})$ ]]; then
+          map_court_subject="${BASH_REMATCH[1]}"
+        fi
+      done
+    done < "$R/$VREL"
+    map_subjects=("$map_file_subject" "$map_court_subject")
+    for map_subject in "${map_subjects[@]}"; do
+      [ -n "$map_subject" ] || continue
+      for map_contract in "$map_contracts/$map_subject"-*.md; do
+        [ -e "$map_contract" ] || continue
+        [ -f "$map_contract" ] && [ -r "$map_contract" ] \
+          || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан: $map_contract"
+        command grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+        map_rc=$?
+        case "$map_rc" in
+          0) karta_predmet=1 ;;
+          1) : ;;
+          *) refuse KARTA_NE_SHTATNA "карта не штатна: контракт не прочитан: $map_contract" ;;
+        esac
+      done
+    done
+    # НОВОЕ ДОСТАТОЧНОЕ ОСНОВАНИЕ (арбитраж 232 b2): самостоятельная штатная
+    # строка «## Карта классов» в РАБОЧИХ байтах предъявленного файла. Основание
+    # достаточное, НЕ необходимое: прежние основания (СДАЧА предмета, прежний
+    # HEAD-блоб) сохраняются, а бескартный файл без раздела и без прежних
+    # оснований остаётся допустимым. Строка ищется самостоятельной: подстрока
+    # внутри абзаца, другой регистр, лишний пробел или CR — не заголовок. Код
+    # grep разбирается РАЗДЕЛЬНО: 0 — совпадение (основание), 1 — нового
+    # основания нет, ≥2 — отказ (ошибка чтения/подмена grep ≠ отсутствие
+    # совпадения).
+    command grep -q '^## Карта классов$' -- "$R/$VREL"
+    map_rc=$?
+    case "$map_rc" in
+      0) karta_predmet=1 ;;
+      1) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан: $VREL" ;;
+    esac
+    # HEAD-обязательство: прежний блоб нёс карту — обязанность сохраняется,
+    # даже если заголовок убран из рабочего файла. Блоб читается потоком, а
+    # не подстановкой: NUL в байтах не теряет разделителей и не печатает
+    # предупреждение shell перед строкой отказа. Коды git и grep разбираются
+    # РАЗДЕЛЬНО: код git ≠ 0 — блоб не прочитан (отказ), grep 0 — совпадение,
+    # grep 1 — заголовка нет, grep ≥2 — отказ.
+    if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then
+      git -C "$R" cat-file -p "HEAD:$VREL" 2>/dev/null \
+        | command grep '^## Карта классов$' >/dev/null 2>&1
+      map_pipes=("${PIPESTATUS[@]}")
+      [ "${map_pipes[0]:-1}" -eq 0 ] \
+        || refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан: $VREL"
+      case "${map_pipes[1]:-2}" in
+        0) karta_predmet=1 ;;
+        1) : ;;
+        *) refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан: $VREL" ;;
+      esac
+    fi
+    if [ "$karta_predmet" -eq 1 ]; then
+      if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
+        refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
+      fi
+      # Уже существующая индексная запись обязана называть ровно проверенные
+      # СЫРЫЕ рабочие байты (без clean/text/eol-преобразований).
+      index_blob="$(git -C "$R" rev-parse --verify ":$VREL" 2>/dev/null)" || index_blob=''
+      file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" \
+          || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
+      if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
+        refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+      fi
+    fi
+  fi
 
   printf 'VERDICT_BRANCH=%s\n' "$head_branch"
   exit 0
