@@ -313,9 +313,13 @@ for repo, num, br, state, upd in prs:
 # показ не идут: на станции за порогом лежит большинство из 579 refs, и полный
 # список похоронил бы строки СТОИТ, которые табло и читают; их число — одной
 # строкой-счётчиком (факт остаётся виден, шум — нет).
+# ПОРЯДОК ВЫЧИСЛЕНИЯ: сначала факты Git (один `git for-each-ref`), потом — порог
+# из профиля. Профиль спрашивается ТОЛЬКО если фактов есть хотя бы одна ветка:
+# при пустых фактах судить нечего, resolver не нужен. Обычный показ табло не
+# зовёт внешний инструмент ради пустого множества веток.
 try:
-    limit171 = behind_limit(REPO)
-    facts171 = behind_facts(REPO) if limit171 is not None else {}
+    facts171 = behind_facts(REPO)
+    limit171 = behind_limit(REPO) if facts171 else None
 except (OSError, ValueError, RuntimeError) as error:
     limit171 = None
     facts171 = {}

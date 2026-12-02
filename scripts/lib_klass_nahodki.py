@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# НЕ БАРЬЕР: модуль общего class-check (контракт 171), а не дверь: решение об отказе принимают
+# вызывающие двери scripts/pre_critic.sh, scripts/pre_judge.sh и scripts/zamok_predmeta.sh (--sudit);
+# приёмка предмета — батарея fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh,
+# а не этот модуль; коды возврата перечислены в докстринге ниже.
 """ODIN-KLASS — общий class-check дверей харнесса (контракт 171).
 
 Один расчёт по живому состоянию и ЗАКОММИЧЕННЫМ картам: повтор класса `блок`
