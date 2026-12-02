@@ -487,6 +487,41 @@ charter_diff_paths() {
 # а починка требовала бы перенести чтение мимо `$( )`, то есть менять эту строку. Быстрый
 # режим (в) обходится без него: повторных `git log -1` на живой истории единицы, а кеш
 # состояния противоречит варианту (в) «не несёт состояния» (контракт 113, строка про (г)).
+# ── ЧИСТЫЙ MERGE НОСИТЕЛЯ НАСЛЕДУЕТ РАЗРЕШЕНИЕ КОММИТОВ ВЕТКИ ──
+# Слово владельца 2026-12-02 (owner-PR 228): сознательное ослабление И5 ТОЛЬКО для
+# merge, который не вносит в registry/owner-overrides.tsv своих байтов; любой лишний
+# байт — прежний отказ (своя строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ в теле ТОГО ЖЕ merge-коммита).
+# Зовёт её razreshil() для носителя — одно правило на все места суда. Реестр она не
+# читает: носитель по-прежнему не амнистирует сам себя (И5), разрешение берётся только
+# из тел коммитов ветки.
+# chistyj_merge_nositelja <merge> → 0, только если ВСЁ верно:
+#   (1) ровно два родителя;
+#   (2) носитель в merge побайтно равен носителю второго родителя (tip ветки);
+#   (3) первый родитель не менял носитель от merge-base, и merge-base ровно один;
+#   (4) каждый коммит ветки (merge-base..второй родитель), менявший носитель против
+#       своего первого родителя, — в том числе merge внутри ветки — несёт СВОЮ строку
+#       РАЗРЕШИЛ-ВЛАДЕЛЕЦ (razreshil по телу ТОГО коммита). Наследование внутри этой
+#       проверки не рекурсирует: local _chm_vnutri виден вызванной razreshil().
+# Любой сбой git — 1 (fail-closed): merge судится прежним порядком.
+chistyj_merge_nositelja() {
+  local m="$1" n="registry/owner-overrides.tsv" p1="" p2="" extra="" mb="" sc="" rc=0 _chm_vnutri=1
+  read -r p1 p2 extra <<<"$(g show -s --format=%P "$m" 2>/dev/null)" || return 1
+  [ -n "$p1" ] && [ -n "$p2" ] && [ -z "$extra" ] || return 1
+  mb="$(g merge-base --all "$p1" "$p2" 2>/dev/null)" || return 1
+  case "$mb" in "" | *[!0-9a-f]*) return 1 ;; esac
+  g diff --quiet "$p2" "$m" -- "$n" || return 1
+  g diff --quiet "$mb" "$p1" -- "$n" || return 1
+  while IFS= read -r sc; do
+    [ -n "$sc" ] || continue
+    [ -n "$(g show -s --format=%P "$sc" 2>/dev/null)" ] || return 1
+    rc=0; g diff --quiet "$sc^1" "$sc" -- "$n" || rc=$?
+    [ "$rc" -eq 0 ] && continue
+    [ "$rc" -eq 1 ] || return 1
+    razreshil "$sc" "$n" || return 1
+  done <<<"$(g rev-list "$mb..$p2" 2>/dev/null || echo NE-PROCHITANO)"
+  return 0
+}
+
 # grandfather_pair <коммит> <путь> → 0, если пара входит в grandfather-аллоулист.
 # СПИСОК ПЕРЕЕХАЛ В ДАННЫЕ (контракт 228, Ш-3): пары лежат в
 # registry/owner-overrides.tsv (ключ check_charter/grandfather), читает их
@@ -498,6 +533,11 @@ grandfather_pair() {
 
 razreshil() {  # <коммит> <путь> → 0, если разрешение выдано ИМЕННО этим коммитом
   local c="$1" p="$2"
+  # Чистый merge носителя наследует разрешение коммитов ветки (owner-PR 228; функция
+  # chistyj_merge_nositelja выше). Любой лишний байт — прежний суд ниже.
+  if [ "$p" = "registry/owner-overrides.tsv" ] && [ -z "${_chm_vnutri:-}" ] && chistyj_merge_nositelja "$c"; then
+    return 0
+  fi
 
   # ── НОСИТЕЛЬ ПОЛНОМОЧИЯ НЕ САМОАМНИСТИЯЕТСЯ (контракт 228, И5) ──
   # Решение, взятое ИЗ САМОГО registry/owner-overrides.tsv, не снимает защиту с

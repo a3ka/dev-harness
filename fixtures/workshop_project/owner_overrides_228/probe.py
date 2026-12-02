@@ -308,7 +308,7 @@ def carrier_diagnostics(result, offender=None, single=True):
 
 
 def carrier_world(work, mode):
-    """Real --no-ff introduction: side approval never approves the merge."""
+    """Real --no-ff introduction: exact sanctioned side content may inherit."""
     world = work / mode
     base = new_world(world)
     main = git(world, 'symbolic-ref', '--short', 'HEAD')
@@ -333,7 +333,7 @@ def carrier_world(work, mode):
 def merge_carrier(subject, work, mode):
     world, head = carrier_world(work, mode)
     before = (world / CARRIER).read_bytes()
-    offender = head if mode == 'merge-branch-only-carrier' else None
+    offender = None
     results = []
     ok = True
     for opts in ((), ('--oracle',)):
@@ -842,6 +842,8 @@ def cells():
     for kind in ('process', 'prefix', 'mint'):
         for case in MINT_ACTOR_NAMES if kind == 'mint' else ACTOR_NAMES:
             result[f'actor-name:{kind}:{case[0]}'] = lambda s, w, k=kind, c=case: actor_name_cli(s, w, k, c)
+    import inheritance
+    result.update(inheritance.cells(sys.modules[__name__]))
     return result
 
 

@@ -113,6 +113,28 @@ while IFS= read -r owner_c; do
 done <<<"$owner_file_commits"
 '''
     t = replace_once(t, 'docs=0; changes=0; excused=0', authority + '\ndocs=0; changes=0; excused=0')
+    # v+1 changes only the source of merge authority, not the text grammar.
+    start = t.index('  local body line path reason')
+    parser_end = t.index('\n}\n', start) + len('\n}\n')
+    parser = t[start:parser_end]
+    t = t[:start] + '''  charter_text_approval "$c" "$p" && return 0
+  charter_merge_inherits "$c" "$p"
+}
+
+charter_text_approval() {
+  local c="$1" p="$2"
+''' + parser + '\n' + (HERE / 'model/merge_inheritance.sh').read_text() + t[parser_end:]
+    # Reuse the actual 218/228 PR carrier judge, unchanged, for library-seam
+    # cells. The pinned ancestor predates it; do not invent a second judge.
+    current = subprocess.check_output([
+        'git', '-C', str(ROOT), 'show',
+        'b75a19724f3dc37c1bed64d5f90cc151be53ce19:scripts/check_charter.sh',
+    ]).decode()
+    start = current.index('pr_owner_carriers() {')
+    end = current.index('\n}\n', start) + len('\n}\n')
+    refuse = next(line for line in current.splitlines() if line.startswith('pr_refuse() {'))
+    anchor = 'if [ "${CHARTER_LIB:-}" = "1" ]; then'
+    t = replace_once(t, anchor, refuse + '\n' + current[start:end] + '\n' + anchor)
     texts['check_charter'] = t
     t = texts['check_protected']
     t = t[:e] + '''    local owner_rc=0
