@@ -36,6 +36,17 @@ CASES = {
     'carrier-evil-mode': (CARRIER, 'evil-mode', False),
     'carrier-symlink': (CARRIER, 'symlink', True),
     'carrier-evil-symlink': (CARRIER, 'evil-symlink', False),
+    'carrier-clean-both': (CARRIER, 'clean-both', False),
+    'carrier-first-parent-changed': (CARRIER, 'first-parent-changed', False),
+    'carrier-conflict-side-result': (CARRIER, 'conflict-side-result', False),
+    'roadmap-conflict-side-result': ('ROADMAP.md', 'conflict-side-result', False),
+    'carrier-incr': (CARRIER, 'incr', True),
+    'roadmap-incr': ('ROADMAP.md', 'incr', True),
+    'carrier-incr-evil': (CARRIER, 'incr-evil', False),
+    'carrier-library': (CARRIER, 'library', True),
+    'carrier-library-denied': (CARRIER, 'library-denied', False),
+    'carrier-pr-clean': (CARRIER, 'pr-clean', True),
+    'carrier-pr-evil': (CARRIER, 'pr-evil', False),
 }
 
 
@@ -46,6 +57,9 @@ def approval(path, reason='fixture approval', quoted=False):
 
 def world(p, work, name):
     path, variant, allowed = CASES[name]
+    variant = {'incr': 'multiple', 'incr-evil': 'evil',
+               'library': 'one', 'library-denied': 'evil',
+               'pr-clean': 'one', 'pr-evil': 'evil'}.get(variant, variant)
     repo = work / ('inherit-' + name)
     p.new_world(repo)
     if path == CARRIER and variant != 'evil-introduction':
@@ -54,8 +68,9 @@ def world(p, work, name):
         p.put(repo / path, '# Plan\n')
     if variant == 'unrelated-conflict':
         p.put(repo / 'conflict.txt', 'initial\n')
-    if variant == 'clean-both':
-        p.put(repo / path, ''.join(f'line {n}\n' for n in range(20)))
+    if variant in ('clean-both', 'first-parent-changed'):
+        p.put(repo / path, p.registry(p.ROWS[:20]) if path == CARRIER
+              else ''.join(f'line {n}\n' for n in range(20)))
     p.commit(repo, 'fixture setup' + approval(path))
     if path.startswith('plans/'):
         p.git(repo, 'tag', '-a', 'frozen/plans/002/1', '-m', 'fixture plan')
@@ -64,8 +79,9 @@ def world(p, work, name):
     initial = (repo / path).read_bytes() if (repo / path).exists() else b''
     values = [p.registry(p.ROWS[:n]) if path == CARRIER
               else initial + ('side change ' + str(n) + '\n').encode() for n in (1, 2, 3)]
-    if variant == 'clean-both':
-        values[0] = initial.replace(b'line 0\n', b'side first line\n')
+    if variant in ('clean-both', 'first-parent-changed'):
+        values[0] = (p.registry(p.ROWS[1:20]) if path == CARRIER
+                     else initial.replace(b'line 0\n', b'side first line\n'))
     p.git(repo, 'checkout', '-q', '-b', 'side')
     if variant in ('nested', 'nested-approved'):
         p.put(repo / 'side-note.txt', 'side\n')
@@ -107,24 +123,29 @@ def world(p, work, name):
     side = p.git(repo, 'rev-parse', 'HEAD')
     p.git(repo, 'checkout', '-q', main)
     p.put(repo / 'README.md', 'main divergence\n')
-    if variant == 'conflict':
+    if variant in ('conflict', 'conflict-side-result'):
         p.put(repo / path, values[2])
     if variant == 'unrelated-conflict':
         p.put(repo / 'conflict.txt', 'main\n')
-    if variant == 'clean-both':
-        p.put(repo / path, initial.replace(b'line 19\n', b'main last line\n'))
-    first = p.commit(repo, 'main' + (approval(path) if variant in ('conflict', 'clean-both') else '\n'))
-    if variant in ('conflict', 'unrelated-conflict'):
+    if variant in ('clean-both', 'first-parent-changed'):
+        p.put(repo / path, initial + p.registry(p.ROWS[20:21]) if path == CARRIER
+              else initial.replace(b'line 19\n', b'main last line\n'))
+    first = p.commit(repo, 'main' + (approval(path) if variant in (
+        'conflict', 'conflict-side-result', 'clean-both', 'first-parent-changed') else '\n'))
+    if variant in ('conflict', 'conflict-side-result', 'unrelated-conflict'):
         # A real conflicting merge, followed by a manual, third resolution.
         rc, _, _ = p.run(['git', '-C', repo, 'merge', '--no-ff', '--no-commit', 'side'])
         if rc != 1:
             raise RuntimeError('EXPECTED_REAL_MERGE_CONFLICT')
-        if variant == 'conflict':
-            p.put(repo / path, values[1])
+        if variant in ('conflict', 'conflict-side-result'):
+            p.put(repo / path, values[0] if variant == 'conflict-side-result' else values[1])
         else:
             p.put(repo / 'conflict.txt', 'manual noncarrier resolution\n')
     else:
         p.git(repo, 'merge', '--no-ff', '--no-commit', 'side')
+    if variant == 'first-parent-changed':
+        # Isolate first==base: result equals side, although main changed p.
+        p.put(repo / path, values[0])
     if variant in ('evil', 'evil-introduction'):
         p.put(repo / path, values[1])
     elif variant == 'evil-mode':
@@ -148,22 +169,63 @@ def world(p, work, name):
     return repo, head, denied
 
 
+LIBRARY = r'''
+CHARTER_LIB=1 source "$1"
+ROOT="$2"
+g() { git -C "$ROOT" "$@"; }
+fails=0
+bad() { fails=$((fails + 1)); printf '  FAIL %s\n' "$*" >&2; }
+if [ "$5" = pr ]; then
+  PR_MAIN="$(g rev-parse "$3^1")"
+  PR_COMMITS="$(g rev-list --reverse "$3" --not "$PR_MAIN")"
+  pr_owner_carriers
+else
+  razreshil "$3" "$4"
+fi
+'''
+
+
 def exercise(p, subject, work, name):
-    path, _, allowed = CASES[name]
+    path, variant, allowed = CASES[name]
     repo, head, denied = world(p, work, name)
     before = p.git(repo, 'rev-parse', head + '^{tree}')
+    if variant in ('library', 'library-denied', 'pr-clean', 'pr-evil'):
+        (repo / 'tmp').mkdir(exist_ok=True)
+        pr = variant.startswith('pr-')
+        got = p.run(['bash', '-c', LIBRARY, 'inherit-library',
+                     subject / 'scripts/check_charter.sh', repo, head, path,
+                     'pr' if pr else 'approval'], cwd=repo)
+        prefix = ('  FAIL уставной документ изменён без разрешения владельца: '
+                  + path + ' в ' + head[:8]).encode()
+        expected = prefix + b'\n' if pr and not allowed else b''
+        ok = got == (0 if allowed else 1, b'', expected)
+        ok &= p.git(repo, 'rev-parse', 'HEAD') == head
+        ok &= p.git(repo, 'rev-parse', 'HEAD^{tree}') == before
+        return p.check(ok, repr(got))
     observations = []
     ok = True
     # All expectations are in memory before invoking either CLI mode.
     wanted = {s[:8].encode() for s in denied}
     prefix = ('  FAIL уставной документ изменён без разрешения владельца: ' + path + ' в ').encode()
-    for options in ((), ('--oracle',)):
+    cache = work / (name + '.cache')
+    first = p.git(repo, 'rev-parse', head + '^1')
+    incr = variant.startswith('incr')
+    count = p.git(repo, 'rev-list', '--count', first + '..' + head) if incr else None
+    marker = f'incr: check_charter судит {first[:8]}..{head[:8]} ({count} '.encode()
+    for mode in ((), ('--oracle',)):
+        if incr:
+            p.put(cache, first + '\n')
+        options = (*mode, '--incr', str(cache)) if incr else mode
         got = p.cli(subject, repo, 'check_charter', options)
         failures = got[2].splitlines()
         actual = {line[len(prefix):].split(b' ', 1)[0] for line in failures if line.startswith(prefix)}
-        clean = all(not line or line.startswith((b'  ok   ', b'  FAIL ', 'уставных документов: '.encode())) for line in failures)
+        clean = all(not line or line.startswith((b'  ok   ', b'  FAIL ', 'уставных документов: '.encode()))
+                    or incr and line.startswith(marker) for line in failures)
         ok &= got[0] == (0 if allowed else 1) and not got[1] and clean and actual == wanted
         ok &= not allowed or not any(line.startswith(b'  FAIL ') for line in failures)
+        if incr:
+            ok &= any(line.startswith(marker) for line in failures)
+            ok &= cache.read_bytes() == ((head if allowed else first) + '\n').encode()
         ok &= p.git(repo, 'rev-parse', 'HEAD') == head
         ok &= p.git(repo, 'rev-parse', 'HEAD^{tree}') == before
         observations.append(got)
