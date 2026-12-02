@@ -1,6 +1,6 @@
 id	пара	этап	зависит	источник	трек
 082	1	до V-2	-	e46ccf9	CI
-083	1	до V-2	-	docs/owner/2026-10-03-done-i-instrumenty.md#9.2	CI
+083	3	до V-2	-	docs/owner/2026-10-03-done-i-instrumenty.md#9.2	CI
 085	3	до V-2	082	a68156a	git-safety
 084	2	до V-2	-	docs/owner/2026-10-03-done-i-instrumenty.md#10.5	plan-infra
 079	3	до V-2	-	9606609	CI
