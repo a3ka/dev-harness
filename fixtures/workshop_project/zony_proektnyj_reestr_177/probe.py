@@ -110,8 +110,8 @@ def commit(root, message):
     return git(root, 'rev-parse', 'HEAD')
 
 
-def row(sha, path, actor='*', key='check_zones/process'):
-    return f'{key}\t{sha}\t{path}\t{actor}\tR-0330\tnever\n'.encode()
+def row(sha, path, actor='*', key='check_zones/process', until='never'):
+    return f'{key}\t{sha}\t{path}\t{actor}\tR-0330\t{until}\n'.encode()
 
 
 def lookup(subject, root, sha, path, actor='architect', key='check_zones/process'):
@@ -143,13 +143,17 @@ def cache_lookup(subject, root, work, sha, path, cell):
         replacement = work / 'foreign-profile.json'
         put(replacement, profile('Other-project'))
         switch = 'cp "$8" "$ROOT/harness.project.json"; init177 || exit 2;'
-    elif cell == 'api-cache-root':
+    elif cell in ('api-cache-root', 'api-cache-root-repo'):
         second_root = work / 'other-project'
-        shutil.copytree(root, second_root, ignore=shutil.ignore_patterns('.git'))
-        git(second_root, 'init', '-q')
-        commit(second_root, 'independent project root')
-        # Same current repoId, different Git object database: the sanctioned
-        # SHA is unavailable here. Reusing the first root's cached yes is wrong.
+        if cell == 'api-cache-root-repo':
+            # Same immutable history, different current repoId after ROOT/init.
+            shutil.copytree(root, second_root)
+            put(second_root / 'harness.project.json', profile('Other-project'))
+        else:
+            shutil.copytree(root, second_root, ignore=shutil.ignore_patterns('.git'))
+            git(second_root, 'init', '-q')
+            commit(second_root, 'independent project root')
+            # Same current repoId, but the sanctioned SHA is unavailable here.
         switch = 'ROOT="$8"; init177 || exit 2;'
     expected_rcs = [1, 1] if cell == 'api-cache-denied' else [0, 0]
     repeated_query = 2
@@ -219,7 +223,9 @@ def cells():
             'api-sha-case', 'api-actor', 'api-mint', 'api-other-door', 'station-unchanged', 'historical-seven',
             'api-local-conflict', 'api-station-conflict', 'api-unbound', 'api-missing', 'station-cli',
             'cli-foreign', 'api-foreign-newline', 'api-repo-prefix', 'api-repo-newline-exact',
-            'api-cache-repeat', 'api-cache-denied', 'api-cache-profile', 'api-cache-root']
+            'api-cache-repeat', 'api-cache-denied', 'api-cache-profile', 'api-cache-root',
+            'cli-library-link', 'api-library-relative', 'api-cache-root-repo',
+            'api-until-future', 'api-scope-star', 'api-scope-directory']
 
 
 def check_cell(subject, work, cell):
@@ -234,9 +240,31 @@ def check_cell(subject, work, cell):
     actor = 'architect'
     key = 'check_zones/process'
     diag = None
+    extra_sources = []
+    expected_pairs = None
     if cell.startswith('api-cache-'):
         return cache_lookup(subject, root, work, target_sha, target_path, cell)
-    if cell == 'cli-unlisted':
+    if cell == 'cli-library-link':
+        # A file link connects the physical library to a distinct installation.
+        linked = work / 'linked'
+        shutil.copytree(subject, linked)
+        library = linked / 'scripts/lib_owner.sh'
+        library.unlink()
+        library.symlink_to(subject / 'scripts/lib_owner.sh')
+        put(station, b'')
+        extra_sources = [linked / 'registry/owner-overrides.tsv']
+        subject = linked
+        expected, diag = 1, 'коммит вне зоны:'
+        expected_pairs = list(zip(shas, paths))
+    elif cell == 'api-until-future':
+        put(station, row(target_sha, target_path, until='2099-12-31'))
+    elif cell == 'api-scope-star':
+        target_path = 'file'
+        put(station, row(target_sha, '*'))
+    elif cell == 'api-scope-directory':
+        target_path = 'dir/file'
+        put(station, row(target_sha, 'dir/*'))
+    elif cell == 'cli-unlisted':
         put(station, b''.join(data.splitlines(keepends=True)[1:]))
         expected, diag = 1, 'коммит вне зоны:'
     elif cell.startswith('cli-readiness'):
@@ -345,18 +373,37 @@ def check_cell(subject, work, cell):
         if errors:
             return False, 'RESULT_RC: ' + repr(errors)
         return True, 'HISTORICAL_SEVEN=7'
-    before = (git(root, 'rev-parse', 'HEAD'), station.read_bytes() if station.exists() else None, local.read_bytes() if local.exists() else None)
-    got = cli(subject, root) if cell.startswith('cli-') else lookup(subject, root, target_sha, target_path, actor, key)
-    after = (git(root, 'rev-parse', 'HEAD'), station.read_bytes() if station.exists() else None, local.read_bytes() if local.exists() else None)
+    def snapshot():
+        return (git(root, 'rev-parse', 'HEAD'),
+                tuple(p.read_bytes() if p.exists() else None for p in [station, local] + extra_sources))
+
+    before = snapshot()
+    if cell == 'api-library-relative':
+        # Keep the late relative name resolvable in the new cwd as well:
+        # the distinguishing result is the wrong registry, not a missing path.
+        (root / 'scripts').mkdir()
+        code = '''
+source scripts/lib_owner.sh
+cd "$1" || exit 2
+ROOT="$1"
+owner_override_project_init || exit 2
+owner_override_has check_zones/process "$2" "$3" architect
+'''
+        got = run(['bash', '-c', code, 'relative177', root, target_sha, target_path], cwd=subject)
+    else:
+        got = cli(subject, root) if cell.startswith('cli-') else lookup(subject, root, target_sha, target_path, actor, key)
+    after = snapshot()
     if before != after:
         return False, 'SUBJECT_MUTATED_INPUT'
     ok, detail = result(got, expected, diag)
     if ok and cell.startswith('cli-') and diag == 'коммит вне зоны:':
         failures = [x for x in got[2].decode().splitlines() if x.startswith('  FAIL ')]
-        expected_line = f'  FAIL коммит вне зоны: architect {target_sha[:8]} {target_path} — зона автора (объединение всех замороженных): allowed.txt '
-        ok = failures == [expected_line]
+        expected_lines = [
+            f'  FAIL коммит вне зоны: architect {sha[:8]} {path} — зона автора (объединение всех замороженных): allowed.txt '
+            for sha, path in (expected_pairs or [(target_sha, target_path)])]
+        ok = failures == expected_lines
         if not ok:
-            detail = 'RESULT_DIAG: expected exactly target pair; ' + repr(failures)
+            detail = 'RESULT_DIAG: expected exactly target pairs; ' + repr(failures)
     return ok, detail
 
 
