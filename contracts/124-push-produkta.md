@@ -305,6 +305,9 @@ gh в PATH и авторизован. Транспорт — git и gh из PATH
   повтор той же команды — rc 0 «существует». Негативная пара: `--branch main` —
   rc 1 «ветка защищена: main», ref main продукта не изменился.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/016-izoljacija-agenta.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
+
 ## Остаточные риски
 
 - cognitive-only: «дверь вызывает только оркестратор» — механизма нет (тот же

@@ -74,6 +74,10 @@
 
 - К-16 · граница · bash scripts/check_threat_model.sh . contracts/124-push-produkta.md · 0 · 0
 
+Потребители, строки 308–309: добавлены проба зарегистрированного потребителя check_spec_ready и census маппинга для окна frozen/contracts/124/1..HEAD. Способ — канон/инструмент: существующий check_consumers 116; поведение, инварианты и приёмка не меняются.
+
+- К-12 · канон/инструмент · bash scripts/check_consumers.sh . contracts/124-push-produkta.md · 0 · 0
+
 ## Исполненное различение до заморозки
 
 cwd автора: `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t24a596599/m`. Входы копировались в `.a124v2-scratch/world` внутри этой копии: настоящие scripts/, roles/, config/, .omp/agents и config.yml, профиль, CI-реестр и файл guard. Проверяющие инструменты не заменялись. Копии роли и производной изменялись только в этом scratch для предъявления обеих сторон, не в сдаваемых roles/ или .omp/. Ожидание нормы снято до исполнения; сравнение показало TAIL_ONLY true: исходная строка роли с заменой ровно хвоста равна строке ПРОВОДКИ. SHA256 UTF-8 нормы без LF: `a6cc32b0a7f5cf88f199e4059d00b4883bbb19c3fa7491a432620f5ce7150ae4`.
