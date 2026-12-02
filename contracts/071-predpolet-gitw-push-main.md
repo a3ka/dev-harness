@@ -108,8 +108,8 @@ prepare другого предмета проходит до завершени
 Сверка на базе 9189f2a0d04434f0b490ca1bc2bf7eff2f547e0c:
 
 - Сверка `scripts/gitw_preflight_071.sh:187–233`: отвергает detached runtime и omp WT именно по форме; `453–528` создаёт собственный detached check-WT после проверки и удаляет до exec. Этот остаток не получает новый допуск.
-- Сверка `scripts/pre_judge.sh:249–335`: уже проверяет публикацию, manifests и установочный leak-detector; вызывает общий resolver и `--snapshot`, вычисляет `S/runtime/NNN/safe-branch`, при повторе снимает только свой прежний runtime.
-- Сверка `scripts/zamok_predmeta.sh:494–504`: создаёт отдельный detached OBJECT; `1842–1848` пишет внешний START с holder/object/subject/isolated, но `--snapshot` факта создания runtime в учёт не пишет. Один START и похожий путь не удостоверяют конкретную регистрацию runtime; нужен адресный факт успешного prepare в ТОМ ЖЕ `S/uchet.jsonl`, не новый реестр.
+- Сверка `scripts/pre_judge.sh:239,249–335`: принимает `wip/[0-9]{3}/[^/]+` при существующей опубликованной Git-ветке; автор не ограничен ASCII, `+` и другие допустимые Git-символы штатны. `safe-branch` — побайтовый `tr -c 'A-Za-z0-9._-' '_'`, не алфавит допуска. Уже проверяет публикацию, manifests и установочный leak-detector; вызывает общий resolver и `--snapshot`, при повторе снимает только свой прежний runtime.
+- Сверка `scripts/zamok_predmeta.sh:494–504`: создаёт отдельный detached OBJECT; `1842–1848` пишет внешний START с holder/object/subject/isolated, но `--snapshot` факта создания runtime в учёт не пишет. Один START и похожий путь не удостоверяют экземпляр регистрации. Git при штатном remove/add повторно использует путь и имя admin-каталога, но удаляет содержимое прежней регистрации; нужен адресный факт успешного prepare в ТОМ ЖЕ `S/uchet.jsonl`, связанный с её экземпляром, не новый реестр.
 - Сверка `scripts/judges_policy.py:168–220`: уже требует собственной копии судьи с HEAD=OBJECT и веткой wip/NNN/роль. Не менять эту политику, использовать её форму для isolated-ветви.
 - Сверка `.omp-isolation-owner.json` вне m: несёт pid/id/startToken; 037 связывает id с sessionName, НЕ sessionId. М1 037 требует .git-каталог и единственный WT и потому НЕ является готовым допуском linked-WT: переиспользуется внешний owner-факт, не весь предикат 037.
 - Учёт 140 — `S/uchet.jsonl`, замки — `S/zamki`; для omp сессии корень состояния выводится из раскладки `/zones/` (`spawn-guard.ts`), не из маркера внутри гостевого m. START сопоставляется литерально с owner.id, repoId, subject, ролью и OBJECT; pid/startToken сверяются с живым `/proc`.
@@ -120,9 +120,9 @@ prepare другого предмета проходит до завершени
 
 ## v3: Frontier допуска
 
-1. **Только чтение существующих START и имён runtime.** Цена минимальна, но START фиксирует спавн/пару доставки, а `--snapshot` не фиксирует регистрацию runtime. Произвольный detached на похожем пути неотличим. Отклонено: боль мусорных WT 071 возвращается; ловец — отрицательная Git-клетка без prepare-факта.
-2. **Успешный prepare в существующем внешнем учёте + внешний owner/START для isolated (выбрано).** Проверка в прежней ноге (4); отсутствие/нечитаемость/несовпадение фактов — отказ. Цена — один атомарный append prepare и один read-only resolver происхождения, без нового реестра. Причины выбора: фиксирует реальное создание вместо маски; сохраняет OBJECT и все последующие чеки; не требует удаления чужого WT или глобального окна. Остаток — доверие писателю внешнего state/owner и Git metadata; ловцы — страж записи, adversary/reviewer и CI.
-3. **Записывать удостоверение в Git worktree lock-reason.** Внешняя относительно runtime регистрация пригодна как источник, но потребует менять lock/unlock lifecycle каждого prepare/cleanup и разбирать чужие причины блокировки. Отклонено: расширяет жизненный цикл без измеренной нужды; ловец чужих/остаточных WT — прежняя нога (4).
+1. **Только существующие START, путь и OBJECT.** Минимальная цена; измеренный К-08: штатные remove/add того же пути/OBJECT проходят прежнюю модель и двигают получателя. Отклонено; ловец — адресная клетка замены регистрации.
+2. **Nonce экземпляра в Git admin-каталоге + успешный prepare в прежнем внешнем учёте (выбрано).** После snapshot настоящий prepare генерирует случайные 32 байта, пишет 64 lowercase hex и LF в `runtime-prepare-071.nonce` в admin-каталоге именно этой linked-регистрации, затем атомарно добавляет JSONL-факт в существующий учёт. Цена — один файл регистрации, append и read-only resolver; нового реестра/lock lifecycle нет. Три основания: remove удаляет nonce даже при повторении admin-id; независимость от inode reuse/точности часов; `--snapshot`, START и носитель не меняются. Запись nonce или ledger не удалась — успех prepare не выдаётся. Остаток — single-uid подделка доверенных metadata; ловцы — страж записи, adversary/reviewer и CI.
+3. **birth/ctime/inode `gitdir` регистрации.** Цена — stat вместо nonce; birthtime не везде доступен, inode переиспользуется, ctime зависит от ФС/точности и служебных изменений. Не даёт переносимого канона экземпляра после remove/add. Отклонено без изменения требования; ловец — реальная Git-клетка повторной регистрации, а не утверждение уникальности inode.
 
 Land только читает происхождение и не убирает судейские WT. Prepare обслуживает
 только свой прежний runtime; независимый prepare не ждёт завершения чужого.
@@ -178,18 +178,29 @@ Land только читает происхождение и не убирает
    внутри runtime сами по себе не доказательство.
 
    **Runtime:** успешный настоящий `pre_judge prepare` после прежних проверок
-   и создания snapshot добавляет одну JSONL-запись `RUNTIME_PREPARE_071` в
-   существующий внешний `S/uchet.jsonl`, до возврата успеха. Поля —
-   t, repoCommonDir, subjectId, branch, object, worktree; канон —
-   `fixtures/gitw_predpolet/provenance_071.schema.json` ($defs.prepare).
-   Запись — атомарный append одной строки, не START/RELEASE и не новый реестр;
-   ошибка записи не выдаёт успех prepare. Resolver допуска проверяет последнюю
-   запись точного canonical пути и совпадение common-dir, предмета, ветки,
-   `S/runtime/NNN/safe-branch`, detached и HEAD=записанный canonical OBJECT.
-   S — locator из пути, не санкция; он строго вне основного и проверяемого WT.
-   Старый runtime без факта не усыновляется по имени: отказ; собственный
-   повторный prepare создаёт свой факт после обычных проверок, без переснятия
-   красной дельты. `--snapshot`, исходный START и ветка носителя не меняются.
+   и создания snapshot связывает факт с ЭКЗЕМПЛЯРОМ созданной Git-регистрации:
+   записывает случайный nonce по выбранному Frontier и добавляет одну JSONL-запись
+   `RUNTIME_PREPARE_071` в существующий внешний `S/uchet.jsonl` до успеха.
+   Поля — t, repoCommonDir, subjectId, branch, object, worktree,
+   registrationNonce; канон — `fixtures/gitw_predpolet/provenance_071.schema.json`
+   ($defs.prepare). Branch имеет форму `wip/[0-9]{3}/[^/]+`, а допустимость
+   Git проверяется настоящим `git check-ref-format "refs/heads/$branch"`:
+   все ветки, принимаемые prepare в границе 172, представимы, включая не-ASCII
+   и `+`; одно имя допуска не даёт. Запись — атомарный append одной строки,
+   не START/RELEASE и не новый реестр; ошибка записи nonce/факта не выдаёт успех.
+   Resolver проверяет последнюю запись точного canonical пути, common-dir,
+   предмет, ветку, `S/runtime/NNN/safe-branch` (побайтовый tr prepare),
+   detached и HEAD=записанный canonical OBJECT. Через настоящий Git
+   `rev-parse --absolute-git-dir` находит актуальную linked-регистрацию
+   непосредственно под `<common-dir>/worktrees/`; её файл
+   `runtime-prepare-071.nonce` — не симлинк, содержит ровно 64 lowercase hex
+   и LF и буквально равен registrationNonce + LF. Файл внутри runtime-корня
+   не свидетельство. Отсутствие/несовпадение nonce, включая штатную замену
+   регистрации remove/add на том же пути/OBJECT, даёт именованный отказ выше.
+   S — locator, не санкция; он строго вне основного и проверяемого WT.
+   Старый runtime без факта/nonce не усыновляется: отказ; собственный повторный
+   prepare создаёт свой факт после обычных проверок без переснятия красной дельты.
+   `--snapshot`, исходный START и ветка носителя не меняются.
 
    **Isolated omp:** внешний `<dirname(m)>/.omp-isolation-owner.json` сверяется
    с живым pid/startToken `/proc` и соответствующим START существующего
@@ -224,7 +235,7 @@ Land только читает происхождение и не убирает
 - точки с запятой и забытый ручной чеклист: отказ механический, до exec, получатель не тронут;
 - деградацию чек-ключей в отправляемом дереве: один–три из четырёх → отказ «чек-ключи не полностью»;
 - несудимое покрытие main: push без refspec, src без явного dst при текущей ветке ≠ main, глоб в refspec, неразбираемый флаг → именованный отказ fail-closed ДО отправки, а не вывод из защиты.
-- неподтверждённое происхождение WT: внешние prepare/owner/START-факты сверяются с Git identity и OBJECT; один путь или маркер допуска не даёт.
+- неподтверждённое происхождение WT: внешние prepare/owner/START-факты сверяются с Git identity и OBJECT; runtime-факт связан nonce с экземпляром актуальной регистрации, штатный remove/add того же пути/OBJECT отказывается; один путь, имя ветки или runtime-маркер допуска не даёт.
 НЕ ЗАЩИЩАЕТ:
 - злонамеренный оператор: правка scripts/gitw, подмена env-ручек, удаление package.json из дерева (ноль ключей = именованный пропуск) — ловец check_zones/check_charter/CI пост-фактум;
 - теги вне пространств frozen/*|done/* (id/*, иные) — вне слова владельца;
@@ -310,11 +321,11 @@ check_no_leak и ci_klass. Честная модель меняет только
 ПЕРЕСЕЧЕНИЕ implementer: package.json — 011 architect-зона (историческая заявка; общий носитель ключей с ci.yml): дельта — один ключ check:gitw-predpolet-family-selftest, значение = команде шага (прецедент 070: check:github-token-family-selftest)
 ПЕРЕСЕЧЕНИЕ implementer: package.json — 015 architect-зона (историческая заявка): та же дельта одним ключом
 ПЕРЕСЕЧЕНИЕ implementer: scripts/gitw_preflight_071.sh — 087 меняется только WT-допуск; настоящий ci_klass vorota, порядок и отказы кодового хеша сохраняются.
-ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 140 только фиксация успешного runtime prepare во внешнем учёте; общий resolver, detached OBJECT, исходный START и носитель не меняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 140 только фиксация успешного runtime prepare во внешнем учёте и nonce созданной Git-регистрации; общий resolver, detached OBJECT, исходный START и носитель не меняются.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 172 прежние публикация, внешний state, ожидание manifests, ff/verdict/archive и собственный runtime lifecycle сохраняются.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 185 установочный leak-detector сохраняется; его отказ не обходит новый producer.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 229 judgeSetup/политика и собственная judge-ветка сохраняются.
-ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 235 ровно одно изменение: append RUNTIME_PREPARE_071 после успешного prepare; closure-допуск и его порядок не меняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 235 ровно одно изменение: удостоверение успешного prepare (nonce регистрации + append RUNTIME_PREPARE_071); closure-допуск и его порядок не меняются.
 
 Новые schema/helper в scripts — реализация после freeze, schema побайтово
 из fixture-канона. Чужие роли и детектор не раздаются. Старые ЗОНА и
@@ -338,8 +349,8 @@ check_no_leak и ci_klass. Честная модель меняет только
   `ЗОНА implementer: scripts/ci_klass.sh scripts/ci_vesa.sh scripts/check_ci_gate.sh scripts/gitw_preflight_071.sh scripts/run_ci_lane.sh scripts/gen_ci_steps.sh scripts/verify_ci_parity.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt`
 
 Это цитаты источников, не дополнительная раздача 071. Ровно такое изменение
-pre_judge во всех пересечениях выше: append успешного prepare-факта по
-инварианту 6. scripts/zamok_predmeta.sh (140/235) не меняется и не раздаётся:
+pre_judge во всех пересечениях выше: nonce созданной регистрации и append
+успешного prepare-факта по инварианту 6. scripts/zamok_predmeta.sh (140/235) не меняется и не раздаётся:
 его существующие resolver/--snapshot и START остаются источниками фактов.
 
 NABLIUDENIA_ARCHITECT.md — вне зон 071 начиная с v2.1, слово владельца 2026-10-01 (вечер) дословно: «NABLIUDENIA_ARCHITECT.md — НЕ в ЗОНА-строках architect новых контрактов, начиная с 071 v2 / 072 v2. check_staged (016) тогда сам откажет архитектору в записи — механизм уже есть. А-записи architect передаёт текстом в отчёте; номер и запись — оркестратор, учётным маршрутом, по живому дереву. Без нового кода.» Записи А-317 уже в дереве легально; прежняя заявка пересечения с 015 implementer-зоной двойного владения (landed-миграция заголовков) снята
@@ -476,6 +487,16 @@ check_provodka не вызывает, связывающий прогон жив
   произвольный detached, чужой common-dir, неверный OBJECT, отсутствующее
   подтверждение, бесхозный check-WT и wip вне WTROOT дают rc 1 предполёта
   с именем WT и неподвижным получателем; сама батарея на честных отказах rc 0.
+- Дано: настоящий prepare любой допустимой ветки в границе 172, включая
+  `+`, Unicode и прочие Git-символы; когда: тот же адресный слой; тогда после
+  реализации rc 0 с receiver_advanced=True. Пара: недопустимая Git-ветка
+  или ветка вне формы prepare не даёт допуска, реальный prepare отказывает rc 1.
+- Дано: успешный prepare; затем настоящий `git worktree remove --force`
+  и `git worktree add --detach` того же пути/OBJECT без правки учёта;
+  когда: тот же адресный слой; тогда rc 0 батареи с rc 1 предполёта,
+  «посторонний worktree:», receiver_advanced=False. Честный сосед — исходный
+  runtime того же prepare: rc 0 предполёта и receiver_advanced=True.
+  Отдельно проверяются несовпадение nonce и маркер из записываемого runtime.
 - Дано: допущенный runtime плюс нарушение отдельной оставшейся ноги;
   когда: тот же адресный слой; тогда после реализации rc 0 с наблюдённым
   отказом каждой ноги по отдельности: frozen/done-теги, land PR-CI,
@@ -487,8 +508,9 @@ check_provodka не вызывает, связывающий прогон жив
   `bash scripts/check_precision_gate.sh . contracts/071-predpolet-gitw-push-main.md`,
   `bash scripts/check_provodka.sh --grammar . contracts/071-predpolet-gitw-push-main.md`,
   `bash scripts/check_consumers.sh . contracts/071-predpolet-gitw-push-main.md`;
-  тогда rc 0 каждый. Тяжёлые pre_critic и check_sdacha --run — оркестратором
-  в двух клонах перед critic, не автором этой пачки.
+  тогда rc 0 каждый. До critic автор последовательно предъявляет
+  `bash scripts/pre_critic.sh --repo . contracts/071-predpolet-gitw-push-main.md`
+  и `bash scripts/check_sdacha.sh . contracts/071-predpolet-gitw-push-main.md --run` rc 0.
 - Дано: реализация и существующая CI-проводка; когда:
   `bash scripts/check_provodka.sh . contracts/071-predpolet-gitw-push-main.md`;
   тогда rc 0 до done; CI на точном кодовом дереве обязателен.
