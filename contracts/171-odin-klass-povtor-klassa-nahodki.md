@@ -1,4 +1,4 @@
-# Контракт 171 — ODIN-KLASS
+# Контракт 171 — ODIN-KLASS, v2
 
 КЛАСС ЗАДАЧИ: кодовый — контракт и красная батарея; production после заморозки.
 КЛАСС РИСКА: обычный — процессный учёт; права БД, авторизация продукта, деньги, ПД/health, согласия и юридические действия не затронуты.
@@ -6,6 +6,7 @@
 АРХИТЕКТУРА: н/п — продуктовой модели нет.
 КОНТЕКСТ: R-0308/R-0310, затравка из wip-234-architect: «второй предмет с тем же классом — стоп и арбитраж» и сигнал отставания, без большой стройки. Измерение консультанта в затравке: К-06 в 232/233/234, четыре вариации в трёх предметах; отставание 120 → 167. Это измерение источника, не собственный пересъём проектов. База aaf59bc7b64e9016a60bee0dc04877386c5dca72.
 КОНТЕКСТ: обещание — отказ следующего суда после записанного повтора, не предсказание будущих дефектов. Наблюдение — rc/полный вывод CLI, неизменность HEAD/ledger; табло — число Git и порог профиля. Frozen 192/193/208 и бюджет 229 сохраняются: новый отказ между предметами не ужесточает кап кругов.
+КОНТЕКСТ: v2 — слово владельца R-0480/V-0082: политика исторических карт без смены грамматики 193/204. Н-1 reviewer 171 (`verdicts/review/contracts-171-impl-v1.md`, accept fee44c613) и разбор `/tmp/dev-harness-verify/consult171r-report.md`: на TOP171' 814e38750c06035de5c7ca020b002066a4226e69 обе копии ledger останавливают новые суды rc 2 KARTA_INVALID. Обещание v2 — пропуск целой карты с адресным предупреждением, не сброс state/истории и не угадывание классов. Наблюдение — rc, оба потока, HEAD/ledger; карта новых вердиктов по-прежнему судится 193/204.
 СДАЧА: fixtures/workshop_project/klass_nahodki_171/SDACHA.md
 
 ## Существующее
@@ -14,6 +15,7 @@
 | --- | --- |
 | `roles/critic.md` §Быстрый-процесс, кап и §Остановка; 192/1 | Бюджет одного предмета, не повтор класса между предметами; раздел не правится. |
 | `scripts/lib_karta_sdachi.sh`, 193/3 | Готовые `karta_proverit`, раскрытие ссылок по committed-фазе; ключи действительно К-01…К-17, статусы чисто/блок/н/п. Второго разбора карты нет. |
+| `scripts/lib_klass_nahodki.py` на TOP171' | Реализованный общий helper и три подключённые двери v1; ошибка карты пока поднимается как KARTA_INVALID. Меняется только политика этой ошибки, не источники START/committed FAIL и не остальные отказы. |
 | `scripts/pre_critic.sh`, `scripts/pre_judge.sh prepare` | Ранние двери; prepare уже получает repo/state. Добавить вызов единого расчёта. |
 | `scripts/zamok_predmeta.sh`, 208/1 | Обязательный вход ядра --sudit; START уже несёт repoId/subjectId/holder/rol/OBJECT, `verdict_sessii` доказывает committed-вердикт. D11/SANKCIJA разрешают повтор роли/OBJECT, SLOVO — лимит группы, не класс. |
 | `ops/server/user/orch-tablo`, `scripts/profile_resolver.sh` | Табло refs/PR есть, порога отставания нет; существующий resolver доставляет repoId/workflowPaths и новый числовой ключ через проектный слой. |
@@ -34,9 +36,10 @@
 1. Повтор = класс `блок` раскрытой карты committed FAIL судьи в **двух различных subjectId** одного SOST/repoId. Коммит автора роли совпадает с START holder/rol/subjectId/OBJECT; пути берутся через resolver. Рабочий текст, accept, чисто/н/п, упоминание вне секции, чужой repo/state и два вызова/две фазы одного предмета не создают повтор. Отсутствующая карта не классифицируется догадкой; её обязательность остаётся у 192/193.
 2. Незакрытый повтор → helper, pre_critic с `--sostojanie`, prepare и --sudit отказывают новым critic/adversary/reviewer во всех предметах scope **до START/замков**, rc 1, точная самостоятельная строка `ОТКАЗ: ODIN_KLASS К-06` (несколько ключей — сортировка, запятая). Ledger/HEAD неизменны. Arbiter и рабочие роли не блокируются. В prepare новый `--role` (штатный алфавит, default critic) открывает arbiter. Standalone pre_critic без state проверяет форму, не разрешает живой спавн: обязательный --sudit остаётся последней дверью.
 3. Одна committed-запись **автора arbiter** с буквальными scope/repoId/class и двумя SHA действительных FAIL разных subjectId снимает отказ этого класса до конца scope. Порядок SHA неважен. Чужие автор/класс/scope/доказательства, незакоммиченный текст, SANKCIJA/SLOVO не снимают его. Новый FAIL того же предмета не стирает старые доказательства. Содержание устранения причины cognitive-only, ловцы arbiter/reviewer.
-4. Ошибка Git/профиля/state/ledger/карты/записи → rc 2 `NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE …`, не обвинение в повторе. Удостоверенное отсутствие ledger в существующем state = нет START. В батарее crash/таймаут/ошибка носителя → rc 2, не поимка мутанта.
+4. Ошибка Git/профиля/state/ledger/арбитражной записи → rc 2 `NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE …`, не обвинение в повторе. В частности: недоступный Git/нечитаемый объект или история; отказ резолвера/невалидный JSON профиля/отсутствие требуемого поля; несуществующий или нечитаемый state; ошибка чтения/JSON ledger; ошибка JSON или JSON Schema committed-записи арбитра; недоступность/таймаут инструмента карты. Удостоверенное отсутствие ledger в существующем state = нет START. В батарее crash/таймаут/ошибка носителя → rc 2, не поимка мутанта.
 5. `git.behindWarningCommits` — необязательное целое ≥0, boolean запрещён; repo-поле перекрывает defaults проекта, отсутствие обоих отключает только сигнал. Стартовое станционное 50 — в registry/harness-project.json, не в коде. Прочие неизвестные ключи сохраняют М-0. Git считает `rev-list --count B..origin/main`, не ahead/возраст: fact > limit → `ОТСТАВАНИЕ B: fact > limit`, равенство/ниже → строки нет; недоступность не становится нулём. Расчёт не fetch/rebase/merge.
 6. `python3 ops/server/user/orch-tablo --behind --repo R --branch B` и обычный показ станционных refs используют один расчёт. Проекты вызывают шов установленного ядра на своём репо/профиле; копий правила нет. Обновление рабочей линии после done до следующей пачки — role-норма, не автоматический рестэк/frozen-retag.
+7. **Политика исторических карт.** «Карта вне грамматики» — отказ штатного `karta_proverit` по содержимому committed-карты, включая карту с нулём строк (`- К-…`), ссылку на отсутствующий вызов, расширенный статус `чисто по …` и фразу вместо статуса. Такая карта пропускается **целиком**, ни один её класс не угадывается и не учитывается (в том числе строки `блок` до ошибки). На месте пропуска, до обработки следующей карты и до итогового ODIN_KLASS, helper пишет в stderr самостоятельную строку `ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED <JSON>\n`. JSON — UTF-8, ровно поля `commit`, `path`, `reason` в этом порядке, компактные разделители `,`/`:`, без ASCII-экранирования Unicode; значения — полный SHA коммита, repo-relative путь и stdout штатного парсера после `strip()`. Переводы строк/кавычки в значениях экранируются JSON, запись остаётся одной строкой. На каждую пропущенную пару коммит/путь — своё предупреждение. Из-за пропуска stdout и итоговый rc не меняются: без иного повтора rc 0/stdout пуст; при действительном повторе по остальным картам rc 1 и прежняя строка `ОТКАЗ: ODIN_KLASS …` после предупреждений. Это не амнистия ошибок И4 и не изменение грамматики 193/204; arbiter по-прежнему rc 0 без обхода карт и предупреждений.
 
 ## Батарея и приёмка
 
@@ -45,7 +48,7 @@ Reference материализует pinned-двери с минимальной
 
 Конформные миры: настоящий Git, committed-судьи, START, профильные пути, грамматика существующей карты. Контрпример валиден при инвариантности к значениям и расхождении на таком входе. Форматные негативы отдельны. Ожидания rc/обоих потоков/HEAD/ledger снимаются в память до субъекта. Каждый мутант обязан красить свою клетку именно своей причиной; чужой отказ не засчитывается.
 
-- До реализации `W --repo .` → rc 1, именованные CAPABILITY_ABSENT/несовпадения настоящих дверей; после → rc 0, KRASNYE=0.
+- На TOP171' `W --repo .` → rc 1: только новые несовпадения политики исторических карт; все прежние клетки зелёные. После реализации v2 → rc 0, KRASNYE=0. Ошибки И4 остаются ожидаемым rc 2, не пропускаются.
 - Честный контроль `W --model` → rc 0, KRASNYE=0: повтор/неповтор, роли, repo/session, профильный путь проекта, верный/ложный арбитраж, три настоящих входа, Git-порог. prepare-arbiter доказывает продолжение до прежней VETKA_NET_LOKALNO, не полный lifecycle prepare.
 - Обманные операции `W --stabs` → rc 0, ZHIVYH=0, отдельное предъявление каждой связи и точная RESULT_RC/RESULT_DIAG/RESULT_STDOUT. Честные пары: один предмет/чисто/accept/другая сессия/arbiter/верная запись/равенство порогу.
 - Каталог `W --catalog` → rc 0, непустые уникальные клетки/связи; `W --sintaksis` → rc 0, Python AST, bash -n, pinned shellcheck обёртки; bash -n материализованных shell-дверей. Унаследованный lint не переписывается.
@@ -53,6 +56,24 @@ Reference материализует pinned-двери с минимальной
 - После реализации собственные действующие батареи 193/208/229 --repo → rc 0 без переписывания чужих клеток; D9/D11/accept/карта и предупреждающий бюджет сохраняются.
 - Orchestrator подключает CI selftest: --model/--stabs/--catalog/--sintaksis, после реализации также --repo .; `bash scripts/gen_ci_steps.sh --check`, `bash scripts/check_provodka.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md` → rc 0 после подключения.
 - До done: установленное ядро в станции/mob/back/agent; повтор двух одноразовых предметов → отказ critic/reviewer; arbiter → одна committed-запись → снят только ODIN_KLASS; свой порог табло и обновление после done. Orchestrator прикладывает команды/rc/START/commit к review. Локальная модель не выдаётся за этот rollout.
+- Кандидат v2 перед установкой: на копиях ledger обеих станций выполнить команды ниже; итоговая готовность — helper всех ролей rc 0 на обеих копиях, адресные предупреждения вместо KARTA_INVALID. Промежуточный rc 1 `ODIN_KLASS` допустим, требует одного arbiter по двум committed FAIL, а не нового critic; rc 2 недопустим. Копия имеет другой realpath/scope: её результат не доказывает снятие отказа записью для живой станции. Перед cutover orchestrator отдельно сверяет кандидата readonly на настоящем scope, без ротации/редактирования ledger.
+
+`K` — абсолютный корень кандидата, `T` — новый scratch внутри его изолированной копии; команды выполняет orchestrator после реализации (не постоянная батарея, не пустой SOST):
+
+```bash
+mkdir "$T"
+cp -R /tmp/dev-harness-verify/Consult171r/tmp/state-original "$T/state-station2"
+cp -R /tmp/dev-harness-verify/Consult171r/tmp/state-station1 "$T/state-station1"
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station2" --role critic
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station2" --role adversary
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station2" --role reviewer
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station2" --role arbiter
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station1" --role critic
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station1" --role adversary
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station1" --role reviewer
+python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-station1" --role arbiter
+```
+
 
 ## Модель угроз
 
@@ -64,6 +85,7 @@ Reference материализует pinned-двери с минимальной
 
 НЕ ЗАЩИЩАЕТ:
 - От неверной классификации судьёй/необязательной отсутствующей карты: cognitive-only; ловцы 192/193, reviewer/arbiter.
+- От потери классификации пропущенной исторической карты: разрешённая R-0480/V-0082 граница; ловцы orchestrator/reviewer по адресным предупреждениям и 193/204 на новых вердиктах.
 - От внешнего запуска LLM мимо ядра/подмены доверенных Git/PATH/state/авторства одним uid: прежняя граница, ловцы стражи/изоляция/reviewer.
 - От двух уже начавшихся судов до второго committed FAIL: ловцы замок/оркестратор, не отмена запущенных.
 - От непослушания роли обновлению/решению арбитра: cognitive-only, ловцы журнал обменов/reviewer. Окна истории/экраны — другие предметы.
@@ -243,6 +265,14 @@ Reference материализует pinned-двери с минимальной
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 237 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: ops/server/user/orch-tablo — 234 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: roles/orchestrator.md — 237 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 235 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/profile_resolver.sh — 234 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 233 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 234 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 235 дельта 171, прочее сохранено.
 
 ## Подключение
 
