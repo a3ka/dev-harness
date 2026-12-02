@@ -395,7 +395,7 @@ if [ "$MODE" = 'verdict' ]; then
   printf '%s' "$head_branch" | grep -Eq '^wip/[0-9]{3}/(critic|adversary|reviewer|arbiter)$' \
     || refuse NE_SUDJSKAJA_VETKA "ветка '${head_branch:-отсоединённый HEAD}' не судейская"
 
-  # 232: subject obligation and effective path precede any content judgment.
+  # 232: effective paths precede the OR of subject, HEAD and working map.
   if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
     map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
     # 996's absent-profile layout is also used by the minimal 172 installation.
@@ -453,6 +453,15 @@ if [ "$MODE" = 'verdict' ]; then
         esac
       done
     done
+    # A standalone working heading is sufficient, never necessary.
+    grep -q '^## Карта классов$' -- "$R/$VREL"
+    map_rc=$?
+    case "$map_rc" in
+      0) karta_predmet=1 ;;
+      1) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан" ;;
+    esac
+
     if [ "$karta_predmet" -eq 1 ]; then
     if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
       refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"

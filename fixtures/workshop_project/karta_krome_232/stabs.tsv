@@ -83,3 +83,14 @@ st44-branch-and-verdict	pj-cross-unstaged
 st44-branch-and-verdict	pj-cross-staged
 st45-subject-error-absent	pj-subject-court-only
 st45-subject-error-absent	pj-subject-file-only
+st46-no-working-heading	pj-working-new-invalid
+st46-no-working-heading	pj-working-new-invalid-staged
+st46-no-working-heading	pj-working-head-invalid
+st46-no-working-heading	pj-working-effective-invalid
+st46-no-working-heading	pj-working-reviewer-invalid
+st47-working-heading-only	pj-required-missing
+st47-working-heading-only	pj-head-obligation
+st48-heading-substring	pj-working-paragraph
+st49-working-read-error-absent	pj-working-read-error
+st50-mapless-overreach	pj-working-new-mapless
+st50-mapless-overreach	pj-working-head-mapless

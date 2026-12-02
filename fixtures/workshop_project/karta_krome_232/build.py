@@ -59,7 +59,16 @@ else
 else
     spisok="$(karta_proverit "$telo" "$ROOT" "$VERDICT")" || otkaz "$VERDICT: $spisok"
 fi''')
-    gate = '''  # 232: subject obligation and effective path precede any content judgment.
+    working_leg = '''    # A standalone working heading is sufficient, never necessary.
+    grep -q '^## Карта классов$' -- "$R/$VREL"
+    map_rc=$?
+    case "$map_rc" in
+      0) karta_predmet=1 ;;
+      1) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан" ;;
+    esac
+'''
+    gate = '''  # 232: effective paths precede the OR of subject, HEAD and working map.
   if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
     map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
     # 996's absent-profile layout is also used by the minimal 172 installation.
@@ -117,6 +126,7 @@ fi''')
         esac
       done
     done
+''' + working_leg + '''
     # Existing HEAD obligation survives removal of the working section.
     if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then
       map_head="$(git -C "$R" cat-file -p "HEAD:$VREL")" \\
@@ -311,6 +321,24 @@ fi''')
              '    map_subjects=("$map_file_subject" "$map_court_subject")\n'
              '    if [ -z "$map_file_subject" ] || [ -z "$map_court_subject" ]; then map_subjects=(); fi'),
              ['pj-subject-court-only', 'pj-subject-file-only'])
+    mutation('st46-no-working-heading', 'pre_judge.sh', replace(pj, working_leg, ''),
+             ['pj-working-new-invalid', 'pj-working-new-invalid-staged',
+              'pj-working-head-invalid', 'pj-working-effective-invalid',
+              'pj-working-reviewer-invalid'])
+    mutation('st47-working-heading-only', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then',
+             "    if grep -q '^## Карта классов$' -- \"$R/$VREL\"; then"),
+             ['pj-required-missing', 'pj-head-obligation'])
+    mutation('st48-heading-substring', 'pre_judge.sh', replace(pj, working_leg,
+             working_leg.replace("'^## Карта классов$'", "'## Карта классов'")),
+             ['pj-working-paragraph'])
+    mutation('st49-working-read-error-absent', 'pre_judge.sh', replace(pj, working_leg,
+             working_leg.replace('      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан" ;;',
+                                 '      *) : ;;')),
+             ['pj-working-read-error'])
+    mutation('st50-mapless-overreach', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then', '    if true; then'),
+             ['pj-working-new-mapless', 'pj-working-head-mapless'])
     # Schema case weakening must accompany the identity mutation to expose the
     # actual acceptance path; otherwise the grammar rejects before comparison.
     weakened = json.loads(schema)

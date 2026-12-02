@@ -113,7 +113,7 @@ for separator_name, separator in (('lf', '\n'), ('cr', '\r'), ('crlf', '\r\n'), 
                 spec['detail'] = 'KARTA_REGISTRY_INVALID:'
         CASES['registry-' + separator_name + '-' + seam] = spec
 
-# Adv232c: obligation comes from the subject, never a self-declared section.
+# Adv232c: subject obligation survives removal of a self-declared section.
 for variant, heading in (
         ('missing', ''), ('trailing', '## Карта классов '),
         ('case', '## карта классов'), ('nbsp', '##\u00a0Карта классов'),
@@ -135,7 +135,7 @@ CASES.update({
     'pj-unreadable': dict(pj=True, unreadable=True,
         rc=1, reason='KARTA_NE_SHTATNA'),
     'pj-grep-error': dict(pj=True, legacy=True, replace=True, grep_error=True, status='недопустимо',
-        rc=1, reason='KARTA_NE_SHTATNA'),
+        rc=1, reason='KARTA_NE_SHTATNA', detail='HEAD не прочитан'),
     'pj-head-obligation': dict(pj=True, legacy=True, replace=True, heading='',
         rc=1, reason='KARTA_NE_SHTATNA'),
     'pj-effective-honest': dict(pj=True, profile=True),
@@ -169,6 +169,38 @@ CASES.update({
     'pj-cross-effective-missing': dict(pj=True, profile=True, branch_subject='140',
         heading='', sdacha=True, rc=1, reason='KARTA_NE_SHTATNA', detail='без раздела'),
 })
+
+# Arbitration b2: same operation/path, no SDACHA and no historical map.
+# Each staged cell starts from raw bytes identical to its unstaged neighbor.
+for prior in ('new', 'head'):
+    for contents in ('invalid', 'honest', 'mapless'):
+        for staged in (False, True):
+            spec = dict(pj=True, legacy=True, branch_subject='232',
+                        working_case=contents, legacy_head=(prior == 'head'),
+                        staged=staged, explicit_map_rc=0 if contents == 'honest' else 1)
+            if contents == 'invalid':
+                spec.update(rc=1, reason='KARTA_NE_SHTATNA', detail='статус вне алфавита')
+            elif contents == 'honest':
+                spec['commit_equivalence'] = True
+                # Until add, the existing raw-byte check refuses a tracked
+                # replacement whose old index bytes differ from the new map.
+                if prior == 'head' and not staged:
+                    spec.update(rc=1, reason='KARTA_NE_SHTATNA', detail='индекс отличается от --file')
+            CASES['pj-working-' + prior + '-' + contents + ('-staged' if staged else '')] = spec
+for placement, extra in (('effective', dict(profile=True)), ('reviewer', dict(role='reviewer'))):
+    for contents in ('invalid', 'honest'):
+        spec = dict(pj=True, legacy=True, branch_subject='232', working_case=contents,
+                    explicit_map_rc=0 if contents == 'honest' else 1, **extra)
+        if contents == 'invalid':
+            spec.update(rc=1, reason='KARTA_NE_SHTATNA', detail='статус вне алфавита')
+        else:
+            spec['commit_equivalence'] = True
+        CASES['pj-working-' + placement + '-' + contents] = spec
+CASES['pj-working-paragraph'] = dict(
+    pj=True, legacy=True, branch_subject='232', working_case='paragraph', explicit_map_rc=1)
+CASES['pj-working-read-error'] = dict(
+    pj=True, legacy=True, branch_subject='232', working_case='honest',
+    working_grep_error=True, rc=1, reason='KARTA_NE_SHTATNA', detail='не прочитан')
 
 
 def run(args, cwd=None, extra_env=None):
@@ -259,6 +291,10 @@ def world(work, spec, tools, saved):
         filename = ('contracts-' + spec['file_subject'] + '-cross.md'
                     if spec['file_subject'] else 'report.md')
         target = str(Path(target).with_name(filename))
+    if spec.get('working_case'):
+        target = str(Path(target).with_name('contracts-001-invalid-test.md'))
+        contracts = '.workflow/contracts' if spec.get('profile') else 'contracts'
+        put(root, contracts + '/001-fixture.md', '# Historical subject\nКЛАСС РИСКА: обычный\n')
     body = (saved['live178.md'] if spec.get('live') else
             verdict(spec.get('call', '6'), {5: spec.get('status', 'чисто — вход: контроль')},
                     spec.get('decision', 'accept')))
@@ -292,6 +328,15 @@ def world(work, spec, tools, saved):
             body = body.replace('предмет=178;'.encode(), ('предмет=' + spec['court_subject'] + ';').encode())
     if spec.get('sdacha'):
         body = body.replace(b'\n\n', '\nСДАЧА: evidence\n\n'.encode(), 1)
+    if spec.get('working_case'):
+        body = 'accept\nСУД: repo=dev-harness; предмет=001; роль=critic; вызов=1\n'.encode()
+        if spec['working_case'] == 'invalid':
+            body += '## Карта классов\nК-01: совсем не статус\n'.encode()
+        elif spec['working_case'] == 'honest':
+            body += ('## Карта классов\n' + ''.join(
+                'К-%02d: чисто — evidence\n' % k for k in range(1, 18))).encode()
+        elif spec['working_case'] == 'paragraph':
+            body += 'пояснение: ## Карта классов внутри абзаца\n'.encode()
     if spec.get('text'):
         put(root, '.gitattributes', 'verdicts/critic/*.md text\n')
     precommit = spec.get('pj') or spec.get('content')
@@ -299,6 +344,10 @@ def world(work, spec, tools, saved):
         put(root, target, verdict(spec.get('call', '6')))
         git(root, 'add', target)
         git(root, 'commit', '-qm', 'previous valid target')
+    if spec.get('legacy_head'):
+        put(root, target, 'accept\nСУД: repo=dev-harness; предмет=001; роль=critic; вызов=1\n')
+        git(root, 'add', target)
+        git(root, 'commit', '-qm', 'previous mapless target')
     put(root, target, body)
     if not precommit:
         git(root, 'add', '-A')
@@ -368,6 +417,8 @@ def world(work, spec, tools, saved):
     git(root, 'commit', '--allow-empty', '-qm', 'world ready')
     if spec.get('staged'):
         git(root, 'add', target)
+        if spec.get('working_case') and git(root, 'show', ':' + target) != body:
+            raise RuntimeError('WORLD_ERROR: staged bytes differ from raw working input')
     if spec.get('index_different'):
         put(root, target, verdict('6', {5: 'чисто'}))
         git(root, 'add', target)
@@ -384,11 +435,16 @@ def world(work, spec, tools, saved):
         (root / target).chmod(0)
         if os.access(root / target, os.R_OK):
             raise RuntimeError('WORLD_ERROR: chmod 000 still readable; run as unprivileged user')
-    if spec.get('grep_error'):
+    if spec.get('grep_error') or spec.get('working_grep_error'):
         real_grep = shutil.which('grep')
-        put(work, 'bin/grep', '#!/bin/bash\nfor arg in "$@"; do\n'
-            '  if [ "$arg" = \'^## Карта классов$\' ]; then exit 127; fi\n'
-            'done\nexec ' + real_grep + ' "$@"\n')
+        # Old error cell addresses the HEAD stream; new one only the working
+        # file. The actual grep/door remains installed for every other call.
+        fail_file = '1' if spec.get('working_grep_error') else '0'
+        put(work, 'bin/grep', '#!/bin/bash\nheader=0\nfile=0\nfor arg in "$@"; do\n'
+            '  if [ "$arg" = \'^## Карта классов$\' ]; then header=1; fi\n'
+            '  if [ "$arg" = "' + str(root / target) + '" ]; then file=1; fi\n'
+            'done\nif [ "$header" = 1 ] && [ "$file" = ' + fail_file + ' ]; then exit 127; fi\n'
+            'exec ' + real_grep + ' "$@"\n')
         (work / 'bin/grep').chmod(0o755)
     expected = ''.join('К-%02d\t%s\n' %
                       (k, 'блок' if spec.get('live') and k in (2, 3, 7) else 'чисто')
@@ -412,7 +468,7 @@ def observe(tools, root, target, spec, expected):
         return errors, p
     if spec.get('pj'):
         extra_env = ({'PATH': str(root.parent / 'bin') + os.pathsep + os.environ['PATH']}
-                     if spec.get('grep_error') else None)
+                     if spec.get('grep_error') or spec.get('working_grep_error') else None)
         p = run(['bash', tools / 'scripts/pre_judge.sh', 'verdict', '--repo', root,
                  '--file', target, *spec.get('flags', [])], extra_env=extra_env)
         if rc != 2 and p.returncode not in (0, 1):
@@ -433,6 +489,21 @@ def observe(tools, root, target, spec, expected):
                 errors.append('PJ_REFUSAL_FORM')
         if spec.get('detail') and spec['detail'].encode() not in p.stderr:
             errors.append('PJ_DETAIL')
+        if 'explicit_map_rc' in spec:
+            # Independent public door on the same bytes; expected result was
+            # fixed in CASES before invoking either subject.
+            q = run(['bash', tools / 'scripts/check_verdict_karta.sh', root, '--file', target])
+            if q.returncode not in (0, 1):
+                raise RuntimeError('SUBJECT_ERROR: ' + repr(q.stderr))
+            if q.returncode != spec['explicit_map_rc']:
+                errors.append('EXPLICIT_RC')
+            if spec['explicit_map_rc'] == 0:
+                if q.stdout != 'КАРТА: 17/17 зелёный\n'.encode() or q.stderr:
+                    errors.append('EXPLICIT_OUTPUT')
+            else:
+                detail = 'статус вне алфавита' if spec['working_case'] == 'invalid' else 'без раздела'
+                if q.stdout or detail.encode() not in q.stderr:
+                    errors.append('EXPLICIT_REASON')
         return errors, p
     operation = 'karta_poslednij_fail "$2" "$3" "$telo"' if spec.get('operation') == 'last' else 'karta_proverit "$telo" "$2" "$3"'
     q = run(['bash', '-c', 'source "$1"; telo="$(git -C "$2" cat-file -p "HEAD:$3")"; ' + operation,
