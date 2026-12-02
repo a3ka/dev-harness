@@ -27,6 +27,13 @@ CASES = ('repeat', 'same-subject', 'clean', 'accept', 'foreign-repo', 'other-ses
          'uncommitted-receipt', 'wrong-evidence', 'prepare', 'precritic', 'spawn-wiring',
          'behind-below', 'behind-equal', 'behind-above', 'behind-layer', 'behind-invalid',
          'behind-absent', 'ledger-broken', 'prepare-arbiter', 'repeat-reviewer', 'repeat-adversary', 'project-paths')
+HISTORICAL_CASES = (
+    'historical-empty', 'historical-missing-call', 'historical-extended-status',
+    'historical-phrase', 'historical-mixed', 'historical-mixed-receipt',
+    'historical-git-error', 'historical-profile-error', 'historical-ledger-error',
+    'historical-record-error', 'historical-record-schema-error', 'historical-state-error',
+    'historical-arbiter', 'historical-valid')
+CASES += HISTORICAL_CASES
 
 
 class Infrastructure(Exception):
@@ -75,7 +82,8 @@ def world(base, verdict_dir='verdicts'):
     return repo, state
 
 
-def verdict(repo, state, subject, number, status='блок', outcome='FAIL', foreign=False, outside=False):
+def verdict(repo, state, subject, number, status='блок', outcome='FAIL', foreign=False, outside=False,
+            transform=None):
     obj = git(repo, 'rev-parse', 'HEAD')
     holder = 'Judge.' + subject + '.' + str(number)
     profile = json.loads((repo / 'harness.project.json').read_text())
@@ -88,6 +96,8 @@ def verdict(repo, state, subject, number, status='блок', outcome='FAIL', for
         text += f'К-{n:02}: {status if n == 6 else "н/п"} — вход {subject}\n'
     if outside:
         text = text.replace('К-06: блок —', 'К-06: чисто —') + '\n## Проза\nК-06: блок — не в карте\n'
+    if transform is not None:
+        text = transform(text)
     path.write_text(text)
     git(repo, 'add', str(path.relative_to(repo)))
     git(repo, 'commit', '-q', '-m', holder)
@@ -150,7 +160,100 @@ def assertion(p, rc, stdout, stderr):
         raise Red('RESULT_DIAG', repr(p.stderr) + ' != ' + repr(stderr))
 
 
+def historical_cell(source, name, base):
+    repo, state = world(base)
+    first = verdict(repo, state, '361', 1)
+    expected_rc, expected_stderr = 0, ''
+    if name in ('historical-empty', 'historical-missing-call', 'historical-extended-status',
+                'historical-phrase', 'historical-mixed', 'historical-mixed-receipt',
+                'historical-arbiter'):
+        subject = '090' if name == 'historical-extended-status' else '362'
+        if name in ('historical-mixed', 'historical-mixed-receipt'):
+            second = verdict(repo, state, '362', 1)
+            subject = '363'
+            expected_rc = 1
+        number = 2 if name == 'historical-missing-call' else 1
+        if name in ('historical-empty', 'historical-arbiter'):
+            transform = lambda text: text.replace('\nК-', '\n- К-')
+            reason = 'карта 0 строк: нет:' + ''.join(f' К-{n:02}' for n in range(1, 18))
+        else:
+            status = {
+                'historical-missing-call': 'без изменений с вызова 1',
+                'historical-extended-status': 'чисто по дельте — вход ' + subject,
+            }.get(name, 'проверены гейты выше')
+            transform = lambda text: text.replace(
+                'К-17: н/п — вход ' + subject, 'К-17: ' + status)
+            reason = ('отсутствует вызов 1 (К-17)' if name == 'historical-missing-call' else
+                      'статус вне алфавита (чисто|блок|н/п|ссылка) или нет « — »: К-17: ' + status)
+        commit = verdict(repo, state, subject, number, transform=transform)
+        path = f'verdicts/critic/contracts-{subject}-v1' + ('b' if number == 2 else '') + '.md'
+        # Literal policy expectation is frozen in memory before invoking the subject.
+        warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+            {'commit': commit, 'path': path, 'reason': reason},
+            ensure_ascii=False, separators=(',', ':')) + '\n'
+        expected_stderr = warning
+        if name == 'historical-mixed':
+            expected_stderr += 'ОТКАЗ: ODIN_KLASS К-06\n'
+        if name == 'historical-mixed-receipt':
+            receipt(repo, state, [first, second], 'receipt')
+            expected_rc = 0
+        if name == 'historical-arbiter':
+            expected_stderr = ''
+    elif name == 'historical-valid':
+        verdict(repo, state, '362', 1, status='чисто')
+    elif name in ('historical-record-error', 'historical-record-schema-error'):
+        path = repo / 'verdicts/arbitration/broken.md'
+        path.parent.mkdir(parents=True)
+        path.write_text('РЕШЕНИЕ\nОДИН-КЛАСС: ' +
+                        ('{' if name == 'historical-record-error' else '{}') + '\n')
+        git(repo, 'add', str(path.relative_to(repo)))
+        git(repo, 'commit', '-q', '-m', 'invalid receipt', author='arbiter')
+    elif name == 'historical-profile-error':
+        (repo / 'harness.project.json').write_text('{broken\n')
+    elif name == 'historical-ledger-error':
+        (state / 'uchet.jsonl').write_text('{broken\n')
+    head = git(repo, 'rev-parse', 'HEAD')
+    before = (state / 'uchet.jsonl').read_bytes()
+    if name == 'historical-git-error':
+        # Real Git failure, not a fake Git/PATH: retain refs and remove the named object.
+        (repo / '.git/objects' / head[:2] / head[2:]).unlink()
+    helper = source / 'scripts/lib_klass_nahodki.py'
+    if not helper.is_file():
+        raise Red('CAPABILITY_ABSENT', str(helper))
+    state_arg = base / 'missing-state' if name == 'historical-state-error' else state
+    cmd = ['python3', helper, '--repo', repo, '--sostojanie', state_arg,
+           '--role', 'arbiter' if name == 'historical-arbiter' else 'critic']
+    if name.endswith('-error'):
+        prefixes = {
+            'historical-git-error': 'TOOL_UNAVAILABLE ',
+            'historical-profile-error': 'TOOL_UNAVAILABLE ',
+            'historical-ledger-error': 'Expecting property name enclosed in double quotes:',
+            'historical-record-error': 'Expecting property name enclosed in double quotes:',
+            'historical-record-schema-error': "'scope' is a required property",
+            'historical-state-error': 'STATE_UNAVAILABLE',
+        }
+        expected_prefix = 'NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE ' + prefixes[name]
+        p = run(cmd, env={'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
+        if p.stderr.startswith('Traceback (most recent call last):'):
+            raise Infrastructure('SUBJECT_CRASH ' + p.stderr)
+        if p.returncode != 2:
+            raise Red('RESULT_RC', repr((p.returncode, p.stdout, p.stderr)))
+        if p.stdout != '' or not p.stderr.startswith(expected_prefix):
+            raise Red('RESULT_DIAG', repr((p.stdout, p.stderr)) + ' expected ' + expected_prefix)
+    else:
+        p = run(cmd, env={'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
+        # Only the specified old policy refusal is a product red, not an infrastructure red.
+        if p.returncode == 2 and p.stderr.startswith('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_INVALID '):
+            raise Red('RESULT_RC', f'2!={expected_rc}; stdout={p.stdout!r}; stderr={p.stderr!r}')
+        assertion(p, expected_rc, '', expected_stderr)
+    if before != (state / 'uchet.jsonl').read_bytes() or head != git(repo, 'rev-parse', 'HEAD'):
+        raise Red('STATE_CHANGED', 'historical policy changed HEAD/ledger')
+
+
 def cell(source, name, base):
+    if name in HISTORICAL_CASES:
+        historical_cell(source, name, base)
+        return
     repo, state = world(base, '.harness/court' if name in
                         ('project-paths', 'project-receipt', 'project-off-path-receipt',
                          'project-prefix-dir-receipt', 'project-prefix-file-receipt',

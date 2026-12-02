@@ -82,6 +82,41 @@ MUTATIONS = {
     'arbiter-prepare-blocked': ('scripts/pre_judge.sh', 'klass171 "$R" "$SOSTOJANIE" "$ROLE171"', 'klass171 "$R" "$SOSTOJANIE" critic', [('prepare-arbiter', 'RESULT_DIAG')]),
     'behind-off-by-one': ('ops/server/user/orch-tablo', 'if fact > limit:  # behind-boundary', 'if fact >= limit:  # behind-boundary', [('behind-equal', 'RESULT_STDOUT')]),
     'behind-constant': ('ops/server/user/orch-tablo', "limit = (data.get('git') or {}).get('value', {}).get('behindWarningCommits')", 'limit = 50', [('behind-above', 'RESULT_STDOUT')]),
+    'historical-silent': (
+        'scripts/lib_klass_nahodki.py',
+        "print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(\n"
+        "                    {'commit': commit, 'path': path, 'reason': p.stdout.strip()},\n"
+        "                    ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # historical-warning",
+        'pass  # historical-warning',
+        [('historical-empty', 'RESULT_DIAG')]),
+    'historical-swallow-errors': (
+        'scripts/lib_klass_nahodki.py', 'return 2', 'return 0',
+        [('historical-git-error', 'RESULT_RC'), ('historical-profile-error', 'RESULT_RC'),
+         ('historical-ledger-error', 'RESULT_RC'), ('historical-record-error', 'RESULT_RC'),
+         ('historical-record-schema-error', 'RESULT_RC'), ('historical-state-error', 'RESULT_RC')]),
+    'historical-guess-classes': (
+        'scripts/lib_klass_nahodki.py', 'continue  # historical-skip-whole',
+        'p.stdout = "".join(f\'К-{n:02}\\t{"блок" if n == 6 else "н/п"}\\n\' for n in range(1, 18))\n'
+        '                p.returncode = 0',
+        [('historical-empty', 'RESULT_RC'), ('historical-missing-call', 'RESULT_RC'),
+         ('historical-extended-status', 'RESULT_RC'), ('historical-phrase', 'RESULT_RC')]),
+    'historical-stop-early': (
+        'scripts/lib_klass_nahodki.py', 'continue  # historical-skip-whole', 'return 0',
+        [('historical-mixed', 'RESULT_RC')]),
+    'historical-only-090': (
+        'scripts/lib_klass_nahodki.py',
+        'if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid',
+        "if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid\n"
+        "                if 'contracts-090-' not in path:\n"
+        "                    raise RuntimeError('KARTA_INVALID ' + p.stdout)",
+        [('historical-empty', 'RESULT_RC'), ('historical-missing-call', 'RESULT_RC'),
+         ('historical-phrase', 'RESULT_RC')]),
+    'historical-warning-no-path': (
+        'scripts/lib_klass_nahodki.py', "'path': path", "'path': ''",
+        [('historical-empty', 'RESULT_DIAG')]),
+    'historical-warning-no-commit': (
+        'scripts/lib_klass_nahodki.py', "'commit': commit", "'commit': ''",
+        [('historical-empty', 'RESULT_DIAG')]),
 }
 
 

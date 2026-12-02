@@ -90,8 +90,13 @@ def check(root, repo, state, role):
             p = subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
                                 'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
                                capture_output=True, text=True, timeout=30)
+            if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
+                print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+                    {'commit': commit, 'path': path, 'reason': p.stdout.strip()},
+                    ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # historical-warning
+                continue  # historical-skip-whole
             if p.returncode:
-                raise RuntimeError('KARTA_INVALID ' + p.stdout)
+                raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + p.stderr)
             for line in p.stdout.splitlines():
                 klass, status = line.split('\t')
                 if status != 'блок':  # block-status
