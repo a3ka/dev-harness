@@ -1,0 +1,11 @@
+[
+  {
+    "phase": "after",
+    "key": "235-model",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model",
+    "rc": 1,
+    "seconds": 385.565,
+    "stdout": "after-235-model.stdout",
+    "stderr": "after-235-model.stderr"
+  }
+]

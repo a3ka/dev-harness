@@ -1221,8 +1221,7 @@ def kejsy():
                             ['SUBJECT=' + SUBJ, 'WORKTREE=' + wt, 'BRANCH=' + br])
                 task['isolated'] = True
                 expected = (1, b'', bajty(
-                    'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия '
-                    'предмета 211 не удостоверен\n')) if nedostupen else (
+                    'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 211\n')) if nedostupen else (
                         0, b'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n', b'')
                 retry_expected = (0, b'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n', b'')
                 r = sudit(door, m, m.sobytie('spawn.json', [task]))
@@ -1579,7 +1578,7 @@ def kejsy():
         zakrytie(registry='.harness/registry', prioritet=True, kolvo=3))
     reg('b68-zakryt-net-reestra', 'R-0210: оба файла отсутствуют — три слота заняты',
         zakrytie(stroki=None, kolvo=3))
-    reg('b69-zakryt-katalog-otkaz', 'R-0210: каталог вместо реестра — PROFIL_NEDOSTUPEN без START',
+    reg('b69-zakryt-katalog-otkaz', '235/B: каталог вместо реестра — REESTR_ZAKRYTIJ_NEDOSTUPEN без START',
         zakrytie(spawn=True, nedostupen='directory'))
     reg('b70-zakryt-bitaja-ssylka-otkaz', 'R-0210: висячая ссылка не отсутствие — именованный отказ',
         zakrytie(spawn=True, nedostupen='dangling'))
@@ -1868,8 +1867,8 @@ STAB_MUTACII = {
         + '      case "$l" in "$koren"/*) ;; *) return 2 ;; esac\n',
         '      l="$(readlink -f -- "$f" 2>/dev/null)" || return 2\n'),
     'st79-zakryt-otkaz-ostavljaet-mutex': lambda t: _mut(
-        t, '          || { mutexi_snyat_vse; otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"; }',
-        '          || otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"'),
+        t, '          || { mutexi_snyat_vse; otp REESTR_ZAKRYTIJ_NEDOSTUPEN "$sv"; }',
+        '          || otp REESTR_ZAKRYTIJ_NEDOSTUPEN "$sv"'),
     'st80-zakryt-profil-zamenen-zapasnym': lambda t: _mut(
         t, '    [ "$osnovnoj" = "$koren/registry/closed-without-done.tsv" ] || return 1\n', ''),
     'st81-zakryt-net-poslednej-stroki': lambda t: _mut(
@@ -1891,6 +1890,12 @@ STAB_MUTACII = {
       d="${d%/*}"
     done
 ''', ''),
+    'st84-closure-old-text': lambda t: _mut(
+        t, 'otp REESTR_ZAKRYTIJ_NEDOSTUPEN "$sv"',
+        'otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"'),
+    'st85-closure-truncated': lambda t: _mut(
+        t, 'otp REESTR_ZAKRYTIJ_NEDOSTUPEN "$sv"',
+        'printf \'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n\' >&2; exit 1'),
 }
 
 STAB_VHOD = {
@@ -1975,6 +1980,10 @@ STAB_VHOD = {
         'b89-zakryt-net-lista-roditel-ssylka', 'b90-zakryt-net-lista-profil-ssylka'],
 }
 STAB_VHOD['st57-ordered-by-name-only'].append('b54-d52-ravnye-katalogi-prefiks')
+for name in ('st84-closure-old-text', 'st85-closure-truncated'):
+    STAB_VHOD[name] = (STAB_VHOD['st72-zakryt-oshibka-kak-net']
+                       + STAB_VHOD['st79-zakryt-otkaz-ostavljaet-mutex'])
+
 PRODUCTION_STABY = frozenset(imja for imja in STAB_MUTACII
                             if imja.startswith(('st58-', 'st59-', 'st60-',
                                                 'st61-', 'st62-', 'st63-')))
@@ -2369,7 +2378,7 @@ def main():
                         pojmali.append(vhod)
                     if imja.startswith(('st70-', 'st71-', 'st72-', 'st73-', 'st74-',
                                         'st75-', 'st76-', 'st77-', 'st78-', 'st79-',
-                                        'st80-', 'st81-', 'st82-', 'st83-')):
+                                        'st80-', 'st81-', 'st82-', 'st83-', 'st84-', 'st85-')):
                         print('ZAKRYT STAB %s VХOD %s RC %d' %
                               (imja, vhod, 1 if problemy else 0))
                         if imja.startswith(('st75-', 'st76-', 'st77-', 'st78-', 'st79-',

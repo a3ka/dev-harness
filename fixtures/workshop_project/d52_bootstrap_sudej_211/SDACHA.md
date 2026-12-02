@@ -1,5 +1,13 @@
 # СДАЧА 211 — R-0210, Б-1 и С-1…С-4 Rev211z
 
+Черновик 235/(Б): девять spawn-входов недоступного closure-реестра теперь
+ожидают полный `ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 211` + LF.
+Сохранены запрет эффекта, снятие mutex и успешный повтор после ремонта.
+Модель и сгенерированные носители обновлены вместе; адресные мутации
+старого текста и усечения привязаны в `STAB_VHOD`, не в frozen-контракте.
+Текущий замер: `../zakryt_spawn_235/DRAFT_v2_B_cells/ZAMER_B_CELLS.md`.
+Ниже — исторические результаты на названной базе, не новый product-green.
+
 ## Существующее и предмет
 
 База — `42a53995c`, задание — `/tmp/dev-harness-verify/task-architect211z4.md`; вердикт — `4118061f0:verdicts/review/contracts-211-impl-v5.md`, находки — `.review/2026-11-28-2111.md` того же коммита. Зона — только fixtures/workshop_project/d52_bootstrap_sudej_211/. Frozen-контракт, production, реестры и CI не меняются. Исправление production сдаёт implementer отдельно.
