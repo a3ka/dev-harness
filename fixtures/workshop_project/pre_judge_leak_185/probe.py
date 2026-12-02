@@ -51,6 +51,12 @@ class World:
         for name in ('check_no_leak.sh', 'zamok_predmeta.sh'):
             (self.harness / 'scripts' / name).write_bytes(
                 (ROOT / 'scripts' / name).read_bytes())
+        # 234: данные групп замка — файл УСТАНОВКИ рядом с дверью: дверь
+        # читает <install>/config/subject-groups.json относительно своего
+        # каталога scripts/. Копируется из кандидата без изменения.
+        (self.harness / 'config').mkdir()
+        (self.harness / 'config/subject-groups.json').write_bytes(
+            (ROOT / 'config/subject-groups.json').read_bytes())
         # The trusted installation fixes the protocol before model/stab mutations.
         runtime_output = '  printf \'RUNTIME_WORKTREE=%s\\n\' "$RUNTIME_WT"\n'
         self.runtime = (self.state / 'runtime/185/wip_185_architect'
