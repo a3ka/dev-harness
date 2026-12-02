@@ -556,13 +556,13 @@ else
   rm -f "$L7/done.log"
   out="$(cd "$L7" && timeout 30 bash scripts/run_ci_lane.sh k1 k5 k3 2>&1)"; rc=$?
   log=""; [ -f "$L7/done.log" ] && log="$(tr '\n' ' ' < "$L7/done.log")"
-  if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'k5' && ! printf '%s' "$log" | grep -q 'k3'; then
+  if [ "$rc" -ne 0 ] && grep -q 'k5' <<<"$out" && ! grep -q 'k3' <<<"$log"; then
     ok "Г7-fail-fast: отказ шага k5 остановил lane именем ключа, k3 НЕ исполнен (rc=$rc)"
   else
     bad "Г7-fail-fast: остановка на отказе не доказана (rc=$rc, журнал='$log'): $out"
   fi
   out="$(cd "$L7" && timeout 30 bash scripts/run_ci_lane.sh nokey 2>&1)"; rc=$?
-  if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'nokey'; then
+  if [ "$rc" -ne 0 ] && grep -q 'nokey' <<<"$out"; then
     ok "Г7-неизвестный-ключ: nokey — именованный отказ (rc=$rc)"
   else
     bad "Г7-неизвестный-ключ: отказ не именует ключ (rc=$rc): $out"
@@ -1558,7 +1558,7 @@ ci_form_cell() { # <клетка> <toy-dir> <чек> <c> <ожидаемый-HEA
     return 0
   fi
   out="$(cd "$t" && timeout 60 bash "scripts/$chk.sh" --incr "$rel" 2>&1)"; rc=$?
-  if ! printf '%s' "$out" | grep -q "incr: $chk полный прогон (кеш отсутствует)"; then
+  if ! grep -q "incr: $chk полный прогон (кеш отсутствует)" <<<"$out"; then
     bad "$cell: предмет отсутствует: нет маркера «incr: $chk полный прогон (кеш отсутствует)» на CI-форме $rel; rc=$rc: $out"
   elif [ "$rc" -ne 0 ]; then
     bad "$cell: полный прогон чистого мира на CI-форме $rel красен (rc=$rc, ждали 0 — полный режим того же мира зелёный): $out"
@@ -1582,7 +1582,7 @@ for chk in check_charter check_zones check_ids check_protected; do
   printf '%s\n' "$HEADSHA" > "$C"
   out="$(cd "$ROOT" && timeout 60 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
   after="$(head -n1 "$C" 2>/dev/null)"
-  if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q "incr: $chk судит .* (0 коммитов)" && [ "$after" = "$HEADSHA" ]; then
+  if [ "$rc" -eq 0 ] && grep -q "incr: $chk судит .* (0 коммитов)" <<<"$out" && [ "$after" = "$HEADSHA" ]; then
     ok "И0/$chk: --incr на живом дереве: пустое окно, маркер, кеш=$after"
   else
     if [ "$rc" -eq 124 ]; then
@@ -1609,7 +1609,7 @@ for chk in check_charter check_zones check_ids check_protected; do
   # И0 (пустое окно) держит 60 с по тексту 083.
   out="$(cd "$ROOT" && timeout 300 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
   after="$(head -n1 "$C" 2>/dev/null)"
-  if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q "incr: $chk судит .* ($NWIN коммит" && [ "$after" = "$HEADSHA" ]; then
+  if [ "$rc" -eq 0 ] && grep -q "incr: $chk судит .* ($NWIN коммит" <<<"$out" && [ "$after" = "$HEADSHA" ]; then
     ok "И0б/$chk: непустое окно: маркер с истинным N=$NWIN, кеш перезаписан HEAD"
   else
     bad "И0б/$chk: предмет отсутствует/лжёт: ждали rc 0 + маркер '($NWIN коммит' + кеш=HEAD; rc=$rc: $out"
@@ -1633,7 +1633,7 @@ else
   TOY_OK=1
   # И1: позитивный контроль — полный режим красен и именует c2 (зелёна ДО и ПОСЛЕ).
   out="$(cd "$SCRATCH/toy_viol" && timeout 60 bash scripts/check_charter.sh 2>&1)"; rc=$?
-  if [ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}"; then
+  if [ "$rc" -eq 1 ] && grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}" <<<"$out"; then
     ok "И1: полный режим на toy красен и именует c2 (${TV_C2:0:8})"
   else
     bad "И1: полный режим на toy неожиданен (rc=$rc, ждал rc 1 + имя ${TV_C2:0:8}): $out"
@@ -1645,7 +1645,7 @@ else
   # И2: окно пусто, нарушение ниже базы → rc 0 + маркер 0 коммитов + кеш=HEAD.
   C="$SCRATCH/i2.cache"; printf '%s\n' "$TV_C3" > "$C"
   run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-  if [ "$rc" -eq 0 ] && printf '%s' "$RUN_OUT" | grep -q "incr: check_charter судит .* (0 коммит" \
+  if [ "$rc" -eq 0 ] && grep -q "incr: check_charter судит .* (0 коммит" <<<"$RUN_OUT" \
      && [ "$(head -n1 "$C")" = "$TV_C3" ]; then
     ok "И2: incr с base=c3 — зелёный, окно 0 коммитов, кеш=HEAD"
   else
@@ -1654,8 +1654,8 @@ else
   # И3: окно содержит нарушение → rc 1, именует c2, маркер 2 коммита.
   C="$SCRATCH/i3.cache"; printf '%s\n' "$TV_C1" > "$C"
   run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-  if [ "$rc" -eq 1 ] && printf '%s' "$RUN_OUT" | grep -q "incr: check_charter судит .* (2 коммит" \
-     && printf '%s' "$RUN_OUT" | grep -q "${TV_C2:0:8}"; then
+  if [ "$rc" -eq 1 ] && grep -q "incr: check_charter судит .* (2 коммит" <<<"$RUN_OUT" \
+     && grep -q "${TV_C2:0:8}" <<<"$RUN_OUT"; then
     ok "И3: incr с base=c1 — красный, именует c2"
   else
     bad "И3: предмет отсутствует: ждали rc 1 + маркер '(2 коммита)' + имя ${TV_C2:0:8}; rc=$rc: $RUN_OUT"
@@ -1663,14 +1663,14 @@ else
   # И4: кеш-отказы.
   C="$SCRATCH/i41.cache"; rm -f "$C"
   run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-  if printf '%s' "$RUN_OUT" | grep -q "incr: check_charter полный прогон (кеш отсутствует)"; then
+  if grep -q "incr: check_charter полный прогон (кеш отсутствует)" <<<"$RUN_OUT"; then
     ok "И4-1: отсутствующий кеш — ЯВНЫЙ полный прогон с маркером (rc=$rc — вердикт полного прогона)"
   else
     bad "И4-1: предмет отсутствует: нет маркера 'полный прогон (кеш отсутствует)'; rc=$rc: $RUN_OUT"
   fi
   C="$SCRATCH/i42.cache"; printf 'not-a-sha\n' | tee "$C" >/dev/null
   run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-  if [ "$rc" -eq 1 ] && printf '%s' "$RUN_OUT" | grep -qi 'кеш'; then
+  if [ "$rc" -eq 1 ] && grep -qi 'кеш' <<<"$RUN_OUT"; then
     ok "И4-2: мусорный кеш — именованный отказ (кеш назван)"
   else
     bad "И4-2: предмет отсутствует: ждали именованный отказ rc 1 с именем кеша; rc=$rc: $RUN_OUT"
@@ -1687,8 +1687,8 @@ else
     fi
     C="$SCRATCH/i43-$cls.cache"; printf '%s\n' "$sha" > "$C"
     run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-    if [ "$rc" -eq 1 ] && printf '%s' "$RUN_OUT" | grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' \
-       && printf '%s' "$RUN_OUT" | grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}"; then
+    if [ "$rc" -eq 1 ] && grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' <<<"$RUN_OUT" \
+       && grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}" <<<"$RUN_OUT"; then
       ok "И4-3/$cls: sha-не-предок (${sha:0:8}) на viol-toy — громкий полный прогон, rc 1 именует c2 (${TV_C2:0:8})"
     else
       bad "И4-3/$cls: предмет отсутствует: ждали rc 1 ПОЛНЫМ прогоном (маркер «кеш сторонней линии» + имя ${TV_C2:0:8}), не отказ «не предок»; rc=$rc: $RUN_OUT"
@@ -1704,7 +1704,7 @@ else
       fi
       C="$SCRATCH/i44-$cls.cache"; printf '%s\n' "$sha" > "$C"
       run_incr "$SCRATCH/toy_clean" "$C"; rc=$?
-      if [ "$rc" -eq 0 ] && printf '%s' "$RUN_OUT" | grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' \
+      if [ "$rc" -eq 0 ] && grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' <<<"$RUN_OUT" \
          && [ "$(head -n1 "$C")" = "$TC_C3" ]; then
         ok "И4-4/$cls: sha-не-предок (${sha:0:8}) на чистом toy — rc 0, кеш засеян HEAD своей линии"
       else
@@ -1721,7 +1721,7 @@ if [ -n "${TC_C1:-}" ] && [ "${TC_C1#НЕТ-ЗАВИСИМОСТ}" = "$TC_C1" ];
   C="$SCRATCH/i5.cache"; printf '%s\n' "$TC_C1" > "$C"
   RUN_OUT="$(cd "$SCRATCH/toy_clean" && timeout 60 bash scripts/check_charter.sh --incr "$C" 2>&1)"; rc=$?
   FULL_OUT="$(cd "$SCRATCH/toy_clean" && timeout 60 bash scripts/check_charter.sh 2>&1)"; frc=$?
-  if [ "$rc" -eq 0 ] && printf '%s' "$RUN_OUT" | grep -q "incr: check_charter судит .* (1 коммит)" \
+  if [ "$rc" -eq 0 ] && grep -q "incr: check_charter судит .* (1 коммит)" <<<"$RUN_OUT" \
      && [ "$(head -n1 "$C")" = "$TC_C3" ] && [ "$frc" -eq 0 ]; then
     ok "И5: чистый toy: incr зелёный (кеш=HEAD) и full зелёный — композиция совпала"
   else
@@ -1773,7 +1773,7 @@ window_cells() { # <имя-чека> <toy-dir-префикс> <builder> <grep-в
   # валидность контрпримера: полный режим КРАСЕН и именует нарушение (c2)
   local out rc
   out="$(cd "$SCRATCH/$pref" && timeout 60 bash "scripts/$chk.sh" . 2>&1)"; rc=$?
-  if [ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "$valid_re"; then
+  if [ "$rc" -eq 1 ] && grep -q "$valid_re" <<<"$out"; then
     ok "И-валид/$chk: полный режим toy красен и именует нарушение (${c2:0:8})"
   else
     bad "И-валид/$chk: toy НЕДЕЙСТВИТЕЛЕН: полный режим rc=$rc, ждал rc 1 + '$valid_re': $out"
@@ -1782,7 +1782,7 @@ window_cells() { # <имя-чека> <toy-dir-префикс> <builder> <grep-в
   # ниже базы: окно пусто, нарушение ниже → rc 0 + '(0 коммит' + кеш=HEAD
   local C="$SCRATCH/${pref}-b3.cache"; printf '%s\n' "$c3" > "$C"
   out="$(cd "$SCRATCH/$pref" && timeout 60 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
-  if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q "incr: $chk судит .* (0 коммит" \
+  if [ "$rc" -eq 0 ] && grep -q "incr: $chk судит .* (0 коммит" <<<"$out" \
      && [ "$(head -n1 "$C")" = "$c3" ]; then
     ok "И-ниже/$chk: base=c3 — зелёный, окно пусто, кеш=HEAD"
   else
@@ -1791,8 +1791,8 @@ window_cells() { # <имя-чека> <toy-dir-префикс> <builder> <grep-в
   # в окне: base=c1 → rc 1 + именование + маркер '(2 коммит'
   C="$SCRATCH/${pref}-b1.cache"; printf '%s\n' "$c1" > "$C"
   out="$(cd "$SCRATCH/$pref" && timeout 60 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
-  if [ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "incr: $chk судит .* (2 коммит" \
-     && printf '%s' "$out" | grep -q "$name_pat"; then
+  if [ "$rc" -eq 1 ] && grep -q "incr: $chk судит .* (2 коммит" <<<"$out" \
+     && grep -q "$name_pat" <<<"$out"; then
     ok "И-окно/$chk: base=c1 — красный, именует нарушение (${c2:0:8})"
   else
     bad "И-окно/$chk: предмет отсутствует/noop: ждали rc 1 + '(2 коммит' + имя ${c2:0:8}; rc=$rc: $out"
@@ -1807,8 +1807,8 @@ window_cells() { # <имя-чека> <toy-dir-префикс> <builder> <grep-в
     fi
     C="$SCRATCH/${pref}-i43-$cls.cache"; printf '%s\n' "$sha" > "$C"
     out="$(cd "$SCRATCH/$pref" && timeout 60 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
-    if [ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "incr: $chk полный прогон (база .* не предок HEAD .* — кеш сторонней линии)" \
-       && printf '%s' "$out" | grep -q "$valid_re" && printf '%s' "$out" | grep -q "$name_pat"; then
+    if [ "$rc" -eq 1 ] && grep -q "incr: $chk полный прогон (база .* не предок HEAD .* — кеш сторонней линии)" <<<"$out" \
+       && grep -q "$valid_re" <<<"$out" && grep -q "$name_pat" <<<"$out"; then
       ok "И4-3/$chk/$cls: sha-не-предок (${sha:0:8}) на viol-toy — громкий полный прогон, rc 1 именует нарушение (${c2:0:8})"
     else
       bad "И4-3/$chk/$cls: предмет отсутствует: ждали rc 1 ПОЛНЫМ прогоном (маркер «кеш сторонней линии» + '$valid_re' + '$name_pat'), не отказ «не предок»; rc=$rc: $out"
@@ -1834,7 +1834,7 @@ window_cells() { # <имя-чека> <toy-dir-префикс> <builder> <grep-в
     fi
     C="$SCRATCH/${pref}-i44-$cls.cache"; printf '%s\n' "$sha" > "$C"
     out="$(cd "$SCRATCH/${pref}_clean" && timeout 60 bash "scripts/$chk.sh" --incr "$C" 2>&1)"; rc=$?
-    if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q "incr: $chk полный прогон (база .* не предок HEAD .* — кеш сторонней линии)" \
+    if [ "$rc" -eq 0 ] && grep -q "incr: $chk полный прогон (база .* не предок HEAD .* — кеш сторонней линии)" <<<"$out" \
        && [ "$(head -n1 "$C")" = "$k3" ]; then
       ok "И4-4/$chk/$cls: sha-не-предок (${sha:0:8}) на чистом toy — rc 0, кеш засеян HEAD своей линии"
     else

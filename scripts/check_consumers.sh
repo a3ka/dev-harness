@@ -395,9 +395,17 @@ done
 # Регистратор маппинга (ЭТОТ контракт 038) — на его frozen-теге consumers.d ещё нет
 # (живой случай: 038 материализует consumers.d реализацией). Признак объективный:
 # git ls-tree <frozen-тег> scripts/consumers.d/ пуст.
-if git -C "$ROOT" ls-tree -r --name-only "$last_frozen" -- scripts/consumers.d/ 2>/dev/null | grep -q .; then
+#
+# R-0207 (та же грамматика правки, что scripts/lib_plan.sh): читатель ОБЯЗАН
+# дочитывать поток ЦЕЛИКОМ. Прежние `grep -q`/`grep -Eq` выходят на первой
+# строке — писатель (git ls-tree, printf) получает SIGPIPE (rc 141), и под
+# `set -o pipefail` непустое дерево читалось как пустое (census необязателен —
+# fail-open), а найденная census-строка в середине большого тела — как
+# отсутствующая (ложный отказ). Теперь: `grep . >/dev/null` дочитывает поток
+# (писатель не гибнет), а census-строка ищется входом БЕЗ трубы — `<<<`.
+if git -C "$ROOT" ls-tree -r --name-only "$last_frozen" -- scripts/consumers.d/ 2>/dev/null | grep . >/dev/null; then
   census_pattern='^замер:[[:space:]]*`cat[[:space:]]+scripts/consumers\.d/\*\.tsv[[:space:]]*[|][[:space:]]*wc[[:space:]]+-l`[[:space:]]*=[[:space:]]*[0-9]+[[:space:]]+census[[:space:]]+scripts/consumers\.d/\*\.tsv[[:space:]]*$'
-  if ! printf '%s\n' "$body" | grep -Eq "$census_pattern"; then
+  if ! grep -Eq "$census_pattern" <<< "$body"; then
     tw_list=""
     for w in "${touched_writers[@]}"; do tw_list="$tw_list $w"; done
     die "потребители 116: замер маппинга отсутствует (контракт правит писателя$tw_list)"
