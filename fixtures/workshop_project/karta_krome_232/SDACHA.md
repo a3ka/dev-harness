@@ -30,14 +30,14 @@
 - Stabs · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --stabs · 0 · 0
 - Sintaksis · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --catalog · 0 · 0
-- Repo-before · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/232-gramm-karta-krome.md · 0 · 0
 - Pre-critic · bash scripts/pre_critic.sh contracts/232-gramm-karta-krome.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: Architect232m на 998cef734; --repo/--model/--stabs/--catalog/--sintaksis измерены ниже; Precision/Pre-critic относятся к прежней сдаче и в этом scoped-вызове не запускались · - · -
-- К-02 · чисто · вход: Adv232e К-02/К-09; предъявленный предмет определяется по СУД и/или имени файла, чужая ветка не выключает обязательство; frozen-контракт и production не меняются · - · -
+- К-01 · чисто · вход: кандидат Impl232m 6c97ceffc17441269642d4c7a6841d611a5ec0cf; фактические формы и полный check_sdacha --run — в секции Architect232n ниже · - · -
+- К-02 · чисто · вход: Adv232e К-02/К-09; предмет из СУД ИЛИ имени файла, либо карта целевого HEAD; ветка не источник, при расхождении действует ИЛИ; frozen-контракт и production этой сдачей не меняются · - · -
 - К-03 · чисто · вход: pj-legacy-new/committed/contract-no-sdacha сохраняют бескартные миры; прежние HEAD-only клетки и регрессии 140/172/185/193/204/206/224 · - · -
 - К-04 · чисто · вход: только fixtures/workshop_project/karta_krome_232; production/контракты/вердикты/старые батареи неизменны · - · -
 - К-05 · чисто · вход: frozen И7/И8 и поручение m3385; отказ KARTA_NE_SHTATNA до коммита, пустой stdout, причина во второй строке · - · -
@@ -270,11 +270,10 @@ st33-prefix39 foreign-sha-last-hex RED API_RC,API_REASON,CLI_RC,CLI_REASON rc= 0
 build.py генерирует полные адресные носители и source.json; штатная дверь 193
 судит карту; next_id.sh/project_paths_resolve разрешает effective workflowPaths.
 Ожидания rc/каналов и исходные снимки остаются в памяти до вызова субъекта.
-
-Предикат модели:
+Исторический предикат модели этой секции (заменён после Adv232e):
 `обязательна(N,V,R) = существует effective contracts/N-*.md с непустой самостоятельной СДАЧА: ИЛИ HEAD:V несёт штатный заголовок карты`.
-N — номер из уже проверенной судейской ветки. Байты рабочего V в этом
-предикате не участвуют. До выбора предиката ВСЕГДА проверяются effective
+N здесь брался из судейской ветки; действующее правило — в секции Architect232m.
+Байты рабочего V в этом историческом предикате не участвовали. До выбора предиката ВСЕГДА проверяются effective
 critic-путь и обычный читаемый файл. Ненулевой код чтения и grep rc≥2 —
 отказ; grep rc=1 — отсутствие совпадения, не ошибка.
 
@@ -452,9 +451,9 @@ rc 0; прежние rc 1 и 13 красных Adv232c сохранены выш
 `246cb92764e90c5ee8b4fe8bc397c997256f2ede:verdicts/adversary/contracts-232-impl-v4.md`.
 Меняется только эта семья; production, frozen 232/1 И7/И8, контракты и
 чужие батареи не меняются. Старые разделы ПОСЛЕ выше — история прежних
-кандидатов, не измерение исправления Adv232e. Текущая исполняемая дверь
-Repo-before ожидает rc 1; новое ПОСЛЕ заполняется отдельным вызовом после
-реализации, тогда же Repo-before заменяется на Repo-after с rc 0.
+кандидатов, не измерение исправления Adv232e. На этой базе исполняемая дверь
+Repo-before ожидала rc 1; действующее Repo-after и новое измеренное ПОСЛЕ
+приведены в секции Architect232n.
 
 Правило для implementer: карта обязательна, если СДАЧА есть у хотя бы одного предмета предъявленного вердикта из `СУД: … предмет=NNN` или имени `contracts-NNN-…`, либо карту нёс целевой HEAD; ветка не источник предмета, при расхождении идентичностей действует ИЛИ, а не приоритет и не новый отказ за расхождение.
 
@@ -542,3 +541,99 @@ bytes-литерала самой проверки; литерал исправ�
 реализацией. Класс — конструкция проверки. Закрыто ортогональными
 Git-мирами ветка/имя/СУД и st41…st45; общий журнал дополняет orchestrator
 в main, здесь он не меняется.
+
+## Architect232n — ПОСЛЕ Impl232m, К-02/К-09
+
+Кандидат production: `6c97ceffc17441269642d4c7a6841d611a5ec0cf`;
+семья Architect232m уже входит в эту базу. Ветка сдачи:
+`wip/232/n6/architect`. Изменён только лист этой семьи; production,
+frozen-контракты, клетки и привязки стабов не меняются.
+Adv232e прочитан из Git-объекта
+`246cb92764e90c5ee8b4fe8bc397c997256f2ede:verdicts/adversary/contracts-232-impl-v4.md`:
+в рабочем дереве этой базы файла нет.
+
+§Существующее: `probe.py` предъявляет настоящие Git-миры и сохраняет
+ожидания и снимки до субъекта; `build.py`/`stabs.tsv` задают адресные
+привязки (Н-39), не проза контракта. Установленная
+`scripts/check_verdict_karta.sh --file` использует единственный канон
+`scripts/lib_karta_sdachi.sh`: полная штатная карта К-01…К-17,
+17 самостоятельных строк; прежняя грамматика и раскрытие ссылок неизменны.
+Форма самого листа принадлежит `scripts/check_sdacha.sh`, не новому парсеру.
+
+К-02/К-09 → **канон/инструмент**: обязательность карты определяется
+СДАЧА хотя бы одного предмета предъявленного вердикта из
+`СУД: … предмет=NNN` ИЛИ имени `contracts-NNN-…`, ИЛИ картой целевого
+HEAD. Ветка не источник предмета. При расхождении идентичностей
+действует ИЛИ, не приоритет и не новый отказ за расхождение.
+Честные соседи — aligned-missing (правомерный отказ), cross-honest,
+cross-legacy и subject-conflict-honest; адресные стабы st41…st45
+остаются привязанными к различающим их входам кодом.
+
+НЕ ЗАЩИЩАЕТ: отсутствие обеих идентичностей при отсутствии HEAD-карты —
+frozen И7/И8 не задают нового отказа; ловцы reviewer/adversary.
+Новый запрет или расширение грамматики этим листом не вводятся.
+
+### Измеренные формы после реализации
+
+B = `bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh`.
+Команды выполнены последовательно в своей копии на кандидате выше;
+`TMPDIR=<своя-копия>/.a232n-scratch`,
+`VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck`,
+`VALIDATE_STD_PYTHON=/usr/bin/python3`.
+
+| Команда | rc | Сырой итог |
+|---|---:|---|
+| B --repo . | 0 | KLETKI 118 KRASNYH 0 |
+| B --model | 0 | KLETKI 118 KRASNYH 0 |
+| B --stabs | 0 | STABY 45 SVJAZI 85 ZHIVYH 0 |
+| B --catalog | 0 | KLETKI 118 STABY 45 SVJAZI 85 |
+| B --sintaksis | 0 | SINTAKSIS 32 SHELLCHECK 4 JSON_SCHEMA 1 |
+
+Каталог и исполнение независимо подтверждают 118 клеток, 45 стабов,
+85 связей. Все связи красны своим предъявлением; живых стабов нет.
+ДО ниже — сохранённое измерение Architect232m на `998cef734`;
+ПОСЛЕ — свежий `--repo .` на `6c97ceffc`, не модель вместо production.
+Зелёная клетка отказа означает наблюдённый rc 1, не успех субъекта.
+
+| Адресная клетка К-02/К-09 | Красное ДО | Зелёное ПОСЛЕ |
+|---|---|---|
+| pj-cross-unstaged | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-cross-staged | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-subject-court-only | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-subject-file-only | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-subject-court-required | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-subject-file-required | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-cross-effective-missing | Ложный rc 0 | rc 1 KARTA_NE_SHTATNA |
+| pj-subject-aligned-missing | Контроль зелён: rc 1 | Контроль зелён: rc 1 |
+| pj-cross-honest | Контроль зелён: rc 0 | Контроль зелён: rc 0 |
+| pj-cross-legacy | Контроль зелён: rc 0 | Контроль зелён: rc 0 |
+| pj-subject-conflict-honest | Контроль зелён: rc 0 | Контроль зелён: rc 0 |
+
+На семи отказах stdout пуст, первая строка stderr —
+`ОТКАЗ: KARTA_NE_SHTATNA`, следующая несёт `карта не штатная` и
+`без раздела`; прежний ложный stdout — `VERDICT_BRANCH=wip/140/critic`.
+Полный контроль модели и отдельный контроль каждого LINK выполнены
+`--stabs`; st41…st45 вновь различимы на своих адресных входах.
+
+Наблюдение процесса для main-журнала (без А-номера в wip):
+исполняемый Repo-before после ремонта должен стать Repo-after, иначе
+сдаточный лист отвергает честный production. Источник — лист Architect232m
+и готовый Impl232m; цена — адресный прогон форм и финальная дверь листа.
+Класс — проводка измерения. Закрыто актуальным rc 0 и отделением истории
+ДО от текущей двери; общий журнал дополняет orchestrator в main.
+
+### Финальная дверь листа
+
+После обновления Repo-after и карты классов выполнена команда
+`VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck VALIDATE_STD_PYTHON=/usr/bin/python3 SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=3000 bash scripts/check_sdacha.sh . contracts/232-gramm-karta-krome.md --run`.
+TMPDIR — та же `.a232n-scratch` внутри своей копии. Фактический rc 0,
+сырой итог:
+
+```text
+СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=7)
+```
+
+Время полного листа — 1125.93 с; последовательных пяти форм выше —
+263.47 с. Двери Precision/Pre-critic сохранены и исполнены полным листом,
+не исключены ради зелени. Исторический Repo-before больше не исполняемое
+ожидание. Блокеров нет; новых судов, freeze и done эта сдача не объявляет.
