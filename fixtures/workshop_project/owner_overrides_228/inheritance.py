@@ -45,6 +45,8 @@ CASES = {
     'carrier-incr-evil': (CARRIER, 'incr-evil', False),
     'carrier-library': (CARRIER, 'library', True),
     'carrier-library-denied': (CARRIER, 'library-denied', False),
+    'carrier-library-empty-set': (CARRIER, 'library-empty-set', False),
+    'carrier-library-nested-inner-noline': (CARRIER, 'library-nested-inner-noline', False),
     'carrier-pr-clean': (CARRIER, 'pr-clean', True),
     'carrier-pr-evil': (CARRIER, 'pr-evil', False),
 }
@@ -59,6 +61,8 @@ def world(p, work, name):
     path, variant, allowed = CASES[name]
     variant = {'incr': 'multiple', 'incr-evil': 'evil',
                'library': 'one', 'library-denied': 'evil',
+               'library-empty-set': 'empty-set',
+               'library-nested-inner-noline': 'nested-inner-noline',
                'pr-clean': 'one', 'pr-evil': 'evil'}.get(variant, variant)
     repo = work / ('inherit-' + name)
     p.new_world(repo)
@@ -83,11 +87,14 @@ def world(p, work, name):
         values[0] = (p.registry(p.ROWS[1:20]) if path == CARRIER
                      else initial.replace(b'line 0\n', b'side first line\n'))
     p.git(repo, 'checkout', '-q', '-b', 'side')
-    if variant in ('nested', 'nested-approved'):
+    if variant in ('nested', 'nested-approved', 'nested-inner-noline'):
         p.put(repo / 'side-note.txt', 'side\n')
         fork = p.commit(repo, 'side fork\n')
         p.git(repo, 'checkout', '-q', '-b', 'inner', fork)
-    p.put(repo / path, values[0])
+    if variant == 'empty-set':
+        p.put(repo / 'side-note.txt', 'side without carrier delta\n')
+    else:
+        p.put(repo / path, values[0])
     if variant in ('rename-out', 'delete'):
         (repo / path).unlink()
         if variant == 'rename-out':
@@ -101,12 +108,13 @@ def world(p, work, name):
     if variant == 'unrelated-conflict':
         p.put(repo / 'conflict.txt', 'side\n')
     body = 'side carrier'
-    if variant not in ('none', 'first-missing'):
+    if variant not in ('none', 'first-missing', 'empty-set', 'nested-inner-noline'):
         body += approval('AGENTS.md' if variant == 'wrong-path' else path,
                          '' if variant == 'empty-reason' else 'fixture approval',
                          quoted=variant == 'quoted')
     first_side = p.commit(repo, body)
-    denied = {first_side} if variant in ('none', 'first-missing', 'wrong-path', 'empty-reason') else set()
+    denied = {first_side} if variant in (
+        'none', 'first-missing', 'wrong-path', 'empty-reason', 'nested-inner-noline') else set()
     if variant in ('multiple', 'first-missing', 'last-missing'):
         p.put(repo / path, values[1])
         last_side = p.commit(repo, 'second carrier' + ('' if variant == 'last-missing' else approval(path)))
@@ -115,11 +123,12 @@ def world(p, work, name):
     elif variant == 'unrelated':
         p.put(repo / 'unrelated.txt', 'no carrier, no approval needed\n')
         p.commit(repo, 'unrelated\n')
-    elif variant in ('nested', 'nested-approved'):
+    elif variant in ('nested', 'nested-approved', 'nested-inner-noline'):
         p.git(repo, 'checkout', '-q', 'side')
         p.put(repo / 'side-extra.txt', 'divergence\n')
         p.commit(repo, 'side divergence\n')
-        p.git(repo, 'merge', '--no-ff', '-m', 'inner merge' + (approval(path) if variant == 'nested-approved' else ''), 'inner')
+        p.git(repo, 'merge', '--no-ff', '-m', 'inner merge' + (
+            approval(path) if variant in ('nested-approved', 'nested-inner-noline') else ''), 'inner')
     side = p.git(repo, 'rev-parse', 'HEAD')
     p.git(repo, 'checkout', '-q', main)
     p.put(repo / 'README.md', 'main divergence\n')
@@ -189,7 +198,7 @@ def exercise(p, subject, work, name):
     path, variant, allowed = CASES[name]
     repo, head, denied = world(p, work, name)
     before = p.git(repo, 'rev-parse', head + '^{tree}')
-    if variant in ('library', 'library-denied', 'pr-clean', 'pr-evil'):
+    if variant.startswith('library') or variant in ('pr-clean', 'pr-evil'):
         (repo / 'tmp').mkdir(exist_ok=True)
         pr = variant.startswith('pr-')
         got = p.run(['bash', '-c', LIBRARY, 'inherit-library',
@@ -201,7 +210,18 @@ def exercise(p, subject, work, name):
         ok = got == (0 if allowed else 1, b'', expected)
         ok &= p.git(repo, 'rev-parse', 'HEAD') == head
         ok &= p.git(repo, 'rev-parse', 'HEAD^{tree}') == before
-        return p.check(ok, repr(got))
+        observations = {'library': got}
+        if variant == 'library-empty-set':
+            # A carrier-free merge needs no CLI sanction, but cannot inherit one.
+            cli = p.cli(subject, repo, 'check_charter')
+            failures = cli[2].splitlines()
+            clean = all(not line or line.startswith((
+                b'  ok   ', 'уставных документов: '.encode())) for line in failures)
+            ok &= cli[0] == 0 and not cli[1] and clean
+            ok &= p.git(repo, 'rev-parse', 'HEAD') == head
+            ok &= p.git(repo, 'rev-parse', 'HEAD^{tree}') == before
+            observations['cli'] = cli
+        return p.check(ok, repr(observations))
     observations = []
     ok = True
     # All expectations are in memory before invoking either CLI mode.
