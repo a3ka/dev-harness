@@ -7,9 +7,9 @@ v3 (Б-1 Rev175): the session home is the UNION of the caller's $HOME and the
 passwd home (088 И-1) — the board is invoked under omp where HOME is the zone
 directory while the mob journals live in the real station home; a single-root
 form is a deceptive stub, not an honest control.
-Migration 234: the backend fact is optional; an idle backend contributes to
-the summary like the other streams. Legacy controls retain their old fact,
-while migrated and omitted-backend controls exercise both permitted forms.
+175 v3: backend leadership is mandatory and journal-dependent, symmetrically
+with mob. Each search-form control applies to both projects. The historical
+base is pinned, so later tags and origin refs cannot change the control.
 No model code is shipped to ops/server.
 """
 from pathlib import Path
@@ -84,7 +84,8 @@ def honest():
 
 def honest_v2():
     src = replace_once(honest(), PRS_ANCHOR, MOB_BLOCK + MOB_VEDET_LINES + PRS_ANCHOR)
-    return replace_once(src, LOOP_OLD, LOOP_NEW)
+    src = replace_once(src, LOOP_OLD, LOOP_NEW)
+    return replace_once(src, BACK_PRINT, BACK_CURRENT)
 
 # ── v2: равноправные честные формы поиска журналов (блок 3 критика) ─────────
 # Инвариант один и тот же — прямые *.jsonl и вложенные */*.jsonl в доме
@@ -110,7 +111,9 @@ ALT_WALK_SEARCH = (
 
 
 def _v2_alt(search_lines):
-    return replace_once(honest_v2(), MOB_VEDET_LINES, search_lines + MOB_VEDET_LINE + '\n')
+    src = replace_once(honest_v2(), MOB_VEDET_LINES, search_lines + MOB_VEDET_LINE + '\n')
+    return replace_once(src, BACK_VEDET_LINES,
+                        backend_names(search_lines) + BACK_VEDET_LINE + '\n')
 
 
 def honest_v2_fullpath():
@@ -126,21 +129,28 @@ def honest_v2_walk():
 
 
 BACK_PRINT = "print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')"
-BACK_CURRENT = """back_last = [os.path.getmtime(f)
-             for f in glob.glob(os.path.expanduser(
-                 '~/.local/state/dev-harness-projects/complior-back/home/.omp'
-                 '/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl'))]
-if back_last and max(back_last) >= NOW.timestamp() - WINDOW * 60:
-    print(f'  бэкенд: ведёт сессия проекта Complior-back (журнал '
-          f'{int((NOW.timestamp() - max(back_last)) // 60)} мин назад) — станция поток не требует')
-else:
-    stoit += 1
-    print(f'  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше {WINDOW} мин; возьми следующую задачу потока')"""
 
 
-def honest_backend_current():
-    return replace_once(honest_v2(), BACK_PRINT, BACK_CURRENT)
+def backend_names(text):
+    """Same lookup grammar, distinct project and mutation anchors."""
+    return text.replace('mob', 'back').replace('Complior-mob', 'Complior-back').replace(
+        "(os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir)",
+        "(pwd.getpwuid(os.getuid()).pw_dir, os.path.expanduser('~'))")
 
 
-def honest_backend_omitted():
-    return replace_once(honest_v2(), BACK_PRINT, '')
+BACK_BLOCK = backend_names(MOB_BLOCK)
+BACK_VEDET_LINE = backend_names(MOB_VEDET_LINE)
+BACK_VEDET_LINES = backend_names(MOB_VEDET_LINES)
+BACK_MINS_EXPR = backend_names(MOB_MINS_EXPR)
+BACK_REPO_EXPR = "back_repo.rsplit('/', 1)[-1]"
+BACK_CURRENT = (
+    BACK_BLOCK + BACK_VEDET_LINES
+    + "with open(os.environ['ORCH_TABLO_CONFIG']) as back_profile:\n"
+      "    back_repo = json.load(back_profile)['opsDashboard']['projects']['back']['repo']\n"
+      "if back_vedet:\n"
+      "    print(f'  бэкенд: ведёт сессия проекта {" + BACK_REPO_EXPR + "} (журнал '\n"
+      "          f'{" + BACK_MINS_EXPR + "} мин назад) — станция поток не требует')\n"
+      "else:\n"
+      "    stoit += 1\n"
+      "    print(f'  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше {WINDOW} мин; возьми следующую задачу потока')"
+)
