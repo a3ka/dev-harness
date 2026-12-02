@@ -1143,26 +1143,23 @@ MERGED=$(jq -n \
     )
   }
   | del(.. | nulls)
+  # 171 (ODIN_KLASS): git.behindWarningCommits — второй ключ ветви git.
+  # Слияние — как у canonicalRemote: поле репо перекрывает defaults слоя
+  # проекта; объявлено хотя бы в одном уровне — ключ попадает в merged
+  # git.value рядом с canonicalRemote; не объявлено нигде — ключа нет (сигнал
+  # отставания выключен, это не отказ). Происхождение ветви git по-прежнему
+  # определяет canonicalRemote: блок `git: (…)`/`ci: (…)` большого MERGED НЕ
+  # трогаем — он дословный якорь батареи 054 (клетка m7).
+  # Источники — те же два слоя ($r/$p), что читает валидатор 171 выше
+  # (значение вне алфавита отсекается там).
+  | (
+      (((($p.defaults.git // {}) | if type == "object" then . else {} end) +
+         (($r.git // {}) | if type == "object" then . else {} end)) | .behindWarningCommits) as $b171 |
+      if $b171 == null or (.git | type) != "object" or (.git.value | type) != "object" then .
+      else .git.value.behindWarningCommits = $b171
+      end
+    )
   ')
-
-# ── 171 (ODIN_KLASS): git.behindWarningCommits — второй ключ ветви git ─────
-# Слияние — как у canonicalRemote: поле репо перекрывает defaults слоя
-# проекта; объявлено хотя бы в одном уровне — ключ попадает в merged
-# git.value рядом с canonicalRemote; не объявлено нигде — ключа нет (сигнал
-# отставания выключен, это не отказ). Происхождение ветви git по-прежнему
-# определяет canonicalRemote: блок `git: (…)`/`ci: (…)` большого MERGED НЕ
-# трогаем — он дословный якорь батареи 054 (клетка m7).
-# Источники — те же REPO_JSON_FD / PROJECT_JSON_FD, что читает валидатор
-# 171 выше (значение вне алфавита отсекается там).
-MERGED="$(printf '%s' "$MERGED" | jq -c \
-  --slurpfile repo "$REPO_JSON_FD" \
-  --slurpfile project "$PROJECT_JSON_FD" '
-  ($repo[0]) as $r | ($project[0]) as $p |
-  (((($p.defaults.git // {}) | if type == "object" then . else {} end) +
-     (($r.git // {}) | if type == "object" then . else {} end)) | .behindWarningCommits) as $b171 |
-  if $b171 == null or (.git | type) != "object" or (.git.value | type) != "object" then .
-  else .git.value.behindWarningCommits = $b171 end
-')"
 
 # ── 095-миграция: проверка алфавита contextPack.rows[].kind (контракт 095) ─
 # Контракт 095 (И-0 грамматики): kind ∈ {map, rules, reuse}. Вне алфавита —
