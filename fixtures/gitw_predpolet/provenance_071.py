@@ -331,7 +331,7 @@ def _exercise(world, name):
             # Realistic stale registration: leave caller's entry pointing to a
             # directory replaced by a worktree of a different real Git repo.
             foreign = world.base / 'foreign'
-            git(world.base, '-c', 'core.hooksPath=/dev/null', 'clone', '-q', '--no-local', world.repo, foreign)
+            git(world.base, '-c', 'core.hooksPath=/dev/null', 'clone', '-q', '--shared', world.repo, foreign)
             shutil.rmtree(path)
             git(foreign, '-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '-q', '--detach', path, 'HEAD')
         expected, reason = 1, 'посторонний worktree:'
