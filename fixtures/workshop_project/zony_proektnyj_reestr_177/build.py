@@ -19,7 +19,7 @@ def replace(text, old, new):
 
 
 INIT = '''# 177: opt-in only for check_zones; importing the library remains inert.
-__OWNER_LIBRARY_SOURCE="${BASH_SOURCE[0]}"
+__OWNER_LIBRARY_SOURCE="$(readlink -f -- "${BASH_SOURCE[0]}")"
 __OWNER_STATION_ROOT=""
 __OWNER_PROJECT_ID=""
 __OWNER_SOURCES=()
@@ -128,4 +128,27 @@ MUTATIONS = [
     ('extra-jq-repeat', 'scripts/lib_owner.sh', '  return "${__OWNER_REPO_MATCH[$sha]}"',
      '  jq -n null >/dev/null\n  return "${__OWNER_REPO_MATCH[$sha]}"',
      'api-cache-repeat', 'RESULT_CACHE'),
+    ('library-link-name', 'scripts/lib_owner.sh',
+     '__OWNER_LIBRARY_SOURCE="$(readlink -f -- "${BASH_SOURCE[0]}")"',
+     '__OWNER_LIBRARY_SOURCE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_owner.sh"',
+     'cli-library-link', 'RESULT_RC'),
+    ('library-relative-init', 'scripts/lib_owner.sh',
+     '__OWNER_LIBRARY_SOURCE="$(readlink -f -- "${BASH_SOURCE[0]}")"',
+     '__OWNER_LIBRARY_SOURCE="${BASH_SOURCE[0]}"',
+     'api-library-relative', 'RESULT_RC'),
+    ('dated-row-skipped', 'scripts/lib_owner.sh',
+     '    if [ "${__OWNER_UNTILS[$i]}" != "never" ]; then',
+     '    if [ "${__OWNER_UNTILS[$i]}" != "never" ]; then continue; fi\n    if [ "${__OWNER_UNTILS[$i]}" != "never" ]; then',
+     'api-until-future', 'RESULT_RC'),
+    ('star-scope-skipped', 'scripts/lib_owner.sh',
+     '      if [ "$scope" != "*" ] && [ "$scope" != "$path" ]; then',
+     '      if [ "$scope" = "*" ]; then continue; fi\n      if [ "$scope" != "*" ] && [ "$scope" != "$path" ]; then',
+     'api-scope-star', 'RESULT_RC'),
+    ('directory-scope-skipped', 'scripts/lib_owner.sh',
+     '              "${scope%/\\*}"/*) ;;',
+     '              "${scope%/\\*}"/*) continue ;;',
+     'api-scope-directory', 'RESULT_RC'),
+    ('cache-root-sha-only', 'scripts/lib_owner.sh',
+     '  __OWNER_REPO_MATCH=()\n}', '  :\n}',
+     'api-cache-root-repo', 'RESULT_RC'),
 ]
