@@ -18,6 +18,17 @@
 # (зло-ленд без строки остаётся красным для check_charter). Первый абзац «land: <ветка>»
 # сохранён.
 #
+# КОНФЛИКТ ПРИ ЛЕНДЕ (контракт 238, LAND-GENERATED): отказ `merge --no-ff` разрешается
+# автоматически в ЕДИНСТВЕННОМ случае — конфликт ТОЛЬКО в generated-файле из белого
+# списка, заданного КОДОМ этого скрипта. Тогда веточный ci.yml сверяется с реальной
+# генерацией из веточных источников (ручной дрейф — отказ), конфликт снимается
+# регенерацией на автоматически слитом реестре (настоящий gen_ci_steps.sh --write, затем
+# --check с rc 0 ДО merge-коммита), и тело merge-коммита получает отдельный второй
+# абзац-след резолюции. Любой иной конфликт и любой отказ самой резолюции —
+# `merge --abort` (main HEAD, индекс и tracked-дерево побайтно прежние, MERGE_HEAD нет)
+# и прежняя именованная причина merge-отказа с rc 1. Обычный бесконфликтный ленд,
+# identity, frozen и санкции не меняются.
+#
 # КОНТРАКТ ВЫХОДА (контракт 022, ветвь C, И-6): rc 0 при успехе означает «посажено
 # ЛОКАЛЬНО» — вывод содержит строку «LANDED main=<sha> branch=<…>», ветка wip/<NNN>/<автор>
 # снесена, ref main в главном чекауте сдвинут. ПУШ НЕ ДЕЛАЕТСЯ: «авто-пуш land_agent»
@@ -213,6 +224,77 @@ MERGE_ARGS=(
   -c commit.gpgsign=false
 )
 
+# ── 238 (контракт 238, LAND-GENERATED): резолюция конфликта при ленде ─────────
+# Белый список допуска — КОНСТАНТА КОДА этого скрипта (главная копия). Копия
+# scripts/land_agent.sh из ветки или из автоматически слитого дерева источником
+# допуска НЕ является: значение задано литералом ниже и нигде не перечитывается
+# из дерева, из CLI или из ENV. Список не расширяем: единственный элемент.
+LG_GENERATED_PATH='.github/workflows/ci.yml'
+# Канонические байты следа резолюции — отдельный второй абзац тела merge-коммита
+# (И4). Парсящей грамматики внешнего ввода это не вводит: байты заданы константой.
+LG_GENERATED_TRACE='LAND-GENERATED: .github/workflows/ci.yml; gen_ci_steps.sh --write; gen_ci_steps.sh --check rc=0'
+
+# И5: отказ резолюции — `merge --abort` (main HEAD, индекс и tracked-дерево побайтно
+# прежние, MERGE_HEAD отсутствует, ветка/tip/worktree предмета сохранены), затем
+# прежняя именованная причина merge-отказа.
+lg_refuse_merge() {
+  g merge --abort >/dev/null 2>&1 || true
+  printf 'ОТКАЗ: merge --no-ff %s отказал — конфликт или иная ошибка git (LAND_GENERATED: %s)\n' \
+    "$branch_arg" "$1" >&2
+  exit 1
+}
+
+# Резолюция конфликта ленда: единственный допустимый случай — конфликт ТОЛЬКО в
+# generated-файле из белого списка кода. Всё прочее — прежний именованный отказ.
+lg_resolve_generated() {
+  local lg_path
+  local -a lg_unmerged=()
+
+  # (И2) Множество РЕАЛЬНО unmerged-путей — Git plumbing с NUL-разделителем: имена
+  # путей — произвольные допустимые байты, не строки для regex/glob.
+  while IFS= read -r -d '' lg_path; do
+    [ -n "$lg_path" ] || continue
+    lg_unmerged+=("$lg_path")
+  done < <(g diff --name-only --diff-filter=U -z)
+  # Отказ merge без unmerged-путей — не предмет регенерации.
+  [ "${#lg_unmerged[@]}" -gt 0 ] || lg_refuse_merge 'NO_UNMERGED_PATHS'
+
+  # (И2) Авторезолюция допустима ТОЛЬКО если ВСЕ пути буквально входят в список кода.
+  for lg_path in "${lg_unmerged[@]}"; do
+    [ "$lg_path" = "$LG_GENERATED_PATH" ] || lg_refuse_merge 'OUTSIDE_LIST'
+  done
+
+  # (И3) Ручной дрейф веточного генерата: веточный ci.yml обязан соответствовать
+  # реальной генерации из веточных источников. Сверка — на развёрнутом tip ветки.
+  mkdir -p "$TMPF/branch"
+  g archive "$tip_sha" | tar -x -C "$TMPF/branch" || lg_refuse_merge 'BRANCH_SNAPSHOT_FAILED'
+  [ -f "$TMPF/branch/scripts/gen_ci_steps.sh" ] || lg_refuse_merge 'BRANCH_GENERATOR_MISSING'
+  bash "$TMPF/branch/scripts/gen_ci_steps.sh" --check --root "$TMPF/branch" >/dev/null 2>&1 \
+    || lg_refuse_merge 'BRANCH_GENERATED_DRIFT'
+
+  # (И3) Регенерация на АВТОМАТИЧЕСКИ слитом реестре: статическая оболочка workflow —
+  # из прежнего main, тела блоков — из настоящего генератора. --write, затем --check
+  # с rc 0 ДО merge-коммита; отказ любой из команд запрещает ленд.
+  g show "$main_head:$LG_GENERATED_PATH" > "$ROOT/$LG_GENERATED_PATH" \
+    || lg_refuse_merge 'MAIN_SHELL_RESTORE_FAILED'
+  bash "$ROOT/scripts/gen_ci_steps.sh" --write --root "$ROOT" >/dev/null 2>&1 \
+    || lg_refuse_merge 'GENERATOR_WRITE_FAILED'
+  bash "$ROOT/scripts/gen_ci_steps.sh" --check --root "$ROOT" >/dev/null 2>&1 \
+    || lg_refuse_merge 'GENERATOR_CHECK_FAILED'
+  g add -- "$LG_GENERATED_PATH" || lg_refuse_merge 'RESOLUTION_STAGE_FAILED'
+
+  # (И4) Тело merge-коммита: первый абзац «land: <ветка>», ОТДЕЛЬНЫЙ второй абзац —
+  # след резолюции, затем санкции И-10 дословно (синтез запрещён).
+  {
+    printf 'land: %s\n\n' "$branch_arg"
+    printf '%s\n' "$LG_GENERATED_TRACE"
+    cat "$TMPF/sanctions"
+  } > "$TMPF/msg_generated"
+  git -C "$ROOT" -c user.name="$orchestrator" -c user.email="${orchestrator}@dev-harness.local" \
+    -c commit.gpgsign=false commit --cleanup=verbatim -F "$TMPF/msg_generated" >/dev/null 2>&1 \
+    || lg_refuse_merge 'RESOLUTION_COMMIT_FAILED'
+}
+
 # MERGE --no-ff на main. Слияние выполняет САМ СКРИПТ (И-1: наблюдается переход, не состояние).
 # Делается из главного дерева, поскольку это merge main-ветки.
 # ВАЖНО: не делаем `cd` в worktree — main приземляется из основного checkout, и `git merge`
@@ -220,8 +302,11 @@ MERGE_ARGS=(
 # Подстановка через переменную канарейку обходит — grep ищет буквально `user.(name|email)=`
 # в той же строке, что и `merge`. Потому пишем identity литералом.
 if ! git -C "$ROOT" -c user.name="$orchestrator" -c user.email="${orchestrator}@dev-harness.local" -c commit.gpgsign=false merge --no-ff --cleanup=verbatim -F "$TMPF/msg" "$branch_arg" >/dev/null 2>&1; then
-  printf 'ОТКАЗ: merge --no-ff %s отказал — конфликт или иная ошибка git\n' "$branch_arg" >&2
-  exit 1
+  # 238: отказ merge разрешается автоматически ТОЛЬКО для конфликта исключительно в
+  # generated-файле из белого списка кода. Любой иной конфликт, непредметный отказ
+  # merge и отказ самой резолюции — `merge --abort` и прежняя именованная причина
+  # merge-отказа с rc 1 (И5).
+  lg_resolve_generated
 fi
 
 # Сверка после merge: коммиттер merge-коммита == orchestrator (И-9 продолжается).
