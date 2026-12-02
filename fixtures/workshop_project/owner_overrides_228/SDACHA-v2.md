@@ -126,3 +126,49 @@
 ## Рефлексия процесса
 
 Наблюдение конструкции: превращение прежнего запрещённого поведения в разрешённое убирает различимость связанных старых стабов; менять только ожидаемый rc недостаточно. Перенос двух адресов на evil-introduction сохраняет исходные дефекты и разделение собственной дельты/честного импорта. Octopus-стаб обязан менять согласованные операции, иначе ловится собственным crash, а не предметом. Эти наблюдения здесь — вход оркестратору для main-журнала; А-NN в wip не резервируется и не коммитится.
+
+## Финальная приёмка закоммиченного кандидата
+
+Код/черновик: `2a66f0f8f034baea4c5951190b80994d8c5f7ad0`; исправление только тестового SHA-литерала: `f24ddb2e94862bebd612b28ceeefb8bcf65a9970`. Оба коммита author==committer architect. Все прогоны — последовательно, bash cwd корень своей копии, runner и --repo — абсолютные пути внутрь scratch-клонов с собственным .git (`tmp/accept228` на первом коммите; `tmp/accept228fixed` на втором). В командах таблицы S означает абсолютный путь соответствующего клона; `W(S)=bash S/fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh`. Ведущий cwd не подменялся scratch-путём.
+
+| Команда | rc | Наблюдение |
+| --- | --- | --- |
+| W(S) --repo S (2a66f0f8f) | 1 | KLETKI=185 ZELENYE=168 KRASNYE=17 |
+| W(S) --model (2a66f0f8f) | 0 | KLETKI=185 ZELENYE=185 KRASNYE=0 |
+| W(S) --stabs (f24ddb2e9) | 0 | STABS=69 BINDINGS=174 ZHIVYH=0 |
+| W(S) --sintaksis (f24ddb2e9) | 0 | SYNTAX rc=0 |
+| W(S) --catalog (f24ddb2e9) | 0 | CELLS=185 STABS=69 BINDINGS=174 ROWS=148 MATRIX=586 |
+| W(S) --parsing (f24ddb2e9) | 0 | 4/4 классов |
+| W(S) --repo S --cell no-sha-literals (f24ddb2e9) | 0 | KLETKI=1 ZELENYE=1 KRASNYE=0 |
+
+Model/repo после исправления только значения литерала стаба повторно не запускались: тела клеток, честная модель и production не изменились; полный --stabs заново исполнил честные контроли всех своих адресов и все мутации. Исторический снимок в model и stabs: complete=false REPRODUCIBLE_SHAS=78 EXCLUDED_SHAS=4 DECISIONS=312 MISMATCHES=0; SNAPSHOT_CELLS=9 SNAPSHOT_STABS=6 ZHIVYH=0, policy 5 клеток/4 стаба, красных/живых 0. Строка KRASNO snapshot — штатный отрицательный самоконтроль, не новый отказ.
+
+Новых клеток 32: разрешающих 15, запрещающих 17. До production красны 16 новых клеток: все 15 разрешающих плюс inherit:carrier-nested, где старый механизм дополнительно отказывает inner (ожидание v+1 — только outer). Вместе с единственной миграцией — ровно 17:
+
+```text
+merge-branch-only-carrier
+inherit:roadmap-one
+inherit:agents-one
+inherit:plan-one
+inherit:contract-one
+inherit:carrier-multiple
+inherit:roadmap-multiple
+inherit:carrier-unrelated-commit
+inherit:carrier-quoted-path
+inherit:carrier-unrelated-conflict
+inherit:roadmap-clean-both
+inherit:carrier-nested
+inherit:carrier-nested-approved
+inherit:carrier-rename-out
+inherit:carrier-delete
+inherit:carrier-mode
+inherit:carrier-symlink
+```
+
+Все прочие прежние клетки — зелёные как ДО (152/152); новой красной вне новых и поимённой миграции нет. Отрицательные новые контроли, уже удовлетворяемые прежней дверью, не объявляются красными до реализации: они доказывают, что расширение не допускает evil/missing/wrong-path и т.п.
+
+Новые стабы: 10/поймано 10/пропущено 0, их адреса 37/37/0. Вместе с двумя мигрированными стабами: 12/12/0, все их адреса 41/41/0. Полная семья: 69/69/0 и 174/174/0. Независимый счёт JSON/CASES: NEW_CELLS=32 ALLOW=15 DENY=17 UNBOUND=[]; NEW_STABS=10 BINDINGS=37; MIGRATED_STABS=2 BINDINGS=4. Сверка таблицы с именами CASES: SHEET_TABLE_CELLS=32 NAME_DIFFERENCE=[].
+
+Первый закоммиченный --stabs дал ZHIV inherit-sha-literal: ошибочно заданная строка была не сорокабайтным SHA, поэтому честный literals её законно не отверг. Во втором коммите исправлен только вход; независимая мера LITERAL_BYTES=40, затем полный --stabs дал POIMAN inherit-sha-literal no-sha-literals. Проверка не ослаблялась и ложная поимка crash не засчитывалась.
+
+Существующий SDACHA.md не переписан: новый лист добавляет отдельное свидетельство v+1. Scratch-клоны удаляются перед сдачей; постоянно сохраняются только артефакты семьи. Публикации в origin нет. Production, frozen-текст, реестр, CI и главный журнал не изменены; живой main остаётся задачей реализации после санкции.
