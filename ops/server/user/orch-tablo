@@ -11,6 +11,84 @@
 """
 import glob, json, os, pwd, re, subprocess, sys, datetime as dt
 
+# ── ODIN_KLASS 171: порог отставания ветки и ЕДИН расчёт отставания ──────────
+# Порог — из проектного резолвера (ключ git.behindWarningCommits): поле репо
+# перекрывает defaults слоя проекта; не объявлен в обоих — сигнала нет.
+# Факт — Git: сколько коммитов origin/main НЕТ в ветке (не возраст ветки, не
+# ahead). Расчёт НЕ делает fetch/rebase/merge. Правило (порог → факт → строка)
+# одно на обоих потребителей: --behind (один предмет) и обычный показ
+# станционных refs (все ветки). Различается только источник ФАКТА: для одной
+# ветки — `git rev-list --count B..origin/main`, для показа — один проход
+# `git for-each-ref %(ahead-behind:origin/main)` (та же мера Git; поштучный
+# rev-list по 579 станционным веткам стоил бы ~15 с — табло читает wait-guard
+# с бюджетом 20 с).
+def behind_limit(repo):
+    """Порог отставания из профиля проекта; None — сигнал выключен."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    env = dict(os.environ)
+    env['HARNESS_PROJECT_LAYER_ROOT'] = env.get('HARNESS_PROJECT_LAYER_ROOT') or repo
+    p = subprocess.run(['bash', root + '/scripts/profile_resolver.sh', '--repo', repo],
+                       capture_output=True, text=True, env=env)
+    if p.returncode:
+        raise RuntimeError('PROFILE_UNAVAILABLE')
+    data = json.loads(p.stdout)
+    limit = (data.get('git') or {}).get('value', {}).get('behindWarningCommits')
+    return limit
+
+
+def behind_fact(repo, branch):
+    """Факт отставания ветки: коммиты origin/main, которых нет в ветке."""
+    p = subprocess.run(['git', '-C', repo, 'rev-list', '--count', branch + '..origin/main'],
+                       capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError('REF_UNAVAILABLE')
+    return int(p.stdout)
+
+
+def behind_facts(repo):
+    """Факты отставания всех станционных веток — один проход Git."""
+    p = subprocess.run(['git', '-C', repo, 'for-each-ref',
+                        '--format=%(refname:short) %(ahead-behind:origin/main)',
+                        'refs/remotes/origin/wip/'], capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError('REF_UNAVAILABLE')
+    facts = {}
+    for line in p.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3:
+            facts[parts[0]] = int(parts[2])   # (ahead, behind) — берём behind
+    return facts
+
+
+def behind_line(branch, fact, limit):
+    """Правило одно: факт строго больше порога — строка отставания."""
+    if limit is None:
+        return None
+    if fact > limit:  # behind-boundary
+        return f'ОТСТАВАНИЕ {branch}: {fact} > {limit}'
+    return None
+
+
+BEHIND_LINES_MAX = 25   # строк отставания в показе табло (остальные — счётчиком)
+
+
+if '--behind' in sys.argv:
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument('--behind', action='store_true')
+    p.add_argument('--repo', required=True)
+    p.add_argument('--branch', required=True)
+    args = p.parse_args()
+    try:
+        line = behind_line(args.branch, behind_fact(args.repo, args.branch),
+                           behind_limit(args.repo))
+        if line:
+            print(line)
+        sys.exit(0)
+    except (OSError, ValueError, RuntimeError) as error:
+        print('NOT_IMPLEMENTED: BEHIND_UNAVAILABLE ' + str(error), file=sys.stderr)
+        sys.exit(2)
+
 WINDOW = int(sys.argv[1]) if len(sys.argv) > 1 else 360
 ACTIVE_MIN = 5            # агент без yield, писавший в журнал не позже N мин назад, — работает
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # корень чекаута: ops/server/user/orch-tablo
@@ -223,6 +301,36 @@ for repo, num, br, state, upd in prs:
         else:
             stoit += 1
             print(f'  СТОИТ {mins(upd)} мин PR {repo}#{num} ({br}): CI {state}, по нему никто не работает')
+
+# ── отставание веток предметов (ODIN_KLASS 171) ─────────────────────────────
+# Тот же расчёт, что и в режиме --behind: порог из профиля, факт из Git.
+# Ветки, которые отстают больше порога, — строки-факты табло; они не считаются
+# «стоит без хода» и не двигают счётчик итога. Недоступность профиля или refs —
+# строка «ОТСТАВАНИЕ НЕИЗВЕСТНО»: неизвестность ≠ отставание.
+#
+# Показ — по веткам предметов, которые в табло (в работе): именно их рабочую
+# линию ведущий обновляет после done. Ветки прошлых (архивных) предметов в
+# показ не идут: на станции за порогом лежит большинство из 579 refs, и полный
+# список похоронил бы строки СТОИТ, которые табло и читают; их число — одной
+# строкой-счётчиком (факт остаётся виден, шум — нет).
+try:
+    limit171 = behind_limit(REPO)
+    facts171 = behind_facts(REPO) if limit171 is not None else {}
+except (OSError, ValueError, RuntimeError) as error:
+    limit171 = None
+    facts171 = {}
+    print('  ОТСТАВАНИЕ НЕИЗВЕСТНО: ' + str(error))
+behind_all = []
+for ref171, fact171 in facts171.items():
+    line171 = behind_line(ref171, fact171, limit171)
+    if line171:
+        behind_all.append((-fact171, ref171, line171))
+behind_all.sort()
+shown171 = [x for x in behind_all if x[1].startswith(tuple('origin/wip/' + n + '/' for n in subjects))]
+for _f, _r, line171 in shown171[:BEHIND_LINES_MAX]:
+    print('  ' + line171)
+if len(behind_all) > len(shown171):
+    print(f'  ОТСТАВАНИЕ: ещё {len(behind_all) - len(shown171)} станционных веток за порогом')
 
 # ── потоки: харнесс / mob / бэкенд — всегда, даже без предмета ────────────────
 # Поток предмета: по тексту контракта на origin/main (Complior-mob / Complior-back), иначе по
