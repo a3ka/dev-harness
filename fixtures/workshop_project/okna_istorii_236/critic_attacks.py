@@ -33,6 +33,13 @@ def main():
         for attack in ('identity-diagnostic', 'charter-seam'):
             target = work / attack
             probe.install_model(ROOT, target)
+            selected = (None if attack == 'identity-diagnostic' else
+                        {name for name in probe.integration.CASES if name.startswith('charter/')})
+            observed, failures = probe.suite(target, selected)
+            print('CONTROL', attack, 'BASELINE', args.baseline,
+                  'CELLS', len(observed), 'FAILURES', len(failures), flush=True)
+            if failures:
+                return 1
             if attack == 'identity-diagnostic':
                 path = target / '.githooks/pre-push'
                 lines = path.read_text().splitlines(keepends=True)
@@ -42,16 +49,13 @@ def main():
                     raise RuntimeError('ANCHOR_CRITIC_IDENTITY')
                 lines[matches[0]] = '      printf "identity \\n" >&2\n'
                 path.write_text(''.join(lines))
-                selected = None
                 expected = {'push/split', 'push/split-tag', 'push/stale-tracking'}
             else:
                 path = target / 'scripts/lib_zones.sh'
-                old = 'delivery_import() { python3 -B "$(dirname "${BASH_SOURCE[0]}")/_reference236.py" import "$@"; }'
-                text = path.read_text()
-                if text.count(old) != 1:
-                    raise RuntimeError('ANCHOR_CRITIC_IMPORT')
-                path.write_text(text.replace(old, 'delivery_import() { return 1; }'))
-                selected = {name for name in probe.integration.CASES if name.startswith('charter/')}
+                # Последнее определение Bash заменяет именованный шов независимо
+                # от формы обёртки и наличия проверки delivery_commit_ok.
+                with path.open('a') as stream:
+                    stream.write('\ndelivery_import() { return 1; }\n')
                 expected = {'charter/owner-path', 'charter/owner-path-oracle'}
             observed, failures = probe.suite(target, selected)
             print('ATTACK', attack, 'BASELINE', args.baseline,

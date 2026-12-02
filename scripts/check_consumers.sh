@@ -196,20 +196,40 @@ _commits_tmp="$(mktemp -t window_commits116.XXXXXX 2>/dev/null || mktemp)" \
 _excl_tmp="$(mktemp -t window_exclude116.XXXXXX 2>/dev/null || mktemp)" \
   || { /usr/bin/rm -f "$_commits_tmp"; die "потребители 116: окно: нечем создать tmp-файл"; }
 trap 'rm -f "$_commits_tmp" "$_excl_tmp"; __lib_zones_cleanup' EXIT
-if ! git -C "$ROOT" rev-list --no-merges "$last_frozen..HEAD" 2>/dev/null | sort -u > "$_commits_tmp"; then
+# ОКНО ПРИНЯТОЙ ИСТОРИИ (контракт 236, Б4/Б6): судимое множество — окно
+# поставок предмета, а НЕ «всё после заморозки минус чужие ленды по строке
+# маркера». Полномочная ЧУЖАЯ поставка не создаёт новый долг неизменному
+# предмету; неполномочная — создаёт (своя непокрытая работа, edit→revert и
+# новый эффект merge остаются под судом). Старые исключения «только по строке
+# land, без проверки полномочия» поверх окна НЕ накладываются повторно.
+#
+# ОСНОВАНИЕ — ЖИВОЙ origin/main (доставка_main_sha): локальный tracking-ref,
+# кеш и время коммита полномочиями не являются. Отказ remote/объекта —
+# ИМЕНОВАННЫЙ отказ, а не пустое окно.
+delivery_main=""
+delivery_main_rc=0
+delivery_main="$(delivery_main_sha "$ROOT")" || delivery_main_rc=$?
+if [ "$delivery_main_rc" -eq 0 ]; then
+  window_main="$delivery_main"
+else
+  # ЖИВОЙ origin/main не получен (remote ошибся ИЛИ refs/heads/main не
+  # опубликован). Основание «принятых поставок нет»: окно остаётся ПОЛНЫМ
+  # (Reach(H) ∖ Reach(F)) — НЕ пустым — и НЕ подменяется старыми исключениями
+  # по строке land. Деградация именуется на stderr, но суд продолжается:
+  # судить больше, а не меньше — безопасное направление (ошибочное исключение
+  # скрыло бы несанкционированную правку; «основания нет» означает лишь, что
+  # ни одна поставка не может освободить чужую историю).
+  window_main="$(git -C "$ROOT" rev-parse --verify --quiet "${last_frozen}^{commit}" 2>/dev/null)" \
+    || { rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
+         die "потребители 116: список судимых коммитов окна недоступен"; }
+  printf 'потребители 116: ОКНО ПРИНЯТОЙ ИСТОРИИ не удостоверено (живой origin/main недоступен): судится вся история после заморозки без вычета поставок\n' >&2
+fi
+if ! delivery_window "$ROOT" "$n" "${last_frozen##*/}" "$(git -C "$ROOT" rev-parse HEAD)" "$window_main" \
+     | tr '\0' '\n' | sort -u > "$_commits_tmp"; then
   rm -f "$_commits_tmp" "$_excl_tmp"; trap - EXIT
   die "потребители 116: список судимых коммитов окна недоступен"
 fi
 : > "$_excl_tmp"
-git -C "$ROOT" rev-list --merges "$last_frozen..HEAD" 2>/dev/null | while IFS= read -r mc; do
-  [ -n "$mc" ] || continue
-  msg="$(git -C "$ROOT" log -1 --format=%s "$mc" 2>/dev/null)"
-  case "$msg" in
-    "land: wip/$n/"*) ;;  # свой merge — НЕ исключаем
-    "land: wip/"*) git -C "$ROOT" rev-list --no-merges "${mc}^1..${mc}" 2>/dev/null >> "$_excl_tmp" ;;
-  esac
-done
-sort -u "$_excl_tmp" -o "$_excl_tmp"
 # Прямые коммиты канала владельца (author = committer = owner) — не предмет контракта:
 # они идут быстрым путём владельца со своим живым доказательством и отдельным кругом
 # ревьюера, а ПОТРЕБИТЕЛЬ-строки в тексте чужого замороженного контракта для них
