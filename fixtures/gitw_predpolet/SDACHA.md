@@ -1,10 +1,12 @@
-# Сдача 071 v3 — Н-529 / R-0469
+# Сдача 071 v3 — ремонт Crit071b К-08/К-09
 
-Авторская текстовая дельта и лёгкие предъявления выполнены. Production не изменён. Допуск к critic/freeze не заявлен: полный check_zones не завершился за 300 секунд и успел показать исторические и pre-freeze зонные отказы; полную батарею и тяжёлые двери выполняет orchestrator. Исторический accept 071/2 не является accept v3.
+Исторический блокер Architect071v: отдельный check_sdacha --run отказал на consumers (rc 1, 87.47 с); диагностические consumers дали rc 0 без изменений кандидата. Причина того отказа не установлена, проверки не ослаблены. Текущие отдельные check_sdacha до/после коммитов и pre_critic предъявляет Architect071x по исправленному заданию; их сырые rc и время — в докладе, не в исторических результатах ниже.
+
+Предмет Н-529 / R-0469 / R-0478. Production не изменён; сдаётся текст, модель, адресные клетки и мутации. Исторический accept 071/2 не переносится на v3. Предыдущий суд: Crit071b, OBJECT 4efa321267b73c5c9611ac160f31ec58b2de6c04, FAIL 1/2; вход — полный вердикт /tmp/dev-harness-verify/crit071b-verdict.md. В данной копии этот внешний вердикт не выдаётся за закоммиченный.
 
 ## Двери
 
-Команды ниже запускались последовательно из собственной копии. Для каждого запуска заданы абсолютные TMPDIR и LIB_ZONES_BASE внутри `.a071s-scratch`; до и после каждого запуска `du -sm .a071s-scratch` показал 1 МБ. После timeout пост-замер выполнен отдельной командой: также 1 МБ. Полные безфлаговые батареи 071 не запускались.
+Команды с заявленными rc для живого повтора check_sdacha --run; тяжёлые формы без флагов исключены по дисковому запрету задания.
 
 - Модель адресного слоя · bash fixtures/_krasnye_071.sh --model · 0 · 0
 - Адресные мутации · bash fixtures/_krasnye_071.sh --stabs · 0 · 0
@@ -12,93 +14,55 @@
 - Грамматика проводки · bash scripts/check_provodka.sh --grammar . contracts/071-predpolet-gitw-push-main.md · 0 · 0
 - Потребители · bash scripts/check_consumers.sh . contracts/071-predpolet-gitw-push-main.md · 0 · 0
 
-Зоны: `bash scripts/check_zones.sh "$PWD"` — TIMEOUT инструмента через 300.01 с; итоговый shell rc НЕ ПОЛУЧЕН, зелёность не засчитана. Последние строки включали:
+## Измеренные адресные результаты
 
-```text
-FAIL коммит вне зоны: orchestrator 63c3d44f registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/037 не аннотированный
-FAIL коммит вне зоны: orchestrator 8baa6fb8 registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/036 не аннотированный
-FAIL коммит вне зоны: orchestrator ba3ebfe0 registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/039 не аннотированный
-```
+До ремонта (данные Crit071b на выданном OBJECT, не повторялись): model rc 0, CELLS=19 GREEN=19 RED=0; stabs rc 0, STABS=10 CAUGHT=10 RED=0; лёгкий production rc 1, CELLS=19 GREEN=11 RED=8.
 
-Кроме того, прямо названы три новых пути коммита architect `17d59189`, отсутствующие в union действующих frozen-зон: `fixtures/gitw_predpolet/SDACHA.md`, `fixtures/gitw_predpolet/provenance_071.py`, `fixtures/gitw_predpolet/provenance_071.schema.json`. Они явно добавлены в architect-зону черновика v3; новый `probe_consumers_071.sh` также добавлен. Это не основание объявлять живой frozen-union зелёным до заморозки. После timeout повторного полного запуска не было.
+После ремонта в предыдущей копии Architect071v, последовательные запуски с TMPDIR внутри `.a071v-scratch/tmp` (исторические результаты, не текущая копия):
 
-Полная батарея: **прогон оркестратора; числа — отдельной строкой**. В этой сдаче NOT_RUN, цифры полного прогона отсутствуют. `pre_critic`, `check_sdacha --run`, source/done и независимый суд — NOT_RUN по заданию; до суда их предъявляет orchestrator в контролируемой среде.
+`bash fixtures/_krasnye_071.sh --model` → rc 0, 29.04 с, CELLS=28 GREEN=28 RED=0.
+`bash fixtures/_krasnye_071.sh --stabs` → rc 0, 46.41 с, STABS=16 CAUGHT=16 RED=0; все 16 строк neighbour=True.
+`python3 fixtures/gitw_predpolet/provenance_071.py --repo .` → rc 1, 16.86 с, CELLS=28 GREEN=17 RED=11. Восемь прежних предметных красных и три честные ветки (+, Unicode, пунктуация) отвергнуты старым production по WT-ноге. Это предметная дореализационная краснота, не отказ среды и не свидетельство реализации.
 
-## Сырые результаты лёгких запусков
+Модель: runtime-live и три branch-*-live → rc=0 receiver_advanced=True live=True. registration-replaced, registration-nonce-mismatch, registration-root-marker → rc=1 receiver_advanced=False live=True. Штатный remove/add не правит ledger/owner/HEAD; marker-клетка сохраняет nonce только в записываемом runtime-корне. Git-invalid сосед использует ту же safe-форму пути, поэтому проверку настоящего Git нельзя заменить совпадением пути. Не-ASCII safe-branch проверен реальным prepare: tr заменяет каждый UTF-8 байт.
 
-`bash fixtures/_krasnye_071.sh --model`, rc 0, 33.51 с:
+Новые мутации наблюдаемы только на своих входах, привязки — MUTANTS в коде. Все старые мутации сохранены. Для foreign-common-dir клетка сохраняет совпадающий nonce в чужой регистрации, чтобы отдельно различать обязательный common-dir, а не случайно краснеть только от нового nonce-предиката.
 
-```text
-ok: clean
-ok: runtime-live
-ok: isolated-live
-ok: independent-live
-ok: unrecorded-runtime
-ok: forged-marker
-ok: arbitrary-detached
-ok: wrong-object
-ok: foreign-common-dir
-ok: orphan-check
-ok: wip-outside-root
-ok: isolated-no-start
-ok: isolated-dead-owner
-ok: runtime-tag-red
-ok: runtime-done-red
-ok: runtime-land-red
-ok: runtime-code-red
-ok: runtime-npm-red
-ok: prepare-leak-red
-CELLS=19 GREEN=19 RED=0
-```
+Сырые выводы — `.a071v-scratch/model.log`, `stabs.log`, `production.log`. `bash scripts/pre_critic.sh --repo . contracts/071-predpolet-gitw-push-main.md` → rc 0, 386.60 с, «КРИТИК: дверь зелёная»; его лист исполнил пять дверей и две дельта-пробы. Лог — `.a071v-scratch/pre-critic.log`. Последующий отдельный check_sdacha --run и precision/grammar/consumers предъявляются последовательно перед коммитами; итоговые rc, время и хвост — в докладе. Полный check_zones, безфлаговый пакет, done и CI здесь не выполнялись и не объявлены зелёными. Исторический check_zones timeout 300.01 с и отказы прежнего листа не отменяются.
+Отдельный `bash scripts/check_sdacha.sh . contracts/071-predpolet-gitw-push-main.md --run` → rc 1, 87.47 с: «ОТКАЗ: строка 13: фактический rc=1 ≠ заявленного 0: bash scripts/check_consumers.sh . contracts/071-predpolet-gitw-push-main.md». Лог — `.a071v-scratch/check-sdacha.log`. Сам consumers удаляет вывод своей пробы до именованного отказа, а check_sdacha подавляет его stdout/stderr, поэтому предметная причина исходного rc 1 не сохранена. Два диагностических входа не воспроизвели отказ: `.a071v-scratch/consumers-diagnostic.log` и `consumers-trace.log`; trace показал единственного затронутого потребителя check_spec_ready, его живую пробу rc 0. Причина исходного отказа не установлена; обязательство и проверки не ослаблены, повтор check_sdacha до зелени не делался.
 
-`bash fixtures/_krasnye_071.sh --stabs`, rc 0, 50.66 с:
+Текущая копия Architect071x, последовательные запуски с TMPDIR внутри `.a071w-scratch/tmp`: `bash fixtures/gitw_predpolet/red_predpolet_071.sh --model` → rc 0, 27.76 с, CELLS=28 GREEN=28 RED=0; `--stabs` → rc 0, 47.62 с, STABS=16 CAUGHT=16 RED=0, каждый neighbour=True; `python3 fixtures/gitw_predpolet/provenance_071.py --repo .` → rc 1, 15.94 с, CELLS=28 GREEN=17 RED=11. Production остаётся прежним: все одиннадцать красных — именованные отказы WT-ноги, получатель неподвижен. У shell-раннера флага `--repo` нет: проба с ним дала rc 1 «корень без scripts/gitw: --repo» за 0.00 с; лёгкий предметный вход — Python напрямую, без запуска тяжёлого shell-пакета.
 
-```text
-STAB directory-name caught input=unrecorded-runtime neighbour=True
-STAB runtime-marker caught input=forged-marker neighbour=True
-STAB all-detached caught input=arbitrary-detached neighbour=True
-STAB without-object caught input=wrong-object neighbour=True
-STAB without-common-dir caught input=foreign-common-dir neighbour=True
-STAB skip-rest-tags caught input=runtime-tag-red neighbour=True
-STAB skip-rest-done caught input=runtime-done-red neighbour=True
-STAB skip-rest-land caught input=runtime-land-red neighbour=True
-STAB skip-rest-code caught input=runtime-code-red neighbour=True
-STAB skip-rest-npm caught input=runtime-npm-red neighbour=True
-STABS=10 CAUGHT=10 RED=0
-```
-
-Перед запуском прочитана диспетчеризация: --model/--stabs немедленно exec provenance_071.py, не старый shell стаб-пак; Python строит маленькие собственные Git-миры и пушит только их. Единственный clone адресного слоя переведён с --no-local на --shared по дисковому ограничению задания. Выбор входов/мутаций и все предметные предикаты прежние.
-
-Precision, rc 0, 24.39 с: сырой предметный вывод `OK`.
-Грамматика проводки, rc 0: пустые stdout/stderr.
-Consumers, rc 0, 99.25 с: пустые stdout/stderr (кроме обрамляющих du). Это сырой результат гейта; он скрывает вывод успешных ПОТРЕБИТЕЛЬ-проб по своему API.
-Census `cat scripts/consumers.d/*.tsv | wc -l`: `6`.
-
-При первом grammar-запуске собственный новый абзац после ПРОВОДКА дал rc 1 «проводка: строка вне грамматики: Дополнение v3: прежний CI-раннер уже подключён и вызывает старую батарею». Исправлено заголовком `### v3: Проводка`, старое поле и его обоснование сохранены дословно; следующий запуск rc 0.
-При первом consumers-запуске rc 1 «потребители 116: ПОТРЕБИТЕЛЬ-проба красна: scripts/check_spec_ready.sh: rc 1». Адресный запуск реального consumer показал «спек-гейт 036: проба не исполняема: scripts/gitw_preflight_071.sh:187–233 не существует». Причина: новые справочные буллеты предыдущего автора начинались с `-` и backtick, то есть попадали в исполняемую грамматику В1. Добавлен текстовый префикс «Сверка» только этим новым буллетам; frozen-текст не менялся. Следующий полный check_consumers rc 0. Проба не ослабляет потребителя и не подменяет его: check_spec_ready исполняется на настоящем черновике, прочие потребители — существующими scoped-батареями по прецеденту probe_consumers_229.sh из 33b6c872d.
 
 ## Карта классов
 
-- К-01 · чисто · вход: pre_critic --repo . rc 0 (187.61 с); check_sdacha --run rc 0 (180.20 с), его двери precision, provodka --grammar и consumers rc 0; сырые выводы .a071u-scratch/pre-critic-final.log и .a071u-scratch/check-sdacha.log; исторический zones не пересматривался · - · -
-- К-02 · чисто · вход: R-0469, только вариант В; DOTGIT/ignored/index/retake/OBJECT/CI сохранены · - · -
-- К-03 · чисто · вход: frozen 071/2 восстановлен; удаления только заголовка, предметного пункта 4 и инварианта 6 · - · -
-- К-04 · чисто · вход: новые architect-пути явно в зоне v3; чужое владение сверено по живым frozen-блобам; zamok_predmeta не раздаётся · - · -
-- К-05 · чисто · вход: прежние rc-сценарии сохранены, новая приёмка добавлена отдельно · - · -
-- К-06 · н/п · Безфлаговый red production не запускался по дисковому ограничению; прогон оркестратора, числа отдельной строкой · - · -
-- К-07 · чисто · bash fixtures/_krasnye_071.sh --model · 0 · 0
-- К-08 · чисто · bash fixtures/_krasnye_071.sh --stabs · 0 · 0
-- К-09 · чисто · вход: вывод модели включает штатные runtime/isolated/independent и отдельные отрицательные WT/последующие ноги · - · -
-- К-10 · чисто · вход: real push и prepare; наблюдения получателя, HEAD, наличия WT и живости observer в неизменённой батарее · - · -
-- К-11 · чисто · вход: оракулы до субъекта в памяти; ledger не перечитывается для восстановления ожидаемого эффекта · - · -
-- К-12 · чисто · вход: единая JSON Schema и Draft202012Validator, Git plumbing · - · -
-- К-13 · н/п · Предмет не вводит секреты или их печать · - · -
-- К-14 · чисто · вход: все строки STAB несут neighbour=True, STABS=10 CAUGHT=10 RED=0 · - · -
-- К-15 · чисто · вход: CELLS=19 GREEN=19 RED=0; STABS=10 CAUGHT=10 RED=0; census=6 · - · -
-- К-16 · чисто · вход: рисковый; полномочный писатель state/owner и Git metadata явно вне sandbox-обещания · - · -
-- К-17 · н/п · Продуктовая архитектурная модель этим инфраструктурным предметом не меняется · - · -
+- К-01 · чисто · вход: pre_critic --repo . rc 0, 386.60 с, «КРИТИК: дверь зелёная»; его лист исполнил пять дверей и две дельта-пробы; отдельный check_sdacha --run — в докладе · - · -
+- К-02 · чисто · вход: R-0469, только вариант В; допуск всех веток prepare 172 без ослабления DOTGIT/ignored/index/retake/OBJECT/CI · - · -
+- К-03 · чисто · вход: существующий prepare принимает +, Unicode и пунктуацию; schema формы плюс настоящий git check-ref-format, без второго самописного Git-алфавита · - · -
+- К-04 · чисто · вход: пути implementer не расширены; прежние дословные frozen-зоны сохранены; замок и snapshot не раздаются · - · -
+- К-05 · чисто · вход: инварианты и rc-команды, А1–А9 сохранены; привязки мутаций только в коде · - · -
+- К-06 · чисто · вход: python3 fixtures/gitw_predpolet/provenance_071.py --repo .; rc 1, 16.86 с, CELLS=28 GREEN=17 RED=11, предметные отказы WT-ноги старого production · - · -
+- К-07 · чисто · вход: --model rc 0; штатные branch-plus-live, branch-unicode-live, branch-punctuation-live продвигают получателя · - · -
+- К-08 · чисто · вход: --model/--stabs rc 0; реальный remove/add того же пути/OBJECT отказан, исходный runtime допущен · - · -
+- К-09 · чисто · вход: schema формы prepare и настоящий Git validator; одинаковая safe-форма для допустимого + и недопустимого ?, сосед вне формы prepare · - · -
+- К-10 · чисто · вход: World.push фиксирует before и HEAD до субъекта; положительные требуют before != after, отрицательные before == after · - · -
+- К-11 · чисто · вход: оракулы эффекта в памяти до субъекта, ledger не перечитывается для восстановления ожидаемого эффекта · - · -
+- К-12 · чисто · вход: единая JSON Schema, Draft202012Validator и настоящий git check-ref-format; Git admin-dir через rev-parse · - · -
+- К-13 · н/п · Предмет не вводит секреты или их наружную печать · - · -
+- К-14 · чисто · вход: STABS=16 CAUGHT=16 RED=0, все 16 честных соседей neighbour=True · - · -
+- К-15 · чисто · вход: CELLS=28 GREEN=28 RED=0; STABS=16 CAUGHT=16 RED=0; production CELLS=28 GREEN=17 RED=11 · - · -
+- К-16 · чисто · вход: штатная замена регистрации закрыта nonce; полномочный писатель внешнего state/owner/Git metadata — single-uid остаток с названными ловцами · - · -
+- К-17 · н/п · Продуктовая архитектурная модель инфраструктурным предметом не меняется · - · -
 
-## Дельта и процессная рефлексия
+## Дельта
 
-Исправление задания на сдачу, не круг critic. Возвращены дословно старые Существующее/Frontier, носитель/демаркация, А1–А9, ПРОВОДКА-ЭНФОРСМЕНТ и незаполненные обязательства. Разрешение владельца в сообщение текстового коммита не добавляется; его amend и push выполняет orchestrator после получения дословной причины владельца.
+- К-08 · канон/инструмент · bash fixtures/_krasnye_071.sh --model · 0 · 0
+- К-09 · канон/инструмент · bash fixtures/_krasnye_071.sh --stabs · 0 · 0
 
-Ненумерованная А-запись оркестратору: в предыдущей конструкции справочные Markdown-буллеты совпали с исполняемой грамматикой spec-ready, а отсутствие живой ПОТРЕБИТЕЛЬ-пробы скрывало дефект. Цена: один красный consumers и один адресный диагностический запуск. Источник: команды и именованные отказы выше. Класс: конструкция авторского документа/сдачи. Закрыто добавлением реальной ПОТРЕБИТЕЛЬ-пробы и префиксов справочных строк; журнал в wip не изменялся. Полный zones до сдачи не укладывается в названную лёгкую дверь: через 300 с итогового rc нет; ОТКРЫТО для orchestrator, не зелёная проверка.
+## Закрытие по классу и граница
+
+К-08: канон экземпляра — случайный nonce вне runtime в Git admin-регистрации, а не путь/OBJECT. Контроль критика — remove/add; соседняя мутация — несовпадающий nonce и повтор с nonce в runtime-корне. Снятие/граница не выбраны: отступили бы от разрешённого обязательства. Самописный оракул регистрации не вводится: Git rev-parse + буквальное сравнение канонических байтов. К-09: инструмент — Git check-ref-format вместе с прежней формой prepare; контроль критика +, соседи Unicode/пунктуация зелены, ? и лишний сегмент красны. Схема не пытается переписать язык Git регулярным выражением.
+
+Новые предикаты различены адресными мутациями without-registration, nonce-unchecked, runtime-root-nonce, without-git-branch-check; честные эквивалентные записи с иными допустимыми символами ветки зелены. Прежняя ASCII-регрессия различена отдельной мутацией branch-ascii-only. Сужения обязательств и новых дверей сверх блоков нет.
+
+Ненумерованная А-запись оркестратору: прежняя модель удостоверяла путь+OBJECT, но не экземпляр Git-регистрации, а собственный ASCII-алфавит схемы был уже языка настоящего prepare. Цена — один FAIL Crit071b; источник — два живых Git-контрпримера вердикта. Класс — конструкция канона и домена батареи. Закрыто nonce экземпляра, настоящим Git validator и адресными мутациями с честными соседями; журнал в wip не изменялся.

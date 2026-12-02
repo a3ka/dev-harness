@@ -6,15 +6,16 @@
     "subject": {"type": "string", "pattern": "^[0-9]{3}$"},
     "prepare": {
       "type": "object",
-      "required": ["t", "repoCommonDir", "subjectId", "branch", "object", "worktree"],
+      "required": ["t", "repoCommonDir", "subjectId", "branch", "object", "worktree", "registrationNonce"],
       "additionalProperties": false,
       "properties": {
         "t": {"const": "RUNTIME_PREPARE_071"},
         "repoCommonDir": {"$ref": "#/$defs/path"},
         "subjectId": {"$ref": "#/$defs/subject"},
-        "branch": {"type": "string", "pattern": "^wip/[0-9]{3}/[A-Za-z0-9._-]+$"},
+        "branch": {"type": "string", "pattern": "^wip/[0-9]{3}/[^/]+$"},
         "object": {"$ref": "#/$defs/object"},
-        "worktree": {"$ref": "#/$defs/path"}
+        "worktree": {"$ref": "#/$defs/path"},
+        "registrationNonce": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
     "start": {
