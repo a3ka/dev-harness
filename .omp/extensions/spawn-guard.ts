@@ -224,18 +224,72 @@ function taskItems(input: unknown): TaskItem[] {
   return out;
 }
 
-// ── R0191: специальный контекст PROCESS-EKRANY (инвариант 1а) ──────────────
-// Константы — эталон R0191 (fixtures/workshop_project/odin_agent_140/model/
+// ── R0191/234: специальный контекст PROCESS-EKRANY (инвариант 1а) ───────────
+// Политика экрана — КОНФИГУРАЦИЯ доверенной установки: раздел processEkrany
+// профиля harness.project.json рядом с этим расширением (по расположению
+// расширения, не по cwd/env). Версия модели — только в config/agent_models.json
+// (ключ models[modelFamily]); здесь литералов нет. Исходные значения —
+// эталон R0191 (fixtures/workshop_project/odin_agent_140/model/
 // process_ekrany_140.ts:POLICY); материал опубликованных решений R-0136/R-0139
 // с точным pin — fixtures/workshop_project/odin_agent_140/materialy/
 // owner-decisions-f0-r0191.md. Три транспортные записи origin — сам канон
 // подлинности: слово «Ф0»/цитата подлинность не удостоверяют.
-const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';
-const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';
-const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';
-const EK_POLICY_PATH = 'docs/context/OWNER-DECISIONS-F0.md';
-const EK_POLICY_BLOB = '215246a1f0ddbe374797bc845dc8c5ea5aa65ff0';
-const EK_MODEL = 'openai-codex/gpt-6.1-sol';
+const EK_PROFILE_PATH = join(HERE, '..', '..', 'harness.project.json');
+
+type EkPolicy = {
+  remotes: string[];
+  policyPath: string;
+  policyBlob: string;
+  model: string;
+};
+
+// policyPath — относительный путь без компонента «..», без TAB/CR/LF.
+const EK_POLICY_PATH_RE = /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[^\t\r\n]+$/;
+
+// Читает актуальные данные экрана. Бросает при отсутствии/битом источнике —
+// вызывающий превращает это в именованный отказ, без обычного fallback.
+// Данные читаются на КАЖДЫЙ специальный запрос: смена конфигурации без смены
+// кода меняет решение.
+function ekPolicy(): EkPolicy {
+  const cfg = JSON.parse(readFileSync(EK_PROFILE_PATH, 'utf8')) as unknown;
+  if (!isObject(cfg)) throw new Error('processEkrany: профиль не объект');
+  const p = cfg.processEkrany;
+  if (!isObject(p)) throw new Error('processEkrany: раздел отсутствует');
+  const remotes = p.remotes;
+  if (
+    !Array.isArray(remotes) ||
+    remotes.length === 0 ||
+    remotes.some((v: unknown) => typeof v !== 'string' || v.length === 0)
+  ) {
+    throw new Error('processEkrany.remotes');
+  }
+  const policyPath = p.policyPath;
+  if (typeof policyPath !== 'string' || !EK_POLICY_PATH_RE.test(policyPath)) {
+    throw new Error('processEkrany.policyPath');
+  }
+  const policyBlob = p.policyBlob;
+  if (typeof policyBlob !== 'string' || !/^[0-9a-f]{40}$/.test(policyBlob)) {
+    throw new Error('processEkrany.policyBlob');
+  }
+  const modelFamily = p.modelFamily;
+  if (typeof modelFamily !== 'string' || modelFamily.length === 0) {
+    throw new Error('processEkrany.modelFamily');
+  }
+  const modelsRaw = JSON.parse(readFileSync(CFG_PATH, 'utf8')) as unknown;
+  if (!isObject(modelsRaw) || !isObject(modelsRaw.models)) {
+    throw new Error('agent_models.json: нет секции models');
+  }
+  const model = modelsRaw.models[modelFamily];
+  if (typeof model !== 'string' || model.length === 0) {
+    throw new Error('processEkrany.modelFamily: модели нет в models');
+  }
+  return {
+    remotes: remotes as string[],
+    policyPath,
+    policyBlob,
+    model,
+  };
+}
 
 type EkranyDecision =
   | { kind: 'ordinary' | 'pass' }
@@ -261,6 +315,15 @@ function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision 
     kind: 'block',
     reason: `ОТКАЗ: ${code}`,
   });
+  // Данные экрана — из доверенной установки, на КАЖДЫЙ специальный запрос.
+  // Отсутствие/битый источник — именованный отказ, НЕ обычный fallback:
+  // молчаливый «pass» подменил бы отсутствие источника пропуском.
+  let policy: EkPolicy;
+  try {
+    policy = ekPolicy();
+  } catch {
+    return refuse('PROCESS_EKRANY_CONFIG');
+  }
   // Пакет со специальным запросом и числом items ≠ 1 — отказ целиком,
   // независимо от позиции специального item; одноэлементные batch/flat
   // эквивалентны.
@@ -285,7 +348,7 @@ function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision 
   // текста задания; модель R-0139 — из закреплённого POLICY.
   const agent = item.agent;
   const model = item.model;
-  if (agent !== 'reviewer' || model !== EK_MODEL) {
+  if (agent !== 'reviewer' || model !== policy.model) {
     return refuse('PROCESS_EKRANY_MODEL');
   }
   const itemName = item.name;
@@ -336,7 +399,7 @@ function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision 
       return r.stdout.trim();
     };
     const remote = git('remote', 'get-url', 'origin');
-    if (![EK_REMOTE, EK_REMOTE_SSH, EK_REMOTE_SCP].includes(remote)) {
+    if (!policy.remotes.includes(remote)) {
       return refuse('PROCESS_EKRANY_REMOTE');
     }
     // Та же граница доверия, что у D9: FETCHED origin-view (никакого fetch,
@@ -351,8 +414,8 @@ function processEkranyGate(input: unknown, sessionFile: string): EkranyDecision 
     // Опубликованный policy-blob в ДЕРЕВЕ OBJECT: грязный checkout не
     // источник, mode — ровно 100644.
     if (
-      git('ls-tree', object, '--', EK_POLICY_PATH) !==
-      `100644 blob ${EK_POLICY_BLOB}\t${EK_POLICY_PATH}`
+      git('ls-tree', object, '--', policy.policyPath) !==
+      `100644 blob ${policy.policyBlob}\t${policy.policyPath}`
     ) {
       return refuse('PROCESS_EKRANY_POLICY');
     }

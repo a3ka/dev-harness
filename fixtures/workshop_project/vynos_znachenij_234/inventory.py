@@ -2,6 +2,7 @@
 """Materialize machine catalogs from code and live frozen Git blobs, before judging."""
 import hashlib
 import json
+import argparse
 from pathlib import Path
 import context
 import probe
@@ -38,7 +39,16 @@ AUDIT={
  'ops/server/root/systemd/run-ops093-ci.sh':['/tmp/dev-harness-verify','/var/lib/orch-peak','/var/lib/ci093-agent'],
  'ops/server/README.md':['/root/','consultant-','8770','8771']}
 
+def catalog():
+ (HERE/'source.json').write_text(json.dumps({'base':probe.build.BASE,'audit':audit_source.snapshot(),'cells':probe.CELLS,'mutants':probe.MUTANTS},ensure_ascii=False,indent=2)+'\n')
+ (HERE/'stabs.tsv').write_text(''.join(f'{name}\t{cell}\n' for name,(_,cells) in probe.MUTANTS.items() for cell in cells))
+ print('CELLS',len(probe.CELLS),'STABS',len(probe.MUTANTS),'LINKS',sum(len(c) for _,c in probe.MUTANTS.values()))
+
 def main():
+ ap=argparse.ArgumentParser(); ap.add_argument('--catalog-only',action='store_true'); a=ap.parse_args()
+ if a.catalog_only:
+  catalog()
+  return
  rows=[]
  for path,needles in AUDIT.items():
   data=(ROOT/path).read_bytes(); lines=data.decode().splitlines()
@@ -49,8 +59,7 @@ def main():
  (HERE/'audit.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
  (HERE/'frozen.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n')
  (HERE/'intersections.txt').write_text('\n'.join(declarations)+'\n')
- (HERE/'source.json').write_text(json.dumps({'base':probe.build.BASE,'audit':audit_source.snapshot(),'cells':probe.CELLS,'mutants':probe.MUTANTS},ensure_ascii=False,indent=2)+'\n')
- (HERE/'stabs.tsv').write_text(''.join(f'{name}\t{cell}\n' for name,(_,cells) in probe.MUTANTS.items() for cell in cells))
+ catalog()
  print('AUDIT',len(rows),'FOUND',sum(bool(r['matches']) for r in rows),'DRIFT',[r['path']+': '+r['literal'] for r in rows if not r['matches']])
  print('CELLS',len(probe.CELLS),'STABS',len(probe.MUTANTS),'LINKS',sum(len(c) for _,c in probe.MUTANTS.values()),'INTERSECTIONS',len(declarations))
  for e in evidence:

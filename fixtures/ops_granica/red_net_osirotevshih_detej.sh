@@ -101,7 +101,7 @@ run_case() {
 
   env PATH="$d/bin:$PATH" \
     ORCH_REPO="$d/repo" ORCH_WORKSHOP="$d/omp_$variant" \
-    ORCH_MARK="$d/mark" ORCH_STOP="$d/stop" ORCH_LOG="$d/loop.log" \
+    ORCH_RESTART_MARKER="$d/mark" ORCH_STOP="$d/stop" ORCH_LOG="$d/loop.log" \
     ORCH_GRACE=1 ORCH_MIN_LIFE=3600 ORCH_EARLY_WAIT=1 ORCH_EARLY_MAX=1 \
     ORCH_CRASH=9 ORCH_EARLY=0 ORCH_N=0 \
     ORCH_AGENT_HOME="$d/agent_home" ORCH_AGENT_USER=orchagent \
