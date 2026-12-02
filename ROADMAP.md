@@ -403,9 +403,9 @@ C0–C3 и новые языковые паки (по появлению пот�
 | пара | id | этап | трек | зависит | источник |
 |---|---|---|---|---|---|
 | 1 | 082 | до V-2 | CI | - | e46ccf9 |
-| 1 | 083 | до V-2 | CI | - | docs/owner/2026-10-03-done-i-instrumenty.md#9.2 |
 | 2 | 084 | до V-2 | plan-infra | - | docs/owner/2026-10-03-done-i-instrumenty.md#10.5 |
 | 2 | 091 | до V-2 | plan-infra | 090 | 78c1d66 |
+| 3 | 083 | до V-2 | CI | - | docs/owner/2026-10-03-done-i-instrumenty.md#9.2 |
 | 3 | 085 | до V-2 | git-safety | 082 | a68156a |
 | 3 | 079 | до V-2 | CI | - | 9606609 |
 | 3 | 090 | до V-2 | git-safety | - | fbf7f86 |
