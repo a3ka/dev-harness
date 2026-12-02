@@ -7,7 +7,7 @@
 # fetch; проверяет границу судейского вердикта; требует чистоты archive/*.
 #
 # ВЫЗОВ (грамматика argv замкнута, пять форм):
-#   bash scripts/pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T]
+#   bash scripts/pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T] [--role ROLE]
 #   bash scripts/pre_judge.sh sync-main --repo R
 #   bash scripts/pre_judge.sh verdict   --repo R --file V
 #   bash scripts/pre_judge.sh archive   --repo R
@@ -96,12 +96,14 @@ skip() { printf 'NOT_IMPLEMENTED: %s\n' "$1" >&2; exit 2; }
 usage() {
   cat >&2 <<'USAGE'
 использование:
-  pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T]
+  pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T] [--role ROLE]
   pre_judge.sh sync-main --repo R
   pre_judge.sh verdict   --repo R --file V
   pre_judge.sh archive   --repo R
   pre_judge.sh setup     --repo R --object O --subject N --role ROLE
 rc 0 — преддверие готово; rc 1 — именованный отказ; rc 2 — нечем проверить.
+--role (prepare, контракт 171) — судейская роль спавна: critic|adversary|reviewer|arbiter,
+по умолчанию critic. Роль решает class-check ODIN_KLASS: arbiter — выход.
 USAGE
   exit 2
 }
@@ -118,13 +120,14 @@ is_judge_role() {
 }
 
 # ── разбор argv ──────────────────────────────────────────────────────────────
-MODE=''; REPO_ARG=''; BRANCH=''; SOSTOJANIE=''; TIMEOUT='30'; VFILE=''
+MODE=''; REPO_ARG=''; BRANCH=''; SOSTOJANIE=''; TIMEOUT='30'; VFILE=''; ROLE171='critic'
 while [ $# -gt 0 ]; do
   case "$1" in
     prepare|sync-main|verdict|archive)
       [ -z "$MODE" ] || usage
       MODE="$1"; shift
       ;;
+    --role)       [ $# -ge 2 ] || usage; ROLE171="$2"; is_judge_role "$ROLE171" || usage; shift 2 ;;
     --repo)       [ $# -ge 2 ] || usage; REPO_ARG="$2";   shift 2 ;;
     --branch)     [ $# -ge 2 ] || usage; BRANCH="$2";     shift 2 ;;
     --sostojanie) [ $# -ge 2 ] || usage; SOSTOJANIE="$2"; shift 2 ;;
@@ -245,6 +248,22 @@ if [ "$MODE" = 'prepare' ]; then
   if path_inside "$S_CANON" "$R"; then
     refuse SOSTOJANIE_V_CHECKOUT "SOSTOJANIE=$S_CANON лежит внутри чекаута $R"
   fi
+
+  # ODIN-KLASS (контракт 171): общий class-check дверей. Правило (что
+  # считается повтором, что его снимает) живёт ОДИН раз — в
+  # scripts/lib_klass_nahodki.py; здесь только вызов шва. Шва в этой
+  # установке нет — class-check в этой установке не стоит: дверь идёт дальше.
+  klass171() {
+    local seam
+    seam="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_klass_nahodki.py" || return 0
+    [ -f "$seam" ] || return 0
+    python3 "$seam" --repo "$1" --sostojanie "$2" --role "$3"
+  }
+
+  # klass171-prepare: незакрытый повтор класса останавливает нового судью
+  # (все предметы scope) — ДО публикации ветки, до OBJECT и до START.
+  # Роль arbiter — выход: арбитраж повтор снимает, его не блокирует.
+  klass171 "$R" "$SOSTOJANIE" "$ROLE171" || exit "$?"
 
   # Публикация авторской ветки: локальный tip == опубликованный origin/B.
   # OBJECT всегда — tip origin/B; локальный ahead и HEAD никогда не подменяются.

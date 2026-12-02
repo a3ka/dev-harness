@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+# НЕ БАРЬЕР: модуль общего class-check (контракт 171), а не дверь: решение об отказе принимают
+# вызывающие двери scripts/pre_critic.sh, scripts/pre_judge.sh и scripts/zamok_predmeta.sh (--sudit);
+# приёмка предмета — батарея fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh,
+# а не этот модуль; коды возврата перечислены в докстринге ниже.
+"""ODIN-KLASS — общий class-check дверей харнесса (контракт 171).
+
+Один расчёт по живому состоянию и ЗАКОММИЧЕННЫМ картам: повтор класса `блок`
+между ДВУМЯ разными предметами одного scope. Незакрытый повтор (нет committed
+записи арбитра `ОДИН-КЛАСС`) останавливает новый содержательный суд во всех
+предметах scope. Арбитраж снимает ровно этот отказ и не даёт accept/санкцию.
+
+Источники — штатные, копий правила нет:
+  * проектный резолвер scripts/profile_resolver.sh (repoId, workflowPaths);
+  * грамматика карты scripts/lib_karta_sdachi.sh (karta_proverit);
+  * Git plumbing (история вердиктов под <workflowPaths.verdicts>).
+
+Новой базы, нового индекса и новых реестров нет. Учёт — одна строка
+`ОДИН-КЛАСС: <JSON>` в committed-вердикте арбитра под
+<workflowPaths.verdicts>/arbitration/.
+
+Вызов:
+  python3 scripts/lib_klass_nahodki.py --repo R --sostojanie S --role ROLE
+  ROLE ∈ {critic, adversary, reviewer, arbiter}; arbiter — выход (его не блокирует).
+
+Коды возврата:
+  0 — отказа нет (повтор не найден, или арбитражная запись его сняла);
+  1 — отказ: на stderr ровно строка `ОТКАЗ: ODIN_KLASS <К-NN,…>`;
+  2 — нечем проверить: на stderr `NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE …`.
+      Это НЕ обвинение в повторе (ошибка Git/профиля/state/ledger/карты/записи).
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+
+try:
+    from jsonschema import Draft202012Validator, ValidationError
+except ImportError:                                   # движок — предпосылка станции
+    Draft202012Validator = None
+
+    class ValidationError(Exception):
+        pass
+
+HEX = r'[0-9a-f]{40}'
+# Схема записи арбитра (контракт 171): ровно четыре поля, лишних нет.
+RECORD = {'type': 'object', 'additionalProperties': False,
+          'required': ['scope', 'repoId', 'class', 'verdicts'],
+          'properties': {'scope': {'type': 'string', 'pattern': '^[0-9a-f]{64}$'},
+                         'repoId': {'type': 'string', 'minLength': 1},
+                         'class': {'enum': [f'К-{n:02}' for n in range(1, 18)]},
+                         'verdicts': {'type': 'array', 'minItems': 2, 'maxItems': 2,
+                                      'uniqueItems': True,
+                                      'items': {'type': 'string', 'pattern': '^' + HEX + '$'}}}}
+
+GIT_TIMEOUT = 60
+KARTA_TIMEOUT = 60
+
+
+def run(argv, env=None):
+    p = subprocess.run(argv, capture_output=True, text=True, timeout=GIT_TIMEOUT, env=env)
+    if p.returncode:
+        raise RuntimeError('TOOL_UNAVAILABLE ' + repr(argv) + ': ' + p.stderr.strip())
+    return p.stdout
+
+
+def git(repo, *args):
+    return run(['git', '-C', str(repo), *args]).rstrip('\n')
+
+
+def resolved(root, repo):
+    """Профиль проекта — штатный резолвер (repoId, workflowPaths)."""
+    layer = os.environ.get('HARNESS_PROJECT_LAYER_ROOT') or str(repo)
+    data = json.loads(run(['bash', str(root / 'scripts/profile_resolver.sh'), '--repo', str(repo)],
+                           env={**os.environ, 'HARNESS_PROJECT_LAYER_ROOT': layer}))
+    return data
+
+
+def history(repo, verdict_dir):
+    """(коммит, автор, путь) всех файлов каталога вердиктов во всей истории.
+
+    Один проход `git log --name-only` вместо тысяч вызовов plumbing: список
+    имён ограничен pathspec-ом каталога, как и `git diff-tree` по каталогу.
+    """
+    out = git(repo, 'log', '--all', '--full-history',
+              '--format=%x01%H%x02%an', '--name-only', '--', verdict_dir)
+    commit = author = ''
+    for line in out.splitlines():
+        if line.startswith('\x01'):
+            head = line[1:].split('\x02', 1)
+            commit = head[0]
+            author = head[1] if len(head) > 1 else ''
+        elif line and commit:
+            yield commit, author, line
+
+
+def blob_stream(repo, pairs):
+    """Тексты файлов (коммит, путь) — одним `git cat-file --batch`.
+
+    Ответы приходят в порядке запросов; отсутствующий путь (файл удалён этим
+    коммитом) — пропуск, а не ошибка: судить нечего.
+    """
+    if not pairs:
+        return
+    proc = subprocess.Popen(['git', '-C', str(repo), 'cat-file', '--batch'],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def feed():
+        try:
+            for commit, path in pairs:
+                proc.stdin.write((commit + ':' + path + '\n').encode('utf-8', 'surrogateescape'))
+            proc.stdin.close()
+        except (BrokenPipeError, ValueError):
+            pass
+
+    writer = threading.Thread(target=feed, daemon=True)
+    writer.start()
+    out = proc.stdout
+    for commit, path in pairs:
+        header = out.readline().decode('utf-8', 'replace').split()
+        if len(header) < 3 or header[1] != 'blob':
+            continue                       # missing/ambiguous/не blob — судить нечего
+        size = int(header[2])
+        body = out.read(size)
+        out.read(1)                        # перевод строки после содержимого
+        yield commit, path, body.decode('utf-8', 'replace')
+    out.close()
+    proc.wait()
+    writer.join(timeout=1)
+
+
+def karta(root, repo, path, text):
+    """Карта классов вердикта — штатная грамматика karta_proverit."""
+    p = subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
+                        'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
+                       capture_output=True, text=True, timeout=KARTA_TIMEOUT)
+    if p.returncode:
+        raise RuntimeError('KARTA_INVALID ' + p.stdout)
+    for line in p.stdout.splitlines():
+        klass, status = line.split('\t')
+        yield klass, status
+
+
+def sud_fields(text):
+    """Поля строки «СУД: …» — как в существующей грамматике вердикта."""
+    fields = {}
+    for line in text.splitlines():
+        if line.startswith('СУД: '):
+            fields.update(item.strip().split('=', 1) for item in line[5:].split(';') if '=' in item)
+    return fields
+
+
+def check(root, repo, state, role):
+    if role == 'arbiter':                # arbiter-escape: арбитраж не блокируется
+        return 0
+    if not state.is_dir():
+        raise RuntimeError('STATE_UNAVAILABLE')
+    ledger = state / 'uchet.jsonl'
+    if not ledger.exists() and not ledger.is_symlink():
+        return 0                         # удостоверенное отсутствие ledger = нет START
+    events = [json.loads(line) for line in ledger.read_text().splitlines() if line]
+    if not (repo / 'harness.project.json').is_file():
+        return 0                         # в репо нет профиля проекта — области класса нет
+    profile = resolved(root, repo)
+    repo_id = profile['repoId']['value']
+    verdict_dir = profile['workflowPaths']['verdicts']['value']
+    starts = [e for e in events if e.get('t') == 'START' and e.get('repoId') == repo_id
+              and e.get('klass') == 'sudja']   # own-repo
+    if not starts:
+        return 0                         # судейских START этого репо нет — повтора нет
+    scope = hashlib.sha256(str(state.resolve(strict=True)).encode()).hexdigest()
+
+    pairs = []
+    authors = {}
+    for commit, author, path in history(repo, verdict_dir):
+        if not path.endswith('.md'):
+            continue
+        pairs.append((commit, path))
+        authors[(commit, path)] = author
+
+    occurrences = {}
+    receipts = []
+    seen = set()
+    for commit, path, text in blob_stream(repo, pairs):
+        author = authors.get((commit, path), '')
+        lines = text.splitlines()
+        if author == 'arbiter':           # arbiter-author: запись арбитра
+            if Path(path).is_relative_to(Path(verdict_dir) / 'arbitration'):  # receipt-path
+                for line in lines:
+                    if line.startswith('ОДИН-КЛАСС: '):
+                        record = json.loads(line[len('ОДИН-КЛАСС: '):])
+                        if Draft202012Validator is None:
+                            raise RuntimeError('JSCHEMA_MISSING')
+                        Draft202012Validator(RECORD).validate(record)
+                        receipts.append((commit, record))
+        if lines[0:1] != ['FAIL']:        # fail-only: accept и рабочий текст — не доказательство
+            continue
+        fields = sud_fields(text)
+        if fields.get('роль') != author:
+            continue
+        matching = [e for e in starts if e.get('holder') == fields.get('сессия')
+                    and e.get('subjectId') == fields.get('предмет')
+                    and e.get('rol') == author
+                    and ('OBJECT=' + e.get('object', '')) in lines]   # full-address
+        if not matching:
+            continue
+        # Существующая грамматика, включая раскрытие ссылок по committed-фазе, — орфей.
+        if '## Карта классов' not in lines:
+            continue
+        for klass, status in karta(root, repo, path, text):
+            if status != 'блок':         # block-status
+                continue
+            subject = fields['предмет']
+            key = (klass, subject, commit)
+            if key not in seen:          # distinct-subject
+                seen.add(key)
+                occurrences.setdefault(klass, []).append((subject, commit))
+
+    blocked = []
+    for klass, evidence in occurrences.items():
+        if len({n for n, _ in evidence}) < 2:   # second-subject
+            continue
+        # Порядок SHA неважен; запись может закрыть любые два разных предмета.
+        valid = False
+        for _commit, record in receipts:
+            ids = record['verdicts']
+            subjects = {n for n, sha in evidence if sha in ids}
+            if (record['scope'] == scope and record['repoId'] == repo_id   # receipt-scope
+                    and record['class'] == klass and len(subjects) == 2):  # receipt-class
+                valid = True
+        if not valid:
+            blocked.append(klass)
+    if blocked:
+        print('ОТКАЗ: ODIN_KLASS ' + ','.join(sorted(blocked)), file=sys.stderr)  # class-diagnosis
+        return 1
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--repo', type=Path, required=True)
+    p.add_argument('--sostojanie', type=Path, required=True)
+    p.add_argument('--role', choices=['critic', 'adversary', 'reviewer', 'arbiter'], default='critic')
+    args = p.parse_args()
+    try:
+        return check(Path(__file__).resolve().parents[1], args.repo, args.sostojanie, args.role)
+    except (OSError, ValueError, RuntimeError, KeyError, ValidationError,
+            subprocess.TimeoutExpired) as error:
+        print('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE ' + str(error), file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

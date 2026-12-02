@@ -154,6 +154,10 @@ SCHEMA_LEVELS='
 
   repo:git:canonicalRemote:required
 
+  # 171 (ODIN_KLASS): порог сигнала отставания ветки — необязательное целое
+  # ≥0. Необъявлен в обоих уровнях — сигнал выключен (не отказ).
+  repo:git:behindWarningCommits:optional
+
   repo:ci:workflow:required
 
   repo:barriers:mandatory:required
@@ -184,6 +188,10 @@ SCHEMA_LEVELS='
   project:defaults:commands:lint:required
 
   project:defaults:git:canonicalRemote:required
+
+  # 171 (ODIN_KLASS): порог сигнала отставания ветки — необязательное целое
+  # ≥0 на уровне проекта (defaults перекрываются полем репо).
+  project:defaults:git:behindWarningCommits:optional
 
   project:defaults:ci:workflow:required
 
@@ -759,6 +767,16 @@ for fld in version projectId workspaceId; do
   [ -n "$v" ] || die_p "значение вне алфавита: $fld: пусто"
 done
 
+# 171 (ODIN_KLASS): git.behindWarningCommits — необязательное целое ≥0.
+# Boolean ЗАПРЕЩЁН (jq отличает true от числа), дробное — не целое. Ветвь не
+# объявлена — ключа нет (сигнал выключен, не отказ). Объявлен с неверным
+# значением — отказ как прочие И-4 (известный ключ, не новое имя).
+for spec171 in "$REPO_JSON_FD:git" "$PROJECT_JSON_FD:defaults.git"; do
+  file171="${spec171%:*}"; key171="${spec171##*:}"
+  jq -e --arg p "$key171" '(getpath($p|split(".")) // {}) | if has("behindWarningCommits") then .behindWarningCommits | type == "number" and . >= 0 and . == floor else true end' "$file171" >/dev/null 2>&1 \
+    || die_p "значение вне алфавита: behindWarningCommits"
+done
+
 # ci.workflow репо и canonicalRemote репо — непустые строки (если ветвь объявлена).
 # 059-додел (арбитраж 420753f п.3): непустота — через `jq -e … | length > 0` БЕЗ
 # подстановки байтов значения в переменную; иначе bash при значении с NUL печатает
@@ -1125,6 +1143,22 @@ MERGED=$(jq -n \
     )
   }
   | del(.. | nulls)
+  # 171 (ODIN_KLASS): git.behindWarningCommits — второй ключ ветви git.
+  # Слияние — как у canonicalRemote: поле репо перекрывает defaults слоя
+  # проекта; объявлено хотя бы в одном уровне — ключ попадает в merged
+  # git.value рядом с canonicalRemote; не объявлено нигде — ключа нет (сигнал
+  # отставания выключен, это не отказ). Происхождение ветви git по-прежнему
+  # определяет canonicalRemote: блок `git: (…)`/`ci: (…)` большого MERGED НЕ
+  # трогаем — он дословный якорь батареи 054 (клетка m7).
+  # Источники — те же два слоя ($r/$p), что читает валидатор 171 выше
+  # (значение вне алфавита отсекается там).
+  | (
+      (((($p.defaults.git // {}) | if type == "object" then . else {} end) +
+         (($r.git // {}) | if type == "object" then . else {} end)) | .behindWarningCommits) as $b171 |
+      if $b171 == null or (.git | type) != "object" or (.git.value | type) != "object" then .
+      else .git.value.behindWarningCommits = $b171
+      end
+    )
   ')
 
 # ── 095-миграция: проверка алфавита contextPack.rows[].kind (контракт 095) ─
