@@ -145,5 +145,6 @@ check:arch-door-profile-key-226-family-selftest	700	150	0
 check:owner-overrides-228-family-selftest	210	192	0
 check:done-round-compat-231-family-selftest	445	1	0
 check:judges-policy-229-family-selftest	960	950	0
+check:land-generated-238-family-selftest	90	83	0
 check:ci-family-selftest	92	92	0
 check:zamok-impl-names-233-family-selftest	25	23	0

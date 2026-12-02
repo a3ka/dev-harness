@@ -18,6 +18,17 @@
 # (зло-ленд без строки остаётся красным для check_charter). Первый абзац «land: <ветка>»
 # сохранён.
 #
+# КОНФЛИКТ ПРИ ЛЕНДЕ (контракт 238, LAND-GENERATED): отказ `merge --no-ff` разрешается
+# автоматически в ЕДИНСТВЕННОМ случае — конфликт ТОЛЬКО в generated-файле из белого
+# списка, заданного КОДОМ этого скрипта. Тогда веточный ci.yml сверяется с реальной
+# генерацией из веточных источников (ручной дрейф — отказ), конфликт снимается
+# регенерацией на автоматически слитом реестре (настоящий gen_ci_steps.sh --write, затем
+# --check с rc 0 ДО merge-коммита), и тело merge-коммита получает отдельный второй
+# абзац-след резолюции. Любой иной конфликт и любой отказ самой резолюции —
+# `merge --abort` (main HEAD, индекс и tracked-дерево побайтно прежние, MERGE_HEAD нет)
+# и прежняя именованная причина merge-отказа с rc 1. Обычный бесконфликтный ленд,
+# identity, frozen и санкции не меняются.
+#
 # КОНТРАКТ ВЫХОДА (контракт 022, ветвь C, И-6): rc 0 при успехе означает «посажено
 # ЛОКАЛЬНО» — вывод содержит строку «LANDED main=<sha> branch=<…>», ветка wip/<NNN>/<автор>
 # снесена, ref main в главном чекауте сдвинут. ПУШ НЕ ДЕЛАЕТСЯ: «авто-пуш land_agent»
@@ -27,9 +38,17 @@
 # различение). Публикация — отдельный шаг оркестратора по роли (roles/orchestrator.md).
 # rc 1 именованный отказ; rc 2 — нечем проверить.
 #
+# IDENTITY ОРКЕСТРАТОРА (контракт 238, И4): merge-коммит подписывается оркестратором
+# ПО ВСЕМ ЧЕТЫРЁМ полям — author и committer, имя и email. Git отдаёт приоритет
+# переменным окружения GIT_AUTHOR_*/GIT_COMMITTER_* над `-c user.name/-c user.email`,
+# поэтому identity задаётся этими четырьмя переменными ЯВНО и проверяется ДО merge:
+# отказ по identity атомарен — main HEAD, индекс и tracked-дерево побайтно прежние.
+# Тело merge-коммита резолюции: первый абзац «land: <ветка>», отдельный ВТОРОЙ —
+# точные байты следа LG_GENERATED_TRACE, санкции И-10 дословно ТРЕТЬИМ абзацем.
+#
 # Коды возврата: 0 — посажено локально, 1 — именованный отказ (identity расщеплена /
-# имя вне реестра / грязный main / нет предмета в HEAD worktree / frozen-тег нарушен),
-# 2 — нечем проверить.
+# identity оркестратора не применилась / имя вне реестра / грязный main / нет предмета
+# в HEAD worktree / frozen-тег нарушен), 2 — нечем проверить.
 set -euo pipefail
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
@@ -66,6 +85,21 @@ done
 [ -n "$branch_arg" ] || { printf 'land_agent: --branch обязателен\n' >&2; usage; }
 [ -n "$wt_arg" ] || { printf 'land_agent: --worktree обязателен\n' >&2; usage; }
 
+# ── IDENTITY ОРКЕСТРАТОРА (И-4 контракта 238) ─────────────────────────────────
+# Git отдаёт приоритет переменным окружения GIT_AUTHOR_*/GIT_COMMITTER_* над
+# `-c user.name/-c user.email`: унаследованное окружение вызова (например,
+# GIT_AUTHOR_NAME=intruder) подменяло автора merge-коммита — author и committer
+# расходились (К-10 вердикта Adv238a). Identity оркестратора задаётся ЯВНО всеми
+# четырьмя полями (author и committer, имя и email) ДО любого git-действия, а
+# проверяется ДО merge: отказ по identity атомарен — HEAD, индекс и
+# tracked-дерево побайтно прежние.
+ORCH_NAME="$orchestrator"
+ORCH_EMAIL="${orchestrator}@dev-harness.local"
+export GIT_AUTHOR_NAME="$ORCH_NAME"
+export GIT_AUTHOR_EMAIL="$ORCH_EMAIL"
+export GIT_COMMITTER_NAME="$ORCH_NAME"
+export GIT_COMMITTER_EMAIL="$ORCH_EMAIL"
+
 command -v git >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 
 # Корень репозитория. Главное дерево (НЕ worktree) — где HEAD main и где merge произойдёт.
@@ -84,6 +118,32 @@ WT="$(cd "$wt_arg" 2>/dev/null && pwd -P 2>/dev/null)" || {
 
 g() { git -C "$ROOT" "$@"; }
 gw() { git -C "$WT" "$@"; }
+
+# Проверка identity ДО merge: git сам сообщает, какую identity он подставит в
+# следующий коммит («Имя <почта> <время> <зона>»). Расхождение с identity
+# оркестратора — именованный отказ rc 1 ДО merge: main HEAD, индекс и
+# tracked-дерево побайтно прежние (атомарный отказ по identity).
+lg_refuse_identity() {
+  printf 'ОТКАЗ: identity оркестратора не применилась: author=%s committer=%s, ожидалось %s <%s> — merge не начат\n' \
+    "$1" "$2" "$ORCH_NAME" "$ORCH_EMAIL" >&2
+  exit 1
+}
+
+lg_check_identity() {
+  local lg_author lg_committer
+  lg_author="$(g var GIT_AUTHOR_IDENT 2>/dev/null || true)"
+  lg_committer="$(g var GIT_COMMITTER_IDENT 2>/dev/null || true)"
+  case "$lg_author" in
+    "$ORCH_NAME <$ORCH_EMAIL>"|"$ORCH_NAME <$ORCH_EMAIL> "*) : ;;
+    *) lg_refuse_identity "$lg_author" "$lg_committer" ;;
+  esac
+  case "$lg_committer" in
+    "$ORCH_NAME <$ORCH_EMAIL>"|"$ORCH_NAME <$ORCH_EMAIL> "*) : ;;
+    *) lg_refuse_identity "$lg_author" "$lg_committer" ;;
+  esac
+}
+
+lg_check_identity
 
 # Ветка wip/<NNN>/<автор> должна существовать.
 if ! g show-ref --verify --quiet "refs/heads/$branch_arg"; then
@@ -213,6 +273,79 @@ MERGE_ARGS=(
   -c commit.gpgsign=false
 )
 
+# ── 238 (контракт 238, LAND-GENERATED): резолюция конфликта при ленде ─────────
+# Белый список допуска — КОНСТАНТА КОДА этого скрипта (главная копия). Копия
+# scripts/land_agent.sh из ветки или из автоматически слитого дерева источником
+# допуска НЕ является: значение задано литералом ниже и нигде не перечитывается
+# из дерева, из CLI или из ENV. Список не расширяем: единственный элемент.
+LG_GENERATED_PATH='.github/workflows/ci.yml'
+# Канонические байты следа резолюции — отдельный второй абзац тела merge-коммита
+# (И4). Парсящей грамматики внешнего ввода это не вводит: байты заданы константой.
+LG_GENERATED_TRACE='LAND-GENERATED: .github/workflows/ci.yml; gen_ci_steps.sh --write; gen_ci_steps.sh --check rc=0'
+
+# И5: отказ резолюции — `merge --abort` (main HEAD, индекс и tracked-дерево побайтно
+# прежние, MERGE_HEAD отсутствует, ветка/tip/worktree предмета сохранены), затем
+# прежняя именованная причина merge-отказа.
+lg_refuse_merge() {
+  g merge --abort >/dev/null 2>&1 || true
+  printf 'ОТКАЗ: merge --no-ff %s отказал — конфликт или иная ошибка git (LAND_GENERATED: %s)\n' \
+    "$branch_arg" "$1" >&2
+  exit 1
+}
+
+# Резолюция конфликта ленда: единственный допустимый случай — конфликт ТОЛЬКО в
+# generated-файле из белого списка кода. Всё прочее — прежний именованный отказ.
+lg_resolve_generated() {
+  local lg_path
+  local -a lg_unmerged=()
+
+  # (И2) Множество РЕАЛЬНО unmerged-путей — Git plumbing с NUL-разделителем: имена
+  # путей — произвольные допустимые байты, не строки для regex/glob.
+  while IFS= read -r -d '' lg_path; do
+    [ -n "$lg_path" ] || continue
+    lg_unmerged+=("$lg_path")
+  done < <(g diff --name-only --diff-filter=U -z)
+  # Отказ merge без unmerged-путей — не предмет регенерации.
+  [ "${#lg_unmerged[@]}" -gt 0 ] || lg_refuse_merge 'NO_UNMERGED_PATHS'
+
+  # (И2) Авторезолюция допустима ТОЛЬКО если ВСЕ пути буквально входят в список кода.
+  for lg_path in "${lg_unmerged[@]}"; do
+    [ "$lg_path" = "$LG_GENERATED_PATH" ] || lg_refuse_merge 'OUTSIDE_LIST'
+  done
+
+  # (И3) Ручной дрейф веточного генерата: веточный ci.yml обязан соответствовать
+  # реальной генерации из веточных источников. Сверка — на развёрнутом tip ветки.
+  mkdir -p "$TMPF/branch"
+  g archive "$tip_sha" | tar -x -C "$TMPF/branch" || lg_refuse_merge 'BRANCH_SNAPSHOT_FAILED'
+  [ -f "$TMPF/branch/scripts/gen_ci_steps.sh" ] || lg_refuse_merge 'BRANCH_GENERATOR_MISSING'
+  bash "$TMPF/branch/scripts/gen_ci_steps.sh" --check --root "$TMPF/branch" >/dev/null 2>&1 \
+    || lg_refuse_merge 'BRANCH_GENERATED_DRIFT'
+
+  # (И3) Регенерация на АВТОМАТИЧЕСКИ слитом реестре: статическая оболочка workflow —
+  # из прежнего main, тела блоков — из настоящего генератора. --write, затем --check
+  # с rc 0 ДО merge-коммита; отказ любой из команд запрещает ленд.
+  g show "$main_head:$LG_GENERATED_PATH" > "$ROOT/$LG_GENERATED_PATH" \
+    || lg_refuse_merge 'MAIN_SHELL_RESTORE_FAILED'
+  bash "$ROOT/scripts/gen_ci_steps.sh" --write --root "$ROOT" >/dev/null 2>&1 \
+    || lg_refuse_merge 'GENERATOR_WRITE_FAILED'
+  bash "$ROOT/scripts/gen_ci_steps.sh" --check --root "$ROOT" >/dev/null 2>&1 \
+    || lg_refuse_merge 'GENERATOR_CHECK_FAILED'
+  g add -- "$LG_GENERATED_PATH" || lg_refuse_merge 'RESOLUTION_STAGE_FAILED'
+
+  # (И4) Тело merge-коммита: первый абзац «land: <ветка>», ОТДЕЛЬНЫЙ второй абзац —
+  # ровно след резолюции (LG_GENERATED_TRACE), санкции И-10 дословно — ОТДЕЛЬНЫМ
+  # третьим абзацем после следа (синтез запрещён). Без санкций абзацев ровно два.
+  {
+    printf 'land: %s\n\n' "$branch_arg"
+    printf '%s\n' "$LG_GENERATED_TRACE"
+    [ ! -s "$TMPF/sanctions" ] || printf '\n'
+    cat "$TMPF/sanctions"
+  } > "$TMPF/msg_generated"
+  git -C "$ROOT" -c user.name="$orchestrator" -c user.email="${orchestrator}@dev-harness.local" \
+    -c commit.gpgsign=false commit --cleanup=verbatim -F "$TMPF/msg_generated" >/dev/null 2>&1 \
+    || lg_refuse_merge 'RESOLUTION_COMMIT_FAILED'
+}
+
 # MERGE --no-ff на main. Слияние выполняет САМ СКРИПТ (И-1: наблюдается переход, не состояние).
 # Делается из главного дерева, поскольку это merge main-ветки.
 # ВАЖНО: не делаем `cd` в worktree — main приземляется из основного checkout, и `git merge`
@@ -220,16 +353,28 @@ MERGE_ARGS=(
 # Подстановка через переменную канарейку обходит — grep ищет буквально `user.(name|email)=`
 # в той же строке, что и `merge`. Потому пишем identity литералом.
 if ! git -C "$ROOT" -c user.name="$orchestrator" -c user.email="${orchestrator}@dev-harness.local" -c commit.gpgsign=false merge --no-ff --cleanup=verbatim -F "$TMPF/msg" "$branch_arg" >/dev/null 2>&1; then
-  printf 'ОТКАЗ: merge --no-ff %s отказал — конфликт или иная ошибка git\n' "$branch_arg" >&2
-  exit 1
+  # 238: отказ merge разрешается автоматически ТОЛЬКО для конфликта исключительно в
+  # generated-файле из белого списка кода. Любой иной конфликт, непредметный отказ
+  # merge и отказ самой резолюции — `merge --abort` и прежняя именованная причина
+  # merge-отказа с rc 1 (И5).
+  lg_resolve_generated
 fi
 
-# Сверка после merge: коммиттер merge-коммита == orchestrator (И-9 продолжается).
+# Сверка после merge: identity merge-коммита == оркестратор ПО ВСЕМ ЧЕТЫРЁМ полям
+# (author и committer, имя и email) — И-9 продолжается, И-4 контракта 238.
 new_main="$(g rev-parse main)"
+merge_an="$(g log -1 --format='%an' "$new_main")"
+merge_ae="$(g log -1 --format='%ae' "$new_main")"
 merge_cn="$(g log -1 --format='%cn' "$new_main")"
-if [ "$merge_cn" != "$orchestrator" ]; then
-  printf 'ОТКАЗ: merge-коммит подписан %s, ожидался %s — identity оркестратора не применилась\n' \
-    "$merge_cn" "$orchestrator" >&2
+merge_ce="$(g log -1 --format='%ce' "$new_main")"
+if [ "$merge_an" != "$ORCH_NAME" ] || [ "$merge_ae" != "$ORCH_EMAIL" ] \
+   || [ "$merge_cn" != "$ORCH_NAME" ] || [ "$merge_ce" != "$ORCH_EMAIL" ]; then
+  # Отказ по identity атомарен: main HEAD, индекс и tracked-дерево — побайтно прежние.
+  g update-ref refs/heads/main "$main_head" >/dev/null 2>&1 || true
+  g reset --hard "$main_head" >/dev/null 2>&1 || true
+  printf 'ОТКАЗ: merge-коммит подписан %s|%s|%s|%s (author|email|committer|email), ожидалось %s|%s|%s|%s — identity оркестратора не применилась\n' \
+    "$merge_an" "$merge_ae" "$merge_cn" "$merge_ce" \
+    "$ORCH_NAME" "$ORCH_EMAIL" "$ORCH_NAME" "$ORCH_EMAIL" >&2
   exit 1
 fi
 
