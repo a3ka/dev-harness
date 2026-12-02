@@ -85,7 +85,7 @@ command -v timeout >/dev/null 2>&1 || die_pack "нет timeout (поведенч
 # просачиваться в субъект).
 unset ORCH_RESTART_MARKER ORCH_SESSION_START ORCH_SESS_DIR \
       GIT_AUTHOR_NAME GIT_COMMITTER_NAME ORCH_HARD_GRACE ORCH_HARD_POLL \
-      ORCH_PEAK_TEST ORCH_TMUX_SOCK ORCH_USER ORCH_REPO ORCH_MARK \
+      ORCH_PEAK_TEST ORCH_TMUX_SOCK ORCH_USER ORCH_REPO ORCH_RESTART_MARKER \
       ORCH_STATE ORCH_LOG ORCH_REPORT ORCH_CTX_SOFT ORCH_CTX_HARD \
       ORCH_SESS_GLOB ORCH_PEAK_GRACE ORCH_PEAK_POLL
 WORK="$(mktemp -d)"
@@ -752,7 +752,7 @@ peak_world() {
 
 # run_peak_ctx <world-dir> <subject> [env NAME=VAL …] — запуск `ctx` в мире.
 #   Наблюдаемые выходы: $w/rc, $w/testdir/say.log (шов say), $w/mark,
-#   $w/report (явные ORCH_MARK/ORCH_REPORT). ORCH_TMUX_SOCK — несуществующий
+#   $w/report (явные ORCH_RESTART_MARKER/ORCH_REPORT). ORCH_TMUX_SOCK — несуществующий
 #   сокет: реальные tmux-панели станции не тронуты ни до, ни после правки.
 run_peak_ctx_env() {
   local w="$1" subj="$2"
@@ -763,7 +763,7 @@ run_peak_ctx_env() {
     cd "$w" || exit 1
     export ORCH_USER="$(id -un)"
     export ORCH_REPO="$w/repo"
-    export ORCH_MARK="$w/mark"
+    export ORCH_RESTART_MARKER="$w/mark"
     export ORCH_REPORT="$w/report"
     export ORCH_PEAK_TEST="$w/testdir"
     export ORCH_SESS_GLOB="$w/peak-sess/*.jsonl"
@@ -788,7 +788,7 @@ run_peak_ctx_bg() {
     cd "$w" || exit 1
     export ORCH_USER="$(id -un)"
     export ORCH_REPO="$w/repo"
-    export ORCH_MARK="$w/mark"
+    export ORCH_RESTART_MARKER="$w/mark"
     export ORCH_REPORT="$w/report"
     export ORCH_PEAK_TEST="$w/testdir"
     export ORCH_SESS_GLOB="$w/peak-sess/*.jsonl"
@@ -1145,7 +1145,7 @@ else
   fail_cell г8 "mark=$([ -e "$W8/mark" ] && echo есть || echo нет) report=[$(cat "$W8/report" 2>/dev/null)] (ожидалось: принудительный маркер + «живые субагенты погибнут: LivePeak2» в отчёте — до реализации шов не поддержан)"
 fi
 
-# (г9) HARD, транзакция маркера (адверсарий 080-v4 I2): родитель $ORCH_MARK
+# (г9) HARD, транзакция маркера (адверсарий 080-v4 I2): родитель $ORCH_RESTART_MARKER
 # отсутствует — touch не может поставить маркер; неудача постановки НЕ
 # имеет права фиксироваться успехом: именованный отказ (rc≠0) БЕЗ
 # state=hard, retry сохранён. После создания родителя второй ctx на ТОМ ЖЕ
@@ -1157,7 +1157,7 @@ W9="$WORK/peak-g9"
 peak_world "$W9" 600000 OldPeakAgent 300
 M9="$W9/no-such-parent/mark"
 ST9="$W9/testdir/state/ctx-$PEAK_SESS"
-run_peak_ctx_env "$W9" "$ORCHPEAK_SRC" ORCH_MARK="$M9" \
+run_peak_ctx_env "$W9" "$ORCHPEAK_SRC" ORCH_RESTART_MARKER="$M9" \
   ORCH_HARD_GRACE=5 ORCH_HARD_POLL=1 ORCH_PEAK_GRACE=1 ORCH_PEAK_POLL=1
 CELL_FAIL=0
 g9_first=0
@@ -1168,7 +1168,7 @@ else
   fail_cell "г9-первый" "rc=$rc1 marker=$([ -e "$M9" ] && printf есть || printf нет) state=[$(cat "$ST9" 2>/dev/null)] (ожидалось: rc≠0 — именованный отказ неудачи touch, marker нет, state=hard НЕ записан)"
 fi
 mkdir -p "$W9/no-such-parent"
-run_peak_ctx_env "$W9" "$ORCHPEAK_SRC" ORCH_MARK="$M9" \
+run_peak_ctx_env "$W9" "$ORCHPEAK_SRC" ORCH_RESTART_MARKER="$M9" \
   ORCH_HARD_GRACE=5 ORCH_HARD_POLL=1 ORCH_PEAK_GRACE=1 ORCH_PEAK_POLL=1
 rc2="$(cat "$W9/rc" 2>/dev/null || printf '?')"
 if [ "$g9_first" = 1 ] && [ -e "$M9" ] && grep -qx 'hard' "$ST9" 2>/dev/null \
