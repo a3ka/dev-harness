@@ -17,6 +17,7 @@ import sys
 import threading
 import time
 import proof_binding_b7
+import authority_binding_b7
 
 REPO = Path(__file__).resolve().parents[2]
 DETECTOR = REPO / "scripts/check_no_leak.sh"
@@ -47,6 +48,7 @@ BINDINGS = {
     "S-cfg": ("git-config-parameters",),
 }
 BINDINGS.update(proof_binding_b7.BINDINGS)
+BINDINGS.update(authority_binding_b7.BINDINGS)
 CASES = (
     "clean-auto", "dirty-tracked", "dirty-untracked", "ahead", "behind",
     "missing-ref", "broken-ref", "git-failure", "existing-clean", "existing-dirty",
@@ -55,7 +57,7 @@ CASES = (
     "race-write-during-snapshot", "branch-shadow-only-b", "git-config-parameters",
     # Исправление FAIL Rev044B7c (Б-1, вызов 2: запись и откат во время автоснимка).
     "aba-untracked-during-snapshot", "aba-tracked-during-snapshot",
-) + proof_binding_b7.CASES
+) + proof_binding_b7.CASES + authority_binding_b7.CASES
 
 
 def command(args, env, cwd=None):
@@ -308,6 +310,8 @@ def world(work, ntracked=0):
 
 
 def trial(case, variant, base):
+    if case in authority_binding_b7.CASES:
+        return authority_binding_b7.trial(sys.modules[__name__], case, variant, base)
     if case in proof_binding_b7.CASES:
         return proof_binding_b7.trial(sys.modules[__name__], case, variant, base)
     with tempfile.TemporaryDirectory(prefix="b7-", dir=base) as directory:
@@ -467,7 +471,20 @@ def main():
     modes.add_argument("--model", action="store_true")
     modes.add_argument("--stabs", action="store_true")
     modes.add_argument("--census", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--original", action="store_true", help="unchanged 32 cells / 28 bindings")
+    scope.add_argument("--boundary", action="store_true", help="Arb044a addressed cells only")
+    parser.add_argument("--case", choices=CASES, action="append", dest="cases")
+    parser.add_argument("--repeat", type=int, default=1)
     args = parser.parse_args()
+    if args.repeat < 1:
+        parser.error("--repeat must be positive")
+    selected = tuple(case for case in CASES
+                     if (not args.original or case not in authority_binding_b7.CASES)
+                     and (not args.boundary or case in authority_binding_b7.CASES)
+                     and (not args.cases or case in args.cases))
+    if not selected:
+        parser.error("empty cell selection")
     if args.census:
         commands = [
             ["bash", str(Path(__file__).with_name("red_bulk_peresnjatie_bazlajna.sh"))],
@@ -475,6 +492,14 @@ def main():
             *[[sys.executable, str(Path(__file__).resolve()), mode]
               for mode in ("--repo", "--model", "--stabs")],
         ]
+        for argv in commands[2:]:
+            if args.original:
+                argv.append("--original")
+            elif args.boundary:
+                argv.append("--boundary")
+            for case in args.cases or ():
+                argv.extend(("--case", case))
+            argv.extend(("--repeat", str(args.repeat)))
         rcs = []
         for argv in commands:
             result = subprocess.run(argv, check=False)
@@ -483,8 +508,12 @@ def main():
         return int(any(rcs))
     base = Path(os.environ.get("TMPDIR", "/tmp")).resolve()
     base.mkdir(parents=True, exist_ok=True)
-    trials = ([(stub, case) for stub, cases in BINDINGS.items() for case in cases]
-              if args.stabs else [("model" if args.model else "repo", c) for c in CASES])
+    trials = ([(stub, case) for stub, cases in BINDINGS.items() for case in cases
+               if case in selected] if args.stabs else
+              [("model" if args.model else "repo", case) for case in selected])
+    trials *= args.repeat
+    if not trials:
+        parser.error("empty binding selection")
     red, live = [], []
     for variant, case in trials:
         errors, rcs = trial(case, variant, base)
