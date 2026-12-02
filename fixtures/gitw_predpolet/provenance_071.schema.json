@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "path": {"type": "string", "pattern": "^/[^\\u0000-\\u001f]+$"},
+    "object": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "subject": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "prepare": {
+      "type": "object",
+      "required": ["t", "repoCommonDir", "subjectId", "branch", "object", "worktree"],
+      "additionalProperties": false,
+      "properties": {
+        "t": {"const": "RUNTIME_PREPARE_071"},
+        "repoCommonDir": {"$ref": "#/$defs/path"},
+        "subjectId": {"$ref": "#/$defs/subject"},
+        "branch": {"type": "string", "pattern": "^wip/[0-9]{3}/[A-Za-z0-9._-]+$"},
+        "object": {"$ref": "#/$defs/object"},
+        "worktree": {"$ref": "#/$defs/path"}
+      }
+    },
+    "start": {
+      "type": "object",
+      "required": ["t", "repoId", "subjectId", "holder", "klass", "rol", "object", "isolated"],
+      "properties": {
+        "t": {"const": "START"},
+        "repoId": {"type": "string", "minLength": 1},
+        "subjectId": {"$ref": "#/$defs/subject"},
+        "holder": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"},
+        "klass": {"const": "sudja"},
+        "rol": {"enum": ["critic", "adversary", "reviewer", "arbiter"]},
+        "object": {"$ref": "#/$defs/object"},
+        "isolated": {"const": true}
+      }
+    },
+    "owner": {
+      "type": "object",
+      "required": ["pid", "id", "startToken"],
+      "additionalProperties": false,
+      "properties": {
+        "pid": {"type": "integer", "minimum": 1},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"},
+        "startToken": {"type": "string", "pattern": "^[0-9]+$"}
+      }
+    }
+  }
+}
