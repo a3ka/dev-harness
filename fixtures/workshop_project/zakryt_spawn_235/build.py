@@ -148,7 +148,11 @@ fi
 '''
         out[p] = replace(out[p], gate, '')
         anchor = '_PP_JSON="$(project_paths_resolve "$REPO_ABS")" \\\n  || die "workflowPaths вне репо"\n'
-        out[p] = replace(out[p], anchor, anchor + gate + trace)
+        out[p] = replace(out[p], anchor, anchor + gate)
+        # Consume the strict resolver result (including sourceCanon) before
+        # the historical trace fallback reuses and unsets _PP_JSON.
+        anchor = 'unset _PP_JSON\nWP_VERDICT_SUFFIX=""\n'
+        out[p] = replace(out[p], anchor, 'unset _PP_JSON\n' + trace + 'WP_VERDICT_SUFFIX=""\n')
     return out
 
 
