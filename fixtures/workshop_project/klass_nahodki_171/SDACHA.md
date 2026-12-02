@@ -1,10 +1,10 @@
-# СДАЧА 171 — ODIN-KLASS
+# СДАЧА 171 v2 — политика исторических карт
 
-Обещание: повтор записанного класса между предметами останавливает следующий содержательный суд; arbiter остаётся выходом. Два механизма — class-check существующих дверей и сигнал табло. Одна новая строка учёта — JSON в committed-вердикте arbiter; START/карта уже существуют. Production/реестры/CI не изменены. База reference: aaf59bc7b64e9016a60bee0dc04877386c5dca72.
+Обещание: committed-карта вне грамматики 193/204 пропускается целиком с адресным предупреждением; классы не угадываются. Действительный повтор по остальным картам и его арбитражное снятие сохраняются. Ошибки Git/профиля/state/ledger/арбитражной записи остаются rc 2. Основание: R-0480/V-0082, Н-1 reviewer 171, `verdicts/review/contracts-171-impl-v1.md`, разбор `/tmp/dev-harness-verify/consult171r-report.md`. Носитель TOP171' 814e38750c06035de5c7ca020b002066a4226e69. Production/грамматика/реестры/роли этой пачкой не меняются.
 
-Швы: общий helper, pre_critic с state, prepare, настоящий --sudit, CLI отставания; штатные Git/profile_resolver/lib_karta_sdachi, не их двойники. --repo не патчит субъект. Binding мутанта задаётся кодом MUTATIONS: каждая собственная клетка после честного контроля обязана упасть именно RESULT_RC/RESULT_DIAG/RESULT_STDOUT. Crash/timeout/ошибка окружения — rc 2, не поимка. Ожидания/HEAD/ledger в памяти до субъекта. CAPABILITY_ABSENT до реализации честно именует отсутствие функции, не повтор класса.
+Швы прежние: helper CLI, pre_critic с state, prepare, настоящий --sudit, CLI табло. Настоящие Git/profile_resolver/karta_proverit; reference — исполняемая конструкция, не шаблон перезаписи production. Старые клетки и их ожидаемые результаты сохранены; параметр transform построителя применяется только к новым историческим мирам до единственного коммита вердикта.
 
-Наблюдение исправления Crit171e К-09: --model rc 0, KLETKI=43 ZELENYE=43 KRASNYE=0; --stabs rc 0, STABS=20 BINDINGS=28 ZHIVYH=0; --catalog rc 0, CELLS=43 STABS=20 BINDINGS=28; --sintaksis rc 0. --repo . rc 1, KLETKI=43 ZELENYE=0 KRASNYE=43; живая красная spawn-wiring: baseline --sudit даёт rc 0 PUSCHEM вместо rc 1 ODIN_KLASS. Строки ниже — проверяемые rc; итоговые фактические результаты передаются с SHA в докладе.
+Снятые результаты: --model rc 0, KLETKI=57 ZELENYE=57 KRASNYE=0; --stabs rc 0, STABS=27 BINDINGS=45 ZHIVYH=0. На текущем production --repo . rc 1, KLETKI=57 ZELENYE=51 KRASNYE=6: historical-empty, historical-missing-call, historical-extended-status, historical-phrase, historical-mixed, historical-mixed-receipt. Каждая красна своей RESULT_RC (KARTA_INVALID вместо согласованной политики); все прежние клетки зелёные. Новые infra-контроли/arbiter/валидная карта уже зелёные на production.
 
 ## Двери
 
@@ -17,96 +17,48 @@
 - Spec-ready · bash scripts/check_spec_ready.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
 - Provodka-grammar · bash scripts/check_provodka.sh --grammar . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
+- Consumers · bash scripts/check_consumers.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
+- Predposylki · bash scripts/check_predposylki.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
 - Pre-critic · bash scripts/pre_critic.sh --repo . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: перечисленные двери; check_sdacha --run отдельно, SDACHA_OKRUG разрывает рекурсию · - · -
-- К-02 · чисто · вход: затравка R-0308/R-0310; два механизма, не экранная обвязка/классификатор; четыре сессии в rollout · - · -
-- К-03 · чисто · вход: context.py читает штатный zones_load и Git frozen; 192/193/208/229 прочитаны; бюджет и D11 не отменяются · - · -
-- К-04 · чисто · вход: роли зон разделены, .omp/agents/orchestrator.md — производная; реестры/production не тронуты · - · -
-- К-05 · чисто · вход: приёмка задаёт rc-команды; поведение LLM и rollout не объявлены доказанными моделью · - · -
-- К-06 · чисто · вход: Infrastructure отдельно от Red; точная причина каждого стаба; полные stdout/stderr; ledger-broken и behind-invalid — ожидаемый rc 2 · - · -
-- К-07 · чисто · вход: настоящие Git/Bash/профиль/карта, честный reference; prepare-arbiter доказывает только продолжение до прежнего отказа, не lifecycle · - · -
-- К-08 · чисто · вход: MUTATIONS, свои клетки для пропуска проверки/ложного диагноза/неподключённых дверей/границы порога · - · -
-- К-09 · чисто · вход: subject/repo/session/role, статус, секция карты, committed/рабочий арбитраж; off-path, prefix-dir/prefix-file, Arbitration/ARBITRATION и critic/arbitration в обоих профилях; честные receipt/nested-receipt в обоих профилях; repo/default/отсутствующий порог · - · -
-- К-10 · чисто · вход: rc и полные потоки, неизменность HEAD/ledger, фактический PUSCHEM baseline --sudit · - · -
-- К-11 · чисто · вход: литеральные ожидаемые результаты и исходные байты в памяти до субъекта; не его диск-оракул · - · -
-- К-12 · чисто · вход: karta_proverit — единственная грамматика карты, JSON Schema записи, штатный resolver, Git plumbing, AST/bash -n/pinned shellcheck · - · -
+- К-01 · чисто · вход: двери выше; check_sdacha --run отдельно, SDACHA_OKRUG разрывает рекурсию; pinned VALIDATE_STD_SHELLCHECK передаётся средой · - · -
+- К-02 · чисто · вход: R-0480/V-0082 и Н-1; четыре исторических типа, смешанный повтор, адрес предупреждения и приёмка обеих копий ledger в контракте · - · -
+- К-03 · чисто · вход: единая грамматика 193/204 не меняется; 192/208/229 и инварианты v1 сохранены; context.py судит штатный zones_load · - · -
+- К-04 · чисто · вход: только контракт и семья 171; старые зоны/каналы сохранены, пересечения дополнены по текущему frozen census без удаления прежних строк · - · -
+- К-05 · чисто · вход: rc-команды контракта, после реализации helper всех ролей на обеих копиях; rc 1 требует arbiter, не critic; rollout не выдан за модель · - · -
+- К-06 · чисто · вход: crash/timeout/носитель — Infrastructure; только адресная старая KARTA_INVALID в новых policy-клетках — RESULT_RC; новые ошибки Git/профиля/ledger/записи/state ожидают rc 2 · - · -
+- К-07 · чисто · вход: --model и честный контроль --stabs зелёные; настоящие Git-коммиты и START, не двойник истории · - · -
+- К-08 · чисто · вход: MUTATIONS в build.py, адресные связи проверяют собственную RESULT_RC либо RESULT_DIAG; все прежние привязки сохранены · - · -
+- К-09 · чисто · вход: четыре типа невалидной карты, действительный повтор после неё, действительная запись арбитра, JSON/Schema записи, Git/profile/ledger/state и неизменный arbiter · - · -
+- К-10 · чисто · вход: rc и полный stdout/stderr политики; точный JSON с SHA/path/reason; HEAD/ledger не меняются; предупреждение предшествует итоговому отказу · - · -
+- К-11 · чисто · вход: ожидаемые reason — литералы, SHA/path исходного коммита и байты HEAD/ledger сняты до субъекта; его диск не оракул · - · -
+- К-12 · чисто · вход: карта судится karta_proverit, не вторым парсером; JSON предупреждения — каноническая сериализация; запись — JSON Schema; AST/bash -n/shellcheck · - · -
 - К-13 · н/п · секреты не предмет, новых credentials нет · - · -
-- К-14 · чисто · вход: same-subject/clean/accept/foreign-repo/other-session/arbiter/receipt и below/equal/absent; отказным предикатам есть честные пары · - · -
-- К-15 · чисто · вход: --catalog считает CASES/MUTATIONS, пустота/дубли/неизвестные связи запрещены; счёт замеров — сырой вывод · - · -
-- К-16 · чисто · вход: обычный процессный риск; границы same-uid/LLM/уже запущенных судей названы, ловцы существуют · - · -
-- К-17 · н/п · станционный предмет без продуктовой модели; общий helper вместо копий в проектах · - · -
+- К-14 · чисто · вход: historical-valid/historical-arbiter и historical-mixed-receipt; прежние same-subject/clean/accept/receipt/nested-receipt и пороги сохраняют честные пары · - · -
+- К-15 · чисто · вход: --catalog считает CASES/MUTATIONS; замеры модели/production/стабов приведены выше, независимая AST-мера в докладе · - · -
+- К-16 · чисто · вход: обычный процессный риск; потеря классификации пропущенной карты явно ограничена с ловцами orchestrator/reviewer · - · -
+- К-17 · н/п · станционный предмет без продуктовой архитектурной модели; единый helper остаётся общим · - · -
 
 ## Дельта
 
-- К-09 · клетка · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --stabs · 0 · 0
+Открытого блока critic этой фазы нет: предыдущая фаза закрыта accept. Н-1 reviewer — основание нового v2 по слову владельца, не переоценка старого вердикта.
 
-Блок Crit171e закрывается клеткой без изменения контракта/reference.py: канон `Path.is_relative_to` уже корректен, но не различён прежними входами от lower()+startswith. Снятие/граница меняют обязательство; канон без входа пропустил мутацию. Добавлены `Arbitration/klass.md`, `ARBITRATION/klass.md`, `critic/arbitration/klass.md` в обоих профилях (`verdicts`, `.harness/court`). Обычные git add/commit сохраняют запись автором arbiter с двумя SHA FAIL разных предметов одного scope. Собственная причина каждой клетки — rc 1, stdout пуст, stderr точно `ОТКАЗ: ODIN_KLASS К-06\n`; HEAD/ledger неизменны. Новых предикатов проверяющего нет, честные прямые/вложенные receipt сохранены.
+Канон/инструмент: существующая карта 193/204 и JSON-сериализация; не вводится новая грамматика. Новые клетки нужны, поскольку канон карты один не различает политику её потребителя. Снятие/граница вместо этих клеток изменили бы согласованное обязательство.
 
-MUTATIONS привязывает receipt-case-insensitive-path (точная мутация Crit171e) к четырём case-title/case-upper клеткам; receipt-parts-anywhere (`'arbitration' in Path(path).parts`) — к двум misplaced-component клеткам. Каждая связь требует RESULT_RC, а не любого отказа/краша. Независимый AST-подсчёт через ast.parse/ast.literal_eval назначений CASES/MUTATIONS: `AST CELLS=43 STABS=20 BINDINGS=28`; было 37/18/22.
+historical-empty — карта с `- К-…`, historical-missing-call — ссылка К-17 на отсутствующий вызов, historical-extended-status — «чисто по дельте», historical-phrase — фраза вместо статуса. В каждой карте есть текстовый К-06 блок; игнорирование должно быть полным, иначе получится ложный повтор с валидным 361. Ошибка в К-17 проверяет также отсутствие частичного учёта предыдущих строк. historical-mixed ставит невалидную карту перед двумя действительными FAIL в обходе истории; historical-mixed-receipt сохраняет снятие действительного повтора только настоящей записью arbiter.
 
-Собственный replay до/после правки (одноразовый measure_tmp.py, удалён; процесс rc 0, ниже rc субъекта батареи):
-```text
-KLETKI=37 ZELENYE=37 KRASNYE=0
-case-insensitive rc=0 failures=[]
-KLETKI=37 ZELENYE=37 KRASNYE=0
-parts-anywhere rc=0 failures=[]
-KRASNO case-title-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KRASNO case-upper-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KRASNO project-case-title-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KRASNO project-case-upper-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KLETKI=43 ZELENYE=39 KRASNYE=4
-case-insensitive rc=1 failures=[('case-title-receipt', 'RESULT_RC'), ('case-upper-receipt', 'RESULT_RC'), ('project-case-title-receipt', 'RESULT_RC'), ('project-case-upper-receipt', 'RESULT_RC')]
-KRASNO misplaced-component-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KRASNO project-misplaced-component-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KLETKI=43 ZELENYE=41 KRASNYE=2
-parts-anywhere rc=1 failures=[('misplaced-component-receipt', 'RESULT_RC'), ('project-misplaced-component-receipt', 'RESULT_RC')]
-```
+historical-git-error удаляет настоящий объект Git, не подменяет инструмент. historical-profile-error и historical-ledger-error — невалидный JSON. historical-record-error и historical-record-schema-error — committed-записи arbiter с ошибкой JSON/Schema. historical-state-error — несуществующий state. historical-arbiter проходит без предупреждения даже при невалидной карте; historical-valid — валидная карта без изменения результата/вывода.
 
-Соседние адресные мутации той же операции: `Path(path).parent == Path(verdict_dir) / 'arbitration'` (direct-parent) и `Path(path).parent.name == 'arbitration'` (parent-name-only); после правки, сырой вывод:
-```text
-KRASNO nested-receipt RESULT_RC 1!=0; stdout=''; stderr='ОТКАЗ: ODIN_KLASS К-06\n'
-KRASNO project-nested-receipt RESULT_RC 1!=0; stdout=''; stderr='ОТКАЗ: ODIN_KLASS К-06\n'
-KLETKI=43 ZELENYE=41 KRASNYE=2
-direct-parent rc=1 failures=[('nested-receipt', 'RESULT_RC'), ('project-nested-receipt', 'RESULT_RC')]
-KRASNO nested-receipt RESULT_RC 1!=0; stdout=''; stderr='ОТКАЗ: ODIN_KLASS К-06\n'
-KRASNO project-nested-receipt RESULT_RC 1!=0; stdout=''; stderr='ОТКАЗ: ODIN_KLASS К-06\n'
-KRASNO misplaced-component-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KRASNO project-misplaced-component-receipt RESULT_RC 0!=1; stdout=''; stderr=''
-KLETKI=43 ZELENYE=39 KRASNYE=4
-parent-name-only rc=1 failures=[('nested-receipt', 'RESULT_RC'), ('project-nested-receipt', 'RESULT_RC'), ('misplaced-component-receipt', 'RESULT_RC'), ('project-misplaced-component-receipt', 'RESULT_RC')]
-```
+Адресные стабы (по коду MUTATIONS): historical-silent → historical-empty/RESULT_DIAG; historical-swallow-errors → все новые infra-ошибки/RESULT_RC; historical-guess-classes → все четыре типа/RESULT_RC; historical-stop-early → historical-mixed/RESULT_RC; historical-only-090 → empty/missing-call/phrase/RESULT_RC; historical-warning-no-path и historical-warning-no-commit → historical-empty/RESULT_DIAG. Для каждой связи та же клетка честной модели зелёная в обязательном контроле --stabs. Прежние связи, в том числе решение Arb171 по компоненту пути и регистру, не изменены.
 
-Обычный Git в обоих профилях принимает `arbitration//sub/klass.md`, `arbitration/./sub/klass.md`, `arbitration/sub/`, но коммитит только `<verdict_dir>/arbitration/sub/klass.md` (каждая проба rc 0). Пустой/точечный компонент не сохраняется как новый Git-вход; лишний настоящий компонент critic сохраняется и различён misplaced-component. Неконформные деревья не изготавливались.
-
-Честный контроль и адресные строки полного --stabs, оба прогона rc 0:
-```text
-KLETKI=43 ZELENYE=43 KRASNYE=0
-POIMAN receipt-case-insensitive-path case-title-receipt RESULT_RC
-POIMAN receipt-case-insensitive-path case-upper-receipt RESULT_RC
-POIMAN receipt-case-insensitive-path project-case-title-receipt RESULT_RC
-POIMAN receipt-case-insensitive-path project-case-upper-receipt RESULT_RC
-POIMAN receipt-parts-anywhere misplaced-component-receipt RESULT_RC
-POIMAN receipt-parts-anywhere project-misplaced-component-receipt RESULT_RC
-STABS=20 BINDINGS=28 ZHIVYH=0
-```
-
+Демаркация: история/START/пути/авторство — штатные. Невалидное содержимое карты является конформным входом именно политики v2, а не новой грамматикой карты. Контрпример обязан различаться по согласованному эффекту, не по значению subject/SHA; errors-клетки отдельно проверяют границу отказа среды. Скрытая ошибка самого построителя/краш не засчитывается поимкой.
 
 ## Наблюдение процесса
 
-Без А-номера в wip: переданный WORKTREE — адрес доставки, реальная isolated-копия другая; это уже нормировано 206. Новая конструкционная опасность: после остановки содержательных судей сам prepare арбитра мог бы попасть под общий стоп; контроль prepare-arbiter и отдельный адресный мутант проверяют выход до старой двери. Цена — собственная проверка до суда, не новый механизм. Общий NABLIUDENIA_ARCHITECT.md не правится из wip; при необходимости запись делает orchestrator в main.
-
-Исправительный круг: прежняя клетка project-paths переносила FAIL после их коммитов, поэтому не доказывала сохранение SHA-доказательств для арбитража в профиле. Честный project-receipt выявил это собственным красным результатом; мир теперь создаётся с профильными путями до FAIL. Цена — один локальный красный прогон модели; новых предметов/обязательств не добавлено. Общий журнал не меняется из wip.
-
-Арбитражный круг К-09: канонический path-инструмент без различающих входов не доказывал достаточность батареи — startswith прошёл все прежние клетки. Закрыто адресным стабом и обеими профильными парами; цена — один узкий арбитраж и локальный replay, не новый предмет. Общий журнал/А-нумерация не меняются из wip.
-
-Круг Crit171e: сравнение регистра и поиск компонента в любом месте проходили прежние 37 клеток; канон сам по себе не различает эти замены в конечной батарее. Закрыто шестью входами/двумя стабами без нового проверяющего кода. Цена — санкционированный FAIL и локальные replay; общий журнал/А-нумерация из wip не меняются.
+Без А-номера в wip: лист v1 зависел от подвижного frozen census и до-реализационного Red-before; Н-5 reviewer зафиксировал красные ряды после реализации. Здесь ожидание Red-before относится явно к TOP171' и v2, прежние пересечения не удалены, недостающие объявления дополнены по штатному census. Цена: локальный census rc 1 с MISSING=8; механизм не ослаблялся. Общий NABLIUDENIA_ARCHITECT.md из wip не правится; запись при необходимости — orchestrator в main.
 
 ## Границы
 
-NABLIUDENIA.md этой базы не содержит Н-470/OKNA-ISTORII; текущий PR #1509 относится к 236. Старая запись закрытия 171 R-0206 против нового поручения должна быть согласована владельцем/оркестратором, здесь не исправляется. Установка ядра/четыре живых сессии, CI и поведение роли после done ещё не проверены. Новые штатные правила/производные вносит implementer после freeze; role-канал не является сочинённой санкцией владельца.
-
-
-Полный done-канал ПРОВОДКА, CI-подключение и чужие production-регрессы ещё не исполнялись: production не реализован. Ни один собственный красный rc 1 не назван успешной реализацией; все такие результаты — красный baseline.
+Двери запускаются по одной с VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck. Н-1 на копиях обеих станций воспроизведена production, rc 2; исправление production, приёмка кандидата на всех ролях/ledger обеих станций, живая установка station/mob/back/agent и новые CI-прогоны ещё не выполнены этой architect-пачкой. Точные команды и времена — в докладе с SHA. Scope копии отличается от scope живого ledger; никакой ротации/амнистии истории не производилось.
