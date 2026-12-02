@@ -30,13 +30,13 @@
 - Stabs · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --stabs · 0 · 0
 - Sintaksis · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --catalog · 0 · 0
-- Repo-before · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo . · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/232-gramm-karta-krome.md · 0 · 0
 - Pre-critic · bash scripts/pre_critic.sh contracts/232-gramm-karta-krome.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: база c5363edc468659fbee9199be4a36be2912b57ac7; пять предметных форм измерены в секции Architect232o; новое production-ПОСЛЕ не предъявляется · - · -
+- К-01 · чисто · вход: production 2cba9d1cf8015e4099f9bed1fbb0e95929d2382d; независимый --repo .: KLETKI 136 KRASNYH 0; прежнее ДО сохранено в секции Architect232o · - · -
 - К-02 · чисто · вход: contracts-232-b2.md; СДАЧА предмета из имени ИЛИ СУД, HEAD-карта ИЛИ самостоятельный рабочий заголовок; прежние источники не заменены · - · -
 - К-03 · чисто · вход: прежние 118 клеток, 45 стабов, 85 связей сохранены; бескартные соседи без прежних оснований допускаются · - · -
 - К-04 · чисто · вход: правки только fixtures/workshop_project/karta_krome_232; production, frozen-контракты и вердикты неизменны · - · -
@@ -50,7 +50,7 @@
 - К-12 · чисто · вход: существующие lib_karta_sdachi/check_verdict_karta, project_paths_resolve, validate_std/bash/json; новый Markdown-парсер не вводится · - · -
 - К-13 · н/п · секреты и новый сетевой протокол не вводятся · - · -
 - К-14 · чисто · вход: новый/прежде бескартный HEAD, staged/unstaged, плохая/штатная/отсутствующая карта, root/effective-путь и иная судейская роль · - · -
-- К-15 · чисто · вход: catalog 136/50/96; model 136/0; production-ДО 136/8; stabs 50/96/0; прежние 118 клеток зелены · - · -
+- К-15 · чисто · вход: catalog 136/50/96; model 136/0; production-ПОСЛЕ 136/0 на 2cba9d1cf; production-ДО 136/8 — история Architect232o; stabs 50/96/0 · - · -
 - К-16 · чисто · вход: HEAD/индекс/рабочий файл неизменны субъектом; проверяющий коммитит после наблюдения; поздняя конкурентная замена — прежний остаток с повтором двери · - · -
 - К-17 · н/п · продуктовая модель 188 не объявлена, предмет — станционные двери · - · -
 
@@ -742,4 +742,83 @@ HEAD-only freeze и reviewer; содержательность карты — cr
 Цена — первый --stabs с одним живым st39. Источник — адресный HEAD-grep.
 Класс — конструкция оракула; закрыто проверкой собственной причины отказа
 и зелёным честным контролем. Общий журнал в wip не изменяется.
+
+
+## Architect232p — измеренное ПОСЛЕ Impl232q, арбитраж b2 К-09
+
+Кандидат production: `2cba9d1cf8015e4099f9bed1fbb0e95929d2382d`;
+ветка сдачи `wip/232/n9/architect`. Изменён только этот лист.
+Production, frozen-контракты 232/193, клетки, reference и привязки стабов
+не менялись. §Существующее: прежний генератор build.py/stabs.tsv связывает
+мутации с различающими входами; probe.py предъявляет настоящие Git-миры,
+установленный канон check_verdict_karta и ожидаемые rc/каналы из памяти.
+
+К-09 → **канон/инструмент**: самостоятельный рабочий заголовок карты
+добавляет достаточное основание вызова прежней двери, не заменяя СДАЧА/HEAD.
+Независимый production-прогон теперь зелён на всех клетках; штатные карты
+и бескартные соседи сохраняют прежний допуск. Адресная обратная мутация
+st46-no-working-heading вновь пропускает плохие new/head/effective/reviewer
+входы и краснит каждую свою связь. Старые СДАЧА/HEAD-охранники сохранены.
+
+В секции «Двери» оставлена одна исполняемая команда `--repo .`:
+Repo-after с ожидаемым и измеренным rc 0. Repo-before rc 1 и восемь красных
+на базе c5363edc4 в секции Architect232o, как и более ранние 13/47/50,
+остаются только историческими результатами своих кандидатов. Утверждение
+«ПОСЛЕ не измерено» выше описывает момент сдачи Architect232o, не этот кандидат.
+
+B = `bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh`.
+Прогоны последовательны в своей изолированной копии:
+`TMPDIR=<своя-копия>/.a232p-scratch`,
+`VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck`,
+`VALIDATE_STD_PYTHON=/usr/bin/python3`.
+Секунды и rc сняты `/usr/bin/time -f 'RAW_RC=%x SECONDS=%e'`.
+
+| Команда | Фактический rc | Сырой итог | Секунды |
+|---|---:|---|---:|
+| B --repo . | 0 | KLETKI 136 KRASNYH 0 | 131.52 |
+| B --model | 0 | KLETKI 136 KRASNYH 0 | 131.15 |
+| B --stabs | 0 | STABY 50 SVJAZI 96 ZHIVYH 0 | 223.24 |
+| B --catalog | 0 | KLETKI 136 STABY 50 SVJAZI 96 | 0.08 |
+| B --sintaksis | 0 | SINTAKSIS 37 SHELLCHECK 4 JSON_SCHEMA 1 | 1.97 |
+| python3 -B fixtures/workshop_project/karta_krome_232/context.py | 0 | ДЕКЛАРАЦИИ 83 | 2.22 |
+
+Каталог и независимое исполнение подтверждают 136 клеток, 50 стабов,
+96 связей; живых стабов нет. Production-красных в этом прогоне нет.
+Н-39: привязки задаёт код, не проза frozen-контракта; контракт не правился.
+
+Наблюдение процесса для main-журнала без А-номера: исторический Repo-before
+повторно остался исполняемым ожиданием после ремонта production и отказал
+на честном rc 0. Источник — строка 33 прежнего листа и Impl232q; цена —
+эта финализация и последовательные двери. Класс — проводка измерения.
+Закрыто одной действующей Repo-after и сохранением ДО только в истории.
+Общий журнал в wip не изменяется; запись в main остаётся оркестратору.
+
+### Независимые двери и соседние регрессы
+
+Тот же TMPDIR и пины инструментов; тяжёлые команды выполнены по одной.
+Для check_sdacha и pre_critic установлены `SDACHA_TIMEOUT_SEK=1200`
+и `SDACHA_BUDZHET_SEK=2400`; бюджеты не увеличивались.
+
+| Команда | Фактический rc | Сырой итог | Секунды |
+|---|---:|---|---:|
+| bash scripts/check_sdacha.sh . contracts/232-gramm-karta-krome.md --run | 0 | СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=7) | 1974.81 |
+| bash scripts/pre_critic.sh --repo . contracts/232-gramm-karta-krome.md | 0 | КРИТИК: дверь зелёная | 2670.74 |
+| bash scripts/check_precision_gate.sh . contracts/232-gramm-karta-krome.md | 0 | OK | 19.71 |
+| bash scripts/check_provodka.sh --grammar . contracts/232-gramm-karta-krome.md | 0 | stdout пуст | 0.11 |
+| python3 -B fixtures/dver_pered_kritikom/predverie_172/red_predverie_172.py --repo . | 2 | error: unrecognized arguments: . | 0.07 |
+| python3 -B fixtures/dver_pered_kritikom/predverie_172/red_predverie_172.py --repo | 0 | judge_verdict ok (rc=0); остальные предъявления ok | 2.05 |
+| bash fixtures/workshop_project/karta_vyzova_204/red_karta_vyzova_204.sh --repo . | 0 | ИТОГ 204: rc=0 KLETKI=23 ZELENYE=23 KRASNYE=0 | 5.68 |
+
+В задании 172 указан с лишним позиционным `.`: его реальный CLI
+объявляет `--repo` как `action='store_true'` (строка 214).
+Точная команда задания получила usage rc 2 до проверки production;
+после чтения CLI выполнена поддерживаемая форма без `.`, rc 0.
+Это несовпадение команды задания с интерфейсом, не production-красное.
+
+Двери Precision/Pre-critic не удалены из листа и исполнены check_sdacha.
+Последующее дополнение этого раздела сохраняет машинные строки листа
+и сообщает только наблюдённые результаты. Production-красных не осталось.
+Не вошли: правки production, frozen-контрактов/вердиктов, чужих батарей,
+CI-проводки и общего журнала; батарея 071 не запускалась.
+Push, новые суды, freeze и done не выполнялись и не заявляются.
 
