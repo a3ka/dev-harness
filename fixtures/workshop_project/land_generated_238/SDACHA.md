@@ -1,18 +1,32 @@
-# СДАЧА 238 — LAND-GENERATED, после реализации
+# СДАЧА 238 — LAND-GENERATED, исправительный red-before Adv238a
 
-B = bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh. Архитектор не меняет production, CI, роли, реестры либо общие журналы. --repo исполняет настоящий land_agent из названного дерева; модель и мутации — только одноразовые копии pinned-base d389b6eab445941c432e753652a4fac67b48fbe8. Ожидания HEAD/индекса/tracked-байтов и канонического результата находятся в памяти до субъекта. Git/lib_zones/генератор настоящие; инструментальная обёртка генератора передаёт настоящие --write/--check, инъецирует именованный отказ только на слитом входе и даёт commit-hook свидетельство порядка вычисления.
+B = bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh. Основание: verdicts/adversary/contracts-238-impl-v1.md, Adv238a, OBJECT 463d101469b838f643ce3a1e5fa795524dc5a549, FAIL (К-10 author-env и абзац санкций; К-08 ENV — контроль, не production-блок). Frozen-контракт, production, CI и source.json не меняются. Шов — настоящий CLI land_agent; --repo не имеет модельного fallback. Модель/мутации разворачиваются только в собственных Git-мирах на pinned-base d389b6eab445941c432e753652a4fac67b48fbe8; Git, lib_zones и генератор настоящие.
 
-Для Syntax в независимом прогоне задан VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck (настоящий shellcheck v0.11.0); на CI — стандартный bootstrap из существующей семьи 236. TMPDIR каждого Git-мира лежит рядом с его main, вне стерегомого дерева мира; все временные объекты внутри .lg-scratch своей копии и удаляются контекстным менеджером. Таблица ниже — исполняемые ожидания rc после реализации; check_sdacha --run сверяет фактические коды.
+Ожидания HEAD/индекса/tracked-байтов, identity, канонической генерации и сообщения сохранены в памяти до execute. Identity читается независимо через git show --format=%an|%ae|%cn|%ce. Тело читается через git cat-file commit как байты, без strip/нормализации: ровно subject, TRACE и (при наличии) отдельный третий абзац санкций, с единственным завершающим LF. Контрпример конформен: обычный корректный веточный tip с generated-конфликтом; ENV меняет только окружение вызова двери, не подготовку коммитов/генерацию/оракул. Допустимая identity-развязка — либо обе identity оркестратора и успешный ленд, либо именованный отказ с прежним HEAD/индексом/деревом и сохранённой веткой; отказ после уже созданного чужого merge не засчитывается.
 
-## Измерения
+Scratch — .a238d-scratch внутри собственной копии, каждый Git-мир удаляется TemporaryDirectory; TMPDIR мира рядом с его main. VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck — настоящий v0.11.0. Для долгих ворот SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400. Дверь Repo ниже намеренно ожидает rc 1 до implementer, а не зелёный production.
 
-ДО реализации, база 9189f2a0d: B --repo . — rc 1, КЛЕТКИ 15 КРАСНЫХ 11 (исторический red-before; повторно не выдаётся за текущее состояние). ПОСЛЕ реализации, production 0fc7c44a79dc9f1da596c6525dabff621a9990e0: собственный B --repo . — rc 0, КЛЕТКИ 15 КРАСНЫХ 0, 8.40 с; B --model — rc 0, КЛЕТКИ 15 КРАСНЫХ 0, 10.28 с. B --stabs — rc 0, МУТАЦИИ 7 ЖИВЫХ 0, 34.01 с; каждый адресный вход и ordinary-контроль исполнен отдельно. B --catalog — rc 0, КЛЕТКИ 15 МУТАЦИИ 7 СВЯЗИ 11, 0.07 с; дополнительный AST-счёт проверяет декларацию LINKS независимо от исполнения мутантов. База модели неизменна после production.
+## Измерения ДО
 
-B --sintaksis с shellcheck v0.11.0 — rc 0, 0.11 с. Исторический первый вызов без shellcheck дал честный rc 2 MISSING_SHELLCHECK; отсутствие инструмента не засчитано предметной краснотой.
+Собственная адресная репродукция на OBJECT (python3 -B .a238d-scratch/reproduce.py; временный драйвер удаляется после работы): rc 0 драйвера, 7.61 с. Author ENV: rc двери 0, LANDED, intruder|intruder@example.com|orchestrator|orchestrator@dev-harness.local. Committer ENV: rc двери 1, «ОТКАЗ: merge-коммит подписан intruder, ожидался orchestrator — identity оркестратора не применилась», но HEAD уже изменён, identity orchestrator|orchestrator@dev-harness.local|intruder|intruder@example.com. Это тот же класс identity, не новый предмет. Generated-sanctions: rc двери 0, два абзаца, second==TRACE False; прежний judge вернул []. Даты: GIT_AUTHOR_DATE=2001-02-03T04:05:06+00:00 и отдельно GIT_COMMITTER_DATE=2002-03-04T05:06:07+00:00 наследуются, обе двери rc 0; контракт обещает имена/email identity, но не время коммита — новый запрет дат не вводится.
 
-Собственный python3 -B fixtures/workshop_project/land_generated_238/context.py — rc 0, ИСТОЧНИКИ 128 ДЕКЛАРАЦИИ 73, 0.74 с. Проверяется точное равенство объявленных множеств source.json и контракта, включая лишние строки; снимок не обновлялся.
+Измеренные лёгкие формы: B --catalog — rc 0, КЛЕТКИ 20 МУТАЦИИ 12 СВЯЗИ 16, 0.04 с; B --sintaksis — rc 0, 0.12 с; python3 -B fixtures/workshop_project/land_generated_238/context.py — rc 0, ИСТОЧНИКИ 128 ДЕКЛАРАЦИИ 73, 0.81 с. Исходные клетки и мутации сохранены; добавлены 5 ENV-клеток и 5 мутаций, существующая generated-sanctions усилена, не заменена.
 
-Собственные двери ПОСЛЕ реализации: VALIDATE_STD_SHELLCHECK задан как выше; bash scripts/check_sdacha.sh . contracts/238-land-generated.md --run — rc 0, «СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)», 91.38 с; bash scripts/pre_critic.sh --repo . contracts/238-land-generated.md — rc 0, «КРИТИК: дверь зелёная», 119.03 с; bash scripts/check_precision_gate.sh . contracts/238-land-generated.md — rc 0, «OK», 18.35 с; bash scripts/check_provodka.sh --grammar . contracts/238-land-generated.md — rc 0, 0.09 с. Все строки дверей листа исполнены, ожидаемые и фактические rc совпали; карта — 17/17. Source(done) без sourceCanon — именованный штатный пропуск, не содержательная сверка продуктовых источников. Production, CI и заморозка в этой пачке не менялись.
+Полные формы запущены последовательно после 22:06Z по ограничению нагрузки. B --repo . — rc 1, КЛЕТКИ 20 КРАСНЫХ 3, 13.45 с: generated-sanctions (resolution-paragraph), author-env (merge-identity), committer-env (head-rollback/index-tree-rollback/index-rollback/worktree-rollback). ENV-контроли env-path-generated, env-path-mixed, env-trace-generated зелёные; у mixed subject rc 1 с прежним именованным отказом, у остальных subject rc 0. B --model — rc 0, КЛЕТКИ 20 КРАСНЫХ 0, 13.34 с. B --stabs — rc 0, МУТАЦИИ 12 ЖИВЫХ 0, 81.41 с; обе строки WEAK_ORACLE подтверждают принятие дефекта слабым оракулом и отказ точным. Повторные формы в том же последовательном измерении: Catalog rc 0, 20/12/16, 0.08 с; Syntax rc 0, 0.13 с; Context rc 0, 128/73, 1.19 с.
+
+Первый check_sdacha --run — rc 1, 1.29 с: отказ грамматики строки Repo, заявленные поля 1 ≠ 0; исправлено на измеренные 1 · 1 (код ожидания и фактический код). Это дефект оформления листа, не дополнительная production-краснота.
+
+После исправления оформления: bash scripts/check_sdacha.sh . contracts/238-land-generated.md --run — rc 0, «СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)», 146.97 с. bash scripts/pre_critic.sh --repo . contracts/238-land-generated.md — rc 0, «КРИТИК: дверь зелёная», 123.61 с. Обе команды с настоящим shellcheck и SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400, последовательно. Production остаётся красным в трёх названных клетках; зелень формы означает соответствие листу red-before, а не исправление предмета.
+
+## Адресная дельта К-10 / К-08
+
+Связи живут в LINKS/NEIGHBORS probe.py, не в frozen-контракте. author-env удаляет нейтрализацию author ENV у модельного субъекта, сохраняя post-check обоих имён: собственный вход ловит также неатомарный отказ. committer-only дополнительно убирает author post-check: чужой author принимается при честном committer. glued-sanctions убирает единственную пустую строку перед непустыми санкциями: красит существующую generated-sanctions. env-list меняет литеральное сравнение с ci.yml на ${LG_GENERATED_PATH:-.github/workflows/ci.yml}: env-path-generated обязан отличить отказ на разрешённом generated-входе. env-trace меняет TRACE на ${LG_GENERATED_TRACE:-TRACE}: env-trace-generated обязан отличить подмену байтов следа.
+
+Для committer-only и glued-sanctions --stabs дополнительно требует rc субъекта 0 и ровно merge-identity либо resolution-paragraph в сильном judge; прежние слабые предикаты (только committer и первая строка второго абзаца) обязаны принять тот же результат. Поэтому краснота доказывает усиление оракула, а не случайный отказ инструмента. На каждом мутанте прежние clean-merge/identity/sanctions/frozen зелены. Честные соседи новых мутантов заданы NEIGHBORS: generated-only без враждебного ENV, нейтрализуемый committer-env, mixed-conflict при ENV-list, неизменный generated при другом ENV. Они обязаны остаться зелёными на соответствующем мутанте. env-path-mixed — контроль отказа, не фиктивная красная связь: при конфликте ci.yml И other.txt замена одного элемента списка на other.txt всё ещё обязана отказать.
+
+## ПОСЛЕ
+
+Не измерено (после implementer). Исправление production не заявляется. После реализации ожидаемый rc Repo переводится в 0 и измеряется интегратором заново, без смены frozen-инвариантов.
 
 ## Двери
 
@@ -20,7 +34,7 @@ B --sintaksis с shellcheck v0.11.0 — rc 0, 0.11 с. Исторический 
 - Catalog · bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh --model · 0 · 0
 - Mutations · bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh --stabs · 0 · 0
-- Repo · bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh --repo . · 0 · 0
+- Repo · bash fixtures/workshop_project/land_generated_238/red_land_generated_238.sh --repo . · 1 · 1
 - Context · fixtures/workshop_project/land_generated_238/context.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/238-land-generated.md · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/238-land-generated.md · 0 · 0
@@ -30,30 +44,24 @@ B --sintaksis с shellcheck v0.11.0 — rc 0, 0.11 с. Исторический 
 
 ## Карта классов
 
-- К-01 · чисто · вход: исполняемые двери листа, ПРОВОДКА --grammar, текущая грамматика scripts/lib_karta_sdachi.sh через штатный check_sdacha · - · -
-- К-02 · чисто · вход: R-0429/m3489, полный файл задания, один список с единственным ci.yml, без расширения на .omp или 167 · - · -
-- К-03 · чисто · вход: 016/018/022/065/069/167/236 и snapshot; identity/frozen/sanctions, первый родитель main и отдельный push сохраняются · - · -
-- К-04 · чисто · вход: OWN и 73 точные декларации source.json; architect только контракт и собственная семья, implementer только land_agent, CI только orchestrator · - · -
-- К-05 · чисто · вход: B --repo/--model/--stabs/--catalog/--sintaksis; исторический red-before 15/11 отделён от текущего Repo 15/0 с целевым rc 0 · - · -
-- К-06 · чисто · вход: MISSING_SHELLCHECK, MODEL_ANCHOR_CHANGED, SUBJECT_UNAVAILABLE дают rc 2, а не адресную красноту; генераторный отказ инъецируется только после реальной команды · - · -
-- К-07 · чисто · вход: настоящая дверь pinned-base с локальной модельной ветвью; настоящий Git/lib_zones/генератор; --repo не подменяется моделью · - · -
-- К-08 · чисто · вход: LINKS/CONTROLS в probe.py и B --stabs; каждый различающий вход проверяется отдельно, на каждом мутанте прежние контроли зелены · - · -
-- К-09 · чисто · вход: generated-only/mixed/registry/manual/list/write/check/порядок commit и положительные ordinary/санкции/комментарий/будущие теги · - · -
-- К-10 · чисто · вход: Git NUL plumbing, rc и прежняя причина, полный порядок родителей/identity, самостоятельный второй абзац TRACE, полные canonical bytes, снимок индекса/дерева · - · -
-- К-11 · чисто · вход: files_before/index_before/tree_before/expected_ci до execute; source.json и BASE до кандидата, отдельный ожидаемый TRACE из одного примитива · - · -
-- К-12 · чисто · вход: Git plumbing, настоящий gen_ci_steps --check, ast.parse/bash -n/shellcheck; YAML не разбирается самописными предикатами · - · -
-- К-13 · н/п · credentials/секреты/сетевой протокол продукта не меняются; gh pr list честно недоступен без remote собственной копии, интегратор повторяет live-сверку · - · -
-- К-14 · чисто · вход: ordinary clean merge/identity/sanctions/frozen на каждом мутанте; честный комментарий реестра не меняет generated-результат · - · -
-- К-15 · чисто · вход: --catalog и AST 15/7/11; snapshot census 128/73, точная сверка деклараций context.py · - · -
-- К-16 · чисто · вход: рисковый класс — безопасность main; named НЕ ЗАЩИЩАЕТ с ловцами, И5 ограничен ветвью конфликтной резолюции, прежний post-merge frozen не скрыт · - · -
-- К-17 · н/п · станционный Git-процесс без объявленной модели 188; новых продуктовых writers/scope_id нет · - · -
-
-## Заявка CI для orchestrator
-
-После реализации оркестратор измеряет полный шаг и добавляет check:land-generated-238-family-selftest в registry/ci-steps.tsv и его фактический замер в registry/ci-zamery.tsv; вызывает gen_ci_steps --write/--check. Исполняемая команда шага: B --catalog && B --sintaksis && B --repo . && B --model && B --stabs (B раскрывается в полный bash-путь из шапки). Syntax требует настоящего shellcheck; bootstrap v0.11.0 по существующему шагу 236, не stub. Прежняя Red-before строка переведена в Repo с целевым rc 0 как батарейное обслуживание без смены обязательств 229. Чужие шаги не меняются; вес/замер не выдумывается до полного прогона реализованного subject.
+- К-01 · чисто · вход: исполняемые двери листа и 17 классов, штатная грамматика check_sdacha; Repo ожидает красное до реализации · - · -
+- К-02 · чисто · вход: задание Architect238d и Adv238a, frozen 238/1; ровно identity/абзац и ENV-контроль, без датного запрета · - · -
+- К-03 · чисто · вход: CONTROLS clean-merge/identity/sanctions/frozen на каждом мутанте, ordinary-сообщение и legacy frozen не меняются · - · -
+- К-04 · чисто · вход: только fixtures/workshop_project/land_generated_238/; production/контракт/CI/снимок не изменяются · - · -
+- К-05 · чисто · вход: B --repo/--model/--stabs/--catalog/--sintaksis, Context; текущий red-before отделён от неизмеренного после · - · -
+- К-06 · чисто · вход: MISSING_SHELLCHECK/MODEL_ANCHOR_CHANGED/SUBJECT_UNAVAILABLE дают rc 2; инструментальный отказ не засчитывается subject-краснотой · - · -
+- К-07 · чисто · вход: честная модель на pinned-base и реальный production через отдельные sources, без fallback; настоящие Git/генератор/lib_zones · - · -
+- К-08 · чисто · вход: LINKS и NEIGHBORS; --stabs проверяет каждый различающий вход, прежние контроли и честных соседей; ENV-list на generated и mixed · - · -
+- К-09 · чисто · вход: все исходные клетки сохранены; author/committer ENV раздельно, санкции с отдельным абзацем и без санкций, list/trace ENV отдельно · - · -
+- К-10 · чисто · вход: К-10 Adv238a воспроизведён; judge судит оба имени/email и точные байты тела, включая отказ с уже изменённым HEAD · - · -
+- К-11 · чисто · вход: before/tree_before/index_before/files_before/expected_ci/expected_paragraphs до execute, ENV применяется только при вызове субъекта · - · -
+- К-12 · чисто · вход: настоящий git cat-file/show/plumbing, gen_ci_steps --check, ast.parse/bash -n/shellcheck; самописного разбора формата нет · - · -
+- К-13 · н/п · credentials/секреты/сетевой протокол не предмет; Git-миры без внешнего origin · - · -
+- К-14 · чисто · вход: CONTROLS и NEIGHBORS на мутациях, equivalent-registry; слабый оракул принимает два адресных дефекта при красном точном · - · -
+- К-15 · чисто · вход: Catalog 20/12/16, независимый AST-счёт LINKS; Context 128/73, без обновления снимка · - · -
+- К-16 · чисто · вход: рисковый класс безопасности main; область frozen 238 сохранена, временные миры локальны и удаляются · - · -
+- К-17 · н/п · station Git без объявленной модели 188, новых продуктовых writers/scope_id нет · - · -
 
 ## Рефлексия
 
-Кандидат наблюдения для main-журнала, без номера/правки общего файла в wip: неполный reader-preview census может провоцировать ручное достраивание пересечений по памяти. Здесь такой набор вернула точная сверка; закрыто чтением JSON declarations целиком и равенством множеств (лишнее тоже отказ), не дополнительной прозой. Класс — конструкция авторского контроля, цена — один локальный отказ Context. Общий NABLIUDENIA_ARCHITECT.md вне зоны, запись разрешена только из main оркестратором.
-
-Кандидат наблюдения текущей пачки, без номера/правки main-журнала: исполняемая дверь с историческим ожидаемым rc 1 после реализации становится ложнокрасной для check_sdacha/pre_critic. Закрыто разделением исторического red-before и текущей Repo-двери rc 0; инварианты, клетки и стабы не изменены. Класс — процедура перехода сдачи после реализации; цена — отдельная исправительная пачка листа.
+Кандидат для main-журнала, без номера/правки общего файла в wip: проверка наличия санкций и только первой строки второго абзаца ложно подтверждала точный абзац; проверка лишь committer не подтверждает identity-пару. Цена — два production-блока Adv238a и этот исправительный круг. Класс — конструкция оракула. Закрыто точными байтами cat-file, обоими identity-полями и отдельным доказательством, что слабые предикаты принимают адресные мутанты. NABLIUDENIA_ARCHITECT.md вне зоны, перенос записи — оркестратором в main.

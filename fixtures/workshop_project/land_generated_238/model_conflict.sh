@@ -26,6 +26,7 @@ g add -- .github/workflows/ci.yml
 {
   printf 'land: %s\n\n' "$branch_arg"
   printf '@RESOLUTION@\n'
+  [ ! -s "$TMPF/sanctions" ] || printf '\n'
   cat "$TMPF/sanctions"
 } > "$TMPF/msg"
 git -C "$ROOT" -c user.name="$orchestrator" -c user.email="${orchestrator}@dev-harness.local" -c commit.gpgsign=false commit --cleanup=verbatim -F "$TMPF/msg" >/dev/null 2>&1 || lg_refuse 'COMMIT_FAILED'
