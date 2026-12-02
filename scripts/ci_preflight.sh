@@ -76,16 +76,20 @@ PLAN=""
 BASE=""
 HEAD=""
 EVIDENCE=""
+# Признак встречи witness-ключей: ветвь command-witness включается ЛЮБЫМ из
+# --witness-plan/--base/--head/--evidence, даже с пустым значением (иначе вызов
+# с --base/--head/--evidence без плана молча уходит в прежнюю ветвь Г2).
+WITNESS_KEYS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --repo)         R=${2-}; shift ;;
     --workflow)     WF=${2-}; shift ;;
     --job)          JOB=${2-}; shift ;;
     --contract)     C=${2-}; shift ;;
-    --witness-plan) PLAN=${2-}; shift ;;
-    --base)         BASE=${2-}; shift ;;
-    --head)         HEAD=${2-}; shift ;;
-    --evidence)     EVIDENCE=${2-}; shift ;;
+    --witness-plan) PLAN=${2-}; WITNESS_KEYS=1; shift ;;
+    --base)         BASE=${2-}; WITNESS_KEYS=1; shift ;;
+    --head)         HEAD=${2-}; WITNESS_KEYS=1; shift ;;
+    --evidence)     EVIDENCE=${2-}; WITNESS_KEYS=1; shift ;;
     -h|--help)
       printf 'usage: ci_preflight.sh --repo <R> [--workflow <F>] [--job <J>] [--contract <C>]\n'
       printf '       ci_preflight.sh --repo <R> --workflow <F> --witness-plan <PLAN> --base <BASE> --head <HEAD> --evidence <OUT> [--contract <C>]\n'
@@ -100,8 +104,14 @@ done
 }
 
 export PYTHONDONTWRITEBYTECODE=1
-if [ -n "$PLAN" ]; then
+if [ -n "$PLAN" ] || [ -n "$WITNESS_KEYS" ]; then
   # Ошибка вызова command-witness: обязательные аргументы на месте.
+  # Пустой/отсутствующий --witness-plan при встреченном witness-ключе — ошибка
+  # вызова этой ветви (rc 2), а не прежняя Г2.
+  [ -n "$PLAN" ] || {
+    printf 'preflight ОТКАЗ: usage: ci_preflight.sh --repo <R> --workflow <F> --witness-plan <PLAN> --base <BASE> --head <HEAD> --evidence <OUT> [--contract <C>]\n' >&2
+    exit 2
+  }
   [ -n "$BASE" ] && [ -n "$HEAD" ] && [ -n "$EVIDENCE" ] || {
     printf 'preflight ОТКАЗ: usage: ci_preflight.sh --repo <R> --workflow <F> --witness-plan <PLAN> --base <BASE> --head <HEAD> --evidence <OUT> [--contract <C>]\n' >&2
     exit 2
