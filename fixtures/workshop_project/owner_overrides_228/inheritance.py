@@ -4,12 +4,12 @@
 CARRIER = 'registry/owner-overrides.tsv'
 # Values are fixture choices, not a second implementation of the decision.
 CASES = {
-    'roadmap-one': ('ROADMAP.md', 'one', True),
-    'agents-one': ('AGENTS.md', 'one', True),
-    'plan-one': ('plans/002-fixture.md', 'one', True),
-    'contract-one': ('contracts/001-fixture.md', 'one', True),
+    'roadmap-one': ('ROADMAP.md', 'one', False),
+    'agents-one': ('AGENTS.md', 'one', False),
+    'plan-one': ('plans/002-fixture.md', 'one', False),
+    'contract-one': ('contracts/001-fixture.md', 'one', False),
     'carrier-multiple': (CARRIER, 'multiple', True),
-    'roadmap-multiple': ('ROADMAP.md', 'multiple', True),
+    'roadmap-multiple': ('ROADMAP.md', 'multiple', False),
     'carrier-unrelated-commit': (CARRIER, 'unrelated', True),
     'carrier-quoted-path': (CARRIER, 'quoted', True),
     'carrier-unrelated-conflict': (CARRIER, 'unrelated-conflict', True),
@@ -41,7 +41,7 @@ CASES = {
     'carrier-conflict-side-result': (CARRIER, 'conflict-side-result', False),
     'roadmap-conflict-side-result': ('ROADMAP.md', 'conflict-side-result', False),
     'carrier-incr': (CARRIER, 'incr', True),
-    'roadmap-incr': ('ROADMAP.md', 'incr', True),
+    'roadmap-incr': ('ROADMAP.md', 'incr', False),
     'carrier-incr-evil': (CARRIER, 'incr-evil', False),
     'carrier-library': (CARRIER, 'library', True),
     'carrier-library-denied': (CARRIER, 'library-denied', False),

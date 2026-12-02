@@ -2,6 +2,7 @@
 # Reference only. Git decides content; the existing text parser decides authority.
 charter_merge_inherits() {
   local c="$1" p="$2" carriers side
+  [ "$p" = registry/owner-overrides.tsv ] || return 1
   carriers="$(python3 - "$ROOT" "$c" "$p" <<'PY'
 import subprocess
 import sys
