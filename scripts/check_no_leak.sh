@@ -31,16 +31,27 @@
 # Существующий снимок автоснимком не перезаписывается; ручные режимы
 # (--snapshot/--retake/--retake-bulk/--retake-ahead) не меняются.
 #
-# ПРИВЯЗКА ДОКАЗАТЕЛЬСТВА (а) К ТЕЛУ СНИМКА (Б-1, вызовы 2 и 3). Отдельная
-# выборка porcelain и сверка двух сборок «m1 = m2» тело с доказательством не
-# связывают: дерево, переключаемое синхронно с шагами (B при m1, A при
-# porcelain, B при m2), даёт m1 = m2 = B при P = A. Поэтому в режиме `guard`
-# (а) выводится из САМИХ строк публикуемого тела — в той же сборке, что их
-# породила: каждая TRACKED-строка сверяется с блобом HEAD (индекс = HEAD,
-# sha256 байтов рабочего файла = sha256 блоба HEAD), путь каждой UNTRACKED-
-# строки обязан быть ignored (proof_tracked_clean / proof_untracked_ignored).
-# Не доказано → снимок НЕ публикуется, вызывающий отказывает ПРЕЖНИМ
-# fail-closed «снимок отсутствует» rc 1 (без строки АВТОСНИМОК). Прежние
+# ГРАНИЦА ПЕРВОНАЧАЛЬНОГО АВТОСНИМКА (санкция владельца R-0500 2026-12-02;
+# вердикт арбитра contracts-044-b1). Узкая ПОЛОЖИТЕЛЬНАЯ область: только
+# regular TRACKED-строки (mode 100644/100755), байты которых РАВНЫ raw blob'ам
+# закреплённого H. Tracked symlink (120000), tracked gitlink (160000),
+# неполная материализация (MISSING) и ЛЮБАЯ публикуемая строка семейства
+# UNTRACKED (включая ignored-пути и вложенные репозитории) — ИМЕНОВАННЫЙ
+# отказ rc 1: снимок НЕ публикуется, строки АВТОСНИМОК нет. Ручные режимы
+# (--snapshot/--retake*) эти состояния по-прежнему снимают и проверяют.
+#
+# ПРИВЯЗКА ДОКАЗАТЕЛЬСТВА (а) К ТЕЛУ СНИМКА (Б-1, вызовы 2 и 3; ремонт
+# Б-1.1/Б-1.2/Б-1.3). Отдельная выборка porcelain и сверка двух сборок
+# «m1 = m2» тело с доказательством не связывают: дерево, переключаемое
+# синхронно с шагами (B при m1, A при porcelain, B при m2), даёт m1 = m2 = B
+# при P = A. Поэтому в режиме `guard` (а) выводится из САМИХ строк
+# публикуемого тела — в той же сборке, что их породила, — и только из
+# ЗАКРЕПЛЁННЫХ объектов: H = доказанный и сохранённый SCOPE_PRE_HEAD, дерево
+# H (`ls-tree -r H`) и raw-блобы по oid ЭТОГО дерева. Живой индекс
+# (`checkout-index`), живой HEAD (`ls-tree HEAD`) и ignore-правила
+# (`check-ignore`) разрешающими факторами НЕ являются. Не доказано → снимок НЕ
+# публикуется, вызывающий отказывает ПРЕЖНИМ fail-closed «снимок отсутствует»
+# rc 1 (без строки АВТОСНИМОК) + ИМЕНОВАННАЯ причина в stderr. Прежние
 # porcelain-доказательство и повторная сборка (body_bound_to_scope) остаются
 # ДОПОЛНИТЕЛЬНЫМИ отказами (то, чего в строках тела нет: mode-биты и т.п.).
 # Ручные режимы тело манифеста собирают по-прежнему ОДИН раз и без
@@ -502,21 +513,25 @@ enc_path() {
   printf '%s' "$p"
 }
 
-# ─── ДОКАЗАТЕЛЬСТВО (а) ИЗ СТРОК ТОЙ ЖЕ СБОРКИ (Б-1, вызов 3) ─────────────────
+# ─── ДОКАЗАТЕЛЬСТВО (а) ИЗ СТРОК ТОЙ ЖЕ СБОРКИ (Б-1, вызов 3; ремонт Б-1.1/Б-1.2/Б-1.3) ─
 # PROOF_SCOPE=1 ТОЛЬКО пока do_snapshot в режиме guard собирает ПУБЛИКУЕМОЕ тело
 # (первая сборка). Тогда emit_tracked_manifest/emit_untracked_manifest в конце
 # своей работы проверяют СВОИ ЖЕ строки (те, что уже выведены в тело), а не
-# отдельное чтение дерева: «чисто» = каждая TRACKED-строка равна блобу HEAD, а
-# каждая UNTRACKED-строка относится к ignored-пути. Любое чередование «тело /
-# porcelain / тело» эту привязку не заменяет и не обходит: чужих выборок дерева
-# в доказательстве нет. Вердикт «не доказано» едет В ТОМ ЖЕ потоке, что и тело:
-# производитель печатает в него строку PROOF_MARK (путь в строке манифеста
-# экранирован enc_path и начать строку не может) — вердикт неотделим от тела,
-# которое судит, и не лежит во внешнем файле. do_snapshot публикует тело, только
-# если строки PROOF_MARK в нём нет.
+# отдельное чтение дерева. Эталон — ЗАКРЕПЛЁННЫЕ объекты:
+#   H = SCOPE_PRE_HEAD — sha, доказанный prove_scope ДО сборки тела и сохранённый;
+#   дерево H читается ОДИН раз (`ls-tree -r H`), блобы — по oid ЭТОГО дерева.
+# Живой индекс (`checkout-index`), живой HEAD (`ls-tree HEAD`) и ignore-правила
+# (`check-ignore`) разрешающими факторами НЕ являются (Б-1.1/Б-1.2/Б-1.3
+# закрыты снятием этих ветвей, а не добавлением проверок). Отказ доказательства
+# едет В ТОМ ЖЕ потоке, что и тело: производитель печатает ИМЕНОВАННУЮ
+# причину в stderr и возвращает rc 1 — вердикт неотделим от тела, которое
+# судит, и не лежит во внешнем файле. Ручные режимы (PROOF_SCOPE=0) тело
+# собирают по-прежнему ОДИН раз и без доказательства.
 PROOF_SCOPE=0
-PROOF_MARK='PROOF-UNPROVEN'
 PROOF_RC=1
+# H — закреплённый sha тела доказательства (задаётся do_snapshot в режиме
+# guard из SCOPE_PRE_HEAD; в ручных режимах пуст и не используется).
+PROOF_HEAD=""
 
 # sha256sum чанками ≤64KB argv (приём тех же ног манифеста): строки вывода
 # соответствуют аргументам ПО ИНДЕКСУ. rc 1 — отказ чтения/хеширования.
@@ -541,121 +556,208 @@ proof_sha256_chunked() {  # <файл-вывода> <путь>...
   return 0
 }
 
-# TRACKED-нога: (а) для tracked-строк ЭТОЙ ЖЕ сборки. Вызывается ИЗ
-# emit_tracked_manifest и читает его локальные TRACKED_INFO (путь → mode:sha1
-# индекса, то же чтение индекса, что дало sha1 строк), PROOF_ORDER (пути в
-# порядке ls-files), PROOF_FP (путь → sha256 рабочего файла — ровно те значения,
-# что напечатаны в тело) и PROOF_GL (gitlink → HEAD вложенного репо, напечатанный
-# в тело). Рабочее дерево здесь НЕ читается ни разу — сверка идёт только строк
-# тела с содержимым HEAD:
-#   1. индекс = HEAD: каждый путь с тем же mode:oid, множества путей равны;
-#   2. regular-файл: sha256 рабочего файла (из тела) = sha256 блоба HEAD
-#      (блобы выписаны `checkout-index` в приватный каталог и хешируются ОДНИМ
-#      пакетным проходом); MISSING-строка — не «чисто»;
-#   3. symlink: цель симлинка = блоб HEAD; gitlink: HEAD вложенного репо = oid
-#      гитлинка в HEAD (содержимое вложенного репо доказывает рекурсия).
-# rc: 0 доказано; PROOF_RC не доказано или git/хеширование отказали (fail-closed).
-proof_tracked_clean() {  # <канон-корень>
-  local root="$1" tree_f entry hinfo path mode oid info stage stage_sum
-  local link blob fp want i line rc=0
-  local -A HEAD_INFO=() SEEN=()
-  local -a stage_rel=() stage_want=() stage_full=()
+# ИМЕНОВАННЫЙ отказ доказательства (а). Причина печатается ПРОИЗВОДИТЕЛЕМ в том
+# же потоке, что и тело (stderr подстановкой не перехватывается), поэтому
+# вердикт неотделим от тела, которое судит, и не лежит во внешнем файле.
+# rc 1 — снимок НЕ публикуется, строки АВТОСНИМОК нет.
+proof_refuse() {  # <причина>
+  printf 'ОТКАЗ: автоснимок недоказуем: %s; снимок НЕ публикуется\n' "$1" >&2
+  return 1
+}
+
+# SHA256 raw-блобов по oid: ОДИН `git cat-file --batch` раскладывает блобы в
+# приватный каталог (имя файла = oid), затем ОДИН пакетный проход sha256sum.
+# Пишет в <out-файл> строки "<sha256> <oid>". rc 0 — все блобы посчитаны;
+# rc≠0 — любой отказ (fail-closed). Источник байт — объект по oid, НЕ живой
+# индекс и НЕ рабочее дерево.
+proof_blob_sha256() {  # <канон-корень> <файл-списком-oid> <out-файл>
+  local root="$1" list="$2" out="$3" header oid btype bsize line sha rest
+  local blobdir sumf
+  local -a blob_files=()
+  blobdir="$("$MKTEMP" -d)" || return 1
+  # Поток cat-file --batch: заголовок "<oid> <type> <size>", затем содержимое
+  # (size байт) и ровно один '\n'. Содержимое читается ровно size байт
+  # (`head -c` не заглядывает дальше), поэтому записи не съезжают.
+  exec 3< <("$GIT" -C "$root" cat-file --batch < "$list")
+  while IFS= read -r header <&3; do
+    oid="${header%% *}"
+    btype="${header#* }"; btype="${btype%% *}"
+    bsize="${header##* }"
+    if [ "$btype" != "blob" ]; then
+      exec 3<&-
+      "$RM" -rf -- "$blobdir"
+      return 1
+    fi
+    if ! "$HEAD" -c "$bsize" <&3 > "$blobdir/$oid"; then
+      exec 3<&-
+      "$RM" -rf -- "$blobdir"
+      return 1
+    fi
+    IFS= read -r -n 1 _ <&3 || { exec 3<&-; "$RM" -rf -- "$blobdir"; return 1; }
+  done
+  exec 3<&-
+  for line in "$blobdir"/*; do
+    [ -f "$line" ] || continue
+    blob_files+=("$line")
+  done
+  if [ "${#blob_files[@]}" -eq 0 ]; then
+    "$RM" -rf -- "$blobdir"
+    return 1
+  fi
+  sumf="$blobdir.sums"
+  if ! proof_sha256_chunked "$sumf" "${blob_files[@]}"; then
+    "$RM" -rf -- "$blobdir" "$sumf"
+    return 1
+  fi
+  : > "$out" || { "$RM" -rf -- "$blobdir" "$sumf"; return 1; }
+  while IFS= read -r line; do
+    # Строка sha256sum: "<hash>  <path>"; для имени, требующего экранирования,
+    # coreutils помечает строку ведущим «\» — маркер снимаем (часть хеша он не
+    # меняет). Имена файлов-блобов — hex oid, экранирования в них нет.
+    sha="${line#\\}"
+    sha="${sha%% *}"
+    rest="${line#* }"
+    rest="${rest# }"
+    printf '%s %s\n' "$sha" "${rest##*/}" >> "$out"
+  done < "$sumf"
+  "$RM" -rf -- "$blobdir" "$sumf"
+  return 0
+}
+
+# TRACKED-нога: (а) для tracked-строк ЭТОЙ ЖЕ сборки, эталон — ЗАКРЕПЛЁННЫЙ H.
+# Вызывается ИЗ emit_tracked_manifest и читает его локальные TRACKED_INFO (путь
+# → mode:sha1 ЗАХВАЧЕННОГО индекса — того же чтения, что дало sha1 строк),
+# PROOF_ORDER (пути в порядке ls-files), PROOF_FP (путь → sha256 рабочего
+# файла — ровно те значения, что напечатаны в тело). Рабочее дерево здесь НЕ
+# читается ни разу; живой индекс и живой HEAD НЕ читаются вовсе:
+#   1. набор путей кандидата (захваченный индекс) == дерево H: те же пути, те
+#      же mode:oid, нет дубликатов/unmerged;
+#   2. только regular modes 100644/100755 — tracked symlink (120000) и gitlink
+#      (160000) исключены (отдельная ветвь readlink и рекурсия по позднему
+#      HEAD вложенного репо СНЯТЫ);
+#   3. MISSING не принимается;
+#   4. sha256 публикуемой TRACKED-строки == sha256 raw blob по oid дерева H
+#      (блобы достаются по ЗАКРЕПЛЁННЫМ oid, `checkout-index` живого индекса
+#      как источник эталонных байт УДАЛЁН).
+# rc: 0 доказано; PROOF_RC — не доказано (ИМЕНОВАННАЯ причина в stderr).
+proof_tracked_pinned() {  # <канон-корень> <закреплённый H>
+  local root="$1" head="$2"
+  local tree_f entry hinfo path mode oid info fp sha line rest oidlist blobsum
+  local -A HEAD_INFO=() BLOB_SHA=() SEEN_OID=()
+  local -a oid_list=()
+  if [ -z "$head" ]; then
+    proof_refuse "закреплённый HEAD не задан"
+    return "$PROOF_RC"
+  fi
   tree_f="$("$MKTEMP")" || return "$PROOF_RC"
-  if ! "$GIT" -C "$root" ls-tree -r -z HEAD > "$tree_f" 2>/dev/null; then
+  if ! "$GIT" -C "$root" ls-tree -r -z "$head" > "$tree_f" 2>/dev/null; then
     "$RM" -f -- "$tree_f"
+    proof_refuse "дерево закреплённого HEAD не прочитано"
     return "$PROOF_RC"
   fi
   while IFS= read -r -d '' entry; do
     # Грамматика ls-tree -z: "<mode> <type> <oid>\t<path>".
     hinfo="${entry%%$'\t'*}"
     path="${entry#*$'\t'}"
-    HEAD_INFO["$path"]="${hinfo%% *}:${hinfo##* }"
+    mode="${hinfo%% *}"
+    oid="${hinfo##* }"
+    if [ -n "${HEAD_INFO[$path]:-}" ]; then
+      "$RM" -f -- "$tree_f"
+      proof_refuse "дубль пути в дереве закреплённого HEAD ($path)"
+      return "$PROOF_RC"
+    fi
+    HEAD_INFO["$path"]="$mode:$oid"
   done < "$tree_f"
   "$RM" -f -- "$tree_f"
+  # 1) Захваченный индексный набор кандидата == дерево H.
   for path in "${PROOF_ORDER[@]+"${PROOF_ORDER[@]}"}"; do
-    [ -z "${SEEN[$path]:-}" ] || return "$PROOF_RC"   # дубль пути — unmerged
-    SEEN["$path"]=1
     info="${TRACKED_INFO[$path]:-}"
-    [ -n "$info" ] || return "$PROOF_RC"
-    [ "${HEAD_INFO[$path]:-}" = "$info" ] || return "$PROOF_RC"
-    mode="${info%%:*}"
-    oid="${info#*:}"
+    if [ -z "$info" ]; then
+      proof_refuse "путь кандидата отсутствует в захваченном индексе ($path)"
+      return "$PROOF_RC"
+    fi
+    if [ "${HEAD_INFO[$path]:-}" != "$info" ]; then
+      proof_refuse "индекс кандидата не равен закреплённому дереву HEAD ($path)"
+      return "$PROOF_RC"
+    fi
+  done
+  if [ "${#PROOF_ORDER[@]}" -ne "${#HEAD_INFO[@]}" ] \
+     || [ "${#TRACKED_INFO[@]}" -ne "${#HEAD_INFO[@]}" ]; then
+    proof_refuse "набор путей кандидата не равен закреплённому дереву HEAD"
+    return "$PROOF_RC"
+  fi
+  # 2) Только regular modes — symlink/gitlink исключены.
+  for path in "${PROOF_ORDER[@]+"${PROOF_ORDER[@]}"}"; do
+    mode="${HEAD_INFO[$path]%%:*}"
     case "$mode" in
-      160000)
-        [ -z "${PROOF_GL[$path]:-}" ] || [ "${PROOF_GL[$path]}" = "$oid" ] \
-          || return "$PROOF_RC"
-        ;;
-      120000)
-        [ -L "$root/$path" ] || return "$PROOF_RC"
-        link="$("$READLINK" -- "$root/$path" 2>/dev/null)" || return "$PROOF_RC"
-        blob="$("$GIT" -C "$root" cat-file blob "$oid" 2>/dev/null)" || return "$PROOF_RC"
-        [ "$link" = "$blob" ] || return "$PROOF_RC"
-        ;;
+      100644|100755) ;;
       *)
-        fp="${PROOF_FP[$path]:-}"
-        [ -n "$fp" ] || return "$PROOF_RC"            # MISSING / нечитаемый
-        stage_rel+=("$path")
-        stage_want+=("${fp#\\}")   # coreutils экранирует имя ведущим «\»
+        proof_refuse "в закреплённом дереве HEAD не-regular путь (mode $mode, $path)"
+        return "$PROOF_RC"
         ;;
     esac
   done
-  [ "${#SEEN[@]}" -eq "${#HEAD_INFO[@]}" ] || return "$PROOF_RC"
-  [ "${#stage_rel[@]}" -gt 0 ] || return 0
-  stage="$("$MKTEMP" -d)" || return "$PROOF_RC"
-  stage_sum="$stage.sum"
-  if ! "$GIT" -C "$root" checkout-index -a --prefix="$stage/" >/dev/null 2>&1; then
-    rc="$PROOF_RC"
-  else
-    for path in "${stage_rel[@]}"; do
-      stage_full+=("$stage/$path")
-    done
-    if ! proof_sha256_chunked "$stage_sum" "${stage_full[@]}"; then
-      rc="$PROOF_RC"
-    else
-      i=0
-      while IFS= read -r line; do
-        fp="${line%% *}"
-        want="${stage_want[$i]:-}"
-        if [ -z "$want" ] || [ "${fp#\\}" != "$want" ]; then
-          rc="$PROOF_RC"
-          break
-        fi
-        i=$((i + 1))
-      done < "$stage_sum"
-      [ "$rc" -ne 0 ] || [ "$i" -eq "${#stage_rel[@]}" ] || rc="$PROOF_RC"
+  # 3) MISSING не принимается; собираем список нужных oid (без дублей).
+  for path in "${PROOF_ORDER[@]+"${PROOF_ORDER[@]}"}"; do
+    fp="${PROOF_FP[$path]:-}"
+    if [ -z "$fp" ]; then
+      proof_refuse "tracked-путь не материализован или не прочитан ($path)"
+      return "$PROOF_RC"
     fi
+    oid="${HEAD_INFO[$path]##*:}"
+    if [ -z "${SEEN_OID[$oid]:-}" ]; then
+      SEEN_OID["$oid"]=1
+      oid_list+=("$oid")
+    fi
+  done
+  # 4) sha256 публикуемой строки == sha256 raw blob по oid дерева H.
+  if [ "${#oid_list[@]}" -gt 0 ]; then
+    oidlist="$("$MKTEMP")" || return "$PROOF_RC"
+    blobsum="$("$MKTEMP")" || { "$RM" -f -- "$oidlist"; return "$PROOF_RC"; }
+    printf '%s\n' "${oid_list[@]}" > "$oidlist" \
+      || { "$RM" -f -- "$oidlist" "$blobsum"; return "$PROOF_RC"; }
+    if ! proof_blob_sha256 "$root" "$oidlist" "$blobsum"; then
+      "$RM" -f -- "$oidlist" "$blobsum"
+      proof_refuse "raw-блобы закреплённого HEAD не прочитаны"
+      return "$PROOF_RC"
+    fi
+    "$RM" -f -- "$oidlist"
+    while IFS= read -r line; do
+      sha="${line%% *}"
+      rest="${line#* }"
+      rest="${rest# }"
+      BLOB_SHA["$rest"]="$sha"
+    done < "$blobsum"
+    "$RM" -f -- "$blobsum"
+    for path in "${PROOF_ORDER[@]+"${PROOF_ORDER[@]}"}"; do
+      oid="${HEAD_INFO[$path]##*:}"
+      # sha256 в строке тела — как его напечатал sha256sum: для имени, требующего
+      # экранирования (перевод строки/обратный слэш), coreutils помечает ВСЮ
+      # строку ведущим «\». Это МАРКЕР coreutils, а не часть хеша; сравниваем
+      # с маркером, снятым (формат строки манифеста не меняется — тело и
+      # снимок печатаются тем же кодом, что и до ремонта).
+      if [ "${BLOB_SHA[$oid]:-}" != "${PROOF_FP[$path]#\\}" ]; then
+        proof_refuse "байты кандидата не совпали с raw blob закреплённого HEAD ($path)"
+        return "$PROOF_RC"
+      fi
+    done
   fi
-  "$RM" -rf -- "$stage" "$stage_sum"
-  return "$rc"
-}
-
-# UNTRACKED-нога: (а) для untracked-строк ЭТОЙ ЖЕ сборки. Получает ТЕ ЖЕ пути
-# (сырые, из того же `ls-files --others`), что стали строками тела. Каждый обязан
-# быть ignored: именно такие untracked-пути porcelain «не показывает». Отдельного
-# перечисления дерева здесь нет — check-ignore судит пути, а не читает дерево.
-# rc: 0 доказано; PROOF_RC не доказано либо check-ignore отказал.
-proof_untracked_ignored() {  # <канон-корень> <путь>...
-  local root="$1" tmpc n=0 rc
-  shift
-  [ "$#" -gt 0 ] || return 0
-  tmpc="$("$MKTEMP")" || return "$PROOF_RC"
-  if ! printf '%s\0' "$@" > "$tmpc"; then
-    "$RM" -f -- "$tmpc"
-    return "$PROOF_RC"
-  fi
-  "$GIT" -C "$root" check-ignore -z --stdin < "$tmpc" > "$tmpc.ign" 2>/dev/null
-  rc=$?
-  if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then
-    "$RM" -f -- "$tmpc" "$tmpc.ign"
-    return "$PROOF_RC"
-  fi
-  while IFS= read -r -d '' _; do
-    n=$((n + 1))
-  done < "$tmpc.ign"
-  "$RM" -f -- "$tmpc" "$tmpc.ign"
-  [ "$n" -eq "$#" ] || return "$PROOF_RC"
   return 0
 }
+
+# UNTRACKED-нога: (а) для untracked-строк ЭТОЙ ЖЕ сборки. Ветвь РАЗРЕШЕНИЯ
+# снята (ремонт Б-1.3): ignore-правила (`check-ignore`) больше НЕ дают
+# разрешения ни одной публикуемой строке семейства UNTRACKED — ни обычной
+# untracked-строке, ни UNTRACKED-REPO/UNTRACKED-DIR, ни вложенной строке.
+# Проверка идёт по ТОМУ ЖЕ производителю/кандидату: как только тело содержит
+# хотя бы одну публикуемую строку UNTRACKED, первоначальный автоснимок
+# НЕДОКАЗУЕМ (именованный отказ, rc 1, снимок НЕ публикуется). Непустой
+# tracked `.gitignore` сам по себе допустим — его байты, как у любого
+# regular-файла, сверяются с raw blob закреплённого H; ignored-путь при этом
+# остаётся публикуемой строкой UNTRACKED и запрещён.
+#
+# Ручные режимы (--snapshot/--retake*) публикуют UNTRACKED-строки как ДО
+# ремонта — сужение касается ТОЛЬКО первоначального автоснимка.
 
 # ─── v6 КОРНЕВОЙ СРЕЗ: producers манифеста ────────────────────────────────────
 # НОГА-1 — TRACKED (tracked-байты). Источник — `git ls-files -z` (пути) и
@@ -680,10 +782,10 @@ proof_untracked_ignored() {  # <канон-корень> <путь>...
 emit_tracked_manifest() {  # <канон-корень> <префикс-путей>
   local root="$1" prefix="$2" tmpf_s tmpf_p tmpf_sum path full mode sha1 fp head
   local -a hash_full=() hash_rel=()
-  # Свидетельства для proof_tracked_clean (заполняются ТОЛЬКО при PROOF_SCOPE=1).
+  # Свидетельства для proof_tracked_pinned (заполняются ТОЛЬКО при PROOF_SCOPE=1).
   local -a PROOF_ORDER=()
-  local -A PROOF_FP=() PROOF_GL=()
-  # (rc функций доказательства — PROOF_RC; вердикт — строка PROOF_MARK в потоке)
+  local -A PROOF_FP=()
+  # (rc функций доказательства — PROOF_RC; вердикт — ИМЕНОВАННЫЙ отказ в stderr)
   tmpf_s="$("$MKTEMP")" || {
     printf 'NOT_IMPLEMENTED: mktemp отказал в emit_tracked_manifest\n' >&2
     return 2
@@ -703,12 +805,19 @@ emit_tracked_manifest() {  # <канон-корень> <префикс-путе�
     return 2
   fi
   declare -A TRACKED_INFO=()
+  local TRACKED_DUP=0
   while IFS= read -r -d '' entry; do
     # Грамматика ls-files -s: "<mode> <sha1> <stage>\t<path>" (NUL-separated).
     # Первые три поля — пробелами; имя пути идёт после первого TAB.
     mode="${entry%% *}"
     sha1="${entry#* }"; sha1="${sha1%% *}"
     path="${entry#*$'\t'}"
+    # Дубль пути в индексе (unmerged: несколько stage'ов) — множество путей
+    # кандидата тогда НЕ определено. В автоснимке это отказ (ремонт Б-1.1:
+    # «нет дубликатов/unmerged»); ручные режимы ведут себя как ДО ремонта.
+    if [ -n "${TRACKED_INFO[$path]:-}" ]; then
+      TRACKED_DUP=1
+    fi
     TRACKED_INFO["$path"]="$mode:$sha1"
   done < "$tmpf_s"
   "$RM" -f -- "$tmpf_s"
@@ -728,6 +837,32 @@ emit_tracked_manifest() {  # <канон-корень> <префикс-путе�
     mode="${info%%:*}"
     sha1="${info#*:}"
     full="$root/$path"
+    # ГРАНИЦА АВТОСНИМКА (ремонт Б-1.2): tracked symlink (120000) и tracked
+    # gitlink (160000) в первоначальном автоснимке ИСКЛЮЧЕНЫ по захваченным
+    # данным кандидата (mode индекса) — отдельная ветвь разрешения ссылок
+    # (readlink цели) и рекурсивный источник неприкреплённого HEAD вложенного
+    # репо СНЯТЫ. Проверка идёт по ТОМУ ЖЕ кандидату, что и тело; отдельного
+    # позднего обхода find/-L НЕТ. Ручные режимы (PROOF_SCOPE=0) ведут себя
+    # как ДО ремонта: ссылка представляется как раньше, рекурсия сохраняется.
+    if [ "$PROOF_SCOPE" = 1 ]; then
+      case "$mode" in
+        120000)
+          "$RM" -f -- "$tmpf_p"
+          proof_refuse "tracked symlink (mode 120000) недопустим в первоначальном автоснимке ($path)"
+          return 1
+          ;;
+        160000)
+          "$RM" -f -- "$tmpf_p"
+          proof_refuse "tracked gitlink (mode 160000) недопустим в первоначальном автоснимке ($path)"
+          return 1
+          ;;
+      esac
+      if [ "$TRACKED_DUP" -ne 0 ]; then
+        "$RM" -f -- "$tmpf_p"
+        proof_refuse "индекс кандидата содержит дубли/unmerged записи"
+        return 1
+      fi
+    fi
     # gitlink/submodule (mode 160000 в `ls-files -s`): @head + рекурсия.
     if [ "$mode" = "160000" ]; then
       if [ -d "$full" ]; then
@@ -736,7 +871,6 @@ emit_tracked_manifest() {  # <канон-корень> <префикс-путе�
           printf 'NOT_IMPLEMENTED: HEAD недостижим в %s\n' "$full" >&2
           return 2
         fi
-        PROOF_GL["$path"]="$head"
         printf 'TRACKED:@head:%s\t%s\n' "$head" "$(enc_path "${prefix}${path}")"
         # Рекурсия с префиксом «<path>/» — внутренние tracked-пути
         # попадают в манифест с префиксом; изменение внутри развёрнутого
@@ -833,9 +967,12 @@ emit_tracked_manifest() {  # <канон-корень> <префикс-путе�
     fi
     "$RM" -f -- "$tmpf_sum"
   fi
-  # (а) из строк ЭТОЙ ЖЕ сборки (Б-1, вызов 3): TRACKED_INFO ещё жив.
+  # (а) из строк ЭТОЙ ЖЕ сборки (Б-1, вызов 3; ремонт Б-1.1/Б-1.2): TRACKED_INFO
+  # ещё жив, PROOF_FP несёт sha256 опубликованных строк. Эталон — ЗАКРЕПЛЁННЫЙ
+  # H (PROOF_HEAD), блобы — по oid его дерева. Не доказано → именованный отказ,
+  # rc 1: тело НЕ публикуется.
   if [ "$PROOF_SCOPE" = 1 ]; then
-    proof_tracked_clean "$root" || printf '%s\n' "$PROOF_MARK"
+    proof_tracked_pinned "$root" "$PROOF_HEAD" || return 1
   fi
   unset TRACKED_INFO
 }
@@ -898,7 +1035,6 @@ sha256sum_first_failure() {
 # фиксирован, и ls-files --others не зацикливается (граница .git).
 emit_untracked_manifest() {  # <канон-корень> <префикс-путей>
   local root="$1" prefix="$2" tmpf path full sha_line sha rest clean_path head
-  local -a proof_paths=()
   tmpf="$("$MKTEMP")" || {
     printf 'NOT_IMPLEMENTED: mktemp отказал в emit_untracked_manifest\n' >&2
     return 2
@@ -960,8 +1096,16 @@ emit_untracked_manifest() {  # <канон-корень> <префикс-пут�
       # состояние, не историю — в следующий снимок путь не появится).
       continue
     fi
-    # Путь стал строкой тела — (а) обязана судить именно его (PROOF_SCOPE=1).
-    [ "$PROOF_SCOPE" = 1 ] && proof_paths+=("$path")
+    # Путь стал строкой тела — в первоначальном автоснимке такая строка
+    # НЕДОПУСТИМА (ремонт Б-1.3): ignore-правила её не разрешают. Отказ
+    # возникает по ТОМУ ЖЕ производителю/кандидату (путь уже стал строкой
+    # тела), а не по отдельной проверке правил. Прежние carve-out-пути
+    # (`.zones/...`) в тело не попадают — их область не расширяется.
+    if [ "$PROOF_SCOPE" = 1 ]; then
+      "$RM" -f -- "$tmpf"
+      proof_refuse "публикуемая строка UNTRACKED недопустима в первоначальном автоснимке ($clean_path)"
+      return 1
+    fi
     if [ -d "$full" ]; then
       # ВЕТКА ВЛЕТКИ (задание 024-v6 +семантика для untracked-вложенных):
       # ls-files --others отдаёт сам каталог с trailing slash, потому что
@@ -1076,10 +1220,9 @@ emit_untracked_manifest() {  # <канон-корень> <префикс-пут�
     rest="${rest#"$root"/}"
     printf 'UNTRACKED:%s\t%s\n' "$sha" "$(enc_path "${prefix}${rest}")"
   done < "${tmpf}.sum"
-  # (а) из строк ЭТОЙ ЖЕ сборки (Б-1, вызов 3): каждый путь строки — ignored.
-  if [ "$PROOF_SCOPE" = 1 ] && [ "${#proof_paths[@]}" -gt 0 ]; then
-    proof_untracked_ignored "$root" "${proof_paths[@]}" || printf '%s\n' "$PROOF_MARK"
-  fi
+  # (а) для строк ЭТОЙ ЖЕ сборки (ремонт Б-1.3): ветвь разрешения UNTRACKED
+  # СНЯТА — публикуемой untracked-строки в первоначальном автоснимке быть не
+  # может (отказ — выше, на пути, ставшем строкой тела).
   "$RM" -f -- "$tmpf" "${tmpf}.sum"
 }
 # НОГА-3 — DOTGIT (БЕЗ ИЗМЕНЕНИЙ v5). emit_dotgit_manifest_walk обходит
@@ -1294,34 +1437,38 @@ manifest() {
 
 do_snapshot() {
   # Режим `guard` — ТОЛЬКО автоснимок (Б-1): публикуемое тело собирается ОДИН
-  # раз с PROOF_SCOPE=1 — (а) доказывается из его же строк в той же сборке
-  # (proof_tracked_clean / proof_untracked_ignored); не доказано → снимка нет,
-  # вызывающий отказывает прежним «снимок отсутствует» rc 1 (без АВТОСНИМОК).
+  # раз с PROOF_SCOPE=1 — (а) доказывается из его же строк в той же сборке и
+  # ТОЛЬКО по закреплённым объектам H/oid (proof_tracked_pinned; ветвь
+  # разрешения UNTRACKED снята). Не доказано → снимка нет, вызывающий
+  # отказывает прежним «снимок отсутствует» rc 1 (без АВТОСНИМОК) + ИМЕНОВАННАЯ
+  # причина в stderr.
   # Ниже область доказывается ещё и porcelain-гвардом, а тело сверяется с
-  # повторной сборкой — это ДОПОЛНИТЕЛЬНЫЕ отказы, не замена доказательству.
+  # повторной сборкой — это ДОПОЛНИТЕЛЬНЫЕ отказы, а не замена доказательству.
   # Ручные режимы (--snapshot/--retake/--retake-bulk/--retake-ahead) зовут
   # do_snapshot БЕЗ аргумента — их поведение не меняется.
-  local guarded="${1:-}" m manifest_rc proof_ok=1 nl=$'\n'
+  local guarded="${1:-}" m manifest_rc verdict_failed=0
   if [ "$guarded" = "guard" ]; then
     PROOF_SCOPE=1
+    # H — доказанный и сохранённый sha тела доказательства (SCOPE_PRE_HEAD).
+    # Все деревья/блобы доказательства читаются ПО НЕМУ, а не по живому HEAD.
+    PROOF_HEAD="$SCOPE_PRE_HEAD"
   fi
   m="$(manifest "$CANON" '')"
   manifest_rc=$?
   PROOF_SCOPE=0
-  if [ "$manifest_rc" -ne 0 ]; then
+  if [ "$manifest_rc" -eq 2 ]; then
     # rc=2 NOT_IMPLEMENTED (mktemp отказ, sha256sum/rev-parse fail в
     # рекурсии — превентивы 1/2) — сообщение уже напечатано в producer'е;
     # rc 2 контракта 024 для непригодного окружения должен сохраняться,
     # а не превращаться в rc 1 «ОТКАЗ».
-    [ "$manifest_rc" -eq 2 ] && exit 2
-    printf 'ОТКАЗ: status отказал в %s (rc=%d)\n' "$CANON" "$manifest_rc" >&2
-    exit 1
+    exit 2
   fi
-  # Вердикт доказательства (а) — строка PROOF_MARK в самом теле. Применяется
-  # ниже, ПЕРЕД публикацией, вместе с остальными отказами guard.
-  case "$nl$m$nl" in
-    *"$nl$PROOF_MARK$nl"*) proof_ok=0 ;;
-  esac
+  if [ "$manifest_rc" -ne 0 ]; then
+    # rc=1 — доказательство (а) не прошло: ИМЕНОВАННАЯ причина уже напечатана
+    # производителем в stderr. Вердикт переносится rc'ом производителя (тело
+    # в подстановке — другой контекст) и проверяется ДО публикации.
+    verdict_failed=1
+  fi
   "$MKDIR" -p "$SNAP_DIR" \
     || { printf 'NOT_IMPLEMENTED: %s не создать\n' "$SNAP_DIR" >&2; exit 2; }
   # Перезапись: последний выигрывает (И-1, ворота 6). Атомарность записи снимка
@@ -1367,22 +1514,26 @@ do_snapshot() {
     # ПОВТОРНАЯ сборка тела (Б-1, вызов 2): публикуется ТОЛЬКО тело, которое
     # пересборка воспроизвела байт-в-байт. Это ВТОРАЯ проверка (стабильность
     # тела под повторным чтением), а НЕ доказательство (а): (а) уже доказана
-    # из строк самого $m в первой сборке (PROOF_SCOPE=1); равенство m1 = m2
-    # вокруг отдельного porcelain её не заменяет (вызов 3, A→B→A→B).
+    # из строк самого $m в первой сборке (PROOF_SCOPE=1) по закреплённым
+    # H/oid; равенство m1 = m2 вокруг отдельного porcelain её не заменяет
+    # (вызов 3, A→B→A→B).
     if ! body_bound_to_scope "$m"; then
       "$RM" -f -- "$tmp_snap"
       return 1
     fi
-    # ВЕРДИКТ (а) ПО СТРОКАМ ТЕЛА (Б-1, вызов 3): тело $m содержит строку
-    # PROOF_MARK, если в его же сборке хоть одна TRACKED-строка разошлась с
-    # блобом HEAD или хоть одна UNTRACKED-строка относится не к ignored-пути
-    # (либо доказательство не удалось провести). Без неё публикуется только то,
-    # для чего (а) доказана самим чтением, давшим байты.
-    if [ "$proof_ok" -ne 1 ]; then
-      "$RM" -f -- "$tmp_snap"
-      printf 'ОТКАЗ: (а) не доказано по строкам собранного тела манифеста — рабочее дерево в самом чтении тела не совпало с HEAD/ignore; снимок НЕ публикуется\n' >&2
-      return 1
-    fi
+  fi
+  # ВЕРДИКТ (а) ПО ЗАКРЕПЛЁННЫМ H/oid (Б-1, вызов 3; ремонт Б-1.1/Б-1.2/Б-1.3):
+  # тело собрано, но НЕ доказано (производитель вернул rc 1 и напечатал
+  # ИМЕНОВАННУЮ причину в stderr) — публикация запрещена: временный файл
+  # удаляется, снимка НЕТ, вызывающий отказывает прежним fail-closed
+  # «снимок отсутствует» rc 1 (без строки АВТОСНИМОК). Проверка стоит ПОСЛЕ
+  # гварда области: временный файл публикации существует на всём времени
+  # процедуры (отказ наблюдателя — по его появлению), а вердикт доказательства
+  # всё равно запрещает публикацию.
+  if [ "$verdict_failed" -ne 0 ]; then
+    "$RM" -f -- "$tmp_snap"
+    printf 'ОТКАЗ: тело манифеста не доказано по закреплённым H/oid (причина выше) — снимок НЕ публикуется\n' >&2
+    return 1
   fi
   # Mode-lock: только-read для всех — defense-in-depth (иммутабельность файла
   # после записи; атакующий, чтобы переписать содержимое, обязан сначала снять
@@ -1468,8 +1619,8 @@ guard_scope() {
 #
 # ЭТО НЕ ДОКАЗАТЕЛЬСТВО (а) (вызов 3): m1 = m2 вокруг отдельного porcelain
 # равенством оставляет m1 = m2 = B при P = A. Доказательство (а) — в первой
-# сборке из строк публикуемого тела (PROOF_SCOPE, proof_tracked_clean,
-# proof_untracked_ignored). Тело $m публикуется (не пересобранное).
+# сборке из строк публикуемого тела (PROOF_SCOPE, proof_tracked_pinned по
+# закреплённым H/oid). Тело $m публикуется (не пересобранное).
 body_bound_to_scope() {
   local published="$1" rebuilt rebuilt_rc
   rebuilt="$(manifest "$CANON" '')"
@@ -1501,8 +1652,8 @@ body_bound_to_scope() {
 # перезаписывается (функция отказывается, если снимок на месте).
 # ГВАРД (Б-1): доказательство области и сборка манифеста — РАЗНЫЕ моменты
 # времени. Поэтому (а) доказывается из СТРОК публикуемого тела в самой его
-# сборке (Б-1, вызов 3: proof_tracked_clean — TRACKED-строки равны блобу HEAD,
-# proof_untracked_ignored — пути UNTRACKED-строк ignored); ни отдельная выборка
+# сборке (Б-1, вызов 3: proof_tracked_pinned — TRACKED-строки равны raw blob'ам
+# закреплённого H, ветвь разрешения UNTRACKED снята); ни отдельная выборка
 # porcelain, ни равенство двух сборок вокруг неё этого не доказывают. Сверх того
 # do_snapshot в режиме `guard` повторяет porcelain/refs ПОСЛЕ сборки и сверяет с
 # моментом ДО неё (guard_scope), а затем пересобирает тело и публикует только
