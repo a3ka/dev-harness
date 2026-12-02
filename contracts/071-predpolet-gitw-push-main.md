@@ -1,4 +1,4 @@
-# Контракт 071 — предполёт gitw push в main: именованные отказы ДО отправки
+# Контракт 071 v3 — предполёт gitw push main: допуск судейских worktree по происхождению
 
 ## Предмет
 
@@ -29,9 +29,9 @@ remote):
 3. **каждый merge «land: wip/<NNN>/<автор>»** в отправляемом диапазоне — второй
    родитель обязан иметь зелёный прогон CI event=pull_request conclusion=success
    (норма 069: слияние только после зелёного PR);
-4. **worktree**-кладбище: кроме основного worktree разрешены только ветки
-   wip/<NNN>/<автор> под ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>/
-   (hash8 = 8 hex); прочие — именованный отказ с путём и веткой.
+4. **worktree**-кладбище: прежние wip/<NNN>/<автор> под
+   ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>/ и адресный допуск v3
+   штатных runtime/isolated worktree по инварианту 6; прочие — именованный отказ.
 
 Каждый отказ — rc 1 ДО отправки, получатель не тронут; все мёртвые ветви
 (сеть, npm, API) — тоже отказ (fail-closed), не пропуск.
@@ -49,6 +49,18 @@ verdicts/arbitration/071-kap-krugov.md, замер 2: c19/c21/c36/c40). На э�
 
 Класс задачи: КОДОВЫЙ (поведение scripts/gitw судится прогонами; проза роли
 ролью не трогается — roles/ в зоне 072).
+
+КЛАСС РИСКА: рисковый — безопасность и целостность публикации main.
+КОНТЕКСТ: R-0469 / Н-529 — разрешён только вариант В: проверяемый допуск штатных runtime/изолированных worktree судей без удаления при ленде. DOTGIT, ignored/index-контроль, запрет скрывать красную дельту переснятием, runtime из OBJECT и CI точного кодового хеша сохраняются.
+КОНТЕКСТ: frozen/contracts/071/2 — неизменяемая база; v3 меняет только допуск инварианта 6 и необходимую фиксацию происхождения в существующем внешнем учёте.
+КОНТЕКСТ: frozen/contracts/140/8 — И5б: отдельный detached runtime OBJECT, ветка носителя и исходный START не сдвигаются.
+КОНТЕКСТ: frozen/contracts/172/2 и контракт 185 — опубликованный носитель, внешний S, manifests и установочный детектор перед prepare.
+
+Наблюдаемый результат v3: push main при живом судейском runtime и isolated WT
+продвигает получателя, не снимает WT, не меняет его HEAD и не завершает его процесс;
+prepare другого предмета проходит до завершения первого. Отрицательные входы
+не продвигают получателя. Область входов — штатные prepare 172 и omp isolation
+с существующим owner-артефактом и судейским START 140, не любые detached.
 
 ## §Существующее (B2d)
 
@@ -91,6 +103,33 @@ verdicts/arbitration/071-kap-krugov.md, замер 2: c19/c21/c36/c40). На э�
 отправки на каждом пуше в main без участия рук, не трогая замороженное
 суждение 045 и не заводя второй конвенции GitHub API.
 
+## Существующее v3
+
+Сверка на базе 9189f2a0d04434f0b490ca1bc2bf7eff2f547e0c:
+
+- Сверка `scripts/gitw_preflight_071.sh:187–233`: отвергает detached runtime и omp WT именно по форме; `453–528` создаёт собственный detached check-WT после проверки и удаляет до exec. Этот остаток не получает новый допуск.
+- Сверка `scripts/pre_judge.sh:249–335`: уже проверяет публикацию, manifests и установочный leak-detector; вызывает общий resolver и `--snapshot`, вычисляет `S/runtime/NNN/safe-branch`, при повторе снимает только свой прежний runtime.
+- Сверка `scripts/zamok_predmeta.sh:494–504`: создаёт отдельный detached OBJECT; `1842–1848` пишет внешний START с holder/object/subject/isolated, но `--snapshot` факта создания runtime в учёт не пишет. Один START и похожий путь не удостоверяют конкретную регистрацию runtime; нужен адресный факт успешного prepare в ТОМ ЖЕ `S/uchet.jsonl`, не новый реестр.
+- Сверка `scripts/judges_policy.py:168–220`: уже требует собственной копии судьи с HEAD=OBJECT и веткой wip/NNN/роль. Не менять эту политику, использовать её форму для isolated-ветви.
+- Сверка `.omp-isolation-owner.json` вне m: несёт pid/id/startToken; 037 связывает id с sessionName, НЕ sessionId. М1 037 требует .git-каталог и единственный WT и потому НЕ является готовым допуском linked-WT: переиспользуется внешний owner-факт, не весь предикат 037.
+- Учёт 140 — `S/uchet.jsonl`, замки — `S/zamki`; для omp сессии корень состояния выводится из раскладки `/zones/` (`spawn-guard.ts`), не из маркера внутри гостевого m. START сопоставляется литерально с owner.id, repoId, subject, ролью и OBJECT; pid/startToken сверяются с живым `/proc`.
+- Сверка `scripts/check_no_leak.sh`: судит tracked-байты/индекс, ignored-untracked и DOTGIT hooks/info/config, не внешний WT и не Git worktree-регистрацию. Детектор и все условия переснятий 024/6, 031/4, 044/1, 056/1 остаются без изменений.
+- Сверка `scripts/gitw`: сохраняет порядок 045: канон/живость → предполёт → exec; чек 5 087 вызывает настоящий `ci_klass.sh vorota` между (3) и (1). Новый WT-допуск не заменяет ни один из этих шагов.
+- Существующая `fixtures/gitw_predpolet/red_predpolet_071.sh` несёт реальные push-миры и старый стаб-пак; расширяется, не заменяется. Строка `check:gitw-predpolet-family-selftest` в `registry/ci-steps.tsv` уже вызывает `bash fixtures/_krasnye_071.sh`.
+- Просмотрены `contracts/`, `registry/plan.tsv`, `scripts/`, `fixtures/` и wip/071 refs; найденные старые линии 071 — предыдущие исправления предполёта, не допуск происхождения. `gh pr list` недоступен («no git remotes found»); fallback — `git branch -r` и `git log --all` по runtime/isolated/worktree. Новая форма не дублирует найденный механизм.
+
+## v3: Frontier допуска
+
+1. **Только чтение существующих START и имён runtime.** Цена минимальна, но START фиксирует спавн/пару доставки, а `--snapshot` не фиксирует регистрацию runtime. Произвольный detached на похожем пути неотличим. Отклонено: боль мусорных WT 071 возвращается; ловец — отрицательная Git-клетка без prepare-факта.
+2. **Успешный prepare в существующем внешнем учёте + внешний owner/START для isolated (выбрано).** Проверка в прежней ноге (4); отсутствие/нечитаемость/несовпадение фактов — отказ. Цена — один атомарный append prepare и один read-only resolver происхождения, без нового реестра. Причины выбора: фиксирует реальное создание вместо маски; сохраняет OBJECT и все последующие чеки; не требует удаления чужого WT или глобального окна. Остаток — доверие писателю внешнего state/owner и Git metadata; ловцы — страж записи, adversary/reviewer и CI.
+3. **Записывать удостоверение в Git worktree lock-reason.** Внешняя относительно runtime регистрация пригодна как источник, но потребует менять lock/unlock lifecycle каждого prepare/cleanup и разбирать чужие причины блокировки. Отклонено: расширяет жизненный цикл без измеренной нужды; ловец чужих/остаточных WT — прежняя нога (4).
+
+Land только читает происхождение и не убирает судейские WT. Prepare обслуживает
+только свой прежний runtime; независимый prepare не ждёт завершения чужого.
+«Завершённый убирается своим lifecycle» означает: runtime заменяется собственным
+повторным prepare, isolated убирается его omp lifecycle. Это не обещание нового
+сборщика мусора и не разрешение land удалять чужие каталоги.
+
 ## Инварианты
 
 1. **Крюк**: push с покрытием refs/heads/main на канонической цели → предполёт
@@ -129,10 +168,41 @@ verdicts/arbitration/071-kap-krugov.md, замер 2: c19/c21/c36/c40). На э�
    прогонов нет / не success / API недоступен / цель не github без ручки →
    отказ с именем ветки и sha. Subject «land: …» вне грамматики
    wip/[0-9]{3}/ → отказ «land-субъект не разбирается».
-6. **Чек (4)**: git worktree list --porcelain репозитория вызова: разрешены
-   основной worktree и worktree ветки refs/heads/wip/<NNN>/<автор> под
-   ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>/; прочие → отказ с путём
-   и веткой (detached называется detached).
+6. **Чек (4), v3**: прежний допуск основного WT и
+   refs/heads/wip/<NNN>/<автор> под ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>/
+   сохраняется без изменений. Для остальных WT допустимы только две ветви ниже.
+   Неполное/нечитаемое/несогласованное происхождение → rc 1
+   «gitw ПРЕДПОЛЁТ-ОТКАЗ: посторонний worktree: <путь> (ветка <ветка>)».
+   Общие условия: реальный Git toplevel совпадает с WT; canonical git-common-dir
+   WT буквально равен common-dir репозитория push. Путь/ветка/detached и файл
+   внутри runtime сами по себе не доказательство.
+
+   **Runtime:** успешный настоящий `pre_judge prepare` после прежних проверок
+   и создания snapshot добавляет одну JSONL-запись `RUNTIME_PREPARE_071` в
+   существующий внешний `S/uchet.jsonl`, до возврата успеха. Поля —
+   t, repoCommonDir, subjectId, branch, object, worktree; канон —
+   `fixtures/gitw_predpolet/provenance_071.schema.json` ($defs.prepare).
+   Запись — атомарный append одной строки, не START/RELEASE и не новый реестр;
+   ошибка записи не выдаёт успех prepare. Resolver допуска проверяет последнюю
+   запись точного canonical пути и совпадение common-dir, предмета, ветки,
+   `S/runtime/NNN/safe-branch`, detached и HEAD=записанный canonical OBJECT.
+   S — locator из пути, не санкция; он строго вне основного и проверяемого WT.
+   Старый runtime без факта не усыновляется по имени: отказ; собственный
+   повторный prepare создаёт свой факт после обычных проверок, без переснятия
+   красной дельты. `--snapshot`, исходный START и ветка носителя не меняются.
+
+   **Isolated omp:** внешний `<dirname(m)>/.omp-isolation-owner.json` сверяется
+   с живым pid/startToken `/proc` и соответствующим START существующего
+   `<session-root>/zamok/uchet.jsonl`. Алфавиты owner/start — тот же schema
+   ($defs.owner/$defs.start). id owner буквально совпадает с holder,
+   repoId — по конвенции 140 (basename origin без .git), предмет и роль —
+   с веткой wip/NNN/{critic,adversary,reviewer,arbiter}, isolated===true,
+   HEAD=OBJECT START. Раскладка `/zones/<z>/.omp/profiles/<p>/wt/<id>/m`
+   только находит внешний state; одна маска пути допуска не даёт.
+   Симлинк owner/ledger и state внутри гостевого или основного WT отвергаются.
+   Сравнения untrusted-значений буквальные, JSON/JSONL без разделителя данных,
+   каждая запись самостоятельная строка; schema проверяется стандартным
+   JSON Schema engine, не вторым самописным форматом.
 7. **Порядок**: (4) → (2) → (3) → (1), всё до exec; собственный временный
    worktree создаётся после (4), удаляется до exec (остаток на упавшем
    cleanup именован следующим пушем — остаточный риск).
@@ -154,11 +224,13 @@ verdicts/arbitration/071-kap-krugov.md, замер 2: c19/c21/c36/c40). На э�
 - точки с запятой и забытый ручной чеклист: отказ механический, до exec, получатель не тронут;
 - деградацию чек-ключей в отправляемом дереве: один–три из четырёх → отказ «чек-ключи не полностью»;
 - несудимое покрытие main: push без refspec, src без явного dst при текущей ветке ≠ main, глоб в refspec, неразбираемый флаг → именованный отказ fail-closed ДО отправки, а не вывод из защиты.
+- неподтверждённое происхождение WT: внешние prepare/owner/START-факты сверяются с Git identity и OBJECT; один путь или маркер допуска не даёт.
 НЕ ЗАЩИЩАЕТ:
 - злонамеренный оператор: правка scripts/gitw, подмена env-ручек, удаление package.json из дерева (ноль ключей = именованный пропуск) — ловец check_zones/check_charter/CI пост-фактум;
 - теги вне пространств frozen/*|done/* (id/*, иные) — вне слова владельца;
 - push НЕ в main с явным dst ≠ main (ветки, теги): предполёт не несётся — семантика 045;
 - зелёность PR-прогона по ЧУЖОМУ коммиту: спрашивается sha второго родителя из истории самого репо, подменить head_sha нельзя.
+- подделку доверенного внешнего state/owner или Git metadata полномочным процессом с общим uid; ловцы — страж записи, adversary/reviewer и CI; допуск не является sandbox или криптографической подписью происхождения.
 
 ## Красные предъявления
 
@@ -198,11 +270,36 @@ wip/[0-9]{3}/[^/]+ под /dev-harness-worktrees/[0-9a-f]{8}/. Значения 
 зашитым литералом пройти клетку не может. Валидный контрпример =
 инвариантность к значениям ∧ расхождение честного и стаба на конформном входе.
 
+### Дополнение v3
+
+Существующий раннер и probe-only семья сохраняются; адресный слой v3 —
+`fixtures/gitw_predpolet/provenance_071.py`. Старые клетки не заменяются новой
+моделью. Привязки мутаций к различающим входам живут только в коде батареи.
+
+Новые миры строятся с собственными .git и bare origin, отдельными state/TMPDIR,
+настоящими gitw/preflight, pre_judge, snapshot/resolver, установочным
+check_no_leak и ci_klass. Честная модель меняет только решение WT в preflight
+из закреплённой базы; прочие ноги исполняются настоящими инструментами.
+Модельный prepare-факт добавляется после успешного настоящего prepare;
+поставленный субъект должен сам его произвести. Owner/START isolated —
+управляемые внешние fixture-факты с настоящим живым pid/startToken.
+Ожидаемые rc, получатель, HEAD и живость observer-процессов фиксируются
+до вызова субъекта, не восстанавливаются перечитыванием его state после.
+
+Демаркация: Git-деревья/refs по git(1), старые WT по v2, новые runtime/isolated
+по инварианту 6 и единому JSON Schema; имена/OID/TMPDIR — значения мира, не
+литералы разрешения. Поддерживаемые входы получаются реальным prepare и
+изолированным спавном omp, отрицательные — созданием/подменой WT через Git.
+Валидный контрпример = расхождение на таком входе и инвариантность к значениям.
+Недоступный рантайм/закреплённая база — rc 2 NOT_IMPLEMENTED, не зелень.
+
 ## Зоны (check_zones)
 
 ЗОНА architect: contracts/071-predpolet-gitw-push-main.md fixtures/gitw_predpolet/red_predpolet_071.sh fixtures/gitw_predpolet/.probe-only fixtures/_krasnye_071.sh
+ЗОНА architect: fixtures/gitw_predpolet/provenance_071.py fixtures/gitw_predpolet/provenance_071.schema.json fixtures/gitw_predpolet/SDACHA.md fixtures/gitw_predpolet/probe_consumers_071.sh
 
 ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json
+ЗОНА implementer: scripts/pre_judge.sh scripts/gitw_worktrees_071.py scripts/gitw_worktrees_071.schema.json
 
 Зона implementer раздаётся ПОСЛЕ заморозки (слово владельца 2026-10-01:
 реализация не в пачке архитектора).
@@ -212,12 +309,53 @@ wip/[0-9]{3}/[^/]+ под /dev-harness-worktrees/[0-9a-f]{8}/. Значения 
 ПЕРЕСЕЧЕНИЕ implementer: .github/workflows/ci.yml — 015 architect-зона (историческая заявка; прецедент 058/070): та же дельта одним шагом
 ПЕРЕСЕЧЕНИЕ implementer: package.json — 011 architect-зона (историческая заявка; общий носитель ключей с ci.yml): дельта — один ключ check:gitw-predpolet-family-selftest, значение = команде шага (прецедент 070: check:github-token-family-selftest)
 ПЕРЕСЕЧЕНИЕ implementer: package.json — 015 architect-зона (историческая заявка): та же дельта одним ключом
+ПЕРЕСЕЧЕНИЕ implementer: scripts/gitw_preflight_071.sh — 087 меняется только WT-допуск; настоящий ci_klass vorota, порядок и отказы кодового хеша сохраняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 140 только фиксация успешного runtime prepare во внешнем учёте; общий resolver, detached OBJECT, исходный START и носитель не меняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 172 прежние публикация, внешний state, ожидание manifests, ff/verdict/archive и собственный runtime lifecycle сохраняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 185 установочный leak-detector сохраняется; его отказ не обходит новый producer.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 229 judgeSetup/политика и собственная judge-ветка сохраняются.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 235 ровно одно изменение: append RUNTIME_PREPARE_071 после успешного prepare; closure-допуск и его порядок не меняются.
+
+Новые schema/helper в scripts — реализация после freeze, schema побайтово
+из fixture-канона. Чужие роли и детектор не раздаются. Старые ЗОНА и
+строки пересечений frozen 071/2 выше сохранены дословно; перечисленные новые пути —
+единственное расширение раздачи v3. CI уже потребляет старый runner; новых
+ключей/шагов нет, новый слой входит в тот же вызов.
+
+Источники владения прочитаны из живых frozen-блобов; дословные строки:
+
+- frozen/contracts/140/8^{commit}:contracts/140-odin-agent-na-predmet.md:
+  `ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py`
+- frozen/contracts/172/2^{commit}:contracts/172-predverie-sudejskoj-provodki.md:
+  `ЗОНА implementer: scripts/pre_judge.sh roles/orchestrator.md .omp/agents/orchestrator.md`
+- frozen/contracts/185/1^{commit}:contracts/185-pre-judge-proektnyj-rezhim.md:
+  `ЗОНА implementer: scripts/pre_judge.sh`
+- frozen/contracts/235/1^{commit}:contracts/235-zakryt-spawn.md:
+  `ЗОНА implementer: scripts/check_closed_subject.sh scripts/lib_closed_subject.sh scripts/zamok_predmeta.sh scripts/make_task.sh scripts/spawn_agent.sh scripts/pre_judge.sh scripts/connect_project.sh .omp/extensions/spawn-guard.ts`
+- frozen/contracts/229/1^{commit}:contracts/229-g1-g9-judges-policy.md:
+  `ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh`
+- frozen/contracts/087/1^{commit}:contracts/087-ci-b-klassy-izmenenij-hesh-koda.md:
+  `ЗОНА implementer: scripts/ci_klass.sh scripts/ci_vesa.sh scripts/check_ci_gate.sh scripts/gitw_preflight_071.sh scripts/run_ci_lane.sh scripts/gen_ci_steps.sh scripts/verify_ci_parity.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt`
+
+Это цитаты источников, не дополнительная раздача 071. Ровно такое изменение
+pre_judge во всех пересечениях выше: append успешного prepare-факта по
+инварианту 6. scripts/zamok_predmeta.sh (140/235) не меняется и не раздаётся:
+его существующие resolver/--snapshot и START остаются источниками фактов.
+
 NABLIUDENIA_ARCHITECT.md — вне зон 071 начиная с v2.1, слово владельца 2026-10-01 (вечер) дословно: «NABLIUDENIA_ARCHITECT.md — НЕ в ЗОНА-строках architect новых контрактов, начиная с 071 v2 / 072 v2. check_staged (016) тогда сам откажет архитектору в записи — механизм уже есть. А-записи architect передаёт текстом в отчёте; номер и запись — оркестратор, учётным маршрутом, по живому дереву. Без нового кода.» Записи А-317 уже в дереве легально; прежняя заявка пересечения с 015 implementer-зоной двойного владения (landed-миграция заголовков) снята
 ПЕРЕСЕЧЕНИЕ-ЗАПИСИ (арбитраж 071-кап п.3, слово владельца 2026-10-03): (а) remote.<r>.push — уточнение инварианта 2: несудимость покрытия = «effective refspec МОГ отправить main» (уточнение владельца, 9e56367): значения remote.<r>.push=…:refs/heads/main — внутри предмета по принципу инварианта 2 (несудимое покрытие — fail-closed отказ ДО отправки), хотя литерал v1 называл только push.default
 ПЕРЕСЕЧЕНИЕ-ЗАПИСИ (арбитраж 071-кап п.3, слово владельца 2026-10-03): (б) heads/main — dwim-разрешимое имя (git резолвит в refs/heads/main) входит в грамматику покрытия main рядом с `main`/`refs/heads/main` (инвариант 2)
 ПЕРЕСЕЧЕНИЕ-ЗАПИСИ (арбитраж 071-кап п.3, слово владельца 2026-10-03): (в) инвариант 2 «иные без :dst при текущей ветке ≠ main → отказ» согласован с уточнением владельца (9e56367): несудимость — только когда effective refspec МОГ отправить main, не любой push без :dst
 
 РАБОТА НЕ РАЗДАЁТСЯ: fixtures/gitw/ (замороженная батарея 045 — потому семья 071 живёт в новом каталоге fixtures/gitw_predpolet/) scripts/orch_restart.sh scripts/gc_agent_branches.sh (072) roles/ (072) scripts/verify_antiplacebo.sh (030/044; новая батарея вне case_*-глоба) registry/contracts.tsv (минт 071 стоит; dual-control 023/031) .omp/ (005/002 frozen)
+
+СДАЧА: fixtures/gitw_predpolet/SDACHA.md
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash fixtures/gitw_predpolet/probe_consumers_071.sh check_spec_ready
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: bash fixtures/gitw_predpolet/probe_consumers_071.sh check_check_contract_ready
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash fixtures/gitw_predpolet/probe_consumers_071.sh drill_contract_change
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash fixtures/gitw_predpolet/probe_consumers_071.sh spawn_agent
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
+
 
 ## ПРОВОДКА
 
@@ -238,6 +376,13 @@ check_provodka не вызывает, связывающий прогон жив
 (шаг 6). Раннер — инструмент крёстной предъявки судьям каждого круга.
 Норм-строк ролей контракт не вводит (roles/ — зона 072).
 
+### v3: Проводка
+
+Дополнение v3: прежний CI-раннер уже подключён и вызывает старую батарею
+и новый поведенческий слой; production — прежний крюк gitw и его WT-ветвь.
+Новых норм роли, CI-ключей/шагов и каналов нет.
+
+
 ## Приёмка (сценарии; грамматика 050)
 
 - Прогон батареи целиком (долгий замер ~107 с — вне буллет-пробы гейта 036 с его таймаутом 60 с, дефуз А-312 по прецеденту 067: первый токен — слово, не команда): `bash fixtures/_krasnye_071.sh`
@@ -248,7 +393,7 @@ check_provodka не вызывает, связывающий прогон жив
   - А2 (после реализации). дано: дерево с реализацией; когда: та же команда;
     тогда: rc 0, «честные клетки: N/N зелёные; стаб-пак 20/20 + дифф 20/20».
     Негативные пары — внутри батареи, обе стороны обязаны наблюдаться в каждом
-    прогоне: каждый стаб умирает на своей клетке (именованный отказ класса),
+    прогоне: «каждый стаб умирает на своей клетке (именованный отказ класса)»,
     тот же стаб проходит чистый мир.
 - **А3 (сценарий; свойство: красный чек не уезжает).** дано: toy-main с
   roles/orchestrator.md 60000 байт (замер пачки: ceilings краснеет); когда:
@@ -308,6 +453,49 @@ check_provodka не вызывает, связывающий прогон жив
   (src = HEAD); зелёная пара: wip/071/cand с зелёным деревом → rc 0 и цель
   на tip candidate.
 
+## v3: Приёмка допуска
+
+Исторические А1–А9 выше сохранены дословно; они описывают введение 071/2.
+Ниже — добавочная дельта к уже поставленному предполёту, не замена его отказов.
+
+- Дано: база v2 без нового допуска; когда: `bash fixtures/_krasnye_071.sh`;
+  тогда: rc 1 по новым положительным runtime/isolated/overlap-входам;
+  старые отказы не превращаются в разрешения. После реализации та же
+  команда → rc 0: старый пакет и адресный слой зелёные.
+- Дано: закреплённая честная модель; когда:
+  `bash fixtures/_krasnye_071.sh --model`; тогда: rc 0, RED=0.
+  Дано: адресные мутации; когда: `bash fixtures/_krasnye_071.sh --stabs`;
+  тогда: rc 0, RED=0, каждая мутация различена собственным входом и
+  честным соседом. Нулевая выборка — отказ.
+- Дано: runtime настоящего prepare и isolated судьи с подтверждённым
+  происхождением; когда: адресный слой
+  `python3 fixtures/gitw_predpolet/provenance_071.py --repo .`;
+  тогда после реализации rc 0: main опубликован, каждый WT и его OBJECT
+  остаются, observer продолжает жить. Независимые prepare создают свои WT
+  при уже живом observer другого предмета. Негативная пара той же команды:
+  произвольный detached, чужой common-dir, неверный OBJECT, отсутствующее
+  подтверждение, бесхозный check-WT и wip вне WTROOT дают rc 1 предполёта
+  с именем WT и неподвижным получателем; сама батарея на честных отказах rc 0.
+- Дано: допущенный runtime плюс нарушение отдельной оставшейся ноги;
+  когда: тот же адресный слой; тогда после реализации rc 0 с наблюдённым
+  отказом каждой ноги по отдельности: frozen/done-теги, land PR-CI,
+  ci_klass vorota и npm-чеки не обходятся новым допуском.
+- Дано: leak после первого snapshot при живом runtime; когда: тот же слой;
+  тогда после реализации rc 0 с настоящим отказом prepare
+  CHECK_NO_LEAK_KRASEN, без переснятия и удаления runtime.
+- Дано: кандидат архитектора; когда:
+  `bash scripts/check_precision_gate.sh . contracts/071-predpolet-gitw-push-main.md`,
+  `bash scripts/check_provodka.sh --grammar . contracts/071-predpolet-gitw-push-main.md`,
+  `bash scripts/check_consumers.sh . contracts/071-predpolet-gitw-push-main.md`;
+  тогда rc 0 каждый. Тяжёлые pre_critic и check_sdacha --run — оркестратором
+  в двух клонах перед critic, не автором этой пачки.
+- Дано: реализация и существующая CI-проводка; когда:
+  `bash scripts/check_provodka.sh . contracts/071-predpolet-gitw-push-main.md`;
+  тогда rc 0 до done; CI на точном кодовом дереве обязателен.
+
+ПРЕДПОСЫЛКИ:
+- setting Linux /proc и Python 3 с jsonschema 4.26.0 на станции и CI; git/bash/npm/node/jq/curl уже нужны семье 071. Новых secrets, variables, environments и настроек GitHub нет.
+
 ## Остаточный риск (назван прямо)
 
 - Упавший cleanup временного worktree оставляет каталог под санкционированным
@@ -334,3 +522,12 @@ check_provodka не вызывает, связывающий прогон жив
 ## Незаполненные требования:
 - реализация ПОСЛЕ заморозки implementer'ом (слово владельца 2026-10-01: реализация не в пачке архитектора); красные предъявлены прогоном на нечиненом дереве ДО круга критика (транскрипт в докладе архитектора).
 - до done 071 предпуш-чеки живых пушей остаются РУКАМИ: слово владельца (HANDOFF 2026-10-01) «ПЯТЬ ЧЕКОВ — руками до done 071»; батарея и вердикты не заменяют ручной чеклист и не разрешают пользоваться отсутствующим предполётом (совет критика к1 п2).
+
+Реализация после заморозки implementer, независимый суд и CI точного кода —
+не исполнены авторской моделью. До них новый допуск production не объявлен.
+
+## v3: Остаточный риск
+
+Полномочный писатель внешнего state/owner и Git metadata разделяет uid:
+допуск не sandbox и не криптографическое свидетельство. Ловцы — страж записи,
+adversary/reviewer и CI; DOTGIT, ignored/index и запреты переснятия сохранены.
