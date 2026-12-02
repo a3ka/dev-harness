@@ -1,176 +1,135 @@
-# СДАЧА 228 v2d — строгое наследование, fixtures для консультанта
+# СДАЧА 228 v2e — наследование только носителя
 
-База: OBJECT b75a19724f3dc37c1bed64d5f90cc151be53ce19. Ветка: wip/228/v2d/architect. PWD: `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tea4d27738/m`. WORKTREE из задания — адрес доставки, не место записи.
+База: OBJECT fdbd62824f013e7c09a364c97db37c4fa86ffe2f. Ветка: wip/228/v2e/architect. PWD: `/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/tcaa2c45e1/m`. WORKTREE задания — адрес доставки, не место записи.
 
-Изменена только семья owner_overrides_228. Frozen-контракт, scripts/**, registry, CI, роли и docs/owner не изменены. Production и owner-PR пути Б принадлежат консультанту (m3511 п.8); второго production-диффа нет. Это не заявление freeze/done, не вердикт критика и не лечение живого main.
+Изменена только семья fixtures/workshop_project/owner_overrides_228/. Frozen-контракт, scripts/**, registry/**, CI, роли и docs/owner не изменены. Production и owner-PR пути Б принадлежат консультанту; второго production-диффа нет. Это не freeze/done, не вердикт критика и не лечение живого main. Предыдущие замеры v2d сохранены в листе на OBJECT; ниже «до» ссылается на него, а не на повторный прогон старой ошибки.
 
-## Выравнивание под строгое (2)
+## Сужение до носителя (R-0431, m3532)
 
-- V2-DRAFT.md заменяет широкую семантику узкой: запись результата равна side, запись first-parent равна единственной merge-base; каждый side-carrier со своим текстом. «К ВЛАДЕЛЬЦУ» называет именно это ослабление И5. §Существующее перечисляет все места carrier-суда на OBJECT и файлы будущей production-правки.
-- model/merge_inheritance.sh: удалён merge-tree-канон объединения. Теперь две независимые проверки полных ls-tree-записей: first==base и result==side, включая отсутствие, mode/type/OID. Собственный текст всех side-carrier проверяет прежний parser; арность, база, обход достижимых коммитов и запрет рекурсивной подмены текста сохранены.
-- inheritance.py: единственная смена ожидания v2b — `inherit:roadmap-clean-both`, CLI 0 → 1. Автоматически слитые непересекающиеся правки обеих сторон больше не разрешены. Остальные входы/ожидания v2b и миграция `merge-branch-only-carrier` сохраняют смысл; вся поимённая сверка ниже.
-- `inherit-disabled`: удалена связь с roadmap-clean-both — там отказ теперь честный. Добавлены связи с carrier-incr, roadmap-incr, carrier-library.
-- `inherit-names-not-bytes`: якорь entry(tree)!=entry(commit) заменён entry(second)!=entry(commit); дефект тот же — не сравнивать результат с разрешённым side. Добавлены адреса carrier-incr-evil, carrier-library-denied, carrier-pr-evil.
-- `inherit-global-conflict`: старого merge-tree-якоря в эталоне больше нет. Стаб сам добавляет глобальный отказ по настоящему merge-tree; прежняя различающая клетка carrier-unrelated-conflict сохранена.
-- Стабы v2b `inherit-always`, `inherit-any-approved-commit`, `inherit-last-only`, `inherit-marker-only`, `inherit-nested-authority`, `inherit-octopus`, `inherit-sha-literal` не изменены.
-- Новый `inherit-wide-clean-union` восстанавливает прежнее широкое объединение, ловится раздельно roadmap-clean-both и carrier-clean-both. Новый `inherit-first-parent-ignored` снимает только first==base; его ловят first-parent-changed и обе conflict-side-result. Новые `inherit-pr-carrier-skip` / `inherit-pr-carrier-deny-all` различимы соответственно на carrier-pr-evil / carrier-pr-clean.
-- build.py: для новых библиотечных PR-клеток извлекает `pr_owner_carriers` и `pr_refuse` побайтово из scripts/check_charter.sh на OBJECT (pinned-предок модели старше 218). Это существующий production-суд без изменения алгоритма, не его двойник и не второй production-патч. Остальная сборка reference прежняя.
-- source.json актуализирован по исполняемому census. Связи стабов заданы только stabs/mutations.json; таблицы этого листа — свидетельства для сверки консультантом, не новый frozen-перечень.
+Основание — цитата R-0431 и решение m3532 из задания. Наследование допустимо только для registry/owner-overrides.tsv. Расширение на прочие уставные документы — только словом владельца (228 v+1 обычным порядком). V2-DRAFT.md сузил Предмет, Существующее, М2/М4 и «К ВЛАДЕЛЬЦУ»; frozen/contracts/228/2 не меняется.
 
-## Поимённая сверка v2b: клетка → условие (1)–(4)
+### Поимённая миграция ожиданий
 
-Имена таблиц без префикса означают `inherit:<имя>`. CLI rc — настоящий результат check_charter, не rc самой батареи. Каждая обычная клетка предъявляет full и --oracle отдельно; множество отказавших коммитов данного пути сравнивается с памятью до вызова. Положительные строки проверяют совместное выполнение (1)/(2)/(3); отрицательные выделяют названную причину. (4) проверяется отдельной существующей клеткой no-sha-literals.
+CLI rc — результат настоящего check_charter, не rc батареи. Префикс `inherit:` в таблицах обязателен. Во всех шести случаях side-коммиты имеют свою валидную строку, но merge, меняющий НЕ-носитель против первого родителя, не имеет СВОЕЙ строки в теле. Прежний И5 требует отказ именно merge: строка side-коммита НЕ наследуется.
 
-| Клетка v2b | Условие | CLI rc v2b → v2d | Свойство |
-| --- | --- | --- | --- |
-| roadmap-one | (1)(2)(3) | 0 → 0 | Один side-carrier ROADMAP |
-| agents-one | (1)(2)(3) | 0 → 0 | AGENTS не специальный случай |
-| plan-one | (1)(2)(3) | 0 → 0 | Замороженный plan |
-| contract-one | (1)(2)(3) | 0 → 0 | Замороженный contract |
-| carrier-multiple | (1)(2)(3) | 0 → 0 | Несколько side-коммитов, каждый со своей строкой |
-| roadmap-multiple | (1)(2)(3) | 0 → 0 | То же для ROADMAP |
-| carrier-unrelated-commit | (3) | 0 → 0 | Noncarrier не требует строки |
-| carrier-quoted-path | (3) | 0 → 0 | Честная эквивалентная запись пути |
-| carrier-unrelated-conflict | (2) | 0 → 0 | Конфликт другого файла не запрещает p |
-| roadmap-clean-both | (2) | 0 → 1 | Обе стороны меняли p без конфликта: запрещён широкий union |
-| carrier-evil-bytes | (2) | 1 → 1 | Лишние merge-байты |
-| roadmap-evil-bytes | (2) | 1 → 1 | То же для ROADMAP |
-| carrier-evil-introduction | (2) | 1 → 1 | Лишние байты при добавлении carrier без MD |
-| carrier-no-approval | (3) | 1 → 1 | Side без собственной строки |
-| roadmap-no-approval | (3) | 1 → 1 | То же для ROADMAP |
-| carrier-first-missing | (3) | 1 → 1 | Первый side-carrier без строки |
-| carrier-last-missing | (3) | 1 → 1 | Последний side-carrier без строки |
-| carrier-wrong-path | (3) | 1 → 1 | Строка другого пути |
-| roadmap-wrong-path | (3) | 1 → 1 | То же для ROADMAP |
-| carrier-empty-reason | (3) | 1 → 1 | Пустая причина |
-| roadmap-empty-reason | (3) | 1 → 1 | То же для ROADMAP |
-| carrier-conflict | (2) | 1 → 1 | Обе стороны меняли p, ручной третий результат |
-| roadmap-conflict | (2) | 1 → 1 | То же для ROADMAP |
-| carrier-nested | (3) | 1 → 1 | Inner наследует, но outer не заимствует его отсутствующий собственный текст |
-| carrier-nested-approved | (3) | 0 → 0 | У каждого вложенного carrier свой текст |
-| carrier-octopus | (1) | 1 → 1 | Три родителя не дают наследования |
-| carrier-rename-out | (2) | 0 → 0 | Санкционированное удаление старого имени |
-| carrier-delete | (2) | 0 → 0 | Точное перенесённое отсутствие записи |
-| carrier-mode | (2) | 0 → 0 | Режим перенесён side, не придуман merge |
-| carrier-evil-mode | (2) | 1 → 1 | Собственный режим merge |
-| carrier-symlink | (2) | 0 → 0 | Тип/байты ссылки строго перенесены side |
-| carrier-evil-symlink | (2) | 1 → 1 | Собственный тип/байты ссылки merge |
-
-`merge-branch-only-carrier` (без inherit:) — уже мигрированная в v2b клетка, CLI 0 → 0; (1)/(2)/(3), чистое добавление carrier. В этом задании probe.py не изменён вообще. Разрешение только в side не стало разрешением evil merge.
-
-`no-sha-literals` — (4), CLI-проба литералов остаётся зелёной; `inherit-sha-literal` пойман именно ею, не crash.
-
-## Недостающие клетки
-
-| Новая клетка | Условие | CLI rc | Отдельное предъявление |
-| --- | --- | --- | --- |
-| carrier-clean-both | (2) | 1 | Валидный TSV меняется обеими сторонами без конфликта: side удаляет первую строку, main добавляет в конец |
-| carrier-first-parent-changed | (2) | 1 | Main менял p, merge точно равен side: изолирует именно first==base |
-| carrier-conflict-side-result | (2) | 1 | Реальный конфликт carrier, вручную выбран side целиком; result==side не оправдывает изменение main |
-| roadmap-conflict-side-result | (2) | 1 | То же для ROADMAP, независимо от специального carrier-суда |
-| carrier-incr | (1)(2)(3) | 0 | Непустое --incr-окно с несколькими разрешёнными side-carrier; full carrier и MD, затем oracle/incr |
-| roadmap-incr | (1)(2)(3) | 0 | Независимый MD-суд ROADMAP в непустом --incr-окне |
-| carrier-incr-evil | (2) | 1 | Лишние merge-байты в том же классе окна |
-| carrier-library | (1)(2)(3) | 0 | Прямой вызов настоящего razreshil через CHARTER_LIB=1 |
-| carrier-library-denied | (2) | 1 | Парный библиотечный отказ лишним merge-байтам |
-| carrier-pr-clean | (2), граница PR | 0 | Чистый merge равен side: combined-дельта пуста, carrier-суд не требует собственного текста merge |
-| carrier-pr-evil | (2), граница PR | 1 | Combined-дельта содержит новые merge-байты, именованный отказ именно merge |
-
-Incr-клетки требуют непустой маркер окна, неизменность HEAD/tree и точные байты кеша: на rc 0 — HEAD+LF, на rc 1 — прежняя база+LF. База кеша — первый родитель merge, side не скрыт ею. Библиотечные клетки используют реальный Bash/source и настоящие Git-объекты; g/bad — только штатное окружение импортированного предиката, алгоритм разрешения не подменяется.
-
-Пункты консультанта о лишнем байте, отсутствующей собственной строке, first/last-missing, octopus и нескольких собственных строках уже покрывались v2b; их отрицательные ожидания не ослаблены. Новые двухсторонние входы различают обе части строгого (2) раздельно.
-
-## Все места суда merge-дельты carrier на OBJECT
-
-Номера строк ниже — scripts/check_charter.sh на OBJECT, не прогноз строк production-правки.
-
-| Место | Что судится | Клетка-потребитель |
+| Клетка | CLI было → стало | Наблюдение |
 | --- | --- | --- |
-| :1200–1237, вызов :1234 | Полный carrier-проход A/M/D/rename/merge; общий full/oracle/incr; пустой first-parent diff отдельно пропущен | merge-branch-only-carrier (A), carrier-multiple (M), carrier-evil-introduction (отказ) |
-| :1385–1472, вызов :1451 | Обычный быстрый MD-проход; carrier также входит в pairs | carrier-multiple; roadmap-one отдельно от carrier-прохода |
-| :1240–1308, вызов :1292 | Обычный oracle MD-проход по charter_diff_paths | Те же клетки в собственном --oracle-вызове |
-| :1038–1059, :1107–1109, :1249–1258, :1337–1346 | --incr: не ранний пустой выход, per-document окно MD; полный carrier-проход остаётся полным | carrier-incr / roadmap-incr, отрицательная carrier-incr-evil |
-| :499–566 | Общий razreshil, собственный текст и будущий источник наследования; carrier изолирован от данных TSV | carrier-library / carrier-library-denied; остальные CLI-клетки проходят его через потребителей |
-| :746–781, :808–850, вызов :841 | PR: combined-дельта carrier без MD; pr_charter :949–952 этот путь пропускает | carrier-pr-clean / carrier-pr-evil на настоящем pr_owner_carriers |
+| inherit:roadmap-one | 0 → 1 | ROADMAP; full и oracle отказывают только merge |
+| inherit:agents-one | 0 → 1 | AGENTS; full и oracle отказывают только merge |
+| inherit:plan-one | 0 → 1 | Уставный замороженный plan; full и oracle отказывают только merge |
+| inherit:contract-one | 0 → 1 | Уставный замороженный contract; full и oracle отказывают только merge |
+| inherit:roadmap-multiple | 0 → 1 | Обе собственные санкции side не разрешают merge |
+| inherit:roadmap-incr | 0 → 1 | Непустое incr-окно в быстром и oracle режиме; кеш остаётся на первом родителе, HEAD/tree неизменны |
 
-У PR-клеток окно задано до субъекта реальным `rev-list HEAD --not HEAD^1`; это проверка carrier-суда и его combined-дельты, НЕ сетевого pr_prepare. Подделки origin и локального сетевого обхода нет. Сетевой выбор PR_MAIN/PR_BASE остаётся покрытием 218, не объявлен проверенным здесь. Добавление пустого carrier вне MD и модификация уже существующего carrier разделены намеренно: починка только одного из двух проходов не даст всем положительным клеткам зелёный результат.
+Изменена сверх списка консультанта: НЕТ. Новых клеток нет, имена сохранены. Независимая AST-мера сравнения CASES с OBJECT: CHANGED_CELLS=6, NONCARRIER_CASES=13, CARRIER_CASES_UNCHANGED=30. Все carrier-клетки, включая inherit:carrier-nested-approved, побайтово сохраняют свои CASES-значения; код построения миров и проверки результатов не менялся.
 
-Будущий исполнитель меняет общий предикат/parser и merge-комментарии scripts/check_charter.sh; в scripts/check_zones.sh согласует только комментарий. lib_owner.sh/check_contract_frozen.sh/check_protected.sh не требуют функциональной дельты. Обходы, проверка SHA-протокола и пустой дельты, окна и запрет самоамнистии сохраняются.
+### Остальные не-носители: поимённая сверка
+
+Все ожидания ниже сохранены. Отрицательные merge-клетки ROADMAP после сужения больше не выделяют внутреннюю проверку наследования: carrier-only guard уже отказывает merge. Поэтому связи с внутренними мутантами сняты, а соответствующие carrier-аналоги, уже существовавшие на OBJECT, сохраняют различимость причины. Проверка полного множества отказов не позволяет подменить ошибку side-коммита отказом merge.
+
+| Клетка | CLI было → стало | Причина и различающий carrier-аналог |
+| --- | --- | --- |
+| inherit:roadmap-clean-both | 1 → 1 | Прежний И5; больше не доказательство запрета union. Мутант inherit-wide-clean-union проверяется на inherit:carrier-clean-both |
+| inherit:roadmap-evil-bytes | 1 → 1 | Прежний И5; проверка лишних байтов — inherit:carrier-evil-bytes у inherit-names-not-bytes |
+| inherit:roadmap-no-approval | 1 → 1 | Отказывают side без своего текста И merge; inherit-always предъявляется на inherit:carrier-no-approval |
+| inherit:roadmap-wrong-path | 1 → 1 | Отказывают side с чужим путём И merge; inherit-marker-only различает inherit:carrier-wrong-path |
+| inherit:roadmap-empty-reason | 1 → 1 | Отказывают side с пустой причиной И merge; inherit-marker-only различает inherit:carrier-empty-reason |
+| inherit:roadmap-conflict | 1 → 1 | Прежний И5; внутренние проверки наследования различает inherit:carrier-conflict у inherit-always |
+| inherit:roadmap-conflict-side-result | 1 → 1 | Прежний И5; first==base отдельно различает inherit:carrier-conflict-side-result у inherit-first-parent-ignored |
+
+Других inherit:agents-*, inherit:plan-* и inherit:contract-* клеток нет. Единственный не-carrier incr-сценарий — inherit:roadmap-incr из миграции выше. Библиотечные и PR-клетки используют ТОЛЬКО carrier:
+
+| Клетка | CLI было → стало | Проверяемая причина остаётся различимой |
+| --- | --- | --- |
+| inherit:carrier-incr | 0 → 0 | Непустой incr, несколько разрешённых side-carrier; inherit-disabled |
+| inherit:carrier-incr-evil | 1 → 1 | Лишние merge-байты в непустом окне; inherit-names-not-bytes |
+| inherit:carrier-library | 0 → 0 | Настоящий CHARTER_LIB=1 / razreshil; inherit-disabled |
+| inherit:carrier-library-denied | 1 → 1 | Библиотечный отказ лишним merge-байтам; inherit-names-not-bytes |
+| inherit:carrier-pr-clean | 0 → 0 | Пустая combined-дельта; inherit-pr-carrier-deny-all |
+| inherit:carrier-pr-evil | 1 → 1 | Новые merge-байты, отказ именно merge; inherit-pr-carrier-skip и inherit-names-not-bytes |
+
+PR-клетки проверяют настоящий pr_owner_carriers с заранее заданным окном, не сетевой pr_prepare. Новых library/pr клеток на ROADMAP/AGENTS/plans/contracts в дереве нет. Наличие начальных AGENTS/ROADMAP/contracts во всех new_world не означает их merge-дельту.
+
+Прочие содержательные потребители не-носителей, без изменения ожиданий:
+
+- `check_charter:allow`: 0 → 0, линейная дельта AGENTS с grandfather; `charter-unused-reader` остаётся пойман. `check_charter:deny`: 1 → 1, та же дельта без подходящей строки. Наследование merge в обоих отсутствует.
+- `check_staged:charter-control`: 0 → 0, делегирование staged AGENTS; `staged-charter-predicate-off` пойман. Это не разрешение merge.
+- `authority-other-path`: 1 → 1, собственная строка AGENTS не разрешает carrier; это точность пути, не отказ «не-носитель».
+- `unreadable:api:eacces`, `unreadable:api:directory`, `unreadable:api:eloop`: 2 → 2; `unreadable:cli:eacces`, `unreadable:cli:directory`, `unreadable:cli:eloop`: 1 → 1. Перед ошибкой чтения каждый предъявляет честный читаемый grant для линейной дельты AGENTS; оба OSError-стаба пойманы на всех шести адресах.
+- `frozen-allow`: 0 → 0; `frozen-deny`: 1 → 1. Реальный frozen/contracts/148 требует пропущенную версию либо соответствующую строку; не merge-наследование. `frozen-unused-reader` / `frozen-broad-exemption` пойманы.
+- API `listed`, `missing`, `empty`, `not-listed`, `prefix-query`, `upper-query`, `long-query`, `wrong-path`, `regex-path`, `wrong-door`, `wrong-author`, `unknown-query`, `expired`, `future`, `prefix-scope`, `prefix-scope-sibling`, `bad-fields`, `bad-nul`, `bad-crlf`, `bad-space`, `bad-uppercase`, `bad-prefix`, `bad-unknown`, `bad-reason`, `bad-expiry`, `bad-path`, `bad-path-trailing`, `bad-path-prefix-empty`, `bad-no-lf`, `bad-duplicate`, `bad-tail`, `bad-blank`: все прежние ожидания 0/1/2 сохранены. AGENTS — значение поля scope; API не вызывает charter_merge_inherits. Их адресные стабы пойманы полным --stabs.
+- `migration-matrix` и исторический снимок сохраняют литеральные решения для contracts/plans и прочих областей; эталоны не переснимались. Их предмет — точность переноса прежних разрешений, не новая merge-санкция.
+
+### Эталон и стабы
+
+`model/merge_inheritance.sh`: сразу после локальных аргументов добавлено буквальное равенство p == registry/owner-overrides.tsv. Только после него прежние (1)–(4): два родителя/единственная база, result==side ∧ first==base по полным ls-tree-записям, собственный текст каждого reachable side-carrier, без SHA-литералов. Алгоритм после guard не менялся. `inheritance.py`: только шесть флагов allowed True → False; world/exercise неизменны. `build.py` и `probe.py` побайтово равны OBJECT.
+
+Единственный исполняемый реестр адресов — stabs/mutations.json. Все изменения связей поимённо:
+
+| Стаб | Изменение адресов | Оставшееся/новое различающее предъявление |
+| --- | --- | --- |
+| inherit-disabled | Сняты шесть мигрированных не-carrier клеток | Все прежние carrier-адреса сохранены, включая carrier-incr, carrier-library, carrier-nested-approved |
+| inherit-always | Сняты inherit:roadmap-no-approval, inherit:roadmap-conflict | inherit:carrier-no-approval, inherit:carrier-conflict, inherit:carrier-evil-symlink |
+| inherit-names-not-bytes | Снята inherit:roadmap-evil-bytes | Прежние семь carrier-адресов, включая incr/library/pr evil |
+| inherit-marker-only | Сняты inherit:roadmap-wrong-path, inherit:roadmap-empty-reason | inherit:carrier-wrong-path, inherit:carrier-empty-reason |
+| inherit-wide-clean-union | Снята inherit:roadmap-clean-both | inherit:carrier-clean-both |
+| inherit-first-parent-ignored | Снята inherit:roadmap-conflict-side-result | inherit:carrier-first-parent-changed, inherit:carrier-conflict-side-result |
+| inherit-expanded-charter-paths (НОВЫЙ) | Вместо carrier-only guard допускает также ROADMAP.md/AGENTS.md/plans/*/contracts/* | inherit:roadmap-one, inherit:agents-one, inherit:plan-one, inherit:contract-one, inherit:roadmap-multiple, inherit:roadmap-incr — каждый отдельно POIMAN |
+
+Тела старых мутаций не менялись; остальные стабы и связи сохранены. Новая мутация возвращает широкое наследование, а не безусловный allow. Для carrier guard остаётся эквивалентным, и честные carrier/quoted-path/mode/symlink/nested-approved контроли зелёные до мутаций. Итог независимой JSON-меры: наследующих стабов 14 → 15, связей 49 → 42; вся семья 73 → 74, связей 186 → 179. Source census обновлён; клеток 196 → 196, наследующих 43 → 43, allow 18 → 12, deny 25 → 31. Старые 152 клетки не изменены и зелёные на production OBJECT.
 
 ## Измеренные двери
 
-W = `bash fixtures/workshop_project/owner_overrides_228/red_owner_overrides_228.sh`; cwd каждого запуска — PWD выше, --repo разрешён в этот же абсолютный корень. Штатный runner материализует субъекта/миры внутри tmp/scratch-arch228; scripts/** рабочей копии не пишет. Проверки исполнены последовательно. Shellcheck: `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`.
+Все команды выполнены последовательно в scratch-клоне `<PWD>/.scratch-228-v2e/repo`, созданном из коммита (i); каждый bash имел cwd=PWD, указанный в начале листа. TMPDIR находился в `<PWD>/.scratch-228-v2e`. `W` — абсолютный путь к red_owner_overrides_228.sh этого клона; `R` — абсолютный корень клона. Production scripts/registry в нём равны OBJECT, owner-правка не применялась. Сам runner материализует субъекта/миры в `R/tmp/scratch-arch228`; это не правка scripts рабочей копии. Shellcheck: `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`.
 
-| Команда | После выравнивания (i), rc/свидетельство | Финальный код (ii), rc/свидетельство |
+| Команда | До (лист v2d на OBJECT) | После v2e: rc и итоговые строки |
 | --- | --- | --- |
-| W --model | 0; 185/185/0 | 0; KLETKI=196 ZELENYE=196 KRASNYE=0 |
-| W --stabs | 0; 70 стабов, 174 связи, живых 0 | 0; STABS=73 BINDINGS=186 ZHIVYH=0 |
-| W --catalog | 0; 185/70/174 | 0; CELLS=196 STABS=73 BINDINGS=186 ROWS=148 MATRIX=586 |
-| W --parsing | 0; 4/4 класса | 0; 4/4 класса |
-| W --sintaksis | 0; SYNTAX rc=0 | 0; SYNTAX rc=0 |
-| W --repo . | 1; KLETKI=185 ZELENYE=169 KRASNYE=16 | 1; KLETKI=196 ZELENYE=177 KRASNYE=19 |
-| W --repo . --cell no-sha-literals | Зелёная в полном --repo | 0; KLETKI=1 ZELENYE=1 KRASNYE=0 |
+| W --model | rc 0; 196/196/0 | rc 0; KLETKI=196 ZELENYE=196 KRASNYE=0 |
+| W --stabs | rc 0; 73/186/0 | rc 0; STABS=74 BINDINGS=179 ZHIVYH=0 |
+| W --catalog | rc 0; 196/73/186 | rc 0; CELLS=196 STABS=74 BINDINGS=179 ROWS=148 MATRIX=586 |
+| W --parsing | rc 0; 4/4 | rc 0; БАТАРЕЯ owner228: итог 4/4 классов закрыто |
+| W --sintaksis | rc 0; SYNTAX rc=0 | rc 0; SYNTAX rc=0 |
+| W --repo R | rc 1; 196/177/19 | rc 1; KLETKI=196 ZELENYE=183 KRASNYE=13 |
+| W --repo R --cell no-sha-literals | rc 0; 1/1/0 | rc 0; ZELENO no-sha-literals; KLETKI=1 ZELENYE=1 KRASNYE=0 |
 
-Полный финальный цикл сначала имел 72 стаба/185 связей; затем добавлена только парная связь PR-положительного контроля через новый deny-all-стаб и обновлён census. На окончательном коде заново исполнены полный --stabs и --catalog: 73/186/0. Честные клетки, эталон, production и сценарии не менялись; остальные режимы после этой JSON-дельты повторно не запускались. Полный --stabs заново исполнил честные контроли всех своих адресов, в том числе PR-пару.
+--model: 107.67 s; --stabs: 194.43 s; --parsing: 18.84 s; --repo: 81.20 s (время из выводов инструмента). Остальные времена отдельно не измерены. Все шесть адресов нового стаба напечатали `POIMAN inherit-expanded-charter-paths inherit:<имя>`; живых связей нет.
 
-Исторический снимок в model/stabs: complete=false, REPRODUCIBLE_SHAS=78, EXCLUDED_SHAS=4, DECISIONS=312, MISMATCHES=0. SNAPSHOT_CELLS=9/SNAPSHOT_STABS=6/ZHIVYH=0; historical policy 5 клеток/4 стаба, красных/живых 0. Строка KRASNO snapshot — штатный отрицательный самоконтроль, не новый отказ продукта.
+Снимок в --model/--stabs: `HISTORICAL_SNAPSHOT complete=false REPRODUCIBLE_SHAS=78 EXCLUDED_SHAS=4 DECISIONS=312 MISMATCHES=0`; `SNAPSHOT_CELLS=9 SNAPSHOT_STABS=6 ZHIVYH=0`. Policy: `HISTORICAL_POLICY_CELLS=5 KRASNYE=0`; `HISTORICAL_STABS=4 BINDINGS=4 ZHIVYH=0`. KRASNO snapshot — штатная отрицательная проба проверки, не отказ продукта.
 
-## Поимённые ожидаемые красные --repo
+Независимая одноразовая мера AST/JSON и byte-сверка с git cat-file на OBJECT: rc 0, изменены ровно шесть CASES-флагов, все 30 carrier CASES сохранены; 74/179 и 15/42 подтверждены отдельно от --catalog/--stabs. Проверены равные байты scripts/check_charter.sh, scripts/check_zones.sh, scripts/check_protected.sh, scripts/check_contract_frozen.sh, scripts/lib_owner.sh, registry/owner-overrides.tsv, frozen-контракта в рабочем дереве, probe.py и build.py. Одноразовый измеритель и scratch-клон удалены перед сдачей, не входят в коммиты.
 
-```text
-merge-branch-only-carrier
-inherit:roadmap-one
-inherit:agents-one
-inherit:plan-one
-inherit:contract-one
-inherit:carrier-multiple
-inherit:roadmap-multiple
-inherit:carrier-unrelated-commit
-inherit:carrier-quoted-path
-inherit:carrier-unrelated-conflict
-inherit:carrier-nested
-inherit:carrier-nested-approved
-inherit:carrier-rename-out
-inherit:carrier-delete
-inherit:carrier-mode
-inherit:carrier-symlink
-inherit:carrier-incr
-inherit:roadmap-incr
-inherit:carrier-library
-```
+## Поимённые красные --repo: до → после
 
-Это только клетки v2b и добавленные клетки, ожидающие production-наследования. После узкого выравнивания roadmap-clean-both больше не красна на production. Carrier-nested красна до реализации из-за дополнительного отказа inner: ожидаемый v+1-отказ outer проверяется отдельно, side/inner-FAIL не выдаётся за него. PR-положительный контроль уже зелён на OBJECT благодаря пустой combined-дельте; это не доказательство наличия наследования.
+«До» — поимённый список листа на OBJECT, «после» — фактический полный --repo выше. Набор после точно равен прежнему минус шесть мигрированных, расхождений нет.
 
-152 старые клетки зелёные как на OBJECT; иных красных нет. Независимая source-мера: probe.py побайтово равен OBJECT. Против b2f1d380c прежние функции неизменны, кроме уже разрешённых в v2b docstring carrier_world, ожидания merge_carrier и добавления inheritance в cells. Старый registry клеток структурно равен после удаления только двух добавленных inheritance-строк. В отдельной мере сначала ошибочно не учтён docstring carrier_world; после сверки реального diff он отделён от исполняемой дельты, источник не подгонялся.
+| Клетка | До | После |
+| --- | --- | --- |
+| merge-branch-only-carrier | красная | красная |
+| inherit:roadmap-one | красная | зелёная |
+| inherit:agents-one | красная | зелёная |
+| inherit:plan-one | красная | зелёная |
+| inherit:contract-one | красная | зелёная |
+| inherit:carrier-multiple | красная | красная |
+| inherit:roadmap-multiple | красная | зелёная |
+| inherit:carrier-unrelated-commit | красная | красная |
+| inherit:carrier-quoted-path | красная | красная |
+| inherit:carrier-unrelated-conflict | красная | красная |
+| inherit:carrier-nested | красная | красная |
+| inherit:carrier-nested-approved | красная | красная |
+| inherit:carrier-rename-out | красная | красная |
+| inherit:carrier-delete | красная | красная |
+| inherit:carrier-mode | красная | красная |
+| inherit:carrier-symlink | красная | красная |
+| inherit:carrier-incr | красная | красная |
+| inherit:roadmap-incr | красная | зелёная |
+| inherit:carrier-library | красная | красная |
 
-Независимый census AST/JSON: V2B_CASES=32, изменена 1 (roadmap-clean-both), остальные 31 сохранены; новых 11; TOTAL_INHERIT=43, ALLOW=18, DENY=25; INHERIT_STABS=14, BINDINGS=49, UNBOUND=[]. Суммы общей семьи независимо подтверждены --catalog и --stabs.
-
-## Карта классов сдачи
-
-- К-01 · чисто · команды/rc таблицы выше; freeze/done не заявлены.
-- К-02 · чисто · V2-DRAFT: узкая смена И5 названа, самодельной санкции нет.
-- К-03 · чисто · §Существующее и карта всех мест carrier-суда на OBJECT; готовый PR-суд переиспользован.
-- К-04 · чисто · только owner_overrides_228; contracts/scripts/registry/CI не правятся.
-- К-05 · чисто · предмет — rc настоящих CLI и библиотечных функций, не смена процесса заморозки.
-- К-06 · чисто · --stabs; crash/якорь/таймаут дают rc 2, не поимку.
-- К-07 · чисто · Git init/commit-tree/merge/ls-tree, настоящий parser/source; без двойника Git.
-- К-08 · чисто · --stabs 73/186/0, честные контроли до каждого набора мутаций.
-- К-09 · чисто · четыре условия; отрицательная грамматика именована; старые 152 не меняются.
-- К-10 · чисто · rc и множество (путь, коммит) до субъекта; incr-маркер/кеш; PR-отказ именно merge.
-- К-11 · чисто · ожидаемые значения в памяти до вызова; baseline/snapshot не переснимаются.
-- К-12 · чисто · Git plumbing, bash -n/pinned shellcheck, Python ast; имена literal/NUL.
-- К-13 · н/п · секреты не нужны.
-- К-14 · чисто · quoted-path, multiple, unrelated-conflict, перенесённые mode/symlink, PR clean остаются зелёными на честном контроле.
-- К-15 · чисто · --catalog + независимые AST/JSON-меры и 152 зелёных из --repo.
-- К-16 · чисто · рисковая авторизация, узкое ослабление явно на решение владельцу.
-- К-17 · н/п · станционный предмет без модели 188.
+Уточнение к формулировке задания «красные только разрешено для носителя»: из ожидаемых 13 клеток inherit:carrier-nested отрицательна для OUTER, но обязана допустить чистый INNER. На production OBJECT она красна из-за дополнительного отказа inner, как уже зафиксировано на OBJECT в листе v2d. Это прежний ожидаемый адрес, не новый отказ и не ослабление проверки outer. `inherit:carrier-nested-approved` сохранена с allow; исправление консультанта v3 здесь не применялось. PR clean уже зелён на OBJECT благодаря пустой combined-дельте; это не доказательство реализации наследования.
 
 ## Граница и рефлексия
 
-Не запускались и не заявляются: production-реализация/применение диффа, исторический клон main, живые full/--incr на двух исторических merge, смежные ключи 207/210/217/218/083/087/229 с применённым изменением, сетевой pr_prepare, paid critic, pre_critic/freeze/done черновика. Это исключено дельтой задания, а не заменено моделью. Механизм rc 0 на историческом ROADMAP-merge здесь не установлен; не выдаётся за наследование либо grandfather без прогона.
+Не проверены: owner-правка консультанта v3 и production с ней, исторический живой replay/клон main, смежные батареи 207/210/217/218/083/087/229 с owner-правкой, сетевой pr_prepare, paid critic, pre_critic/freeze/done черновика. Для интегратора после owner-правки требуется тот же --repo с ожидаемым rc 0; этот результат здесь не заявляется.
 
-Подлинность строки при общем uid остаётся cognitive-only: ловцы правило 11, изоляция, origin/CI и независимый adversary. Octopus, неоднозначная база и изменение p обеими сторонами без своего текста не наследуют санкции.
+Наблюдение процесса для main-журнала, без ручного А-номера в wip: сужение домена делает прежние отрицательные адреса внутреннего алгоритма тривиально отказными. Счётчик «клетка зелёная» этого не выявляет; поимённая перепривязка к уже существующим carrier-аналогам и живой --stabs сохраняют различимость без расширения предмета. Недостаток закрыт этой пачкой. Журнал роли в main из wip не правится.
 
-Наблюдение процесса для main-журнала, без ручного А-номера в wip: формулировки «нет собственных байтов» недостаточно для различения чистого объединения и точного импорта side. Триангуляция result==side, first==base и отдельные мутации каждой проверки устраняет эту двусмысленность. Carrier проверяется несколькими проходами; положительная клетка только на добавление не заменяет модификацию, непустое incr-окно и библиотечный потребитель. Эти уроки закрыты данным выравниванием, а не расширением frozen-текста.
-
-Коммиты: (i) 9621c5143 — выравнивание; (ii) 4ad2969af — недостающие клетки/связи; (iii) этот лист. Author==committer architect; push не выполняется. Одноразовые измерители и логи удаляются из scratch перед сдачей, в поставку не входят.
+Коммиты по логике: (i) 3288d921f — эталон, шесть флагов, связи и census; (ii) черновик и этот лист. Author==committer architect; push не выполняется.
