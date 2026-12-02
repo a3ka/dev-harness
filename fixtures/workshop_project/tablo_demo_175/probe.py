@@ -232,6 +232,12 @@ BACK_WORLDS = {
                           back_gde='home', back_age_s=300, **NO_SESSION),
     'back_dom_nigde': dict(home_root=ZONE_ROOT, pw_root=PASSWD_ROOT, back_dir=True, **NO_SESSION),
     'back_dom_dublikat': dict(home_root=DUP_ROOT, pw_root=DUP_ROOT, back_age_s=300, **NO_SESSION),
+    # Completed station subjects leave events but no active work. Their exact
+    # ages exercise floor rounding, newest-event selection and stream isolation.
+    'back_idle_latest': dict(station_events=[('981', 'бэкенд', 659),
+                                             ('982', 'бэкенд', 359)], **NO_SESSION),
+    'back_idle_foreign': dict(station_events=[('981', 'бэкенд', 659),
+                                              ('982', 'mob', 119)], **NO_SESSION),
 }
 for _world in BACK_WORLDS.values():
     _world.setdefault('prs', [])
@@ -254,9 +260,6 @@ POTOK_HARNESS = re.compile(
     r'возьми следующую задачу потока$')
 POTOK_MOB = re.compile(
     r'^  СТОИТ ПОТОК mob: ни один предмет не в работе — (?:больше )?\d+ мин; '
-    r'возьми следующую задачу потока$')
-POTOK_BACK = re.compile(
-    r'^  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — (?:больше )?\d+ мин; '
     r'возьми следующую задачу потока$')
 
 
@@ -357,6 +360,13 @@ def run_case(source, name, tag=''):
     back_leads = back_age is not None and back_age <= WINDOW_ARG * 60
     expected_back = (back_vedet_line(int(back_age // 60),
                      world.get('back_repo', 'a3ka/Complior-back')) if back_leads else None)
+    station_events = tuple(world.get('station_events', ()))
+    back_event_ages = [seconds for _number, stream, seconds in station_events
+                       if stream == 'бэкенд']
+    back_idle_age = (f'{min(back_event_ages) // 60} мин' if back_event_ages
+                     else f'больше {WINDOW_ARG} мин')
+    expected_idle = (f'  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — '
+                     f'{back_idle_age}; возьми следующую задачу потока')
     total = 1 + count + int(not leads) + int(not back_leads)
     summary = (f'итог: стоит без хода — {total}'
                '  → сделай следующий шаг по каждой строке СТОИТ до wait')
@@ -374,7 +384,23 @@ def run_case(source, name, tag=''):
             fields = argv[argv.index('--json') + 1].split(',')
             output = json.dumps([{k: v for k, v in row.items() if k in fields} for row in rows.get(target, [])])
         elif argv[0] == 'git':
-            output = ''
+            if 'log' in argv:
+                output = '\n'.join(
+                    f'{(now0 - dt.timedelta(seconds=seconds)).isoformat()}\t{number} completed'
+                    for number, _stream, seconds in station_events)
+            elif 'tag' in argv and 'done/contracts/*' in argv:
+                output = '\n'.join(f'done/contracts/{number}/1'
+                                   for number, _stream, _seconds in station_events)
+            elif 'ls-tree' in argv:
+                output = '\n'.join(f'contracts/{number}-idle.md'
+                                   for number, _stream, _seconds in station_events)
+            elif 'show' in argv:
+                output = next(
+                    ('Complior-back' if stream == 'бэкенд' else 'Complior-mob'
+                     for number, stream, _seconds in station_events
+                     if argv[-1] == f'origin/main:contracts/{number}-idle.md'), '')
+            else:
+                output = ''
         elif argv[0] == 'find':
             output = fake_find(argv)
         else:
@@ -515,13 +541,12 @@ def run_case(source, name, tag=''):
     else:
         stream_ok = (len(potok_mob) == 1 and not mob_facts)
     stream_ok = stream_ok and len([l for l in lines if POTOK_HARNESS.match(l)]) == 1
-    back_idle = [line for line in lines if POTOK_BACK.fullmatch(line)]
     back_lines = [line for line in lines if line.startswith(
         ('  бэкенд:', '  СТОИТ ПОТОК бэкенд:'))]
     if back_leads:
-        back_ok = back_lines == [expected_back] and not back_idle
+        back_ok = back_lines == [expected_back]
     else:
-        back_ok = len(back_lines) == 1 and back_idle == back_lines
+        back_ok = back_lines == [expected_idle]
     stream_ok = stream_ok and back_ok
     # Backend evidence must belong to ПОТОКИ, not a matching line elsewhere.
     headings = [i for i, line in enumerate(lines) if line == 'ПОТОКИ:']
@@ -664,6 +689,18 @@ def back_stabs(source):
          'back_session_zel_pr'),
         ('back_vne_razdela', replace_once(source, "print('ПОТОКИ:')",
          "print('ДРУГОЙ РАЗДЕЛ:')"), 'back_session_zel_pr'),
+        ('back_idle_zero_empty', mutate(
+         "f'больше {WINDOW} мин'", "'0 мин'"), 'back_bez_sessii'),
+        ('back_idle_zero_event', mutate(
+         "f\"{mins(last['бэкенд'])} мин\"", "'0 мин'"), 'back_idle_latest'),
+        ('back_idle_ceil', mutate(
+         "mins(last['бэкенд'])",
+         "-int(-(NOW - last['бэкенд']).total_seconds() // 60)"), 'back_idle_latest'),
+        ('back_idle_oldest', replace_once(source,
+         "last[s] = max(last.get(s, ts_n[0]), max(ts_n))",
+         "last[s] = min(last.get(s, ts_n[0]), min(ts_n))"), 'back_idle_latest'),
+        ('back_idle_foreign', mutate(
+         "mins(last['бэкенд'])", "mins(max(last.values()))"), 'back_idle_foreign'),
     ]
 
 
