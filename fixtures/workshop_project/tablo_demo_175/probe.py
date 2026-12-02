@@ -22,11 +22,10 @@ change the output. v3 also pins the minute arithmetic of the fact line:
 partial minutes floor (N min 59 s reads as N) and the NEWEST of several
 journals is named (С-2 Rev175b).
 
-Migration 234 (R-0406): BACK_LINE is not mandatory. A missing backend line
-and an idle backend are valid; each printed idle backend adds one to the
-summary. A fresh backend journal permits the project-session fact. The
-profile belongs to the virtual world, including its backend journal paths;
-neither the checkout profile nor ambient ORCH_TABLO_CONFIG defines the world.
+175 v3: the backend line is mandatory and determined by its own journals,
+never a permanent assertion or an optional line. All worlds judge backend
+leadership and its contribution to the summary. The profile belongs to the
+virtual world; neither checkout data nor ambient ORCH_TABLO_CONFIG defines it.
 
 Modes: bare / --repo R judge a real
 tree; --model the honest controls of every search form (must be green);
@@ -49,10 +48,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from model import (BACK_CURRENT, MOB_MINS_EXPR, MOB_VEDET_LINE, MOB_VEDET_LINES,
-                   honest, honest_backend_current, honest_backend_omitted,
-                   honest_v2, honest_v2_find, honest_v2_fullpath, honest_v2_walk,
-                   replace_once)
+from model import (BACK_CURRENT, BACK_MINS_EXPR, BACK_PRINT, BACK_REPO_EXPR,
+                   BACK_VEDET_LINE, BACK_VEDET_LINES, MOB_MINS_EXPR,
+                   MOB_VEDET_LINE, MOB_VEDET_LINES, honest_v2, honest_v2_find,
+                   honest_v2_fullpath, honest_v2_walk, replace_once)
 
 BOARD = 'ops/server/user/orch-tablo'
 ROOT = Path(__file__).resolve().parents[3]
@@ -80,6 +79,7 @@ ROOTS = {os.path.expanduser(MOB_HOME): 'synthetic-mob-session',
          os.path.expanduser(BACK_HOME): 'synthetic-back-session'}
 STATION_SUFFIX = '--home-harness-dev-harness--'
 MOB_TAIL = MOB_HOME[1:]  # хвост дома сессии после '~' — общий всем корням дома
+BACK_TAIL = BACK_HOME[1:]
 
 # v3 (Б-1 Rev175): расщеплённые корни дома сессии. Потребитель табло
 # (оркестратор, wait-guard 128) зовёт его под omp, где HOME — каталог зоны без
@@ -115,7 +115,9 @@ def split_roots(world):
 def world_roots(world):
     """Корни канона мира: прежние (по ambient HOME) или расщеплённые (v3)."""
     if 'home_root' in world or 'pw_root' in world:
-        return {root + MOB_TAIL: name for root, name in split_roots(world).items()}
+        return {root + tail: name + suffix
+                for root, name in split_roots(world).items()
+                for tail, suffix in ((MOB_TAIL, ''), (BACK_TAIL, '-back'))}
     return ROOTS
 
 
@@ -206,9 +208,37 @@ NEW_WORLDS_V3 = {
     'mob_svezhij_i_starshij': dict(prs=[PR_GREEN], mob_dir=True, mob_files=True,
                                    mob_age_s=180, mob_age_starshij_s=600),
 }
+
+# Backend inputs mirror the mob grammar without changing any existing world.
+BACK_WORLDS = {
+    'back_bez_sessii': dict(**NO_SESSION),
+    'back_pustoj_zhurnal': dict(back_dir=True, **NO_SESSION),
+    'back_session_zel_pr': dict(prs=[PR_GREEN], back_age_s=300, **NO_SESSION),
+    'back_session_krasny_pr': dict(prs=[PR_RED], back_age_s=300, **NO_SESSION),
+    'back_tolko_prjamoj_zhurnal': dict(back_age_s=300, back_layout='prjamoj', **NO_SESSION),
+    'back_tolko_vlozhennyj_zhurnal': dict(back_age_s=300, back_layout='vlozhennyj', **NO_SESSION),
+    'back_stary_zhurnal': dict(back_age_s=2700, **NO_SESSION),
+    'back_granica_okna': dict(back_age_s=WINDOW_ARG * 60, **NO_SESSION),
+    'back_za_granicej_okna': dict(back_age_s=WINDOW_ARG * 60 + 1, **NO_SESSION),
+    'back_granica_minuty': dict(back_age_s=5 * 60 + 59, **NO_SESSION),
+    'back_svezhij_i_starshij': dict(back_age_s=180, back_age_starshij_s=600, **NO_SESSION),
+    'back_svezhij_i_staryj': dict(back_age_s=180, back_age_starshij_s=2700, **NO_SESSION),
+    'back_tolko_mob': dict(mob_dir=True, mob_files=True, mob_age_s=180),
+    'back_oba_potoka': dict(mob_dir=True, mob_files=True, mob_age_s=180, back_age_s=300),
+    'back_drugoe_imja': dict(back_age_s=300, back_repo='another-owner/Other-service', **NO_SESSION),
+    'back_dom_passwd': dict(home_root=ZONE_ROOT, pw_root=PASSWD_ROOT,
+                            back_gde='passwd', back_age_s=300, **NO_SESSION),
+    'back_dom_home': dict(home_root=ZONE_ROOT, pw_root=PASSWD_ROOT,
+                          back_gde='home', back_age_s=300, **NO_SESSION),
+    'back_dom_nigde': dict(home_root=ZONE_ROOT, pw_root=PASSWD_ROOT, back_dir=True, **NO_SESSION),
+    'back_dom_dublikat': dict(home_root=DUP_ROOT, pw_root=DUP_ROOT, back_age_s=300, **NO_SESSION),
+}
+for _world in BACK_WORLDS.values():
+    _world.setdefault('prs', [])
 WORLDS = {name: dict(prs=rows, **NO_SESSION) for name, rows in CASES.items()}
 WORLDS.update(NEW_WORLDS)
 WORLDS.update(NEW_WORLDS_V3)
+WORLDS.update(BACK_WORLDS)
 
 # Честные контроли разных равноправных форм поиска журналов (блок 3): каждая
 # форма обязана быть зелёной на всех мирах — батарея судит поведение, не синтаксис.
@@ -217,8 +247,6 @@ CONTROLS = [
     ('ctl-fullpath', honest_v2_fullpath),
     ('ctl-find', honest_v2_find),
     ('ctl-walk', honest_v2_walk),
-    ('ctl-backend-current', honest_backend_current),
-    ('ctl-backend-omitted', honest_backend_omitted),
 ]
 
 POTOK_HARNESS = re.compile(
@@ -230,13 +258,16 @@ POTOK_MOB = re.compile(
 POTOK_BACK = re.compile(
     r'^  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — (?:больше )?\d+ мин; '
     r'возьми следующую задачу потока$')
-LEGACY_BACK_FACT = '  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет'
 
 
 def vedet_line(minutes):
     return (f'  mob: ведёт сессия проекта Complior-mob '
             f'(журнал {minutes} мин назад) — станция поток не требует')
 
+
+def back_vedet_line(minutes, repo):
+    return (f'  бэкенд: ведёт сессия проекта {repo.rsplit("/", 1)[-1]} '
+            f'(журнал {minutes} мин назад) — станция поток не требует')
 
 def vfiles(world):
     """Virtual journals of the session homes: canonical path -> age (seconds)."""
@@ -253,6 +284,8 @@ def vfiles(world):
                 continue
             if world['mob_files']:
                 files[names[root] + '/zhurnal.jsonl'] = world['mob_age_s']
+        # Backend roots are independent of mob's presence in a split world.
+        add_back_files(files, world, split_roots(world))
         return files
     if world['mob_dir'] and world['mob_files'] and world['mob_age_s'] is not None:
         layout = world.get('mob_layout', 'oba')
@@ -262,9 +295,25 @@ def vfiles(world):
             starshij = world.get('mob_age_starshij_s')
             files['synthetic-mob-session/sub/zhurnal.jsonl'] = (
                 world['mob_age_s'] if starshij is None else starshij)
-    if world.get('back_age_s') is not None:
-        files['synthetic-back-session/zhurnal.jsonl'] = world['back_age_s']
+    add_back_files(files, world)
     return files
+
+
+def add_back_files(files, world, names=None):
+    age = world.get('back_age_s')
+    if age is None:
+        return
+    bases = ['synthetic-back-session']
+    if names is not None:
+        bases = [names[root] + '-back'
+                 for side, root in (('home', world.get('home_root')),
+                                    ('passwd', world.get('pw_root')))
+                 if root is not None and world.get('back_gde', 'oba') in (side, 'oba')]
+    for base in bases:
+        if world.get('back_layout', 'oba') in ('prjamoj', 'oba'):
+            files[base + '/zhurnal.jsonl'] = age
+        if world.get('back_layout', 'oba') in ('vlozhennyj', 'oba'):
+            files[base + '/sub/zhurnal.jsonl'] = world.get('back_age_starshij_s', age)
 
 
 def run_case(source, name, tag=''):
@@ -294,10 +343,23 @@ def run_case(source, name, tag=''):
                   'pr': key == 'mob'}
             for key, repo, home in (
                 ('mob', 'a3ka/Complior-mob', MOB_HOME),
-                ('back', 'a3ka/Complior-back', BACK_HOME))
+                ('back', world.get('back_repo', 'a3ka/Complior-back'), BACK_HOME))
         },
     }}
     profile_json = json.dumps(profile)
+    # Freeze all expected data BEFORE the subject executes (oracle rule 8).
+    expected = [(repo.split('/')[1], number, branch, status, visible)
+                for repo, number, branch, _title, status, visible in entries]
+    count = sum(visible for _repo, _number, _branch, _status, visible in expected)
+    age = world['mob_age_s']
+    leads = bool(world['mob_files']) and age is not None and age <= WINDOW_ARG * 60
+    back_age = world.get('back_age_s')
+    back_leads = back_age is not None and back_age <= WINDOW_ARG * 60
+    expected_back = (back_vedet_line(int(back_age // 60),
+                     world.get('back_repo', 'a3ka/Complior-back')) if back_leads else None)
+    total = 1 + count + int(not leads) + int(not back_leads)
+    summary = (f'итог: стоит без хода — {total}'
+               '  → сделай следующий шаг по каждой строке СТОИТ до wait')
     real_open = open
 
     def fake_open(path, *args, **kwargs):
@@ -326,7 +388,11 @@ def run_case(source, name, tag=''):
         if p == 'synthetic-mob-session':
             return ['synthetic-mob-session'] if world['mob_dir'] else []
         if p == 'synthetic-back-session':
-            return ['synthetic-back-session'] if world.get('back_age_s') is not None else []
+            return [p] if world.get('back_dir') or world.get('back_age_s') is not None else []
+        if p in ('synthetic-session-home-back', 'synthetic-session-passwd-back'):
+            side = 'home' if p == 'synthetic-session-home-back' else 'passwd'
+            return [p] if ((world.get('back_dir') or world.get('back_age_s') is not None)
+                          and world.get('back_gde', 'oba') in (side, 'oba')) else []
         if p in ('synthetic-session-home', 'synthetic-session-passwd'):
             # v3: каталог сессии есть ровно под теми корнями мира, где он лежит.
             gde = world.get('mob_gde', 'oba')
@@ -436,41 +502,33 @@ def run_case(source, name, tag=''):
     # world, never from the candidate's output or a file the candidate can edit.
     lines = stdout.getvalue().splitlines()
     pr_lines = [line for line in lines if re.match(r'^  СТОИТ \d+ мин PR ', line)]
-    expected = [(repo.split('/')[1], number, branch, status, visible)
-                for repo, number, branch, _title, status, visible in entries]
     observations = []
     for repo, number, branch, status, visible in expected:
         matching = [line for line in pr_lines if re.fullmatch(
             rf'  СТОИТ \d+ мин PR {re.escape(repo)}#{number} \({re.escape(branch)}\): '
             rf'CI {"красный" if status == "FAILURE" else "зелёный"}, по нему никто не работает', line)]
         observations.append(len(matching) == (1 if visible else 0))
-    count = sum(visible for _repo, _number, _branch, _status, visible in expected)
-    age = world['mob_age_s']
-    leads = bool(world['mob_files']) and age is not None and age <= WINDOW_ARG * 60
     potok_mob = [line for line in lines if POTOK_MOB.match(line)]
     mob_facts = [line for line in lines if line.startswith('  mob: ведёт сессия')]
     if leads:
         stream_ok = (len(potok_mob) == 0 and mob_facts == [vedet_line(int(age // 60))])
-        total = 1 + count
     else:
         stream_ok = (len(potok_mob) == 1 and not mob_facts)
-        total = 2 + count
     stream_ok = stream_ok and len([l for l in lines if POTOK_HARNESS.match(l)]) == 1
     back_idle = [line for line in lines if POTOK_BACK.fullmatch(line)]
     back_lines = [line for line in lines if line.startswith(
         ('  бэкенд:', '  СТОИТ ПОТОК бэкенд:'))]
-    allowed_back = [LEGACY_BACK_FACT]
-    back_age = world.get('back_age_s')
-    if back_age is not None and back_age <= WINDOW_ARG * 60:
-        allowed_back.append(
-            f'  бэкенд: ведёт сессия проекта Complior-back '
-            f'(журнал {int(back_age // 60)} мин назад) — станция поток не требует')
-    stream_ok = stream_ok and (not back_lines or (
-        len(back_lines) == 1 and (back_lines[0] in allowed_back or (
-            back_age is None and back_idle == back_lines))))
-    total += len(back_idle)
-    summary = f'итог: стоит без хода — {total}'
-    summary += '  → сделай следующий шаг по каждой строке СТОИТ до wait'
+    if back_leads:
+        back_ok = back_lines == [expected_back] and not back_idle
+    else:
+        back_ok = len(back_lines) == 1 and back_idle == back_lines
+    stream_ok = stream_ok and back_ok
+    # Backend evidence must belong to ПОТОКИ, not a matching line elsewhere.
+    headings = [i for i, line in enumerate(lines) if line == 'ПОТОКИ:']
+    stream_ok = stream_ok and len(headings) == 1
+    if len(headings) == 1:
+        stream_ok = stream_ok and all(line in lines[headings[0] + 1:-1]
+                                      for line in back_lines)
     query = [call for call in calls if call[:3] == ('gh', 'pr', 'list')]
     valid = (code == 0 and not stderr.getvalue() and len(query) == 2
              and lines[-1:] == [summary] and len(pr_lines) == count
@@ -518,9 +576,11 @@ def v2_stabs(source):
          'mob_session_krasny_pr'),
         ('vret_o_svezhosti', replace_once(source, MOB_MINS_EXPR, '0'),
          'mob_session_zel_pr'),
-        ('tolko_prjamoj_glob', replace_once(source, glob_sum, "glob.glob(b + '/*.jsonl')"),
+        ('tolko_prjamoj_glob', replace_once(source, MOB_VEDET_LINES,
+         MOB_VEDET_LINES.replace(glob_sum, "glob.glob(b + '/*.jsonl')")),
          'mob_tolko_vlozhennyj_zhurnal'),
-        ('tolko_vlozhennyj_glob', replace_once(source, glob_sum, "glob.glob(b + '/*/*.jsonl')"),
+        ('tolko_vlozhennyj_glob', replace_once(source, MOB_VEDET_LINES,
+         MOB_VEDET_LINES.replace(glob_sum, "glob.glob(b + '/*/*.jsonl')")),
          'mob_tolko_prjamoj_zhurnal'),
         ('strogaja_granica', replace_once(source, MOB_VEDET_LINE,
          MOB_VEDET_LINE.replace(' >= ', ' > ')),
@@ -545,6 +605,65 @@ def v2_stabs(source):
         ('samyj_starshij_zhurnal', replace_once(source, MOB_MINS_EXPR,
          'int((NOW.timestamp() - min(mob_last)) // 60)'),
          'mob_svezhij_i_starshij'),
+    ]
+
+
+def back_stabs(source):
+    """Each backend mutation is paired with an input exposing its own defect."""
+    def mutate(old, new):
+        return replace_once(source, BACK_CURRENT, replace_once(BACK_CURRENT, old, new))
+
+    glob_sum = "glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl')"
+    roots = "(pwd.getpwuid(os.getuid()).pw_dir, os.path.expanduser('~'))"
+    return [
+        ('back_postojannaja_stroka', replace_once(source, BACK_CURRENT, BACK_PRINT),
+         'back_bez_sessii'),
+        ('back_stroka_opushchena', replace_once(source, BACK_CURRENT, ''),
+         'back_bez_sessii'),
+        ('back_vsegda_stoit', mutate(BACK_VEDET_LINE, 'back_vedet = False'),
+         'back_session_zel_pr'),
+        ('back_vechno_zhivoj', mutate(BACK_VEDET_LINE, 'back_vedet = bool(back_last)'),
+         'back_stary_zhurnal'),
+        ('back_pustoj_zhivoj', mutate(BACK_VEDET_LINES,
+         "back_last = [NOW.timestamp()]\nback_vedet = bool(back_ses)\n"),
+         'back_pustoj_zhurnal'),
+        ('back_ljuboj_proekt', mutate(BACK_VEDET_LINES,
+         'back_last = mob_last\n' + BACK_VEDET_LINE + '\n'), 'back_tolko_mob'),
+        ('back_tolko_prjamoj_glob', mutate(glob_sum, "glob.glob(b + '/*.jsonl')"),
+         'back_tolko_vlozhennyj_zhurnal'),
+        ('back_tolko_vlozhennyj_glob', mutate(glob_sum, "glob.glob(b + '/*/*.jsonl')"),
+         'back_tolko_prjamoj_zhurnal'),
+        ('back_strogaja_granica', mutate(BACK_VEDET_LINE,
+         BACK_VEDET_LINE.replace(' >= ', ' > ')), 'back_granica_okna'),
+        ('back_okno_shire', mutate(BACK_VEDET_LINE,
+         BACK_VEDET_LINE.replace('WINDOW * 60', '(WINDOW * 60 + 90)')),
+         'back_za_granicej_okna'),
+        ('back_potolok_minut', mutate(BACK_MINS_EXPR,
+         '-int(-(NOW.timestamp() - max(back_last)) // 60)'), 'back_granica_minuty'),
+        ('back_starshij_vozrast', mutate(BACK_MINS_EXPR,
+         'int((NOW.timestamp() - min(back_last)) // 60)'), 'back_svezhij_i_starshij'),
+        ('back_starshij_svezhest', mutate(BACK_VEDET_LINE,
+         BACK_VEDET_LINE.replace('max(back_last)', 'min(back_last)')),
+         'back_svezhij_i_staryj'),
+        ('back_imja_s_prefiksom', mutate(BACK_REPO_EXPR, 'back_repo'),
+         'back_session_zel_pr'),
+        ('back_imja_zashito', mutate(BACK_REPO_EXPR, '"Complior-back"'),
+         'back_drugoe_imja'),
+        ('back_fact_counted', mutate('if back_vedet:\n',
+         'if back_vedet:\n    stoit += 1\n'), 'back_session_zel_pr'),
+        ('back_idle_not_counted', mutate('    stoit += 1\n', ''),
+         'back_bez_sessii'),
+        ('back_idle_bad_shape', mutate('возьми следующую задачу потока', 'возьми задачу'),
+         'back_bez_sessii'),
+        ('back_tolko_home', mutate(roots, "(os.path.expanduser('~'),)"),
+         'back_dom_passwd'),
+        ('back_tolko_passwd', mutate(roots, "(pwd.getpwuid(os.getuid()).pw_dir,)"),
+         'back_dom_home'),
+        ('back_dubl_stroki', mutate('if back_vedet:\n',
+         'if back_vedet:\n    print(' + repr(back_vedet_line(5, 'a3ka/Complior-back')) + ')\n'),
+         'back_session_zel_pr'),
+        ('back_vne_razdela', replace_once(source, "print('ПОТОКИ:')",
+         "print('ДРУГОЙ РАЗДЕЛ:')"), 'back_session_zel_pr'),
     ]
 
 
@@ -590,24 +709,14 @@ def main():
                 "                'НЕ МЕРЖИТЬ' in title.upper())) == 1:"), 'combined_demo'),
             ('break_filter', replace_once(source, "            continue\n        st = [c.get",
                                               "            break\n        st = [c.get"), 'multirow'),
-        ] + v2_stabs(source)
-        migrated = honest_backend_current()
-        mutants += [
-            ('backend_idle_not_counted', replace_once(migrated, BACK_CURRENT,
-             BACK_CURRENT.replace('    stoit += 1\n', '')), 'mob_bez_sessii'),
-            ('backend_fact_counted', replace_once(migrated, BACK_CURRENT,
-             BACK_CURRENT.replace('    print(f', '    stoit += 1\n    print(f', 1)),
-             'chuzhaja_sessija'),
-            ('backend_idle_bad_shape', replace_once(migrated, BACK_CURRENT,
-             BACK_CURRENT.replace('возьми следующую задачу потока', 'возьми задачу')),
-             'mob_bez_sessii'),
-        ]
-        failed = False
+        ] + v2_stabs(source) + back_stabs(source)
+        caught_count = 0
         for label, mutated, target in mutants:
             caught = not run_case(mutated, target)
             print(f'175 STAB {label} {"caught" if caught else "ZHIV"} @ {target}')
-            failed |= not caught
-        return 1 if failed else 0
+            caught_count += int(caught)
+        print(f'175 STABS {len(mutants)} caught={caught_count}')
+        return 0 if caught_count == len(mutants) else 1
     repo = args.repo if args.repo else ROOT
     candidate = repo.resolve() / BOARD
     if not candidate.is_file():
@@ -615,6 +724,7 @@ def main():
         return 2
     source = candidate.read_text()
     checks = [run_case(source, key) for key in WORLDS]
+    print(f'175 WORLDS cells={len(checks)} green={sum(checks)} red={len(checks) - sum(checks)}')
     return 0 if all(checks) else 1
 
 
