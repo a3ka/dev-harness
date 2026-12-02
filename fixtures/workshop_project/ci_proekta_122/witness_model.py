@@ -98,11 +98,17 @@ def obligations(doc):
     return out
 
 
+def nonempty_plan_path(value):
+    if not value:
+        raise argparse.ArgumentTypeError('expected a nonempty value')
+    return Path(value)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--repo', required=True, type=Path)
     p.add_argument('--workflow', default='.github/workflows/ci.yml')
-    p.add_argument('--witness-plan', required=True, type=Path)
+    p.add_argument('--witness-plan', required=True, type=nonempty_plan_path)
     p.add_argument('--base', required=True)
     p.add_argument('--head', required=True)
     p.add_argument('--evidence', required=True, type=Path)
