@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,12 @@ MUTANTS = {
     'all-detached': 'arbitrary-detached',
     'without-object': 'wrong-object',
     'without-common-dir': 'foreign-common-dir',
+    'branch-template': 'branch-unrecorded',
+    'branch-ascii-only': 'branch-plus-live',
+    'without-git-branch-check': 'branch-invalid-git',
+    'without-registration': 'registration-replaced',
+    'nonce-unchecked': 'registration-nonce-mismatch',
+    'runtime-root-nonce': 'registration-root-marker',
     'skip-rest-tags': 'runtime-tag-red',
     'skip-rest-done': 'runtime-done-red',
     'skip-rest-land': 'runtime-land-red',
@@ -64,6 +71,19 @@ def git(repo, *args):
 
 def common(repo):
     return Path(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir')).resolve()
+
+
+def safe_branch(branch):
+    # pre_judge's tr consumes bytes, including every byte of UTF-8 names.
+    return re.sub(rb'[^A-Za-z0-9._-]', b'_', branch.encode()).decode('ascii')
+
+
+def registration_file(path):
+    admin = Path(git(path, 'rev-parse', '--absolute-git-dir')).resolve()
+    expected = common(path) / 'worktrees'
+    if admin.parent != expected or admin.is_symlink():
+        raise ValueError('not a linked registration')
+    return admin / 'runtime-prepare-071.nonce'
 
 
 def append(path, value):
@@ -109,6 +129,8 @@ def provenance(repo, path, branch, defect=''):
             return True
         if defect == 'runtime-marker' and (path / '.judge-runtime.json').is_file():
             return True
+        if defect == 'branch-template' and re.fullmatch(r'wip_[0-9]{3}_.+', path.name):
+            return True
         # runtime: state path is a locator, not evidence. Exact external record
         # and Git identity below must authenticate the candidate.
         if len(path.parents) >= 3 and path.parents[1].name == 'runtime':
@@ -124,13 +146,28 @@ def provenance(repo, path, branch, defect=''):
                 return False
             n = fact.get('subjectId', '')
             b = fact.get('branch', '')
+            if defect == 'branch-ascii-only' and not re.fullmatch(r'wip/[0-9]{3}/[A-Za-z0-9._-]+', b):
+                return False
+            if (defect != 'without-git-branch-check'
+                    and run(['git', 'check-ref-format', 'refs/heads/' + b], check=False).returncode):
+                return False
             if (b.split('/')[1] != n
                     or path.parent.name != n
-                    or path.name != re.sub(r'[^A-Za-z0-9._-]', '_', b)
+                    or path.name != safe_branch(b)
                     or branch != 'detached'):
                 return False
             if fact.get('repoCommonDir') != str(expected_common):
                 return False
+            if defect != 'without-registration':
+                nonce_file = (path / '.runtime-prepare-071.nonce' if defect == 'runtime-root-nonce'
+                              else registration_file(path))
+                if nonce_file.is_symlink():
+                    return False
+                nonce = nonce_file.read_text()
+                if not re.fullmatch(r'[0-9a-f]{64}\n', nonce):
+                    return False
+                if defect != 'nonce-unchecked' and nonce != fact['registrationNonce'] + '\n':
+                    return False
             return defect == 'without-object' or fact.get('object') == head
         # omp owner is outside the guest tree, bound to live process incarnation
         # AND a trusted judge START. Neither pathname nor id alone suffices.
@@ -245,10 +282,10 @@ class World:
         git(self.repo, 'add', '-A')
         git(self.repo, '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', 'commit', '-qm', msg)
 
-    def runtime(self, subject='071', recorded=True):
-        branch = f'wip/{subject}/architect'
+    def runtime(self, subject='071', recorded=True, author='architect'):
+        branch = f'wip/{subject}/{author}'
         git(self.repo, 'branch', branch, self.object)
-        path = self.base / 'state/runtime' / subject / branch.replace('/', '_')
+        path = self.base / 'state/runtime' / subject / safe_branch(branch)
         if recorded:
             git(self.repo, '-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', branch)
             (self.base / 'state').mkdir(exist_ok=True)
@@ -261,9 +298,16 @@ class World:
             if f'OBJECT={self.object}' not in prepared.stdout.splitlines():
                 raise RuntimeError('prepare did not return canonical OBJECT')
             if self.mode == 'model':
+                nonce = secrets.token_hex(32)
+                registration_file(path).write_text(nonce + '\n')
                 append(self.base / 'state/uchet.jsonl', {
                     't': 'RUNTIME_PREPARE_071', 'repoCommonDir': str(common(self.repo)),
-                    'subjectId': subject, 'branch': branch, 'object': self.object, 'worktree': str(path)})
+                    'subjectId': subject, 'branch': branch, 'object': self.object,
+                    'worktree': str(path), 'registrationNonce': nonce})
+            if self.defect == 'runtime-root-nonce':
+                # This mutant uses the wrong trust boundary even on its green neighbour.
+                fact = records(self.base / 'state')[-1]
+                (path / '.runtime-prepare-071.nonce').write_text(fact['registrationNonce'] + '\n')
             child = subprocess.Popen([sys.executable, '-c', 'import sys; print(\"READY\", flush=True); sys.stdin.read()'],
                                      cwd=path, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
             self.children.append(child)
@@ -306,6 +350,49 @@ def _exercise(world, name):
     reason = ''
     if name == 'runtime-live':
         world.runtime()
+    elif name in ('branch-plus-live', 'branch-unicode-live', 'branch-punctuation-live',
+                  'branch-unrecorded', 'branch-invalid-git', 'branch-outside-prepare'):
+        author = {'branch-unicode-live': 'автор+λ',
+                  'branch-punctuation-live': "architect@proof=1,semi;quote'"} .get(name, 'architect+proof')
+        path = world.runtime(author=author, recorded=name != 'branch-unrecorded')
+        if name == 'branch-unrecorded':
+            expected, reason = 1, 'посторонний worktree:'
+        elif name in ('branch-invalid-git', 'branch-outside-prepare'):
+            # '?' and '+' have the same safe spelling: path matching cannot
+            # accidentally stand in for Git's ref validator in this case.
+            if world.mode == 'model':
+                fact = records(world.base / 'state')[-1]
+                fact['branch'] = ('wip/071/architect?proof' if name == 'branch-invalid-git'
+                                  else 'wip/071/architect+proof/extra')
+                append(world.base / 'state/uchet.jsonl', fact)
+            expected, reason = 1, 'посторонний worktree:'
+            if world.mode != 'model':
+                # A nonconformant producer input must fail before success.
+                branch = ('wip/071/architect?proof' if name == 'branch-invalid-git'
+                          else 'wip/071/architect+proof/extra')
+                rejected = run(['bash', ROOT / 'scripts/pre_judge.sh', 'prepare',
+                                '--repo', world.repo, '--branch', branch,
+                                '--sostojanie', world.base / 'state', '--timeout', '0'],
+                               env=world.env, check=False)
+                return (rejected.returncode == 1 and
+                        any(line.startswith('ОТКАЗ: ') for line in rejected.stderr.splitlines())), rejected.stderr
+    elif name in ('registration-replaced', 'registration-nonce-mismatch', 'registration-root-marker'):
+        path = world.runtime()
+        if name == 'registration-nonce-mismatch':
+            registration_file(path).write_text('0' * 64 + '\n')
+        else:
+            saved = (registration_file(path).read_text()
+                     if registration_file(path).exists() else '0' * 64 + '\n')
+            for child in world.children:
+                child.stdin.close()
+                child.wait(timeout=5)
+                child.stdout.close()
+            world.children.clear()
+            git(world.repo, 'worktree', 'remove', '--force', path)
+            git(world.repo, 'worktree', 'add', '-q', '--detach', path, world.object)
+            if name == 'registration-root-marker':
+                (path / '.runtime-prepare-071.nonce').write_text(saved)
+        expected, reason = 1, 'посторонний worktree:'
     elif name == 'isolated-live':
         world.isolated()
     elif name == 'independent-live':
@@ -331,9 +418,14 @@ def _exercise(world, name):
             # Realistic stale registration: leave caller's entry pointing to a
             # directory replaced by a worktree of a different real Git repo.
             foreign = world.base / 'foreign'
+            nonce = (registration_file(path).read_text()
+                     if registration_file(path).exists() else None)
             git(world.base, '-c', 'core.hooksPath=/dev/null', 'clone', '-q', '--shared', world.repo, foreign)
             shutil.rmtree(path)
             git(foreign, '-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '-q', '--detach', path, 'HEAD')
+            if nonce is not None:
+                # Isolate the common-dir predicate from the new nonce check.
+                registration_file(path).write_text(nonce)
         expected, reason = 1, 'посторонний worktree:'
     elif name in ('arbitrary-detached', 'orphan-check', 'wip-outside-root'):
         path = (world.tmp / 'dev-harness-worktrees/1234abcd' if name == 'orphan-check'
@@ -390,11 +482,12 @@ def _exercise(world, name):
         raise RuntimeError(name)
     p, before, after, untouched = world.push()
     if expected == 0:
-        good = p.returncode == 0 and after == git(world.repo, 'rev-parse', 'main') and untouched
+        good = (p.returncode == 0 and before != after
+                and after == git(world.repo, 'rev-parse', 'main') and untouched)
     else:
         good = (p.returncode == 1 and before == after and untouched
                 and any(line.startswith(PREFIX + reason) for line in p.stderr.splitlines()))
-    return good, f'rc={p.returncode} receiver={before == after} live={untouched}\n{p.stderr}'
+    return good, f'rc={p.returncode} receiver_advanced={before != after} live={untouched}\n{p.stderr}'
 
 
 def exercise(world, name):
@@ -411,7 +504,10 @@ CASES = ('clean', 'runtime-live', 'isolated-live', 'independent-live',
          'unrecorded-runtime', 'forged-marker', 'arbitrary-detached', 'wrong-object',
          'foreign-common-dir', 'orphan-check', 'wip-outside-root', 'isolated-no-start',
          'isolated-dead-owner', 'runtime-tag-red', 'runtime-done-red', 'runtime-land-red',
-         'runtime-code-red', 'runtime-npm-red', 'prepare-leak-red')
+         'runtime-code-red', 'runtime-npm-red', 'prepare-leak-red',
+         'branch-plus-live', 'branch-unicode-live', 'branch-punctuation-live',
+         'branch-unrecorded', 'branch-invalid-git', 'branch-outside-prepare',
+         'registration-replaced', 'registration-nonce-mismatch', 'registration-root-marker')
 
 
 def main():
@@ -452,6 +548,8 @@ def main():
                 good, detail = exercise(world, case)
                 failures += not good
                 print(f'{"ok" if good else "RED"}: {case}')
+                if good and (case == 'runtime-live' or case.startswith(('branch-', 'registration-'))):
+                    print(detail.splitlines()[0])
                 if not good:
                     print(detail)
             print(f'CELLS={len(CASES)} GREEN={len(CASES)-failures} RED={failures}')
