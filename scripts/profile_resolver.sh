@@ -1116,7 +1116,7 @@ MERGED=$(jq -n \
     # репо-слое, поэтому слияния нет: значение — объявленное репо-слой.
     # Не объявлен — merged не несёт pack (потребитель берёт умолчание 40000).
     # М-0 (контракт 184): в merged уходят ТОЛЬКО известные ключи pack
-    # (maxBytes) — with_entries, как defaults.contextPack ниже: неизвестный
+    # (maxBytes) — with_entries, как defaults.contextPack выше: неизвестный
     # ключ внутри pack (например rowz) до stdout не доходит, о нём —
     # предупреждение scan_levels с путём `pack.rowz` (rc 0).
     pack: (
