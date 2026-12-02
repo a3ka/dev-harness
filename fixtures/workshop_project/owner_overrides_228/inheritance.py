@@ -13,7 +13,7 @@ CASES = {
     'carrier-unrelated-commit': (CARRIER, 'unrelated', True),
     'carrier-quoted-path': (CARRIER, 'quoted', True),
     'carrier-unrelated-conflict': (CARRIER, 'unrelated-conflict', True),
-    'roadmap-clean-both': ('ROADMAP.md', 'clean-both', True),
+    'roadmap-clean-both': ('ROADMAP.md', 'clean-both', False),
     'carrier-evil-bytes': (CARRIER, 'evil', False),
     'roadmap-evil-bytes': ('ROADMAP.md', 'evil', False),
     'carrier-evil-introduction': (CARRIER, 'evil-introduction', False),

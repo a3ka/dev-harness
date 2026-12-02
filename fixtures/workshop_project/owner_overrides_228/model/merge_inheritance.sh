@@ -27,19 +27,11 @@ try:
         sys.exit(1)
     if entry(first) == entry(commit):
         sys.exit(1)
-    # Git's NUL format separates the tree, conflicted paths, then messages.
-    merged = subprocess.run(['git', '-C', root, 'merge-tree', '--write-tree',
-                             '--name-only', '-z', first, second],
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False)
-    if merged.returncode not in (0, 1):
+    # Strict (2): the merge is exactly side; first-parent kept the base entry.
+    # ls-tree compares bytes via blob OID as well as presence, type and mode.
+    if entry(first) != entry(bases[0].decode('ascii')):
         sys.exit(1)
-    records = merged.stdout.split(b'\0')
-    tree = records[0].decode('ascii')
-    if merged.returncode == 1:
-        conflicts = records[1:records.index(b'', 1)]
-        if path.encode() in conflicts:
-            sys.exit(1)
-    if entry(tree) != entry(commit):
+    if entry(second) != entry(commit):
         sys.exit(1)
     commits = git('rev-list', '--reverse', '--topo-order', bases[0].decode('ascii') + '..' + second).split()
     carriers = []
