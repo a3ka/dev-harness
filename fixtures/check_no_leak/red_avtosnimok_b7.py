@@ -16,6 +16,7 @@ import tempfile
 import sys
 import threading
 import time
+import proof_binding_b7
 
 REPO = Path(__file__).resolve().parents[2]
 DETECTOR = REPO / "scripts/check_no_leak.sh"
@@ -45,6 +46,7 @@ BINDINGS = {
     # porcelain слепнет к untracked, манифест (ls-files) остаётся честным.
     "S-cfg": ("git-config-parameters",),
 }
+BINDINGS.update(proof_binding_b7.BINDINGS)
 CASES = (
     "clean-auto", "dirty-tracked", "dirty-untracked", "ahead", "behind",
     "missing-ref", "broken-ref", "git-failure", "existing-clean", "existing-dirty",
@@ -53,7 +55,7 @@ CASES = (
     "race-write-during-snapshot", "branch-shadow-only-b", "git-config-parameters",
     # Исправление FAIL Rev044B7c (Б-1, вызов 2: запись и откат во время автоснимка).
     "aba-untracked-during-snapshot", "aba-tracked-during-snapshot",
-)
+) + proof_binding_b7.CASES
 
 
 def command(args, env, cwd=None):
@@ -280,7 +282,7 @@ def subject(mode, root, env, variant, case=None, fired=None):
                                        message + checked.stderr)
 
 
-def world(work):
+def world(work, ntracked=0):
     env = os.environ.copy()
     for key in tuple(env):
         if key.startswith("GIT_"):
@@ -291,7 +293,9 @@ def world(work):
     seed, origin, root = work / "seed", work / "origin.git", work / "clone"
     required(command(["git", "init", "-q", "-b", "main", str(seed)], env))
     (seed / "tracked.txt").write_text("baseline\n")
-    required(git(seed, env, "add", "tracked.txt"))
+    for i in range(ntracked):
+        (seed / f"f{i:05d}.txt").write_text(f"{i}\n")
+    required(git(seed, env, "add", "-A"))
     required(git(seed, env, "commit", "-qm", "baseline"))
     required(command(["git", "init", "-q", "--bare", "-b", "main", str(origin)], env))
     required(git(seed, env, "remote", "add", "origin", str(origin)))
@@ -304,6 +308,8 @@ def world(work):
 
 
 def trial(case, variant, base):
+    if case in proof_binding_b7.CASES:
+        return proof_binding_b7.trial(sys.modules[__name__], case, variant, base)
     with tempfile.TemporaryDirectory(prefix="b7-", dir=base) as directory:
         work = Path(directory)
         root, env = world(work)
