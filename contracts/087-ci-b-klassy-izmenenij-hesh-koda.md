@@ -221,6 +221,11 @@ probe-only, каркас `_toy.sh`, оракул `_orakul.py`, честная м
   `bash scripts/ci_vesa.sh --check <лог>`; тогда: rc 0. Пара: вес одного ключа реестра изменён
   вручную; тогда: rc 1 с именем ключа.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/087-ci-b-klassy-izmenenij-hesh-koda.md
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash scripts/verify_antiplacebo.sh --scope spawn_agent
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash scripts/verify_antiplacebo.sh --scope drill_contract_change
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: bash fixtures/check_check_contract_ready/doc_048/probe_zhivoy_vyzov_048.sh
+
 ## Зоны
 
 ЗОНА architect: contracts/087-ci-b-klassy-izmenenij-hesh-koda.md fixtures/_krasnye_087.sh fixtures/ci_b_087/ fixtures/parsing_hygiene_battery/profiles/ci_klass.sh NABLIUDENIA_ARCHITECT.md
