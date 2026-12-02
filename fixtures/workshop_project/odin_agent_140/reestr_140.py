@@ -25,7 +25,7 @@ BINDINGS = {
 }
 
 
-def dobavit(K, p, closure=False):
+def dobavit(K, p):
     def register(name, axes, fn):
         K[name] = dict(osi=axes, run=fn)
 
@@ -142,8 +142,6 @@ def dobavit(K, p, closure=False):
             ['SUBJECT=140', 'WORKTREE='+wt, 'BRANCH='+br], isolated=True)])
         before = p.snimok_fajlov(m.sost)
         result = p.sudit(door, m, event)
-        if closure:
-            return p.closure_235.refusal(p, result, m, before)
         # A broken profile cannot establish where the pause registry lives,
         # even when the default registry contains no pause for this subject.
         reasons = ('PROFIL_NEDOSTUPEN', 'PAUZA_VLADELTSA')
@@ -237,8 +235,6 @@ def dobavit(K, p, closure=False):
                     p.k_chislo_startov(m, 'учёт', 1),
                     p.k_stroka(m, 'START-валидного-симлинка', subjectId='140',
                                holder='ProfileEntry140', isolated=True)]
-        if closure and form != 'valid':
-            return p.closure_235.refusal(p, result, m, before)
         reason = 'PAUZA_VLADELTSA' if form == 'valid' else 'PROFIL_NEDOSTUPEN'
         return [p.k_rc(result, 1, 'профиль='+form),
                 None if any(line.startswith('ОТКАЗ: '+reason+':')

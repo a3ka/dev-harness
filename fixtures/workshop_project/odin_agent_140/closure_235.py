@@ -1,4 +1,4 @@
-"""140/7: only the 21 pre-235 refusal cells change their live-door oracle.
+"""Draft 235/B: three registry faults retain the closure-specific diagnosis.
 
 The historical --model/--stabs reference remains pre-235. The live CI path and
 --closure-stabs use these same migrated cells; bindings are executable data.
@@ -8,27 +8,9 @@ import tempfile
 from pathlib import Path
 
 CELLS = (
-    'k03b01-profil-dangl-symlink',
-    'k03b02-profil-cikl-symlink',
-    'k03b03-profil-katalog',
-    'k03b04-profil-symlink-na-katalog',
-    'k03b05-profil-bez-prav',
     'n01-registry-dangling',
-    'n02-registry-cycle',
-    'n03-registry-external-symlink',
-    'n04-parent-dangling',
-    'n05-parent-cycle',
     'n10-registry-dir-chmod000',
-    'n11-registry-empty-string',
-    'n12-registry-number',
-    'n13-registry-array',
-    'n14-registry-dotdot',
-    'n15-registry-absolute-outside',
-    'n17-profile-dangling',
-    'n18-profile-invalid-json',
     'n21-registry-regular-file',
-    'r14-profile-broken-pauza',
-    'r15-profile-broken-bez-pauzy',
 )
 
 

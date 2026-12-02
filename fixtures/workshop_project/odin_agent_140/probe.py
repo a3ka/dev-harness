@@ -1809,7 +1809,7 @@ def kejsy(closure=False):
     produkt_140.dobavit(K, SimpleNamespace(**globals()))
     uproshchenie_140.dobavit(K, SimpleNamespace(**globals()))
     object_140.dobavit(K, SimpleNamespace(**globals()))
-    reestr_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
+    reestr_140.dobavit(K, SimpleNamespace(**globals()))
     matrix_nedostupnosti_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
     return K
 
