@@ -1,0 +1,29 @@
+[
+  {
+    "phase": "after",
+    "key": "235-model",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model",
+    "rc": 0,
+    "seconds": 480.92,
+    "stdout": "after-235-model.stdout",
+    "stderr": "after-235-model.stderr"
+  },
+  {
+    "phase": "after",
+    "key": "235-stabs",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs",
+    "rc": 0,
+    "seconds": 633.396,
+    "stdout": "after-235-stabs.stdout",
+    "stderr": "after-235-stabs.stderr"
+  },
+  {
+    "phase": "after",
+    "key": "235-sintaksis",
+    "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis",
+    "rc": 0,
+    "seconds": 0.232,
+    "stdout": "after-235-sintaksis.stdout",
+    "stderr": "after-235-sintaksis.stderr"
+  }
+]

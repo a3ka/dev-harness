@@ -1,0 +1,16 @@
+[
+  {
+    "base": "25e512fc5ac0d491b06d5ccfe48250c23b170e76",
+    "command": "git apply --check /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tefc95ffcb/m/fixtures/workshop_project/zakryt_spawn_235/DRAFT_v2_B_cells/contract_v2_B.patch",
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "base": "frozen/contracts/235/1^{commit}",
+    "command": "git apply --check /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tefc95ffcb/m/fixtures/workshop_project/zakryt_spawn_235/DRAFT_v2_B_cells/contract_v2_B.patch",
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

@@ -228,6 +228,42 @@ save_branch_name() {
 
 # ── prepare: объект + состояние перед спавном судьи ─────────────────────────
 if [ "$MODE" = 'prepare' ]; then
+  # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): преддверие судьи
+  # по закрытому предмету не готовится. Проверка идёт ДО всякой проверки и
+  # ДО runtime-checkout канонического OBJECT: отказ не оставляет ни каталога
+  # состояния, ни checkout'а, ни записей. Общая дверь — та же, что у прочих
+  # входов (scripts/check_closed_subject.sh); своего читателя преддверие не
+  # заводит. Предмет — из номера ветки носителя (wip/<NNN>/<роль>); ветка вне
+  # грамматики номера — прежний отказ грамматики ветки (ниже).
+  _closed_n="${BRANCH#wip/}"; _closed_n="${_closed_n%%/*}"
+  if [[ "$_closed_n" =~ ^[0-9]{3}$ ]]; then
+    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+    # (преддверие запущено копией вне своей scripts/) — сосед берётся из
+    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
+    # нечем проверить (rc 2), а не тихий пропуск.
+    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
+    if [ ! -r "$_closed_gate" ]; then
+      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+    fi
+    [ -r "$_closed_gate" ] || skip 'нет общей двери закрытия предмета'
+    # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает преддверие
+    # ДО runtime-worktree (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет
+    # преддверие; «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) —
+    # дверь не может ответить ни «закрыт», ни «открыт», а неудостоверенное
+    # НЕ есть отсутствующее (И2, модель угроз): предмет в работу не идёт.
+    # Прежние отказы (ветка/состояние/OBJECT) по открытым номерам остаются в
+    # силе (И6). Прочие ответы (дверь сломана) — fail-closed.
+    _closed_rc=0
+    _closed_out="$(bash "$_closed_gate" --repo "$R" --subject "$_closed_n" 2>&1)" || _closed_rc=$?
+    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+    case "${_closed_rc}:$_closed_line" in
+      0:*) ;;
+      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+    esac
+  fi
   # Вход неполный — отказ ДО любой проверки: без внешнего состояния спавн
   # судьи не имеет предмета (172 §Предмет: S обязателен).
   [ -n "$BRANCH" ] && [ -n "$SOSTOJANIE" ] || refuse NE_POLNYJ_VHOD

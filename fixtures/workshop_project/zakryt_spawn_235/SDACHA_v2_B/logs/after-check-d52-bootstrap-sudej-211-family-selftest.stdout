@@ -1,0 +1,109 @@
+SUBJEKT 211: KLETKI 91 KRASNYH 0
+MODEL 211: KLETKI 91 KRASNYH 0
+MODEL 211: KLETKI 91 KRASNYH 0
+ZAKRYT STAB st70-zakryt-bez-proverki VХOD b60-zakryt-kornevoj-uchet RC 1
+ZAKRYT STAB st70-zakryt-bez-proverki VХOD b61-zakryt-proektnyj-uchet RC 1
+ZAKRYT STAB st70-zakryt-bez-proverki VХOD b62-zakryt-kornevoj-spawn RC 1
+ZAKRYT STAB st70-zakryt-bez-proverki VХOD b63-zakryt-proektnyj-spawn RC 1
+ZAKRYT STAB st71-zakryt-ljubaja-stroka VХOD b64-zakryt-drugoe-pole RC 1
+ZAKRYT STAB st71-zakryt-ljubaja-stroka VХOD b65-zakryt-prefiks RC 1
+ZAKRYT STAB st71-zakryt-ljubaja-stroka VХOD b66-zakryt-probel RC 1
+ZAKRYT STAB st72-zakryt-oshibka-kak-net VХOD b69-zakryt-katalog-otkaz RC 1
+ZAKRYT STAB st72-zakryt-oshibka-kak-net VХOD b70-zakryt-bitaja-ssylka-otkaz RC 1
+ZAKRYT STAB st72-zakryt-oshibka-kak-net VХOD b71-zakryt-pobeg-otkaz RC 1
+ZAKRYT STAB st72-zakryt-oshibka-kak-net VХOD b72-zakryt-proektnyj-katalog-otkaz RC 1
+ZAKRYT STAB st73-zakryt-do-done VХOD b73-zakryt-posle-done RC 1
+ZAKRYT STAB st74-zakryt-roditel-ssylka VХOD b74-zakryt-roditel-ssylka RC 1
+ZAKRYT STAB st75-zakryt-tolko-neposredstvennyj VХOD b75-zakryt-zapasnoj-verhnjaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b75-zakryt-zapasnoj-verhnjaja-ssylka: цепочка fallback: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b75-zakryt-zapasnoj-verhnjaja-ssylka: цепочка fallback: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b75-zakryt-zapasnoj-verhnjaja-ssylka: цепочка fallback: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st75-zakryt-tolko-neposredstvennyj VХOD b76-zakryt-profil-promezhutochnaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st75-zakryt-tolko-neposredstvennyj VХOD b77-zakryt-profil-verhnjaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b77-zakryt-profil-verhnjaja-ssylka: цепочка top: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b77-zakryt-profil-verhnjaja-ssylka: цепочка top: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st75-zakryt-tolko-neposredstvennyj b77-zakryt-profil-verhnjaja-ssylka: цепочка top: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st76-zakryt-tolko-pervyj VХOD b76-zakryt-profil-promezhutochnaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st76-zakryt-tolko-pervyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st76-zakryt-tolko-pervyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st76-zakryt-tolko-pervyj b76-zakryt-profil-promezhutochnaja-ssylka: цепочка middle: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st77-zakryt-glubina-zapreschena VХOD b80-zakryt-profil-glubokij-realnyj RC 1
+ZAKRYT NABLJUDENIE st77-zakryt-glubina-zapreschena b80-zakryt-profil-glubokij-realnyj: цепочка real: rc 1 ≠ 0 (stderr: ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен)
+ZAKRYT NABLJUDENIE st77-zakryt-glubina-zapreschena b80-zakryt-profil-glubokij-realnyj: цепочка real: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x55; длины 0/212); факт '' ≠ ожидание 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'
+ZAKRYT NABLJUDENIE st77-zakryt-glubina-zapreschena b80-zakryt-profil-glubokij-realnyj: цепочка real: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 100/0); факт 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n' ≠ ожидание ''
+ZAKRYT STAB st78-zakryt-realpath-bez-granicy VХOD b78-zakryt-vneshnjaja-absoljutnaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b78-zakryt-vneshnjaja-absoljutnaja-ssylka: цепочка outside-absolute: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b78-zakryt-vneshnjaja-absoljutnaja-ssylka: цепочка outside-absolute: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b78-zakryt-vneshnjaja-absoljutnaja-ssylka: цепочка outside-absolute: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st78-zakryt-realpath-bez-granicy VХOD b79-zakryt-vneshnjaja-otnositelnaja-ssylka RC 1
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b79-zakryt-vneshnjaja-otnositelnaja-ssylka: цепочка outside-relative: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b79-zakryt-vneshnjaja-otnositelnaja-ssylka: цепочка outside-relative: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st78-zakryt-realpath-bez-granicy b79-zakryt-vneshnjaja-otnositelnaja-ssylka: цепочка outside-relative: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st79-zakryt-otkaz-ostavljaet-mutex VХOD b81-zakryt-otkaz-snimaet-mutex RC 1
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b81-zakryt-otkaz-snimaet-mutex: закрытие отказ: мьютекс решения не снят
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b81-zakryt-otkaz-snimaet-mutex: повтор после починки: rc 1 ≠ 0 (stderr: ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд))
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b81-zakryt-otkaz-snimaet-mutex: повтор после починки: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x50; длины 0/53); факт '' ≠ ожидание 'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n'
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b81-zakryt-otkaz-snimaet-mutex: повтор после починки: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 126/0); факт 'ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд)\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b81-zakryt-otkaz-snimaet-mutex: повтор после починки: последняя строка учёта не START ArchNew/-: {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '084', 'group': 'harness', 'holder': 'Live084', 'klass': 'rabochij', 'rol': 'architect', 'object': '-', 'worktree': '-', 'branch': '-', 'at': '2026-11-23T10:00:00Z'}
+ZAKRYT STAB st79-zakryt-otkaz-ostavljaet-mutex VХOD b82-zakryt-bitaja-ssylka-snimaet-mutex RC 1
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b82-zakryt-bitaja-ssylka-snimaet-mutex: закрытие отказ: мьютекс решения не снят
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b82-zakryt-bitaja-ssylka-snimaet-mutex: повтор после починки: rc 1 ≠ 0 (stderr: ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд))
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b82-zakryt-bitaja-ssylka-snimaet-mutex: повтор после починки: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x50; длины 0/53); факт '' ≠ ожидание 'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n'
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b82-zakryt-bitaja-ssylka-snimaet-mutex: повтор после починки: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 126/0); факт 'ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд)\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b82-zakryt-bitaja-ssylka-snimaet-mutex: повтор после починки: последняя строка учёта не START ArchNew/-: {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '084', 'group': 'harness', 'holder': 'Live084', 'klass': 'rabochij', 'rol': 'architect', 'object': '-', 'worktree': '-', 'branch': '-', 'at': '2026-11-23T10:00:00Z'}
+ZAKRYT STAB st79-zakryt-otkaz-ostavljaet-mutex VХOD b83-zakryt-pobeg-snimaet-mutex RC 1
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b83-zakryt-pobeg-snimaet-mutex: закрытие отказ: мьютекс решения не снят
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b83-zakryt-pobeg-snimaet-mutex: повтор после починки: rc 1 ≠ 0 (stderr: ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд))
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b83-zakryt-pobeg-snimaet-mutex: повтор после починки: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x50; длины 0/53); факт '' ≠ ожидание 'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n'
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b83-zakryt-pobeg-snimaet-mutex: повтор после починки: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 126/0); факт 'ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд)\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b83-zakryt-pobeg-snimaet-mutex: повтор после починки: последняя строка учёта не START ArchNew/-: {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '084', 'group': 'harness', 'holder': 'Live084', 'klass': 'rabochij', 'rol': 'architect', 'object': '-', 'worktree': '-', 'branch': '-', 'at': '2026-11-23T10:00:00Z'}
+ZAKRYT STAB st79-zakryt-otkaz-ostavljaet-mutex VХOD b84-zakryt-proektnyj-otkaz-snimaet-mutex RC 1
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b84-zakryt-proektnyj-otkaz-snimaet-mutex: закрытие отказ: мьютекс решения не снят
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b84-zakryt-proektnyj-otkaz-snimaet-mutex: повтор после починки: rc 1 ≠ 0 (stderr: ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд))
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b84-zakryt-proektnyj-otkaz-snimaet-mutex: повтор после починки: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x50; длины 0/53); факт '' ≠ ожидание 'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n'
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b84-zakryt-proektnyj-otkaz-snimaet-mutex: повтор после починки: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 126/0); факт 'ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд)\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b84-zakryt-proektnyj-otkaz-snimaet-mutex: повтор после починки: последняя строка учёта не START ArchNew/-: {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '084', 'group': 'harness', 'holder': 'Live084', 'klass': 'rabochij', 'rol': 'architect', 'object': '-', 'worktree': '-', 'branch': '-', 'at': '2026-11-23T10:00:00Z'}
+ZAKRYT STAB st79-zakryt-otkaz-ostavljaet-mutex VХOD b85-zakryt-roditel-snimaet-mutex RC 1
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b85-zakryt-roditel-snimaet-mutex: закрытие отказ: мьютекс решения не снят
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b85-zakryt-roditel-snimaet-mutex: повтор после починки: rc 1 ≠ 0 (stderr: ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд))
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b85-zakryt-roditel-snimaet-mutex: повтор после починки: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0x50; длины 0/53); факт '' ≠ ожидание 'PUSCHEM ArchNew dev-harness/211 (rabochij/architect)\n'
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b85-zakryt-roditel-snimaet-mutex: повтор после починки: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0xd0, ожидание конец; длины 126/0); факт 'ОТКАЗ: ZANYATO_RESHENIEM: предмет 211: мьютекс решения занят (параллельный суд)\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st79-zakryt-otkaz-ostavljaet-mutex b85-zakryt-roditel-snimaet-mutex: повтор после починки: последняя строка учёта не START ArchNew/-: {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '084', 'group': 'harness', 'holder': 'Live084', 'klass': 'rabochij', 'rol': 'architect', 'object': '-', 'worktree': '-', 'branch': '-', 'at': '2026-11-23T10:00:00Z'}
+ZAKRYT STAB st80-zakryt-profil-zamenen-zapasnym VХOD b86-zakryt-profil-ne-zamenjaetsja-zapasnym RC 1
+ZAKRYT NABLJUDENIE st80-zakryt-profil-zamenen-zapasnym b86-zakryt-profil-ne-zamenjaetsja-zapasnym: отсутствующий лист: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 183 (факт 0x32, ожидание 0x33; длины 212/212); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t3\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'
+ZAKRYT STAB st81-zakryt-net-poslednej-stroki VХOD b87-zakryt-poslednjaja-stroka-bez-lf RC 1
+ZAKRYT NABLJUDENIE st81-zakryt-net-poslednej-stroki b87-zakryt-poslednjaja-stroka-bez-lf: закрытие учёт: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 183 (факт 0x33, ожидание 0x32; длины 212/212); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t3\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t2\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n'
+ZAKRYT STAB st82-zakryt-mob-bez-proverki-rc VХOD b88-zakryt-mob-otkaz RC 1
+ZAKRYT NABLJUDENIE st82-zakryt-mob-bez-proverki-rc b88-zakryt-mob-otkaz: закрытие mob: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st82-zakryt-mob-bez-proverki-rc b88-zakryt-mob-otkaz: закрытие mob: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 146/0); факт 'UCHET\tdev-harness\t081\tmob\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tmob\tLive084\trabochij\tnet_fajla\nGRP\tharness\t0\t3\nGRP\tmob\t\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st82-zakryt-mob-bez-proverki-rc b88-zakryt-mob-otkaz: закрытие mob: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st83-zakryt-net-lista-bez-cepochki VХOD b89-zakryt-net-lista-roditel-ssylka RC 1
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b89-zakryt-net-lista-roditel-ssylka: отсутствующий лист: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b89-zakryt-net-lista-roditel-ssylka: отсутствующий лист: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t3\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b89-zakryt-net-lista-roditel-ssylka: отсутствующий лист: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st83-zakryt-net-lista-bez-cepochki VХOD b90-zakryt-net-lista-profil-ssylka RC 1
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b90-zakryt-net-lista-profil-ssylka: отсутствующий лист: rc 0 ≠ 1 (stderr: )
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b90-zakryt-net-lista-profil-ssylka: отсутствующий лист: stdout байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт 0x55, ожидание конец; длины 212/0); факт 'UCHET\tdev-harness\t081\tharness\tLive081\trabochij\tnet_fajla\nUCHET\tdev-harness\t082\tharness\tLive082\trabochij\tnet_fajla\nUCHET\tdev-harness\t084\tharness\tLive084\trabochij\tnet_fajla\nGRP\tharness\t3\t3\nGRP\tmob\t0\t3\nGRP\tback\t0\t3\n' ≠ ожидание ''
+ZAKRYT NABLJUDENIE st83-zakryt-net-lista-bez-cepochki b90-zakryt-net-lista-profil-ssylka: отсутствующий лист: stderr байт-в-байт ≠ ожиданию: первое расхождение на байте 0 (факт конец, ожидание 0xd0; длины 0/100); факт '' ≠ ожидание 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра закрытия не удостоверен\n'
+ZAKRYT STAB st84-closure-old-text VХOD b69-zakryt-katalog-otkaz RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b70-zakryt-bitaja-ssylka-otkaz RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b71-zakryt-pobeg-otkaz RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b72-zakryt-proektnyj-katalog-otkaz RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b81-zakryt-otkaz-snimaet-mutex RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b82-zakryt-bitaja-ssylka-snimaet-mutex RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b83-zakryt-pobeg-snimaet-mutex RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b84-zakryt-proektnyj-otkaz-snimaet-mutex RC 1
+ZAKRYT STAB st84-closure-old-text VХOD b85-zakryt-roditel-snimaet-mutex RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b69-zakryt-katalog-otkaz RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b70-zakryt-bitaja-ssylka-otkaz RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b71-zakryt-pobeg-otkaz RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b72-zakryt-proektnyj-katalog-otkaz RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b81-zakryt-otkaz-snimaet-mutex RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b82-zakryt-bitaja-ssylka-snimaet-mutex RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b83-zakryt-pobeg-snimaet-mutex RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b84-zakryt-proektnyj-otkaz-snimaet-mutex RC 1
+ZAKRYT STAB st85-closure-truncated VХOD b85-zakryt-roditel-snimaet-mutex RC 1
+STABY 211: SVJAZI 126 ZHIVYH 0
