@@ -147,3 +147,4 @@ check:done-round-compat-231-family-selftest	445	1	0
 check:judges-policy-229-family-selftest	960	950	0
 check:ci-family-selftest	92	92	0
 check:zamok-impl-names-233-family-selftest	25	23	0
+check:klass-nahodki-171-family-selftest	110	107	0
