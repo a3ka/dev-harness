@@ -41,6 +41,16 @@ OUTPUTS = {
         'runtime-r0': (b'other stdout\x00\r\n', 'other stderr: мир\n'.encode())
     }
 }
+# Missing-plan usage errors must not be masked by a legacy expression refusal.
+# Each input runs with both absent OUT and an existing sentinel directory.
+PLAN_USAGE = {
+    'no-plan-all-witness-keys': ('--base', '--head', '--evidence'),
+    'empty-plan-all-witness-keys': ('--witness-plan', '--base', '--head', '--evidence'),
+    'no-plan-base-only': ('--base',),
+    'no-plan-head-only': ('--head',),
+    'no-plan-evidence-only': ('--evidence',),
+    'empty-plan-only': ('--witness-plan',)
+}
 CASES = {
     'honest': (0, ''), 'relocated': (0, ''), 'explicit-head': (0, ''),
     **{case: (0, '') for case in OUTPUTS},
@@ -68,10 +78,12 @@ CASES = {
     'duplicate-key': (1, 'witness-plan-invalid'), 'nan': (1, 'witness-plan-invalid'),
     'trailing-json': (1, 'witness-plan-invalid'), 'variable-missing': (1, 'witness-prerequisite-mismatch'),
     'auth-writable': (1, 'witness-prerequisite-mismatch'), 'pg-wrong-version': (1, 'witness-prerequisite-mismatch'),
-    'pg-foreign-head': (1, 'witness-prerequisite-mismatch'), 'source-mutates': (1, 'witness-source-mismatch')
+    'pg-foreign-head': (1, 'witness-prerequisite-mismatch'), 'source-mutates': (1, 'witness-source-mismatch'),
+    **{case: (2, '--witness-plan') for case in PLAN_USAGE}
 }
 # Н-39 executable bindings. Each mutation removes/replaces an existing operation;
 # the honest control is run before every mutation. Never count rc2 as a catch.
+# A tuple binding requires a separate control and catch for EACH named input.
 STABS = {
     'missing-coverage': ('missing-job', "if set(plan['jobs']) != set(doc['jobs']):\n        reject('witness-coverage-mismatch')\n    for name, job in doc['jobs'].items():", "for name, job in ((n, j) for n, j in doc['jobs'].items() if n in plan['jobs']):"),
     'missing-run-coverage': ('missing-run', "if [s['index'] for s in entries] != list(source):", 'if False:'),
@@ -91,7 +103,11 @@ STABS = {
     'empty-stdout-digest': ('output-stdout', "'stdoutSha256': digest(proc.stdout)", "'stdoutSha256': digest(b'')"),
     'empty-stderr-digest': ('output-stderr', "'stderrSha256': digest(proc.stderr)", "'stderrSha256': digest(b'')"),
     'swapped-output-digests': ('output-both', "'stdoutSha256': digest(proc.stdout), 'stderrSha256': digest(proc.stderr)", "'stdoutSha256': digest(proc.stderr), 'stderrSha256': digest(proc.stdout)"),
-    'rc-one': ('honest', 'return 0\n\n\nif __name__', 'return 1\n\n\nif __name__')
+    'rc-one': ('honest', 'return 0\n\n\nif __name__', 'return 1\n\n\nif __name__'),
+    'missing-plan-falls-through': (
+        tuple(PLAN_USAGE),
+        'def main():\n    p = argparse.ArgumentParser()',
+        "def main():\n    if '--witness-plan' not in sys.argv or not sys.argv[sys.argv.index('--witness-plan') + 1]:\n        print('CIPREFLIGHT_OK jobs=1 station=0')\n        return 0\n    p = argparse.ArgumentParser()")
 }
 
 
@@ -286,7 +302,76 @@ sys.stderr.buffer.write(stderr)
     return root, plan_path, contract, plan, doc, child_env, revision_base, head
 
 
+def model_source(base, mutant):
+    source = HERE/'witness_model.py'
+    if mutant:
+        _, old, new = STABS[mutant]
+        text = source.read_text()
+        if text.count(old) != 1:
+            raise RuntimeError('ORACLE_TAMPERED '+mutant)
+        source = put(base, 'witness-mutant.py', text.replace(old, new))
+        for filename in ('witness_canon.json', 'witness.schema.json'):
+            shutil.copyfile(HERE/filename, base/filename)
+    return source
+
+
+def observe_plan_usage(repo, case, model, mutant):
+    parent = Path('/tmp/dev-harness-verify/ci122')
+    parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='witness-usage-', dir=parent) as tmp:
+        base = Path(tmp)
+        root = base/'project'
+        root.mkdir()
+        git(root, 'init', '-q')
+        # A valid old-G2 workflow: falling through really succeeds, rather than
+        # failing on unrelated typed expressions or fixture command prerequisites.
+        put(root, WF, 'name: ci\non: [push]\njobs:\n  local:\n    runs-on: ubuntu-latest\n    steps:\n      - run: "true"\n')
+        commit(root)
+        source = model_source(base, mutant)
+        out = base/'result'
+        values = {'--witness-plan': '', '--base': '0'*40,
+                  '--head': '1'*40, '--evidence': out}
+        cmd = (['python3', source] if model or mutant else ['bash', repo/'scripts/ci_preflight.sh'])
+        cmd += ['--repo', root, '--workflow', WF]
+        for key in PLAN_USAGE[case]:
+            cmd += [key, values[key]]
+        errors, outputs, statuses = [], [], []
+        source_before = (root/WF).read_bytes()
+        refs_before = git(root, 'show-ref')
+        for existing in (False, True):
+            state = 'existing-out' if existing else 'absent-out'
+            if existing:
+                put(out, 'sentinel', 'caller-owned evidence\n')
+            before = {p.relative_to(out): p.read_bytes() for p in out.rglob('*') if p.is_file()}
+            p = run(cmd, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+            statuses.append(p.returncode)
+            outputs.append(state+': '+p.stdout+p.stderr)
+            want, reason = CASES[case]
+            failures = []
+            if p.returncode != want:
+                failures.append('rc=%d want=%d' % (p.returncode, want))
+            if 'CIPREFLIGHT_OK' in p.stdout or 'CIPREFLIGHT_WITNESS_OK' in p.stdout:
+                failures.append('usage-produced-success-marker')
+            if reason not in p.stdout+p.stderr:
+                failures.append('missing-plan-diagnostic')
+            after = {p.relative_to(out): p.read_bytes() for p in out.rglob('*') if p.is_file()}
+            if out.exists() != existing or before != after:
+                failures.append('usage-touched-evidence')
+            if (root/WF).read_bytes() != source_before or git(root, 'show-ref') != refs_before:
+                failures.append('source-mutated')
+            errors += [state+':'+failure for failure in failures]
+        # Any rc2 mutant observation is an invalid catch, as in the other cells.
+        status = 2 if 2 in statuses else statuses[0]
+        return not errors, status, errors, '\n'.join(outputs)
+
+
+def stab_cases(binding):
+    return (binding,) if isinstance(binding, str) else binding
+
+
 def observe(repo, case, model=False, mutant=None):
+    if case in PLAN_USAGE:
+        return observe_plan_usage(repo, case, model, mutant)
     parent = Path('/tmp/dev-harness-verify/ci122')
     parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='witness-',dir=parent) as tmp:
@@ -312,14 +397,7 @@ def observe(repo, case, model=False, mutant=None):
             pointers += ['/jobs/'+name+'/'+k for k in node if k!='steps']
             for i,step in enumerate(node['steps']):
                 pointers += ['/jobs/'+name+'/steps/'+str(i)+'/'+k for k in step if k!='run']
-        source = HERE/'witness_model.py'
-        if mutant:
-            _, old, new = STABS[mutant]
-            text = source.read_text()
-            if text.count(old) != 1: raise RuntimeError('ORACLE_TAMPERED '+mutant)
-            source = put(base,'witness-mutant.py',text.replace(old,new))
-            for filename in ('witness_canon.json','witness.schema.json'):
-                shutil.copyfile(HERE/filename,base/filename)
+        source = model_source(base, mutant)
         if case == 'legacy-token':
             legacy = HERE/'model/ci_preflight.sh' if model else repo/'scripts/ci_preflight.sh'
             cmd = ['bash',legacy,'--repo',root,'--workflow',WF,'--job','backend']
@@ -391,18 +469,22 @@ def main():
         return 0
     if args.stabs:
         caught=0
-        for mutant,(case,_,_) in STABS.items():
-            control=observe(args.repo,case,model=True)
-            if not control[0]:
-                print('WITNESS122 INVALID_CONTROL '+mutant+' '+repr(control[2:]))
-                return 2
-            observation=observe(args.repo,case,model=True,mutant=mutant)
-            ok=not observation[0] and observation[1] != 2
-            print('WITNESS122 STAB %s case=%s caught=%s errors=%s'%(mutant,case,ok,observation[2]))
-            caught+=ok
+        for mutant,(binding,_,_) in STABS.items():
+            catches = []
+            for case in stab_cases(binding):
+                control=observe(args.repo,case,model=True)
+                if not control[0]:
+                    print('WITNESS122 INVALID_CONTROL '+mutant+' '+repr(control[2:]))
+                    return 2
+                observation=observe(args.repo,case,model=True,mutant=mutant)
+                ok=not observation[0] and observation[1] != 2
+                print('WITNESS122 STAB %s case=%s caught=%s errors=%s'%(mutant,case,ok,observation[2]))
+                catches.append(ok)
+            caught+=bool(catches) and all(catches)
         print('WITNESS122 STABS=%d CAUGHT=%d'%(len(STABS),caught))
         return int(caught!=len(STABS))
-    cases=[args.case or STABS[args.mutant][0]] if args.mutant else [args.case] if args.case else list(CASES)
+    cases=([args.case] if args.case else list(stab_cases(STABS[args.mutant][0]))
+           if args.mutant else list(CASES))
     green=0
     for case in cases:
         ok,rc,errors,output=observe(args.repo,case,args.model,mutant=args.mutant)
