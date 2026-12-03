@@ -385,6 +385,29 @@ NEXT_ID_LIB=1
 . "$SELF_DIR/next_id.sh"
 # shellcheck disable=SC1091
 . "$SELF_DIR/lib_registry.sh"
+# ШОВ ОКНА ПРИНЯТОЙ ИСТОРИИ (контракт 236, Б5/Б6): полномочный owner-импорт
+# освобождает пару «коммит-путь» — тем же швом, что и окно потребителей
+# (delivery_window/delivery_import в scripts/lib_zones.sh). Второй читатель
+# основания запрещён: отключение шва лишает полномочного импорта оба режима
+# устава (быстрый и --oracle) и окно потребителей.
+#
+# БАРЬЕР СКОПИРОВАН БЕЗ БИБЛИОТЕКИ ОКНА (те же пробы, что и для lib_owner.sh
+# выше): без библиотеки основания импорта нет — пара не освобождается.
+if [ -f "$SELF_DIR/lib_zones.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$SELF_DIR/lib_zones.sh"
+  # lib_zones.sh снимает `set -e` своим `set -uo pipefail` — возвращаем флаг,
+  # чтобы поведение импортирующих (check_zones, check_contract_frozen,
+  # check_staged, pre-push) не изменилось.
+  set -e
+else
+  delivery_main_sha()     { return 2; }
+  delivery_main_cached()  { return 2; }
+  delivery_window()       { return 2; }
+  delivery_import()       { return 1; }
+  delivery_import_pair()  { return 1; }
+  delivery_identity_exempt_sha() { return 1; }
+fi
 # Общая грамматика `--incr <кеш>` (контракт 083, инв. 6) — один источник
 # для всех четырёх чеков. INCR_NAME обязан быть задан ДО source.
 INCR_NAME=check_charter
@@ -543,6 +566,25 @@ razreshil() {  # <коммит> <путь> → 0, если разрешение 
   # chistyj_merge_nositelja выше). Любой лишний байт — прежний суд ниже.
   if [ "$p" = "registry/owner-overrides.tsv" ] && [ -z "${_chm_vnutri:-}" ] && chistyj_merge_nositelja "$c"; then
     return 0
+  fi
+
+  # ── ПОЛНОМОЧНЫЙ OWNER-ИМПОРТ (контракт 236, Б3/Б6) ──
+  # Пара (коммит, путь) может быть привезена полномочной owner-поставкой:
+  # поставка в ЖИВОМ main, принёсшая этот коммит, и строка разрешения в теле
+  # поставки называет ЭТОТ ЖЕ путь. Основание — ОДИН шов (delivery_import из
+  # scripts/lib_zones.sh); обход шва запрещён.
+  #
+  # Неизвестное основание (rc 2 — remote/объект недоступен) — НЕ освобождение:
+  # суд продолжается прежней грамматикой (пара без санкции остаётся без
+  # санкции). Освобождение даёт только rc 0.
+  if [ "${DELIVERY_IMPORT_INNER:-0}" != "1" ]; then
+    # ОСНОВАНИЕ — БЕЗ ПОДСТАНОВКИ: `delivery_main="$(delivery_main_cached …)"`
+    # исполнил бы функцию в ПОДОБОЛОЧКЕ, где запись кеша теряется, и тогда
+    # основание добывалось бы заново на КАЖДУЮ пару (коммит, путь) — тот же
+    # класс Н-126, что и в окне зон (delivery_import_pair в lib_zones.sh).
+    if delivery_main_cached "$ROOT" >/dev/null; then
+      delivery_import "$ROOT" "$c" "$p" "$DELIVERY_MAIN" && return 0 || :
+    fi
   fi
 
   # ── НОСИТЕЛЬ ПОЛНОМОЧИЯ НЕ САМОАМНИСТИЯЕТСЯ (контракт 228, И5) ──
