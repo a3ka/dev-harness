@@ -2,6 +2,74 @@
 
 B = d77bdea2e0ac2ed612d7e80da853e90624b768e1. Production не изменён. W = bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh. Все двери строго последовательно. TMPDIR назначен абсолютным путём собственной копии, GIT_AUTHOR/COMMITTER_* сняты. Для синтаксиса VALIDATE_STD_SHELLCHECK указывает на shellcheck 0.11.0, sha256 сверяет scripts/validate_std.sh. Таблица ниже — исполняемая декларация ожидаемых rc; статус полного листа даёт только check_sdacha --run.
 
+## Совместимость с принятой историей 236
+
+База ремонта C = `2edf931db5bb3986c554e03aa6da735042485b75` (main+236). Только фикстуры этой семьи; production и frozen-контракт не менялись. Ниже старые разделы сохранены как исторические измерения до реализации 178; действующая дверь Repo судит уже реализованный production и ожидает rc0.
+
+Независимые прогоны ДО ремонта, строго последовательно, TMPDIR внутри своей копии:
+
+| Команда W | rc | секунды | предметный итог |
+|---|---:|---:|---|
+| --repo . | 1 | 3.46 | КЛЕТКИ 11 КРАСНЫХ 10 |
+| --model | 0 | 55.28 | КЛЕТКИ 11 КРАСНЫХ 0 |
+| --stabs | 0 | 147.46 | СТАБЫ 4 ЖИВЫХ 0 |
+| --catalog | 0 | 0.06 | 11 клеток, 4 связи LINKS |
+| --sintaksis | 0 | 0.11 | pinned shellcheck 0.11.0 |
+
+Причина всех десяти красных клеток одна и измерена отдельным настоящим CLI-вызовом: `check_consumers.sh:211: delivery_main_sha: command not found`, затем `:227: delivery_window: command not found` и «потребители 116: список судимых коммитов окна недоступен». install копировал lib_zones из B до 236. Поэтому large-start/large-middle/short-middle/large-end/tree-valid/registrar имели неверный rc1 и calls_delta=0; missing/malformed/tree-required имели rc1, но чужую причину и calls_delta=0; empty-window ошибочно давала rc1. window-unavailable оставалась зелёной, потому что её намеренно повреждённая frozen-ref приводила к правильному именованному отказу ещё до вызова отсутствующей delivery_window. Зелёные старые --model/--stabs проверяли до-236 модель и не свидетельствовали о совместимости.
+
+Модель, мутации и lib_registry/lib_zones теперь берутся из неизменяемого C, а не из рабочего production или старого B. Якоря OLD_BODY/OLD_TREE относятся только к двум SIGPIPE-операциям и остаются применимы; якорей подмены старого rev-list в фактическом probe.py не было. Именно новая версия lib_zones определяет обе window-функции. Дополнительные файлы для этих миров не нужны: next_id — условная необязательная зависимость непрофильного toy, check_charter вызывается только для owner-merge, которых здесь нет. Исторический B сохранён для диагностики и прежнего C5.
+
+Каждый основной мир имеет отдельный bare-origin, построенный до субъекта, с main на исходном base-коммите и собственными объектами. Поэтому live origin/main доступен, но принятых merge-поставок нет; window 236 возвращает прежнее полное draft-окно. Ни один rc, именованная причина, число вызовов или повторов клетки не изменён. В частности, empty-window сохраняет rc0/calls_delta=0, registrar — rc0/calls_delta=1, window-unavailable — rc1/«список судимых коммитов окна недоступен»/calls_delta=0. Ожидания по-прежнему сняты до субъекта в память.
+
+Измерено ПОСЛЕ ремонта на C, теми же независимыми командами:
+
+| Команда W | rc | секунды | предметный итог |
+|---|---:|---:|---|
+| --repo . | 0 | 63.98 | КЛЕТКИ 11 КРАСНЫХ 0 |
+| --model | 0 | 64.73 | КЛЕТКИ 11 КРАСНЫХ 0 |
+| --stabs | 0 | 166.28 | СТАБЫ 4 ЖИВЫХ 0 |
+| --catalog | 0 | 0.05 | 11 клеток, 4 связи LINKS |
+| --sintaksis | 0 | 0.10 | pinned shellcheck 0.11.0 |
+| --repo с check_consumers.sh из f021b3375~1 | 1 | 64.09 | КЛЕТКИ 11 КРАСНЫХ 3 |
+
+У исправленного --repo и --model large-start/large-middle имеют по 20 rc0 и calls_delta=20. Числа каталога/мутаций/связей не менялись: 11/4/4. Все четыре мутации красны только на своей цели, честный сосед зелён: body-early-close → large-middle, tree-early-close → tree-required, remove-census → missing, end-only → short-middle. EXISTING_C5 rc0 на модели / rc1 без census; оба честных эквивалента — по 7 клеток, 0 красных.
+
+Исторический контроль извлечён до субъекта командой `git show f021b3375~1:scripts/check_consumers.sh` в отдельный scratch-каталог scripts/ и передан W --repo. Красны ровно large-start/large-middle (по 20 rc1, calls_delta=20) и tree-required (ошибочный rc0, calls_delta=1); остальные клетки зелены. Значит барьер снова различает SIGPIPE-инверсию, а не ранний отказ отсутствующей библиотеки. Ожидания клеток не менялись; изменена только строка исполняемой двери Red-before → Repo с rc0, как уже предписывал раздел «CI и исполнение после freeze».
+
+`SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400 bash scripts/check_sdacha.sh . contracts/178-sigpipe-check-consumers.md --run` → rc0, 596.93 с; дословный итог: «СДАЧА: лист зелёный (двери=14 карта=17/17 дельта=2)». Это один последовательный запуск всей двери, включая Diagnostic, First-line, Regression/Regression-model, Context, Precision, Spec, Provodka и Precritic.
+
+### Соседство lane l5 на C
+
+Каждый ключ исполнен отдельно точной командой колонки 4 своей step-строки registry/ci-steps.tsv; порядок ключей взят из job ci/lane l5 в ci.yml. Прогоны последовательные, TMPDIR внутри своей копии; красные ключи не останавливали измерение следующих.
+
+| ключ | rc | секунды |
+|---|---:|---:|
+| check:okna-istorii-236-family-selftest | 0 | 346.00 |
+| check:charter-tekst-do-tega-210-family-selftest | 0 | 169.28 |
+| check:sharing-family-selftest | 1 | 70.49 |
+| check:incr-pustoe-okno-217-family-selftest | 0 | 51.06 |
+| check:nul-istochnika-153-stabs-family-selftest | 0 | 87.07 |
+| check:podkljuchenie-112-family-selftest | 0 | 52.37 |
+| check:sdacha-193-family-selftest | 0 | 341.30 |
+| check:fix-090-orch-peak-home-family-selftest | 1 | 49.29 |
+| check:karta-vyzova-204-family-selftest | 0 | 15.87 |
+| check:door-bugfix-family-selftest | 1 | 25.34 |
+| check:make_task-166-family-selftest | 0 | 15.76 |
+| check:pre_judge-172-family-selftest | 0 | 11.71 |
+| check:precision-gate-043 | 0 | 22.72 |
+| check:okno-zamorozki-200-family-selftest | 0 | 6.75 |
+| check:sud-model-173-family-selftest | 0 | 4.69 |
+| check:ops-server-family-selftest | 0 | 4.48 |
+
+Находки вне зоны (не исправлялись и не перепрогонялись):
+
+- 058/sharing: честная часть 1 из 16, к1–к15 красные; к4/k9 сообщают об отсутствии project home/.omp/profiles/dev/agent/agent.db. Стабы и диффпробы — 9/9. Причина отсутствия файла этим измерением не установлена.
+- 090/fix-orch-peak-home: red_hermetic_no_real_sessions.sh rc1, именованный отказ «герметичность нарушена: НОВЫЕ/ИЗМЕНИВШЕЕСЯ пути под множеством чтения реального orch-peak во время прогона»; в списке живые session-jsonl ведущей сессии и Implementer235u. Чужие живые файлы не трогались.
+- 080/door-bugfix: стаб-s1 не различён, stab_rc=0 clean_rc=0; итог стабы 8/9, диффпробы 9/9, честная часть 31/31.
+
+Все запрошенные режимы 178, исторический контроль, дверь листа и соседние ключи измерены. Красного в 178 не осталось; общий lane l5 на станции не зелёный из-за перечисленных чужих ключей. Изменений ожиданий клеток нет.
+
 ## Исправление Crit178a — фактическая сдача
 
 Добавлена только large-start: census буквально первая строка крупного тела, живая ПОТРЕБИТЕЛЬ-проба после тела; 20 повторов. Прежние десять клеток и четыре LINKS сохранены. Теперь каталог: large-start, large-middle, short-middle, large-end, missing, malformed, tree-required, tree-valid, empty-window, registrar, window-unavailable.
@@ -68,7 +136,7 @@ exit=0
 - Syntax · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --catalog · 0 · 0
 - Diagnostic · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --diagnose · 0 · 0
-- Red-before · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --repo . · 1 · 1
+- Repo · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --repo . · 0 · 0
 - Model · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --stabs · 0 · 0
 - First-line · bash fixtures/workshop_project/potreb_census_sigpipe_178/red_potreb_census_sigpipe_178.sh --first-line · 0 · 0
@@ -117,3 +185,5 @@ Crit178a: origin/wip/178/critic@f105a50c49c5812bc4d6b8c4b56194541ac86824, verdic
 Ненумерованное наблюдение: старый совет А-111 о безопасности builtin printf после capture неверен на больших данных; получено 20/20 PIPESTATUS=141 0 и ложный отказ настоящего CLI. Цена — отдельная диагностика обоих направлений (false reject и fail-open). Закрытие конструкции в этой семье — прямой ввод или полное дочитывание плюс красный крупный серединный вход. Общий NABLIUDENIA_ARCHITECT.md вне зоны, на wip не изменён; запись А-NN возможна только коммитом main оркестратора.
 
 Наблюдение по исправительному кругу: каталог называл положение census, но общий префикс ПОТРЕБИТЕЛЬ смещал каждую «начальную» строку на вторую. Ловец — Crit178a, цена — один исправительный круг. Закрыто literal-first входом при сохранённой живой пробе и адресным мутантом пропуска первой строки; main-журнал остаётся вне зоны и на wip не правится.
+
+Наблюдение по совместимости 178/236: неизменяемый снимок модели без синхронного снимка библиотек давал зелёные --model/--stabs при десяти ложных красных живого --repo. Цена измерена выше независимыми режимами; причина — старая lib_zones без двух новых функций. Закрыто единым COMPAT_BASE для модели и обеих библиотек, отдельным контролируемым origin каждого мира и красным историческим production-контролем. Новая запись main-журнала остаётся за оркестратором: общий NABLIUDENIA_ARCHITECT.md вне зоны, на wip не изменён.

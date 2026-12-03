@@ -13,6 +13,8 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = 'd77bdea2e0ac2ed612d7e80da853e90624b768e1'
+# Accepted main+236 snapshot: keep model and its libraries coherent and immutable.
+COMPAT_BASE = '2edf931db5bb3986c554e03aa6da735042485b75'
 CONTRACT = 'contracts/178-test.md'
 CENSUS = 'замер: `cat scripts/consumers.d/*.tsv | wc -l` = 3 census scripts/consumers.d/*.tsv\n'
 PROBE = 'ПОТРЕБИТЕЛЬ fixtures/reader.sh: printf x >> calls\n'
@@ -68,7 +70,7 @@ def replace(text, old, new):
 
 
 def model():
-    return replace(replace(original('scripts/check_consumers.sh'), OLD_BODY, NEW_BODY), OLD_TREE, NEW_TREE)
+    return run(['git', 'show', f'{COMPAT_BASE}:scripts/check_consumers.sh']).stdout
 
 
 def put(root, path, text):
@@ -97,6 +99,14 @@ def world(root, tree=False, touched=True, registrar=False):
             put(root, f'scripts/consumers.d/archive/{i:05d}-' + 'x' * 90, '')
     commit(root, 'base')
     run(['git', 'tag', 'frozen/contracts/178/1'], root)
+    # A separate, controlled origin advertises only the pre-window base. No live
+    # installation refs or network are authorities for these disposable worlds.
+    origin = root.parent / (root.name + '-origin.git')
+    run(['git', 'init', '--bare', '-q', str(origin)])
+    shutil.copytree(root / '.git/objects', origin / 'objects', dirs_exist_ok=True)
+    frozen = run(['git', 'rev-parse', 'HEAD'], root).stdout.strip()
+    run(['git', '--git-dir', str(origin), 'update-ref', 'refs/heads/main', frozen])
+    run(['git', 'remote', 'add', 'origin', str(origin)], root)
     if registrar:
         for writer in ('freeze_contract.sh', 'lib_registry.sh', 'done_contract.sh'):
             put(root, 'scripts/consumers.d/' + writer + '__reader_sh.tsv',
@@ -112,7 +122,10 @@ def install(scratch, subject):
     scripts.mkdir(parents=True)
     put(scripts, 'check_consumers.sh', subject)
     for name in ('lib_registry.sh', 'lib_zones.sh'):
-        put(scripts, name, original('scripts/' + name))
+        # lib_zones now provides delivery_main_sha/delivery_window (236).
+        # next_id is optional for unprofiled worlds; owner-import's charter
+        # parser is unreachable here: the controlled origin has no merges.
+        put(scripts, name, run(['git', 'show', f'{COMPAT_BASE}:scripts/{name}']).stdout)
     return scripts / 'check_consumers.sh'
 
 
