@@ -264,17 +264,20 @@ if [ "$MODE" = 'prepare' ]; then
     [ -r "$_closed_gate" ] || skip 'нет общей двери закрытия предмета'
     # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает преддверие
     # ДО runtime-worktree (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет
-    # преддверие; «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) —
-    # дверь не может ответить ни «закрыт», ни «открыт», а неудостоверенное
-    # НЕ есть отсутствующее (И2, модель угроз): предмет в работу не идёт.
+    # преддверие; «профиль не удостоверен» (PROFIL_NEDOSTUPEN) и «реестр не
+    # удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может ответить ни
+    # «закрыт», ни «открыт», а неудостоверенное НЕ есть отсутствующее
+    # (И1/И2, модель угроз): предмет в работу не идёт.
     # Прежние отказы (ветка/состояние/OBJECT) по открытым номерам остаются в
     # силе (И6). Прочие ответы (дверь сломана) — fail-closed.
     _closed_rc=0
     _closed_out="$(bash "$_closed_gate" --repo "$R" --subject "$_closed_n" 2>&1)" || _closed_rc=$?
     _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+    # Префикс кода ответа (1:) — у КАЖДОЙ альтернативы отдельно: в case список
+    # «a|b|c» префикс относится только к первой альтернативе.
     case "${_closed_rc}:$_closed_line" in
       0:*) ;;
-      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+      1:'ОТКАЗ: PROFIL_NEDOSTUPEN:'*|1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
       *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
     esac
   fi

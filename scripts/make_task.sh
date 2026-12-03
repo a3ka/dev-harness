@@ -340,117 +340,19 @@ _MT_ERR_FILE="$(mktemp 2>/dev/null || echo /tmp/mt_err.$$.$RANDOM)"
 # временный файл текста контракта — иначе дверь оставляет мусор в /tmp.
 trap '[ -n "${_CW_PLACEHOLDER:-}" ] && [ -e "$REPO/$_CW_PLACEHOLDER" ] && rm -f "$REPO/$_CW_PLACEHOLDER"; rm -f "${_MT_ERR_FILE:-}"; rm -f "${_A187_FILE:-}"; if [ -n "${_NPM_ERR_FILE:-}" ]; then rm -f "$_NPM_ERR_FILE"; fi; if [ -n "${ARCH187_MODEL_TMP:-}" ]; then rm -rf "$ARCH187_MODEL_TMP"; fi' EXIT
 
-# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): пак задания по
-# закрытому предмету не собирается. Проверка идёт ДО трассы, до сверок
-# профиля/слоя, ДО пака, манифеста и контекста: отказ не оставляет ни одного
-# байта состояния (placeholder ci.workflow убирает ловушка EXIT).
-# Общая дверь — та же, что у прочих входов (scripts/check_closed_subject.sh);
-# своего читателя сборщик не заводит. Сведения о закрытии берутся из СВОЕГО
-# репозитория (--repo), не из установки и не из чужого проекта.
-# Номер вне грамматики [0-9]{3} — не адресация закрытого предмета: прежний
-# отказ грамматики номера (ниже) сохраняется, неконформная адресация прежних
-# отказов не меняет.
-#
-# ПОСЛЕДОВАТЕЛЬНОСТЬ: placeholder'а ci.workflow — ДО допуска, потому что дверь
-# закрытия читает реестр ТОТ ЖЕ резолвером (next_id.sh → profile_resolver.sh),
-# а резолвер требует на диске объявленный ci.workflow. Без placeholder'а профиль
-# проекта без CI-файла не резолвится → реестр неудостоверен → ложный
-# fail-closed (toy-мир семьи 095 объявляет ci.yml и не имеет его на диске —
-# пак там обязан строиться). С placeholder'ом дверь судит тот же профиль тем же
-# резолвером, что и сам сборщик, — вердикт реестра не расходится с вердиктом
-# пака; сам placeholder снимает ловушка EXIT.
-if [ -n "$CONTRACT" ]; then
-  if [[ "$CONTRACT" =~ ^[0-9]{3}$ ]]; then
-    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
-    # (сборщик запущен копией вне своей scripts/) — сосед берётся из
-    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
-    # нечем проверить (rc 2), а не тихий пропуск.
-    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
-    if [ ! -r "$_closed_gate" ]; then
-      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
-      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
-        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
-    fi
-    [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
-    # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает сборку ДО
-    # эффекта (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет сборку пака;
-    # «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может
-    # ответить ни «закрыт», ни «открыт», а неудостоверенное НЕ есть
-    # отсутствующее (И2, модель угроз): предмет в работу не идёт. Прежние
-    # отказы (профиль, пак, дуал-контроль) по открытым номерам остаются в
-    # силе (И6) — их не обходит ни этот отказ, ни пропуск двери.
-    # Прочие ответы (дверь сломана) — fail-closed.
-    _closed_rc=0
-    _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
-    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
-    case "${_closed_rc}:$_closed_line" in
-      0:*) ;;
-      1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
-      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
-    esac
-  fi
-fi
-
 # КОНТРАКТ 103 (Решение 1) / 996: пути — ЕДИНЫЙ вызов `project_paths_resolve`
-# (живёт в next_id.sh). Ранний вызов — ТОЛЕРАНТНЫЙ (136, И-7/НАБЛ-П5): его
-# результат нужен ТОЛЬКО дефолту трассы 136 (<workflowPaths.registry> профиля).
-# Отказ резолвера здесь НЕ роняет дверь (toy-мир 095: ci.workflow ещё не
-# создан placeholder'ом ниже) — дефолт трассы не применяется, дальше прежние
-# отказы дословно; СТРОГИЙ вызов `|| die "workflowPaths вне репо"` — на
-# старом месте, после placeholder/profile_resolver. Второго резолвера и
-# конкатенаций `$REPO_ABS/$STATE` нет: ранний и строгий вызовы — один и тот
-# же project_paths_resolve.
+# (живёт в next_id.sh). Два вызова — один и тот же project_paths_resolve:
+# СТРОГИЙ (ниже, после placeholder/profile_resolver) даёт пути пака и
+# отказывает «workflowPaths вне репо»; МЯГКИЙ (в блоке трассы, который по
+# [235 v2] стоит после closure-допуска) нужен ТОЛЬКО дефолту трассы 136
+# (<workflowPaths.registry> профиля), и отказ резолвера там НЕ роняет дверь —
+# дефолт трассы не применяется, дальше прежние отказы дословно. Второго
+# резолвера и конкатенаций `$REPO_ABS/$STATE` нет.
 NEXT_ID_LIB=1
 # shellcheck disable=SC1091
 . "$(cd "$(dirname "$0")" && pwd)/next_id.sh"
 [ "$(type -t project_paths_resolve)" = "function" ] \
   || die "next_id.sh без project_paths_resolve"
-TRACE_LINE=""; AUTHOR_MODEL=""
-if [ "$PRINT_CONTEXT" -ne 1 ]; then
-# 136 (НАБЛ-П5): проектный режим — трасса по умолчанию
-# <workflowPaths.registry>/trace.tsv профиля (сеет дверь; путь — из ЕДИНОГО
-# project_paths_resolve мягким ранним вызовом, не вторая конкатенация);
-# явный --model-trace переопределяет. Вне проекта (резолвер отказал или
-# файла нет) — прежний отказ дословно.
-#
-# КОНТРАКТ 169: ЯВНЫЙ --model-trace и незаданный аргумент — РАЗНЫЕ входы.
-# Явный аргумент — ПУТЬ к TSV-файлу трассы (роль TAB модель TAB allowed|denied):
-# строка модели или несуществующий путь отказывают НОВЫМ диагнозом, и проектный
-# fallback их НЕ маскирует (подложенный <registry>/trace.tsv не превращает
-# ошибочный явный аргумент в успех). Незаданный аргумент — проектный fallback
-# 136; трассы нет нигде — прежний отказ 095 дословно.
-if [ "$TRACE_EXPLICIT" = "1" ]; then
-  [ -f "$TRACE" ] || die "--model-trace ожидает путь к TSV-файлу трассы (роль<TAB>модель<TAB>allowed); в проектном корне аргумент можно опустить — берётся <registry>/trace.tsv"
-else
-  if [ -z "$TRACE" ]; then
-    _PP_JSON="$(project_paths_resolve "$REPO_ABS" 2>/dev/null)" || _PP_JSON=""
-    if [ -n "$_PP_JSON" ] && [ -f "$(printf '%s' "$_PP_JSON" | jq -r '.registry')/trace.tsv" ]; then
-      TRACE="$(printf '%s' "$_PP_JSON" | jq -r '.registry')/trace.tsv"
-    fi
-    unset _PP_JSON
-  fi
-  [ -n "$TRACE" ] || die "нет свидетельства модели: $ROLE"
-fi
-  while IFS="$TAB" read -r r m fb; do
-    [ -z "${r:-}" ] && continue
-    case "$fb" in allowed|denied) ;; *) die "трасса: грамматика" ;; esac
-    # И-20: строка трассы ищется по ФИЗИЧЕСКОЙ роли (implementer-glm — своя
-    # строка); семейная строка implementer её НЕ заменяет. То же и для следа
-    # автора: имя физическое.
-    if [ "$r" = "$ROLE" ]; then TRACE_LINE="TRACE: role=$r model=$m fallback=$fb"; fi
-    [ -n "$AUTHOR_ROLE" ] && [ "$r" = "$AUTHOR_ROLE" ] && AUTHOR_MODEL="$m"
-  done < "$TRACE"
-  [ -n "$TRACE_LINE" ] || die "свидетельство не той роли: $ROLE"
-fi
-
-# КОНТРАКТ 166: выбор модели роли не зависит от модели, провайдера и семейства
-# автора или другого судьи — совпадение моделей не причина отказа (слово
-# владельца 2026-11-07). Обязательным остаётся авторский след трассы (протокол
-# 095): без свидетельства автора пак не строится.
-if [ "$ROLE" = "reviewer" ] || [ "$ROLE" = "critic" ]; then
-  [ -n "$AUTHOR_MODEL" ] || die "свидетельство не той роли: $AUTHOR_ROLE"
-fi
-
 # И-14: настоящий профиль — ДВА слоя 054 + contextPack контекстных ключей.
 # Контракт 095 (Решение 1): profile_resolver.sh — единственный источник
 # merge-логики. profile_resolver.sh требует (а) HARNESS_PROJECT_LAYER_ROOT
@@ -658,10 +560,70 @@ NEXT_ID_LIB=1
   || die "next_id.sh без project_paths_resolve"
 # СТРОГИЙ вызов резолвера (старое место, как на origin/main — после
 # placeholder ci.workflow и profile_resolver): rc 1 → отказ двери ДО
-# построения PROJECT. Ранний мягкий вызов выше — тот же
+# построения PROJECT. Мягкий вызов трассы (ниже) — тот же
 # project_paths_resolve, его результат живёт только в дефолте трассы 136.
 _PP_JSON="$(project_paths_resolve "$REPO_ABS")" \
   || die "workflowPaths вне репо"
+
+# [235 v2] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN» v2, И1/И4/И6): пак
+# задания по закрытому предмету не собирается. Допуск стоит ПОСЛЕ прежней
+# проверки профиля (profile_resolver, кап пака) и строгой проверки
+# workflowPaths: при нескольких дефектах профиль/слой/конфиг диагностируется
+# ПЕРВЫМ (И6), прежние профильные отказы сохраняют свой диагноз и rc
+# (016/023/095/161) — closure-отказ их не заслоняет. До трассы, пака,
+# манифеста и контекста: отказ не оставляет ни одного байта состояния
+# (placeholder ci.workflow убирает ловушка EXIT).
+# Общая дверь — та же, что у прочих входов (scripts/check_closed_subject.sh);
+# своего читателя сборщик не заводит. Сведения о закрытии берутся из СВОЕГО
+# репозитория (--repo), не из установки и не из чужого проекта.
+# Номер вне грамматики [0-9]{3} — не адресация закрытого предмета: прежний
+# отказ грамматики номера сохраняется, неконформная адресация прежних отказов
+# не меняет.
+#
+# ПОСЛЕДОВАТЕЛЬНОСТЬ: placeholder'а ci.workflow — ДО допуска, потому что дверь
+# закрытия читает реестр ТОТ ЖЕ резолвером (next_id.sh → profile_resolver.sh),
+# а резолвер требует на диске объявленный ci.workflow. Без placeholder'а профиль
+# проекта без CI-файла не резолвится → реестр неудостоверен → ложный
+# fail-closed (toy-мир семьи 095 объявляет ci.yml и не имеет его на диске —
+# пак там обязан строиться). С placeholder'ом дверь судит тот же профиль тем же
+# резолвером, что и сам сборщик, — вердикт реестра не расходится с вердиктом
+# пака; сам placeholder снимает ловушка EXIT.
+if [ -n "$CONTRACT" ]; then
+  if [[ "$CONTRACT" =~ ^[0-9]{3}$ ]]; then
+    # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+    # (сборщик запущен копией вне своей scripts/) — сосед берётся из
+    # репозитория рабочего каталога, как у соседа next_id.sh. Соседа нет —
+    # нечем проверить (rc 2), а не тихий пропуск.
+    _closed_gate="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)/check_closed_subject.sh"
+    if [ ! -r "$_closed_gate" ]; then
+      _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+      [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+        && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+    fi
+    [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+    # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает сборку ДО
+    # эффекта (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет сборку пака;
+    # «профиль не удостоверен» (PROFIL_NEDOSTUPEN) и «реестр не удостоверен»
+    # (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не может ответить ни «закрыт», ни
+    # «открыт», а неудостоверенное НЕ есть отсутствующее (И1/И2, модель
+    # угроз): предмет в работу не идёт. Прежние отказы (профиль, пак,
+    # дуал-контроль) по открытым номерам остаются в силе (И6) — их не обходит
+    # ни этот отказ, ни пропуск двери.
+    # Прочие ответы (дверь сломана) — fail-closed.
+    _closed_rc=0
+    _closed_out="$(bash "$_closed_gate" --repo "$REPO_ABS" --subject "$CONTRACT" 2>&1)" || _closed_rc=$?
+    _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+    # Префикс кода ответа (1:) — у КАЖДОЙ альтернативы отдельно: в case список
+    # «a|b|c» префикс относится только к первой альтернативе, и без своего
+    # «1:» вторая/третья не отличила бы отказ двери от её успеха.
+    case "${_closed_rc}:$_closed_line" in
+      0:*) ;;
+      1:'ОТКАЗ: PROFIL_NEDOSTUPEN:'*|1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+      *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+    esac
+  fi
+fi
+
 WP_C="$(printf '%s' "$_PP_JSON" | jq -r '.contracts')"
 WP_V="$(printf '%s' "$_PP_JSON" | jq -r '.verdicts')"
 WP_G="$(printf '%s' "$_PP_JSON" | jq -r '.registry')"
@@ -675,6 +637,55 @@ WP_G_REL="${WP_G#"$REPO_ABS"/}"
 WP_F_REL="${WP_F#"$REPO_ABS"/}"
 WP_SC="$(printf '%s' "$_PP_JSON" | jq -c '.sourceCanon')"
 unset _PP_JSON
+# [235 v2] ТРАССА — ПОСЛЕ профиля, строгих workflowPaths и closure-допуска
+# (И4: «прежняя проверка профиля и строгая workflowPaths исполняются до
+# closure, трасса/пак/манифест — после»). Смысл прежний: свидетельство модели
+# роли читается ДО пака, и его отсутствие — прежний отказ 095.
+TRACE_LINE=""; AUTHOR_MODEL=""
+if [ "$PRINT_CONTEXT" -ne 1 ]; then
+# 136 (НАБЛ-П5): проектный режим — трасса по умолчанию
+# <workflowPaths.registry>/trace.tsv профиля (сеет дверь; путь — из ЕДИНОГО
+# project_paths_resolve мягким вызовом, не вторая конкатенация);
+# явный --model-trace переопределяет. Вне проекта (резолвер отказал или
+# файла нет) — прежний отказ дословно.
+#
+# КОНТРАКТ 169: ЯВНЫЙ --model-trace и незаданный аргумент — РАЗНЫЕ входы.
+# Явный аргумент — ПУТЬ к TSV-файлу трассы (роль<TAB>модель<TAB>allowed|denied):
+# строка модели или несуществующий путь отказывают НОВЫМ диагнозом, и проектный
+# fallback их НЕ маскирует (подложенный <registry>/trace.tsv не превращает
+# ошибочный явный аргумент в успех). Незаданный аргумент — проектный fallback
+# 136; трассы нет нигде — прежний отказ 095 дословно.
+if [ "$TRACE_EXPLICIT" = "1" ]; then
+  [ -f "$TRACE" ] || die "--model-trace ожидает путь к TSV-файлу трассы (роль<TAB>модель<TAB>allowed); в проектном корне аргумент можно опустить — берётся <registry>/trace.tsv"
+else
+  if [ -z "$TRACE" ]; then
+    _PP_JSON="$(project_paths_resolve "$REPO_ABS" 2>/dev/null)" || _PP_JSON=""
+    if [ -n "$_PP_JSON" ] && [ -f "$(printf '%s' "$_PP_JSON" | jq -r '.registry')/trace.tsv" ]; then
+      TRACE="$(printf '%s' "$_PP_JSON" | jq -r '.registry')/trace.tsv"
+    fi
+    unset _PP_JSON
+  fi
+  [ -n "$TRACE" ] || die "нет свидетельства модели: $ROLE"
+fi
+  while IFS="$TAB" read -r r m fb; do
+    [ -z "${r:-}" ] && continue
+    case "$fb" in allowed|denied) ;; *) die "трасса: грамматика" ;; esac
+    # И-20: строка трассы ищется по ФИЗИЧЕСКОЙ роли (implementer-glm — своя
+    # строка); семейная строка implementer её НЕ заменяет. То же и для следа
+    # автора: имя физическое.
+    if [ "$r" = "$ROLE" ]; then TRACE_LINE="TRACE: role=$r model=$m fallback=$fb"; fi
+    [ -n "$AUTHOR_ROLE" ] && [ "$r" = "$AUTHOR_ROLE" ] && AUTHOR_MODEL="$m"
+  done < "$TRACE"
+  [ -n "$TRACE_LINE" ] || die "свидетельство не той роли: $ROLE"
+fi
+
+# КОНТРАКТ 166: выбор модели роли не зависит от модели, провайдера и семейства
+# автора или другого судьи — совпадение моделей не причина отказа (слово
+# владельца 2026-11-07). Обязательным остаётся авторский след трассы (протокол
+# 095): без свидетельства автора пак не строится.
+if [ "$ROLE" = "reviewer" ] || [ "$ROLE" = "critic" ]; then
+  [ -n "$AUTHOR_MODEL" ] || die "свидетельство не той роли: $AUTHOR_ROLE"
+fi
 WP_VERDICT_SUFFIX=""
 case "$ROLE" in
   critic)     WP_VERDICT_SUFFIX="critic" ;;
