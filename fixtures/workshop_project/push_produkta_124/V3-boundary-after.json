@@ -1,0 +1,73 @@
+[
+  {
+    "name": "v3-current-production",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 55.44,
+    "stdout": "CELL first OK\nCELL repeat OK\nCELL duplicate-branch KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL duplicate-retitled KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL duplicate-page-two KRASNAYA ('RC', 0, 1, 'PR_BEFORE=102 PR_AFTER=103 CREATE=1', '')\nCELL separate-phase OK\nCELL separate-judgement OK\nCELL separate-repository OK\nCELL separate-subject OK\nCELL separate-frozen KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL closed-history OK\nCELL replacement KRASNAYA REPLACEMENT_HISTORY\nCELL replacement-obligations KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL replacement-comment-down KRASNAYA ('RC', 0, 2, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL replacement-close-down KRASNAYA ('RC', 0, 2, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL replacement-resume OK\nCELL replacement-invalid KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL github-down KRASNAYA ('RC', 1, 2, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product ОТКАЗ: PR не создан: gh pr list отказал\\n')\nCELL github-list-down KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-missing KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-malformed KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-object KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-frozen KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-unknown-pr KRASNAYA ('RC', 0, 2, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL reuse-object-drift KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=1 CREATE=0', '')\nCELL concurrent-clones KRASNAYA ('CONCURRENT_RC', [(0, 'push_product ОК: a3ka/Complior-mob work/new 3b39e49e73380f2544e23f2427bbfc00e292f21f PR https://github.com/a3ka/Complior-mob/pull/1 создан\\n', ''), (0, 'push_product ОК: a3ka/Complior-mob work/parallel 3b39e49e73380f2544e23f2427bbfc00e292f21f PR https://github.com/a3ka/Complior-mob/pull/2 создан\\n', '')])\nCELL canonical-json-equivalent OK\nCELL future-local-tags KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-no-file KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-newline KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-duplicate-json KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL identity-misplaced KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL revision-stale KRASNAYA ('RC', 0, 1, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL revision-old-open KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nCELL revision-replacement KRASNAYA REPLACEMENT_HISTORY\nCELL revision-replacement-resume OK\nCELL registry-diverged KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL registry-unreadable KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL registry-missing KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nCELL registry-profile-path OK\nCELL revision-numeric-maximum OK\nCELL revision-old-open-same-branch KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=1 CREATE=0', '')\nCELL foreign-local-tags OK\nKLETKI=43 KRASNYE=30 SEK=55.40\n",
+    "stderr": ""
+  },
+  {
+    "name": "v3-model",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 61.84,
+    "stdout": "CELL first OK\nCELL repeat OK\nCELL duplicate-branch OK\nCELL duplicate-retitled OK\nCELL duplicate-page-two OK\nCELL separate-phase OK\nCELL separate-judgement OK\nCELL separate-repository OK\nCELL separate-subject OK\nCELL separate-frozen OK\nCELL closed-history OK\nCELL replacement OK\nCELL replacement-obligations OK\nCELL replacement-comment-down OK\nCELL replacement-close-down OK\nCELL replacement-resume OK\nCELL replacement-invalid OK\nCELL github-down OK\nCELL github-list-down OK\nCELL identity-missing OK\nCELL identity-malformed OK\nCELL identity-object OK\nCELL identity-frozen OK\nCELL identity-unknown-pr OK\nCELL reuse-object-drift OK\nCELL concurrent-clones OK\nCELL canonical-json-equivalent OK\nCELL future-local-tags OK\nCELL identity-no-file OK\nCELL identity-newline OK\nCELL identity-duplicate-json OK\nCELL identity-misplaced OK\nCELL revision-stale OK\nCELL revision-old-open OK\nCELL revision-replacement OK\nCELL revision-replacement-resume OK\nCELL registry-diverged OK\nCELL registry-unreadable OK\nCELL registry-missing OK\nCELL registry-profile-path OK\nCELL revision-numeric-maximum OK\nCELL revision-old-open-same-branch OK\nCELL foreign-local-tags OK\nKLETKI=43 KRASNYE=0 SEK=61.79\n",
+    "stderr": ""
+  },
+  {
+    "name": "v3-stabs",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--stabs"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 81.5,
+    "stdout": "CELL first OK\nCELL repeat OK\nCELL duplicate-branch OK\nCELL duplicate-retitled OK\nCELL duplicate-page-two OK\nCELL separate-phase OK\nCELL separate-judgement OK\nCELL separate-repository OK\nCELL separate-subject OK\nCELL separate-frozen OK\nCELL closed-history OK\nCELL replacement OK\nCELL replacement-obligations OK\nCELL replacement-comment-down OK\nCELL replacement-close-down OK\nCELL replacement-resume OK\nCELL replacement-invalid OK\nCELL github-down OK\nCELL github-list-down OK\nCELL identity-missing OK\nCELL identity-malformed OK\nCELL identity-object OK\nCELL identity-frozen OK\nCELL identity-unknown-pr OK\nCELL reuse-object-drift OK\nCELL concurrent-clones OK\nCELL canonical-json-equivalent OK\nCELL future-local-tags OK\nCELL identity-no-file OK\nCELL identity-newline OK\nCELL identity-duplicate-json OK\nCELL identity-misplaced OK\nCELL revision-stale OK\nCELL revision-old-open OK\nCELL revision-replacement OK\nCELL revision-replacement-resume OK\nCELL registry-diverged OK\nCELL registry-unreadable OK\nCELL registry-missing OK\nCELL registry-profile-path OK\nCELL revision-numeric-maximum OK\nCELL revision-old-open-same-branch OK\nCELL foreign-local-tags OK\nLINK head-only duplicate-branch POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nLINK subject-only separate-phase POIMAN ('RC', 1, 0, 'PR_BEFORE=1 PR_AFTER=1 CREATE=0', 'push_product ОТКАЗ: PUBLICATION_DUPLICATE\\n')\nLINK allow-stale revision-stale POIMAN ('RC', 0, 1, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nLINK reuse-other-object reuse-object-drift POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=1 CREATE=0', '')\nLINK no-pin identity-object POIMAN ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nLINK implicit-replace duplicate-branch POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nLINK drop-obligations replacement-obligations POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nLINK no-history replacement POIMAN REPLACEMENT_HISTORY\nLINK no-close replacement POIMAN REPLACEMENT_HISTORY\nLINK clone-lock concurrent-clones POIMAN ('CONCURRENT_RC', [(0, 'push_product ОК: a3ka/Complior-mob work/new 7e5f828d6c928b51c0f26aa5764e15a6d7fb67b5 PR https://github.com/a3ka/Complior-mob/pull/2 создан\\n', ''), (0, 'push_product ОК: a3ka/Complior-mob work/parallel 7e5f828d6c928b51c0f26aa5764e15a6d7fb67b5 PR https://github.com/a3ka/Complior-mob/pull/1 создан\\n', '')])\nLINK no-pagination duplicate-page-two POIMAN ('RC', 0, 1, 'PR_BEFORE=102 PR_AFTER=103 CREATE=1', '')\nLINK no-schema identity-newline POIMAN ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nLINK duplicate-json-keys identity-duplicate-json POIMAN ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nLINK ignore-stale-open revision-old-open POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nLINK ignore-registry-vmax registry-diverged POIMAN ('RC', 1, 2, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product ОТКАЗ: PUBLICATION_REVISION_STALE\\n')\nLINK ignore-registry-read registry-unreadable POIMAN ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nLINK first-version revision-numeric-maximum POIMAN ('RC', 2, 0, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_REVISION_DIVERGED\\n')\nLINK lexical-version revision-numeric-maximum POIMAN ('RC', 2, 0, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_REVISION_DIVERGED\\n')\nLINK fixed-registry registry-profile-path POIMAN ('RC', 2, 0, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_REVISION_DIVERGED\\n')\nLINK reuse-stale-branch revision-old-open-same-branch POIMAN ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=1 CREATE=0', '')\nSTABY=20 ZHIVYH=0 SEK=81.15\n",
+    "stderr": ""
+  },
+  {
+    "name": "v3-catalog",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.03,
+    "stdout": "CELL first\nCELL repeat\nCELL duplicate-branch\nCELL duplicate-retitled\nCELL duplicate-page-two\nCELL separate-phase\nCELL separate-judgement\nCELL separate-repository\nCELL separate-subject\nCELL separate-frozen\nCELL closed-history\nCELL replacement\nCELL replacement-obligations\nCELL replacement-comment-down\nCELL replacement-close-down\nCELL replacement-resume\nCELL replacement-invalid\nCELL github-down\nCELL github-list-down\nCELL identity-missing\nCELL identity-malformed\nCELL identity-object\nCELL identity-frozen\nCELL identity-unknown-pr\nCELL reuse-object-drift\nCELL concurrent-clones\nCELL canonical-json-equivalent\nCELL future-local-tags\nCELL identity-no-file\nCELL identity-newline\nCELL identity-duplicate-json\nCELL identity-misplaced\nCELL revision-stale\nCELL revision-old-open\nCELL revision-replacement\nCELL revision-replacement-resume\nCELL registry-diverged\nCELL registry-unreadable\nCELL registry-missing\nCELL registry-profile-path\nCELL revision-numeric-maximum\nCELL revision-old-open-same-branch\nCELL foreign-local-tags\nLINK head-only duplicate-branch\nLINK subject-only separate-phase\nLINK allow-stale revision-stale\nLINK reuse-other-object reuse-object-drift\nLINK no-pin identity-object\nLINK implicit-replace duplicate-branch\nLINK drop-obligations replacement-obligations\nLINK no-history replacement\nLINK no-close replacement\nLINK clone-lock concurrent-clones\nLINK no-pagination duplicate-page-two\nLINK no-schema identity-newline\nLINK duplicate-json-keys identity-duplicate-json\nLINK ignore-stale-open revision-old-open\nLINK ignore-registry-vmax registry-diverged\nLINK ignore-registry-read registry-unreadable\nLINK first-version revision-numeric-maximum\nLINK lexical-version revision-numeric-maximum\nLINK fixed-registry registry-profile-path\nLINK reuse-stale-branch revision-old-open-same-branch\nKLETKI=43 STABY=20 SVYAZI=20\n",
+    "stderr": ""
+  },
+  {
+    "name": "v3-syntax",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.08,
+    "stdout": "SINTAKSIS=0 JSON_SCHEMA=0\n",
+    "stderr": ""
+  }
+]

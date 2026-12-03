@@ -1,0 +1,200 @@
+[
+  {
+    "name": "before---baseline-model-revision-stale",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "revision-stale"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.62,
+    "stdout": "CELL revision-stale KRASNAYA ('RC', 0, 1, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=2.57\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---baseline-model-separate-frozen",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "separate-frozen"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.64,
+    "stdout": "CELL separate-frozen KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=2.59\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---baseline-model-registry-diverged",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "registry-diverged"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.19,
+    "stdout": "CELL registry-diverged KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=2.16\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---baseline-model-registry-unreadable",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "registry-unreadable"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.22,
+    "stdout": "CELL registry-unreadable KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=2.18\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---baseline-model-registry-missing",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "registry-missing"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.02,
+    "stdout": "CELL registry-missing KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.99\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---baseline-model-future-local-tags",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--baseline-model",
+      "--cell",
+      "future-local-tags"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 2.04,
+    "stdout": "CELL future-local-tags KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=2.00\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-revision-stale",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "revision-stale"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.33,
+    "stdout": "CELL revision-stale KRASNAYA ('RC', 0, 1, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.30\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-separate-frozen",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "separate-frozen"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.32,
+    "stdout": "CELL separate-frozen KRASNAYA ('RC', 0, 1, 'PR_BEFORE=1 PR_AFTER=2 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.29\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-registry-diverged",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "registry-diverged"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.33,
+    "stdout": "CELL registry-diverged KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.29\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-registry-unreadable",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "registry-unreadable"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.36,
+    "stdout": "CELL registry-unreadable KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.32\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-registry-missing",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "registry-missing"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.56,
+    "stdout": "CELL registry-missing KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.52\n",
+    "stderr": ""
+  },
+  {
+    "name": "before---repo-future-local-tags",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t44d2e7087/m",
+      "--cell",
+      "future-local-tags"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 1.33,
+    "stdout": "CELL future-local-tags KRASNAYA ('RC', 0, 2, 'PR_BEFORE=0 PR_AFTER=1 CREATE=1', '')\nKLETKI=1 KRASNYE=1 SEK=1.30\n",
+    "stderr": ""
+  }
+]

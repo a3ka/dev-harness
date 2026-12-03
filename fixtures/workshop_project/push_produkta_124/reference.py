@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import re
 import sys
 
 import jsonschema
@@ -62,6 +63,41 @@ def key(slug, info):
     return (slug.lower(), info['subject'], info['frozen'], info['phase'])  # @key
 
 
+def scope(slug, info):
+    value = key(slug, info)
+    return value[:2] + value[3:]
+
+
+def current(repo, info, resolved):
+    # Same profile registry as project_paths_resolve (station: registry/,
+    # product: workflowPaths.registry); same numeric vmax as done/replace_line.
+    try:
+        registry = (Path(repo) / resolved['workflowPaths']['registry']['value'] /
+                    'contracts.tsv').resolve()
+        registry.relative_to(Path(repo).resolve())
+        lines = registry.read_text().splitlines()
+    except (OSError, ValueError, KeyError, TypeError):
+        raise Refusal('PUBLICATION_REGISTRY_UNAVAILABLE', 2)  # @registry-read
+    entries = [line for line in lines if line.startswith(info['subject'] + ' ')]
+    if len(entries) != 1 or not re.fullmatch(r'[0-9]{3} → [0-9a-f]{40}', entries[0]):
+        raise Refusal('PUBLICATION_REGISTRY_UNAVAILABLE', 2)
+    registered = entries[0].split(' → ')[1]
+    prefix = f"refs/tags/frozen/contracts/{info['subject']}/"
+    refs = command(['git', '-C', repo, 'for-each-ref', '--format=%(refname)', prefix])
+    versions = [int(ref[len(prefix):]) for ref in refs.stdout.splitlines()
+                if ref.startswith(prefix) and re.fullmatch(r'[0-9]+', ref[len(prefix):])]
+    if refs.returncode or not versions or max(versions) < 1:
+        raise Refusal('PUBLICATION_REVISION_DIVERGED', 2)
+    version = str(max(versions))  # @vmax
+    actual = command(['git', '-C', repo, 'rev-parse', '--verify', prefix + version])
+    kind = command(['git', '-C', repo, 'cat-file', '-t', prefix + version])
+    if (actual.returncode or kind.returncode or kind.stdout.strip() != 'tag' or
+            registered != actual.stdout.strip()):  # @registry-vmax
+        raise Refusal('PUBLICATION_REVISION_DIVERGED', 2)
+    if info['frozen'] != registered or info['version'] != version:  # @current
+        raise Refusal('PUBLICATION_REVISION_STALE')
+
+
 def pinned(repo, info, sha):
     tag = f"refs/tags/frozen/contracts/{info['subject']}/{info['version']}"
     actual = command(['git', '-C', repo, 'rev-parse', '--verify', tag])
@@ -85,7 +121,8 @@ def main(transport, argv):
                             str(transport.parent / 'profile_resolver.sh'), '--repo', repo])
         if resolved.returncode:
             raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
-        canonical = json.loads(resolved.stdout)['git']['value']['canonicalRemote']
+        resolved = json.loads(resolved.stdout)
+        canonical = resolved['git']['value']['canonicalRemote']
         if not canonical.startswith('https://github.com/') or not canonical.endswith('.git'):
             raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
         slug = canonical[len('https://github.com/'):-4]
@@ -95,6 +132,7 @@ def main(transport, argv):
         lockpath = locks / (hashlib.sha256(slug.lower().encode()).hexdigest() + '.lock')
         with lockpath.open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)  # @lock
+            current(repo, info, resolved)
             # --paginate emits adjacent arrays; --slurp produces one JSON value.
             pages = json.loads(gh('api', '--paginate', '--slurp',
                                   f'repos/{slug}/pulls?state=open&per_page=100'))
@@ -102,14 +140,14 @@ def main(transport, argv):
             matches = []
             for row in rows:
                 old = identity(row['body'])
-                if key(slug, old) == key(slug, info):  # @match
+                if scope(slug, old) == scope(slug, info):  # @match
                     matches.append((row, old))
             if len(matches) > 1:
                 raise Refusal('PUBLICATION_DUPLICATE')
             if matches:
                 row, old = matches[0]
                 same = row['head']['ref'] == branch
-                if same and old['object'] == sha:  # @reuse
+                if same and old['object'] == sha and key(slug, old) == key(slug, info):  # @reuse
                     print(f"push_product ОК: {slug} {branch} {sha} PR {row['html_url']} существует")
                     return 0
                 if info.get('replaces') != row['number']:  # @duplicate
@@ -135,7 +173,7 @@ def main(transport, argv):
                                     'object': sha, 'obligations': info['obligations'],
                                     'previousObject': old['object']}}, sort_keys=True)
                 if (row['state'] != 'closed' or row.get('merged_at') or
-                        key(slug, old) != key(slug, info) or wanted not in notes or
+                        scope(slug, old) != scope(slug, info) or wanted not in notes or
                         not set(old['obligations']).issubset(info['obligations'])):
                     raise Refusal('PUBLICATION_REPLACEMENT_INVALID')
             # Keep the transaction through the actual list/create of the door.

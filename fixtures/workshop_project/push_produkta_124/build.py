@@ -13,13 +13,14 @@ BASE = '820199cbeaab2446718a6da36ba9c7ed67f9f231'
 # lookup is scripts/push_product.sh:169-187; each mutation weakens exactly one
 # corresponding proposed decision, not a prose prediction in the contract.
 MUTATIONS = {
-    'head-only': ('if key(slug, old) == key(slug, info):  # @match',
-                  "if key(slug, old) == key(slug, info) and row['head']['ref'] == branch:  # @match", 'duplicate-branch'),
+    'head-only': ('if scope(slug, old) == scope(slug, info):  # @match',
+                  "if scope(slug, old) == scope(slug, info) and row['head']['ref'] == branch:  # @match", 'duplicate-branch'),
     'subject-only': ("return (slug.lower(), info['subject'], info['frozen'], info['phase'])  # @key",
                      "return (slug.lower(), info['subject'])  # @key", 'separate-phase'),
-    'ignore-version': ("return (slug.lower(), info['subject'], info['frozen'], info['phase'])  # @key",
-                       "return (slug.lower(), info['subject'], info['phase'])  # @key", 'separate-frozen'),
-    'reuse-other-object': ("if same and old['object'] == sha:  # @reuse", 'if same:  # @reuse', 'reuse-object-drift'),
+    'allow-stale': ("if info['frozen'] != registered or info['version'] != version:  # @current",
+                    'if False:  # @current', 'revision-stale'),
+    'reuse-other-object': ("if same and old['object'] == sha and key(slug, old) == key(slug, info):  # @reuse",
+                          'if same:  # @reuse', 'reuse-object-drift'),
     'no-pin': ("info['object'] != sha):  # @pin", "False) and False:  # @pin", 'identity-object'),
     'implicit-replace': ("if info.get('replaces') != row['number']:  # @duplicate", 'if False:  # @duplicate', 'duplicate-branch'),
     'drop-obligations': ("if not set(old['obligations']).issubset(info['obligations']):  # @obligations", 'if False:  # @obligations', 'replacement-obligations'),
@@ -30,6 +31,20 @@ MUTATIONS = {
     'no-schema': ('jsonschema.Draft202012Validator(SCHEMA).validate(obj)', 'pass', 'identity-newline'),
     'duplicate-json-keys': ('json.loads(lines[0][len(PREFIX):-len(SUFFIX)], object_pairs_hook=unique)',
                             'json.loads(lines[0][len(PREFIX):-len(SUFFIX)])', 'identity-duplicate-json'),
+    'ignore-stale-open': ('if scope(slug, old) == scope(slug, info):  # @match',
+                          'if key(slug, old) == key(slug, info):  # @match', 'revision-old-open'),
+    'ignore-registry-vmax': ("registered != actual.stdout.strip()):  # @registry-vmax",
+                             'False):  # @registry-vmax', 'registry-diverged'),
+    'ignore-registry-read': ("raise Refusal('PUBLICATION_REGISTRY_UNAVAILABLE', 2)  # @registry-read",
+                             'return  # @registry-read', 'registry-unreadable'),
+    'first-version': ('version = str(max(versions))  # @vmax',
+                       'version = str(min(versions))  # @vmax', 'revision-numeric-maximum'),
+    'lexical-version': ('version = str(max(versions))  # @vmax',
+                         'version = max(map(str, versions))  # @vmax', 'revision-numeric-maximum'),
+    'fixed-registry': ("resolved['workflowPaths']['registry']['value']",
+                       "'.harness/registry'", 'registry-profile-path'),
+    'reuse-stale-branch': ("if same and old['object'] == sha and key(slug, old) == key(slug, info):  # @reuse",
+                           "if same and old['object'] == sha:  # @reuse", 'revision-old-open-same-branch'),
 }
 
 

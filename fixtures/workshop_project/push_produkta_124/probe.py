@@ -28,6 +28,10 @@ CASES = (
     'reuse-object-drift', 'concurrent-clones', 'canonical-json-equivalent',
     'future-local-tags',
     'identity-no-file', 'identity-newline', 'identity-duplicate-json', 'identity-misplaced',
+    'revision-stale', 'revision-old-open', 'revision-replacement',
+    'revision-replacement-resume', 'registry-diverged', 'registry-unreadable',
+    'registry-missing', 'registry-profile-path', 'revision-numeric-maximum',
+    'revision-old-open-same-branch', 'foreign-local-tags',
 )
 
 
@@ -86,6 +90,10 @@ class World:
                 tag = f'frozen/contracts/{subject}/{version}'
                 self.git('-C', self.clone, 'tag', '-a', tag, '-m', tag)
                 self.tags[subject, version] = self.git('-C', self.clone, 'rev-parse', tag)
+        self.registry = self.clone / '.harness/registry/contracts.tsv'
+        self.registry.parent.mkdir()
+        self.registry.write_text(''.join(f'{s} → {self.tags[s, "2"]}\n' for s in SUBJECTS))
+        self.git('-C', self.clone, 'add', '.')
         (self.clone / 'work').write_text('implementation\n')
         self.git('-C', self.clone, 'commit', '-qam', 'implementation')
         self.sha = self.git('-C', self.clone, 'rev-parse', 'HEAD')
@@ -95,7 +103,7 @@ class World:
             self.git('init', '-q', '--bare', '-b', 'main', bare)
             self.git('-C', self.clone, 'push', '-q', bare, self.previous + ':refs/heads/main')
             self.git('-C', self.clone, 'push', '-q', bare, self.sha + ':refs/heads/old')
-        self.info = {'subject': '225', 'version': '1', 'frozen': self.tags['225', '1'],
+        self.info = {'subject': '225', 'version': '2', 'frozen': self.tags['225', '2'],
                      'phase': 'implementation', 'object': self.sha,
                      'obligations': ['criteria/a', 'criteria/b']}
         self.rows = []
@@ -163,9 +171,10 @@ def prepare(w, name):
         # Same exact frozen object is intentionally not used for a different
         # subject: that would be nonconformant tag identity. Check the key by
         # giving the old PR the other valid subject and its own exact frozen.
-        w.old(subject='226', frozen=w.tags['226', '1'])
+        w.old(subject='226', frozen=w.tags['226', '2'])
     elif name == 'separate-frozen':
-        w.old(version='2', frozen=w.tags['225', '2'])
+        w.old()
+        w.info.update(version='1', frozen=w.tags['225', '1'])
     elif name == 'separate-repository':
         w.old()
         w.slug = 'a3ka/Complior-back'
@@ -223,6 +232,56 @@ def prepare(w, name):
     elif name == 'future-local-tags':
         w.git('-C', w.clone, 'tag', '-a', 'frozen/contracts/225/999', '-m', 'future version')
         w.git('-C', w.clone, 'tag', '-a', 'frozen/contracts/999/1', '-m', 'foreign subject')
+    elif name == 'revision-stale':
+        w.info.update(version='1', frozen=w.tags['225', '1'])
+    elif name in ('revision-old-open', 'revision-old-open-same-branch'):
+        w.old(version='1', frozen=w.tags['225', '1'])
+        if name.endswith('same-branch'):
+            w.branch = 'old'
+    elif name in ('revision-replacement', 'revision-replacement-resume'):
+        row = w.old(version='1', frozen=w.tags['225', '1'], object=w.previous)
+        w.info['replaces'] = row['number']
+        expected['mode'] = 'replace'
+        if name.endswith('resume'):
+            row['state'] = 'closed'
+            row['comments'].append(json.dumps({'publication124Replacement': {
+                'branch': w.branch, 'object': w.sha, 'obligations': w.info['obligations'],
+                'previousObject': w.previous}}, sort_keys=True))
+            w.save()
+    elif name == 'registry-diverged':
+        w.registry.write_text(f'225 → {w.tags["225", "1"]}\n')
+    elif name == 'registry-unreadable':
+        w.registry.chmod(0)
+    elif name == 'registry-missing':
+        w.registry.unlink()
+    elif name == 'registry-profile-path':
+        target = w.clone / '.harness/alternate/contracts.tsv'
+        target.parent.mkdir()
+        target.write_bytes(w.registry.read_bytes())
+        w.registry.write_text(f'225 → {w.tags["225", "1"]}\n')
+        w.profile['workflowPaths']['registry'] = '.harness/alternate'
+        w.write_profile()
+        w.git('-C', w.clone, 'add', '.')
+        w.git('-C', w.clone, 'commit', '-qm', 'profile-selected registry')
+        w.sha = w.git('-C', w.clone, 'rev-parse', 'HEAD')
+        w.info['object'] = w.sha
+    elif name == 'revision-numeric-maximum':
+        for version in ('10', '9'):
+            tag = f'frozen/contracts/225/{version}'
+            w.git('-C', w.clone, 'tag', '-a', tag, '-m', tag)
+        current = w.git('-C', w.clone, 'rev-parse', 'frozen/contracts/225/10')
+        w.registry.write_text(f'225 → {current}\n')
+        w.info.update(version='10', frozen=current)
+    elif name == 'foreign-local-tags':
+        w.git('-C', w.clone, 'tag', '-a', 'frozen/contracts/999/999', '-m', 'foreign frozen')
+    if name in ('revision-stale', 'separate-frozen'):
+        expected.update(rc=1, reason='PUBLICATION_REVISION_STALE', mode='refuse')
+    elif name in ('revision-old-open', 'revision-old-open-same-branch'):
+        expected.update(rc=1, reason='PUBLICATION_DUPLICATE', mode='refuse')
+    elif name in ('registry-diverged', 'future-local-tags'):
+        expected.update(rc=2, reason='PUBLICATION_REVISION_DIVERGED', mode='refuse')
+    elif name in ('registry-unreadable', 'registry-missing'):
+        expected.update(rc=2, reason='PUBLICATION_REGISTRY_UNAVAILABLE', mode='refuse')
     if name.startswith('duplicate') or name == 'reuse-object-drift':
         expected.update(rc=1, reason='PUBLICATION_DUPLICATE', mode='refuse')
     elif name == 'replacement-obligations':
@@ -297,7 +356,7 @@ def exercise(name, directory, door):
             old = rows[0]
             assert old['state'] == 'closed' and old['comments'], 'REPLACEMENT_HISTORY'
             assert old['body'] == before[0]['body'] and old['reviews'] == before[0]['reviews'], 'OLD_EVIDENCE_CHANGED'
-            if name != 'replacement-resume':
+            if name not in ('replacement-resume', 'revision-replacement-resume'):
                 close = next(i for i, c in enumerate(calls) if c[:2] == ['pr', 'close'])
                 create = next(i for i, c in enumerate(calls) if c[:2] == ['pr', 'create'])
                 assert close < create, 'SECOND_OPEN_BEFORE_CLOSE'
@@ -318,6 +377,7 @@ def main():
     modes.add_argument('--repo', type=Path, default=ROOT)
     modes.add_argument('--model', action='store_true')
     modes.add_argument('--stabs', action='store_true')
+    modes.add_argument('--baseline-model', action='store_true')
     modes.add_argument('--catalog', action='store_true')
     modes.add_argument('--sintaksis', action='store_true')
     parser.add_argument('--cell', choices=CASES)
@@ -342,7 +402,12 @@ def main():
     red = 0
     with tempfile.TemporaryDirectory(prefix='p124-v3-', dir=os.environ.get('TMPDIR')) as tmp:
         tmp = Path(tmp)
-        model = build.build(tmp / 'honest') if args.model or args.stabs else None
+        model = build.build(tmp / 'honest') if args.model or args.stabs or args.baseline_model else None
+        if args.baseline_model:
+            snapshot = run([GIT, '-C', ROOT, 'show',
+                            'd47de4221e5ea98ac22e7fc4d5e53b227ecaf305:' +
+                            str(HERE.relative_to(ROOT) / 'reference.py')], ROOT, os.environ, True)
+            (model.parent / 'reference.py').write_text(snapshot.stdout)
         cells = (args.cell,) if args.cell else CASES
         for index, name in enumerate(cells):
             directory = tmp / f'control-{index}'

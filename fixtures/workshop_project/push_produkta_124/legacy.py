@@ -31,6 +31,10 @@ def prepare(world, sha):
         p = subprocess.run([git, '-C', str(clone), 'rev-parse', tag], capture_output=True, text=True, check=True)
     info = {'subject': '124', 'version': '1', 'frozen': p.stdout.strip(),
             'phase': 'implementation', 'object': sha, 'obligations': ['transport/v1']}
+    # Migrate only the input envelope, never the frozen transport assertions.
+    registry = clone / '.harness/registry/contracts.tsv'
+    registry.parent.mkdir(parents=True, exist_ok=True)
+    registry.write_text(f'124 → {info["frozen"]}\n')
 
     def body(value):
         return '<!-- publication-124: ' + json.dumps(value, separators=(',', ':')) + ' -->\nHistorical transport world.\n'

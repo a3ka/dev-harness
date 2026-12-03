@@ -15,6 +15,7 @@ ROOT = HERE.parents[2]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--boundary', choices=('before', 'after'))
     args = parser.parse_args()
     p = lambda *a: ['/usr/bin/python3', '-B', str(HERE / 'probe.py'), *a]
     commands = [
@@ -26,6 +27,14 @@ def main():
         ('v3-catalog', p('--catalog'), 0),
         ('v3-syntax', p('--sintaksis'), 0),
     ]
+    if args.boundary == 'before':
+        cells = ('revision-stale', 'separate-frozen', 'registry-diverged',
+                 'registry-unreadable', 'registry-missing', 'future-local-tags')
+        commands = [(f'before-{mode}-{cell}',
+                     p(mode, *([str(ROOT)] if mode == '--repo' else []), '--cell', cell), 1)
+                    for mode in ('--baseline-model', '--repo') for cell in cells]
+    elif args.boundary == 'after':
+        commands = commands[2:]
     records = []
     wrong = 0
     for name, argv, expected in commands:
