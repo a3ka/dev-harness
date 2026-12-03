@@ -23,14 +23,12 @@ verdicts; битый/недоступный профиль — rc 2 NOT_IMPLEMEN
 - Фикстуры/контракт/вердикты реализацией не тронуты:
   `git diff frozen/contracts/180/1 062319fd1 -- contracts/180-verdict-sessii-profil.md fixtures/workshop_project/verdict_sessii_profil_180/` → пусто
   (семья побайтово равна замороженной). Правок норм/доков/реестров в диффе нет.
-- Полный `bash scripts/check_zones.sh .` (весь репозиторий, все заморозки) в
-  холодной копии судьи существенно длиннее окна судьи: первый прогон снят по
-  таймауту 1200 с, повтор без дедлайна остановлен самим судьёй по истечении
-  окна (~37 мин суммарно); на напечатанном участке — только «ok», ни одного
-  FAIL. Это не БЛОК-СРЕДЫ: область проверена напрямую и без него (frozen ЗОНА
-  implementer + множество путей дельты {scripts/zamok_predmeta.sh} +
-  author==committer==implementer), CI PR #1626 на head==OBJECT зелёный
-  (учёт оркестратора до вызова).
+- Полный `bash scripts/check_zones.sh .` (весь репозиторий, все заморозки):
+  первый прогон снят по таймауту 1200 с; повтор без дедлайна завершился rc 0
+  за 2480.28 с — «замороженных контрактов: 216 · объявленных авторов: 5 ·
+  коммитов в диапазонах: 92813 · проверено по зонам: 37330», FAIL нет. Область
+  также подтверждена напрямую (frozen ЗОНА implementer + множество путей дельты
+  {scripts/zamok_predmeta.sh} + author==committer==implementer).
 
 ## Сырой вывод (команда → rc → секунды → хвост)
 
@@ -51,6 +49,7 @@ verdicts; битый/недоступный профиль — rc 2 NOT_IMPLEMEN
 | `bash scripts/gen_ci_steps.sh --check` | 0 | — | — |
 | `bash fixtures/workshop_project/zamok_impl_names_233/red_zamok_impl_names_233.sh --repo .` | 0 | 9.39 | `CELLS=80 KRASNYE=0` |
 | `bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo .` | 0 | 311.95 | `KLETKI 139 KRASNYH 0` |
+| `bash scripts/check_zones.sh .` (повтор без дедлайна) | 0 | 2480.28 | `замороженных контрактов: 216 · … · проверено по зонам: 37330` |
 
 Красное-до: 19 красных клеток на предшественнике — дословно заявленный в СДАЧЕ
 набор (project-accept/-impl-fail/-vyzov/-critic-sol/-reviewer/-adversary/
