@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Build fixture-only reference and single-defect mutants, never production."""
+import ast
+from pathlib import Path
+import shutil
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = '820199cbeaab2446718a6da36ba9c7ed67f9f231'
+
+# N-39: branch links belong in code. The original implementation's head-only
+# lookup is scripts/push_product.sh:169-187; each mutation weakens exactly one
+# corresponding proposed decision, not a prose prediction in the contract.
+MUTATIONS = {
+    'head-only': ('if key(slug, old) == key(slug, info):  # @match',
+                  "if key(slug, old) == key(slug, info) and row['head']['ref'] == branch:  # @match", 'duplicate-branch'),
+    'subject-only': ("return (slug.lower(), info['subject'], info['frozen'], info['phase'])  # @key",
+                     "return (slug.lower(), info['subject'])  # @key", 'separate-phase'),
+    'ignore-version': ("return (slug.lower(), info['subject'], info['frozen'], info['phase'])  # @key",
+                       "return (slug.lower(), info['subject'], info['phase'])  # @key", 'separate-frozen'),
+    'reuse-other-object': ("if same and old['object'] == sha:  # @reuse", 'if same:  # @reuse', 'reuse-object-drift'),
+    'no-pin': ("info['object'] != sha):  # @pin", "False) and False:  # @pin", 'identity-object'),
+    'implicit-replace': ("if info.get('replaces') != row['number']:  # @duplicate", 'if False:  # @duplicate', 'duplicate-branch'),
+    'drop-obligations': ("if not set(old['obligations']).issubset(info['obligations']):  # @obligations", 'if False:  # @obligations', 'replacement-obligations'),
+    'no-history': ("gh('pr', 'comment', str(row['number']), '--repo', slug, '--body', note)  # @history", 'pass  # @history', 'replacement'),
+    'no-close': ("gh('pr', 'close', str(row['number']), '--repo', slug)  # @close", 'pass  # @close', 'replacement'),
+    'clone-lock': ("hashlib.sha256(slug.lower().encode()).hexdigest()", "hashlib.sha256(repo.encode()).hexdigest()", 'concurrent-clones'),
+    'no-pagination': ("pages = json.loads(gh('api', '--paginate', '--slurp',", "pages = json.loads(gh('api', '--slurp',", 'duplicate-page-two'),
+    'no-schema': ('jsonschema.Draft202012Validator(SCHEMA).validate(obj)', 'pass', 'identity-newline'),
+    'duplicate-json-keys': ('json.loads(lines[0][len(PREFIX):-len(SUFFIX)], object_pairs_hook=unique)',
+                            'json.loads(lines[0][len(PREFIX):-len(SUFFIX)])', 'identity-duplicate-json'),
+}
+
+
+def replace_once(source, old, new):
+    if source.count(old) != 1:
+        raise RuntimeError('NOT_IMPLEMENTED: ANCHOR_COUNT ' + old)
+    return source.replace(old, new, 1)
+
+
+def build(directory, mutation=None):
+    directory.mkdir(parents=True, exist_ok=True)
+    source = (HERE / 'reference.py').read_text()
+    if mutation:
+        old, new, _ = MUTATIONS[mutation]
+        source = replace_once(source, old, new)
+    ast.parse(source)
+    (directory / 'reference.py').write_text(source)
+    shutil.copyfile(HERE / 'publication.schema.json', directory / 'publication.schema.json')
+    # Transport is the named historical commit, not future HEAD or origin refs.
+    p = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':scripts/push_product.sh'],
+                       capture_output=True, check=True, text=True)
+    root_line = 'ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)" \\\n  || die2 "корень двери не резолвится: $(dirname -- "${BASH_SOURCE[0]}")/.."'
+    transport = replace_once(p.stdout, root_line, 'ROOT=' + repr(str(ROOT)))
+    scripts = directory / 'scripts'
+    scripts.mkdir()
+    (scripts / 'push_product.sh').write_text(transport)
+    (scripts / 'profile_resolver.sh').symlink_to(ROOT / 'scripts/profile_resolver.sh')
+    entry = directory / 'model'
+    entry.write_text('#!/usr/bin/env python3\nimport sys\nfrom pathlib import Path\nfrom reference import main\nsys.exit(main(Path(__file__).parent / "scripts/push_product.sh", sys.argv[1:]))\n')
+    entry.chmod(0o755)
+    return entry
