@@ -15,6 +15,10 @@
   * грамматика карты scripts/lib_karta_sdachi.sh (karta_proverit);
   * Git plumbing (история вердиктов под <workflowPaths.verdicts>).
 
+Карта судится по СВОЕМУ committed blob (`<commit>:<path>`), разрешённому
+установочным реестром 232: HEAD-версия пути карту не подменяет, и отказ
+«вердикт не закоммичен» больше не означает «карта вне грамматики».
+
 Новой базы, нового индекса и новых реестров нет. Учёт — одна строка
 `ОДИН-КЛАСС: <JSON>` в committed-вердикте арбитра под
 <workflowPaths.verdicts>/arbitration/.
@@ -63,7 +67,12 @@ RECORD = {'type': 'object', 'additionalProperties': False,
                                       'items': {'type': 'string', 'pattern': '^' + HEX + '$'}}}}
 
 GIT_TIMEOUT = 60
-KARTA_TIMEOUT = 60
+# Бюджет вызова карты. Штатная грамматика не ограничивает время обхода ссылок
+# (karta_index по committed-истории фазы), а контракт требует РАСКРЫТУЮ карту
+# (И1): раскрытие реальной карты verdicts/critic (фаза 1) на живом репозитории
+# — 71 с (замер: 2947 blob'ов фазы, каждый через установочный реестр 232).
+# Бюджет покрывает штатное раскрытие ссылок; разбор самой карты — ~0.1 с.
+KARTA_TIMEOUT = 180
 
 
 def run(argv, env=None):
@@ -107,7 +116,8 @@ def blob_stream(repo, pairs):
     """Тексты файлов (коммит, путь) — одним `git cat-file --batch`.
 
     Ответы приходят в порядке запросов; отсутствующий путь (файл удалён этим
-    коммитом) — пропуск, а не ошибка: судить нечего.
+    коммитом) — пропуск, а не ошибка: судить нечего. Отдаётся и полный SHA
+    blob'а: по нему карта разрешается установочным реестром 232.
     """
     if not pairs:
         return
@@ -129,26 +139,37 @@ def blob_stream(repo, pairs):
         header = out.readline().decode('utf-8', 'replace').split()
         if len(header) < 3 or header[1] != 'blob':
             continue                       # missing/ambiguous/не blob — судить нечего
+        blob = header[0]                   # полный SHA blob'а карты
         size = int(header[2])
         body = out.read(size)
         out.read(1)                        # перевод строки после содержимого
-        yield commit, path, body.decode('utf-8', 'replace')
+        yield commit, path, blob, body.decode('utf-8', 'replace')
     out.close()
     proc.wait()
     writer.join(timeout=1)
 
 
-def karta(root, repo, path, text):
+def karta(root, repo, path, blob):
     """Карта классов вердикта — СЫРОЙ результат штатной грамматики karta_proverit.
+
+    Судится committed blob карты (`<commit>:<path>`), а не HEAD-версия пути:
+    текст blob разрешает установочный реестр 232 (`karta_tekst_bloha`), грамматику
+    разбирает штатная `karta_proverit --content` — переданный текст уже разрешён,
+    повторного чтения HEAD нет. Отказ инструмента (Git/реестр) отличается от
+    отказа по содержимому отдельным кодом 3, чтобы его нельзя было принять за
+    «карту вне грамматики» (И4 против политики 171/7).
 
     Отдаём процесс разбора, а не строки карты: политика исторических карт
     (контракт 171, инвариант 7) различает «карта вне грамматики» (rc 1, текст
     первой ошибки в stdout) и сбой инструмента карты — по коду возврата и
     stdout/stderr самого парсера.
     """
-    return subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
-                           'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
-                          capture_output=True, text=True, timeout=KARTA_TIMEOUT)
+    return subprocess.run(
+        ['bash', '-c',
+         'source "$1"; text="$(karta_tekst_bloha "$2" "$3")" || { printf "%s" "$text"; exit 3; }; '
+         'karta_proverit "$text" "$2" "$4" --content',
+         'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), str(repo), blob, path],
+        capture_output=True, text=True, timeout=KARTA_TIMEOUT)
 
 
 def sud_fields(text):
@@ -191,7 +212,7 @@ def check(root, repo, state, role):
     occurrences = {}
     receipts = []
     seen = set()
-    for commit, path, text in blob_stream(repo, pairs):
+    for commit, path, blob, text in blob_stream(repo, pairs):
         author = authors.get((commit, path), '')
         lines = text.splitlines()
         if author == 'arbiter':           # arbiter-author: запись арбитра
@@ -217,7 +238,7 @@ def check(root, repo, state, role):
         # Существующая грамматика, включая раскрытие ссылок по committed-фазе, — орфей.
         if '## Карта классов' not in lines:
             continue
-        p = karta(root, repo, path, text)
+        p = karta(root, repo, path, blob)
         if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
             # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
             # ни один её класс не угадывается и не учитывается (в том числе
@@ -228,7 +249,8 @@ def check(root, repo, state, role):
                 ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # historical-warning
             continue  # historical-skip-whole
         if p.returncode:
-            raise RuntimeError('KARTA_INVALID ' + p.stdout)
+            # Отказ инструмента карты (Git/реестр/таймаут) — И4: rc 2, а не пропуск.
+            raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + p.stderr)
         for line in p.stdout.splitlines():
             klass, status = line.split('\t')
             if status != 'блок':         # block-status
