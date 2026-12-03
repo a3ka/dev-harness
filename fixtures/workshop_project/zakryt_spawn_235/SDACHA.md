@@ -8,7 +8,7 @@
 
 Используются готовые клетки, reference, mutations(), полный отказ и снимки до/после; новых клеток нет. Материал конструкции: `DRAFT_v2_B_cells/ZAMER_B_CELLS.md`, patch текста и `c518fdea7:fixtures/workshop_project/zakryt_spawn_235/DRAFT_v2_B/DRAFT_v2_B.md` (в текущей базе сам каталог DRAFT_v2_B отсутствует). Полные команды, rc, времена и stdout/stderr собственного замера: `SDACHA_v2_B/logs/results.json` и соседние файлы. Формы чужих шагов взяты из действующего `registry/ci-steps.tsv`; 140 ограничен plain по контракту, не полным PROCESS-EKRANY/live-ключом.
 
-Колонки машинных рядов — два одинаковых исполняемых ожидания текущего дерева ДО production (Б), как требует check_sdacha.sh, НЕ две фазы эксперимента. Поэтому product_before_B и 140_plain_before_B обязаны вернуть rc 1. Это адресная краснота санкционированного v+1, не ослабление порога и не product-green. Отдельная таблица ниже показывает ПОСЛЕ применения готового прототипа только в scratch. Остальные двери и прежние два адресных предъявления сохранены.
+Колонки машинных рядов — два одинаковых исполняемых ожидания текущего дерева, как требует check_sdacha.sh, НЕ две фазы эксперимента. После production (Б) двери product_B и 140_plain_B переведены по предписанию раздела «Границы и путь вердикта»: на ca4763cbf2819f3f4c746ae92b40389572322dd6 одиночные прогоны дали соответственно rc 0 (411.45 с, CELLS=366 KRASNYE=0) и rc 0 (87.86 с, KLETKI=245 KRASNYH=0). Красное ДО сохранено в разделе «Собственный замер ДО / ПОСЛЕ»: на дереве 925fcd1d3 без production (Б) `bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .` → rc 1 и `bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh` → rc 1. Исторические измерения и ожидания клеток не изменены; остальные двери и прежние два адресных предъявления сохранены.
 
 ## Двери
 
@@ -18,14 +18,14 @@
 - threats · bash scripts/check_threat_model.sh . contracts/235-zakryt-spawn.md · 0 · 0
 - ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - provodka_grammar · bash scripts/check_provodka.sh --grammar . contracts/235-zakryt-spawn.md · 0 · 0
-- product_before_B · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 1 · 1
+- product_B · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 0 · 0
 - model · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model · 0 · 0
 - stabs · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs · 0 · 0
 - catalog · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog · 0 · 0
 - syntax · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis · 0 · 0
 - context · fixtures/workshop_project/zakryt_spawn_235/context.py · 0 · 0
 - parsing_selfapplication · bash fixtures/parsing_hygiene_battery/run_battery.sh zamok_predmeta · 0 · 0
-- 140_plain_before_B · bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh · 1 · 1
+- 140_plain_B · bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh · 0 · 0
 
 ## Карта классов
 
