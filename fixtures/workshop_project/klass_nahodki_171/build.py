@@ -7,6 +7,11 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = 'aaf59bc7b64e9016a60bee0dc04877386c5dca72'
+# Grammar/registry are pinned after 232; old door construction stays on BASE.
+GRAMMAR_BASE = '815cda9ff6e5c73386b70eb36da57f8c2f9de6a7'
+GRAMMAR_FILES = ('scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
+                 'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json',
+                 'scripts/validate_std.sh', 'scripts/validate_std_json.py', 'ops/server/validators.tsv')
 FILES = ('scripts/pre_judge.sh', 'scripts/pre_critic.sh', 'scripts/zamok_predmeta.sh',
          'scripts/lib_karta_sdachi.sh', 'scripts/profile_resolver.sh', 'scripts/next_id.sh',
          'ops/server/user/orch-tablo')
@@ -117,7 +122,32 @@ MUTATIONS = {
     'historical-warning-no-commit': (
         'scripts/lib_klass_nahodki.py', "'commit': commit", "'commit': ''",
         [('historical-empty', 'RESULT_DIAG')]),
+    # Production :149-151 chooses HEAD instead of the committed blob. Bind only
+    # worlds where that choice changes the observable result (review Б-1/О-1).
+    'blob-uses-head': (
+        'scripts/lib_klass_nahodki.py',
+        'karta_proverit "$text" "$3" "$4" --content',
+        'karta_proverit "$text" "$3" "$4"',
+        [('blob-side-fail', 'RESULT_RC'), ('blob-both-side-fail', 'RESULT_RC'),
+         ('blob-archive-fail', 'RESULT_RC'), ('blob-deleted-fail', 'RESULT_RC'),
+         ('blob-overwritten-fail', 'RESULT_RC'), ('blob-heavy-head', 'RESULT_RC'),
+         ('blob-invalid-side', 'RESULT_DIAG'), ('blob-invalid-overwritten', 'RESULT_DIAG')]),
+    # Production :230-231: non-content tool failure must not continue.
+    'karta-tool-continue': (
+        'scripts/lib_klass_nahodki.py',
+        "raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + p.stderr)",
+        'continue', [('karta-tool-error', 'RESULT_RC')]),
+    # Production :221: stderr distinguishes tool failure from invalid content.
+    'karta-ignore-stderr': (
+        'scripts/lib_klass_nahodki.py',
+        'if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid',
+        'if p.returncode == 1 and p.stdout:  # historical-invalid',
+        [('karta-stderr-error', 'RESULT_RC')]),
 }
+# Production :206-207: even an archived/deleted accept is not FAIL evidence.
+MUTATIONS['accept-is-fail'][3].extend([
+    ('blob-side-accept', 'RESULT_RC'), ('blob-archive-accept', 'RESULT_RC'),
+    ('blob-deleted-accept', 'RESULT_RC')])
 
 
 COMMON = '''
@@ -129,7 +159,8 @@ klass171() {
 
 def reference(dest):
     for path in FILES:
-        data = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':' + path], check=True, capture_output=True).stdout.decode()
+        pin = GRAMMAR_BASE if path in GRAMMAR_FILES else BASE
+        data = subprocess.run(['git', '-C', str(ROOT), 'show', pin + ':' + path], check=True, capture_output=True).stdout.decode()
         if path == 'scripts/pre_judge.sh':
             data = replace(data, "# ── разбор argv", COMMON + '\n# ── разбор argv')
             data = replace(data, "MODE=''; REPO_ARG=", "ROLE171=critic\nMODE=''; REPO_ARG=")
@@ -176,6 +207,14 @@ for ref171 in sh('git', '-C', REPO, 'for-each-ref', '--format=%(refname:short)',
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(data)
     shutil.copyfile(HERE / 'reference.py', dest / 'scripts/lib_klass_nahodki.py')
+    for path in GRAMMAR_FILES:
+        if path in FILES:
+            continue
+        data = subprocess.run(['git', '-C', str(ROOT), 'show', GRAMMAR_BASE + ':' + path],
+                              check=True, capture_output=True).stdout
+        out = dest / path
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
 
 
 def mutate(dest, name):
