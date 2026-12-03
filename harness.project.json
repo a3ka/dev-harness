@@ -8,7 +8,7 @@
   "git": { "canonicalRemote": "ssh://git@github.com/a3ka/dev-harness.git" },
   "ci": { "workflow": ".github/workflows/ci.yml" },
   "barriers": { "mandatory": [], "optional": [] },
-  "judges": { "policy": "station" },
+  "judges": { "policy": { "criticCalls": 2, "reviewerCalls": 2, "adversaryCalls": 2, "environmentRetries": 2, "interruptionRetries": 3, "onExhaustion": "arbiter", "adversary": "risk-only", "testFinding": "residual", "waitingOwner": "yield-slot" } },
   "contextPack": {
     "rows": [
       { "kind": "rules", "path": "AGENTS.md", "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter", "mandatory": true, "why": "нормы ролей и практик харнеса" },
