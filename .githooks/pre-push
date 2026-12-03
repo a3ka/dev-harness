@@ -185,6 +185,14 @@ while IFS=$'\t' read -r lsr_sha lsr_refname; do
   LIVE_EXCLUDES+=( "$lsr_sha" )
 done <<< "$lsremote_out"
 
+# ЖИВОЙ origin/main уже снят тем же снимком — отдаём его шву окна принятой
+# истории (delivery_import в scripts/lib_zones.sh), чтобы кольцо устава не
+# поднимало второй сетевой заход: MAIN удостоверен этим же снимком.
+if [ -n "$LIVE_MAIN" ]; then
+  # shellcheck disable=SC2034
+  DELIVERY_MAIN="$LIVE_MAIN"
+fi
+
 # [167 merge-main-v-pr] Узкое исключение из запрета merge main→wip: полный merge
 # ЖИВОГО origin/main в ветку PR (wip — первый родитель, main — второй). Разрешён
 # ТОЛЬКО если: ветка PR — именованная wip-ветка предмета (wip/<NNN>/<автор>);
@@ -423,6 +431,23 @@ while IFS=' ' read -r lref lsha rref rsha; do
   # производителя: процесс-замещение терял код возврата git.
   while IFS= read -r c; do
     [ -n "$c" ] || continue
+    # ── И-9: identity расщеплена (контракт 236, В1) ──
+    # committer и author обязаны совпадать — тот же смысл, что в
+    # scripts/land_agent.sh, и тот же СПИСОК исторических исключений 105
+    # (delivery_identity_exempt_sha — список ОДИН на оба барьера; второй
+    # список исключений был бы вторым читателем семантики И-9).
+    #
+    # Отказ называет ЧЕТЫРЕ значения: ref (полный), ПОЛНЫЙ SHA коммита (для
+    # аннотированного тега — коммита, не tag-object), author и committer.
+    # Каждое значение — отдельным токеном: суффикс роли в имени ref не заменяет
+    # отдельного значения identity. rc 1 ДО обмена.
+    identity_an="$(git -C "$ROOT" log -1 --format=%an "$c")"
+    identity_cn="$(git -C "$ROOT" log -1 --format=%cn "$c")"
+    if [ "$identity_an" != "$identity_cn" ] && ! delivery_identity_exempt_sha "$c"; then
+      printf 'ОТКАЗ: pre-push: identity расщеплена: ref=%s %s author=%s committer=%s — committer и author обязаны совпадать (И-9)\n' \
+        "$lref" "$c" "$identity_an" "$identity_cn" >&2
+      rc=1
+    fi
     delta_file="$(mktemp)" || exit 1
     if ! charter_diff_paths "$c" "$ROOT" > "$delta_file"; then
       printf 'ОТКАЗ: pre-push: дельта коммита не читается: %s\n' "$c" >&2
