@@ -13,7 +13,9 @@
 # worktree; пропущенная строка contextPack.rows (в том числе optional) —
 # именованный отказ PROFILE_PATH_MISSING, а не молчаливое усечение карты.
 # ОТКАЗЫ внешнего state (поимённо, rc 1, до записи и без stdout пака):
-#   * TMPDIR_UNAVAILABLE — TMPDIR непригоден (нет каталога);
+#   * TMPDIR_UNAVAILABLE — база внешнего state непригодна (не разрешается или
+#     не создаётся); имя отказа — устоявшийся класс, сама база с 234 постоянная
+#     (scripts/lib_agent_state.sh), TMPDIR — только скратч;
 #   * TMPDIR_INSIDE_MAIN — база state или ИТОГОВЫЙ каталог манифеста (с учётом
 #     компонента dev-harness-project-state, каталога ключа и context) лежит
 #     внутри checkout'а проекта или его общего .git;
@@ -100,7 +102,8 @@ command -v awk >/dev/null 2>&1 || ni "нет awk"
 # именованный отказ NOT_IMPLEMENTED ДО любой записи.
 #
 # Аудит прочих утилит в вычислении ключа и базы state: ключ = sha256(общий
-# .git), база = канонический TMPDIR. Из PATH в этой цепочке шли только git и
+# .git), база = каноническая постоянная база (scripts/lib_agent_state.sh). Из
+# PATH в этой цепочке шли только git и
 # sha256sum; pwd/cd/printf/case — встроенники bash. python3/awk/sed/grep/
 # readlink/mktemp в вычислении ключа и базы НЕ участвуют (jq — профиль, его
 # PATH-разрешение закреплено клеткой 136 «jq нет»), поэтому правило
@@ -421,13 +424,17 @@ _git_dir_abs() {  # <корень> — канонический .git checkout'а
   ( cd "$d" 2>/dev/null && pwd -P 2>/dev/null ) || d=""
   printf '%s' "$d"
 }
-# База внешнего state — канонизированный TMPDIR (симлинк разрешается в реальный
-# путь); ключ — общий .git проекта, посчитанный ДОВЕРЕННЫМ sha256. База внутри
-# любого checkout'а этого проекта или его .git — отказ ДО побочного эффекта.
-_state_base_canonical() {  # → канонический TMPDIR (пусто — непригоден)
-  local base="${TMPDIR:-/tmp}" canon
-  [ -d "$base" ] || return 1
-  canon="$(cd "$base" 2>/dev/null && pwd -P 2>/dev/null)" || return 1
+# База внешнего state — канонизированная ПОСТОЯННАЯ база (234): её выбирает
+# scripts/lib_agent_state.sh (HARNESS_AGENT_STATE_HOME, иначе
+# ${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state). TMPDIR —
+# только скратч, он не решает, где живёт сохраняемое состояние. Ключ — общий
+# .git проекта, посчитанный ДОВЕРЕННЫМ sha256. База внутри любого checkout'а
+# этого проекта или его .git — отказ ДО побочного эффекта.
+. "$(dirname "${BASH_SOURCE[0]}")/lib_agent_state.sh"
+_state_base_canonical() {  # → канонический путь базы (пусто — непригоден)
+  local base canon
+  base="$(agent_state_base)"
+  canon="$(_state_path_canonical "$base")" || return 1
   [ -n "$canon" ] || return 1
   printf '%s' "$canon"
 }
@@ -493,9 +500,18 @@ _project_state_prepare() {  # <корень>; сбой → PROJECT_STATE_ERROR
   common="$(_git_common_dir "$root")"
   [ -n "$common" ] || common="$root"
   base="$(_state_base_canonical)" || {
-    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодный TMPDIR: ${TMPDIR:-/tmp}"; return 1; }
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодная база внешнего state: $(agent_state_base)"; return 1; }
+  # База внутри любого checkout'а проекта или его .git — отказ ДО создания
+  # каталогов: ни одного побочного эффекта (в том числе внутри checkout'а).
   _state_base_is_safe "$root" "$base" || {
-    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: TMPDIR внутри checkout проекта или его .git: $base"; return 1; }
+    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: база внешнего state внутри checkout проекта или его .git: $base"; return 1; }
+  mkdir -p "$base" || {
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: базу внешнего state не создать: $base"; return 1; }
+  canon="$(cd "$base" 2>/dev/null && pwd -P 2>/dev/null)" || {
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодная база внешнего state: $base"; return 1; }
+  _state_base_is_safe "$root" "$canon" || {
+    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: база внешнего state внутри checkout проекта или его .git: $canon"; return 1; }
+  base="$canon"
   _hash_sha256_text "$common" || {
     PROJECT_STATE_ERROR="HASH_TOOL_UNUSABLE: $HASH_TOOL_ERROR"; return 1; }
   PROJECT_STATE_BASE="$base"
@@ -528,7 +544,7 @@ if [ -n "$_gd_abs" ] && [ -n "$_gc_abs" ] && [ "$_gd_abs" != "$_gc_abs" ]; then
   _PACK_FROM_WORKTREE=1
 fi
 if [ "$_PACK_FROM_WORKTREE" = "1" ]; then
-  # Внешнее state готовится ДО любой записи: канонический TMPDIR вне checkout'а
+  # Внешнее state готовится ДО любой записи: каноническая постоянная база вне checkout'а
   # проекта и его .git, ключ — общий .git через доверенный sha256.
   _project_state_prepare "$REPO_ABS" || die "$PROJECT_STATE_ERROR"
 fi
@@ -1209,8 +1225,9 @@ ${MAP_MAN}${CTX_MAN}${ADR_MAN}${LESSONS_MAN}${TASK_MAN}${TRACE_MAN}"
 # КОНТРАКТ 161a: манифест пака живёт во ВНЕШНЕМ state проекта — вне чекаута
 # и его .git (живой main и его индекс не меняются). Тот же каталог читает
 # spawn_agent ДО создания worktree. Запись идёт ДО печати пака: пак на
-# stdout означает готовый манифест. База state — канонический TMPDIR (внутри
-# checkout'а проекта или его .git — отказ), ключ — общий .git проекта,
+# stdout означает готовый манифест. База state — постоянная (scripts/
+# lib_agent_state.sh; внутри checkout'а проекта или его .git — отказ), ключ —
+# общий .git проекта,
 # посчитанный доверенным sha256 (не результатом инструмента из PATH).
 #
 # Legacy-flow (make_task --repo <main checkout> проекта) сохраняет
@@ -1230,7 +1247,7 @@ if [ "$KIND" = "task" ] && [ -n "$CONTRACT" ]; then
     _man_dir="$(_state_path_canonical "$_man_dir")" \
       || die "STATE_PATH_UNRESOLVABLE: каталог манифеста неразрешим: $_man_dir"
     _state_base_is_safe "$REPO_ABS" "$_man_dir" \
-      || die "TMPDIR_INSIDE_MAIN: каталог манифеста внутри checkout проекта или его .git: $_man_dir"
+      || die "TMPDIR_INSIDE_MAIN: каталог манифеста внутри checkout проекта или его .git: $_man_dir"   # имя отказа — класс, база теперь постоянная (234)
     _man_file="$_man_dir/$_man_num.tsv"
     # Файл манифеста — тоже элемент пути: подложенная ссылка (в том числе на
     # каталог чужого checkout) удаляется КАК ССЫЛКА — цель не трогается, —

@@ -9,16 +9,16 @@ flock -n 9 || { log 'ОТКАЗ: orch-loop уже запущен'; exit 1; }
 n=0; early=0
 while :; do
   n=$((n+1)); start=$SECONDS
-  rm -f "$ORCH_MARK" "$ORCH_MARK.go"
+  rm -f "$ORCH_RESTART_MARKER" "$ORCH_RESTART_MARKER.go"
   log "сессия #$n: старт"
   # The watcher signals only the named toy scope through the systemctl shim.
   (
     exec 9>&-
     while sleep 0.05; do
-      [ -e "$ORCH_MARK" ] || continue
+      [ -e "$ORCH_RESTART_MARKER" ] || continue
       sleep "$ORCH_GRACE"
-      [ -e "$ORCH_MARK" ] || continue
-      touch "$ORCH_MARK.go"
+      [ -e "$ORCH_RESTART_MARKER" ] || continue
+      touch "$ORCH_RESTART_MARKER.go"
       systemctl --user kill --signal=TERM "orch-session-$$-$n.scope"
       break
     done
@@ -48,7 +48,7 @@ while :; do
     exit 1
   fi
   log "сессия #$n: scope подтверждён (канал запуска); файловая метка не используется"
-  if [ ! -e "$ORCH_MARK" ] && [ ! -e "$ORCH_MARK.go" ]; then
+  if [ ! -e "$ORCH_RESTART_MARKER" ] && [ ! -e "$ORCH_RESTART_MARKER.go" ]; then
     if [ "$rc" -eq 0 ] || [ -e "$ORCH_STOP" ]; then exit "$rc"; fi
     early=$((early+1))
     [ "$early" -lt "$ORCH_EARLY_MAX" ] || { log 'цикл остановлен: предел нештатных завершений'; exit "$rc"; }

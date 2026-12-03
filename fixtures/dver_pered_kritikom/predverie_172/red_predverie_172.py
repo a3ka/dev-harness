@@ -41,6 +41,12 @@ def setup(base):
     (install / 'pre_judge.sh').write_bytes(SUBJECT.read_bytes() if SUBJECT.is_file() else b'')
     (install / 'zamok_predmeta.sh').write_bytes((REPO / 'scripts/zamok_predmeta.sh').read_bytes())
     (install / 'reference.py').write_bytes(REFERENCE.read_bytes())
+    # 234: данные групп замка — файл УСТАНОВКИ рядом с дверью: дверь читает
+    # <install>/config/subject-groups.json относительно своего каталога
+    # scripts/. Копируется из кандидата без изменения.
+    groups = base / 'harness/config'
+    groups.mkdir(parents=True)
+    (groups / 'subject-groups.json').write_bytes((REPO / 'config/subject-groups.json').read_bytes())
     git(root, 'push', '-u', 'origin', 'main')
     git(bare, 'symbolic-ref', 'HEAD', 'refs/heads/main')
     git(root, 'switch', '-c', 'wip/172/architect')

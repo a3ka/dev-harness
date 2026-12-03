@@ -41,7 +41,7 @@ REPO="${ORCH_REPO:-$UHOME/dev-harness}"
 LOOP_PAT="${ORCH_LOOP_PAT:-bin/orch-loop}"
 LOOP_CMD="${ORCH_LOOP_CMD:-cd ~/dev-harness && orch-loop}"
 [ -n "${ORCH_LOOP_CMD:-}" ] || LOOP_CMD="cd $REPO && $UHOME/bin/orch-loop"   # репо и цикл машины, не имена станции
-MARK="${ORCH_MARK:-/tmp/dev-harness-verify/orch-restart}"
+MARK="${ORCH_RESTART_MARKER:-/tmp/dev-harness-verify/orch-restart}"
 STATE="${ORCH_STATE:-/var/lib/orch-peak}"
 LOG="${ORCH_LOG:-/var/log/orch-peak.log}"
 REPORT="${ORCH_REPORT:-$UHOME/orch-peak-report.txt}"
@@ -435,7 +435,7 @@ case "${1:-}" in
         if [ "$report_ok" -eq 1 ]; then
           # Адверсарий 080-v4 I2: `touch "$MARK"` — часть транзакции.
           # При неудаче постановки маркера (например, родительский
-          # каталог `$ORCH_MARK` отсутствует) state=hard НЕ пишется —
+          # каталог `$ORCH_RESTART_MARKER` отсутствует) state=hard НЕ пишется —
           # иначе ложный успех блокирует retry навсегда (второй ctx
           # выходит по state=hard до polling/попытки маркера). Неудача
           # touch — именованный отказ rc 1 с сохранением возможности

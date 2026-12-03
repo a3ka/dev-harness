@@ -79,6 +79,96 @@ def screen(install,world,axis):
  if expected: return decision=={'kind':'block','reason':'ОТКАЗ: '+expected}
  return decision=={'kind':'ordinary' if axis=='ordinary' else 'pass'}
 
+def dashboard_run(install,world,env):
+ driver=world/'dashboard-driver.py'
+ driver.write_text("import glob,os,runpy,sys\nfrom pathlib import Path\nsubject,world=sys.argv[1:]\nreal=glob.glob\nroot=Path(world).resolve()\ndef private(pattern,*a,**kw):\n    # A legacy hardcoded glob must not accidentally consume live station logs.\n    if not Path(os.path.abspath(pattern)).is_relative_to(root): return []\n    return real(pattern,*a,**kw)\nglob.glob=private\nsys.argv=[subject]\nrunpy.run_path(subject,run_name='__main__')\n")
+ return run([sys.executable,driver,install/build.TABLO,world],install,env,check=False)
+
+def dashboard_sessions(install,world,axis):
+ # Empty Git/gh close every network/history channel. Only profile journals vary.
+ cfg=copy.deepcopy(build.DASH)
+ cfg['stationRepo']='example/Station-Q'
+ cfg['stationSessions']=[str(world/'station/*.jsonl')]
+ cfg['projects']['back'].update(repo='example/Service-Q',sessions=[str(world/'service/*.jsonl')])
+ cfg['projects']['mob'].update(repo='example/Tablet-Q',sessions=[str(world/'tablet/*.jsonl')])
+ now=dt.datetime.now(dt.timezone.utc).isoformat()
+ journal=json.dumps({'timestamp':now,'message':{'role':'user','content':[]}})+'\n'
+ put(world,'station/Lead.jsonl',journal)
+ binpath=world/'bin'; binpath.mkdir()
+ for tool in ('git','gh'):
+  put(binpath,tool,'#!/bin/sh\nexit 0\n'); (binpath/tool).chmod(0o755)
+ home=world/'home'; home.mkdir()
+ env={**ENV,'HOME':str(home),'PATH':str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin'),'ORCH_TABLO_CONFIG':str(world/'dashboard.json')}
+ outcomes=[]
+ for phase in ('absent','present','stale','renamed','removed'):
+  if phase=='present': put(world,'service/Lead.jsonl',journal)
+  if phase=='stale': os.utime(world/'service/Lead.jsonl',(0,0))
+  if phase=='renamed':
+   cfg['projects']['back'].update(repo='another/Engine-Z',sessions=[str(world/'engine/*.jsonl')])
+   put(world,'engine/Lead.jsonl',journal)
+  if phase=='removed': (world/'engine/Lead.jsonl').unlink()
+  dump(world,'dashboard.json',{'opsDashboard':cfg})
+  p=dashboard_run(install,world,env)
+  if p.returncode: raise RuntimeError('DASHBOARD_SESSION_EXECUTION '+p.stderr)
+  flows=p.stdout.partition('ПОТОКИ:\n')[2].splitlines()
+  rows={}
+  for row in flows:
+   match=re.match(r'^\s+(?:СТОИТ ПОТОК )?(харнесс|mob|бэкенд):',row)
+   if match: rows.setdefault(match[1],[]).append(row)
+  present=phase in ('present','renamed')
+  idle=lambda row: bool(re.search(r'СТОИТ|нет|отсутств|не найден',row,re.I)) and not re.search(r'ведёт сессия проекта|в работе предметов',row)
+  valid=p.returncode==0 and set(rows)=={'харнесс','mob','бэкенд'} and all(len(r)==1 for r in rows.values())
+  if valid:
+   back=rows['бэкенд'][0]
+   summary=re.findall(r'^итог: стоит без хода — (\d+)(?:\s|$)',p.stdout,re.M)
+   valid=all(idle(rows[s][0]) for s in ('харнесс','mob')) and summary==[str(2 if present else 3)]
+   if present:
+    repo=cfg['projects']['back']['repo'].split('/')[-1]
+    valid=valid and 'ведёт сессия проекта' in back and bool(re.search(r'(?<![\w.-])'+re.escape(repo)+r'(?![\w.-])',back)) and 'Complior-back' not in back
+   else: valid=valid and idle(back)
+  outcomes.append(valid)
+  print('DASHBOARD_SESSION',phase,'OK' if valid else 'RED',flush=True)
+ return all(outcomes)
+
+def dashboard_short_profile(install,world,axis):
+ # Keep journals/tokens unchanged: only profile repo values vary between runs.
+ cfg=copy.deepcopy(build.DASH)
+ cfg['stationRepo']='example/Station-Q'
+ cfg['stationSessions']=[str(world/'station/*.jsonl')]
+ journal=json.dumps({'timestamp':dt.datetime.now(dt.timezone.utc).isoformat(),'message':{'role':'user','content':[]}})+'\n'
+ put(world,'station/Lead.jsonl',journal)
+ for key in ('mob','back'):
+  cfg['projects'][key]['sessions']=[str(world/key/'*.jsonl')]
+  put(world,key+'/Lead.jsonl',journal)
+ binpath=world/'bin'; binpath.mkdir()
+ for tool in ('git','gh'):
+  put(binpath,tool,'#!/bin/sh\nexit 0\n'); (binpath/tool).chmod(0o755)
+ home=world/'home'; home.mkdir()
+ env={**ENV,'HOME':str(home),'PATH':str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin'),'ORCH_TABLO_CONFIG':str(world/'dashboard.json')}
+ outcomes=[]; observed=[]
+ for phase,owner,names in (
+  ('initial','some-owner',{'mob':'Renamed-mob','back':'Renamed-back'}),
+  ('renamed','another-owner',{'mob':'Retitled-mob','back':'Retitled-back'}),
+ ):
+  for key,name in names.items(): cfg['projects'][key]['repo']=owner+'/'+name
+  # Independent literal expectations are held above before invoking the subject.
+  dump(world,'dashboard.json',{'opsDashboard':cfg})
+  p=dashboard_run(install,world,env)
+  if p.returncode: raise RuntimeError('DASHBOARD_SHORT_PROFILE_EXECUTION '+p.stderr)
+  flows=p.stdout.partition('ПОТОКИ:\n')[2].splitlines()
+  labels={}
+  for key,label in (('mob','mob'),('back','бэкенд')):
+   rows=[row for row in flows if row.startswith('  '+label+':')]
+   match=re.fullmatch(r'  '+label+r': ведёт сессия проекта (.+?) \(журнал .*',rows[0]) if len(rows)==1 else None
+   name=match[1] if match else None
+   valid=name==names[key]
+   labels[key]=name; outcomes.append(valid)
+   print('SHORT_PROFILE',phase,key,'OK' if valid else 'RED','name='+repr(name),flush=True)
+  observed.append(labels)
+ changed=all(observed[0][key]!=observed[1][key] for key in ('mob','back'))
+ print('SHORT_PROFILE repo-only-rename','OK' if changed else 'RED',flush=True)
+ return all(outcomes) and changed
+
 def dashboard(install,world,axis):
  home=world/'home'; home.mkdir(); env={**ENV,'HOME':str(home)}
  cfg=copy.deepcopy(build.DASH)
@@ -111,24 +201,20 @@ def dashboard(install,world,axis):
  binpath=world/'bin'; binpath.mkdir(); calls=world/'gh-calls'
  put(binpath,'gh',"#!/usr/bin/env python3\nimport json,os,sys\nwith open(os.environ['GH_CALLS'],'a') as f: f.write(json.dumps(sys.argv[1:])+'\\n')\nprint('[]')\n")
  (binpath/'gh').chmod(0o755); env.update(PATH=str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin'),GH_CALLS=str(calls))
- driver=world/'dashboard-driver.py'
- driver.write_text("import glob,os,runpy,sys\nfrom pathlib import Path\nsubject,world=sys.argv[1:]\nreal=glob.glob\nroot=Path(world).resolve()\ndef private(pattern,*a,**kw):\n    # A legacy hardcoded glob must not accidentally consume live station logs.\n    if not Path(os.path.abspath(pattern)).is_relative_to(root): return []\n    return real(pattern,*a,**kw)\nglob.glob=private\nsys.argv=[subject]\nrunpy.run_path(subject,run_name='__main__')\n")
- p=run([sys.executable,driver,install/build.TABLO,world],install,env,check=False)
+ p=dashboard_run(install,world,env)
  if p.returncode: return False
  queries=[json.loads(row) for row in calls.read_text().splitlines()]
  if axis=='repos': return any('example/Station-Q' in q for q in queries) and any('example/Tablet-Q' in q for q in queries) and not any('a3ka/Complior-mob' in q for q in queries)
  if axis=='project-session': return '  mob: ведёт сессия проекта' in p.stdout
  if axis.startswith('back-'):
-  # The backend UI is intentionally a fixed fact, not an active-count row.
-  # Classification is observable through absence/presence of harness activity
-  # and the complete flow/idle summary, not that always-printed backend fact.
-  flows=p.stdout.split('ПОТОКИ:\n',1)[1].splitlines()
-  harness_active=axis=='back-legacy-negative'
-  return (flows[0]=='  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет'
-          and (flows[1]=='  харнесс: в работе предметов — 1' if harness_active else flows[1].startswith('  СТОИТ ПОТОК харнесс: ни один предмет не в работе — '))
-          and flows[2].startswith('  СТОИТ ПОТОК mob: ни один предмет не в работе — ')
-          and flows[3]==f'итог: стоит без хода — {1 if harness_active else 2}  → сделай следующий шаг по каждой строке СТОИТ до wait'
-          and len(flows)==4)
+  # Classification is independent of the project's leadership/idle UI.
+  # The separate sessions cell owns that observation and its summary count.
+  flows=p.stdout.partition('ПОТОКИ:\n')[2].splitlines()
+  harness=[r for r in flows if re.match(r'^  (?:СТОИТ ПОТОК )?харнесс:',r)]
+  mob=[r for r in flows if re.match(r'^  (?:СТОИТ ПОТОК )?mob:',r)]
+  return (len(harness)==len(mob)==1
+          and (harness[0]=='  харнесс: в работе предметов — 1' if axis=='back-legacy-negative' else harness[0].startswith('  СТОИТ ПОТОК харнесс:'))
+          and mob[0].startswith('  СТОИТ ПОТОК mob:'))
  return '  mob: в работе предметов — 1' in p.stdout
 
 def groups(install,world,axis):
@@ -136,14 +222,15 @@ def groups(install,world,axis):
  for group,cap in [('harness',1),('mob',2),('back',4)]: cfg[group]={'repo':{'harness':'Station-Q','mob':'Tablet-Q','back':'Service-Q'}[group],'cap':cap}
  if axis.startswith('limit-'): cfg['mob']['cap']=1 if axis=='limit-low' else 4
  if axis=='duplicate': cfg['back']['repo']=cfg['mob']['repo']
+ if axis=='cap-zero': cfg['mob']['cap']=0
  dump(install,'config/subject-groups.json',cfg)
  if axis=='bad': dump(install,'config/subject-groups.json',{'mob':{'repo':'Tablet-Q','cap':0}})
  mod=load(ROOT/'fixtures/workshop_project/odin_agent_140/probe.py','lock234')
  mod.GIT_ENV={**ENV}; m=mod.Mir(world/'lock')
  argv=['bash',install/build.LOCK,'--uchet','--sostojanie',m.sost,'--zhurnaly',m.zhurnaly,'--repo',m.repo]
- if axis in ('caps','bad','duplicate'):
+ if axis in ('caps','bad','duplicate','cap-zero'):
   p=run(argv,install,check=False)
-  if axis in ('bad','duplicate'): return p.returncode==1 and p.stderr.splitlines()[0]=='ОТКАЗ: GROUP_CONFIG_INVALID' and not p.stdout
+  if axis in ('bad','duplicate','cap-zero'): return p.returncode==1 and p.stderr.splitlines()[0]=='ОТКАЗ: GROUP_CONFIG_INVALID' and not p.stdout
   return p.returncode==0 and all(f'GRP\t{g}\t0\t{cfg[g]["cap"]}' in p.stdout.splitlines() for g in cfg)
  group='mob' if axis.startswith('limit-') else axis
  if axis.startswith('limit-'):
@@ -260,6 +347,9 @@ def marker(install,world,axis):
 
 CELLS={**{'screen-'+a:('screen',a) for a in ('model','family','remote','ssh','scp','foreign','oldmodel','missing','badblob','ordinary')}, **{'dashboard-'+a:('dashboard',a) for a in ('tokens','repos','project-session','plan','default-file','back-tokens','back-renamed','back-legacy-negative')}, **{'groups-'+a:('groups',a) for a in ('caps','harness','mob','back','bad','duplicate','limit-low','limit-high')}, **{'state-'+a:('state',a) for a in ('default','xdg','override','recover','live','missing-manifest','inside')}, **{'marker-'+a:('marker',a) for a in ('restart','loop','peak')}}
 CELLS['profile-schema']=('profile','schema')
+CELLS['back-sessions-absent']=('dashboard_sessions','back')
+CELLS['cap-zero']=('groups','cap-zero')
+CELLS['short-profile-name']=('dashboard_short_profile','repo')
 # Each entry is a separate assertion on an observable divergent input (Н-39).
 MUTANTS={
  'unregistered-profile':(('scripts/profile_resolver.sh',build.PROFILE_SCHEMA,''),['profile-schema']),
@@ -270,6 +360,12 @@ MUTANTS={
  'fixed-cap':((build.LOCK,'CAP_MOB="$(jq -r \'.mob.cap\' "$_groups_file")"','CAP_MOB=3'),['groups-caps','groups-limit-low']),
  'fixed-project':((build.LOCK,'GRP_MOB_REPO="$(jq -r \'.mob.repo\' "$_groups_file")"',"GRP_MOB_REPO='Complior-mob'"),['groups-mob']),
  'duplicate-groups':((build.LOCK,'and ([.[].repo]|unique|length)==3 ',' '),['groups-duplicate']),
+ 'zero-cap':((build.LOCK,'and .cap>=1 ',''),['cap-zero']),
+ 'phantom-back-session':((build.TABLO,"for s in ('бэкенд', 'харнесс', 'mob'):", "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"),['back-sessions-absent']),
+ 'fixed-back-label':((build.TABLO,"CONFIG['projects'][key]['repo']","'a3ka/Complior-back'"),['back-sessions-absent']),
+ 'full-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo']"),['short-profile-name']),
+ 'owner-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo'].split('/')[0]"),['short-profile-name']),
+ 'literal-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","'Complior-mob'"),['short-profile-name']),
  'fixed-dashboard-tokens':((build.TABLO,"tokens('mob', txt)","txt.count('Complior-mob')"),['dashboard-tokens']),
  'fixed-dashboard-back':((build.TABLO,"tokens('back', txt)","txt.count('Complior-back')"),['dashboard-back-tokens','dashboard-back-renamed','dashboard-back-legacy-negative']),
  'fixed-dashboard-probe-back':((build.TABLO,"tokens('back', txt)","txt.count('Service-Q')"),['dashboard-back-renamed']),

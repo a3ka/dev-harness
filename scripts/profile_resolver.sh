@@ -236,6 +236,38 @@ SCHEMA_LEVELS='
   project:defaults:judges:optional
   project:defaults:judges:policy:optional
 
+  # 234: processEkrany — данные доверенной установки для экрана специального
+  # контекста (POLICY-эталон R0191 вынесен из кода гарда в профиль).
+  # remotes — массив непустых строк (сравнение буквальное), policyPath —
+  # относительный путь без компонента «..» и без TAB/CR/LF, policyBlob —
+  # полный lowercase 40-hex, modelFamily — ключ секции models установочного
+  # config/agent_models.json (версия модели живёт ТОЛЬКО там).
+  repo:processEkrany:optional
+  repo:processEkrany:remotes:optional
+  repo:processEkrany:policyPath:optional
+  repo:processEkrany:policyBlob:optional
+  repo:processEkrany:modelFamily:optional
+
+  # 234: opsDashboard — данные табло: stationRepo/stationSessions — станция,
+  # projects.mob/projects.back — потоки. mob/back — устойчивые идентификаторы
+  # потоков и UI, НЕ имена продуктов. sessions — массивы glob-путей с
+  # раскрытием переменных окружения, tokens — непустые строковые признаки
+  # (сравниваются буквально), pr — boolean участия в запросах PR.
+  repo:opsDashboard:optional
+  repo:opsDashboard:stationRepo:optional
+  repo:opsDashboard:stationSessions:optional
+  repo:opsDashboard:projects:optional
+  repo:opsDashboard:projects:mob:optional
+  repo:opsDashboard:projects:mob:repo:optional
+  repo:opsDashboard:projects:mob:tokens:optional
+  repo:opsDashboard:projects:mob:sessions:optional
+  repo:opsDashboard:projects:mob:pr:optional
+  repo:opsDashboard:projects:back:optional
+  repo:opsDashboard:projects:back:repo:optional
+  repo:opsDashboard:projects:back:tokens:optional
+  repo:opsDashboard:projects:back:sessions:optional
+  repo:opsDashboard:projects:back:pr:optional
+
   repo:pack:optional
   repo:pack:maxBytes:optional
 '
@@ -497,7 +529,7 @@ scan_levels() {
   # ТОЛЬКО из него (родитель — scan_levels — продолжал бы работу молча; см.
   # отладочную историю). Поэтому обход — здесь же, через одну переменную-список.
   # Каждая ветвь — если она задана как объект, проверяются её ключи.
-local known_branches="projectLayer workflowPaths commands git ci barriers contextPack sourceCanon hooks pack judges"
+local known_branches="projectLayer workflowPaths commands git ci barriers contextPack sourceCanon hooks pack judges processEkrany opsDashboard opsDashboard.projects opsDashboard.projects.mob opsDashboard.projects.back"
   if [ "$level" = "project" ]; then
     known_branches="$known_branches defaults.workflowPaths defaults.commands defaults.git defaults.ci defaults.barriers defaults.contextPack defaults.sourceCanon"
     if jq -e 'has("defaults") and (.defaults|type)=="object"' "$file" >/dev/null 2>&1; then

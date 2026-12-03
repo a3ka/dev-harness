@@ -16,7 +16,9 @@
 #   * контракт 161a: слой проекта (HARNESS_PROJECT_LAYER_ROOT) из чужого
 #     git-проекта → «LAYER_FOREIGN: слой проекта из чужого git-проекта» —
 #     ДО любых сверок и ДО создания ветки/worktree;
-#   * контракт 161a: внешнее state — TMPDIR_UNAVAILABLE (TMPDIR непригоден),
+#   * контракт 161a: внешнее state — TMPDIR_UNAVAILABLE (база непригодна; имя
+#     отказа — устоявшийся класс, сама база с 234 постоянная
+#     (scripts/lib_agent_state.sh), TMPDIR — только скратч),
 #     TMPDIR_INSIDE_MAIN (база state или ИТОГОВЫЙ каталог манифеста, с учётом
 #     компонента dev-harness-project-state, каталога ключа и context, лежит
 #     внутри checkout'а проекта или его общего .git),
@@ -32,6 +34,10 @@
 #   * контракт 023 (ii): origin недоступен → «авторитет недоступен» (fail-closed,
 #     сетевой сбой не есть санкция; имя ОТДЕЛЬНОЕ от «не выдан авторитетом»);
 #   * живая ветка wip/<NNN>/<автор> уже есть в refs/heads/;
+#   * контракт 016 (явный recovery): --recover-missing — RECOVERY_LIVE (каталог
+#     или его регистрация живы), RECOVERY_BRANCH_MISSING (ветки нет),
+#     RECOVERY_NOT_REGISTERED (ветка не зарегистрирована как worktree),
+#     RECOVERY_ADD_FAILED (git worktree add отказал);
 #   * путь worktree оказался ВНУТРИ стерегомого дерева (корень репо);
 #   * вызов вне корня репозитория git;
 #   * HEAD репо не main.
@@ -56,12 +62,17 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   cat >&2 <<USAGE
-использование: spawn_agent.sh --author <имя> [--nnn <номер>] [--root <каталог>]
+использование: spawn_agent.sh --author <имя> [--nnn <номер>] [--root <каталог>] [--recover-missing]
 
 Аргументы:
   --author ИМЯ     имя автора (user.name), обязательно
   --nnn НОМЕР      номер артефакта (3 цифры). По умолчанию — следующий свободный.
   --root КАТАЛОГ   корень репозитория. По умолчанию — текущий.
+  --recover-missing  ЯВНАЯ операция: восстановить рабочий каталог ветки, чей
+                    каталог утрачен. Ветка берётся из её фактического tip (не
+                    main), регистрация worktree обязана отсутствовать физически.
+                    Ничего не удаляется, ветка не пересоздаётся. Обычный спавн
+                    на существующей ветке по-прежнему отказывает.
 
 Контракт: печатает WORKTREE=<путь> и BRANCH=wip/<NNN>/<автор> на stdout, rc 0.
 USAGE
@@ -71,11 +82,13 @@ USAGE
 author=""
 nnn=""
 root_arg=""
+recover=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --author) author="${2:?}"; shift 2 ;;
     --nnn)    nnn="${2:?}"; shift 2 ;;
     --root)   root_arg="${2:?}"; shift 2 ;;
+    --recover-missing) recover=1; shift ;;
     --help|-h) usage ;;
     *)        printf 'spawn_agent: неизвестный аргумент: %s\n' "$1" >&2; usage ;;
   esac
@@ -98,7 +111,8 @@ command -v git >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; 
 # именованный отказ NOT_IMPLEMENTED ДО любой записи.
 #
 # Аудит прочих утилит в вычислении ключа и базы state: ключ = sha256(общий
-# .git), база = канонический TMPDIR. Из PATH в этой цепочке шли только git и
+# .git), база = каноническая постоянная база (scripts/lib_agent_state.sh). Из
+# PATH в этой цепочке шли только git и
 # sha256sum; pwd/cd/printf/case — встроенники bash. python3/awk/sed/grep/
 # readlink/mktemp в вычислении ключа и базы НЕ участвуют (jq — профиль, его
 # PATH-разрешение закреплено клеткой 136 «jq нет»), поэтому правило
@@ -204,13 +218,17 @@ _git_common_dir() {  # <корень> — канонический общий .g
   ( cd "$c" 2>/dev/null && pwd -P 2>/dev/null ) || c=""
   printf '%s' "$c"
 }
-# База внешнего state — канонизированный TMPDIR (симлинк разрешается в реальный
-# путь); ключ — общий .git проекта, посчитанный ДОВЕРЕННЫМ sha256. База внутри
-# любого checkout'а этого проекта или его .git — отказ ДО побочного эффекта.
-_state_base_canonical() {  # → канонический TMPDIR (пусто — непригоден)
-  local base="${TMPDIR:-/tmp}" canon
-  [ -d "$base" ] || return 1
-  canon="$(cd "$base" 2>/dev/null && pwd -P 2>/dev/null)" || return 1
+# База внешнего state — канонизированная ПОСТОЯННАЯ база (234): её выбирает
+# scripts/lib_agent_state.sh (HARNESS_AGENT_STATE_HOME, иначе
+# ${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state). TMPDIR —
+# только скратч, он не решает, где живёт сохраняемое состояние. Ключ — общий
+# .git проекта, посчитанный ДОВЕРЕННЫМ sha256. База внутри любого checkout'а
+# этого проекта или его .git — отказ ДО побочного эффекта.
+. "$(dirname "${BASH_SOURCE[0]}")/lib_agent_state.sh"
+_state_base_canonical() {  # → канонический путь базы (пусто — непригоден)
+  local base canon
+  base="$(agent_state_base)"
+  canon="$(_state_path_canonical "$base")" || return 1
   [ -n "$canon" ] || return 1
   printf '%s' "$canon"
 }
@@ -276,9 +294,18 @@ _project_state_prepare() {  # <корень>; сбой → PROJECT_STATE_ERROR
   common="$(_git_common_dir "$root")"
   [ -n "$common" ] || common="$root"
   base="$(_state_base_canonical)" || {
-    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодный TMPDIR: ${TMPDIR:-/tmp}"; return 1; }
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодная база внешнего state: $(agent_state_base)"; return 1; }
+  # База внутри любого checkout'а проекта или его .git — отказ ДО создания
+  # каталогов: ни одного побочного эффекта (в том числе внутри checkout'а).
   _state_base_is_safe "$root" "$base" || {
-    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: TMPDIR внутри checkout проекта или его .git: $base"; return 1; }
+    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: база внешнего state внутри checkout проекта или его .git: $base"; return 1; }
+  mkdir -p "$base" || {
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: базу внешнего state не создать: $base"; return 1; }
+  canon="$(cd "$base" 2>/dev/null && pwd -P 2>/dev/null)" || {
+    PROJECT_STATE_ERROR="TMPDIR_UNAVAILABLE: непригодная база внешнего state: $base"; return 1; }
+  _state_base_is_safe "$root" "$canon" || {
+    PROJECT_STATE_ERROR="TMPDIR_INSIDE_MAIN: база внешнего state внутри checkout проекта или его .git: $canon"; return 1; }
+  base="$canon"
   _hash_sha256_text "$common" || {
     PROJECT_STATE_ERROR="HASH_TOOL_UNUSABLE: $HASH_TOOL_ERROR"; return 1; }
   PROJECT_STATE_BASE="$base"
@@ -312,7 +339,7 @@ if [ -r "$ROOT/harness.project.json" ]; then
 fi
 
 # Внешнее state готовится ДО чтения манифеста, ветки и worktree: канонический
-# TMPDIR вне checkout'а проекта и его .git, ключ — общий .git через доверенный
+# постоянной базы вне checkout'а проекта и его .git, ключ — общий .git через доверенный
 # sha256. Тот же каталог пишет make_task из project-worktree.
 _project_state_prepare "$ROOT" \
   || { printf 'ОТКАЗ: %s\n' "$PROJECT_STATE_ERROR" >&2; exit 1; }
@@ -559,14 +586,20 @@ fi
 nnn_padded="$(printf '%03d' "$((10#$nnn))")"
 branch="wip/${nnn_padded}/${author}"
 # Отказ: живая ветка того же имени. wip/<NNN>/<автор> — УНИКАЛЬНЫЙ ключ спавна, повтор
-# запрещён (контракт Q2: «общий .git — ref ветки виден без push»).
+# запрещён (контракт Q2: «общий .git — ref ветки виден без push»). Явная операция
+# --recover-missing — единственный путь, где существующая ветка не отказывает:
+# там ветка не создаётся, а её worktree восстанавливается (см. ниже).
+branch_exists=0
 if "$GIT_BIN" -C "$ROOT" show-ref --verify --quiet "refs/heads/$branch"; then
-  printf 'ОТКАЗ: ветка %s уже существует — повторный спавн запрещён\n' "$branch" >&2
-  exit 1
+  branch_exists=1
+  if [ "$recover" = 0 ]; then
+    printf 'ОТКАЗ: ветка %s уже существует — повторный спавн запрещён\n' "$branch" >&2
+    exit 1
+  fi
 fi
 
 # Префикс размещения worktree — ВНЕ стерегомого дерева. Контракт пинует критерий, конкретный
-# путь — нет. Префикс по умолчанию — ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8 корня>;
+# путь — нет. Префикс по умолчанию — <база внешнего state>/dev-harness-worktrees/<hash8 корня>;
 # тот же hash8, что использует verify_antiplacebo, чтобы скратч разных барьеров не
 # пересекался при параллельных прогонах.
 canon_root="$ROOT"
@@ -582,9 +615,9 @@ mkdir -p "$wt_base" 2>/dev/null || {
 wt_path="$wt_base/wip-${nnn_padded}-${author}"
 
 # Каталог worktree НЕ ДОЛЖЕН лежать ВНУТРИ стерегомого дерева (контракт, когнитивный остаток
-# «вход в worktree» — инструкция в задании, omp-принуждения нет). Префикс ${TMPDIR:-/tmp}
-# канонически ВНЕ корня — это контракт 014 §Предмет инв. 1; но проверяем явно, потому что
-# TMPDIR может быть пустым в окружении.
+# «вход в worktree» — инструкция в задании, omp-принуждения нет). Префикс базы
+# канонически ВНЕ корня — это контракт 014 §Предмет инв. 1; но проверяем явно,
+# потому что база может оказаться внутри checkout'а.
 case "$wt_path" in
   "$canon_root"|"$canon_root"/*)
     printf 'ОТКАЗ: путь worktree %s внутри стерегомого дерева %s\n' "$wt_path" "$canon_root" >&2
@@ -594,8 +627,36 @@ esac
 
 # Каталог уже занят — другая фикстура/агент занял. Именованный отказ.
 if [ -e "$wt_path" ]; then
+  if [ "$recover" = 1 ]; then
+    printf 'ОТКАЗ: RECOVERY_LIVE\n' >&2
+    exit 1
+  fi
   printf 'ОТКАЗ: каталог worktree %s уже существует — повторный спавн запрещён\n' "$wt_path" >&2
   exit 1
+fi
+
+# ── ЯВНАЯ ВОССТАНОВКА утраченного рабочего каталога (--recover-missing) ─────
+# Ветка уже есть — значит, спавн состоялся, а каталог worktree утрачен. Штатный
+# повтор без флага по-прежнему отказывает (защита от повторного спавна).
+# Восстановление берёт ФАКТИЧЕСКИЙ tip существующей ветки (не main) и требует,
+# чтобы её регистрация worktree отсутствовала ФИЗИЧЕСКИ: живой каталог —
+# RECOVERY_LIVE. Ничего не удаляется, ветка не пересоздаётся.
+if [ "$recover" = 1 ]; then
+  [ "$branch_exists" = 1 ] || { printf 'ОТКАЗ: RECOVERY_BRANCH_MISSING\n' >&2; exit 1; }
+  _rec_path=''
+  _rec_scan=''
+  while IFS= read -r _rec_row; do
+    case "$_rec_row" in
+      'worktree '*) _rec_scan="${_rec_row#worktree }" ;;
+      "branch refs/heads/$branch") _rec_path="$_rec_scan" ;;
+    esac
+  done < <(g worktree list --porcelain)
+  [ -n "$_rec_path" ] || { printf 'ОТКАЗ: RECOVERY_NOT_REGISTERED\n' >&2; exit 1; }
+  [ ! -e "$_rec_path" ] && [ ! -L "$_rec_path" ] || { printf 'ОТКАЗ: RECOVERY_LIVE\n' >&2; exit 1; }
+  g worktree add --force "$wt_path" "$branch" >/dev/null 2>&1 \
+    || { printf 'ОТКАЗ: RECOVERY_ADD_FAILED\n' >&2; exit 1; }
+  printf 'WORKTREE=%s\nBRANCH=%s\n' "$wt_path" "$branch"
+  exit 0
 fi
 
 # АТОМАРНАЯ ТРАНЗАКЦИЯ: ветка + worktree. Если worktree add откажет после создания ветки,

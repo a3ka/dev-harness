@@ -254,13 +254,8 @@ export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 WORKERS='architect implementer implementer-glm implementer-vision'
 JUDGES='critic critic-sol adversary reviewer'
 TAB=$'\t'
-CAP_HARNESS=3
-CAP_MOB=3
-CAP_BACK=3
 BROSHEN_TTL_MIN=60
 MUTEX_STALE_MIN=5
-GRP_MOB_REPO='Complior-mob'
-GRP_BACK_REPO='Complior-back'
 # ИМЯ каталога слоя ПРОЕКТА (не путь): раскладка слоя объявлена здесь, а пути
 # реестра/паузы/контрактов — данные профиля проекта (Ш-2, норма 041: жёсткий
 # путь дерева в двери не живёт). Используется запасным путём реестра закрытия
@@ -283,6 +278,32 @@ USAGE
 
 otp()  { printf 'ОТКАЗ: %s: %s\n' "$1" "$2" >&2; exit 1; }
 skip() { printf 'NOT_IMPLEMENTED: %s\n' "$1" >&2; exit 2; }
+
+# ── группы предметов и лимиты слотов — ДАННЫЕ установки замка (234) ─────────
+# Источник — config/subject-groups.json РЯДОМ с этим скриптом (установка
+# замка), а не литералы в коде: repo — имя репозитория группы (сравнение
+# basename буквальное), cap — лимит слотов группы (целое ≥1). Группы ровно
+# harness/mob/back; repo уникально между группами.
+# Отсутствие/невалидность данных — именованный отказ ДО любой записи и до
+# START; предупреждение о лимите слотов отказом НЕ становится, судейский
+# бюджет 229 этим файлом не задет.
+command -v jq >/dev/null 2>&1 || skip 'нет jq'
+_groups_file="$(dirname "${BASH_SOURCE[0]}")/../config/subject-groups.json"
+if ! jq -e 'type == "object" and (keys|sort)==["back","harness","mob"]
+  and ([.[].repo]|unique|length)==3
+  and all(.[]; type=="object" and (keys|sort)==["cap","repo"]
+    and (.cap|type)=="number" and .cap>=1 and .cap==(.cap|floor)
+    and (.repo|type)=="string" and (.repo|test("^[A-Za-z0-9_.-]+$")))' \
+  "$_groups_file" >/dev/null 2>&1; then
+  printf 'ОТКАЗ: GROUP_CONFIG_INVALID\n' >&2
+  exit 1
+fi
+CAP_HARNESS="$(jq -r '.harness.cap' "$_groups_file")"
+CAP_MOB="$(jq -r '.mob.cap' "$_groups_file")"
+CAP_BACK="$(jq -r '.back.cap' "$_groups_file")"
+GRP_HARNESS_REPO="$(jq -r '.harness.repo' "$_groups_file")"
+GRP_MOB_REPO="$(jq -r '.mob.repo' "$_groups_file")"
+GRP_BACK_REPO="$(jq -r '.back.repo' "$_groups_file")"
 
 # ── v8: предупреждение с записью и общая строка владельца ──────────────────
 # Слово владельца 21.11 12:06: отказ — только за реальный вред; остальное —
@@ -1359,7 +1380,7 @@ gruppa_iz_pina() {  # <worktree> → harness|mob|back|-
   local url base
   url="$(git -C "$1" remote get-url origin 2>/dev/null)" || url=''
   base="${url##*/}"; base="${base%.git}"
-  if [ "$base" = 'dev-harness' ]; then printf 'harness'; return 0; fi
+  if [ "$base" = "$GRP_HARNESS_REPO" ]; then printf 'harness'; return 0; fi
   if [ "$base" = "$GRP_MOB_REPO" ]; then printf 'mob'; return 0; fi
   if [ "$base" = "$GRP_BACK_REPO" ]; then printf 'back'; return 0; fi
   printf '-'
