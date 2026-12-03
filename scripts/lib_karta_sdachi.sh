@@ -33,12 +33,16 @@
 #     rc 0 — карта разобрана; stdout: 17 строк «К-NN<TAB>СТАТУС», где СТАТУС —
 #     прямой («чисто»/«блок»/«н/п») либо «ссылка:<номер вызова>»;
 #     rc 1 — stdout: одна строка — именованная первая ошибка.
-#   karta_proverit <текст-вердикта> [<корень> <путь-вердикта>]
+#   karta_proverit <текст-вердикта> [<корень> <путь-вердикта>] [--содержимое]
 #     rc 0 — карта валидна и (при наличии ссылок) раскрыта по закоммиченной
 #     истории; stdout: 17 строк «К-NN<TAB>СТАТУС» с РАСКРЫТЫМ статусом;
 #     rc 1 — stdout: одна строка — именованная первая ошибка. Раскрытие ссылок
 #     требует корень и путь предъявленного вердикта (источник — git plumbing
 #     достижимого HEAD; рабочий файл и индекс не спрашиваются).
+#     232 (И4/И8): с корнем и путём текст предъявленного вердикта читается по его
+#     HEAD-blob и разрешается установочным реестром (karta_tekst_bloha); с
+#     --содержимое текст УЖЕ разрешён вызывающим по сырым рабочим байтам
+#     (karta_tekst_fajla) и повторно по HEAD не читается.
 #   karta_poslednij_fail <корень> <путь-вердикта> <текст-вердикта>
 #     rc 0 — stdout: полная (раскрытая) карта последнего FAIL той же темы и
 #     роли critic — по максимальному номеру вызова, а не по времени коммита и
@@ -219,7 +223,11 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
         [[ "$f" == *.md ]] || continue
         [ -z "${videli[$blob]:-}" ] || continue
         videli[$blob]=1
-        telo="$(git -C "$root" cat-file -p "$blob")" || return 1
+        # 232 (И4): историческая карта берётся из установочного реестра — только по
+        # ТОЧНОМУ исходному blob; не перечисленный blob идёт прежней грамматикой,
+        # без нормализующего обхода. Байты читает сам читатель реестра (или Git,
+        # если реестра в установке нет) — второго чтения blob здесь нет.
+        telo="$(karta_tekst_bloha "$root" "$blob")" || { printf '%s' "$telo"; return 1; }
         karta_metadannye "$telo"
         [ "$K193_TEMA" = "$tema" ] && [ "$K193_ROL" = critic ] \
             && [ -n "$K193_VYZOV" ] || continue
@@ -288,11 +296,24 @@ karta_raskryt() {
     printf '%s\n' "${result[@]}"
 }
 
-karta_proverit() { # текст; необязательные ROOT и путь для ссылок
-    local ryady
-    ryady="$(karta_stroki "$1")" || { printf '%s' "$ryady"; return 1; }
+karta_proverit() { # текст; необязательные ROOT и путь для ссылок; --содержимое
+    local ryady telo="$1" blob
+    if [ "$#" -ge 3 ]; then
+        # 232 (И8): без флага — текст предъявленного HEAD-вердикта, взятый по его
+        # blob и разрешённый установочным реестром; с --содержимое — текст УЖЕ
+        # разрешён вызывающим по СЫРЫМ рабочим байтам (объекта в Git может ещё не
+        # быть), и повторное чтение HEAD не подменяет его.
+        case "${4:-}" in
+            '') blob="$(git -C "$2" rev-parse "HEAD:$3" 2>/dev/null)" \
+                   || { printf 'вердикт не закоммичен (AGENTS п.9): %s нет на HEAD' "$3"; return 1; }
+               telo="$(karta_tekst_bloha "$2" "$blob")" || { printf '%s' "$telo"; return 1; } ;;
+            --content) : ;;
+            *) printf 'неизвестный режим карты: %s' "${4:-}"; return 1 ;;
+        esac
+    fi
+    ryady="$(karta_stroki "$telo")" || { printf '%s' "$ryady"; return 1; }
     if [[ "$ryady" == *$'\tссылка:'* ]]; then
-        [ "$#" -eq 3 ] || { printf 'ссылка требует закоммиченного контекста'; return 1; }
+        [ "$#" -ge 3 ] || { printf 'ссылка требует закоммиченного контекста'; return 1; }
         karta_index "$2" "$3" "$1" || return 1
         karta_raskryt "$ryady"
     else
@@ -307,4 +328,37 @@ karta_poslednij_fail() { # ROOT, путь, текст; полный послед
     ryady="$(karta_stroki "${K193_TEKST[$K193_POSLED_FAIL]}")" \
         || { printf 'последний FAIL %s: %s' "$K193_POSLED_FAIL" "$ryady"; return 1; }
     karta_raskryt "$ryady"
+}
+
+# 232 (И1): реестр исторических карт — УСТАНОВОЧНЫЙ источник рядом с этой
+# библиотекой; проверяемый ROOT, окружение, индекс и рабочий каталог автора
+# источником НЕ являются. Второй парсер карты здесь не появляется: реестр даёт
+# ДАННЫЕ, а грамматику разбирает прежняя karta_stroki.
+K232_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+K232_KOREN="$(cd "$K232_SCRIPTS/.." && pwd -P)"
+K232_POLICY="$K232_KOREN/registry/karta-exceptions.json"
+
+# Текст закоммиченного blob, разрешённый реестром (232 И4). Реестра в
+# установке нет — исключений нет: прежняя грамматика, без нормализующего
+# обхода. Реестр есть, а читателя нет — установка бита: именованный отказ,
+# а не молчаливый обход (fail-closed).
+karta_tekst_bloha() {
+    if [ ! -e "$K232_POLICY" ]; then
+        git -C "$1" cat-file -p "$2"
+        return $?
+    fi
+    [ -r "$K232_SCRIPTS/karta_registry.py" ] \
+        || { printf 'KARTA_REGISTRY_INVALID: нет читателя реестра: %s' "$K232_SCRIPTS/karta_registry.py"; return 1; }
+    python3 -B "$K232_SCRIPTS/karta_registry.py" "$1" "$2"
+}
+
+# Текст рабочего файла, разрешённый реестром по blob СЫРЫХ байтов (232 И8).
+karta_tekst_fajla() {
+    if [ ! -e "$K232_POLICY" ]; then
+        cat -- "$2"
+        return $?
+    fi
+    [ -r "$K232_SCRIPTS/karta_registry.py" ] \
+        || { printf 'KARTA_REGISTRY_INVALID: нет читателя реестра: %s' "$K232_SCRIPTS/karta_registry.py"; return 1; }
+    python3 -B "$K232_SCRIPTS/karta_registry.py" "$1" --file "$2"
 }

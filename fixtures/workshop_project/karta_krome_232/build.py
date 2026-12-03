@@ -59,9 +59,87 @@ else
 else
     spisok="$(karta_proverit "$telo" "$ROOT" "$VERDICT")" || otkaz "$VERDICT: $spisok"
 fi''')
-    gate = '''  # 232: every critic materialization, independent of decision/invocation.
+    working_leg = '''    # A standalone working heading is sufficient, never necessary.
+    grep -q '^## Карта классов$' -- "$R/$VREL"
+    map_rc=$?
+    case "$map_rc" in
+      0) karta_predmet=1 ;;
+      1) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан" ;;
+    esac
+'''
+    gate = '''  # 232: effective paths precede the OR of subject, HEAD and working map.
   if [[ "$head_branch" == */critic || "$VREL" == */critic/* ]]; then
     map_scripts="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+    # 996's absent-profile layout is also used by the minimal 172 installation.
+    # A present profile always goes through the installed canonical resolver.
+    map_verdicts="$R/verdicts"
+    map_contracts="$R/contracts"
+    if [ -e "$R/harness.project.json" ] || [ -L "$R/harness.project.json" ]; then
+      export NEXT_ID_LIB=1
+      # shellcheck disable=SC1091
+      . "$map_scripts/next_id.sh"
+      map_paths="$(project_paths_resolve "$R" 2>&1)" \\
+        || refuse KARTA_NE_SHTATNA "карта не штатная: $map_paths"
+      map_verdicts="$(jq -er '.verdicts' <<<"$map_paths")" \\
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.verdicts"
+      map_contracts="$(jq -er '.contracts' <<<"$map_paths")" \\
+        || refuse KARTA_NE_SHTATNA "карта не штатная: workflowPaths.contracts"
+    fi
+    case "$R/$VREL" in
+      "${map_verdicts%/}"/critic/*) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: путь вердикта вне грамматики ${map_verdicts%/}/critic/…: $VREL" ;;
+    esac
+    [ -f "$R/$VREL" ] && [ -r "$R/$VREL" ] \\
+      || refuse KARTA_NE_SHTATNA "карта не штатная: файл вердикта отсутствует или нечитаем"
+    karta_predmet=0
+    map_file_subject='' map_court_subject=''
+    map_name="${VREL##*/}"
+    if [[ "$map_name" =~ ^contracts-([0-9]{3})- ]]; then
+      map_file_subject="${BASH_REMATCH[1]}"
+    fi
+    # Same semicolon fields as karta_metadannye; neither identity can waive
+    # the other's obligation. No branch fallback and no mismatch rejection.
+    while IFS= read -r map_line || [ -n "$map_line" ]; do
+      [[ "$map_line" == 'СУД: '* ]] || continue
+      IFS=';' read -r -a map_fields <<<"${map_line#СУД: }"
+      for map_field in "${map_fields[@]}"; do
+        map_field="${map_field#"${map_field%%[![:space:]]*}"}"
+        if [[ "$map_field" =~ ^предмет=([0-9]{3})$ ]]; then
+          map_court_subject="${BASH_REMATCH[1]}"
+        fi
+      done
+    done < "$R/$VREL"
+    map_subjects=("$map_file_subject" "$map_court_subject")
+    for map_subject in "${map_subjects[@]}"; do
+      [ -n "$map_subject" ] || continue
+      for map_contract in "$map_contracts/$map_subject"-*.md; do
+        [ -e "$map_contract" ] || continue
+        [ -f "$map_contract" ] && [ -r "$map_contract" ] \\
+          || refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан"
+        grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"
+        map_rc=$?
+        case "$map_rc" in
+          0) karta_predmet=1 ;;
+          1) : ;;
+          *) refuse KARTA_NE_SHTATNA "карта не штатная: контракт не прочитан" ;;
+        esac
+      done
+    done
+''' + working_leg + '''
+    # Existing HEAD obligation survives removal of the working section.
+    if git -C "$R" cat-file -e "HEAD:$VREL" 2>/dev/null; then
+      map_head="$(git -C "$R" cat-file -p "HEAD:$VREL")" \\
+        || refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан"
+      grep -q '^## Карта классов$' <<<"$map_head"
+      map_rc=$?
+      case "$map_rc" in
+        0) karta_predmet=1 ;;
+        1) : ;;
+        *) refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан" ;;
+      esac
+    fi
+    if [ "$karta_predmet" -eq 1 ]; then
     if ! map_out="$(bash "$map_scripts/check_verdict_karta.sh" "$R" --file "$VREL" 2>&1)"; then
       refuse KARTA_NE_SHTATNA "карта не штатная: $map_out"
     fi
@@ -70,6 +148,7 @@ fi''')
     file_blob="$(git -C "$R" hash-object --no-filters -- "$R/$VREL")" || refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан"
     if [ -n "$index_blob" ] && [ "$index_blob" != "$file_blob" ]; then
       refuse KARTA_NE_SHTATNA "карта не штатная: индекс отличается от --file"
+    fi
     fi
   fi
 '''
@@ -98,6 +177,7 @@ fi''')
              "    entries = data['exceptions'] or " + repr([entry])), ['live-empty', 'config-remove-only'])
     mutation('st03-prefix', 'karta_registry.py', replace(helper, "x['blob'] == blob",
              "x['blob'][:8] == blob[:8]"), ['foreign-sha-prefix'])
+    mutations['st03-prefix'][2].append('foreign-sha-last-hex')
     mutation('st04-uppercase', 'karta_registry.py', replace(helper, "x['blob'] == blob",
              "x['blob'].lower() == blob.lower()"), ['uppercase-sha'])
     mutation('st05-no-identity', 'karta_registry.py', replace(helper, "x['blob'] == blob", "(x['blob'] == blob or 'в измеренных границах' in body)"),
@@ -171,6 +251,94 @@ fi''')
     mutation('st30-filtered-index-hash', 'pre_judge.sh', replace(pj,
              'hash-object --no-filters -- "$R/$VREL"', 'hash-object -- "$R/$VREL"'),
              ['pj-index-text-normalized'])
+    mutation('st31-splitlines', 'karta_registry.py', replace(helper,
+             "body.split('\\n')", 'body.splitlines()', 3),
+             ['registry-' + separator + '-' + seam
+              for separator in ('cr', 'crlf', 'u2028') for seam in ('head', 'file', 'pj')])
+    for length, name in ((12, 'st32-prefix12'), (39, 'st33-prefix39')):
+        mutation(name, 'karta_registry.py', replace(helper, "x['blob'] == blob",
+                 "x['blob'][:" + str(length) + "] == blob[:" + str(length) + "]"),
+                 ['foreign-sha-last-hex'])
+    head_leg = gate[gate.index('    # Existing HEAD obligation'):gate.index('    if [ "$karta_predmet"')]
+    mutation('st34-no-head-obligation', 'pre_judge.sh', replace(pj, head_leg, ''),
+             ['pj-head-obligation'])
+    mutation('st35-always-map', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then', '    if true; then'),
+             ['pj-legacy-new', 'pj-legacy-committed', 'pj-legacy-contract-no-sdacha'])
+    mutation('st36-never-map', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then', '    if false; then'),
+             ['pj-required-missing'])
+    mutation('st37-inverted-subject', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then',
+             '    if [ "$karta_predmet" -eq 0 ]; then'), ['pj-required-missing'])
+    mutation('st38-content-subject', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then',
+             "    if grep -q '^## Карта классов$' -- \"$R/$VREL\"; then"),
+             ['pj-required-' + variant for variant in (
+                 'missing', 'trailing', 'case', 'nbsp', 'no-space', 'double-space', 'quote', 'crlf')])
+    mutation('st39-grep-error-absent', 'pre_judge.sh', replace(pj,
+             '        *) refuse KARTA_NE_SHTATNA "карта не штатная: HEAD не прочитан" ;;',
+             '        *) : ;;'), ['pj-grep-error'])
+    path_boundary = '''    case "$R/$VREL" in
+      "${map_verdicts%/}"/critic/*) : ;;
+      *) refuse KARTA_NE_SHTATNA "карта не штатная: путь вердикта вне грамматики ${map_verdicts%/}/critic/…: $VREL" ;;
+    esac
+'''
+    # A missing map must not turn a foreign critic component into an allowed path.
+    mutation('st40-foreign-critic-component', 'pre_judge.sh', replace(pj,
+             path_boundary, ''), ['pj-foreign-critic-missing', 'pj-effective-root-bait'])
+    subject_start = gate.index("    map_file_subject=''")
+    subject_end = gate.index('    for map_subject in ')
+    subjects = gate[subject_start:subject_end]
+    mutation('st41-branch-subject-only', 'pre_judge.sh', replace(pj, subjects,
+             '    map_subject="${head_branch#wip/}"\n'
+             '    map_subjects=("${map_subject%%/*}")\n'),
+             ['pj-cross-unstaged', 'pj-cross-staged', 'pj-cross-effective-missing'])
+    mutation('st42-filename-subject-only', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_file_subject")'),
+             ['pj-subject-court-only', 'pj-subject-court-required'])
+    mutation('st43-court-subject-only', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_court_subject")'),
+             ['pj-subject-file-only', 'pj-subject-file-required'])
+    branch_and = '''    map_branch="${head_branch#wip/}"
+    map_branch="${map_branch%%/*}"
+    map_branch_required=0
+    for map_contract in "$map_contracts/$map_branch"-*.md; do
+      [ -f "$map_contract" ] || continue
+      if grep -Eq '^СДАЧА:[[:blank:]]*[^[:blank:]]' -- "$map_contract"; then
+        map_branch_required=1
+      fi
+    done
+    if [ "$map_branch_required" -eq 0 ]; then karta_predmet=0; fi
+'''
+    mutation('st44-branch-and-verdict', 'pre_judge.sh', replace(pj,
+             '    # Existing HEAD obligation', branch_and + '    # Existing HEAD obligation'),
+             ['pj-cross-unstaged', 'pj-cross-staged'])
+    mutation('st45-subject-error-absent', 'pre_judge.sh', replace(pj,
+             '    map_subjects=("$map_file_subject" "$map_court_subject")',
+             '    map_subjects=("$map_file_subject" "$map_court_subject")\n'
+             '    if [ -z "$map_file_subject" ] || [ -z "$map_court_subject" ]; then map_subjects=(); fi'),
+             ['pj-subject-court-only', 'pj-subject-file-only'])
+    mutation('st46-no-working-heading', 'pre_judge.sh', replace(pj, working_leg, ''),
+             ['pj-working-new-invalid', 'pj-working-new-invalid-staged',
+              'pj-working-head-invalid', 'pj-working-effective-invalid',
+              'pj-working-reviewer-invalid'])
+    mutation('st47-working-heading-only', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then',
+             "    if grep -q '^## Карта классов$' -- \"$R/$VREL\"; then"),
+             ['pj-required-missing', 'pj-head-obligation'])
+    mutation('st48-heading-substring', 'pre_judge.sh', replace(pj, working_leg,
+             working_leg.replace("'^## Карта классов$'", "'## Карта классов'")),
+             ['pj-working-paragraph'])
+    mutation('st49-working-read-error-absent', 'pre_judge.sh', replace(pj, working_leg,
+             working_leg.replace('      *) refuse KARTA_NE_SHTATNA "карта не штатная: файл не прочитан" ;;',
+                                 '      *) : ;;')),
+             ['pj-working-read-error'])
+    mutation('st50-mapless-overreach', 'pre_judge.sh', replace(pj,
+             '    if [ "$karta_predmet" -eq 1 ]; then', '    if true; then'),
+             ['pj-working-new-mapless', 'pj-working-head-mapless'])
     # Schema case weakening must accompany the identity mutation to expose the
     # actual acceptance path; otherwise the grammar rejects before comparison.
     weakened = json.loads(schema)
