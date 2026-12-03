@@ -32,6 +32,8 @@ CASES = (
     'revision-replacement-resume', 'registry-diverged', 'registry-unreadable',
     'registry-missing', 'registry-profile-path', 'revision-numeric-maximum',
     'revision-old-open-same-branch', 'foreign-local-tags',
+    'priority-g1-no-identity', 'priority-g2-no-identity', 'priority-g6-no-identity',
+    'priority-identity-after-g6',
 )
 
 
@@ -113,6 +115,7 @@ class World:
         self.title = 'same subject; title is not identity'
         self.body = None
         self.no_file = False
+        self.extra_argv = []
 
     def git(self, *args):
         return run([GIT, '-c', 'commit.gpgsign=false', *args], self.path, self.env, True).stdout.strip()
@@ -149,7 +152,7 @@ class World:
         bodyfile.write_text(self.body if self.body is not None else self.body_for(self.info))
         argv = [door, '--repo', clone or self.clone, '--branch', branch or self.branch,
                 '--sha', self.sha, '--title', self.title]
-        return argv if self.no_file else argv + ['--body-file', bodyfile]
+        return (argv if self.no_file else argv + ['--body-file', bodyfile]) + self.extra_argv
 
 
 def prepare(w, name):
@@ -274,6 +277,19 @@ def prepare(w, name):
         w.info.update(version='10', frozen=current)
     elif name == 'foreign-local-tags':
         w.git('-C', w.clone, 'tag', '-a', 'frozen/contracts/999/999', '-m', 'foreign frozen')
+    elif name.startswith('priority-'):
+        w.no_file = True
+        expected.update(rc=2, reason='PUBLICATION_IDENTITY_UNAVAILABLE', mode='refuse')
+        if name == 'priority-g1-no-identity':
+            w.extra_argv = ['--title', w.title]
+            expected.update(rc=1, reason='аргумент вне грамматики: повтор --title')
+        elif name == 'priority-g2-no-identity':
+            w.branch = 'main'
+            expected.update(rc=1, reason='ветка защищена: main')
+        elif name == 'priority-g6-no-identity':
+            head = w.sha
+            w.sha = w.previous
+            expected.update(rc=1, reason=f'HEAD клона ≠ --sha: HEAD {head}, заявлено {w.sha}')
     if name in ('revision-stale', 'separate-frozen'):
         expected.update(rc=1, reason='PUBLICATION_REVISION_STALE', mode='refuse')
     elif name in ('revision-old-open', 'revision-old-open-same-branch'):
@@ -334,6 +350,10 @@ def exercise(name, directory, door):
         prefix = 'NEEDS_ENV' if expected['rc'] == 2 else 'ОТКАЗ'
         assert p.stdout == '' and p.stderr == f'push_product {prefix}: {expected["reason"]}\n', ('REASON', p.stdout, p.stderr)
         assert not any(c[:2] == ['pr', 'create'] for c in calls), ('CREATE_BEFORE_REFUSAL', effects)
+        if name.startswith('priority-'):
+            git_calls = w.path / 'log/calls'
+            lines = git_calls.read_text().splitlines() if git_calls.exists() else []
+            assert not any('push' in line.split('\t')[1:] for line in lines), 'PUSH_BEFORE_REFUSAL'
         # Comment-success/close-failure legitimately appends history, never
         # closes or changes bodies/OBJECT/reviews. All other refusals are pure.
         if name == 'replacement-close-down':
@@ -424,6 +444,10 @@ def main():
             alive = 0
             for name, (_, _, cell) in build.MUTATIONS.items():
                 mutant = build.build(tmp / ('model-' + name), name)
+                neighbor = build.GREEN_NEIGHBORS.get(name)
+                if neighbor:
+                    exercise(neighbor, tmp / ('neighbor-' + name), mutant)
+                    print('NEIGHBOR', name, neighbor, 'OK', flush=True)
                 try:
                     exercise(cell, tmp / ('mutant-' + name), mutant)
                     alive += 1

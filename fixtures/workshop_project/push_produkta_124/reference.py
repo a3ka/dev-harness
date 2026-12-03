@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / 'publication.schema.json').read_text())
 PREFIX = '<!-- publication-124: '
 SUFFIX = ' -->'
+ROOT_LINE = 'ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)" \\\n  || die2 "корень двери не резолвится: $(dirname -- "${BASH_SOURCE[0]}")/.."'
 
 
 class Refusal(Exception):
@@ -25,8 +26,8 @@ class Refusal(Exception):
         self.reason, self.rc = reason, rc
 
 
-def command(args):
-    return subprocess.run([str(x) for x in args], capture_output=True, text=True, timeout=30)
+def command(args, input=None):
+    return subprocess.run([str(x) for x in args], input=input, capture_output=True, text=True, timeout=30)
 
 
 def gh(*args):
@@ -109,8 +110,22 @@ def pinned(repo, info, sha):
         raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
 
 
+def preflight(transport, argv):
+    # Execute the pinned transport's actual г1–г6, without г7/г8 effects.
+    prefix, marker, _ = transport.read_text().partition('# ── г7 push:')
+    if not marker:
+        raise RuntimeError('NOT_IMPLEMENTED: TRANSPORT_PREFLIGHT_BOUNDARY')
+    prefix = prefix.replace(ROOT_LINE, 'ROOT=' + repr(str(transport.resolve().parents[1])))
+    return command(['bash', '-s', '--', *argv], input=prefix + '\nexit 0\n')
+
+
 def main(transport, argv):
     try:
+        p = preflight(transport, argv)  # @preflight
+        if p.returncode:
+            sys.stdout.write(p.stdout)
+            sys.stderr.write(p.stderr)
+            return p.returncode
         args = dict(zip(argv[::2], argv[1::2]))
         repo, branch, sha = args['--repo'], args['--branch'], args['--sha']
         body = Path(args['--body-file']).read_text() if '--body-file' in args else ''

@@ -15,7 +15,7 @@ ROOT = HERE.parents[2]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--boundary', choices=('before', 'after'))
+    parser.add_argument('--boundary', choices=('before', 'after', 'priority-before', 'priority-after', 'priority-doors'))
     args = parser.parse_args()
     p = lambda *a: ['/usr/bin/python3', '-B', str(HERE / 'probe.py'), *a]
     commands = [
@@ -35,6 +35,25 @@ def main():
                     for mode in ('--baseline-model', '--repo') for cell in cells]
     elif args.boundary == 'after':
         commands = commands[2:]
+    elif args.boundary == 'priority-before':
+        commands = [('before-' + cell, p('--model', '--cell', cell), 1)
+                    for cell in ('priority-g1-no-identity', 'priority-g2-no-identity',
+                                 'priority-g6-no-identity')]
+        commands.append(('before-honest-neighbor', p('--model', '--cell', 'priority-identity-after-g6'), 0))
+    elif args.boundary in ('priority-after', 'priority-doors'):
+        commands = commands[2:] + [
+            ('legacy-v3-inputs', ['/usr/bin/python3', '-B', str(HERE / 'legacy.py'), '--repo', str(ROOT)], 0),
+            ('legacy-model', ['bash', str(HERE / 'red_124.sh'), '--model'], 0),
+            *[(name, ['bash', 'scripts/' + script, *flags], 0) for name, script, flags in (
+                ('grammar', 'check_provodka.sh', ['--grammar', '.', 'contracts/124-push-produkta.md']),
+                ('precision', 'check_precision_gate.sh', ['.', 'contracts/124-push-produkta.md']),
+                ('consumers', 'check_consumers.sh', ['.', 'contracts/124-push-produkta.md']),
+                ('spec-ready', 'check_spec_ready.sh', ['.', 'contracts/124-push-produkta.md']),
+                ('sdacha', 'check_sdacha.sh', ['.', 'contracts/124-push-produkta.md', '--run']),
+                ('pre-critic', 'pre_critic.sh', ['--repo', '.', 'contracts/124-push-produkta.md']),
+            )],
+        ]
+        commands = commands[:7] if args.boundary == 'priority-after' else commands[7:]
     records = []
     wrong = 0
     for name, argv, expected in commands:

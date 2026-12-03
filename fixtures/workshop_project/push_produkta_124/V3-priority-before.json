@@ -1,0 +1,66 @@
+[
+  {
+    "name": "before-priority-g1-no-identity",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf26741ce3/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "priority-g1-no-identity"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.34,
+    "stdout": "CELL priority-g1-no-identity KRASNAYA ('RC', 2, 1, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_IDENTITY_UNAVAILABLE\\n')\nKLETKI=1 KRASNYE=1 SEK=0.29\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-priority-g2-no-identity",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf26741ce3/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "priority-g2-no-identity"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.31,
+    "stdout": "CELL priority-g2-no-identity KRASNAYA ('RC', 2, 1, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_IDENTITY_UNAVAILABLE\\n')\nKLETKI=1 KRASNYE=1 SEK=0.26\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-priority-g6-no-identity",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf26741ce3/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "priority-g6-no-identity"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.31,
+    "stdout": "CELL priority-g6-no-identity KRASNAYA ('RC', 2, 1, 'PR_BEFORE=0 PR_AFTER=0 CREATE=0', 'push_product NEEDS_ENV: PUBLICATION_IDENTITY_UNAVAILABLE\\n')\nKLETKI=1 KRASNYE=1 SEK=0.24\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-honest-neighbor",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf26741ce3/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "priority-identity-after-g6"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.3,
+    "stdout": "CELL priority-identity-after-g6 OK\nKLETKI=1 KRASNYE=0 SEK=0.24\n",
+    "stderr": ""
+  }
+]

@@ -4,6 +4,7 @@ import ast
 from pathlib import Path
 import shutil
 import subprocess
+from reference import ROOT_LINE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -45,7 +46,14 @@ MUTATIONS = {
                        "'.harness/registry'", 'registry-profile-path'),
     'reuse-stale-branch': ("if same and old['object'] == sha and key(slug, old) == key(slug, info):  # @reuse",
                            "if same and old['object'] == sha:  # @reuse", 'revision-old-open-same-branch'),
+    'identity-before-preflight': (
+        'p = preflight(transport, argv)  # @preflight',
+        "identity(Path(argv[argv.index('--body-file') + 1]).read_text() if '--body-file' in argv else '')\n"
+        '        p = preflight(transport, argv)  # @preflight',
+        'priority-g2-no-identity'),
 }
+
+GREEN_NEIGHBORS = {'identity-before-preflight': 'priority-identity-after-g6'}
 
 
 def replace_once(source, old, new):
@@ -66,8 +74,7 @@ def build(directory, mutation=None):
     # Transport is the named historical commit, not future HEAD or origin refs.
     p = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':scripts/push_product.sh'],
                        capture_output=True, check=True, text=True)
-    root_line = 'ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)" \\\n  || die2 "корень двери не резолвится: $(dirname -- "${BASH_SOURCE[0]}")/.."'
-    transport = replace_once(p.stdout, root_line, 'ROOT=' + repr(str(ROOT)))
+    transport = replace_once(p.stdout, ROOT_LINE, 'ROOT=' + repr(str(ROOT)))
     scripts = directory / 'scripts'
     scripts.mkdir()
     (scripts / 'push_product.sh').write_text(transport)
