@@ -28,6 +28,11 @@
   1 — отказ: на stderr ровно строка `ОТКАЗ: ODIN_KLASS <К-NN,…>`;
   2 — нечем проверить: на stderr `NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE …`.
       Это НЕ обвинение в повторе (ошибка Git/профиля/state/ledger/карты/записи).
+
+Историческая карта вне грамматики (контракт 171/7) отказа НЕ создаёт: карта
+пропускается целиком, на stderr добавляется строка
+`ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":…,"path":…,"reason":…}` —
+stdout и итоговый rc от пропуска не меняются.
 """
 import argparse
 import hashlib
@@ -134,15 +139,16 @@ def blob_stream(repo, pairs):
 
 
 def karta(root, repo, path, text):
-    """Карта классов вердикта — штатная грамматика karta_proverit."""
-    p = subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
-                        'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
-                       capture_output=True, text=True, timeout=KARTA_TIMEOUT)
-    if p.returncode:
-        raise RuntimeError('KARTA_INVALID ' + p.stdout)
-    for line in p.stdout.splitlines():
-        klass, status = line.split('\t')
-        yield klass, status
+    """Карта классов вердикта — СЫРОЙ результат штатной грамматики karta_proverit.
+
+    Отдаём процесс разбора, а не строки карты: политика исторических карт
+    (контракт 171, инвариант 7) различает «карта вне грамматики» (rc 1, текст
+    первой ошибки в stdout) и сбой инструмента карты — по коду возврата и
+    stdout/stderr самого парсера.
+    """
+    return subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
+                           'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
+                          capture_output=True, text=True, timeout=KARTA_TIMEOUT)
 
 
 def sud_fields(text):
@@ -211,7 +217,20 @@ def check(root, repo, state, role):
         # Существующая грамматика, включая раскрытие ссылок по committed-фазе, — орфей.
         if '## Карта классов' not in lines:
             continue
-        for klass, status in karta(root, repo, path, text):
+        p = karta(root, repo, path, text)
+        if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
+            # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
+            # ни один её класс не угадывается и не учитывается (в том числе
+            # строки «блок» до ошибки). На месте пропуска — адресное
+            # предупреждение; stdout и итоговый rc от пропуска не меняются.
+            print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+                {'commit': commit, 'path': path, 'reason': p.stdout.strip()},
+                ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # historical-warning
+            continue  # historical-skip-whole
+        if p.returncode:
+            raise RuntimeError('KARTA_INVALID ' + p.stdout)
+        for line in p.stdout.splitlines():
+            klass, status = line.split('\t')
             if status != 'блок':         # block-status
                 continue
             subject = fields['предмет']
