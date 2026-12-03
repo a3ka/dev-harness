@@ -8,8 +8,11 @@ traps, predicates and exit decisions. This is not a second implementation of 055
 import argparse
 import contextlib
 import io
+import os
 from pathlib import Path
 import shutil
+import shlex
+import socket
 import subprocess
 import sys
 import tempfile
@@ -35,6 +38,8 @@ LINKS = {
     "exit-zero": "runner-red",
     "last-command": "runner-red",
     "pipe-tee": "runner-red",
+    "foreign-parent": "pack-judge-work-origin",
+    "foreign-template": "pack-judge-work-origin",
 }
 RUNNER_MODEL = '''#!/usr/bin/env bash
 set -uo pipefail
@@ -66,6 +71,25 @@ bash "$HERE/workshop_project/red_izoljacija_projectid.sh" "$@" | tee "$HERE/capt
 exit "$?"
 ''',
 }
+WORK_START = 'WORK="$(mktemp -d)"'
+MUTANTS = {
+    "foreign-parent": 'WORK="$(mktemp -d -p "$TMPDIR/../foreign")"',
+    "foreign-template": 'WORK="$(mktemp -d "$TMPDIR/../foreign/x.XXXXXX")"',
+}
+PACK_EQUIVALENTS = (
+    'WORK="$(mktemp -d -p "$TMPDIR")"',
+    'WORK="$(mktemp -d "$TMPDIR/x.XXXXXX")"',
+)
+# A kernel directory descriptor, not a subject-produced pathname/marker.
+# The sender blocks until Python has resolved the live descriptor, before EXIT
+# can remove WORK. Both socket endpoints and expected TMPDIR predate the subject.
+WORK_SENDER = """import os, socket, sys
+channel = socket.socket(fileno=int(sys.argv[1]))
+fd = os.open(sys.argv[2], os.O_RDONLY | os.O_DIRECTORY)
+socket.send_fds(channel, [b"WORK"], [fd])
+channel.recv(1)
+os.close(fd)
+"""
 # Shell-native function decoration; the real check/diff bodies still execute in
 # their original shell context. Evidence goes to stdout outside body captures.
 DECORATORS = '''
@@ -117,6 +141,33 @@ def execute(command, cwd, env):
     return result, time.monotonic() - start
 
 
+def execute_pack(script, directory, env, expected_tmp, witness_fd, receiver):
+    start = time.monotonic()
+    observed = None
+    with subprocess.Popen(["bash", str(script), str(directory)], cwd=directory,
+                          env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          text=True, pass_fds=(witness_fd,)) as process:
+        try:
+            receiver.settimeout(180)
+            message, fds, _, _ = socket.recv_fds(receiver, 16, 1)
+            try:
+                require(message == b"WORK" and len(fds) == 1, "WORK_WITNESS_UNAVAILABLE")
+                # readlink resolves the OS-held live directory, including symlinks.
+                observed = Path(os.readlink(f"/proc/self/fd/{fds[0]}"))
+            finally:
+                for fd in fds:
+                    os.close(fd)
+                receiver.send(b"1")
+            stdout, stderr = process.communicate(timeout=180)
+        except BaseException:
+            process.kill()
+            process.communicate()
+            raise
+    result = subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+    inside = observed != expected_tmp and expected_tmp in observed.parents
+    return result, time.monotonic() - start, inside
+
+
 def runner_checks(text, directory):
     root = directory / "runner"
     (root / "fixtures/workshop_project").mkdir(parents=True)
@@ -142,16 +193,30 @@ def runner_checks(text, directory):
     return failures
 
 
-def pack_checks(text, directory, world):
+def pack_checks(text, directory, world, origin_only=False):
     require(text.count(SPLIT) == 1 and text.count(END) == 1, "PACK_SEAM_CHANGED")
     prefix, suffix = text.split(SPLIT, 1)
     suffix = suffix.split(END, 1)[0]
     script = directory / "pack.sh"
-    script.write_text(prefix + DECORATORS + SPLIT + suffix + "\nexit 0\n")
     env = environment(directory / "home", directory / "tmp", world)
-    result, seconds = execute(["bash", str(script), str(directory)], directory, env)
+    expected_tmp = Path(env["TMPDIR"]).resolve()
+    receiver, sender = socket.socketpair(type=socket.SOCK_DGRAM)
+    with receiver, sender:
+        witness = (f"{shlex.quote(sys.executable)} -c {shlex.quote(WORK_SENDER)}"
+                   f' {sender.fileno()} "$WORK"\n')
+        body = "" if origin_only else DECORATORS + SPLIT + suffix
+        script.write_text(prefix + witness + body + "\nexit 0\n")
+        result, seconds, inside = execute_pack(
+            script, directory, env, expected_tmp, sender.fileno(), receiver)
     lines = result.stdout.splitlines()
     failures = set()
+    label = f"pack-{world}-work-origin"
+    if not inside:
+        failures.add(label)
+    print(f"CELL {label} {'ok' if inside else 'KRASNO WORK_OUTSIDE_TMPDIR'}")
+    if origin_only:
+        require(result.returncode == 0 and result.stderr == "", "ORIGIN_CONTROL_EXECUTION_FAILED")
+        return failures
     # This independent manifest is fixed by the owner's thirteen-stub promise,
     # not read back from CAUGHT/SEEN or the subject's execution loop.
     for name in NAMES:
@@ -258,6 +323,23 @@ def main():
                 require(red == {LINKS[name]}, f"STAB_NOT_DISTINGUISHED {name} {sorted(red)}")
                 print(f"STAB {name} caught={LINKS[name]}")
             print(f"STABS {len(RUNNER_STABS)} CAUGHT {len(RUNNER_STABS)}")
+            model = honest_pack(repo)
+            require(model.count(WORK_START) == 1, "MODEL_WORK_ANCHOR_CHANGED")
+            for index, replacement in enumerate(PACK_EQUIVALENTS):
+                target = directory / f"pack-control-{index}"
+                target.mkdir()
+                red = pack_checks(model.replace(WORK_START, replacement), target,
+                                  "judge", origin_only=True)
+                require(not red, f"HONEST_PACK_CONTROL_RED {index} {sorted(red)}")
+            for name, replacement in MUTANTS.items():
+                target = directory / name
+                target.mkdir()
+                (target / "foreign").mkdir()
+                red = pack_checks(model.replace(WORK_START, replacement), target,
+                                  "judge", origin_only=True)
+                require(red == {LINKS[name]}, f"STAB_NOT_DISTINGUISHED {name} {sorted(red)}")
+                print(f"STAB {name} caught={LINKS[name]}")
+            print(f"PACK STABS {len(MUTANTS)} CAUGHT {len(MUTANTS)} EQUIVALENTS {len(PACK_EQUIVALENTS)}")
             return 0
         failures = set()
         if not args.pack:
