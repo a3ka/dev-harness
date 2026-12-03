@@ -12,6 +12,7 @@ import sys
 import tempfile
 sys.dont_write_bytecode = True
 from build import BASE, FILES, MUTATIONS, reference, mutate
+from committed import COMMITTED_CASES, committed_cell
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -34,6 +35,7 @@ HISTORICAL_CASES = (
     'historical-record-error', 'historical-record-schema-error', 'historical-state-error',
     'historical-arbiter', 'historical-valid')
 CASES += HISTORICAL_CASES
+CASES += COMMITTED_CASES
 
 
 class Infrastructure(Exception):
@@ -251,6 +253,9 @@ def historical_cell(source, name, base):
 
 
 def cell(source, name, base):
+    if name in COMMITTED_CASES:
+        committed_cell(source, name, base, sys.modules[__name__])
+        return
     if name in HISTORICAL_CASES:
         historical_cell(source, name, base)
         return

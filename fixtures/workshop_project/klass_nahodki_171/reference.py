@@ -58,7 +58,7 @@ def check(root, repo, state, role):
     seen = set()
     for commit in commits:
         author = git(repo, 'show', '-s', '--format=%an', commit)
-        paths = git(repo, 'diff-tree', '--root', '--no-commit-id', '--name-only', '-r', commit, '--', verdict_dir).splitlines()
+        paths = git(repo, 'diff-tree', '--root', '--diff-filter=d', '--no-commit-id', '--name-only', '-r', commit, '--', verdict_dir).splitlines()
         for path in paths:
             if not path.endswith('.md'):
                 continue
@@ -87,8 +87,11 @@ def check(root, repo, state, role):
             # The existing grammar, including committed-history link resolution, is the oracle.
             if '## Карта классов' not in text.splitlines():
                 continue
-            p = subprocess.run(['bash', '-c', 'source "$1"; karta_proverit "$2" "$3" "$4"',
-                                'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path],
+            blob = git(repo, 'rev-parse', commit + ':' + path)
+            p = subprocess.run(['bash', '-c',
+                                'source "$1"; text="$(karta_tekst_bloha "$3" "$5")" || { printf "%s" "$text"; exit 1; }; '
+                                'karta_proverit "$text" "$3" "$4" --content',
+                                'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), text, str(repo), path, blob],
                                capture_output=True, text=True, timeout=30)
             if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
                 print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
