@@ -184,6 +184,74 @@ g() {
     "$@"
 }
 
+# [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): спавн по закрытому
+# номеру не начинается. Проверка идёт ДО ноги И-15 (095) и ДО сверок 023
+# (тег/реестр/dual-control), ДО создания ветки и worktree и ДО печати пина:
+# отказ не оставляет ни ветки, ни worktree, ни записей. Общая дверь — та же,
+# что у прочих входов (scripts/check_closed_subject.sh); своего читателя
+# спавн не заводит.
+#
+# Дверь закрытия читает реестр ТОТ ЖЕ резолвером (next_id.sh →
+# profile_resolver.sh), а резолвер требует на диске объявленный ci.workflow.
+# Поэтому на время вызова двери создаётся тот же временный placeholder, что и
+# в сборщике пака (scripts/make_task.sh), и снимается сразу после вызова:
+# вердикт реестра закрытия и вердикт профиля спавна (103; Рв96-14 — резолвер
+# зовётся на дереве как есть) не расходятся, а в дереве проекта после вызова
+# не остаётся ни байта.
+_closed_cw_placeholder=""
+_closed_cw_cleanup() {
+  if [ -n "${_closed_cw_placeholder:-}" ] && [ -e "$ROOT/$_closed_cw_placeholder" ]; then
+    rm -f "$ROOT/$_closed_cw_placeholder" 2>/dev/null || true
+  fi
+  _closed_cw_placeholder=""
+}
+trap '_closed_cw_cleanup' EXIT
+_closed_gate_check() {  # <NNN> — общая дверь закрытия; отказ ДО любых эффектов
+  local n="$1" cw cw_dir
+  # Общая дверь — сосед по расположению (пин по установке); если соседа нет
+  # (спавн запущен копией вне своей scripts/) — сосед берётся из репозитория
+  # рабочего каталога, как у соседа next_id.sh. Соседа нет — нечем проверить
+  # (rc 2), а не тихий пропуск.
+  _closed_gate="$SELF_DIR/check_closed_subject.sh"
+  if [ ! -r "$_closed_gate" ]; then
+    _closed_top="$(git rev-parse --show-toplevel 2>/dev/null)" || _closed_top=''
+    [ -n "$_closed_top" ] && [ -r "$_closed_top/scripts/check_closed_subject.sh" ] \
+      && _closed_gate="$_closed_top/scripts/check_closed_subject.sh"
+  fi
+  [ -r "$_closed_gate" ] || { printf 'NOT_IMPLEMENTED: нет общей двери закрытия предмета\n' >&2; exit 2; }
+  # Временный placeholder объявленного ci.workflow — только если каталог для
+  # него УЖЕ есть (никаких mkdir: в дереве проекта не появляется новых
+  # каталогов). Файл пустой и снимается сразу после вызова двери.
+  cw="$(jq -r '.ci.workflow // empty' "$ROOT/harness.project.json" 2>/dev/null || true)"
+  if [ -n "$cw" ] && [ ! -e "$ROOT/$cw" ]; then
+    cw_dir="$(dirname "$ROOT/$cw")"
+    case "$cw" in
+      /*|*../*) cw='' ;;
+      *) [ -d "$cw_dir" ] || cw='' ;;
+    esac
+    if [ -n "$cw" ]; then
+      : > "$ROOT/$cw" 2>/dev/null || cw=''
+      [ -n "$cw" ] && _closed_cw_placeholder="$cw"
+    fi
+  fi
+  _closed_rc=0
+  _closed_out="$(bash "$_closed_gate" --repo "$ROOT" --subject "$n" 2>&1)" || _closed_rc=$?
+  _closed_cw_cleanup
+  # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает спавн ДО
+  # ветки/worktree/печати пина (И4/И6): «закрыт» (PREDMET_ZAKRYT) отменяет
+  # спавн; «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN) — дверь не
+  # может ответить ни «закрыт», ни «открыт», а неудостоверенное НЕ есть
+  # отсутствующее (И2, модель угроз): предмет в работу не идёт. Прежние
+  # отказы (манифест/дуал-контроль/изоляция) по открытым номерам остаются в
+  # силе (И6). Прочие ответы (дверь сломана) — fail-closed.
+  _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+  case "${_closed_rc}:$_closed_line" in
+    0:*) return 0 ;;
+    1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+    *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
+  esac
+}
+
 # ── КОНТРАКТ 161a: слой проекта — СВОЙ git-проект целевого корня ──────────
 # Профиль и реестр dual-control определяются проектом ЦЕЛЕВОГО корня, а не
 # HARNESS_PROJECT_LAYER_ROOT станции или другого проекта. Конфликт слоёв
@@ -386,6 +454,13 @@ i15_gate() {
 # получал wip/001. Подъём `g()` сюда закрывает этот дефект.
 if [ -n "$nnn" ]; then
   nnn_padded_gate="$(printf '%03d' "$((10#$nnn))")"
+  # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): спавн по закрытому
+  # номеру не начинается. Проверка идёт ДО ноги И-15 и ДО сверок 023
+  # (тег/реестр/dual-control), ДО создания ветки и worktree и ДО печати пина:
+  # отказ не оставляет ни ветки, ни worktree, ни записей. Номер — канонический
+  # трёхзначный (прежняя нормация номера: 10# без октального сдвига), как его
+  # дальше судит сама дверь.
+  _closed_gate_check "$nnn_padded_gate"
   # И-15 — нога стоит ДО «1. тег жив локально», чтобы «нет манифеста make_task»
   # имел приоритет над отказами 023 (тег/реестр/dual-control).
   i15_gate "$nnn_padded_gate"
@@ -552,6 +627,10 @@ if [ -z "$nnn" ]; then
     [ "$n" -gt "$max_nnn" ] && max_nnn="$n"
   done < <(g for-each-ref --format='%(refname)' 'refs/heads/wip/' 2>/dev/null)
   nnn=$((max_nnn + 1))
+  # [235] ДОПУСК ЗАКРЫТИЯ (контракт 235 «ZAKRYT-SPAWN», И4): авто-номер —
+  # такой же предмет, и он тоже закрытым быть не может. Проверка — ДО ноги
+  # И-15, ДО создания ветки/worktree и ДО печати пина.
+  _closed_gate_check "$(printf '%03d' "$nnn")"
   # И-15 — нога в авто-режиме: авто-номер определяется здесь, и нога срабатывает
   # в конце ветви, перед общим продолжением (rc-1 «нет манифеста make_task»).
   i15_gate "$(printf '%03d' "$((10#$nnn))")"

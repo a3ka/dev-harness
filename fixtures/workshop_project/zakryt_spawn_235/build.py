@@ -24,7 +24,7 @@ def section(text, start, end):
     return text.split(start, 1)[1].split(end, 1)[0]
 
 
-def sources(repo):
+def sources(repo, profile_first=True):
     out = {p: blob(repo, p) for p in FILES}
     lock = out['scripts/zamok_predmeta.sh']
     # Existing profile/path and tri-state readers, not a second TSV parser.
@@ -49,18 +49,19 @@ def sources(repo):
         out['scripts/zamok_predmeta.sh'] = replace(out['scripts/zamok_predmeta.sh'], old, '')
     out['scripts/zamok_predmeta.sh'] = replace(
         out['scripts/zamok_predmeta.sh'], '# [registry-profile] Каталог контрактов кандидата:',
-        '. "$(dirname "${BASH_SOURCE[0]}")/lib_closed_subject.sh"\n'
+        '[ ! -r "$(dirname "${BASH_SOURCE[0]}")/lib_closed_subject.sh" ] || . "$(dirname "${BASH_SOURCE[0]}")/lib_closed_subject.sh"\n'
         '# [registry-profile] Каталог контрактов кандидата:')
     out['scripts/check_closed_subject.sh'] = '''#!/usr/bin/env bash
 set -uo pipefail
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # shellcheck source=/dev/null
+[ -r "$HERE/lib_closed_subject.sh" ] || { printf 'NOT_IMPLEMENTED: reader unavailable\\n' >&2; exit 2; }
 . "$HERE/lib_closed_subject.sh" || exit 2
 [ "$#" = 4 ] && [ "$1" = --repo ] && [ "$3" = --subject ] || exit 2
 REPO="$(cd "$2" && pwd -P)" || exit 2
 [[ "$4" =~ ^[0-9]{3}$ ]] || exit 2
-rc=0; predmet_zakryt "$4" || rc=$?
+rc=0; { predmet_zakryt "$4" || rc=$?; } 2>/dev/null
 case "$rc" in
   0) printf 'ОТКАЗ: PREDMET_ZAKRYT: %s: %s\\n' "$4" "$CLOSED_REASON" >&2; exit 1 ;;
   1) exit 0 ;;
@@ -93,7 +94,10 @@ fi
 ''')
     p = 'scripts/zamok_predmeta.sh'
     anchor = '    # [D28 proch-agent]'
-    out[p] = replace(out[p], anchor, '''    s="$(predmet_iz "$task")"
+    out[p] = replace(out[p], anchor, '''    if [ "$(printf '%s\\n' "$task" | grep -Ec '^SUBJECT=[0-9]{3}$')" -gt 1 ]; then
+      printf 'ОТКАЗ: BITYJ_VHOD: строк SUBJECT= больше одной\\n' >&2; exit 1
+    fi
+    s="$(predmet_iz "$task")"
     if [[ "$s" = ok:* ]]; then
       bash "$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh" --repo "$REPO" --subject "${s#ok:}" || exit $?
     fi
@@ -107,15 +111,48 @@ fi
     anchor = '      // [ZAMOK140] начало блока вызова двери'
     out[p] = replace(out[p], anchor, '''      for (const item of taskItems(call.input)) {
         const subjects = item.task.match(/^SUBJECT=[0-9]{3}$/gm) ?? [];
-        if (subjects.length !== 1) continue; // old grammar gates remain authoritative
+        if (subjects.length > 1)
+          return { block: true, reason: 'ОТКАЗ: BITYJ_VHOD: строк SUBJECT= больше одной' };
+        if (subjects.length !== 1) continue;
         const subject = subjects[0].slice(8);
         const closed = spawnSync('bash', [join(HERE, '..', '..', 'scripts', 'check_closed_subject.sh'),
           '--repo', process.cwd(), '--subject', subject], { encoding: 'utf8' });
-        if (closed.error || closed.signal || closed.status === null || closed.status === 2)
+        if (closed.error || closed.signal || closed.status === null || (closed.status !== 0 && closed.status !== 1))
           return { block: true, reason: 'ОТКАЗ: страж закрытия сломан (fail-closed)' };
         if (closed.status !== 0) return { block: true, reason: firstLine(closed.stderr ?? '') };
       }
 ''' + anchor)
+    if profile_first:
+        # B is derived from the same pinned pre-235 doors, not the candidate.
+        p = 'scripts/check_closed_subject.sh'
+        anchor = 'rc=0; { predmet_zakryt'
+        out[p] = replace(out[p], anchor, '''if command -v profil_sostoyanie >/dev/null 2>&1 &&
+   command -v profile_paths >/dev/null 2>&1; then
+  profile=0; profil_sostoyanie "$REPO" || profile=$?
+  if [ "$profile" = 2 ] || {
+    [ "$profile" = 1 ] && ! profile_paths "$REPO" >/dev/null 2>&1
+  }; then
+    printf 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета %s не удостоверен\\n' "$4" >&2
+    exit 1 # profile-denial-B
+  fi
+fi
+''' + anchor)
+        p = 'scripts/make_task.sh'
+        trace_start = 'TRACE_LINE=""; AUTHOR_MODEL=""\n'
+        trace_end = '# И-14: настоящий профиль'
+        trace = trace_start + section(out[p], trace_start, trace_end)
+        out[p] = replace(out[p], trace, '')
+        gate = '''if [ -n "$CONTRACT" ]; then
+  bash "$(dirname "${BASH_SOURCE[0]}")/check_closed_subject.sh" --repo "$REPO_ABS" --subject "$CONTRACT" || exit $?
+fi
+'''
+        out[p] = replace(out[p], gate, '')
+        anchor = '_PP_JSON="$(project_paths_resolve "$REPO_ABS")" \\\n  || die "workflowPaths вне репо"\n'
+        out[p] = replace(out[p], anchor, anchor + gate)
+        # Consume the strict resolver result (including sourceCanon) before
+        # the historical trace fallback reuses and unsets _PP_JSON.
+        anchor = 'unset _PP_JSON\nWP_VERDICT_SUFFIX=""\n'
+        out[p] = replace(out[p], anchor, 'unset _PP_JSON\n' + trace + 'WP_VERDICT_SUFFIX=""\n')
     return out
 
 
