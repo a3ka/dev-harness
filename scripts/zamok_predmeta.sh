@@ -1366,15 +1366,18 @@ sudit() {
       [ -r "$_closed_door" ] || skip "нет общей двери закрытия предмета: $_closed_door"
       # Ответ двери — поимённо, и ЛЮБОЙ ненулевой ответ закрывает вызов
       # целиком (отказ одного item закрывает весь batch): «закрыт»
-      # (PREDMET_ZAKRYT) и «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN)
-      # — неудостоверенное НЕ есть отсутствующее (И2, модель угроз), предмет в
+      # (PREDMET_ZAKRYT), «профиль не удостоверен» (PROFIL_NEDOSTUPEN) и
+      # «реестр не удостоверен» (REESTR_ZAKRYTIJ_NEDOSTUPEN)
+      # — неудостоверенное НЕ есть отсутствующее (И1/И2, модель угроз), предмет в
       # работу не идёт. Прочие ответы (дверь сломана) — fail-closed блок.
       _closed_rc=0
       _closed_out="$(bash "$_closed_door" --repo "$REPO" --subject "${s#ok:}" 2>&1)" || _closed_rc=$?
       _closed_line="$(printf '%s\n' "$_closed_out" | tail -n 1)"
+      # Префикс кода ответа (1:) — у КАЖДОЙ альтернативы отдельно: в case список
+      # «a|b|c» префикс относится только к первой альтернативе.
       case "${_closed_rc}:$_closed_line" in
         0:*) ;;
-        1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
+        1:'ОТКАЗ: PROFIL_NEDOSTUPEN:'*|1:'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN:'*|1:'ОТКАЗ: PREDMET_ZAKRYT:'*) printf '%s\n' "$_closed_line" >&2; exit 1 ;;
         *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
       esac
     fi
