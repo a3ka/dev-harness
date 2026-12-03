@@ -1154,12 +1154,14 @@ MERGED=$(jq -n \
 # трогаем — он дословный якорь батареи 054 (клетка m7).
 # Источники — те же REPO_JSON_FD / PROJECT_JSON_FD, что читает валидатор
 # 171 выше (значение вне алфавита отсекается там).
+# Имена --slurpfile — r/p, как у соседних юнитов 229: merge-вызов шва jq
+# опознаётся по именам repo/project, и он должен быть РОВНО ОДИН (батарея 226).
 MERGED="$(printf '%s' "$MERGED" | jq -c \
-  --slurpfile repo "$REPO_JSON_FD" \
-  --slurpfile project "$PROJECT_JSON_FD" '
-  ($repo[0]) as $r | ($project[0]) as $p |
-  (((($p.defaults.git // {}) | if type == "object" then . else {} end) +
-     (($r.git // {}) | if type == "object" then . else {} end)) | .behindWarningCommits) as $b171 |
+  --slurpfile r "$REPO_JSON_FD" \
+  --slurpfile p "$PROJECT_JSON_FD" '
+  ($r[0]) as $r171 | ($p[0]) as $p171 |
+  (((($p171.defaults.git // {}) | if type == "object" then . else {} end) +
+     (($r171.git // {}) | if type == "object" then . else {} end)) | .behindWarningCommits) as $b171 |
   if $b171 == null or (.git | type) != "object" or (.git.value | type) != "object" then .
   else .git.value.behindWarningCommits = $b171 end
 ')"
