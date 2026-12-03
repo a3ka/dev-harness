@@ -1891,6 +1891,26 @@ EOF
 # БЛОК-СРЕДЫ, 1 — доказательства нет. Команду читатель не исполняет.
 verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
   local c path blob sud fields first dir
+  local vbase paths sost
+  # [180 verdict-sessii-profil] Каталог вердиктов — workflowPaths.verdicts
+  # ЭФФЕКТИВНОГО профиля владельца --repo, разрешённый СУЩЕСТВУЮЩИМ
+  # резолвером (profile_paths → next_id.sh project_paths_resolve): своего
+  # резолвера дверь не заводит и каталог по дереву не угадывает. Записи
+  # профиля нет — прежний корневой verdicts. Запись профиля ЕСТЬ, но профиль
+  # не удостоверен/недоступен — это НЕ «вердикта нет»: rc 2 (вызывающий
+  # --osvobodit печатает NOT_IMPLEMENTED, RELEASE не пишется, занятие и
+  # байты учёта сохраняются). Каталог — ОДИН и тот же для имени файла,
+  # diff-tree и log.
+  sost=0; profil_sostoyanie "$REPO" || sost=$?
+  case "$sost" in
+    0) vbase=verdicts ;;
+    2) return 2 ;;
+    1)
+      paths="$(profile_paths "$REPO")" || return 2
+      vbase="$(printf '%s\n' "$paths" | jq -er '.verdicts | select(type == "string" and length > 0)')" || return 2
+      case "$vbase" in "$REPO"/*) vbase="${vbase#"$REPO/"}" ;; *) return 2 ;; esac
+      ;;
+  esac
   case "$3" in critic|critic-sol) dir=critic ;; reviewer) dir=review ;; adversary) dir=adversary ;; *) return 1 ;; esac
   while IFS= read -r c; do
     [ -n "$c" ] || continue
@@ -1902,7 +1922,7 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
       # переименованы; доказательство (коммит автора-роли, blob по пути, первая
       # строка accept|FAIL, самостоятельная OBJECT=<sha>, поля роли/сессии в СУД)
       # — прежнее и то же для обеих форм имени.
-      case "$path" in verdicts/"$dir"/contracts-"$1"-v[0-9]*.md|verdicts/"$dir"/contracts-"$1"-impl-v[0-9]*.md) ;; *) continue ;; esac
+      case "$path" in "$vbase"/"$dir"/contracts-"$1"-v[0-9]*.md|"$vbase"/"$dir"/contracts-"$1"-impl-v[0-9]*.md) ;; *) continue ;; esac
       blob="$(git -C "$REPO" show "$c:$path" 2>/dev/null)" || continue
       IFS= read -r first <<< "$blob"
       case "$first" in accept|FAIL|БЛОК-СРЕДЫ) ;; *) continue ;; esac
@@ -1923,8 +1943,8 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
         return 3
       fi
       return 0
-    done < <(git -C "$REPO" diff-tree --root --no-commit-id --name-only -r "$c" -- "verdicts/$dir/")
-  done < <(git -C "$REPO" log --all --format=%H -- "verdicts/$dir/")
+    done < <(git -C "$REPO" diff-tree --root --no-commit-id --name-only -r "$c" -- "$vbase/$dir/")
+  done < <(git -C "$REPO" log --all --format=%H -- "$vbase/$dir/")
   return 1
 }
 # ═════════════════════════════ --osvobodit ═══════════════════════════════════
@@ -1981,7 +2001,14 @@ osvobodit() {
     h_rol="$(jq -r '.rol // ""' "$zdir/zanyat/holder.json" 2>/dev/null)"
     h_obj="$(jq -r '.object // ""' "$zdir/zanyat/holder.json" 2>/dev/null)"
     verdict_sessii "$NNN_ARG" "$h_holder" "$h_rol" "$h_obj"; verdict_rc=$?
-    if [ "$verdict_rc" = 0 ]; then
+    if [ "$verdict_rc" = 2 ]; then
+      # [180] Каталог вердиктов НЕ ОПРЕДЕЛЁН (битый/недоступный профиль) —
+      # это не доказательство отсутствия вердикта: NOT_IMPLEMENTED (rc 2),
+      # RELEASE не пишется, занятие и записанные байты учёта сохраняются,
+      # мьютекс решения снимается.
+      rmdir "$zdir/mutex" 2>/dev/null
+      skip 'профиль вердиктов недоступен'
+    elif [ "$verdict_rc" = 0 ]; then
       prichina='verdikt_zakommiten'
     elif [ "$verdict_rc" = 3 ]; then
       # 229 (Г-2): доказанный БЛОК-СРЕДЫ — ОТДЕЛЬНАЯ причина освобождения:
