@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# НЕ БАРЬЕР: read-only резолвер происхождения worktree (контракт 071 v3, инвариант 6) —
+# соседний модуль scripts/gitw_preflight_071.sh (пин по расположению, НЕ PATH); дверью CI
+# не является и фикстуры не требует; приёмка предмета — батарея
+# fixtures/gitw_predpolet/provenance_071.py и fixtures/gitw_predpolet/red_predpolet_071.sh;
+# коды возврата модуля перечислены в докстринге ниже.
 """071 v3 — происхождение worktree: resolver допуска штатных runtime/isolated.
 
 Инвариант 6 контракта 071 v3: кроме прежней ноги (ветка refs/heads/wip/<NNN>/
@@ -22,9 +27,14 @@ git-common-dir кандидата буквально равен common-dir ре�
 Сравнения недоверенных значений — буквальные; JSON/JSONL читаются построчно,
 каждая запись — самостоятельная строка.
 
-Канон форм — scripts/gitw_worktrees_071.schema.json (побайтно из fixture-канона
-fixtures/gitw_predpolet/provenance_071.schema.json); проверка — стандартный
-движок JSON Schema (Draft 2020-12), не самописный формат.
+Канон форм — fixtures/gitw_predpolet/provenance_071.schema.json (единственный
+источник истины); проверка — стандартный движок JSON Schema (Draft 2020-12), не
+самописный формат. Канон читается относительно корня репозитория (рядом с
+резолвером и по --repo). Когда канон недостижим (резолвер разошён один, без
+дерева fixtures/ — так строит миры батарея), работает встроенная побайтная копия
+канона; когда канон достижим, встроенная копия обязана совпадать с ним
+структурно, и расхождение даёт именованный отказ (fail-closed), а не молчаливый
+выбор одного из двух.
 
 Вызов:
     python3 scripts/gitw_worktrees_071.py --repo R --worktree W [--branch B]
@@ -41,7 +51,58 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve()
-SCHEMA_PATH = HERE.with_suffix('.schema.json')
+CANON_PARTS = ('fixtures', 'gitw_predpolet', 'provenance_071.schema.json')
+# Встроенная копия канона форм — побайтно текст
+# fixtures/gitw_predpolet/provenance_071.schema.json. Служит страховкой там, где
+# резолвер разошён один (батарея копирует только scripts/), и предметом самопроверки:
+# при достижимом каноне копия обязана совпасть с ним структурно.
+EMBEDDED_SCHEMA = r'''{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "path": {"type": "string", "pattern": "^/[^\\u0000-\\u001f]+$"},
+    "object": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "subject": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "prepare": {
+      "type": "object",
+      "required": ["t", "repoCommonDir", "subjectId", "branch", "object", "worktree", "registrationNonce"],
+      "additionalProperties": false,
+      "properties": {
+        "t": {"const": "RUNTIME_PREPARE_071"},
+        "repoCommonDir": {"$ref": "#/$defs/path"},
+        "subjectId": {"$ref": "#/$defs/subject"},
+        "branch": {"type": "string", "pattern": "^wip/[0-9]{3}/[^/]+$"},
+        "object": {"$ref": "#/$defs/object"},
+        "worktree": {"$ref": "#/$defs/path"},
+        "registrationNonce": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "start": {
+      "type": "object",
+      "required": ["t", "repoId", "subjectId", "holder", "klass", "rol", "object", "isolated"],
+      "properties": {
+        "t": {"const": "START"},
+        "repoId": {"type": "string", "minLength": 1},
+        "subjectId": {"$ref": "#/$defs/subject"},
+        "holder": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"},
+        "klass": {"const": "sudja"},
+        "rol": {"enum": ["critic", "adversary", "reviewer", "arbiter"]},
+        "object": {"$ref": "#/$defs/object"},
+        "isolated": {"const": true}
+      }
+    },
+    "owner": {
+      "type": "object",
+      "required": ["pid", "id", "startToken"],
+      "additionalProperties": false,
+      "properties": {
+        "pid": {"type": "integer", "minimum": 1},
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9._/-]+$"},
+        "startToken": {"type": "string", "pattern": "^[0-9]+$"}
+      }
+    }
+  }
+}
+'''
 ROLES = ('critic', 'adversary', 'reviewer', 'arbiter')
 NONCE_NAME = 'runtime-prepare-071.nonce'
 FACT_T = 'RUNTIME_PREPARE_071'
@@ -56,15 +117,48 @@ class Fail(Exception):
     """Именованный отказ: происхождение worktree не подтверждено."""
 
 
-def schema_defs():
-    return json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))['$defs']
+def canon_paths(repo=None):
+    """Пути канона форм: корень рядом с резолвером и корень переданного репозитория."""
+    roots = [HERE.parent.parent]
+    if repo is not None:
+        roots.append(Path(repo).resolve())
+    paths = []
+    for root in roots:
+        path = root.joinpath(*CANON_PARTS)
+        if path not in paths:
+            paths.append(path)
+    return paths
 
 
-def valid(kind, value):
+def load_schema(repo=None):
+    """Канон форм — с самопроверкой встроенной копии против канона.
+
+    Канон (fixtures/gitw_predpolet/provenance_071.schema.json) — единственный
+    источник истины и он предпочтителен. Встроенная копия — страховка для сборок,
+    где резолвер разошён один (батарея копирует только scripts/, дерева fixtures/
+    рядом нет): тогда канон недостижим и работает копия. Канон достижим — копия
+    обязана совпадать с ним структурно; расхождение — именованный отказ
+    (fail-closed), а не тихий выбор одного из двух.
+    """
+    embedded = json.loads(EMBEDDED_SCHEMA)
+    for path in canon_paths(repo):
+        if not path.is_file():
+            continue
+        try:
+            canon = json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            raise Fail('канон форм не читается: %s (%s)' % (path, exc))
+        if canon != embedded:
+            raise Fail('встроенная копия схемы разошлась с каноном: %s' % path)
+        return canon
+    return embedded
+
+
+def valid(kind, value, schema):
     """Проверка формы стандартным движком JSON Schema (Draft 2020-12)."""
     if Draft202012Validator is None:
         raise Fail('нет движка JSON Schema (jsonschema) — форма не проверяется')
-    validator = Draft202012Validator({'$ref': '#/$defs/' + kind, '$defs': schema_defs()})
+    validator = Draft202012Validator({'$ref': '#/$defs/' + kind, '$defs': schema['$defs']})
     if not validator.is_valid(value):
         raise Fail('запись не соответствует схеме $defs/' + kind)
 
@@ -120,7 +214,7 @@ def registration_dir(worktree):
     return admin
 
 
-def resolve_runtime(repo, worktree, head, branch, expected_common):
+def resolve_runtime(repo, worktree, head, branch, expected_common, schema):
     """Runtime: успешный prepare (факт во внешнем учёте + nonce регистрации)."""
     state = worktree.parents[2]
     if inside(state, repo) or inside(state, worktree):
@@ -130,7 +224,7 @@ def resolve_runtime(repo, worktree, head, branch, expected_common):
     if not matching:
         raise Fail('нет записи %s для этого worktree' % FACT_T)
     fact = matching[-1]
-    valid('prepare', fact)
+    valid('prepare', fact, schema)
     subject = fact.get('subjectId', '')
     name = fact.get('branch', '')
     if run(['git', 'check-ref-format', 'refs/heads/' + name], check=False).returncode:
@@ -160,16 +254,16 @@ def resolve_runtime(repo, worktree, head, branch, expected_common):
         raise Fail('OBJECT записи не совпадает с HEAD worktree')
 
 
-def valid_start(record):
+def valid_start(record, schema):
     """Форма START — по той же схеме; несоответствие просто не годится в факты."""
     try:
-        valid('start', record)
+        valid('start', record, schema)
     except Fail:
         return False
     return True
 
 
-def resolve_isolated(repo, worktree, head, session_root):
+def resolve_isolated(repo, worktree, head, session_root, schema):
     """Isolated omp: внешний owner-факт + живой процесс + START в учёте сессии."""
     state = session_root / 'zamok'
     if inside(state, repo) or inside(state, worktree):
@@ -181,7 +275,7 @@ def resolve_isolated(repo, worktree, head, session_root):
         owner = json.loads(owner_path.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         raise Fail('owner-файл не читается: %s' % owner_path)
-    valid('owner', owner)
+    valid('owner', owner, schema)
     try:
         token = start_token(owner['pid'])
     except (OSError, IndexError, KeyError, TypeError, ValueError):
@@ -196,7 +290,7 @@ def resolve_isolated(repo, worktree, head, session_root):
     repo_id = url.rsplit('/', 1)[-1]
     if repo_id.endswith('.git'):
         repo_id = repo_id[:-4]
-    facts = [r for r in records(state) if valid_start(r)
+    facts = [r for r in records(state) if valid_start(r, schema)
              and r.get('repoId') == repo_id and r.get('holder') == owner['id']
              and r.get('subjectId') == match.group(1) and r.get('rol') == match.group(2)]
     if not facts:
@@ -209,6 +303,7 @@ def resolve(repo_arg, worktree_arg, branch):
     """Допуск worktree по происхождению (инвариант 6)."""
     repo = Path(repo_arg).resolve()
     worktree = Path(worktree_arg).resolve()
+    schema = load_schema(repo)
     expected_common = common_dir(repo)
     actual_common = common_dir(worktree)
     if actual_common != expected_common:
@@ -218,11 +313,11 @@ def resolve(repo_arg, worktree_arg, branch):
         raise Fail('toplevel не совпадает с worktree: %s' % toplevel)
     head = git(worktree, 'rev-parse', 'HEAD')
     if len(worktree.parents) >= 3 and worktree.parents[1].name == 'runtime':
-        resolve_runtime(repo, worktree, head, branch, expected_common)
+        resolve_runtime(repo, worktree, head, branch, expected_common, schema)
         return
     match = re.fullmatch(r'(.+)/zones/[^/]+/\.omp/profiles/[^/]+/wt/[^/]+/m', str(worktree))
     if match:
-        resolve_isolated(repo, worktree, head, Path(match.group(1)))
+        resolve_isolated(repo, worktree, head, Path(match.group(1)), schema)
         return
     raise Fail('путь не runtime и не isolated: %s' % worktree)
 
