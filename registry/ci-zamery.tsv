@@ -118,6 +118,7 @@ check:mob-ci-artifacts-local-197-family-selftest	15	16	0
 check:modeli-reestra-198-family-selftest	4	8	0
 check:done-dver-201-family-selftest	8	12	0
 check:sdacha-193-family-selftest	40	59	0
+check:karta-krome-232-family-selftest	140	142	0
 check:karta-vyzova-204-family-selftest	20	17	0
 check:zones-incr-207-family-selftest	85	87	0
 check:zamok-object-predok-208-family-selftest	20	22	0
@@ -145,6 +146,7 @@ check:arch-door-profile-key-226-family-selftest	700	150	0
 check:owner-overrides-228-family-selftest	210	192	0
 check:done-round-compat-231-family-selftest	445	1	0
 check:judges-policy-229-family-selftest	960	950	0
+check:land-generated-238-family-selftest	90	83	0
 check:ci-family-selftest	92	92	0
 check:zamok-impl-names-233-family-selftest	25	23	0
 check:potreb-census-sigpipe-178-family-selftest	290	290	0

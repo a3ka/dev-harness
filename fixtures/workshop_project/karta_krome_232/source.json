@@ -2,42 +2,62 @@
   "base": "8fe4e79ca8c5165bcd1e7dfb75768c5bd329d3cb",
   "sha256": {
     "model/lib_karta_sdachi.sh": "1028116b0889b61ea80db1a2a78d835bf69119eeb14f0abe4854d5576f15e960",
-    "model/pre_judge.sh": "a2933711e797f734415e0be2cac5484a66b4b634239e2e48e4cd2084031b3256",
+    "model/pre_judge.sh": "491b63c8e5dc65f3490e47ab49075e905d70a4d9fa316237140e9d7ea989692f",
     "model/check_verdict_karta.sh": "1e2718e2713495da13b223a3ec6038cec885ac561abeb096508709c6a842057b",
-    "model/karta_registry.py": "6948f225f19a1b2773db72caba91e66b33d639885976faa25f6c9a29c30a66d6",
+    "model/karta_registry.py": "a966c82abd495f7600639b8033983a8564eb18899d77c7ff6fd6ae0097798471",
     "model/karta-exceptions.schema.json": "5079e766fcc233cb4c0977d34665328eae662a9bb47f38c068a0eee4e4eb0210",
     "model/karta-exceptions.json": "9f9c1484a215b86614f57571efe58baca92af7122b8e89491c9c2579b319b39f",
     "stabs/st04-uppercase/karta-exceptions.schema.json": "517bafa0a533350fa36a02394f0006500d3ef9a17a3330db3890cd5cf09b45be",
-    "stabs/st01-no-registry/karta_registry.py": "9f4a6e3e072ef26d7824d69678548c306a0246a56f7d8acb708fcdf948600e64",
-    "stabs/st02-hardcoded/karta_registry.py": "73be7e6e31f9586d39301d26389968366f84f948b542a22fbfb11245d1a16a1e",
-    "stabs/st03-prefix/karta_registry.py": "7a618cb6810b2bd1c56aac3630e68f7b14a2f28a09f9f5ab48d1ea1c41900b6c",
-    "stabs/st04-uppercase/karta_registry.py": "50958d50c3fc830e51c04e0cf7e0f763fe98c650ad15348ddf1f712354f4df5f",
-    "stabs/st05-no-identity/karta_registry.py": "92075d48d3d91378a851c405113678cd19005b7d67fa760ddccfdf6d1703d853",
-    "stabs/st06-schema-open/karta_registry.py": "81df12a85015c0bb9d44269fe034bf2aa1db688c5e6f828e60763ac61ad0dfb5",
-    "stabs/st07-no-dedup/karta_registry.py": "25fd7113a660b6d23929cfd297ffd3987b83658eb714030ec7f8c560551f774e",
-    "stabs/st08-repaint/karta_registry.py": "e49a9773c81cd6244c396f73bf6742aca9457f2512fcdc5f88c0f85d66ff5948",
-    "stabs/st09-global-normalize/karta_registry.py": "aeb4981225b2a2791b12413f239c378f541942ac3fba191d4a03f637dca179ec",
+    "stabs/st01-no-registry/karta_registry.py": "90f77d063f6fed7489f00df09faee5b415cc9c3ced8f64456ca641ec59683de1",
+    "stabs/st02-hardcoded/karta_registry.py": "d85261f436c2aa885744dc36b125981586c7955c5e38599e0599fc500e91509b",
+    "stabs/st03-prefix/karta_registry.py": "20ae13183c5c34431bd83f0306c50c234c6a0d1a7aed909ff31a8931cfbdc244",
+    "stabs/st04-uppercase/karta_registry.py": "32cee3420af100a8851ed01ab315a162bf764b190f3119c963792aba69a14b13",
+    "stabs/st05-no-identity/karta_registry.py": "802eb1cb45350f8ca922a9730e263fa63abbe0f51174e9e67df4ee4ee27ab2c5",
+    "stabs/st06-schema-open/karta_registry.py": "f46a23fa7c077bd064a2393e36b617cd663937e5ccb257491dbb41dd639e864d",
+    "stabs/st07-no-dedup/karta_registry.py": "f258b771aa7f3312b0a866fe78b1fd8dabacb8f04c83e941aaf3b46abf147725",
+    "stabs/st08-repaint/karta_registry.py": "18fbdf7162b898435743a63399cf0107896edec650df609115f4fb4bfc6457ff",
+    "stabs/st09-global-normalize/karta_registry.py": "39ef01b8e5f8e9d64b0769069ae5d542523b092df63e6927ce4694c02bc8a1a7",
     "stabs/st10-index-raw/lib_karta_sdachi.sh": "0e3d390d35d27f2f782c0ab5d0ef17dcaf93a00585c046053a1fb3b3fbd1e090",
     "stabs/st11-raw-current/lib_karta_sdachi.sh": "75a7469d22ac5f885047fef9854c23ed9865f76fbea6a771b124a651b83f3f74",
     "stabs/st12-no-prejudge/pre_judge.sh": "856f8b7cba8908440ea0a91f76c45b4b77f9f4efb0250279bb9f1d68dbf7cb4f",
-    "stabs/st13-prejudge-weakened/pre_judge.sh": "5a4876ac5aea7e60a7c9a5aaf02ad3e5e0ef50ef8bcfb91cd3036e794adbb98b",
-    "stabs/st14-only-accept/pre_judge.sh": "4a9399283c8fe384896f4118a778114319a8498eceeba723941f40420c6f5421",
-    "stabs/st15-only-first/pre_judge.sh": "686a9dbea6a90616afb1afc29efa5d2bd46fa4b70e1bbd2aad1a5a2aa36fbf58",
-    "stabs/st16-wrong-install/pre_judge.sh": "c47316148f1073de143afbf553f1f43e2025317784c60c5ea8ce80966c7eb2fc",
-    "stabs/st17-call-repaint/karta_registry.py": "0ddd674e45268e8159c0dfd2ed6417a89984b74900d7431fc5f79607efec914d",
-    "stabs/st18-registry-from-subject/karta_registry.py": "de5d5a6244919f0fcad45e07616002f2884f9c419421e97a35612ae0598e2bd3",
-    "stabs/st19-flag-bypass/pre_judge.sh": "267f4dd8ae35615c97679607aece48401b5520bdbb496fbdcb52a81ccb41de5d",
-    "stabs/st20-role-bypass/pre_judge.sh": "12cebfb63ee7f78948cca78b07e8b028be34402f5e99a2cd218ddbeacfcffe85",
+    "stabs/st13-prejudge-weakened/pre_judge.sh": "d7c68455c77730fd863fea61c8c6e23e15f042dc845c41a58e832ae8edf4d2b2",
+    "stabs/st14-only-accept/pre_judge.sh": "01659d5e36603f2e9b31935df42462bff9623b8c0c94a722525f63c1a83ff1a8",
+    "stabs/st15-only-first/pre_judge.sh": "4f258528ba8c63904a8d998bc7f2f4c86ac704b1d931b66307c8847258758f2a",
+    "stabs/st16-wrong-install/pre_judge.sh": "7562c2321b56a1a63990420d842b3c04972d85df721317f69d7eb08a92b9c010",
+    "stabs/st17-call-repaint/karta_registry.py": "cf67603db7aaa140b0ae7f63f3893e4910756c53a74d151970cf34c480a6b054",
+    "stabs/st18-registry-from-subject/karta_registry.py": "eb524c1b0639a512f63575990985ac6f896661bb212ef74b8577d3f87adbef87",
+    "stabs/st19-flag-bypass/pre_judge.sh": "d6a9febca16a779644af9d1606b36134c95e7d7bc3af0e4674e1014993b7de2d",
+    "stabs/st20-role-bypass/pre_judge.sh": "17c5e7730ee87914501de5764149fddfb6c029dd18dc14fd7822633ba769bad4",
     "stabs/st21-hardcoded-tail/lib_karta_sdachi.sh": "277bb0e637228c79d29447e1b2ae2e9336b258f8fad1ac0ded9ea11034ca4e6d",
-    "stabs/st22-no-json-dedup/karta_registry.py": "ffd2e51483f7389f41a4832b5ff33b33fa682376f7a55c196aeed71748e34d82",
-    "stabs/st23-hardcoded-key/karta_registry.py": "daae9a9ae515138d924a4890448386c734120efb1e6829c0eb00a844ab96640d",
-    "stabs/st24-hardcoded-map/karta_registry.py": "70c2ae568a7504b5b41fbbbbd1965f2723bbfd366330e6edc0a1110b3c764494",
-    "stabs/st25-head-not-file/pre_judge.sh": "04634bbe773faaeaa4037b992c7275461ed976f08f2e229ba9e88b5b20ea0836",
-    "stabs/st26-wrong-file/pre_judge.sh": "04311ba9c4f5ee688bae42fd12e7b5a006c569c8e3b4e960eea08b92ba9e4318",
-    "stabs/st27-new-only/pre_judge.sh": "331b4cbd2a12fa474f90df86a5792969f0b96bce80a1ac0ba6abfe0977cde906",
-    "stabs/st28-after-commit/pre_judge.sh": "f8fcd1ef16cb6aa21e7e0858cafccc0ebf431abad125dc9a3026e62f44b28e2a",
-    "stabs/st29-wrong-commit-bytes/pre_judge.sh": "b5ff17fd27ee559af54d113c813f1062830cb69471694796977b2546769660fe",
-    "stabs/st30-filtered-index-hash/pre_judge.sh": "440a019f76e6caffa64c819572b7483ae6284a46eccd8cacff56d2057c1c1bec",
+    "stabs/st22-no-json-dedup/karta_registry.py": "0cb462e87ffee3d4b4babed45173a0d347f0db54e77a976e86f41047413e43fb",
+    "stabs/st23-hardcoded-key/karta_registry.py": "f61b40a3ab274b0500cddacb07a1cff26a790d3ce0dd5786666f71a3fc90e8c5",
+    "stabs/st24-hardcoded-map/karta_registry.py": "59e2765ef48f5e88207f039e4f618043a59c903cab9ceec32fe39fbbbfab1e6d",
+    "stabs/st25-head-not-file/pre_judge.sh": "a75d2ad6dca07efe48fd66871e09a13a9c5d239bebf300ab592d735ae676459c",
+    "stabs/st26-wrong-file/pre_judge.sh": "0e765e5f8d9f653f1cb451c7831695b3b2e950f6a61704791e0c185346882810",
+    "stabs/st27-new-only/pre_judge.sh": "d7df0dc3a2a3b7b37590d338e33b45b7d824bdb2fcdabb137c7f45e8ae92a4f8",
+    "stabs/st28-after-commit/pre_judge.sh": "d88dace8207e0bf26a7670addd17c4b79c519d7da68ab447759e95a2ccd8d9fd",
+    "stabs/st29-wrong-commit-bytes/pre_judge.sh": "3ef4d0d531a1143d381c8bcd4900f80276e525aab4486cfe80dcee83110c2e6e",
+    "stabs/st30-filtered-index-hash/pre_judge.sh": "70f647d8be2f55e9bf7f021c6967b6cf70e0169d291fdaa7b27f14de922fc958",
+    "stabs/st31-splitlines/karta_registry.py": "6948f225f19a1b2773db72caba91e66b33d639885976faa25f6c9a29c30a66d6",
+    "stabs/st32-prefix12/karta_registry.py": "095d206c2babe08fea9c14c5e009ba7e1718a27864a0155116da7f9994d3fad9",
+    "stabs/st33-prefix39/karta_registry.py": "42975d12c7b2b840033cddab51e16c469f6868330569d4d6aa4ded4cbea8f889",
+    "stabs/st34-no-head-obligation/pre_judge.sh": "d7cadd588f8b29d938d8473d6c74bff198af3350befd9003f3337c0243f84c00",
+    "stabs/st35-always-map/pre_judge.sh": "e7859edecd8806a581b0c52d2b7b6f9d0c21b592b273ef96ed8f4df80081998c",
+    "stabs/st36-never-map/pre_judge.sh": "b6bf7879b06bbe9e8ee87325f7b81bf4e5bf66a8cf2b3bc6f4f0491ac4373e91",
+    "stabs/st37-inverted-subject/pre_judge.sh": "4218dbbbe798cbbbe010eba20627469544eed279b89f7f5078a146d77e6f7c8f",
+    "stabs/st38-content-subject/pre_judge.sh": "1075fd1a607f4c9e051f5a3c3b850abd92ba71936d32da6d4d9237ec6ae0bcc9",
+    "stabs/st39-grep-error-absent/pre_judge.sh": "84edb00ed7a7d7d9f86eabee4cae94366cd6021bf001bdf9079e35054ed9690a",
+    "stabs/st40-foreign-critic-component/pre_judge.sh": "9ec6c73a02ce9efb78d9bf1526b75bf09d8f911270fe43a30200188fb39c59ca",
+    "stabs/st41-branch-subject-only/pre_judge.sh": "918170172b4376f826ec3e16f8d9e868d97532736d31969e264a139b00be0908",
+    "stabs/st42-filename-subject-only/pre_judge.sh": "c5d6e1fbeedd8f683c342d5cd6b999b21dfac20fd4f8654124e15e40d78dbfd6",
+    "stabs/st43-court-subject-only/pre_judge.sh": "e395ac590f80191c786a8155fa80b86bb854c92cb2ee75cb89fea1a7f11e2b8b",
+    "stabs/st44-branch-and-verdict/pre_judge.sh": "8d76aedbeddbbd5e4e8949469a8768cd4f4ae0a38ef431a247fc1e09ee8f0f3b",
+    "stabs/st45-subject-error-absent/pre_judge.sh": "2e2ede3c8b884e7965306c214f4ddb9dca29e6f914561e371385a87d84e491cd",
+    "stabs/st46-no-working-heading/pre_judge.sh": "cb58d133f4ad8274c3bac66aa62a942825092598087ced2ef46076bd98cdbaea",
+    "stabs/st47-working-heading-only/pre_judge.sh": "1075fd1a607f4c9e051f5a3c3b850abd92ba71936d32da6d4d9237ec6ae0bcc9",
+    "stabs/st48-heading-substring/pre_judge.sh": "bb73a678bffb4f44ed07b889d95b25fd581250ca24e9962548446a9ac3633012",
+    "stabs/st49-working-read-error-absent/pre_judge.sh": "c5d5f655f2fc59e0208b8cbe4a6c3b2ec088fcc07b951c1168351eee3faa3ad8",
+    "stabs/st50-mapless-overreach/pre_judge.sh": "e7859edecd8806a581b0c52d2b7b6f9d0c21b592b273ef96ed8f4df80081998c",
     "live178.md": "0a7d5c84b0cbebc8e9e61bfd58db185f6d4f38c0ae711842a7b72c820aacae66",
     "normalized178.json": "ae0f9dc317ef3d464020e98acbbdbbb003a905ae6196d1fe733d4aeb490ab5e8"
   },
@@ -61,6 +81,10 @@
     {
       "stab": "st03-prefix",
       "case": "foreign-sha-prefix"
+    },
+    {
+      "stab": "st03-prefix",
+      "case": "foreign-sha-last-hex"
     },
     {
       "stab": "st04-uppercase",
@@ -221,6 +245,206 @@
     {
       "stab": "st30-filtered-index-hash",
       "case": "pj-index-text-normalized"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-cr-head"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-cr-file"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-cr-pj"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-crlf-head"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-crlf-file"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-crlf-pj"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-u2028-head"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-u2028-file"
+    },
+    {
+      "stab": "st31-splitlines",
+      "case": "registry-u2028-pj"
+    },
+    {
+      "stab": "st32-prefix12",
+      "case": "foreign-sha-last-hex"
+    },
+    {
+      "stab": "st33-prefix39",
+      "case": "foreign-sha-last-hex"
+    },
+    {
+      "stab": "st34-no-head-obligation",
+      "case": "pj-head-obligation"
+    },
+    {
+      "stab": "st35-always-map",
+      "case": "pj-legacy-new"
+    },
+    {
+      "stab": "st35-always-map",
+      "case": "pj-legacy-committed"
+    },
+    {
+      "stab": "st35-always-map",
+      "case": "pj-legacy-contract-no-sdacha"
+    },
+    {
+      "stab": "st36-never-map",
+      "case": "pj-required-missing"
+    },
+    {
+      "stab": "st37-inverted-subject",
+      "case": "pj-required-missing"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-missing"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-trailing"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-case"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-nbsp"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-no-space"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-double-space"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-quote"
+    },
+    {
+      "stab": "st38-content-subject",
+      "case": "pj-required-crlf"
+    },
+    {
+      "stab": "st39-grep-error-absent",
+      "case": "pj-grep-error"
+    },
+    {
+      "stab": "st40-foreign-critic-component",
+      "case": "pj-foreign-critic-missing"
+    },
+    {
+      "stab": "st40-foreign-critic-component",
+      "case": "pj-effective-root-bait"
+    },
+    {
+      "stab": "st41-branch-subject-only",
+      "case": "pj-cross-unstaged"
+    },
+    {
+      "stab": "st41-branch-subject-only",
+      "case": "pj-cross-staged"
+    },
+    {
+      "stab": "st41-branch-subject-only",
+      "case": "pj-cross-effective-missing"
+    },
+    {
+      "stab": "st42-filename-subject-only",
+      "case": "pj-subject-court-only"
+    },
+    {
+      "stab": "st42-filename-subject-only",
+      "case": "pj-subject-court-required"
+    },
+    {
+      "stab": "st43-court-subject-only",
+      "case": "pj-subject-file-only"
+    },
+    {
+      "stab": "st43-court-subject-only",
+      "case": "pj-subject-file-required"
+    },
+    {
+      "stab": "st44-branch-and-verdict",
+      "case": "pj-cross-unstaged"
+    },
+    {
+      "stab": "st44-branch-and-verdict",
+      "case": "pj-cross-staged"
+    },
+    {
+      "stab": "st45-subject-error-absent",
+      "case": "pj-subject-court-only"
+    },
+    {
+      "stab": "st45-subject-error-absent",
+      "case": "pj-subject-file-only"
+    },
+    {
+      "stab": "st46-no-working-heading",
+      "case": "pj-working-new-invalid"
+    },
+    {
+      "stab": "st46-no-working-heading",
+      "case": "pj-working-new-invalid-staged"
+    },
+    {
+      "stab": "st46-no-working-heading",
+      "case": "pj-working-head-invalid"
+    },
+    {
+      "stab": "st46-no-working-heading",
+      "case": "pj-working-effective-invalid"
+    },
+    {
+      "stab": "st46-no-working-heading",
+      "case": "pj-working-reviewer-invalid"
+    },
+    {
+      "stab": "st47-working-heading-only",
+      "case": "pj-required-missing"
+    },
+    {
+      "stab": "st47-working-heading-only",
+      "case": "pj-head-obligation"
+    },
+    {
+      "stab": "st48-heading-substring",
+      "case": "pj-working-paragraph"
+    },
+    {
+      "stab": "st49-working-read-error-absent",
+      "case": "pj-working-read-error"
+    },
+    {
+      "stab": "st50-mapless-overreach",
+      "case": "pj-working-new-mapless"
+    },
+    {
+      "stab": "st50-mapless-overreach",
+      "case": "pj-working-head-mapless"
     }
   ],
   "live_git_blob": "0c079b17b3d1a3fee5cf58c5daf19ea9c156d713",

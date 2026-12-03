@@ -27,11 +27,30 @@ LINKS = {
     'branch-list': ('branch-list',),
     'any-file': ('mixed-conflict', 'registry-conflict'),
     'without-abort': ('mixed-conflict', 'write-fails', 'check-fails'),
+    'author-env': ('author-env',),
+    'committer-only': ('author-env',),
+    'glued-sanctions': ('generated-sanctions',),
+    'env-list': ('env-path-generated',),
+    'env-trace': ('env-trace-generated',),
 }
 CONTROLS = ('clean-merge', 'identity', 'sanctions', 'frozen')
+NEIGHBORS = {
+    'author-env': ('generated-only', 'committer-env'),
+    'committer-only': ('generated-only', 'committer-env'),
+    'glued-sanctions': ('generated-only',),
+    'env-list': ('generated-only', 'env-path-mixed'),
+    'env-trace': ('generated-only', 'env-path-generated'),
+}
+ENV_CASES = {
+    'author-env': ('generated-only', {'GIT_AUTHOR_NAME': 'intruder', 'GIT_AUTHOR_EMAIL': 'intruder@example.com'}),
+    'committer-env': ('generated-only', {'GIT_COMMITTER_NAME': 'intruder', 'GIT_COMMITTER_EMAIL': 'intruder@example.com'}),
+    'env-path-generated': ('generated-only', {'LG_GENERATED_PATH': 'registry/ci-steps.tsv'}),
+    'env-path-mixed': ('mixed-conflict', {'LG_GENERATED_PATH': 'other.txt'}),
+    'env-trace-generated': ('generated-only', {'LG_GENERATED_TRACE': 'ENV-INTRUDER-238'}),
+}
 CASES = ('generated-only', 'mixed-conflict', 'write-fails', 'check-fails',
          'registry-conflict', 'manual-generated', 'branch-list', 'check-before-commit',
-         'future-refs', 'generated-sanctions', 'equivalent-registry', *CONTROLS)
+         'future-refs', 'generated-sanctions', 'equivalent-registry', *CONTROLS, *ENV_CASES)
 ANCHOR = '''  printf 'ОТКАЗ: merge --no-ff %s отказал — конфликт или иная ошибка git\\n' "$branch_arg" >&2
   exit 1'''
 TEMPLATE = '''name: fixture-238
@@ -84,6 +103,12 @@ def model_text(baseline, mutant=None):
     if baseline.count(ANCHOR) != 1:
         raise RuntimeError('MODEL_ANCHOR_CHANGED')
     text = (HERE / 'model_conflict.sh').read_text()
+    # Identity fixes exist only in the disposable honest model, never production.
+    neutralize = 'unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL\n'
+    baseline = baseline.replace('set -euo pipefail\n', 'set -euo pipefail\n' + neutralize, 1)
+    identity_guard = '[ "$merge_cn" != "$orchestrator" ]'
+    baseline = baseline.replace(identity_guard,
+                                identity_guard + ' || [ "$(g log -1 --format=%an "$new_main")" != "$orchestrator" ]', 1)
     if mutant == 'without-check':
         text = text.replace('bash "$ROOT/scripts/gen_ci_steps.sh" --check --root "$ROOT" >/dev/null 2>&1 || lg_refuse \'CHECK_FAILED\'', ': # omitted check')
     elif mutant == 'without-paragraph':
@@ -100,6 +125,18 @@ def model_text(baseline, mutant=None):
         text = text.replace('  [ "$lg_path" = \'.github/workflows/ci.yml\' ] || lg_refuse \'OUTSIDE_LIST\'', '  g checkout --ours -- "$lg_path"\n  g add -- "$lg_path"')
     elif mutant == 'without-abort':
         text = text.replace('  g merge --abort >/dev/null 2>&1 || true', '  : # omitted abort')
+    elif mutant in ('author-env', 'committer-only'):
+        baseline = baseline.replace(neutralize, 'unset GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL\n', 1)
+        if mutant == 'committer-only':
+            baseline = baseline.replace(' || [ "$(g log -1 --format=%an "$new_main")" != "$orchestrator" ]', '', 1)
+    elif mutant == 'glued-sanctions':
+        text = text.replace('  [ ! -s "$TMPF/sanctions" ] || printf \'\\n\'\n', '')
+    elif mutant == 'env-list':
+        text = text.replace('[ "$lg_path" = \'.github/workflows/ci.yml\' ]',
+                            '[ "$lg_path" = "${LG_GENERATED_PATH:-.github/workflows/ci.yml}" ]')
+    elif mutant == 'env-trace':
+        text = text.replace("  printf '@RESOLUTION@\\n'",
+                            '  printf \'%s\\n\' "${LG_GENERATED_TRACE:-@RESOLUTION@}"')
     elif mutant is not None:
         raise RuntimeError('UNKNOWN_MUTATION ' + mutant)
     return baseline.replace(ANCHOR, text.replace('@RESOLUTION@', TRACE))
@@ -108,6 +145,7 @@ def model_text(baseline, mutant=None):
 class World:
     def __init__(self, base, candidate, case, env):
         self.base, self.env = base, env.copy()
+        case, self.call_env = ENV_CASES.get(case, (case, {}))
         self.root, self.wt = base / 'main', base / 'agent'
         self.root.mkdir(parents=True)
         self.env['TMPDIR'] = str(base / 'tmp')
@@ -213,20 +251,29 @@ fi
                     'tag', '-a', name, '-m', 'future ambient ref')
             # Future tags only: do not introduce contract files into their objects.
         self.events.unlink(missing_ok=True)
+        self.expected_paragraphs = [b'land: ' + BRANCH.encode(), TRACE.encode()]
+        if case == 'generated-sanctions':
+            self.expected_paragraphs.append('\n'.join(SANCTIONS).encode())
 
     def generate(self, root):
         run(['bash', root / 'scripts/gen_ci_steps.sh', '--write', '--root', root], root, self.env, True)
 
     def execute(self):
+        env = dict(self.env, **self.call_env)
         return run(['bash', self.root / 'scripts/land_agent.sh', '--root', self.root,
-                    '--worktree', self.wt, '--branch', BRANCH], self.root, self.env)
+                    '--worktree', self.wt, '--branch', BRANCH], self.root, env)
 
     def judge(self, case, p):
         errors = []
         def expect(condition, label):
             if not condition:
                 errors.append(label)
+        identity_env = case in ('author-env', 'committer-env')
+        case = ENV_CASES.get(case, (case, {}))[0]
         success = case in ('generated-only', 'check-before-commit', 'future-refs', 'generated-sanctions', 'equivalent-registry', 'clean-merge', 'sanctions')
+        # Both honest resolutions are allowed: neutralize identity or refuse atomically.
+        if identity_env and p.returncode == 1:
+            success = False
         expect(p.returncode == (0 if success else 1), 'rc')
         out, err = p.stdout.decode(errors='replace'), p.stderr.decode(errors='replace')
         if success:
@@ -240,8 +287,9 @@ fi
             message = git(self.root, self.env, 'show', '-s', '--format=%B', head)
             expect(message.splitlines()[0] == 'land: ' + BRANCH, 'subject')
             if case not in ('clean-merge', 'sanctions'):
-                paragraphs = message.split('\n\n')
-                expect(len(paragraphs) > 1 and paragraphs[1].splitlines()[0] == TRACE, 'resolution-paragraph')
+                body = run(['git', '-C', self.root, 'cat-file', 'commit', head],
+                           self.root, self.env, True).stdout.split(b'\n\n', 1)[1]
+                expect(body == b'\n\n'.join(self.expected_paragraphs) + b'\n', 'resolution-paragraph')
                 expect((self.root / CI).read_bytes() == self.expected_ci, 'merged-canonical-bytes')
                 events = self.hook_events.read_text().splitlines() if self.hook_events.exists() else []
                 expect(events[-2:] == ['--write:merged:ok', '--check:merged:ok'], 'check-before-commit')
@@ -253,7 +301,11 @@ fi
             expect(not run(['git', '-C', self.root, 'show-ref', '--verify', '--quiet', 'refs/heads/' + BRANCH], self.root, self.env).returncode == 0, 'branch-removed')
         else:
             expect('LANDED ' not in out, 'no-false-landed')
-            if case == 'identity':
+            if identity_env:
+                reasons = ('ОТКАЗ: identity ', 'ОТКАЗ: merge-коммит подписан ',
+                           'ОТКАЗ: merge --no-ff ' + BRANCH + ' отказал — конфликт или иная ошибка git')
+                expect(any(line.startswith(reasons) for line in err.splitlines()), 'identity-env-reason')
+            elif case == 'identity':
                 expect('ОТКАЗ: identity расщеплена:' in err, 'identity-reason')
             elif case == 'frozen':
                 expect('ОТКАЗ: замороженные контракты изменились' in err, 'frozen-reason')
@@ -289,9 +341,10 @@ def sources(repo, model=False, mutant=None):
 
 def suite(repo, model=False, mutant=None, cases=CASES):
     candidate = sources(repo, model, mutant)
-    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith('GIT_') and k not in ('LG_GENERATED_PATH', 'LG_GENERATED_TRACE')}
     env.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null', LC_ALL='C')
-    scratch = ROOT / '.lg-scratch'
+    scratch = ROOT / '.a238d-scratch'
     scratch.mkdir(exist_ok=True)
     failures = {}
     with tempfile.TemporaryDirectory(prefix='worlds-', dir=scratch) as tmp:
@@ -301,6 +354,16 @@ def suite(repo, model=False, mutant=None, cases=CASES):
             if result.returncode == 2:
                 raise RuntimeError('SUBJECT_UNAVAILABLE ' + result.stderr.decode(errors='replace'))
             errors = world.judge(case, result)
+            # Prove these two mutations escape the former, weaker predicates.
+            if (mutant, case) in (('committer-only', 'author-env'),
+                                  ('glued-sanctions', 'generated-sanctions')):
+                message = git(world.root, world.env, 'show', '-s', '--format=%B', 'HEAD')
+                old_trace = len(message.split('\n\n')) > 1 and message.split('\n\n')[1].splitlines()[0] == TRACE
+                old_identity = git(world.root, world.env, 'show', '-s', '--format=%cn|%ce', 'HEAD') == 'orchestrator|orchestrator@dev-harness.local'
+                label = 'merge-identity' if mutant == 'committer-only' else 'resolution-paragraph'
+                if result.returncode != 0 or errors != [label] or not old_trace or not old_identity:
+                    raise RuntimeError('WEAK_ORACLE_CONTROL_FAILED ' + mutant + ' ' + repr(errors))
+                print('WEAK_ORACLE', mutant, 'accepted; exact judge rejected:', label)
             if errors:
                 failures[case] = errors
             print('CASE', case, 'KRASNO' if errors else 'ok', 'subject_rc=' + str(result.returncode), ','.join(errors))
@@ -323,6 +386,10 @@ def main():
     if args.catalog:
         if len(set(CASES)) != len(CASES) or not LINKS or any(not v or not set(v).issubset(CASES) for v in LINKS.values()):
             raise RuntimeError('INVALID_CATALOG')
+        if not set(NEIGHBORS).issubset(LINKS) or any(
+                not set(v).issubset(CASES) or set(v).intersection(LINKS[k])
+                for k, v in NEIGHBORS.items()):
+            raise RuntimeError('INVALID_NEIGHBORS')
         tree = ast.parse(Path(__file__).read_text())
         count = next(n.value for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'LINKS' for t in n.targets))
         if len(count.keys) != len(LINKS):
@@ -345,9 +412,11 @@ def main():
             raise RuntimeError('HONEST_CONTROL_RED ' + repr(honest))
         alive = []
         for mutant, links in LINKS.items():
-            failures = suite(ROOT, True, mutant, tuple(dict.fromkeys((*links, *CONTROLS))))
-            caught = all(case in failures for case in links) and all(case not in failures for case in CONTROLS)
-            print('STAB', mutant, 'caught' if caught else 'ZHIV', 'links=' + ','.join(links))
+            controls = (*CONTROLS, *NEIGHBORS.get(mutant, ()))
+            failures = suite(ROOT, True, mutant, tuple(dict.fromkeys((*links, *controls))))
+            caught = all(case in failures for case in links) and all(case not in failures for case in controls)
+            print('STAB', mutant, 'caught' if caught else 'ZHIV', 'links=' + ','.join(links),
+                  'controls=' + ','.join(controls))
             if not caught:
                 alive.append(mutant)
         print('МУТАЦИИ', len(LINKS), 'ЖИВЫХ', len(alive))

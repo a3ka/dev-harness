@@ -34,7 +34,7 @@ def pairs(items):
 
 def normalize(body):
     """Legacy spelling only; never infer or replace a direct status/reference number."""
-    lines = body.splitlines()
+    lines = body.split('\n')
     active = False
     result = []
     for line in lines:
@@ -87,14 +87,14 @@ def main():
         return 0
     if entry['map'] != normalize(body):
         fail('normalization differs from deterministic source')
-    meta = next((x for x in body.splitlines() if x.startswith('СУД: ')), '')
+    meta = next((x for x in body.split('\n') if x.startswith('СУД: ')), '')
     current = re.search(r'(?:^|;)\s*вызов=([0-9]+)', meta)
     if current and str(int(current[1])) != entry['call']:
         fail('call changes numeric source')
     # Historical non-numeric invocation has an explicit registry identity;
     # raw verdict, OBJECT and first-line decision are never written back.
     effective = re.sub(r'(?<=; )вызов=[^;]*', 'вызов=' + entry['call'], meta, count=1)
-    lines = body.splitlines()
+    lines = body.split('\n')
     start = lines.index('## Карта классов')
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith('## ')), len(lines))
     lines[start + 1:end] = [''] + entry['map']
