@@ -61,6 +61,17 @@ WORLDS = {
     'repeat-call': ([('v1', 'accept', '2; вызов=2')], 1, 'VERDICT_ROUND_CONFLICT'),
     'invalid-call': ([('v1', 'accept', '02')], 1, 'VERDICT_ROUND_CONFLICT'),
     'live227': ([('v1', 'accept', '2')], 0, ''),
+    'r-mixed': ([('@r1', 'FAIL', None), ('@r2', 'FAIL', None),
+                 ('@r3', 'FAIL', None), ('@r4', 'FAIL', None),
+                 ('v3-vyzov1', 'accept', '1')], 0, ''),
+    'r-only': ([('@r1', 'FAIL', None), ('@r4', 'accept', None)], 0, ''),
+    'r-single': ([('@r1', 'accept', None)], 0, ''),
+    'r-new-fail': ([('@r4', 'accept', None), ('v3-vyzov1', 'FAIL', '1')], 1, 'LATE'),
+    'r-v2': ([('@r4', 'FAIL', None), ('@v2', 'accept', None)], 0, ''),
+    'r-v1': ([('@r4', 'FAIL', None), ('v1-vyzov2', 'accept', '2')], 0, ''),
+    'r-zero': ([('@r0', 'accept', None), ('v3-vyzov1', 'accept', '1')], 1, 'VERDICT_ROUND_MISSING'),
+    'r-nonnumeric': ([('@rX', 'accept', None), ('v3-vyzov1', 'accept', '1')], 1, 'VERDICT_ROUND_MISSING'),
+    'r-tail': ([('@r1-x', 'accept', None), ('v3-vyzov1', 'accept', '1')], 1, 'VERDICT_ROUND_MISSING'),
 }
 REVIEW_WORLDS = {
     'unicode-digit-second': ([('v1', 'accept', None), ('v\u0661', 'accept', None)], 1, 'VERDICT_ROUND_MISSING'),

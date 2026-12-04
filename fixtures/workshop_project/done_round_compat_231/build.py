@@ -214,6 +214,11 @@ MEMORY_MUTATIONS = {
     'mutations/mN/done_contract.sh': (
         '          numbered) : ;;', "          numbered) declared='' ;;",
         ['review-numbered-conflict']),
+    'mutations/r-high/done_contract.sh': (
+        '    key=$((version * 1000000000 + number))',
+        '    if [ "$version" -eq 0 ]; then version=999999999; fi\n'
+        '    key=$((version * 1000000000 + number))',
+        ['review-r-mixed', 'adversary-r-mixed']),
 }
 
 

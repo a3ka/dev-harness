@@ -1,8 +1,50 @@
 # СДАЧА 231 — формы done из закоммиченного конфига (R-0162)
 
-ПРЕДМЕТ: три исторических представления done из config/done_forms.json; самостоятельная установка регресса 224 и усиления по FAIL Adv231/Adv231b/Adv231c (Unicode/CR/LF/не-UTF-8 имена носителей обеих ролей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежние исправительные круги сохранены ниже.
+ПРЕДМЕТ: исторические представления done из config/done_forms.json, включая -rN.md; самостоятельная установка регресса 224 и усиления по FAIL Adv231/Adv231b/Adv231c (Unicode/CR/LF/не-UTF-8 имена носителей обеих ролей и повтор ключа policy). Production scripts/done_contract.sh в сдаваемой пачке не меняется. История до freeze и прежние исправительные круги сохранены ниже.
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-231-v1.md
+
+## Историческая r-форма — OTVET-071-FORMY, R-0162 (04.12)
+
+База: 8e2d090d773da80a50b77fa51dee8649d30072ae. Обещание: ровно маска `-r([1-9][0-9]*)\.md$` принимается как нижнее поколение; наблюдение — прежний полный CLI, rc/трубы/annotated done/HEAD. Frozen 231/1, production-селектор и прежние обязательства 201/224 не изменяются.
+
+§Существующее: `_select_round_verdict` уже вычисляет `version * 1000000000 + number`, выбирает строго больше `best=0` и ограничивает оба числа девятью цифрами. Поэтому новое правило задаёт version_group=0, default_version=0, number_group=1, mode=explicit: ключ N положителен, меньше любого положительного поколения и различает несколько r-носителей. explicit сохраняет сверку объявленного вызова и не позволяет поколению СУД молча повысить историческую форму. Схема разрешает default_version=0; остальные пределы и reserved не меняются.
+
+Добавлены зеркальные review/adversary входы r-mixed, r-only, r-single, r-new-fail, r-v2, r-v1, r-zero, r-nonnumeric, r-tail. r-mixed предъявляет r1…r4 FAIL рядом с impl-v3-vyzov1 accept; r-only — r1 FAIL и r4 accept; r-single ловит нулевой невыбираемый ключ. Парный r-new-fail оставляет поздний явный FAIL красным. Соседи v2 и impl-v1-vyzov2 остаются выше r4. Отрицательные r0, rX, r1-x рядом с новым носителем сохраняют VERDICT_ROUND_MISSING. Ожидания прежнего suite не меняются.
+
+Н-39: build.py MEMORY_MUTATIONS связывает mutations/r-high/done_contract.sh отдельно с review-r-mixed и adversary-r-mixed. Стаб повышает нулевое поколение до 999999999 при вычислении ключа, выбирает r4 FAIL и красен на каждой своей ветви. Мутация вычисляется в памяти, не добавляет полную копию двери. Штатный build.py пересоздаёт source.json/stabs.tsv; три прежних fixed-policy стаба обновляют только встроенные строки конфига, остальные хеши носителей сохранены.
+
+Итог генератора: NOSITELI 34 STABY 33 SVJAZI 86; каталог KLETKI 130. Независимый AST/FS/TSV census: прежние 112 клеток и значения WORLDS сохранены, добавлено 18; прежние 84 связи сохранены префиксом, добавлено 2; 30 файловых и 3 вычисляемых стаба.
+
+W = `bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh`. Прогоны последовательные, TMPDIR внутри своей копии, PYTHONDONTWRITEBYTECODE=1; shellcheck закреплён VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
+
+| Команда | rc | секунды | Наблюдение |
+| --- | --- | --- | --- |
+| scoped suite production, только новые клетки, до config | 1 | 26.616 | 18 клеток, 10 красных; r-mixed обеих ролей: VERDICT_ROUND_MISSING |
+| тот же scoped suite после config | 0 | 32.386 | 18 клеток, 0 красных; отрицательные RAW_RC 1 |
+| W --catalog | 0 | 0.046 | KLETKI 130 STABY 33 SVJAZI 86 |
+| W --model | 0 | 217.541 | KLETKI 130 KRASNYH 0 |
+| W --stabs | 0 | 360.567 | STABY 33 SVJAZI 86 ZHIVYH 0; обе r-high связи красны RAW_RC 1 |
+| W --repo . | 0 | 215.570 | KLETKI 130 KRASNYH 0 |
+| W --sintaksis | 0 | 2.055 | SINTAKSIS 35 SHELLCHECK 2 |
+| bash scripts/validate_std.sh json config/done_forms.schema.json config/done_forms.json | 0 | 0.071 | настоящий JSON Schema-валидатор |
+
+Пункт 3: `python3 -B tmp/rforms231/live.py` на HEAD 77d4a3631 → rc 0. Одноразовый драйвер извлёк только штатную `_select_round_verdict` и committed config из HEAD; полный done на живом дереве НЕ вызывался. Для мира (а) читались настоящие HEAD-блобы и история; для (б) `git archive HEAD` выгрузил те же носители в отдельный Git, единственное изменение — переименование review impl-v3 → impl-v3-vyzov1 без изменения байтов. Имена ожиданий зафиксированы до селектора; результаты stdout (первая строка), stderr и rc:
+
+| Мир | Роль / число носителей | Выбранный путь | rc / stderr |
+| --- | --- | --- | --- |
+| как есть | review / 6 | verdicts/review/contracts-071-v2.md | 0 / пусто |
+| как есть | adversary / 3 | verdicts/adversary/contracts-071-impl-v3-vyzov2.md | 0 / пусто |
+| гипотетическое переименование | review / 6 | verdicts/review/contracts-071-impl-v3-vyzov1.md | 0 / пусто |
+| гипотетическое переименование | adversary / 3 | verdicts/adversary/contracts-071-impl-v3-vyzov2.md | 0 / пусто |
+
+Во всех четырёх случаях последняя строка stdout — accept; ROUND_MISSING нет. Невыбор реального plain impl-v3 в мире (а) оставлен отдельному предмету имени reviewer-файла, а не исправлен production-правкой. Сырые stdout/stderr/rc/секунды батареи и live.json сохранены в tmp/rforms231 своей копии; одноразовые драйверы не входят в поставку.
+
+Остаточный риск: дата/поколение в `-rN.md` не выражаются регексом; ловец — reviewer/CI.
+
+Финальный лист исполнен один раз: `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck PYTHONDONTWRITEBYTECODE=1 SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400 bash scripts/check_sdacha.sh . contracts/231-sovmestimost-doski-224.md --run` → rc 0, 188.56 с, `СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=3)`. Отдельные регрессионные семьи и полный acceptance.py сверх перечисленного не запускались; полный production done на станции не запускался.
+
+Наблюдение для main-журнала, без номера и записи из wip: plain-имя impl-v3 с вызов=1 и фазой frozen/contracts/071/3 не выражает поколение в действующей грамматике и проигрывает v2; расширение r-формы не исправляет этот отдельный дефект имени. Источник — уточнённый п.3 задания и код plain_call_from_record; цена — первый заблокированный заход; закрывается отдельным owner-переименованием reviewer-носителя, не расширением этой пачки.
 
 ## Б-1 Rev231 — две клетки, R-0270 (29.11)
 
