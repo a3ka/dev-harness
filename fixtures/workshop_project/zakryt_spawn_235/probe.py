@@ -8,9 +8,11 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
 import build
 
@@ -138,6 +140,9 @@ def cells():
         out.append(Cell(f'pin-{world}-existing-then-closed', 'pin', world, existing=True))
     out.append(Cell('hook-process-missing-door', 'hook', 'project', 'door-missing',
                     'reviewer', process=True))
+    out += [Cell('race-' + action, 'race',
+                 state='open' if action == 'open-control' else 'closed')
+            for action in ('delete', 'directory', 'rewrite', 'closed-control', 'open-control')]
     return tuple(out)
 
 
@@ -242,7 +247,75 @@ def item(c, repo, n=None, name='Agent235'):
     return {'agent': c.role, 'name': name, 'task': task, 'isolated': True}
 
 
+def admission_race(install, c, base):
+    """Only pause the disposable door; parent changes the live admission input."""
+    repo, state, sessions, env, _ = setup(base, c)
+    sheet = repo / 'registry/closed-without-done.tsv'
+    action = c.name.removeprefix('race-')
+    expected = ('ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: ' + c.n
+                if action in ('delete', 'directory') else
+                f'ОТКАЗ: PREDMET_ZAKRYT: {c.n}: {REASON}')
+    want = (0, '', '') if action == 'open-control' else (1, '', expected + '\n')
+    replacement = f'903\t{REASON}\n'.encode()
+    before = fingerprint(repo)
+    relative = str(sheet.relative_to(repo))
+    expected_tree = []
+    for path, value in before:
+        if path == relative:
+            if action == 'delete':
+                continue
+            if action == 'directory':
+                value = ('dir',)
+            elif action == 'rewrite':
+                value = ('file', value[1], hashlib.sha256(replacement).hexdigest())
+        expected_tree.append((path, value))
+    # Oracle and permitted parent delta are fixed before starting the door.
+    expected_tree = tuple(expected_tree)
+    untouched = (fingerprint(state), fingerprint(sessions))
+    local = base / 'race-core'
+    shutil.copytree(install, local)
+    library = local / 'scripts/lib_closed_subject.sh'
+    observed, resume = base / 'observed', base / 'resume'
+    anchor = '    rc=0; list_sheet "$1" || rc=$?\n'
+    pause = (f'    : > {shlex.quote(str(observed))}\n'
+             f'    while [ ! -e {shlex.quote(str(resume))} ]; do sleep 0.01; done\n')
+    library.write_text(build.replace(library.read_text(), anchor, anchor + pause))
+    required(run(['bash', '-n', library], repo))
+    args = ['bash', local / 'scripts/check_closed_subject.sh', '--repo', repo, '--subject', c.n]
+    with subprocess.Popen([str(x) for x in args], cwd=repo, env=env,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as child:
+        try:
+            deadline = time.monotonic() + 15
+            while not observed.exists():
+                if child.poll() is not None or time.monotonic() >= deadline:
+                    raise RuntimeError('NOT_IMPLEMENTED: admission synchronization not reached: ' + c.name)
+                time.sleep(0.01)
+            if action in ('delete', 'directory'):
+                sheet.unlink()
+                if action == 'directory':
+                    sheet.mkdir()
+            elif action == 'rewrite':
+                sheet.write_bytes(replacement)
+            resume.touch()
+            stdout, stderr = child.communicate(timeout=15)
+        except BaseException:
+            child.kill()
+            child.communicate()
+            raise
+    print(f'ADMISSION {c.name} rc={child.returncode} stdout={stdout!r} stderr={stderr!r}')
+    if child.returncode not in (0, 1):
+        raise RuntimeError(f'NOT_IMPLEMENTED: admission door rc={child.returncode}: {stderr}')
+    errors = []
+    if (child.returncode, stdout, stderr) != want:
+        errors.append(f'want={want!r}; got={(child.returncode, stdout, stderr)!r}')
+    if fingerprint(repo) != expected_tree or (fingerprint(state), fingerprint(sessions)) != untouched:
+        errors.append('SIDE_EFFECT_BEFORE_DENIAL')
+    return errors
+
+
 def exercise(install, c, base):
+    if c.door == 'race':
+        return admission_race(install, c, base)
     if c.door == 'flow':
         return flow(install, base)
     if c.name.startswith(('unknown-make-', 'unknown-spawn-', 'known-make-', 'known-spawn-')):
@@ -666,6 +739,12 @@ def mutations():
         ('missing-door-is-open', 'hook-process-missing-door', '.omp/extensions/spawn-guard.ts',
          '      for (const item of taskItems(call.input)) {',
          "      if (existsSync(join(HERE, '..', '..', 'scripts', 'check_closed_subject.sh')))\n      for (const item of taskItems(call.input)) {"),
+        ('second-read-error-is-open', 'race-directory', 'scripts/lib_closed_subject.sh',
+         '    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$f" ] || [ ! -r "$f" ]; }; then return 2; fi',
+         '    if [ "$LISTA_PRESENT" = 1 ] && ! cat -- "$f" >/dev/null; then return 1; fi'),
+        ('second-read-decision', 'race-rewrite', 'scripts/lib_closed_subject.sh',
+         '      return "$rc" # snapshot-235',
+         '      rc=0; list_sheet "$1" || rc=$?; return "$rc"'),
     )
 
 
@@ -726,7 +805,10 @@ def main():
             if failures: return 1
             alive = 0
             by_name = {c.name: c for c in all_cells}
-            for name, cell, path, old, new in mutations():
+            links = tuple(m for m in mutations() if not a.cell or m[1] == a.cell)
+            if not links:
+                raise RuntimeError('NOT_IMPLEMENTED: empty mutation sample')
+            for name, cell, path, old, new in links:
                 honest = temp / ('honest-' + name)
                 honest.mkdir()
                 if exercise(install, by_name[cell], honest):
@@ -746,7 +828,7 @@ def main():
                 caught = bool(errors)
                 alive += not caught
                 print(f'LINK {name} {cell} ' + ('rc=1' if caught else 'STAB_ZHIV'))
-            print(f'MUTANTS={len(mutations())} LINKS={len(mutations())} ZHIVYH={alive}')
+            print(f'MUTANTS={len(links)} LINKS={len(links)} ZHIVYH={alive}')
             return int(bool(alive))
         return int(bool(failures) or (bool(a.repo) and not (repo / 'scripts/check_closed_subject.sh').is_file()))
 

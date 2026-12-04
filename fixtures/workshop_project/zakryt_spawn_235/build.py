@@ -38,6 +38,28 @@ def sources(repo, profile_first=True):
           CLOSED_REASON="${CLOSED_REASON%%$'\\t'*}"
           return 0
         fi''')
+    # One physical read: move the existing reason-bearing scan into list_sheet.
+    # Keep path/fallback checks; a vanished/non-file sheet during admission is
+    # unavailable, while replacement contents cannot overwrite the first decision.
+    scan_start = '      while IFS= read -r stroka'
+    scan_end = '      return 1\n    fi'
+    scan = scan_start + section(shared, scan_start, scan_end)
+    shared = replace(shared, scan + '      return 1\n',
+                     '      return "$rc" # snapshot-235\n')
+    old_scan = '''  while IFS= read -r l; do
+    case "$l" in '#'*|'') continue ;; esac
+    [ "${l%%$'\\t'*}" = "$1" ] && return 0
+  done < "$f"
+'''
+    shared = replace(shared, old_scan,
+                     '\n'.join(line[4:] for line in scan.splitlines()) + '\n')
+    shared = replace(shared, '  local l d koren\n',
+                     '  local l d koren stroka\n  LISTA_PRESENT=0\n  CLOSED_REASON=""\n')
+    shared = replace(shared, '  if [ -e "$f" ] || [ -L "$f" ]; then\n',
+                     '  if [ -e "$f" ] || [ -L "$f" ]; then\n    LISTA_PRESENT=1\n')
+    shared = replace(shared, '    if [ "$rc" = 2 ]; then return 2; fi\n',
+                     '    if [ "$rc" = 2 ]; then return 2; fi\n'
+                     '    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$f" ] || [ ! -r "$f" ]; }; then return 2; fi\n')
     out['scripts/lib_closed_subject.sh'] = '#!/usr/bin/env bash\n' + shared
     # The model performs the same extraction required of production: one reader.
     for start, end in (

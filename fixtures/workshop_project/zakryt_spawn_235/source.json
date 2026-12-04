@@ -3,11 +3,11 @@
   "base": "25e512fc5ac0d491b06d5ccfe48250c23b170e76",
   "status": "DRAFT v2 B; no freeze or production authorization",
   "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
-  "catalog": {"cells": 366, "mutants": 70, "links": 70},
+  "catalog": {"cells": 371, "mutants": 72, "links": 72},
   "cellDefinitions": "probe.py:cells (the original cells precede the Adv235 matrix)",
   "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
   "referenceBase": "6c154ff6e2e3d26417a1911195afd04daa4070f9",
-  "referenceOrder": "Profile/layer/workflowPaths before closure; trace after closure; pinned original closure-first doors are negative controls, never the B reference",
+  "referenceOrder": "Profile/layer/workflowPaths before closure; trace after closure; pinned original closure-first doors are negative controls, never the B reference; the reason-bearing scan is moved into list_sheet, and closure consumes that single-read decision",
   "draftEvidence": "DRAFT_v2_B_cells/ZAMER_B_CELLS.md",
   "unknownMatrix": {
     "doors": ["make", "spawn", "spawn-auto", "prepare", "sudit (all ROLES)", "hook batch", "sudit batch"],
@@ -23,6 +23,14 @@
     "values": [["118", "872"], ["118", "903"], ["903", "118"], ["118", "118"]]
   },
   "residuals": ["existing pin then closure", "TAB-less legacy refusal", "CRLF legacy refusal", "missing door before PROCESS-EKRANY"],
+  "postFreezeRace": {
+    "verdict": "Adv235g contracts-235-impl-v2 K-08/K-10 on 9b8c3fc86dc7874d40966e8b7662d3d56872a3a2",
+    "cells": ["race-delete", "race-directory", "race-rewrite", "race-closed-control", "race-open-control"],
+    "synchronization": "Disposable library pauses after the existing list_sheet call; parent observes the marker, changes the live sheet, then releases the door",
+    "oracle": "Exact rc/stdout/stderr and the permitted parent-only tree delta are in memory before the door starts",
+    "scopedLinks": "W --stabs --cell race-directory; W --stabs --cell race-rewrite; each replays its addressed honest control first",
+    "unassignedBlock": "K-01 fixtures/check_closed_subject/case_*.sh is outside frozen 235/2 architect and implementer zones; owner authorization of a zone change is required"
+  },
   "honestControl": "Full reference first, then the addressed honest cell again immediately before every LINK",
   "freezeEvidence": "Live context.json/intersections.txt; immutable contract census compared with frozen/contracts/235/1"
 }
