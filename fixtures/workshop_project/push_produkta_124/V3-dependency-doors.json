@@ -1,0 +1,75 @@
+[
+  {
+    "name": "grammar",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/124-push-produkta.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.06,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "precision",
+    "command": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/124-push-produkta.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 11.7,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "consumers",
+    "command": [
+      "bash",
+      "scripts/check_consumers.sh",
+      ".",
+      "contracts/124-push-produkta.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 18.2,
+    "stdout": "",
+    "stderr": "потребители 116: ОКНО ПРИНЯТОЙ ИСТОРИИ не удостоверено (живой origin/main недоступен): судится вся история после заморозки без вычета поставок\n"
+  },
+  {
+    "name": "sdacha",
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/124-push-produkta.md",
+      "--run"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 45.69,
+    "stdout": "СДАЧА: лист зелёный (двери=6 карта=17/17 дельта=1)\n",
+    "stderr": ""
+  },
+  {
+    "name": "pre-critic",
+    "command": [
+      "bash",
+      "scripts/pre_critic.sh",
+      "--repo",
+      ".",
+      "contracts/124-push-produkta.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 61.6,
+    "stdout": "КРИТИК: дверь зелёная\n",
+    "stderr": "  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=3\n  ok   гейт трека: \n  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)\n  ok   модель угроз красна\n  ok   потолки красны\n  ok   проводка красна\n  ok   сдаточный лист красен\n"
+  }
+]

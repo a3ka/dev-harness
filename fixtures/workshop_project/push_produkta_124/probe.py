@@ -6,6 +6,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 GIT = shutil.which('git')
 SUBJECTS = ('225', '226')
+DEPENDENCY_CASES = {
+    f'{fault}-{stage}': (fault, stage)
+    for fault, stages in (
+        ('schema-missing', ('g1', 'g2', 'g6', 'after')),
+        ('jsonschema-missing', ('g1', 'g2', 'g6', 'after')),
+        ('schema-unreadable', ('g2', 'after')),
+        ('schema-invalid-json', ('g2', 'after')),
+        ('jsonschema-import-error', ('after',)),
+    )
+    for stage in stages
+}
 CASES = (
     'first', 'repeat', 'duplicate-branch', 'duplicate-retitled', 'duplicate-page-two',
     'separate-phase', 'separate-judgement', 'separate-repository', 'separate-subject',
@@ -34,11 +46,64 @@ CASES = (
     'revision-old-open-same-branch', 'foreign-local-tags',
     'priority-g1-no-identity', 'priority-g2-no-identity', 'priority-g6-no-identity',
     'priority-identity-after-g6',
-)
+) + tuple(DEPENDENCY_CASES) + ('transport-g1', 'transport-g2', 'transport-g6')
 
 
 class Unavailable(RuntimeError):
     pass
+
+
+class DependencyMismatch(AssertionError):
+    """A calibrated subject-only dependency failure, not an arbitrary crash."""
+
+
+def dependency_subject(door, directory, fault, env):
+    if fault not in {form for form, _ in DEPENDENCY_CASES.values()}:
+        raise Unavailable('DEPENDENCY_INJECTION_UNKNOWN: ' + fault)
+    entry, schema = build.subject_copy(door, directory)
+    subject_env = dict(env)
+    python = [sys.executable]
+    if fault == 'schema-missing':
+        schema.unlink()
+        check = 'from pathlib import Path; Path(__import__("sys").argv[1]).read_text()'
+        signature = 'FileNotFoundError:'
+    elif fault == 'schema-unreadable':
+        schema.chmod(0)
+        check = 'from pathlib import Path; Path(__import__("sys").argv[1]).read_text()'
+        signature = 'PermissionError:'
+    elif fault == 'schema-invalid-json':
+        schema.write_text('{broken schema\n')
+        check = 'import json; json.loads(open(__import__("sys").argv[1]).read())'
+        signature = 'json.decoder.JSONDecodeError:'
+    else:
+        # Only descendants of the subject see this interpreter/import path.
+        # gh and the fixture oracle retain their own working stdlib/validator.
+        python.append('-S')
+        check = 'import jsonschema'
+        signature = "ModuleNotFoundError: No module named 'jsonschema'"
+        if fault == 'jsonschema-import-error':
+            shadow = directory / 'imports'
+            shadow.mkdir()
+            (shadow / 'jsonschema.py').write_text('raise ImportError("publication124 dependency injection")\n')
+            subject_env['PYTHONPATH'] = str(shadow)
+            signature = 'ImportError: publication124 dependency injection'
+        wrapper = directory / 'bin'
+        wrapper.mkdir()
+        # The pinned transport's resolver validates judges.policy with Python.
+        # That existing dependency is not the identity-validator under test.
+        interpreter = shlex.quote(sys.executable)
+        policy = shlex.quote(str(ROOT / 'scripts/judges_policy.py'))
+        (wrapper / 'python3').write_text(
+            '#!/bin/sh\nif [ "$1" = ' + policy + ' ]; then\n'
+            '  exec env -u PYTHONPATH ' + interpreter + ' "$@"\nfi\n'
+            'exec ' + interpreter + ' -S "$@"\n')
+        (wrapper / 'python3').chmod(0o755)
+        subject_env['PATH'] = str(wrapper) + ':' + env['PATH']
+    calibration = run([*python, '-c', check, schema], directory, subject_env)
+    if (calibration.returncode != 1 or calibration.stdout or
+            not calibration.stderr.splitlines()[-1].startswith(signature)):
+        raise Unavailable('DEPENDENCY_INJECTION_UNCONFIRMED: ' + fault)
+    return entry, subject_env, calibration.stderr.splitlines()[-1]
 
 
 def run(argv, cwd, env, check=False):
@@ -277,6 +342,19 @@ def prepare(w, name):
         w.info.update(version='10', frozen=current)
     elif name == 'foreign-local-tags':
         w.git('-C', w.clone, 'tag', '-a', 'frozen/contracts/999/999', '-m', 'foreign frozen')
+    elif name in DEPENDENCY_CASES or name.startswith('transport-'):
+        stage = DEPENDENCY_CASES[name][1] if name in DEPENDENCY_CASES else name.removeprefix('transport-')
+        expected.update(rc=2, reason='PUBLICATION_IDENTITY_UNAVAILABLE', mode='refuse')
+        if stage == 'g1':
+            w.extra_argv = ['--title', w.title]
+            expected.update(rc=1, reason='аргумент вне грамматики: повтор --title')
+        elif stage == 'g2':
+            w.branch = 'main'
+            expected.update(rc=1, reason='ветка защищена: main')
+        elif stage == 'g6':
+            head = w.sha
+            w.sha = w.previous
+            expected.update(rc=1, reason=f'HEAD клона ≠ --sha: HEAD {head}, заявлено {w.sha}')
     elif name.startswith('priority-'):
         w.no_file = True
         expected.update(rc=2, reason='PUBLICATION_IDENTITY_UNAVAILABLE', mode='refuse')
@@ -316,6 +394,11 @@ def exercise(name, directory, door):
     expected = prepare(w, name)
     before = copy.deepcopy(w.load())
     refs_before = w.refs()
+    dependency_signature = None
+    subject_env = w.env
+    if name in DEPENDENCY_CASES:
+        door, subject_env, dependency_signature = dependency_subject(
+            door, directory / 'subject', DEPENDENCY_CASES[name][0], w.env)
     if name == 'concurrent-clones':
         w.git('clone', '-q', w.clone, w.path / 'second')
         jobs = []
@@ -337,20 +420,34 @@ def exercise(name, directory, door):
     # Shell is needed only for a production .sh; reference has a shebang.
     if str(door).endswith('.sh'):
         argv.insert(0, 'bash')
-    p = run(argv, w.path, w.env)
-    if 'Traceback (most recent call last)' in p.stderr or p.returncode in (97, 126, 127):
+    p = run(argv, w.path, subject_env)
+    dependency_traceback = (
+        dependency_signature is not None and p.returncode == 1 and not p.stdout and
+        'Traceback (most recent call last)' in p.stderr and
+        p.stderr.splitlines()[-1] == dependency_signature)
+    if (('Traceback (most recent call last)' in p.stderr and not dependency_traceback) or
+            p.returncode in (97, 126, 127)):
         raise Unavailable('SUBJECT_RUNTIME: ' + p.stderr)
     rows = w.load()
     calls = [json.loads(s) for s in (w.path / 'log/publication').read_text().splitlines()] if (w.path / 'log/publication').exists() else []
     # Effects are judged even when return code already disagrees: a current
     # production duplicate must report the actual second create, not argv noise.
     effects = f'PR_BEFORE={len(before)} PR_AFTER={len(rows)} CREATE={sum(c[:2] == ["pr", "create"] for c in calls)}'
+    if dependency_traceback:
+        git_calls = w.path / 'log/calls'
+        lines = git_calls.read_text().splitlines() if git_calls.exists() else []
+        if (rows != before or w.refs() != refs_before or
+                any(c[:2] == ['pr', 'create'] for c in calls) or
+                any('push' in line.split('\t')[1:] for line in lines)):
+            raise Unavailable('DEPENDENCY_FAILURE_WITH_UNEXPECTED_EFFECT')
+        raise DependencyMismatch(('DEPENDENCY_BOUNDARY', dependency_signature,
+                                  'expected', expected['rc'], expected['reason']))
     assert p.returncode == expected['rc'], ('RC', p.returncode, expected['rc'], effects, p.stderr)
     if expected['mode'] == 'refuse':
         prefix = 'NEEDS_ENV' if expected['rc'] == 2 else 'ОТКАЗ'
         assert p.stdout == '' and p.stderr == f'push_product {prefix}: {expected["reason"]}\n', ('REASON', p.stdout, p.stderr)
         assert not any(c[:2] == ['pr', 'create'] for c in calls), ('CREATE_BEFORE_REFUSAL', effects)
-        if name.startswith('priority-'):
+        if name.startswith(('priority-', 'transport-')) or name in DEPENDENCY_CASES:
             git_calls = w.path / 'log/calls'
             lines = git_calls.read_text().splitlines() if git_calls.exists() else []
             assert not any('push' in line.split('\t')[1:] for line in lines), 'PUSH_BEFORE_REFUSAL'
@@ -400,6 +497,7 @@ def main():
     modes.add_argument('--baseline-model', action='store_true')
     modes.add_argument('--catalog', action='store_true')
     modes.add_argument('--sintaksis', action='store_true')
+    modes.add_argument('--environment-checks', action='store_true')
     parser.add_argument('--cell', choices=CASES)
     args = parser.parse_args()
     if args.catalog:
@@ -410,6 +508,14 @@ def main():
             print('LINK', name, cell)
         print(f'KLETKI={len(CASES)} STABY={len(build.MUTATIONS)} SVYAZI={len(build.MUTATIONS)}')
         return 0
+    try:
+        import jsonschema
+    except ImportError as exc:
+        raise Unavailable('ORACLE_IDENTITY_ENVIRONMENT: ' + str(exc)) from exc
+    try:
+        jsonschema.Draft202012Validator.check_schema(json.loads((HERE / 'publication.schema.json').read_text()))
+    except (OSError, ValueError, jsonschema.SchemaError) as exc:
+        raise Unavailable('ORACLE_IDENTITY_ENVIRONMENT: ' + str(exc)) from exc
     if args.sintaksis:
         for path in (HERE / 'probe.py', HERE / 'build.py', HERE / 'reference.py',
                      HERE / 'gh_publication.py', HERE / 'legacy.py', HERE / 'measure.py'):
@@ -422,6 +528,45 @@ def main():
     red = 0
     with tempfile.TemporaryDirectory(prefix='p124-v3-', dir=os.environ.get('TMPDIR')) as tmp:
         tmp = Path(tmp)
+        if args.environment_checks:
+            isolated = tmp / 'import-only'
+            isolated.mkdir()
+            shutil.copyfile(HERE / 'reference.py', isolated / 'reference.py')
+            shutil.copyfile(HERE / 'build.py', isolated / 'build.py')
+            p = run([sys.executable, '-S', '-c', 'import build; print("IMPORT_SAFE")'],
+                    isolated, os.environ)
+            if (p.returncode, p.stdout, p.stderr) != (0, 'IMPORT_SAFE\n', ''):
+                raise Unavailable('MODULE_IMPORT_UNSAFE: ' + p.stderr)
+            p = run([sys.executable, '-S', '-B', HERE / 'probe.py', '--model'],
+                    ROOT, os.environ)
+            if (p.returncode != 2 or p.stdout or
+                    not p.stderr.startswith('NOT_IMPLEMENTED: ORACLE_IDENTITY_ENVIRONMENT:')):
+                raise Unavailable('ORACLE_FAILURE_NOT_DEMARCATED')
+            candidate = build.build(tmp / 'crash')
+            source = candidate.parent / 'reference.py'
+            source.write_text(build.replace_once(source.read_text(),
+                'p = preflight(transport, argv)  # @preflight',
+                'raise RuntimeError("unrelated subject crash")'))
+            try:
+                exercise('schema-missing-after', tmp / 'crash-world', candidate)
+            except Unavailable as exc:
+                if not str(exc).startswith('SUBJECT_RUNTIME:'):
+                    raise
+            else:
+                raise Unavailable('GENERAL_CRASH_ACCEPTED_AS_MUTATION')
+            # Execute a broken injector in an isolated oracle process.
+            copied = tmp / 'injection'
+            shutil.copytree(HERE, copied)
+            source = copied / 'probe.py'
+            source.write_text(build.replace_once(source.read_text(), '        schema.' + 'unlink()',
+                                                '        schema.touch()'))
+            p = run([sys.executable, '-B', source, '--repo', ROOT, '--cell', 'schema-missing-after'],
+                    ROOT, os.environ)
+            if (p.returncode != 2 or p.stdout or
+                    'DEPENDENCY_INJECTION_UNCONFIRMED' not in p.stderr):
+                raise Unavailable('BROKEN_INJECTION_ACCEPTED_AS_MUTATION')
+            print('IMPORT_SAFE=0 ORACLE_UNAVAILABLE=2 GENERAL_CRASH=2 BROKEN_INJECTION=2')
+            return 0
         model = build.build(tmp / 'honest') if args.model or args.stabs or args.baseline_model else None
         if args.baseline_model:
             snapshot = run([GIT, '-C', ROOT, 'show',
@@ -444,16 +589,22 @@ def main():
             alive = 0
             for name, (_, _, cell) in build.MUTATIONS.items():
                 mutant = build.build(tmp / ('model-' + name), name)
-                neighbor = build.GREEN_NEIGHBORS.get(name)
-                if neighbor:
-                    exercise(neighbor, tmp / ('neighbor-' + name), mutant)
-                    print('NEIGHBOR', name, neighbor, 'OK', flush=True)
-                try:
-                    exercise(cell, tmp / ('mutant-' + name), mutant)
-                    alive += 1
-                    print('LINK', name, cell, 'STAB_ZHIV', flush=True)
-                except AssertionError as exc:
-                    print('LINK', name, cell, 'POIMAN', str(exc), flush=True)
+                for neighbor in build.GREEN_NEIGHBORS.get(name, ()):
+                    try:
+                        exercise(neighbor, tmp / ('neighbor-' + name + '-' + neighbor), mutant)
+                    except AssertionError as exc:
+                        raise Unavailable('MUTANT_HONEST_NEIGHBOR: ' + str(exc)) from exc
+                    print('NEIGHBOR', name, neighbor, 'OK neighbour=True', flush=True)
+                for index, witness in enumerate((cell, *build.MUTATION_WITNESSES.get(name, ()))):
+                    label = 'LINK' if index == 0 else 'WITNESS'
+                    try:
+                        exercise(witness, tmp / ('mutant-' + name + '-' + witness), mutant)
+                        alive += 1
+                        print(label, name, witness, 'STAB_ZHIV', flush=True)
+                    except AssertionError as exc:
+                        if name in build.DEPENDENCY_MUTATIONS and not isinstance(exc, DependencyMismatch):
+                            raise Unavailable('MUTATION_FAILURE_NOT_DEPENDENCY: ' + str(exc)) from exc
+                        print(label, name, witness, 'POIMAN', str(exc), flush=True)
             print(f'STABY={len(build.MUTATIONS)} ZHIVYH={alive} SEK={time.monotonic() - started:.2f}')
             return int(bool(alive))
     print(f'KLETKI={len(cells)} KRASNYE={red} SEK={time.monotonic() - started:.2f}')

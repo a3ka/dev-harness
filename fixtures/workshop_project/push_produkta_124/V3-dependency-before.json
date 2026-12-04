@@ -1,0 +1,98 @@
+[
+  {
+    "name": "before-schema-missing-g2",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "schema-missing-g2"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.42,
+    "stdout": "CELL schema-missing-g2 KRASNAYA ('DEPENDENCY_BOUNDARY', 'FileNotFoundError:', 'expected', 1, 'ветка защищена: main')\nKLETKI=1 KRASNYE=1 SEK=0.34\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-jsonschema-missing-g2",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "jsonschema-missing-g2"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.25,
+    "stdout": "CELL jsonschema-missing-g2 KRASNAYA ('DEPENDENCY_BOUNDARY', \"ModuleNotFoundError: No module named 'jsonschema'\", 'expected', 1, 'ветка защищена: main')\nKLETKI=1 KRASNYE=1 SEK=0.16\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-schema-missing-after",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "schema-missing-after"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.43,
+    "stdout": "CELL schema-missing-after KRASNAYA ('DEPENDENCY_BOUNDARY', 'FileNotFoundError:', 'expected', 2, 'PUBLICATION_IDENTITY_UNAVAILABLE')\nKLETKI=1 KRASNYE=1 SEK=0.34\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-schema-unreadable-after",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "schema-unreadable-after"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.43,
+    "stdout": "CELL schema-unreadable-after KRASNAYA ('DEPENDENCY_BOUNDARY', 'PermissionError:', 'expected', 2, 'PUBLICATION_IDENTITY_UNAVAILABLE')\nKLETKI=1 KRASNYE=1 SEK=0.34\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-schema-invalid-json-after",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "schema-invalid-json-after"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.45,
+    "stdout": "CELL schema-invalid-json-after KRASNAYA ('DEPENDENCY_BOUNDARY', 'json.decoder.JSONDecodeError:', 'expected', 2, 'PUBLICATION_IDENTITY_UNAVAILABLE')\nKLETKI=1 KRASNYE=1 SEK=0.35\n",
+    "stderr": ""
+  },
+  {
+    "name": "before-jsonschema-import-error-after",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t670bbc7ee/m/fixtures/workshop_project/push_produkta_124/probe.py",
+      "--model",
+      "--cell",
+      "jsonschema-import-error-after"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.24,
+    "stdout": "CELL jsonschema-import-error-after KRASNAYA ('DEPENDENCY_BOUNDARY', 'ImportError: publication124 dependency injection', 'expected', 2, 'PUBLICATION_IDENTITY_UNAVAILABLE')\nKLETKI=1 KRASNYE=1 SEK=0.15\n",
+    "stderr": ""
+  }
+]

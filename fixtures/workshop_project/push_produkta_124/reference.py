@@ -12,10 +12,7 @@ import subprocess
 import re
 import sys
 
-import jsonschema
-
 HERE = Path(__file__).resolve().parent
-SCHEMA = json.loads((HERE / 'publication.schema.json').read_text())
 PREFIX = '<!-- publication-124: '
 SUFFIX = ' -->'
 ROOT_LINE = 'ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)" \\\n  || die2 "корень двери не резолвится: $(dirname -- "${BASH_SOURCE[0]}")/.."'
@@ -46,7 +43,18 @@ def unique(pairs):
     return obj
 
 
-def identity(body):
+def load_identity_validator():
+    # This boundary is reached only after the canonical transport preflight.
+    import jsonschema  # @validator-import
+    schema = json.loads((HERE / 'publication.schema.json').read_text())  # @schema-load
+    try:
+        jsonschema.Draft202012Validator.check_schema(schema)
+    except jsonschema.SchemaError as exc:
+        raise ValueError('invalid publication schema') from exc
+    return jsonschema.Draft202012Validator(schema)
+
+
+def identity(body, validator):
     lines = body.splitlines()
     if not lines or not lines[0].startswith(PREFIX) or not lines[0].endswith(SUFFIX):
         raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
@@ -54,9 +62,10 @@ def identity(body):
         raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
     try:
         obj = json.loads(lines[0][len(PREFIX):-len(SUFFIX)], object_pairs_hook=unique)
-        jsonschema.Draft202012Validator(SCHEMA).validate(obj)
-    except (ValueError, jsonschema.ValidationError):
+    except ValueError:
         raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2) from None
+    if not validator.is_valid(obj):  # @schema-validation
+        raise Refusal('PUBLICATION_IDENTITY_UNAVAILABLE', 2)
     return obj
 
 
@@ -126,10 +135,11 @@ def main(transport, argv):
             sys.stdout.write(p.stdout)
             sys.stderr.write(p.stderr)
             return p.returncode
+        validator = load_identity_validator()  # @dependency-boundary
         args = dict(zip(argv[::2], argv[1::2]))
         repo, branch, sha = args['--repo'], args['--branch'], args['--sha']
         body = Path(args['--body-file']).read_text() if '--body-file' in args else ''
-        info = identity(body)
+        info = identity(body, validator)
         pinned(repo, info, sha)
         # Same resolver and canonical HTTPS representation as the product door.
         resolved = command(['env', f'HARNESS_PROJECT_LAYER_ROOT={repo}', 'bash',
@@ -154,7 +164,7 @@ def main(transport, argv):
             rows = [row for page in pages for row in page]
             matches = []
             for row in rows:
-                old = identity(row['body'])
+                old = identity(row['body'], validator)
                 if scope(slug, old) == scope(slug, info):  # @match
                     matches.append((row, old))
             if len(matches) > 1:
@@ -180,7 +190,7 @@ def main(transport, argv):
                 # A failed create after a successful close may be resumed only
                 # from the matching durable transition, never arbitrary closed PR.
                 row = json.loads(gh('api', f"repos/{slug}/pulls/{info['replaces']}"))
-                old = identity(row['body'])
+                old = identity(row['body'], validator)
                 comments = json.loads(gh('api', '--paginate', '--slurp',
                                         f"repos/{slug}/issues/{info['replaces']}/comments?per_page=100"))
                 notes = [c['body'] for page in comments for c in page]
@@ -200,7 +210,7 @@ def main(transport, argv):
         prefix = 'NEEDS_ENV' if exc.rc == 2 else 'ОТКАЗ'
         print(f'push_product {prefix}: {exc.reason}', file=sys.stderr)
         return exc.rc
-    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+    except (ImportError, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):  # @dependency-failure
         print('push_product NEEDS_ENV: PUBLICATION_IDENTITY_UNAVAILABLE', file=sys.stderr)
         return 2
 

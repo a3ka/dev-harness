@@ -29,7 +29,7 @@ MUTATIONS = {
     'no-close': ("gh('pr', 'close', str(row['number']), '--repo', slug)  # @close", 'pass  # @close', 'replacement'),
     'clone-lock': ("hashlib.sha256(slug.lower().encode()).hexdigest()", "hashlib.sha256(repo.encode()).hexdigest()", 'concurrent-clones'),
     'no-pagination': ("pages = json.loads(gh('api', '--paginate', '--slurp',", "pages = json.loads(gh('api', '--slurp',", 'duplicate-page-two'),
-    'no-schema': ('jsonschema.Draft202012Validator(SCHEMA).validate(obj)', 'pass', 'identity-newline'),
+    'no-schema': ('if not validator.is_valid(obj):  # @schema-validation', 'if False:  # @schema-validation', 'identity-newline'),
     'duplicate-json-keys': ('json.loads(lines[0][len(PREFIX):-len(SUFFIX)], object_pairs_hook=unique)',
                             'json.loads(lines[0][len(PREFIX):-len(SUFFIX)])', 'identity-duplicate-json'),
     'ignore-stale-open': ('if scope(slug, old) == scope(slug, info):  # @match',
@@ -48,12 +48,34 @@ MUTATIONS = {
                            "if same and old['object'] == sha:  # @reuse", 'revision-old-open-same-branch'),
     'identity-before-preflight': (
         'p = preflight(transport, argv)  # @preflight',
-        "identity(Path(argv[argv.index('--body-file') + 1]).read_text() if '--body-file' in argv else '')\n"
+        "identity(Path(argv[argv.index('--body-file') + 1]).read_text() if '--body-file' in argv else '', load_identity_validator())\n"
         '        p = preflight(transport, argv)  # @preflight',
         'priority-g2-no-identity'),
+    'module-schema-load': (
+        "HERE = Path(__file__).resolve().parent",
+        "HERE = Path(__file__).resolve().parent\nSCHEMA = json.loads((HERE / 'publication.schema.json').read_text())",
+        'schema-missing-g2'),
+    'module-validator-import': (
+        "HERE = Path(__file__).resolve().parent",
+        "import jsonschema\nHERE = Path(__file__).resolve().parent",
+        'jsonschema-missing-g2'),
+    'dependency-traceback': (
+        'except (ImportError, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):  # @dependency-failure',
+        'except (KeyError, TypeError, subprocess.TimeoutExpired):  # @dependency-failure', 'schema-missing-after'),
 }
 
-GREEN_NEIGHBORS = {'identity-before-preflight': 'priority-identity-after-g6'}
+DEPENDENCY_MUTATIONS = ('module-schema-load', 'module-validator-import', 'dependency-traceback')
+GREEN_NEIGHBORS = {
+    'identity-before-preflight': ('priority-identity-after-g6',),
+    **{name: ('transport-g1', 'transport-g2', 'transport-g6', 'first',
+              'priority-identity-after-g6', 'canonical-json-equivalent')
+       for name in DEPENDENCY_MUTATIONS},
+}
+MUTATION_WITNESSES = {
+    'module-schema-load': ('schema-unreadable-g2', 'schema-invalid-json-g2'),
+    'dependency-traceback': ('schema-unreadable-after', 'schema-invalid-json-after',
+                             'jsonschema-missing-after', 'jsonschema-import-error-after'),
+}
 
 
 def replace_once(source, old, new):
@@ -83,3 +105,16 @@ def build(directory, mutation=None):
     entry.write_text('#!/usr/bin/env python3\nimport sys\nfrom pathlib import Path\nfrom reference import main\nsys.exit(main(Path(__file__).parent / "scripts/push_product.sh", sys.argv[1:]))\n')
     entry.chmod(0o755)
     return entry
+
+
+def subject_copy(door, directory):
+    """Private dependency surface; never alter the oracle or shared candidate."""
+    if door.suffix != '.sh':
+        shutil.copytree(door.parent, directory, symlinks=True)
+    else:
+        directory.mkdir(parents=True)
+        source = replace_once(door.read_text(), ROOT_LINE, 'ROOT=' + repr(str(door.resolve().parents[1])))
+        (directory / door.name).write_text(source)
+        (directory / 'profile_resolver.sh').symlink_to(door.parent / 'profile_resolver.sh')
+        shutil.copyfile(HERE / 'publication.schema.json', directory / 'publication.schema.json')
+    return directory / door.name, directory / 'publication.schema.json'

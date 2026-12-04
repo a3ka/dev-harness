@@ -1,0 +1,19 @@
+{
+  "before": {
+    "CASES": 47,
+    "MUTATIONS": 21
+  },
+  "after": {
+    "CASES": 63,
+    "MUTATIONS": 24
+  },
+  "previous_red_retained": 31,
+  "current_red": 36,
+  "added_red": [
+    "jsonschema-import-error-after",
+    "jsonschema-missing-after",
+    "schema-invalid-json-after",
+    "schema-missing-after",
+    "schema-unreadable-after"
+  ]
+}
