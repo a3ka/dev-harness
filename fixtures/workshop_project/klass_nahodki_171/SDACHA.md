@@ -1,6 +1,8 @@
-# СДАЧА 171 v2 — исправительный круг Reviewer171b
+# СДАЧА 171 v3 — лист сдачи после production (R-0528)
 
-Предмет пачки: красные клетки Б-1/Б-2/О-1/О-2 на OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7`. Frozen-контракт и production не меняются. Обещание прежнее: класс committed FAIL, а не HEAD-версии пути; невалидное содержимое пропускается целиком с адресным предупреждением; сбой инструмента не пропускается.
+База v3: `17cb73b2aecacac6798483c826c4e02d139c99de`; production 171 уже в main (`e93036db7`). Дельта R-0528: три недостающих ПЕРЕСЕЧЕНИЕ implementer (124, 071, 180) и актуализация этого листа после реализации. Инварианты, rc-команды контракта, production, клетки и стабы не меняются. Дверь `--repo .` теперь требует rc 0 после production; прежнее красное ниже — исторический замер, не повторяемое ожидание на текущем main.
+
+Историческая пачка Reviewer171b: красные клетки Б-1/Б-2/О-1/О-2 на OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7`. Тогда frozen-контракт и production не менялись. Обещание прежнее: класс committed FAIL, а не HEAD-версии пути; невалидное содержимое пропускается целиком с адресным предупреждением; сбой инструмента не пропускается.
 
 Существующее: `probe.py` строит настоящие Git/START/profile/state-миры и проверяет публичный helper CLI, три двери и табло; `build.py` материализует pinned-двери и адресные мутации; `reference.py` использует штатную грамматику. Прежние 57 клеток и их ожидания сохранены. Новые миры вынесены в `committed.py`, потребитель — прежний `cell()`.
 
@@ -8,7 +10,7 @@
 
 Счёт до → после: клетки 57 → 70; стабы 27 → 30; связи 45 → 58. Независимая AST-мера: CASES=43, HISTORICAL_CASES=14, COMMITTED_CASES=13, словарь MUTATIONS=30, связи словаря плюс extend=58.
 
-Снято в изолированной копии на OBJECT:
+Исторические замеры до production, сохранённые из листа Reviewer171b на OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7` (не результаты v3):
 
 | Команда W | rc | Наблюдение | Секунды |
 | --- | --- | --- | --- |
@@ -26,7 +28,7 @@ W = `bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh`.
 - Stabs · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --catalog · 0 · 0
 - Sintaksis · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --sintaksis · 0 · 0
-- Red-before · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --repo . · 1 · 1
+- Repo-after-production · bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --repo . · 0 · 0
 - Frozen-overlaps · fixtures/workshop_project/klass_nahodki_171/context.py · 0 · 0
 - Spec-ready · bash scripts/check_spec_ready.sh . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
 - Provodka-grammar · bash scripts/check_provodka.sh --grammar . contracts/171-odin-klass-povtor-klassa-nahodki.md · 0 · 0
@@ -37,11 +39,11 @@ W = `bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh`.
 
 ## Карта классов
 
-- К-01 · чисто · вход: пять команд W сняты выше; полный лист содержит прежние двери формы, их известный внешний отказ О-3 не объявлен зелёным · - · -
-- К-02 · чисто · вход: И1/И4/И7 frozen 171/2, Б-1/Б-2/О-1/О-2; текст контракта не меняется · - · -
+- К-01 · чисто · вход: все прежние двери сохранены; --repo . требует rc 0 после production; прежние результаты и отказ О-3 ниже помечены историческими · - · -
+- К-02 · чисто · вход: И1/И4/И7 frozen 171/2, Б-1/Б-2/О-1/О-2; v3 меняет только заголовок, контекст и три разрешённых пересечения · - · -
 - К-03 · чисто · вход: штатная lib_karta_sdachi.sh с реестром 232 и validate_std, фиксированный GRAMMAR_BASE; второго парсера нет · - · -
-- К-04 · чисто · вход: изменения только семьи 171; production, реестры, роли и frozen-текст не правятся · - · -
-- К-05 · чисто · вход: восемь адресных красных на OBJECT; полный rollout и восемь команд на живых ledger выполняет orchestrator после implementer · - · -
+- К-04 · чисто · вход: дельта только contracts/171-odin-klass-povtor-klassa-nahodki.md и этого листа в зоне architect; production, реестры и роли не правятся · - · -
+- К-05 · чисто · вход: восемь адресных красных на историческом OBJECT сохранены как замер; текущая дверь --repo . требует зелёного production; полный rollout и восемь команд на живых ledger — orchestrator · - · -
 - К-06 · чисто · вход: karta-tool-error ожидает rc 2 при exit 23 настоящего Bash; karta-stderr-error ожидает rc 2 при rc 1 грамматики со stderr; crash не поимка · - · -
 - К-07 · чисто · вход: честный --model и контроль --stabs 70/70; ветки, remote archive ref и удаление — настоящий Git в собственном мире · - · -
 - К-08 · чисто · вход: MUTATIONS привязаны к ветвям production по коду; новые 13 связей пойманы своими RESULT_RC/RESULT_DIAG; прежние 45 связей сохранены · - · -
@@ -57,7 +59,7 @@ W = `bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh`.
 
 ## Дельта
 
-Блоки Reviewer171b относятся к production, поэтому здесь закрывается слепота батареи, не объявляется исправление продукта. Прежний critic-вердикт и frozen-текст не переоцениваются.
+Историческая дельта Reviewer171b: блоки относятся к production, поэтому та пачка закрывала слепоту батареи, не объявляла исправление продукта. Прежний critic-вердикт и frozen-текст не переоцениваются. В v3 клетки, связи и их ожидания сохранены; меняется лишь ожидаемый rc двери --repo . после реализации.
 
 | Блок | Способ | Доказательство по классу |
 | --- | --- | --- |
@@ -76,10 +78,18 @@ BASH_ENV — документированный вход запуска наст
 
 В lib_karta_sdachi.sh нет штатного управления временем обхода ссылок; KARTA_TIMEOUT production — константа. Поэтому blob-heavy-head детерминированно различает саму подмену содержимого и требует rc 1, но не заявляет отдельного доказательства независимости wall-time от размера HEAD-истории. Реальное повторение восьми live-ledger команд и устранение Б-2 — implementer/orchestrator после правки. Ложная зелень от увеличения timeout не разрешается: шесть FAIL-клеток требуют именно rc 1 К-06.
 
-Известный О-3 не исправляется: Reviewer171b измерил context.py rc 1, MISSING=1, `implementer .omp/agents/orchestrator.md 124` (дрейф frozen 124/2 и 171/2). Строка Frozen-overlaps по-прежнему требует 0; порог не ослаблен. Полный check_sdacha --run выполнен один раз в SSH-клоне внутри копии, detached OBJECT, с обновлённой семьёй и полным реестром: rc 1 за 59.88 с, `ОТКАЗ: строка 30: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/klass_nahodki_171/context.py`. Швы SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=3600, TMPDIR внутри своей копии. Остальные двери формы после неё не выдаются за выполненные. Исправление frozen-пересечений требует отдельного решения; текст контракта не правился.
+Исторический О-3: Reviewer171b измерил context.py rc 1, MISSING=1, `implementer .omp/agents/orchestrator.md 124` (дрейф frozen 124/2 и 171/2). Строка Frozen-overlaps по-прежнему требует 0; порог не ослаблен. Полный check_sdacha --run той пачки выполнен один раз в SSH-клоне внутри копии, detached OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7`, с обновлённой семьёй и полным реестром: rc 1 за 59.88 с, `ОТКАЗ: строка 30: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/klass_nahodki_171/context.py`. Швы SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=3600, TMPDIR внутри своей копии. Остальные двери формы после неё тогда не выполнялись. Теперь R-0528 разрешает ровно три пересечения; исторический отказ не подменяет результат текущей двери.
 
-Красные клетки для implementer: учитывать класс именно committed blob независимо от его присутствия/версии на HEAD, сохраняя разрешение штатным реестром 232, адресный пропуск только действительно невалидного содержимого и rc 2 для отказов инструмента. Красные на OBJECT: blob-side-fail, blob-both-side-fail, blob-archive-fail, blob-deleted-fail, blob-overwritten-fail, blob-heavy-head, blob-invalid-side, blob-invalid-overwritten.
+Исторические красные клетки для implementer: учитывать класс именно committed blob независимо от его присутствия/версии на HEAD, сохраняя разрешение штатным реестром 232, адресный пропуск только действительно невалидного содержимого и rc 2 для отказов инструмента. Красные на OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7`: blob-side-fail, blob-both-side-fail, blob-archive-fail, blob-deleted-fail, blob-overwritten-fail, blob-heavy-head, blob-invalid-side, blob-invalid-overwritten.
 
 ## Наблюдение процесса
 
 Исправительный круг выявил зависимость материализации reference от полного замыкания штатного читателя реестра: одной библиотеки 232 недостаточно, нужны karta_registry, JSON/schema, validate_std и пины валидатора. Первый локальный --model вернул rc 2 KARTA_UNAVAILABLE; причина устранена добавлением pinned-зависимостей, не обходом схемы. Общий NABLIUDENIA_ARCHITECT.md из wip не правится; А-номер здесь не резервируется. Для следующей пачки: смена версии штатного оракула требует переноса его исполняемых зависимостей, а не только файла API.
+
+Наблюдение процесса v3: ожидаемое красное до реализации не переносится на сдачу после production. Старый rc 1 и восемь красных сохраняются с историческим OBJECT; та же дверь на текущем дереве требует rc 0 без изменения клеток/стабов. Общий А-журнал в main из этой wip не правится.
+
+## Единственный полный прогон v3
+
+Architect171w, база `17cb73b2aecacac6798483c826c4e02d139c99de` с этой дельтой: `bash scripts/check_sdacha.sh <корень-копии> contracts/171-odin-klass-povtor-klassa-nahodki.md --run` с pinned shellcheck из строки среды выше и TMPDIR внутри копии → rc 0, 276.50 с (/usr/bin/time). Итог: `СДАЧА: лист зелёный (двери=12 карта=17/17 дельта=0)`. Все двери выполнены этим прогоном с заявленными rc; отдельные результаты/времена вложенных команд не снимались. После прогона добавлена только эта запись результатов.
+
+Отдельный `check_consumers.sh` до/после патча дал rc 0/0 (22.68/22.80 с): ожидаемого красного этой двери до правки не было. До патча собственный `context.py` дал rc 1, `FROZEN_ZONE_ROWS=2565 OVERLAPS=176 MISSING=3`: implementer `.omp/agents/orchestrator.md` — 124, `scripts/pre_judge.sh` — 071, `scripts/zamok_predmeta.sh` — 180. После патча Frozen-overlaps выполнен полным листом с ожидаемым rc 0. Живой rollout, CI/done, публикация и чужие батареи отдельно не проверялись.
