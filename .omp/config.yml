@@ -128,5 +128,6 @@ retry:
     vision: ["openai-codex/gpt-6.1-sol"]
     task-glm: ["anthropic/claude-sonnet-5-5"]
     slow: ["zai/glm-5.3"]
+    audit: ["openai-codex/gpt-6.1-sol"]
     plan: ["anthropic/claude-fable-5-2"]
   # ── /fallbackChains ──
