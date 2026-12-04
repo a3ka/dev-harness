@@ -17,21 +17,13 @@ import subprocess
 import sys
 import tempfile
 import time
+sys.dont_write_bytecode = True
+import canon_stabs
+from preservation import BASE, BATTERY, Canon, PACK_EQUIVALENTS, WORK_START
 
-BASE = "7814f732a0f1a8d8eb67f2dae2ec44018ff1e36a"
 RUNNER = "fixtures/_krasnye_055.sh"
-BATTERY = "fixtures/workshop_project/red_izoljacija_projectid.sh"
 SPLIT = "DIFF=0; DIFFSEEN=0\n"
 END = "# ── г0: предмет отсутствует"
-BAD_TRAP = "trap 'rm -rf \"$WORK\"' EXIT"
-MODEL_TRAP = "CLEANUP_PID=$BASHPID\ntrap '[ \"$BASHPID\" != \"$CLEANUP_PID\" ] || rm -rf \"$WORK\"' EXIT"
-PATH_PREDICATE = "'^(HOME|HARNESS_SESSION_HOME|HARNESS_SCRATCH|XDG_STATE_HOME)=.*dev-harness-sessions'"
-MODEL_PATH_PREDICATE = "'^(HOME|HARNESS_SESSION_HOME|HARNESS_SCRATCH|XDG_STATE_HOME)='"
-DEAD_START = 'sleep 30 & DEAD=$!; kill "$DEAD" 2>/dev/null; wait "$DEAD" 2>/dev/null'
-MODEL_DEAD_START = '''rm -f "$WORK/dead-ready"
-  (trap - EXIT; touch "$WORK/dead-ready"; exec sleep 30) & DEAD=$!
-  while [ ! -f "$WORK/dead-ready" ]; do sleep 0.001; done
-  kill "$DEAD" 2>/dev/null; wait "$DEAD" 2>/dev/null'''
 NAMES = tuple(f"c{n}" for n in range(1, 14))
 SUMMARY = "стаб-пак: 13/13 поймано, диффпроба 13/13 — различимость жива (Н-39)"
 LINKS = {
@@ -71,15 +63,10 @@ bash "$HERE/workshop_project/red_izoljacija_projectid.sh" "$@" | tee "$HERE/capt
 exit "$?"
 ''',
 }
-WORK_START = 'WORK="$(mktemp -d)"'
 MUTANTS = {
     "foreign-parent": 'WORK="$(mktemp -d -p "$TMPDIR/../foreign")"',
     "foreign-template": 'WORK="$(mktemp -d "$TMPDIR/../foreign/x.XXXXXX")"',
 }
-PACK_EQUIVALENTS = (
-    'WORK="$(mktemp -d -p "$TMPDIR")"',
-    'WORK="$(mktemp -d "$TMPDIR/x.XXXXXX")"',
-)
 # A kernel directory descriptor, not a subject-produced pathname/marker.
 # The sender blocks until Python has resolved the live descriptor, before EXIT
 # can remove WORK. Both socket endpoints and expected TMPDIR predate the subject.
@@ -117,7 +104,8 @@ def load(repo, relative, historical=False):
         return result.stdout
     path = repo / relative
     require(path.is_file(), f"SUBJECT_ABSENT {relative}")
-    return path.read_text()
+    with path.open(encoding="utf-8", newline="") as source:
+        return source.read()
 
 
 def environment(home, tmp, world):
@@ -194,6 +182,14 @@ def runner_checks(text, directory):
 
 
 def pack_checks(text, directory, world, origin_only=False):
+    # origin_only is an internal K-10 witness control, never a CLI bypass.
+    # Its deliberately foreign WORK must still exercise the live descriptor.
+    if not origin_only:
+        preserved = Canon().accepts(text)
+        label = f"pack-{world}-preservation"
+        print(f"CELL {label} {'ok' if preserved else 'KRASNO PRESERVATION_MISMATCH'}")
+        if not preserved:
+            return {label}
     require(text.count(SPLIT) == 1 and text.count(END) == 1, "PACK_SEAM_CHANGED")
     prefix, suffix = text.split(SPLIT, 1)
     suffix = suffix.split(END, 1)[0]
@@ -242,19 +238,8 @@ def pack_checks(text, directory, world, origin_only=False):
 
 
 def honest_pack(repo):
-    battery = load(repo, BATTERY, historical=True)
-    require(battery.count(BAD_TRAP) == 1, "MODEL_TRAP_ANCHOR_CHANGED")
-    battery = battery.replace(BAD_TRAP, MODEL_TRAP)
-    require(battery.count(DEAD_START) == 3, "MODEL_DEAD_ANCHOR_CHANGED")
-    battery = battery.replace(DEAD_START, MODEL_DEAD_START)
-    # Judge clones may have dev-harness-sessions in an external ancestor.
-    for dump, base in (("d1", "$WORK/base"), ("h7", "$hbase")):
-        old = f'grep -Eq {PATH_PREDICATE} "$WORK/{dump}.env"'
-        new = (f'grep -E {MODEL_PATH_PREDICATE} "$WORK/{dump}.env"'
-               f' | grep -Fq "{base}/dev-harness-sessions/"')
-        require(old in battery, "MODEL_PATH_ANCHOR_CHANGED")
-        battery = battery.replace(old, new)
-    return battery
+    # repo is the disposable execution destination, never the truth source.
+    return Canon().model()
 
 
 def history_selftest(repo, directory):
@@ -298,6 +283,7 @@ def main():
     mode.add_argument("--stabs", action="store_true")
     mode.add_argument("--history-selftest", action="store_true")
     mode.add_argument("--baseline", action="store_true")
+    mode.add_argument("--preservation-replay", action="store_true")
     part = parser.add_mutually_exclusive_group()
     part.add_argument("--runner", action="store_true")
     part.add_argument("--pack", action="store_true")
@@ -340,7 +326,10 @@ def main():
                 require(red == {LINKS[name]}, f"STAB_NOT_DISTINGUISHED {name} {sorted(red)}")
                 print(f"STAB {name} caught={LINKS[name]}")
             print(f"PACK STABS {len(MUTANTS)} CAUGHT {len(MUTANTS)} EQUIVALENTS {len(PACK_EQUIVALENTS)}")
+            canon_stabs.run_stabs(sys.modules[__name__], directory)
             return 0
+        if args.preservation_replay:
+            return canon_stabs.run_replays(sys.modules[__name__], repo, directory)
         failures = set()
         if not args.pack:
             runner = RUNNER_MODEL if args.model else load(repo, RUNNER, historical=args.baseline)
