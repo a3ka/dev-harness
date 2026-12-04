@@ -152,12 +152,18 @@
 # названы); 2 — NOT_IMPLEMENTED (нет git/python3/npm-окружения).
 set -uo pipefail
 
+command -v python3  >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет python3\n' >&2; exit 2; }
+case "${1:-}" in
+  --model|--stabs)
+    exec python3 "$(dirname "${BASH_SOURCE[0]}")/provenance_071.py" "$@"
+    ;;
+esac
 ROOT="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
 [ -d "$ROOT/scripts" ] && [ -f "$ROOT/scripts/gitw" ] || {
   printf 'ОТКАЗ: корень без scripts/gitw: %s\n' "$ROOT" >&2; exit 1; }
+python3 "$ROOT/fixtures/gitw_predpolet/provenance_071.py" --repo "$ROOT" || exit $?
 
 command -v git      >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
-command -v python3  >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет python3\n' >&2; exit 2; }
 command -v npm      >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет npm\n' >&2; exit 2; }
 command -v jq       >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет jq\n' >&2; exit 2; }
 command -v curl     >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет curl\n' >&2; exit 2; }

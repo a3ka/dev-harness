@@ -193,6 +193,20 @@ WTROOT="${TMPDIR:-/tmp}/dev-harness-worktrees"
 first=1
 wt_path=""
 wt_branch=""
+# 071 v3 (инвариант 6): кроме прежней ноги (ветка refs/heads/wip/<NNN>/<автор>
+# под $WTROOT/<hash8>/) допустимы две ветви — штатный runtime суда и штатный
+# isolated-worktree omp. Допуск — по ПРОИСХОЖДЕНИЮ, а не по пути/имени ветки:
+#   * runtime — успешный настоящий `pre_judge prepare`: запись RUNTIME_PREPARE_071
+#     в существующий внешний учёт S/uchet.jsonl + nonce экземпляра АКТУАЛЬНОЙ
+#     Git-регистрации (<common-dir>/worktrees/<имя>/runtime-prepare-071.nonce),
+#     связанный с этой записью;
+#   * isolated — внешний .omp-isolation-owner.json (pid/id/startToken) с живым
+#     /proc и соответствующий START в <session-root>/zamok/uchet.jsonl.
+# Resolver — соседний модуль scripts/gitw_worktrees_071.py рядом с самим
+# предполётом (пин по расположению, НЕ PATH). Нет модуля, нет python3 или
+# неподтверждённое происхождение — отказ (fail-closed): путь, ветка и файл
+# внутри runtime сами по себе доказательство не являются.
+RESOLVER="$SELF_DIR/gitw_worktrees_071.py"
 wt_flush() {
   [ -z "$wt_path" ] && return 0
   if [ "$first" -ne 1 ]; then
@@ -204,9 +218,18 @@ wt_flush() {
         esac
         ;;
     esac
+    res_out=""
+    if [ "$ok" -ne 1 ] && [ -f "$RESOLVER" ] && command -v python3 >/dev/null 2>&1; then
+      res_out="$(python3 "$RESOLVER" --repo "$PWD" --worktree "$wt_path" \
+                  --branch "${wt_branch:-detached}" 2>&1)"
+      [ $? -eq 0 ] && ok=1
+    fi
     if [ "$ok" -ne 1 ]; then
       printf 'gitw ПРЕДПОЛЁТ-ОТКАЗ: посторонний worktree: %s (ветка %s)\n' \
         "$wt_path" "${wt_branch:-detached}" >&2
+      if [ -n "$res_out" ]; then
+        printf 'причина отказа: %s\n' "$res_out" >&2
+      fi
       exit 1
     fi
   fi

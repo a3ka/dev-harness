@@ -5,6 +5,8 @@
 # (OBJECT), внешнее состояние (SOSTOJANIE), чистоту манифестов и детектора
 # утечки ПЕРЕД КАЖДЫМ спавном судьи; fast-forward'ит основной чекаут после
 # fetch; проверяет границу судейского вердикта; требует чистоты archive/*.
+# Форма prepare дополнительно удостоверяет успех (071 v3): nonce экземпляра
+# созданной Git-регистрации и запись RUNTIME_PREPARE_071 во внешнем учёте.
 #
 # ВЫЗОВ (грамматика argv замкнута, пять форм):
 #   bash scripts/pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T] [--role ROLE]
@@ -42,6 +44,10 @@
 #   SOSTOJANIE_NE_NAIDEN  — каталога состояния по --sostojanie нет
 #   MANIFESTY_NE_UBRANY   — манифесты .omp/context/*.tsv не убраны за --timeout
 #   CHECK_NO_LEAK_KRASEN  — scripts/check_no_leak.sh --check <R> вернул rc≠0
+#   RUNTIME_FAKT_NE_UDOSTOVEREN — удостоверение успешного prepare (071 v3) не
+#                           записано: nonce экземпляра Git-регистрации либо
+#                           строка RUNTIME_PREPARE_071 во внешнем учёте
+#                           S/uchet.jsonl
 #   MAIN_NE_FAST_FORWARD  — main разошёлся с origin/main (divergence или локальный
 #                           ahead); локальный tip НЕ тронут, автосброса нет
 #   MAIN_NE_CHISTY        — в основном чекауте есть незакоммиченные правки
@@ -361,6 +367,43 @@ if [ "$MODE" = 'prepare' ]; then
   RUNTIME_WT="$(printf '%s\n' "$snap_out" | sed -n 's/^RUNTIME_WORKTREE=//p' | sed -n '1p')"
   [ -n "$RUNTIME_WT" ] && [ -d "$RUNTIME_WT" ] \
     || skip "runtime-checkout не подтверждён: $snap_out"
+
+  # 071 v3 (инвариант 6): удостоверение успешного prepare — nonce ЭКЗЕМПЛЯРА
+  # созданной Git-регистрации (runtime-prepare-071.nonce в admin-каталоге этой
+  # linked-регистрации, который находит настоящий Git внутри runtime-worktree)
+  # и атомарный append одной JSONL-записи RUNTIME_PREPARE_071 в существующий
+  # внешний учёт S/uchet.jsonl. Ошибка записи nonce или факта — отказ: успех
+  # prepare не выдаётся. Прежнее поведение (публикация, manifests, установочный
+  # leak-detector, ff/verdict/archive, собственный runtime lifecycle, snapshot)
+  # не меняется; чтение фактов — resolver допуска scripts/gitw_worktrees_071.py.
+  command -v jq >/dev/null 2>&1 || skip 'нет jq'
+  ADMIN_DIR="$(git -C "$RUNTIME_WT" rev-parse --absolute-git-dir 2>/dev/null)" || ADMIN_DIR=''
+  [ -n "$ADMIN_DIR" ] \
+    || refuse RUNTIME_FAKT_NE_UDOSTOVEREN "admin-каталог runtime-worktree не читается: $RUNTIME_WT"
+  COMMON_DIR="$(git -C "$R" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || COMMON_DIR=''
+  COMMON_DIR="$(cd "$COMMON_DIR" 2>/dev/null && pwd -P)" || COMMON_DIR=''
+  RUNTIME_WT_CANON="$(cd "$RUNTIME_WT" 2>/dev/null && pwd -P)" || RUNTIME_WT_CANON=''
+  [ -n "$COMMON_DIR" ] && [ -n "$RUNTIME_WT_CANON" ] \
+    || refuse RUNTIME_FAKT_NE_UDOSTOVEREN "канонические пути runtime-worktree не разрешены"
+  # nonce экземпляра регистрации: 32 случайных байта → 64 lowercase hex + LF
+  NONCE="$(LC_ALL=C head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+  printf '%s' "$NONCE" | grep -Eq '^[0-9a-f]{64}$' \
+    || refuse RUNTIME_FAKT_NE_UDOSTOVEREN "nonce экземпляра регистрации не сгенерирован"
+  NONCE_FILE="$ADMIN_DIR/runtime-prepare-071.nonce"
+  TMP_NONCE="$ADMIN_DIR/.runtime-prepare-071.nonce.tmp.$$"
+  if ! printf '%s\n' "$NONCE" > "$TMP_NONCE" 2>/dev/null \
+     || ! mv -f "$TMP_NONCE" "$NONCE_FILE" 2>/dev/null; then
+    rm -f "$TMP_NONCE" 2>/dev/null
+    refuse RUNTIME_FAKT_NE_UDOSTOVEREN "nonce экземпляра регистрации не записан: $NONCE_FILE"
+  fi
+  LEDGER="$S_CANON/uchet.jsonl"
+  if ! jq -nc --arg t RUNTIME_PREPARE_071 --arg rcd "$COMMON_DIR" --arg sid "$NNN" \
+        --arg br "$BRANCH" --arg ob "$CANON_OBJECT" --arg wt "$RUNTIME_WT_CANON" \
+        --arg nonce "$NONCE" \
+        '{t:$t,repoCommonDir:$rcd,subjectId:$sid,branch:$br,object:$ob,worktree:$wt,registrationNonce:$nonce}' \
+        >> "$LEDGER"; then
+    refuse RUNTIME_FAKT_NE_UDOSTOVEREN "факт успешного prepare не записан: $LEDGER"
+  fi
 
   printf 'OBJECT=%s\n' "$CANON_OBJECT"
   printf 'RUNTIME_WORKTREE=%s\n' "$RUNTIME_WT"
