@@ -5,6 +5,7 @@
     {"pattern": "-v([1-9][0-9]*)(-[A-Za-z0-9._-]+)?\\.md$", "version_group": 1, "number_group": 0, "default_version": 1, "mode": "plain"},
     {"pattern": "-impl-a([1-9][0-9]*)\\.md$", "version_group": 1, "number_group": 0, "default_version": 1, "mode": "numbered"},
     {"pattern": "-impl-(krug)?([1-9][0-9]*)\\.md$", "version_group": 2, "number_group": 0, "default_version": 1, "mode": "legacy"},
+    {"pattern": "-r([1-9][0-9]*)\\.md$", "version_group": 0, "number_group": 1, "default_version": 0, "mode": "explicit"},
     {"pattern": "-impl\\.md$", "version_group": 0, "number_group": 0, "default_version": 1, "mode": "legacy"}
   ],
   "reserved": ["-impl-v.*-vyzov.*\\.md$", "-(v|impl-v|impl-a)[0-9]", "-impl-([0-9]|krug)", "-impl-\\.md$"],

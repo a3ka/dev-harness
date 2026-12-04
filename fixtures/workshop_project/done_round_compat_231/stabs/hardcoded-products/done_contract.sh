@@ -329,6 +329,7 @@ __fixed_rows='-impl-v([1-9][0-9]*)-vyzov([1-9][0-9]*)\.md$	1	2	1	explicit	-impl-
 -v([1-9][0-9]*)(-[A-Za-z0-9._-]+)?\.md$	1	0	1	plain	-
 -impl-a([1-9][0-9]*)\.md$	1	0	1	numbered	-
 -impl-(krug)?([1-9][0-9]*)\.md$	2	0	1	legacy	-
+-r([1-9][0-9]*)\.md$	0	1	0	explicit	-
 -impl\.md$	0	0	1	legacy	-'
 __fixed_station='ПРОДУКТ: станция
 ПРОДУКТ: станция.'

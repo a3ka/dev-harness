@@ -82,3 +82,5 @@ stabs/names-adversary-only/done_contract.sh	review-lf-ascii-name
 stabs/names-adversary-only/done_contract.sh	review-nonutf8-name
 mutations/mP/done_contract.sh	review-gen-explicit-conflict
 mutations/mN/done_contract.sh	review-numbered-conflict
+mutations/r-high/done_contract.sh	review-r-mixed
+mutations/r-high/done_contract.sh	adversary-r-mixed

@@ -3,7 +3,7 @@
   "production_base": "bf342bc1776db1ca0fbb376c990897f1ace4fda7",
   "line_carriers_base": "81be45ff8293a0045727d726b92bf6213e41fef3",
   "role_carriers_base": "186d524e9d660c1099ad74fba03be64a17b0c648",
-  "kletki": 112,
+  "kletki": 130,
   "nositeli": {
     "model/done_contract.sh": "93a707add37ddf9e020547dedc45644fcbd20ef053a0a38318fa4fa97dc52f11",
     "stabs/lexical/done_contract.sh": "a57e014cd77fdf848861977259635edd13e3e7a6df1ae5ae92663aa1f0fd6bf3",
@@ -20,10 +20,10 @@
     "stabs/dot-rejected/done_contract.sh": "d0e7544223a4236312d443db7d9df8508be80409b173082c3d32896fe41a7fac",
     "stabs/dot-tail-allowed/done_contract.sh": "6da869d8aff8f094130d5c22a9797810c12fa2a2cdb7960206e91c8b42bf9ee0",
     "stabs/zero-allowed/done_contract.sh": "1fa6f3cadf13934fec515bb30daf4309b037c9f38904dc914bfa987adb2091b5",
-    "stabs/hardcoded-names/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
-    "stabs/hardcoded-products/done_contract.sh": "99d3ceff1a8533cf910c111ac6bbd8e8d58b0dccd256b1436f0f56956645fce3",
+    "stabs/hardcoded-names/done_contract.sh": "b4a4a3399c79a4552dea7713bd3499ca0392cda39c1c7787b1ce300864ca8886",
+    "stabs/hardcoded-products/done_contract.sh": "62e9630120c7285d793d87e66abf60223ac19fac01bce6ebc8764d614ae0ba57",
     "stabs/hardcoded-call-rule/done_contract.sh": "617269e5adcd9d62ce8db048854577883eafd96e1ff78d2d6b2daf378de64cc8",
-    "stabs/config-ignored/done_contract.sh": "bf607d246289ede06eea6a741faad11ecfed09b2f620c8106c31c9bc8c0f9f09",
+    "stabs/config-ignored/done_contract.sh": "b4a4a3399c79a4552dea7713bd3499ca0392cda39c1c7787b1ce300864ca8886",
     "stabs/config-worktree/done_contract.sh": "b3fa5bd2a4b5b0391255c88301b941b91c044867c88709e9903516f2d7c333cd",
     "stabs/config-author-tree/done_contract.sh": "fd025590ea39f16356e9ed8a8156a11ec13c5c97df43f78c84728fea066d327b",
     "stabs/config-environment/done_contract.sh": "97369892f8c1aa64e76b3b7698cb4a31b6950530da5f9bbc89e8ba14ab7d0c46",
@@ -37,7 +37,8 @@
     "stabs/names-review-only/done_contract.sh": "1276071bc534eb4fe98b0d7a1c2262d22a6e6634ee0131cf558ebb30cea45e93",
     "stabs/names-adversary-only/done_contract.sh": "bcf17341a2f22d4044dd2e6e75586e17164b272b268de355329e89dc9e5a53d9",
     "mutations/mP/done_contract.sh": "1512f47379513b60277af4a4175a9864ea456d3309cfa81a4b2e3e53407c64f8",
-    "mutations/mN/done_contract.sh": "2b911a38f0a3e52f171786b292570a0005ab4a379dc620590c882f6236f4573a"
+    "mutations/mN/done_contract.sh": "2b911a38f0a3e52f171786b292570a0005ab4a379dc620590c882f6236f4573a",
+    "mutations/r-high/done_contract.sh": "d385634c6bcec4ffed5852aa757e522c6af30cb7e84294bd0e0ea08d9acab6a2"
   },
   "stab_vhod": [
     {
@@ -375,6 +376,14 @@
     {
       "stab": "mutations/mN/done_contract.sh",
       "case": "review-numbered-conflict"
+    },
+    {
+      "stab": "mutations/r-high/done_contract.sh",
+      "case": "review-r-mixed"
+    },
+    {
+      "stab": "mutations/r-high/done_contract.sh",
+      "case": "adversary-r-mixed"
     }
   ]
 }
