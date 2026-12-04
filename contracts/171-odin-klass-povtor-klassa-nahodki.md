@@ -1,4 +1,4 @@
-# Контракт 171 — ODIN-KLASS, v2
+# Контракт 171 — ODIN-KLASS, v3
 
 КЛАСС ЗАДАЧИ: кодовый — контракт и красная батарея; production после заморозки.
 КЛАСС РИСКА: обычный — процессный учёт; права БД, авторизация продукта, деньги, ПД/health, согласия и юридические действия не затронуты.
@@ -7,6 +7,7 @@
 КОНТЕКСТ: R-0308/R-0310, затравка из wip-234-architect: «второй предмет с тем же классом — стоп и арбитраж» и сигнал отставания, без большой стройки. Измерение консультанта в затравке: К-06 в 232/233/234, четыре вариации в трёх предметах; отставание 120 → 167. Это измерение источника, не собственный пересъём проектов. База aaf59bc7b64e9016a60bee0dc04877386c5dca72.
 КОНТЕКСТ: обещание — отказ следующего суда после записанного повтора, не предсказание будущих дефектов. Наблюдение — rc/полный вывод CLI, неизменность HEAD/ledger; табло — число Git и порог профиля. Frozen 192/193/208 и бюджет 229 сохраняются: новый отказ между предметами не ужесточает кап кругов.
 КОНТЕКСТ: v2 — слово владельца R-0480/V-0082: политика исторических карт без смены грамматики 193/204. Н-1 reviewer 171 (`verdicts/review/contracts-171-impl-v1.md`, accept fee44c613) и разбор `/tmp/dev-harness-verify/consult171r-report.md`: на TOP171' 814e38750c06035de5c7ca020b002066a4226e69 обе копии ledger останавливают новые суды rc 2 KARTA_INVALID. Обещание v2 — пропуск целой карты с адресным предупреждением, не сброс state/истории и не угадывание классов. Наблюдение — rc, оба потока, HEAD/ledger; карта новых вердиктов по-прежнему судится 193/204.
+КОНТЕКСТ: v3 — слово владельца R-0528: три недостающих ПЕРЕСЕЧЕНИЕ implementer (124, 071, 180); обязательства соседей, алгоритм и бюджет судов не меняются.
 СДАЧА: fixtures/workshop_project/klass_nahodki_171/SDACHA.md
 
 ## Существующее
@@ -113,6 +114,7 @@ python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-sta
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 061 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 068 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 069 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 124 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 166 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 167 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: .omp/agents/orchestrator.md — 169 дельта 171, прочее сохранено.
@@ -177,6 +179,7 @@ python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-sta
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_critic.sh — 191 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_critic.sh — 193 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_critic.sh — 996 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 071 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 140 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 172 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 185 дельта 171, прочее сохранено.
@@ -199,6 +202,7 @@ python3 "$K/scripts/lib_klass_nahodki.py" --repo "$K" --sostojanie "$T/state-sta
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 154 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 дельта 171, прочее сохранено.
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 180 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 199 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 дельта 171, прочее сохранено.
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 211 дельта 171, прочее сохранено.
