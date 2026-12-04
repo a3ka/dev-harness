@@ -29,7 +29,20 @@ W = `bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_
 | W --sintaksis | 0 | 2.055 | SINTAKSIS 35 SHELLCHECK 2 |
 | bash scripts/validate_std.sh json config/done_forms.schema.json config/done_forms.json | 0 | 0.071 | настоящий JSON Schema-валидатор |
 
+Пункт 3: `python3 -B tmp/rforms231/live.py` на HEAD 77d4a3631 → rc 0. Одноразовый драйвер извлёк только штатную `_select_round_verdict` и committed config из HEAD; полный done на живом дереве НЕ вызывался. Для мира (а) читались настоящие HEAD-блобы и история; для (б) `git archive HEAD` выгрузил те же носители в отдельный Git, единственное изменение — переименование review impl-v3 → impl-v3-vyzov1 без изменения байтов. Имена ожиданий зафиксированы до селектора; результаты stdout (первая строка), stderr и rc:
+
+| Мир | Роль / число носителей | Выбранный путь | rc / stderr |
+| --- | --- | --- | --- |
+| как есть | review / 6 | verdicts/review/contracts-071-v2.md | 0 / пусто |
+| как есть | adversary / 3 | verdicts/adversary/contracts-071-impl-v3-vyzov2.md | 0 / пусто |
+| гипотетическое переименование | review / 6 | verdicts/review/contracts-071-impl-v3-vyzov1.md | 0 / пусто |
+| гипотетическое переименование | adversary / 3 | verdicts/adversary/contracts-071-impl-v3-vyzov2.md | 0 / пусто |
+
+Во всех четырёх случаях последняя строка stdout — accept; ROUND_MISSING нет. Невыбор реального plain impl-v3 в мире (а) оставлен отдельному предмету имени reviewer-файла, а не исправлен production-правкой. Сырые stdout/stderr/rc/секунды батареи и live.json сохранены в tmp/rforms231 своей копии; одноразовые драйверы не входят в поставку.
+
 Остаточный риск: дата/поколение в `-rN.md` не выражаются регексом; ловец — reviewer/CI.
+
+Финальный лист исполнен один раз: `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck PYTHONDONTWRITEBYTECODE=1 SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400 bash scripts/check_sdacha.sh . contracts/231-sovmestimost-doski-224.md --run` → rc 0, 188.56 с, `СДАЧА: лист зелёный (двери=7 карта=17/17 дельта=3)`. Отдельные регрессионные семьи и полный acceptance.py сверх перечисленного не запускались; полный production done на станции не запускался.
 
 Наблюдение для main-журнала, без номера и записи из wip: plain-имя impl-v3 с вызов=1 и фазой frozen/contracts/071/3 не выражает поколение в действующей грамматике и проигрывает v2; расширение r-формы не исправляет этот отдельный дефект имени. Источник — уточнённый п.3 задания и код plain_call_from_record; цена — первый заблокированный заход; закрывается отдельным owner-переименованием reviewer-носителя, не расширением этой пачки.
 
