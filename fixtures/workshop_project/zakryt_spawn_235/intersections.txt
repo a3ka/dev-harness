@@ -35,6 +35,7 @@
 ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 234 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 235 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 996 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 071 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 140 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 171 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 172 только 235; остальное неизменно
@@ -58,6 +59,7 @@
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 154 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 171 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 180 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 199 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 211 только 235; остальное неизменно

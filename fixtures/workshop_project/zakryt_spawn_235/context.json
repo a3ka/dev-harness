@@ -1374,45 +1374,54 @@
     ]
   },
   {
-    "tag": "frozen/contracts/071/2",
-    "commit": "063ee7e2ef9c1fcdb3c0402cbe14fa85365b0f2f",
+    "tag": "frozen/contracts/071/3",
+    "commit": "5e541a6284f65cf50339640bef4622204b8dc3e5",
     "path": "contracts/071-predpolet-gitw-push-main.md",
-    "sha256": "8f3bef8d2a6c03315f6ca9720aba10ac2385033efae9d07398728f0e568ab035",
+    "sha256": "849839f421ce501afc291075fac0af375f4badb53994a5b81848c61473b6a24d",
     "zones": [
-      "ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json"
+      "ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json",
+      "ЗОНА implementer: scripts/pre_judge.sh scripts/gitw_worktrees_071.py scripts/gitw_worktrees_071.schema.json"
     ],
     "clauses": [
       {
         "line": 34,
-        "text": "   (hash8 = 8 hex); прочие — именованный отказ с путём и веткой."
+        "text": "   штатных runtime/isolated worktree по инварианту 6; прочие — именованный отказ."
       },
       {
-        "line": 134,
-        "text": "   ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>/; прочие → отказ с путём"
+        "line": 210,
+        "text": "   с веткой wip/NNN/{critic,adversary,reviewer,arbiter}, isolated===true,"
       },
       {
-        "line": 174,
+        "line": 257,
         "text": "молчащий крюк = rc 1 «предмет отсутствует», прочие честные клетки не"
       },
       {
-        "line": 182,
+        "line": 265,
         "text": "(закрытый порт), не-github цель без ручки."
       },
       {
-        "line": 222,
+        "line": 293,
+        "text": "из закреплённой базы; прочие ноги исполняются настоящими инструментами."
+      },
+      {
+        "line": 371,
         "text": "## ПРОВОДКА"
       },
       {
-        "line": 224,
+        "line": 373,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 227,
+        "line": 376,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: предмет — механический предполёт обёртки обмена, не"
       },
       {
-        "line": 270,
+        "line": 426,
         "text": "  отказ (п.3 слова владельца различим — критик к1 Б6); API-порт закрыт →"
+      },
+      {
+        "line": 491,
+        "text": "  `+`, Unicode и прочие Git-символы; когда: тот же адресный слой; тогда после"
       }
     ]
   },
@@ -4050,6 +4059,37 @@
     ]
   },
   {
+    "tag": "frozen/contracts/180/1",
+    "commit": "ac7bedcfd8bfe66c7cd670ffab53b8c7fb7df2e5",
+    "path": "contracts/180-verdict-sessii-profil.md",
+    "sha256": "43e8854fa99d08bd66837517722c88a64a305501ce5fe25cf8b095eee874155f",
+    "zones": [
+      "ЗОНА implementer: scripts/zamok_predmeta.sh"
+    ],
+    "clauses": [
+      {
+        "line": 8,
+        "text": "КОНТЕКСТ: обещание — расположение доказанного вердикта определяется профилем владельца --repo, а не станционной константой. Наблюдение — настоящий --osvobodit, rc/stdout/stderr, append-only RELEASE и последующий --sudit того же OBJECT. Поведенческое доказательство; статический поиск сам по себе не доказывает классификацию или расход круга. Frozen 167/233/229, D9/D11/208 и прочие защиты сохраняются."
+      },
+      {
+        "line": 60,
+        "text": "- Дано закреплённый честный контроль; когда W --model; тогда rc 0, KRASNYE=0: accept/FAIL, БЛОК-СРЕДЫ и его неполные пары, оба семейства имён/-vyzov/critic-sol/прочие роли, отсутствие профиля, defaults и иной разрешённый каталог, недоступные профили, отдельные соседние пути и дальнейший повтор И5."
+      },
+      {
+        "line": 90,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 235 закрытые предметы и допуск spawn не меняются"
+      },
+      {
+        "line": 106,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: ремонт исполнения существующей нормы 167/229 на профильном пути, новой поведенческой нормы нет. Приёмочные команды потребляются orchestrator до reviewer/done; guard — настоящая дверь, не новая роль."
+      },
+      {
+        "line": 107,
+        "text": "ПРОВОДКА:"
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/182/2",
     "commit": "d7b18b463e77c5bb8c09ef31e4b613cc56b652ce",
     "path": "contracts/182-plan-posle-perezapuska.md",
@@ -5589,10 +5629,10 @@
     ]
   },
   {
-    "tag": "frozen/contracts/229/1",
-    "commit": "f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b",
+    "tag": "frozen/contracts/229/2",
+    "commit": "73dc53453d38158a048d92504d6075712b8d9017",
     "path": "contracts/229-g1-g9-judges-policy.md",
-    "sha256": "f5e7f585dac2017b1df7dff53f2fd6a64cb436fc865a9b0c4d84379fd5717e57",
+    "sha256": "6faa7b995a5378bee6c3c9f3c971b155e0637d7391da86770ea9d0b5ae6899e4",
     "zones": [
       "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
@@ -5639,23 +5679,23 @@
         "text": "- Rollout до done: orchestrator предъявляет три последовательных настоящих суда одноразового проекта с setup и нулём RELEASE obryv_bez_verdikta на вспомогательной операции; отдельно БЛОК-СРЕДЫ → ремонт → автоматический повтор, исчерпание → ровно один task arbiter, тестовый ОСТАТОК при честном коде и production-FAIL, обычный/рисковый порядок, пропуск ожидающего owner предмета. Фактические СУД/START/RELEASE/task-трассы и команды/rc прикладываются к review. Это живая поведенческая приёмка cognitive-only норм, не выдаётся за уже исполненную локальной статикой."
       },
       {
-        "line": 96,
+        "line": 100,
         "text": "- От ложного описания судьёй команды среды или ложной декларации честности production: содержание не выводится из формата; ловцы reviewer/arbiter, реальные трассы и production-контрпример."
       },
       {
-        "line": 283,
+        "line": 287,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 286,
+        "line": 290,
         "text": "- role=roles/orchestrator.md «Содержательный предел judges.policy предупреждает с записью в учёт, не отказывает spawn/freeze, включая onExhaustion=stop. При ARBITRATION_REQUIRED созови arbiter автоматически с открытыми блоками и позицией автора; accept и ещё один critic из запроса арбитража не следуют. Владельцу только К ВЛАДЕЛЬЦУ; повторный запрос одного адреса не порождает второго арбитра.»"
       },
       {
-        "line": 288,
+        "line": 292,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: роли — канал поведения; существующий замок — механика счёта и формата, батарея — приёмка. Чистый guard не выдаётся за замену роли. Все канонические строки для прочих ролей берутся из policy.json; новые числа в роли не добавляются."
       },
       {
-        "line": 294,
+        "line": 298,
         "text": "Граница остаточного риска: автоматический формат БЛОК-СРЕДЫ не доказывает правду команды и честность production; предложен действующий содержательный reviewer/arbiter, а не самописный семантический оракул. Дробление Г-1…Г-9 не предлагается; общий файл замка и role-канал последовательно в одном номере."
       }
     ]
