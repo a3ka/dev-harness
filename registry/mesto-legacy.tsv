@@ -34,3 +34,5 @@
 221	90979c3e7f64d9c0038c956a1a66ec56f451bd33	станция	ЗОНА implementer frozen/contracts/221/1: scripts/mint_line.sh станции (минт-строка реестра в проектном режиме; предмет станции, ПРОДУКТ в frozen-тексте не объявлен)	owner
 222	348c38f8d36b00d278a762c454b2c9a82b23c71a	станция	ЗОНА implementer frozen/contracts/222/1: scripts/check_sud_model.sh scripts/judge_gate.sh scripts/roles.ts scripts/check_fork_route.sh станции (судья на любой модели; предмет станции, ПРОДУКТ в frozen-тексте не объявлен)	owner
 224	2321ade76a1a9bbee65614cfb46d4572e0f68a14	станция	ЗОНА implementer frozen/contracts/224/1: scripts/done_contract.sh станции (свежесть вердикта done; предмет станции, ПРОДУКТ в frozen-тексте не объявлен)	owner
+071	847d7893e03af09cd7382d150c6a0ed5a70d9876	станция	ЗОНА implementer: `scripts/gitw` `scripts/gitw_preflight_071.sh` `scripts/pre_judge.sh` `scripts/gitw_worktrees_071.py` и пр. станции	owner (R-0533, owner-канал консультанта)
+178	b81ebdd7ca7d562d6b08930f62a0b2c029ab30ea	станция	ЗОНА implementer: `scripts/check_consumers.sh` станции	owner (R-0533, owner-канал консультанта)
