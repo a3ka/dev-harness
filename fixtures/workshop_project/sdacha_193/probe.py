@@ -317,10 +317,12 @@ MUTACII_LIB = {
     'PATERN:REF-BEZ-NALICHIJA':
         ('[ -n "${K193_TEKST[$nom]:-}" ] ||', 'true ||'),
     'PATERN:REF-BEZ-ODNOZNACHNOSTI':
-        ('[ -n "${K193_BLOB[$nom]:-}" ] &&', 'false &&'),
+        ('if not valid:', 'if False:'),
+    'PATERN:REF-VSEGDA-KOLLIZIJA':
+        ('valid = len(entries) == 2', 'valid = False'),
     'PATERN:REF-OBJECT-KAK-REVIZIJA':
         ('telo="$(git -C "$root" cat-file -p "$blob")"',
-         'telo="$(git -C "$root" cat-file -p "$blob")"; '
+         'local f="$put"; telo="$(git -C "$root" cat-file -p "$blob")"; '
          'telo="$(git -C "$root" cat-file -p '
          '"${telo#*OBJECT=}:$f" 2>/dev/null)"'),
     'PATERN:REF-PEREPISAT-OBJECT':
@@ -328,7 +330,7 @@ MUTACII_LIB = {
          'K193_TEKST[$nom]="$telo"\n'
          '            telo="${telo/OBJECT=????????????????????????????????????????/'
          'OBJECT=$(git -C "$root" rev-parse HEAD)}"\n'
-         '            printf \'%s\\n\' "$telo" > "$root/$f"'),
+         '            printf \'%s\\n\' "$telo" > "$root/$put"'),
     'PATERN:REF-PREV-VSEGDA-CHISTO':
         ('status="$(karta_predydushchij "$1")"',
          'videl+=("$klass"$\'\\tчисто\'); continue; status=""'),
@@ -348,7 +350,8 @@ MUTACII_LIB = {
     # Rev193Impl Б-1: упрощение истории скрывает FAIL на стороне слияния.
     # До ремонта production якорь берётся из модели, после — из реальной lib.
     'PATERN:REF-BEZ-FULL-HISTORY':
-        ('--full-history HEAD -- "${put%/*}/"', 'HEAD -- "${put%/*}/"'),
+        ("git('rev-list', '--objects', '--full-history', 'HEAD'",
+         "git('rev-list', '--objects', 'HEAD'"),
 }
 MUTACII_NOGI_PRE = {
     # Crit193V1 pre-leg: условие ноги (к) отключено — нога не выполняется.
@@ -1017,7 +1020,7 @@ def kletki_ssylok(miry):
           (vtoroj, karta_vyzova('02', zamena={2: 'без изменений с вызова 03.'}))],
          (), 1, 'цикл ссылок'),
         ('r06-neodnoznachnost', fail,
-         [(pred, chistyj), (pervyj, karta_vyzova('03', zamena={2: 'блок — вход: иной вызов'}))],
+         [(pred, chistyj), (pervyj, karta_vyzova('03', 'FAIL', {2: 'блок — вход: иной вызов'}))],
          (11,), 1, 'неоднозначный вызов 3'),
         # Воспроизведение 206: лист ссылается на старый accept 03, HEAD хранит
         # более новый FAIL 04 с К-11, а не «закрытие» этого блока из вызова 03.
@@ -1116,7 +1119,7 @@ def kletki_ssylok(miry):
          (), 1, 'цикл ссылок'),
         ('r55-drugoj-klass-neodnoznachnost', karta_vyzova('04', zamena={2: previous}),
          [(vtoroj, karta_vyzova('02')),
-          (pervyj, karta_vyzova('02', zamena={3: 'блок — вход: иной вызов'})),
+          (pervyj, karta_vyzova('02', 'FAIL', {3: 'блок — вход: иной вызов'})),
           (pred, karta_vyzova('03', zamena={3: previous}))],
          (), 1, 'неоднозначный вызов 2'),
         # Цикл карт не равен циклу пары вызов/класс: обе цепи прямые.
@@ -1125,6 +1128,16 @@ def kletki_ssylok(miry):
          (), 0, 'лист зелёный'),
         # И5/НЕ ЗАЩИЩАЕТ п.4: старый accept на B не скрывает достижимый FAIL A.
         ('r57-merge-ne-skryvaet-fail', chistyj, [], (), 1, 'блок К-11'),
+        # 181 М1: прежние пары blob теперь допустимы; поздний — источник ссылок.
+        ('r58-pozdnij-blob', fail,
+         [(pred, chistyj),
+          (pervyj, karta_vyzova('03', zamena={2: 'блок — вход: иной вызов'}))],
+         (2, 11), 0, 'лист зелёный'),
+        ('r59-drugoj-klass-pozdnij-blob', karta_vyzova('04', zamena={2: previous}),
+         [(vtoroj, karta_vyzova('02')),
+          (pervyj, karta_vyzova('02', zamena={3: 'блок — вход: иной вызов'})),
+          (pred, karta_vyzova('03', zamena={3: previous}))],
+         (), 0, 'лист зелёный'),
     ])
     # Каждый класс последнего FAIL проверяется своим предъявлением, не первой
     # красной точкой объединённого входа; два класса не считаются одним тестом.
@@ -1152,7 +1165,8 @@ def kletki_ssylok(miry):
                     'r50-drugoj-klass-net-vyzova', 'r51-drugoj-klass-glubzhe',
                     'r52-drugoj-klass-chestnyj', 'r53-drugoj-klass-glubzhe-chestnyj',
                     'r54-drugoj-klass-cikl', 'r55-drugoj-klass-neodnoznachnost',
-                    'r56-drugoj-klass-vstrechnye-karty'}:
+                    'r56-drugoj-klass-vstrechnye-karty',
+                    'r58-pozdnij-blob', 'r59-drugoj-klass-pozdnij-blob'}:
                 continue
             exp_rc, exp_marker = rc, marker
             if door == 'karta' and name == 'r11-staged-skryvaet-cel':
