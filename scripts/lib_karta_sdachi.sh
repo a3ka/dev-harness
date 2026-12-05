@@ -176,6 +176,24 @@ karta_predydushchij() { # N−1 именно источника строки, н
     printf '%s' "$nom"
 }
 
+# Ровно одна самостоятельная строка OBJECT=<40 lowercase hex> в тексте вердикта.
+# stdout — значение OBJECT; rc 1 — строки нет, их несколько или она не
+# самостоятельная (значение — ровно строка, а не её начало). Завершающий CR —
+# перевод строки CRLF, а не часть значения (первая строка вердикта при этом
+# сравнивается ПОБАЙТОВО, вместе с CR — см. М1 ниже).
+karta_object_standalon() {
+    local text="$1" stroka chistaya schyot=0 znachenie=''
+    while IFS= read -r stroka || [ -n "$stroka" ]; do
+        chistaya="${stroka%$'\r'}"
+        if [[ "$chistaya" =~ ^OBJECT=([0-9a-f]{40})$ ]]; then
+            schyot=$(( schyot + 1 ))
+            znachenie="${BASH_REMATCH[1]}"
+        fi
+    done <<< "$text"
+    [ "$schyot" -eq 1 ] || return 1
+    printf '%s' "$znachenie"
+}
+
 karta_index() { # ROOT, путь предъявленного вердикта, его неизменённый текст
     local root="$1" put="$2" tema f blob telo nom objects stroka faza
     karta_metadannye "$3"
@@ -186,8 +204,20 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     [ -n "$tema" ] && [ "$K193_ROL" = critic ] || return 0
     local -A videli=()
     local -A put_videli=()
+    local -A vvedeno=()
+    local -A rodiki=()
+    local -A avtor=()
+    local -A blob_kommit=()
+    local -A blob_avtor=()
+    local -A blob_teksta=()
+    local -A nom_blobov=()
     local -a puti=()
-    local names
+    local -a nom_poryadok=()
+    local -a roditeli=()
+    local -a bloby=()
+    local field meta kommit rod avtor_kommit dst status sostoyanie=meta rest
+    local kluc a b ka kb pervaia_a pervaia_b object_a object_b vybrannyy
+    local mark=$'\x01KARTA181\x01' rcmark=$'\x01KARTA181RC\x01' rc=0
     # Источники — закоммиченные артефакты critic-каталога предъявленного
     # вердикта и его достижимой из HEAD истории. Один обход git plumbing
     # (`rev-list --objects --full-history` по каталогу) перечисляет блобы
@@ -200,20 +230,88 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     #
     # 204 (И1/И2/И5): индекс ограничен ФАЗОЙ предъявленного вердикта, а фаза
     # выводится из имени файла. Поэтому сначала собираются исторические ИМЕНА
-    # (`git log --name-only --full-history -m --no-renames` — два обхода
-    # plumbing, без ls-tree на каждом коммите), и только потом обходятся
-    # объекты по выбранным путям: `rev-list --objects` печатает для общего
-    # blob-а лишь ОДНО имя, и имя фазы иначе потерялось бы до выбора scope.
-    # Один blob вправе носить имена разных фаз — фаза выбирается по именам
-    # ДО дедупликации объектов (И5).
-    names="$(git -C "$root" log --format= --name-only --no-renames --full-history -m HEAD -- "${put%/*}/")" || return 1
-    while IFS= read -r f; do
-        [[ "$f" == *.md ]] || continue
-        [ "$(karta_faza_puti "$f")" = "$faza" ] || continue
-        [ -z "${put_videli[$f]:-}" ] || continue
-        put_videli[$f]=1
-        puti+=("$f")
-    done <<< "$names"
+    # и ПРОИСХОЖДЕНИЕ блобов, и только потом обходятся объекты по выбранным
+    # путям: `rev-list --objects` печатает для общего blob-а лишь ОДНО имя,
+    # и имя фазы иначе потерялось бы до выбора scope. Один blob вправе носить
+    # имена разных фаз — фаза выбирается по именам ДО дедупликации объектов.
+    #
+    # 181 (М3): ровно ДВА plumbing-обхода истории. Первый —
+    # `git log --raw --full-history -m --no-renames` — одним проходом несёт и
+    # имена файлов фазы, и данные происхождения блоба (сам introducing-коммит,
+    # его РОДИТЕЛИ и имя автора %an): `--raw` вместо голого `--name-only`
+    # обогащает тот же обход, а не добавляет третий. Второй —
+    # `git rev-list --objects --full-history` по выбранным путям. ls-tree по
+    # каждому коммиту не применяется (frozen 204/1 И5).
+    #
+    # 181 (М1): из двух РАЗНЫХ blob одного ключа (предмет, фаза, номер вызова)
+    # допускается ПОЗДНИЙ, только если introducing-коммиты достижимы из HEAD,
+    # имя автора (%an) буквально одинаковое, первые строки побайтно равны
+    # (байты до первого LF, включая предшествующий CR), в каждом ровно одна
+    # самостоятельная OBJECT=<40 hex> и OBJECT равны, а поздний — потомок
+    # раннего. Иначе — прежний отказ «неоднозначный вызов N».
+    #
+    # 181 (М2): выбранный блоб становится источником и раскрытия ссылок, и
+    # последнего FAIL; исчезнувшие ранние блоки не создают ложного долга.
+    while IFS= read -r -d '' field; do
+        case "$field" in
+            "$mark"*)
+                # заголовок коммита: <mark><коммит><US><родители><US><автор>
+                rest="${field#"$mark"}"
+                kommit="${rest%%$'\x01'*}"
+                rest="${rest#*$'\x01'}"
+                rod="${rest%%$'\x01'*}"
+                rest="${rest#*$'\x01'}"
+                avtor_kommit="${rest%$'\x01'}"
+                IFS=' ' read -r -a roditeli <<< "$rod"
+                rodiki[$kommit]="${#roditeli[@]}"
+                [ "${rodiki[$kommit]}" -ge 1 ] || rodiki[$kommit]=1
+                avtor[$kommit]="$avtor_kommit"
+                sostoyanie=meta
+                ;;
+            "$rcmark"*)
+                rc="${field#*"$rcmark"}"
+                break
+                ;;
+            *)
+                if [ "$sostoyanie" = put ]; then
+                    # $field — путь записи --raw; $dst/$status — её новый блоб.
+                    sostoyanie=meta
+                    if [ -z "$dst" ] || [ "$status" = D ]; then continue; fi
+                    if [ -z "${put_videli[$field]:-}" ]; then
+                        if [[ "$field" == *.md ]] && [ "$(karta_faza_puti "$field")" = "$faza" ]; then
+                            put_videli[$field]=1
+                            puti+=("$field")
+                        else
+                            put_videli[$field]=0
+                        fi
+                    fi
+                    [ "${put_videli[$field]}" = 1 ] || continue
+                    # Блоб введён коммитом, только если он отличается от КАЖДОГО
+                    # родителя (--raw -m показывает diff к каждому родителю).
+                    kluc="$kommit|$field|$dst"
+                    vvedeno[$kluc]=$(( ${vvedeno[$kluc]:-0} + 1 ))
+                    if [ "${vvedeno[$kluc]}" -eq "${rodiki[$kommit]}" ] \
+                       && [ -z "${blob_kommit[$dst]:-}" ]; then
+                        blob_kommit[$dst]="$kommit"
+                        blob_avtor[$dst]="${avtor[$kommit]}"
+                    fi
+                else
+                    meta="${field##$'\n'}"
+                    sostoyanie=put
+                    dst=''
+                    status=''
+                    if [[ "$meta" =~ ^:([0-7]{6})\ ([0-7]{6})\ ([0-9a-f]{40})\ ([0-9a-f]{40})\ ([A-Z]+)$ ]]; then
+                        dst="${BASH_REMATCH[4]}"
+                        status="${BASH_REMATCH[5]}"
+                    fi
+                fi
+                ;;
+        esac
+    done < <( { git -C "$root" log --reverse --topo-order --full-history -m --no-renames \
+                    --root --raw --no-abbrev -z --format="$mark%H%x01%P%x01%an%x01" \
+                    HEAD -- "${put%/*}/"
+                _rc=$?; printf '%s\0' "${rcmark}${_rc}"; } )
+    [ "$rc" = 0 ] || return 1
     [ "${#puti[@]}" -gt 0 ] || return 0
     objects="$(git -C "$root" rev-list --objects --full-history HEAD -- "${puti[@]}")" || return 1
     while IFS= read -r stroka; do
@@ -232,18 +330,63 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
         [ "$K193_TEMA" = "$tema" ] && [ "$K193_ROL" = critic ] \
             && [ -n "$K193_VYZOV" ] || continue
         nom="$K193_VYZOV"
-        if [ -n "${K193_BLOB[$nom]:-}" ] && [ "${K193_BLOB[$nom]}" != "$blob" ]; then
+        blob_teksta[$blob]="$telo"
+        if [ -z "${nom_blobov[$nom]:-}" ]; then
+            nom_poryadok+=("$nom")
+            nom_blobov[$nom]="$blob"
+        else
+            nom_blobov[$nom]="${nom_blobov[$nom]} $blob"
+        fi
+    done <<< "$objects"
+    # М1/М2: по одному блобу на вызов — как прежде; из двух разных — поздний
+    # при условиях М1, иначе прежний отказ; больше двух — отказ (выбор не
+    # определён).
+    for nom in "${nom_poryadok[@]}"; do
+        IFS=' ' read -r -a bloby <<< "${nom_blobov[$nom]}"
+        if [ "${#bloby[@]}" -eq 1 ]; then
+            vybrannyy="${bloby[0]}"
+        elif [ "${#bloby[@]}" -eq 2 ]; then
+            a="${bloby[0]}"
+            b="${bloby[1]}"
+            ka="${blob_kommit[$a]:-}"
+            kb="${blob_kommit[$b]:-}"
+            if [ -z "$ka" ] || [ -z "$kb" ] \
+               || [ "${blob_avtor[$a]}" != "${blob_avtor[$b]}" ]; then
+                printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
+            pervaia_a="${blob_teksta[$a]%%$'\n'*}"
+            pervaia_b="${blob_teksta[$b]%%$'\n'*}"
+            if [ "$pervaia_a" != "$pervaia_b" ]; then
+                printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
+            object_a="$(karta_object_standalon "${blob_teksta[$a]}")" || object_a=''
+            object_b="$(karta_object_standalon "${blob_teksta[$b]}")" || object_b=''
+            if [ -z "$object_a" ] || [ -z "$object_b" ] || [ "$object_a" != "$object_b" ]; then
+                printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
+            if git -C "$root" merge-base --is-ancestor "$ka" "$kb"; then
+                vybrannyy="$b"
+            elif git -C "$root" merge-base --is-ancestor "$kb" "$ka"; then
+                vybrannyy="$a"
+            else
+                printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
+        else
             printf 'неоднозначный вызов %s' "$nom"; return 1
         fi
-        K193_BLOB[$nom]="$blob"
-        K193_TEKST[$nom]="$telo"
+        # Публичный индекс вызова: выбранный блоб и его текст — состояние,
+        # читаемое потребителями библиотеки.
+        # shellcheck disable=SC2034
+        K193_BLOB[$nom]="$vybrannyy"
+        K193_TEKST[$nom]="${blob_teksta[$vybrannyy]}"
+        telo="${K193_TEKST[$nom]}"
         if [ "${telo%%$'\n'*}" = FAIL ]; then
             if [ "${#nom}" -gt "${#K193_POSLED_FAIL}" ] \
                 || { [ "${#nom}" -eq "${#K193_POSLED_FAIL}" ] && [[ "$nom" > "$K193_POSLED_FAIL" ]]; }; then
                 K193_POSLED_FAIL="$nom"
             fi
         fi
-    done <<< "$objects"
+    done
 }
 
 karta_klass() { # класс, статус, стек пар вызов:класс; индекс уже в памяти
