@@ -1,0 +1,259 @@
+240 correction evidence; baseline 317304f6cc79b7e798a5403ecabc6482e0e4e1b8
+Synthetic credentials only; no production implementation in this patch.
+
+BEFORE model correction (new regression cells, old transport model)
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --model
+ЗЕЛЕНО gate наблюдено subject_rc=0
+ЗЕЛЕНО writer наблюдено subject_rc=0
+ЗЕЛЕНО diag наблюдено subject_rc=0
+ЗЕЛЕНО logs наблюдено subject_rc=1
+ЗЕЛЕНО klass наблюдено subject_rc=0
+ЗЕЛЕНО compare наблюдено subject_rc=0
+ЗЕЛЕНО arch наблюдено subject_rc=0
+ЗЕЛЕНО preflight наблюдено subject_rc=0
+ЗЕЛЕНО transport наблюдено subject_rc=0
+ЗЕЛЕНО gh-fallback наблюдено subject_rc=0
+ЗЕЛЕНО primary-token наблюдено subject_rc=0
+ЗЕЛЕНО origin-equivalent наблюдено subject_rc=0
+ЗЕЛЕНО foreign-host наблюдено subject_rc=2
+ЗЕЛЕНО http-origin наблюдено subject_rc=2
+ЗЕЛЕНО userinfo наблюдено subject_rc=2
+ЗЕЛЕНО host-suffix наблюдено subject_rc=2
+ЗЕЛЕНО foreign-port наблюдено subject_rc=2
+ЗЕЛЕНО token-newline наблюдено subject_rc=2
+ЗЕЛЕНО token-punctuation наблюдено subject_rc=0
+ЗЕЛЕНО tokenless-seam наблюдено subject_rc=0
+ЗЕЛЕНО redirect наблюдено subject_rc=0
+ЗЕЛЕНО redirect-same наблюдено subject_rc=0
+ЗЕЛЕНО redirect-http наблюдено subject_rc=2
+ЗЕЛЕНО redirect-chain-https наблюдено subject_rc=0
+ЗЕЛЕНО redirect-chain-http наблюдено subject_rc=1
+SUBJECT loopback rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО loopback RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-localhost rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО loopback-localhost RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-ipv6 rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО loopback-ipv6 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-redirect rc=2 REASON,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО loopback-redirect REASON,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+ЗЕЛЕНО http-error наблюдено subject_rc=22
+ЗЕЛЕНО http-body наблюдено subject_rc=0
+ЗЕЛЕНО klass-seam наблюдено subject_rc=0
+ЗЕЛЕНО klass-github-api-seam наблюдено subject_rc=0
+ЗЕЛЕНО preflight-seam наблюдено subject_rc=0
+ЗЕЛЕНО future-refs наблюдено subject_rc=0
+ЗЕЛЕНО diag-dotenv наблюдено subject_rc=0
+SUBJECT klass-loopback rc=2 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО klass-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT klass-github-api-loopback rc=2 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО klass-github-api-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT preflight-loopback rc=1 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+КРАСНО preflight-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=1
+КЛЕТКИ 39 КРАСНЫХ 7
+rc=1; wall=12.90 s
+
+AFTER model correction (also HTTPS loopback and no-logs loopback redirect)
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --model
+ЗЕЛЕНО gate наблюдено subject_rc=0
+ЗЕЛЕНО writer наблюдено subject_rc=0
+ЗЕЛЕНО diag наблюдено subject_rc=0
+ЗЕЛЕНО logs наблюдено subject_rc=1
+ЗЕЛЕНО klass наблюдено subject_rc=0
+ЗЕЛЕНО compare наблюдено subject_rc=0
+ЗЕЛЕНО arch наблюдено subject_rc=0
+ЗЕЛЕНО preflight наблюдено subject_rc=0
+ЗЕЛЕНО transport наблюдено subject_rc=0
+ЗЕЛЕНО gh-fallback наблюдено subject_rc=0
+ЗЕЛЕНО primary-token наблюдено subject_rc=0
+ЗЕЛЕНО origin-equivalent наблюдено subject_rc=0
+ЗЕЛЕНО foreign-host наблюдено subject_rc=2
+ЗЕЛЕНО http-origin наблюдено subject_rc=2
+ЗЕЛЕНО userinfo наблюдено subject_rc=2
+ЗЕЛЕНО host-suffix наблюдено subject_rc=2
+ЗЕЛЕНО foreign-port наблюдено subject_rc=2
+ЗЕЛЕНО token-newline наблюдено subject_rc=2
+ЗЕЛЕНО token-punctuation наблюдено subject_rc=0
+ЗЕЛЕНО tokenless-seam наблюдено subject_rc=0
+ЗЕЛЕНО redirect наблюдено subject_rc=0
+ЗЕЛЕНО redirect-same наблюдено subject_rc=0
+ЗЕЛЕНО redirect-http наблюдено subject_rc=2
+ЗЕЛЕНО redirect-chain-https наблюдено subject_rc=0
+ЗЕЛЕНО redirect-chain-http наблюдено subject_rc=1
+ЗЕЛЕНО loopback наблюдено subject_rc=0
+ЗЕЛЕНО loopback-https наблюдено subject_rc=0
+ЗЕЛЕНО loopback-localhost наблюдено subject_rc=0
+ЗЕЛЕНО loopback-ipv6 наблюдено subject_rc=0
+ЗЕЛЕНО loopback-redirect наблюдено subject_rc=2
+ЗЕЛЕНО loopback-redirect-plain наблюдено subject_rc=2
+ЗЕЛЕНО http-error наблюдено subject_rc=22
+ЗЕЛЕНО http-body наблюдено subject_rc=0
+ЗЕЛЕНО klass-seam наблюдено subject_rc=0
+ЗЕЛЕНО klass-github-api-seam наблюдено subject_rc=0
+ЗЕЛЕНО preflight-seam наблюдено subject_rc=0
+ЗЕЛЕНО future-refs наблюдено subject_rc=0
+ЗЕЛЕНО diag-dotenv наблюдено subject_rc=0
+ЗЕЛЕНО klass-loopback наблюдено subject_rc=0
+ЗЕЛЕНО klass-github-api-loopback наблюдено subject_rc=0
+ЗЕЛЕНО preflight-loopback наблюдено subject_rc=0
+КЛЕТКИ 41 КРАСНЫХ 0
+rc=0
+
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --stabs
+ПОЙМАН legacy-gate gate ARGV_LEAK subject_rc=0
+СОСЕД legacy-gate transport зелён
+ПОЙМАН legacy-writer writer ARGV_LEAK subject_rc=0
+СОСЕД legacy-writer transport зелён
+ПОЙМАН legacy-diag diag ARGV_LEAK subject_rc=0
+СОСЕД legacy-diag transport зелён
+ПОЙМАН legacy-logs logs ARGV_LEAK subject_rc=1
+СОСЕД legacy-logs transport зелён
+ПОЙМАН legacy-klass klass ARGV_LEAK subject_rc=0
+СОСЕД legacy-klass transport зелён
+ПОЙМАН legacy-compare compare ARGV_LEAK subject_rc=0
+СОСЕД legacy-compare transport зелён
+ПОЙМАН legacy-arch arch ARGV_LEAK subject_rc=0
+СОСЕД legacy-arch transport зелён
+ПОЙМАН legacy-preflight preflight ARGV_LEAK subject_rc=0
+СОСЕД legacy-preflight transport зелён
+ПОЙМАН argv transport ARGV_LEAK subject_rc=0
+СОСЕД argv tokenless-seam зелён
+SUBJECT transport rc=0 WIRE_AUTH
+ПОЙМАН no-auth transport WIRE_AUTH subject_rc=0
+СОСЕД no-auth tokenless-seam зелён
+SUBJECT foreign-host rc=0 RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН any-host foreign-host RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+SUBJECT http-origin rc=56 RC,REASON,POLICY_EXEC,STDERR_ALPHABET
+ПОЙМАН any-host http-origin RC,REASON,POLICY_EXEC,STDERR_ALPHABET subject_rc=56
+SUBJECT userinfo rc=0 RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН any-host userinfo RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+SUBJECT host-suffix rc=0 RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН any-host host-suffix RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+SUBJECT foreign-port rc=0 RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН any-host foreign-port RC,REASON,POLICY_EXEC,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+СОСЕД any-host transport зелён
+СОСЕД any-host origin-equivalent зелён
+SUBJECT primary-token rc=0 WIRE_AUTH
+ПОЙМАН wrong-token primary-token WIRE_AUTH subject_rc=0
+СОСЕД wrong-token gh-fallback зелён
+SUBJECT tokenless-seam rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-seam tokenless-seam RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+СОСЕД no-seam transport зелён
+SUBJECT redirect rc=0 WIRE_AUTH
+ПОЙМАН redirect-auth redirect WIRE_AUTH subject_rc=0
+СОСЕД redirect-auth transport зелён
+SUBJECT loopback rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback loopback RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-https rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback loopback-https RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-localhost rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback loopback-localhost RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT loopback-ipv6 rc=2 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback loopback-ipv6 RC,BODY,STDERR_ALPHABET,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT klass-loopback rc=2 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback klass-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT klass-github-api-loopback rc=2 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback klass-github-api-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=2
+SUBJECT preflight-loopback rc=1 RC,WIRE_AUTH,ROUTE_NOT_REACHED
+ПОЙМАН no-loopback preflight-loopback RC,WIRE_AUTH,ROUTE_NOT_REACHED subject_rc=1
+СОСЕД no-loopback transport зелён
+СОСЕД no-loopback tokenless-seam зелён
+SUBJECT loopback-redirect rc=0 RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН loopback-redirect loopback-redirect RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+SUBJECT loopback-redirect-plain rc=0 RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН loopback-redirect loopback-redirect-plain RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+СОСЕД loopback-redirect loopback зелён
+СОСЕД loopback-redirect preflight-loopback зелён
+SUBJECT redirect-chain-http rc=0 RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH
+ПОЙМАН no-proto-redir redirect-chain-http RC,REASON,BODY,STDERR_ALPHABET,WIRE_AUTH subject_rc=0
+СОСЕД no-proto-redir redirect-chain-https зелён
+МУТАЦИИ 17 КРАСНЫХ 0
+rc=0
+
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --catalog
+КЛЕТКИ 41 МУТАЦИИ 17 СВЯЗИ 28
+rc=0; combined model/stabs/catalog wall=29.07 s
+
+Independent AST count (literal SITES/DIRECT/SEAMS assignments, no subject execution):
+{'SITES': 8, 'DIRECT': 25, 'SEAMS': 8} cells= 41
+distinct= 41
+rc=0
+
+CURRENT PRODUCTION, intentionally not repaired by architect
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --repo .
+КРАСНО gate ARGV_LEAK subject_rc=0
+КРАСНО writer ARGV_LEAK subject_rc=0
+КРАСНО diag ARGV_LEAK subject_rc=0
+КРАСНО logs ARGV_LEAK subject_rc=1
+КРАСНО klass ARGV_LEAK subject_rc=0
+КРАСНО compare ARGV_LEAK subject_rc=0
+КРАСНО arch ARGV_LEAK subject_rc=0
+КРАСНО preflight ARGV_LEAK subject_rc=0
+КРАСНО transport TRANSPORT_MISSING subject_rc=2
+КРАСНО gh-fallback TRANSPORT_MISSING subject_rc=2
+КРАСНО primary-token TRANSPORT_MISSING subject_rc=2
+КРАСНО origin-equivalent TRANSPORT_MISSING subject_rc=2
+КРАСНО foreign-host TRANSPORT_MISSING subject_rc=2
+КРАСНО http-origin TRANSPORT_MISSING subject_rc=2
+КРАСНО userinfo TRANSPORT_MISSING subject_rc=2
+КРАСНО host-suffix TRANSPORT_MISSING subject_rc=2
+КРАСНО foreign-port TRANSPORT_MISSING subject_rc=2
+КРАСНО token-newline TRANSPORT_MISSING subject_rc=2
+КРАСНО token-punctuation TRANSPORT_MISSING subject_rc=2
+КРАСНО tokenless-seam TRANSPORT_MISSING subject_rc=2
+КРАСНО redirect TRANSPORT_MISSING subject_rc=2
+КРАСНО redirect-same TRANSPORT_MISSING subject_rc=2
+КРАСНО redirect-http TRANSPORT_MISSING subject_rc=2
+КРАСНО redirect-chain-https TRANSPORT_MISSING subject_rc=2
+КРАСНО redirect-chain-http TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback-https TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback-localhost TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback-ipv6 TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback-redirect TRANSPORT_MISSING subject_rc=2
+КРАСНО loopback-redirect-plain TRANSPORT_MISSING subject_rc=2
+КРАСНО http-error TRANSPORT_MISSING subject_rc=2
+КРАСНО http-body TRANSPORT_MISSING subject_rc=2
+ЗЕЛЕНО klass-seam наблюдено subject_rc=0
+ЗЕЛЕНО klass-github-api-seam наблюдено subject_rc=0
+ЗЕЛЕНО preflight-seam наблюдено subject_rc=0
+ЗЕЛЕНО future-refs наблюдено subject_rc=0
+КРАСНО diag-dotenv ARGV_LEAK subject_rc=0
+КРАСНО klass-loopback ARGV_LEAK subject_rc=0
+КРАСНО klass-github-api-loopback ARGV_LEAK subject_rc=0
+КРАСНО preflight-loopback ARGV_LEAK subject_rc=0
+КЛЕТКИ 41 КРАСНЫХ 37
+rc=1; wall=10.62 s
+
+FINAL mutation set: add proof-output to distinguish the new full-stdout
+predicate even when curl Authorization and CLI rc are honest. Existing
+--stabs output through the no-proto-redir neighbor is identical to above.
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --stabs
+(unchanged prefix through no-proto-redir, then raw final suffix:)
+SUBJECT klass-loopback rc=0 EFFECT
+ПОЙМАН proof-output klass-loopback EFFECT subject_rc=0
+SUBJECT klass-github-api-loopback rc=0 EFFECT
+ПОЙМАН proof-output klass-github-api-loopback EFFECT subject_rc=0
+СОСЕД proof-output preflight-loopback зелён
+МУТАЦИИ 18 КРАСНЫХ 0
+rc=0
+$ bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --catalog
+КЛЕТКИ 41 МУТАЦИИ 18 СВЯЗИ 30
+rc=0; combined final stabs/catalog wall=16.12 s
+Independent AST count (explicit LINK tuple lengths plus SITES spread):
+AST mutants= 18 links= 30
+rc=0
+
+Form/context checks (each command rc=0 via &&, combined wall=16.30 s):
+$ bash scripts/check_ceilings.sh . && bash scripts/check_spec_ready.sh . contracts/240-token-api-vne-argv.md && bash scripts/check_provodka.sh . contracts/240-token-api-vne-argv.md && bash scripts/check_precision_gate.sh . contracts/240-token-api-vne-argv.md && python3 -B fixtures/workshop_project/token_api_240/context.py
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 222 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+OK
+OK
+ИСТОЧНИКИ 130 ДЕКЛАРАЦИИ 90
+
+FINAL handover gate, all final model/mutations/form/source/parsing doors:
+$ SDACHA_TIMEOUT_SEK=900 SDACHA_BUDZHET_SEK=1800 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/check_sdacha.sh . contracts/240-token-api-vne-argv.md --run
+СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=2)
+rc=0; wall=232.45 s

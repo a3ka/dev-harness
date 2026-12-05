@@ -1,5 +1,25 @@
 {
   "base": "3b86400f232c57892f9be537f1aef5d93ff28566",
+  "correctionBase": "317304f6cc79b7e798a5403ecabc6482e0e4e1b8",
+  "previousVerdict": "verdicts/critic/contracts-240-v1.md",
+  "compatibility": [
+    {
+      "ref": "frozen/contracts/087/2",
+      "blob": "ac27c93e4655874a269b794f6c4f19b399380114",
+      "section": "И-3 Доказательство",
+      "excerpt": "`GITHUB_TOKEN`, если задан, — заголовком.",
+      "requirement": "CI_KLASS_API либо GITHUB_API_URL на HTTP loopback с токеном сохраняет Authorization, stdout dokaz <head_sha> и rc 0 при подходящем JSON.",
+      "check": "bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --model"
+    },
+    {
+      "ref": "frozen/contracts/071/3",
+      "blob": "847d7893e03af09cd7382d150c6a0ed5a70d9876",
+      "section": "Инвариант 8",
+      "excerpt": "8. **Ровно одна ручка тестов**: GITW_PREFLIGHT_071_API — полный base API",
+      "requirement": "Локальный HTTP API-шов с токеном сохраняет Authorization и успешный настоящий предполёт; редирект credentialed-петли наружу запрещён.",
+      "check": "bash fixtures/workshop_project/token_api_240/red_token_api_240.sh --model"
+    }
+  ],
   "sources": [
     {
       "ref": "frozen/contracts/002/7",

@@ -31,18 +31,31 @@ SITES = ('gate', 'writer', 'diag', 'logs', 'klass', 'compare', 'arch', 'prefligh
 DIRECT = ('transport', 'gh-fallback', 'primary-token', 'origin-equivalent',
           'foreign-host', 'http-origin', 'userinfo', 'host-suffix', 'foreign-port',
           'token-newline', 'token-punctuation', 'tokenless-seam', 'redirect', 'redirect-same',
-          'redirect-http', 'http-error', 'http-body')
-SEAMS = ('klass-seam', 'klass-github-api-seam', 'preflight-seam', 'future-refs', 'diag-dotenv')
+          'redirect-http', 'redirect-chain-https', 'redirect-chain-http',
+          'loopback', 'loopback-https', 'loopback-localhost', 'loopback-ipv6',
+          'loopback-redirect', 'loopback-redirect-plain',
+          'http-error', 'http-body')
+SEAMS = ('klass-seam', 'klass-github-api-seam', 'preflight-seam', 'future-refs', 'diag-dotenv',
+         'klass-loopback', 'klass-github-api-loopback', 'preflight-loopback')
 CASES = (*SITES, *DIRECT, *SEAMS)
 LINKS = {**{'legacy-' + s: (s,) for s in SITES},
          'argv': ('transport',), 'no-auth': ('transport',),
          'any-host': ('foreign-host', 'http-origin', 'userinfo', 'host-suffix', 'foreign-port'),
          'wrong-token': ('primary-token',), 'no-seam': ('tokenless-seam',),
-         'redirect-auth': ('redirect',)}
+         'redirect-auth': ('redirect',),
+         'no-loopback': ('loopback', 'loopback-https', 'loopback-localhost', 'loopback-ipv6',
+                         'klass-loopback', 'klass-github-api-loopback', 'preflight-loopback'),
+         'loopback-redirect': ('loopback-redirect', 'loopback-redirect-plain'),
+         'no-proto-redir': ('redirect-chain-http',),
+         'proof-output': ('klass-loopback', 'klass-github-api-loopback')}
 NEIGHBORS = {'argv': ('tokenless-seam',), 'no-auth': ('tokenless-seam',),
              'any-host': ('transport', 'origin-equivalent'),
              'wrong-token': ('gh-fallback',), 'no-seam': ('transport',),
-             'redirect-auth': ('transport',)}
+             'redirect-auth': ('transport',),
+             'no-loopback': ('transport', 'tokenless-seam'),
+             'loopback-redirect': ('loopback', 'preflight-loopback'),
+             'no-proto-redir': ('redirect-chain-https',),
+             'proof-output': ('preflight-loopback',)}
 
 
 def run(cmd, cwd=None, env=None, check=True):
@@ -119,6 +132,9 @@ def migrate(tools, mutant):
         i = text.index("    cmd = ['curl'")
         j = text.index('    cmd.append(', i)
         text = text[:i] + "    cmd = [sys.executable, transport, '--fail', '--timeout', '20']\n" + text[j:]
+        # A successful request alone must not replace the frozen dokaz output.
+        if mutant == 'proof-output':
+            text = replace(text, "print('dokaz %s' % why)", "print('dokaz')")
     p.write_text(text)
     p = tools / 'scripts/done_contract.sh'
     text = p.read_text()
@@ -164,6 +180,7 @@ cmd = [os.environ['TOKEN240_CURL']] + sys.argv[1:] + ['--noproxy', '*', '--cacer
 for host in ('api.github.com', 'logs.fixture.invalid', 'foreign.fixture.invalid', 'api.github.com.evil'):
     for protoport in (443, 444, 80):
         cmd += ['--connect-to', '%s:%d:127.0.0.1:%s' % (host, protoport, port)]
+cmd += ['--connect-to', '[::1]:%s:127.0.0.1:%s' % (os.environ['TOKEN240_PLAIN_PORT'], os.environ['TOKEN240_PLAIN_PORT'])]
 p = subprocess.Popen(cmd)
 for _ in range(1000):
     try:
@@ -230,6 +247,7 @@ class Witness:
         shim = put(bindir, 'curl', OBSERVER)
         shim.chmod(0o755)
         self.env = dict(TOKEN240_SOCKET=address[1:], TOKEN240_PORT=str(self.server.server_port),
+                        TOKEN240_PLAIN_PORT=str(self.plain.server_port),
                         TOKEN240_CURL=shutil.which('curl'), TOKEN240_CA=str(cert),
                         PATH=str(bindir) + os.pathsep + os.environ['PATH'])
 
@@ -326,7 +344,8 @@ def case_run(case, base, tools, builder, w, mutant):
                 journal = root / 'registry/candidates.tsv'
                 effects = lambda: journal.is_file() and journal.read_bytes() == row
         responses['/check-runs?'] = (200, {}, json.dumps(check).encode())
-    elif case in ('klass', 'klass-seam', 'klass-github-api-seam'):
+    elif case in ('klass', 'klass-seam', 'klass-github-api-seam',
+                  'klass-loopback', 'klass-github-api-loopback'):
         h = run(['bash', tools / 'scripts/ci_klass.sh', 'hash', sha], cwd=root).stdout.decode().strip()
         body = {'artifacts': [{'name': 'tyazhelyj-' + h, 'expired': False,
                 'workflow_run': {'repository_id': 1, 'head_repository_id': 1, 'head_sha': sha}}]}
@@ -334,13 +353,15 @@ def case_run(case, base, tools, builder, w, mutant):
         target_path = '/actions/artifacts?'
         cmd = ['bash', tools / 'scripts/ci_klass.sh', 'dokaz', sha]
         if case != 'klass':
-            env['GITHUB_TOKEN'] = ''
-            expected_auth = [None]
-            if case == 'klass-seam':
+            if case in ('klass-seam', 'klass-github-api-seam'):
+                env['GITHUB_TOKEN'] = ''
+                expected_auth = [None]
+            effects = lambda: result.stdout == ('dokaz ' + sha + '\n').encode()
+            if case in ('klass-seam', 'klass-loopback'):
                 env['CI_KLASS_API'] = 'http://127.0.0.1:%d/repos/toy/subject' % w.plain.server_port
             else:
                 env.update(GITHUB_REPOSITORY='toy/subject', GITHUB_API_URL='http://127.0.0.1:%d' % w.plain.server_port)
-    elif case in ('preflight', 'preflight-seam', 'future-refs'):
+    elif case in ('preflight', 'preflight-seam', 'preflight-loopback', 'future-refs'):
         remote = base / 'origin.git'
         git(root, 'init', '--bare', '-q', remote)
         git(root, 'push', '-q', str(remote), 'main')
@@ -354,9 +375,10 @@ def case_run(case, base, tools, builder, w, mutant):
         target_path = '/actions/runs?'
         cmd = ['bash', tools / 'scripts/gitw_preflight_071.sh', str(remote), 'main']
         if case != 'preflight':
-            env['GITHUB_TOKEN'] = ''
+            if case != 'preflight-loopback':
+                env['GITHUB_TOKEN'] = ''
+                expected_auth = [None]
             env['GITW_PREFLIGHT_071_API'] = 'http://127.0.0.1:%d/repos/toy/subject' % w.plain.server_port
-            expected_auth = [None]
         if case == 'future-refs':
             git(root, 'tag', 'frozen/contracts/240/99')
             git(root, 'tag', 'frozen/contracts/995/99')
@@ -408,6 +430,27 @@ def case_run(case, base, tools, builder, w, mutant):
                 expected_auth = [token, None]
             else:
                 expected_rc, reason = 2, 'TOKEN_API_REDIRECT'
+        elif case in ('redirect-chain-https', 'redirect-chain-http'):
+            cmd.insert(2, '--logs')
+            responses['/probe'] = (302, {'Location': 'https://logs.fixture.invalid/signed-log'}, b'')
+            final = ('https://logs.fixture.invalid/final-log' if case == 'redirect-chain-https'
+                     else 'http://127.0.0.1:%d/final-log' % w.plain.server_port)
+            responses['/signed-log'] = (302, {'Location': final}, b'')
+            responses['/final-log'] = (200, {}, b'ERROR signed log\n')
+            expected_auth = [token, None, None] if case == 'redirect-chain-https' else [token, None]
+            if case == 'redirect-chain-http':
+                expected_rc, reason = 1, 'TOKEN_API_CURL'
+        elif case in ('loopback', 'loopback-https', 'loopback-localhost', 'loopback-ipv6',
+                      'loopback-redirect', 'loopback-redirect-plain'):
+            host = {'loopback-localhost': 'localhost', 'loopback-ipv6': '[::1]'}.get(case, '127.0.0.1')
+            scheme, port = ('https', w.server.server_port) if case == 'loopback-https' else ('http', w.plain.server_port)
+            cmd[-1] = '%s://%s:%d/probe' % (scheme, host, port)
+            if case in ('loopback-redirect', 'loopback-redirect-plain'):
+                if case == 'loopback-redirect':
+                    cmd.insert(2, '--logs')
+                responses['/probe'] = (302, {'Location': 'https://foreign.fixture.invalid/signed-log'}, b'')
+                responses['/signed-log'] = (200, {}, b'ERROR signed log\n')
+                expected_rc, reason = 2, 'TOKEN_API_REDIRECT'
         elif case in ('http-error', 'http-body'):
             responses['/probe'] = (500, {}, b'failure')
             if case == 'http-error':
@@ -432,7 +475,7 @@ def case_run(case, base, tools, builder, w, mutant):
     if expected_auth == [] and w.argv:
         errors.append('POLICY_EXEC')
     if case in DIRECT:
-        expected_body = (b'ERROR signed log\n' if case in ('redirect', 'redirect-same') else
+        expected_body = (b'ERROR signed log\n' if case in ('redirect', 'redirect-same', 'redirect-chain-https') else
                          b'failure' if case == 'http-body' else
                          b'{"fixture":240}' if expected_rc == 0 else b'')
         # Closed output alphabet: no encoded/escaped credential echo can hide
@@ -521,7 +564,9 @@ def main():
                             # and argv mutant must die specifically on ARGV_LEAK.
                             errors, rc = case_run(case, base / ('m%d-%d' % (n, i)), tools, builder, witness, mutant)
                             required = ('ARGV_LEAK' if mutant.startswith('legacy-') or mutant == 'argv' else
-                                        'POLICY_EXEC' if mutant == 'any-host' else 'WIRE_AUTH')
+                                        'POLICY_EXEC' if mutant == 'any-host' else
+                                        'ROUTE_NOT_REACHED' if mutant == 'no-loopback' else
+                                        'EFFECT' if mutant == 'proof-output' else 'WIRE_AUTH')
                             caught = required in errors
                             print('ПОЙМАН' if caught else 'ЖИВ', mutant, case, ','.join(errors), 'subject_rc=' + str(rc))
                             failures += not caught
