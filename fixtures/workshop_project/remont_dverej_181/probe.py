@@ -28,7 +28,10 @@ OBSERVED = {}
 MAP_CASES = ('map-single', 'map-linear-sdacha', 'map-linear-karta',
              'map-other-judge', 'map-other-first',
              'map-other-object', 'map-parallel', 'map-other-phase',
-             'map-identical-blob', 'map-no-object', 'map-other-email-same-name')
+             'map-identical-blob', 'map-no-object', 'map-other-email-same-name',
+             'map-late-fail-empty-delta', 'map-late-fail-early-delta',
+             'map-first-crlf-lf-karta', 'map-first-lf-crlf-sdacha',
+             'map-first-crlf-equal-karta', 'map-merged-copy')
 CALLS = {
     'sankcija': ([('v1-vyzov5', 'accept', 'SANKCIJA 5')], 0, ''),
     'numeric': ([('v1-vyzov5', 'accept', '5')], 0, ''),
@@ -149,8 +152,14 @@ def map_cell(base, tools, case):
     if case == 'map-no-object':
         old = old.replace('OBJECT=' + obj + '\n', '')
         new = new.replace('OBJECT=' + obj + '\n', '')
+    if case in ('map-first-crlf-lf-karta', 'map-first-crlf-equal-karta'):
+        old = old.replace('FAIL\n', 'FAIL\r\n', 1)
+    if case in ('map-first-lf-crlf-sdacha', 'map-first-crlf-equal-karta'):
+        new = new.replace('FAIL\n', 'FAIL\r\n', 1)
     put(root, oldpath, old)
     early = commit(root, 'earlier judgment', 'critic-a <judge@local>')
+    if case == 'map-merged-copy':
+        git(root, 'branch', 'side', baseline)
     if case == 'map-parallel':
         git(root, 'switch', '-q', '-c', 'side', baseline)
     if case not in ('map-single', 'map-identical-blob'):
@@ -167,21 +176,37 @@ def map_cell(base, tools, case):
     elif case == 'map-identical-blob':
         put(root, 'verdicts/critic/contracts-777-v1-copy.md', old)
         commit(root, 'same blob at another name', 'critic-b <other@local>')
+    if case == 'map-merged-copy':
+        git(root, 'switch', '-q', 'side')
+        put(root, 'side.txt', 'независимая сторона\n')
+        commit(root, 'unrelated side', 'critic-b <other@local>')
+        git(root, 'merge', '-q', '--no-ff', 'main', '-m', 'copy judgments from parent')
     current = 'verdicts/critic/contracts-777-v1-vyzov2.md'
     cur = verdict(obj, first='accept', block=0, note='текущий').replace('вызов=1/3', 'вызов=2/3')
     # Ссылка принуждает обе публичные двери действительно строить индекс.
     cur = cur.replace('К-01: чисто — вход: текущий', 'К-01: без изменений с вызова 1')
     put(root, current, cur)
     closed = (2,) if case in ('map-single', 'map-identical-blob', 'map-other-phase') else (3,)
+    if case == 'map-late-fail-empty-delta':
+        closed = ()
+    elif case == 'map-late-fail-early-delta':
+        closed = (2,)
     put(root, 'sdacha.md', sheet(current, closed))
     commit(root, 'current presentation')
-    reject = case in ('map-other-judge', 'map-other-first', 'map-other-object', 'map-parallel', 'map-no-object')
-    karta = case in ('map-linear-karta', 'map-other-judge', 'map-other-first', 'map-other-object', 'map-parallel', 'map-no-object')
+    reject = case in ('map-other-judge', 'map-other-first', 'map-other-object', 'map-parallel',
+                      'map-no-object', 'map-first-crlf-lf-karta', 'map-first-lf-crlf-sdacha')
+    karta = case in ('map-linear-karta', 'map-other-judge', 'map-other-first', 'map-other-object',
+                     'map-parallel', 'map-no-object', 'map-first-crlf-lf-karta',
+                     'map-first-crlf-equal-karta')
     command = (['bash', tools / 'scripts/check_verdict_karta.sh', root, current] if karta else
                ['bash', tools / 'scripts/check_sdacha.sh', root, 'contracts/777-work.md', '--run'])
-    expected = ((1, b'', ('ОТКАЗ: ' + current + ': неоднозначный вызов 1\n').encode()) if reject else
+    rejection = ('ОТКАЗ: ' + current + ': неоднозначный вызов 1\n' if karta else
+                 'ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n')
+    expected = ((1, b'', rejection.encode()) if reject else
                 (0, ('КАРТА: 17/17 зелёный\n' if karta else
                      'СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n').encode(), b''))
+    if case in ('map-late-fail-empty-delta', 'map-late-fail-early-delta'):
+        expected = (1, b'', 'ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n'.encode())
     return check(root, command, expected, case)
 
 
@@ -302,6 +327,8 @@ def expected_mutation(name):
         return 1, b'', 'ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n'.encode()
     if name == 'map-old-content':
         return 1, b'', 'ОТКАЗ: блок К-02 предыдущего вердикта не закрыт в «## Дельта»\n'.encode()
+    if name == 'map-ignore-last-fail':
+        return 0, 'СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n'.encode(), b''
     if name.startswith('map-'):
         return 0, 'КАРТА: 17/17 зелёный\n'.encode(), b''
     if name in ('done-old-parser', 'done-review-only'):

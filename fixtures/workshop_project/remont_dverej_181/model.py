@@ -30,38 +30,60 @@ def ancestry(a, b):
     if rc not in (0, 1):
         raise RuntimeError('GIT_ANCESTRY')
     return rc == 0
-def files(c):
-    result = {}
-    for row in git('ls-tree', '-rz', c, '--', directory).split(b'\0'):
-        if not row:
+def in_phase(name):
+    match = re.match(r'contracts-[0-9]+-v([0-9]+)', name.rsplit('/', 1)[-1])
+    version = str(int(match[1])) if match else '1'
+    return name.endswith('.md') and version == phase
+# 204 И5: names before blob deduplication, exactly two history traversals.
+# Raw log records enrich the name traversal with author/introduction evidence.
+# A merge introduces a blob only if it differs from EVERY parent at that path.
+paths, changes, authors, parent_counts = {}, {}, {}, {}
+history = git('log', '--reverse', '--topo-order', '--full-history', '-m',
+              '--no-renames', '--root', '--raw', '--no-abbrev', '-z',
+              '--format=%x00COMMIT181%x00%H%x00%P%x00%an%x00',
+              'HEAD', '--', directory)
+for record in history.split(b'\0COMMIT181\0')[1:]:
+    commit, parents, author, delta = record.split(b'\0', 3)
+    authors[commit] = author
+    parent_counts[commit] = max(1, len(parents.split()))
+    fields = iter(delta.split(b'\0'))
+    for field in fields:
+        if not field.lstrip(b'\n').startswith(b':'):
             continue
-        meta, name = row.split(b'\t', 1)
-        name = name.decode()
-        match = re.match(r'contracts-[0-9]+-v([0-9]+)', name.rsplit('/', 1)[-1])
-        version = str(int(match[1])) if match else '1'
-        if name.endswith('.md') and version == phase:
-            result[name] = meta.split()[2].decode()
-    return result
-origins, blobs, cache = {}, {}, {}
-for c in git('rev-list', '--reverse', '--topo-order', 'HEAD').decode().splitlines():
-    parents = git('show', '-s', '--format=%P', c).decode().split()
-    tree = files(c)
-    previous = [cache[p] for p in parents]
-    cache[c] = tree
-    for path, blob in tree.items():
-        if any(t.get(path) == blob for t in previous):
+        meta = field.strip().split()
+        path = next(fields).decode()
+        if not in_phase(path):
             continue
-        raw = git('cat-file', '-p', blob).decode()
-        records = [line for line in raw.splitlines() if line.startswith('СУД: ')]
-        fields = [part.strip() for line in records for part in line[5:].split(';')]
-        if 'предмет=' + topic not in fields or 'роль=critic' not in fields:
-            continue
-        call = next((re.match(r'вызов=([0-9]+)(?:[^0-9].*)?$', f) for f in fields if f.startswith('вызов=')), None)
-        if not call or int(call[1]) == 0:
-            continue
-        number = str(int(call[1]))
-        blobs.setdefault(number, {})[blob] = raw
-        origins.setdefault(blob, []).append(c)
+        paths[path] = None
+        blob = meta[3].decode()
+        if meta[4] != b'D':
+            key = (commit, path, blob)
+            changes[key] = changes.get(key, 0) + 1
+origins = {}
+for (commit, path, blob), count in changes.items():
+    if count == parent_counts[commit]:
+        origins.setdefault(blob, []).append(commit)
+blobs = {}
+objects = git('rev-list', '--objects', '--full-history', 'HEAD', '--', *paths) if paths else b''
+seen = set()
+for record in objects.splitlines():
+    parts = record.split(b' ', 1)
+    if len(parts) != 2 or not parts[1].endswith(b'.md'):
+        continue
+    blob = parts[0].decode()
+    if blob in seen:
+        continue
+    seen.add(blob)
+    raw = git('cat-file', '-p', blob).decode()
+    records = [line for line in raw.splitlines() if line.startswith('СУД: ')]
+    fields = [part.strip() for line in records for part in line[5:].split(';')]
+    if 'предмет=' + topic not in fields or 'роль=critic' not in fields:
+        continue
+    call = next((re.match(r'вызов=([0-9]+)(?:[^0-9].*)?$', f) for f in fields if f.startswith('вызов=')), None)
+    if not call or int(call[1]) == 0:
+        continue
+    number = str(int(call[1]))
+    blobs.setdefault(number, {})[blob] = raw
 for number, group in blobs.items():
     entries = list(group)
     selected = entries[0]
@@ -71,9 +93,9 @@ for number, group in blobs.items():
             a, b = entries
             ca, cb = origins[a][0], origins[b][0]
             # Author name is the station's literal judge identity, never role-family.
-            author_a = git('show', '-s', '--format=%an', ca)
-            author_b = git('show', '-s', '--format=%an', cb)
-            first_a, first_b = group[a].splitlines()[0], group[b].splitlines()[0]
+            author_a = authors[ca]
+            author_b = authors[cb]
+            first_a, first_b = group[a].encode().split(b'\n', 1)[0], group[b].encode().split(b'\n', 1)[0]
             objects_a = [s for s in group[a].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
             objects_b = [s for s in group[b].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
             valid = (author_a == author_b and first_a == first_b
@@ -145,6 +167,8 @@ LINKS = {
     'map-any-object': ('map-other-object', 'map-linear-karta'),
     'map-no-ancestry': ('map-parallel', 'map-linear-karta'),
     'map-old-content': ('map-linear-sdacha', 'map-single'),
+    'map-ignore-last-fail': ('map-late-fail-empty-delta', 'map-linear-sdacha'),
+    'map-normalize-first-line': ('map-first-crlf-lf-karta', 'map-first-crlf-equal-karta'),
     'done-old-parser': ('done-review-sankcija', 'done-review-numeric'),
     'done-ignore-number': ('done-review-conflict', 'done-review-sankcija'),
     'done-review-only': ('done-adversary-sankcija', 'done-review-sankcija'),
@@ -170,7 +194,13 @@ def mutant(name, originals):
         elif name == 'map-no-ancestry':
             text = one(text, 'if valid and ancestry(ca, cb):', 'if valid:')
         elif name == 'map-old-content':
-            text = one(text, 'selected = b\n            elif', 'selected = a\n            elif')
+            text = one(text, 'selected = b\n            elif valid and ancestry(cb, ca):\n                selected = a',
+                       'selected = a\n            elif valid and ancestry(cb, ca):\n                selected = b')
+        elif name == 'map-ignore-last-fail':
+            text = one(text, 'if [ "${telo%%$\'\\n\'*}" = FAIL ]; then', 'if false; then')
+        elif name == 'map-normalize-first-line':
+            text = one(text, "group[a].encode().split(b'\\n', 1)[0], group[b].encode().split(b'\\n', 1)[0]",
+                       'group[a].splitlines()[0], group[b].splitlines()[0]')
         return 'lib_karta_sdachi.sh', text.encode()
     if name.startswith('done-'):
         data = repair('done_contract.sh', originals['done_contract.sh'])

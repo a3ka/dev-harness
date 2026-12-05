@@ -1,0 +1,388 @@
+181 — исправительный круг по verdicts/critic/contracts-181-v1.md
+База: 7fb564fe818338d6fbb136372b0084ac8838c435
+Production scripts/ не менялись.
+
+ДО: новые клетки на исходной модели 9931be906.
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --model --door map
+RAW_RC 1
+STDOUT (предметные строки)
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-first-lf-crlf-sdacha RED RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+KLETKI 17 KRASNYH 2
+STDERR
+
+Промежуточный repaired-map прогон: RAW_RC 1, KLETKI 17 KRASNYH 1.
+Модель уже отказывала обоим CRLF/LF, но oracle sdacha ошибочно ожидал префикс check_verdict_karta.
+Наблюдавшийся штатный stderr: 'ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n'.
+Исправлен только ожидаемый префикс соответствующей публичной двери.
+
+ПОСЛЕ: последовательный acceptance.py; ниже полный вывод команд с raw rc.
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --sintaksis
+RAW_RC 0
+STDOUT
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --catalog
+RAW_RC 0
+STDOUT
+KLETKI 51 STABY 15
+map-single
+map-linear-sdacha
+map-linear-karta
+map-other-judge
+map-other-first
+map-other-object
+map-parallel
+map-other-phase
+map-identical-blob
+map-no-object
+map-other-email-same-name
+map-late-fail-empty-delta
+map-late-fail-early-delta
+map-first-crlf-lf-karta
+map-first-lf-crlf-sdacha
+map-first-crlf-equal-karta
+map-merged-copy
+done-review-sankcija
+done-review-numeric
+done-review-fraction
+done-review-conflict
+done-review-zero
+done-review-leading-zero
+done-review-missing
+done-review-duplicate
+done-review-plain
+done-review-late-fail
+done-adversary-sankcija
+done-adversary-numeric
+done-adversary-fraction
+done-adversary-conflict
+done-adversary-zero
+done-adversary-leading-zero
+done-adversary-missing
+done-adversary-duplicate
+done-adversary-plain
+done-adversary-late-fail
+consumer-foreign-suffix
+consumer-foreign-exact
+consumer-own-priority
+consumer-own-probed
+consumer-other-role
+consumer-empty-suffix
+consumer-invalid-suffix
+consumer-extended-name
+consumer-exact-suffixed-zone
+consumer-wrong-path
+consumer-before-freeze
+consumer-after-done
+consumer-no-change
+consumer-literal-metachar
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --repo . --door map
+RAW_RC 1
+STDOUT
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\xa1\xd0\x94\xd0\x90\xd0\xa7\xd0\x90: \xd0\xbb\xd0\xb8\xd1\x81\xd1\x82 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9 (\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8=1 \xd0\xba\xd0\xb0\xd1\x80\xd1\x82\xd0\xb0=17/17 \xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0=1)\n', b'')
+map-linear-karta RED RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n', b'')
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\xa1\xd0\x94\xd0\x90\xd0\xa7\xd0\x90: \xd0\xbb\xd0\xb8\xd1\x81\xd1\x82 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9 (\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8=1 \xd0\xba\xd0\xb0\xd1\x80\xd1\x82\xd0\xb0=17/17 \xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0=1)\n', b'')
+map-late-fail-empty-delta RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: \xd0\xb1\xd0\xbb\xd0\xbe\xd0\xba \xd0\x9a-03 \xd0\xbf\xd1\x80\xd0\xb5\xd0\xb4\xd1\x8b\xd0\xb4\xd1\x83\xd1\x89\xd0\xb5\xd0\xb3\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xb0 \xd0\xbd\xd0\xb5 \xd0\xb7\xd0\xb0\xd0\xba\xd1\x80\xd1\x8b\xd1\x82 \xd0\xb2 \xc2\xab## \xd0\x94\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0\xc2\xbb\n')
+map-late-fail-early-delta RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: \xd0\xb1\xd0\xbb\xd0\xbe\xd0\xba \xd0\x9a-03 \xd0\xbf\xd1\x80\xd0\xb5\xd0\xb4\xd1\x8b\xd0\xb4\xd1\x83\xd1\x89\xd0\xb5\xd0\xb3\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xb0 \xd0\xbd\xd0\xb5 \xd0\xb7\xd0\xb0\xd0\xba\xd1\x80\xd1\x8b\xd1\x82 \xd0\xb2 \xc2\xab## \xd0\x94\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0\xc2\xbb\n')
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta RED RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n', b'')
+map-merged-copy RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\xa1\xd0\x94\xd0\x90\xd0\xa7\xd0\x90: \xd0\xbb\xd0\xb8\xd1\x81\xd1\x82 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9 (\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8=1 \xd0\xba\xd0\xb0\xd1\x80\xd1\x82\xd0\xb0=17/17 \xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0=1)\n', b'')
+KLETKI 17 KRASNYH 7
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --repo . --door done
+RAW_RC 1
+STDOUT
+181 review-sankcija RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v1-vyzov5.md\n'
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v5.md\n'
+181 review-late-fail RED DIAGNOSIS RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v1-vyzov4.md\n'
+181 adversary-sankcija RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v1-vyzov5.md\n'
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v5.md\n'
+181 adversary-late-fail RED DIAGNOSIS RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v1-vyzov4.md\n'
+KLETKI 20 KRASNYH 6
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --repo . --door consumer
+RAW_RC 1
+STDOUT
+consumer-foreign-suffix RED RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+EXPECTED (0, b'', b'')
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+KLETKI 14 KRASNYH 1
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --model
+RAW_RC 0
+STDOUT
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+KLETKI 51 KRASNYH 0
+STDERR
+
+COMMAND bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --stabs
+RAW_RC 0
+STDOUT
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+map-linear-sdacha RED RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+EXPECTED (0, b'\xd0\xa1\xd0\x94\xd0\x90\xd0\xa7\xd0\x90: \xd0\xbb\xd0\xb8\xd1\x81\xd1\x82 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9 (\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8=1 \xd0\xba\xd0\xb0\xd1\x80\xd1\x82\xd0\xb0=17/17 \xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0=1)\n', b'')
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+STAB map-old-refusal NAMED_RED True HONEST_NEIGHBOR True
+map-other-judge RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-777-v1-vyzov2.md: \xd0\xbd\xd0\xb5\xd0\xbe\xd0\xb4\xd0\xbd\xd0\xbe\xd0\xb7\xd0\xbd\xd0\xb0\xd1\x87\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1\n')
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+STAB map-any-author NAMED_RED True HONEST_NEIGHBOR True
+map-other-first RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-777-v1-vyzov2.md: \xd0\xbd\xd0\xb5\xd0\xbe\xd0\xb4\xd0\xbd\xd0\xbe\xd0\xb7\xd0\xbd\xd0\xb0\xd1\x87\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1\n')
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+STAB map-any-first NAMED_RED True HONEST_NEIGHBOR True
+map-other-object RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-777-v1-vyzov2.md: \xd0\xbd\xd0\xb5\xd0\xbe\xd0\xb4\xd0\xbd\xd0\xbe\xd0\xb7\xd0\xbd\xd0\xb0\xd1\x87\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1\n')
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+STAB map-any-object NAMED_RED True HONEST_NEIGHBOR True
+map-parallel RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-777-v1-vyzov2.md: \xd0\xbd\xd0\xb5\xd0\xbe\xd0\xb4\xd0\xbd\xd0\xbe\xd0\xb7\xd0\xbd\xd0\xb0\xd1\x87\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1\n')
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+STAB map-no-ancestry NAMED_RED True HONEST_NEIGHBOR True
+map-linear-sdacha RED RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-02 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+EXPECTED (0, b'\xd0\xa1\xd0\x94\xd0\x90\xd0\xa7\xd0\x90: \xd0\xbb\xd0\xb8\xd1\x81\xd1\x82 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9 (\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8=1 \xd0\xba\xd0\xb0\xd1\x80\xd1\x82\xd0\xb0=17/17 \xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0=1)\n', b'')
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+STAB map-old-content NAMED_RED True HONEST_NEIGHBOR True
+map-late-fail-empty-delta RED RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: \xd0\xb1\xd0\xbb\xd0\xbe\xd0\xba \xd0\x9a-03 \xd0\xbf\xd1\x80\xd0\xb5\xd0\xb4\xd1\x8b\xd0\xb4\xd1\x83\xd1\x89\xd0\xb5\xd0\xb3\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xb0 \xd0\xbd\xd0\xb5 \xd0\xb7\xd0\xb0\xd0\xba\xd1\x80\xd1\x8b\xd1\x82 \xd0\xb2 \xc2\xab## \xd0\x94\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x82\xd0\xb0\xc2\xbb\n')
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+STAB map-ignore-last-fail NAMED_RED True HONEST_NEIGHBOR True
+map-first-crlf-lf-karta RED RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-777-v1-vyzov2.md: \xd0\xbd\xd0\xb5\xd0\xbe\xd0\xb4\xd0\xbd\xd0\xbe\xd0\xb7\xd0\xbd\xd0\xb0\xd1\x87\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1\n')
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+STAB map-normalize-first-line NAMED_RED True HONEST_NEIGHBOR True
+181 review-sankcija RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v1-vyzov5.md\n'
+181 review-numeric GREEN  RAW_RC 0 
+STAB done-old-parser NAMED_RED True HONEST_NEIGHBOR True
+181 review-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+181 review-sankcija GREEN  RAW_RC 0 
+STAB done-ignore-number NAMED_RED True HONEST_NEIGHBOR True
+181 adversary-sankcija RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v1-vyzov5.md\n'
+181 review-sankcija GREEN  RAW_RC 0 
+STAB done-review-only NAMED_RED True HONEST_NEIGHBOR True
+consumer-foreign-suffix RED RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+EXPECTED (0, b'', b'')
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+STAB consumer-old-match NAMED_RED True HONEST_NEIGHBOR True
+consumer-own-priority RED RAW_RC 0 stdout='' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd0\xb8 116: \xd0\xbf\xd0\xb8\xd1\x81\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c scripts/freeze_contract.sh \xd0\xb8\xd0\xb7\xd0\xbc\xd0\xb5\xd0\xbd\xd1\x91\xd0\xbd, \xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c fixtures/reader.sh \xd0\xbd\xd0\xb5 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8\xd1\x84\xd0\xb8\xd1\x86\xd0\xb8\xd1\x80\xd0\xbe\xd0\xb2\xd0\xb0\xd0\xbd: \xd0\xbd\xd0\xb5\xd1\x82 \xd0\x9f\xd0\x9e\xd0\xa2\xd0\xa0\xd0\x95\xd0\x91\xd0\x98\xd0\xa2\xd0\x95\xd0\x9b\xd0\xac-\xd0\xbf\xd1\x80\xd0\xbe\xd0\xb1\xd1\x8b\n')
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+STAB consumer-out-only NAMED_RED True HONEST_NEIGHBOR True
+consumer-empty-suffix RED RAW_RC 0 stdout='' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd0\xb8 116: \xd0\xbf\xd0\xb8\xd1\x81\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c scripts/freeze_contract.sh \xd0\xb8\xd0\xb7\xd0\xbc\xd0\xb5\xd0\xbd\xd1\x91\xd0\xbd, \xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c fixtures/reader.sh \xd0\xbd\xd0\xb5 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8\xd1\x84\xd0\xb8\xd1\x86\xd0\xb8\xd1\x80\xd0\xbe\xd0\xb2\xd0\xb0\xd0\xbd: \xd0\xbd\xd0\xb5\xd1\x82 \xd0\x9f\xd0\x9e\xd0\xa2\xd0\xa0\xd0\x95\xd0\x91\xd0\x98\xd0\xa2\xd0\x95\xd0\x9b\xd0\xac-\xd0\xbf\xd1\x80\xd0\xbe\xd0\xb1\xd1\x8b\n')
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+STAB consumer-prefix NAMED_RED True HONEST_NEIGHBOR True
+consumer-after-done RED RAW_RC 0 stdout='' stderr='' UNCHANGED True
+EXPECTED (1, b'', b'\xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd0\xb8 116: \xd0\xbf\xd0\xb8\xd1\x81\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c scripts/freeze_contract.sh \xd0\xb8\xd0\xb7\xd0\xbc\xd0\xb5\xd0\xbd\xd1\x91\xd0\xbd, \xd0\xbf\xd0\xbe\xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c fixtures/reader.sh \xd0\xbd\xd0\xb5 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8\xd1\x84\xd0\xb8\xd1\x86\xd0\xb8\xd1\x80\xd0\xbe\xd0\xb2\xd0\xb0\xd0\xbd: \xd0\xbd\xd0\xb5\xd1\x82 \xd0\x9f\xd0\x9e\xd0\xa2\xd0\xa0\xd0\x95\xd0\x91\xd0\x98\xd0\xa2\xd0\x95\xd0\x9b\xd0\xac-\xd0\xbf\xd1\x80\xd0\xbe\xd0\xb1\xd1\x8b\n')
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+STAB consumer-no-range NAMED_RED True HONEST_NEIGHBOR True
+STABY 15 ZHIVYH 0
+STDERR
+
+COMMAND bash scripts/check_ceilings.sh .
+RAW_RC 0
+STDOUT
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 222 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+COMMAND bash scripts/check_spec_ready.sh . contracts/181-remont-dverej-sdachi-done.md
+RAW_RC 0
+STDOUT
+OK
+STDERR
+
+COMMAND bash scripts/check_provodka.sh . contracts/181-remont-dverej-sdachi-done.md
+RAW_RC 0
+STDOUT
+STDERR
+
+COMMAND bash scripts/check_precision_gate.sh . contracts/181-remont-dverej-sdachi-done.md
+RAW_RC 0
+STDOUT
+OK
+STDERR
+
+COMMAND fixtures/workshop_project/remont_dverej_181/context.py
+RAW_RC 0
+STDOUT
+FROZEN_SOURCES 128 INTERSECTIONS 312
+STDERR
+
+COMMAND bash scripts/check_sdacha.sh . contracts/181-remont-dverej-sdachi-done.md --run
+RAW_RC 0
+STDOUT
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=4)
+STDERR
+
+COMMAND bash scripts/pre_critic.sh contracts/181-remont-dverej-sdachi-done.md
+RAW_RC 0
+STDOUT
+КРИТИК: дверь зелёная
+STDERR
+  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=3
+  ok   гейт трека: 
+  ok   модель угроз красна
+  ok   потолки красны
+  ok   проводка красна
+  ok   сдаточный лист красен
+
+COMMAND bash scripts/check_project_sources.sh --repo . --contract contracts/181-remont-dverej-sdachi-done.md --stage done
+RAW_RC 0
+STDOUT
+STDERR

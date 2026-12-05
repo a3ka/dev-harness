@@ -1400,6 +1400,16 @@
     "path": "contracts/204-karta-vyzova-po-faze.md",
     "blob": "9288a6cd6979733546fade0d02efbc64445ac0b9",
     "sha256": "73891a703bfcd8a3905cd74915e38fd62e19ee32d26209ba972ce72ad7bf7a1c",
+    "compatibility_181": {
+      "preserved": "И5: два plumbing-обхода; имена фазы до дедупликации blob; без ls-tree на каждом коммите",
+      "name_traversal": "git log --full-history -m --no-renames --raw: имена, blob, авторы, родители",
+      "object_traversal": "git rev-list --objects --full-history HEAD -- <пути выбранной фазы>",
+      "M1_replaces_unconditional_collision": [
+        "b1-dva-bloba-v-faze",
+        "g1-bez-versii-kak-v1",
+        "f4-vedushchie-nuli"
+      ]
+    },
     "zones": [
       "ЗОНА architect: contracts/204-karta-vyzova-po-faze.md fixtures/workshop_project/karta_vyzova_204/",
       "ЗОНА implementer: scripts/lib_karta_sdachi.sh",
