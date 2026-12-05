@@ -2,7 +2,7 @@
 """orch-tablo — табло потоков ведущей сессии: что работает и что СТОИТ без хода.
 
 Запуск из чекаута: python3 ops/server/user/orch-tablo [минут-окна, по умолчанию 360]. Читает только: журналы субагентов сессий
-оркестратора, origin/main и теги dev-harness, открытые PR (gh), профиль и паузы владельца репозиториев проекта (gh). Ничего не пишет.
+оркестратора, origin/main и теги dev-harness, открытые PR (gh), профиль потоков (234), профиль и паузы владельца репозиториев проекта (gh). Ничего не пишет.
 
 Предмет (номер контракта) попадает в табло, если за окно по нему работал агент или по его форку
 пришло решение (ОТВЕЧЕНО), и он ещё не done. Вердикт: РАБОТАЕТ (агент пишет в журнал),
@@ -209,6 +209,38 @@ for b in mob_ses:
             continue   # журнал исчез между поиском и замером — как его отсутствие
 mob_vedet = bool(mob_last) and max(mob_last) >= NOW.timestamp() - WINDOW * 60
 
+# ── ведущий потока бэкенд: собственный живой журнал (175 v3) ─────────────────
+# Симметрично mob: ведущего бэкенда определяет самый свежий jsonl его собственной
+# сессии проекта Complior-back (дом 055 И-2; та же мера, что у журналов станции:
+# прямые и вложенные журналы, окно включительно, объединение корней $HOME/passwd).
+# Журнал mob ведущим бэкенда не считается; состояние/архив проекта и соседний
+# каталог --home-harness-projects-Complior-back-2-- — тоже: сессию различает
+# точное имя каталога. Наличие ведущих обоих потоков независимо. Табло ничего
+# не пишет.
+back_ses = sorted({p for h in (os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir)
+                   for p in glob.glob(h + '/.local/state/dev-harness-projects/complior-back'
+                                      '/home/.omp/profiles/dev/agent/sessions'
+                                      '/--home-harness-projects-Complior-back--')})
+back_last = []
+for b in back_ses:
+    for f in glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl'):
+        try:
+            back_last.append(os.path.getmtime(f))
+        except OSError:
+            continue   # журнал исчез между поиском и замером — как его отсутствие
+back_vedet = bool(back_last) and max(back_last) >= NOW.timestamp() - WINDOW * 60
+
+# Имя проекта бэкенда для строки-факта — профильные данные предмета 234:
+# opsDashboard.projects.back.repo по каналу ORCH_TABLO_CONFIG, без канала —
+# harness.project.json чекаута; нет канала/ключа — прежнее имя станции.
+try:
+    with open(os.environ.get('ORCH_TABLO_CONFIG', os.path.join(REPO, 'harness.project.json')),
+              encoding='utf-8') as _pr:
+        back_repo = (((json.load(_pr).get('opsDashboard') or {}).get('projects') or {})
+                     .get('back') or {}).get('repo') or 'a3ka/Complior-back'
+except (OSError, ValueError):
+    back_repo = 'a3ka/Complior-back'
+
 # ── открытые PR ───────────────────────────────────────────────────────────────
 prs = []   # (репо, номер, ветка, состояние, обновлён)
 # Complior-back ведёт сессия проекта (scripts/connect_project.sh, контракт 125) — её PR не строки станции.
@@ -386,8 +418,7 @@ for n in seen:
         if working or pr_run:
             active[s] = active.get(s, 0) + 1
 print('ПОТОКИ:')
-print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')
-for s in ('харнесс', 'mob'):
+for s in ('харнесс', 'mob', 'бэкенд'):
     if active.get(s):
         print(f'  {s}: в работе предметов — {active[s]}')
     elif s == 'mob' and mob_vedet:
@@ -396,6 +427,12 @@ for s in ('харнесс', 'mob'):
         # не входит (wait-guard контракта 128: строка без «СТОИТ» хода не требует).
         print(f'  mob: ведёт сессия проекта Complior-mob (журнал '
               f'{int((NOW.timestamp() - max(mob_last)) // 60)} мин назад) — станция поток не требует')
+    elif s == 'бэкенд' and back_vedet:
+        # Симметрично mob (175 v3): ведущего бэкенда определяет его собственный
+        # живой журнал, не постоянное утверждение; строка-факт без «СТОИТ» и без
+        # счёта, имя проекта — из профиля 234 без префикса владельца.
+        print(f'  бэкенд: ведёт сессия проекта {back_repo.rsplit("/", 1)[-1]} (журнал '
+              f'{int((NOW.timestamp() - max(back_last)) // 60)} мин назад) — станция поток не требует')
     else:
         stoit += 1
         idle = f'{mins(last[s])} мин' if s in last else f'больше {WINDOW} мин'
