@@ -26,6 +26,9 @@
 Вызов:
   python3 scripts/lib_klass_nahodki.py --repo R --sostojanie S --role ROLE
   ROLE ∈ {critic, adversary, reviewer, arbiter}; arbiter — выход (его не блокирует).
+  Необязательный `--object OBJECT` — полная штатная строка OBJECT задания судьи:
+  часть ключа кеша карты (контракт 239). Без него — прежняя семантика: кеш не
+  включается, разбор карты прежний.
 
 Коды возврата:
   0 — отказа нет (повтор не найден, или арбитражная запись его сняла);
@@ -37,12 +40,29 @@
 пропускается целиком, на stderr добавляется строка
 `ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":…,"path":…,"reason":…}` —
 stdout и итоговый rc от пропуска не меняются.
+
+Кеш карты (контракт 239): успешный (rc 0) полный раскрытый результат штатной
+грамматики сохраняется во внешнем S (`<--sostojanie>/karta-cache`) под ключом
+идентичности вычисления: OBJECT, идентичность R, HEAD и достижимая из HEAD
+история, путь/фаза и исходный blob карты, состав вычисления (байты грамматики,
+её нормализатора, установочных данных/схемы). Повторный вызов — другой ролью,
+тем же ключом — читает результат без повторного запуска парсера; посторонние
+refs на уже существующий недостижимый из HEAD commit ключа не меняют.
+
+Кешируется ТОЛЬКО результат парсера. Итог allow/deny, ledger, арбитраж, живые
+замки и бюджеты судятся заново при каждом вызове — сохранённая карта их не
+заменяет. Кешируются только rc 0; нештатная историческая карта, отказ
+инструмента и текущий allow/deny успешным кешем не становятся. Пустая,
+усечённая или повреждённая запись успешным результатом не считается: тогда
+честный холодный расчёт (или прежний именованный отказ инструмента), но не
+разрешение из непроверенного результата.
 """
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -73,6 +93,16 @@ GIT_TIMEOUT = 60
 # — 71 с (замер: 2947 blob'ов фазы, каждый через установочный реестр 232).
 # Бюджет покрывает штатное раскрытие ссылок; разбор самой карты — ~0.1 с.
 KARTA_TIMEOUT = 180
+
+# Состав вычисления карты (контракт 239, И2): байты штатной грамматики, её
+# нормализатора и установочных данных/схемы. Правка любого из них — новый
+# ключ: старый hit на новой грамматике недопустим.
+CACHE_SOSTAV = ('scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
+                 'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
+# Хранилище кеша — во внешнем S, отдельным служебным каталогом: не рядом с
+# картой, не в R, не в индексе, контракте или вердикте (И3).
+CACHE_KATALOG = 'karta-cache'
+CACHE_FAJL = 'maps.sqlite3'
 
 
 def run(argv, env=None):
@@ -172,6 +202,144 @@ def karta(root, repo, path, blob):
         capture_output=True, text=True, timeout=KARTA_TIMEOUT)
 
 
+def cache_sostav(root):
+    """Отпечатки состава вычисления карты (И2): байты штатной грамматики, её
+    нормализатора и установочных данных/схемы. Отсутствующий файл — метка
+    «нет», а не ошибка: такой ключ просто не совпадёт с другим."""
+    sostav = []
+    for rel in CACHE_SOSTAV:
+        path = root / rel
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        except OSError:
+            digest = None
+        sostav.append([rel, digest])
+    return sostav
+
+
+def cache_kljuch(repo, object_id, head, istoriya, path, blob, sostav):
+    """Ключ кеша карты (И2): идентичность R, OBJECT, HEAD и достижимая из HEAD
+    история, путь/фаза и исходный blob карты, состав вычисления.
+
+    Ключ — идентичность ВЫЧИСЛЕНИЯ, не имя файла и не срок: тот же ключ в
+    другом процессе даёт тот же результат, иной контекст — иной ключ.
+    """
+    dannye = [str(repo.resolve()), object_id, head, sorted(istoriya), path, blob, sostav]
+    return hashlib.sha256(json.dumps(dannye, ensure_ascii=False).encode()).hexdigest()
+
+
+class KartaCache:
+    """Кеш раскрытой карты во внешнем S (контракт 239).
+
+    Хранится ТОЛЬКО успешный (rc 0) полный раскрытый результат штатной
+    грамматики: итог allow/deny, ledger, арбитраж и живые замки не кешируются
+    и судятся заново при каждом вызове (И5). Общие части ключа — HEAD,
+    достижимая из HEAD история и состав вычисления — считаются один раз на
+    вызов (И2). Посторонние refs на уже существующий недостижимый из HEAD
+    commit ключа не меняют: история берётся достижимостью от HEAD.
+
+    Запись цела лишь при совпадении отпечатка результата: пустая, усечённая
+    или повреждённая запись успешным результатом не считается (И4) — тогда
+    честный холодный расчёт. Отсутствие, нечитаемость или повреждение
+    хранилища — тоже холодный расчёт, а не разрешение из непроверенного
+    результата.
+    """
+
+    def __init__(self, root, repo, state, object_id):
+        self.root = root
+        self.repo = repo
+        self.state = state
+        self.object_id = object_id
+        self._obshchie = None
+
+    def _obshchie_chasti(self):
+        """HEAD, достижимая из HEAD история и состав вычисления — один раз."""
+        if self._obshchie is None:
+            try:
+                head = git(self.repo, 'rev-parse', 'HEAD')
+                istoriya = git(self.repo, 'rev-list', 'HEAD').splitlines()
+            except (RuntimeError, subprocess.SubprocessError):
+                head, istoriya = '', []       # недостижимый HEAD — пустой контекст
+            self._obshchie = (head, sorted(istoriya), cache_sostav(self.root))
+        return self._obshchie
+
+    def kljuch(self, path, blob):
+        head, istoriya, sostav = self._obshchie_chasti()
+        return cache_kljuch(self.repo, self.object_id, head, istoriya, path, blob, sostav)
+
+    def _soedinenie(self):
+        """Соединение с хранилищем; None — хранилища нет или оно нечитаемо."""
+        connection = None
+        try:
+            katalog = self.state / CACHE_KATALOG
+            katalog.mkdir(parents=True, exist_ok=True)
+            connection = sqlite3.connect(str(katalog / CACHE_FAJL))
+            connection.execute('CREATE TABLE IF NOT EXISTS maps '
+                               '(key TEXT PRIMARY KEY, stdout TEXT NOT NULL, digest TEXT NOT NULL)')
+        except (OSError, sqlite3.Error):
+            if connection is not None:
+                connection.close()
+            return None
+        return connection
+
+    def prochitat(self, kljuch):
+        """Запись кеша — только целая и непустая (И4); иначе холодный расчёт."""
+        connection = self._soedinenie()
+        if connection is None:
+            return None
+        try:
+            row = connection.execute('SELECT stdout, digest FROM maps WHERE key = ?',
+                                     (kljuch,)).fetchone()
+        except sqlite3.Error:
+            row = None
+        finally:
+            connection.close()
+        if row is None:
+            return None
+        stdout, digest = row
+        if not isinstance(stdout, str) or not stdout:
+            return None
+        if not isinstance(digest, str):
+            return None
+        if hashlib.sha256(stdout.encode()).hexdigest() != digest:
+            return None                     # усечённая или подменённая запись
+        return stdout
+
+    def zapisat(self, kljuch, stdout):
+        """Доверенная запись результата карты: одна транзакция, содержимое
+        хранится данными и нигде не исполняется (И4)."""
+        connection = self._soedinenie()
+        if connection is None:
+            return
+        try:
+            connection.execute('INSERT OR REPLACE INTO maps VALUES (?, ?, ?)',
+                               (kljuch, stdout, hashlib.sha256(stdout.encode()).hexdigest()))
+            connection.commit()
+        except sqlite3.Error:
+            pass
+        finally:
+            connection.close()
+
+
+def karta_cached(root, repo, path, blob, kesh):
+    """Карта вердикта — из кеша, если запись цела, иначе штатный разбор.
+
+    Без кеша (нет OBJECT) — прежний путь. Промах, пустая, усечённая или битая
+    запись — честный холодный разбор тем же штатным парсером; успешным
+    кешем считается только rc 0 (И4).
+    """
+    if kesh is None:
+        return karta(root, repo, path, blob)
+    kljuch = kesh.kljuch(path, blob)
+    stdout = kesh.prochitat(kljuch)
+    if stdout is not None:
+        return subprocess.CompletedProcess([], 0, stdout, '')
+    result = karta(root, repo, path, blob)
+    if result.returncode == 0 and result.stdout:
+        kesh.zapisat(kljuch, result.stdout)
+    return result
+
+
 def sud_fields(text):
     """Поля строки «СУД: …» — как в существующей грамматике вердикта."""
     fields = {}
@@ -181,7 +349,7 @@ def sud_fields(text):
     return fields
 
 
-def check(root, repo, state, role):
+def check(root, repo, state, role, object_id=None):
     if role == 'arbiter':                # arbiter-escape: арбитраж не блокируется
         return 0
     if not state.is_dir():
@@ -200,6 +368,8 @@ def check(root, repo, state, role):
     if not starts:
         return 0                         # судейских START этого репо нет — повтора нет
     scope = hashlib.sha256(str(state.resolve(strict=True)).encode()).hexdigest()
+    # Кеш карты (контракт 239): без OBJECT — прежняя семантика, кеша нет (И1).
+    kesh = KartaCache(root, repo, state, object_id) if object_id else None
 
     pairs = []
     authors = {}
@@ -238,7 +408,7 @@ def check(root, repo, state, role):
         # Существующая грамматика, включая раскрытие ссылок по committed-фазе, — орфей.
         if '## Карта классов' not in lines:
             continue
-        p = karta(root, repo, path, blob)
+        p = karta_cached(root, repo, path, blob, kesh)
         if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
             # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
             # ни один её класс не угадывается и не учитывается (в том числе
@@ -286,9 +456,13 @@ def main():
     p.add_argument('--repo', type=Path, required=True)
     p.add_argument('--sostojanie', type=Path, required=True)
     p.add_argument('--role', choices=['critic', 'adversary', 'reviewer', 'arbiter'], default='critic')
+    p.add_argument('--object', default=None,
+                   help='OBJECT задания судьи — часть ключа кеша карты (контракт 239); '
+                        'без него кеш не включается')
     args = p.parse_args()
     try:
-        return check(Path(__file__).resolve().parents[1], args.repo, args.sostojanie, args.role)
+        return check(Path(__file__).resolve().parents[1], args.repo, args.sostojanie, args.role,
+                     args.object or None)
     except (OSError, ValueError, RuntimeError, KeyError, ValidationError,
             subprocess.TimeoutExpired) as error:
         print('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE ' + str(error), file=sys.stderr)
