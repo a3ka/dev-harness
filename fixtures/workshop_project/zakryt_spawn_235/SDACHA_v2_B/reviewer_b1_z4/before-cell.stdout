@@ -1,0 +1,3 @@
+ADMISSION race-link-admitted-delete rc=0 stdout='' stderr=''
+CELL race-link-admitted-delete KRASNO want one of=((1, '', 'ОТКАЗ: PREDMET_ZAKRYT: 118: ЗАКРЫТ-НЕНУЖЕН: за ненадобностью — разработка всех экранов давно перенесена в сессию моба (Complior-mob, линия «Экраны моба»); станция экраны моба не ведёт и к ним не возвращается; v+1 по R-0232 отменён; слово владельца 2026-11-29 R-0247 (прежде: ЗАКРЫТ-ЗАМЕНЁН, R-0113)\n'), (1, '', 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 118\n')); got=(0, '', '')
+CELLS=1 KRASNYE=1
