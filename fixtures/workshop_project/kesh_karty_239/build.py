@@ -7,8 +7,9 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = 'a84e8409ea1211b4fcf5f552b845410265cdc682'
-FILES = ('scripts/zamok_predmeta.sh', 'scripts/lib_klass_nahodki.py', 'scripts/lib_karta_sdachi.sh',
-         'scripts/karta_registry.py', 'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
+FILES = ('scripts/zamok_predmeta.sh', 'scripts/check_closed_subject.sh', 'scripts/lib_closed_subject.sh',
+         'scripts/lib_klass_nahodki.py', 'scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
+         'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
 # Н-39: (мутация, различающий вход, точная причина); честный сосед указан отдельно.
 MUTATIONS = {
     'blind-tree': ('head, sorted(history)', "'unchanged', []",

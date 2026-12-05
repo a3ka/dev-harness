@@ -151,3 +151,129 @@ rc=0.
 К-09 / полнота клеток — клетка; четыре повреждения, две независимые ветви refs и настоящий reachable-history сосед включены в --model/--stabs.
 Снятие/граница не применяются: изменён инструмент исполнения существующих И2–И5, а не допустимый риск.
 Новых production-предметов, публичных CLI и дополнительных дверей нет.
+
+239 — совместимость с носителем 235, база 60ac4dc872666e0e24d4af1c6ff8ae69cdcc2967.
+Изменение: только FILES установки кандидата расширен общей дверью закрытия и её
+читателем; оба файла копируются из candidate (ROOT при --repo .), не из BASE.
+Единственный цикл FILES находится в source(candidate); cell копирует готовый template,
+а --stabs собирает отдельные pinned-model source. Каталог проверяет CASES/MUTATIONS,
+не держит второй перечень установочных файлов. Модель/мутации и их текстовые якоря
+остаются прежними: честный контроль и все адресные поимки ниже зелёные.
+Дверь 235 ищет читатель рядом с собой; next_id.sh уже развёрнут pinned-архивом scripts/.
+CACHE_SOSTAV и остатки reviewer Р-1/С-1…С-4 не менялись; для зелёной совместимости
+изменений состава вычисления не потребовалось. Production, контракты и CI вне правки.
+
+ДО: факт из задания (не собственный повтор; сообщённый сбой принят как ground truth).
+COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --repo .
+rc=2
+NOT_IMPLEMENTED: SUBJECT_UNAVAILABLE NOT_IMPLEMENTED: нет общей двери закрытия предмета: <корень>/tmp/cache239-…/controls/0/installation/scripts/check_closed_subject.sh
+Остальные режимы ДО в этом вызове не запускались.
+
+ПОСЛЕ: команды исполнены последовательно, /usr/bin/time -f 'TIMING <режим> seconds=%e rc=%x'.
+B = bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh
+COMMAND: B --repo .
+CASE first-write ok {"cold": 2, "cache_files": 1}
+CASE warm-read ok {"cold": 2, "second": 0}
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live ok {"cold": 2, "second": 0}
+CASE invalid-map ok {"cold": 2, "second": 1}
+CASE future-refs ok {"cold": 2, "second": 0}
+CASE foreign-future-refs ok {"cold": 2, "second": 0}
+CASE cache-empty ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 0
+TIMING repo seconds=327.37 rc=0
+
+COMMAND: B --model
+CASE first-write ok {"cold": 2, "cache_files": 1}
+CASE warm-read ok {"cold": 2, "second": 0}
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live ok {"cold": 2, "second": 0}
+CASE invalid-map ok {"cold": 2, "second": 1}
+CASE future-refs ok {"cold": 2, "second": 0}
+CASE foreign-future-refs ok {"cold": 2, "second": 0}
+CASE cache-empty ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 0
+TIMING model seconds=157.73 rc=0
+
+COMMAND: B --stabs
+CASE first-write ok {"cold": 2, "cache_files": 1}
+CASE warm-read ok {"cold": 2, "second": 0}
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live ok {"cold": 2, "second": 0}
+CASE invalid-map ok {"cold": 2, "second": 1}
+CASE future-refs ok {"cold": 2, "second": 0}
+CASE foreign-future-refs ok {"cold": 2, "second": 0}
+CASE cache-empty ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 0
+POIMAN blind-tree tree-change TREE_NOT_INVALIDATED
+POIMAN blind-tree history-change HISTORY_NOT_INVALIDATED
+NEIGHBOR blind-tree warm-read ok
+POIMAN beside-map first-write CACHE_IN_REPO
+NEIGHBOR beside-map uncached-policy ok
+POIMAN blind-object object-change OBJECT_NOT_INVALIDATED
+NEIGHBOR blind-object warm-read ok
+POIMAN blind-map map-change MAP_NOT_INVALIDATED
+POIMAN blind-map grammar-change MAP_NOT_INVALIDATED
+NEIGHBOR blind-map warm-read ok
+POIMAN no-write warm-read CACHE_NOT_READ
+NEIGHBOR no-write uncached-policy ok
+POIMAN no-read warm-read CACHE_NOT_READ
+NEIGHBOR no-read first-write ok
+POIMAN accept-empty cache-empty CORRUPT_CACHE_ACCEPTED
+POIMAN accept-empty cache-truncated CORRUPT_CACHE_ACCEPTED
+NEIGHBOR accept-empty warm-read ok
+POIMAN all-refs future-refs CACHE_NOT_READ
+POIMAN all-refs foreign-future-refs CACHE_NOT_READ
+NEIGHBOR all-refs history-change ok
+МУТАЦИИ 8 СВЯЗИ 12 ЖИВЫХ 0
+TIMING stabs seconds=330.15 rc=0
+
+COMMAND: B --catalog
+КЛЕТКИ 16 МУТАЦИИ 8 СВЯЗИ 12
+TIMING catalog seconds=0.03 rc=0
+COMMAND: VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck B --sintaksis
+СИНТАКСИС rc=0
+TIMING sintaksis seconds=0.05 rc=0
+Предметный stderr всех пяти режимов пуст; TIMING напечатан /usr/bin/time в stderr.
+
+COMMAND: python3 -B fixtures/workshop_project/kesh_karty_239/context.py
+ИСТОЧНИКИ 128 ПЕРЕСЕЧЕНИЯ 81
+TIMING context seconds=0.55 rc=0
+Дрейфа закреплённого census нет: source.json и контракт не регенерировались.
+COMMAND: bash scripts/check_ceilings.sh .
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 222 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+TIMING ceilings seconds=0.61 rc=0
+
+check_sdacha --run, pre_critic и соседние батареи не запускались по заданию.
+
+Сумма --repo/--model/--stabs/--catalog = 815.28 с; с --sintaksis = 815.33 с.
+Сумма пяти режимов на 592.67 с ниже сохранённого замера 1408 с (вес 1410 с):
+роста относительно него не наблюдалось. Это замер текущей станции, не причинная
+оценка ускорения и не гарантия CI; реестры/веса не менялись.
