@@ -1918,6 +1918,16 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
       paths="$(profile_paths "$REPO")" || return 2
       vbase="$(printf '%s\n' "$paths" | jq -er '.verdicts | select(type == "string" and length > 0)')" || return 2
       case "$vbase" in "$REPO"/*) vbase="${vbase#"$REPO/"}" ;; *) return 2 ;; esac
+      # [180 verdict-sessii-profil] Хвостовой `/` в workflowPaths.verdicts
+      # резолвер (next_id.sh project_paths_resolve) отдаёт как есть: без
+      # снятия каталог роли собирался бы как `<каталог>//critic`, и законный
+      # путь `<каталог>/critic/…` не совпал бы НИКОГДА — доказанный вердикт
+      # давал ложный obryv_bez_verdikta вместо verdikt_zakommiten/blok_sredy
+      # (Б-1 ревьюера 180). Нормализация та же, что у соседних читателей того
+      # же вывода резолвера (scripts/freeze_contract.sh:144,
+      # scripts/done_contract.sh:475, scripts/check_verdict_karta.sh:90 —
+      # приём `%/`).
+      vbase="${vbase%/}"
       ;;
   esac
   case "$3" in critic|critic-sol) dir=critic ;; reviewer) dir=review ;; adversary) dir=adversary ;; *) return 1 ;; esac

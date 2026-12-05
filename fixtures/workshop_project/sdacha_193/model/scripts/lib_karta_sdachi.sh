@@ -130,41 +130,115 @@ karta_predydushchij() { # N−1 именно источника строки, н
     printf '%s' "$nom"
 }
 
-karta_index() { # ROOT, путь предъявленного вердикта, его неизменённый текст
-    local root="$1" put="$2" tema commit f blob telo nom commits files
+karta_index() { # Модель 193 сохраняет фазовый ключ 204 и авторскую правку 181.
+    local root="$1" put="$2" tema rows nom blob telo
     karta_metadannye "$3"
     tema="$K193_TEMA"
     K193_POSLED_FAIL=''
     declare -gA K193_TEKST=() K193_BLOB=()
     [ -n "$tema" ] && [ "$K193_ROL" = critic ] || return 0
-    local -A videli=()
-    # Полная достижимая история, включая FAIL на упрощаемой стороне слияния.
-    commits="$(git -C "$root" rev-list --full-history HEAD -- "${put%/*}/")" || return 1
-    for commit in $commits; do
-        files="$(git -C "$root" ls-tree -r --name-only "$commit" -- "${put%/*}/")" || return 1
-        while IFS= read -r f; do
-            [[ "$f" == *.md ]] || continue
-            blob="$(git -C "$root" rev-parse "$commit:$f" 2>/dev/null)" || continue
-            [ -z "${videli[$blob]:-}" ] || continue
-            videli[$blob]=1
-            telo="$(git -C "$root" cat-file -p "$blob")" || return 1
-            karta_metadannye "$telo"
-            [ "$K193_TEMA" = "$tema" ] && [ "$K193_ROL" = critic ] \
-                && [ -n "$K193_VYZOV" ] || continue
-            nom="$K193_VYZOV"
-            if [ -n "${K193_BLOB[$nom]:-}" ] && [ "${K193_BLOB[$nom]}" != "$blob" ]; then
-                printf 'неоднозначный вызов %s' "$nom"; return 1
+    rows="$(python3 - "$root" "${put%/*}/" "$put" "$tema" <<'PY_INDEX_181'
+import re
+import subprocess
+import sys
+root, directory, current, topic = sys.argv[1:]
+def git(*args):
+    return subprocess.check_output(['git', '-C', root, *args])
+def ancestry(a, b):
+    rc = subprocess.run(['git', '-C', root, 'merge-base', '--is-ancestor', a, b], capture_output=True).returncode
+    if rc not in (0, 1):
+        raise RuntimeError('GIT_ANCESTRY')
+    return rc == 0
+def phase(name):
+    match = re.match(r'contracts-[0-9]+-v([0-9]+)', name.rsplit('/', 1)[-1])
+    return str(int(match[1])) if match else '1'
+paths, changes, authors, parent_counts = {}, {}, {}, {}
+history = git('log', '--reverse', '--topo-order', '--full-history', '-m',
+              '--no-renames', '--root', '--raw', '--no-abbrev', '-z',
+              '--format=%x00COMMIT181%x00%H%x00%P%x00%an%x00',
+              'HEAD', '--', directory)
+for record in history.split(b'\0COMMIT181\0')[1:]:
+    commit, parents, author, delta = record.split(b'\0', 3)
+    authors[commit] = author
+    parent_counts[commit] = max(1, len(parents.split()))
+    fields = iter(delta.split(b'\0'))
+    for field in fields:
+        if not field.lstrip(b'\n').startswith(b':'):
+            continue
+        meta = field.strip().split()
+        path = next(fields).decode()
+        if not path.endswith('.md') or phase(path) != phase(current):
+            continue
+        paths[path] = None
+        blob = meta[3].decode()
+        if meta[4] != b'D':
+            key = (commit, path, blob)
+            changes[key] = changes.get(key, 0) + 1
+origins = {}
+for (commit, path, blob), count in changes.items():
+    if count == parent_counts[commit]:
+        origins.setdefault(blob, []).append(commit)
+blobs = {}
+objects = git('rev-list', '--objects', '--full-history', 'HEAD', '--', *paths) if paths else b''
+seen = set()
+for record in objects.splitlines():
+    parts = record.split(b' ', 1)
+    if len(parts) != 2 or not parts[1].endswith(b'.md'):
+        continue
+    blob = parts[0].decode()
+    if blob in seen:
+        continue
+    seen.add(blob)
+    raw = git('cat-file', '-p', blob).decode()
+    records = [line for line in raw.splitlines() if line.startswith('СУД: ')]
+    fields = [part.strip() for line in records for part in line[5:].split(';')]
+    if 'предмет=' + topic not in fields or 'роль=critic' not in fields:
+        continue
+    call = next((re.match(r'вызов=([0-9]+)(?:[^0-9].*)?$', f) for f in fields if f.startswith('вызов=')), None)
+    if not call or int(call[1]) == 0:
+        continue
+    number = str(int(call[1]))
+    blobs.setdefault(number, {})[blob] = raw
+for number, group in blobs.items():
+    entries = list(group)
+    selected = entries[0]
+    if len(entries) > 1:
+        valid = len(entries) == 2
+        if valid:
+            a, b = entries
+            ca, cb = origins[a][0], origins[b][0]
+            author_a, author_b = authors[ca], authors[cb]
+            first_a, first_b = group[a].encode().split(b'\n', 1)[0], group[b].encode().split(b'\n', 1)[0]
+            objects_a = [s for s in group[a].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
+            objects_b = [s for s in group[b].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
+            valid = (author_a == author_b and first_a == first_b
+                     and len(objects_a) == len(objects_b) == 1 and objects_a == objects_b)
+            if valid and ancestry(ca, cb):
+                selected = b
+            elif valid and ancestry(cb, ca):
+                selected = a
+            else:
+                valid = False
+        if not valid:
+            print('неоднозначный вызов ' + number, end='')
+            sys.exit(1)
+    print(number + '\t' + selected)
+PY_INDEX_181
+)" || { printf '%s' "$rows"; return 1; }
+    while IFS=$'\t' read -r nom blob; do
+        [ -n "$nom" ] || continue
+        telo="$(git -C "$root" cat-file -p "$blob")" || return 1
+        # Публичный словарь индекса, доступный потребителям библиотеки.
+        # shellcheck disable=SC2034
+        K193_BLOB[$nom]="$blob"
+        K193_TEKST[$nom]="$telo"
+        if [ "${telo%%$'\n'*}" = FAIL ]; then
+            if [ "${#nom}" -gt "${#K193_POSLED_FAIL}" ] \
+                || { [ "${#nom}" -eq "${#K193_POSLED_FAIL}" ] && [[ "$nom" > "$K193_POSLED_FAIL" ]]; }; then
+                K193_POSLED_FAIL="$nom"
             fi
-            K193_BLOB[$nom]="$blob"
-            K193_TEKST[$nom]="$telo"
-            if [ "${telo%%$'\n'*}" = FAIL ]; then
-                if [ "${#nom}" -gt "${#K193_POSLED_FAIL}" ] \
-                    || { [ "${#nom}" -eq "${#K193_POSLED_FAIL}" ] && [[ "$nom" > "$K193_POSLED_FAIL" ]]; }; then
-                    K193_POSLED_FAIL="$nom"
-                fi
-            fi
-        done <<< "$files"
-    done
+        fi
+    done <<< "$rows"
 }
 
 karta_klass() { # класс, статус, стек пар вызов:класс; индекс уже в памяти

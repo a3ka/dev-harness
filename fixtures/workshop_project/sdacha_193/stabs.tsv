@@ -100,6 +100,9 @@ PATERN:REF-VSEGDA-CHISTO	scripts/lib_karta_sdachi.sh	r03
 PATERN:REF-BEZ-CIKLA	scripts/lib_karta_sdachi.sh	r05
 PATERN:REF-BEZ-NALICHIJA	scripts/lib_karta_sdachi.sh	r04
 PATERN:REF-BEZ-ODNOZNACHNOSTI	scripts/lib_karta_sdachi.sh	r06
+PATERN:REF-BEZ-ODNOZNACHNOSTI	scripts/lib_karta_sdachi.sh	r55
+PATERN:REF-VSEGDA-KOLLIZIJA	scripts/lib_karta_sdachi.sh	r58
+PATERN:REF-VSEGDA-KOLLIZIJA	scripts/lib_karta_sdachi.sh	r59
 PATERN:REF-OBJECT-KAK-REVIZIJA	scripts/lib_karta_sdachi.sh	r10
 PATERN:REF-PEREPISAT-OBJECT	scripts/lib_karta_sdachi.sh	r10
 PATERN:REF-BEZ-LAST-FAIL	scripts/check_sdacha.sh	r07

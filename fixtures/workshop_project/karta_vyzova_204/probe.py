@@ -24,8 +24,8 @@ MODEL = HERE / 'model/lib_karta_sdachi.sh'
 CONTRACT = 'contracts/777-toy.md'
 PREFIX = 'verdicts/critic/'
 KARTA_OK = 'КАРТА: 17/17 зелёный'
-PHASE_FILTER = '[ "$(karta_faza_puti "$f")" = "$faza" ] || continue'
-OBJECTS = 'objects="$(git -C "$root" rev-list --objects --full-history HEAD -- "${puti[@]}")" || return 1'
+PHASE_FILTER = 'if not in_phase(path):'
+OBJECTS = "git('rev-list', '--objects', '--full-history', 'HEAD', '--', *paths)"
 REAL197 = (
     ('contracts-197-v1-vyzov1-fail.md', '9c36edff260e4255eb820776353fdd92cb73a3a0'),
     ('contracts-197-v1-vyzov2-fail.md', 'cb931378894237877ade09d91f3de682de4bf0a9'),
@@ -38,23 +38,29 @@ REAL197 = (
 # Мутации меняют операции модели. Для каждой замены якорь ровно один.
 # Составная мутация переносит выбор фазы ПОСЛЕ дедупликации объектов git.
 MUTATIONS = {
-    'PATERN:BEZ-FAZY': ((PHASE_FILTER, ':'),),
-    'PATERN:PERVYJ-BLOB': (("printf 'неоднозначный вызов %s' \"$nom\"; return 1", 'continue'),),
-    'PATERN:PO-OBHODU': ((PHASE_FILTER, '[ "$(( ${#puti[@]} + 1 ))" = "$faza" ] || continue'),),
+    'PATERN:BEZ-FAZY': ((PHASE_FILTER, 'if False:'),),
+    'PATERN:PERVYJ-BLOB': (('selected = b', 'selected = a'), ('selected = a\n            else:', 'selected = b\n            else:')),
+    'PATERN:PO-OBHODU': ((PHASE_FILTER,
+        "if path != git('log', '-1', '--format=', '--name-only', 'HEAD', '--', directory).decode().strip():"),),
     'PATERN:IZ-SUD': ((PHASE_FILTER,
-        '[ "$(git -C "$root" cat-file -p "HEAD:$f" | sed -n \'s/^СУД:.*фаза=\\([^;]*\\);.*/\\1/p\')" = '
-        '"$(printf \'%s\\n\' "$3" | sed -n \'s/^СУД:.*фаза=\\([^;]*\\);.*/\\1/p\')" ] || continue'),),
+        "if re.search(r'фаза=([^;]+)', git('cat-file', '-p', 'HEAD:' + path).decode())[1] != re.search(r'фаза=([^;]+)', current_text)[1]:"),),
     'PATERN:BEZ-VERSII-0': (('local imja="${1##*/}" faza=1', 'local imja="${1##*/}" faza=0'),),
     'PATERN:POSLE-OBEKTOV': (
-        (OBJECTS, 'objects="$(git -C "$root" rev-list --objects --full-history HEAD -- "${put%/*}/")" || return 1'),
-        ('[ "$blob" != "$f" ] || continue', '[ "$blob" != "$f" ] || continue\n        ' + PHASE_FILTER),
+        (OBJECTS, "git('rev-list', '--objects', '--full-history', 'HEAD', '--', directory)"),
+        ("if len(parts) != 2 or not parts[1].endswith(b'.md'):",
+         "if len(parts) != 2 or not in_phase(parts[1].decode()):"),
     ),
     'PATERN:PERVAJA-CIFRA': (("printf '%s' \"$faza\"", "printf '%s' \"${faza:0:1}\""),),
     'PATERN:CUT-C1': (("printf '%s' \"$faza\"", "printf '%s' \"$faza\" | cut -c1"),),
-    'PATERN:REGEX-ODNA-CIFRA': (('contracts-[0-9]+-v([0-9]+)', 'contracts-[0-9]+-v([0-9])'),),
+    'PATERN:REGEX-ODNA-CIFRA': (
+        ('^contracts-[0-9]+-v([0-9]+)', '^contracts-[0-9]+-v([0-9])'),
+        ("re.match(r'contracts-[0-9]+-v([0-9]+)'", "re.match(r'contracts-[0-9]+-v([0-9])'"),
+    ),
     # Б-1 Rev204 v1: обход имён без -m не видит файлов, добавленных в самом
     # merge-коммите; различается только merge-миром m1.
-    'PATERN:BEZ-M': (('--full-history -m HEAD', '--full-history HEAD'),),
+    'PATERN:BEZ-M': (("'--full-history', '-m',", "'--full-history',"),),
+    'PATERN:POZDNJ-BEZ-USLOVIJ': (('if not valid:', 'if False:'),),
+    'PATERN:VSEGDA-KOLLIZIJA': (('valid = len(entries) == 2', 'valid = False'),),
 }
 
 
@@ -129,6 +135,8 @@ class Cell:
     # Б-1 Rev204 v1: (путь постороннего файла стороны, данные, путь FAIL, данные)
     # — FAIL фазы живёт только в самом merge-коммите, не в родителях.
     merge_fail: tuple = ()
+    other_author: bool = False
+    split_history: bool = False
 
 
 def cells(real197):
@@ -151,8 +159,25 @@ def cells(real197):
               (v3, verdict('1', note='третья фаза')))),
         Cell('b1-dva-bloba-v-faze', 'sdacha', cur1, verdict('2'),
              ((v1, verdict('1', note='первый blob')),
-              (p('contracts-777-v1-drugoj.md'), verdict('1', note='другой blob'))),
+              (p('contracts-777-v1-drugoj.md'), verdict('1', 'FAIL', note='другой blob'))),
              rc=1, output='ОТКАЗ: последний FAIL: неоднозначный вызов 1'),
+        Cell('b2-pozdnij-blob-dopustim', 'sdacha', cur1, verdict('2'),
+             ((v1, verdict('1', note='первый blob')),
+              (p('contracts-777-v1-drugoj.md'), verdict('1', note='другой blob')))),
+        Cell('b3-drugoj-avtor', 'sdacha', cur1, verdict('2'),
+             ((v1, verdict('1', note='первый blob')),
+              (p('contracts-777-v1-drugoj.md'), verdict('1', note='другой blob'))),
+             rc=1, output='ОТКАЗ: последний FAIL: неоднозначный вызов 1',
+             other_author=True),
+        Cell('b4-ne-potomok', 'sdacha', cur1, verdict('2'),
+             ((v1, verdict('1', note='первый blob')),
+              (p('contracts-777-v1-drugoj.md'), verdict('1', note='другой blob'))),
+             rc=1, output='ОТКАЗ: последний FAIL: неоднозначный вызов 1',
+             split_history=True),
+        Cell('b5-pozdnij-fail-istochnik', 'sdacha', cur1, verdict('2'),
+             ((v1, verdict('1', 'FAIL', {5: 'блок — вход: ранний блок'})),
+              (p('contracts-777-v1-drugoj.md'),
+               verdict('1', 'FAIL', {9: 'блок — вход: поздний блок'}))), (9,)),
         Cell('v1-fail-tolko-svoej-fazy', 'sdacha', cur1, verdict('2'),
              ((v1, verdict('1', 'FAIL', {5: 'блок — вход: свой FAIL'})),
               (p('contracts-777-v2-call-09.md'),
@@ -163,8 +188,12 @@ def cells(real197):
              rc=1, output='ОТКАЗ: блок К-05 предыдущего вердикта не закрыт в «## Дельта»'),
         Cell('g1-bez-versii-kak-v1', 'sdacha', cur1, verdict('2'),
              ((p('contracts-777-krug1.md'), verdict('1', note='без версии')),
-              (v1, verdict('1', phase='контракт v+1 (до заморозки v2)', note='явная v1'))),
+              (v1, verdict('1', phase='контракт v+1 (до заморозки v2)', note='явная v1').replace(
+                  b'OBJECT=' + b'a' * 40, b'OBJECT=' + b'b' * 40))),
              rc=1, output='ОТКАЗ: последний FAIL: неоднозначный вызов 1'),
+        Cell('g4-bez-versii-pozdnij-dopustim', 'sdacha', cur1, verdict('2'),
+             ((p('contracts-777-krug1.md'), verdict('1', note='без версии')),
+              (v1, verdict('1', phase='контракт v+1 (до заморозки v2)', note='явная v1')))),
         Cell('g2-bez-versii-i-v2', 'sdacha', p('contracts-777-krug1-fail.md'),
              verdict('1', 'FAIL', {9: 'блок — вход: исторический FAIL'}),
              ((v2, verdict('1', note='вторая фаза')),), (9,)),
@@ -181,8 +210,11 @@ def cells(real197):
               (p('contracts-888-v1-drugoj.md'), verdict('1', theme='888')))),
         Cell('f4-vedushchie-nuli', 'sdacha', cur1, verdict('2'),
              ((p('contracts-777-v01.md'), verdict('1', note='v01')),
-              (v1, verdict('1', note='v1'))),
+              (v1, verdict('1', note='v1').replace(b'OBJECT=' + b'a' * 40, b'OBJECT=' + b'b' * 40))),
              rc=1, output='ОТКАЗ: последний FAIL: неоднозначный вызов 1'),
+        Cell('f10-nuli-pozdnij-dopustim', 'sdacha', cur1, verdict('2'),
+             ((p('contracts-777-v01.md'), verdict('1', note='v01')),
+              (v1, verdict('1', note='v1')))),
         Cell('f5-nechislo-ne-vyzov', 'sdacha', cur1, verdict('2'),
              ((p('contracts-777-v1-nechislo.md'), verdict('ОДИН узкий')),
               (v1, verdict('1', 'FAIL', {5: 'блок — вход: свой FAIL'}))), (5,)),
@@ -261,10 +293,18 @@ def observe(cell, deps, library, scratch):
         git(root, 'init', '-q', '-b', 'main')
         git(root, 'add', '-A')
         git(root, 'commit', '-qm', '204: чистый мир')
-        for path, data in cell.history:
+        base = git(root, 'rev-parse', 'HEAD').decode().strip()
+        for index, (path, data) in enumerate(cell.history):
+            if cell.split_history and index == 1:
+                git(root, 'checkout', '-qb', 'side', base)
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_bytes(data)
             git(root, 'add', '-A')
-            git(root, 'commit', '--allow-empty', '-qm', '204: исторический артефакт')
+            identity = ('-c', 'user.name=reviewer') if cell.other_author and index == 1 else ()
+            git(root, *identity, 'commit', '--allow-empty', '-qm', '204: исторический артефакт')
+        if cell.split_history:
+            git(root, 'checkout', '-q', 'main')
+            git(root, 'merge', '--no-ff', '-qm', '204: несравнимые редакции', 'side')
         if cell.merge_fail:
             side_file, side_data, fail_path, fail_data = cell.merge_fail
             # Б-1 Rev204 v1: мир строится только git-ом — сторона с посторонним
@@ -323,8 +363,12 @@ def mutant_expected(name, cell):
         return {
             'm1-fail-v-samom-merge': (0, green_sheet()),
         }[cell.name]
-    if name in ('PATERN:PERVYJ-BLOB', 'PATERN:IZ-SUD'):
-        return 0, green_sheet()
+    if name == 'PATERN:PERVYJ-BLOB':
+        return 1, 'ОТКАЗ: блок К-05 предыдущего вердикта не закрыт в «## Дельта»'
+    if name in ('PATERN:IZ-SUD', 'PATERN:POZDNJ-BEZ-USLOVIJ'):
+        return 0, green_sheet(cell.closed)
+    if name == 'PATERN:VSEGDA-KOLLIZIJA':
+        return 1, 'ОТКАЗ: последний FAIL: неоднозначный вызов 1'
     if name == 'PATERN:BEZ-VERSII-0':
         return 1, 'ОТКАЗ: предыдущий вердикт: отсутствует вызов 1 (К-02)'
     if name in ('PATERN:PERVAJA-CIFRA', 'PATERN:CUT-C1'):
