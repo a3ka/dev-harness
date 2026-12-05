@@ -1,7 +1,7 @@
 # Мутация<TAB>различающая клетка. Н-39: привязки только здесь и в probe.py.
 # BEZ-FAZY предъявляется отдельно на слиянии номеров, последнем FAIL и ссылке.
 PATERN:BEZ-FAZY	a1-tri-fazy-sdacha
-PATERN:PERVYJ-BLOB	b1-dva-bloba-v-faze
+PATERN:PERVYJ-BLOB	b5-pozdnij-fail-istochnik
 PATERN:BEZ-FAZY	v1-fail-tolko-svoej-fazy
 PATERN:PO-OBHODU	c1-porjadok-ne-faza
 PATERN:IZ-SUD	g1-bez-versii-kak-v1
@@ -12,3 +12,12 @@ PATERN:CUT-C1	v10-otdelno-ot-v1
 PATERN:REGEX-ODNA-CIFRA	f4-vedushchie-nuli
 PATERN:POSLE-OBEKTOV	h1-odin-blob-dve-fazy
 PATERN:BEZ-M	m1-fail-v-samom-merge
+# 181 М1: каждый отрицательный сосед нарушает ровно одно условие допуска.
+PATERN:POZDNJ-BEZ-USLOVIJ	b1-dva-bloba-v-faze
+PATERN:POZDNJ-BEZ-USLOVIJ	g1-bez-versii-kak-v1
+PATERN:POZDNJ-BEZ-USLOVIJ	f4-vedushchie-nuli
+PATERN:POZDNJ-BEZ-USLOVIJ	b3-drugoj-avtor
+PATERN:POZDNJ-BEZ-USLOVIJ	b4-ne-potomok
+PATERN:VSEGDA-KOLLIZIJA	b2-pozdnij-blob-dopustim
+PATERN:VSEGDA-KOLLIZIJA	g4-bez-versii-pozdnij-dopustim
+PATERN:VSEGDA-KOLLIZIJA	f10-nuli-pozdnij-dopustim
