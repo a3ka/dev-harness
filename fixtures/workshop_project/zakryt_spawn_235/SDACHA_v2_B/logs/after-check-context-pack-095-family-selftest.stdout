@@ -1,0 +1,86 @@
+— стаб s1 ПОЙМАН клеткой red_pravila_proekta_ne_harsa.sh
+— стаб s2 ПОЙМАН клеткой red_manifest_razreshaetsja.sh
+— стаб s3 ПОЙМАН клеткой red_poteryannaja_ssylka_tochna.sh
+— стаб s4 ПОЙМАН клеткой red_roli_menjajut_vydachu.sh
+— стаб s5 ПОЙМАН клеткой red_zony_iz_frozen_blobs.sh
+— стаб s6 ПОЙМАН клеткой red_rezhim_do_zamorozki.sh
+— стаб s7 ПОЙМАН клеткой red_revjer_poluchaet_vydannoe.sh
+— стаб s8 ПОЙМАН клеткой red_svidetelstvo_modeli.sh
+— стаб s9 ПОЙМАН клеткой red_bjudzhet_vklejki.sh
+— стаб s10 ПОЙМАН клеткой red_uroki_po_oblasti.sh
+— стаб s11 ПОЙМАН клеткой red_proishozhdenie_fragmentov.sh
+— стаб s12 ПОЙМАН клеткой red_orch_brief_starter.sh
+— стаб s13 ПОЙМАН клеткой red_kontekst_doslovno.sh
+— стаб s14 ПОЙМАН клеткой red_profil_dva_sloja.sh
+— стаб s15 ПОЙМАН клеткой red_dver_spawn_manifest.sh
+— стаб s16 ПОЙМАН клеткой red_uroki_po_oblasti.sh
+— стаб s17 ПОЙМАН клеткой red_revjer_poluchaet_vydannoe.sh
+— стаб s18 ПОЙМАН клеткой red_orch_brief_starter.sh
+— стаб s19 ПОЙМАН клеткой red_orch_brief_karta_legacy.sh
+— стаб s20 ПОЙМАН клеткой red_orch_brief_bounded_work.sh
+— стаб s21 ПОЙМАН клеткой red_orch_brief_bounded_work.sh
+— стаб s29 ПОЙМАН клеткой red_orch_brief_bounded_work.sh
+— стаб s30 ПОЙМАН клеткой red_orch_brief_rabota_bez_plana.sh
+— стаб s31 ПОЙМАН клеткой red_orch_brief_rabota_bez_plana.sh
+— стаб s32 ПОЙМАН клеткой red_orch_brief_rabota_bez_plana.sh
+— стаб s40 ПОЙМАН клеткой red_naznachennaja_specializacija.sh
+— стаб s41 ПОЙМАН клеткой red_naznachennaja_specializacija.sh
+— стаб s42 ПОЙМАН клеткой red_naznachennaja_specializacija.sh
+— стаб s43 ПОЙМАН клеткой red_rezhim_do_zamorozki.sh
+— стаб s44 ПОЙМАН клеткой red_naznachennaja_specializacija.sh
+— стаб s45 ПОЙМАН клеткой red_orch_brief_bounded_work.sh
+— стаб B4-S1 ПОЙМАН клеткой red_pack_maxbytes.sh
+— стаб B4-S2 ПОЙМАН клеткой red_pack_maxbytes.sh
+— стаб B4-S3 ПОЙМАН клеткой red_pack_maxbytes_brief.sh
+— стаб B4-S4 ПОЙМАН клеткой red_pack_maxbytes_values.sh
+— стаб B4-S5 ПОЙМАН клеткой red_pack_maxbytes_values.sh
+— стаб B4-S6 ПОЙМАН клеткой red_pack_maxbytes.sh
+— стаб B4-S7 ПОЙМАН клеткой red_pack_maxbytes_boundary.sh
+— стаб B4-S8 ПОЙМАН клеткой red_pack_maxbytes_merged.sh
+— стаб B4-S9 ПОЙМАН клеткой red_pack_maxbytes_bez_preduprezhdenija.sh
+STABS 095: CAUGHT=40 LIVE=0
+ИТОГ стаб-пак 095: rc=0
+— battery_stubs.sh: rc=0
+— red_bjudzhet_vklejki.sh: rc=0
+— red_dver_spawn_manifest.sh: rc=0
+— red_kontekst_doslovno.sh: rc=0
+— red_manifest_razreshaetsja.sh: rc=0
+— red_naznachennaja_specializacija.sh: rc=0
+— red_orch_brief_bounded_work.sh: rc=0
+— red_orch_brief_karta_legacy.sh: rc=0
+— red_orch_brief_rabota_bez_plana.sh: rc=0
+— red_orch_brief_starter.sh: rc=0
+B4 raised VK=103346 MAX=130000; default/explicit40000 refused
+— red_pack_maxbytes.sh: rc=0
+B4 известный pack.maxBytes без предупреждения; merged несёт кап; rc 0
+— red_pack_maxbytes_bez_preduprezhdenija.sh: rc=0
+B4 boundary VK=40000 accepted; VK=40001 refused
+B4 boundary VK=130000 accepted; VK=130001 refused
+— red_pack_maxbytes_boundary.sh: rc=0
+B4 brief VK=72608 full WORK; MAX=40000/60000 truncation at MAX-200
+— red_pack_maxbytes_brief.sh: rc=0
+B4 merged pack.value только maxBytes; предупреждение одно; rc 0
+— red_pack_maxbytes_merged.sh: rc=0
+B4 value "130000" refused; valid repeat accepted
+B4 value 130000.5 refused; valid repeat accepted
+B4 value 1e5 refused; valid repeat accepted
+B4 value 0 refused; valid repeat accepted
+B4 value -1 refused; valid repeat accepted
+B4 value 30000 refused; valid repeat accepted
+B4 value 39999 refused; valid repeat accepted
+B4 value 1000001 refused; valid repeat accepted
+B4 value "" refused; valid repeat accepted
+B4 value null refused; valid repeat accepted
+B4 values unknown key warned (M-0) and pack issued by declared cap; absent/empty-pack default; upper bound accepted
+— red_pack_maxbytes_values.sh: rc=0
+— red_poteryannaja_ssylka_tochna.sh: rc=0
+— red_pravila_proekta_ne_harsa.sh: rc=0
+— red_profil_dva_sloja.sh: rc=0
+— red_proishozhdenie_fragmentov.sh: rc=0
+— red_revjer_poluchaet_vydannoe.sh: rc=0
+— red_rezhim_do_zamorozki.sh: rc=0
+— red_roli_menjajut_vydachu.sh: rc=0
+— red_svidetelstvo_modeli.sh: rc=0
+— red_uroki_po_oblasti.sh: rc=0
+— red_zony_iz_frozen_blobs.sh: rc=0
+ИТОГ 095: rc=0
