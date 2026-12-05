@@ -1,6 +1,6 @@
 # СДАЧА 239 — кеш карты в --sudit
 
-Это red-before: production не изменён. BASE=a84e8409ea1211b4fcf5f552b845410265cdc682. Все миры имеют отдельный .git, внешний относительно repo state и установку рядом; ни живой state, ни WORKTREE доставки не используются. Модель меняет только fixture-копию найденного пути, настоящий parser/registry/Git не подменены. Свидетель exec — внешний strace, не текст HIT. Ожидания rc/потоков/байтов/ledger сохранены в памяти до вызова. Контракт замораживает инварианты, связи и соседи — build.py.
+Лист после реализации 239: production — scripts/zamok_predmeta.sh, scripts/lib_klass_nahodki.py; red-before зафиксирован в истории предыдущей версии листа. BASE=a84e8409ea1211b4fcf5f552b845410265cdc682. Все миры имеют отдельный .git, внешний относительно repo state и установку рядом; ни живой state, ни WORKTREE доставки не используются. Модель меняет только fixture-копию найденного пути, настоящий parser/registry/Git не подменены. Свидетель exec — внешний strace, не текст HIT. Ожидания rc/потоков/байтов/ledger сохранены в памяти до вызова. Контракт замораживает инварианты, связи и соседи — build.py.
 
 ## Двери
 
@@ -9,7 +9,7 @@
 - Syntax · bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --sintaksis · 0 · 0
 - Model · bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --model · 0 · 0
 - Mutations · bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --repo . · 0 · 0
 - Context · fixtures/workshop_project/kesh_karty_239/context.py · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/239-kesh-karty-sudit.md · 0 · 0

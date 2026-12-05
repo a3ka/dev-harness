@@ -288,11 +288,13 @@ skip() { printf 'NOT_IMPLEMENTED: %s\n' "$1" >&2; exit 2; }
 # повтором класса, что его снимает) живёт ОДИН раз — в
 # scripts/lib_klass_nahodki.py; здесь только вызов шва. Шва в этой установке
 # нет — class-check в этой установке не стоит: спавн идёт дальше.
+# Четвёртый аргумент — OBJECT задания судьи: часть ключа кеша карты
+# (контракт 239, И2). Пустой OBJECT — прежняя семантика helper'а (И1).
 klass171() {
   local seam
   seam="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_klass_nahodki.py" || return 0
   [ -f "$seam" ] || return 0
-  python3 "$seam" --repo "$1" --sostojanie "$2" --role "$3"
+  python3 "$seam" --repo "$1" --sostojanie "$2" --role "$3" --object "${4:-}"
 }
 
 # ── v8: предупреждение с записью и общая строка владельца ──────────────────
@@ -1434,7 +1436,7 @@ sudit() {
 
   # проход 1: грамматика всех gated items; НИ ОДНОЙ записи до полного решения
   GATED=''
-  local i=0 agent name task in_w in_j s sv p wt br o obj klass rol r
+  local i=0 agent name task in_w in_j s sv p wt br o obj obj171 klass rol r
   local pov psv2 prol2 pobj2
   local transfer P_JSON P_WT P_BRANCH P_OBJECT P_FROZEN risk_repo
   local kl_bootstrap kl_frozen
@@ -1471,7 +1473,14 @@ sudit() {
     # веткой не считается (172) и отказом класса не блокируется.
     if [ "$in_j" -eq 1 ]; then
       case "$agent" in
-        critic|adversary|reviewer) klass171 "$REPO" "$SOST" "$agent" || exit "$?" ;;
+        critic|adversary|reviewer)
+          # OBJECT судьи — часть ключа кеша карты (контракт 239, И2). OBJECT
+          # вне грамматики — пусто: helper'у достаётся прежняя семантика без
+          # кеша (И1), а отказ по грамматике OBJECT остаётся прежним — он
+          # предъявляется ниже, в ветке суда, и порядок отказов не меняется.
+          obj171="$(object_iz "$task")"
+          case "$obj171" in ok:*) obj171="${obj171#ok:}" ;; *) obj171='' ;; esac
+          klass171 "$REPO" "$SOST" "$agent" "$obj171" || exit "$?" ;;
       esac
     fi
     if [ "$in_w" -eq 1 ]; then
