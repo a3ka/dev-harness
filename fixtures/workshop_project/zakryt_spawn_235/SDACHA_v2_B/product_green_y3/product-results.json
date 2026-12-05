@@ -1,0 +1,63 @@
+[
+  {
+    "key": "repo",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 0,
+    "seconds": 471.763,
+    "stdout": "repo.stdout",
+    "stderr": "repo.stderr"
+  },
+  {
+    "key": "model",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "seconds": 422.641,
+    "stdout": "model.stdout",
+    "stderr": "model.stderr"
+  },
+  {
+    "key": "stabs",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "seconds": 562.133,
+    "stdout": "stabs.stdout",
+    "stderr": "stabs.stderr"
+  },
+  {
+    "key": "catalog",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "seconds": 0.054,
+    "stdout": "catalog.stdout",
+    "stderr": "catalog.stderr"
+  },
+  {
+    "key": "sintaksis",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "seconds": 0.147,
+    "stdout": "sintaksis.stdout",
+    "stderr": "sintaksis.stderr"
+  }
+]

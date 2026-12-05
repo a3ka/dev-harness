@@ -1,0 +1,16 @@
+[
+  {
+    "key": "sdacha",
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/235-zakryt-spawn.md",
+      "--run"
+    ],
+    "rc": 1,
+    "seconds": 1800.379,
+    "stdout": "sdacha.stdout",
+    "stderr": "sdacha.stderr"
+  }
+]
