@@ -3852,77 +3852,77 @@
     ]
   },
   {
-    "tag": "frozen/contracts/171/2",
-    "commit": "8ff687931a6ea3ededad7ef46a5ca23e7350d871",
+    "tag": "frozen/contracts/171/3",
+    "commit": "56ddb28efb06e92f9f1ec77ecfef378d1de0580f",
     "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md",
-    "sha256": "7b58b72b15daf09211988647ba2d52f6bbf716af5744599fcbb80e7315d2d5d4",
+    "sha256": "d632c50f98426846ef8717385f48c4ff2f24e33c0b939f9cf6c08298a35b2b51",
     "zones": [
       "ЗОНА implementer: scripts/lib_klass_nahodki.py scripts/pre_critic.sh scripts/pre_judge.sh scripts/zamok_predmeta.sh scripts/profile_resolver.sh ops/server/user/orch-tablo registry/harness-project.json roles/orchestrator.md .omp/agents/orchestrator.md",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 28,
+        "line": 29,
         "text": "Один вариант: **два механизма**, общий class-check существующих дверей и расчёт отставания существующего табло. `scripts/lib_klass_nahodki.py` — общий helper, не daemon/индекс/подсистема. Источник — существующие START и committed-карты, не новая БД. Запрет всех новых содержательных судов при незакрытом повторе нужен потому, что класс будущей находки без классификатора неизвестен."
       },
       {
-        "line": 30,
+        "line": 31,
         "text": "**Одна строка учёта класса:** `ОДИН-КЛАСС: <JSON>` в committed-вердикте arbiter под профильным `workflowPaths.verdicts/arbitration/`. Только поля scope/repoId/class/verdicts, схема RECORD reference. Это единственная новая запись, не дублируется в ledger/реестре. scope = SHA256 UTF-8 realpath SOST из живого контекста замка; новое имя holder/OBJECT его не меняет. Отдельная ведущая сессия имеет свой SOST. JSON содержит два SHA учитываемых FAIL разных предметов. Арбитраж снимает только этот отказ, не даёт accept/санкцию D11."
       },
       {
-        "line": 37,
+        "line": 38,
         "text": "2. Незакрытый повтор → helper, pre_critic с `--sostojanie`, prepare и --sudit отказывают новым critic/adversary/reviewer во всех предметах scope **до START/замков**, rc 1, точная самостоятельная строка `ОТКАЗ: ODIN_KLASS К-06` (несколько ключей — сортировка, запятая). Ledger/HEAD неизменны. Arbiter и рабочие роли не блокируются. В prepare новый `--role` (штатный алфавит, default critic) открывает arbiter. Standalone pre_critic без state проверяет форму, не разрешает живой спавн: обязательный --sudit остаётся последней дверью."
       },
       {
-        "line": 38,
+        "line": 39,
         "text": "3. Одна committed-запись **автора arbiter** с буквальными scope/repoId/class и двумя SHA действительных FAIL разных subjectId снимает отказ этого класса до конца scope. Порядок SHA неважен. Чужие автор/класс/scope/доказательства, незакоммиченный текст, SANKCIJA/SLOVO не снимают его. Новый FAIL того же предмета не стирает старые доказательства. Содержание устранения причины cognitive-only, ловцы arbiter/reviewer."
       },
       {
-        "line": 42,
+        "line": 43,
         "text": "7. **Политика исторических карт.** «Карта вне грамматики» — отказ штатного `karta_proverit` по содержимому committed-карты, включая карту с нулём строк (`- К-…`), ссылку на отсутствующий вызов, расширенный статус `чисто по …` и фразу вместо статуса. Такая карта пропускается **целиком**, ни один её класс не угадывается и не учитывается (в том числе строки `блок` до ошибки). На месте пропуска, до обработки следующей карты и до итогового ODIN_KLASS, helper пишет в stderr самостоятельную строку `ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED <JSON>\\n`. JSON — UTF-8, ровно поля `commit`, `path`, `reason` в этом порядке, компактные разделители `,`/`:`, без ASCII-экранирования Unicode; значения — полный SHA коммита, repo-relative путь и stdout штатного парсера после `strip()`. Переводы строк/кавычки в значениях экранируются JSON, запись остаётся одной строкой. На каждую пропущенную пару коммит/путь — своё предупреждение. Из-за пропуска stdout и итоговый rc не меняются: без иного повтора rc 0/stdout пуст; при действительном повторе по остальным картам rc 1 и прежняя строка `ОТКАЗ: ODIN_KLASS …` после предупреждений. Это не амнистия ошибок И4 и не изменение грамматики 193/204; arbiter по-прежнему rc 0 без обхода карт и предупреждений."
       },
       {
-        "line": 52,
+        "line": 53,
         "text": "- Честный контроль `W --model` → rc 0, KRASNYE=0: повтор/неповтор, роли, repo/session, профильный путь проекта, верный/ложный арбитраж, три настоящих входа, Git-порог. prepare-arbiter доказывает продолжение до прежней VETKA_NET_LOKALNO, не полный lifecycle prepare."
       },
       {
-        "line": 53,
+        "line": 54,
         "text": "- Обманные операции `W --stabs` → rc 0, ZHIVYH=0, отдельное предъявление каждой связи и точная RESULT_RC/RESULT_DIAG/RESULT_STDOUT. Честные пары: один предмет/чисто/accept/другая сессия/arbiter/верная запись/равенство порогу."
       },
       {
-        "line": 58,
+        "line": 59,
         "text": "- До done: установленное ядро в станции/mob/back/agent; повтор двух одноразовых предметов → отказ critic/reviewer; arbiter → одна committed-запись → снят только ODIN_KLASS; свой порог табло и обновление после done. Orchestrator прикладывает команды/rc/START/commit к review. Локальная модель не выдаётся за этот rollout."
       },
       {
-        "line": 59,
+        "line": 60,
         "text": "- Кандидат v2 перед установкой: на копиях ledger обеих станций выполнить команды ниже; итоговая готовность — helper всех ролей rc 0 на обеих копиях, адресные предупреждения вместо KARTA_INVALID. Промежуточный rc 1 `ODIN_KLASS` допустим, требует одного arbiter по двум committed FAIL, а не нового critic; rc 2 недопустим. Копия имеет другой realpath/scope: её результат не доказывает снятие отказа записью для живой станции. Перед cutover orchestrator отдельно сверяет кандидата readonly на настоящем scope, без ротации/редактирования ledger."
       },
       {
-        "line": 70,
+        "line": 71,
         "text": "python3 \"$K/scripts/lib_klass_nahodki.py\" --repo \"$K\" --sostojanie \"$T/state-station2\" --role arbiter"
       },
       {
-        "line": 74,
+        "line": 75,
         "text": "python3 \"$K/scripts/lib_klass_nahodki.py\" --repo \"$K\" --sostojanie \"$T/state-station1\" --role arbiter"
       },
       {
-        "line": 83,
+        "line": 84,
         "text": "- От случайной амнистии чужой строкой: JSON Schema и committed-запись arbiter с доказательствами."
       },
       {
-        "line": 87,
+        "line": 88,
         "text": "- От неверной классификации судьёй/необязательной отсутствующей карты: cognitive-only; ловцы 192/193, reviewer/arbiter."
       },
       {
-        "line": 281,
+        "line": 285,
         "text": "- setting Установка ядра/приёмка четырёх сессий и согласование старого закрытия 171 — orchestrator/владелец, не правка реестра этой копией."
       },
       {
-        "line": 283,
+        "line": 287,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 287,
+        "line": 291,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: class-check и табло — механика, role-канал — вызов арбитра/обновление после done. Доставка нормы штатной генерацией не доказывает поведение LLM."
       }
     ]
