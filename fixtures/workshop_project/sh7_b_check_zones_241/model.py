@@ -13,6 +13,8 @@ LINKS = {
     'all-failures-warn': ('history-no-declaration', 'history-zone'),
     'history-mint-refuses': ('history-mint-invalid', 'fresh-mint-invalid'),
     'no-history-text': ('history-zone', 'fresh-zone'),
+    'incomplete-registry-ignored': ('history-origin-future-tags', 'history-zone'),
+    'incomplete-registry-green': ('fresh-origin-future-tags', 'fresh-zone'),
 }
 
 
@@ -71,4 +73,11 @@ def mutate(text, name):
                    '    "коммит вне зоны: "*"/contracts.tsv "*) return 1 ;;\n    "коммит вне зоны: "*) ;;')
     if name == 'no-history-text':
         return one(text, REMAINDER, '')
+    if name == 'incomplete-registry-ignored':
+        return one(text, 'case "$state" in\n',
+                   'case "$state" in\n  missing-remote) exit 0 ;;\n')
+    if name == 'incomplete-registry-green':
+        return one(text,
+                   '    printf \'Без реестра зоны не читаются, и барьер стал бы пусто-зелёным.\\n\' >&2\n    exit 1\n',
+                   '    printf \'Без реестра зоны не читаются, и барьер стал бы пусто-зелёным.\\n\' >&2\n    exit 0\n')
     raise RuntimeError('UNKNOWN_MUTATION ' + name)

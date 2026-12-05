@@ -10,6 +10,7 @@ ROOT = HERE.parents[2]
 CONTRACT = 'contracts/241-sh7-b-check-zones-istorija.md'
 RUNNER = 'fixtures/workshop_project/sh7_b_check_zones_241/red_sh7_b_241.sh'
 CHECKS = [
+    ('origin-transition', ['bash', RUNNER, '--origin-transition'], 0),
     ('catalog', ['bash', RUNNER, '--catalog'], 0),
     ('syntax', ['bash', RUNNER, '--sintaksis'], 0),
     ('model', ['bash', RUNNER, '--model'], 0),

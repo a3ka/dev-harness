@@ -20,10 +20,12 @@ CASES = (
     'history-zone', 'history-zone-other-values', 'mixed-zone',
     'history-mint-invalid', 'fresh-mint-invalid', 'registry-missing',
     'history-no-declaration', 'unknown-origin', 'stale-tracking-ref',
+    'history-origin-future-tags', 'fresh-origin-future-tags',
     'history-incr', 'history-future-tags', 'fresh-future-tags',
 )
 HISTORY = {'history-zone', 'history-zone-other-values', 'mixed-zone',
            'history-mint-invalid', 'history-incr', 'history-future-tags'}
+ORIGIN_FUTURE = {'history-origin-future-tags', 'fresh-origin-future-tags'}
 WARNING_PREFIX = model.PREFIX.encode()
 WARNING_REMAINDER = model.REMAINDER.encode()
 
@@ -113,7 +115,7 @@ def world(base, case):
         else:
             put(root, forbidden, 'outside\n')
             history_sha = commit(root, 'outside zone', author)
-        if case in HISTORY:
+        if case in HISTORY or case == 'history-origin-future-tags':
             git(root, 'push', '-q', 'origin', 'HEAD:refs/heads/main')
         if case in ('fresh-parent-zone', 'mixed-zone'):
             put(root, allowed, 'fresh allowed\n')
@@ -169,7 +171,26 @@ def expected(case, old, historical):
         raise RuntimeError('INVALID_REGISTRY_CONTROL')
     if case == 'history-no-declaration' and rc != 1:
         raise RuntimeError('INVALID_DECLARATION_CONTROL')
+    if case in ORIGIN_FUTURE and (rc != 1 or b'missing-remote' not in stderr):
+        raise RuntimeError('INVALID_INCOMPLETE_REGISTRY_CONTROL ' + case)
     return rc, stdout, stderr
+
+
+def future_tags(tools, root, publish):
+    """Create conformant later snapshots without changing the judged world's refs."""
+    git(tools, 'init', '-q', '-b', 'main')
+    put(tools, '.gitignore', '*\n')
+    for path in (root / 'contracts').glob('*.md'):
+        put(tools, 'contracts/' + path.name, path.read_text())
+    put(tools, 'contracts/777-world.md',
+        '# Другой контракт\n\nЗОНА agent-z: src/foreign.txt\n')
+    git(tools, 'add', '-f', '.gitignore', 'contracts')
+    git(tools, 'commit', '-q', '--allow-empty', '-m', 'later installation snapshots')
+    for tag in ('frozen/contracts/001/2', 'frozen/contracts/777/1'):
+        git(tools, 'tag', '-f', '-a', tag, '-m', 'later frozen snapshot')
+        if publish:
+            git(tools, 'push', '-q', git(root, 'remote', 'get-url', 'origin'),
+                'refs/tags/' + tag)
 
 
 def exercise(base, tools, text, cases):
@@ -184,7 +205,22 @@ def exercise(base, tools, text, cases):
         root, historical, args = world(cell, case)
         subject.write_bytes(baseline.stdout)
         old = run(['bash', subject, *args, root], cwd=root)
-        # --incr may advance cache: restore the input, not its post-subject state.
+        first = None
+        if case in ORIGIN_FUTURE:
+            first_case = 'history-zone' if case.startswith('history-') else 'fresh-zone'
+            first_want = expected(first_case, old, historical)
+            first_before = state(root)
+            subject.write_text(text)
+            first = run(['bash', subject, *args, root], cwd=root)
+            first_ok = ((first.returncode, first.stdout, first.stderr) == first_want
+                        and state(root) == first_before)
+            # The remote changes, not the judged tree/refs/index. Record the old CLI's
+            # fail-closed result in memory before invoking the candidate again.
+            future_tags(tools, root, publish=True)
+            first_ok = first_ok and state(root) == first_before
+            subject.write_bytes(baseline.stdout)
+            old = run(['bash', subject, *args, root], cwd=root)
+        # --incr may advance cache: restore its input before the candidate.
         if args:
             args[1].write_text(git(root, 'rev-parse', 'frozen/contracts/001/1^{commit}') + '\n')
         want = expected(case, old, historical)
@@ -193,19 +229,19 @@ def exercise(base, tools, text, cases):
             cache_want = (git(root, 'rev-parse', 'HEAD') + '\n').encode() if want[0] == 0 else args[1].read_bytes()
         before = state(root)
         if case in ('history-future-tags', 'fresh-future-tags'):
-            # Installation refs are deliberately irrelevant to the subject world.
-            git(tools, 'init', '-q', '-b', 'main')
-            put(tools, '.gitignore', '*\n')
-            git(tools, 'add', '-f', '.gitignore')
-            git(tools, 'commit', '-q', '--allow-empty', '-m', 'installation refs')
-            git(tools, 'tag', '-f', '-a', 'frozen/contracts/001/2', '-m', 'later own version')
-            git(tools, 'tag', '-f', '-a', 'frozen/contracts/777/1', '-m', 'foreign freeze')
+            future_tags(tools, root, publish=False)
         subject.write_text(text)
         got = run(['bash', subject, *args, root], cwd=root)
         same = before == state(root)
         if args:
             same = same and args[1].read_bytes() == cache_want
         ok = (got.returncode, got.stdout, got.stderr) == want and same
+        if first is not None:
+            ok = ok and first_ok
+            print('ORIGIN_TRANSITION', case, 'FIRST', first.returncode,
+                  'SECOND', got.returncode, 'EXPECTED', want[0],
+                  'FIRST_EXPECTED', first_ok, 'MISSING_REMOTE',
+                  b'missing-remote' in got.stderr, flush=True)
         results[case] = ok
         print(('OK ' if ok else 'RED ') + case + ' rc=' + str(got.returncode)
               + ' expected=' + str(want[0]) + ' EFFECT=' + str(same), flush=True)
@@ -242,6 +278,7 @@ def main():
     modes.add_argument('--model', action='store_true')
     modes.add_argument('--stabs', action='store_true')
     modes.add_argument('--catalog', action='store_true')
+    modes.add_argument('--origin-transition', action='store_true')
     modes.add_argument('--sintaksis', action='store_true')
     args = parser.parse_args()
     if len(set(CASES)) != len(CASES) or not CASES:
@@ -280,7 +317,8 @@ def main():
             print('STABY', len(model.LINKS), 'ZHIVYH', alive)
             return int(alive != 0)
         candidate = (args.repo.resolve() / 'scripts/check_zones.sh').read_text() if args.repo else honest
-        results = exercise(base, tools, candidate, CASES)
+        cases = tuple(case for case in CASES if case in ORIGIN_FUTURE) if args.origin_transition else CASES
+        results = exercise(base, tools, candidate, cases)
         red = sum(not ok for ok in results.values())
         print('KLETKI', len(results), 'KRASNYH', red)
         return int(red != 0)
