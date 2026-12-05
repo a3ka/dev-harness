@@ -1,0 +1,200 @@
+{
+  "independentCatalogCount": {
+    "cells": 366,
+    "links": 70,
+    "closureFirstLinks": 26
+  },
+  "redCellCounts": {
+    "before/235-repo": 26,
+    "before/140-plain": 18,
+    "before/211-repo": 0,
+    "after/235-repo": 0,
+    "after/235-catalog": 0,
+    "after/check:context-pack-095-family-selftest": 0,
+    "after/check:arch-door-profile-key-226-family-selftest": 0,
+    "after/check:odin-agent-140-family-selftest": 0,
+    "after/check:d52-bootstrap-sudej-211-family-selftest": 0,
+    "after/check:project-paths-103-family-selftest": 0,
+    "after/235-model": 0,
+    "after/235-stabs": 0,
+    "after/235-sintaksis": 0
+  },
+  "results": [
+    {
+      "phase": "before",
+      "key": "235-repo",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .",
+      "rc": 1,
+      "seconds": 338.711,
+      "stdout": "before-235-repo.stdout",
+      "stderr": "before-235-repo.stderr",
+      "redCells": [
+        "check-profile-broken",
+        "make-station-closed",
+        "unknown-hook-architect-batch-profile-broken-no-row",
+        "unknown-hook-architect-batch-profile-broken-row",
+        "unknown-make-architect-profile-broken-no-row",
+        "unknown-make-architect-profile-broken-row",
+        "unknown-prepare-critic-profile-broken-no-row",
+        "unknown-prepare-critic-profile-broken-row",
+        "unknown-spawn-architect-profile-broken-no-row",
+        "unknown-spawn-architect-profile-broken-row",
+        "unknown-spawn-auto-architect-profile-broken-no-row",
+        "unknown-spawn-auto-architect-profile-broken-row",
+        "unknown-sudit-adversary-profile-broken-no-row",
+        "unknown-sudit-adversary-profile-broken-row",
+        "unknown-sudit-arbiter-profile-broken-no-row",
+        "unknown-sudit-arbiter-profile-broken-row",
+        "unknown-sudit-architect-batch-profile-broken-no-row",
+        "unknown-sudit-architect-batch-profile-broken-row",
+        "unknown-sudit-architect-profile-broken-no-row",
+        "unknown-sudit-architect-profile-broken-row",
+        "unknown-sudit-critic-profile-broken-no-row",
+        "unknown-sudit-critic-profile-broken-row",
+        "unknown-sudit-implementer-profile-broken-no-row",
+        "unknown-sudit-implementer-profile-broken-row",
+        "unknown-sudit-reviewer-profile-broken-no-row",
+        "unknown-sudit-reviewer-profile-broken-row"
+      ]
+    },
+    {
+      "phase": "before",
+      "key": "140-plain",
+      "command": "bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh",
+      "rc": 1,
+      "seconds": 94.281,
+      "stdout": "before-140-plain.stdout",
+      "stderr": "before-140-plain.stderr",
+      "redCells": [
+        "k03b01-profil-dangl-symlink",
+        "k03b02-profil-cikl-symlink",
+        "k03b03-profil-katalog",
+        "k03b04-profil-symlink-na-katalog",
+        "k03b05-profil-bez-prav",
+        "n02-registry-cycle",
+        "n03-registry-external-symlink",
+        "n04-parent-dangling",
+        "n05-parent-cycle",
+        "n11-registry-empty-string",
+        "n12-registry-number",
+        "n13-registry-array",
+        "n14-registry-dotdot",
+        "n15-registry-absolute-outside",
+        "n17-profile-dangling",
+        "n18-profile-invalid-json",
+        "r14-profile-broken-pauza",
+        "r15-profile-broken-bez-pauzy"
+      ]
+    },
+    {
+      "phase": "before",
+      "key": "211-repo",
+      "command": "bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --repo .",
+      "rc": 0,
+      "seconds": 38.21,
+      "stdout": "before-211-repo.stdout",
+      "stderr": "before-211-repo.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "235-repo",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .",
+      "rc": 0,
+      "seconds": 469.618,
+      "stdout": "after-235-repo.stdout",
+      "stderr": "after-235-repo.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "235-catalog",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
+      "rc": 0,
+      "seconds": 0.05,
+      "stdout": "after-235-catalog.stdout",
+      "stderr": "after-235-catalog.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "check:context-pack-095-family-selftest",
+      "command": "bash fixtures/_krasnye_095.sh",
+      "rc": 0,
+      "seconds": 301.751,
+      "stdout": "after-check-context-pack-095-family-selftest.stdout",
+      "stderr": "after-check-context-pack-095-family-selftest.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "check:arch-door-profile-key-226-family-selftest",
+      "command": "bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --repo . && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --model && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --stabs && bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --catalog && SC=$(mktemp -d) && curl -fsSL https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.gz | tar -xz -C \"$SC\" && VALIDATE_STD_SHELLCHECK=\"$SC/shellcheck-v0.11.0/shellcheck\" bash fixtures/workshop_project/arch_door_profile_key_226/red_arch_door_profile_key_226.sh --sintaksis",
+      "rc": 0,
+      "seconds": 423.478,
+      "stdout": "after-check-arch-door-profile-key-226-family-selftest.stdout",
+      "stderr": "after-check-arch-door-profile-key-226-family-selftest.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "check:odin-agent-140-family-selftest",
+      "command": "bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh",
+      "rc": 0,
+      "seconds": 116.423,
+      "stdout": "after-check-odin-agent-140-family-selftest.stdout",
+      "stderr": "after-check-odin-agent-140-family-selftest.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "check:d52-bootstrap-sudej-211-family-selftest",
+      "command": "bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --repo . && bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --model && bash fixtures/workshop_project/d52_bootstrap_sudej_211/red_d52_bootstrap_sudej_211.sh --stabs",
+      "rc": 0,
+      "seconds": 149.986,
+      "stdout": "after-check-d52-bootstrap-sudej-211-family-selftest.stdout",
+      "stderr": "after-check-d52-bootstrap-sudej-211-family-selftest.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "check:project-paths-103-family-selftest",
+      "command": "bash fixtures/_krasnye_103.sh",
+      "rc": 0,
+      "seconds": 88.717,
+      "stdout": "after-check-project-paths-103-family-selftest.stdout",
+      "stderr": "after-check-project-paths-103-family-selftest.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "235-model",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model",
+      "rc": 0,
+      "seconds": 480.92,
+      "stdout": "after-235-model.stdout",
+      "stderr": "after-235-model.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "235-stabs",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs",
+      "rc": 0,
+      "seconds": 633.396,
+      "stdout": "after-235-stabs.stdout",
+      "stderr": "after-235-stabs.stderr",
+      "redCells": []
+    },
+    {
+      "phase": "after",
+      "key": "235-sintaksis",
+      "command": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis",
+      "rc": 0,
+      "seconds": 0.232,
+      "stdout": "after-235-sintaksis.stdout",
+      "stderr": "after-235-sintaksis.stderr",
+      "redCells": []
+    }
+  ]
+}
