@@ -364,6 +364,12 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
             if [ -z "$object_a" ] || [ -z "$object_b" ] || [ "$object_a" != "$object_b" ]; then
                 printf 'неоднозначный вызов %s' "$nom"; return 1
             fi
+            # М1: поздний блоб — только СТРОГИЙ потомок раннего; один коммит,
+            # введший оба блоба, — не строгий потомок (is-ancestor считает коммит
+            # предком самого себя) → прежний отказ, как и при прочих отказах.
+            if [ "$ka" = "$kb" ]; then
+                printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
             if git -C "$root" merge-base --is-ancestor "$ka" "$kb"; then
                 vybrannyy="$b"
             elif git -C "$root" merge-base --is-ancestor "$kb" "$ka"; then
