@@ -1603,7 +1603,7 @@ EOF
       esac
       if [ "$cap" -gt 0 ]; then
         zhivo="$(zhivykh_v_gruppe "$grp" "$sv")" \
-          || { mutexi_snyat_vse; otp PROFIL_NEDOSTUPEN "путь реестра закрытия предмета $sv не удостоверен"; }
+          || { mutexi_snyat_vse; otp REESTR_ZAKRYTIJ_NEDOSTUPEN "$sv"; }
         # [D25 limit-gruppy] слот 3/3/3 (слово владельца 2026-11-07 «по 3-4»); СЛОВО и done — в учёте (реестр).
         if [ "$zhivo" -ge "$cap" ] && ! slovo_vladelca "$sv"; then
           # Превышение лимита группы — ПРЕДУПРЕЖДЕНИЕ с записью (слово владельца
