@@ -5,6 +5,7 @@
 #
 #   bash fixtures/ci_b_087/red_ci_b_087.sh [<корень-субъекта>]  # клетки + стаб-пак
 #   bash fixtures/ci_b_087/red_ci_b_087.sh --model              # клетки на честной модели
+#   bash fixtures/ci_b_087/red_ci_b_087.sh --tokens [<корень>] # только дельта И-3
 #
 # rc 0 ⟺ все клетки зелёные И стаб-пак пойман целиком (каждый стаб красен на своём входе
 # и зелен на диффпробе); rc 1 — красное (каждая клетка печатает «КРАСНО: <клетка>: …»);
@@ -26,6 +27,8 @@
 #       имя с суффиксом; неизвестный sha; доказательство последним; отказ API; не JSON;
 #   А9  dokaz без curl в PATH (И-3; Н-3, обход 1 адверсария 087-1): rc 2 «нечем
 #       проверить», не rc 1 «доказательства нет»; мир — тот же, что А3:svoj;
+#   А10 токен: доверенный HTTPS origin, варианты authority, fallback базы;
+#       loopback rc 0/1/2 и redirect — настоящий curl и HTTP-наблюдение.
 #   А4  vorota: учётный пуш без API; код без доказательства; код с доказательством; land
 #       на ушедший кодом main; land на ушедший учётом main; расширение U; old без реестра;
 #       отказ API на кодовом пуше;
@@ -102,6 +105,11 @@
 # (K-legkij-*: обход Critic087 по трём уровням — шаг, джоба, workflow; диффпроба К-исп
 #  legkij зелена — исполнение извлечённой команды YAML-подавления не видит, ловит контур К6;
 #  legkij-glotaet наблюдаем лишь при отказе ПОСЛЕДНЕГО ключа — К-исп legkij обходит все.)
+#   token-any            токен на любой базе                 → А10:loopback-ok | А10:canonical
+#   token-suffix         префикс вместо точного host          → А10:suffix | А10:canonical
+#   token-http           HTTP принят как доверенный          → А10:http | А10:canonical
+#   token-never          заголовок снят и у GitHub            → А10:canonical | А10:loopback-ok
+#   token-redirect       следует редиректу с доверием         → А10:redirect | А10:canonical
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
@@ -115,9 +123,11 @@ done
 unset M087_STAB GITHUB_TOKEN CI_KLASS_API
 
 MODE=subject
+TOKENS_ONLY=0
 SUBJ="$REPO"
 case "${1:-}" in
   --model) MODE=model ;;
+  --tokens) TOKENS_ONLY=1; SUBJ="${2:-$REPO}" ;;
   '') ;;
   *) SUBJ="$(cd "$1" && pwd)" || { printf 'NOT_IMPLEMENTED: корня нет: %s\n' "$1" >&2; exit 2; } ;;
 esac
@@ -251,6 +261,14 @@ A9() {  # <S> — dokaz в мире А3:svoj, но curl вне PATH: И-3 — rc
   [ "$RC" -eq 2 ] && return 0
   R="dokaz без curl: rc $RC ≠ 2; out «$OUT»; $ERR"
   return 1
+}
+
+A10() {  # <S> <сценарий> — ожидания в _token_probe.py ДО вызова субъекта
+  need "$1" scripts/ci_klass.sh || return 1
+  local body
+  body="{\"artifacts\":[$(t87_art "$T87_ART$(H "$T87_P")" "$T87_P")]}"
+  R="$(printf '%s' "$body" | python3 "$HERE/_token_probe.py" \
+    "$1/scripts/ci_klass.sh" "$T87_CG" "$2" "$T87_P")"
 }
 A4() {  # <S> <сценарий>
   need "$1" scripts/ci_klass.sh || return 1
@@ -680,6 +698,8 @@ V2() {
 # ── прогон клеток ───────────────────────────────────────────────────────────────
 S="$SUBJ"
 printf 'батарея 087: субъект %s (%s)\n' "$S" "$MODE"
+for sc in $(python3 "$HERE/_token_probe.py" --cases); do cell "А10 token:$sc" A10 "$S" "$sc"; done
+if [ "$TOKENS_ONLY" -eq 0 ]; then
 cell 'А0 предмет на месте' A0 "$S"
 cell 'А1 формула хеша == оракул' A1_formula "$S"
 for v in $(python3 "$T87_ORAKUL" variants uchet) $(python3 "$T87_ORAKUL" variants kod); do
@@ -710,6 +730,7 @@ cell 'К12 step-ключи реестра в lane-матрице ci' KS "$S" K12
 cell 'К12 честная смена состава — зелено' K12C "$S"
 cell 'В1 строки замера' V1 "$S"
 cell 'В2 веса по замерам' V2 "$S"
+fi
 
 # ── стаб-пак: всегда против честной модели с одним дефектом ────────────────────
 SP_OK=0; SP_N=0
@@ -793,6 +814,7 @@ stab() {  # <стаб> <клетка-наблюдение…> -- <клетка-�
     printf 'КРАСНО: стаб %s: наблюдение %s %s, диффпроба %s %s (%s)\n' "$st" "${obs[*]}" "$o" "${dif[*]}" "$d" "$R"
   fi
 }
+if [ "$TOKENS_ONLY" -eq 0 ]; then
 stab tree-hash A1 U_handoff -- A1 K_content
 stab prefix-bez-slesha A1 K_docsx -- A1 U_docs
 stab regex-tochka A1 K_handoffx -- A1 U_handoff
@@ -824,6 +846,12 @@ stab derzhit-staryj V2 -- V1
 stab legkij-glotaet KX legkij -- V1
 stab legkij-tri-klyucha K10 -- K11 subject
 stab chitaet-uchet K10I -- K10
+fi
+stab token-any A10 loopback-ok -- A10 canonical
+stab token-suffix A10 suffix -- A10 canonical
+stab token-http A10 http -- A10 canonical
+stab token-never A10 canonical -- A10 loopback-ok
+stab token-redirect A10 redirect -- A10 canonical
 
 printf 'ИТОГ 087: клеток ok=%d КРАСНО=%d; стаб-пак: поймано %d/%d (%s)\n' \
   "$NOK" "$((NBAD - (SP_N - SP_OK)))" "$SP_OK" "$SP_N" "$MODE"

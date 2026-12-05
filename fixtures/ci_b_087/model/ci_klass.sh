@@ -159,7 +159,24 @@ def dokaz(sha, pats, H):
         return 2, 'нет curl — запрос артефактов не сформировать'
     cmd = ['curl', '-fsS', '-m', '20', '-H', 'Accept: application/vnd.github+json',
            '-H', 'X-GitHub-Api-Version: 2022-11-28']
-    if os.environ.get('GITHUB_TOKEN'):
+    from urllib.parse import urlsplit
+    try:
+        u = urlsplit(base)
+        trusted = (u.scheme == 'https' and u.hostname == 'api.github.com'
+                   and u.port in (None, 443) and u.username is None and u.password is None)
+    except ValueError:
+        trusted = False
+    if STAB == 'token-any':
+        trusted = True
+    elif STAB == 'token-suffix':
+        trusted = trusted or base.startswith('https://api.github.com.')
+    elif STAB == 'token-http':
+        trusted = trusted or base.startswith('http://api.github.com/')
+    elif STAB == 'token-never':
+        trusted = False
+    elif STAB == 'token-redirect':
+        cmd += ['--location', '--location-trusted']
+    if os.environ.get('GITHUB_TOKEN') and trusted:
         cmd += ['-H', 'Authorization: Bearer %s' % os.environ['GITHUB_TOKEN']]
     cmd.append('%s/actions/artifacts?name=%s%s&per_page=100' % (base, ART, H))
     p = subprocess.run(cmd, capture_output=True)
