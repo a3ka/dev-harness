@@ -32,6 +32,8 @@ MAP_CASES = ('map-single', 'map-linear-sdacha', 'map-linear-karta',
              'map-late-fail-empty-delta', 'map-late-fail-early-delta',
              'map-first-crlf-lf-karta', 'map-first-lf-crlf-sdacha',
              'map-first-crlf-equal-karta', 'map-merged-copy')
+MAP_CASES += tuple('map-same-commit-' + door + '-' + order
+                   for door in ('karta', 'sdacha') for order in ('ab', 'ba'))
 CALLS = {
     'sankcija': ([('v1-vyzov5', 'accept', 'SANKCIJA 5')], 0, ''),
     'numeric': ([('v1-vyzov5', 'accept', '5')], 0, ''),
@@ -53,6 +55,7 @@ CONSUMER_CASES = ('consumer-foreign-suffix', 'consumer-foreign-exact',
                   'consumer-exact-suffixed-zone', 'consumer-wrong-path',
                   'consumer-before-freeze', 'consumer-after-done',
                   'consumer-no-change', 'consumer-literal-metachar')
+CONSUMER_CASES += ('consumer-suffixed-zone-prefix',)
 CASES = MAP_CASES + DONE_CASES + CONSUMER_CASES
 
 
@@ -141,6 +144,12 @@ def map_cell(base, tools, case):
     newpath = oldpath
     old = verdict(obj)
     new = verdict(obj, block=3, note='поздний')
+    same_commit = case.startswith('map-same-commit-')
+    if same_commit:
+        # Reverse which content sorts first; neither blob has a later origin.
+        first, second = ('a', 'b') if case.endswith('-ab') else ('b', 'a')
+        oldpath = 'verdicts/critic/contracts-777-v1-vyzov1-' + first + '.md'
+        newpath = 'verdicts/critic/contracts-777-v1-vyzov1-' + second + '.md'
     if case == 'map-other-phase':
         newpath = 'verdicts/critic/contracts-777-v2-vyzov1.md'
     elif case == 'map-parallel':
@@ -157,12 +166,14 @@ def map_cell(base, tools, case):
     if case in ('map-first-lf-crlf-sdacha', 'map-first-crlf-equal-karta'):
         new = new.replace('FAIL\n', 'FAIL\r\n', 1)
     put(root, oldpath, old)
+    if same_commit:
+        put(root, newpath, new)
     early = commit(root, 'earlier judgment', 'critic-a <judge@local>')
     if case == 'map-merged-copy':
         git(root, 'branch', 'side', baseline)
     if case == 'map-parallel':
         git(root, 'switch', '-q', '-c', 'side', baseline)
-    if case not in ('map-single', 'map-identical-blob'):
+    if case not in ('map-single', 'map-identical-blob') and not same_commit:
         put(root, newpath, new)
         author = ('critic-b <judge@local>' if case == 'map-other-judge' else
                   'critic-a <changed@local>' if case == 'map-other-email-same-name' else
@@ -195,9 +206,11 @@ def map_cell(base, tools, case):
     commit(root, 'current presentation')
     reject = case in ('map-other-judge', 'map-other-first', 'map-other-object', 'map-parallel',
                       'map-no-object', 'map-first-crlf-lf-karta', 'map-first-lf-crlf-sdacha')
+    reject = reject or same_commit
     karta = case in ('map-linear-karta', 'map-other-judge', 'map-other-first', 'map-other-object',
                      'map-parallel', 'map-no-object', 'map-first-crlf-lf-karta',
                      'map-first-crlf-equal-karta')
+    karta = karta or case.startswith('map-same-commit-karta-')
     command = (['bash', tools / 'scripts/check_verdict_karta.sh', root, current] if karta else
                ['bash', tools / 'scripts/check_sdacha.sh', root, 'contracts/777-work.md', '--run'])
     rejection = ('ОТКАЗ: ' + current + ': неоднозначный вызов 1\n' if karta else
@@ -251,6 +264,9 @@ def consumer_cell(base, tools, case):
         author = 'implementerX-b'
     elif case == 'consumer-exact-suffixed-zone':
         foreign = 'ЗОНА implementer-b: scripts/freeze_contract.sh\n'
+    elif case == 'consumer-suffixed-zone-prefix':
+        foreign = 'ЗОНА implementer-b: scripts/freeze_contract.sh\n'
+        author = 'implementer-b-c'
     elif case == 'consumer-literal-metachar':
         foreign = 'ЗОНА implementer.b: scripts/freeze_contract.sh\n'
         author = 'implementerXb'
@@ -272,6 +288,7 @@ def consumer_cell(base, tools, case):
     reject = case in ('consumer-own-priority', 'consumer-other-role', 'consumer-empty-suffix',
                       'consumer-invalid-suffix', 'consumer-extended-name', 'consumer-wrong-path',
                       'consumer-before-freeze', 'consumer-after-done', 'consumer-literal-metachar')
+    reject = reject or case == 'consumer-suffixed-zone-prefix'
     expected = (1, b'', REFUSAL) if reject else (0, b'', b'')
     return check(root, ['bash', tools / 'scripts/check_consumers.sh', root, 'contracts/100-work.md'], expected, case)
 

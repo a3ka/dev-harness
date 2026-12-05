@@ -98,7 +98,7 @@ for number, group in blobs.items():
             first_a, first_b = group[a].encode().split(b'\n', 1)[0], group[b].encode().split(b'\n', 1)[0]
             objects_a = [s for s in group[a].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
             objects_b = [s for s in group[b].splitlines() if re.fullmatch(r'OBJECT=[0-9a-f]{40}', s)]
-            valid = (author_a == author_b and first_a == first_b
+            valid = (ca != cb and author_a == author_b and first_a == first_b
                      and len(objects_a) == len(objects_b) == 1 and objects_a == objects_b)
             if valid and ancestry(ca, cb):
                 selected = b
@@ -166,6 +166,7 @@ LINKS = {
     'map-any-first': ('map-other-first', 'map-linear-karta'),
     'map-any-object': ('map-other-object', 'map-linear-karta'),
     'map-no-ancestry': ('map-parallel', 'map-linear-karta'),
+    'map-nonstrict-ancestor': ('map-same-commit-karta-ba', 'map-linear-karta'),
     'map-old-content': ('map-linear-sdacha', 'map-single'),
     'map-ignore-last-fail': ('map-late-fail-empty-delta', 'map-linear-sdacha'),
     'map-normalize-first-line': ('map-first-crlf-lf-karta', 'map-first-crlf-equal-karta'),
@@ -176,6 +177,7 @@ LINKS = {
     'consumer-out-only': ('consumer-own-priority', 'consumer-foreign-suffix'),
     'consumer-prefix': ('consumer-empty-suffix', 'consumer-foreign-suffix'),
     'consumer-no-range': ('consumer-after-done', 'consumer-foreign-suffix'),
+    'consumer-any-zone': ('consumer-suffixed-zone-prefix', 'consumer-exact-suffixed-zone'),
 }
 
 
@@ -193,6 +195,8 @@ def mutant(name, originals):
             text = one(text, 'and len(objects_a) == len(objects_b) == 1 and objects_a == objects_b', 'and True')
         elif name == 'map-no-ancestry':
             text = one(text, 'if valid and ancestry(ca, cb):', 'if valid:')
+        elif name == 'map-nonstrict-ancestor':
+            text = one(text, 'ca != cb and author_a == author_b', 'author_a == author_b')
         elif name == 'map-old-content':
             text = one(text, 'selected = b\n            elif valid and ancestry(cb, ca):\n                selected = a',
                        'selected = a\n            elif valid and ancestry(cb, ca):\n                selected = b')
@@ -220,6 +224,10 @@ def mutant(name, originals):
         text = one(text, 'consumer_author_matches "$za" "$a" && [ "$zn" = "$m" ]', '[ "$za" = "$a" ] && [ "$zn" = "$m" ]')
     elif name == 'consumer-prefix':
         text = one(text, '[[ "$suffix" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]', 'true')
+    elif name == 'consumer-any-zone':
+        text = one(text, '    architect|implementer|orchestrator|critic|adversary|reviewer|arbiter|consultant)',
+                   '    *)')
+        text = one(text, '    *) return 1 ;;\n', '')
     elif name == 'consumer-no-range':
         text = one(text, 'if [ -n "$until" ]; then', 'if false; then')
     return 'check_consumers.sh', text.encode()
