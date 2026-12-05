@@ -1,0 +1,53 @@
+[
+  {
+    "key": "ceilings",
+    "command": [
+      "bash",
+      "scripts/check_ceilings.sh",
+      "."
+    ],
+    "rc": 0,
+    "seconds": 0.58,
+    "stdout": "ceilings.stdout",
+    "stderr": "ceilings.stderr"
+  },
+  {
+    "key": "spec",
+    "command": [
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/235-zakryt-spawn.md"
+    ],
+    "rc": 0,
+    "seconds": 1.58,
+    "stdout": "spec.stdout",
+    "stderr": "spec.stderr"
+  },
+  {
+    "key": "provodka",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/235-zakryt-spawn.md"
+    ],
+    "rc": 0,
+    "seconds": 0.106,
+    "stdout": "provodka.stdout",
+    "stderr": "provodka.stderr"
+  },
+  {
+    "key": "precision",
+    "command": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/235-zakryt-spawn.md"
+    ],
+    "rc": 0,
+    "seconds": 17.819,
+    "stdout": "precision.stdout",
+    "stderr": "precision.stderr"
+  }
+]

@@ -1,0 +1,73 @@
+— s1 (t103-m1 → red_kontrakt_iz_profilnogo_puti.sh): пойман
+— s2 (t103-m1 → red_koren_harnesa_ne_istochnik.sh): пойман
+— s3 (t103-m2 → red_puti_vne_repo.sh): пойман
+— s4 (t103-m3 → red_puti_vne_repo.sh): пойман
+— s5 (t103-m4 → red_standart_narushenija.sh): пойман
+— s6 (t103-m5 → red_standart_narushenija.sh): пойман
+— s7 (t103-m6 → red_standart_narushenija.sh): пойман
+— s8 (t103-m7 → red_pre_critic_cwd.sh): пойман
+— s9 (t103-m8 → red_spawn_reestr_proekta.sh): пойман
+— s10 (t103-m9 → red_frozen_iz_profilnogo_puti.sh): пойман
+— s11 (t103-m9 → red_frozen_koren_ne_istochnik.sh): пойман
+— s12 (t103-m1 → red_brief_iz_profilnogo_puti.sh): пойман
+— s13 (t103-m10 → red_brief_iz_profilnogo_puti.sh): пойман
+— s14 (t103-m4 → red_standart_polnyj_nabor.sh): пойман
+— s15 (t103-m11 → red_standart_etalon.sh): пойман
+— s16 (t103-m11 → red_standart_etalon.sh): пойман
+— s17 (t103-m12 → red_standart_narushenija.sh): пойман
+— s18 (t103-m13 → red_standart_narushenija.sh): пойман
+— s19 (t103-m14 → red_standart_narushenija.sh): пойман
+— s20 (t103-m15 → red_spawn_reestr_proekta.sh): пойман
+— s21 (t103-m16 → red_pre_critic_cwd.sh): пойман
+— s22 (t103-m17 → red_pre_critic_cwd.sh): пойман
+— s23 (t103-m18 → red_pre_critic_cwd.sh): пойман
+ИТОГ стаб-пак 103: rc=0
+— battery_stubs.sh: rc=0
+— red_brief_iz_profilnogo_puti.sh: rc=0
+— red_frozen_iz_profilnogo_puti.sh: rc=0
+— red_frozen_koren_ne_istochnik.sh: rc=0
+— red_kontrakt_iz_profilnogo_puti.sh: rc=0
+— red_koren_harnesa_ne_istochnik.sh: rc=0
+— i2: три cwd, вердикт один («форма»)
+— i2г: три cwd, вердикт один («precision-gate»)
+— i2д: три cwd, вердикт один («spec-ready»)
+— i2в: слой вне репо, нога (г) вооружена
+— red_pre_critic_cwd.sh: rc=0
+— i5/dotdot: прогнано
+— i5/absolut: прогнано
+— i5/symlink: прогнано
+— red_puti_vne_repo.sh: rc=0
+— i3а: rc=0, BRANCH по профильному реестру (слой в R)
+— i3б: rc=1, не выдан авторитетом (слой в R)
+— i3в: rc=0, BRANCH по профильному реестру (слой вне R, репо-слой без workflowPaths)
+— i3г: rc=1, не выдан авторитетом (слой вне R, устаревшая копия слоя в R)
+— red_spawn_reestr_proekta.sh: rc=0
+— i4а/etalon: rc=0, отказов нет
+— i4а/prioritet: rc=0, отказов нет
+— i4а/sloj-vne: rc=0, отказов нет
+— i4а/sloj-vne-cli: rc=0, отказов нет
+— i4а/env-vrag: rc=1, profil назван
+— i4а/pustoj-repo: rc=2, NOT_IMPLEMENTED
+— red_standart_etalon.sh: rc=0
+— i4б/git-origin: rc=1, причина названа
+— i4б/git-main: rc=1, причина названа
+— i4б/profil: rc=1, причина названа
+— i4б/workflowPaths: rc=1, причина названа
+— i4б/lockfile: rc=1, причина названа
+— i4б/komandy-true: rc=1, причина названа
+— i4б/agents-md: rc=1, причина названа
+— i4б/kontekst-karta: rc=1, причина названа
+— i4б/env-example: rc=1, причина названа
+— i4б/env-ignore: rc=1, причина названа
+— i4б/harness-pin: rc=1, причина названа
+— i4б/komandy-true/lint: rc=1, причина названа
+— i4б/komandy-true/typecheck: rc=1, причина названа
+— i4б/komandy-true/build: rc=1, причина названа
+— i4б/profil/schemaVersion: rc=1, причина названа
+— i4б/env-ignore/indeks: rc=1, причина названа
+— red_standart_narushenija.sh: rc=0
+— i4v/komandy-true: названо
+— i4v/env-example: названо
+— i4v/harness-pin: названо
+— red_standart_polnyj_nabor.sh: rc=0
+ИТОГ 103: rc=0

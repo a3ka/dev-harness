@@ -1,0 +1,27 @@
+[
+  {
+    "key": "context-write",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8c6f4a263/m/fixtures/workshop_project/zakryt_spawn_235/context.py",
+      "--write"
+    ],
+    "rc": 0,
+    "seconds": 1.865,
+    "stdout": "context-write.stdout",
+    "stderr": "context-write.stderr"
+  },
+  {
+    "key": "context",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8c6f4a263/m/fixtures/workshop_project/zakryt_spawn_235/context.py"
+    ],
+    "rc": 0,
+    "seconds": 1.812,
+    "stdout": "context.stdout",
+    "stderr": "context.stderr"
+  }
+]
