@@ -9,11 +9,16 @@ DEPENDENCIES = ('scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
                 'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
 
 
+def valid_entry(stdout, digest):
+    return (isinstance(stdout, str) and bool(stdout) and isinstance(digest, str)
+            and hashlib.sha256(stdout.encode()).hexdigest() == digest)
+
+
 def cached_karta(parser, root, repo, path, blob, state, object_id):
     if object_id is None:
         return parser(root, repo, path, blob)
     head = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD']).decode().strip()
-    history = subprocess.check_output(['git', '-C', str(repo), 'rev-list', '--all']).decode().splitlines()
+    history = subprocess.check_output(['git', '-C', str(repo), 'rev-list', 'HEAD']).decode().splitlines()
     composition = [(p, hashlib.sha256((root / p).read_bytes()).hexdigest()
                     if (root / p).is_file() else None) for p in DEPENDENCIES]
     key_data = [str(repo.resolve()), object_id, head, sorted(history), path, blob, composition]
@@ -23,10 +28,13 @@ def cached_karta(parser, root, repo, path, blob, state, object_id):
     try:
         directory.mkdir(parents=True, exist_ok=True)
         connection = sqlite3.connect(directory / 'maps.sqlite3')
-        connection.execute('CREATE TABLE IF NOT EXISTS maps (key TEXT PRIMARY KEY, stdout TEXT NOT NULL)')
-        row = connection.execute('SELECT stdout FROM maps WHERE key = ?', (key,)).fetchone()
+        connection.execute('CREATE TABLE IF NOT EXISTS maps '
+                           '(key TEXT PRIMARY KEY, stdout TEXT NOT NULL, digest TEXT NOT NULL)')
+        row = connection.execute('SELECT stdout, digest FROM maps WHERE key = ?', (key,)).fetchone()
         if row is not None:
-            return subprocess.CompletedProcess([], 0, row[0], '')
+            if valid_entry(row[0], row[1]):
+                connection.close()
+                return subprocess.CompletedProcess([], 0, row[0], '')
     except (OSError, sqlite3.Error):
         if connection is not None:
             connection.close()
@@ -35,7 +43,8 @@ def cached_karta(parser, root, repo, path, blob, state, object_id):
     if connection is not None:
         try:
             if result.returncode == 0:
-                connection.execute('INSERT OR REPLACE INTO maps VALUES (?, ?)', (key, result.stdout))
+                digest = hashlib.sha256(result.stdout.encode()).hexdigest()
+                connection.execute('INSERT OR REPLACE INTO maps VALUES (?, ?, ?)', (key, result.stdout, digest))
                 connection.commit()
         except sqlite3.Error:
             pass
