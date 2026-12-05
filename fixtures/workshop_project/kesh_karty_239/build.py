@@ -11,7 +11,9 @@ FILES = ('scripts/zamok_predmeta.sh', 'scripts/lib_klass_nahodki.py', 'scripts/l
          'scripts/karta_registry.py', 'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
 # Н-39: (мутация, различающий вход, точная причина); честный сосед указан отдельно.
 MUTATIONS = {
-    'blind-tree': ('head, sorted(history)', "'unchanged', []", [('tree-change', 'TREE_NOT_INVALIDATED')], 'warm-read'),
+    'blind-tree': ('head, sorted(history)', "'unchanged', []",
+                   [('tree-change', 'TREE_NOT_INVALIDATED'),
+                    ('history-change', 'HISTORY_NOT_INVALIDATED')], 'warm-read'),
     'beside-map': ("directory = state / 'karta-cache'", "directory = repo / 'verdicts' / '.karta-cache'",
                    [('first-write', 'CACHE_IN_REPO')], 'uncached-policy'),
     'blind-object': ('str(repo.resolve()), object_id, head', "str(repo.resolve()), 'constant', head",
@@ -20,6 +22,12 @@ MUTATIONS = {
                   [('map-change', 'MAP_NOT_INVALIDATED'), ('grammar-change', 'MAP_NOT_INVALIDATED')], 'warm-read'),
     'no-write': ('if result.returncode == 0:', 'if False:', [('warm-read', 'CACHE_NOT_READ')], 'uncached-policy'),
     'no-read': ('if row is not None:', 'if False:', [('warm-read', 'CACHE_NOT_READ')], 'first-write'),
+    'accept-empty': ('if valid_entry(row[0], row[1]):', 'if True:',
+                     [('cache-empty', 'CORRUPT_CACHE_ACCEPTED'),
+                      ('cache-truncated', 'CORRUPT_CACHE_ACCEPTED')], 'warm-read'),
+    'all-refs': ("'rev-list', 'HEAD'", "'rev-list', '--all'",
+                 [('future-refs', 'CACHE_NOT_READ'),
+                  ('foreign-future-refs', 'CACHE_NOT_READ')], 'history-change'),
 }
 
 

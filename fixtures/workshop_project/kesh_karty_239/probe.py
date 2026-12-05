@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -14,8 +15,9 @@ from build import BASE, MUTATIONS, source
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-CASES = ('first-write', 'warm-read', 'tree-change', 'object-change', 'map-change',
-         'grammar-change', 'ledger-live', 'invalid-map', 'future-refs', 'uncached-policy')
+CASES = ('first-write', 'warm-read', 'tree-change', 'history-change', 'object-change', 'map-change',
+         'grammar-change', 'ledger-live', 'invalid-map', 'future-refs', 'foreign-future-refs',
+         'cache-empty', 'cache-truncated', 'cache-deleted', 'cache-unreadable', 'uncached-policy')
 ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 ENV.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
            GIT_CONFIG_NOSYSTEM='1', PYTHONDONTWRITEBYTECODE='1')
@@ -90,7 +92,7 @@ def tree_bytes(repo):
             for p in repo.rglob('*') if '.git' not in p.relative_to(repo).parts and p.is_file()}
 
 
-def call(installation, repo, state, journals, base, obj, role='critic', helper=False):
+def call(installation, repo, state, journals, base, obj, role='critic', helper=False, cache_failure=False):
     event = base / 'event.json'
     event.write_text(json.dumps({'tasks': [{'agent': role, 'name': 'Judge363',
                                            'task': 'SUBJECT=363\nOBJECT=' + obj}]}))
@@ -111,7 +113,10 @@ def call(installation, repo, state, journals, base, obj, role='critic', helper=F
                  env={'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
     if result.returncode == 2 and 'unrecognized arguments: --object' in result.stderr:
         raise Red('OBJECT_INTERFACE_ABSENT')
-    if result.returncode == 2:
+    named_failure = (cache_failure and result.returncode == 2 and result.stdout == ''
+                     and result.stderr.startswith('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE ')
+                     and result.stderr.endswith('\n'))
+    if result.returncode == 2 and not named_failure:
         raise Infrastructure('SUBJECT_UNAVAILABLE ' + result.stderr)
     # Стандартный внешний exec-свидетель: штатная существующая точка karta171.
     calls = sum('execve(' in line and '"karta171"' in line and '= 0' in line
@@ -137,6 +142,11 @@ def cell(template, name, base):
     invalid = name == 'invalid-map'
     repo, state, journals, records = world(base, installation, invalid)
     obj = git(repo, 'rev-parse', 'HEAD')
+    future = None
+    if name in ('future-refs', 'foreign-future-refs'):
+        # Объект существует ДО холодного вызова, но не достижим из HEAD.
+        future = git(repo, 'commit-tree', git(repo, 'rev-parse', 'HEAD^{tree}'),
+                     '-m', 'existing detached unrelated commit')
     if name == 'uncached-policy':
         result, calls = call(installation, repo, state, journals, base, obj, helper=True)
         policy(result)
@@ -164,11 +174,53 @@ def cell(template, name, base):
         if not any(p.is_file() for p in state.rglob('*') if p.name != 'uchet.jsonl'):
             raise Red('CACHE_NOT_WRITTEN')
         return {'cold': a, 'cache_files': sum(p.is_file() for p in state.rglob('*')) - 1}
+    if name.startswith('cache-') or future is not None:
+        warm, w = call(installation, repo, state, journals, base, obj, role='adversary')
+        policy(warm)
+        if w != 0:
+            raise Red('CACHE_NOT_READ', f'parser_calls={w}')
+    if name.startswith('cache-'):
+        database = state / 'karta-cache/maps.sqlite3'
+        if not database.is_file():
+            raise Red('CACHE_NOT_WRITTEN')
+        if name == 'cache-unreadable':
+            # Не chmod: тот же uid/root может прочитать файл с mode=000.
+            database.write_bytes(b'not a SQLite database\n')
+        else:
+            with sqlite3.connect(database) as connection:
+                count = connection.execute('SELECT count(*) FROM maps').fetchone()[0]
+                if count < 2:
+                    raise Infrastructure('EMPTY_CACHE_CORRUPTION_CONTROL')
+                if name == 'cache-empty':
+                    connection.execute("UPDATE maps SET stdout = ''")
+                elif name == 'cache-truncated':
+                    connection.execute('UPDATE maps SET stdout = substr(stdout, 1, instr(stdout, char(10)))')
+                elif name == 'cache-deleted':
+                    connection.execute('DELETE FROM maps')
+        try:
+            result, b = call(installation, repo, state, journals, base, obj,
+                             role='adversary', cache_failure=True)
+        except Red as error:
+            if error.reason == 'STATE_CHANGED':
+                raise Red('CORRUPT_CACHE_ACCEPTED', str(error)) from error
+            raise
+        if result.returncode == 2:
+            return {'cold': a, 'warm': w, 'second': b, 'named_failure': result.stderr}
+        policy(result)
+        if b < 2:
+            raise Red('CORRUPT_CACHE_ACCEPTED', f'parser_calls={b}')
+        return {'cold': a, 'warm': w, 'second': b}
     expected_cold = None
     if name == 'tree-change':
         put(repo, 'code.txt', 'изменение дерева, карты прежние\n')
         git(repo, 'add', '.'); git(repo, 'commit', '-qm', 'changed tree', author='implementer')
         expected_cold = 'TREE_NOT_INVALIDATED'
+    elif name == 'history-change':
+        # Дерево и OBJECT прежние, меняется только достижимая из HEAD история.
+        successor = git(repo, 'commit-tree', git(repo, 'rev-parse', 'HEAD^{tree}'),
+                        '-p', 'HEAD', '-m', 'same tree new reachable history')
+        git(repo, 'update-ref', 'refs/heads/main', successor)
+        expected_cold = 'HISTORY_NOT_INVALIDATED'
     elif name == 'object-change':
         obj = git(repo, 'rev-parse', 'HEAD^')
         expected_cold = 'OBJECT_NOT_INVALIDATED'
@@ -181,10 +233,11 @@ def cell(template, name, base):
         with (installation / 'scripts/lib_karta_sdachi.sh').open('a') as stream:
             stream.write('\n# Эквивалентная новая редакция грамматики.\n')
         expected_cold = 'MAP_NOT_INVALIDATED'
-    elif name == 'future-refs':
-        git(repo, 'update-ref', 'refs/tags/frozen/contracts/239/99', 'HEAD')
-        git(repo, 'update-ref', 'refs/tags/frozen/contracts/777/1', 'HEAD')
-        git(repo, 'update-ref', 'refs/remotes/origin/future', 'HEAD')
+    elif future is not None:
+        ref = ('refs/tags/frozen/contracts/239/99' if name == 'future-refs'
+               else 'refs/tags/frozen/contracts/777/1')
+        git(repo, 'update-ref', ref, future)
+        git(repo, 'update-ref', 'refs/remotes/origin/future', future)
     elif name == 'ledger-live':
         (state / 'uchet.jsonl').write_text(json.dumps(records[0]) + '\n')
         # Не итоговый allow/deny: прежний CLI helper обязан увидеть удаление START.

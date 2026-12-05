@@ -1,5 +1,15 @@
 {
   "base": "a84e8409ea1211b4fcf5f552b845410265cdc682",
+  "correction": {
+    "round": 2,
+    "object": "058b7d926644ecd2951cab1804c6bb0fc9f34bf0",
+    "verdict": "verdicts/critic/contracts-239-v1.md",
+    "verdictSha256": "c02d5ddebf3f319f5e0b8e1ceb4c53b66080f3afb2b5233739fb41cc48d9bd08",
+    "classes": ["К-07", "К-09"],
+    "catalog": {"cases": 16, "mutations": 8, "bindings": 12},
+    "closure": ["SQLite stdout integrity digest", "git rev-list HEAD"],
+    "snapshotPolicy": "Original frozen sources, tag objects and declarations are unchanged"
+  },
   "sources": [
     {
       "ref": "frozen/contracts/002/7",

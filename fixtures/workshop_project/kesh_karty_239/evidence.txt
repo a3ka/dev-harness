@@ -1,33 +1,96 @@
-239 — фактические предъявления architect, база a84e8409ea1211b4fcf5f552b845410265cdc682.
+239 — исправительный круг Crit239a, база 058b7d926644ecd2951cab1804c6bb0fc9f34bf0.
+PINNED BASE настоящей установки: a84e8409ea1211b4fcf5f552b845410265cdc682.
+Production scripts/ не менялись. Все --sudit исполняются только внутри отдельного Git-мира.
 
-COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --repo .
-CASE first-write KRASNO CACHE_NOT_WRITTEN
-CASE warm-read KRASNO CACHE_NOT_READ parser_calls=2
-CASE tree-change ok {"cold": 2, "second": 2}
-CASE object-change ok {"cold": 2, "second": 2}
-CASE map-change ok {"cold": 2, "second": 2}
-CASE grammar-change ok {"cold": 2, "second": 2}
-CASE ledger-live KRASNO OBJECT_INTERFACE_ABSENT
-CASE invalid-map KRASNO OBJECT_INTERFACE_ABSENT
-CASE future-refs KRASNO CACHE_NOT_READ parser_calls=2
-CASE uncached-policy ok {"cold": 2}
-КЛЕТКИ 10 КРАСНЫХ 5
-rc=1; 66.35 с.
-Инвалидационные контроли на некеширующем production законно зелены; их отличающие дефекты предъявлены адресными мутациями, а не ложным требованием красноты тут.
-
-COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --stabs
+ДО ПРАВКИ МОДЕЛИ: новые клетки на исходной модели 058b7d9.
+COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --model
 CASE first-write ok {"cold": 2, "cache_files": 1}
 CASE warm-read ok {"cold": 2, "second": 0}
 CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live ok {"cold": 2, "second": 0}
+CASE invalid-map ok {"cold": 2, "second": 1}
+CASE future-refs KRASNO CACHE_NOT_READ parser_calls=2
+CASE foreign-future-refs KRASNO CACHE_NOT_READ parser_calls=2
+CASE cache-empty KRASNO CORRUPT_CACHE_ACCEPTED STATE_CHANGED HEAD/ledger изменены отказом карты
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 0, "named_failure": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE not enough values to unpack (expected 2, got 1)\n"}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 3
+rc=1; 134.65 с.
+Это не повтор атаки критика для подтверждения: прогнаны новые постоянные регрессии.
+Усечение на половине строки законно давало именованный отказ инструмента; оно не различало дефект полноты. Постоянная клетка изменена на усечение по границе первой строки К-01 (синтаксически верная, неполная карта).
+
+COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --model --case cache-truncated
+CASE cache-truncated KRASNO CORRUPT_CACHE_ACCEPTED STATE_CHANGED HEAD/ledger изменены отказом карты
+КЛЕТКИ 1 КРАСНЫХ 1
+rc=1; 13.31 с. Модель всё ещё исходная, это окончательный различающий вход усечения.
+Удаление строки/не-SQLite БД на исходной модели зелены законно: холодный расчёт сохраняет ODIN_KLASS.
+
+COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --catalog
+КЛЕТКИ 16 МУТАЦИИ 8 СВЯЗИ 12
+rc=0.
+COMMAND: sha256sum <копия Crit239a>/verdicts/critic/contracts-239-v1.md
+c02d5ddebf3f319f5e0b8e1ceb4c53b66080f3afb2b5233739fb41cc48d9bd08
+rc=0. Вердикт прочитан целиком; исходные frozen sources/declarations в source.json не переснимались.
+
+ПОСЛЕ ПРАВКИ МОДЕЛИ:
+COMMANDS (последовательно через &&):
+bash scripts/check_ceilings.sh .
+bash scripts/check_spec_ready.sh . contracts/239-kesh-karty-sudit.md
+bash scripts/check_provodka.sh . contracts/239-kesh-karty-sudit.md
+bash scripts/check_precision_gate.sh . contracts/239-kesh-karty-sudit.md
+VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --sintaksis
+bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --model
+bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --stabs
+RAW STDOUT:
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 222 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+OK
+OK
+СИНТАКСИС rc=0
+CASE first-write ok {"cold": 2, "cache_files": 1}
+CASE warm-read ok {"cold": 2, "second": 0}
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
 CASE object-change ok {"cold": 2, "second": 2}
 CASE map-change ok {"cold": 2, "second": 2}
 CASE grammar-change ok {"cold": 2, "second": 2}
 CASE ledger-live ok {"cold": 2, "second": 0}
 CASE invalid-map ok {"cold": 2, "second": 1}
 CASE future-refs ok {"cold": 2, "second": 0}
+CASE foreign-future-refs ok {"cold": 2, "second": 0}
+CASE cache-empty ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
 CASE uncached-policy ok {"cold": 2}
-КЛЕТКИ 10 КРАСНЫХ 0
+КЛЕТКИ 16 КРАСНЫХ 0
+CASE first-write ok {"cold": 2, "cache_files": 1}
+CASE warm-read ok {"cold": 2, "second": 0}
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live ok {"cold": 2, "second": 0}
+CASE invalid-map ok {"cold": 2, "second": 1}
+CASE future-refs ok {"cold": 2, "second": 0}
+CASE foreign-future-refs ok {"cold": 2, "second": 0}
+CASE cache-empty ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-truncated ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-deleted ok {"cold": 2, "warm": 0, "second": 2}
+CASE cache-unreadable ok {"cold": 2, "warm": 0, "second": 2}
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 0
 POIMAN blind-tree tree-change TREE_NOT_INVALIDATED
+POIMAN blind-tree history-change HISTORY_NOT_INVALIDATED
 NEIGHBOR blind-tree warm-read ok
 POIMAN beside-map first-write CACHE_IN_REPO
 NEIGHBOR beside-map uncached-policy ok
@@ -40,70 +103,51 @@ POIMAN no-write warm-read CACHE_NOT_READ
 NEIGHBOR no-write uncached-policy ok
 POIMAN no-read warm-read CACHE_NOT_READ
 NEIGHBOR no-read first-write ok
-МУТАЦИИ 6 СВЯЗИ 7 ЖИВЫХ 0
-rc=0; 152.93 с.
-Этот прогон предшествовал усилению invalid-map с проверки префикса до побайтного сравнения всего предупреждения. Остальные предикаты/мутации не менялись.
+POIMAN accept-empty cache-empty CORRUPT_CACHE_ACCEPTED
+POIMAN accept-empty cache-truncated CORRUPT_CACHE_ACCEPTED
+NEIGHBOR accept-empty warm-read ok
+POIMAN all-refs future-refs CACHE_NOT_READ
+POIMAN all-refs foreign-future-refs CACHE_NOT_READ
+NEIGHBOR all-refs history-change ok
+МУТАЦИИ 8 СВЯЗИ 12 ЖИВЫХ 0
+RAW STDERR: пуст.
+rc=0; 434.12 с суммарно, каждая команда && дала rc 0.
+Целостность: warm=0 exec, повреждения дают честный cold=2 exec и прежний ODIN_KLASS;
+refs: собственный/чужой tag каждый 0 exec, достижимая новая история 2 exec.
 
-COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --model --case invalid-map
-CASE invalid-map ok {"cold": 2, "second": 1}
-КЛЕТКИ 1 КРАСНЫХ 0
-rc=0; 7.45 с. Это контроль окончательного полного предупреждения: commit/path/reason и обе трубы, не только префикс.
+COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --repo .
+CASE first-write KRASNO CACHE_NOT_WRITTEN
+CASE warm-read KRASNO CACHE_NOT_READ parser_calls=2
+CASE tree-change ok {"cold": 2, "second": 2}
+CASE history-change ok {"cold": 2, "second": 2}
+CASE object-change ok {"cold": 2, "second": 2}
+CASE map-change ok {"cold": 2, "second": 2}
+CASE grammar-change ok {"cold": 2, "second": 2}
+CASE ledger-live KRASNO OBJECT_INTERFACE_ABSENT
+CASE invalid-map KRASNO OBJECT_INTERFACE_ABSENT
+CASE future-refs KRASNO CACHE_NOT_READ parser_calls=2
+CASE foreign-future-refs KRASNO CACHE_NOT_READ parser_calls=2
+CASE cache-empty KRASNO CACHE_NOT_READ parser_calls=2
+CASE cache-truncated KRASNO CACHE_NOT_READ parser_calls=2
+CASE cache-deleted KRASNO CACHE_NOT_READ parser_calls=2
+CASE cache-unreadable KRASNO CACHE_NOT_READ parser_calls=2
+CASE uncached-policy ok {"cold": 2}
+КЛЕТКИ 16 КРАСНЫХ 10
+rc=1; 127.78 с. Предметная краснота production ДО реализации.
+Инвалидационные соседи законно зелены на некеширующем production; не выдаются за реализацию кеша.
 
-COMMAND: bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --catalog
-КЛЕТКИ 10 МУТАЦИИ 6 СВЯЗИ 7
-rc=0.
-COMMAND: env VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh --sintaksis
-СИНТАКСИС rc=0
-rc=0.
-COMMAND: python3 -B fixtures/workshop_project/kesh_karty_239/context.py --write
-ИСТОЧНИКИ 128 ПЕРЕСЕЧЕНИЯ 81
-rc=0. Это генерация из зафиксированных источников, не переснятие снимка.
-COMMAND: bash scripts/check_ceilings.sh .
-  ok   персоны: 13 файл(ов), потолок 90112 байт
-  ok   правила: 1 файл(ов), потолок 30720 байт
-  ok   раздел требований: 222 черновик(ов) судится, замороженные — по тегам
-потолки в порядке
-rc=0.
-COMMAND: bash scripts/check_spec_ready.sh . contracts/239-kesh-karty-sudit.md
-OK
-rc=0.
-COMMAND: bash scripts/check_provodka.sh . contracts/239-kesh-karty-sudit.md
-(stdout пуст)
-rc=0.
-COMMAND: bash scripts/check_precision_gate.sh . contracts/239-kesh-karty-sudit.md
-OK
-rc=0; 15.79 с.
-
-Первый --model дал rc 2 EMPTY_PARSER_CONTROL только на uncached-policy после девяти зелёных клеток. Общий strace -f поток заменён раздельными per-pid -ff потоками; минимизированный --model --case uncached-policy затем дал CASE uncached-policy ok {"cold": 2}, КЛЕТКИ 1 КРАСНЫХ 0, rc 0 (3.54 с). Последующий полный --stabs подтвердил этот честный контроль. Ошибка наблюдателя не выдаётся за предметную красноту.
-
-Первый полный check_sdacha --run: rc 1, 361.43 с.
-ОТКАЗ: строка 17: фактический rc=1 ≠ заявленного 0: bash scripts/pre_critic.sh --repo . contracts/239-kesh-karty-sudit.md
-Все предшествующие строки (включая окончательные Model/Mutations/Repo-before) совпали с заявленными rc; падение — последняя дешёвая форма, не батарея.
-
-COMMAND: env SDACHA_OKRUG=1 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/pre_critic.sh --repo . contracts/239-kesh-karty-sudit.md
-ДО: ОТКАЗ: форма: контракт без строк КОНТЕКСТ:
-rc=1; 15.89 с.
-Исправлен машинный префикс КОНТЕКСТ:, дословное слово владельца и обязательства не менялись.
-ПОСЛЕ:
-  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=2
-  ok   гейт трека:
-  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)
-  ok   модель угроз красна
-  ok   потолки красны
-  ok   проводка красна
-КРИТИК: дверь зелёная
-rc=0; 21.22 с.
-Строка Precritic перемещена в начало листа: форма до дорогих прогонов. Батарея/production не менялись.
-
-Окончательный полный прогон после исправления формы и порядка листа:
-COMMAND: env VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400 bash scripts/check_sdacha.sh . contracts/239-kesh-karty-sudit.md --run
-СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)
-rc=0; 410.92 с.
-Все одиннадцать строк листа исполнены с совпавшими rc: окончательные Model/Mutations rc 0, Repo-before rc 1, Catalog/Syntax/Context/Ceilings/Spec/Precision/Provodka/Precritic rc 0. Вложенный Precritic использует штатный SDACHA_OKRUG=1; его зелень отдельно предъявлена выше, рекурсия не имитируется.
+COMMAND: VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400 bash scripts/check_sdacha.sh . contracts/239-kesh-karty-sudit.md --run
+СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=2)
+rc=0; 597.91 с. Все двери (включая Precritic/Context) и две адресные команды дельты исполнены.
+Бюджет листа/команды задан штатными ENV-швами 193, как в исходной сдаче; ожидания rc не менялись.
 
 COMMAND: bash scripts/check_project_sources.sh --repo . --contract contracts/239-kesh-karty-sudit.md --stage done
-(stdout пуст)
+(stdout/stderr пуст)
 rc=0.
-COMMAND: git for-each-ref --format='%(refname:short)' refs/heads/wip/239/ refs/remotes/origin/wip/239/
-wip/239/architect
-rc=0. Повторный поиск использует настоящий префикс каталога refs; конкурирующей ветки 239 в копии нет.
+
+Дельта итог:
+К-07 / повреждение — канон/инструмент SQLite + SHA-256; пустой и усечённый полный результат отдельно красили старую модель и accept-empty; честный неповреждённый warm остаётся зелёным.
+К-07/К-09 / refs — канон/инструмент git rev-list HEAD; собственный и чужой тег отдельно красят all-refs; сосед history-change при том же дереве требует cold.
+К-09 / полнота клеток — клетка; четыре повреждения, две независимые ветви refs и настоящий reachable-history сосед включены в --model/--stabs.
+Снятие/граница не применяются: изменён инструмент исполнения существующих И2–И5, а не допустимый риск.
+Новых production-предметов, публичных CLI и дополнительных дверей нет.
