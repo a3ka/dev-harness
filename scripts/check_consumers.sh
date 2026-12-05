@@ -256,9 +256,12 @@ sort -u "$_excl_tmp" -o "$_excl_tmp"
 # владельцу своей зоны так же, как ленды: окно 158 больше не судит чужую работу.
 #
 # ЗОНА-строки и диапазоны — ТОЛЬКО через zones_load (lib_zones.sh, контракт
-# 016): второй парсер зон в гейте запрещён (И-5). Сопоставления литеральные
-# (имя автора `%an` — имя ЗОНА-строки; путь — точный файл либо каталог зоны с
-# завершающим /), как в check_zones.
+# 016): второй парсер зон в гейте запрещён (И-5). Сопоставление пути
+# литеральное (путь — точный файл либо каталог зоны с завершающим /), как в
+# check_zones. Сопоставление ИМЕНИ АВТОРА — литеральное равенство плюс
+# расширенное совпадение А1 (зона базовой роли и автор вида z-S; предикат
+# общий для своего покрытия и внешней атрибуции, применяется ПОСЛЕ единственного
+# zones_load).
 #
 # Отказ чтения зон атрибуции — ИМЕНОВАННЫЙ rc 1 дословной фразой «потребители
 # 116: зоны атрибуции окна не читаются» (И-8), НЕ тихое «зон нет»: пустые зоны
@@ -268,15 +271,36 @@ sort -u "$_excl_tmp" -o "$_excl_tmp"
 ZDIR=""
 _zones_read=0
 
+# Соответствие имени автора ЗОНА-строки (181 А1): сначала буквально a==z.
+# Дополнительно совпадение допустимо ТОЛЬКО когда имя ЗОНА равно одной из базовых
+# ролей (architect, implementer, orchestrator, critic, adversary, reviewer,
+# arbiter, consultant), а имя автора имеет форму z-S, где S соответствует
+# ^[A-Za-z0-9][A-Za-z0-9._-]*$. Префикс сравнивается ЛИТЕРАЛЬНО: данные не
+# становятся regex/glob. ЗОНА «implementer-b» остаётся только точной identity —
+# зоной всех implementer она не становится; «implementer-», «implementerX-b» и
+# суффикс с «/» расширенного совпадения не получают.
+consumer_author_matches() {
+  local z="$1" a="$2" suffix
+  [ "$z" = "$a" ] && return 0
+  case "$z" in
+    architect|implementer|orchestrator|critic|adversary|reviewer|arbiter|consultant) ;;
+    *) return 1 ;;
+  esac
+  suffix="${a#"$z"-}"
+  [ "$suffix" != "$a" ] || return 1
+  [[ "$suffix" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+}
+
 # zone_covers <автор> <путь> <контракт M> — пара покрыта ЗОНА-строками
-# контракта M: имя автора — литеральное равенство, путь — точный файл либо
-# каталог зоны с завершающим / (семантика zones_match_path из lib_zones).
+# контракта M: имя автора — литеральное равенство (или расширенное совпадение
+# А1), путь — точный файл либо каталог зоны с завершающим / (семантика
+# zones_match_path из lib_zones).
 zone_covers() {
   local a="$1" w="$2" m="$3" za zp zn
   [ -n "$ZDIR" ] || return 1
   while IFS=$'\t' read -r za zp zn; do
     [ -n "$za" ] || continue
-    [ "$za" = "$a" ] && [ "$zn" = "$m" ] || continue
+    consumer_author_matches "$za" "$a" && [ "$zn" = "$m" ] || continue
     case "$zp" in
       */) case "$w" in "$zp"*) return 0 ;; esac ;;
       *)  [ "$w" = "$zp" ] && return 0 ;;
@@ -312,7 +336,7 @@ attributed_out() {
   [ -n "$ZDIR" ] || return 1
   while IFS=$'\t' read -r za zp zn; do
     [ -n "$za" ] || continue
-    [ "$za" = "$a" ] || continue
+    consumer_author_matches "$za" "$a" || continue
     case "$zp" in
       */) case "$w" in "$zp"*) ;; *) continue ;; esac ;;
       *)  [ "$w" = "$zp" ] || continue ;;
