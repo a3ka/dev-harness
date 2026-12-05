@@ -6,6 +6,9 @@ BASE = '6c154ff6e2e3d26417a1911195afd04daa4070f9'
 FILES = ('scripts/zamok_predmeta.sh', 'scripts/make_task.sh',
          'scripts/spawn_agent.sh', 'scripts/pre_judge.sh', 'scripts/connect_project.sh',
          '.omp/extensions/spawn-guard.ts')
+CARRIER_CHECK = ('    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$put" ] || '
+                 '[ ! -r "$put" ] || [ "$(readlink -f -- "$put")" != "$f" ]; }; '
+                 'then return 2; fi\n')
 
 
 def blob(repo, path):
@@ -59,7 +62,8 @@ def sources(repo, profile_first=True):
                      '  if [ -e "$f" ] || [ -L "$f" ]; then\n    LISTA_PRESENT=1\n')
     shared = replace(shared, '    if [ "$rc" = 2 ]; then return 2; fi\n',
                      '    if [ "$rc" = 2 ]; then return 2; fi\n'
-                     '    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$f" ] || [ ! -r "$f" ]; }; then return 2; fi\n')
+                     '    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$f" ] || [ ! -r "$f" ]; }; then return 2; fi\n'
+                     + CARRIER_CHECK)
     out['scripts/lib_closed_subject.sh'] = '#!/usr/bin/env bash\n' + shared
     # The model performs the same extraction required of production: one reader.
     for start, end in (

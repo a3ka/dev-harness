@@ -1,9 +1,9 @@
 {
   "subject": "235",
-  "base": "25e512fc5ac0d491b06d5ccfe48250c23b170e76",
-  "status": "DRAFT v2 B; no freeze or production authorization",
+  "base": "6a160e576bd0a5112ef4254562f329bf000181f2",
+  "status": "Arb235a correction; frozen 235/2 held; production carrier check assigned to implementer",
   "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
-  "catalog": {"cells": 371, "mutants": 72, "links": 72},
+  "catalog": {"cells": 374, "mutants": 74, "links": 74},
   "cellDefinitions": "probe.py:cells (the original cells precede the Adv235 matrix)",
   "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
   "referenceBase": "6c154ff6e2e3d26417a1911195afd04daa4070f9",
@@ -30,6 +30,14 @@
     "oracle": "Exact rc/stdout/stderr and the permitted parent-only tree delta are in memory before the door starts",
     "scopedLinks": "W --stabs --cell race-directory; W --stabs --cell race-rewrite; each replays its addressed honest control first",
     "unassignedBlock": "K-01 fixtures/check_closed_subject/case_*.sh is outside frozen 235/2 architect and implementer zones; owner authorization of a zone change is required"
+  },
+  "symlinkAdmission": {
+    "verdict": "verdicts/arbitration/contracts-235-impl-vyzov3.md on 6a160e576bd0a5112ef4254562f329bf000181f2",
+    "carrier": "registry/closed-without-done.tsv -> closed-target.tsv in the same repository",
+    "cells": ["race-link-delete", "race-link-closed-control", "race-link-open-control"],
+    "oracle": "Fingerprint records the carrier as a link and preserves its target; deletion removes only the carrier from the pre-call expected tree",
+    "scopedLinks": "carrier-check-removed -> race-link-delete; profile-disjunction-as-conjunction -> check-profile-broken",
+    "remainingTestCoverage": ["fallback symlink race", "symlink replaced by directory"]
   },
   "honestControl": "Full reference first, then the addressed honest cell again immediately before every LINK",
   "freezeEvidence": "Live context.json/intersections.txt; immutable contract census compared with frozen/contracts/235/1"

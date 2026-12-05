@@ -18,7 +18,7 @@
 - threats · bash scripts/check_threat_model.sh . contracts/235-zakryt-spawn.md · 0 · 0
 - ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - provodka_grammar · bash scripts/check_provodka.sh --grammar . contracts/235-zakryt-spawn.md · 0 · 0
-- product_B · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 0 · 0
+- product_B · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 1 · 1
 - model · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model · 0 · 0
 - stabs · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs · 0 · 0
 - catalog · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog · 0 · 0
@@ -95,3 +95,45 @@
 Изменены 140/7→140/8 и 234/1→234/2; добавлены 178/1 и также появившийся 238/1. Содержательная сверка frozen-блобов, точные пересечения, сырой вывод и быстрые двери находятся в `SDACHA_v2_B/DOORS.md`, разделе исправления К-01. Противоречий с v2 235 не обнаружено; оговорка 140/7 сохранена и в 140/8. Быстрые context/precision/provodka --grammar дали rc 0 последовательно; новые pre_critic и check_sdacha --run НЕ выполнялись, их исполняет оркестратор независимо.
 
 Живого frozen-реестра требуют строки дверей context, precision, spec, ceilings и транзитивно pre_critic; в карте — команды К-01/К-04, а К-03/К-15 ссылаются на живой census. Полный check_sdacha --run повторяет эти строки и также требует актуальных тегов/origin. provodka --grammar не доказывает актуальность frozen и не заменяет эти двери. Новых предикатов, обязательств и нумерованной записи общего А-журнала нет; наблюдаемый дрейф census уже назван в Crit235f, отдельный новый класс процесса не заявляется.
+
+## Арбитраж Arb235a — symlink-срез, 2026-12-05
+
+База: 6a160e576bd0a5112ef4254562f329bf000181f2. Это сдача красной клетки ДО исправления production, не accept реализации. Дверь product_B сейчас ожидает rc 1; после правки носителя implementer/orchestrator возвращает обе колонки к 0 и предъявляет полный product-green. Контракт 235 не изменён. Production, CI и чужие семьи этой пачкой не меняются.
+
+Существующий admission_race используется без второго механизма синхронизации: одноразовая библиотека останавливается после list_sheet, родитель удаляет только лист-ссылку на registry/closed-target.tsv, затем снимает паузу. Ожидаемое дерево зафиксировано до старта: удаляется запись link носителя, цель остаётся прежней. Оракул не перечитывает дерево субъекта как истину. Стаб carrier-check-removed привязан к race-link-delete в mutations(); reference (Б) сохраняет проверку цели и дополнительно сверяет читаемый носитель с удостоверенной целью.
+
+Сырой ДО (`W --repo . --cell race-link-delete`, rc 1):
+
+```text
+ADMISSION race-link-delete rc=0 stdout='' stderr=''
+CELL race-link-delete KRASNO want=(1, '', 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 118\n'); got=(0, '', '')
+CELLS=1 KRASNYE=1
+```
+
+Честный контроль (`W --model --cell race-link-delete`, rc 0):
+
+```text
+ADMISSION race-link-delete rc=1 stdout='' stderr='ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 118\n'
+CELL race-link-delete rc=0
+CELLS=1 KRASNYE=0
+```
+
+Нетронутая закрытая ссылка на модели даёт rc 1 с полной исходной причиной PREDMET_ZAKRYT (клетка rc 0), открытая — rc 0 с пустыми stdout/stderr (клетка rc 0). Адресный --stabs --cell race-link-delete: MUTANTS=1 LINKS=1 ZHIVYH=0. Дополнительный остаток критика закрыт отдельным стабом profile-disjunction-as-conjunction: --stabs --cell check-profile-broken даёт MUTANTS=2 LINKS=2 ZHIVYH=0, честная клетка зелена. Каталог: CELLS=374 MUTANTS=74 LINKS=74.
+
+После последней правки исполняемой батареи context.py --write и context.py дали rc 0: FROZEN_SOURCES=137 INTERSECTIONS=359. Живые frozen получены с канонического origin через scripts/gitw; исторический блок контракта не переписывался. check_ceilings, check_spec_ready, полный check_provodka и check_precision_gate дали rc 0; git diff --exit-code базы по contracts/235-zakryt-spawn.md — rc 0.
+
+Полный `W --repo .` на неисправленном production: rc 1, 409.10 с, `CELLS=374 KRASNYE=1`. КРАСНЫХ 1 — только race-link-delete. Все прежние race-delete/race-directory/race-rewrite/closed-control/open-control и обе новые честные link-пары дали клеточный rc 0.
+
+Полный `W --model`: rc 0 (948.04 с). Асинхронный инструмент вернул только начало stdout без финального счётчика; число клеток выше взято из отдельно исполненного --catalog, не восстановлено из обрезанного вывода. Дефект выдачи результата отправлен в xd://report_issue.
+
+Полный `W --stabs`: rc 0 (502.85 с), сырой итог `MUTANTS=74 LINKS=74 ZHIVYH=0`. Последние адресные строки: `LINK carrier-check-removed race-link-delete rc=1`, `LINK profile-disjunction-as-conjunction check-profile-broken rc=1`. `W --sintaksis` с VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck — rc 0, stdout/stderr пусты.
+
+Обязательный `SDACHA_TIMEOUT_SEK=900 SDACHA_BUDZHET_SEK=1800 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/check_sdacha.sh . contracts/235-zakryt-spawn.md --run` выполнен один раз: rc 1, 2164.64 с; stdout пуст, stderr: `ОТКАЗ: строка 55: бюджет листа 1800 исчерпан на команде: bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model`. Строка 55 повторяет уже имеющуюся дверь model в исторической дельте; независимые полные model/stabs зелёные выше. Бюджет/обязательства не ослаблены, повтор для случайной зелени не выполнялся. Сдача всего листа не объявляется зелёной; этот результат передан orchestrator как блокер полной формы.
+
+Frozen 239/1: commit de3359ba620caab751c9cf0c7e917d086b642e64, sha256 текста 9190a32277821ae24617133dd6c2f9af606eee2371c1ca0f99178d8c4685c673. Пересечения — scripts/zamok_predmeta.sh и три orchestrator CI-пути. И1 сохраняет порядок существующих отказов и arbiter-escape; это кеш разбора карты, не исключение closure-допуска. Нового конфликта с 235 не обнаружено; строки/выдержки сохранены в context.json.
+
+Остаток testFinding=residual (не блок accept по арбитражу): резервный путь symlink-среза и замена носителя-ссылки каталогом. Живые четыре сессии, публикация удержанного frozen и production-проверка носителя остаются у назначенных исполнителей.
+
+Рефлексия процесса для main без номера А-журнала: входной файл задания предписывает /tmp-клон, но фактическая изолированная копия назначена harness по другому абсолютному адресу; использована только назначенная копия, вне неё файлы не менялись. Цена — сверка приоритета путей; класс — согласованность пакета доставки. Общий журнал в wip не изменён.
+
+Наблюдение для main: один лист повторно запускает полную семью model в секции «Дельта» после той же команды в «Дверях»; фиксированный суммарный бюджет исчерпан на повторе (цена текущего прогона 2164.64 с). Класс — стоимость/дублирование механической сдачи; ОТКРЫТО, порог и проверяющий механизм этой пачкой не менялись.

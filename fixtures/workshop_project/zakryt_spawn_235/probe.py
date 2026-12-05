@@ -143,6 +143,9 @@ def cells():
     out += [Cell('race-' + action, 'race',
                  state='open' if action == 'open-control' else 'closed')
             for action in ('delete', 'directory', 'rewrite', 'closed-control', 'open-control')]
+    out += [Cell('race-link-' + action, 'race', layout='link',
+                 state='open' if action == 'open-control' else 'closed')
+            for action in ('delete', 'closed-control', 'open-control')]
     return tuple(out)
 
 
@@ -251,7 +254,11 @@ def admission_race(install, c, base):
     """Only pause the disposable door; parent changes the live admission input."""
     repo, state, sessions, env, _ = setup(base, c)
     sheet = repo / 'registry/closed-without-done.tsv'
-    action = c.name.removeprefix('race-')
+    action = c.name.removeprefix('race-').removeprefix('link-')
+    if c.layout == 'link':
+        target = sheet.with_name('closed-target.tsv')
+        sheet.rename(target)
+        sheet.symlink_to(target.name)
     expected = ('ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: ' + c.n
                 if action in ('delete', 'directory') else
                 f'ОТКАЗ: PREDMET_ZAKRYT: {c.n}: {REASON}')
@@ -745,6 +752,11 @@ def mutations():
         ('second-read-decision', 'race-rewrite', 'scripts/lib_closed_subject.sh',
          '      return "$rc" # snapshot-235',
          '      rc=0; list_sheet "$1" || rc=$?; return "$rc"'),
+        ('carrier-check-removed', 'race-link-delete', 'scripts/lib_closed_subject.sh',
+         build.CARRIER_CHECK, ''),
+        ('profile-disjunction-as-conjunction', 'check-profile-broken',
+         'scripts/check_closed_subject.sh',
+         '  if [ "$profile" = 2 ] || {', '  if [ "$profile" = 2 ] && {'),
     )
 
 

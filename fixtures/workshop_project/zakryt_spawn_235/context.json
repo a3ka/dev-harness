@@ -6543,6 +6543,30 @@
     ]
   },
   {
+    "tag": "frozen/contracts/239/1",
+    "commit": "de3359ba620caab751c9cf0c7e917d086b642e64",
+    "path": "contracts/239-kesh-karty-sudit.md",
+    "sha256": "9190a32277821ae24617133dd6c2f9af606eee2371c1ca0f99178d8c4685c673",
+    "zones": [
+      "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/lib_klass_nahodki.py scripts/lib_karta_sdachi.sh",
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 35,
+        "text": "И1. Публичный шов — настоящий scripts/zamok_predmeta.sh --sudit --repo R --sostojanie S --zhurnaly J event.json. OBJECT — полная штатная строка задания судьи, не historical OBJECT вердикта. Кеш включён штатно для critic/adversary/reviewer; роль не причина повторного разбора той же карты. CLI события, порядок существующих отказов и arbiter-escape прежние. Для проноса OBJECT разрешён необязательный --object общего helper; прежние вызовы без него сохраняют прежнюю семантику."
+      },
+      {
+        "line": 173,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 176,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистая оптимизация существующего guard, уже вызываемого spawn-guard; новые инструкции роли не вводятся. Постоянная батарея подключается orchestrator своей строкой/замером, чужие строки не меняются; до этого потребитель батареи — команды приёмки и суд. Физическая проводка действующего guard не означает реализованность нового кеша."
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/993/1",
     "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
     "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
