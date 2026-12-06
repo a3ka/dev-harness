@@ -6617,6 +6617,56 @@
     ]
   },
   {
+    "tag": "frozen/contracts/242/1",
+    "commit": "c34eb94d4ac2a8173f3a2365c6b466a2ec00066f",
+    "path": "contracts/242-sh7-a-check-staged-vetka.md",
+    "sha256": "1960dd3ddbdb68d1115495acab36fef83519e040b3b9c3715ea382c75d75d1fe",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 16,
+        "text": "Номер 242 выдан станцией: id/CONTRACT/242 и строка registry/contracts.tsv уже существуют; база конструкции 93a6a3d47584daa0562fba04724525761d4e14e2. Дверь B закрыта done/contracts/241/1. Предел Ш-7 по замеру 25.11: коды отказов замка 28→≤20, scripts 53 756→≤51 252 строк, fixtures 1 160 115→≤799 671. Этот предмет не добавляет кодов отказа замка и не расширяет иные двери."
+      },
+      {
+        "line": 70,
+        "text": "Публичный bash scripts/check_staged.sh ROOT, cwd=ROOT, с настоящим индексом, annotated frozen-тегом и штатными ЗОНА-строками. Identity — адресный env контекста хука, общий file-config не несёт user.name/email; технические Git-коммиты используют -c, не owner. Mint строит собственный bare origin. Только ветвь отказа symbolic-ref инъецируется узкой обёрткой настоящего Git в PATH; прочие операции делегируются реальному бинарю. Это свидетельство fail-closed, не доказательство доверенности адверсариальному Git."
+      },
+      {
+        "line": 98,
+        "text": "ЗОНА arbiter: verdicts/arbitration/"
+      },
+      {
+        "line": 100,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 103,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: меняется тяжесть существующего pre-commit решения, не поведенческая норма роли. Вывод предупреждения и журнал CI используют существующие трубы; новая selftest-семья подключается orchestrator в том же PR."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/243/1",
+    "commit": "c791773bc0d4dcaf33d9b11e142b45ce5c62a4bb",
+    "path": "contracts/243-sh5a-ci-required-checks.md",
+    "sha256": "51cf999346fa6062edf87bee947f343e6946ccff74fa098ce88d66595451c07b",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 95,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 97,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: перенос источника политики существующей CI-двери, не новая поведенческая норма роли. Реальные callers двери неизменны; selftest подключается orchestrator тем же PR после реализации."
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/993/1",
     "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
     "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
