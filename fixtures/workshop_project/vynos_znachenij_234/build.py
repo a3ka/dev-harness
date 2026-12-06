@@ -149,13 +149,19 @@ def short_repo(repo):
     return repo.rsplit('/', 1)[-1]
 NOW = dt.datetime.now(dt.timezone.utc)''')
  text=replace(text,"base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')", "base = sorted({os.path.dirname(os.path.dirname(p)) for p in matches(CONFIG['stationSessions'])})")
+ text=replace(text,"if not base:\n    sys.exit('нет журналов сессий оркестратора')\n",'')
  text=text.replace("txt.count('Complior-mob')","tokens('mob', txt)").replace("txt.count('Complior-back')","tokens('back', txt)")
  start=text.index('mob_ses = sorted('); end=text.index('\nmob_last = []',start)
  text=text[:start]+"mob_ses = sorted({os.path.dirname(p) for p in matches(CONFIG['projects']['mob']['sessions'])})"+text[end:]
  text=replace(text,"PR_REPOS = ('a3ka/dev-harness', 'a3ka/Complior-mob')", "PR_REPOS = (CONFIG['stationRepo'],) + tuple(p['repo'] for p in CONFIG['projects'].values() if p['pr'])")
  text=text.replace("_repo == 'a3ka/dev-harness'", "_repo == CONFIG['stationRepo']")
- text=text.replace("p[0] == 'dev-harness'", "p[0] == CONFIG['stationRepo'].split('/')[1]")
- text=text.replace("repo == 'dev-harness'", "repo == CONFIG['stationRepo'].split('/')[1]")
+ text=text.replace("p[0] == 'dev-harness'", "p[0] == CONFIG['stationRepo']")
+ text=text.replace("repo == 'dev-harness'", "repo == CONFIG['stationRepo']")
+ text=replace(text,"prs.append((repo.split('/')[1],", "prs.append((repo,")
+ text=replace(text,"p[0] == _repo.split('/')[1]", "p[0] == _repo")
+ text=replace(text,"pauzy_pr[_repo.split('/')[1]]", "pauzy_pr[_repo]")
+ text=replace(text,"ПАУЗА PR {repo}#", "ПАУЗА PR {short_repo(repo)}#")
+ text=replace(text,"мин PR {repo}#", "мин PR {short_repo(repo)}#")
  text=replace(text,"mob, back = t.count('Complior-mob'), t.count('Complior-back')", "mob, back = tokens('mob', t), tokens('back', t)")
  text=replace(text,"if 'Слот 2' in src:", "if tokens('mob', src):")
  text=replace(text,"if 'back' in src or 'beka' in src:", "if tokens('back', src):")
@@ -178,5 +184,6 @@ NOW = dt.datetime.now(dt.timezone.utc)''')
  text=replace(text,"f'{int((NOW.timestamp() - max(mob_last))", "f'{int((NOW.timestamp() - max(project_last))")
  put(dest,TABLO,text)
  if mutation:
-  path,old,new = mutation
-  put(dest,path,replace((dest/path).read_text(),old,new))
+  mutations=(mutation,) if isinstance(mutation[0],str) else mutation
+  for path,old,new in mutations:
+   put(dest,path,replace((dest/path).read_text(),old,new))

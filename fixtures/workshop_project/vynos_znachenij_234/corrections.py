@@ -9,8 +9,29 @@ import probe
 
 BACK=(build.TABLO,"tokens('back', txt)","txt.count('Complior-back')")
 
+def adversary_repair():
+ cells=['dashboard-repo-collision','dashboard-repo-distinct']
+ expected={'dashboard-repo-collision':False,'dashboard-repo-distinct':True}
+ with probe.tempfile.TemporaryDirectory(prefix='before-basename-fix-',dir=build.ROOT/'tmp/j') as directory:
+  source=probe.Path(directory)
+  build.installation(source,build.ROOT)
+  old=probe.run(['git','-C',build.ROOT,'show','add0f09d18d679a336e64405b1215327241aede9:'+build.TABLO],build.ROOT).stdout
+  build.put(source,build.TABLO,old)
+  actual=probe.execute(source,False,cells)
+  if actual!=expected: return 1
+ for mutation,selected in (
+  ((build.LOCK,'and .cap==(.cap|floor)','and (.cap|floor)==.cap'),['cap-fractional','groups-caps']),
+  ((build.TABLO,'pauzy_pr[_repo] = pauzy_parse(','pauzy_pr[str(_repo)] = pauzy_parse('),cells),
+ ):
+  if not all(probe.execute(build.ROOT,True,selected,mutation).values()): return 1
+ print('HISTORICAL_BASELINE',json.dumps(actual,sort_keys=True),'EQUIVALENT_CONTROLS 2')
+ # Persist observations, including the actual historical dashboard output.
+ build.put(build.ROOT,'tmp/j/234-repair-raw.json',json.dumps(probe.RAW,ensure_ascii=False,indent=2)+'\n')
+ return 0
+
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); ap.add_argument('--sessions-equivalent',action='store_true'); a=ap.parse_args()
+ ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); ap.add_argument('--sessions-equivalent',action='store_true'); ap.add_argument('--adversary-repair',action='store_true'); a=ap.parse_args()
+ if a.adversary_repair: return adversary_repair()
  if a.sessions_equivalent:
   controls=[
    ((build.TABLO,'ни один предмет не в работе —','нет активных предметов; '),'back-sessions-absent'),

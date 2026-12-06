@@ -217,17 +217,77 @@ def dashboard(install,world,axis):
           and mob[0].startswith('  СТОИТ ПОТОК mob:'))
  return '  mob: в работе предметов — 1' in p.stdout
 
+def dashboard_repositories(install,world,axis):
+ # Same basename is conforming: only owner/repo identifies a project's pauses.
+ cfg=copy.deepcopy(build.DASH)
+ cfg['stationSessions']=[]
+ cfg['projects']['mob'].update(repo='one/shared',sessions=[],pr=True)
+ cfg['projects']['back'].update(repo='two/shared' if axis=='collision' else 'two/distinct',sessions=[],pr=True)
+ dump(world,'dashboard.json',{'opsDashboard':cfg})
+ put(install,'registry/pauzy.tsv',''); put(install,'registry/plan.tsv','')
+ git(install,'init','-q','-b','main'); git(install,'add','registry'); git(install,'commit','-qm','registry')
+ git(install,'update-ref','refs/remotes/origin/main','HEAD')
+ now=dt.datetime.now(dt.timezone.utc).isoformat()
+ responses={}
+ for key,number in (('mob',41),('back',42)):
+  repo=cfg['projects'][key]['repo']
+  responses['pr:'+repo]=[{'number':number,'headRefName':'wip/741/implementer','title':'subject 741',
+                        'statusCheckRollup':[{'conclusion':'SUCCESS'}],'updatedAt':now}]
+  responses['repos/'+repo+'/contents/harness.project.json?ref=main']=json.dumps({'workflowPaths':{'registry':'registry'}})
+  responses['repos/'+repo+'/contents/registry/pauzy.tsv?ref=main']='741\t2026-01-01\towner\treturn\n' if key=='mob' else ''
+ responses['pr:'+cfg['stationRepo']]=[]
+ dump(world,'gh-responses.json',responses)
+ binpath=world/'bin'; binpath.mkdir()
+ put(binpath,'gh',"""#!/usr/bin/env python3
+import json,os,sys
+with open(os.environ['GH_RESPONSES']) as f: responses=json.load(f)
+args=sys.argv[1:]
+if args[:2]==['pr','list']:
+ print(json.dumps(responses['pr:'+args[args.index('-R')+1]]))
+elif args[0]=='api':
+ print(responses[args[1]],end='')
+else:
+ raise RuntimeError('unexpected gh request: '+repr(args))
+""")
+ (binpath/'gh').chmod(0o755)
+ home=world/'home'; home.mkdir()
+ env={**ENV,'HOME':str(home),'PATH':str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin'),
+      'ORCH_TABLO_CONFIG':str(world/'dashboard.json'),'GH_RESPONSES':str(world/'gh-responses.json')}
+ # Independent literal output/summary, fixed before running the consumer.
+ paused='  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return'
+ idle='  СТОИТ 0 мин PR '+('shared' if axis=='collision' else 'distinct')+'#42 (wip/741/implementer): CI зелёный, по нему никто не работает'
+ summary='итог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait'
+ p=dashboard_run(install,world,env)
+ if p.returncode: raise RuntimeError('DASHBOARD_REPOSITORIES_EXECUTION '+p.stderr)
+ rows=p.stdout.splitlines()
+ pr_rows=[row for row in rows if re.match(r'^  (?:ПАУЗА PR |СТОИТ .* PR )',row)]
+ return pr_rows==[paused,idle] and rows.count(summary)==1
+
 def groups(install,world,axis):
  cfg=copy.deepcopy(build.GROUPS)
  for group,cap in [('harness',1),('mob',2),('back',4)]: cfg[group]={'repo':{'harness':'Station-Q','mob':'Tablet-Q','back':'Service-Q'}[group],'cap':cap}
  if axis.startswith('limit-'): cfg['mob']['cap']=1 if axis=='limit-low' else 4
  if axis=='duplicate': cfg['back']['repo']=cfg['mob']['repo']
  if axis=='cap-zero': cfg['mob']['cap']=0
+ if axis=='cap-fractional': cfg['mob']['cap']=1.5
  dump(install,'config/subject-groups.json',cfg)
  if axis=='bad': dump(install,'config/subject-groups.json',{'mob':{'repo':'Tablet-Q','cap':0}})
  mod=load(ROOT/'fixtures/workshop_project/odin_agent_140/probe.py','lock234')
  mod.GIT_ENV={**ENV}; m=mod.Mir(world/'lock')
  argv=['bash',install/build.LOCK,'--uchet','--sostojanie',m.sost,'--zhurnaly',m.zhurnaly,'--repo',m.repo]
+ if axis=='cap-fractional':
+  m.kontrakt('741'); m.zhurnal('Worker234')
+  wt,branch,_=m.worktree('741','https://github.com/example/Tablet-Q.git')
+  event={'tasks':[{'agent':'architect','name':'Worker234','isolated':True,'task':f'SUBJECT=741\nWORKTREE={wt}\nBRANCH={branch}'}]}
+  dump(world,'event.json',event)
+  before=mod.snimok_fajlov(m.sost)
+  outcomes=[]
+  for args in (argv+['--234-invalid-operation'],
+               ['bash',install/build.LOCK,'--sudit',*argv[3:],world/'event.json']):
+   p=run(args,install,check=False)
+   outcomes.append(p.returncode==1 and p.stdout=='' and p.stderr=='ОТКАЗ: GROUP_CONFIG_INVALID\n'
+                   and mod.snimok_fajlov(m.sost)==before and not m.ledg())
+  return all(outcomes)
  if axis in ('caps','bad','duplicate','cap-zero'):
   p=run(argv,install,check=False)
   if axis in ('bad','duplicate','cap-zero'): return p.returncode==1 and p.stderr.splitlines()[0]=='ОТКАЗ: GROUP_CONFIG_INVALID' and not p.stdout
@@ -350,6 +410,9 @@ CELLS['profile-schema']=('profile','schema')
 CELLS['back-sessions-absent']=('dashboard_sessions','back')
 CELLS['cap-zero']=('groups','cap-zero')
 CELLS['short-profile-name']=('dashboard_short_profile','repo')
+CELLS['dashboard-repo-collision']=('dashboard_repositories','collision')
+CELLS['dashboard-repo-distinct']=('dashboard_repositories','distinct')
+CELLS['cap-fractional']=('groups','cap-fractional')
 # Each entry is a separate assertion on an observable divergent input (Н-39).
 MUTANTS={
  'unregistered-profile':(('scripts/profile_resolver.sh',build.PROFILE_SCHEMA,''),['profile-schema']),
@@ -361,6 +424,12 @@ MUTANTS={
  'fixed-project':((build.LOCK,'GRP_MOB_REPO="$(jq -r \'.mob.repo\' "$_groups_file")"',"GRP_MOB_REPO='Complior-mob'"),['groups-mob']),
  'duplicate-groups':((build.LOCK,'and ([.[].repo]|unique|length)==3 ',' '),['groups-duplicate']),
  'zero-cap':((build.LOCK,'and .cap>=1 ',''),['cap-zero']),
+ 'fractional-cap':((build.LOCK,'and .cap==(.cap|floor) ',''),['cap-fractional']),
+ 'basename-dashboard-index':([
+  (build.TABLO,"prs.append((repo, p['number']","prs.append((repo.split('/')[1], p['number']"),
+  (build.TABLO,"p[0] == _repo for p in prs","p[0] == _repo.split('/')[1] for p in prs"),
+  (build.TABLO,'pauzy_pr[_repo] = pauzy_parse(','pauzy_pr[_repo.split(\'/\')[1]] = pauzy_parse('),
+ ],['dashboard-repo-collision']),
  'phantom-back-session':((build.TABLO,"for s in ('бэкенд', 'харнесс', 'mob'):", "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"),['back-sessions-absent']),
  'fixed-back-label':((build.TABLO,"CONFIG['projects'][key]['repo']","'a3ka/Complior-back'"),['back-sessions-absent']),
  'full-profile-name':((build.TABLO,"short_repo(CONFIG['projects'][key]['repo'])","CONFIG['projects'][key]['repo']"),['short-profile-name']),
@@ -377,7 +446,7 @@ MUTANTS={
 
 def execute(source,model,selected,mutation=None):
  results={}
- tmpbase=ROOT/'tmp'; tmpbase.mkdir(exist_ok=True)
+ tmpbase=ROOT/'tmp/j'; tmpbase.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='vynos234-',dir=tmpbase) as directory:
   base=Path(directory)
   for name in selected:
@@ -415,5 +484,5 @@ def main():
 if __name__=='__main__':
  try: rc=main()
  except Exception as error: print('NOT_IMPLEMENTED:',error,file=sys.stderr); rc=2
- out=ROOT/'tmp/234-raw.json'; out.parent.mkdir(exist_ok=True); out.write_text(json.dumps({'rc':rc,'commands':RAW},ensure_ascii=False,indent=2))
+ out=ROOT/'tmp/j/234-raw.json'; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps({'rc':rc,'commands':RAW},ensure_ascii=False,indent=2))
  sys.exit(rc)
