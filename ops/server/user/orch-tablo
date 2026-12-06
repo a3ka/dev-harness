@@ -284,7 +284,8 @@ except (OSError, ValueError):
     back_repo = 'a3ka/Complior-back'
 
 # ── открытые PR ───────────────────────────────────────────────────────────────
-prs = []   # (репо, номер, ветка, состояние, обновлён)
+prs = []   # (репо, номер, ветка, состояние, обновлён); репо — ПОЛНОЕ имя owner/repo (234):
+           # проекты разных владельцев с одним basename — разные репозитории и разные паузы
 # Список репозиториев — из профиля: станция + проекты с участием в PR (профиль: pr).
 # Проект без участия в PR (бэкенд — ведёт сессия проекта, scripts/connect_project.sh,
 # контракт 125) в строки станции не попадает.
@@ -313,7 +314,7 @@ for repo in PR_REPOS:
             state = 'идёт'
         else:
             state = 'зелёный'
-        prs.append((repo.split('/')[1], p['number'], p['headRefName'], state, ts(p['updatedAt'])))
+        prs.append((repo, p['number'], p['headRefName'], state, ts(p['updatedAt'])))
 
 # ── табло ─────────────────────────────────────────────────────────────────────
 subjects = sorted((set(agents) | answered) - done)
@@ -329,9 +330,9 @@ pauzy = pauzy_parse(sh('git', '-C', REPO, 'show', 'origin/main:registry/pauzy.ts
 # паузах проекта — строка ПАУЗА PR вместо СТОИТ, без счёта: пауза не разрешает закрыть PR,
 # но и хода не требует. Нет профиля/ключа/файла, битый ответ либо недоступная сеть — пауз
 # нет: неизвестность ≠ пауза, PR показывается прежним «СТОИТ» (fail-open показа, не паузы).
-pauzy_pr = {}   # репо проекта → {номер предмета: поля строки паузы}
+pauzy_pr = {}   # репо проекта (полное owner/repo) → {номер предмета: поля строки паузы}
 for _repo in PR_REPOS:
-    if _repo == CONFIG['stationRepo'] or not any(p[0] == _repo.split('/')[1] for p in prs):
+    if _repo == CONFIG['stationRepo'] or not any(p[0] == _repo for p in prs):
         continue   # станция — своим registry/pauzy.tsv выше; проект без открытых PR не читаем
     try:
         _reg = ((json.loads(_gh_main_file(_repo, 'harness.project.json')) or {})
@@ -339,7 +340,7 @@ for _repo in PR_REPOS:
     except ValueError:
         _reg = ''
     if _reg:
-        pauzy_pr[_repo.split('/')[1]] = pauzy_parse(
+        pauzy_pr[_repo] = pauzy_parse(
             _gh_main_file(_repo, _reg.strip('/') + '/pauzy.tsv'))
 for n in subjects:
     if n in pauzy:
@@ -355,7 +356,7 @@ for n in subjects:
         cands.append((events[n][0], 'main: ' + events[n][1]))
     last_t, last_what = max(cands) if cands else (NOW, '—')
     head = f'{n} [{"frozen" if n in frozen else "до заморозки"}]'
-    pr_run = [p for p in prs if p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт']
+    pr_run = [p for p in prs if p[0] == CONFIG['stationRepo'] and nnn_of(p[2]) == n and p[3] == 'идёт']
     if working:
         print(f'  РАБОТАЕТ {head}: ' + ', '.join(f'{a[0]} ({mins(a[1])} мин)' for a in working))
     elif pr_run:
@@ -365,7 +366,7 @@ for n in subjects:
         print(f'  СТОИТ {mins(last_t)} мин {head}: последнее — {last_what}')
 for repo, num, br, state, upd in prs:
     n = nnn_of(br)
-    if repo == CONFIG['stationRepo'].split('/')[1] and n and n not in subjects:
+    if repo == CONFIG['stationRepo'] and n and n not in subjects:
         continue   # ветки предметов вне работы (давние PR) — не поток; PR без номера (поезд, owner/*) — показываются
     busy = n and any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))
     if state in ('зелёный', 'красный') and not busy:
@@ -373,10 +374,10 @@ for repo, num, br, state, upd in prs:
         if pz:
             # Предмет PR на паузе владельца в проекте: строка-факт из строки паузы, без «СТОИТ»
             # и без счёта — wait-guard контракта 128 хода по ней не требует.
-            print(f'  ПАУЗА PR {repo}#{num} ({br}): с {pz[1]}, согласовал {pz[2]}; вернуться: {pz[3]}')
+            print(f'  ПАУЗА PR {short_repo(repo)}#{num} ({br}): с {pz[1]}, согласовал {pz[2]}; вернуться: {pz[3]}')
         else:
             stoit += 1
-            print(f'  СТОИТ {mins(upd)} мин PR {repo}#{num} ({br}): CI {state}, по нему никто не работает')
+            print(f'  СТОИТ {mins(upd)} мин PR {short_repo(repo)}#{num} ({br}): CI {state}, по нему никто не работает')
 
 # ── отставание веток предметов (ODIN_KLASS 171) ─────────────────────────────
 # Тот же расчёт, что и в режиме --behind: порог из профиля, факт из Git.
@@ -458,7 +459,7 @@ for n in seen:
         last[s] = max(last.get(s, ts_n[0]), max(ts_n))
     if n not in done:
         working = any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))
-        pr_run = any(p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт' for p in prs)
+        pr_run = any(p[0] == CONFIG['stationRepo'] and nnn_of(p[2]) == n and p[3] == 'идёт' for p in prs)
         if working or pr_run:
             active[s] = active.get(s, 0) + 1
 print('ПОТОКИ:')
