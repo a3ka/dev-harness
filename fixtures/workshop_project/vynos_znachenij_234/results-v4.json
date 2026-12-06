@@ -1,0 +1,181 @@
+{
+  "base": "05723f926053e481ed7e3baccf04af7175db04e8",
+  "production": "50f3707909c2bb72106571b854298a55b61bb5a8",
+  "coverage": {
+    "unchanged_cells": 39,
+    "unchanged_stabs": 19,
+    "unchanged_links": 24
+  },
+  "commands": [
+    {
+      "name": "Clone",
+      "argv": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 0.676,
+      "stdout": "",
+      "stderr": "",
+      "observations": [],
+      "matched": true
+    },
+    {
+      "name": "Base",
+      "argv": [
+        "git",
+        "-C",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+        "switch",
+        "--detach",
+        "05723f926053e481ed7e3baccf04af7175db04e8"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 0.374,
+      "stdout": "",
+      "stderr": "HEAD is now at 05723f926 234/Б-1..Б-3: табло — отсутствие журналов субагентов не отказ; mob по живому пути; признаки бэкенда — точные имена\n",
+      "observations": [],
+      "matched": true
+    },
+    {
+      "name": "Repo-before",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--repo",
+        "."
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 1,
+      "rc": 1,
+      "seconds": 26.752,
+      "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob RED name='some-owner/Renamed-mob'\nSHORT_PROFILE initial back RED name='some-owner/Renamed-back'\nSHORT_PROFILE renamed mob RED name='another-owner/Retitled-mob'\nSHORT_PROFILE renamed back RED name='another-owner/Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nKLETKI 40 KRASNYH 1\n",
+      "stderr": "",
+      "observations": [
+        "RED short-profile-name",
+        "KLETKI 40 KRASNYH 1"
+      ],
+      "matched": true
+    },
+    {
+      "name": "Model",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--model"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 34.856,
+      "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nKLETKI 40 KRASNYH 0\n",
+      "stderr": "",
+      "observations": [
+        "KLETKI 40 KRASNYH 0"
+      ],
+      "matched": true
+    },
+    {
+      "name": "Stabs",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--stabs"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 50.325,
+      "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED cap-zero\nLINK zero-cap cap-zero RED\nDASHBOARD_SESSION absent RED\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale RED\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed RED\nRED back-sessions-absent\nLINK phantom-back-session back-sessions-absent RED\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present RED\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed RED\nDASHBOARD_SESSION removed OK\nRED back-sessions-absent\nLINK fixed-back-label back-sessions-absent RED\nSHORT_PROFILE initial mob RED name='some-owner/Renamed-mob'\nSHORT_PROFILE initial back RED name='some-owner/Renamed-back'\nSHORT_PROFILE renamed mob RED name='another-owner/Retitled-mob'\nSHORT_PROFILE renamed back RED name='another-owner/Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK full-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='some-owner'\nSHORT_PROFILE initial back RED name='some-owner'\nSHORT_PROFILE renamed mob RED name='another-owner'\nSHORT_PROFILE renamed back RED name='another-owner'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK owner-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='Complior-mob'\nSHORT_PROFILE initial back RED name='Complior-mob'\nSHORT_PROFILE renamed mob RED name='Complior-mob'\nSHORT_PROFILE renamed back RED name='Complior-mob'\nSHORT_PROFILE repo-only-rename RED\nRED short-profile-name\nLINK literal-profile-name short-profile-name RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-back-tokens\nLINK fixed-dashboard-back dashboard-back-tokens RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-back dashboard-back-renamed RED\nRED dashboard-back-legacy-negative\nLINK fixed-dashboard-back dashboard-back-legacy-negative RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-probe-back dashboard-back-renamed RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 22 SVJAZI 27 ZHIVYH 0\n",
+      "stderr": "",
+      "observations": [
+        "STABY 22 SVJAZI 27 ZHIVYH 0",
+        "LINK full-profile-name short-profile-name RED",
+        "LINK owner-profile-name short-profile-name RED",
+        "LINK literal-profile-name short-profile-name RED"
+      ],
+      "matched": true
+    },
+    {
+      "name": "Catalog",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--catalog"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 0.078,
+      "stdout": "{\n  \"cells\": {\n    \"screen-model\": [\n      \"screen\",\n      \"model\"\n    ],\n    \"screen-family\": [\n      \"screen\",\n      \"family\"\n    ],\n    \"screen-remote\": [\n      \"screen\",\n      \"remote\"\n    ],\n    \"screen-ssh\": [\n      \"screen\",\n      \"ssh\"\n    ],\n    \"screen-scp\": [\n      \"screen\",\n      \"scp\"\n    ],\n    \"screen-foreign\": [\n      \"screen\",\n      \"foreign\"\n    ],\n    \"screen-oldmodel\": [\n      \"screen\",\n      \"oldmodel\"\n    ],\n    \"screen-missing\": [\n      \"screen\",\n      \"missing\"\n    ],\n    \"screen-badblob\": [\n      \"screen\",\n      \"badblob\"\n    ],\n    \"screen-ordinary\": [\n      \"screen\",\n      \"ordinary\"\n    ],\n    \"dashboard-tokens\": [\n      \"dashboard\",\n      \"tokens\"\n    ],\n    \"dashboard-repos\": [\n      \"dashboard\",\n      \"repos\"\n    ],\n    \"dashboard-project-session\": [\n      \"dashboard\",\n      \"project-session\"\n    ],\n    \"dashboard-plan\": [\n      \"dashboard\",\n      \"plan\"\n    ],\n    \"dashboard-default-file\": [\n      \"dashboard\",\n      \"default-file\"\n    ],\n    \"dashboard-back-tokens\": [\n      \"dashboard\",\n      \"back-tokens\"\n    ],\n    \"dashboard-back-renamed\": [\n      \"dashboard\",\n      \"back-renamed\"\n    ],\n    \"dashboard-back-legacy-negative\": [\n      \"dashboard\",\n      \"back-legacy-negative\"\n    ],\n    \"groups-caps\": [\n      \"groups\",\n      \"caps\"\n    ],\n    \"groups-harness\": [\n      \"groups\",\n      \"harness\"\n    ],\n    \"groups-mob\": [\n      \"groups\",\n      \"mob\"\n    ],\n    \"groups-back\": [\n      \"groups\",\n      \"back\"\n    ],\n    \"groups-bad\": [\n      \"groups\",\n      \"bad\"\n    ],\n    \"groups-duplicate\": [\n      \"groups\",\n      \"duplicate\"\n    ],\n    \"groups-limit-low\": [\n      \"groups\",\n      \"limit-low\"\n    ],\n    \"groups-limit-high\": [\n      \"groups\",\n      \"limit-high\"\n    ],\n    \"state-default\": [\n      \"state\",\n      \"default\"\n    ],\n    \"state-xdg\": [\n      \"state\",\n      \"xdg\"\n    ],\n    \"state-override\": [\n      \"state\",\n      \"override\"\n    ],\n    \"state-recover\": [\n      \"state\",\n      \"recover\"\n    ],\n    \"state-live\": [\n      \"state\",\n      \"live\"\n    ],\n    \"state-missing-manifest\": [\n      \"state\",\n      \"missing-manifest\"\n    ],\n    \"state-inside\": [\n      \"state\",\n      \"inside\"\n    ],\n    \"marker-restart\": [\n      \"marker\",\n      \"restart\"\n    ],\n    \"marker-loop\": [\n      \"marker\",\n      \"loop\"\n    ],\n    \"marker-peak\": [\n      \"marker\",\n      \"peak\"\n    ],\n    \"profile-schema\": [\n      \"profile\",\n      \"schema\"\n    ],\n    \"back-sessions-absent\": [\n      \"dashboard_sessions\",\n      \"back\"\n    ],\n    \"cap-zero\": [\n      \"groups\",\n      \"cap-zero\"\n    ],\n    \"short-profile-name\": [\n      \"dashboard_short_profile\",\n      \"repo\"\n    ]\n  },\n  \"mutants\": {\n    \"unregistered-profile\": [\n      [\n        \"scripts/profile_resolver.sh\",\n        \"  repo:processEkrany:optional\\n  repo:processEkrany:remotes:optional\\n  repo:processEkrany:policyPath:optional\\n  repo:processEkrany:policyBlob:optional\\n  repo:processEkrany:modelFamily:optional\\n  repo:opsDashboard:optional\\n  repo:opsDashboard:stationRepo:optional\\n  repo:opsDashboard:stationSessions:optional\\n  repo:opsDashboard:projects:optional\\n  repo:opsDashboard:projects:mob:optional\\n  repo:opsDashboard:projects:mob:repo:optional\\n  repo:opsDashboard:projects:mob:tokens:optional\\n  repo:opsDashboard:projects:mob:sessions:optional\\n  repo:opsDashboard:projects:mob:pr:optional\\n  repo:opsDashboard:projects:back:optional\\n  repo:opsDashboard:projects:back:repo:optional\\n  repo:opsDashboard:projects:back:tokens:optional\\n  repo:opsDashboard:projects:back:sessions:optional\\n  repo:opsDashboard:projects:back:pr:optional\\n\",\n        \"\"\n      ],\n      [\n        \"profile-schema\"\n      ]\n    ],\n    \"fixed-screen-model\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"model:models[p.modelFamily]\",\n        \"model:'openai-codex/gpt-6.1-sol'\"\n      ],\n      [\n        \"screen-model\",\n        \"screen-family\"\n      ]\n    ],\n    \"fixed-screen-remote\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"policy.remotes.includes(remote)\",\n        \"['https://github.com/a3ka/Complior-mob.git'].includes(remote)\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-path\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"git('ls-tree', object, '--', policy.policyPath)\",\n        \"git('ls-tree', object, '--', 'docs/context/OWNER-DECISIONS-F0.md')\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-screen-blob\": [\n      [\n        \".omp/extensions/spawn-guard.ts\",\n        \"${policy.policyBlob}\",\n        \"${\\\"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\\\"}\"\n      ],\n      [\n        \"screen-remote\"\n      ]\n    ],\n    \"fixed-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"CAP_MOB=\\\"$(jq -r '.mob.cap' \\\"$_groups_file\\\")\\\"\",\n        \"CAP_MOB=3\"\n      ],\n      [\n        \"groups-caps\",\n        \"groups-limit-low\"\n      ]\n    ],\n    \"fixed-project\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"GRP_MOB_REPO=\\\"$(jq -r '.mob.repo' \\\"$_groups_file\\\")\\\"\",\n        \"GRP_MOB_REPO='Complior-mob'\"\n      ],\n      [\n        \"groups-mob\"\n      ]\n    ],\n    \"duplicate-groups\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and ([.[].repo]|unique|length)==3 \",\n        \" \"\n      ],\n      [\n        \"groups-duplicate\"\n      ]\n    ],\n    \"zero-cap\": [\n      [\n        \"scripts/zamok_predmeta.sh\",\n        \"and .cap>=1 \",\n        \"\"\n      ],\n      [\n        \"cap-zero\"\n      ]\n    ],\n    \"phantom-back-session\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"for s in ('бэкенд', 'харнесс', 'mob'):\",\n        \"print(f\\\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\\\")\\nfor s in ('харнесс', 'mob'):\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"fixed-back-label\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"CONFIG['projects'][key]['repo']\",\n        \"'a3ka/Complior-back'\"\n      ],\n      [\n        \"back-sessions-absent\"\n      ]\n    ],\n    \"full-profile-name\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"short_repo(CONFIG['projects'][key]['repo'])\",\n        \"CONFIG['projects'][key]['repo']\"\n      ],\n      [\n        \"short-profile-name\"\n      ]\n    ],\n    \"owner-profile-name\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"short_repo(CONFIG['projects'][key]['repo'])\",\n        \"CONFIG['projects'][key]['repo'].split('/')[0]\"\n      ],\n      [\n        \"short-profile-name\"\n      ]\n    ],\n    \"literal-profile-name\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"short_repo(CONFIG['projects'][key]['repo'])\",\n        \"'Complior-mob'\"\n      ],\n      [\n        \"short-profile-name\"\n      ]\n    ],\n    \"fixed-dashboard-tokens\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('mob', txt)\",\n        \"txt.count('Complior-mob')\"\n      ],\n      [\n        \"dashboard-tokens\"\n      ]\n    ],\n    \"fixed-dashboard-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Complior-back')\"\n      ],\n      [\n        \"dashboard-back-tokens\",\n        \"dashboard-back-renamed\",\n        \"dashboard-back-legacy-negative\"\n      ]\n    ],\n    \"fixed-dashboard-probe-back\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"tokens('back', txt)\",\n        \"txt.count('Service-Q')\"\n      ],\n      [\n        \"dashboard-back-renamed\"\n      ]\n    ],\n    \"fixed-dashboard-pr\": [\n      [\n        \"ops/server/user/orch-tablo\",\n        \"p['repo'] for p in CONFIG['projects'].values() if p['pr']\",\n        \"'a3ka/Complior-mob' for p in CONFIG['projects'].values() if p['pr']\"\n      ],\n      [\n        \"dashboard-repos\"\n      ]\n    ],\n    \"tmp-state\": [\n      [\n        \"scripts/lib_agent_state.sh\",\n        \"${HARNESS_AGENT_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/dev-harness-agent-state}\",\n        \"${TMPDIR:-/tmp}\"\n      ],\n      [\n        \"state-default\",\n        \"state-override\"\n      ]\n    ],\n    \"no-recovery\": [\n      [\n        \"scripts/spawn_agent.sh\",\n        \"if [ \\\"$recover\\\" = 1 ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\",\n        \"if [ \\\"$recover\\\" = never ]; then\\n  [ \\\"$branch_exists\\\" = 1 ]\"\n      ],\n      [\n        \"state-recover\"\n      ]\n    ],\n    \"legacy-loop\": [\n      [\n        \"ops/server/user/orch-loop\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-loop\"\n      ]\n    ],\n    \"legacy-peak\": [\n      [\n        \"ops/server/root/orch-peak\",\n        \"${ORCH_RESTART_MARKER:-\",\n        \"${ORCH_MARK:-\"\n      ],\n      [\n        \"marker-peak\"\n      ]\n    ]\n  }\n}\n",
+      "stderr": "",
+      "observations": [],
+      "matched": true
+    },
+    {
+      "name": "Format",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--sintaksis"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 0.291,
+      "stdout": "FORMAT 0 CATALOG 0 CELLS 40 STABS 22 LINKS 27\n",
+      "stderr": "",
+      "observations": [
+        "FORMAT 0 CATALOG 0 CELLS 40 STABS 22 LINKS 27"
+      ],
+      "matched": true
+    },
+    {
+      "name": "Equivalent-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/corrections.py",
+        "--sessions-equivalent"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 1.106,
+      "stdout": "DASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nEQUIVALENT_CONTROLS 4 KRASNYH 0\n",
+      "stderr": "",
+      "observations": [
+        "EQUIVALENT_CONTROLS 4 KRASNYH 0"
+      ],
+      "matched": true
+    },
+    {
+      "name": "Repo-combined",
+      "argv": [
+        "bash",
+        "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo/fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+        "--repo",
+        "."
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/32bcfd57/zones/dev/.omp/profiles/dev/wt/t79986785b/m/tmp/accept234-v4-ua24433p/repo",
+      "expected": 0,
+      "rc": 0,
+      "seconds": 31.411,
+      "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nKLETKI 40 KRASNYH 0\n",
+      "stderr": "",
+      "observations": [
+        "OK short-profile-name",
+        "KLETKI 40 KRASNYH 0"
+      ],
+      "matched": true
+    }
+  ]
+}

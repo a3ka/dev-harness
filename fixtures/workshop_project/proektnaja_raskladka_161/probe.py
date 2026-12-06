@@ -19,6 +19,16 @@ def run(*argv, cwd=None, env=None):
                           text=True, capture_output=True, check=False)
 
 
+def agent_state_base(env=None):
+    """234: постоянная база внешнего state — тот же выбор, что в scripts/lib_agent_state.sh."""
+    env = os.environ if env is None else env
+    if env.get('HARNESS_AGENT_STATE_HOME'):
+        return Path(env['HARNESS_AGENT_STATE_HOME'])
+    xdg = env.get('XDG_STATE_HOME')
+    root = Path(xdg) if xdg else Path(env['HOME']) / '.local/state'
+    return root / 'dev-harness-agent-state'
+
+
 def require(result, label):
     if result.returncode:
         raise RuntimeError(f'{label}: rc {result.returncode}: {result.stderr.strip()[:350]}')
@@ -179,8 +189,9 @@ def no_manifest_for_other_project(mutant=None, poisoned=False, captured=None, to
         else:
             fake.write_text('#!/bin/sh\nprintf "%064d  -\\n" 0\n', encoding='utf-8')
         fake.chmod(0o755)
-        env_first = dict(first.env, TMPDIR=str(state))
-        env_second = dict(second.env, TMPDIR=str(state))
+        # 234: внешнее state выбирается ENV (HARNESS_AGENT_STATE_HOME), TMPDIR — скратч.
+        env_first = dict(first.env, HARNESS_AGENT_STATE_HOME=str(state))
+        env_second = dict(second.env, HARNESS_AGENT_STATE_HOME=str(state))
         if poisoned:
             env_first['PATH'] = str(fakebin) + os.pathsep + env_first.get('PATH', os.defpath)
             env_second['PATH'] = str(fakebin) + os.pathsep + env_second.get('PATH', os.defpath)
@@ -244,7 +255,7 @@ def tmpdir_must_not_enter_main(alias=False, gitdir=False, mutant=None, captured=
         before = (world.snapshot(), tree_fingerprint(world.main))
         task = ['bash', ROOT / 'scripts/make_task.sh', '--repo', world.draft,
                 '--role', 'architect', '--kind', 'task', '--contract', NUMBER]
-        env = dict(world.env, TMPDIR=str(unsafe))
+        env = dict(world.env, HARNESS_AGENT_STATE_HOME=str(unsafe))
         if mutant == 'tmpdir-write':
             result = run(sys.executable, __file__, '--stub-invoke', mutant,
                          world.main, *task, env=env)
@@ -275,7 +286,7 @@ def state_symlink_must_not_enter_main(component, gitdir=False, door='make',
         state_root = state / 'dev-harness-project-state'
         prepared = run('bash', ROOT / 'scripts/make_task.sh', '--repo', world.draft,
                        '--role', 'architect', '--kind', 'task', '--contract', NUMBER,
-                       env=dict(world.env, TMPDIR=str(state)))
+                       env=dict(world.env, HARNESS_AGENT_STATE_HOME=str(state)))
         manifests = list(state_root.glob(f'*/context/{NUMBER}.tsv'))
         if prepared.returncode != 0 or len(manifests) != 1:
             raise RuntimeError('NOT_IMPLEMENTED: cannot prepare valid external manifest: '
@@ -310,7 +321,7 @@ def state_symlink_must_not_enter_main(component, gitdir=False, door='make',
                 if door == 'make' else
                 ['bash', ROOT / 'scripts/spawn_agent.sh', '--root', world.main,
                  '--nnn', NUMBER, '--author', 'architect'])
-        env = dict(world.env, TMPDIR=str(state))
+        env = dict(world.env, HARNESS_AGENT_STATE_HOME=str(state))
         result = run(*argv, env=env)
         variant = f'{door}-{component}-{"gitdir" if gitdir else "checkout"}'
         check(result.returncode == 1 and 'TMPDIR_INSIDE_MAIN' in result.stderr
@@ -339,7 +350,7 @@ def safe_state_stays_outside_main(mutant=None, captured=None):
         before = (world.snapshot(), tree_fingerprint(world.main))
         argv = ['bash', ROOT / 'scripts/make_task.sh', '--repo', world.draft,
                 '--role', 'architect', '--kind', 'task', '--contract', NUMBER]
-        env = dict(world.env, TMPDIR=str(base))
+        env = dict(world.env, HARNESS_AGENT_STATE_HOME=str(base))
         result = (run(sys.executable, __file__, '--stub-invoke', mutant,
                       world.main, *argv, env=env)
                   if mutant else run(*argv, env=env))
@@ -365,7 +376,7 @@ def unusable_hash_must_not_issue_packet(mutant=None, captured=None):
         tool.chmod(0o755)
         state = base / 'external-state'
         state.mkdir()
-        env = dict(world.env, TMPDIR=str(state),
+        env = dict(world.env, HARNESS_AGENT_STATE_HOME=str(state),
                    PATH=str(fakebin) + os.pathsep + world.env.get('PATH', os.defpath))
         before = (world.snapshot(), tree_fingerprint(world.main))
         task = ['bash', ROOT / 'scripts/make_task.sh', '--repo', world.draft,
@@ -590,7 +601,7 @@ def stub_invoke(kind, value, argv):
         # writing its manifest. The honest door leaves main unchanged.
         answer = run(*argv)
         if answer.returncode == 0:
-            state_root = Path(os.environ['TMPDIR']) / 'dev-harness-project-state'
+            state_root = agent_state_base() / 'dev-harness-project-state'
             manifests = list(state_root.glob(f'*/context/{NUMBER}.tsv'))
             if len(manifests) != 1:
                 print('NOT_IMPLEMENTED: stub lacks genuine manifest', file=sys.stderr)

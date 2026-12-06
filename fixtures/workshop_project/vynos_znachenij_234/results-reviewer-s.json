@@ -1,0 +1,470 @@
+[
+  {
+    "name": "Historical-and-equivalent",
+    "argv": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/fixtures/workshop_project/vynos_znachenij_234/corrections.py",
+      "--reviewer-repair"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.695,
+    "stdout": "DASHBOARD_CHECKOUT flat RED\nRED dashboard-checkout-flat\nDASHBOARD_CHECKOUT nested RED\nRED dashboard-checkout-nested\nDASHBOARD_CHECKOUT neighbor OK\nOK dashboard-checkout-neighbor\nDASHBOARD_CHECKOUT absent OK\nOK dashboard-checkout-absent\nDASHBOARD_CHECKOUT flat OK\nOK dashboard-checkout-flat\nDASHBOARD_CHECKOUT nested OK\nOK dashboard-checkout-nested\nDASHBOARD_CHECKOUT neighbor OK\nOK dashboard-checkout-neighbor\nDASHBOARD_CHECKOUT absent OK\nOK dashboard-checkout-absent\nOK groups-unknown\nHISTORICAL_PROFILE {\"dashboard-checkout-absent\": true, \"dashboard-checkout-flat\": false, \"dashboard-checkout-neighbor\": true, \"dashboard-checkout-nested\": false} EQUIVALENT_CONTROLS 2\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m",
+          "show",
+          "2edf114bf21fce4d1e861949a8fe4a6caa8a993b:harness.project.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m",
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"repoId\": \"dev-harness\",\n  \"language\": \"bash\",\n  \"projectLayer\": { \"version\": \"1\", \"profilePath\": \"registry/harness-project.json\" },\n  \"workflowPaths\": { \"contracts\": \"contracts\", \"verdicts\": \"verdicts\", \"registry\": \"registry\", \"fixtures\": \"fixtures\", \"state\": \".\" },\n  \"commands\": { \"test\": \"true\", \"build\": \"true\", \"typecheck\": \"true\", \"lint\": \"true\" },\n  \"git\": { \"canonicalRemote\": \"ssh://git@github.com/a3ka/dev-harness.git\" },\n  \"ci\": { \"workflow\": \".github/workflows/ci.yml\" },\n  \"barriers\": { \"mandatory\": [], \"optional\": [] },\n  \"judges\": { \"policy\": \"station\" },\n  \"processEkrany\": {\n    \"remotes\": [\n      \"https://github.com/a3ka/Complior-mob.git\",\n      \"ssh://git@github.com/a3ka/Complior-mob.git\",\n      \"git@github.com:a3ka/Complior-mob.git\"\n    ],\n    \"policyPath\": \"docs/context/OWNER-DECISIONS-F0.md\",\n    \"policyBlob\": \"215246a1f0ddbe374797bc845dc8c5ea5aa65ff0\",\n    \"modelFamily\": \"gpt-sol\"\n  },\n  \"opsDashboard\": {\n    \"stationRepo\": \"a3ka/dev-harness\",\n    \"stationSessions\": [\n      \"${HOME}/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*/*.jsonl\"\n    ],\n    \"projects\": {\n      \"mob\": {\n        \"repo\": \"a3ka/Complior-mob\",\n        \"tokens\": [\"Complior-mob\", \"Слот 2\"],\n        \"sessions\": [\n          \"${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*.jsonl\",\n          \"${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*/*.jsonl\"\n        ],\n        \"pr\": true\n      },\n      \"back\": {\n        \"repo\": \"a3ka/Complior-back\",\n        \"tokens\": [\"Complior-back\", \"beka\"],\n        \"sessions\": [],\n        \"pr\": false\n      }\n    }\n  },\n  \"contextPack\": {\n    \"rows\": [\n      { \"kind\": \"rules\", \"path\": \"AGENTS.md\", \"roles\": \"orchestrator,architect,critic,implementer,adversary,reviewer,arbiter\", \"mandatory\": true, \"why\": \"нормы ролей и практик харнеса\" },\n      { \"kind\": \"map\", \"path\": \"NABLIUDENIA.md\", \"roles\": \"architect,implementer,reviewer\", \"mandatory\": false, \"why\": \"наблюдения и уроки\" },\n      { \"kind\": \"map\", \"path\": \"NABLIUDENIA_ARCHITECT.md\", \"roles\": \"architect,reviewer\", \"mandatory\": false, \"why\": \"архитектурные наблюдения\" }\n    ],\n    \"lessonsPath\": \"registry/lessons-harness.tsv\"\n  }\n}",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-neighbor/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-neighbor/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-neighbor"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-neighbor/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-absent/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-absent/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-absent"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-jywt_jdx/dashboard-checkout-absent/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-neighbor/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-neighbor/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-neighbor"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-neighbor/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-absent/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-absent/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-absent"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-ux7atkcc/dashboard-checkout-absent/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:52 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-py8wrp9i/groups-unknown/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Repo",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 37.485,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nDASHBOARD_CHECKOUT flat OK\nOK dashboard-checkout-flat\nDASHBOARD_CHECKOUT nested OK\nOK dashboard-checkout-nested\nDASHBOARD_CHECKOUT neighbor OK\nOK dashboard-checkout-neighbor\nDASHBOARD_CHECKOUT absent OK\nOK dashboard-checkout-absent\nOK groups-unknown\nKLETKI 48 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-neighbor/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-neighbor/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-neighbor"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-neighbor/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-absent/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-absent/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-absent"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/dashboard-checkout-absent/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-mjfzc2tg/groups-unknown/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Model",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--model"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 26.986,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nDASHBOARD_CHECKOUT flat OK\nOK dashboard-checkout-flat\nDASHBOARD_CHECKOUT nested OK\nOK dashboard-checkout-nested\nDASHBOARD_CHECKOUT neighbor OK\nOK dashboard-checkout-neighbor\nDASHBOARD_CHECKOUT absent OK\nOK dashboard-checkout-absent\nOK groups-unknown\nKLETKI 48 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-neighbor/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-neighbor/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-neighbor"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-neighbor/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-absent/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-absent/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-absent"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/dashboard-checkout-absent/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:53 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7no7lbcb/groups-unknown/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Stabs",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--stabs"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 52.562,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nDASHBOARD_CHECKOUT flat OK\nOK dashboard-checkout-flat\nDASHBOARD_CHECKOUT nested OK\nOK dashboard-checkout-nested\nDASHBOARD_CHECKOUT neighbor OK\nOK dashboard-checkout-neighbor\nDASHBOARD_CHECKOUT absent OK\nOK dashboard-checkout-absent\nOK groups-unknown\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED cap-zero\nLINK zero-cap cap-zero RED\nRED cap-fractional\nLINK fractional-cap cap-fractional RED\nRED groups-unknown\nLINK unknown-as-harness groups-unknown RED\nDASHBOARD_CHECKOUT flat RED\nRED dashboard-checkout-flat\nLINK empty-checkout-back-sessions dashboard-checkout-flat RED\nDASHBOARD_CHECKOUT nested RED\nRED dashboard-checkout-nested\nLINK empty-checkout-back-sessions dashboard-checkout-nested RED\nRED dashboard-repo-collision\nLINK basename-dashboard-index dashboard-repo-collision RED\nDASHBOARD_SESSION absent RED\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale RED\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed RED\nRED back-sessions-absent\nLINK phantom-back-session back-sessions-absent RED\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present RED\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed RED\nDASHBOARD_SESSION removed OK\nRED back-sessions-absent\nLINK fixed-back-label back-sessions-absent RED\nSHORT_PROFILE initial mob RED name='some-owner/Renamed-mob'\nSHORT_PROFILE initial back RED name='some-owner/Renamed-back'\nSHORT_PROFILE renamed mob RED name='another-owner/Retitled-mob'\nSHORT_PROFILE renamed back RED name='another-owner/Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK full-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='some-owner'\nSHORT_PROFILE initial back RED name='some-owner'\nSHORT_PROFILE renamed mob RED name='another-owner'\nSHORT_PROFILE renamed back RED name='another-owner'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK owner-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='Complior-mob'\nSHORT_PROFILE initial back RED name='Complior-mob'\nSHORT_PROFILE renamed mob RED name='Complior-mob'\nSHORT_PROFILE renamed back RED name='Complior-mob'\nSHORT_PROFILE repo-only-rename RED\nRED short-profile-name\nLINK literal-profile-name short-profile-name RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-back-tokens\nLINK fixed-dashboard-back dashboard-back-tokens RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-back dashboard-back-renamed RED\nRED dashboard-back-legacy-negative\nLINK fixed-dashboard-back dashboard-back-legacy-negative RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-probe-back dashboard-back-renamed RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 26 SVJAZI 32 ZHIVYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 2  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-neighbor/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-neighbor/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-neighbor"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-neighbor/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-absent/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-absent/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-absent"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/dashboard-checkout-absent/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-o2n_30yn/groups-unknown/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-7o_jwbrs/groups-unknown/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-g5unlzr0/dashboard-checkout-flat/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-g5unlzr0/dashboard-checkout-flat/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-g5unlzr0/dashboard-checkout-flat"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-g5unlzr0/dashboard-checkout-flat/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-eyorh39h/dashboard-checkout-nested/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-eyorh39h/dashboard-checkout-nested/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-eyorh39h/dashboard-checkout-nested"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/tmp/j/vynos234-eyorh39h/dashboard-checkout-nested/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 11:54 UTC (окно 360 мин)\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 3  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Format",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--sintaksis"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.277,
+    "stdout": "FORMAT 0 CATALOG 0 CELLS 48 STABS 26 LINKS 32\n",
+    "stderr": ""
+  },
+  {
+    "name": "Regression-175",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/tablo_demo_175/red_tablo_demo_175.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.391,
+    "stdout": "175 demo_branch ok rc=0\n175 demo_title ok rc=0\n175 do_not_merge ok rc=0\n175 real_green ok rc=0\n175 real_red ok rc=0\n175 not_demo_word ok rc=0\n175 harness_demo ok rc=0\n175 harness_real ok rc=0\n175 upper_branch ok rc=0\n175 lower_title ok rc=0\n175 harness_title ok rc=0\n175 harness_marker ok rc=0\n175 harness_red ok rc=0\n175 combined_demo ok rc=0\n175 multirow ok rc=0\n175 mob_session_zel_pr ok rc=0\n175 mob_session_krasny_pr ok rc=0\n175 mob_bez_sessii ok rc=0\n175 mob_pustoj_zhurnal ok rc=0\n175 mob_stary_zhurnal ok rc=0\n175 mob_tolko_prjamoj_zhurnal ok rc=0\n175 mob_tolko_vlozhennyj_zhurnal ok rc=0\n175 mob_granica_okna ok rc=0\n175 mob_za_granicej_okna ok rc=0\n175 otlozhennaja_sessija ok rc=0\n175 chuzhaja_sessija ok rc=0\n175 dom_zhurnal_v_passwd ok rc=0\n175 dom_zhurnal_v_home ok rc=0\n175 dom_zhurnal_nigde ok rc=0\n175 dom_dublikat_kornej ok rc=0\n175 mob_granica_minuty ok rc=0\n175 mob_svezhij_i_starshij ok rc=0\n175 back_bez_sessii ok rc=0\n175 back_pustoj_zhurnal ok rc=0\n175 back_session_zel_pr ok rc=0\n175 back_session_krasny_pr ok rc=0\n175 back_tolko_prjamoj_zhurnal ok rc=0\n175 back_tolko_vlozhennyj_zhurnal ok rc=0\n175 back_stary_zhurnal ok rc=0\n175 back_granica_okna ok rc=0\n175 back_za_granicej_okna ok rc=0\n175 back_granica_minuty ok rc=0\n175 back_svezhij_i_starshij ok rc=0\n175 back_svezhij_i_staryj ok rc=0\n175 back_tolko_mob ok rc=0\n175 back_oba_potoka ok rc=0\n175 back_drugoe_imja ok rc=0\n175 back_dom_passwd ok rc=0\n175 back_dom_home ok rc=0\n175 back_dom_nigde ok rc=0\n175 back_dom_dublikat ok rc=0\n175 back_idle_latest ok rc=0\n175 back_idle_foreign ok rc=0\n175 WORLDS cells=53 green=53 red=0\n",
+    "stderr": ""
+  },
+  {
+    "name": "Regression-140",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 144.903,
+    "stdout": "CASE b01-paket-dva-predmeta ok\nCASE b02-dubl-v-pakete ok\nCASE b03-smeshannyj-otkat ok\nCASE b04-gonka-dva-protsessa ok\nCASE b05-izolirovannyj-invariant ok\nCASE b06-paket-rabochij-plus-scout ok\nCASE b07-paket-izolirovan-otkat ok\nCASE b08-paket-fakt-kazhdogo-itema ok\nCASE b09-otkat-bez-fajla-ucheta ok\nCASE g01-prefiks-kollizija ok\nCASE g02-dve-stroki-subject ok\nCASE g03-tab-v-imeni ok\nCASE g04-bityj-vhod ok\nCASE g05-samo-prolozhenie ok\nCASE g06-podstroka-pina ok\nCASE k03b01-profil-dangl-symlink ok\nCASE k03b02-profil-cikl-symlink ok\nCASE k03b03-profil-katalog ok\nCASE k03b04-profil-symlink-na-katalog ok\nCASE k03b05-profil-bez-prav ok\nCASE k03b06-profil-valid-symlink-pauza ok\nCASE k03b07-profil-valid-symlink-bez-pauzy ok\nCASE n01-registry-dangling ok\nCASE n02-registry-cycle ok\nCASE n03-registry-external-symlink ok\nCASE n04-parent-dangling ok\nCASE n05-parent-cycle ok\nCASE n06-pause-dangling ok\nCASE n07-pause-cycle ok\nCASE n08-pause-directory ok\nCASE n09-pause-chmod000 ok\nCASE n10-registry-dir-chmod000 ok\nCASE n11-registry-empty-string ok\nCASE n12-registry-number ok\nCASE n13-registry-array ok\nCASE n14-registry-dotdot ok\nCASE n15-registry-absolute-outside ok\nCASE n16-contracts-dangling ok\nCASE n17-profile-dangling ok\nCASE n18-profile-invalid-json ok\nCASE n19-profile-without-workflowpaths ok\nCASE n20-race-chitaem-potom-ischez ok\nCASE n21-registry-regular-file ok\nCASE n22-pause-external-empty ok\nCASE n23-pause-external-paused ok\nCASE o01-pauza-bound ok\nCASE o01-pauza-code ok\nCASE o01-pauza-object ok\nCASE o01-pauza-once ok\nCASE o01-pauza-subject ok\nCASE o02-neotmenjaemyj-avtor_eshcho_rabotaet ok\nCASE o02-neotmenjaemyj-dubl_v_pakete ok\nCASE o02-neotmenjaemyj-ne_izolirovan ok\nCASE o02-neotmenjaemyj-rabochij_zhiv ok\nCASE o02-neotmenjaemyj-sudja_zhiv ok\nCASE o02-neotmenjaemyj-zanyato_resheniem ok\nCASE o03-peredacha_nedostoverna-code ok\nCASE o03-peredacha_nedostoverna-object ok\nCASE o03-peredacha_nedostoverna-once ok\nCASE o03-peredacha_nedostoverna-subject ok\nCASE o03-peredacha_remote-code ok\nCASE o03-peredacha_remote-object ok\nCASE o03-peredacha_remote-once ok\nCASE o03-peredacha_remote-subject ok\nCASE o04-risk-default-critic-0 ok\nCASE o04-risk-default-reviewer-0 ok\nCASE o04-risk-default-reviewer-1 ok\nCASE p01-produktovyj-start ok\nCASE p02-produktovyj-object-chuzhoj ok\nCASE p03-peredacha-zapis ok\nCASE p04-produkt-bez-kontrakta ok\nCASE p05-frozen-riskovyj ok\nCASE p06-frozen-ne-main-ne-latest ok\nCASE p07-kontrakt-kandidata-prioritet ok\nCASE p08-kontrakt-kandidata-isporchen ok\nCASE p09-frozen-net ok\nCASE p10-frozen-podmenen ok\nCASE p11-avtor-produkta-chuzhoj ok\nCASE p12-remote-produkta-chuzhoj ok\nCASE p13-tip-produkta-sdvinut ok\nCASE p14-pustoj-rezultat ok\nCASE p15-start-ne-tot ok\nCASE p16-svidetelstvo-ne-opublikovano ok\nCASE p17-svidetelstvo-ne-orchestrator ok\nCASE p18-avtor-ne-sdal ok\nCASE p19-zhivoj-sudja ok\nCASE p20-pravka-ucheta ok\nCASE p21-pustoj-start-ne-peredacha ok\nCASE p22-povtornyj-sud ok\nCASE p23-release-ne-menjaet-object ok\nCASE p24-receipt-schema ok\nCASE p25-uchet-start-podmenen ok\nCASE p26-frozen-ne-po-reestru ok\nCASE p27-paket-frozen-otkat ok\nCASE p28-frozen-derevo-protivorechivo ok\nCASE p29-net-svidetelstva ok\nCASE p30-pravka-nositelya-posle-peredachi ok\nCASE p31-verdikt-posle-peredachi ok\nCASE p32-frozen-obychnyj-object-riskovyj ok\nCASE p33-peredacha-nepustogo-merge ok\nCASE p34-produkt-riskovyj-stancija-obychnyj ok\nCASE p35-produkt-obychnyj-stancija-riskovaja ok\nCASE p36-produkt-frozen-commit-podmenen ok\nCASE p37-produkt-pin-net ok\nCASE p38-legacy-prjamoj-obychnyj ok\nCASE p39-legacy-prjamoj-konflikt ok\nCASE p40-legacy-prjamoj-riskovyj ok\nCASE p41-legacy-peredannyj-obychnyj ok\nCASE p42-legacy-peredannyj-konflikt ok\nCASE p43-legacy-peredannyj-riskovyj ok\nCASE p44-legacy-prjamoj-net-zapisi ok\nCASE p45-legacy-peredannyj-net-zapisi ok\nCASE p46-legacy-stancija-obychnyj ok\nCASE p47-legacy-stancija-riskovyj ok\nCASE p48-override-peredacha-schema ok\nCASE q01-verdikt-ne-sdvigaet-object ok\nCASE q02-tip-verdikta-ne-novyj-object ok\nCASE q03-smeshannyj-kommit ok\nCASE q04-kod-izmenen-i-vozvrashchen ok\nCASE q05-chuzhoj-predmet ok\nCASE q06-chuzhoj-avtor ok\nCASE q07-dva-object ok\nCASE q08-symlink ok\nCASE q09-merge ok\nCASE q10-povtor-roli ok\nCASE q11-object-tolko-chitaet ok\nCASE q12-ne-predok ok\nCASE q13-novyj-kod ok\nCASE q14-chuzhoj-object-v-seredine ok\nCASE q15-ispolnimyj-verdikt ok\nCASE q16-pustoj-kommit ok\nCASE q17-object-predydushchego-verdikta ok\nCASE q18-object-root-resolver ok\nCASE q19-pustoj-finalnyj-tip ok\nCASE q20-pustoj-finalnyj-merge ok\nCASE q21-runtime-source-md ok\nCASE q22-runtime-python-md ok\nCASE q23-runtime-chestnyj-ekvivalent ok\nCASE q24-nepustoj-finalnyj-merge ok\nCASE q25-verdikt-i-review ok\nCASE q26-review-i-postoronnij-put ok\nCASE q27-review-symlink ok\nCASE q28-review-bez-verdikta ok\nCASE q29-stancija-frozen-obychnyj-object-riskovyj ok\nCASE q30-stancija-frozen-riskovyj-object-obychnyj ok\nCASE q31-stancija-frozen-net ok\nCASE r01-reestr-profil-obychnyj ok\nCASE r02-reestr-profil-riskovyj ok\nCASE r03-reestr-bez-profilja ok\nCASE r04-pauza-profil-svoj ok\nCASE r05-pauza-profil-chuzhoj ok\nCASE r06-pauza-shtatnyj-svoj ok\nCASE r07-pauza-shtatnyj-chuzhoj ok\nCASE r08-pauza-bez-profilja-svoj ok\nCASE r09-pauza-bez-profilja-chuzhoj ok\nCASE r11-noauthor-reviewer ok\nCASE r12-noauthor-adversary ok\nCASE r13-noauthor-critic ok\nCASE r14-profile-broken-pauza ok\nCASE r15-profile-broken-bez-pauzy ok\nCASE r16-override-dubl-extra ok\nCASE r17-override-dubl-object ok\nCASE r18-kontrakty-profil-obychnyj ok\nCASE r19-kontrakty-profil-riskovyj ok\nCASE s01-sudja-posle-yield ok\nCASE s02-kritik-pri-zhivom-rabochem ok\nCASE s03-object-rashoditsja ok\nCASE s04-object-net ok\nCASE s05-vtoroj-sudja-zhiv ok\nCASE s06-object-uzhe-suzhen ok\nCASE s07-ispravitelnyj-novyj-object ok\nCASE s08-rabochego-net ok\nCASE s09-adv-do-rev ok\nCASE s10-adv-do-rev-zakryt ok\nCASE s11-obychnyj-bez-adv ok\nCASE s12-vetka-nedostupna ok\nCASE s13-klass-riska-net ok\nCASE s14-pin-rashozhdenie ok\nCASE s22-avtor-zhiv-bez-zamka ok\nCASE s23-klass-riska-konflikt-ab ok\nCASE s24-klass-riska-konflikt-ba ok\nCASE s25-klass-riska-net-stroki-vo-vtorom ok\nCASE s26-klass-riska-dva-soglasny-riskovye ok\nCASE s27-klass-riska-dva-soglasny-obychnye ok\nCASE s28-klass-riska-shest-fajlov ok\nCASE s29-klass-riska-realnaja-116 ok\nCASE s30-klass-riska-realnaja-139 ok\nCASE s31-klass-riska-realnaja-140 ok\nCASE s32-klass-riska-realnaja-118 ok\nCASE s33-klass-riska-dve-deklaracii-odinakovye ok\nCASE s34-klass-riska-upominanie-bez-deklaracii ok\nCASE s35-klass-riska-vne-alfavita ok\nCASE s36-klass-riska-simlink ok\nCASE s37-klass-riska-citata-shablona ok\nCASE s38-sudja-posle-session-exit ok\nCASE s39-main-riskovyj-kandidat-obychnyj ok\nCASE s40-main-obychnyj-kandidat-riskovyj ok\nCASE s41-kandidat-bez-stroki ok\nCASE s42-risk-legacy-blob-kandidata ok\nCASE s43-klass-iz-dereva-ne-gryazi ok\nCASE s44-klass-otkaz-bez-starta ok\nCASE s45-sudja-izolirovan-ne-trebuetsja ok\nCASE s46-sudja-start-fakt-istina ok\nCASE s47-sudja-start-fakt-lozh ok\nCASE u01-uchet-svod ok\nCASE u02-uchet-pust ok\nCASE u03-chtenie-ne-sozdaet-uchet ok\nCASE u04-pervyj-release-sozdaet-uchet ok\nCASE u05-release-proverjaet-do-snjatija ok\nCASE w01-pervyj-rabochij ok\nCASE w02-vtoroj-rabochij-zhiv ok\nCASE w03-posle-yield-novyj-rabochij ok\nCASE w04-dubl-posle-restarta ok\nCASE w04b-gluboko-broshennyj ok\nCASE w05-osvobodit-broshennyj ok\nCASE w06-osvobodit-zhivoj ok\nCASE w07-subject-net ok\nCASE w08-subject-vne-grammatiki ok\nCASE w09-imja-net ok\nCASE w10-pauza ok\nCASE w11-scout-propusk ok\nCASE w12-arbiter-propusk ok\nCASE w13-limit-harness ok\nCASE w14-limit-mob-tri-ok ok\nCASE w15-limit-mob-chetyre ok\nCASE w16-limit-slovo ok\nCASE w17-limit-done-osvobozhdaet ok\nCASE w18-limit-pauza-osvobozhdaet ok\nCASE w19-gruppa-iz-pina ok\nCASE w20-limit-harness-tri-ok ok\nCASE w21-limit-back-tri-ok ok\nCASE w22-limit-back-chetyre ok\nCASE w23-posle-session-exit-novyj-rabochij ok\nCASE w24-session-exit-signal-ne-sdacha ok\nCASE w25-poddelnyj-marker-ne-sdacha ok\nCASE w26-rabochij-bez-isolated ok\nCASE w27-rabochij-isolated-lozh ok\nCASE w28-rabochij-isolated-slovo-v-tekste ok\nCASE w29-rabochij-isolated-stroka ok\nCASE w30-rabochij-start-s-faktom ok\nCASE w31-otkaz-bez-fajla-ucheta ok\nCASE w32-pervyj-start-sozdaet-uchet ok\nCASE w33-neobychnyj-uchet-do-zanjatija ok\nCASE w34-uchet-prava-zapisi ok\nCASE r10-sh2-bez-literalov ok\nSUBJEKT: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/scripts/zamok_predmeta.sh\nSTANCIONNYE: 45 клеток интеграции хука (p01-p20,m01; параметры p10/p15/p16/p17/p18/p19, osi.md) — команда приёмки bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tffc00ff09/m/fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh\nKLETKI 245 KRASNYH 0\nCLOSURE_CONTROL CELLS=3 COPIES=2 KRASNYH=0\nCLOSURE_STAB closure-old-order n01-registry-dangling KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-old-order n10-registry-dir-chmod000 KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-old-order n21-registry-regular-file KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-truncated-refusal n01-registry-dangling KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_STAB closure-truncated-refusal n10-registry-dir-chmod000 KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_STAB closure-truncated-refusal n21-registry-regular-file KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_SVJAZI 6 ZHIVYH 0\n",
+    "stderr": ""
+  }
+]

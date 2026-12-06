@@ -92,7 +92,7 @@ chmod 755 "$SCRATCH/workshop"
 # вне station_home. Исход запуска не судится: предмет — вектор границы.
 env PATH="$SCRATCH/bin:$PATH" \
   ORCH_REPO="$SCRATCH/repo" ORCH_WORKSHOP="$SCRATCH/workshop" \
-  ORCH_MARK="$SCRATCH/mark" ORCH_STOP="$SCRATCH/stop" ORCH_LOG="$SCRATCH/loop.log" \
+  ORCH_RESTART_MARKER="$SCRATCH/mark" ORCH_STOP="$SCRATCH/stop" ORCH_LOG="$SCRATCH/loop.log" \
   ORCH_GRACE=1 ORCH_MIN_LIFE=3600 ORCH_EARLY_WAIT=1 ORCH_EARLY_MAX=1 \
   ORCH_CRASH=9 ORCH_N=0 \
   ORCH_AGENT_HOME="$SCRATCH/agent_home" ORCH_AGENT_USER=orchagent \

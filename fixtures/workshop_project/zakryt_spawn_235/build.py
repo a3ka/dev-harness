@@ -189,6 +189,7 @@ def install(repo, target, model):
     target = Path(target)
     shutil.copytree(Path(repo) / 'scripts', target / 'scripts', dirs_exist_ok=True)
     shutil.copytree(Path(repo) / 'config', target / 'config', dirs_exist_ok=True)
+    shutil.copy2(Path(repo) / 'harness.project.json', target / 'harness.project.json')
     (target / '.omp/extensions').mkdir(parents=True, exist_ok=True)
     shutil.copy2(Path(repo) / '.omp/extensions/spawn-guard.ts', target / '.omp/extensions/spawn-guard.ts')
     if model:
