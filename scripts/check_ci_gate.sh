@@ -15,9 +15,20 @@
 #   1. sha (умолчание HEAD) разрешается в коммит корня;
 #   2. sha лежит на origin/main (git merge-base --is-ancestor): незапушенное
 #      не имеет прогона CI вовсе — «судить нечего» называется явно;
-#   3. GitHub API отдаёт check-runs коммита (curl; токен опционален —
-#      GITHUB_TOKEN, иначе GH_TOKEN; публичному репозиторию хватит и без него);
-#   4. прогонов ≥ 1 и ВСЕ conclusion == success.
+#   3. политика итогов (контракт 243): если в корне есть harness.project.json,
+#      его читает ПОЛНЫЙ scripts/profile_resolver.sh (отказ — именованный
+#      CI_REQUIRED_CHECKS_PROFILE); необязательный ключ ci.requiredChecks — карта
+#      «событие → имя итога». Событие берётся из workflow_run проверяемого sha
+#      (максимальный id среди head_sha == sha и path == ci.workflow), а НЕ из
+#      GITHUB_EVENT_NAME вызывающего процесса;
+#   4. GitHub API отдаёт check-runs коммита (curl; токен опционален —
+#      GITHUB_TOKEN, иначе GH_TOKEN; публичному репозиторию хватит и без него):
+#      непустой полный список, все завершены, conclusion ∈ {success, skipped};
+#   5. без ключа — все НЕпропущенные проверки success, таких минимум одна; с
+#      ключом — итог активного события присутствует и success
+#      (CI_REQUIRED_CHECKS_REQUIRED), skipped итогов ДРУГИХ событий карты не
+#      требует доказательства, любой иной skipped принимается лишь по
+#      `ci_klass.sh dokaz` (тяжёлое по кодовому хешу, 087 И-3).
 #
 #   bash scripts/check_ci_gate.sh [корень] [sha]
 #   bash scripts/check_ci_gate.sh <sha>        # форма 008: один аргумент — sha
@@ -189,6 +200,79 @@ if [ -n "${GITHUB_TOKEN:-${GH_TOKEN:-}}" ]; then
   auth=(-H "Authorization: Bearer ${GITHUB_TOKEN:-${GH_TOKEN:-}}")
 fi
 
+# 3а. политика итогов CI (контракт 243, И2): репозиторий либо объявляет
+# ci.requiredChecks в harness.project.json, либо нет. Профиль судит ТОЛЬКО полный
+# resolver (грамматика, слой, пин версии) — второго разбора профиля у двери нет, а
+# ошибка resolver есть именованный отказ, не «ключа нет». Слой проекта — прежний
+# binding HARNESS_PROJECT_LAYER_ROOT, иначе корень (как у check_sdacha.sh). Имя
+# проверки из профиля — ДАННЫЕ: оно сравнивается как строка и печатается, нигде не
+# исполняется. Нет файла профиля — умолчание И5 (ниже). Запись, существующая не
+# обычным файлом (битая ссылка, каталог), тоже отдаётся resolver: он откажет, а не
+# превратит её молча в «ключа нет».
+required_checks=null
+ci_workflow='""'
+if [ -e "$ROOT/harness.project.json" ] || [ -L "$ROOT/harness.project.json" ]; then
+  if ! merged="$(HARNESS_PROJECT_LAYER_ROOT="${HARNESS_PROJECT_LAYER_ROOT:-$ROOT}" \
+        bash "$SELF_DIR/profile_resolver.sh" --repo "$ROOT")"; then
+    die "CI_REQUIRED_CHECKS_PROFILE: профиль репозитория не принят resolver — политика итогов CI неизвестна"
+  fi
+  required_checks="$(printf '%s' "$merged" | jq -c '.ci.value.requiredChecks // null')" \
+    || die "CI_REQUIRED_CHECKS_PROFILE: merged-профиль не разобран"
+  ci_workflow="$(printf '%s' "$merged" | jq -c '.ci.value.workflow // ""')" \
+    || die "CI_REQUIRED_CHECKS_PROFILE: merged-профиль не разобран"
+fi
+
+# 3б. событие активного итога (контракт 243, И3) — ТОЛЬКО при объявленном ключе
+# (без ключа дополнительного запроса нет). Источник — workflow_run ПРОВЕРЯЕМОГО
+# sha, а не GITHUB_EVENT_NAME вызывающего: берётся максимальный целочисленный id
+# среди записей с точными head_sha == sha и path == эффективный ci.workflow,
+# независимо от их conclusion (первый или первый зелёный дали бы старый ответ при
+# перезапуске). Событие обязано стоять в карте. Ошибка, отсутствие или неполнота
+# ответа (total_count не целое либо не равно числу записей) — именованный отказ, а
+# не выбор другого события. Аргументы python — sha, ci.workflow и карта (JSON);
+# вывод — две строки: событие и имя его итога либо пустая строка и причина отказа.
+required_name=''
+if [ "$required_checks" != null ]; then
+  if ! runs_body="$(curl -fsS -m 20 \
+        -H 'Accept: application/vnd.github+json' \
+        -H 'X-GitHub-Api-Version: 2022-11-28' \
+        "${auth[@]}" \
+        "https://api.github.com/repos/${repo}/actions/runs?head_sha=${sha}&per_page=100" 2>&1)"; then
+    die "CI_REQUIRED_CHECKS_API: workflow_runs по $short не получены (curl): $(printf '%s' "$runs_body" | head -2 | tr '\n' ' ')"
+  fi
+  ev="$(printf '%s' "$runs_body" | python3 -c '
+import json, sys
+sha, workflow, checks = sys.argv[1], json.loads(sys.argv[2]), json.loads(sys.argv[3])
+def emit(event, note):
+    print(event + "\n" + note)
+    sys.exit(0)
+try:
+    d = json.load(sys.stdin)
+    runs = d["workflow_runs"]
+    if type(d["total_count"]) is not int or type(runs) is not list or d["total_count"] != len(runs):
+        emit("", "ответ неполон: total_count не целое либо не равно числу workflow_runs")
+    mine = [r for r in runs if type(r) is dict and r.get("head_sha") == sha and r.get("path") == workflow]
+    if not mine:
+        emit("", "нет workflow_run с этим sha и ci.workflow")
+    if any(type(r.get("id")) is not int for r in mine):
+        emit("", "id workflow_run не целое")
+    top = max(r["id"] for r in mine)
+    events = {r.get("event") for r in mine if r["id"] == top}
+    if len(events) != 1:
+        emit("", "последний workflow_run неоднозначен по событию")
+    event = events.pop()
+    if type(event) is not str or event not in checks:
+        emit("", "событие последнего workflow_run не объявлено в ci.requiredChecks")
+    emit(event, checks[event])
+except (ValueError, KeyError, TypeError):
+    emit("", "ответ workflow_runs не разобран")
+' "$sha" "$ci_workflow" "$required_checks")" || ev=$'\nответ workflow_runs не разобран'
+  mapfile -t E <<< "$ev"
+  [ -n "${E[0]:-}" ] \
+    || die "CI_REQUIRED_CHECKS_EVENT: ${E[1]:-ответ workflow_runs не разобран} (sha $short, ci.workflow $ci_workflow)"
+  required_name="${E[1]:-}"
+fi
+
 # 4. check-runs: любой сбой сети/HTTP — «не ответил», не молчание
 if ! body="$(curl -fsS -m 20 \
         -H 'Accept: application/vnd.github+json' \
@@ -201,55 +285,82 @@ total="$(printf '%s' "$body" | jq -r '.total_count // -1' 2>/dev/null)" || total
 [ "$total" -ge 0 ] || die "ответ CI не разобран: total_count нет — $(printf '%s' "$body" | head -c 200)"
 [ "$total" -gt 0 ] || die "прогонов CI по $short нет: чек-раны пусты — workflow не запускался"
 
-bad_run="$(printf '%s' "$body" | jq -r '[.check_runs[] | select(((.conclusion // "") != "success") and ((.conclusion // "") != "skipped"))][0] | if . then (.name + " → " + (.conclusion // "без завершения")) else "" end')"
+bad_run="$(printf '%s' "$body" | jq -r '[.check_runs[] | select(((.conclusion // "") != "success") and ((.conclusion // "") != "skipped"))][0] | if . then ((.name | tostring) + " → " + ((.conclusion // "без завершения") | tostring)) else "" end')" \
+  || die "ответ CI не разобран: check_runs не список — $(printf '%s' "$body" | head -c 200)"
 [ -z "$bad_run" ] || die "CI не зелёный по $short: $bad_run — судью не звать, чинить пачку"
 
-# И-6 контракта 087: разбор в памяти через python (разовая зависимость —
-# есть в образе ubuntu-latest); четыре строки вердикта: total, первый
-# красный, число skipped, состояние legkij (имя прогона ЛИТЕРАЛЬНО
-# «legkij» или «legkij (…)» — ровно так именуется джоба legkij и её
-# шаги). Переход от jq-блока выше сохранён: при пустых skipped ниже —
-# тот же путь, что и прежде (legacy «все success»); при ≥1 skipped —
-# legkij обязано быть success, иначе отказ «legkij»; иначе тяжёлое
-# принято по кодовому хешу с другого sha через `ci_klass.sh dokaz`.
+# И4/И5 (087 И-6 → 243): разбор в памяти через python (разовая зависимость —
+# есть в образе ubuntu-latest). Аргументы: карта «событие → имя» (JSON) либо null
+# и имя итога активного события (пусто без ключа). Четыре строки вердикта: total,
+# отказ (первый красный либо нарушение политики; пусто — нет), число skipped,
+# требующих доказательства тяжёлого, число skipped всего. Список непустой и полный
+# (total_count — целое, не bool, равно числу записей), все записи завершены.
+#   Без ключа (И5): все НЕпропущенные success, таких минимум одна; доказательство
+#   не требуется. С ключом (И4): итог активного события присутствует и ВСЕ
+#   совпавшие записи success, иначе CI_REQUIRED_CHECKS_REQUIRED с его именем;
+#   skipped явно НЕактивных итогов (имя другого события карты, отличное от
+#   активного) доказательства не требует, любой иной skipped — требует. Имя
+#   сравнивается литерально: ровно имя либо имя + « (» (начало matrix-display);
+#   произвольный префикс и подстрока не совпадают.
 verdict="$(printf '%s' "$body" | python3 -c '
 import json, sys
+checks = json.loads(sys.argv[1])
+required = sys.argv[2] or None
+def emit(total, bad="", need=0, skipped=0):
+    print("%d\n%s\n%d\n%d" % (total, bad.replace("\n", " "), need, skipped))
+    sys.exit(0)
 try:
     d = json.load(sys.stdin)
     runs = d["check_runs"]; total = d["total_count"]
-    assert isinstance(runs, list) and isinstance(total, int)
-except Exception:
-    print("-1\n\n0\nнет"); sys.exit(0)
-bad = ""; skipped = 0; leg = []
+    ok = (type(total) is int and type(runs) is list and total == len(runs)
+          and all(type(r) is dict and type(r.get("name")) is str for r in runs))
+except (ValueError, KeyError, TypeError):
+    ok = False
+if not ok:
+    emit(-1)
+def conclusion(r):
+    c = r.get("conclusion") if r.get("status") == "completed" else None
+    return c if type(c) is str and c else "без завершения"
+named = lambda name, key: name == key or name.startswith(key + " (")
+bad = ""; need = 0; skipped = 0
 for r in runs:
-    c = r.get("conclusion") or "без завершения"
-    n = r.get("name") or ""
+    c = conclusion(r)
     if c == "skipped":
         skipped += 1
+        if checks is not None and not any(key != required and named(r["name"], key) for key in checks.values()):
+            need += 1
     elif c != "success" and not bad:
-        bad = n + " → " + c
-    if n == "legkij" or n.startswith("legkij ("):
-        leg.append(c)
-legs = "нет" if not leg else ("success" if all(c == "success" for c in leg) else "не success")
-print("%d\n%s\n%d\n%s" % (total, bad.replace("\n", " "), skipped, legs))
-')"
+        bad = "%s → %s" % (r["name"], c)
+if not bad and required is not None:
+    chosen = [r for r in runs if named(r["name"], required)]
+    if not chosen or any(conclusion(r) != "success" for r in chosen):
+        bad = "CI_REQUIRED_CHECKS_REQUIRED: " + required
+if not bad and required is None and skipped == len(runs):
+    bad = "CI_REQUIRED_CHECKS_EMPTY: нет ни одной непропущенной проверки"
+emit(total, bad, need, skipped)
+' "$required_checks" "$required_name")" || verdict=$'-1\n\n0\n0'
 mapfile -t V <<< "$verdict"
-total="${V[0]:--1}"; bad="${V[1]:-}"; skipped="${V[2]:-0}"; legs="${V[3]:-нет}"
+total="${V[0]:--1}"; bad="${V[1]:-}"; need="${V[2]:-0}"; skipped="${V[3]:-0}"
 [ "$total" -ge 0 ] || die "ответ CI не разобран: $(printf '%s' "$body" | head -c 200)"
 [ "$total" -gt 0 ] || die "прогонов CI по $short нет: чек-раны пусты — workflow не запускался"
 [ -z "$bad" ] || die "CI не зелёный по $short: $bad — судью не звать, чинить пачку"
 
-if [ "$skipped" -eq 0 ]; then
-  # Прежнее правило (все success, без skipped) — зелёное.
-  printf '  ok   CI зелёный: проверок %s, все success, по %s (%s)\n' "$total" "$short" "$repo" >&2
+if [ "$need" -eq 0 ]; then
+  if [ "$skipped" -eq 0 ]; then
+    # Полный прогон без пропусков — прежний байтовый канон.
+    printf '  ok   CI зелёный: проверок %s, все success, по %s (%s)\n' "$total" "$short" "$repo" >&2
+  elif [ -n "$required_name" ]; then
+    printf '  ok   CI зелёный: обязательный итог «%s» success, пропущены итоги других событий (%s из %s), по %s (%s)\n' \
+      "$required_name" "$skipped" "$total" "$short" "$repo" >&2
+  else
+    printf '  ok   CI зелёный: все непропущенные проверки success (пропущено %s из %s), по %s (%s)\n' \
+      "$skipped" "$total" "$short" "$repo" >&2
+  fi
   exit 0
 fi
 
-# При ≥1 skipped: legkij обязано быть success; иначе отказ с фразой «legkij».
-[ "$legs" = success ] \
-  || die "лёгкое задание legkij по $short: $legs — пропуск тяжёлых джоб без лёгкого зелёного не принимается"
-
-# Иначе тяжёлое принято по кодовому хешу с другого sha: `ci_klass.sh dokaz <sha>`.
+# Есть skipped, не названный неактивным итогом, — тяжёлое принято по кодовому
+# хешу с другого sha: `ci_klass.sh dokaz <sha>`.
 # API-база — производная от $repo, чтобы не зависеть от remote_url в cwd вызова
 # (адверсарий 045: cwd вызова и remote могут расходиться; для гейта важна
 # текущая remote). Передаём GITHUB_REPOSITORY (через CI_KLASS_API формат

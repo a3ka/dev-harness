@@ -11,6 +11,9 @@ T87_ORAKUL="$T87_HERE/_orakul.py"
 T87_ART='tyazhelyj-'
 # импорт оракула не пишет __pycache__ в стерегомое дерево
 export PYTHONDONTWRITEBYTECODE=1
+# слой toy-профиля check_ci_gate — сам клон (дверь 243 берёт корень, когда
+# HARNESS_PROJECT_LAYER_ROOT не задан); чужой слой из окружения сессии мир не судит
+unset HARNESS_PROJECT_LAYER_ROOT
 
 # г0: предмет есть ⟺ четыре файла субъекта на месте и реестр несёт ≥1 строку uchet.
 t87_missing_subjects() {  # <корень> → stdout: отсутствующее через пробел (пусто — всё есть)
@@ -25,6 +28,26 @@ t87_missing_subjects() {  # <корень> → stdout: отсутствующе�
 }
 
 t87_git() { GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git "$@"; }
+
+# t87_station_profile <корень> — профиль станции в клоне check_ci_gate (контракт 243).
+# Дверь судит итоги CI по ci.requiredChecks профиля, а не по зашитому имени, поэтому
+# станционные входы Б1 ЯВНО получают карту станции {push, pull_request} → лёгкое
+# задание, валидный профиль и слой проекта (корень слоя — сам клон: дверь берёт его,
+# когда HARNESS_PROJECT_LAYER_ROOT не задан) и объявленный ci.workflow на диске. Файлы
+# в git не отслеживаются: коммиты мира, хеш кодового дерева и оракул не меняются.
+t87_station_profile() {  # <корень>
+  local r="$1"
+  local wp='"workflowPaths":{"contracts":"contracts","verdicts":"verdicts","registry":"registry","fixtures":"fixtures"}'
+  local cm='"commands":{"test":"true","build":"true","typecheck":"true","lint":"true"}'
+  local gt='"git":{"canonicalRemote":"https://github.com/toy/repo.git"}'
+  local br='"barriers":{"mandatory":[],"optional":[]}'
+  mkdir -p "$r/.github/workflows" "$r/registry" || return 1
+  : > "$r/.github/workflows/ci.yml" || return 1
+  printf '{"schemaVersion":1,"repoId":"toy-087","language":"bash","projectLayer":{"version":"1","profilePath":"registry/harness-project.json"},%s,%s,%s,"ci":{"workflow":".github/workflows/ci.yml","requiredChecks":{"push":"legkij","pull_request":"legkij"}},%s}\n' \
+    "$wp" "$cm" "$gt" "$br" > "$r/harness.project.json" || return 1
+  printf '{"schemaVersion":1,"version":"1","projectId":"toy","workspaceId":"main","defaults":{"language":"bash",%s,%s,%s,"ci":{"workflow":".github/workflows/ci.yml"},%s}}\n' \
+    "$wp" "$cm" "$gt" "$br" > "$r/registry/harness-project.json"
+}
 
 # t87_setup <каталог> — строит мир: $T87_W (toy-репо, переменные T87_<ключ>=sha),
 # $T87_O (bare-цель для предполёта), $T87_CG (клон с github-origin для check_ci_gate),
@@ -42,6 +65,7 @@ t87_setup() {
   t87_git clone -q --bare "$T87_W" "$T87_O" || return 1
   t87_git clone -q "$T87_W" "$T87_CG" || return 1
   t87_git -C "$T87_CG" remote set-url origin https://github.com/toy/repo.git || return 1
+  t87_station_profile "$T87_CG" || return 1
   cat > "$T87_BIN/curl" <<'CURL'
 #!/usr/bin/env bash
 # Поддельный curl батареи 087: журнал URL + ответ по виду запроса из $T87_FAKE.
@@ -54,8 +78,14 @@ case "$url" in
     if [ -f "$T87_FAKE/artifacts.json" ]; then cat "$T87_FAKE/artifacts.json"
     else printf '{"total_count":0,"artifacts":[]}\n'; fi ;;
   */actions/runs\?*)
-    if [ -f "$T87_FAKE/runs.json" ]; then cat "$T87_FAKE/runs.json"
-    else printf '{"total_count":0,"workflow_runs":[]}\n'; fi ;;
+    case "$url" in
+      *event=*)  # предполёт 071: PR-прогоны (runs.json)
+        if [ -f "$T87_FAKE/runs.json" ]; then cat "$T87_FAKE/runs.json"
+        else printf '{"total_count":0,"workflow_runs":[]}\n'; fi ;;
+      *)         # гейт 243: workflow_run проверяемого sha (событие push)
+        s="${url#*head_sha=}"; s="${s%%&*}"
+        printf '{"total_count":1,"workflow_runs":[{"id":1,"head_sha":"%s","event":"push","path":".github/workflows/ci.yml","status":"completed","conclusion":"success"}]}\n' "$s" ;;
+    esac ;;
   */check-runs*)
     s="${url%%/check-runs*}"; s="${s##*/}"
     if [ -f "$T87_FAKE/checkruns/$s.json" ]; then cat "$T87_FAKE/checkruns/$s.json"
