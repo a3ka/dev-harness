@@ -251,38 +251,6 @@ def project_journal_mtime(key):
             continue   # журнал исчез между поиском и замером — как его отсутствие
     return max(last) if last else 0
 
-# ── ведущий потока бэкенд: собственный живой журнал (175 v3) ─────────────────
-# Симметрично mob: ведущего бэкенда определяет самый свежий jsonl его собственной
-# сессии проекта Complior-back (дом 055 И-2; та же мера, что у журналов станции:
-# прямые и вложенные журналы, окно включительно, объединение корней $HOME/passwd).
-# Журнал mob ведущим бэкенда не считается; состояние/архив проекта и соседний
-# каталог --home-harness-projects-Complior-back-2-- — тоже: сессию различает
-# точное имя каталога. Наличие ведущих обоих потоков независимо. Табло ничего
-# не пишет.
-back_ses = sorted({p for h in (os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir)
-                   for p in glob.glob(h + '/.local/state/dev-harness-projects/complior-back'
-                                      '/home/.omp/profiles/dev/agent/sessions'
-                                      '/--home-harness-projects-Complior-back--')})
-back_last = []
-for b in back_ses:
-    for f in glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl'):
-        try:
-            back_last.append(os.path.getmtime(f))
-        except OSError:
-            continue   # журнал исчез между поиском и замером — как его отсутствие
-back_vedet = bool(back_last) and max(back_last) >= NOW.timestamp() - WINDOW * 60
-
-# Имя проекта бэкенда для строки-факта — профильные данные предмета 234:
-# opsDashboard.projects.back.repo по каналу ORCH_TABLO_CONFIG, без канала —
-# harness.project.json чекаута; нет канала/ключа — прежнее имя станции.
-try:
-    with open(os.environ.get('ORCH_TABLO_CONFIG', os.path.join(REPO, 'harness.project.json')),
-              encoding='utf-8') as _pr:
-        back_repo = (((json.load(_pr).get('opsDashboard') or {}).get('projects') or {})
-                     .get('back') or {}).get('repo') or 'a3ka/Complior-back'
-except (OSError, ValueError):
-    back_repo = 'a3ka/Complior-back'
-
 # ── открытые PR ───────────────────────────────────────────────────────────────
 prs = []   # (репо, номер, ветка, состояние, обновлён); репо — ПОЛНОЕ имя owner/repo (234):
            # проекты разных владельцев с одним basename — разные репозитории и разные паузы
