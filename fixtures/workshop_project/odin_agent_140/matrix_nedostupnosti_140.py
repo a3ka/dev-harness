@@ -182,12 +182,12 @@ def nedostupnost(m, p, forma):
     return vhod, reg, pauza, wt, br
 
 
-def dobavit(K, p):
+def dobavit(K, p, closure=False):
     def register(name, axes, fn):
         K[name] = dict(osi=axes, run=fn)
 
 
-    def kejs(m, door, forma, ozhidanie):
+    def kejs(m, door, forma, ozhidanie, closure_cell):
         vhod, reg, pauza, wt, br = nedostupnost(m, p, forma)
         stroki = ['SUBJECT=140', 'WORKTREE=' + wt, 'BRANCH=' + br]
         if ozhidanie == 'nedostupno':
@@ -244,6 +244,8 @@ def dobavit(K, p):
                     p.k_stroka(m, 'START-при-отсутствии-паузы', subjectId='140',
                                holder='Matrix140', isolated=True),
                     p.k_zanyat(m, '140', 'Matrix140', 'занятие')]
+        if closure_cell:
+            return p.closure_235.refusal(p, r, m, before)
         prichina = 'PROFIL_NEDOSTUPEN' if ozhidanie == 'nedostupno' \
             else 'PAUZA_VLADELTSA'
         return [p.k_rc(r, 1, 'недоступность=' + forma),
@@ -256,7 +258,8 @@ def dobavit(K, p):
 
     for imja, osi, forma, ozhidanie in matrix_nedostupnosti:
         register(imja, osi,
-                 lambda m, d, f=forma, o=ozhidanie: kejs(m, d, f, o))
+                 lambda m, d, f=forma, o=ozhidanie,
+                 c=closure and imja in p.closure_235.CELLS: kejs(m, d, f, o, c))
 
 
 # ── стабы (Н-39: якоря — литералы [D63] ремонта модели) ─────────────────────

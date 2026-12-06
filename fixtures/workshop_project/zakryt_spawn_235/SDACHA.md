@@ -1,6 +1,14 @@
-# Сдаточный лист 235
+# Сдаточный лист 235/v2 — вариант (Б)
 
-Кандидат: база 6c154ff6e2e3d26417a1911195afd04daa4070f9 плюс контракт 235 и своя семья. Production, чужие frozen, CI и основной checkout не редактируются. Команды исполняются из корня своей копии; TMPDIR внутри неё. Среда: VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3. Колонки rc сверяет исполнением check_sdacha --run; рекурсию pre_critic разрывает штатный SDACHA_OKRUG.
+Кандидат текста: 925fcd1d3 поверх 4a873052555fa1ceadae5908e352d15454ea814e. Слово владельца R-0445 исполнено механическим применением `DRAFT_v2_B_cells/contract_v2_B.patch`; сообщение коммита взято без изменений из готового файла оркестратора. Production (Б) в поставке отсутствует; frozen 235/1 не изменён и v2 ещё не заморожен.
+
+## Воспроизведение и существующее
+
+Измерения этого листа выполнены последовательно в SSH-клоне `ssh://git@github.com/a3ka/dev-harness.git`, detached на 925fcd1d3: `/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t0b50e19cf/m/.n235-scratch/clone`. Локальные объекты доступны через `git clone --reference`, origin остаётся каноническим SSH, публикации не было. TMPDIR: `.n235-scratch/tmp` своей копии. Среда: VALIDATE_STD_SHELLCHECK=/tmp/dev-harness-verify/sc/shellcheck-v0.11.0/shellcheck, VALIDATE_STD_PYTHON=/usr/bin/python3; для дверей формы SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=3600.
+
+Используются готовые клетки, reference, mutations(), полный отказ и снимки до/после; новых клеток нет. Материал конструкции: `DRAFT_v2_B_cells/ZAMER_B_CELLS.md`, patch текста и `c518fdea7:fixtures/workshop_project/zakryt_spawn_235/DRAFT_v2_B/DRAFT_v2_B.md` (в текущей базе сам каталог DRAFT_v2_B отсутствует). Полные команды, rc, времена и stdout/stderr собственного замера: `SDACHA_v2_B/logs/results.json` и соседние файлы. Формы чужих шагов взяты из действующего `registry/ci-steps.tsv`; 140 ограничен plain по контракту, не полным PROCESS-EKRANY/live-ключом.
+
+Колонки машинных рядов — два одинаковых исполняемых ожидания текущего дерева, как требует check_sdacha.sh, НЕ две фазы эксперимента. После production (Б) двери product_B и 140_plain_B переведены по предписанию раздела «Границы и путь вердикта»: на ca4763cbf2819f3f4c746ae92b40389572322dd6 одиночные прогоны дали соответственно rc 0 (411.45 с, CELLS=366 KRASNYE=0) и rc 0 (87.86 с, KLETKI=245 KRASNYH=0). Красное ДО сохранено в разделе «Собственный замер ДО / ПОСЛЕ»: на дереве 925fcd1d3 без production (Б) `bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo .` → rc 1 и `bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh` → rc 1. Исторические измерения и ожидания клеток не изменены; остальные двери и прежние два адресных предъявления сохранены.
 
 ## Двери
 
@@ -10,54 +18,159 @@
 - threats · bash scripts/check_threat_model.sh . contracts/235-zakryt-spawn.md · 0 · 0
 - ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - provodka_grammar · bash scripts/check_provodka.sh --grammar . contracts/235-zakryt-spawn.md · 0 · 0
+- product_B · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --repo . · 0 · 0
 - model · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model · 0 · 0
 - stabs · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs · 0 · 0
 - catalog · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog · 0 · 0
 - syntax · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --sintaksis · 0 · 0
 - context · fixtures/workshop_project/zakryt_spawn_235/context.py · 0 · 0
 - parsing_selfapplication · bash fixtures/parsing_hygiene_battery/run_battery.sh zamok_predmeta · 0 · 0
+- 140_plain_B · bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh · 0 · 0
 
 ## Карта классов
 
 - К-01 · чисто · bash scripts/pre_critic.sh --repo . contracts/235-zakryt-spawn.md · 0 · 0
-- К-02 · чисто · вход: R-0248/R-0250 и все пункты bootstrap заменены контрактом; ядро, четыре сессии, свой реестр, отсутствие/неудостоверенность и срок после утверждения снимка 11 сохранены; live не выдан за модель · - · -
-- К-03 · чисто · вход: context.py получает наибольшие frozen через git show tag^{commit}:path; context.json с commit/sha256/исходными зонами/выдержками; требуется полномочный v+1 140, чужой frozen не правился · - · -
+- К-02 · чисто · вход: R-0445 задаёт адресный v+1 (Б); запрет начала закрытого предмета, четыре сессии, свой реестр, установка тега и прежние обязательства 235 сохранены; live не выдан за модель · - · -
+- К-03 · чисто · вход: context.py получает наибольшие frozen через git show tag^{commit}:path; context.json несёт commit/sha256/зоны/выдержки; оговорка 140/7 сохраняется, меняется только 235/1 по R-0445 · - · -
 - К-04 · чисто · bash scripts/check_precision_gate.sh . contracts/235-zakryt-spawn.md · 0 · 0
-- К-05 · чисто · вход: каждая приёмка несёт команду/код; живые пробы адресованы оператору четырёх сессий и докладу done, не объявлены выполненными до реализации · - · -
-- К-06 · чисто · вход: ошибка setup/runtime, timeout, пустая выборка, нерабочий якорь, синтаксис мутации и битый JSON дают rc 2; недоступность предметного реестра отдельно ожидается как rc 1 именованного отказа · - · -
-- К-07 · чисто · вход: build.py строит исполняемый reference поверх настоящих pinned CLI/TS; --stabs сперва выполняет честный контроль; flow использует существующий World161, настоящий make_task/dual-control/spawn и реальный worktree · - · -
-- К-08 · чисто · вход: mutations() содержит исполняемые адресные изменения, --stabs судит каждую LINK отдельно; удаление резервного пути привязано к отдельным закрытым клеткам обоих миров с проверкой кратности якоря build.replace; числа каталога и новые клетки — source.json · - · -
-- К-09 · чисто · вход: cells() дополнен отсутствующим профилем в обоих мирах: резервный лист с закрытым/открытым номером, отсутствие обоих файлов, существующий стандартный открытый/пустой лист над закрытым резервным; остальные клетки сохранены · - · -
-- К-10 · чисто · вход: сравниваются полный отказ и before/after файлов с .git, refs/worktree, state/pin/runtime; hook — настоящий tool_call с JSON-ответом; open реально допускается, pack→spawn материализует worktree · - · -
-- К-11 · чисто · вход: immutable Cell/причина и before-снимки живут в памяти родителя до вызова; subject не производит ожидание на своём диске, замок/refs после вызова не становятся оракулом · - · -
-- К-12 · чисто · вход: ast.parse/json.loads, настоящий Git, bash -n и pinned validate_std/shellcheck shell-entry; TSV/path читает существующий predmet_zakryt, не новая грамматика · - · -
-- К-13 · н/п · предмет не читает секреты/живые ops.env; только искусственные Git/профили и общедоступный policy-blob · - · -
-- К-14 · чисто · вход: closed/open/absent/empty, prefix/other-field, dangling/внутренняя допустимая ссылка, no-LF, custom path; reviewer-open несёт реальную сдачу adversary; PROCESS-EKRANY open удостоверен настоящим policy Git-blob · - · -
-- К-15 · чисто · вход: --catalog считает непустые CELL/LINK и проверяет концы; контракт не дублирует counts; context.py проверяет побайтный generated census, цифры берутся из вывода · - · -
-- К-16 · чисто · вход: рисковый по авторизации спавна; граница различает установленное ядро/свой реестр, owner-права и внешний запуск вне launcher; adversary до reviewer · - · -
-- К-17 · н/п · станционный предмет без продуктовой модели 188; АРХИТЕКТУРА и sourceCanon-граница заданы в контракте · - · -
+- К-05 · чисто · вход: приёмка несёт команды/rc; профильный отказ и closure-отказ различаются полным диагнозом, без эффекта; живые пробы четырёх сессий остаются операторской приёмкой после реализации · - · -
+- К-06 · чисто · вход: setup/runtime, timeout, пустая выборка, неприменимый якорь, синтаксис мутации и битый JSON дают rc 2; предметный именованный отказ ожидается отдельно как rc 1 · - · -
+- К-07 · чисто · вход: build.py строит reference (Б) поверх настоящих pinned CLI/TS; --stabs исполняет честный контроль; World161 использует настоящие make_task/dual-control/spawn/worktree; product проверен отдельно · - · -
+- К-08 · чисто · вход: связи задаются mutations()/BINDINGS/STAB_VHOD в коде; --stabs судит каждую LINK отдельно; closure-first и небезопасный пропуск битого профиля предъявляются раздельно, не списком в контракте · - · -
+- К-09 · чисто · вход: сохранены все прежние клетки и fallback без профиля в обоих мирах; oracle (Б) различает повреждённый профиль и недоступный лист при валидном профиле, а не только ненулевой rc · - · -
+- К-10 · чисто · вход: полный отказ и before/after файлов, .git, refs/worktree, state/pin/runtime; настоящий tool_call и точный JSON; честный open допускается и pack→spawn материализует worktree · - · -
+- К-11 · чисто · вход: immutable Cell/причина и before-снимки в памяти родителя до вызова; subject не производит ожидание на своём диске, диск после вызова не становится оракулом · - · -
+- К-12 · чисто · вход: ast.parse/json.loads, настоящий Git, bash -n и pinned validate_std/shellcheck; TSV/path читает существующий predmet_zakryt, новый парсер не введён · - · -
+- К-13 · н/п · предмет не читает секреты/живые ops.env; искусственные Git/профили и общедоступный policy-blob · - · -
+- К-14 · чисто · вход: closed/open/absent/empty, prefix/other-field, dangling/допустимая внутренняя ссылка, no-LF, custom path; reviewer-open имеет настоящий adversary, PROCESS-EKRANY удостоверен policy Git-blob · - · -
+- К-15 · чисто · вход: --catalog считает непустые CELL/LINK и существование концов; числа ниже взяты из собственного stdout, контракт не заводит нормативных counts; context.py судит generated census побайтно · - · -
+- К-16 · чисто · вход: рисковый спавн; различаются доверенная установка, свой реестр, owner-права и внешний запуск вне launcher; adversary до reviewer, установка и live не доказаны синтетической семьёй · - · -
+- К-17 · н/п · станционный предмет без продуктовой модели 188; АРХИТЕКТУРА и sourceCanon-граница заданы контрактом · - · -
 
 ## Дельта
 
-Вход исправительного круга: git show bf57d6879:verdicts/critic/contracts-235-v1.md, FAIL вызова 1, К-08/К-09. Вердикт хранится в предоставленном Git-объекте, не в HEAD базы 0d64363ca; чужой verdict в свою зону не переносится.
+Сохранены адресные предъявления исторического Adv235 К-01/К-02: независимая недоступность реестра × двери и кардинальность SUBJECT × специальные роли. Oracle (Б) меняет только санкционированный диагноз/приоритет, не no-effect и не запрет начала работы.
 
-- К-08 · клетка · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --stabs · 0 · 0
-- К-09 · клетка · bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model · 0 · 0
+К-01 · клетка · ссылка на дверь stabs: полный прогон всех адресных предъявлений с rc 0; команда исполняется единожды в «Дверях».
+К-02 · клетка · ссылка на дверь model: полный честный контроль всех клеток с rc 0; команда исполняется единожды в «Дверях».
 
-Снятие или граница ослабили бы уже обещанный fallback; форматный канон не доказывает фактическое чтение, поэтому выбран способ клетка. Предикаты оракула отказа/прохода не изменены: новые входы используют те же полные сравнения stdout/stderr/rc и before/after. Мутация критика предъявлена в станционном мире, соседний вход того же класса — проектный мир без профиля; честные эквивалентные открытый номер, отсутствие обоих листов и приоритет открытого/пустого стандартного листа проходят. Связи и проверка однозначности якоря исполняются кодом, перечень и числа — source.json и --catalog.
+К-01: ошибки профиля и недоступность листа разделены; полный отказ и снимки остаются обязательными. К-02: hook/прямой sudit × arbiter/подлинный PROCESS-EKRANY × одинаковые/разные SUBJECT и порядки batch; прежний BITYJ_VHOD до эффекта сохранён, одна строка SUBJECT — честный сосед. Привязки стабов к входам находятся только в коде. Новых предикатов проверяющего кода в этой пачке нет.
 
-## Состояние доставки
+## Собственный замер ДО / ПОСЛЕ
 
---repo . до реализации намеренно красен: общая дверь отсутствует, реальные старые двери не дают closure-отказа; reference не подставляется вместо product. CI/production и full check_provodka до подключения не объявляются зелёными. Внешняя предпосылка до freeze — v+1 140 по несовместимым безусловным проходам; его не оформляет архитектор 235. Живые четыре сессии/тег — последующая обязательная приёмка владельца установки.
+ДО: дерево 925fcd1d3 с готовым oracle (Б), без изменений production. ПОСЛЕ: то же дерево плюс только `DRAFT_v2_B_cells/prototype_B_on_base.patch` (git apply --check → rc 0). Прототип применён исключительно в scratch-клоне, не коммитится как реализация.
+
+| Ключ / форма | ДО: rc / красных | ПОСЛЕ: rc / красных |
+|---|---:|---:|
+| 235 --repo . | 1 / 26 из 366 | 0 / 0 из 366 |
+| check:odin-agent-140-family-selftest, plain | 1 / 18 из 245 | 0 / 0 из 245 |
+| check:d52-bootstrap-sudej-211-family-selftest, --repo | 0 / 0 из 91 | 0 / 0 из 91 |
+| 235 --model | не повторялось отдельно | 0 / 0 из 366 |
+| 235 --stabs | не повторялось отдельно | 0 / MUTANTS=70 LINKS=70 ZHIVYH=0 |
+| 235 --catalog | не требуется | 0 / CELLS=366 MUTANTS=70 LINKS=70 |
+| 235 --sintaksis | не требуется | 0 |
+| check:context-pack-095-family-selftest, полный CI-ключ | не повторялось | 0 / CAUGHT=40 LIVE=0 |
+| check:arch-door-profile-key-226-family-selftest, полный CI-ключ | не повторялось | 0 / KLETKI=954 KRASNYH=0 ZHIVYH=0 |
+| check:d52-bootstrap-sudej-211-family-selftest, полный --repo/--model/--stabs | --repo указан выше | 0 |
+| check:project-paths-103-family-selftest, полный CI-ключ | не повторялось | 0 |
+
+211 на базе уже выдаёт REESTR_ZAKRYTIJ_NEDOSTUPEN для мигрированных девяти входов: он зелёный ДО и ПОСЛЕ, не объявляется девятью красными. 140 plain ПОСЛЕ имеет CLOSURE_CONTROL CELLS=3 COPIES=2 KRASNYH=0. Строгость полного отказа и before/after сохранена готовыми клетками; старый текст и усечение проверяются адресными стабами, не ослаблением oracle.
+
+## Границы и путь вердикта
+
+Не входят production, registry/CI, заморозка, push, установка тега и живые четыре сессии. PROCESS-EKRANY live-процесс 140 не запускался: plain-green не выдаётся за полный live/CI-green. Чужие frozen-контракты и клетки не менялись этой пачкой. После production (Б) исполняемые product_before_B/140_plain_before_B должны быть приведены к rc 0 по фактическому замеру, не сохранены как разрешение на product-red.
+
+Вердикт critic для этой версии: `verdicts/critic/contracts-235-v2.md`; история 235/1 остаётся в своём пути, версия контракта не равна номеру вызова. Историческая сдача 235/1 доступна через Git до 4a873052555fa1ceadae5908e352d15454ea814e, не смешивается с текущим замером.
 
 ## Рефлексия процесса
 
-Обнаружен дефект построения тестового мира: абсолютный путь изолированной копии сам содержит /zones/, а существующий stateRoots берёт первый маркер. Первый reference-прогон создал тестовый START Agent235 для repo/118 вне мира; сразу передан safety-доклад оркестратору с точным внешним адресом, внешняя уборка здесь не выполнялась. Конструкция исправлена фиксированным /proc/<pid родителя>/cwd-алиасом и проверкой физической принадлежности вычисленных state/journal/event путей миру ДО вызова hook. Это не изменение stateRoots и не расширение production-предмета 235. Цена — диагностический цикл и адресная уборка состояния оркестратором. Общий А-журнал не пишется из wip: его зона/нумерация принадлежат main, здесь оставлено ненумерованное свидетельство для переноса.
+Ненумерованное свидетельство для переноса оркестратором в main: указанный в задании DRAFT_v2_B.md отсутствует в базе 4a8730525, но доступен в названном c518fdea7; использован Git-объект без восстановления чужого каталога. Цена — дополнительный поиск и чтение исторического объекта; класс — полнота входного пакета. Общий А-журнал в wip не изменён, номер не присваивался. Ранее измеренные риски reference/состояния и дрейфа census остаются в истории листа и ZAMER_B_CELLS.md; новых workflow-обязательств эта пачка не вводит.
 
-Исправительный круг: профильный проектный мир не покрывал поддерживаемое отсутствие профиля с резервным листом; декларация сохранения fallback не имела различающего входа (К-08/К-09). Цена — один FAIL критика. Источник — bf57d6879 и его мутация zapasnoj. Класс — конструкция батареи, пропущенная ветвь прежнего читателя. Закрыто клетками без профиля в обоих мирах и адресными мутациями; дополнительных workflow/production-обязательств не введено. Общий А-журнал не изменён: запись только в main вне зоны этого исправления.
+## Исправление Crit235f К-01 — живая перепись, 2026-12-02
 
-## Путь вердикта critic
+База исправления: d1a86a5c12b8fcbeeedc22542b72e580ee63ae0a. Исторические результаты выше не переписаны: Crit235f остановил новый суд на дрейфе frozen; прежние rc 0 не являются повторной полной сдачей этого исправления. Контракт, его исторический FROZEN CENSUS, production, клетки и 17 строк карты классов не изменены.
 
-Вердикт critic: `verdicts/critic/contracts-<N>-v<K>.md`, где K — версия замораживаемого контракта: 235/1 → `verdicts/critic/contracts-235-v1.md`.
-Вызовы одной фазы пишутся в один путь; ссылка «без изменений с вызова N.» раскрывается по закоммиченной истории этого пути (`scripts/lib_karta_sdachi.sh`, `scripts/check_verdict_karta.sh`).
-Причина записи: Crit235b/Crit235c ошибочно попали в `contracts-235-v2.md`, тогда как FAIL вызова 1 остался в `contracts-235-v1.md`; freeze 235 отказал.
+В собственной копии origin отсутствует (fetch rc 128); использован разрешённый заданием одноразовый SSH-клон внутри `.a235o-scratch/clone` на той же базе и с тем же context.py. После fetch сохранённая перепись имела 133 источника и 347 пересечений (jq length / wc -l); проверка дала rc 1 `AssertionError: frozen context drift`, без строки счётчиков. `context.py --write` дал `FROZEN_SOURCES=135 INTERSECTIONS=353` и изменил только context.json/intersections.txt; оба файла перенесены в свою ветку. Повторный context.py после нового fetch дал rc 0 с теми же счётчиками.
+
+Изменены 140/7→140/8 и 234/1→234/2; добавлены 178/1 и также появившийся 238/1. Содержательная сверка frozen-блобов, точные пересечения, сырой вывод и быстрые двери находятся в `SDACHA_v2_B/DOORS.md`, разделе исправления К-01. Противоречий с v2 235 не обнаружено; оговорка 140/7 сохранена и в 140/8. Быстрые context/precision/provodka --grammar дали rc 0 последовательно; новые pre_critic и check_sdacha --run НЕ выполнялись, их исполняет оркестратор независимо.
+
+Живого frozen-реестра требуют строки дверей context, precision, spec, ceilings и транзитивно pre_critic; в карте — команды К-01/К-04, а К-03/К-15 ссылаются на живой census. Полный check_sdacha --run повторяет эти строки и также требует актуальных тегов/origin. provodka --grammar не доказывает актуальность frozen и не заменяет эти двери. Новых предикатов, обязательств и нумерованной записи общего А-журнала нет; наблюдаемый дрейф census уже назван в Crit235f, отдельный новый класс процесса не заявляется.
+
+## Арбитраж Arb235a — symlink-срез, 2026-12-05
+
+База исторической красной сдачи: 6a160e576bd0a5112ef4254562f329bf000181f2. Это сдача красной клетки ДО исправления production, не accept реализации. Дверь product_B тогда ожидала rc 1; после production-исправления c855d51543019feaef01695fc13e1d730018abbe обе исполняемые колонки возвращены к 0. Сырой ДО ниже сохраняется как исторический; актуальный product-green предъявляется отдельным разделом в конце. Контракт 235 не изменён. Production, CI и чужие семьи этой пачкой не меняются.
+
+Существующий admission_race используется без второго механизма синхронизации: одноразовая библиотека останавливается после list_sheet, родитель удаляет только лист-ссылку на registry/closed-target.tsv, затем снимает паузу. Ожидаемое дерево зафиксировано до старта: удаляется запись link носителя, цель остаётся прежней. Оракул не перечитывает дерево субъекта как истину. Стаб carrier-check-removed привязан к race-link-delete в mutations(); reference (Б) сохраняет проверку цели и дополнительно сверяет читаемый носитель с удостоверенной целью.
+
+Сырой ДО (`W --repo . --cell race-link-delete`, rc 1):
+
+```text
+ADMISSION race-link-delete rc=0 stdout='' stderr=''
+CELL race-link-delete KRASNO want=(1, '', 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 118\n'); got=(0, '', '')
+CELLS=1 KRASNYE=1
+```
+
+Честный контроль (`W --model --cell race-link-delete`, rc 0):
+
+```text
+ADMISSION race-link-delete rc=1 stdout='' stderr='ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: 118\n'
+CELL race-link-delete rc=0
+CELLS=1 KRASNYE=0
+```
+
+Нетронутая закрытая ссылка на модели даёт rc 1 с полной исходной причиной PREDMET_ZAKRYT (клетка rc 0), открытая — rc 0 с пустыми stdout/stderr (клетка rc 0). Адресный --stabs --cell race-link-delete: MUTANTS=1 LINKS=1 ZHIVYH=0. Дополнительный остаток критика закрыт отдельным стабом profile-disjunction-as-conjunction: --stabs --cell check-profile-broken даёт MUTANTS=2 LINKS=2 ZHIVYH=0, честная клетка зелена. Каталог: CELLS=374 MUTANTS=74 LINKS=74.
+
+После последней правки исполняемой батареи context.py --write и context.py дали rc 0: FROZEN_SOURCES=137 INTERSECTIONS=359. Живые frozen получены с канонического origin через scripts/gitw; исторический блок контракта не переписывался. check_ceilings, check_spec_ready, полный check_provodka и check_precision_gate дали rc 0; git diff --exit-code базы по contracts/235-zakryt-spawn.md — rc 0.
+
+Полный `W --repo .` на неисправленном production: rc 1, 409.10 с, `CELLS=374 KRASNYE=1`. КРАСНЫХ 1 — только race-link-delete. Все прежние race-delete/race-directory/race-rewrite/closed-control/open-control и обе новые честные link-пары дали клеточный rc 0.
+
+Полный `W --model`: rc 0 (948.04 с). Асинхронный инструмент вернул только начало stdout без финального счётчика; число клеток выше взято из отдельно исполненного --catalog, не восстановлено из обрезанного вывода. Дефект выдачи результата отправлен в xd://report_issue.
+
+Полный `W --stabs`: rc 0 (502.85 с), сырой итог `MUTANTS=74 LINKS=74 ZHIVYH=0`. Последние адресные строки: `LINK carrier-check-removed race-link-delete rc=1`, `LINK profile-disjunction-as-conjunction check-profile-broken rc=1`. `W --sintaksis` с VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck — rc 0, stdout/stderr пусты.
+
+Обязательный `SDACHA_TIMEOUT_SEK=900 SDACHA_BUDZHET_SEK=1800 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/check_sdacha.sh . contracts/235-zakryt-spawn.md --run` выполнен один раз: rc 1, 2164.64 с; stdout пуст, stderr: `ОТКАЗ: строка 55: бюджет листа 1800 исчерпан на команде: bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --model`. Строка 55 повторяет уже имеющуюся дверь model в исторической дельте; независимые полные model/stabs зелёные выше. Бюджет/обязательства не ослаблены, повтор для случайной зелени не выполнялся. Сдача всего листа не объявляется зелёной; этот результат передан orchestrator как блокер полной формы.
+
+Frozen 239/1: commit de3359ba620caab751c9cf0c7e917d086b642e64, sha256 текста 9190a32277821ae24617133dd6c2f9af606eee2371c1ca0f99178d8c4685c673. Пересечения — scripts/zamok_predmeta.sh и три orchestrator CI-пути. И1 сохраняет порядок существующих отказов и arbiter-escape; это кеш разбора карты, не исключение closure-допуска. Нового конфликта с 235 не обнаружено; строки/выдержки сохранены в context.json.
+
+Остаток testFinding=residual (не блок accept по арбитражу): резервный путь symlink-среза и замена носителя-ссылки каталогом. Живые четыре сессии, публикация удержанного frozen и production-проверка носителя остаются у назначенных исполнителей.
+
+Рефлексия процесса для main без номера А-журнала: входной файл задания предписывает /tmp-клон, но фактическая изолированная копия назначена harness по другому абсолютному адресу; использована только назначенная копия, вне неё файлы не менялись. Цена — сверка приоритета путей; класс — согласованность пакета доставки. Общий журнал в wip не изменён.
+
+Наблюдение для main: один лист повторно запускает полную семью model в секции «Дельта» после той же команды в «Дверях»; фиксированный суммарный бюджет исчерпан на повторе (цена текущего прогона 2164.64 с). Класс — стоимость/дублирование механической сдачи; ОТКРЫТО, порог и проверяющий механизм этой пачкой не менялись.
+
+## Product-green после production-исправления Arb235a
+
+Кандидат: c855d51543019feaef01695fc13e1d730018abbe, ветка wip/235/architect-y3. Собственная изолированная копия: `/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8c6f4a263/m`; WORKTREE из задания — адрес доставки, не место записи этой сессии. Production, frozen-текст, клетки, mutations() и привязки LINK не меняются.
+
+Дубли полных model/stabs-команд из исторической «Дельты» заменены прозаическими ссылками на одноимённые двери. Полные исполняемые команды остаются в «Дверях» без ограничения --cell. Грамматика scripts/check_sdacha.sh:176–202 собирает только строки с `- `, :272–308 требует машинную дельту для блоков явно заданного ПРЕДЫДУЩИЙ ВЕРДИКТ; в этом листе такого поля нет. Ссылки не выдаются за новый машинный синтаксис дельты; это пояснение прежних закрытых блоков. scripts/lib_karta_sdachi.sh описывает ссылки карты вердикта, не ссылки команд листа, и для дедупликации не менялся.
+
+Сырые stdout/stderr и измеренные rc/seconds сохраняются рядом в `SDACHA_v2_B/product_green_y3/`; `product-results.json`, `context-results.json`, `gates-results.json`, `sheet-results.json` относятся к соответствующим отдельным прогонам. Исторический ДО symlink-среза выше не заменён новым ожиданием. Швы полного листа остаются SDACHA_TIMEOUT_SEK=900, SDACHA_BUDZHET_SEK=1800; pinned shellcheck — `/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`.
+
+Остатки Arb235a не расширяются и не объявляются проверенными: резервный путь symlink-среза и замена носителя-ссылки каталогом — testFinding=residual, ловец reviewer. Сдача батареи не заменяет установку и живую приёмку четырёх сессий.
+
+Собственные полные измерения после исправления (не пересказ замеров implementer):
+
+| Команда W | rc | seconds | Сырой итог stdout |
+|---|---:|---:|---|
+| --repo . | 0 | 471.763 | CELLS=374 KRASNYE=0 |
+| --model | 0 | 422.641 | CELLS=374 KRASNYE=0 |
+| --stabs | 0 | 562.133 | MUTANTS=74 LINKS=74 ZHIVYH=0 |
+| --catalog | 0 | 0.054 | CELLS=374 MUTANTS=74 LINKS=74 |
+| --sintaksis | 0 | 0.147 | пусто |
+
+Адресные последние строки стаба: `LINK carrier-check-removed race-link-delete rc=1` и `LINK profile-disjunction-as-conjunction check-profile-broken rc=1`. Product race-link-delete теперь даёт клеточный rc 0; закрытая link-пара сохраняет полный PREDMET_ZAKRYT, открытая — пустой rc 0.
+
+Живые frozen получены каноническим SSH-origin через `scripts/gitw fetch origin '+refs/tags/frozen/contracts/*:refs/tags/frozen/contracts/*'` (rc 0). Последовательные context.py --write (1.865 с) и context.py (1.812 с) — оба rc 0, stdout каждого: `FROZEN_SOURCES=137 INTERSECTIONS=359`. Исторический frozen census контракта не переписан.
+
+Рефлексия для переноса в main без номера А-журнала: асинхронный bash/wait вновь доставил только первую строку stdout завершённого прогона (1456.77 с); все последующие rc, времена и полные stdout/stderr сохранены самим измерителем в product_green_y3 и прочитаны из файлов, не восстановлены из обрезанного сообщения. Дефект инструмента отправлен в xd://report_issue. Наблюдение о дублировании model/stabs закрыто дедупликацией исполнения в этом листе без изменения бюджета или полного набора клеток; общий журнал wip-веткой не менялся.
+
+Быстрые двери после исправления листа: check_ceilings rc 0 (0.580 с), check_spec_ready rc 0 (1.580 с), полный check_provodka rc 0 (0.106 с), check_precision_gate rc 0 (17.819 с). Аргументы и полные stdout/stderr — gates-results.json и одноимённые файлы evidence.
+
+Полный check_sdacha --run выполнен ОДИН раз после дедупликации, с неизменёнными швами 900/1800: rc 1, собственное wall-время процесса 1800.379 с (sheet-results.json). stdout пуст. Сырой stderr:
+
+```text
+ОТКАЗ: строка 28: бюджет листа 1800 исчерпан на команде: bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh
+```
+
+Это дверь 140_plain_B, а не повтор model/stabs из «Дельты»: до карты классов и дельты прогон не дошёл. Точные покомандные времена внутри check_sdacha не публикуются этим инструментом (вывод дочерних команд подавлен); они не выдумываются. Отдельные времена полных product/model/stabs выше измерены независимо. Инструмент bash/wait сообщил 2429.00 с для своей оболочки; время непосредственного subprocess в измерителе — 1800.379 с, бюджет диагностирован самой дверью как 1800. Лист целиком НЕ зелёный. По заданию это блокер передачи полной формы: бюджет не увеличен, команды/клетки не ослаблены, повтор для случайной зелени не выполнялся.
+
