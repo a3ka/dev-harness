@@ -66,3 +66,29 @@ acceptance.py запускает команды последовательно �
 B — red_ci_required_checks_243.sh этой семьи, CONTRACT — contracts/243-sh5a-ci-required-checks.md. Полные command/expected/raw rc/seconds/stdout/stderr — evidence.txt. pre_critic не запускался. Поздние возобновления acceptance.py сохраняют ранние неуспешные попытки, а не переписывают свидетельство задним числом.
 
 Две дополнительные ошибки собственных ворот исправлены до сдачи: первоначальная measurement ошибочно ожидала уменьшения словаря 227, который не содержит legkij; полный include восстановлен добавлением pinned .omp/extensions/.githooks, а смысловая невозможность убывания оформлена решением владельцу, не подменой конфига. Проводка сначала отказала «строка вне грамматики: ПРЕДПОСЫЛКИ:» — добавлена штатная граница раздела «Предпосылки», затем wiring/precision/sdacha rc0. Существующее обязательство не отключалось.
+
+## Исправление по adversary 243, OBJECT 0b9c2f74b
+
+Предмет и frozen-контракт не меняются. Запуск `python3 -B fixtures/workshop_project/ci_required_checks_243/acceptance.py --corrections` дописывает в evidence.txt сырой вывод только восьми назначенных команд: catalog, sintaksis, model, stabs, repo, context, measure, ceilings; прежние свидетельства сохраняются. source.json остаётся историческим оракулом, живой census не переснимается.
+
+| Блок | Способ | Класс шире примера и честный сосед |
+| --- | --- | --- |
+| Неполная workflow_run отбрасывается до выбора | клетка | event-no-path/no-sha/no-event/no-id/path-nonstring/id-noninteger: к полному push добавлена более новая неполная pull_request; каждый вход отдельно требует rc1 CI_REQUIRED_CHECKS_EVENT. Полный mobile-push и mobile-pr остаются зелёными. Модель судит типы всех записей до фильтрации sha/workflow. Каждый discard-run-* адресно выбрасывает запись с дефектным полем и обязан быть пойман своей клеткой. |
+| Gate проглатывает отказ resolver | клетка | gate-profile-broken (не JSON) и gate-profile-incomplete (нет обязательного repoId) вызывают настоящий gate, требуют rc1 CI_REQUIRED_CHECKS_PROFILE и пустой журнал API. swallow-profile-error и swallow-incomplete-profile меняют отказ gate на exit 0; сосед mobile-push использует полный профиль. |
+| Фильтр success до max id | клетка | event-latest-failure: id9 push/success, id10 pull_request/failure; checks android skipped / ios success. Требуется rc0 с выбранным ios, а success-before-max обязан отказать; сосед mobile-push без перезапуска остаётся зелёным. |
+
+Причина выбора клеток: инварианты И2/И3 уже заморожены и не снимаются; граница «malformed можно молча отбросить» им противоречит; стандартный JSON-парсер судит синтаксис, но не эффект выбора события публичным gate.
+
+Наблюдение процесса для main (без записи А-NNN в wip): базовая батарея может быть полностью зелёной при подтверждённом обходе через другой публичный CLI. Здесь существующие profile-* проверяли resolver, но не проксирование его отказа gate. Закрыто отдельными gate-profile-* с наблюдением отсутствия API; новый предмет вне задания не добавлен.
+
+Первый честный контроль новой клетки event-latest-failure отвергнут самой проверкой: rc был 0, но исторический канон вывода модели не печатает имя выбранного итога. Удалено только лишнее требование к диагностике: при android skipped / ios success адресное rc0 различает события; отрицательная мутация success-before-max обязана сделать именно этот вход красным. Сырой неуспешный прогон сохранён в evidence.txt.
+
+Первый прогон новых discard-run-* остановился с rc2 NOT_IMPLEMENTED: якорь `assert all(type(r) is dict` встретился и в разборе check_runs. Якорь уточнён до строки с полем path; отказ инфраструктуры не засчитан пойманным стабом, неуспешная попытка сохранена.
+
+### Итог исправления
+
+На неизменном OBJECT до расширения: B --repo . → rc0, `CELLS 46 FAILURES 0`. После расширения: rc1, `CELLS 55 FAILURES 3`; адресно красны только event-no-path, event-no-sha и event-path-nonstring. Остальные варианты неполноты уже именованно отказаны production, поэтому event-no-event/no-id/id-noninteger зелёные; требовать от них RED означало бы ложный диагноз. Все старые клетки, оба gate-profile-* и event-latest-failure зелёные.
+
+Финальные rc: catalog=0 (`CELLS 55 STABS 29`), sintaksis=0 (pinned shellcheck), model=0 (`CELLS 55 FAILURES 0`), stabs=0 (`STABS 29 FAILURES 0`, у каждого NAMED_RED/HONEST_NEIGHBOR True), repo=1, context=0, measure=0, ceilings=0. Сырые трубы каждой команды и исходный baseline сохранены в evidence.txt. source.json/intersections.txt не менялись: это закреплённые источники, а не каталог новых клеток; каталог и связи этой семьи генерируются из CASES/model.LINKS командой --catalog, отдельных stabs.tsv/results*.json в исходной семье нет.
+
+Спорным не осталось обязательство: неполный ответ обязан отказать. Уточнение ожидаемой картины красноты — production нарушает его на трёх новых входах, не на всех вариантах; исправление production оставлено implementer по заданию.

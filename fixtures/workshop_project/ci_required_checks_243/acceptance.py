@@ -35,9 +35,11 @@ def main():
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     (ROOT / 'tmp/j').mkdir(parents=True, exist_ok=True)
     failures = 0
-    start = int(sys.argv[1]) if len(sys.argv) == 2 else 0
-    with (HERE / 'evidence.txt').open('a' if start else 'w') as log:
-        for command, expected in COMMANDS[start:]:
+    corrections = sys.argv[1:] == ['--corrections']
+    commands = COMMANDS[:8] if corrections else COMMANDS
+    start = int(sys.argv[1]) if len(sys.argv) == 2 and not corrections else 0
+    with (HERE / 'evidence.txt').open('a' if start or corrections else 'w') as log:
+        for command, expected in commands[start:]:
             started = time.monotonic()
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=1900)
             row = dict(command=command, expected=expected, rc=result.returncode,
