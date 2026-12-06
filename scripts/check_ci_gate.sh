@@ -251,12 +251,12 @@ try:
     runs = d["workflow_runs"]
     if type(d["total_count"]) is not int or type(runs) is not list or d["total_count"] != len(runs):
         emit("", "ответ неполон: total_count не целое либо не равно числу workflow_runs")
-    # Неполная запись проверяемого sha (или запись без строкового head_sha) не
-    # даёт определить применимость прогона: именованный отказ, а не выбор другого
-    # события. Честная запись ДРУГОГО sha к выбору не относится и отказа не даёт.
+    # Каждая запись страницы обязана быть полным workflow_run (объект с целым
+    # id и строковыми head_sha, path, event): неполный ответ — именованный
+    # отказ ДО отбора по sha/workflow, а не выбор другого события. Полная
+    # запись чужого sha или другого workflow к выбору не относится и отказа
+    # не даёт.
     for r in runs:
-        if type(r) is dict and type(r.get("head_sha")) is str and r["head_sha"] != sha:
-            continue
         if not (type(r) is dict and type(r.get("id")) is int
                 and type(r.get("head_sha")) is str and type(r.get("path")) is str
                 and type(r.get("event")) is str):
