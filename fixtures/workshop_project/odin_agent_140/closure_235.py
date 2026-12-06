@@ -61,7 +61,7 @@ def stabs(p, cases):
         for rel in ('scripts/check_closed_subject.sh',
                     'scripts/lib_closed_subject.sh', 'scripts/next_id.sh',
                     'scripts/profile_resolver.sh', 'scripts/judges_policy.py',
-                    'config/judges-policy.json'):
+                    'config/judges-policy.json', 'config/subject-groups.json'):
             target = root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p.REEPOR / rel, target)

@@ -9,6 +9,8 @@ fixed-cap	groups-limit-low
 fixed-project	groups-mob
 duplicate-groups	groups-duplicate
 zero-cap	cap-zero
+fractional-cap	cap-fractional
+basename-dashboard-index	dashboard-repo-collision
 phantom-back-session	back-sessions-absent
 fixed-back-label	back-sessions-absent
 full-profile-name	short-profile-name

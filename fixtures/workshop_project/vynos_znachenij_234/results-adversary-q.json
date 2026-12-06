@@ -1,0 +1,1047 @@
+[
+  {
+    "name": "Repo",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 40.432,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nKLETKI 43 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:14 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:14 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR distinct#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/repo",
+          "--234-invalid-operation"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-pf3uidrz/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      }
+    ]
+  },
+  {
+    "name": "Model",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--model"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 26.829,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nKLETKI 43 KRASNYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:15 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:15 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR distinct#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/repo",
+          "--234-invalid-operation"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-ss5cdpzt/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      }
+    ]
+  },
+  {
+    "name": "Stabs",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--stabs"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 37.323,
+    "stdout": "OK screen-model\nOK screen-family\nOK screen-remote\nOK screen-ssh\nOK screen-scp\nOK screen-foreign\nOK screen-oldmodel\nOK screen-missing\nOK screen-badblob\nOK screen-ordinary\nOK dashboard-tokens\nOK dashboard-repos\nOK dashboard-project-session\nOK dashboard-plan\nOK dashboard-default-file\nOK dashboard-back-tokens\nOK dashboard-back-renamed\nOK dashboard-back-legacy-negative\nOK groups-caps\nOK groups-harness\nOK groups-mob\nOK groups-back\nOK groups-bad\nOK groups-duplicate\nOK groups-limit-low\nOK groups-limit-high\nOK state-default\nOK state-xdg\nOK state-override\nOK state-recover\nOK state-live\nOK state-missing-manifest\nOK state-inside\nOK marker-restart\nOK marker-loop\nOK marker-peak\nOK profile-schema\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed OK\nOK back-sessions-absent\nOK cap-zero\nSHORT_PROFILE initial mob OK name='Renamed-mob'\nSHORT_PROFILE initial back OK name='Renamed-back'\nSHORT_PROFILE renamed mob OK name='Retitled-mob'\nSHORT_PROFILE renamed back OK name='Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nOK short-profile-name\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nRED profile-schema\nLINK unregistered-profile profile-schema RED\nRED screen-model\nLINK fixed-screen-model screen-model RED\nRED screen-family\nLINK fixed-screen-model screen-family RED\nRED screen-remote\nLINK fixed-screen-remote screen-remote RED\nRED screen-remote\nLINK fixed-screen-path screen-remote RED\nRED screen-remote\nLINK fixed-screen-blob screen-remote RED\nRED groups-caps\nLINK fixed-cap groups-caps RED\nRED groups-limit-low\nLINK fixed-cap groups-limit-low RED\nRED groups-mob\nLINK fixed-project groups-mob RED\nRED groups-duplicate\nLINK duplicate-groups groups-duplicate RED\nRED cap-zero\nLINK zero-cap cap-zero RED\nRED cap-fractional\nLINK fractional-cap cap-fractional RED\nRED dashboard-repo-collision\nLINK basename-dashboard-index dashboard-repo-collision RED\nDASHBOARD_SESSION absent RED\nDASHBOARD_SESSION present OK\nDASHBOARD_SESSION stale RED\nDASHBOARD_SESSION renamed OK\nDASHBOARD_SESSION removed RED\nRED back-sessions-absent\nLINK phantom-back-session back-sessions-absent RED\nDASHBOARD_SESSION absent OK\nDASHBOARD_SESSION present RED\nDASHBOARD_SESSION stale OK\nDASHBOARD_SESSION renamed RED\nDASHBOARD_SESSION removed OK\nRED back-sessions-absent\nLINK fixed-back-label back-sessions-absent RED\nSHORT_PROFILE initial mob RED name='some-owner/Renamed-mob'\nSHORT_PROFILE initial back RED name='some-owner/Renamed-back'\nSHORT_PROFILE renamed mob RED name='another-owner/Retitled-mob'\nSHORT_PROFILE renamed back RED name='another-owner/Retitled-back'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK full-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='some-owner'\nSHORT_PROFILE initial back RED name='some-owner'\nSHORT_PROFILE renamed mob RED name='another-owner'\nSHORT_PROFILE renamed back RED name='another-owner'\nSHORT_PROFILE repo-only-rename OK\nRED short-profile-name\nLINK owner-profile-name short-profile-name RED\nSHORT_PROFILE initial mob RED name='Complior-mob'\nSHORT_PROFILE initial back RED name='Complior-mob'\nSHORT_PROFILE renamed mob RED name='Complior-mob'\nSHORT_PROFILE renamed back RED name='Complior-mob'\nSHORT_PROFILE repo-only-rename RED\nRED short-profile-name\nLINK literal-profile-name short-profile-name RED\nRED dashboard-tokens\nLINK fixed-dashboard-tokens dashboard-tokens RED\nRED dashboard-back-tokens\nLINK fixed-dashboard-back dashboard-back-tokens RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-back dashboard-back-renamed RED\nRED dashboard-back-legacy-negative\nLINK fixed-dashboard-back dashboard-back-legacy-negative RED\nRED dashboard-back-renamed\nLINK fixed-dashboard-probe-back dashboard-back-renamed RED\nRED dashboard-repos\nLINK fixed-dashboard-pr dashboard-repos RED\nRED state-default\nLINK tmp-state state-default RED\nRED state-override\nLINK tmp-state state-override RED\nRED state-recover\nLINK no-recovery state-recover RED\nRED marker-loop\nLINK legacy-loop marker-loop RED\nRED marker-peak\nLINK legacy-peak marker-peak RED\nSTABY 24 SVJAZI 29 ZHIVYH 0\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:15 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:15 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR distinct#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/repo",
+          "--234-invalid-operation"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-42mgmkbh/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/repo",
+          "--234-invalid-operation"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install",
+        "rc": 2,
+        "stdout": "",
+        "stderr": "использование:\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --sudit     --sostojanie D --zhurnaly D --repo R <event.json>\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --osvobodit --sostojanie D --zhurnaly D --repo R <NNN> <holder>\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --uchet     --sostojanie D --zhurnaly D --repo R\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --peredat  --sostojanie D --zhurnaly D --repo R <NNN> <receipt commit>\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --object --repo R <NNN> <BRANCH>\n  /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh --snapshot --repo R <NNN> <BRANCH> <новый абсолютный runtime-worktree>\nrc 0 — разрешено/исполнено; rc 1 — именованный отказ; rc 2 — нечем проверить.\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install",
+        "rc": 0,
+        "stdout": "PUSCHEM Worker234 dev-harness/741 (rabochij/architect)\n",
+        "stderr": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-bclh75c2/cap-fractional/install/scripts/zamok_predmeta.sh: line 1758: [: 1.5: integer expression expected\n"
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-axkv4x7x/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:15 UTC (окно 360 мин)\n  СТОИТ 0 мин PR shared#41 (wip/741/implementer): CI зелёный, по нему никто не работает\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 5  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Historical-and-equivalent",
+    "argv": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/fixtures/workshop_project/vynos_znachenij_234/corrections.py",
+      "--adversary-repair"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 1.027,
+    "stdout": "RED dashboard-repo-collision\nOK dashboard-repo-distinct\nOK cap-fractional\nOK groups-caps\nOK dashboard-repo-collision\nOK dashboard-repo-distinct\nHISTORICAL_BASELINE {\"dashboard-repo-collision\": false, \"dashboard-repo-distinct\": true} EQUIVALENT_CONTROLS 2\n",
+    "stderr": "",
+    "observations": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m",
+          "show",
+          "add0f09d18d679a336e64405b1215327241aede9:ops/server/user/orch-tablo"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m",
+        "rc": 0,
+        "stdout": "#!/usr/bin/env python3\n\"\"\"orch-tablo — табло потоков ведущей сессии: что работает и что СТОИТ без хода.\n\nЗапуск из чекаута: python3 ops/server/user/orch-tablo [минут-окна, по умолчанию 360]. Читает только: журналы субагентов сессий\nоркестратора, журналы сессий проектов по профильным путям, origin/main и теги dev-harness, открытые PR (gh), профиль и паузы\nвладельца репозиториев проекта (gh). Ничего не пишет.\n\nПредмет (номер контракта) попадает в табло, если за окно по нему работал агент или по его форку\nпришло решение (ОТВЕЧЕНО), и он ещё не done. Вердикт: РАБОТАЕТ (агент пишет в журнал),\nЖДЁТ CI (у ветки предмета идёт CI) либо СТОИТ N мин — с последним событием. Строка СТОИТ —\nнесделанный следующий шаг: он важнее wait.\n\"\"\"\nimport glob, json, os, pwd, re, subprocess, sys, datetime as dt\n\n# ── ODIN_KLASS 171: порог отставания ветки и ЕДИН расчёт отставания ──────────\n# Порог — из проектного резолвера (ключ git.behindWarningCommits): поле репо\n# перекрывает defaults слоя проекта; не объявлен в обоих — сигнала нет.\n# Факт — Git: сколько коммитов origin/main НЕТ в ветке (не возраст ветки, не\n# ahead). Расчёт НЕ делает fetch/rebase/merge. Правило (порог → факт → строка)\n# одно на обоих потребителей: --behind (один предмет) и обычный показ\n# станционных refs (все ветки). Различается только источник ФАКТА: для одной\n# ветки — `git rev-list --count B..origin/main`, для показа — один проход\n# `git for-each-ref %(ahead-behind:origin/main)` (та же мера Git; поштучный\n# rev-list по 579 станционным веткам стоил бы ~15 с — табло читает wait-guard\n# с бюджетом 20 с).\ndef behind_limit(repo):\n    \"\"\"Порог отставания из профиля проекта; None — сигнал выключен.\"\"\"\n    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))\n    env = dict(os.environ)\n    env['HARNESS_PROJECT_LAYER_ROOT'] = env.get('HARNESS_PROJECT_LAYER_ROOT') or repo\n    p = subprocess.run(['bash', root + '/scripts/profile_resolver.sh', '--repo', repo],\n                       capture_output=True, text=True, env=env)\n    if p.returncode:\n        raise RuntimeError('PROFILE_UNAVAILABLE')\n    data = json.loads(p.stdout)\n    limit = (data.get('git') or {}).get('value', {}).get('behindWarningCommits')\n    return limit\n\n\ndef behind_fact(repo, branch):\n    \"\"\"Факт отставания ветки: коммиты origin/main, которых нет в ветке.\"\"\"\n    p = subprocess.run(['git', '-C', repo, 'rev-list', '--count', branch + '..origin/main'],\n                       capture_output=True, text=True)\n    if p.returncode:\n        raise RuntimeError('REF_UNAVAILABLE')\n    return int(p.stdout)\n\n\ndef behind_facts(repo):\n    \"\"\"Факты отставания всех станционных веток — один проход Git.\"\"\"\n    p = subprocess.run(['git', '-C', repo, 'for-each-ref',\n                        '--format=%(refname:short) %(ahead-behind:origin/main)',\n                        'refs/remotes/origin/wip/'], capture_output=True, text=True)\n    if p.returncode:\n        raise RuntimeError('REF_UNAVAILABLE')\n    facts = {}\n    for line in p.stdout.splitlines():\n        parts = line.split()\n        if len(parts) == 3:\n            facts[parts[0]] = int(parts[2])   # (ahead, behind) — берём behind\n    return facts\n\n\ndef behind_line(branch, fact, limit):\n    \"\"\"Правило одно: факт строго больше порога — строка отставания.\"\"\"\n    if limit is None:\n        return None\n    if fact > limit:  # behind-boundary\n        return f'ОТСТАВАНИЕ {branch}: {fact} > {limit}'\n    return None\n\n\nBEHIND_LINES_MAX = 25   # строк отставания в показе табло (остальные — счётчиком)\n\n\nif '--behind' in sys.argv:\n    import argparse\n    p = argparse.ArgumentParser()\n    p.add_argument('--behind', action='store_true')\n    p.add_argument('--repo', required=True)\n    p.add_argument('--branch', required=True)\n    args = p.parse_args()\n    try:\n        line = behind_line(args.branch, behind_fact(args.repo, args.branch),\n                           behind_limit(args.repo))\n        if line:\n            print(line)\n        sys.exit(0)\n    except (OSError, ValueError, RuntimeError) as error:\n        print('NOT_IMPLEMENTED: BEHIND_UNAVAILABLE ' + str(error), file=sys.stderr)\n        sys.exit(2)\n\nWINDOW = int(sys.argv[1]) if len(sys.argv) > 1 else 360\nACTIVE_MIN = 5            # агент без yield, писавший в журнал не позже N мин назад, — работает\nREPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # корень чекаута: ops/server/user/orch-tablo\n# Данные табло — КОНФИГУРАЦИЯ, а не литералы в коде (234): раздел opsDashboard\n# профиля. Источник — ORCH_TABLO_CONFIG (операционный ops.env/ORCH_ENV/ORCH_CONF\n# могут задать путь к JSON-профилю), иначе профиль чекаута табло. mob/back —\n# устойчивые идентификаторы потоков и UI, НЕ имена продуктов: смена другого\n# журнала/признака/PR меняет решение табло без правки Python.\nwith open(os.environ.get('ORCH_TABLO_CONFIG', os.path.join(REPO, 'harness.project.json')), encoding='utf-8') as _f:\n    CONFIG = json.load(_f)['opsDashboard']\n\n\ndef patterns(values):\n    \"\"\"Glob-шаблоны профиля → раскрытые пути: переменные окружения (${HOME})\n    подставляются для каждого из двух домов (дом запускающего и дом из passwd).\"\"\"\n    from string import Template\n    homes = {os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir}\n    return sorted({Template(p).safe_substitute(dict(os.environ, HOME=h)) for p in values for h in homes})\n\n\ndef matches(values):\n    \"\"\"Файлы, найденные по шаблонам профиля (пустой список — нет журналов).\"\"\"\n    return sorted({p for pattern in patterns(values) for p in glob.glob(pattern)})\n\n\ndef tokens(stream, text):\n    \"\"\"Счёт признаков потока в тексте: признаки — данные профиля, сравнение буквальное.\"\"\"\n    return sum(text.count(t) for t in CONFIG['projects'][stream]['tokens'])\n\n\ndef short_repo(repo):\n    \"\"\"Короткое имя репозитория: часть после последнего '/' — без префикса владельца.\n\n    Значение — данные профиля: строка-факт называет репозиторий коротким именем\n    (frozen 175/2 п.4: ровно «Complior-mob»), но переименование repo в профиле\n    меняет текст строки без правки кода.\n    \"\"\"\n    return repo.rsplit('/', 1)[-1]\n\n\nNOW = dt.datetime.now(dt.timezone.utc)\nNUM = re.compile(r'(?<![0-9])(0[0-9]{2}|[1-9][0-9]{2})(?![0-9])')\n\n\ndef ts(s):\n    return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))\n\n\ndef mins(t):\n    return int((NOW - t).total_seconds() // 60)\n\n\ndef nnn_of(text):\n    m = NUM.search(text or '')\n    return m.group(1) if m else None\n\n\ndef sh(*a):\n    return subprocess.run(a, capture_output=True, text=True).stdout\n\n\ndef pauzy_parse(text):\n    \"\"\"pauzy.tsv (грамматика одна у станции и проектов): номер предмета → поля строки.\"\"\"\n    d = {}\n    for _l in text.splitlines():\n        _f = _l.split('\\t')\n        if _l and not _l.startswith('#') and len(_f) >= 4:\n            d[_f[0]] = _f\n    return d\n\n\ndef _gh_main_file(repo, path):\n    \"\"\"Содержимое файла на main репозитория проекта (gh api, raw-срез) — тот же инструмент\n    gh, что и список PR. Недоступно/испорчено — пусто: неизвестность ≠ пауза (fail-open).\"\"\"\n    try:\n        return sh('gh', 'api', f'repos/{repo}/contents/{path}?ref=main',\n                  '-H', 'Accept: application/vnd.github.raw')\n    except Exception:\n        return ''\n\n\n# ── журналы субагентов ────────────────────────────────────────────────────────\n# Журналы субагентов станции могут ещё не появиться (свежий старт станции, до\n# первого субагента) — это НЕ ошибка табло: журналов нет = работы нет, выдача\n# честная (предметы стоят), rc 0. Пустой или отсутствующий glob-путь — нормальная\n# станция, не отказ: отсутствие журналов не изображает активность.\nbase = sorted({os.path.dirname(os.path.dirname(p)) for p in matches(CONFIG['stationSessions'])})\nagents = {}   # nnn -> [(имя, последняя запись, сдал результат)]\ntask_repo = {}  # nnn -> Counter упоминаний признаков потоков mob / бэкенд в заданиях агентов\nfor b in base:\n    for f in glob.glob(b + '/*/*.jsonl'):\n        if NOW.timestamp() - os.path.getmtime(f) > WINDOW * 60:\n            continue\n        name = os.path.basename(f)[:-6]\n        n = nnn_of(name)\n        if not n:\n            continue\n        last, finished = None, False\n        for line in open(f, encoding='utf-8', errors='replace'):\n            try:\n                r = json.loads(line)\n            except ValueError:\n                continue\n            if r.get('timestamp'):\n                last = ts(r['timestamp'])\n            if (r.get('message') or {}).get('role') == 'user':\n                txt = json.dumps(r['message'].get('content'), ensure_ascii=False)\n                c = task_repo.setdefault(n, {'mob': 0, 'бэкенд': 0})\n                c['mob'] += tokens('mob', txt)\n                c['бэкенд'] += tokens('back', txt)\n            for c in (r.get('message') or {}).get('content') or []:\n                if isinstance(c, dict) and c.get('type') == 'toolCall' and c.get('name') == 'yield':\n                    finished = True\n        if last:\n            agents.setdefault(n, []).append((name, last, finished))\n\n# ── main и теги ───────────────────────────────────────────────────────────────\nsubprocess.run(['git', '-C', REPO, 'fetch', '-q', '--tags', 'origin'], capture_output=True)\nevents = {}       # nnn -> (время, тема) — последнее событие; номер — ПЕРВЫЙ номер в теме\nanswered = set()  # решения по форкам за окно — следующий шаг обязан последовать\nfor line in sh('git', '-C', REPO, 'log', 'origin/main', f'--since={WINDOW} minutes ago',\n               '--format=%cI\\t%s').splitlines():\n    t, _, subj = line.partition('\\t')\n    if subj.startswith(('HANDOFF', 'NABLIUDENIA')):\n        continue\n    n = nnn_of(subj)\n    if not n:\n        continue\n    if subj.startswith('forks:') and 'ОТВЕЧЕНО' in subj:\n        answered.add(n)\n    if n not in events or ts(t) > events[n][0]:\n        events[n] = (ts(t), subj[:90])\ndone = set(re.findall(r'done/contracts/([0-9]{3})/', sh('git', '-C', REPO, 'tag', '-l', 'done/contracts/*')))\nfrozen = set(re.findall(r'frozen/contracts/([0-9]{3})/', sh('git', '-C', REPO, 'tag', '-l', 'frozen/contracts/*')))\n\n# ── ведущие потоков проектов: журналы сессий по профилю ──────────────────────\n# Потоки mob и бэкенд ведут отдельные сессии своих проектов (контракт 125, дом\n# 055 И-2): их журналы лежат вне дерева станции и вне дерева проекта, запись в\n# дереве их не подделает. Ведущий есть, когда самый свежий jsonl — журнал самой\n# сессии или её субагента — не старше окна табло включительно; мера та же, что у\n# журналов станции. Состояние проекта (bin/wt/архив) и чужая сессия ведущими не\n# считаются. Табло ничего не пишет.\n# Дом сессии ищется по объединению двух корней: $HOME запускающего и дом из\n# passwd (pwd.getpwuid) — оркестратор и wait-guard 128 зовут табло под omp,\n# где HOME — каталог зоны (088 И-1), а журналы лежат в настоящем доме станции;\n# совпавшие корни дают один и тот же каталог, дубликат не считается дважды.\n# Корни журналов проекта — данные профиля (opsDashboard.projects.<поток>.sessions):\n# путей нет или журнал устарел — ведущего нет, поток стоит честно, как харнесс.\nPROJECT_KEYS = {'бэкенд': 'back', 'mob': 'mob'}\n\n\ndef project_journal_mtime(key):\n    \"\"\"Время последней записи журналов сессии проекта (0 — журналов нет).\"\"\"\n    last = []\n    for path in matches(CONFIG['projects'][key]['sessions']):\n        try:\n            last.append(os.path.getmtime(path))\n        except OSError:\n            continue   # журнал исчез между поиском и замером — как его отсутствие\n    return max(last) if last else 0\n\n# ── ведущий потока бэкенд: собственный живой журнал (175 v3) ─────────────────\n# Симметрично mob: ведущего бэкенда определяет самый свежий jsonl его собственной\n# сессии проекта Complior-back (дом 055 И-2; та же мера, что у журналов станции:\n# прямые и вложенные журналы, окно включительно, объединение корней $HOME/passwd).\n# Журнал mob ведущим бэкенда не считается; состояние/архив проекта и соседний\n# каталог --home-harness-projects-Complior-back-2-- — тоже: сессию различает\n# точное имя каталога. Наличие ведущих обоих потоков независимо. Табло ничего\n# не пишет.\nback_ses = sorted({p for h in (os.path.expanduser('~'), pwd.getpwuid(os.getuid()).pw_dir)\n                   for p in glob.glob(h + '/.local/state/dev-harness-projects/complior-back'\n                                      '/home/.omp/profiles/dev/agent/sessions'\n                                      '/--home-harness-projects-Complior-back--')})\nback_last = []\nfor b in back_ses:\n    for f in glob.glob(b + '/*.jsonl') + glob.glob(b + '/*/*.jsonl'):\n        try:\n            back_last.append(os.path.getmtime(f))\n        except OSError:\n            continue   # журнал исчез между поиском и замером — как его отсутствие\nback_vedet = bool(back_last) and max(back_last) >= NOW.timestamp() - WINDOW * 60\n\n# Имя проекта бэкенда для строки-факта — профильные данные предмета 234:\n# opsDashboard.projects.back.repo по каналу ORCH_TABLO_CONFIG, без канала —\n# harness.project.json чекаута; нет канала/ключа — прежнее имя станции.\ntry:\n    with open(os.environ.get('ORCH_TABLO_CONFIG', os.path.join(REPO, 'harness.project.json')),\n              encoding='utf-8') as _pr:\n        back_repo = (((json.load(_pr).get('opsDashboard') or {}).get('projects') or {})\n                     .get('back') or {}).get('repo') or 'a3ka/Complior-back'\nexcept (OSError, ValueError):\n    back_repo = 'a3ka/Complior-back'\n\n# ── открытые PR ───────────────────────────────────────────────────────────────\nprs = []   # (репо, номер, ветка, состояние, обновлён)\n# Список репозиториев — из профиля: станция + проекты с участием в PR (профиль: pr).\n# Проект без участия в PR (бэкенд — ведёт сессия проекта, scripts/connect_project.sh,\n# контракт 125) в строки станции не попадает.\nPR_REPOS = (CONFIG['stationRepo'],) + tuple(p['repo'] for p in CONFIG['projects'].values() if p['pr'])   # станция + репозитории проектов; список — из профиля\nfor repo in PR_REPOS:\n    out = sh('gh', 'pr', 'list', '-R', repo, '--json', 'number,headRefName,title,statusCheckRollup,updatedAt')\n    try:\n        rows = json.loads(out or '[]')\n    except ValueError:\n        rows = []\n    for p in rows:\n        # Демонстрационные PR — не рабочие дела станции: ветка demo/*, отдельное слово DEMO\n        # в заголовке либо маркер «НЕ МЕРЖИТЬ». Признаки независимы; отсечение на входе —\n        # ни строки табло, ни счёта «стоит без хода». Слово внутри слова (DEMOGRAPHIC) — не признак.\n        title = p.get('title') or ''\n        if (p['headRefName'].casefold().startswith('demo/')\n                or re.search(r'\\bDEMO\\b', title, re.IGNORECASE)\n                or 'НЕ МЕРЖИТЬ' in title.upper()):\n            continue\n        st = [c.get('conclusion') or c.get('status') for c in p.get('statusCheckRollup') or []]\n        if not st:\n            continue\n        if 'FAILURE' in st:\n            state = 'красный'\n        elif any(s in ('IN_PROGRESS', 'QUEUED', 'PENDING', None) for s in st):\n            state = 'идёт'\n        else:\n            state = 'зелёный'\n        prs.append((repo.split('/')[1], p['number'], p['headRefName'], state, ts(p['updatedAt'])))\n\n# ── табло ─────────────────────────────────────────────────────────────────────\nsubjects = sorted((set(agents) | answered) - done)\nprint(f'ТАБЛО {NOW:%H:%M} UTC (окно {WINDOW} мин)')\nstoit = 0\n# ПАУЗЫ владельца (registry/pauzy.tsv на origin/main): строка ПАУЗА вместо СТОИТ, в итог «стоит без хода» не входят.\npauzy = pauzy_parse(sh('git', '-C', REPO, 'show', 'origin/main:registry/pauzy.tsv'))\n\n# ПАУЗЫ владельца репозиториев ПРОЕКТА (их PR): путь файла пауз объявляет профиль проекта\n# на его main — harness.project.json → workflowPaths.registry → pauzy.tsv (норма R-0102:\n# путь из профиля, не литералом). Опубликованный срез читается тем же gh, что и список PR,\n# новых инструментов и обменов нет. Предмет PR (номер контракта по ветке wip/<NNN>/…) в\n# паузах проекта — строка ПАУЗА PR вместо СТОИТ, без счёта: пауза не разрешает закрыть PR,\n# но и хода не требует. Нет профиля/ключа/файла, битый ответ либо недоступная сеть — пауз\n# нет: неизвестность ≠ пауза, PR показывается прежним «СТОИТ» (fail-open показа, не паузы).\npauzy_pr = {}   # репо проекта → {номер предмета: поля строки паузы}\nfor _repo in PR_REPOS:\n    if _repo == CONFIG['stationRepo'] or not any(p[0] == _repo.split('/')[1] for p in prs):\n        continue   # станция — своим registry/pauzy.tsv выше; проект без открытых PR не читаем\n    try:\n        _reg = ((json.loads(_gh_main_file(_repo, 'harness.project.json')) or {})\n                .get('workflowPaths') or {}).get('registry') or ''\n    except ValueError:\n        _reg = ''\n    if _reg:\n        pauzy_pr[_repo.split('/')[1]] = pauzy_parse(\n            _gh_main_file(_repo, _reg.strip('/') + '/pauzy.tsv'))\nfor n in subjects:\n    if n in pauzy:\n        print(f'  ПАУЗА {n}: с {pauzy[n][1]}, согласовал {pauzy[n][2]}; вернуться: {pauzy[n][3]}')\n        continue\n    ag = sorted(agents.get(n, []), key=lambda a: a[1])\n    working = [a for a in ag if not a[2] and mins(a[1]) <= ACTIVE_MIN]\n    cands = []\n    if ag:\n        a = ag[-1]\n        cands.append((a[1], f'агент {a[0]} ' + ('сдал результат' if a[2] else 'последняя запись')))\n    if n in events:\n        cands.append((events[n][0], 'main: ' + events[n][1]))\n    last_t, last_what = max(cands) if cands else (NOW, '—')\n    head = f'{n} [{\"frozen\" if n in frozen else \"до заморозки\"}]'\n    pr_run = [p for p in prs if p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт']\n    if working:\n        print(f'  РАБОТАЕТ {head}: ' + ', '.join(f'{a[0]} ({mins(a[1])} мин)' for a in working))\n    elif pr_run:\n        print(f'  ЖДЁТ CI {head}: PR #{pr_run[0][1]} — последнее: {last_what}')\n    else:\n        stoit += 1\n        print(f'  СТОИТ {mins(last_t)} мин {head}: последнее — {last_what}')\nfor repo, num, br, state, upd in prs:\n    n = nnn_of(br)\n    if repo == CONFIG['stationRepo'].split('/')[1] and n and n not in subjects:\n        continue   # ветки предметов вне работы (давние PR) — не поток; PR без номера (поезд, owner/*) — показываются\n    busy = n and any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))\n    if state in ('зелёный', 'красный') and not busy:\n        pz = pauzy_pr.get(repo, {}).get(n)\n        if pz:\n            # Предмет PR на паузе владельца в проекте: строка-факт из строки паузы, без «СТОИТ»\n            # и без счёта — wait-guard контракта 128 хода по ней не требует.\n            print(f'  ПАУЗА PR {repo}#{num} ({br}): с {pz[1]}, согласовал {pz[2]}; вернуться: {pz[3]}')\n        else:\n            stoit += 1\n            print(f'  СТОИТ {mins(upd)} мин PR {repo}#{num} ({br}): CI {state}, по нему никто не работает')\n\n# ── отставание веток предметов (ODIN_KLASS 171) ─────────────────────────────\n# Тот же расчёт, что и в режиме --behind: порог из профиля, факт из Git.\n# Порог спрашивается лениво: сначала факт (один проход Git), и только если хоть\n# одна ветка отстаёт (behind>0) — профиль. Факт 0 не превышает ни одного\n# допустимого порога (порог — целое ≥0), так что при нулевом отставании вывод\n# табло не изменился бы ни при каком пороге, а резолвер в обычном показе —\n# лишний вызов (батарея 175: обычный показ не зовёт внешних скриптов).\n# Ветки, которые отстают больше порога, — строки-факты табло; они не считаются\n# «стоит без хода» и не двигают счётчик итога. Недоступность профиля или refs —\n# строка «ОТСТАВАНИЕ НЕИЗВЕСТНО»: неизвестность ≠ отставание.\n#\n# Показ — по веткам предметов, которые в табло (в работе): именно их рабочую\n# линию ведущий обновляет после done. Ветки прошлых (архивных) предметов в\n# показ не идут: на станции за порогом лежит большинство из 579 refs, и полный\n# список похоронил бы строки СТОИТ, которые табло и читают; их число — одной\n# строкой-счётчиком (факт остаётся виден, шум — нет).\ntry:\n    facts171 = behind_facts(REPO)\n    limit171 = behind_limit(REPO) if any(fact > 0 for fact in facts171.values()) else None\nexcept (OSError, ValueError, RuntimeError) as error:\n    limit171 = None\n    facts171 = {}\n    print('  ОТСТАВАНИЕ НЕИЗВЕСТНО: ' + str(error))\nbehind_all = []\nfor ref171, fact171 in facts171.items():\n    line171 = behind_line(ref171, fact171, limit171)\n    if line171:\n        behind_all.append((-fact171, ref171, line171))\nbehind_all.sort()\nshown171 = [x for x in behind_all if x[1].startswith(tuple('origin/wip/' + n + '/' for n in subjects))]\nfor _f, _r, line171 in shown171[:BEHIND_LINES_MAX]:\n    print('  ' + line171)\nif len(behind_all) > len(shown171):\n    print(f'  ОТСТАВАНИЕ: ещё {len(behind_all) - len(shown171)} станционных веток за порогом')\n\n# ── потоки: харнесс / mob / бэкенд — всегда, даже без предмета ────────────────\n# Поток предмета: по тексту контракта на origin/main (Complior-mob / Complior-back), иначе по\n# строке плана (источник «Слот 2» → mob, решения бэкенда → бэкенд), иначе харнесс.\ncontract_files = {m.group(1): f for f in sh('git', '-C', REPO, 'ls-tree', '--name-only', 'origin/main', 'contracts/').split()\n                  for m in [re.match(r'contracts/([0-9]{3})-', f)] if m}\nplan_rows = {l.split('\\t')[0]: l.split('\\t') for l in sh('git', '-C', REPO, 'show', 'origin/main:registry/plan.tsv').splitlines() if '\\t' in l}\n\n\ndef stream_of(n):\n    texts = []\n    f = contract_files.get(n)\n    if f:\n        texts.append(sh('git', '-C', REPO, 'show', f'origin/main:{f}'))\n    else:   # контракт ещё в ветке architect — до ленда\n        for ref in sh('git', '-C', REPO, 'for-each-ref', '--format=%(refname)', f'refs/remotes/origin/wip/{n}/').split():\n            for g in sh('git', '-C', REPO, 'ls-tree', '--name-only', ref, 'contracts/').split():\n                if g.startswith(f'contracts/{n}-'):\n                    texts.append(sh('git', '-C', REPO, 'show', f'{ref}:{g}'))\n    for t in texts:\n        mob, back = tokens('mob', t), tokens('back', t)\n        if mob or back:\n            return 'mob' if mob >= back else 'бэкенд'\n    src = (plan_rows.get(n) or ['', '', '', '', ''])[4]\n    if tokens('mob', src):\n        return 'mob'\n    if tokens('back', src):\n        return 'бэкенд'\n    if n in plan_rows:\n        return 'харнесс'   # строка плана есть, источник не продуктовый\n    c = task_repo.get(n) or {}\n    if c.get('mob') or c.get('бэкенд'):\n        return 'mob' if c['mob'] >= c['бэкенд'] else 'бэкенд'\n    return 'харнесс'\n\n\nseen = set(agents) | set(events)\nlast = {}       # поток -> последнее событие любого его предмета (включая done)\nactive = {}     # поток -> число предметов в работе (не done)\nfor n in seen:\n    s = stream_of(n)\n    ts_n = [a[1] for a in agents.get(n, [])] + ([events[n][0]] if n in events else [])\n    if ts_n:\n        last[s] = max(last.get(s, ts_n[0]), max(ts_n))\n    if n not in done:\n        working = any(not a[2] and mins(a[1]) <= ACTIVE_MIN for a in agents.get(n, []))\n        pr_run = any(p[0] == CONFIG['stationRepo'].split('/')[1] and nnn_of(p[2]) == n and p[3] == 'идёт' for p in prs)\n        if working or pr_run:\n            active[s] = active.get(s, 0) + 1\nprint('ПОТОКИ:')\nfor s in ('бэкенд', 'харнесс', 'mob'):\n    # Ведущий потока — по его собственным профильным журналам: нет журнала или\n    # журнал устарел — ведущего нет, и поток стоит честно, как харнесс.\n    key = PROJECT_KEYS.get(s)\n    proj_last = project_journal_mtime(key) if key else 0\n    proj_vedet = bool(proj_last) and proj_last >= NOW.timestamp() - WINDOW * 60\n    if active.get(s):\n        print(f'  {s}: в работе предметов — {active[s]}')\n    elif proj_vedet:\n        # Ведущий поток ведёт отдельная сессия проекта: станция его предметы НЕ\n        # исполняет и хода потока не требует — строка-факт, в счёт «стоит без хода»\n        # не входит (wait-guard контракта 128: строка без «СТОИТ» хода не требует).\n        # Имя проекта — из профиля, не литерал; в строке — короткое имя репозитория\n        # (после последнего '/'), без префикса владельца (frozen 175/2 п.4: ровно\n        # «Complior-mob»). Симметрично для mob и бэкенда.\n        print(f\"  {s}: ведёт сессия проекта {short_repo(CONFIG['projects'][key]['repo'])} (журнал \"\n              f\"{int((NOW.timestamp() - proj_last) // 60)} мин назад) — станция поток не требует\")\n    else:\n        stoit += 1\n        idle = f'{mins(last[s])} мин' if s in last else f'больше {WINDOW} мин'\n        print(f'  СТОИТ ПОТОК {s}: ни один предмет не в работе — {idle}; возьми следующую задачу потока')\nprint(f'итог: стоит без хода — {stoit}' + ('  → сделай следующий шаг по каждой строке СТОИТ до wait' if stoit else ''))\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:16 UTC (окно 360 мин)\n  СТОИТ 0 мин PR shared#41 (wip/741/implementer): CI зелёный, по нему никто не работает\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 5  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-0yvfo9rf/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:16 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR distinct#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/repo",
+          "--234-invalid-operation"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/install/scripts/zamok_predmeta.sh",
+          "--sudit",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/lock/repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/event.json"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/cap-fractional/install",
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ОТКАЗ: GROUP_CONFIG_INVALID\n"
+      },
+      {
+        "argv": [
+          "bash",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/groups-caps/install/scripts/zamok_predmeta.sh",
+          "--uchet",
+          "--sostojanie",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/groups-caps/lock/sost",
+          "--zhurnaly",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/groups-caps/lock/zhurnaly/parent1",
+          "--repo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/groups-caps/lock/repo"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-due5am_2/groups-caps/install",
+        "rc": 0,
+        "stdout": "GRP\tharness\t0\t1\nGRP\tmob\t0\t2\nGRP\tback\t0\t4\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-collision/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:16 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR shared#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+          "add",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+          "commit",
+          "-qm",
+          "registry"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+          "update-ref",
+          "refs/remotes/origin/main",
+          "HEAD"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/dashboard-driver.py",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install/ops/server/user/orch-tablo",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct"
+        ],
+        "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/tmp/j/vynos234-9udtecvk/dashboard-repo-distinct/install",
+        "rc": 0,
+        "stdout": "ТАБЛО 10:16 UTC (окно 360 мин)\n  ПАУЗА PR shared#41 (wip/741/implementer): с 2026-01-01, согласовал owner; вернуться: return\n  СТОИТ 0 мин PR distinct#42 (wip/741/implementer): CI зелёный, по нему никто не работает\nПОТОКИ:\n  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК харнесс: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\n  СТОИТ ПОТОК mob: ни один предмет не в работе — больше 360 мин; возьми следующую задачу потока\nитог: стоит без хода — 4  → сделай следующий шаг по каждой строке СТОИТ до wait\n",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "name": "Format",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/vynos_znachenij_234/red_vynos_znachenij_234.sh",
+      "--sintaksis"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.194,
+    "stdout": "FORMAT 0 CATALOG 0 CELLS 43 STABS 24 LINKS 29\n",
+    "stderr": ""
+  },
+  {
+    "name": "Regression-140",
+    "argv": [
+      "bash",
+      "fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 111.439,
+    "stdout": "CASE b01-paket-dva-predmeta ok\nCASE b02-dubl-v-pakete ok\nCASE b03-smeshannyj-otkat ok\nCASE b04-gonka-dva-protsessa ok\nCASE b05-izolirovannyj-invariant ok\nCASE b06-paket-rabochij-plus-scout ok\nCASE b07-paket-izolirovan-otkat ok\nCASE b08-paket-fakt-kazhdogo-itema ok\nCASE b09-otkat-bez-fajla-ucheta ok\nCASE g01-prefiks-kollizija ok\nCASE g02-dve-stroki-subject ok\nCASE g03-tab-v-imeni ok\nCASE g04-bityj-vhod ok\nCASE g05-samo-prolozhenie ok\nCASE g06-podstroka-pina ok\nCASE k03b01-profil-dangl-symlink ok\nCASE k03b02-profil-cikl-symlink ok\nCASE k03b03-profil-katalog ok\nCASE k03b04-profil-symlink-na-katalog ok\nCASE k03b05-profil-bez-prav ok\nCASE k03b06-profil-valid-symlink-pauza ok\nCASE k03b07-profil-valid-symlink-bez-pauzy ok\nCASE n01-registry-dangling ok\nCASE n02-registry-cycle ok\nCASE n03-registry-external-symlink ok\nCASE n04-parent-dangling ok\nCASE n05-parent-cycle ok\nCASE n06-pause-dangling ok\nCASE n07-pause-cycle ok\nCASE n08-pause-directory ok\nCASE n09-pause-chmod000 ok\nCASE n10-registry-dir-chmod000 ok\nCASE n11-registry-empty-string ok\nCASE n12-registry-number ok\nCASE n13-registry-array ok\nCASE n14-registry-dotdot ok\nCASE n15-registry-absolute-outside ok\nCASE n16-contracts-dangling ok\nCASE n17-profile-dangling ok\nCASE n18-profile-invalid-json ok\nCASE n19-profile-without-workflowpaths ok\nCASE n20-race-chitaem-potom-ischez ok\nCASE n21-registry-regular-file ok\nCASE n22-pause-external-empty ok\nCASE n23-pause-external-paused ok\nCASE o01-pauza-bound ok\nCASE o01-pauza-code ok\nCASE o01-pauza-object ok\nCASE o01-pauza-once ok\nCASE o01-pauza-subject ok\nCASE o02-neotmenjaemyj-avtor_eshcho_rabotaet ok\nCASE o02-neotmenjaemyj-dubl_v_pakete ok\nCASE o02-neotmenjaemyj-ne_izolirovan ok\nCASE o02-neotmenjaemyj-rabochij_zhiv ok\nCASE o02-neotmenjaemyj-sudja_zhiv ok\nCASE o02-neotmenjaemyj-zanyato_resheniem ok\nCASE o03-peredacha_nedostoverna-code ok\nCASE o03-peredacha_nedostoverna-object ok\nCASE o03-peredacha_nedostoverna-once ok\nCASE o03-peredacha_nedostoverna-subject ok\nCASE o03-peredacha_remote-code ok\nCASE o03-peredacha_remote-object ok\nCASE o03-peredacha_remote-once ok\nCASE o03-peredacha_remote-subject ok\nCASE o04-risk-default-critic-0 ok\nCASE o04-risk-default-reviewer-0 ok\nCASE o04-risk-default-reviewer-1 ok\nCASE p01-produktovyj-start ok\nCASE p02-produktovyj-object-chuzhoj ok\nCASE p03-peredacha-zapis ok\nCASE p04-produkt-bez-kontrakta ok\nCASE p05-frozen-riskovyj ok\nCASE p06-frozen-ne-main-ne-latest ok\nCASE p07-kontrakt-kandidata-prioritet ok\nCASE p08-kontrakt-kandidata-isporchen ok\nCASE p09-frozen-net ok\nCASE p10-frozen-podmenen ok\nCASE p11-avtor-produkta-chuzhoj ok\nCASE p12-remote-produkta-chuzhoj ok\nCASE p13-tip-produkta-sdvinut ok\nCASE p14-pustoj-rezultat ok\nCASE p15-start-ne-tot ok\nCASE p16-svidetelstvo-ne-opublikovano ok\nCASE p17-svidetelstvo-ne-orchestrator ok\nCASE p18-avtor-ne-sdal ok\nCASE p19-zhivoj-sudja ok\nCASE p20-pravka-ucheta ok\nCASE p21-pustoj-start-ne-peredacha ok\nCASE p22-povtornyj-sud ok\nCASE p23-release-ne-menjaet-object ok\nCASE p24-receipt-schema ok\nCASE p25-uchet-start-podmenen ok\nCASE p26-frozen-ne-po-reestru ok\nCASE p27-paket-frozen-otkat ok\nCASE p28-frozen-derevo-protivorechivo ok\nCASE p29-net-svidetelstva ok\nCASE p30-pravka-nositelya-posle-peredachi ok\nCASE p31-verdikt-posle-peredachi ok\nCASE p32-frozen-obychnyj-object-riskovyj ok\nCASE p33-peredacha-nepustogo-merge ok\nCASE p34-produkt-riskovyj-stancija-obychnyj ok\nCASE p35-produkt-obychnyj-stancija-riskovaja ok\nCASE p36-produkt-frozen-commit-podmenen ok\nCASE p37-produkt-pin-net ok\nCASE p38-legacy-prjamoj-obychnyj ok\nCASE p39-legacy-prjamoj-konflikt ok\nCASE p40-legacy-prjamoj-riskovyj ok\nCASE p41-legacy-peredannyj-obychnyj ok\nCASE p42-legacy-peredannyj-konflikt ok\nCASE p43-legacy-peredannyj-riskovyj ok\nCASE p44-legacy-prjamoj-net-zapisi ok\nCASE p45-legacy-peredannyj-net-zapisi ok\nCASE p46-legacy-stancija-obychnyj ok\nCASE p47-legacy-stancija-riskovyj ok\nCASE p48-override-peredacha-schema ok\nCASE q01-verdikt-ne-sdvigaet-object ok\nCASE q02-tip-verdikta-ne-novyj-object ok\nCASE q03-smeshannyj-kommit ok\nCASE q04-kod-izmenen-i-vozvrashchen ok\nCASE q05-chuzhoj-predmet ok\nCASE q06-chuzhoj-avtor ok\nCASE q07-dva-object ok\nCASE q08-symlink ok\nCASE q09-merge ok\nCASE q10-povtor-roli ok\nCASE q11-object-tolko-chitaet ok\nCASE q12-ne-predok ok\nCASE q13-novyj-kod ok\nCASE q14-chuzhoj-object-v-seredine ok\nCASE q15-ispolnimyj-verdikt ok\nCASE q16-pustoj-kommit ok\nCASE q17-object-predydushchego-verdikta ok\nCASE q18-object-root-resolver ok\nCASE q19-pustoj-finalnyj-tip ok\nCASE q20-pustoj-finalnyj-merge ok\nCASE q21-runtime-source-md ok\nCASE q22-runtime-python-md ok\nCASE q23-runtime-chestnyj-ekvivalent ok\nCASE q24-nepustoj-finalnyj-merge ok\nCASE q25-verdikt-i-review ok\nCASE q26-review-i-postoronnij-put ok\nCASE q27-review-symlink ok\nCASE q28-review-bez-verdikta ok\nCASE q29-stancija-frozen-obychnyj-object-riskovyj ok\nCASE q30-stancija-frozen-riskovyj-object-obychnyj ok\nCASE q31-stancija-frozen-net ok\nCASE r01-reestr-profil-obychnyj ok\nCASE r02-reestr-profil-riskovyj ok\nCASE r03-reestr-bez-profilja ok\nCASE r04-pauza-profil-svoj ok\nCASE r05-pauza-profil-chuzhoj ok\nCASE r06-pauza-shtatnyj-svoj ok\nCASE r07-pauza-shtatnyj-chuzhoj ok\nCASE r08-pauza-bez-profilja-svoj ok\nCASE r09-pauza-bez-profilja-chuzhoj ok\nCASE r11-noauthor-reviewer ok\nCASE r12-noauthor-adversary ok\nCASE r13-noauthor-critic ok\nCASE r14-profile-broken-pauza ok\nCASE r15-profile-broken-bez-pauzy ok\nCASE r16-override-dubl-extra ok\nCASE r17-override-dubl-object ok\nCASE r18-kontrakty-profil-obychnyj ok\nCASE r19-kontrakty-profil-riskovyj ok\nCASE s01-sudja-posle-yield ok\nCASE s02-kritik-pri-zhivom-rabochem ok\nCASE s03-object-rashoditsja ok\nCASE s04-object-net ok\nCASE s05-vtoroj-sudja-zhiv ok\nCASE s06-object-uzhe-suzhen ok\nCASE s07-ispravitelnyj-novyj-object ok\nCASE s08-rabochego-net ok\nCASE s09-adv-do-rev ok\nCASE s10-adv-do-rev-zakryt ok\nCASE s11-obychnyj-bez-adv ok\nCASE s12-vetka-nedostupna ok\nCASE s13-klass-riska-net ok\nCASE s14-pin-rashozhdenie ok\nCASE s22-avtor-zhiv-bez-zamka ok\nCASE s23-klass-riska-konflikt-ab ok\nCASE s24-klass-riska-konflikt-ba ok\nCASE s25-klass-riska-net-stroki-vo-vtorom ok\nCASE s26-klass-riska-dva-soglasny-riskovye ok\nCASE s27-klass-riska-dva-soglasny-obychnye ok\nCASE s28-klass-riska-shest-fajlov ok\nCASE s29-klass-riska-realnaja-116 ok\nCASE s30-klass-riska-realnaja-139 ok\nCASE s31-klass-riska-realnaja-140 ok\nCASE s32-klass-riska-realnaja-118 ok\nCASE s33-klass-riska-dve-deklaracii-odinakovye ok\nCASE s34-klass-riska-upominanie-bez-deklaracii ok\nCASE s35-klass-riska-vne-alfavita ok\nCASE s36-klass-riska-simlink ok\nCASE s37-klass-riska-citata-shablona ok\nCASE s38-sudja-posle-session-exit ok\nCASE s39-main-riskovyj-kandidat-obychnyj ok\nCASE s40-main-obychnyj-kandidat-riskovyj ok\nCASE s41-kandidat-bez-stroki ok\nCASE s42-risk-legacy-blob-kandidata ok\nCASE s43-klass-iz-dereva-ne-gryazi ok\nCASE s44-klass-otkaz-bez-starta ok\nCASE s45-sudja-izolirovan-ne-trebuetsja ok\nCASE s46-sudja-start-fakt-istina ok\nCASE s47-sudja-start-fakt-lozh ok\nCASE u01-uchet-svod ok\nCASE u02-uchet-pust ok\nCASE u03-chtenie-ne-sozdaet-uchet ok\nCASE u04-pervyj-release-sozdaet-uchet ok\nCASE u05-release-proverjaet-do-snjatija ok\nCASE w01-pervyj-rabochij ok\nCASE w02-vtoroj-rabochij-zhiv ok\nCASE w03-posle-yield-novyj-rabochij ok\nCASE w04-dubl-posle-restarta ok\nCASE w04b-gluboko-broshennyj ok\nCASE w05-osvobodit-broshennyj ok\nCASE w06-osvobodit-zhivoj ok\nCASE w07-subject-net ok\nCASE w08-subject-vne-grammatiki ok\nCASE w09-imja-net ok\nCASE w10-pauza ok\nCASE w11-scout-propusk ok\nCASE w12-arbiter-propusk ok\nCASE w13-limit-harness ok\nCASE w14-limit-mob-tri-ok ok\nCASE w15-limit-mob-chetyre ok\nCASE w16-limit-slovo ok\nCASE w17-limit-done-osvobozhdaet ok\nCASE w18-limit-pauza-osvobozhdaet ok\nCASE w19-gruppa-iz-pina ok\nCASE w20-limit-harness-tri-ok ok\nCASE w21-limit-back-tri-ok ok\nCASE w22-limit-back-chetyre ok\nCASE w23-posle-session-exit-novyj-rabochij ok\nCASE w24-session-exit-signal-ne-sdacha ok\nCASE w25-poddelnyj-marker-ne-sdacha ok\nCASE w26-rabochij-bez-isolated ok\nCASE w27-rabochij-isolated-lozh ok\nCASE w28-rabochij-isolated-slovo-v-tekste ok\nCASE w29-rabochij-isolated-stroka ok\nCASE w30-rabochij-start-s-faktom ok\nCASE w31-otkaz-bez-fajla-ucheta ok\nCASE w32-pervyj-start-sozdaet-uchet ok\nCASE w33-neobychnyj-uchet-do-zanjatija ok\nCASE w34-uchet-prava-zapisi ok\nCASE r10-sh2-bez-literalov ok\nSUBJEKT: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/scripts/zamok_predmeta.sh\nSTANCIONNYE: 45 клеток интеграции хука (p01-p20,m01; параметры p10/p15/p16/p17/p18/p19, osi.md) — команда приёмки bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te5292948c/m/fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh\nKLETKI 245 KRASNYH 0\nCLOSURE_CONTROL CELLS=3 COPIES=2 KRASNYH=0\nCLOSURE_STAB closure-old-order n01-registry-dangling KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-old-order n10-registry-dir-chmod000 KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-old-order n21-registry-regular-file KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 140 не удостоверен\\n'\nCLOSURE_STAB closure-truncated-refusal n01-registry-dangling KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_STAB closure-truncated-refusal n10-registry-dir-chmod000 KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_STAB closure-truncated-refusal n21-registry-regular-file KRASEN: closure-235: нет точного отказа: 'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN\\n'\nCLOSURE_SVJAZI 6 ZHIVYH 0\n",
+    "stderr": ""
+  }
+]

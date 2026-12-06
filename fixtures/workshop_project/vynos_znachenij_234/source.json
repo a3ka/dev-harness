@@ -388,7 +388,9 @@
           "dashboard-default-file",
           "dashboard-back-tokens",
           "dashboard-back-renamed",
-          "dashboard-back-legacy-negative"
+          "dashboard-back-legacy-negative",
+          "dashboard-repo-collision",
+          "dashboard-repo-distinct"
         ]
       },
       "3": {
@@ -597,6 +599,18 @@
     "short-profile-name": [
       "dashboard_short_profile",
       "repo"
+    ],
+    "dashboard-repo-collision": [
+      "dashboard_repositories",
+      "collision"
+    ],
+    "dashboard-repo-distinct": [
+      "dashboard_repositories",
+      "distinct"
+    ],
+    "cap-fractional": [
+      "groups",
+      "cap-fractional"
     ]
   },
   "mutants": {
@@ -690,6 +704,38 @@
       ],
       [
         "cap-zero"
+      ]
+    ],
+    "fractional-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and .cap==(.cap|floor) ",
+        ""
+      ],
+      [
+        "cap-fractional"
+      ]
+    ],
+    "basename-dashboard-index": [
+      [
+        [
+          "ops/server/user/orch-tablo",
+          "prs.append((repo, p['number']",
+          "prs.append((repo.split('/')[1], p['number']"
+        ],
+        [
+          "ops/server/user/orch-tablo",
+          "p[0] == _repo for p in prs",
+          "p[0] == _repo.split('/')[1] for p in prs"
+        ],
+        [
+          "ops/server/user/orch-tablo",
+          "pauzy_pr[_repo] = pauzy_parse(",
+          "pauzy_pr[_repo.split('/')[1]] = pauzy_parse("
+        ]
+      ],
+      [
+        "dashboard-repo-collision"
       ]
     ],
     "phantom-back-session": [
