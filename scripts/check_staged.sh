@@ -446,9 +446,14 @@ if [ "$my_count" -eq 0 ]; then
   exit 0
 fi
 
-# Страж «ветка, не main» (срез 1 контракта 018). ПОСЛЕ «не судится» и ДО суда путей.
+# Страж «ветка, не main» (срез 1 контракта 018; тяжесть чужой wip понижена контрактом 242,
+# слово владельца R-0589). ПОСЛЕ «не судится» и ДО суда путей.
 # Если автора спавнили в worktree (жива wip/<NNN>/<author>) И текущий чекаут — НЕ его
-# СОБСТВЕННАЯ wip/<*>/<author> (main, чужая wip, detached), именованный отказ rc 1.
+# СОБСТВЕННАЯ wip/<*>/<author>:
+#   • main, не-wip ветка, detached HEAD, ошибка чтения ветки — именованный отказ rc 1;
+#   • чужая/похожая wip/* (последний компонент != author) — ПРЕДУПРЕЖДЕНИЕ в stderr и
+#     запись ::warning:: (экранирование %, CR, LF по грамматике workflow-команд) в stdout,
+#     rc не меняется, суд путей ниже продолжается (зона автора не смягчена).
 # «Своя» ⟺ префикс wip/ И последний компонент (после последнего /) == author (замер 4
 # арбитража contracts-018-krasnyj-kontur-vetki.md: подстрочное/глоб-срезание ловит Р4).
 # Судья (нет своей wip-ветки) и владелец (не зонирован, fail-open выше) — main-direct
@@ -467,7 +472,9 @@ while IFS= read -r ref; do
   fi
 done < <(git -C "$ROOT" for-each-ref --format='%(refname)' refs/heads/wip/ 2>/dev/null)
 if [ "$has_own_wip" -eq 1 ]; then
-  cur_branch="$(git -C "$ROOT" symbolic-ref --short HEAD 2>/dev/null || true)"
+  # Ненулевой rc symbolic-ref не удостоверяет ветку даже при непустом stdout (fail-closed):
+  # cur_branch пуст → отказ «detached HEAD».
+  cur_branch="$(git -C "$ROOT" symbolic-ref --short HEAD 2>/dev/null)" || cur_branch=""
   is_own_wip=0
   if [ -n "$cur_branch" ]; then
     case "$cur_branch" in
@@ -488,9 +495,18 @@ if [ "$has_own_wip" -eq 1 ]; then
       done
     fi
     if [ "$orchestrator_mint_path" -eq 0 ]; then
-      printf 'ОТКАЗ: вне своей ветки wip/ — автор «%s» спавнен в worktree (жива wip/<NNN>/%s), но коммитит в «%s» (коммит-в-main / чужой worktree / detached) — это и есть «коммит мимо своего worktree»\n' \
-        "$author" "$author" "$cur_descr" >&2
-      exit 1
+      msg="вне своей ветки wip/ — автор «$author» спавнен в worktree (жива wip/<NNN>/$author), но коммитит в «$cur_descr» (коммит-в-main / чужой worktree / detached) — это и есть «коммит мимо своего worktree»"
+      case "$cur_branch" in
+        wip/*)
+          warning="ПРЕДУПРЕЖДЕНИЕ: $msg"
+          printf '%s\n' "$warning" >&2
+          escaped="${warning//'%'/'%25'}"
+          escaped="${escaped//$'\r'/'%0D'}"
+          escaped="${escaped//$'\n'/'%0A'}"
+          printf '::warning::%s\n' "$escaped"
+          ;;
+        *) printf 'ОТКАЗ: %s\n' "$msg" >&2; exit 1 ;;
+      esac
     fi
   fi
 fi
