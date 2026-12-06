@@ -37,7 +37,10 @@
       "back": {
         "repo": "a3ka/Complior-back",
         "tokens": ["Complior-back", "beka"],
-        "sessions": [],
+        "sessions": [
+          "${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl",
+          "${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*/*.jsonl"
+        ],
         "pr": false
       }
     }
