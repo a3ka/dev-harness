@@ -519,11 +519,6 @@ _gc_abs="$(_git_common_dir "$REPO_ABS")"
 if [ -n "$_gd_abs" ] && [ -n "$_gc_abs" ] && [ "$_gd_abs" != "$_gc_abs" ]; then
   _PACK_FROM_WORKTREE=1
 fi
-if [ "$_PACK_FROM_WORKTREE" = "1" ]; then
-  # Внешнее state готовится ДО любой записи: каноническая постоянная база вне checkout'а
-  # проекта и его .git, ключ — общий .git через доверенный sha256.
-  _project_state_prepare "$REPO_ABS" || die "$PROJECT_STATE_ERROR"
-fi
 _layer_root_abs="$(cd "$HARNESS_PROJECT_LAYER_ROOT" 2>/dev/null && pwd -P 2>/dev/null || true)"
 if [ -n "$_layer_root_abs" ] && [ "$_layer_root_abs" != "$REPO_ABS" ]; then
   _lc_repo="$(_git_common_dir "$REPO_ABS")"
@@ -638,6 +633,18 @@ if [ -n "$CONTRACT" ]; then
       *) printf '%s\n' "$_closed_out" >&2; exit 1 ;;
     esac
   fi
+fi
+
+# Внешнее state готовится до трассы, пака и записи манифеста, но ПОСЛЕ
+# допуска закрытия 235: отказ закрытого предмета не оставляет ни каталога,
+# ни файла, а _project_state_prepare делает mkdir постоянной базы — побочный
+# эффект обязан исполняться позже closure-двери. База каноническая и
+# постоянная, вне checkout'а проекта и его .git; ключ — общий .git через
+# доверенный sha256. Внутренний порядок отказов подготовки (TMPDIR_*,
+# STATE_PATH_UNRESOLVABLE, HASH_TOOL_UNUSABLE) и её место до трассы/пака
+# не меняются.
+if [ "$_PACK_FROM_WORKTREE" = "1" ]; then
+  _project_state_prepare "$REPO_ABS" || die "$PROJECT_STATE_ERROR"
 fi
 
 WP_C="$(printf '%s' "$_PP_JSON" | jq -r '.contracts')"
