@@ -174,6 +174,38 @@ def adversary_repair():
  print('OBSERVED',len(records),'MISMATCHES',len(failures),flush=True)
  return int(bool(failures))
 
+def reviewer_repair():
+ """Record reviewer 234's checkout-data and unknown-remote counterexamples."""
+ commands=[
+  ('Historical-and-equivalent',['python3','-B',str(HERE/'corrections.py'),'--reviewer-repair']),
+  ('Repo',['bash',BAT,'--repo',str(ROOT)]),
+  ('Model',['bash',BAT,'--model']),
+  ('Stabs',['bash',BAT,'--stabs']),
+  ('Format',['bash',BAT,'--sintaksis']),
+  ('Regression-175',['bash','fixtures/workshop_project/tablo_demo_175/red_tablo_demo_175.sh','--repo',str(ROOT)]),
+  ('Regression-140',['bash','fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh']),
+ ]
+ records=[]; failures=[]
+ temp=ROOT/'tmp/j'; temp.mkdir(parents=True,exist_ok=True)
+ env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','TMPDIR':str(temp)}
+ for name,argv in commands:
+  start=time.monotonic()
+  p=subprocess.run(argv,cwd=ROOT,env=env,capture_output=True,text=True,timeout=1500)
+  record={'name':name,'argv':argv,'expected':0,'rc':p.returncode,'seconds':round(time.monotonic()-start,3),'stdout':p.stdout,'stderr':p.stderr}
+  if name in ('Repo','Model','Stabs'):
+   raw=json.loads((temp/'234-raw.json').read_text())
+   record['observations']=[r for r in raw['commands'] if any(cell in r.get('cwd','') for cell in ('dashboard-checkout-','groups-unknown'))]
+  if name=='Historical-and-equivalent' and p.returncode==0:
+   record['observations']=json.loads((temp/'234-reviewer-raw.json').read_text())
+  records.append(record)
+  (HERE/'results-reviewer-s.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+  print('$',' '.join(argv),flush=True)
+  print(p.stdout,end='',flush=True); print(p.stderr,end='',flush=True)
+  print(name,'rc',p.returncode,'expected 0',flush=True)
+  if p.returncode: failures.append(name)
+ print('OBSERVED',len(records),'MISMATCHES',len(failures),flush=True)
+ return int(bool(failures))
+
 def main():
  records=[]; failures=[]
  for name,argv,expected in COMMANDS:
@@ -193,4 +225,5 @@ if __name__=='__main__':
  if sys.argv[1:]==['--repair-stabs']: raise SystemExit(scoped_v2(repair_stabs=True))
  if sys.argv[1:]==['--scoped-v4']: raise SystemExit(scoped_v4())
  if sys.argv[1:]==['--adversary-repair']: raise SystemExit(adversary_repair())
+ if sys.argv[1:]==['--reviewer-repair']: raise SystemExit(reviewer_repair())
  raise SystemExit(main())

@@ -29,9 +29,32 @@ def adversary_repair():
  build.put(build.ROOT,'tmp/j/234-repair-raw.json',json.dumps(probe.RAW,ensure_ascii=False,indent=2)+'\n')
  return 0
 
+def reviewer_repair():
+ cells=['dashboard-checkout-'+axis for axis in ('flat','nested','neighbor','absent')]
+ expected=dict(zip(cells,(False,False,True,True)))
+ temp=build.ROOT/'tmp/j'; temp.mkdir(parents=True,exist_ok=True)
+ with probe.tempfile.TemporaryDirectory(prefix='before-checkout-fix-',dir=temp) as directory:
+  source=probe.Path(directory)
+  build.installation(source,build.ROOT)
+  historical=probe.run(['git','-C',build.ROOT,'show','2edf114bf21fce4d1e861949a8fe4a6caa8a993b:harness.project.json'],build.ROOT).stdout
+  build.put(source,'harness.project.json',historical)
+  actual=probe.execute(source,False,cells)
+  if actual!=expected: return 1
+  # Same data, different JSON order and glob order: all honest cases stay green.
+  profile=probe.readjson(build.ROOT,'harness.project.json')
+  profile['opsDashboard']['projects']['back']['sessions'].reverse()
+  build.put(source,'harness.project.json',json.dumps(profile,sort_keys=True,ensure_ascii=True)+'\n')
+  if not all(probe.execute(source,False,cells).values()): return 1
+ equivalent=(build.LOCK,"printf '-'","printf '%s' '-'")
+ if not probe.execute(build.ROOT,True,['groups-unknown'],equivalent)['groups-unknown']: return 1
+ print('HISTORICAL_PROFILE',json.dumps(actual,sort_keys=True),'EQUIVALENT_CONTROLS 2')
+ build.put(build.ROOT,'tmp/j/234-reviewer-raw.json',json.dumps(probe.RAW,ensure_ascii=False,indent=2)+'\n')
+ return 0
+
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); ap.add_argument('--sessions-equivalent',action='store_true'); ap.add_argument('--adversary-repair',action='store_true'); a=ap.parse_args()
+ ap=argparse.ArgumentParser(); ap.add_argument('--back-attack',action='store_true'); ap.add_argument('--sessions-equivalent',action='store_true'); ap.add_argument('--adversary-repair',action='store_true'); ap.add_argument('--reviewer-repair',action='store_true'); a=ap.parse_args()
  if a.adversary_repair: return adversary_repair()
+ if a.reviewer_repair: return reviewer_repair()
  if a.sessions_equivalent:
   controls=[
    ((build.TABLO,'ни один предмет не в работе —','нет активных предметов; '),'back-sessions-absent'),

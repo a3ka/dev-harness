@@ -390,7 +390,11 @@
           "dashboard-back-renamed",
           "dashboard-back-legacy-negative",
           "dashboard-repo-collision",
-          "dashboard-repo-distinct"
+          "dashboard-repo-distinct",
+          "dashboard-checkout-flat",
+          "dashboard-checkout-nested",
+          "dashboard-checkout-neighbor",
+          "dashboard-checkout-absent"
         ]
       },
       "3": {
@@ -406,7 +410,8 @@
           "groups-bad",
           "groups-duplicate",
           "groups-limit-low",
-          "groups-limit-high"
+          "groups-limit-high",
+          "groups-unknown"
         ]
       },
       "4": {
@@ -611,6 +616,26 @@
     "cap-fractional": [
       "groups",
       "cap-fractional"
+    ],
+    "dashboard-checkout-flat": [
+      "dashboard_checkout",
+      "flat"
+    ],
+    "dashboard-checkout-nested": [
+      "dashboard_checkout",
+      "nested"
+    ],
+    "dashboard-checkout-neighbor": [
+      "dashboard_checkout",
+      "neighbor"
+    ],
+    "dashboard-checkout-absent": [
+      "dashboard_checkout",
+      "absent"
+    ],
+    "groups-unknown": [
+      "groups",
+      "unknown"
     ]
   },
   "mutants": {
@@ -714,6 +739,27 @@
       ],
       [
         "cap-fractional"
+      ]
+    ],
+    "unknown-as-harness": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "printf '-'",
+        "printf 'harness'"
+      ],
+      [
+        "groups-unknown"
+      ]
+    ],
+    "empty-checkout-back-sessions": [
+      [
+        "harness.project.json",
+        "          \"${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl\",\n          \"${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*/*.jsonl\"",
+        ""
+      ],
+      [
+        "dashboard-checkout-flat",
+        "dashboard-checkout-nested"
       ]
     ],
     "basename-dashboard-index": [
