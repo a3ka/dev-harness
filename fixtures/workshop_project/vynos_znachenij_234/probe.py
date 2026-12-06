@@ -130,6 +130,37 @@ def dashboard_sessions(install,world,axis):
   print('DASHBOARD_SESSION',phase,'OK' if valid else 'RED',flush=True)
  return all(outcomes)
 
+def dashboard_checkout(install,world,axis):
+ # Unlike dashboard-default-file, do not rewrite any candidate profile data.
+ home=world/'home'; home.mkdir()
+ env={**ENV,'HOME':str(home)}
+ env.pop('ORCH_TABLO_CONFIG',None)
+ binpath=world/'bin'; binpath.mkdir()
+ for tool in ('git','gh'):
+  put(binpath,tool,'#!/bin/sh\nexit 0\n'); (binpath/tool).chmod(0o755)
+ env['PATH']=str(binpath)+':'+ENV.get('PATH','/usr/bin:/bin')
+ journals=home/'.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions'
+ journal=json.dumps({'timestamp':dt.datetime.now(dt.timezone.utc).isoformat(),'message':{'role':'user','content':[]}})+'\n'
+ if axis in ('flat','nested'):
+  path='--home-harness-projects-Complior-back--/'+('parent/' if axis=='nested' else '')+'Lead.jsonl'
+  put(journals,path,journal)
+ elif axis=='neighbor':
+  for path in ('Lead.jsonl','parent/Lead.jsonl'):
+   put(journals,'--home-harness-projects-Complior-back-2--/'+path,journal)
+ # Expected output is literal and held before invoking the candidate.
+ present=axis in ('flat','nested')
+ expected='  бэкенд: ведёт сессия проекта Complior-back (журнал 0 мин назад) — станция поток не требует'
+ summary='итог: стоит без хода — '+str(2 if present else 3)+'  → сделай следующий шаг по каждой строке СТОИТ до wait'
+ p=dashboard_run(install,world,env)
+ if p.returncode: raise RuntimeError('DASHBOARD_CHECKOUT_EXECUTION '+p.stderr)
+ flows=p.stdout.partition('ПОТОКИ:\n')[2].splitlines()
+ back=[r for r in flows if r.startswith(('  бэкенд:','  СТОИТ ПОТОК бэкенд:'))]
+ idle='  СТОИТ ПОТОК бэкенд: ни один предмет не в работе — '
+ valid=(back==[expected] if present else len(back)==1 and back[0].startswith(idle))
+ valid=valid and [r for r in p.stdout.splitlines() if r.startswith('итог:')]==[summary]
+ print('DASHBOARD_CHECKOUT',axis,'OK' if valid else 'RED',flush=True)
+ return valid
+
 def dashboard_short_profile(install,world,axis):
  # Keep journals/tokens unchanged: only profile repo values vary between runs.
  cfg=copy.deepcopy(build.DASH)
@@ -297,11 +328,17 @@ def groups(install,world,axis):
   for number in ('730','731'):
    m.kontrakt(number); m.zhurnal('Prior'+number); m.start(number,'Prior'+number,gruppa='mob')
  m.kontrakt('741'); m.zhurnal('Worker234')
- wt,branch,_=m.worktree('741','https://github.com/example/'+cfg[group]['repo']+'.git')
+ remote_repo='Unlisted-Q' if axis=='unknown' else cfg[group]['repo']
+ if axis=='unknown' and remote_repo in {row['repo'] for row in cfg.values()}:
+  raise RuntimeError('UNKNOWN_REMOTE_FIXTURE_COLLISION')
+ wt,branch,_=m.worktree('741','https://github.com/example/'+remote_repo+'.git')
  event={'tasks':[{'agent':'architect','name':'Worker234','isolated':True,'task':f'SUBJECT=741\nWORKTREE={wt}\nBRANCH={branch}'}]}
  ev=world/'event.json'; ev.write_text(json.dumps(event))
  p=run(['bash',install/build.LOCK,'--sudit','--sostojanie',m.sost,'--zhurnaly',m.zhurnaly,'--repo',m.repo,ev],install,check=False)
  records=[json.loads(l) for l in m.ledger.read_text().splitlines()]
+ if axis=='unknown':
+  starts=[r for r in records if r.get('t')=='START']
+  return p.returncode==0 and len(starts)==1 and starts[0].get('subjectId')=='741' and starts[0].get('group')=='-'
  if axis.startswith('limit-'):
   return p.returncode==0 and ('LIMIT_GRUPPY' in p.stderr)==(axis=='limit-low') and any(r.get('t')=='START' and r.get('subjectId')=='741' for r in records)
  return p.returncode==0 and any(r.get('t')=='START' and r.get('group')==group for r in records)
@@ -413,6 +450,8 @@ CELLS['short-profile-name']=('dashboard_short_profile','repo')
 CELLS['dashboard-repo-collision']=('dashboard_repositories','collision')
 CELLS['dashboard-repo-distinct']=('dashboard_repositories','distinct')
 CELLS['cap-fractional']=('groups','cap-fractional')
+CELLS.update({'dashboard-checkout-'+axis:('dashboard_checkout',axis) for axis in ('flat','nested','neighbor','absent')})
+CELLS['groups-unknown']=('groups','unknown')
 # Each entry is a separate assertion on an observable divergent input (Н-39).
 MUTANTS={
  'unregistered-profile':(('scripts/profile_resolver.sh',build.PROFILE_SCHEMA,''),['profile-schema']),
@@ -425,6 +464,8 @@ MUTANTS={
  'duplicate-groups':((build.LOCK,'and ([.[].repo]|unique|length)==3 ',' '),['groups-duplicate']),
  'zero-cap':((build.LOCK,'and .cap>=1 ',''),['cap-zero']),
  'fractional-cap':((build.LOCK,'and .cap==(.cap|floor) ',''),['cap-fractional']),
+ 'unknown-as-harness':((build.LOCK,"printf '-'","printf 'harness'"),['groups-unknown']),
+ 'empty-checkout-back-sessions':(('harness.project.json',',\n'.join('          '+json.dumps(p) for p in build.DASH['projects']['back']['sessions']),''),['dashboard-checkout-flat','dashboard-checkout-nested']),
  'basename-dashboard-index':([
   (build.TABLO,"prs.append((repo, p['number']","prs.append((repo.split('/')[1], p['number']"),
   (build.TABLO,"p[0] == _repo for p in prs","p[0] == _repo.split('/')[1] for p in prs"),

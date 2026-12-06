@@ -10,6 +10,9 @@ fixed-project	groups-mob
 duplicate-groups	groups-duplicate
 zero-cap	cap-zero
 fractional-cap	cap-fractional
+unknown-as-harness	groups-unknown
+empty-checkout-back-sessions	dashboard-checkout-flat
+empty-checkout-back-sessions	dashboard-checkout-nested
 basename-dashboard-index	dashboard-repo-collision
 phantom-back-session	back-sessions-absent
 fixed-back-label	back-sessions-absent
