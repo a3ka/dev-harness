@@ -32,6 +32,9 @@ LINKS = {
     'swallow-profile-error': ('gate-profile-broken', 'mobile-push'),
     'swallow-incomplete-profile': ('gate-profile-incomplete', 'mobile-push'),
     'success-before-max': ('event-latest-failure', 'mobile-push'),
+    'skip-foreign-validation': ('event-foreign-incomplete', 'event-foreign-sha'),
+    'validate-run-path-only': ('event-foreign-no-id', 'event-foreign-sha'),
+    'validate-run-id-only': ('event-foreign-incomplete', 'event-foreign-workflow'),
 }
 
 
@@ -201,6 +204,19 @@ def mutate(gate, resolver, name):
     elif name == 'success-before-max':
         gate = one(gate, '    assert runs',
                    '    runs=[r for r in runs if r.get("conclusion") == "success"]\n    assert runs')
+    elif name == 'skip-foreign-validation':
+        # Reproduce production: skip foreign string SHAs only during validation,
+        # leaving total_count and the later sha/workflow selection untouched.
+        gate = one(gate, 'type(r.get("id")) is int for r in runs)',
+                   'type(r.get("id")) is int for r in runs if not '
+                   '(type(r) is dict and type(r.get("head_sha")) is str and r["head_sha"] != sys.argv[1]))')
+    elif name in ('validate-run-path-only', 'validate-run-id-only'):
+        full = ('    assert all(type(r) is dict and type(r.get("path")) is str and\n'
+                '               type(r.get("head_sha")) is str and type(r.get("event")) is str and\n'
+                '               type(r.get("id")) is int for r in runs)')
+        field, typename = ('path', 'str') if name == 'validate-run-path-only' else ('id', 'int')
+        gate = one(gate, full,
+                   f'    assert all(type(r) is dict and type(r.get("{field}")) is {typename} for r in runs)')
     else:
         raise RuntimeError('UNKNOWN_MUTATION ' + name)
     return gate, resolver

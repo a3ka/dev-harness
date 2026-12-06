@@ -92,3 +92,36 @@ B — red_ci_required_checks_243.sh этой семьи, CONTRACT — contracts/
 Финальные rc: catalog=0 (`CELLS 55 STABS 29`), sintaksis=0 (pinned shellcheck), model=0 (`CELLS 55 FAILURES 0`), stabs=0 (`STABS 29 FAILURES 0`, у каждого NAMED_RED/HONEST_NEIGHBOR True), repo=1, context=0, measure=0, ceilings=0. Сырые трубы каждой команды и исходный baseline сохранены в evidence.txt. source.json/intersections.txt не менялись: это закреплённые источники, а не каталог новых клеток; каталог и связи этой семьи генерируются из CASES/model.LINKS командой --catalog, отдельных stabs.tsv/results*.json в исходной семье нет.
 
 Спорным не осталось обязательство: неполный ответ обязан отказать. Уточнение ожидаемой картины красноты — production нарушает его на трёх новых входах, не на всех вариантах; исправление production оставлено implementer по заданию.
+
+## Исполнение решения арбитра 243, OBJECT e8417a247966f2681e382b214dc96d53494ea873
+
+Frozen и production не меняются. Тот же публичный CLI проверяет общий отказ на неполную страницу workflow_runs ДО отбора sha/workflow. Каждый дефект добавлен отдельной записью к полному push id10; check-runs android-e2e success / ios-e2e skipped. У записей id11/pull_request чужой head_sha=f×40, кроме null, у которого полей нет.
+
+| Блок | Способ | Адресные входы и честные соседи |
+| --- | --- | --- |
+| Ранний пропуск чужого sha до общей валидации | клетка | event-foreign-incomplete (без path), event-foreign-no-id, event-foreign-no-event, event-foreign-path-nonstring (42), event-foreign-id-bool (true): каждый требует rc1 CI_REQUIRED_CHECKS_EVENT. event-run-null отдельно требует того же отказа на не-объект. |
+| Проверка лишь одного структурного поля | клетка | validate-run-path-only привязан к event-foreign-no-id, validate-run-id-only — к event-foreign-incomplete; skip-foreign-validation воспроизводит ранний пропуск существующего production и привязан к event-foreign-incomplete. Связи — только model.LINKS, каждый имеет адресный RED и честного соседа. |
+| Сохранение разрешённых записей | честный контроль | event-foreign-sha сохраняется; event-foreign-workflow добавляет полный run другого workflow рядом с собственным и требует rc0. Существующий event-wrong-workflow остаётся негативным: в нём собственного подходящего run нет, поэтому превращать его в положительный нельзя. |
+
+Причина выбора клеток — уже замороженное И3 и решение арбитра: ни снятие, ни граница не могут разрешить silent-drop неполного API; стандартный JSON-парсер не проверяет наличие и типы структурных полей. Модель PROFILE уже честно проверяла все записи и не переписана под новые ожидания. source.json/intersections.txt — исторические источники и не переснимаются с живых refs; каталог вычисляется --catalog из CASES/model.LINKS, stabs.tsv/results*.json в семье не существуют.
+
+Назначенные проверки запускает существующий acceptance.py --corrections, сохраняя сырые трубы в evidence.txt. До изменения клеток первая попытка baseline вернула NOT_IMPLEMENTED rc2 из-за отсутствовавшего tmp/j; это ошибка подготовки scratch, не предметная краснота. После создания назначенного scratch выполняется обычный baseline.
+
+Наблюдение процесса для записи orchestrator в main (без А-нумерации в wip): название клетки не заменяет сверку её входа. Упомянутый заданием «полный другой workflow» не был положительным соседом: event-wrong-workflow заменял единственный подходящий run, а не добавлял посторонний. Закрыто отдельным честным event-foreign-workflow, без ослабления прежнего отказа; цена — чтение построителя мира, источник probe.world, класс конструкции проверки.
+
+### Фактический результат арбитражного исправления
+
+До изменения клеток на OBJECT: B --repo . → rc0, `CELLS 55 FAILURES 0` (сырой вывод baseline дописан в evidence.txt отдельной записью). После: rc1, `CELLS 62 FAILURES 5`; RED только event-foreign-incomplete, event-foreign-no-id, event-foreign-no-event, event-foreign-path-nonstring, event-foreign-id-bool. У каждого expected=1, фактический rc=0, stdout пуст, EFFECT=True. Все прежние клетки, новый null и полный другой workflow зелёные; null уже именованно отказан production, требовать его RED было бы ложным диагнозом.
+
+| Команда | raw rc | Сырой предметный итог |
+| --- | --- | --- |
+| B --catalog | 0 | CELLS 62 STABS 32 |
+| B --sintaksis | 0 | stdout/stderr пусты; pinned shellcheck |
+| B --model | 0 | CELLS 62 FAILURES 0 |
+| B --stabs | 0 | STABS 32 FAILURES 0; все NAMED_RED True HONEST_NEIGHBOR True |
+| B --repo . | 1 | CELLS 62 FAILURES 5, только перечисленные новые входы |
+| context.py | 0 | FROZEN_SOURCES 135 INTERSECTIONS 327 LEGKIJ_FILES 65 |
+| measure.py | 0 | EXECUTABLE_LEGKIJ BEFORE 3 AFTER_MODEL 0; REPORT_LINES BEFORE 87 AFTER_MODEL 87 |
+| check_ceilings.sh . | 0 | потолки в порядке |
+
+`python3 -B fixtures/workshop_project/ci_required_checks_243/acceptance.py --corrections` → rc0; полные трубы восьми команд — evidence.txt:917–1228. Спорных обязательств нет. Красный production оставлен implementer по решению арбитра; честный контроль — модель, не обещание исправленной реализации. Reviewer должен проверить красное→зелёное на итоговой production-дельте; нового adversary не требуется по решению арбитра.

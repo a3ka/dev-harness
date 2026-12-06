@@ -33,6 +33,9 @@ CASES = (
     'event-no-path', 'event-no-sha', 'event-no-event', 'event-no-id',
     'event-path-nonstring', 'event-id-noninteger', 'event-latest-failure',
     'gate-profile-broken', 'gate-profile-incomplete',
+    'event-foreign-incomplete', 'event-foreign-no-id', 'event-foreign-no-event',
+    'event-foreign-path-nonstring', 'event-foreign-id-bool', 'event-run-null',
+    'event-foreign-workflow',
 )
 # Literal expected outcomes, independent of the model's implementation.
 INCOMPLETE_RUNS = {
@@ -43,6 +46,13 @@ INCOMPLETE_RUNS = {
     'event-path-nonstring': ('path', 42),
     'event-id-noninteger': ('id', '11'),
 }
+FOREIGN_INCOMPLETE_RUNS = {
+    'event-foreign-incomplete': ('path', None),
+    'event-foreign-no-id': ('id', None),
+    'event-foreign-no-event': ('event', None),
+    'event-foreign-path-nonstring': ('path', 42),
+    'event-foreign-id-bool': ('id', True),
+}
 NEGATIVE = {
     'required-skipped', 'required-missing', 'required-prefix', 'other-failure',
     'other-pending', 'default-all-skipped', 'api-empty', 'api-truncated',
@@ -52,6 +62,7 @@ NEGATIVE = {
     'profile-layer', 'profile-null', 'profile-empty', 'profile-event-unknown',
     'profile-nonstring', 'profile-array', 'profile-empty-map', 'profile-name-lf',
     *INCOMPLETE_RUNS, 'gate-profile-broken', 'gate-profile-incomplete',
+    *FOREIGN_INCOMPLETE_RUNS, 'event-run-null',
     'profile-name-nul', 'profile-broken',
 }
 REASONS = {
@@ -63,6 +74,8 @@ REASONS = {
     'event-truncated': 'CI_REQUIRED_CHECKS_EVENT',
     'profile-layer': 'CI_REQUIRED_CHECKS_LAYER',
     **{case: 'CI_REQUIRED_CHECKS_EVENT' for case in INCOMPLETE_RUNS},
+    **{case: 'CI_REQUIRED_CHECKS_EVENT' for case in FOREIGN_INCOMPLETE_RUNS},
+    'event-run-null': 'CI_REQUIRED_CHECKS_EVENT',
     'gate-profile-broken': 'CI_REQUIRED_CHECKS_PROFILE',
     'gate-profile-incomplete': 'CI_REQUIRED_CHECKS_PROFILE',
 }
@@ -235,15 +248,22 @@ def world(base, case):
     if case == 'event-latest-failure':
         events[0]['conclusion'] = 'failure'
         events.insert(0, dict(events[0], id=9, event='push', conclusion='success'))
-    if case in INCOMPLETE_RUNS:
+    if case in INCOMPLETE_RUNS or case in FOREIGN_INCOMPLETE_RUNS:
         incomplete = dict(events[0], id=11, event='pull_request')
-        field, value = INCOMPLETE_RUNS[case]
+        if case in FOREIGN_INCOMPLETE_RUNS:
+            incomplete['head_sha'] = 'f' * 40
+            field, value = FOREIGN_INCOMPLETE_RUNS[case]
+        else:
+            field, value = INCOMPLETE_RUNS[case]
         if value is None:
             incomplete.pop(field)
         else:
             incomplete[field] = value
         events.append(incomplete)
     if case == 'event-foreign-sha': events.append(dict(events[0], id=11, event='push', head_sha='f' * 40))
+    if case == 'event-run-null': events.append(None)
+    if case == 'event-foreign-workflow':
+        events.append(dict(events[0], id=11, event='pull_request', path='.github/workflows/other.yml'))
     if case == 'event-wrong-workflow': events[0]['path'] = '.github/workflows/other.yml'
     if case == 'api-empty': entries = []
     config = dict(sha=proof_sha, checks={'total_count': len(entries) + (1 if case == 'api-truncated' else 0), 'check_runs': entries},
