@@ -230,6 +230,14 @@ def main():
     policy_module = source_optional('scripts/judges_policy.py')
     policy_config = source_optional('config/judges-policy.json')
     profile_resolver = source_optional('scripts/profile_resolver.sh')
+    # 234: профиль экрана и данные групп замка — файлы УСТАНОВКИ, а не
+    # предмета: расширение читает <install>/harness.project.json по своему
+    # расположению, дверь — <install>/config/subject-groups.json рядом со
+    # своим scripts/. Копируются из кандидата без изменения; опубликованный
+    # снимок CURRENT старше 234 — там источников нет, файл не копируется,
+    # мир остаётся прежним (absent source → file not copied).
+    profile = source_optional('harness.project.json')
+    groups = source_optional('config/subject-groups.json')
     reference = (HERE / 'model/process_ekrany_140.ts').read_text()
     policy = (HERE / 'materialy/owner-decisions-f0-r0191.md').read_bytes()
     # All expectations, policies and input bytes are captured before any hook executes.
@@ -252,7 +260,9 @@ def main():
                               ('config/agent_models.json', config),
                               ('scripts/judges_policy.py', policy_module),
                               ('config/judges-policy.json', policy_config),
-                              ('scripts/profile_resolver.sh', profile_resolver)):
+                              ('scripts/profile_resolver.sh', profile_resolver),
+                              ('harness.project.json', profile),
+                              ('config/subject-groups.json', groups)):
             if content is None:
                 continue
             dest = install / path

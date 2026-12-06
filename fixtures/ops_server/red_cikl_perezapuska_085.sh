@@ -261,6 +261,11 @@ mapfile -t SNAP_LOOP <"$SCRATCH/snap/stancija.orch-loop"
 # сохранены в субъекте дословно; subseq ниже сравнивает содержимое снимка
 # с субъектом построчно; пин снимка и sha256 неизменны.
 mapfile -t SNAP_MERGE <"$SCRATCH/snap/slijanie.orch-peak"
+# 234/085-v+1: каноническое имя ENV маркера в ОЖИДАЕМЫХ строках. Снимки
+# cikl_085/ и их пины сохраняются ДОСЛОВНО; переименование имени ENV — только
+# здесь (сравниваемые строки) и в исполняемых копиях (построитель ниже).
+for _i in "${!SNAP_LOOP[@]}"; do SNAP_LOOP[$_i]="${SNAP_LOOP[$_i]//ORCH_MARK/ORCH_RESTART_MARKER}"; done
+for _i in "${!SNAP_MERGE[@]}"; do SNAP_MERGE[$_i]="${SNAP_MERGE[$_i]//ORCH_MARK/ORCH_RESTART_MARKER}"; done
 MSG_STATION="$(sed -n "s/^MSG='\(.*\)'\$/\1/p" "$SCRATCH/snap/stancija.orch-loop")"
 [ -n "$MSG_STATION" ] && [ "$(printf '%s\n' "$MSG_STATION" | grep -c '')" = 1 ] \
   || die2 'дефект батареи: MSG станции не извлечён из снимка ровно одной строкой'
@@ -287,7 +292,9 @@ S, PHRASE_OK, LIT_OOM, LIT_NOCAP, LIT_REFUSE093, LINE_LAUNCH, LINE_KILLSTOP = sy
 
 def rd(name):
     with open(os.path.join(S, 'snap', name), encoding='utf-8') as f:
-        return f.read()
+        # 234/085-v+1: каноническое имя ENV маркера в ИСПОЛНЯЕМОЙ копии; сам
+        # снимок и его пин сохраняются дословно.
+        return f.read().replace('ORCH_MARK', 'ORCH_RESTART_MARKER')
 
 def wr(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -715,7 +722,7 @@ loop_run() { # <субъект> <W> <план> <таймаут-с> [ИМЯ=ЗН�
     CIKL085_SHIM_DIR="$W/shim" CIKL085_SHIM_MODE=pass CIKL085_SHIM_WS="$W/workshop" CIKL085_SHIM_MSG="$MSG_STATION" \
     CIKL085_SUDO_DIR="$W/stub/sudo" CIKL085_GETENT_DIR="$W/stub/getent" \
     ORCH_AGENT_USER=orchagent ORCH_AGENT_HOME="$W/agent-home" \
-    ORCH_REPO="$W/repo" ORCH_WORKSHOP="$W/workshop" ORCH_MARK="$W/mark" ORCH_STOP="$W/stop" \
+    ORCH_REPO="$W/repo" ORCH_WORKSHOP="$W/workshop" ORCH_RESTART_MARKER="$W/mark" ORCH_STOP="$W/stop" \
     ORCH_LOG="$W/log" ORCH_GRACE=1 ORCH_MIN_LIFE=9 ORCH_EARLY_WAIT=1 ORCH_EARLY_MAX=3 \
     "$@" timeout -k 5 "$tmo" bash "$W/subject-cikl" >"$W/out" 2>&1
   echo "$?" >"$W/rc"
@@ -977,7 +984,7 @@ ALLOCEOF
   env -u XDG_RUNTIME_DIR HOME="$W/home" PATH="$SCRATCH/stubbin:$PATH" \
     CIKL085_SUDO_DIR="$W/stub/sudo" CIKL085_GETENT_DIR="$W/stub/getent" \
     ORCH_AGENT_USER=orchagent ORCH_AGENT_HOME="$W/agent-home" \
-    ORCH_REPO="$W/repo" ORCH_WORKSHOP="$W/workshop" ORCH_MARK="$W/mark" ORCH_STOP="$W/stop" \
+    ORCH_REPO="$W/repo" ORCH_WORKSHOP="$W/workshop" ORCH_RESTART_MARKER="$W/mark" ORCH_STOP="$W/stop" \
     ORCH_LOG="$W/log" ORCH_GRACE=1 ORCH_MIN_LIFE=2 ORCH_EARLY_WAIT=1 ORCH_EARLY_MAX=3 ORCH_MEM_MAX=64M \
     timeout -k 5 60 bash "$W/subject-cikl" >"$W/out" 2>&1 &
   tp=$!
@@ -1052,7 +1059,7 @@ peak_world() { # <W> <usage> <возраст-журнала-с> <возраст-
 peak_run() { # <субъект> <W> <команда> [ИМЯ=ЗНАЧ…] → $W/rc, $W/out (дописывается)
   local subj="$1" W="$2" cmd="$3"; shift 3
   cp -- "$subj" "$W/subject-peak"
-  ( cd "$W" && env HOME="$W/home" ORCH_USER=nobody ORCH_REPO="$W/repo" ORCH_MARK="$W/mark" \
+  ( cd "$W" && env HOME="$W/home" ORCH_USER=nobody ORCH_REPO="$W/repo" ORCH_RESTART_MARKER="$W/mark" \
       ORCH_REPORT="$W/report" ORCH_PEAK_TEST="$W/test" ORCH_SESS_GLOB="$W/sess/*.jsonl" \
       ORCH_TMUX_SOCK="cikl085-nosock-$RUN" ORCH_STATE="$W/state" ORCH_LOG="$W/peak.log" \
       ORCH_LOOP_STOP="$W/loop.stop" ORCH_LOOP_PAT="cikl085-noloop-$RUN" \

@@ -388,7 +388,13 @@
           "dashboard-default-file",
           "dashboard-back-tokens",
           "dashboard-back-renamed",
-          "dashboard-back-legacy-negative"
+          "dashboard-back-legacy-negative",
+          "dashboard-repo-collision",
+          "dashboard-repo-distinct",
+          "dashboard-checkout-flat",
+          "dashboard-checkout-nested",
+          "dashboard-checkout-neighbor",
+          "dashboard-checkout-absent"
         ]
       },
       "3": {
@@ -404,7 +410,8 @@
           "groups-bad",
           "groups-duplicate",
           "groups-limit-low",
-          "groups-limit-high"
+          "groups-limit-high",
+          "groups-unknown"
         ]
       },
       "4": {
@@ -585,6 +592,50 @@
     "profile-schema": [
       "profile",
       "schema"
+    ],
+    "back-sessions-absent": [
+      "dashboard_sessions",
+      "back"
+    ],
+    "cap-zero": [
+      "groups",
+      "cap-zero"
+    ],
+    "short-profile-name": [
+      "dashboard_short_profile",
+      "repo"
+    ],
+    "dashboard-repo-collision": [
+      "dashboard_repositories",
+      "collision"
+    ],
+    "dashboard-repo-distinct": [
+      "dashboard_repositories",
+      "distinct"
+    ],
+    "cap-fractional": [
+      "groups",
+      "cap-fractional"
+    ],
+    "dashboard-checkout-flat": [
+      "dashboard_checkout",
+      "flat"
+    ],
+    "dashboard-checkout-nested": [
+      "dashboard_checkout",
+      "nested"
+    ],
+    "dashboard-checkout-neighbor": [
+      "dashboard_checkout",
+      "neighbor"
+    ],
+    "dashboard-checkout-absent": [
+      "dashboard_checkout",
+      "absent"
+    ],
+    "groups-unknown": [
+      "groups",
+      "unknown"
     ]
   },
   "mutants": {
@@ -668,6 +719,119 @@
       ],
       [
         "groups-duplicate"
+      ]
+    ],
+    "zero-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and .cap>=1 ",
+        ""
+      ],
+      [
+        "cap-zero"
+      ]
+    ],
+    "fractional-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and .cap==(.cap|floor) ",
+        ""
+      ],
+      [
+        "cap-fractional"
+      ]
+    ],
+    "unknown-as-harness": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "printf '-'",
+        "printf 'harness'"
+      ],
+      [
+        "groups-unknown"
+      ]
+    ],
+    "empty-checkout-back-sessions": [
+      [
+        "harness.project.json",
+        "          \"${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl\",\n          \"${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*/*.jsonl\"",
+        ""
+      ],
+      [
+        "dashboard-checkout-flat",
+        "dashboard-checkout-nested"
+      ]
+    ],
+    "basename-dashboard-index": [
+      [
+        [
+          "ops/server/user/orch-tablo",
+          "prs.append((repo, p['number']",
+          "prs.append((repo.split('/')[1], p['number']"
+        ],
+        [
+          "ops/server/user/orch-tablo",
+          "p[0] == _repo for p in prs",
+          "p[0] == _repo.split('/')[1] for p in prs"
+        ],
+        [
+          "ops/server/user/orch-tablo",
+          "pauzy_pr[_repo] = pauzy_parse(",
+          "pauzy_pr[_repo.split('/')[1]] = pauzy_parse("
+        ]
+      ],
+      [
+        "dashboard-repo-collision"
+      ]
+    ],
+    "phantom-back-session": [
+      [
+        "ops/server/user/orch-tablo",
+        "for s in ('бэкенд', 'харнесс', 'mob'):",
+        "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"
+      ],
+      [
+        "back-sessions-absent"
+      ]
+    ],
+    "fixed-back-label": [
+      [
+        "ops/server/user/orch-tablo",
+        "CONFIG['projects'][key]['repo']",
+        "'a3ka/Complior-back'"
+      ],
+      [
+        "back-sessions-absent"
+      ]
+    ],
+    "full-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo']"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "owner-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo'].split('/')[0]"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "literal-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "'Complior-mob'"
+      ],
+      [
+        "short-profile-name"
       ]
     ],
     "fixed-dashboard-tokens": [

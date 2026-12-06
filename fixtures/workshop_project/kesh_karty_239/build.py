@@ -9,7 +9,8 @@ ROOT = HERE.parents[2]
 BASE = 'a84e8409ea1211b4fcf5f552b845410265cdc682'
 FILES = ('scripts/zamok_predmeta.sh', 'scripts/check_closed_subject.sh', 'scripts/lib_closed_subject.sh',
          'scripts/lib_klass_nahodki.py', 'scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
-         'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json')
+         'registry/karta-exceptions.json', 'registry/karta-exceptions.schema.json',
+         'config/subject-groups.json')
 # Н-39: (мутация, различающий вход, точная причина); честный сосед указан отдельно.
 MUTATIONS = {
     'blind-tree': ('head, sorted(history)', "'unchanged', []",
@@ -46,6 +47,7 @@ def source(target, candidate=None, mutant=None):
         raise RuntimeError('PINNED_BASE_UNAVAILABLE ' + archive.stderr.decode())
     subprocess.run(['tar', '-xf', '-', '-C', str(target)], input=archive.stdout, check=True)
     if candidate is not None:
+        (target / 'config').mkdir(exist_ok=True)
         for path in FILES:
             if not (candidate / path).is_file():
                 raise RuntimeError('SUBJECT_UNAVAILABLE ' + str(candidate / path))
