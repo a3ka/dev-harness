@@ -3990,16 +3990,16 @@
     ]
   },
   {
-    "tag": "frozen/contracts/175/2",
-    "commit": "aef61f5ebcd24fb1cdd4b6c786b8966a4c22f4a6",
+    "tag": "frozen/contracts/175/3",
+    "commit": "0698aa18a5c70bd28380c1c99af6bd9dc2dec340",
     "path": "contracts/175-tablo-bez-demo.md",
-    "sha256": "f5adbbe4ca3659957ef2da2c6f34cd001471f60e676e203dba240b5cfb75a764",
+    "sha256": "c298accfc37661f6ebdbab4a84d095cabd61ff6f2f11507eab2930f381f6d49b",
     "zones": [
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 141,
+        "line": 162,
         "text": "ПРОВОДКА:"
       }
     ]
@@ -6594,6 +6594,25 @@
       {
         "line": 176,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистая оптимизация существующего guard, уже вызываемого spawn-guard; новые инструкции роли не вводятся. Постоянная батарея подключается orchestrator своей строкой/замером, чужие строки не меняются; до этого потребитель батареи — команды приёмки и суд. Физическая проводка действующего guard не означает реализованность нового кеша."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/241/1",
+    "commit": "0dcbf9d5f7d47bb3f897732d98d640fa1c50e0c9",
+    "path": "contracts/241-sh7-b-check-zones-istorija.md",
+    "sha256": "eae6cbfcf7f97084ec0f0bb6ab01ef3421086aaeb5d067b4b28059dcbc702b18",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 115,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 118,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: меняется тяжесть результата существующего CI-входа check:zones, не поведенческая норма роли. Новая семья подключается orchestrator отдельным CI-step в том же PR."
       }
     ]
   },
