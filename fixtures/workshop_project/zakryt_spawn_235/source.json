@@ -1,9 +1,9 @@
 {
   "subject": "235",
-  "base": "6a160e576bd0a5112ef4254562f329bf000181f2",
-  "status": "Arb235a correction; frozen 235/2 held; production carrier check assigned to implementer",
+  "base": "863e606dd96ee9326031ca79b1fcb79a1f840639",
+  "status": "Reviewer Б-1 correction on 863e606dd; red carrier-admission window; production assigned to implementer",
   "evidenceCommand": "bash fixtures/workshop_project/zakryt_spawn_235/red_zakryt_spawn_235.sh --catalog",
-  "catalog": {"cells": 374, "mutants": 74, "links": 74},
+  "catalog": {"cells": 376, "mutants": 75, "links": 75},
   "cellDefinitions": "probe.py:cells (the original cells precede the Adv235 matrix)",
   "implementationOfLinks": "probe.py:mutations; build.py:replace rejects anchor multiplicity other than one",
   "referenceBase": "6c154ff6e2e3d26417a1911195afd04daa4070f9",
@@ -38,6 +38,15 @@
     "oracle": "Fingerprint records the carrier as a link and preserves its target; deletion removes only the carrier from the pre-call expected tree",
     "scopedLinks": "carrier-check-removed -> race-link-delete; profile-disjunction-as-conjunction -> check-profile-broken",
     "remainingTestCoverage": ["fallback symlink race", "symlink replaced by directory"]
+  },
+  "carrierAdmissionWindow": {
+    "verdict": "verdicts/review/contracts-235-impl-v2.md Б-1 on 863e606dd96ee9326031ca79b1fcb79a1f840639",
+    "cells": ["race-link-admitted-delete", "race-link-admitted-closed-control"],
+    "synchronization": "The existing disposable-library pause follows the full CARRIER_CHECK, before branch selection; the parent deletes only the symlink carrier after observing the marker",
+    "oracle": "Before the call: complete PREDMET_ZAKRYT or REESTR_ZAKRYTIJ_NEDOSTUPEN refusal, no output or effects beyond the parent deleting the carrier; the target and snapshot reason remain unchanged",
+    "reference": "The post-check branch consumes LISTA_PRESENT from the single read, not a second -e/-L query",
+    "scopedLinks": "carrier-filesystem-query-restored -> race-link-admitted-delete",
+    "evidence": "SDACHA.md reviewer Б-1 section"
   },
   "honestControl": "Full reference first, then the addressed honest cell again immediately before every LINK",
   "freezeEvidence": "Live context.json/intersections.txt; immutable contract census compared with frozen/contracts/235/1"

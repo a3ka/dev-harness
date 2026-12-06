@@ -64,6 +64,8 @@ def sources(repo, profile_first=True):
                      '    if [ "$rc" = 2 ]; then return 2; fi\n'
                      '    if [ "$LISTA_PRESENT" = 1 ] && { [ ! -f "$f" ] || [ ! -r "$f" ]; }; then return 2; fi\n'
                      + CARRIER_CHECK)
+    shared = replace(shared, '    if [ -e "$put" ] || [ -L "$put" ]; then\n',
+                     '    if [ "$LISTA_PRESENT" = 1 ]; then\n')
     out['scripts/lib_closed_subject.sh'] = '#!/usr/bin/env bash\n' + shared
     # The model performs the same extraction required of production: one reader.
     for start, end in (

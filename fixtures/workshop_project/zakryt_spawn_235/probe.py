@@ -146,6 +146,8 @@ def cells():
     out += [Cell('race-link-' + action, 'race', layout='link',
                  state='open' if action == 'open-control' else 'closed')
             for action in ('delete', 'closed-control', 'open-control')]
+    out += [Cell('race-link-admitted-' + action, 'race', layout='link')
+            for action in ('delete', 'closed-control')]
     return tuple(out)
 
 
@@ -255,14 +257,20 @@ def admission_race(install, c, base):
     repo, state, sessions, env, _ = setup(base, c)
     sheet = repo / 'registry/closed-without-done.tsv'
     action = c.name.removeprefix('race-').removeprefix('link-')
+    admitted = action.startswith('admitted-')
+    action = action.removeprefix('admitted-')
     if c.layout == 'link':
         target = sheet.with_name('closed-target.tsv')
         sheet.rename(target)
         sheet.symlink_to(target.name)
     expected = ('ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: ' + c.n
-                if action in ('delete', 'directory') else
+                if action in ('delete', 'directory') and not admitted else
                 f'ОТКАЗ: PREDMET_ZAKRYT: {c.n}: {REASON}')
     want = (0, '', '') if action == 'open-control' else (1, '', expected + '\n')
+    wants = (want,)
+    if admitted and action == 'delete':
+        # A captured closed snapshot may also fail closed as unavailable, never open.
+        wants += ((1, '', f'ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: {c.n}\n'),)
     replacement = f'903\t{REASON}\n'.encode()
     before = fingerprint(repo)
     relative = str(sheet.relative_to(repo))
@@ -283,7 +291,9 @@ def admission_race(install, c, base):
     shutil.copytree(install, local)
     library = local / 'scripts/lib_closed_subject.sh'
     observed, resume = base / 'observed', base / 'resume'
-    anchor = '    rc=0; list_sheet "$1" || rc=$?\n'
+    # After the complete carrier check: do not skip it or change its result.
+    # Both the honest snapshot branch and the filesystem-query mutant pause here.
+    anchor = build.CARRIER_CHECK if admitted else '    rc=0; list_sheet "$1" || rc=$?\n'
     pause = (f'    : > {shlex.quote(str(observed))}\n'
              f'    while [ ! -e {shlex.quote(str(resume))} ]; do sleep 0.01; done\n')
     library.write_text(build.replace(library.read_text(), anchor, anchor + pause))
@@ -313,8 +323,8 @@ def admission_race(install, c, base):
     if child.returncode not in (0, 1):
         raise RuntimeError(f'NOT_IMPLEMENTED: admission door rc={child.returncode}: {stderr}')
     errors = []
-    if (child.returncode, stdout, stderr) != want:
-        errors.append(f'want={want!r}; got={(child.returncode, stdout, stderr)!r}')
+    if (child.returncode, stdout, stderr) not in wants:
+        errors.append(f'want one of={wants!r}; got={(child.returncode, stdout, stderr)!r}')
     if fingerprint(repo) != expected_tree or (fingerprint(state), fingerprint(sessions)) != untouched:
         errors.append('SIDE_EFFECT_BEFORE_DENIAL')
     return errors
@@ -757,6 +767,10 @@ def mutations():
         ('profile-disjunction-as-conjunction', 'check-profile-broken',
          'scripts/check_closed_subject.sh',
          '  if [ "$profile" = 2 ] || {', '  if [ "$profile" = 2 ] && {'),
+        ('carrier-filesystem-query-restored', 'race-link-admitted-delete',
+         'scripts/lib_closed_subject.sh',
+         '    if [ "$LISTA_PRESENT" = 1 ]; then\n',
+         '    if [ -e "$put" ] || [ -L "$put" ]; then\n'),
     )
 
 

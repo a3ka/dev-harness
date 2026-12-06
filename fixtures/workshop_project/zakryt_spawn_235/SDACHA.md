@@ -174,3 +174,43 @@ Frozen 239/1: commit de3359ba620caab751c9cf0c7e917d086b642e64, sha256 текст
 
 Это дверь 140_plain_B, а не повтор model/stabs из «Дельты»: до карты классов и дельты прогон не дошёл. Точные покомандные времена внутри check_sdacha не публикуются этим инструментом (вывод дочерних команд подавлен); они не выдумываются. Отдельные времена полных product/model/stabs выше измерены независимо. Инструмент bash/wait сообщил 2429.00 с для своей оболочки; время непосредственного subprocess в измерителе — 1800.379 с, бюджет диагностирован самой дверью как 1800. Лист целиком НЕ зелёный. По заданию это блокер передачи полной формы: бюджет не увеличен, команды/клетки не ослаблены, повтор для случайной зелени не выполнялся.
 
+## Reviewer Б-1 — окно после сверки носителя, Architect235z4
+
+База production: 863e606dd96ee9326031ca79b1fcb79a1f840639; вердикт `verdicts/review/contracts-235-impl-v2.md`, Б-1. Собственная копия: `/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfb17067b6/m`; WORKTREE задания — адрес доставки. Записи только в своей копии, TMPDIR=`<копия>/tmp/j`. Контракт/frozen-текст, production, CI, verdicts и census не меняются. Результаты прежних разделов — исторические, не зелень новой production-клетки.
+
+### Существующее и граница доказательства
+
+Использован существующий `admission_race`: автономный Git-мир, одноразовая копия настоящей CLI/библиотеки, before-оракул в памяти, маркер observed/resume и сверка полного отказа/дерева. Нового production-хука нет. Для новых входов тот же маркер вставляется сразу ПОСЛЕ полного `build.CARRIER_CHECK` (строка 240 базы), перед выбором ветви (241). Мультипликативность якоря судит существующий `build.replace`; пропуск синхронизации, синтаксическая ошибка или иной runtime-сбой — NOT_IMPLEMENTED/rc 2, не поимка.
+
+`race-link-admitted-delete` читает закрытый лист через внутреннюю ссылку; после успешной сверки носителя родитель удаляет только ссылку. Цель остаётся живой с прежними байтами. `race-link-admitted-closed-control` останавливает дверь в той же точке, но ссылку не удаляет. До старта двери зафиксированы разрешённые ответы — полный PREDMET_ZAKRYT с исходной причиной либо полный REESTR_ZAKRYTIJ_NEDOSTUPEN; оба — rc 1 общей CLI (второй соответствует rc 2 читателя), stdout пуст. Открытый ответ rc 0/пусто и произвольный отказ не проходят. Честный сосед без удаления сохраняет ровно PREDMET_ZAKRYT. Разрешённая дельта дерева вычислена ДО запуска: исчезает только запись ссылки, не цель/refs/.git/state/sessions.
+
+Reference меняет только выбор ветви после сверки: использует LISTA_PRESENT из единственного чтения вместо нового `-e/-L`. Мутация `carrier-filesystem-query-restored` возвращает исходный запрос к ФС в этой ветви; адресный вход закреплён в `probe.py:mutations()` как `race-link-admitted-delete`, не в frozen-контракте. --stabs запускает полный честный контроль и повторяет честный адресный вход перед мутацией: NAMED_RED и HONEST_NEIGHBOR наблюдаются по реальному поведению. Производство остаётся красным до отдельной правки implementer.
+
+### ДО
+
+`W --repo . --cell race-link-admitted-delete` → rc 1; stdout полностью в `SDACHA_v2_B/reviewer_b1_z4/before-cell.stdout`, stderr пуст:
+
+```text
+ADMISSION race-link-admitted-delete rc=0 stdout='' stderr=''
+CELL race-link-admitted-delete KRASNO … got=(0, '', '')
+CELLS=1 KRASNYE=1
+```
+
+Это краснота по предмету (дверь действительно разрешила закрытый снимок), не по непоставленному хуку. Допустимость полного REESTR-отказа сохранена по Arb235a; сужения обязательства нет. Предмет не расширен: резервный symlink-срез, замена ссылки каталогом и неконформный SUBJECT=0118 остаются прежними residual, не новыми обязательствами этой пачки.
+
+### ПОСЛЕ — честная модель
+
+`W --catalog` → rc 0, `CELLS=376 MUTANTS=75 LINKS=75`; полный stdout — `SDACHA_v2_B/reviewer_b1_z4/catalog.stdout`.
+
+`W --model` → rc 0, 465.11 с, `CELLS=376 KRASNYE=0`; полный stdout — `SDACHA_v2_B/reviewer_b1_z4/model.stdout`, stderr пуст. Обе новые клетки зелёные; удаление носителя после сверки даёт полный PREDMET_ZAKRYT с исходной причиной. Все прежние клетки остались зелёными. Модель не выдаётся за исправленное production.
+
+Рефлексия процесса для main без номера А-журнала: повторное задание требует суффиксную ветку architect-z4 и отдельно запрещает обход commit-hook, если его грамматика принимает только базовое имя; это уже названная reviewer несогласованность повторной ветки с дверями, не новая норма. Назначенная isolated-копия снова отличается от WORKTREE-доставки; соблюдён адрес собственной копии. Общий А-журнал в wip не изменён; новых независимых классов workflow-дефекта при построении этой клетки не найдено.
+
+Полный `W --repo .` против неизменённого production базы → rc 1, 541.08 с, `CELLS=376 KRASNYE=1`. Красна ТОЛЬКО `race-link-admitted-delete`: `ADMISSION … rc=0 stdout='' stderr=''`; сосед `race-link-admitted-closed-control` зелён и сохраняет полный PREDMET_ZAKRYT. Все прежние клетки зелёные. Полный сырой stdout — `SDACHA_v2_B/reviewer_b1_z4/repo.stdout`, stderr пуст.
+
+`python3 -B fixtures/workshop_project/zakryt_spawn_235/context.py` → rc 0, `FROZEN_SOURCES=138 INTERSECTIONS=362` (2.86 с); census неизменён. `bash scripts/check_ceilings.sh .` → rc 0, «потолки в порядке» (13 персон, один файл правил, 222 судимых черновика). Полный stdout context — `SDACHA_v2_B/reviewer_b1_z4/context.stdout`, stderr пуст. У ceilings stdout пуст (`ceilings.stdout`); вывод инструмента сохранён в `ceilings.stderr`. По заданию pre_critic и check_sdacha --run НЕ запускались; полный лист не объявляется заново зелёным.
+
+Полный `W --stabs` выполнен последним из батарей → rc 0, 676.15 с, `MUTANTS=75 LINKS=75 ZHIVYH=0`; начальный полный честный контроль — `CELLS=376 KRASNYE=0`. Полный stdout — `SDACHA_v2_B/reviewer_b1_z4/stabs.stdout`, stderr пуст. Адресный честный повтор даёт полный PREDMET_ZAKRYT, а мутация — `ADMISSION race-link-admitted-delete rc=0 stdout='' stderr=''`; следующая строка: `LINK carrier-filesystem-query-restored race-link-admitted-delete rc=1`. Следовательно NAMED_RED=True, HONEST_NEIGHBOR=True, без ослабления общего оракула.
+
+Независимая сверка счёта: `cut -d ' ' -f1 …/catalog.stdout | sort | uniq -c` → 376 CELL, 75 LINK; тот же подсчёт записанного stabs.stdout → 376 CELL, 75 LINK (и 18 ADMISSION). Поиск `^CELL .* KRASNO` в repo.stdout дал только новую клетку; её честный сосед имеет rc=0. Числа каталога source.json взяты из этих наблюдений. Спорных новых обязательств нет; production-Б-1 остаётся задачей implementer, прежние residual/операторская live-приёмка не объявлены закрытыми.
+
