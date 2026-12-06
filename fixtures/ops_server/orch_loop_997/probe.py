@@ -87,8 +87,8 @@ def model(name):
     if name in ('pgid_receipt', 'outside_receipt', 'lock_receipt'):
         lock = '$HOME/.local/state/dev-harness/orch-loop.lock'
         before, inside, check = {
-            'pgid_receipt': ('rm -f "$ORCH_MARK.pgid"', ': >"$ORCH_MARK.pgid";',
-                             'if [ ! -e "$ORCH_MARK.pgid" ]; then'),
+            'pgid_receipt': ('rm -f "$ORCH_RESTART_MARKER.pgid"', ': >"$ORCH_RESTART_MARKER.pgid";',
+                             'if [ ! -e "$ORCH_RESTART_MARKER.pgid" ]; then'),
             'outside_receipt': ('rm -f "$OUT"', ': >"$OUT";',
                                 'if [ ! -e "$OUT" ]; then'),
             'lock_receipt': (f': >"{lock}"', f'printf SCOPED >>"{lock}";',
@@ -111,7 +111,7 @@ def model(name):
             raise ValueError(f'model anchor {name}: {text.count(old)}')
         return text.replace(old, new)
     changes = {
-        'named_receipt': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -e "$ORCH_MARK.scoped" ]; then'),
+        'named_receipt': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -e "$ORCH_RESTART_MARKER.scoped" ]; then'),
         'fallback': ('    exit 1\n  fi', '    "$ORCH_LOOP_AGENT_CMD" --yolo -- fallback\n    exit 1\n  fi'),
         'no_lock': ("flock -n 9 || { log 'ОТКАЗ: orch-loop уже запущен'; exit 1; }", ':'),
         'reset_bound': ('n=$((n+1)); start=$SECONDS', 'n=$((n+1)); start=$SECONDS; early=0'),
@@ -119,14 +119,14 @@ def model(name):
         'stale_receipt': ('if [ "$receipt" != SCOPED ]; then', 'if [ "$receipt" != SCOPED ] && [ "$n" -eq 1 ]; then'),
         'rc_witness': ('if [ "$receipt" != SCOPED ]; then', 'if [ "$rc" -eq 1 ]; then'),
         'rc_137_witness': ('if [ "$receipt" != SCOPED ]; then', 'if [ "$rc" -eq 137 ]; then'),
-        'renamed_file': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -e "$ORCH_MARK.ran" ]; then'),
+        'renamed_file': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -e "$ORCH_RESTART_MARKER.ran" ]; then'),
         'home_file': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -e "$HOME/.receipt" ]; then'),
         'directory_receipt': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -d "$HOME/.receipt-dir" ]; then'),
         'fifo_receipt': ('if [ "$receipt" != SCOPED ]; then', 'if [ ! -p "$HOME/.receipt-fifo" ]; then'),
-        'mark_lock': ('exec 9>"$HOME/.local/state/dev-harness/orch-loop.lock"', 'exec 9>"$ORCH_MARK.lock"'),
+        'mark_lock': ('exec 9>"$HOME/.local/state/dev-harness/orch-loop.lock"', 'exec 9>"$ORCH_RESTART_MARKER.lock"'),
         'log_lock': ('exec 9>"$HOME/.local/state/dev-harness/orch-loop.lock"', 'exec 9>"$ORCH_LOG.lock"'),
         'wrong_home_lock': ('exec 9>"$HOME/.local/state/dev-harness/orch-loop.lock"', 'exec 9>"$HOME/.local/state/dev-harness/other.lock"'),
-        'late_lock': ('mkdir -p "$HOME/.local/state/dev-harness"', 'rm -f "$ORCH_MARK" "$ORCH_MARK.go"\nmkdir -p "$HOME/.local/state/dev-harness"'),
+        'late_lock': ('mkdir -p "$HOME/.local/state/dev-harness"', 'rm -f "$ORCH_RESTART_MARKER" "$ORCH_RESTART_MARKER.go"\nmkdir -p "$HOME/.local/state/dev-harness"'),
         'late_update_lock': ('mkdir -p "$HOME/.local/state/dev-harness"', 'if [ "${ORCH_SELF_UPDATE:-0}" = 1 ]; then bash "$ORCH_REPO/ops/server/install.sh" user; fi\nmkdir -p "$HOME/.local/state/dev-harness"'),
         'stdout_witness': ('  systemd-run --user', '  receipt_output="$(systemd-run --user'),
         # Adversary circle 1 reproductions on the honest model: the receipt
@@ -151,7 +151,7 @@ def model(name):
             raise ValueError(f'model anchor {name}: {text.count(old)}')
         text = text.replace(old, new)
         if name in ('named_receipt', 'renamed_file', 'home_file'):
-            path = {'named_receipt': '$ORCH_MARK.scoped', 'renamed_file': '$ORCH_MARK.ran',
+            path = {'named_receipt': '$ORCH_RESTART_MARKER.scoped', 'renamed_file': '$ORCH_RESTART_MARKER.ran',
                     'home_file': '$HOME/.receipt'}[name]
             text = text.replace('  systemd-run --user', f'  touch "{path}"\n  systemd-run --user')
         if name in ('directory_receipt', 'fifo_receipt'):
@@ -200,7 +200,7 @@ def run_case(text, case, identity='same'):
         env = dict(PATH=f'{bin_dir}:/usr/bin:/bin', HOME=str(home), LANG='C.UTF-8',
                    TMPDIR=str(tmp), OUT=str(Path(outside) / 'receipt'),
                    ORCH_REPO=str(repo), ORCH_ENV=str(root / 'no-config'), ORCH_SELF_UPDATE='0',
-                   ORCH_MARK=str(state / 'restart'), ORCH_STOP=str(root / 'stop'),
+                   ORCH_RESTART_MARKER=str(state / 'restart'), ORCH_STOP=str(root / 'stop'),
                    ORCH_LOG=str(root / 'loop.log'), ORCH_LOOP_AGENT_CMD=str(bin_dir / 'omp'),
                    ORCH_WORKSHOP=str(bin_dir / 'omp'), ORCH_AGENT_HOME=str(home),
                    ORCH_GRACE='0', ORCH_MIN_LIFE='3600', ORCH_EARLY_WAIT='0', ORCH_EARLY_MAX='3',
@@ -213,7 +213,7 @@ def run_case(text, case, identity='same'):
         saved_state = {}
         if case in HELD_CASES:
             for suffix in ('', '.go', '.pgid'):
-                path = Path(env['ORCH_MARK'] + suffix)
+                path = Path(env['ORCH_RESTART_MARKER'] + suffix)
                 saved_state[path] = ('owned restart ' + suffix).encode()
                 path.write_bytes(saved_state[path])
             held_lock = lock.open('a')
@@ -254,7 +254,7 @@ def run_case(text, case, identity='same'):
                 else:
                     overrides = {}
                     if case in ('duplicate', 'duplicate_mark'):
-                        overrides['ORCH_MARK'] = str(state / 'different-restart')
+                        overrides['ORCH_RESTART_MARKER'] = str(state / 'different-restart')
                     if case in ('duplicate', 'duplicate_log'):
                         overrides['ORCH_LOG'] = str(root / 'different.log')
                     second = launch(overrides)

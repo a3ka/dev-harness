@@ -585,6 +585,18 @@
     "profile-schema": [
       "profile",
       "schema"
+    ],
+    "back-sessions-absent": [
+      "dashboard_sessions",
+      "back"
+    ],
+    "cap-zero": [
+      "groups",
+      "cap-zero"
+    ],
+    "short-profile-name": [
+      "dashboard_short_profile",
+      "repo"
     ]
   },
   "mutants": {
@@ -668,6 +680,66 @@
       ],
       [
         "groups-duplicate"
+      ]
+    ],
+    "zero-cap": [
+      [
+        "scripts/zamok_predmeta.sh",
+        "and .cap>=1 ",
+        ""
+      ],
+      [
+        "cap-zero"
+      ]
+    ],
+    "phantom-back-session": [
+      [
+        "ops/server/user/orch-tablo",
+        "for s in ('бэкенд', 'харнесс', 'mob'):",
+        "print(f\"  бэкенд: ведёт сессия проекта {CONFIG['projects']['back']['repo']}\")\nfor s in ('харнесс', 'mob'):"
+      ],
+      [
+        "back-sessions-absent"
+      ]
+    ],
+    "fixed-back-label": [
+      [
+        "ops/server/user/orch-tablo",
+        "CONFIG['projects'][key]['repo']",
+        "'a3ka/Complior-back'"
+      ],
+      [
+        "back-sessions-absent"
+      ]
+    ],
+    "full-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo']"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "owner-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "CONFIG['projects'][key]['repo'].split('/')[0]"
+      ],
+      [
+        "short-profile-name"
+      ]
+    ],
+    "literal-profile-name": [
+      [
+        "ops/server/user/orch-tablo",
+        "short_repo(CONFIG['projects'][key]['repo'])",
+        "'Complior-mob'"
+      ],
+      [
+        "short-profile-name"
       ]
     ],
     "fixed-dashboard-tokens": [
