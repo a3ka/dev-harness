@@ -251,6 +251,16 @@ try:
     runs = d["workflow_runs"]
     if type(d["total_count"]) is not int or type(runs) is not list or d["total_count"] != len(runs):
         emit("", "ответ неполон: total_count не целое либо не равно числу workflow_runs")
+    # Неполная запись проверяемого sha (или запись без строкового head_sha) не
+    # даёт определить применимость прогона: именованный отказ, а не выбор другого
+    # события. Честная запись ДРУГОГО sha к выбору не относится и отказа не даёт.
+    for r in runs:
+        if type(r) is dict and type(r.get("head_sha")) is str and r["head_sha"] != sha:
+            continue
+        if not (type(r) is dict and type(r.get("id")) is int
+                and type(r.get("head_sha")) is str and type(r.get("path")) is str
+                and type(r.get("event")) is str):
+            emit("", "запись workflow_run неполна: нужны целый id и строковые head_sha, path, event")
     mine = [r for r in runs if type(r) is dict and r.get("head_sha") == sha and r.get("path") == workflow]
     if not mine:
         emit("", "нет workflow_run с этим sha и ci.workflow")
