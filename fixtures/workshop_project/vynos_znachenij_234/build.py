@@ -15,7 +15,7 @@ STATE = ('scripts/make_task.sh','scripts/spawn_agent.sh')
 MARKERS = ('scripts/orch_restart.sh','ops/server/user/orch-loop','ops/server/root/orch-peak')
 POLICY = {'remotes':['https://github.com/a3ka/Complior-mob.git','ssh://git@github.com/a3ka/Complior-mob.git','git@github.com:a3ka/Complior-mob.git'], 'policyPath':'docs/context/OWNER-DECISIONS-F0.md','policyBlob':'215246a1f0ddbe374797bc845dc8c5ea5aa65ff0','modelFamily':'gpt-sol'}
 GROUPS = {'harness':{'repo':'dev-harness','cap':3},'mob':{'repo':'Complior-mob','cap':3},'back':{'repo':'Complior-back','cap':3}}
-DASH = {'stationRepo':'a3ka/dev-harness','stationSessions':['${HOME}/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*/*.jsonl'], 'projects':{'mob':{'repo':'a3ka/Complior-mob','tokens':['Complior-mob','Слот 2'],'sessions':['${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*.jsonl','${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*/*.jsonl'],'pr':True},'back':{'repo':'a3ka/Complior-back','tokens':['Complior-back','back','beka'],'sessions':[],'pr':False}}}
+DASH = {'stationRepo':'a3ka/dev-harness','stationSessions':['${HOME}/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/*/*.jsonl'], 'projects':{'mob':{'repo':'a3ka/Complior-mob','tokens':['Complior-mob','Слот 2'],'sessions':['${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*.jsonl','${HOME}/.local/state/dev-harness-projects/complior-mob/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-mob--/*/*.jsonl'],'pr':True},'back':{'repo':'a3ka/Complior-back','tokens':['Complior-back','back','beka'],'sessions':['${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*.jsonl','${HOME}/.local/state/dev-harness-projects/complior-back/home/.omp/profiles/dev/agent/sessions/--home-harness-projects-Complior-back--/*/*.jsonl'],'pr':False}}}
 
 def schema_rows(obj, prefix='repo'):
  rows=[]
@@ -145,21 +145,45 @@ def matches(values):
     return sorted({p for pattern in patterns(values) for p in glob.glob(pattern)})
 def tokens(stream, text):
     return sum(text.count(t) for t in CONFIG['projects'][stream]['tokens'])
+def short_repo(repo):
+    return repo.rsplit('/', 1)[-1]
 NOW = dt.datetime.now(dt.timezone.utc)''')
  text=replace(text,"base = glob.glob('/home/harness/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--')", "base = sorted({os.path.dirname(os.path.dirname(p)) for p in matches(CONFIG['stationSessions'])})")
+ text=replace(text,"if not base:\n    sys.exit('нет журналов сессий оркестратора')\n",'')
  text=text.replace("txt.count('Complior-mob')","tokens('mob', txt)").replace("txt.count('Complior-back')","tokens('back', txt)")
  start=text.index('mob_ses = sorted('); end=text.index('\nmob_last = []',start)
  text=text[:start]+"mob_ses = sorted({os.path.dirname(p) for p in matches(CONFIG['projects']['mob']['sessions'])})"+text[end:]
  text=replace(text,"PR_REPOS = ('a3ka/dev-harness', 'a3ka/Complior-mob')", "PR_REPOS = (CONFIG['stationRepo'],) + tuple(p['repo'] for p in CONFIG['projects'].values() if p['pr'])")
  text=text.replace("_repo == 'a3ka/dev-harness'", "_repo == CONFIG['stationRepo']")
- text=text.replace("p[0] == 'dev-harness'", "p[0] == CONFIG['stationRepo'].split('/')[1]")
- text=text.replace("repo == 'dev-harness'", "repo == CONFIG['stationRepo'].split('/')[1]")
+ text=text.replace("p[0] == 'dev-harness'", "p[0] == CONFIG['stationRepo']")
+ text=text.replace("repo == 'dev-harness'", "repo == CONFIG['stationRepo']")
+ text=replace(text,"prs.append((repo.split('/')[1],", "prs.append((repo,")
+ text=replace(text,"p[0] == _repo.split('/')[1]", "p[0] == _repo")
+ text=replace(text,"pauzy_pr[_repo.split('/')[1]]", "pauzy_pr[_repo]")
+ text=replace(text,"ПАУЗА PR {repo}#", "ПАУЗА PR {short_repo(repo)}#")
+ text=replace(text,"мин PR {repo}#", "мин PR {short_repo(repo)}#")
  text=replace(text,"mob, back = t.count('Complior-mob'), t.count('Complior-back')", "mob, back = tokens('mob', t), tokens('back', t)")
  text=replace(text,"if 'Слот 2' in src:", "if tokens('mob', src):")
  text=replace(text,"if 'back' in src or 'beka' in src:", "if tokens('back', src):")
  text=replace(text,"if c.get('mob') or c.get('бэкенд'):","if c.get('mob') or c.get('бэкенд'):")
- # Display labels are UI, intentionally not configuration.
+ # Reference leadership is derived from each project's own current journals.
+ text=replace(text,"print('  бэкенд: ведёт сессия проекта Complior-back — станция его предметы НЕ исполняет')\n",'')
+ text=replace(text,"for s in ('харнесс', 'mob'):", "for s in ('бэкенд', 'харнесс', 'mob'):")
+ text=replace(text,"    if active.get(s):", """    key = {'бэкенд': 'back', 'mob': 'mob'}.get(s)
+    project_last = []
+    if key:
+        for path in matches(CONFIG['projects'][key]['sessions']):
+            try:
+                project_last.append(os.path.getmtime(path))
+            except OSError:
+                continue
+    project_vedet = bool(project_last) and max(project_last) >= NOW.timestamp() - WINDOW * 60
+    if active.get(s):""")
+ text=replace(text,"elif s == 'mob' and mob_vedet:", "elif project_vedet:")
+ text=replace(text,"print(f'  mob: ведёт сессия проекта Complior-mob (журнал '", "print(f\"  {s}: ведёт сессия проекта {short_repo(CONFIG['projects'][key]['repo'])} (журнал \"")
+ text=replace(text,"f'{int((NOW.timestamp() - max(mob_last))", "f'{int((NOW.timestamp() - max(project_last))")
  put(dest,TABLO,text)
  if mutation:
-  path,old,new = mutation
-  put(dest,path,replace((dest/path).read_text(),old,new))
+  mutations=(mutation,) if isinstance(mutation[0],str) else mutation
+  for path,old,new in mutations:
+   put(dest,path,replace((dest/path).read_text(),old,new))

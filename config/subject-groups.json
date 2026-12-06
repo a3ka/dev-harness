@@ -1,0 +1,14 @@
+{
+  "harness": {
+    "repo": "dev-harness",
+    "cap": 3
+  },
+  "mob": {
+    "repo": "Complior-mob",
+    "cap": 3
+  },
+  "back": {
+    "repo": "Complior-back",
+    "cap": 3
+  }
+}

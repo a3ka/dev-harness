@@ -172,8 +172,11 @@ N_ADDR=$(( $(printf '%s\n' "$UNITS_LIST" | wc -l) + 2 ))   # orch-loop + orch-pe
 RECIPIENTS='user/orch-loop root/orch-peak'
 for u in $UNITS_LIST; do RECIPIENTS="$RECIPIENTS root/systemd/$u"; done
 declare -A PIN=( # фиксированные пины репо: tip реализации 186 (61b2b2bf8), сняты явным коммитом
-  ['user/orch-loop']='d998bf12f5894400169bb4da82c8ddcea3f2d370db18e9ed632a5934e84e0692'
-  ['root/orch-peak']='5f2a1f443352f8f4a68200abccf9fca8bc8238cd8b73c4c9011a8891815b7bf6'
+  # 234: перепин user/orch-loop и root/orch-peak — каноническое имя ENV маркера
+  # (ORCH_RESTART_MARKER); пересъём пина — явный коммит в этой таблице, прочие
+  # пины и снимок живой станции (SNAP ниже) не меняются.
+  ['user/orch-loop']='b0654be2151ead985d151f943203928f62f9c550d0c4c8a3d142f5dc7bd3ef47'
+  ['root/orch-peak']='c68d2a62cd39edcc323b1c8e9f16b2510da82eba7cf235096ae85ebacc2d94d2'
   ['root/systemd/orch-peak@.service']='a7e4e4453ae5fdc4e47758143d8b313ce0fe2b97ad187e3a34c317eaabca1a8f'
   ['root/systemd/orch-peak-warn.timer']='c1aca85614566ce281b90e51001a3158d10bac6366470c09c29ba9ed0921bc01'
   ['root/systemd/orch-peak-stop.timer']='94d909b200c8c0ed000ae96ef3aa8c672aa0467f7269b97ad21d852fbb6e0d3a'
