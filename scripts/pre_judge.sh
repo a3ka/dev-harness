@@ -474,7 +474,7 @@ if [ "$MODE" = 'sync-main' ]; then
 
   if git -C "$R" merge-base --is-ancestor "$local_main" "$remote_main"; then
     # Ровно один ff: checkout наблюдаемо обновляется, коммитов не создаётся.
-    merge_out="$(git -C "$R" merge --ff-only origin/main 2>&1)"; merge_rc=$?
+    merge_out="$(git -c user.name=orchestrator -c user.email=orchestrator@dev-harness.local -C "$R" merge --ff-only origin/main 2>&1)"; merge_rc=$?
     if [ "$merge_rc" -ne 0 ]; then
       [ -n "$merge_out" ] && printf '%s\n' "$merge_out" >&2
       skip "ff-main не сошёлся: $R"
