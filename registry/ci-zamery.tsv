@@ -160,3 +160,4 @@ check:zakryt-spawn-235-family-selftest	1640	1636	0
 check:sh7-b-zones-241-family-selftest	700	600	0
 check:sh7-a-staged-242-family-selftest	700	600	0
 check:vynos-znachenij-234-family-selftest	900	600	0
+check:ci-required-checks-243-family-selftest	700	600	0
