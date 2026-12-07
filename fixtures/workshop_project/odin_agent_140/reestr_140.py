@@ -25,7 +25,7 @@ BINDINGS = {
 }
 
 
-def dobavit(K, p):
+def dobavit(K, p, closure=False):
     def register(name, axes, fn):
         K[name] = dict(osi=axes, run=fn)
 
@@ -137,11 +137,33 @@ def dobavit(K, p):
         if paused:
             m.pauza('140')
         wt, br, _ = m.worktree('140')
-        (m.repo / 'harness.project.json').write_text('{broken')
+        # Live closure must honestly finish before this pause-specific profile
+        # fault occurs; otherwise s91 never reaches its defective pause reader.
+        profile = m.repo / 'harness.project.json'
+        previous_path = p.GIT_ENV['PATH']
+        if closure and paused:
+            bindir = m.root / 'profile-after-closure'
+            bindir.mkdir()
+            wrapper = bindir / 'bash'
+            wrapper.write_text(
+                '#!/usr/bin/bash\n'
+                '/usr/bin/bash "$@"\n'
+                'rc=$?\n'
+                'if [ "$rc" = 0 ] && [[ "$1" = */check_closed_subject.sh ]]; then\n'
+                '  printf \'{broken\' > "%s"\n'
+                'fi\n'
+                'exit "$rc"\n' % profile)
+            wrapper.chmod(0o755)
+            p.GIT_ENV['PATH'] = str(bindir) + ':' + previous_path
+        else:
+            profile.write_text('{broken')
         event = m.sobytie('broken-profile.json', [p.item('architect', 'BrokenProfile',
             ['SUBJECT=140', 'WORKTREE='+wt, 'BRANCH='+br], isolated=True)])
         before = p.snimok_fajlov(m.sost)
-        result = p.sudit(door, m, event)
+        try:
+            result = p.sudit(door, m, event)
+        finally:
+            p.GIT_ENV['PATH'] = previous_path
         # A broken profile cannot establish where the pause registry lives,
         # even when the default registry contains no pause for this subject.
         reasons = ('PROFIL_NEDOSTUPEN', 'PAUZA_VLADELTSA')

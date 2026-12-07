@@ -266,6 +266,10 @@ def prepare(p, before=False):
         install.mkdir(parents=True)
         for name in ('pre_judge.sh', 'zamok_predmeta.sh'):
             shutil.copyfile(p.REEPOR / 'scripts' / name, install / name)
+        config = install.parent / 'config'
+        config.mkdir()
+        shutil.copyfile(p.REEPOR / 'config/subject-groups.json',
+                        config / 'subject-groups.json')
         (install / 'check_no_leak.sh').write_text(
             '#!/bin/sh\n[ ! -e "$2/leak.flag" ]\n')
         command = [p.BASH, str(install / 'pre_judge.sh'), 'prepare', '--repo', wt,
@@ -278,14 +282,19 @@ def prepare(p, before=False):
                 (Path(wt) / 'leak.flag').touch()
             elif state == 'unpublished':
                 git('update-ref', '-d', 'refs/remotes/origin/'+br)
+            ledger_before = m.ledger.read_bytes()
             r = p.run(command)
             lines = (r.stdout+'\n'+r.stderr).splitlines()
-            ok = r.returncode == want and marker in lines
+            # 071 records successful preparation, never a worker START.
+            ledger_ok = ([row.get('t') for row in m.ledg()] == ['RUNTIME_PREPARE_071']
+                         if state == 'published'
+                         else m.ledger.read_bytes() == ledger_before)
+            ok = (r.returncode == want and marker in lines and ledger_ok
+                  and git('rev-parse', br) == tip)
             print('PREPARE_BEFORE' if before else 'PREPARE', state, 'ok' if ok else
-                  'BAD rc=%s stdout=%r stderr=%r' % (r.returncode, r.stdout, r.stderr))
+                  'BAD rc=%s stdout=%r stderr=%r ledger_ok=%s' %
+                  (r.returncode, r.stdout, r.stderr, ledger_ok))
             failed += not ok
-            failed += git('rev-parse', br) != tip
-            failed += m.ledger.read_bytes() != b''
     return int(bool(failed))
 
 

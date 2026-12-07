@@ -1,7 +1,7 @@
 """Draft 235/B: three registry faults retain the closure-specific diagnosis.
 
-The historical --model/--stabs reference remains pre-235. The live CI path and
---closure-stabs use these same migrated cells; bindings are executable data.
+The historical model and its mutants remain pre-235. All live-subject controls
+and --closure-stabs use these same migrated cells; bindings are executable data.
 """
 import shutil
 import tempfile
