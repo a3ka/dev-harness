@@ -2571,13 +2571,15 @@ def sloj_subjekta(K, stab_vhod):
         # как честная дверь (next_id.sh двери донаходит сама — запасной путь
         # по рабочему каталогу, комментарий в zamok_predmeta.sh).
         for otn in ('scripts/judges_policy.py', 'scripts/profile_resolver.sh',
-                    'config/judges-policy.json'):
+                    'config/judges-policy.json', 'config/subject-groups.json',
+                    'scripts/check_closed_subject.sh', 'scripts/lib_closed_subject.sh',
+                    'scripts/next_id.sh'):
             istok = REEPOR / otn
             if not istok.is_file():
                 return oshibka_orakula('сосед двери не найден: %s' % istok)
             cel = Path(vrem) / otn
             cel.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(str(istok), str(cel))
+            shutil.copy2(str(istok), str(cel))
         # Самоконтроль слоя (Adv229b): тождественная «мутация» (lambda text:
         # text) обязана НЕ быть поймана ни на одной связи слоя — пойманная
         # тождественная копия значит отказ среды копии, и тогда все KRASEN
@@ -2695,7 +2697,7 @@ def main():
             return oshibka_orakula('sha256 носителя %s' % imja)
     if set(src['stab_vhod']) != set(STAB_MUTACII):
         return oshibka_orakula('stab_vhod != STAB_MUTACII')
-    # Historical model/stabs retain their pre-235 oracle; live cells use 140/7.
+    # Historical model/mutants retain pre-235; all live-subject cells use 140/7.
     K = kejsy(closure=not (a.model or a.stabs))
     if set(src['kejsy']) != set(K):
         return oshibka_orakula('список kejsy != кейсам батареи')
@@ -2767,7 +2769,7 @@ def main():
             return oshibka_orakula('пустая матрица связей')
         # слой субъекта: поставленная дверь существует → контроль + обманные
         # двери над её текстом (свидетель критика обязан краснеть здесь тоже)
-        return sloj_subjekta(K, src['stab_vhod'])
+        return sloj_subjekta(kejsy(closure=True), src['stab_vhod'])
     return 0
 
 
