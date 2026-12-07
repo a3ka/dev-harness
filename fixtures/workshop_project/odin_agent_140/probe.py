@@ -4,7 +4,7 @@
 # несёт ту же семантику) по КЛАССАМ входов таблицы осей: «форма → клетка →
 # защита → стаб-на-защиту». Обманные стабы — мутации модели КОДОМ
 # (STAB_MUTACII, маркеры [Dn] двери), материал в stabs/<имя>/; привязки —
-# ТОЛЬКО source.json:.stab_vhod (Н-39: проза контракта пар не утверждает).
+# source.json:.stab_vhod / .subjekt_stab_vhod (Н-39: проза пар не утверждает).
 # Оракул — source.json в памяти ДО вызова субъекта (правило 8); носители —
 # sha256; рассинхрон множеств — rc 2 ORACLE_TAMPERED.
 """Батарея 140 (odin-agent-na-predmet): один рабочий агент на предмет,
@@ -29,8 +29,8 @@ v5 (слово владельца 2026-11-18 ~14:05 UTC, §4 батча №2; з
   --model       субъект = model/zamok_predmeta.sh, контроль входов (N/N);
   --stabs       контроль + матрица обманных стабов над МОДЕЛЬЮ (опора до
                 ленда) +, когда scripts/zamok_predmeta.sh существует, СЛОЙ
-                СУБЪЕКТА: контроль всех клеток на поставленной двери и та же
-                матрица обманных дверей над её текстом (SVJAZI растёт, живых 0);
+                СУБЪЕКТА: контроль всех клеток и адресные live-мутации двери
+                с её соседями (SVJAZI растёт, живых 0);
   --sgeneriruj-staby  (обслуживание) материализует stabs/ из STAB_MUTACII.
 
 Интеграция хука .omp/extensions/spawn-guard.ts без станции НЕ исполнима (корни
@@ -1809,7 +1809,7 @@ def kejsy(closure=False):
     produkt_140.dobavit(K, SimpleNamespace(**globals()))
     uproshchenie_140.dobavit(K, SimpleNamespace(**globals()))
     object_140.dobavit(K, SimpleNamespace(**globals()))
-    reestr_140.dobavit(K, SimpleNamespace(**globals()))
+    reestr_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
     matrix_nedostupnosti_140.dobavit(K, SimpleNamespace(**globals()), closure=closure)
     return K
 
@@ -2051,6 +2051,9 @@ def m_bez_pauzy(t):
     # A2f: якорь — восстановленное [D63 pauza-trio] тело (прежний якорь
     # «[ -r ] || return 1» исчез из модели вместе с дефектом К-03б);
     # семаника стаба та же: ПАУЗ нет никогда.
+    if '  LISTA_PUT="$(reestr_put "$REPO" pauzy.tsv)" || return 2' in t:
+        return reestr_140.replace_function(
+            t, 'na_pauze', 'na_pauze() { return 1; } # стаб: ПАУЗ нет никогда\n', _z)
     return _z(t, matrix_nedostupnosti_140.jakor_bez_pauzy(),
               '''  return 1 # стаб: ПАУЗ нет никогда
 ''')
@@ -2068,6 +2071,9 @@ def m_done_net(t):
 
 
 def m_gruppa_vsegda_harness(t):
+    if '  if [ "$base" = "$GRP_HARNESS_REPO" ];' in t:
+        return reestr_140.replace_function(
+            t, 'gruppa_iz_pina', "gruppa_iz_pina() { printf 'harness'; }\n", _z)
     return _z(t, '''  if [ "$base" = 'dev-harness' ]; then printf 'harness'; return 0; fi
   if [ "$base" = "$GRP_MOB_REPO" ]; then printf 'mob'; return 0; fi
   if [ "$base" = "$GRP_BACK_REPO" ]; then printf 'back'; return 0; fi
@@ -2502,6 +2508,7 @@ def nagrudit_staby():
     src['stab_vhod'].update(uproshchenie_140.BINDINGS)
     src['stab_vhod'].update(reestr_140.BINDINGS)
     src['stab_vhod'].update(matrix_nedostupnosti_140.BINDINGS)
+    src['subjekt_stab_vhod'] = subjekt_privjazki(src['stab_vhod'])
     src['kejsy'] = {k: v['osi'] for k, v in sorted(kejsy().items())}
     paths.update({k: HERE / k for k in src['nositeli'] if k.startswith('materialy/')})
     paths.update({k: STABS / k / 'zamok_predmeta.sh' for k in STAB_MUTACII})
@@ -2534,6 +2541,11 @@ def rezhim_plain(K):
           % (STANCIONNYH_KLETOK, HERE / 'stancija_odin_agent_140.sh'))
     print('KLETKI %d KRASNYH %d' % (len(K)+1, krasnyh))
     return 1 if krasnyh else 0
+
+
+def subjekt_privjazki(historical):
+    """Н-39: live bindings follow the pause input past the early closure gate."""
+    return dict(historical, **matrix_nedostupnosti_140.SUBJECT_BINDINGS)
 
 
 # ── слой субъекта в --stabs: контроль + обманные двери НАД ПОСТАВЛЕННОЙ ──────
@@ -2571,13 +2583,18 @@ def sloj_subjekta(K, stab_vhod):
         # как честная дверь (next_id.sh двери донаходит сама — запасной путь
         # по рабочему каталогу, комментарий в zamok_predmeta.sh).
         for otn in ('scripts/judges_policy.py', 'scripts/profile_resolver.sh',
-                    'config/judges-policy.json'):
+                    'config/judges-policy.json', 'config/subject-groups.json',
+                    'scripts/check_closed_subject.sh', 'scripts/lib_closed_subject.sh',
+                    'scripts/next_id.sh'):
             istok = REEPOR / otn
             if not istok.is_file():
                 return oshibka_orakula('сосед двери не найден: %s' % istok)
             cel = Path(vrem) / otn
             cel.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(str(istok), str(cel))
+            shutil.copy2(str(istok), str(cel))
+        reader = Path(vrem) / 'scripts' / 'lib_closed_subject.sh'
+        reader_base = reader.read_text(encoding='utf-8')
+        reader_mutations = matrix_nedostupnosti_140.subject_mutations(_z)
         # Самоконтроль слоя (Adv229b): тождественная «мутация» (lambda text:
         # text) обязана НЕ быть поймана ни на одной связи слоя — пойманная
         # тождественная копия значит отказ среды копии, и тогда все KRASEN
@@ -2595,7 +2612,14 @@ def sloj_subjekta(K, stab_vhod):
         print('SUBJEKT_TOZHDESTVO %d POJMANO 0' % len(vhody_sloja))
         for stab in sorted(STAB_MUTACII):
             try:
-                tekst = STAB_MUTACII[stab](baza)
+                # Mutate the current owner of the behavior, not a vanished
+                # inlined copy. Both closure and the lock load this same reader.
+                reader.write_text(reader_base, encoding='utf-8')
+                if stab in reader_mutations:
+                    reader.write_text(reader_mutations[stab](reader_base), encoding='utf-8')
+                    tekst = baza
+                else:
+                    tekst = STAB_MUTACII[stab](baza)
             except RuntimeError as e:
                 zhivye += 1
                 print('STAB_ZHIV: %s якорь мутации не найден в субъекте: %s' % (stab, e))
@@ -2695,7 +2719,9 @@ def main():
             return oshibka_orakula('sha256 носителя %s' % imja)
     if set(src['stab_vhod']) != set(STAB_MUTACII):
         return oshibka_orakula('stab_vhod != STAB_MUTACII')
-    # Historical model/stabs retain their pre-235 oracle; live cells use 140/7.
+    if src.get('subjekt_stab_vhod') != subjekt_privjazki(src['stab_vhod']):
+        return oshibka_orakula('subjekt_stab_vhod != живым привязкам кода')
+    # Historical model/mutants retain pre-235; all live-subject cells use 140/7.
     K = kejsy(closure=not (a.model or a.stabs))
     if set(src['kejsy']) != set(K):
         return oshibka_orakula('список kejsy != кейсам батареи')
@@ -2767,7 +2793,7 @@ def main():
             return oshibka_orakula('пустая матрица связей')
         # слой субъекта: поставленная дверь существует → контроль + обманные
         # двери над её текстом (свидетель критика обязан краснеть здесь тоже)
-        return sloj_subjekta(K, src['stab_vhod'])
+        return sloj_subjekta(kejsy(closure=True), src['subjekt_stab_vhod'])
     return 0
 
 
