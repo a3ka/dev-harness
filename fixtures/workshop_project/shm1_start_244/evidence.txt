@@ -1,0 +1,326 @@
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
+RAW_RC 0
+STDOUT
+KLETKI 28 STABY 15
+trace-other
+trace-same
+trace-missing
+trace-bad-config
+trace-old-refusal
+session-model
+session-cache
+session-both
+session-honest
+session-cache-link
+session-installation
+session-policy-bad
+session-role-bad
+session-rules-bad
+session-extension-bad
+session-config-bad
+session-history-link
+launch-check
+launch-integration
+launch-model-switch
+launch-refusal
+launch-unverifiable
+loop-refusal
+loop-crash
+loop-clean
+role-gate
+future-trace-other
+future-session-installation
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --sintaksis
+RAW_RC 0
+STDOUT
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --model
+RAW_RC 0
+STDOUT
+GREEN trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
+GREEN session-honest
+GREEN session-cache-link
+GREEN session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+GREEN loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+KLETKI 28 KRASNYH 0
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --stabs
+RAW_RC 0
+STDOUT
+GREEN trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
+GREEN session-honest
+GREEN session-cache-link
+GREEN session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+GREEN loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+OBSERVED trace-other rc 0 
+RED trace-other
+GREEN trace-same
+STAB trace-no-record NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED trace-other rc 0 ИНФО trace-model: прежнее назначение=orchestrator	x/другая-модель	allowed; обновляю .harness/registry/trace.tsv|
+RED trace-other
+GREEN trace-missing
+STAB trace-no-rewrite NAMED_RED True HONEST_NEIGHBOR True
+RED trace-old-refusal
+GREEN trace-same
+STAB trace-old-refusal NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED trace-same rc 0 ИНФО trace-model: прежнее назначение=orchestrator	anthropic/claude-sonnet-5-5	allowed; обновляю .harness/registry/trace.tsv|
+RED trace-same
+GREEN trace-missing
+STAB trace-always-record NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-model rc 1 'РАСХОЖДЕНИЕ model\n' check_project_session: поле model расходится
+
+RED session-model
+GREEN session-honest
+STAB model-hard NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-cache rc 1 'ИНФО models-db\nРАСХОЖДЕНИЕ models-db\n' check_project_session: поле models-db расходится
+
+RED session-cache
+GREEN session-honest
+STAB cache-hard NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-cache-link rc 0 'ИНФО models-db\n' 
+RED session-cache-link
+GREEN session-honest
+STAB cache-link-soft NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ politika\n' check_project_session: поле politika расходится
+
+RED session-installation
+GREEN session-policy-bad
+STAB station-policy NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-policy-bad rc 0 '' 
+RED session-policy-bad
+GREEN session-honest
+STAB policy-open NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-check  
+RED launch-check
+GREEN trace-same
+STAB launch-no-check NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-refusal  
+RED launch-refusal
+GREEN launch-check
+STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-refusal rc 1 2026-12-07T20:01:31Z сессия #1: старт
+2026-12-07T20:01:31Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T20:01:31Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+
+RED loop-refusal
+GREEN loop-clean
+STAB refusal-crashes NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-crash unexpected refusal-wait instead of crash/clean termination
+RED loop-crash
+GREEN loop-clean
+STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-refusal rc 0 2026-12-07T20:01:32Z сессия #1: старт
+2026-12-07T20:01:32Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T20:01:32Z сессия #1: именованный отказ старта (rc=1); жду маркера /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-504aj_kj/refusal-counted/loop-refusal/restart
+2026-12-07T20:01:33Z сессия #2: старт
+2026-12-07T20:01:33Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T20:01:33Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+
+RED loop-refusal
+GREEN loop-clean
+STAB refusal-counted NAMED_RED True HONEST_NEIGHBOR True
+RED role-gate
+GREEN trace-same
+STAB role-old-gate NAMED_RED True HONEST_NEIGHBOR True
+STABY 15 ZHIVYH 0
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
+RAW_RC 1
+STDOUT
+OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-lkp1nw30/installation/config/agent_models.json|
+RED trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+RED trace-old-refusal
+OBSERVED session-model rc 1 'РАСХОЖДЕНИЕ model\n' check_project_session: поле model расходится
+
+RED session-model
+OBSERVED session-cache rc 1 'РАСХОЖДЕНИЕ models-db\n' check_project_session: поле models-db расходится
+
+RED session-cache
+OBSERVED session-both rc 1 'РАСХОЖДЕНИЕ models-db\nРАСХОЖДЕНИЕ model\n' check_project_session: поле models-db расходится
+check_project_session: поле model расходится
+
+RED session-both
+GREEN session-honest
+GREEN session-cache-link
+OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ agenty\nРАСХОЖДЕНИЕ pravila\nРАСХОЖДЕНИЕ politika\nРАСХОЖДЕНИЕ rasshireniya\n' check_project_session: поле agenty расходится
+check_project_session: поле pravila расходится
+check_project_session: поле politika расходится
+check_project_session: поле rasshireniya расходится
+
+RED session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+OBSERVED launch-check  
+RED launch-check
+OBSERVED launch-integration  
+RED launch-integration
+OBSERVED launch-model-switch  
+RED launch-model-switch
+OBSERVED launch-refusal  
+RED launch-refusal
+OBSERVED launch-unverifiable  
+RED launch-unverifiable
+OBSERVED loop-refusal rc 1 2026-12-07T20:02:08Z сессия #1: старт
+2026-12-07T20:02:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T20:02:08Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+
+RED loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+RED role-gate
+OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-lkp1nw30/installation/config/agent_models.json|
+RED future-trace-other
+OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ agenty\nРАСХОЖДЕНИЕ pravila\nРАСХОЖДЕНИЕ politika\nРАСХОЖДЕНИЕ rasshireniya\n' check_project_session: поле agenty расходится
+check_project_session: поле pravila расходится
+check_project_session: поле politika расходится
+check_project_session: поле rasshireniya расходится
+
+RED future-session-installation
+KLETKI 28 KRASNYH 15
+
+STDERR
+
+END_COMMAND
+
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/fixtures/workshop_project/shm1_start_244/context.py
+RAW_RC 0
+STDOUT
+FROZEN_SOURCES 153 INTERSECTIONS 398
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_ceilings.sh .
+RAW_RC 0
+STDOUT
+
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 227 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+END_COMMAND
+
+COMMAND bash scripts/check_spec_ready.sh . contracts/244-shm1-model-ne-zapiraet-start.md
+RAW_RC 0
+STDOUT
+OK
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_provodka.sh --grammar . contracts/244-shm1-model-ne-zapiraet-start.md
+RAW_RC 0
+STDOUT
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_provodka.sh . contracts/244-shm1-model-ne-zapiraet-start.md
+RAW_RC 0
+STDOUT
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
+RAW_RC 0
+STDOUT
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
+RAW_RC 0
+STDOUT
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+
+STDERR
+
+END_COMMAND
+
+AUTHOR_TOOL_COMMAND python3 -B fixtures/workshop_project/shm1_start_244/context.py --snapshot && python3 -B fixtures/workshop_project/shm1_start_244/context.py --write
+RAW_RC 0
+STDOUT
+SNAPSHOT 153 TRACE_CONSUMERS 107
+FROZEN_SOURCES 153 INTERSECTIONS 423
+STDERR
+
+END_COMMAND
