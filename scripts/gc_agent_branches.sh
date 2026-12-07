@@ -404,13 +404,20 @@ for e in "${expect_kept[@]:-}"; do
 done
 
 # SWEEP остатков worktrees — python3 lstat (Н-60). Ищем забытые fifo / битые симлинки /
-# каталоги в префиксе worktrees — ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8>.
+# каталоги в префиксах worktrees — ${TMPDIR:-/tmp}/dev-harness-worktrees/<hash8> и,
+# WT-071-234 (R-0701 п.5, «путь А»), постоянной базе state
+# <agent_state_base>/dev-harness-worktrees/<hash8> (источник базы — единый
+# scripts/lib_agent_state.sh, source, как spawn_agent.sh; селектор — отдельным
+# bash -u: его отказ или относительное значение отключает только новую ногу).
+# Только печать, удалений НЕТ: живой linked-WT (.git-файл), непустой и пустой
+# каталоги не печатаются и не затрагиваются. Совпадение баз — один проход.
 hash8="$(printf '%s' "$ROOT" | sha256sum | cut -c1-8)"
 WORKTREE_BASE="${TMPDIR:-/tmp}/dev-harness-worktrees/$hash8"
 export WORKTREE_BASE
 
-if [ -d "$WORKTREE_BASE" ]; then
-  python3 - "$WORKTREE_BASE" <<'PYEOF' >&2 || true
+gc_sweep_base() {  # <база>: census остатков, только наблюдение
+  [ -d "$1" ] || return 0
+  python3 - "$1" <<'PYEOF' >&2 || true
 import os, sys, stat
 base = sys.argv[1]
 for entry in os.scandir(base):
@@ -433,6 +440,24 @@ for entry in os.scandir(base):
         if os.path.isdir(os.path.join(entry.path, '.git')):
             print(f"gc: остаток — worktree-каталог: {entry.path}")
 PYEOF
+}
+
+gc_sweep_base "$WORKTREE_BASE"
+
+STATE_WT_BASE=""
+state_selector="$(dirname "${BASH_SOURCE[0]}")/lib_agent_state.sh"
+if [ -f "$state_selector" ]; then
+  state_base_out="$(bash -uc 'source "$1"; agent_state_base' _ "$state_selector" 2>/dev/null || true)"
+  case "$state_base_out" in
+    /*)
+      if state_base_canon="$(cd "$state_base_out" 2>/dev/null && pwd -P)"; then
+        STATE_WT_BASE="$state_base_canon/dev-harness-worktrees/$hash8"
+      fi
+      ;;
+  esac
+fi
+if [ -n "$STATE_WT_BASE" ] && [ "$STATE_WT_BASE" != "$WORKTREE_BASE" ]; then
+  gc_sweep_base "$STATE_WT_BASE"
 fi
 
 # ─── МУСОРНЫЕ WORKTREE (расширение контракта 072, инвариант 4) ───────────────
