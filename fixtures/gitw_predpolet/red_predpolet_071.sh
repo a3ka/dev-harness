@@ -161,7 +161,9 @@ esac
 ROOT="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
 [ -d "$ROOT/scripts" ] && [ -f "$ROOT/scripts/gitw" ] || {
   printf 'ОТКАЗ: корень без scripts/gitw: %s\n' "$ROOT" >&2; exit 1; }
-python3 "$ROOT/fixtures/gitw_predpolet/provenance_071.py" --repo "$ROOT" || exit $?
+provenance_rc=0
+python3 "$ROOT/fixtures/gitw_predpolet/provenance_071.py" --repo "$ROOT" || provenance_rc=$?
+[ "$provenance_rc" -ne 2 ] || exit 2
 
 command -v git      >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 command -v npm      >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет npm\n' >&2; exit 2; }
@@ -205,6 +207,7 @@ TOY="$WORK/toyw"
 mkdir -p "$TOY/scripts"
 cp "$ROOT/scripts/gitw" "$TOY/scripts/gitw" || die_cell среда "не скопировался scripts/gitw"
 [ -f "$ROOT/scripts/gitw_preflight_071.sh" ] && cp "$ROOT/scripts/gitw_preflight_071.sh" "$TOY/scripts/"
+cp "$ROOT/scripts/lib_agent_state.sh" "$TOY/scripts/" || die_cell среда "нет lib_agent_state.sh"
 
 # ── API-стаб: green/fail/push.list по head_sha (runs); dokaz.list — артефакты
 # tyazhelyj-<H> (087 И-4 «Ворота», чек 5 предполёта: kod-пуш main пропускается
@@ -1284,4 +1287,4 @@ run_honest_cells
 CELLS=$((OKN - 1))
 printf 'честные клетки: %s/%s зелёные; стаб-пак %s/%s + дифф %s/%s\n' \
   "$CELLS" "$CELLS" "${LAST_STUB_CAUGHT:-0}" "${LAST_STUB_TOTAL:-0}" "${LAST_STUB_DIFF:-0}" "${LAST_STUB_TOTAL:-0}"
-exit 0
+exit "$provenance_rc"
