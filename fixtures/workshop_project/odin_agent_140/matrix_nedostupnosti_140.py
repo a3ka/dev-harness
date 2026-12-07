@@ -94,6 +94,20 @@ BINDINGS = {
     's115-pauza-m10-roditel-ne-katalog': ['n21-registry-regular-file'],
 }
 
+# The historical model keeps its original inputs. On the live lock, an invalid
+# registry is rejected by closure before the pause loop: use an invalid PAUSE
+# leaf instead, leaving the closure registry readable/absent. Preserve every link.
+SUBJECT_BINDINGS = {
+    's101-pauza-second': ['n07-pause-cycle', 'n06-pause-dangling'],
+    's103-pauza-warn': ['n07-pause-cycle', 'n06-pause-dangling'],
+    's110-pauza-m6a-nedostupno-continue': ['n08-pause-directory',
+                                        'n22-pause-external-empty'],
+    's111-pauza-m6b-nedostupno-kak-pauza': ['n08-pause-directory',
+                                         'n22-pause-external-empty'],
+    's112-pauza-m6c-nedostupno-override': ['n06-pause-dangling',
+                                        'n23-pause-external-paused'],
+}
+
 def nedostupnost(m, p, forma):
     """Мир: валидный профиль за симлинком записи, реестр .x/reg с паузой
     140, резервный registry/ пуст (демаркация: пауза — только в .x/reg);
@@ -364,6 +378,33 @@ def mutacii(z):
         's115-pauza-m10-roditel-ne-katalog': lambda t: z(
             t, '      elif [ -e "$d" ]; then\n        return 2\n', ''),
     }
+
+
+def subject_mutations(z):
+    """235 moved list_sheet into a shared neighbor; retain the same mutations.
+
+    The snapshot reader adds LISTA_PRESENT to the existing-file branch.
+    Preserve that marker in mutations which retain that branch; no historical
+    model text or materialized model mutant changes.
+    """
+    def shared_z(text, old, new):
+        if old == _BLOK_TRIO:
+            marker = '  if [ -e "$f" ] || [ -L "$f" ]; then\n'
+            old = old.replace(marker, marker + '    LISTA_PRESENT=1\n', 1)
+            new = new.replace(marker, marker + '    LISTA_PRESENT=1\n', 1)
+        return z(text, old, new)
+
+    names = {
+        's99-pauza-r', 's100-pauza-L', 's102-pauza-race',
+        's105-pauza-m1-net-vmesto-nedostupno',
+        's106-pauza-m2-dangling-kak-pauza',
+        's108-pauza-m4a-net-kak-nedostupno',
+        's109-pauza-m4b-prochitan-net-kak-nedostupno',
+        's113-pauza-m8-list-vne-repo',
+        's114-pauza-m9-bez-prava-obhoda',
+        's115-pauza-m10-roditel-ne-katalog',
+    }
+    return {name: fn for name, fn in mutacii(shared_z).items() if name in names}
 
 def jakor_bez_pauzy():
     """Якорь s15-bez-pauzy: восстановленное тело na_pauze после [D63]
