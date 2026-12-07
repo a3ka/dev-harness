@@ -18,8 +18,8 @@ Author deliverable: contract and executable construction only. Production remain
 ## Карта классов
 
 - К-01 · чисто · вход: Catalog/Syntax/Context/Ceilings/Spec/Wiring и check_sdacha --run; pre_critic запускает orchestrator · - · -
-- К-02 · чисто · вход: R-0731/V-0290, measured delta от 07.12, один предмет, orch-peak условно исключён без выдуманной атрибуции · - · -
-- К-03 · чисто · вход: таблица 104/140/239 в Совместимости, source.json pinned commit/blob/sha256; negative-cache замена явно требует слова владельца · - · -
+- К-02 · чисто · вход: R-0731/V-0290, measured delta от 07.12, один предмет, orch-peak исключён без выдуманной атрибуции; вход консультанта 245-orch-peak-vhod фиксирует переустановку 17:25 и штатный журнал · - · -
+- К-03 · чисто · вход: таблица 104/140/239 в Совместимости, source.json pinned commit/blob/sha256; замены 104/2:32, 140/8:73, 239/1:41 и бюджеты 1500 с карта / 1800 с spawn утверждены словом R-0756/V-0313; прочее не ослаблять, строка РАЗРЕШИЛ — при freeze · - · -
 - К-04 · чисто · вход: context.py и intersections.txt, зоны implementer-glm на hook-наблюдатели 104/140 и миграцию 239; CI orchestrator · - · -
 - К-05 · чисто · вход: --repo . ожидает 1 до реализации, --model/--stabs ожидают 0; production не выдаётся за реализованный · - · -
 - К-06 · чисто · вход: нет snapshot/runtime, пустой control, nonunique mutation anchor и сбой strace дают rc2 NOT_IMPLEMENTED · - · -
@@ -41,7 +41,7 @@ After implementation run original scoped suites 104/174/215, GC016/026/030, spaw
 
 ## Наблюдение процесса
 
-For orchestrator to append to NABLIUDENIA_ARCHITECT.md on main (no shared journal edit/number from this wip): measured delta arrives with hypotheses, not a license to remove HEAD from the 239 key. Existing parser depends on committed-phase history; caching invalid results is independently useful and does not require that risky promise. Historical orch-peak bytes before install are not available to ordinary uid: current equal bytes and a missing journal do not prove the old cause. Price: scoped provenance investigation and an explicit compatibility question before freeze; class: construction/procedure. Open collector: orchestrator/074 for historical attribution.
+For orchestrator to append to NABLIUDENIA_ARCHITECT.md on main (no shared journal edit/number from this wip): measured delta arrives with hypotheses, not a license to remove HEAD from the 239 key. Existing parser depends on committed-phase history; caching invalid results is independently useful and does not require that risky promise. Consultant evidence now supplies the system journal, but historical orch-peak bytes before the 17:25 reinstall remain unavailable: current equal bytes and normal ctx activations do not prove the old cause. Price: scoped provenance investigation and explicit owner approval R-0756 before freeze; class: construction/procedure. Open collector: orchestrator/074 for historical attribution.
 
 ## Свидетельства
 
@@ -51,4 +51,4 @@ Initial construction controls exposed fixture defects, not product defects: pinn
 
 The measured-input HEAD hypothesis is exercised independently with an empty commit preserving the tree: parser exec is recorded before/after. The selected design retains that dependency instead of silently weakening 239. Future-ref controls point both tags to a pre-existing unreachable nonjudge commit, not merely HEAD. This is a repair of the promised snapshot boundary, not a new product obligation.
 
-Watchdog provenance (read-only): `sha256sum /usr/local/sbin/orch-peak <copy>/ops/server/root/orch-peak` returned rc0 and c68d2a62cd39edcc323b1c8e9f16b2510da82eba7cf235096ae85ebacc2d94d2 for both. `journalctl -u orch-peak@ctx.service --since '2026-12-07 16:55:00 UTC' --until '2026-12-07 17:26:00 UTC' --no-pager -o short-iso` returned rc0, No entries, and the notice that system journals are not accessible to this uid. Available /var/log/orch-peak.log stops at 09:00 that day. No peak/install snapshot was found among the corresponding named files under /tmp/dev-harness-verify/orch/. Current equality is not claimed as evidence of the bytes installed at 17:00.
+Watchdog provenance: consultant input `/tmp/dev-harness-verify/consultant/245-orch-peak-vhod/` supplies installed-orch-peak, its stat, history.txt, SHA256SUMS, orch-peak.log, journalctl from 06:00 and the 2026-10-03 backup. Installed sha256 c68d2a62cd39edcc323b1c8e9f16b2510da82eba7cf235096ae85ebacc2d94d2 equals ops/server/root/orch-peak in 4049723533017e014730c82ee2ac57c15c884e8c (234/E); mtime 2026-12-07 17:25:41Z records the 17:25 reinstall. Collected orch-peak.log ends at 09:00; supplied journalctl 16:30–17:15 records only normal orch-peak@ctx activations every 15 minutes, without errors. The earlier ordinary-uid journal query could not access those entries. No bytes of the installation before 17:25 were preserved; the October backup is not that snapshot. Historical causation of the live-subagent restart remains unproven; orch-peak production stays outside 245.
