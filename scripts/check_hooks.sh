@@ -346,7 +346,7 @@ if [ "$rc" -eq 0 ]; then
         git -C "$T_DIR" config core.hooksPath "$push_scratch/hooks"
         printf '# подставной контракт 001 (уставной с заморозки)\n' > "$T_DIR/contracts/001-x.md"
         git -C "$T_DIR" add -A
-        git -C "$T_DIR" commit -q -m 'основание: подставной замороженный контракт'
+        git -C "$T_DIR" -c user.name=Фикстура -c user.email=fixture@local commit -q -m 'основание: подставной замороженный контракт'
         git -C "$T_DIR" tag -a frozen/contracts/001/1 -m 'заморозка'
         git -C "$T_DIR" remote add origin "$ORIG_DIR"
         git -C "$T_DIR" push -q origin main
@@ -359,7 +359,7 @@ if [ "$rc" -eq 0 ]; then
         export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
         printf 'нейтральный предмет поведенческой push-пробы\n' > "$T_DIR/scripts/clean_${RANDOM}.txt"
         git -C "$T_DIR" add -A
-        git -C "$T_DIR" commit -q -m 'нейтральный коммит для push-пробы'
+        git -C "$T_DIR" -c user.name=Фикстура -c user.email=fixture@local commit -q -m 'нейтральный коммит для push-пробы'
       )
       set +e
       out_p1="$(cd "$T_DIR" && GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
@@ -385,7 +385,7 @@ if [ "$rc" -eq 0 ]; then
           printf '\nуставная дельта без строки (токен %s)\n' "$red_token" \
             >> "$T_DIR/contracts/001-x.md"
           git -C "$T_DIR" add -A
-          git -C "$T_DIR" commit -q -m "красный коммит: устав-дельта M без РАЗРЕШИЛ (push-проба)"
+          git -C "$T_DIR" -c user.name=Фикстура -c user.email=fixture@local commit -q -m "красный коммит: устав-дельта M без РАЗРЕШИЛ (push-проба)"
         )
         RED_SHA="$(git -C "$T_DIR" rev-parse main)"
         GREEN_SHA="$(git -C "$ORIG_DIR" rev-parse --verify refs/heads/main)"

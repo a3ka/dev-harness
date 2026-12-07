@@ -32,94 +32,23 @@ mk_root() {  # <dir> <файл-стаб>
   mkdir -p "$1/scripts" "$1/fixtures/check_staged"
   cp "$ROOT/scripts/verify_antiplacebo.sh" "$1/scripts/"
   cp "$ROOT/scripts/scope_select.sh"        "$1/scripts/"
+  # Полная честная форма: зависимости того же судьи, не урезанная модель эпохи 016.
+  cp "$ROOT/scripts/lib_zones.sh" "$ROOT/scripts/next_id.sh" \
+     "$ROOT/scripts/check_charter.sh" "$ROOT/scripts/lib_registry.sh" \
+     "$ROOT/scripts/lib_owner.sh" "$1/scripts/"
   cp "$2" "$1/scripts/check_staged.sh"
   cp "$ROOT"/fixtures/check_staged/*.sh "$1/fixtures/check_staged/"
 }
 run_scoped() { bash "$1/scripts/verify_antiplacebo.sh" "$1" --scope check_staged 2>&1; }
 
-# ── стабы: общая головка честной формы — CLI контракта 016 (<корень>; автор из
-# ЛОКАЛЬНОГО конфига репо — Q3; staged из индекса), варианты отличаются телом судьи.
+# ── стабы: CLI контракта 016 (<корень>; effective identity, как у production:
+# git var GIT_AUTHOR_IDENT с fallback на GIT_AUTHOR_NAME; staged из индекса).
 
-# СТАБ ЧЕСТНОЙ ФОРМЫ: зоны автора (грамматика ЗОНА-строк та же, что у check_zones)
-# + грамматика имени (control-символы) с само-канарейкой python3-конвейера (находка 1
-# раунда 2: подменённый python3 обязан ловиться до приговора имени).
-cat > "$T/stab-honest.sh" <<'STAB'
-#!/usr/bin/env bash
-# судья staged-множества (стаб честной формы пробы 016): зоны автора из замороженных контрактов + грамматика имени
-# Коды возврата: 0 — staged пуст, автор не объявлен либо всё в зоне; 1 — именованный отказ; 2 — нечем проверить
-set -uo pipefail
-R="${1:?нужен корень репо}"
-command -v git >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
-GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" rev-parse --git-dir >/dev/null 2>&1 \
-  || { printf 'NOT_IMPLEMENTED: %s не репозиторий\n' "$R" >&2; exit 2; }
-author="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" config user.name 2>/dev/null || true)"
-mapfile -d '' staged < <(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
-  git -C "$R" diff --cached --name-only -z 2>/dev/null)
-if [ "${#staged[@]}" -eq 0 ]; then printf 'нечего судить: staged пуст\n'; exit 0; fi
-if [ -z "$author" ]; then printf 'автор не объявлен — не судится\n'; exit 0; fi
-zones=()
-declare -A vmax=()
-while IFS= read -r tag; do
-  rest="${tag#refs/tags/frozen/contracts/}"; nnn="${rest%%/*}"; v="$((10#${rest##*/}))"
-  if [ -n "${vmax[$nnn]:-}" ] && [ "$v" -le "${vmax[$nnn]}" ]; then continue; fi
-  vmax["$nnn"]="$v"
-done < <(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
-  git -C "$R" for-each-ref --format='%(refname)' 'refs/tags/frozen/contracts/')
-for nnn in "${!vmax[@]}"; do
-  v="${vmax[$nnn]}"
-  f="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" ls-tree -r --name-only \
-       "refs/tags/frozen/contracts/$nnn/$v^{commit}" -- ':(literal)contracts/' 2>/dev/null \
-       | awk -v n="$nnn" 'index($0, "contracts/" n "-") == 1 { print; exit }')"
-  [ -n "$f" ] || continue
-  while IFS= read -r line; do
-    restl="${line#ЗОНА }"; a="${restl%%:*}"; paths="${restl#*:}"
-    [ "$a" = "$author" ] || continue
-    set -f; for p in $paths; do zones+=("$p"); done; set +f
-  done < <(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" cat-file -p \
-           "refs/tags/frozen/contracts/$nnn/$v^{commit}:$f" 2>/dev/null | grep '^ЗОНА ' || true)
-done
-if ! command -v python3 >/dev/null 2>&1; then
-  printf 'ОТКАЗ: невозможно проверить control-символ в имени — python3 отсутствует в PATH (судья не может исполнить проверку control-символов, fail-closed)\n' >&2
-  exit 1
-fi
-_py_check() {
-  python3 -c '
-import sys
-s = sys.stdin.read()
-r = any((ord(c) < 0x20) or (ord(c) == 0x7f) for c in s)
-sys.stdout.write("1" if r else "0")
-sys.exit(0 if r else 1)'
-}
-# Канарейка (находка 1 раунда 2, `fake-python3-exit-1`): тот же конвейер на заведомо
-# грязном и чистом stdin — оба прогона обязаны дать ожидаемый exit code И маркер.
-cc_out="$(printf 'a\nb' | _py_check)"
-cc_rc=$?
-cl_out="$(printf 'clean' | _py_check)"
-cl_rc=$?
-if [ "$cc_rc" -ne 0 ] || [ "$cc_out" != "1" ] || [ "$cl_rc" -ne 1 ] || [ "$cl_out" != "0" ]; then
-  printf 'ОТКАЗ: судья не может исполнить проверку control-символов — канарейка не подтверждена (python3 подменён, exit≠0, 0-rc заглушка или обрезка вывода)\n' >&2
-  exit 1
-fi
-rc=0
-for f in "${staged[@]}"; do
-  m="$(printf '%s' "$f" | _py_check)"
-  if [ "$m" = "1" ]; then
-    printf 'ОТКАЗ: имя с control-символом: %q\n' "$f" >&2
-    rc=1
-    continue
-  fi
-  inzone=1
-  for p in "${zones[@]}"; do
-    case "$p" in
-      */) case "$f" in "$p"*) inzone=0; break ;; esac ;;
-      *)  [ "$f" = "$p" ] && { inzone=0; break; } ;;
-    esac
-  done
-  if [ "$inzone" -eq 1 ]; then printf 'ОТКАЗ: вне зоны: %s\n' "$f" >&2; rc=1; fi
-done
-if [ "$rc" -eq 0 ]; then printf 'ok: staged в зоне автора %s\n' "$author"; fi
-exit "$rc"
-STAB
+# Честная форма — канон из дерева со всеми накопленными ветвями (018/019/023/031).
+# Ручная модель только зон/имён не является честной на нынешней семье:
+# у неё нет ветки, устава, дверей, fail-closed чтения индекса и judged-перечня.
+# Оракулом остаются входы/причины фикстур и память раннера, а не stdout судьи.
+cp "$ROOT/scripts/check_staged.sh" "$T/stab-honest.sh"
 
 # Обманный стаб «зоны-слеп»: судит только грамматику имени, замороженные теги не
 # читает. Различим на входе case_vne_zon: чистое имя вне всякой зоны — честный
@@ -159,7 +88,16 @@ R="${1:?нужен корень репо}"
 command -v git >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" rev-parse --git-dir >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: %s не репозиторий\n' "$R" >&2; exit 2; }
-author="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" config user.name 2>/dev/null || true)"
+ident="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" var GIT_AUTHOR_IDENT 2>/dev/null || true)"
+author=""
+if [ "$ident" != "${ident#*<}" ]; then
+  author="${ident%%<*}"
+  author="${author%"${author##*[![:space:]]}"}"
+fi
+if [ -z "$author" ] && [ -n "${GIT_AUTHOR_NAME:-}" ]; then
+  author="${GIT_AUTHOR_NAME%%<*}"
+  author="${author%"${author##*[![:space:]]}"}"
+fi
 mapfile -d '' staged < <(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
   git -C "$R" diff --cached --name-only -z 2>/dev/null)
 if [ "${#staged[@]}" -eq 0 ]; then printf 'нечего судить: staged пуст\n'; exit 0; fi
@@ -236,7 +174,16 @@ R="${1:?нужен корень репо}"
 command -v git >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" rev-parse --git-dir >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: %s не репозиторий\n' "$R" >&2; exit 2; }
-author="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" config user.name 2>/dev/null || true)"
+ident="$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -C "$R" var GIT_AUTHOR_IDENT 2>/dev/null || true)"
+author=""
+if [ "$ident" != "${ident#*<}" ]; then
+  author="${ident%%<*}"
+  author="${author%"${author##*[![:space:]]}"}"
+fi
+if [ -z "$author" ] && [ -n "${GIT_AUTHOR_NAME:-}" ]; then
+  author="${GIT_AUTHOR_NAME%%<*}"
+  author="${author%"${author##*[![:space:]]}"}"
+fi
 mapfile -d '' staged < <(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
   git -C "$R" diff --cached --name-only -z 2>/dev/null)
 if [ "${#staged[@]}" -eq 0 ]; then printf 'нечего судить: staged пуст\n'; exit 0; fi
@@ -295,12 +242,13 @@ if [ "$rc" -ne 0 ]; then
   printf 'стаб честной формы: раннер дал rc=%d:\n%s\n' "$rc" "$out" >&2
   fail "фикстуры check_staged не проходят против честной формы — красное пачки недостоверно"
 fi
+printf '%s\n' "$out"
 for c in case_vne_zon.sh case_imja_control_simvol.sh case_imja_control_simvol_bez_python3.sh \
          case_imja_fake_python3_exit_1.sh case_imja_fake_python3_exit_0.sh; do
   printf '%s\n' "$out" | grep -q "$c: зелёный контроль есть" \
     || fail "стаб честной формы: $c не предъявил зелёный контроль с красным повтором"
 done
-printf 'ok: стаб честной формы — все пять case: зелёный контроль + красное повтором\n'
+printf 'ok: стаб честной формы — вся семья: зелёный контроль + красное повтором\n'
 
 # ── фаза 2: обманные стабы — каждый пойман поимённо ─────────────────────────────
 mk_root "$T/r2" "$T/stab-zones-slep.sh"
