@@ -1,3 +1,69 @@
+# WT-071-234 — путь А, 2026-12-07
+
+Добавлены только клетки, модель и обманные стабы; frozen 071/3 и production не изменены.
+База — `scripts/lib_agent_state.sh` (source), не вторая формула. Оба toy-потребителя
+копируют этот sibling. Ключ размещения — SHA-256 canonical ROOT без LF, первые восемь
+hex-символов, как `spawn_agent.sh:687–691`; это не hash общего `.git` манифеста.
+
+Демаркация: linked-WT строятся настоящим Git. Новая нога допускает только canonical
+`<agent_state_base>/dev-harness-worktrees/<hash ROOT>/wip-NNN-автор` с совпадающей
+`refs/heads/wip/NNN/автор`, собственным toplevel и общим git-common-dir push-репозитория.
+Старый TMPDIR-допуск и runtime/isolated не заменены. Негативные клетки портят только
+адресный факт; получатель, HEAD и ожидаемая причина зафиксированы до push.
+Разрешённый symlink самой базы имеет зелёного соседа; symlink/`..`, уводящие кандидата
+наружу, отказаны. Отсутствие HOME и относительная база не дают нового допуска.
+
+Новые входы — `STATE_CASES` в `provenance_071.py`, привязки — `MUTANTS` там же.
+До: адресный production `CELLS=28 GREEN=28 RED=0`; GC scope — восемь из восьми.
+После: модель допуска `CELLS=47 GREEN=47 RED=0`, rc 0; мутации допуска
+`STABS=20 CAUGHT=20 RED=0`, rc 0, каждый neighbour=True.
+Полный `bash fixtures/_krasnye_071.sh`: rc 1, 1259.12 с; адресный production
+`CELLS=47 GREEN=43 RED=4`, красны только четыре STATE_GREEN:
+state-override-live, state-xdg-live, state-home-live, state-base-alias-live.
+Все прежние адресные входы зелены. Старый shell-пакет не прекращается из-за новой
+адресной красноты: `честные клетки: 41/41 зелёные; стаб-пак 21/21 + дифф 21/21`.
+Прямой `red_predpolet_071.sh --model`: rc 0, `CELLS=47 GREEN=47 RED=0`, 27.42 с.
+`bash -n` обоих изменённых shell-файлов и `python3 -B -m py_compile` обоих Python:
+rc 0, вывод пуст. `bash scripts/check_ceilings.sh .`: rc 0, «потолки в порядке».
+Флагов `--catalog`/`--sintaksis` эта семья не имеет; отдельного hash-каталога нет.
+
+GC — только census, не уборка: fifo/битая ссылка новой и прежней базы должны быть
+напечатаны самостоятельными строками; живой зарегистрированный linked-WT,
+непустой и пустой каталоги не печатаются, типы/содержимое/цели ссылок/HEAD сохраняются.
+Пустые каталоги не добавлены в предмет census. Helper
+`fixtures/gc_agent_branches/_state_census_071.py` строит собственные `.git`, модель
+меняет только SWEEP закреплённого GC blob `158b3d1adfe673e1cca32409c0bbc0ec9831a09d`.
+Измерено: модель `CELLS=18 GREEN=18 RED=0`, rc 0; две мутации пойманы с честными
+соседями, `STABS=2 CAUGHT=2 RED=0`, rc 0. Production: `CELLS=18 GREEN=15 RED=3`,
+rc 1, красны только `gc-{override,xdg,home}-new-census`.
+
+Постоянный потребитель helper — `case_state_census_071.sh` семьи GC (CI ap1);
+он исполняет модель/мутации и production через настоящий `$BARRIER`.
+Протокольный отказ `--expect-kept` выдаётся только ПОСЛЕ всех census-assertions:
+anti-placebo судит вызовы барьера, а не rc самой фикстуры, поэтому без этого порядка
+провал census мог маскироваться чужим отрицательным контролем. После исправления
+порядка scope rc 1, девять фикстур, восемь предъявлены красным; единственный FAIL —
+`case_state_census_071.sh`. Новый gc helper напрямую показывает предметную причину.
+После реализации ожидаются rc 0 и девять из девяти — это ожидание, не результат.
+
+Команды текущей пачки (последующие результаты полного раннера/синтаксиса/потолков —
+в докладе автора):
+- `bash fixtures/_krasnye_071.sh --model`
+- `bash fixtures/_krasnye_071.sh --stabs`
+- `bash fixtures/_krasnye_071.sh`
+- `python3 -B fixtures/gc_agent_branches/_state_census_071.py --repo .`
+- `python3 -B fixtures/gc_agent_branches/_state_census_071.py --model`
+- `python3 -B fixtures/gc_agent_branches/_state_census_071.py --stabs`
+- `bash scripts/verify_antiplacebo.sh --scope gc_agent_branches`
+
+Процессное наблюдение оркестратору, без номера/записи в общий журнал:
+несовпадение exit-статуса фикстуры и вердикта anti-placebo позволяет ложную зелень
+при безусловном чужом rc=1 sentinel. Цена — один собственный ложнозелёный scoped-прогон.
+Источник — текущий GC case; класс — конструкция батареи. Закрыто порядком
+«все предметные assertions → отрицательный sentinel», повтор показал адресный FAIL.
+
+---
+
 # Сдача 071 v3 — ремонт Crit071b К-08/К-09
 
 Исторический блокер Architect071v: отдельный check_sdacha --run отказал на consumers (rc 1, 87.47 с); диагностические consumers дали rc 0 без изменений кандидата. Причина того отказа не установлена, проверки не ослаблены. Текущие отдельные check_sdacha до/после коммитов и pre_critic предъявляет Architect071x по исправленному заданию; их сырые rc и время — в докладе, не в исторических результатах ниже.
