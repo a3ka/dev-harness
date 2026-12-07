@@ -1,0 +1,2613 @@
+{
+  "base": "bb27b5ba29257e64f81af4cecdd2a4bc037c8148",
+  "cases": [
+    "trace-mixed",
+    "trace-valid",
+    "trace-explicit-bad",
+    "trace-only-bad",
+    "gc-wide",
+    "gc-small",
+    "gc-error",
+    "cache-invalid",
+    "cache-valid",
+    "cache-error",
+    "cache-timeout",
+    "cache-live-ledger",
+    "cache-object",
+    "cache-grammar",
+    "cache-corrupt",
+    "cache-future",
+    "hook-responsive",
+    "hook-warning",
+    "hook-map-timeout",
+    "hook-deadline",
+    "hook-ok",
+    "cache-budget",
+    "hook-config",
+    "hook-config-equivalent",
+    "cache-history"
+  ],
+  "sources": [
+    {
+      "ref": "frozen/contracts/002/7",
+      "commit": "060b1942443f16b492a8fb62c1b996169224b03a",
+      "path": "contracts/002-approval-mode-steward.md",
+      "blob": "02fba15eb720e643941958e3aa40cf4fa0a202f9",
+      "sha256": "abcb1d74f037c72b220e949aaba81e2f8351ba491884bea1ce7e6fcbb15e6adf",
+      "zones": [
+        "ЗОНА implementer: .omp/config.yml workshop scripts/check_decisions.sh fixtures/check_decisions/ decisions/ roles/steward.md .omp/agents/ package.json config/ .github/workflows/ci.yml scripts/check_approval.sh fixtures/check_approval/ scripts/overlay.sh"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/003/6",
+      "commit": "23946e6e6585bac8e8e64be97c3257a9ea09a946",
+      "path": "contracts/003-skills-metta-adaptacija.md",
+      "blob": "915c99d7aeb3d7c7d83096ac4f18da67a81bfdf0",
+      "sha256": "e9d8fb3b43e1059c8dd796221abfc4384d597a23ba1d63be280b70b143869de6",
+      "zones": [
+        "ЗОНА implementer: skills/ .agents/skills/ package.json .github/workflows/ci.yml scripts/overlay.sh config/ .omp/agents/"
+      ],
+      "clauses": [
+        {
+          "line": 132,
+          "text": "Исполнение решения арбитража `verdicts/arbitration/zona-agentov.md` (существо — критику,"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/004/1",
+      "commit": "30f0a5ef3535227e07d2d2ac6e52ff295066760d",
+      "path": "contracts/004-potolki-dokumentov.md",
+      "blob": "5c8d2058a5a7ba380510a5c80508ae36f308644f",
+      "sha256": "09c3c45eeff9f57855d239fcb2242219c03b3e83f51714a11d738f70430728a1",
+      "zones": [
+        "ЗОНА implementer: package.json .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/005/2",
+      "commit": "ebab21d7c368a8844eb21fe8820b2d35ac6b51e7",
+      "path": "contracts/005-avtonomija-proksi.md",
+      "blob": "eeda5426e977472b82b285d7f25055f5ccfec369",
+      "sha256": "4f73e24d9b1853ac3139484413cec7feef73a240bd6cd84913df14f6da128da1",
+      "zones": [
+        "ЗОНА implementer: package.json .github/workflows/ci.yml workshop .omp/models.yml config/ci_parity_exceptions.txt"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/006/1",
+      "commit": "4775f8cc9210a25044574128c5c411b37d264a60",
+      "path": "contracts/006-scoped-izolirovannyj-gejt.md",
+      "blob": "eac44423fc351047f0dd3eaea044e402b9374395",
+      "sha256": "0705ca1841efb5c7cb9171b42087d41269ee3cb90c88e1be65c47890bebe2dce",
+      "zones": [
+        "ЗОНА implementer: scripts/scope_select.sh scripts/verify_antiplacebo.sh package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/007/1",
+      "commit": "e8ee8569afcb1b03ea6df47a244858519d6e6da6",
+      "path": "contracts/007-scoped-ci-i-deflake-metering.md",
+      "blob": "307dc80342c818e228bca57094e04c2e20c1dd3b",
+      "sha256": "598106679ba72e3f35ef3bded0fbddae44c16184589b36549b444cbb2f4c4332",
+      "zones": [
+        "ЗОНА implementer: scripts/verify_antiplacebo.sh scripts/scope_select.sh .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/008/2",
+      "commit": "d1dedc8adb62383908e5d9e606aed6df08c3d519",
+      "path": "contracts/008-deshevye-sudejskie-krugi.md",
+      "blob": "50f81432a7dab1593031f45053698ff3391d157f",
+      "sha256": "2ed246a9882f564c40d7f90dd8e4d2dee94b5cae69b8e18ab604f7b649383287",
+      "zones": [
+        "ЗОНА implementer: scripts/check_contract_ready.sh scripts/judge_gate.sh package.json .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/011/3",
+      "commit": "aea7c052407001a1a764505a0ffd018d8da6b776",
+      "path": "contracts/011-prijomka-sudi-i-gigiiena-rannera.md",
+      "blob": "82ff0929f942f3aad4d3a54a465f581bbf68e479",
+      "sha256": "097b4c03dba8bb6f4da331e7cb2326a615b59c60926864a35c48452fba9d02e6",
+      "zones": [
+        "ЗОНА architect: contracts/011-prijomka-sudi-i-gigiiena-rannera.md scripts/check_runner_hygiene.sh fixtures/check_runner_hygiene/ fixtures/check_zones/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/ .omp/"
+      ],
+      "clauses": [
+        {
+          "line": 253,
+          "text": "8. `bash scripts/check_contract_frozen.sh` → 0 на КОНЕЧНОМ состоянии: зелёный только"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/015/2",
+      "commit": "8b9def6f51270743f18c54828b26c8fdcfe8700c",
+      "path": "contracts/015-jadro-avtonomnosti-nabljudenij.md",
+      "blob": "4119bcdc1fae59960b24a840ebb4287a679df00d",
+      "sha256": "cb442e6995d12e27750d935dc8a0128291e21b0275ffe6425993fc255661408c",
+      "zones": [
+        "ЗОНА architect: contracts/015-jadro-avtonomnosti-nabljudenij.md fixtures/check_nabludenia/ fixtures/drill_gate_draft/ fixtures/drill_startup_digest/ fixtures/drill_nabludenia_nechitaemo/ package.json .github/workflows/ci.yml NABLIUDENIA_ARCHITECT.md"
+      ],
+      "clauses": [
+        {
+          "line": 36,
+          "text": "Инварианты:"
+        },
+        {
+          "line": 169,
+          "text": "Инварианты:"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/016/5",
+      "commit": "f08d3bc9986684f97e71101e5c11649852b9603d",
+      "path": "contracts/016-izoljacija-agenta.md",
+      "blob": "617405d0f2fa1eceed3be1f1bfb656a5fecde35a",
+      "sha256": "0c7654ff6b9fcb6b22693503b11efe1004c9e443bc6b5d695fd00896c6d38fc9",
+      "zones": [
+        "ЗОНА implementer: scripts/spawn_agent.sh scripts/land_agent.sh scripts/gc_agent_branches.sh scripts/check_staged.sh scripts/check_hooks.sh scripts/lib_zones.sh scripts/check_zones.sh scripts/check_contract_frozen.sh .githooks/ .gitignore package.json .github/workflows/ci.yml config/ci_parity_exceptions.txt fixtures/check_contract_frozen/"
+      ],
+      "clauses": [
+        {
+          "line": 271,
+          "text": "Историческая проба `bash fixtures/check_staged/probe_check_staged_krasnyj.sh`"
+        },
+        {
+          "line": 274,
+          "text": "Историческая проба `bash fixtures/check_hooks/probe_check_hooks_krasnyj.sh`"
+        },
+        {
+          "line": 277,
+          "text": "Исторический scoped-прогон `bash scripts/verify_antiplacebo.sh . --scope check_charter`"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/020/2",
+      "commit": "c7ca4156230d81770a4f9aa0eda36e7bade454df",
+      "path": "contracts/020-shardirovanie-ci-antiplatsebo.md",
+      "blob": "bf8dc6825c02123c10e733415177590273a46625",
+      "sha256": "ae30711dfe0cac6b2893aa2866cafc666d11a0a46d8636e34b75a56980962b70",
+      "zones": [
+        "ЗОНА implementer: .github/workflows/ci.yml scripts/verify_ci_parity.sh config/ci_parity_exceptions.txt fixtures/verify_ci_parity/"
+      ],
+      "clauses": [
+        {
+          "line": 3,
+          "text": "Источники: R2 — слово владельца 2026-09-02 «давай сделаем эти R1, R2, R3, R4» (af77316);"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/021/2",
+      "commit": "4b23d46feab70c2679b1d1c3d27c1f95a0072b09",
+      "path": "contracts/021-sud-okna-svoej-vetki.md",
+      "blob": "79a99f58277b79c02193555bf1a2582667fd878d",
+      "sha256": "f780f7e8b0b3d1eb51e5ab9873144b8f3f8d80a6568717f9f69885246c6cefdb",
+      "zones": [
+        "ЗОНА implementer: scripts/check_zones.sh scripts/lib_zones.sh scripts/measure_parallel_windows.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 3,
+          "text": "Источники: Н-66 (NABLIUDENIA.md:1652, боль числом); Н-77 пункт (б) — draft-признание"
+        },
+        {
+          "line": 21,
+          "text": "Инвойкеры раннера выбора не дают (А-82): CI зовёт `--changed`, локальная приёмка —"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/026/4",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/026-zhnec-tmp.md",
+      "blob": "3e69e9052b1cca5827867c88a62a0b3c2e1058c1",
+      "sha256": "78554b5e65486fd67940da2d813e8f2be04903952181072419ca54d571177d94",
+      "zones": [
+        "ЗОНА implementer: scripts/gc_agent_branches.sh scripts/verify_antiplacebo.sh"
+      ],
+      "clauses": [
+        {
+          "line": 173,
+          "text": "Измерение миграции слоя 2 (grep по scripts/ и roles/, эта пачка): **19**"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/027/3",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/027-doc-priemka.md",
+      "blob": "5d3f9f31aaad8b7e2a70658b5f82bd4ff98bce57",
+      "sha256": "4dc6eff0f906cfd22eee2ea068aa8a91283bcdfba83e9e338b5b581628be877a",
+      "zones": [
+        "ЗОНА implementer: scripts/doc_contract.ts scripts/check_document.ts scripts/render_document.ts scripts/check_document.sh scripts/render_document.sh scripts/check_contract_ready.sh scripts/check_check_contract_ready.sh scripts/freeze_contract.sh package.json .github/workflows/ci.yml (v2: обёртки .sh — барьеры приёмки для scope_select, .sh-only по построению; несут шапку с Кодами возврата + rc, делегируют вычисление в node; .ts остаются библиотекой; расширяет покрытие приёмки, не ослабляет)"
+      ],
+      "clauses": [
+        {
+          "line": 109,
+          "text": "Иные виды основания несут свои явно объявленные зависимости; совпадение хеша"
+        },
+        {
+          "line": 161,
+          "text": "Изменение только изолированной копии само по себе не основание отказа."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/028/3",
+      "commit": "eaf1a2f5ebbf0c1d4362f1d01f674e688b1f8262",
+      "path": "contracts/028-home-sessii-vne-dereva.md",
+      "blob": "5d1c77dc3685d2465ccc09438f117c1eff3170f6",
+      "sha256": "8a6e263c25a91b2834056aed023712286182f6a4d7714dfe856ae0b911abe130",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/models_actual.sh config/ci_parity_exceptions.txt fixtures/models_actual/ .gitignore"
+      ],
+      "clauses": [
+        {
+          "line": 128,
+          "text": "8. **config/ci_parity_exceptions.txt:26-28** — текст исключения `models:actual`"
+        },
+        {
+          "line": 260,
+          "text": "8. Непрерывность (инвариант 5д): `./workshop -r <id прежней сессии>` —"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/030/1",
+      "commit": "f7c7ddccb544f303522c53585e520ff9b4bcb97d",
+      "path": "contracts/030-inventar-i-gonki-spavna.md",
+      "blob": "78ac940571ad6c80ae78bc5d725a40935df4279a",
+      "sha256": "5f7e11193835017d63834224230e05a663b15d6fdaf76043d57fe4ca2548799a",
+      "zones": [
+        "ЗОНА implementer: workshop .omp/extensions/path-guard.ts scripts/gc_agent_branches.sh scripts/drill_path_guard.sh scripts/verify_antiplacebo.sh"
+      ],
+      "clauses": [
+        {
+          "line": 38,
+          "text": "Исполнено до заморозки (эта пачка): границы предъявлены живым прогоном стенда"
+        },
+        {
+          "line": 78,
+          "text": "Источник сведений о РАБОТЕ на ветке — reflog ветки (урегулирование совета круга 1 :79):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/036/4",
+      "commit": "6d37c306d1b141be116681d30d0c7af0862731a5",
+      "path": "contracts/036-spec-tochnost-prefriz-gejt.md",
+      "blob": "7c71aa3584ee33207c4f5f94a8c09582cd3d39db",
+      "sha256": "fa570d3964bd812db83dcccc51a693f739528ea87892ed40c52fa6fa38f00d0f",
+      "zones": [
+        "ЗОНА implementer: scripts/check_spec_ready.sh scripts/check_check_spec_ready.sh scripts/freeze_contract.sh fixtures/check_check_spec_ready/ fixtures/freeze_contract/case_spec_preflight_gejt.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 34,
+          "text": "ИЗМЕРЕННУЮ причину frozen-правки:"
+        },
+        {
+          "line": 201,
+          "text": "8. **Норма критику (в роли):** «accept требует приложенной стенограммы зелёного"
+        },
+        {
+          "line": 416,
+          "text": "8. В4-3 требует ≥1 живой пробы семьи, а не прогона ВСЕХ её case: достижимость полной"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/038/2",
+      "commit": "7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3",
+      "path": "contracts/038-provodka-done-gejt.md",
+      "blob": "9b1507ac800fab9c63d9c796601540f122d5cb09",
+      "sha256": "c489a2a39f0ef86c7a4f8f440ecfde66481ef18c24e6a071226464529d54b19c",
+      "zones": [
+        "ЗОНА implementer: scripts/check_provodka.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ scripts/freeze_contract.sh scripts/verify_ci_parity.sh fixtures/drill_contract_change/ .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 590,
+          "text": "8. **done + приземление.**"
+        },
+        {
+          "line": 624,
+          "text": "8. Честность ПОТРЕБИТЕЛЬ-проб — семантика ревьюера: гейт судит наличие строки и"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/039/1",
+      "commit": "a2d06ea51ae20bf75f9fd1c9098143bc014550b7",
+      "path": "contracts/039-check-protected-rename.md",
+      "blob": "bc3a38f124403d3fc3a96cc20c06464257707591",
+      "sha256": "92a00b079a589b56375d6cd9bdc7099c8ccb839abb0472ae779f839c2a71339b",
+      "zones": [
+        "ЗОНА implementer: scripts/check_protected.sh scripts/drill_protected_rename.sh .github/workflows/ci.yml package.json fixtures/drill_protected_rename/ scripts/verify_ci_parity.sh"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/040/2",
+      "commit": "f22542399713187eef30d9033d4cacc3eb74efda",
+      "path": "contracts/040-batching-git-vyzovov.md",
+      "blob": "ecca7ff30fb00f2e48cce3d10e365aca0d7b9703",
+      "sha256": "1f8984ae0b7b9e475d9a00d7d1c815a8fc8b1987aa5c9e66b30fbb20310ab2ac",
+      "zones": [
+        "ЗОНА implementer: scripts/check_zones.sh scripts/check_protected.sh fixtures/check_zones/ fixtures/check_protected/ .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh"
+      ],
+      "clauses": [
+        {
+          "line": 39,
+          "text": "ИЗ ТОГО ЖЕ вердикта). Норма (§Зоны, дословно) требует обновления пина ТЕМ"
+        },
+        {
+          "line": 230,
+          "text": "8. **Новые красные фикстуры — ПОСТОЯННЫЕ CI-стражи; ГРАНИЦА обещания —"
+        },
+        {
+          "line": 415,
+          "text": "И до, И после фикса остаётся ОБЯЗАТЕЛЬНЫМ (не заменяется табличной цифрой)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/043/3",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/043-precizionnyj-prefriz-gejt.md",
+      "blob": "5be66c19162c829d5f59991bd397a2a2dc45b5df",
+      "sha256": "29e26e410c2d6cc8c7932f2d5a73ab67026972089cd113a2b38a9cd0588e111b",
+      "zones": [
+        "ЗОНА implementer: scripts/check_precision_gate.sh fixtures/check_precision_gate/ fixtures/parsing_hygiene_battery/profiles/check_precision_gate.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/045/3",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/045-pre-exchange-guard-gitw.md",
+      "blob": "9962203c5794b590e473d7641150864e453e24e9",
+      "sha256": "2357a6f44cebbb32876f4ed0dc8b31aae39b4cc8e4302a765e86f342f6bccf81",
+      "zones": [
+        "ЗОНА implementer: scripts/gitw .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 39,
+          "text": "ИЛИ явный URL-аргумент) с каноническим литералом, плюс fail-closed проверка живости"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/054/1",
+      "commit": "b78d81d5e560738b772f00b777d1058d44435b9e",
+      "path": "contracts/054-profil-dva-sloja-launcher-proekta.md",
+      "blob": "f460b4fb982602b2f4195470e456208413f4f3d7",
+      "sha256": "f14a7049245721616652a9feb45ee38365a147ebeaf58f5fab22030452a62ad4",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "clauses": [
+        {
+          "line": 428,
+          "text": "И-3→к4/к4б, И-4→к5, И-5→к6, И-6→к9/к11, И-7→к14, И-8→к1, И-9→к8, И-10→к7,"
+        },
+        {
+          "line": 429,
+          "text": "И-11→к2, И-12→к1, И-13→к12/к13, И-14→к8/к10/к10б — все 14 инвариантов названы"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/055/1",
+      "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
+      "path": "contracts/055-izoljacija-sostojanija-po-projectid.md",
+      "blob": "41aa3235154e1d0cacdf445f51de907cf2d128e5",
+      "sha256": "6b0152177f838dc1efa36f5776f3ddb28bf38f0469b22f97287169d1ec9e733c",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "clauses": [
+        {
+          "line": 405,
+          "text": "И-4→к3/к4/к5/к8, И-5→к8, И-6→к3/к6, И-7→к7, И-8→к10/к12/к13,"
+        },
+        {
+          "line": 406,
+          "text": "И-9→к10/к11, И-10→к14, И-11→к15 — все 11 инвариантов названы явно."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/057/1",
+      "commit": "939dc641863cfa22298acfd4ca3fd084f72228a2",
+      "path": "contracts/057-batareja-054-chestnyj-izmeritel.md",
+      "blob": "8b934a4ccc597c7bcff5b6b2c2c1c6ebc0bf291d",
+      "sha256": "7218eed5b1070743bd961c1d6c8c073d154ac989fadf96af53e1284924db2740",
+      "zones": [
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/profile_resolver/ fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/_krasnye_054.sh .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 343,
+          "text": "8. (Б4) когда `npm run check:antiplacebo -- --scope profile_resolver`; тогда rc 0, в"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/058/1",
+      "commit": "b92ca52a399932dff600cdc7bfbccef3ac0233e7",
+      "path": "contracts/058-sharing-agentdb-dev-zona.md",
+      "blob": "c31a5255aec107b461b22f703af119cc64885afc",
+      "sha256": "0be5c310fb00313d87d99c68f1ce935a2f1d7f505ef5272fabcefe891b7fb99e",
+      "zones": [
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 265,
+          "text": "Исполняемый носитель закоммичен (закрытие блокера 1 вердикта v1 —"
+        },
+        {
+          "line": 334,
+          "text": "И-4→к1/к9/к10, И-5→к10/к11, И-6→к12 — все 6 названы. Обманные стабы"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/059/1",
+      "commit": "1e5ee7a4ec3e849b0bd749d1c1375b83be164480",
+      "path": "contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md",
+      "blob": "b9f289c6dff845fda644a96ffc2de60a7bdbe57f",
+      "sha256": "ca3b24960d28845136fd5314235150d7cf1fc48f415d97b08b45c2aff0355c5b",
+      "zones": [
+        "ЗОНА implementer: scripts/profile_resolver.sh fixtures/workshop_project/red_profil_dva_sloja.sh fixtures/workshop_project/red_izoljacija_projectid.sh fixtures/workshop_project/red_sharing_agentdb.sh fixtures/profile_resolver/ fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh fixtures/workshop_project/_verify_055_r3.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/060/2",
+      "commit": "80b3bbbd51c9afeb6f4e584af84db292a245e872",
+      "path": "contracts/060-samodostatochnost-repo-mint-reestr-boli.md",
+      "blob": "2b6c8a416cca687df3f6bb28e4d0493081246672",
+      "sha256": "2fa775fd766a487585826aa768e09ee084160b369b7ebf0a2904d53adcaef6f6",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/next_id.sh scripts/freeze_contract.sh scripts/draft_nabludenia.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/062/1",
+      "commit": "09f66a12842a28e2fd5d9ae2867ecadd97b328c0",
+      "path": "contracts/062-atribucija-okna-potrebitelej.md",
+      "blob": "2b54cf6a3abf6951c0aa6922d08c36d5e064dd46",
+      "sha256": "c62d8738b12479a85f7796cff73f998eb530fa9a0d18eb1e5a4c51990826b7f8",
+      "zones": [
+        "ЗОНА implementer: scripts/check_consumers.sh fixtures/check_consumers/ .github/workflows/ci.yml package.json"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/063/1",
+      "commit": "10319877ce86e34f9c39eebbff41b14df7867b9b",
+      "path": "contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md",
+      "blob": "96fcbf93b34e81958d1a13f439071733d227a910",
+      "sha256": "8ec9f5274435cc1a26e6f070d626ac44348adbf237662ebb914217b25f23256c",
+      "zones": [
+        "ЗОНА implementer: scripts/check_merge_gate.sh scripts/gen_ci_workflow.sh scripts/land_project.sh fixtures/check_merge_gate/ .github/workflows/ci.yml package.json"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/070/1",
+      "commit": "602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c",
+      "path": "contracts/070-github-chtenie-ro-token-v-sessiju.md",
+      "blob": "b0c222ac6de428211d0f1d4e0360a81c1dc00eab",
+      "sha256": "89b190cd66183d526630903c0641df55b3b2924aa9155e63b77b3f5877be6b77",
+      "zones": [
+        "ЗОНА implementer: workshop .github/workflows/ci.yml package.json scripts/check_github_token_070.sh"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/071/3",
+      "commit": "5e541a6284f65cf50339640bef4622204b8dc3e5",
+      "path": "contracts/071-predpolet-gitw-push-main.md",
+      "blob": "847d7893e03af09cd7382d150c6a0ed5a70d9876",
+      "sha256": "849839f421ce501afc291075fac0af375f4badb53994a5b81848c61473b6a24d",
+      "zones": [
+        "ЗОНА implementer: scripts/gitw scripts/gitw_preflight_071.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 140,
+          "text": "2. **Грамматика покрытия main**: покрыт refspec с ЯВНЫМ dst =="
+        },
+        {
+          "line": 220,
+          "text": "8. **Ровно одна ручка тестов**: GITW_PREFLIGHT_071_API — полный base API"
+        },
+        {
+          "line": 336,
+          "text": "Источники владения прочитаны из живых frozen-блобов; дословные строки:"
+        },
+        {
+          "line": 469,
+          "text": "Исторические А1–А9 выше сохранены дословно; они описывают введение 071/2."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/072/1",
+      "commit": "bdb9893e13b7821c8750627141f60bed4c63ebc3",
+      "path": "contracts/072-dver-perezapuska-sessii.md",
+      "blob": "df51340716d63a950f6c6b6ca3b2ea5ba2174a6e",
+      "sha256": "d0f44eb73a11007e1a25c160284b359ae1e22088639e3c2235503eee751fe650",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/pre_critic.sh scripts/gc_agent_branches.sh fixtures/orch_restart/ fixtures/pre_critic/ roles/orchestrator.md package.json .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 209,
+          "text": "8. **Коды возврата** (шапка «Коды возврата:» — реализационная пачка):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/074/2",
+      "commit": "67f965fde0d47c50809424cfd53c954f3d15bb8c",
+      "path": "contracts/074-server-obvjazka-edinyy-istochnik.md",
+      "blob": "b5762005404abf2230a565a440e2530c1229dd91",
+      "sha256": "1d1c99e30c95241f90412e9135f6b48876d1d0faf3f918400758923e95246c6f",
+      "zones": [
+        "ЗОНА implementer: ops/server/install.sh ops/server/README.md ops/server/user/orch-loop ops/server/root/ roles/orchestrator.md HANDOFF.md AGENTS.md"
+      ],
+      "clauses": [
+        {
+          "line": 138,
+          "text": "8. **README-инвентарь.** ops/server/README.md: каждый из 9 механизмов по"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/078/1",
+      "commit": "e66f75b6c591a85714f50c87800e619f2bd18901",
+      "path": "contracts/078-limit-aktivnyh-kontraktov.md",
+      "blob": "ae54ba4d0a4cfa9e12d3d76a7a5111d869dad786",
+      "sha256": "429399e4c0c42ed8204f8e7f3ad187b0b390e08a16832f62ef50bc876c0a3c53",
+      "zones": [
+        "ЗОНА implementer: scripts/lib_active_contracts.sh scripts/next_id.sh scripts/mint_line.sh scripts/freeze_contract.sh .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 117,
+          "text": "8. **И-8 Неослабление соседей.** Атомарность и max+1 next_id (007), dual-control и дверь"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/080/4",
+      "commit": "2d6deb6c9fd987c28cc4804dee13b2bba0ade265",
+      "path": "contracts/080-dver-bugfiks-perezapuska.md",
+      "blob": "ff6bce98fe2724ff44358835518f963fcd229e6b",
+      "sha256": "bf643e4a045630c4f326f69c4cc3e7cefbbd8672ab9c473dca0f2eeaaa59a392",
+      "zones": [],
+      "clauses": [
+        {
+          "line": 92,
+          "text": "И прогоном `scripts/check_staged.sh` в pre-commit-режиме (предмет (д') —"
+        },
+        {
+          "line": 344,
+          "text": "8. **Сторож контекста: жёсткий режим (CTX_HARD) — ожидание с"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/081/1",
+      "commit": "8329d85a6d1cfeed52c7a0ad706242a6c964d951",
+      "path": "contracts/081-obshchij-git-konfig-strazh.md",
+      "blob": "db3c9c4e5b965f60746d93effe80d93d0636e754",
+      "sha256": "16d9ebb29fb863b217b5ec05a69968cc82e58df2663a4fdb329c590d8ea01c37",
+      "zones": [
+        "ЗОНА implementer: ops/server/install.sh ops/server/README.md scripts/check_git_config_immut.sh"
+      ],
+      "clauses": [
+        {
+          "line": 193,
+          "text": "Исполнимая приёмка И-5 — клетка W1 батареи по конвенции чек-строк к6 074 (grep -F,"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/083/3",
+      "commit": "70f8011dee645a86512448eabd8d2589cd5712ae",
+      "path": "contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md",
+      "blob": "b00f9318acd5dde4e6dcd8a05807abf5f24e6853",
+      "sha256": "c0b6a0a2eb82fe3bf4e75e3aad028bfd4397779866f50ab53bafae2a576686be",
+      "zones": [
+        "ЗОНА implementer: scripts/gen_ci_steps.sh scripts/run_ci_lane.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json scripts/verify_ci_parity.sh"
+      ],
+      "clauses": [
+        {
+          "line": 165,
+          "text": "8. **Живые вердикты не меняются.** Полный режим четырёх чеков на живом дереве до и после"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/084/1",
+      "commit": "e64ad53076b9c045962ade01d3ecc80d54db1837",
+      "path": "contracts/084-reestr-plana.md",
+      "blob": "61137c540c8fb05b12fa2c12ee7ef15735c72237",
+      "sha256": "f43bf997125de46a4232eb92dbbf0808c317969447a172c549ee629a4dd2a88b",
+      "zones": [
+        "ЗОНА implementer: registry/ci-steps.tsv .github/workflows/ci.yml scripts/check_charter.sh"
+      ],
+      "clauses": [
+        {
+          "line": 155,
+          "text": "8. **И-8 Отказ freeze.** `freeze_contract.sh`, только `dir=contracts`, после §3 и до §4: план и"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/085/3",
+      "commit": "9f76ecf0d0c851402bdd036f27cf41d2e8ac927b",
+      "path": "contracts/085-cikl-perezapuska-repo.md",
+      "blob": "f27d771f8993866cc3988255c2ccd79e86d86299",
+      "sha256": "6a8c59f8a7a7a7f09da7fe970ec27c82f2de43323a5b1b7d87cc7b1f358c6c1c",
+      "zones": [
+        "ЗОНА implementer: ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md"
+      ],
+      "clauses": [
+        {
+          "line": 208,
+          "text": "8. **Станция после установки** (консультант, root; порядок — сначала `install.sh user`"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/087/2",
+      "commit": "7c35e8b9ac2e9fb772d05a54fb07cbf06d6fd632",
+      "path": "contracts/087-ci-b-klassy-izmenenij-hesh-koda.md",
+      "blob": "ac27c93e4655874a269b794f6c4f19b399380114",
+      "sha256": "4d3350d89232f43f27c5cf3d8376ea1c0747686cd5e0a470ce4a6c2e4dbc5bd8",
+      "zones": [
+        "ЗОНА implementer: scripts/ci_klass.sh scripts/ci_vesa.sh scripts/check_ci_gate.sh scripts/gitw_preflight_071.sh scripts/run_ci_lane.sh scripts/gen_ci_steps.sh scripts/verify_ci_parity.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json config/ci_parity_exceptions.txt"
+      ],
+      "clauses": [
+        {
+          "line": 10,
+          "text": "Источник разбора: `/tmp/dev-harness-verify/consult087p-report.md`; объём правки —"
+        },
+        {
+          "line": 148,
+          "text": "8. **И-8 Проводка ci.yml** (формы литеральны — грамматика клеток К батареи): джобы klass, legkij,"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/090/2",
+      "commit": "93c604d1f2fe2be8890bc6d408e9e55070e78de9",
+      "path": "contracts/090-fix-orch-peak-home-install-safe-dir.md",
+      "blob": "c7917cee7035f1b71375376f14a91c6af9118fb4",
+      "sha256": "b267028be9de68c2f4210502216024ac0e3cfae39973596e9700fcf451d1ab1e",
+      "zones": [
+        "ЗОНА implementer: ops/server/root/orch-peak ops/server/install.sh registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/092/1",
+      "commit": "b6daee0a0205d1e1008948e4332781dd9d10dd34",
+      "path": "contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md",
+      "blob": "f9b2704d13577d1edf8e458befb81dea0fde40a3",
+      "sha256": "9edc3f87d92c91eab3c0cec19a845376a9fc38df4b0141e0843d3d666db9eb59",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_checkpoint.sh scripts/orch_status.sh scripts/ci_wait.sh scripts/handoff_rotate.sh fixtures/parsing_hygiene_battery/profiles/orch_state.sh registry/ci-steps.tsv .github/workflows/ci.yml package.json"
+      ],
+      "clauses": [
+        {
+          "line": 152,
+          "text": "8. **red_pub_vs_close.sh** (Выход-5; ДВА входа, каждый — своё предъявление). Вход-а: pub_state=close_incomplete, git-факт toy: кандидат достижим из origin/main, close-события нет → «опубликовано: да» И «закрытие: не завершено» — ОБЕ строки. Вход-б: pub_state=nothing → «опубликовано: нет». Клетка красна, если хотя бы один вход прошёл неправильно."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/093/4",
+      "commit": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
+      "path": "contracts/093-granica-ispolneniya-i-postavka-ops.md",
+      "blob": "fa105574cbbc883ad6dbd1029b252286923e8746",
+      "sha256": "2e63ba02f2d0a271a12c7a6fbe1227a321e4f9e0378ff27bb8e7d64d101783cd",
+      "zones": [
+        "ЗОНА implementer: ops/server/install.sh ops/server/root/orch-peak ops/server/user/orch-loop ops/server/README.md ops/server/root/systemd/ registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 7,
+          "text": "Источник предмета — ДОСЛОВНО `docs/owner/2026-10-08-roadmap-dovedenie.md`: §«Контракт 1. «Граница исполнения и поставка ops»» (состав: 0.1, 1.8, 2.3; обязательный ресурсный предел из аудита), §«Уточнение консультанта: изоляция (Контракт 1)», критерии — раздел «Выход» этого контракта. Пять правил §1–2 (закрытый список входа; механизм заменяет старое решение) — обязательные рамки. Сопоставление (строка 090): 090 — в своей законной области; изоляция агента и фикстур — дополнение, НЕ «done 090»."
+        },
+        {
+          "line": 110,
+          "text": "8. Правило: `grep -n 'systemd-run' ops/server/user/orch-loop` — ветки запуска без потолка нет (отсутствие второго безусловного вызова `\"$WORKSHOP\"` вне scope — клеткой 5); `grep -n 'REPO}/scripts' ops/server/root/orch-peak` в строках bootstrap root-контекста → пусто."
+        },
+        {
+          "line": 146,
+          "text": "8. red_germetichnost_semi.sh — И-8 (обе половины), «Выход» п.1 (фикстурная половина) — вход-А (наблюдатель): вся семья прогнана подряд под фоновым наблюдателем множества чтения реального orch-peak (подпуть SESS_GLOB `$UHOME/.local/state/dev-harness-sessions/*/zones/dev/.omp/profiles/dev/agent/sessions/--home-harness-dev-harness--/**` + `/var/lib/orch-peak/**`, опрос 0.05с, полный список путей+mtime, без фильтра по имени — прецедент/техника 090 red_hermetic_no_real_sessions.sh); вход-Б (граница унаследована — арбитраж 093 П2/П3): клетка НЕ строит namespace и НЕ переключает uid; первой ступенью, ДО любых попыток чтения, меряет УНАСЛЕДОВАННОЕ: euid процесса ≠ uid владельца станции (владелец = uid-owner корня чекаута `$OPS093_ROOT`); запуск под владельцем станции → rc 1 «раннер запущен под uid владельца станции: граница не установлена снаружи»; под uid агента: попытки ТОЛЬКО ЧТЕНИЯ (без записи — Н-219) реальных путей списка И-3 (HOME владельца из passwd + `/var/lib/orch-peak`) — каждая неуспешна (на живой станции EACCES, «Permission denied»); успех чтения любого пути → rc 1 с именем пути; ни одна не успешна → половина-Б зелёна; до реализации наблюдателя (половина-А) — rc 2 NOT_IMPLEMENTED именованный, не тихий. Половина-А зелёна и на HEAD, и на фикс."
+        },
+        {
+          "line": 160,
+          "text": "8. s8 «stale-запуск» (v2, Рв2-5) — ослабляет И-6a/И-6b: Result=success принимается БЕЗ проверки свежести ExecMainExitTimestamp (старый успех за новый запуск)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/094/2",
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
+      "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md",
+      "blob": "40e8d7909746183b2333645903decade3708fa9c",
+      "sha256": "f72c9e31ebe2eeee72e23c22aa57842d78c8cd8c63b0b2c69bc7c032696d59b6",
+      "zones": [
+        "ЗОНА implementer: scripts/accept_publish.sh registry/candidates.tsv scripts/judge_gate.sh scripts/pre_critic.sh scripts/gitw_preflight_071.sh scripts/check_ci_gate.sh scripts/ci_klass.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md scripts/land_agent.sh scripts/land_project.sh scripts/profile_resolver.sh"
+      ],
+      "clauses": [
+        {
+          "line": 3,
+          "text": "Источник предмета — ДОСЛОВНО `docs/owner/2026-10-08-roadmap-dovedenie.md`: §«Контракт 3. «Принятие и публикация конкретного результата»» (строки 325–350; состав: 1.1–1.2, граница полномочий 1.5, базовая часть профиля 2.1), критерии — раздел «Выход» этого контракта (семь отказывающих сценариев + два свойства). Критика Astra §1.4 («транзакция кандидата пока не определена достаточно точно») и §1.5 («сам проверяемый не должен определять, чем его проверять») — инлайн-источник инвариантов. Пять правил §4 докса (закрытый список входа; механизм ЗАМЕНЯЕТ старое решение, а не наслаивается) — обязательные рамки. Прошлый предмет «гейты сведения» (086) закрыт без done по слову владельца 2026-10-07 и «не возрождается» (строка сопоставления докса) — этот контракт его НЕ reopen'ит: предмет другой (объект доказательства и дверь, не сведение гейтов); открытые находки 086 поглощаются только в части, совпадающей с семью сценариями «Выход»."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/095/1",
+      "commit": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+      "path": "contracts/095-profil-i-vhod-agenta-contextpack.md",
+      "blob": "ccf4b28a917516745bef0ab7bab5e6405a8d19d0",
+      "sha256": "05646f5e3102c1ff2dd499314cfb7cbc9b3731560da58b4b27c60194f15f297c",
+      "zones": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/profile_resolver.sh scripts/spawn_agent.sh scripts/pre_critic.sh scripts/check_skills.sh scripts/models_actual.sh harness.project.json registry/harness-project.json registry/lessons-harness.tsv registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md fixtures/profile_resolver/"
+      ],
+      "clauses": [
+        {
+          "line": 5,
+          "text": "Источник предмета — ДОСЛОВНО `docs/owner/2026-10-08-roadmap-dovedenie.md`: §«Контракт 4. «Профиль и вход агента»» (строки 352–380; состав: 1.7; контекстная часть 2.1; 3.1–3.4, 3.6; минимум 3.5) и решение владельца 2026-10-03 `docs/owner/2026-10-03-done-i-instrumenty.md` §13 (каналы/слои/ContextPack v0, схемы 13.2–13.6 приняты 13.7). Слово владельца о сужении (строка 369): историю решений ВСЕГО харнеса и каталог ВСЕХ языков НЕ достраивать; для первого проекта размечаются действующие документы и области пилотной работы; до пилота — «узкая, но НАСТОЯЩАЯ версия ContextPack, а не ручная имитация». Пять правил §4 докса (закрытый список входа; механизм ЗАМЕНЯЕТ, а не наслаивается) — обязательные рамки."
+        },
+        {
+          "line": 42,
+          "text": "Историю решений всего харнеса и каталог всех языков здесь не достраивать. Для первого проекта размечаются действующие документы и области пилотной работы."
+        },
+        {
+          "line": 88,
+          "text": "8. Реальный харнес — первый пользователь: `harness.project.json` харнеса получает `contextPack` (rows: ARCHITECTURE.md, CODING-STANDARDS.md, consumers.d/, NABLIUDENIA*.md; lessonsPath: registry/lessons-harness.tsv) БЕЗ adrPath до разметки ОБЛАСТЕЙ живых ADR (НЕ предмет); внешний проект — слой проекта 054. Живой прогон на внешнем репо — этап 3 пути Г."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/099/1",
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "path": "contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md",
+      "blob": "aff103f77561a2b35942a1c893eddf5e4b32d0d3",
+      "sha256": "903acbb7f3a947e32434b262dd60b5431ef2c38f2bddced5e4e2c57453a11bff",
+      "zones": [
+        "ЗОНА architect: contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md fixtures/zashchita_main_099/ fixtures/_krasnye_099.sh .omp/extensions/spawn-guard.ts",
+        "ЗОНА implementer: scripts/pr_dopusk.sh scripts/check_sud_model.sh config/transition_defects_099.tsv config/transition_producers_099.tsv scripts/land_agent.sh scripts/gitw_preflight_071.sh scripts/check_staged.sh scripts/check_no_leak.sh .github/workflows/ci.yml package.json roles/orchestrator.md"
+      ],
+      "clauses": [
+        {
+          "line": 5,
+          "text": "Источник предмета — ДОСЛОВНО `docs/owner/2026-10-12-astra-zashchita-main.md` (Astra-консультация, решение владельца 2026-10-12). Ключевое условие дословно: **«Включать с условием: как защищённый переходный маршрут до части В 094, а не как замену `accept_publish`»** и **«Итог: включать с условием — доверенный PR-допуск до main, без обхода через workflow, теги и непроверенный финальный merge; 094 не отменять.»**"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/100/1",
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "path": "contracts/100-doverennye-isklyucheniya-main-ci.md",
+      "blob": "5a8a654c9d16a305416a6185d8f42e5f2399bf42",
+      "sha256": "dca0895ad3405abff6c61b209a1dfb00026f798c49f3064659acce0379717a8d",
+      "zones": [
+        "ЗОНА implementer: scripts/gitw_preflight_071.sh registry/main-ci-exceptions.json .github/workflows/ci.yml package.json fixtures/gitw_predpolet/red_predpolet_071.sh"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/103/1",
+      "commit": "28b26c64ae94dea8ab445c90b61634bde8334e15",
+      "path": "contracts/103-profilnye-puti-vmesto-harness-layout.md",
+      "blob": "429c079daddf0dd53b3332ca285ff16ef7875896",
+      "sha256": "5649f0153994857f44a12222dc40e3fd11720fff5b49121eb113858c99540a8d",
+      "zones": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/pre_critic.sh scripts/spawn_agent.sh scripts/check_project_standard.sh registry/ci-steps.tsv"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/104/2",
+      "commit": "745d45f8941841964f69da375a73e9c867825d10",
+      "path": "contracts/104-uzkij-doverennyj-gejt-sudi.md",
+      "blob": "00bb0e4d94cb93abcb1814b247ce387321851b81",
+      "sha256": "c398bc95ad432b2961ab854998fb4ec948fee65e086651093d8aa1adb0873bc5",
+      "zones": [
+        "ЗОНА architect: contracts/104-uzkij-doverennyj-gejt-sudi.md fixtures/zashchita_main_104/ fixtures/_krasnye_104.sh",
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/check_sud_model.sh scripts/models_actual.sh scripts/judge_gate.sh roles/orchestrator.md fixtures/dokazatelstva_098/"
+      ],
+      "clauses": [
+        {
+          "line": 32,
+          "text": "2. **Грамматика трассы с привязкой — проекция-надмножество единого источника.** `models_actual.sh --tsv --bind` печатает `роль TAB модель TAB allowed|denied TAB <session-id> TAB <object-sha|->`: первые три поля — байт-в-байт строки `--tsv` (095, make_task не трогается); `<session-id>` — basename JSONL сессии без `.jsonl` (тот же примитив, что в норме 037); `<object-sha>` — значение первой строки `^OBJECT=[0-9a-f]{40}$` (якорь `^…$`, флаг /m — грамматика пар 066) в тексте задания сессии, иначе `-`. Алфавиты (041): session-id — `[A-Za-z0-9._-]+`; object — ровно 40 hex или `-`; TAB внутри значений невозможен по построению (basename без TAB — иначе строка отбрасывается с rc 2)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/105/1",
+      "commit": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e",
+      "path": "contracts/105-lanuncher-politika-proekta.md",
+      "blob": "8fbf9e405ce126544ca1bb6b59f2cb3f1e3bbdd1",
+      "sha256": "833d940679112a82c208f5dadda55e89b67703c763c9f3256d72de3b58a7331e",
+      "zones": [
+        "ЗОНА architect: contracts/105-lanuncher-politika-proekta.md fixtures/workshop_project/ fixtures/_krasnye_105.sh NABLIUDENIA_ARCHITECT.md"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/109/6",
+      "commit": "06b1424a5fc39af7a0d4dc77b1c3585a4e3bb506",
+      "path": "contracts/109-cmp-bck-004-stend-evidence.md",
+      "blob": "c430e0134eff18389436392a7639541ba94f826d",
+      "sha256": "a37fc7e5b2f9e0bad5147f874ee308980e95b3f35b6455d24d234dbbacac7acf",
+      "zones": [
+        "ЗОНА implementer: server/infrastructure/ docs/infrastructure/ compose.dev.yml tests/helpers/harness.js tests/integration/ server/ app/config/ tests/tools/ package.json package-lock.json tests/spec-3.14/run_sql_3_9_native.py docs/evidence/runs/ docs/backend/ tests/tools/run_backend_ci.py .github/workflows/ci.yml FILES.sha256 docs/VERSION_MANIFEST.json docs/VALIDATION.json docs/README_RU.md"
+      ],
+      "clauses": [
+        {
+          "line": 50,
+          "text": "8. Число миграций — из манифеста репозитория ПОД ПРОВЕРКОЙ (v4): ожидаемое `ledger control.schema_migration` после migrator = числу записей `server/infrastructure/migrations/manifest.json` этого же дерева (путь — переменная `PATHS['manifest']`, обе структуры), снятому пробой из продукта; не константа, не из контракта/фикстуры, не пересчёт `*.sql` вместо манифеста. Повторный up — ledger прежний (число и содержимое строк). Манифест отсутствует/нечитаем/пуст/без перечня/несовпадает с набором `*.sql` каталога — отказ fail-closed: CLI пробы rc 2 `109 UNMEASURABLE: MANIFEST_<причина>` ДО любого суда, клетка факта красная с именованной причиной (`STEND_UP_GUARD`/`DELIVERY_TEST_RED_CONTROL`), а не молчаливое ожидание. Delivery-тест продукта обязан нести СВОЁ текущее число (токен span = числу записей манифеста); продукт, добавивший миграции и не обновивший тест, красен. Граница (вердикт критика 1/2): манифест и `*.sql` дерева ПОД ПРОВЕРКОЙ — совместно ДОВЕРЕННЫЙ источник N, независимого канона срез не несёт; их согласованная ошибка и будущий перенос пути манифеста/смена loadPlan — вне оракула (НЕ ЗАЩИЩАЕТ, пункты 6–7)."
+        },
+        {
+          "line": 66,
+          "text": "8. Дано: C; когда: факт `DELIVERY_TEST_RED_CONTROL` батареи v5 — именованный тест `«живое наблюдение: server+PG18 — оси ПРОЧИТАНЫ из sink (MEASURED, роль hc_*, ledger N)»` (`tests/integration/harness-live.test.js`); тогда: (а) статически — span САМОГО вызова `test(…)` именованного теста, до его закрытия по балансу скобок (НЕ первая строка `});` — она выходит в соседний тест, когда именованный тест свёрнут в одну строку): токены и assert-проверки считаются ТОЛЬКО внутри span, заимствование исполняемых проверок СОСЕДНЕГО теста не засчитывается; span несёт вызов `recordInteractionAsync(`, чтение sink `readSink(` и измеренные ожидания `MEASURED`/`runtime_role`/ledger `N` — число записей манифеста дерева под проверкой, v4/`http_response`, ≥5 assert-проверок; (б) живо — файл исполняется зелёно: `node --test --test-concurrency=1 tests/integration/harness-live.test.js` на disposable PG18 (`COMPLIOR_TEST_PG_ADMIN_URL`, батарея поднимает её для факта) — **rc 0**; мутант `delivery_live_noop_body` — тело теста заменено на `async () => {}` (форма mut-i10: файл, имя теста, before/after и соседние тесты не тронуты; `test:integration` остаётся rc 0, 44/44 — наблюдение перестаёт доказываться) — батарея обязана отвергнуть `REJECTED_EXACT` ровно причиной `DELIVERY_TEST_RED_CONTROL`; на дереве без файла/строки — rc 2 `NOOP_MUTATION` (A-2). Мутант `delivery_noop_borrow_neighbor` — воспроизведение обхода критика круга 1 v2 (`verdicts/critic/contracts-109-v2-krug1-fail.md`, evidence `delivery-boundary.json`): тело именованного теста свёрнуто в одну строку `async () => {}`, соседний multistatement-тест переставлен СРАЗУ за пустым тестом и усилен живым `assert.equal(raw.http_response.status, 200, …)` после `readSink` (батарея строит файл байт-в-байт как у критика) — батарея обязана отвергнуть `REJECTED_EXACT` ровно причиной `DELIVERY_TEST_RED_CONTROL`: факт на таком дереве **False** (span закрывается на строке пустого теста, заимствованные токены/assert не считаются). Граница: интерпретация JS-тела не выполняется — токены-без-исполнения (ветвление) статическая часть не различает (сверх-приближение, правило 7 AGENTS)."
+        },
+        {
+          "line": 216,
+          "text": "8. Модель угроз: ЗАЩИЩАЕТ — новый пункт «от зашитого frozen-тега lane (v5)»; НЕ ЗАЩИЩАЕТ — новый пункт о подмене `STEND109_TAG` со стороны продукта/оператора CI (переменную объявляет CI; контролирующий окружение CI способен её подменить — среда CI доверенная, тот же остаточный риск, что у маркера глубины lane и env-маркера сценария); счёт НЕ ЗАЩИЩАЕТ 7 → 9 (v5-старт: +1 подмена CI; доработка: +1 ветка/тег-объект); ЗАЩИЩАЕТ +1 в доработке (невидимая шагу lane предпосылка шаг-env — клетки ci)."
+        },
+        {
+          "line": 232,
+          "text": "8. Живой прогон ДО критика (правило владельца 26.10; исполнен оркестратором 2026-10-27): **run 40523445654** (CI Complior-back, PR #267 закрыт), job **122256518000** `stend109 (CMP-BCK-004 / проба стенда из dev-harness frozen-тега)` — **success** на `station-back-2` (по данным оркестратора все 9 jobs run'а success, включая required); лог `/tmp/dev-harness-verify/orch/stend109-live-122256518000.log`. Кандидат — dev-harness одноразовая ветка `frozen/contracts/109/5` @ `be7f7857…` (именем-формой тега; probe.py sha256 `5eb3577b…` == сдаче архитектора круга 1, сверен); пробная ветка продукта `cmp-bck-109/proba-v5-live` @ `61b6e076b` = голова PR #263 (`chore/stend109-tag-109-4` @ `07f5c32c2`, манифест 14 записей, N=14 — НЕ ветка 007; уточнено по совету а критика) + 2 коммита: (1) `STEND109_PIN`/`STEND109_TAG`/дефолт тега → кандидат v5 (+ строки `FILES.sha256`); (2) перенос `STEND109_TAG` с шага клона на уровень `jobs.stend109` — дефект предпосылки (нашёл implementer при подготовке ветки: шаг lane env шага не наследует, проба отказала бы `STEND109_TAG_ABSENT` на любом честном CI бэкенда). По логу lane исполнила: шаг клона `git clone --depth=1 --branch \"$STEND109_TAG\"` и шаг lane `python3 tests/tools/run_backend_ci.py --lane stend109 --out evidence/ci/stend109` — env `STEND109_TAG: frozen/contracts/109/5` виден ОБЕИМ шагам (уровень job); итог `[stend109] PASS rc=0 … (412.2 с)` и `итог: все lanes success`; rc 0 пробы по её семантике = контроль зелён + 15 фактов True (включая docker-слой станции: STEND_UP/DELIVERY/EGRESS/LANE_HYGIENE/ASYNC_TUPLE на дереве головы пробной ветки, ledger N=14 по манифесту `61b6e076b`; сам лог N не печатает) + все кейсы REJECTED_EXACT; артефакт `evidence-stend109` выгружен. Скобка «контроль + 15 фактов + 53 клетки REJECTED_EXACT» — статическая метка раннера продукта (эпоха 53 кейсов), не мера: фактический счёт кейсов v5 — 57, детальный отчёт — в артефакте (локально не выкачивался). НЕ проверено живьём (по логу): (i) срез W — N-матрица миров, стабы (9 в круге 2), теговые клетки, клетки предпосылки — CI его не исполняет, судьями на станции; (ii) docker-слой на ОДНОМ дереве — голова пробной ветки (N=14, та же база манифеста, что main): ветка 007 PR #239 (N=15) и миры N ∈ {1, 15, 17, base, base+1} живьём не гонялись (покрыты срезом с подложным docker-транспортом, 62/69 клеток круга 2); (iii) аннотированный тег-объект: клон шёл по ВЕТКЕ-кандидату именем-формой тега (`refs/heads/frozen/contracts/109/5`), не по замороженному тегу — после настоящего freeze (§НЕ ЗАЩИЩАЕТ); (iv) повторный up/повреждённая копия/native PG18 (живые строки 4–5) по логу не различимы — судятся фактами пробы (rc 0 = все 15 True) и станцией стенда, детально — в артефакте."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/110/1",
+      "commit": "201805d77fd61ff74e6efaecfcddf5a778e53e92",
+      "path": "contracts/110-done-volny.md",
+      "blob": "4dc5a957efef34a9b5e7d10721bb9a3e11c3ff9d",
+      "sha256": "f7ffa18b0eb7de5d4111392d8cab5a2c389817c5028b33036ecaa495fb197ffb",
+      "zones": [
+        "ЗОНА implementer: scripts/done_wave.sh package.json registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/112/2",
+      "commit": "24672c6adb0df52df18a4b2a808a12471de70d23",
+      "path": "contracts/112-podklyuchenie-proekta.md",
+      "blob": "5ffdb427f97095e8651aa1fbd03ba4ef957c563c",
+      "sha256": "1acfc2e23276c6241f0a9506cb5dfe6213c63cc177c6586cefe39da7e15ab0e5",
+      "zones": [
+        "ЗОНА implementer: scripts/check_project_connection.sh scripts/profile_resolver.sh registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 7,
+          "text": "Источник: `docs/owner/2026-10-20-podkljuchenie-proekta.md` (слово владельца 2026-10-20 ~10:18 UTC); plan.tsv строка 112 (пара 4, зависит от 996 — done); ROADMAP этап 3."
+        },
+        {
+          "line": 8,
+          "text": "Источник v2: `docs/owner/2026-10-20-uskorenie-i-standarty.md` §«Стандарты бэкенда» (слово владельца 2026-10-20 ~13:45 UTC, через консультанта); форк `forks/n112-profil-back-standarty.md` ОТВЕЧЕНО: да (А) 14:05."
+        },
+        {
+          "line": 28,
+          "text": "8. **Основания v2 (сверено живьём 2026-10-20)**: (а) оба стандарта существуют на origin/main Complior-back — `gh api repos/a3ka/Complior-back/contents/docs/ARCHITECTURE.md` → sha `70b6109f8c7f7fb4811c938a14c220fde232cfca`, `.../docs/CODING-STANDARDS.md` → sha `ed4aebed7c905844d7281072d154d7e3575c059d`; (б) 2030 §3 перечисляет оба файла среди «документов бэкенда» — в v1 они входили в 26 (priority 1); повышение до priority 0 меняет РАЗБИВКУ 16+10 → 18+8, не число путей; (в) канарейка дублей: канон «28 = 18 p0 + 10 p1» (оба файла и в p0, и в p1) на ПОЛНОМ честном мире (каждый файл объявлен один раз) → rc 1 `kanon-prioritet` на обоих стандартах («0, обязан 1») — структура двойного счёта принципиально неудовлетворима, профили с дублем путей не рассматриваются; (г) резолвер ПРИНИМАЕТ `contextPack` с полями строк `kind/path/roles/mandatory/why` по схеме 095 (замер: живые фикстуры `fixtures/profile_resolver/case_context_pack_yunit_sliyanie.sh`, алфавит `kind ∈ {map,rules,reuse}`; расшифровка в «Профили»)."
+        },
+        {
+          "line": 145,
+          "text": "8. После merge продуктовых PR (владелец): `bash scripts/check_project_connection.sh --repo <клон Complior-back>` и `--repo <клон Complior-mob>` → rc 0 каждый (живой прогон на станции; до merge — NOT_RUN). Оракулы на доставленных клонах (П-3): `bash fixtures/workshop_project/podklyuchenie_112/kanon_back_2030.sh --repo <клон Complior-back>` → rc 0 и `bash fixtures/workshop_project/podklyuchenie_112/kanon_mob_2030.sh --repo <клон Complior-mob>` → rc 0 (до merge — NOT_RUN); оба оракула обязательны на ДОСТАВЛЕННЫХ клонах, зелёные клетки батареи их не заменяют (та же фраза — п.5). Живой шаг потребителя (П-5, ловец передаваемого класса 095 «дрейф потребителя на MERGED»; после merge И первого бэкенд-контракта — NOT_RUN до): `bash scripts/make_task.sh --repo <клон Complior-back> --role architect --contract <номер первого бэкенд-контракта> --model-trace <trace>` → rc 0 и stdout содержит `MAP: docs/ARCHITECTURE.md` и `RULES: docs/CODING-STANDARDS.md` (образец выдачи — З-1 арбитража на delivery-honest; одна роль достаточна: равенство множества ролей судит П-1)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/113/1",
+      "commit": "45c541701e6091c2f4a25d506daef5bb98558989",
+      "path": "contracts/113-bystryj-check-charter.md",
+      "blob": "5539ab05ae351ebe7385821ba7aa731aa1a522c2",
+      "sha256": "0e4197df49db590fa1b895701e1d2034b89f0ce132a85b02a604f69b9de427e5",
+      "zones": [
+        "ЗОНА implementer: scripts/check_charter.sh registry/ci-steps.tsv"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/114/1",
+      "commit": "4d07f00035de7ef925a852f4138a69001abb0ef1",
+      "path": "contracts/114-vesa-lane-ci.md",
+      "blob": "2d9a1bc7db5f7eeaa071eff9058d6f91436feba4",
+      "sha256": "c3a069d7242622c10a02cc53ec2dee382071a1eacf9131e6404718d4cd833e1a",
+      "zones": [
+        "ЗОНА implementer: scripts/check_ci_weights.sh scripts/measure_ci_weights.sh registry/ci-zamery.tsv registry/ci-steps.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 192,
+          "text": "8. Первичная миграция весов — ТОЧНОЕ равенство каждого веса столбцу TSV"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/140/8",
+      "commit": "c1235af79345d0536b8b029e2554914d433dbdf1",
+      "path": "contracts/140-odin-agent-na-predmet.md",
+      "blob": "97bce790163825ffcb1a85106d085e7482efeb4c",
+      "sha256": "0de20f7126b9adaf33abc581f32ac38898f2cf74a061c5f5fdec9a1cf65496b0",
+      "zones": [
+        "ЗОНА architect: contracts/140-odin-agent-na-predmet.md fixtures/workshop_project/odin_agent_140/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml registry/dostavki/"
+      ],
+      "clauses": [
+        {
+          "line": 73,
+          "text": "1. **Точка и порядок суда.** Расширение `.omp/extensions/spawn-guard.ts` на каждый `tool_call'task'` (обработчик `(call, ctx)`) ПОСЛЕ алфавита 104 вызывает `bash <дверь> --sudit --sostojanie <корень>/zamok --zhurnaly <корень-журналов> --repo <repo-сессии> <event.json>`; rc 0 → пропуск, rc 1 → `{block:true}` с именованной причиной двери (первая строка stderr двери), rc 2 → блок `ОТКАЗ: страж замка сломан (fail-closed)`. Пины по расположению, НЕ env: дверь — `<dirname расширения>/../../scripts/zamok_predmeta.sh` (как конфиг 104); корни — из ЖИВОГО контекста сессии omp `ctx.sessionManager.getSessionFile()` (прецедент wait-guard.ts): корень журналов — каталог `agent/sessions` над файлом сессии (дверь ищет журналы holder рекурсивно), корень формулы 028 — префикс пути до `/zones/`, `--repo` — cwd процесса. Нет ctx/файла сессии вне грамматики → блок «страж сломан» (fail-closed, не пропуск). Событие — items `{agent, name, task, isolated}` (batch/flat — нормализация 104; v5: `isolated` — реальный флаг ПОЛЯ item omp-события, проносится нормализацией стража — реализация 199:2б; отсутствие поля и любое иное значение нормализуются в `false` — fail-closed), сериализуется во временный файл внутри корня состояний. Блок вызова обёрнут литеральными маркерами `// [ZAMOK140] начало блока вызова двери` и `// [ZAMOK140] конец блока вызова двери` (якоря обманных мутаций станочной приёмки; внутри блока реализация свободна). Дверь — единственный источник логики; расширение логику не дублирует."
+        },
+        {
+          "line": 85,
+          "text": "2. **Грамматика задания (норма 041).** Замкнутые алфавиты: `^SUBJECT=[0-9]{3}$` ровно одна; `^OBJECT=[0-9a-f]{40}$` ровно одна у судьи; пара `^WORKTREE=/[^TAB]+$` + `^BRANCH=wip/[0-9]{3}/[^TAB]+$` (NNN ветки == SUBJECT) у рабочего; имя `[A-Za-z0-9._-]+` обязательно; роли: рабочие {architect, implementer, implementer-glm, implementer-vision}, судьи {critic, critic-sol, adversary, reviewer}, прочие — пропуск без записей. Разделители не переиспользуются байтом данных (TAB исключён из классов значений литерально); сравнения только литеральные; двойные строки полей — отказ. v5 (слово владельца 2026-11-18; заявка 199:19): у рабочего item события обязан нести РЕАЛЬНЫЙ `isolated === true` — источник ПОЛЕ item omp-события (пронос — нормализация стража спавна, инвариант 1), слово в тексте задания источником НЕ является; отсутствие поля, ложь и любое иное значение (строка «true» и прочее — замкнутый алфавит поля: ровно булево true) — именованный отказ `NE_IZOLIROVAN` ДО START и любых записей (пакет откатывается без записей и замков); на судей требование не распространяется — запись факта `isolated` их строкой START остаётся (инвариант 7, 199:34)."
+        },
+        {
+          "line": 95,
+          "text": "8. **Батарея судит поставленный механизм.** Безфлаговый W судит scripts/zamok_predmeta.sh: отсутствующий субъект → rc 1 SUBJECT_ABSENT, ложный → rc 1 именованными клетками. W --model: честная модель всех клеток → rc 0. W --stabs: честная модель, адресные мутации и обязательный слой поставленного субъекта; живой стаб/красный субъект → rc 1, порча oracle/носителя → rc 2 ORACLE_TAMPERED. Привязки строятся кодом object_140.py/produkt_140.py и материализуются в source.json, не прозой контракта; ожидания и sha256-пины в памяти до вызова субъекта. S судит настоящий spawn-guard через tool_call/ctx seam (прецедент 104), не заменяя живую пробу omp. Миры только под собственным TMPDIR, с собственными .git."
+        },
+        {
+          "line": 110,
+          "text": "8. Дано: JSON Schema engine в чистой среде; когда: `env -i PATH=/usr/bin:/bin HOME=$TMPDIR TMPDIR=$TMPDIR bash fixtures/workshop_project/odin_agent_140/red_odin_agent_140.sh --model`; тогда: rc 0. Нет engine — NOT_IMPLEMENTED rc 2, не успех."
+        },
+        {
+          "line": 258,
+          "text": "Измеренные результаты, команды и процессная рефлексия — в СДАЧА-файле; отсутствие прогона означает NOT_RUN, не зелёный pre_critic. Последовательность: полная готовность среды → pre_critic → совмещённый critic → freeze → implementer → adversary → reviewer → проводка/done оркестратором. Кандидат архитектора не объявляет production/runtime-потребитель реализованным."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/141/3",
+      "commit": "c31903d0d774c9a8278f886c389a92e4385a0204",
+      "path": "contracts/141-obryv-adb-diagnostika.md",
+      "blob": "300c3e8e2ad62342d1956f2d35865d14de2031e2",
+      "sha256": "e3c822f7d7e69c2615b40a60512bb8c0798bc2ad9abb890417ebe46035caf81a",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/142/4",
+      "commit": "c6cb8a082bd69a2955f08e67147d61619d38a8ad",
+      "path": "contracts/142-skaner-sekretov.md",
+      "blob": "35004e8f0b76d7f05718e18cc334785fb15f02af",
+      "sha256": "2b87dbf2af9057ac8aa1c45583a17184390fdd65d8496229456fbd7d601b3564",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 67,
+          "text": "8. Правило: `bash scripts/pre_critic.sh contracts/142-skaner-sekretov.md` → rc 0 (замер — §Сдача)."
+        },
+        {
+          "line": 89,
+          "text": "8. Абзац «Субъект — … Батарея: 62 клетки … 21 обманный стаб» (§Модель угроз): 62→132, канон — три строки + `nul_predproverka`, 21→31."
+        },
+        {
+          "line": 107,
+          "text": "8. Сценарий 2: модель v4, sha256 `e2f5c3945a191c79e26757cb49b87348aad396abc69ebf7c709428716f693504`, 150/150."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/143/6",
+      "commit": "8c1360265adcba5def1af6bd6931993b356ab495",
+      "path": "contracts/143-mob-ci-razdelenie.md",
+      "blob": "cd8547deaf89d825d406477495497d2f790571e1",
+      "sha256": "3ecc43d42b22bd8109377df329c19201ced77a61ded8ddf00ee0ec817a825a3c",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv"
+      ],
+      "clauses": [
+        {
+          "line": 61,
+          "text": "8. **И-8 фиксированный набор P (v2: предшественник 995 v5 — граница названа честно).** `e2e-pilot` обязан исполнять РОВНО: `pilot.yaml` (приватный, из H), `mobile/.maestro/start.yaml`, `mobile/.maestro/rehearsal.yaml`, `mobile/.maestro/cmp-mob-002-tabs.yaml`. ИСПОЛНИМЫЙ путь сегодня общий: `maestro_probe.py:82-83` (H-пин `66052cdf…`, frozen 995/4) копирует rglob-ом ВЕСЬ `mobile/.maestro`, живой `ci-e2e.sh:168-169` исполняет `maestro test .maestro` — сужение исполняемого набора есть ПРАВКА P зоны 995 ⇒ **995 v5 — ПРЕДШЕСТВЕННИК cutover 143** (черновик `drafts/995-v5-draft.md` описывает ТОЧНО: P читает `integracija.fiksirovannyj_nabor` из `mobile/ci-screens.json`, копирует только перечень + `config.yaml` + `pilot.yaml`, именованные отказы `SKHEMA_KARTY`/`FIKSIROVANNYJ_NABOR_NEPOLEN`; S — байты `0fa425b5…` НЕ меняются; клетки 995; новый H-пин после freeze 995/5; ключ един с машиной — модель карты/селектор/канон/стаб пишут `fiksirovannyj_nabor`, арбитраж 143 Б3). Клетка p01 батареи — ИСПОЛНИТЕЛЬНЫЙ replay цепочки P→S→подложный maestro (оракул: запрошен ровно фиксированный набор при `.maestro` со флоу всех экранов): до freeze 995/5 она `NEEDS_PRECEDENT` — ОТЛОЖЕНА, не зелёная и не красная, место названо, и движок возвращает **rc 2 `NOT_IMPLEMENTED: NEEDS_PRECEDENT <n>` во ВСЕХ режимах** (арбитраж 143 Б1: правило 2 AGENTS.md — нереализованное не бывает rc 0; приоритет кодов: красная клетка/STAB_ZHIV → rc 1, иначе отложенная → rc 2, иначе rc 0); после перепина `.harness` и смены носителей P/S батареи p01 АКТИВИРУЕТСЯ и обязана зелёнеть (красная p01 = стоп cutover). Стаб `stab_p_rglob_kataloga` доказывает сегодня, что активированная p01 ловит rglob. `config.yaml` не меняется (пин происхождения 118); каждый прежний testcase получает нового владельца (таблица §Владение сценариями); exclusённый из P сценарий не запускается native-набором."
+        },
+        {
+          "line": 136,
+          "text": "8. Правило (клетки-классы §9 отчёта — биекция осей; полный перечень — `osi.md` v3): (а) общий код → полный набор s01, локальный файл → один экран s02; (б) новый pack/флоу/двое-владельцев → `INVENTAR_KARTY` s03–s05; (в) сужение/снятие/удаление в том же PR → POLICY_CHANGE полный набор s06–s08; (г) rename обе стороны/delete/пробел/Unicode/перевод строки/type-change s09–s15; (д) нет базы/усечение страницы/ошибка diff/схема карты s16–s19, пустой реестр s20 — rc 1 именованный, не `[]`; (е) пустой выбор → полный набор s21, пустой selected у агрегата a01; (ж) отсутствует/skipped/cancelled/timeout/failure выбранный a02–a06, селектор/сборка/quality упали a07–a09, пропуск без причины a13, отмена одного из двух a15, подложный APK до установки a17; (з) if:false y04, continue-on-error y05, needs агрегата урезан y02, всегда-успех-эхо y03, провода outputs/checkout y19/y20, concurrency y21, needs работников (ребро сборки/селектора, без соседа) y22; (и) карта f01–f04; (к) исполняемый набор P p01 (NEEDS_PRECEDENT до 995 v5; rc 2 — Б1)."
+        },
+        {
+          "line": 159,
+          "text": "8. Адверсарий v2 (рисковый: ложная зелень required; ДО ревьюера; 1 + ≤1 scoped) → ревьюер v2 (1 + ≤1 scoped) → ленд → done 143/2."
+        },
+        {
+          "line": 378,
+          "text": "8. Правило (двери до критика): `bash scripts/check_sdacha.sh . contracts/143-mob-ci-razdelenie.md --run` и `bash scripts/pre_critic.sh --repo . contracts/143-mob-ci-razdelenie.md` → rc 0. Уставную строку владельца при переиздании оформляет оркестратор; историческое ожидание красного check_charter «до слова» к текущей сдаче не применяется."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/145/4",
+      "commit": "282bbcd0cb392893f0b1d7a74007775c8ba9a698",
+      "path": "contracts/145-faden-dvizok.md",
+      "blob": "548212652117160214a171e48cdac35d69475d27",
+      "sha256": "385e921f72d43d62df91afbd7d240ac235c8024f8e5448b5fa4cdd9bee55dd79",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 44,
+          "text": "Инварианты:"
+        },
+        {
+          "line": 73,
+          "text": "8. Правило (И-2б/в, сеяные входы): `W --repo R [--seed N]` — ожидания p14/p15 вычисляет референс в памяти ДО субъекта на детерминированных, но не пиннованных входах; rc 1 с именованной причиной `VNE_SETKI_pose`/`INSTANS_VNE_SETKI` при любом побайтовом расхождении; seed — параметр раннера (дефолт 145), судья вправе менять."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/146/1",
+      "commit": "fbc23ab7e8aed5021c0ff2d633f5b2222dc4c17a",
+      "path": "contracts/146-shablon-dvizhenie.md",
+      "blob": "9860349840c5b9f8dc9e6a1436d9096ab2503b38",
+      "sha256": "a2d4728e256aa9314a4f07a67cde1043aa4ba188b1ca652c73a4e82f05e05a0b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 40,
+          "text": "Инварианты:"
+        },
+        {
+          "line": 63,
+          "text": "8. Дано: у перехода нет эталона (GA-T31). Когда эталон. Тогда rc 1, единственная причина `ETALON_BEZ_PINOV GA-T31`, traceback НЕТ (B.9; прежде KeyError маскировался ложным оракулом rc=1/prichiny=[] — оракул удалён)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/147/6",
+      "commit": "a57ba33373638fc9eac54a33ac27f76b12136315",
+      "path": "contracts/147-gespraech-vhod-menu.md",
+      "blob": "d2f04eac13bcf2d5e193efaa61dcd9b81a76da9a",
+      "sha256": "e507a3b871c93671fcf8cdfd900796753fd48d1f785b61bac24a12be0b2d3b05",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 69,
+          "text": "Инварианты (продуктовые требования; классы перечня 1–13 в скобках):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/148/5",
+      "commit": "9dfeee43eaa74468ec8ab731f89f539504c7d1f4",
+      "path": "contracts/148-vkladki-tabov.md",
+      "blob": "f1da727eb608a26c2a930ea07f85f365890a7bb6",
+      "sha256": "e310a36f5437e2801075fcf783f44752eaa118ab39876d8a5a626b7593ecb730",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/149/2",
+      "commit": "926028aa3a457b84707e998018f94c65555d79eb",
+      "path": "contracts/149-gespraech-tekst-chat.md",
+      "blob": "fde3be7504f51c04223ddc0b092c56c7c8ed22de",
+      "sha256": "4935ab0405c5becf87441a8d1aa686cb49884738c4cd82cd3ba22b5d7551d09b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 18,
+          "text": "ИСТОЧНИК: docs/context/CONTEXT-POLICY.md@ac1e9dbe13f904384825e77754b3e397704c5145c200874fe91485251b433e4c §Матрица"
+        },
+        {
+          "line": 19,
+          "text": "ИСТОЧНИК: docs/context/CONTEXT-POLICY.md@ac1e9dbe13f904384825e77754b3e397704c5145c200874fe91485251b433e4c §Контракт"
+        },
+        {
+          "line": 20,
+          "text": "ИСТОЧНИК: docs/design/INDEX.md@c899954af253ea2dd3e80dc4d7a1793a10cbaf1a5db5d5a8bf6e8eb490855493 §Экраны"
+        },
+        {
+          "line": 21,
+          "text": "ИСТОЧНИК: docs/ux/05_Kompakt_D24/README_RU.md@684976725ed3bb507527092c0a22fbb6bfd2265cfa8eb86378927e55d8ee2c60 §ПОКРЫТИЕ"
+        },
+        {
+          "line": 22,
+          "text": "ИСТОЧНИК: docs/ux/05_Kompakt_D24/README_RU.md@684976725ed3bb507527092c0a22fbb6bfd2265cfa8eb86378927e55d8ee2c60 §ЗОНЫ"
+        },
+        {
+          "line": 53,
+          "text": "Инварианты (продуктовые требования; классы перечня 1–13 в скобках):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/153/1",
+      "commit": "bda15e0ee2c2adcb3e26645d56860c1f13f8954e",
+      "path": "contracts/153-nul-v-puti-istochnika.md",
+      "blob": "8f669ffc94b3cc6dd91f9b2999857f13a65e18ff",
+      "sha256": "05bdab451429c9a19d2f33c3e0baef50081545ca0fcbdc586abbfcf2b691c31f",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 34,
+          "text": "Исчерпывающий домен `sweep`: 37448 строк Σ^{1..5} = 26502 положительных + 6530 грамматических отказов (`/`-префикс либо `..`) + 4416 не-regular по построению (хвост `/` либо последний компонент `.`). Батарея сверяет эти четыре константы; положительные создаёт через `os.open` по сырой строке с realpath внутри R, при конфликте файл/каталог повторяет партию той же длины. Каждая партия — один sourceCanon через реальный CLI с проверкой rc 0, пустых stdout/stderr и `gate-observed`; при первом отказе печатает RED со stderr первого отвергнутого пути и останавливается. Остальные 14 клеток неизменны; `--seed` меняет только имя временного корня, не строки домена."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/154/2",
+      "commit": "a4869ca8fe2833475f307625957050048e323241",
+      "path": "contracts/154-schet-vyzovov-kritika.md",
+      "blob": "f5411e6921c4507841cdfe4b8cc43402982c61e5",
+      "sha256": "2e34d1a0d8991db269177135d1f2e4320286d0ebcf36e1714ea42a42d8e03ce8",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 21,
+          "text": "Измеренная боль: живой журнал станции `/home/harness/.local/state/dev-harness-sessions/c907157c/zamok/uchet.jsonl` на 2026-11-18 содержит START `critic|critic-sol` для dev-harness: 143 — 7, 149 — 9, 154 — 5, 193 — 6. Это журнал текущей станции, не вся история: для 143 HANDOFF/сверка ConsCrit143 фиксируют ≥21 исторического вызова. Действующий предел не останавливается дверью, а прежняя идея общего капа пять не представляет новый порядок и адресные решения."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/157/1",
+      "commit": "bb344b215f735411b41c350fd2f7f5dbdb15d15d",
+      "path": "contracts/157-spawn-guard-proektnye-sessii.md",
+      "blob": "440310bdde5419d2ee8759edae8e5ba9d5723f1b",
+      "sha256": "a6c070b52eb3d744d0c4d59e3c07fe48283731cbe1be2b889c3e6869becde780",
+      "zones": [
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/158/4",
+      "commit": "bcd5b796a1e9328ba9440b358ea1f7e0068d8fec",
+      "path": "contracts/158-ekrannyj-nabor.md",
+      "blob": "955a49e67fe4c23879a7a022d261d1cfa68de891",
+      "sha256": "29c3e5c53c49d899022c02040e65312202b9a0527c1f56a1ca88e4432f252ee1",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 43,
+          "text": "Инварианты:"
+        },
+        {
+          "line": 68,
+          "text": "8. Правило (И-5): samoopisanie.py — вывод согласован двумя мерами; в тексте этого контракта счётов клеток/стабов/носителей нет (grep по сигнатурам полей source.json)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/159/2",
+      "commit": "1a67dfb285494b9748ae548dfa1fcf9de816f9ee",
+      "path": "contracts/159-pustoj-produkt-krasnyj.md",
+      "blob": "bb850299fc7e10a7c727283ec9327bd3e8d0c30a",
+      "sha256": "d8bfec382288c4d12e2859fb6206fa353a20e1411f143565beba374050c291e7",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/163/1",
+      "commit": "81e8ff6333a4bca1767d0fe4057d0307d360d5bf",
+      "path": "contracts/163-revizija-ci-mob.md",
+      "blob": "b651af38c4776bd88cd8d595c1bf6771259aebd3",
+      "sha256": "ad8a0b36660b7aa2887cdc87d682fd3ccf1fdc85d7994e943e7759d01e9b458e",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 17,
+          "text": "Инварианты и порядок A–F (всё в одном окне интеграции; MiniMax — один implementer мобильного проекта; station v+1 — отдельные заморозки ДО опасного cutover):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/166/2",
+      "commit": "8cd1a1cd6e12ee6a35c64f2d4b1ce38894c07aae",
+      "path": "contracts/166-snyatie-ogranichitelya-modelej.md",
+      "blob": "bc82672ffc1e32ebd0a69e0b26a03d59b0fbf065",
+      "sha256": "a0c4ff2b459bcdf1481be428791948f50d3a47e8400692915ba13fbcd1aeceda",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 169,
+          "text": "Изменяющий `AGENTS.md` implementer-коммит несёт ДОСЛОВНО отдельной строкой в первой колонке тела:"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/167/2",
+      "commit": "587b04f787339a52a51ccba31844812f853dd7b7",
+      "path": "contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md",
+      "blob": "795c9fb5cd16eeb886f828ec27b7f51c1015e784",
+      "sha256": "9de883d00a52ecff34752de8756b25a8bae6223d2343e728f88fd9f66885c5c1",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/168/1",
+      "commit": "0c8abd952d27931e61cc4fcd2d22407b74df7f99",
+      "path": "contracts/168-izveshchenie-proektov-o-mekhanizmakh.md",
+      "blob": "76993d34734ce08cffc5ba87109b4dd76cb8e793",
+      "sha256": "8c0934ae6d599c88fc2c71d260766e4d19c24a3fe40e5baba685ee157a94902a",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/169/1",
+      "commit": "5d48155f2623b6f6cdc7b112fe42510c54f96b71",
+      "path": "contracts/169-model-trace-put-i-project-brief.md",
+      "blob": "d6326248e9299702b7d1f12ca32482055775f9e7",
+      "sha256": "89617edb08e6feee2a8c4eeaf30da88c7e326a396e36686e44923a302ee04ed7",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/170/1",
+      "commit": "272e756d84ed6fe71b44d6f62682c2de5d4ea761",
+      "path": "contracts/170-arch-component-brief-vhod-zadanija.md",
+      "blob": "e6ac50a0374bebb21193dd67540f48edad6a5ec1",
+      "sha256": "4c62e2c647f79d16503ae2e3cbb7035bec61356167e9e7007b8ff8e7e2b52ca5",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/171/3",
+      "commit": "56ddb28efb06e92f9f1ec77ecfef378d1de0580f",
+      "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md",
+      "blob": "ede19f1ccb25de7447502de5d0ffc4e62c01946b",
+      "sha256": "d632c50f98426846ef8717385f48c4ff2f24e33c0b939f9cf6c08298a35b2b51",
+      "zones": [
+        "ЗОНА implementer: scripts/lib_klass_nahodki.py scripts/pre_critic.sh scripts/pre_judge.sh scripts/zamok_predmeta.sh scripts/profile_resolver.sh ops/server/user/orch-tablo registry/harness-project.json roles/orchestrator.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/172/2",
+      "commit": "26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0",
+      "path": "contracts/172-predverie-sudejskoj-provodki.md",
+      "blob": "15310adc709209c222b51cb3a57149f341ddbc66",
+      "sha256": "d59d4a4397cded9320732ed041615bde1977756556224b5c4bd4bd846ec7aff9",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/173/1",
+      "commit": "06dd41c94bd423d79ea0c1c4339c446f092baf4b",
+      "path": "contracts/173-normalizaciya-imyon-modelej-sudi.md",
+      "blob": "d825acbab8f173c55b1f91e14f294b775c3c8ef4",
+      "sha256": "6e429249e18ff898c7901a3c7cc0fb1eb20f2aef93c426cf76a588813377fa9f",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/174/1",
+      "commit": "8ce8808a5f16ac1e0b47b87c04d72bfb58e0c898",
+      "path": "contracts/174-models-actual-session.md",
+      "blob": "fda551785d9abf3da687d6c86f99a042d399f7cf",
+      "sha256": "260cd262d31c47e99ada2c780ecae0de927ab29f991784409bd737452995d5fd",
+      "zones": [
+        "ЗОНА implementer: scripts/models_actual.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/175/3",
+      "commit": "0698aa18a5c70bd28380c1c99af6bd9dc2dec340",
+      "path": "contracts/175-tablo-bez-demo.md",
+      "blob": "5218c09faa478eb80e12e8b46804caae7cf47b8e",
+      "sha256": "c298accfc37661f6ebdbab4a84d095cabd61ff6f2f11507eab2930f381f6d49b",
+      "zones": [
+        "ЗОНА implementer: ops/server/user/orch-tablo ops/server/README.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 38,
+          "text": "8. **Конформные входы** — JSON `gh pr list` с `number`, `headRefName`, `title`, `updatedAt`, `statusCheckRollup`; возраст журнала — неотрицательное целое число секунд, включая границу окна и остаток :59; git-ответы — неизменённые ответы существующих зависимостей. Источники и repo — профильные данные 234. Ожидаемые строки, счёт и свежесть фиксируются в памяти проверяющего до субъекта. Валидный контрпример инвариантен к значениям номеров/названий/возрастов и расходится на конформном входе."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/177/1",
+      "commit": "3260ccdd6d45fd9270a3e51821268fa37468c8ab",
+      "path": "contracts/177-zones-proektnyj-reestr.md",
+      "blob": "c7713c86d80b6588a7c01d922aaa131e7c3760dd",
+      "sha256": "144f33d6e86d69bacadf0b0fdc39ec56f4b000df4d9828b64e6297997e8706bf",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/178/1",
+      "commit": "715dd615ee768d28ab695095da22ab6318c31ba5",
+      "path": "contracts/178-sigpipe-check-consumers.md",
+      "blob": "b81ebdd7ca7d562d6b08930f62a0b2c029ab30ea",
+      "sha256": "44d3d52b5f26cb2705690752d4f14f1adbc9f8352d43a00a640bcd90abf7486d",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/181/1",
+      "commit": "ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7",
+      "path": "contracts/181-remont-dverej-sdachi-done.md",
+      "blob": "24b326f46b6e641716f87392e21057e6a2ff51a1",
+      "sha256": "e3c8157eb0471579fbcdc602bece996ebc48a581e0b1b5eb48cb8d5809400af9",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 33,
+          "text": "Известные грабли: Н-39/А-38 — привязки обманок только кодом model.LINKS; Н-71 — зоны с живых frozen; Н-85 — записи абсолютными путями своей isolated-копии; 237 — постоянная батарея имеет собственный Git-мир, не future tags установки как оракул. Процессная рефлексия передаётся в SDACHA для записи оркестратором в main, не отдельным номером из wip."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/182/2",
+      "commit": "d7b18b463e77c5bb8c09ef31e4b613cc56b652ce",
+      "path": "contracts/182-plan-posle-perezapuska.md",
+      "blob": "aebf985ae463f8c9f15665872312f530f2513fa2",
+      "sha256": "a2a788401a6c2f36be01e4ef77728d2ef2e3653652a939197bb1c80a63a11c54",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/184/1",
+      "commit": "c3812a6e1534d2755635a9823cfc4584a6945202",
+      "path": "contracts/184-vneshnyaya-zamena-podkljucheniya-proekta.md",
+      "blob": "ae4ad828af6adbca6aee94aa905c64d3c001f764",
+      "sha256": "b25b8e938f2854910d4b2b952fe08b00c4d84a6c6efd32d84a0e7483397704c2",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/185/1",
+      "commit": "b95f2abf671e7bb5c1a34a1edc83d143f80d366d",
+      "path": "contracts/185-pre-judge-proektnyj-rezhim.md",
+      "blob": "7bf9dec84c2b0ef6a4f4af49b25dd66931b2993c",
+      "sha256": "af946d36a1ff1dac496b99b9ca2d373ba23e4714b417f8890de4bfec2bfbd8da",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/186/2",
+      "commit": "1b515ada88cdc7330b5be4c2b6fdf49829e90156",
+      "path": "contracts/186-hranitel-arhitektury.md",
+      "blob": "42c02f928d8303e95a7d818a680de61ea2c31da6",
+      "sha256": "7f115cea9099d2ee54aa03f43e556982265e91531a5f5d907f73f474d63e09c1",
+      "zones": [
+        "ЗОНА implementer: roles/architecture-steward.md config/agent_models.json .omp/agents/architecture-steward.md .omp/config.yml scripts/findings_status.py scripts/architecture_review.py scripts/merge_architecture_pr.sh scripts/check_architecture_pin.sh ops/server/root/systemd/orch-architecture.timer ops/server/root/orch-peak ops/server/install.sh ops/server/README.md roles/orchestrator.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/187/3",
+      "commit": "ac91200c8cbb46dcd4a5c5737a39857940bb348b",
+      "path": "contracts/187-arhitektura-v-processe.md",
+      "blob": "7835226181aa2badcf4776e64972588a4ef3a8a5",
+      "sha256": "245e96e1f9abc2979c1b264066713ab2122d64e1ff4e72386949b7fa5fcd32e5",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 43,
+          "text": "ИСТОЧНИК: `путь@sha256 §раздел` модели пока нельзя честно предъявить: `sourceCanon` не включает модель, `module.js` не несёт разделов. ОСТАТОЧНЫЙ РИСК (cognitive-only): человек неверно интерпретирует поле модели; ловец — critic и reviewer предмета 188 по exact pin и diff, не ложная ссылка на `module.js`."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/188/2",
+      "commit": "857d7b11dd443303441cf06fd6f773b9594372a1",
+      "path": "contracts/188-roli-po-arhitekture.md",
+      "blob": "0db470941511928c696805b15677cffec366aae6",
+      "sha256": "68b5931d4491fd16da1918679ad450b234048f63cb08a4503b821101109d1ae7",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 20,
+          "text": "Инварианты батареи (единый источник литералов не дублируется: координаты пары выводятся из строк implementer расширением получателя в коде пробы):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/189/1",
+      "commit": "b8d02f4997956bd75ecf70c9f5af1dc4fabfc278",
+      "path": "contracts/189-standartnye-validatory-i-kanon.md",
+      "blob": "f18d6f84d257a44dc6a07ba47100658f954ab38f",
+      "sha256": "3375b568d76b22bed955520ad99c52fb68339843ffa8be20b0fa5cfb942e8524",
+      "zones": [
+        "ЗОНА implementer: scripts/validate_std.sh scripts/validate_std_json.py scripts/check_canon_fragment.py ops/server/validators.tsv ops/server/install.sh ops/server/README.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 21,
+          "text": "Инварианты (грамматика и наблюдаемые rc; реализация — implementer):"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/190/1",
+      "commit": "b25edae81b4de1936f3c7f90717d7ea0f653f979",
+      "path": "contracts/190-zamer-svyazki.md",
+      "blob": "d3a20c8f581177514c3ad39b6a4b98bb216eee34",
+      "sha256": "ae0c7b2cc87725822f551a07b0ad252028a15314c40d676cfcf07ce43716a932",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 39,
+          "text": "8. Неконсистентная строка журнала (не JSON) пропускается без падения (клетка `nekonsistentnaja-stroka`); при rc 0 stderr несёт строку `просмотрено: записей_журналов=<N>` с N>0 — обход обязан печатать число просмотренного (клетка `stderr-prosmotreno`) и отказывать на нуле (rc 1 `ПУСТАЯ_ВЫБОРКА`)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/191/1",
+      "commit": "c3f1335a7ea99872b43705a778e67d5a6b736b6e",
+      "path": "contracts/191-forma-do-kritika.md",
+      "blob": "ab660e2933673750915ce6e388796f81ba1b0779",
+      "sha256": "1945776189bff55d7c5aae70a20da0ceff65def43a506d507950e4b465cfb154",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 27,
+          "text": "8. Привязки обманных реализаций к различающим входам — данными батареи (stabs.tsv), не прозой этого контракта (Н-39): контракт несёт инварианты и rc-команды."
+        },
+        {
+          "line": 43,
+          "text": "8. Дано: копия дерева, из которой удалён guard-файл батареи. Когда bash scripts/check_provodka.sh <копия> contracts/191-forma-do-kritika.md. Тогда rc 1 с фразой «проводка: guard-файл не существует» — негативный контроль: отсутствие канала не зелёное."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/192/1",
+      "commit": "2209698f861714e562afcbd793d2688de51d1861",
+      "path": "contracts/192-normy-roley-svyazki.md",
+      "blob": "b1a5b57d522dc35657fd166fe8a25a8263d2910d",
+      "sha256": "10cc5e25698c25cc06bc6c15d5650e53bfd587a09ae86d6270605340dcecb708",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 23,
+          "text": "Инварианты:"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/193/3",
+      "commit": "f059ac84873eec9580359912978fa5792b349994",
+      "path": "contracts/193-svyazka-sdatochnyj-list.md",
+      "blob": "7761b9cd9f03ec68d9571794fdf29aec247b17a3",
+      "sha256": "068efb528daf95a66384a7f2f08edac08bfcc25fce120ff59cf03307df2362a7",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 303,
+          "text": "8. Правило (проектная ось пути вердикта И7, v+1; слово владельца"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/195/1",
+      "commit": "464e9e4d8514dc50626c531d37b68049b812da51",
+      "path": "contracts/195-potrebiteli-116-okno-pr-sliyanij.md",
+      "blob": "a1fece736901055cc4eb5cb1a4aa05fa071a63ca",
+      "sha256": "7a7f2d0c3c7dced1ce8e3e2f493050370c7bafdb2b3d9a92dbc135cb82f18fe4",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 212,
+          "text": "Игрушки: N=100 `contracts/100-n.md`, окно"
+        },
+        {
+          "line": 223,
+          "text": "И живой M=200 зонит ту же пару, коммит в обоих диапазонах, без пробы → rc 1"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/196/1",
+      "commit": "c0ec72e343fdbfdefadb3a8b9614966aaf619999",
+      "path": "contracts/196-lokalnye-artefakty-ci-stanciya.md",
+      "blob": "0bf21445390f4e4d97e83d067e710740442495e9",
+      "sha256": "bdfd4b07d914daf1eacd2c8c79c610716391d909d21558e9b370ea9f5908a08a",
+      "zones": [
+        "ЗОНА implementer: ops/server/root/ci-artifacts-clean ops/server/root/systemd/ci-artifacts-clean.service ops/server/root/systemd/ci-artifacts-clean.timer ops/server/root/gh-runner-complior-ci-artifacts.conf ops/server/install.sh ops/server/README.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 27,
+          "text": "Инварианты (грамматика и наблюдаемые rc; реализация — implementer; фразы отказов исполнительная модель и реализация несут ПОБАЙТОВО):"
+        },
+        {
+          "line": 30,
+          "text": "2. **Грамматика значений ДО файловых операций** (замкнутые алфавиты, норма 041): срок — только цифры, значение ≥1, иначе rc 1 `ОТКАЗ: срок не целое ≥1: <значение>`; имя репо — `^[A-Za-z0-9][A-Za-z0-9._-]*$` И литерально не `.` и не `..` и без `/`, иначе rc 1 `ОТКАЗ: недопустимое имя репо: <имя>`; оба отказа приходят ДО какого-либо обращения к файловой системе (мир клетки traversal-repo-refused остаётся нетронутым целиком, включая валидные старые прогоны)."
+        },
+        {
+          "line": 36,
+          "text": "8. **Юниты**: `ci-artifacts-clean.service` — `[Service] Type=oneshot`, `ExecStart=/usr/local/sbin/ci-artifacts-clean`; `ci-artifacts-clean.timer` — `[Timer] OnCalendar=*-*-* 04:30:00 Asia/Singapore`, `Persistent=true`, `[Install] WantedBy=timers.target`. Persistent обязателен: пропущенная за простоем станции чистка навёрстывается при старте (квота/диск не копятся молча). Служба исполняется root-средой systemd без `HOME` (грабель Н-217): чистильщик не обращается к `HOME` ни в одной ветке."
+        },
+        {
+          "line": 109,
+          "text": "Известное нарушение предъявленной реализации остаётся дефектом и за пределами области. Прежние границы по квоте диска, конкурентной записи, hardlink и бэк-раннерам (НЕ ЗАЩИЩАЕТ выше) не пересматриваются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/197/4",
+      "commit": "d0ca56b83355128028c78b29b705c15d397ee93e",
+      "path": "contracts/197-mob-ci-artefakty-lokalno.md",
+      "blob": "54be75d1326ec246ea129590070bcb129ea31002",
+      "sha256": "74cbab78d6eaf5f597144216e28131f24a1b4578b8e742354badd888128487bc",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 57,
+          "text": "8. **И-8 полная форма носителей, исполнимость и замкнутый инвентарь.** Run-текст носителя — ЗАМКНУТАЯ ГРАММАТИКА БЕЛОГО СПИСКА (арбитраж Arb197V1, РЕШЕНИЯ 1–2): кандидат обнаруживается по ЛИТЕРАЛЬНОМУ имени lane (`ci:artefakt-zapis`/`ci:artefakt-chtenie`) в run-тексте шага — ДО и БЕЗ какого-либо shell-разбора, неудача разбора не делает шаг «не-носителем»; весь текст кандидата обязан совпасть с одной из трёх измеренных форм (разложение 11+1+5 на модели): L — одна строка вызова; S+L — строка `set -euo pipefail`, затем L; P+L+Q — APK-блок: фиксированный префикс P (set, проверки IMJA_ARTEFAKTA/ZHELANYJ_DIGEST, подготовка apk-build), затем L, фиксированный суффикс Q (проверка файла, вычисление и сравнение digest, mkdir, cp) — управляющие конструкции допустимы только в фиксированных P/Q с этим содержимым. L — закрытая форма И-2 с ПОЛНЫМ потреблением аргументов: `npm run <lane> -- <ключ> <значение>…`, пары без хвостов и повторов, ключи из замкнутого набора `{--imja,--chto,--shablon,--kuda,--run-id,--run-attempt}`; значения — литерал, `'…'`, `\"…\"` из литеральных кусков, кавычных env-ссылок `$NAME` и подстановок `${{ … }}`; обратная косая черта и shell-метасимволы в алфавит не входят. Иное → `FORMA_NOSITELJA_VNE_GRAMMATIKI` (g01): композиция операторов у вызова (включая экранированную кавычку `test \\\" = x && npm run …` и перенос после оператора), субшелл/группа/if-обёртка/подстановка `$(…)`, фон `&`, инверсия `!`, вариант `set` без `-e`, посторонняя команда-спутник, lane-имя в echo/heredoc — исполненной операцией не считаются (fail-closed: семантические клетки такой шаг не видят, инвентарь i02 текстом-призраком не закрывается). Носитель не может быть тождественно неисполним и не может подавлять свой провал (i01): поле `if:` шага — замкнутый набор канона `{отсутствует, always(), success()}`; `if: false`/`${{ false }}` → `NOSITEL_NEISPOLNIM`, прочее условие → `USLOVIE_VNE_KANONA`; `continue-on-error` на шаге носителя, на его job'е и в его `strategy` → `PROVALY_PODAVLENY`; константная ложь в `if:` job'а носителя (Yaml-булево `false`, текстовые формы, замаскированная `${{ !always() }}`) → `JOB_NOSITELJA_OTKLJUCHEN` — структурные job-условия вне замкнутого списка константной лжи не судятся (канон needs/matrix — предмет 143). Инвентарь имён предмета замкнут (i02): пять категорий (APK сборки `apk-*`, selection.json `selection`, доказательства экранов `maestro*`, child-evidence `screen-evidence-*`, маркер полной регрессии `regression-marker`) обязаны иметь писателя (`KATEGORIJA_BEZ_PISATELJA`), посторонний писатель вне категорий красен (`POSTORONNIJ_PISATEL`), потребляемые категории (APK, child-evidence) обязаны иметь читателя в workflow (`KATEGORIJA_BEZ_CHITATELJA` — молчаливая потеря видима; терминальные читает ops/server, предмет 196). Клетка краснеет, когда операция ОТСУТСТВУЕТ или НЕИСПОЛНИМА, а не когда в файле есть текст."
+        },
+        {
+          "line": 83,
+          "text": "8. Правило (шов 143, замороженные нормы п.1): дано станция с клоном продукта, содержащим fda1fc8, и пины `source.json`; когда `bash fixtures/workshop_project/mob_ci_artifacts_local_197/sverka_inventarja_143.sh до` (без аргументов — то же состояние); тогда rc 0: до батарей оригинальные байты агрегата по `agregat_143.commit/put` сверены с тем же sha256 и побайтно с поставляемым снимком, 197 зелёна 29/29, ровно шесть поимённых красных закреплённой батареи 143 совпали с оракулом, снятым в память до прогона. Когда `bash fixtures/workshop_project/mob_ci_artifacts_local_197/sverka_inventarja_143.sh после --ref <кандидат-143>` либо `после --dir <каталог-батареи-143>`; тогда rc 0 `ИНВЕНТАРЬ_143_НОЛЬ_КРАСНЫХ` (ноль красных), 197 зелёна 29/29; после freeze повторить `после --ref frozen/contracts/143/5` (либо фактический новый frozen 143) и записать ref/commit/tree, rc в карточке ленда. Негативная пара: старый commit в режиме после, лишние/оставшиеся красные либо красная 197 → rc 1 с именованной причиной; после без источника, отсутствие клона продукта/закреплённого коммита, несовпадение tree либо sha базового mobile.yml, отсутствие/порча снимка или несовпадение с оригиналом → именованный rc 2, без молчаливого выбора соседней батареи. Проверка двух состояний и негативных клеток: `bash fixtures/workshop_project/mob_ci_artifacts_local_197/proverka_sverki_143.sh --ref <кандидат-143>` → rc 0."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/198/1",
+      "commit": "c2d63cb9f78f48c311d190b3fdcb7af8598c20bb",
+      "path": "contracts/198-modeli-tolko-v-reestre.md",
+      "blob": "1c4f26f700e11c469fe7fde47a0f64a0c389605b",
+      "sha256": "5b10df82b685c9e864833e5f3a1767d5cde73dee8f93b4e79fc1ddc288b2fbec",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 166,
+          "text": "8. **Уже начатое** (сверено по живым PR 2026-11-16, правка по совету 2"
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/199/1",
+      "commit": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb",
+      "path": "contracts/199-sol-v-izolyacii.md",
+      "blob": "601964ca1d188779a67cc8dd7e03aa65cad6ce15",
+      "sha256": "f6541a1564a77cb7db6037890755b8610497479a9b4a1bdbc8f670cce5e29186",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/privjazka_sdachi.sh .omp/extensions/spawn-guard.ts scripts/spawn_agent.sh roles/orchestrator.md ops/server/README.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/200/1",
+      "commit": "97eb6ed852f408136e95c6a7929ae9c28567dfb1",
+      "path": "contracts/200-okno-zamorozki-check-contract-frozen.md",
+      "blob": "11fe7e4211e872aa62d79dfd3e767d3ad9d1a472",
+      "sha256": "6e2b46fb06df6c53fc9c489caef523e2aebc6690b8c1f6cc1c2bec3f266f5b3c",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/201/2",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/201-done-dver-soderzhatelnaja-sverka.md",
+      "blob": "ba628aff3e4649e90e6b686bdedc899b5adb546d",
+      "sha256": "b2ff1b96ae2aa389718c21ac7d6f992282fbb7bd8d3d4848ee7c4c3dc81e51e1",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/203/1",
+      "commit": "28e47b0e1d97b50ce326614b69923bb3b4563591",
+      "path": "contracts/203-dver-brifa-arhitektury.md",
+      "blob": "e562a7bc725e330caaf7276b9d6695d8c5a79fc6",
+      "sha256": "bfcf6b5e5817a8c33e6c8b9a300882771fb1c3cb989019247c037c504362c75b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/204/1",
+      "commit": "fd294feda1b08c36d08f90dd3b2d50e3f083d445",
+      "path": "contracts/204-karta-vyzova-po-faze.md",
+      "blob": "9288a6cd6979733546fade0d02efbc64445ac0b9",
+      "sha256": "73891a703bfcd8a3905cd74915e38fd62e19ee32d26209ba972ce72ad7bf7a1c",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 69,
+          "text": "8. Дано: реализация implementer; когда: `bash fixtures/workshop_project/karta_vyzova_204/red_karta_vyzova_204.sh --repo .`; тогда: rc 0, KRASNYE=0; это обязательная послеремонтная приёмка и команда нового CI self-test. Имитация усечения различается от ремонта: та же батарея --repo против lib с выводом фазы первой цифрой даёт rc 1, KLETKI=22 ZELENYE=20 KRASNYE=2 (v10-otdelno-ot-v1, v11-otdelno-ot-v1), ссылка своей многозначной фазы остаётся зелёной (замер пачки). Артефакты 197 не переписываются, регрессия пункта 4 зелена."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/205/1",
+      "commit": "1873075ec47cd79a03634ca0aa4af7e78215940b",
+      "path": "contracts/205-provodka-gate-profilja.md",
+      "blob": "1611e4d0481b2b8056d58c93e7dea79de9aff655",
+      "sha256": "2393470c041e08fa77fa321f3937070efeff78174b76e7074030fdea5ea763d4",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 67,
+          "text": "8. Дано: реализация implementer (перенос блока модели в `scripts/check_provodka.sh`); когда: `bash fixtures/workshop_project/provodka_gate_205/red_provodka_gate_205.sh --repo .`; тогда: rc 0, `KRASNYE=0`; это обязательная послеремонтная приёмка и команда нового CI self-test. Дверь после переноса байт-в-байт содержит блок модели (diff модели и двери — только шапка-комментарий блока, как в п. «Существующее»)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/206/1",
+      "commit": "6e82cf0560b5f2a61da356903edb407be90b1259",
+      "path": "contracts/206-sreda-sudji.md",
+      "blob": "7b89189a2825e7a32618e643cc67b9abb09599bc",
+      "sha256": "255a1af40b07dd75b349711868444716782b81c9d2c20d1768fe86b0457a740f",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/207/1",
+      "commit": "f3693b9d9e59ad1bbabb17ae1b36bd85d26446d7",
+      "path": "contracts/207-check-zones-incr-odin-sud-okna.md",
+      "blob": "1e7ce3f290dd8ceed5a5220202c5ee92fe195f3e",
+      "sha256": "88e09f0e1ac3e65ac7c25c64ec242aa85cc938b0a79b927db817e11be2d36fcb",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 10,
+          "text": "Измерено Diag083 (implementer-glm, носитель 187, 22.11 13:20): `bash scripts/check_zones.sh --incr` на окне PR #1219/#1231 (22–26 коммитов, 605 путей `fixtures/workshop_project/odin_agent_140/…`; форма CI: HEAD=head PR, HEAD~1=merge-base) завершается rc 0 за 662–703 с на этом сервере при `timeout 300` клетки И0б батареи 083 → rc 124, красный `obshchij` у PR. Причина по коду: `--incr` сужает только диапазон коммитов (scripts/check_zones.sh:687-690), а суд окна повторяется на КАЖДЫЙ контракт с зонами (:677 × :1035, :1041) — в объединении 181 контракт с зонами; множество зон автора (`mine`, :1051) от контракта не зависит, и на каждый путь линейно читается объединение зон (:1597-1602). Формула замера: `T ≈ 42 с + Σ_коммитов N_zone(автор) × (22–30 мс + 5.0 мс × путей)`; what-if «судить окно один раз» — 30.0 с, rc 0."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/208/1",
+      "commit": "03ffef9eacf1ce17482cd1448d18e410e02eb02b",
+      "path": "contracts/208-zamok-object-predok.md",
+      "blob": "38743e669b06ace031a7cf2850f51b03441fd233",
+      "sha256": "5748be12ee06a6f1d9bd5c9b854fae3b3c88c046c632644955f62aa6c1fb6b68",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/209/1",
+      "commit": "71cf86c6fb6ae5420e04296b355b651ae3a266fb",
+      "path": "contracts/209-zasev-trassy-proekta.md",
+      "blob": "4c7a296507620e2e7cb71d347e5b6c91bcb884d3",
+      "sha256": "af26efe421b0130dda0c94156e314b846beace94a2eff14f8e36ba38484eb364",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/210/1",
+      "commit": "95aeaf386ec9b28022139d4f2ca893526cac4a25",
+      "path": "contracts/210-charter-tekst-do-tega.md",
+      "blob": "9c46a64a358109d26aa64798472fb3068135f762",
+      "sha256": "752a0a7d1f17824081f4dc5a10e68f8d02b3f3fcef7d2a0772936d124be0258d",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/211/1",
+      "commit": "22ecc955c7aecca3fcd26700c6bc3299dcb881c3",
+      "path": "contracts/211-d52-bootstrap-sudej.md",
+      "blob": "788a2b7b27d32f0ddb595a1839cba34f90a1d30c",
+      "sha256": "5a0cb8b30aaf2ea0296db3a6f85f9eca459140a8e18d2bf79c4fcd0ae27c7fed",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 42,
+          "text": "8. **Регресс двери A2/208**: входы вне дельты D64 — без изменений: резолвер `--object/--snapshot/--peredat`, D9 (предковость/публикация/merge-порядок), D11 (SANKCIJA полного адреса), грамматики события/пина, отказы реального вреда, предупреждения v8, учёт START/RELEASE, профиль/пауза (v9–v13); семьи 140 (244/0), 167, 208 (35/0) и профиль гигиены (4/4) зелены до и после реализации (механический якорь регресса). Эталон — дверь базы плюс только дельта D64: семья 208 зелена против МОДЕЛИ как субъекта (`--sosed-208`, `SUBJEKT 208: KLETKI 35 KRASNYH 0`); откат исправления 208 Б-1 (`verdikt_put`) режим различает (`--negativ-208`: rc 0, `NEGATIV 208: KLETKI 35 KRASNYH 2` — ровно r31/r32)."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/212/1",
+      "commit": "0868aacc6dba067025f8481083c0f76c80ad4772",
+      "path": "contracts/212-replace-posle-lenda.md",
+      "blob": "c9eca184e11275b1b93675b988b9add795367a1b",
+      "sha256": "4f423a87c6cc3ae8cf2b88d6e7863e54351ca7f66e692442a566235d01e6c08a",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 38,
+          "text": "8. Успех: rc 0, stdout ровно `REPLACED nnn=<NNN> old=<40hex> new=<40hex> commit=<40hex>\\n`. Stderr сохраняет вывод штатного хука, не подавляется. Отказ предмета — stderr `ОТКАЗ: <причина>\\n`, rc 1; недоступность инструмента проверки — rc 2. Скрипт не пушит, не двигает теги, не создаёт PR, не ослабляет first-parent признание."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/215/2",
+      "commit": "7719e51c01837082dcf17d1681abb78de18b1c2a",
+      "path": "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md",
+      "blob": "556442f2972cb078078419ac2739316b8bc334bc",
+      "sha256": "e3016c78d7e9f646e97282fced2a3839a3b368cc0e905f74fee82526b5e295ca",
+      "zones": [
+        "ЗОНА implementer: .omp/extensions/fallback-route.ts scripts/models_actual.sh"
+      ],
+      "clauses": [
+        {
+          "line": 48,
+          "text": "И1. Закрытый список сигналов в **errorMessage** assistant-message со stopReason=error (регистр значим):"
+        },
+        {
+          "line": 56,
+          "text": "И2. Обязательны modelRole сессии, autoFallback===true в установленном реестре и присутствующий session_init.retryFallback.chain. Цель — selector объявленного fallback этого тира, находящийся в этой цепочке; провайдер цели отличается от провайдера отказавшей модели. Нет цепочки/autoFallback/разрешённой цели — нет нового хода и падения расширения; исходный отказ сохраняется. Конфиг сейчас объявляет одну запасную: никаких придуманных третьих моделей и возврата к примарию. Проверка: `--model` rc 0; ошибочные допустимые формы различает `--stabs` rc 0."
+        },
+        {
+          "line": 58,
+          "text": "И3. Переход конечен в пределах сессии и остаётся на запасной без временного provider-cooldown: успешный F продолжает исходное задание, повторный содержимый отказ F завершает его исходной ошибкой и записью причины CONTENT_FALLBACK_EXHAUSTED. При обоих содержимых отказах в стенде — не более двух агентских HTTP-запросов ребёнка; timeout не считается предметным отказом. Содержимое одной задачи не влияет на спавн другой, даже того же тира/провайдера. Проверка: `--model` и `--stabs` rc 0."
+        },
+        {
+          "line": 60,
+          "text": "И4. Здоровый примарий, другая ошибка, 5xx и 429 с ожиданием ≤300000 не получают дополнительного переключения от 215. Штатные повторы/фолбэк omp для других ошибок не отменяются. Для изоляции 215 стенд ограничивает native fallback классом usage-limit; native транспортные повторы 5xx/429 не называются циклом расширения. Квотный маршрут 129 остаётся отдельным, с прежним сроком и общим процессным состоянием. Проверка: `--model` rc 0 и `--sosed` rc 0; после реализации также исходная команда батареи 129 rc 0."
+        },
+        {
+          "line": 62,
+          "text": "И5. После подтверждённого setModel расширение записывает customType=fallback-route-215, data.reason=CONTENT_FALLBACK_SWITCH, data.from/data.target (полные selector) и data.modelChangeId (id настоящего model_change этой сессии). Native модель-факт не редактируется. models_actual.sh в TSV помечает именно этот model_change как denied только при буквальном совпадении id и target с парной квитанцией; нет квитанции, чужой id/target или другая reason — обычный native статус остаётся обычным. Прежний native true остаётся denied. Нельзя добавлять фиктивный model_change по одному намерению, объявлять все смены fallback или брать selector из текста ответа модели. Проверка: `--model --case trace` rc 0; `--repo . --case trace` до реализации rc 1, после rc 0. Свидетельство находится внутри доверенной JSONL-зоны 028/104, не является новой аутентификацией этой зоны."
+        },
+        {
+          "line": 64,
+          "text": "И6. Обычная проекция TSV сохраняет три поля, bind — те же поля плюс session/OBJECT. Материализатор и проверка судьи не ослабляются, формат generated config не меняется. Существующие native записи без новых квитанций дают прежние байты. Проверка: trace-клетка сравнивает полные байты stdout для парной/отсутствующей/чужой квитанции в обоих режимах; `--model` rc 0. При реализации также `bash fixtures/_krasnye_104.sh` и `bash fixtures/workshop_project/sud_model_173/red_sud_model_173.sh` rc 0 в согласованной с 222 редакции."
+        },
+        {
+          "line": 70,
+          "text": "Имена клеток, мутации, адресные предъявления и их census — код probe215.py, source.json генерируется из него; контракт не утверждает пары обманки и ветви. Модель — контроль достижимости шва, НЕ эталон побайтного переноса в production. Ожидания исхода/selector/TSV сняты в память до запуска субъекта. Парное ожидание trace выводится из настоящего model_change сессии — последняя native-запись смены модели, чья модель обязана совпасть с фактическим selector завершения ребёнка по журналу провайдера, — и никогда из полей самого квитка; клетка trace в `--repo` гоняет субъект-расширение (квиток пишет субъект) с субъект-проекцией TSV, в `--model` — честную модель с честной проекцией. Журнал запросов провайдера и собственный маркер задания независимы от subject-файлов; родительский task-result судит существующий адаптер 129. Файлы сессий детей выбираются по маркеру session_init.task, не по id задачи omp."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/217/2",
+      "commit": "71a4796f83236014d2261dce93bbdcb5967be018",
+      "path": "contracts/217-incr-pustoe-okno.md",
+      "blob": "169b0f2a0c28ef5a73c8af654c4a53e345497797",
+      "sha256": "69764afe43db7fc75b2dfeb8fc2a8cceac219038fea8f06476870b8ca34cab75",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/218/1",
+      "commit": "b3333704e7c704176b56ba2fb19f082796b1d763",
+      "path": "contracts/218-okno-frozen-v-pr.md",
+      "blob": "6002bdd79e1afb8d5dd7ecc38f6a4a2bb0b6bec9",
+      "sha256": "e06d073819ba59af1154ea97b0044d1bfb17aadf002b3e1a8d43571757ad16e9",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 13,
+          "text": "Измерения затравки: #1284 цепляет merge-коммиты main через first-parent окно frozen/148/5..HEAD; #1306 снят до влива 205 и после publish frozen/205/1 судится за старый черновик 205. Цена 23.11 — ≈15 пересборок носителей и ≈10 повторных CI за сутки. Owner-PR 24.11: 15 закрытых при 5 влитых; update-branch принёс неразрешённые уставные коммиты main и чужой check:charter краснит PR. Это факты переданного замера, не повторно выполненный сбор статистики."
+        },
+        {
+          "line": 38,
+          "text": "И1. Оба CLI принимают --pr и выбирают тот же режим при GITHUB_EVENT_NAME=pull_request. Имя owner/*, wip/* или detached HEAD не меняет решения. Push/локальный вызов без --pr сохраняют прежний режим, включая --oracle/--incr и CHARTER_LIB. CI передаёт доверенное событие; HEAD — head PR, не синтетический merge-ref."
+        },
+        {
+          "line": 40,
+          "text": "И2. До сужения однократно фиксируются HEAD, refs/remotes/origin/main и единственная merge-base. Origin/main должен буквально совпадать SHA с refs/heads/main живого настроенного origin (ls-remote); произвольного аргумента --base нет. Shallow — rc 1 PR_WINDOW_SHALLOW; отсутствующий origin/main — PR_WINDOW_BASE_MISSING; несоответствие живому origin — PR_WINDOW_BASE_UNTRUSTED; недоступный origin — PR_WINDOW_ORIGIN_UNAVAILABLE; несвязанность/неоднозначность — PR_WINDOW_BASE_UNRELATED/PR_WINDOW_BASE_AMBIGUOUS. Ошибки чтения истории/дельты/области — именованный отказ rc 1, никогда пустое зелёное. Подмена самого настроенного origin вне доверенной CI-среды не удостоверяется этой проверкой."
+        },
+        {
+          "line": 42,
+          "text": "И3. История PR = все достижимые из зафиксированного HEAD коммиты, недостижимые из main, включая не-main боковые коммиты. Это не first-parent и не список только последних коммитов. Обычный коммит сравнивается с его родителем; новый эффект merge — combined-дельта ко всем родителям. Own evil merge судится; импорт main не судится как собственная правка. Собственное нарушение до update-branch и собственная правка с revert не амнистируются. Вне PR первый-родитель суд 019/200 сохраняется."
+        },
+        {
+          "line": 44,
+          "text": "И4. Frozen-область PR — затронутые собственной историей plans/contracts, артефакты затронутых critic-вердиктов и заморозок, чей коммит-основание сам принадлежит собственному окну. Нетронутый старый черновик на отстающей ветке не сверяется с поздним тегом соседнего main. Собственная правка frozen без новой заморозки/действующего предстоящего v+1 — rc 1 с прежней причиной; все версии, аннотированность, accept, hold/CI-консистентность и разрешения в собственной области сохраняются. Носители предстоящего v+1 выбираются из собственного окна, не из импортированной main-истории. Собственная правка/удаление не исчезает из области только из-за отсутствия пути на HEAD."
+        },
+        {
+          "line": 46,
+          "text": "И5. Устав судится теми же библиотечными предикатами, с прежней per-document первой заморозкой и разрешением того же коммита. Owner-PR + update-branch поверх main с неразрешённым уставным коммитом — rc 0, если собственных нарушений нет. Та же ветка с собственной правкой устава без РАЗРЕШИЛ — rc 1 «без разрешения владельца»; парная разрешённая собственная правка — rc 0. Наличие разрешения на одном пути не оправдывает другой. Освобождение 210 не расширяется и не заменяется всеобщей merge-амнистией."
+        },
+        {
+          "line": 48,
+          "text": "И6. Влив соседнего PR/публикация его тега не краснит прежний HEAD второго PR, если второй не менял соответствующий артефакт; пересборка второго не требуется для этих двух проверок. Без frozen-правок суд зависит от собственных коммитов/их дельты, а не от числа исторических main-коммитов: O(коммитов ветки) по предметному обходу. Метаданные реестра/проверка предковости — отдельная необходимая разведка, не повторный суд истории. Неограниченный git log/rev-list истории для PR запрещён. Параметризованные размеры миров/срок пробы читаются из source.json; производственного лимита окна нет."
+        },
+        {
+          "line": 50,
+          "text": "И7. PR проверяет всё собственное окно независимо от восстановленного --incr-кеша, в том числе cache=HEAD; PR не продвигает и не перезаписывает этот кеш как доказательство полного исторического суда. Fast/oracle в PR дают одинаковые решения. Вне PR пустое окно 217, full-fallback 083, кеш/маркеры/потоки остаются прежними. Проверка не меняет HEAD, индекс и отслеживаемые файлы. PR stderr несёт самостоятельную строку `pr: <имя-чека> main=<SHA> base=<SHA> head=<SHA>`; stdout пуст. Это свидетельство выбора режима, не самостоятельный оракул границы."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/219/1",
+      "commit": "37c1b897ef229cac61f1cf50697ae923a860f78b",
+      "path": "contracts/219-uchetnye-puti-ci-klass.md",
+      "blob": "c1544b094b9b4dcfe284752e74058a7048015dd5",
+      "sha256": "2c9e273807e9d78af20193a2f235ed22d5f386831a5b5066841b974db64fb80f",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 52,
+          "text": "И1. U = прежнее множество 087 плюс строки model/uchet.tsv, без дублей, удаления старых или неименованных расширений. Порядок строк несущественен. Правки add/edit/delete только включённых данных дают rc 0 и ровно uchet + LF; hash совпадает с независимым H. Проверка: W --model (после реализации W --repo .), rc 0."
+        },
+        {
+          "line": 54,
+          "text": "И2. Код + место, изменение режима кода, соседний путь/вложенный одноимённый файл и registry-файл с исполняемой политикой дают rc 0 и ровно kod + LF; risk-legacy и dostavki сохраняют кодовость. Проверка: та же команда, rc 0."
+        },
+        {
+          "line": 56,
+          "text": "И3. Добавление/удаление/подмена строки uchet меняет кодовый хеш: klass=kod даже при одновременной правке исключаемого пути. Строка, покрывающая любой путь PROTECT точно либо родительским каталогом, даёт hash rc 1, пустой stdout и штатный полный диагноз «накрывает машину классификатора». Это разные наблюдения; редактирование списка само по себе не должно объявляться ошибкой parse_uchet. Проверка: W --model / W --repo ., rc 0."
+        },
+        {
+          "line": 58,
+          "text": "И4. Strip с заранее снятым честным H удаляет включённые данные, сохраняет байты всего кодового остатка и HEAD. Сам список и механизм остаются кодом. Проверка: та же команда, rc 0; ложный H и грязь продолжают судиться прежней 087."
+        },
+        {
+          "line": 60,
+          "text": "И5. Мигрированная полная матрица 087, её стаб-пак, gen_ci_steps --check и check_provodka для 219 зелены. Все прежние клетки сохраняются; А8 ожидает явное расширение, не ослабляется до subset/любого набора. Проверка: W --model --compat (после реализации W --repo . --compat), rc 0. Ни веса/lane 114, ни алгоритмы классификатора/дверей не меняются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/221/1",
+      "commit": "67288e882139c2bf261ea593d903578d664f7792",
+      "path": "contracts/221-mint-line-proekt.md",
+      "blob": "90979c3e7f64d9c0038c956a1a66ec56f451bd33",
+      "sha256": "e3b9eee3e355d963ddfd0157d22a08a19834f370558ff5e5ad5cbab4debd2c9c",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/222/1",
+      "commit": "244370cb4fd21c849bbf0396561b83cb931e73c4",
+      "path": "contracts/222-sudja-ljubaja-model.md",
+      "blob": "348c38f8d36b00d278a762c454b2c9a82b23c71a",
+      "sha256": "b4633b01b3653c015d58fce19d2737ff2d9ce19db5bc0012563108673bc59b7b",
+      "zones": [
+        "ЗОНА implementer: scripts/check_sud_model.sh scripts/judge_gate.sh scripts/roles.ts scripts/check_fork_route.sh fixtures/zashchita_main_104/ fixtures/workshop_project/sud_model_173/ fixtures/workshop_project/modeli_tolko_v_reestre_198/ fixtures/check_fork_route/ roles/critic.md roles/critic-sol.md roles/arbiter.md roles/consultant.md roles/orchestrator.md .omp/agents/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 73,
+          "text": "И1. Любая модель реестра — для любой роли: основная, запасная per-call, модель другого тира/семейства и модель автора. `--spawn` проверяет объявленность, но не равенство основной. Все эти положительные входы дают rc 0; без agent, вне алфавита роли и без конфига — отказ. Selector, являющийся подстрокой объявленного, но не равный ему (и не bare/full-эквивалент 173), не объявлен: `--spawn` — rc 1 «модель не объявлена», `--assigned-model` — rc 2 «назначенная модель не объявлена». Команда семейства `--repo .`, после реализации rc 0."
+        },
+        {
+          "line": 75,
+          "text": "И2. Факт сверяется с назначением, НЕ с брендом. Обычный факт≠назначение, per-call факт≠переданное назначение (в том числе отличие только суффиксом effort/route — усечением или расширением), чужие session/OBJECT (в том числе `-` в пятом поле при переданном --object: трасса непривязанной сессии не об объекте суда), отсутствие трассы и вторая неверная строка — отказ до append; честные следы дают ровно одну verdict-строку. denied сверяется с объявленным fallback тира, не с произвольной объявленной моделью: rc 1 «фолбэк вне списка тира». Команда семейства `--repo .`, после реализации rc 0; реестр обманных вариантов исполняется режимом `--stabs`, rc 0."
+        },
+        {
+          "line": 77,
+          "text": "И3. Единый источник: поменять только значение одной записи models в изолированном мире и вызвать реальный gen-harness → каждый tier, каждый generated agent, resolver каждой роли и явный --model orchestrator/consultant в exec следуют записи; generator --check rc 0. Старый fixed-selector даёт расхождение. Команда семейства `--model --case single-config-line`, rc 0; launcher-клетки входят в полный режим."
+        },
+        {
+          "line": 79,
+          "text": "И4. Сохраняются пятиколоночная привязка и три поля --tsv, обязательная модель-факт в вердикте/ответе, обязательные agent и алфавит из УСТАНОВКИ. Равенство моделей не доказывает равенство акторов; запреты самосуда и совмещения одним актором остаются существующими нормами ролей, без нового механизма идентичности в 222. Команда семейства `--repo .`, после реализации rc 0."
+        },
+        {
+          "line": 81,
+          "text": "И5. Соседняя семья frozen 198 после реализации зелёна: `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --repo .`, `--model`, `--stabs` — каждая rc 0. Перепиниваются ровно четыре клетки из «Существующее» тем же коммитом, что меняет дверь: объявленная в реестре модель (запасная тира, primary другого судьи, устаревшая после перестановки реестра) на `--spawn` — rc 0; не объявленная в реестре — rc 1 «модель не объявлена»; устаревшая модель как факт allowed в трассе после перестановки — rc 1 «вердикт не материализуется». Дверь остаётся одним файлом bash (миры 198 копируют только scripts/check_sud_model.sh), не зовёт jq, не называет файл реестра, получает назначения и объявленность только от roles.ts, сохраняет сообщения «СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт … материализуется» и «фолбэк вне списка тира». Команда семейства 222: `--model --case sosed-198-door-cells`, rc 0 — `--model` семьи 198 на двери под испытанием; красными вправе быть только три снятые --model-клетки."
+        },
+        {
+          "line": 235,
+          "text": "8. Дано: реализация двери вместе с перепином четырёх клеток 198; когда `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --repo .`, затем `… --model`, затем `… --stabs`; тогда каждая команда rc 0. Негативная пара: п.3 (`--stabs`) предъявляет вход sosed-198-door-cells двери, ломающей иное ожидание 198."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/223/1",
+      "commit": "59719f4043d2eb6a11d9151bb65b98251669acc4",
+      "path": "contracts/223-arch-ci-review.md",
+      "blob": "cf60b14b6cc3a1dd9e977e8899411be013e05518",
+      "sha256": "b39fe74282f8867aaae85ce72e3724ef30c575af7bb2d6ad5102e9171f53d7c2",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/224/2",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/224-svezhest-verdikta-done.md",
+      "blob": "e754107ca55968628a36098b96a6149cf9dadf20",
+      "sha256": "bcb49931c69c691b8e2eccc6b608396a547eaef18ee2b14e960daef785d97f9c",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/226/2",
+      "commit": "c3a4c81fd00025c25462145dfc53791bc5f4cab6",
+      "path": "contracts/226-arch-door-profile-key.md",
+      "blob": "d26e196ad0ed0fddeda62fc0e6b118577f62a758",
+      "sha256": "a9a7a4eeebcda863fe8f8a862174c48ed10729085ea42735d7cb738a73232191",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/227/2",
+      "commit": "058b6ff63c38fd9210e758b38fb1d4b4251f98e8",
+      "path": "contracts/227-sh5f-zashivki-otchet.md",
+      "blob": "ef44b2e991b8dc833562967ad4c8dc2b54b73725",
+      "sha256": "c9f114b0e4400b3410c60ba15f9b4509870e889ccb5aaf55db7462a0040fc55b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 15,
+          "text": "Измеренная боль R-0114: 89 строк в 20 файлах на 6565542c1; незаметное возвращение литералов при ремонтах ядра (Fable: добавление .harness/registry/contracts.tsv). Шов: `bash scripts/report_zashivki.sh`, запущенный существующим CI runner из единственного registry/ci-steps.tsv. Результат наблюдается по rc и полным stdout/stderr; отчёт не пишет дерево, индекс или HEAD. Frozen-обязательства 083/087/114/038 сохраняются: существующая грамматика/генерация/lane/замеры/проводка; классификация CI и чужие команды не меняются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/228/2",
+      "commit": "f59eb0fb06ef9db67e16167963c65e5521bb850f",
+      "path": "contracts/228-sh3-owner-overrides.md",
+      "blob": "562e1d1a8bf6b56003cad6e03a03929900d19511",
+      "sha256": "2ef18d90afdbf0c1a4f3ba83b16624a5a4f17a4a21c6bc7f057d596feb4ba9fc",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 38,
+          "text": "И1. UTF-8-имя файла registry/owner-overrides.tsv содержит ASCII-данные без заголовка/комментариев. Запись — ровно шесть непустых TAB-полей, один завершающий LF: ключ, sha, scope, actor, основание, срок. LF/TAB/NUL/CR/пробел не являются байтами поля. Пустой либо отсутствующий файл означает отсутствие исключений; прочая ошибка чтения — отказ, не пустой файл."
+        },
+        {
+          "line": 40,
+          "text": "И2. Замкнутые ключи: check_charter/grandfather, check_charter/permit, check_protected/delete, check_zones/mint, check_zones/process, check_zones/skip-version, check_contract_frozen/skip-version. SHA — ровно 40 lowercase hex; только skip-version допускает '-' вместо SHA; переносимый предикат имеет буквальный scope contracts/148/4. Короткий SHA, uppercase, дополненный SHA не нормализуются. Scope — буквальный относительный путь из ASCII [A-Za-z0-9._/-], без пустых/dot/dotdot-компонентов; terminal '/*' означает префикс каталога, '*' — whole-commit область, уже существующая на базе. Actor — '*' либо непустой [A-Za-z0-9._-]+. Основание — R- и четыре ASCII-цифры. Срок — never либо канонический Gregorian YYYY-MM-DD, включительно; истёкший не применяется. Новых без-SHA разовых разрешений класса риска нет."
+        },
+        {
+          "line": 42,
+          "text": "И3. scripts/lib_owner.sh экспортирует owner_override_has <ключ> <sha> [путь] [автор], ROOT — судимый репозиторий. Первые два аргумента дают точное членство; потребитель решения ОБЯЗАН передавать scope-контекст пути и требуемого автора. Для API rc 0 — совпадение, 1 — нет разрешения, 2 — невалидный источник/аргумент. Читатель валидирует ВЕСЬ файл, включая хвост после совпадения; неизвестный ключ, дубликат первых четырёх полей, битая строка, NUL, CRLF, пробелы и неверная грамматика дают rc 2 и самостоятельную строку OWNER_OVERRIDES_INVALID: registry/owner-overrides.tsv:<строка|argument>: <причина>. Все четыре CLI переводят невалидный источник в rc 1 с этим местом, до применения исключения. Положительный матч не скрывает позднюю ошибку. Библиотечный import определяет функции, не запускает CLI/чтение чужого ROOT."
+        },
+        {
+          "line": 44,
+          "text": "И4. Ни eval, ни regex/glob из данных. SHA/ключ/actor и точный путь сравниваются буквально; actor — побайтно, регистрозависимо, целиком: ни префикс, ни подстрока, ни нормализация не допускаются. Prefix-область реализуется буквальным префиксом с границей '/', не общим glob. Терминатор каждого структурного значения — собственное поле/конец записи. Префикс SHA не равен SHA, соседний каталог не равен prefix-области. Новые данные могут меняться без правки кода, но только санкционированной процедурой И5."
+        },
+        {
+          "line": 46,
+          "text": "И5. registry/owner-overrides.tsv — уставной источник полномочия. Его добавление, изменение, удаление, переименование и merge-дельта требуют строки существующей грамматики РАЗРЕШИЛ-ВЛАДЕЛЕЦ: registry/owner-overrides.tsv <непустая причина> в теле ТОГО ЖЕ коммита; разрешение другого пути не годится. Все пути staged и истории используют is_charter_path, единственный источник. Ни grandfather/permit из самого TSV, ни frozen-publication, ни '*.whole-commit' допущение не разрешают собственный carrier этого файла. Одной строки данных о самом carrier недостаточно. Подлинность текста при общем uid — прежний cognitive-only остаток правила 11, не новая криптографическая подпись."
+        },
+        {
+          "line": 48,
+          "text": "И6. Все перенесённые строки и ответы базы снимаются ДО реализации: baseline.json содержит буквальную матрицу 148 строк/586 ответов и sha256 исходных дверей; historical.json — неизменяемые rc и sha256 обеих труб настоящих CLI на 133 исторических SHA × четыре двери. Обязательная приёмка проверяет reference↔baseline на закоммиченном reproducibility.json: 78 воспроизводимых SHA, четыре измеренных исключения с причиной, complete=false. Значения reference восстановлены из сохранённого свидетельства точного равенства, а не выдаются за отдельно сохранённые actual-трубы; provenance и хеш исходного equality-log явны. JSON Schema, хеши, покрытие, полный перечень unreproducible и все пары ответов проверяются до субъекта; подмена/усечение/ослабление снимка и рост исключений дают rc 2 HISTORICAL_ORACLE_TOOL_FAILURE, несовпадение ответов — rc 1. Живого пересъёма 133 SHA в --model нет. В ручном --historical каждый сохранённый ответ перепроверяется дважды на неизменённом pinned-baseline с восстановлением мира/кеша, затем сверяется reference (либо --repo R); timeout/SIGPIPE check_zones записывается как unreproducible с причиной и complete=false, не скрывается. Ожидания снимаются в память до субъекта, ручной прогон их не перезаписывает. Дверь с SHA вне файла получает прежний отказ, не wildcard/старый hardcoded fallback. Исполняемых SHA40 в четырёх дверях после cutover нет; пустое Git-дерево вычисляется plumbing. Исторические комментарии разрешены."
+        },
+        {
+          "line": 50,
+          "text": "И7. На валидном источнике, помимо переноса исключений, прежние решения и текст диагностики сохраняются. Старые текстовые разрешения RAZRESHIL/ALLOW продолжают действовать своей замороженной грамматикой. Не меняются история, состав и порядок судей, frozen/PR/full/oracle/incr-окна, кеши, защищённые артефакты, Git-провенанс. --repo не патчит выбранные четыре production-двери. Режим продукта через новый профиль и всеобщая замена остальных потребителей строки-маркера в этой station-пачке не обещаются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/229/2",
+      "commit": "73dc53453d38158a048d92504d6075712b8d9017",
+      "path": "contracts/229-g1-g9-judges-policy.md",
+      "blob": "9dfd1241380a6a294eafe0ea7d249e678f597626",
+      "sha256": "6faa7b995a5378bee6c3c9f3c971b155e0637d7391da86770ea9d0b5ae6899e4",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 57,
+          "text": "Исчерпание содержательного бюджета переводит к арбитру по §Остановка, не стоп: orchestrator создаёт один arbiter-вызов на адрес с позицией автора, не следующий полный critic. Это правило Г-4 действует и для полного объекта с onExhaustion=stop; ключ и его алфавит сохраняются для технического выхода Г-3. Адресная SANKCIJA для повторного суда того же OBJECT, accept, OBJECT/авторство/изолированность и остальные защиты сохраняются: предупреждение не даёт нового полномочия на суд. «К ВЛАДЕЛЬЦУ» — единственный автоматический выход к владельцу; арбитраж сам по себе не accept. Исполнение модельного вызова cognitive-only в orchestrator, ловец журнал task/СУД и reviewer; CLI не создаёт START арбитра."
+        },
+        {
+          "line": 61,
+          "text": "8. **Г-8.** Полный объект имеет только criticCalls/reviewerCalls/adversaryCalls (целые ≥1), environmentRetries/interruptionRetries (целые ≥0), onExhaustion (arbiter|stop), adversary (risk-only), testFinding (residual|block), waitingOwner (yield-slot). Все поля обязательны; JSON boolean не integer. station раскрывается из конфигурации установки. null/массив/неполный объект/неизвестное поле известной policy — fail-closed до START; отсутствие эффективного ключа не ошибка. Неизвестные ИМЕНА других ключей сохраняют М-0 предупреждение. Профиль читается через существующий resolver, не raw profile_get с fallback на битом JSON. Объект сливается юнитом. Схема/значения — один конфиг, потребители чисел не дублируют."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/231/1",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/231-sovmestimost-doski-224.md",
+      "blob": "03bdd662c64a0b5b76afad405b80f597c5c2394a",
+      "sha256": "51f24406d8111dadbaab38c9d6d798f81d66876ef509222f9360b6363f0f3f1b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/232/1",
+      "commit": "27bdfae85bbac91feb8beebd8e1ab967a3c28c02",
+      "path": "contracts/232-gramm-karta-krome.md",
+      "blob": "270e6705c0782ff4f819ae8f7aea0198ad4e1657",
+      "sha256": "b33349e9e135e8447746fa075d0898798e9c1ce8472241e991257b5b522d2cfb",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 40,
+          "text": "8. Новый явный режим `check_verdict_karta.sh R --file VREL` читает байты рабочего файла и вычисляет ключ реестра через `git hash-object --stdin` именно этих байтов, даже если объекта ещё нет в Git. Грамматика и реестр те же, ссылки раскрываются по закоммиченной истории; rc/обе трубы на тех же байтах после коммита равны HEAD-режиму. Прежний двухаргументный режим, HEAD-only check_sdacha/freeze, effective workflowPaths и все клетки 193/204 неизменны. Отсутствие файла и чужой путь в новом режиме → rc 1 `ОТКАЗ:` без fallback. pre_judge не меняет HEAD, рабочий файл или индекс; если индекс уже содержит VREL, его blob обязан совпадать с хешем СЫРЫХ рабочих байтов **без clean/text/eol-преобразований** (`git hash-object --no-filters -- <файл>` либо `--stdin` над этими байтами), иначе rc 1 `KARTA_NE_SHTATNA` с причиной `индекс отличается от --file`. Первоначальный вызов для нового unstaged-файла допустим; после `git add -- VREL` и ДО коммита судья обязательно выполняет финальный `pre_judge verdict` по появившейся индексной записи. Только его успех разрешает коммит именно проверенных байтов. При отказе судья согласует рабочие/индексные байты и повторяет дверь, не коммитит по первоначальному успеху; перед изменёнными байтами дверь вызывается заново. LF-карта с CRLF вне карты не запрещена: text-преобразование при add должно дать отказ на различии байтов; тот же text-путь с полностью LF и CRLF без преобразования Git допускаются. Новые хвосты ссылок/квалифицированное `чисто` вне реестра красны."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/233/1",
+      "commit": "970ad18afeea4825d7abc20309f6634fda2b8e7b",
+      "path": "contracts/233-zamok-verdikt-impl-v.md",
+      "blob": "fa117abe231d2e528f7030a0625c721b782546a5",
+      "sha256": "0b7aec56d6ab9c572eaaed0876c0cf3802345e9d571eabd5767e3f157a4475ea",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 25,
+          "text": "И1. Один результат: в verdict_sessii распознаются оба Bash-шаблона verdicts/<каталог роли>/contracts-<NNN>-v[0-9]*.md и verdicts/<каталог роли>/contracts-<NNN>-impl-v[0-9]*.md. Добавляется второй альтернативный шаблон к существующему, без переименования старых вердиктов и без ужесточения прежнего glob. Входы положительного канона используют целые версии; весь прежний язык первого шаблона сохраняется."
+        },
+        {
+          "line": 27,
+          "text": "И2. Расширение имени не расширяет доказательство: коммит автора-роли, достижимый по refs, blob соответствующего пути, первая строка accept или FAIL, точная самостоятельная OBJECT=<sha>, СУД с буквальными полями роль=<роль> и сессия=<holder> требуются как прежде. Изменение любого отдельного условия, неизвестное имя, чужой номер/каталог, незакоммиченный либо только staged файл не являются вердиктом этой сессии. Грязная правка поверх чужого OBJECT в коммите не подменяет blob."
+        },
+        {
+          "line": 29,
+          "text": "И3. После завершения судьи --osvobodit при доказанном accept/FAIL пишет verdikt_zakommiten для обеих форм имени; при отсутствии такого доказательства — obryv_bez_verdikta. Rc 0, stdout — одна прежняя строка OSVOBOZHDEN с той же причиной, stderr пуст; к ledger добавляется один RELEASE с полным прежним адресом, предыдущие байты сохраняются, занятие и мьютекс сняты. Yield и нормальный session_exit эквивалентны для этой классификации."
+        },
+        {
+          "line": 31,
+          "text": "И4. Недоступные судейские refs не доказывают обрыв: прежний NOT_IMPLEMENTED rc 2 без RELEASE/снятия занятия; живой holder — прежний ZAMOK_ZHIV rc 1, также без изменения учёта/занятия. Опубликованный только на origin коммит после синхронизации признаётся наравне с локальным."
+        },
+        {
+          "line": 33,
+          "text": "И5. Прочее поведение двери не меняется: мьютексы, TTL, START, D11-счёт и санкции повторов, D9/208, D52/D64, профиль/паузы, изоляция 199, политика 229. Новые настройки, общий парсер вердиктов и пересмотр иных форм имён вне предмета."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/234/2",
+      "commit": "75c9538a29ddd23e68e765f60cf90196e223bba6",
+      "path": "contracts/234-vynos-zashityh-znachenij.md",
+      "blob": "3934b8377d8c4c568156d776e74fc23b4eefc5b3",
+      "sha256": "55a36431321da2edadc1f8c52ec7abef3d34d74eb4f3d9e361602998b5e84a22",
+      "zones": [
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/profile_resolver.sh harness.project.json ops/server/user/orch-tablo config/subject-groups.json scripts/zamok_predmeta.sh scripts/lib_agent_state.sh scripts/spawn_agent.sh scripts/make_task.sh scripts/orch_restart.sh ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md fixtures/workshop_project/proektnaja_raskladka_161/ fixtures/fix_090_orch_peak_home/ fixtures/ops_server/orch_loop_997/ fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/dver_bugfiks_080/ fixtures/ops_granica/ fixtures/ops_server/red_server_obvjazka_074.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/dver_pered_kritikom/predverie_172/red_predverie_172.py fixtures/workshop_project/pre_judge_leak_185/probe.py",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/235/2",
+      "commit": "9153833f537a600600c6f6c030f6822013c81717",
+      "path": "contracts/235-zakryt-spawn.md",
+      "blob": "a5fa3d52558138f0e85992c5ce3d3b4512781fd7",
+      "sha256": "43d70f87610224ef08599892326d175ef96b27357f86200fe45d7f6640595da6",
+      "zones": [
+        "ЗОНА implementer: scripts/check_closed_subject.sh scripts/lib_closed_subject.sh scripts/zamok_predmeta.sh scripts/make_task.sh scripts/spawn_agent.sh scripts/pre_judge.sh scripts/connect_project.sh .omp/extensions/spawn-guard.ts",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 24,
+          "text": "И1. Один результат: закрытый предмет не начинается ни одной ролью. До closure-допуска судятся профиль/слой/конфиг существующими проверками своей двери; их отказ сохраняет прежний текст и rc и не разрешает работу. Для адресованных ролей, обходящих последующий предметный замок, профильный preflight общей двери также обязателен: неудостоверенный профиль даёт rc 1, stdout пуст, stderr ровно `ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета <NNN> не удостоверен` плюс LF. Отсутствие профиля там, где прежний читатель допускает резервную раскладку, не является его повреждением. При валидном профиле общая read-only дверь `scripts/check_closed_subject.sh --repo <R> --subject <NNN>` возвращает rc 0 с пустыми stdout/stderr при прочитанном реестре без строки либо удостоверенном отсутствии; строка есть → rc 1, stdout пуст, stderr ровно `ОТКАЗ: PREDMET_ZAKRYT: <NNN>: <причина>` плюс LF; причина — второе TAB-поле первой подходящей строки, без усечения/пересказа; реестр не удостоверен → rc 1, stdout пуст, stderr ровно `ОТКАЗ: REESTR_ZAKRYTIJ_NEDOSTUPEN: <NNN>` плюс LF. У pre_judge допустима его прежняя двухстрочная форма; hook возвращает block с полной причиной. Неисполнимый инструмент/сломанная дверь — rc 2 либо fail-closed block, не пропуск."
+        },
+        {
+          "line": 26,
+          "text": "И2. Один читатель. Существующие profile_paths/profil_sostoyanie/reestr_put/list_sheet/predmet_zakryt механически выносятся в scripts/lib_closed_subject.sh и импортируются замком и общей дверью. В том же чтении подходящей строки predmet_zakryt сохраняет причину для вызывающего; p84_closed_reason не используется как обход удостоверения и не копируется. Пауза и счёт слотов сохраняют прежние трёхзначные результаты. Безопасность пути и fallback — существующие правила; висячая ссылка, каталог, побег, нечитаемость, ссылка-родитель и битый профиль дают отказ. Обычный файл, в том числе пустой, внутренняя допустимая ссылка листа, последняя строка без LF и удостоверенное отсутствие различаются согласно прежнему читателю."
+        },
+        {
+          "line": 28,
+          "text": "И3. Охват — архитектор, исполнитель и все судьи (architect, implementer, critic, adversary, reviewer, arbiter); назначенные рабочие специализации и любой иной установленный тип, несущий однозначный SUBJECT, не получают обхода. Существующий алфавит 104 судится первым. Hook проверяет каждый адресованный item всего batch ДО создания event/state и ДО специального PROCESS-EKRANY; отказ одного закрывает весь batch без частичного START. Прямой zamok --sudit проверяет до пропуска arbiter и до замков; прочие режимы освобождения/учёта/передачи не блокируются закрытием. Closure-слой не вводит arbiter в классы предметного замка и не пишет ему START."
+        },
+        {
+          "line": 30,
+          "text": "И4. Порядок адресованного входа: алфавит/грамматика → read-only проверки профиля/слоя/конфига своей двери → общий closure-допуск → создание ветки/worktree/задания/пака/манифеста/мьютекса/занятия/START. В make_task прежняя проверка профиля и строгая workflowPaths исполняются до closure, трасса/пак/манифест — после; временный ci.workflow подчиняется прежней уборке и не даёт разрешения. В spawn_agent окончательный номер проверяется до ветки/worktree/пина; в pre_judge prepare — до runtime-worktree; subagent-pin — до mkdir/worktree и до возврата существующего пина. Hook проверяет весь batch до event/state и до PROCESS-EKRANY; zamok — до исключения arbiter. Общая дверь и reader живут только в ядре; свои сведения читаются из своего R существующим resolver, не из установки/чужого проекта."
+        },
+        {
+          "line": 32,
+          "text": "И5. Нет bypass-флага, ENV-разрешения или строки задания, отменяющей закрытие. Общая РАЗРЕШИЛ-ВЛАДЕЛЕЦ-ЗАМОК, --force/--allow-closed в тексте, isolated и специальный процесс не отменяют закрытую строку. Вернуть предмет в работу — только удалить строку owner-коммитом, не сделать исключение в спавн-коде. Владелец реестра/профиль остаются прежними, новый журнал разрешений не вводится."
+        },
+        {
+          "line": 34,
+          "text": "И6. И профильный, и closure-отказ сообщаются ДО создания worktree, ветки, задания/пака/манифеста, мьютекса, занятия и START/override. При нескольких дефектах профиль/слой/конфиг диагностируется первым; повреждённый профиль не трактуется как отсутствие closure-реестра и не разрешает работу. Запись отказа означает stderr/block, не новую запись ledger. Предыдущие байты/refs сохраняются; закрытый сосед batch не оставляет эффекта открытого. Открытые номера/удостоверенно отсутствующий реестр не обходят прежние проверки пакета, dual-control, изоляции, живости, OBJECT и порядка суда. Честный reviewer-open несёт завершённый adversary в журнале; старый порядок не отключается."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/236/1",
+      "commit": "db33fc6393b1fc4d46f14b156f8418dd562188a6",
+      "path": "contracts/236-okna-istorii.md",
+      "blob": "44799bc69840dea4e4db70c991256b3493b9128c",
+      "sha256": "47dc88513aef00e5fde304dcae98180e7292580b672dc6a963ceaf56cb6e5fe6",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 70,
+          "text": "Историческая батарея судит мир своей принятой версии, не все будущие теги. Для 223 каноническая граница — creatordate ≤ frozen/contracts/223/1; конкретную клетку fixtures/workshop_project/arch_ci_review_223/context_freeze.py ремонтирует отдельная пачка 223. В 236 её код, frozen-текст и источник ожиданий не дублируются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/238/1",
+      "commit": "3c3ac240eab294896d12ffa9c64293983ca45807",
+      "path": "contracts/238-land-generated.md",
+      "blob": "03c6af794feccdcf8cd8f0aa2867b0f81ea713c6",
+      "sha256": "3be8815667382c48830ed50f24a5ad526b1928dc6a04c0aecc610175f75b0de0",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 34,
+          "text": "И1. Белый список — постоянная кода scripts/land_agent.sh на main, единственный элемент .github/workflows/ci.yml. До merge сохраняется авторитет main; автоматически слитый или веточный экземпляр скрипта не становится источником допуска. CLI/ENV не расширяют список и не отключают проверку. Конфигурационный файл списка в этой версии не вводится."
+        },
+        {
+          "line": 36,
+          "text": "И2. После неуспеха merge --no-ff непустое множество реально unmerged-путей определяется Git plumbing с NUL-разделителем. Авторезолюция допускается только если ВСЕ пути буквально входят в И1. Любой иной путь, включая registry/ci-steps.tsv, registry/ci-zamery.tsv, другой workflow, .omp-генерат либо их смесь с ci.yml, даёт rc 1 с прежней именованной причиной merge-отказа. Непредметный сбой merge без unmerged-путей также не является разрешением регенерации. Имена путей — произвольные допустимые Git-байты кроме NUL, не строки для regex/glob и не данные разделителя."
+        },
+        {
+          "line": 38,
+          "text": "И3. Перед затиранием конфликтующего генерата проверяется отсутствие веточного ручного дрейфа: веточный ci.yml обязан соответствовать реальной генерации из веточных источников. Ручная порча generated-блока даёт rc 1, а не молчаливую потерю правки. После допуска выполняются настоящий bash scripts/gen_ci_steps.sh --write на автоматически слитом реестре и bash scripts/gen_ci_steps.sh --check с rc 0 ДО merge-коммита. Отказ любой команды запрещает ленд. Сохраняются автоматически слитые записи обеих сторон; выбор одной стороны вместо итоговой генерации не является результатом И3."
+        },
+        {
+          "line": 40,
+          "text": "И4. Успех резолюции — merge-коммит identity оркестратора: первый родитель прежний main, второй исходный tip ветки, первый абзац land: <ветка>, обязательный отдельный ВТОРОЙ абзац-след с resolved-путём, --write и --check rc=0. Канонические байты следа задаёт один примитив TRACE батареи; это не новая парсящая грамматика внешнего ввода. Санкции И-10 переносятся дословно, без синтеза, после следа; в обычном бесконфликтном ленде прежнее сообщение не меняется. LANDED означает только локальный успех, ветка/worktree снимаются прежним порядком, push отсутствует."
+        },
+        {
+          "line": 42,
+          "text": "И5. Любой отказ ветви разрешения конфликта И2/И3 или коммита резолюции завершает merge --abort: main HEAD, индекс и tracked-дерево побайтно прежние, MERGE_HEAD отсутствует, ветка/tip/worktree предмета сохранены, нет LANDED. Никаких коммитов от неуспешной резолюции. Это не ретроизменение legacy post-merge frozen-отказа И-3/016; прежние identity/frozen/санкции/rc-коды сохраняются."
+        },
+        {
+          "line": 44,
+          "text": "И6. Батарея строит собственные настоящие Git-миры без зависимости от будущих тегов установки; ожидания rc/вывода/состояния фиксирует в памяти до субъекта. Контрольная модель и адресные мутации существуют только в fixtures и разворачиваются на pinned-base. --repo использует настоящий production названного дерева без модельного fallback; ошибка инструмента/среды — именованный rc 2, не доказанная краснота предмета. Контрпример валиден на конформном Git-мире и конформном реестре генератора (lanes 6..8, разрешённые bash-цели, маркеры JOBS/SHARDS); значения имён/весов не являются разрешением обхода. Намеренная порча генерата и конфликт реестра — негативные входы И2/И3, не ошибка самой пробы."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/239/1",
+      "commit": "de3359ba620caab751c9cf0c7e917d086b642e64",
+      "path": "contracts/239-kesh-karty-sudit.md",
+      "blob": "acc676b8a8f99eed0f83ee6f2bfde24fef8098fe",
+      "sha256": "9190a32277821ae24617133dd6c2f9af606eee2371c1ca0f99178d8c4685c673",
+      "zones": [
+        "ЗОНА architect: contracts/239-kesh-karty-sudit.md fixtures/workshop_project/kesh_karty_239/",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/lib_klass_nahodki.py scripts/lib_karta_sdachi.sh",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 13,
+          "text": "Измерение консультанта m3811: 17 клеток × ~1–1,5 мин ≈ 20–30 мин блока TUI на каждый судейский спавн. Это входная мера боли, не новый собственный benchmark. m3829: до выхода 239 новых живых --sudit не запускать. Здесь исполняются только одноразовые Git-миры со своим .git/state. Номер выдан id/CONTRACT/239; повторный mint не требуется. SourceCanon не объявлен. База конструкции a84e8409ea1211b4fcf5f552b845410265cdc682; HANDOFF называет более старый main — дерево приоритетно."
+        },
+        {
+          "line": 35,
+          "text": "И1. Публичный шов — настоящий scripts/zamok_predmeta.sh --sudit --repo R --sostojanie S --zhurnaly J event.json. OBJECT — полная штатная строка задания судьи, не historical OBJECT вердикта. Кеш включён штатно для critic/adversary/reviewer; роль не причина повторного разбора той же карты. CLI события, порядок существующих отказов и arbiter-escape прежние. Для проноса OBJECT разрешён необязательный --object общего helper; прежние вызовы без него сохраняют прежнюю семантику."
+        },
+        {
+          "line": 37,
+          "text": "И2. Ключ включает OBJECT, идентичность R и фактический контекст чтения карты: HEAD/достижимую из HEAD историю, путь/фазу и исходный blob; состав вычисления — байты штатной грамматики, её нормализатора и установочных данных/схемы. Неизменные дерево, достижимая история и состав дают повторное использование между процессами. Новый OBJECT, изменение дерева даже вне карты, достижимой из HEAD истории даже при прежнем дереве либо состава карты/грамматики/установочных данных запрещают старый hit. Посторонние refs на уже существующий недостижимый из HEAD commit не меняют ключ. Реализация вправе объединить общие части ключа один раз на вызов, но не забыть зависимости раскрытия ссылок."
+        },
+        {
+          "line": 39,
+          "text": "И3. Первый холодный запуск исполняет настоящий парсер и сохраняет успешный результат во внешнем S; второй в новом процессе читает его без повторного запуска karta171, в том числе после будущего собственного или чужого frozen-тега на существующий недостижимый commit. Кеш не пишется рядом с картой, в R, индексе, контракте или вердикте. Его запись не меняет HEAD, байты/имена файлов карты и uchet.jsonl при предметном отказе. Создание служебного каталога кеша — не START/RELEASE и не занятие предмета."
+        },
+        {
+          "line": 41,
+          "text": "И4. Кешируется только rc 0 парсера и его полный раскрытый результат; пустая, усечённая или повреждённая запись не является успешным результатом. Ошибка инструмента, нештатная историческая карта и текущий allow/deny не становятся успешным кешем. Исторический пропуск/предупреждение и инструментальный rc 2 остаются прежними. Отсутствие/нечитаемость/повреждение хранилища или удаление записи требуют честного холодного расчёта либо прежнего именованного отказа инструмента, но не разрешения спавна из непроверенного результата. Доверенная запись кеша атомарна; произвольные байты кеша не исполняются как shell/Python."
+        },
+        {
+          "line": 43,
+          "text": "И5. Ledger, живые замки, арбитраж, repo/scope, бюджет/санкции, публикация и runtime судятся по прежним источникам при каждом вызове; сохранённая карта не заменяет эти ворота. Повреждение кеша не снимает установленный ODIN_KLASS: допустим его прежний отказ после холодного расчёта либо именованный отказ инструмента. Грамматика/фазы/реестр/HEAD-only дверей 193/204/232 не меняются. 181/R-0532 (ремонт карты/done/атрибуции) сюда не входит."
+        },
+        {
+          "line": 45,
+          "text": "И6. Батарея разворачивает настоящий Git и установку на фиксированном BASE; --repo использует production кандидата без модельного fallback. Ожидания rc, полных предметных потоков и состояния берутся в память до вызова. Внешний strace фиксирует реальный exec парсера; текст HIT не считается доказательством вычисления. Ошибка среды/снимка — rc 2 NOT_IMPLEMENTED. Конформный контрпример: штатные карты/ссылки/профиль и полная Git-история; различие не зависит от конкретных имён/OID. Честная эквивалентная сериализация данных и комментарий грамматики сохраняют результат, но требуют холодного расчёта новой редакции."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/241/1",
+      "commit": "0dcbf9d5f7d47bb3f897732d98d640fa1c50e0c9",
+      "path": "contracts/241-sh7-b-check-zones-istorija.md",
+      "blob": "93949e1915fcad3c0fa9acbac0171ee9835e08b1",
+      "sha256": "eae6cbfcf7f97084ec0f0bb6ab01ef3421086aaeb5d067b4b28059dcbc702b18",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 14,
+          "text": "Измерение станции, не повторный прогон автора: в 12.50 PR #1158 legkij/obshchij отказали «коммит вне зоны: orchestrator fd81f057 registry/contracts.tsv» из уже влитой истории; предмет 122 застрял. Одна историческая запись красит последующие окна. Предел Ш-7 по замеру 25.11: коды отказов замка 28→≤20, scripts 53 756→≤51 252 строк, fixtures 1 160 115→≤799 671. Этот предмет не добавляет кодов отказа замка и не расширяет другие двери."
+        },
+        {
+          "line": 75,
+          "text": "И1. Свежим считается каждый коммит действующего окна, для которого НЕ доказана достижимость из живого refs/heads/main на origin судимого репозитория. Свежесть не зависит от того, является ли коммит HEAD. Вне зоны — прежний rc1 и дословный прежний FAIL-диагноз с автором, SHA, путём и причиной. Непубликовавшийся origin, недоступный remote, отсутствующий локально объект или ошибка ancestry не дают исторического освобождения; прежнее поведение сохраняется, а не новый отказ пустого окна."
+        },
+        {
+          "line": 77,
+          "text": "И2. Исторический коммит — достижимый из удостоверенного origin/main; основание снимается штатным delivery_main_cached один раз на корень. Если решение по нему — именно «коммит вне зоны», оно больше не увеличивает fails. В stderr самостоятельная строка начинается «ПРЕДУПРЕЖДЕНИЕ: КОММИТ_ВНЕ_ЗОНЫ_В_ИСТОРИИ », содержит прежний предметный диагноз и пояснение «соответствие исторического коммита зоне не является условием допуска; свежие коммиты проверяются прежним отказом». Та же запись передаётся стандартной workflow-командой ::warning:: в stdout существующего CI-шага check:zones; %, CR и LF экранируются по грамматике GitHub workflow commands. Без оставшихся отказов rc0. Предупреждение без записи не удовлетворяет результату."
+        },
+        {
+          "line": 79,
+          "text": "И3. Смешанное окно сохраняет исторические предупреждения, но любой свежий выход вне зоны оставляет rc1. Нельзя вернуть rc0 до чтения зон/авторов/путей или выдавать освобождение всему окну. Окно без свежих проверяемых коммитов сохраняет прежнюю диагностику/сводку и прежние правила пустоты: законное пустое окно rc0 с прежним отчётом; shallow/недоступный реестр заморозок — прежний rc1 с причиной «реестр заморозок». --incr использует прежний кеш и продвигает его только при rc0."
+        },
+        {
+          "line": 81,
+          "text": "И4. Не меняются грамматика/union frozen-зон, окна frozen..done, полнота batched-потоков, СПАСЕНО, процессные исключения, owner-overrides, mint-признание 031, проверка устава и О-1…О-7. Исторический отказ mint-признания остаётся вычисленным и названным, но его результат «коммит вне зоны» получает только тяжесть И2; свежий mint-отказ остаётся rc1. Иные причины не превращаются в предупреждения. Нет новых исключений по номерам, SHA боли, PR или identity. Проверяющий не меняет HEAD, refs, индекс и файлы субъекта; его прежний scratch и --incr-кеш не считаются продуктовой записью."
+        },
+        {
+          "line": 83,
+          "text": "И5. Production и старые клетки этой двери заменяет implementer одним носителем; не удаляет целые смешанные семьи с проверками свежего, mint, устава и иных отказов. Orchestrator сохраняет check:zones, добавляет selftest новой семьи и замер своей строкой CI. Никаких правок frozen-текстов, двери A и капа C."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/242/1",
+      "commit": "c34eb94d4ac2a8173f3a2365c6b466a2ec00066f",
+      "path": "contracts/242-sh7-a-check-staged-vetka.md",
+      "blob": "fdf1c5a02dbef8dca1fc7c7b840d553e55b39125",
+      "sha256": "1960dd3ddbdb68d1115495acab36fef83519e040b3b9c3715ea382c75d75d1fe",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 14,
+          "text": "Измеренная боль из owner-затравки R-0647, не повторный замер автора: страж 018 по последнему компоненту имени ветки дал ≥15 инцидентов на wip/NNN/implementer-b, wip/NNN/architect-h и групповых ветках; HANDOFF — 15 строк, NABLIUDENIA — 4, NABLIUDENIA_ARCHITECT — 4, dver_brifa_203 и forks/140 — по одному свидетельству; потери ~40/20/5 минут, две подмены identity owner. 06.12 отказ остановил Architect239h, Implementer181b/180b/235w и merge-коммиты оркестратора. Это исходные свидетельства, а не утверждение, что всякая групповая ветка сейчас отвергается: последний компонент orchestrator уже совпадает и пропускается старым предикатом."
+        },
+        {
+          "line": 39,
+          "text": "Источник — frozen/contracts/018/1, contracts/018-vetka-na-agenta.md:31–45,90–117,169–177. Заменяется только обязанность отвергать чужую/похожую текущую wip-ветку и требование красноты Р2/Р4. Собственная wip при любом NNN, премиса живой собственной ветки, main/non-wip/detached, суд путей и механизмы спавна/ленда не меняются. Запрет редактирования старых клеток заменён R-0589 только для следующих файлов; байты frozen-источников остаются нетронуты."
+        },
+        {
+          "line": 58,
+          "text": "И1. Прежняя область стража: зонированный автор, непустой staged-набор и живая refs/heads/wip/ с последним компонентом, буквально равным автору. Прежние выходы «не судится», пустой staged и отсутствие своей живой ветки сохраняются. Собственная текущая wip-ветка (последний компонент == автор) при любом NNN, включая групповой путь, проходит молча к суду путей. Новый список допустимых имён/ролей не вводится."
+        },
+        {
+          "line": 60,
+          "text": "И2. При этой премисе и успешно прочитанной текущей wip-ветке с иным последним компонентом прежний отказ меняет только тяжесть. В stderr самостоятельная строка: «ПРЕДУПРЕЖДЕНИЕ: » + дословное тело прежнего диагноза после «ОТКАЗ: » (автор, живая форма, текущая ветка и пояснение сохраняются). Тот же текст записывается стандартной workflow-командой ::warning:: в stdout; %, CR, LF экранируются по грамматике GitHub workflow commands. Продолжается полный суд каждого staged-пути; rc0 только при отсутствии иных отказов. Нет отдельных журналов и новых форматов учёта."
+        },
+        {
+          "line": 62,
+          "text": "И3. При прежней премисе main, другая не-wip ветка и detached сохраняют прежние rc1 и диагноз «ОТКАЗ: вне своей ветки wip/ …». Ненулевой rc git symbolic-ref не удостоверяет ветку даже при непустом stdout: допуск/предупреждение по таким байтам запрещены, применяется прежний отказ неустановленной ветки (detached HEAD). Отсутствие собственной живой ветки не объявляется ошибкой этим предметом."
+        },
+        {
+          "line": 64,
+          "text": "И4. Зона staged-автора не понижается ни на одной форме ветки: own, foreign, похожая, suffix и nested. Чужой путь даёт прежний rc1 «ОТКАЗ: вне зоны: …» даже после предупреждения. Identity, file-config, control-символы, charter/draft и mint 031/049 сохраняются. Штатный mint orchestrator на main с собственным живым wip проходит своей дверью; тот же mint на wip по-прежнему rc1 «дверь минта 031: дверь не на main», а неполный mint — прежняя причина тега. Нельзя разрешить весь staged-набор из-за наличия manifest-пути."
+        },
+        {
+          "line": 66,
+          "text": "И5. CLI не меняет HEAD, refs, индекс, config и рабочие файлы судимого Git-мира; прежний scratch библиотек не считается продуктовой записью. Production и Р2/Р4 заменяются одним носителем implementer, сохраняя Р1/Р3 и known-residual. Orchestrator сохраняет шард ap3/check_staged и добавляет check:sh7-a-staged-242-family-selftest с замером. Ни кап C, ни check_zones, ни frozen-тексты не меняются."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/243/1",
+      "commit": "c791773bc0d4dcaf33d9b11e142b45ce5c62a4bb",
+      "path": "contracts/243-sh5a-ci-required-checks.md",
+      "blob": "a359d7b65e0c439a0c2330b780e7fca67d867bc7",
+      "sha256": "51cf999346fa6062edf87bee947f343e6946ccff74fa098ce88d66595451c07b",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 35,
+          "text": "И1. Необязательный repo-only ci.requiredChecks — непустой JSON-объект. Замкнутый алфавит событий: push, pull_request, workflow_dispatch, schedule, merge_group. Значение каждого — строка имени проверки по полному ASCII-шаблону `[A-Za-z0-9][A-Za-z0-9_.:/() ,+-]*`; точный конец, без trim/casefold, NUL/CR/LF и иных байтов. null/массив/пустой объект, неизвестное событие, пустое/нестроковое имя — rc1 с CI_REQUIRED_CHECKS_VALUE и ci.requiredChecks. Известный лист в defaults.ci — rc1 CI_REQUIRED_CHECKS_LAYER независимо от его значения/репо-слоя. Грамматика живёт в существующем resolver; scan_levels знает сам лист. Неизвестное соседнее имя ci.* сохраняет М-0: предупреждение по точному пути, rc0, в merged не попадает."
+        },
+        {
+          "line": 37,
+          "text": "И2. При успешном resolver в merged ci.value.requiredChecks побайтно эквивалентен объявленному JSON-объекту, ci.origin=repo; ci.workflow сохранён. Лист отсутствует — в merged его нет. Gate при существующем harness.project.json вызывает полный resolver до принятия CI, проксирует отказ именованно (CI_REQUIRED_CHECKS_PROFILE); при отсутствии файла использует умолчание И5. Ошибка JSON/слоя не превращается в «ключа нет». HARNESS_PROJECT_LAYER_ROOT — прежний binding, fallback корня как у check_sdacha.sh. Ни чужая инструкция профиля, ни имя проверки не исполняются."
+        },
+        {
+          "line": 39,
+          "text": "И3. При объявленном ключе gate получает workflow_runs для sha из API actions/runs с head_sha; выбирает максимальный целочисленный id среди точных head_sha==sha и path==эффективный ci.workflow. Event выбранного run должен присутствовать в карте, иначе rc1 CI_REQUIRED_CHECKS_EVENT. Ошибка/отсутствие/неполнота ответа — именованный отказ, не выбор другого события. GITHUB_EVENT_NAME вызывающего не источник. Допустимо получить все страницы либо отказать на неполной странице; принять усечённый ответ как полный нельзя. Без ключа дополнительный event-запрос не нужен."
+        },
+        {
+          "line": 41,
+          "text": "И4. Check-runs проверяемого sha — непустой полный список; total_count — целое (не bool), равно числу полученных элементов. Записи завершены; conclusion вне {success,skipped}, включая failure/cancelled/neutral/null/pending, — отказ. Обязательное имя активного события должно присутствовать и все совпавшие записи иметь success. Сравнение литеральное: ровно имя либо имя + литеральное ` (` как начало matrix-display (сохранённый формат 087). Произвольный префикс/подстрока не совпадает. Отсутствующий/пропущенный активный итог — rc1 CI_REQUIRED_CHECKS_REQUIRED с его именем. Успех другой проверки не заменяет требуемую, в том числе при отсутствии skipped."
+        },
+        {
+          "line": 43,
+          "text": "И5. Нет ключа (включая репозиторий без профиля) — все НЕпропущенные проверки должны быть success, таких проверок минимум одна. Не требуется legkij, не вызывается доказательство тяжёлого для skipped. Пустой/весь skipped ответ — отказ, а не вакуумная зелень. Есть ключ — skipped явно неактивных итогов из И3 не требует reuse-доказательства; при любом другом skipped нужен настоящий `ci_klass.sh dokaz sha` из корня: прежние rc0→зелень, rc1→отказ «тяжёл…», rc2→отказ «CI не ответил». Грамматика и доверие артефакту 087 И-3 неизменны. Карта станции в harness.project.json: {\"push\":\"legkij\",\"pull_request\":\"legkij\"}."
+        },
+        {
+          "line": 45,
+          "text": "И6. Прежние шаги разрешения sha, достижимости origin/main, извлечения GitHub repo, раздельные трубы и GITHUB_TOKEN иначе GH_TOKEN сохранены; имя sha из аргумента, не HEAD cwd. --check-row 098 не меняется. Никакого исполняемого литерала legkij в check_ci_gate.sh (включая диагностику); имя живёт в профильных данных, комментарии истории допустимы. Отчёт 227 остаётся read-only. Проверяющий не пишет в репозиторий субъекта; scratch, журналы подставного API живут снаружи его дерева."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/993/1",
+      "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
+      "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
+      "blob": "432addae2fd202788269099117c66a293a46e63d",
+      "sha256": "8ee21f53e059cc1cefedd6fdafd147870ba0c37746d858572e3dca80b00866b6",
+      "zones": [
+        "ЗОНА implementer: tests/validate_contract_v3_9.py contracts/ tools/generate_derived.py evidence/contracts/ README_RU.md VALIDATION.json FILES.sha256 VERSION_MANIFEST.json tools/validate_alignment_11782_31422.py tools/validate_invitation_target_31421.py data/client-field-decisions-v3_10.json tests/acceptance-ux1175.json server/mock-5_8.json server/src/mock-5_8.ts server/test/mock-5_8.test.ts Complior_Backend_Architecture_v3_14_RU.md tools/verify_handoff.py contracts/backend-5_8_3-alignment.json evidence/contracts/993/"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/994/1",
+      "commit": "1fe7d8f1fe449aa340a89a196322bc6ac9028b59",
+      "path": "contracts/994-provodka-vneshnij-ci-guard.md",
+      "blob": "fa683bd5f394cf1a620fc936d734ee42c1c601db",
+      "sha256": "73397c28621a574aa13d6c0544b882891978c1a08258411b2141704acb8920b1",
+      "zones": [
+        "ЗОНА implementer: scripts/check_provodka.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/995/5",
+      "commit": "ffbbc99e7fc4d6bbd390d585585d7933547508f9",
+      "path": "contracts/995-cmp-mob-001-android-pilot.md",
+      "blob": "bcb0e33fb76ee2645f66cca012a7a2a1935872ab",
+      "sha256": "ddc89762dd9f47c38c1d233cfb2c1b016630cca6713c1b083419aba9976ccbbf",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 49,
+          "text": "8. Повтор — ровно один: диагностика ДО остановки → остановка ТОЛЬКО собственного эмулятора по owned PID (TERM → ограниченное ожидание выхода → KILL того же PID; без широких завершателей по маске, без разрыва сервера adb, без переподключения офлайн-устройства, без чужих PID) → новая инкарнация эмулятора (новый PID, тот же AVD/порт; жив owned PID — `kill -0` на входе готовности и непосредственно (без единого вызова наружу между проверкой и действием) перед КАЖДЫМ состояние-меняющим вызовом инкарнации — замкнутый алфавит: `adb shell settings put`, `adb install`, `maestro`; смерть owned PID, назначенная в ЛЮБОЙ точке между вызовами инкарнации, не даёт ни одного состояние-меняющего вызова — именованный красный (свип смерти батареи, арбитраж `verdicts/arbitration/contracts-995-v2-arbitraz.md`); мёртвый owned PID при отвечающем serial — чужой/старый процесс на порту — новой инкарнацией не считается, готовность/установка/набор по нему не выполняются, EMULATOR_START сам по себе инкарнацию не подтверждает; готовность — реальная wall-clock граница 390 с И потолок итераций; установка с проверкой итога; стабильность транспорта тремя подряд проверками) → один повтор полного набора. Второй красный — итоговый красный: RECOVERED при втором зелёном, EXHAUSTED при втором красном; третьей попытки нет. Смерть owned PID ПОСЛЕ старта второго набора итог не маскирует: действует результат второго набора."
+        }
+      ]
+    },
+    {
+      "ref": "frozen/contracts/996/2",
+      "commit": "d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8",
+      "path": "contracts/996-rezhim-proekta-polnyj-cikl.md",
+      "blob": "2ab60be618a56d07c1599a3dc8bca94dda2966af",
+      "sha256": "cbae9a0806f38711ccfaac0b085a84df39141696acacde2e7ace5dacb82dc6d2",
+      "zones": [
+        "ЗОНА implementer: scripts/project_workflow.sh scripts/profile_resolver.sh harness.project.json scripts/gitw scripts/reserve_project_contract.sh scripts/next_id.sh scripts/mint_line.sh scripts/check_staged.sh scripts/check_zones.sh scripts/freeze_contract.sh scripts/done_contract.sh scripts/lib_zones.sh scripts/lib_plan.sh scripts/check_project_sources.sh scripts/pre_critic.sh scripts/make_task.sh workshop registry/ci-steps.tsv package.json .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/997/1",
+      "commit": "d67c32a458956539d8672234f9394721384de04c",
+      "path": "contracts/997-orch-loop-metka-perezapuska.md",
+      "blob": "9886ed4592fe62154857c6edda60df56a05a8132",
+      "sha256": "8c6f84716907142403a69d653b4659db0e7f6d6e83d3b135762f6c7ac5353006",
+      "zones": [
+        "ЗОНА implementer: ops/server/user/orch-loop ops/server/README.md fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/ops_granica/red_limit_otkaz_bez_zapuska.sh fixtures/ops_granica/battery_stubs.sh registry/ci-steps.tsv",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    },
+    {
+      "ref": "frozen/contracts/998/1",
+      "commit": "c609c2ef5bc46497973402d49b0fbe0f959c802a",
+      "path": "contracts/998-pravila-modelei.md",
+      "blob": "1e602a1504d090a37a078351a55446b7f8bf01aa",
+      "sha256": "6dc0a7eb7afbd7c869afb0fe46033a11b511dbb9dad944e295d9273c6a1e34df",
+      "zones": [
+        "ЗОНА implementer: roles/implementer-glm.md config/agent_models.json scripts/roles.ts scripts/gen-harness.ts roles/orchestrator.md roles/consultant.md decisions/002-raskladka-modelei-dorogoe-tochechno.md decisions/005-kritik-na-top-chuzogo-semeistva.md AGENTS.md registry/ci-steps.tsv .omp/config.yml .omp/agents/implementer-glm.md .omp/agents/consultant.md .omp/agents/orchestrator.md",
+        "ЗОНА orchestrator: .github/workflows/ci.yml"
+      ],
+      "clauses": []
+    }
+  ],
+  "declarations": [
+    "ПЕРЕСЕЧЕНИЕ architect: contracts/245-odin-klass-dyry-sessii.md — 993 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 054 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 055 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 011 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 099 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 104 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 140 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 157 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 199 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 234 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 235 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 054 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 055 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 105 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 239 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 054 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 055 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 105 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 140 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 229 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 234 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 054 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 055 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 105 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 140 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 229 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 104 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 222 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 074 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 081 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 085 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 093 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 175 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 186 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 189 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 196 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 199 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 234 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 997 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 016 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 026 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 030 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 072 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 171 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 239 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 028 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 095 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 104 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 174 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 215 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только И1–И5 245; остальные обязательства сохранены"
+  ]
+}
