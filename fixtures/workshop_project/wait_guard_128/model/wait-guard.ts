@@ -59,6 +59,11 @@ function runTablo(): Promise<Tablo> {
       resolve({ ok: false, why: err.killed ? `таймаут ${TIMEOUT_MS} мс` : `rc ${String(err.code)}` });
       return;
     }
+    const body = String(stdout).split('\n').filter((l) => l.trim() !== '');
+    if (body.length === 0 || !ITOG.test(body[body.length - 1])) {
+      resolve({ ok: false, why: 'вывод без строки итога' });
+      return;
+    }
     resolve({ ok: true, stdout: String(stdout) });
   });
   return promise;
@@ -88,8 +93,6 @@ function scopeOf(line: string, own: string | null): string | null {
 
 export function judgeTablo(stdout: string, n: number, own: string | null): Block | Context | undefined {
   const lines = stdout.split('\n');
-  const body = lines.filter((l) => l.trim() !== '');
-  if (body.length === 0 || !ITOG.test(body[body.length - 1])) return warnTablo('вывод без строки итога');
   const stale: string[] = [];
   const reasons = new Set<string>();
   for (const line of lines) {

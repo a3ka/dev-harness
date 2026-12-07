@@ -297,8 +297,8 @@
       "defect": "полнота вывода не сверяется по строке итога",
       "subst": [
         [
-          "  if (body.length === 0 || !ITOG.test(body[body.length - 1])) return warnTablo('вывод без строки итога');\n",
-          "  if (body.length === 0) return warnTablo('пустой вывод');\n"
+          "    if (body.length === 0 || !ITOG.test(body[body.length - 1])) {\n",
+          "    if (body.length === 0) {\n"
         ]
       ]
     },
@@ -496,7 +496,7 @@
       "subst": [
         [
           "  if (stale.length === 0) return undefined;\n",
-          "  if (stale.length === 0 && /— 0/.test(body[body.length - 1])) return undefined;\n"
+          "  const body = lines.filter((l) => l.trim() !== '');\n  if (stale.length === 0 && /— 0/.test(body[body.length - 1])) return undefined;\n"
         ]
       ]
     },

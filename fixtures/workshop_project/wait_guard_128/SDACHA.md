@@ -1,6 +1,6 @@
 # СДАЧА 128 v2 — WAIT-GUARD-SVOJ-REPO
 
-Предреализационная пачка. Production и contracts/** не меняются. Полный текст переноса: CONTRACT-v2-draft.md. Фактические rc и полные stdout/stderr каждой команды — evidence.txt, записывается acceptance.py. Поля дверей ниже — ожидаемые rc, не утверждение о проведённом суде.
+Предреализационная пачка, исправление К-07. Production не меняется. Контракт уже перенесён в contracts/128-wait-guard.md разрешённым коммитом; CONTRACT-v2-draft.md — побайтовое зеркало. Фактические rc и полные stdout/stderr каждой команды — evidence.txt, записывается acceptance.py с сохранением прежних неудачных прогонов. Поля дверей ниже — ожидаемые rc, не утверждение о проведённом суде.
 
 ## Двери
 
@@ -10,17 +10,19 @@
 - Model · bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --model --seed 42 · 0 · 0
 - Stabs · bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --stabs --seed 42 · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
-- DraftSpec · bash scripts/check_spec_ready.sh . fixtures/workshop_project/wait_guard_128/CONTRACT-v2-draft.md · 2 · 2
-- Threat · bash scripts/check_threat_model.sh . fixtures/workshop_project/wait_guard_128/CONTRACT-v2-draft.md · 0 · 0
-- Wiring · bash scripts/check_provodka.sh . fixtures/workshop_project/wait_guard_128/CONTRACT-v2-draft.md · 0 · 0
+- Spec · bash scripts/check_spec_ready.sh . contracts/128-wait-guard.md · 0 · 0
+- Precision · bash scripts/check_precision_gate.sh . contracts/128-wait-guard.md · 0 · 0
+- Threat · bash scripts/check_threat_model.sh . contracts/128-wait-guard.md · 0 · 0
+- Wiring · bash scripts/check_provodka.sh . contracts/128-wait-guard.md · 0 · 0
+- Grammar · bash scripts/check_provodka.sh --grammar . contracts/128-wait-guard.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: acceptance.py запускает Catalog/Syntax/Ceilings/Threat/Wiring; DraftSpec — именованный rc2, не зелёная готовность к суду; перенос и оставшиеся формы ниже · - · -
+- К-01 · чисто · вход: acceptance.py запускает Catalog/Syntax/Ceilings/Spec/Precision/Mirror/Threat/Wiring/Grammar и check_sdacha --run по перенесённому contracts/128-wait-guard.md · - · -
 - К-02 · чисто · вход: V-0051/R-0449 и task-128-architect-b.md: только своё repo, fail-closed неопределённости; инварианты v1 сохранены · - · -
 - К-03 · чисто · вход: frozen128/1 commit/blob в Существующее; намеренно меняется множество PR, не судимость/табло/порог/fail-open · - · -
-- К-04 · чисто · вход: единственная зона implementer .omp/extensions/wait-guard.ts; все изменения архитектора в семье; перенос contracts делает orchestrator · - · -
-- К-05 · чисто · вход: приёмка с rc-командами, негативные пары и живые ограничения; сырые выводы evidence.txt · - · -
+- К-04 · чисто · вход: единственная зона implementer .omp/extensions/wait-guard.ts; данная разрешённая правка архитектора затрагивает контракт и его семью, не production · - · -
+- К-05 · чисто · вход: приёмка с rc-командами, негативные пары и живые ограничения; сырые выводы evidence.txt; Mirror сверяет контракт и черновик через cmp · - · -
 - К-06 · чисто · вход: отсутствующий runtime, ошибка Git-строителя, неуникальный якорь и неизвестная клетка — NOT_IMPLEMENTED rc2; новые стабы засчитываются только за адресное предметное расхождение, не импорт · - · -
 - К-07 · чисто · вход: --model, настоящий Node/Python/Git, отдельные .git установки/проекта; HTTP/SSH origin — данные, ни одного fetch/push · - · -
 - К-08 · чисто · вход: source.json stubs[].cell/neighbor и --stabs; счёт и перечень судятся раздельно, ошибку смешанного счёта обнаруживает заголовок · - · -
@@ -34,19 +36,28 @@
 - К-16 · чисто · вход: обычный класс, нет security boundary; short_repo теряет owner — явно НЕ ЗАЩИЩАЕТ с ловцом reviewer/владелец · - · -
 - К-17 · н/п · локальный guard ожидания не вводит операцию/схему/writer/isolationKey продукта 188 · - · -
 
+## Дельта
+
+- К-07 · канон/инструмент · bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --model --cell c10-tablo-net --seed 42 · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --stabs --cell c13-bez-itoga --seed 42 · 0 · 0
+
+Решение задания task-128-architect-d.md: И4 требует свежий origin только после пригодного табло И2; fail-open непригодного табло — без чтения origin. Git-свидетель с настоящим /usr/bin/git различает c10/c11/c12/c13 (ожидание 0 чтений) и честный сосед c22 (ожидание 3). На базе c12/c13 давали по 1 чтению до проверки пригодности; существующая проверка перенесена в runTablo до ownRepo, без нового предиката и без изменения исходов. Стаб bez-itoga перепривязан к перенесённому условию; c13 остаётся его адресным красным предъявлением. После переноса локального body из judgeTablo стаб po-itogu сам определяет body в своей подмене. Сохранённый неудачный прогон фиксирует 37/38; адресная диагностика чекпойнта 7e7829e3d на c03 с seed 42 наблюдает PASS→BLOCK, а не ошибку импорта. Полный текущий прогон поймал 38/38. Каталог не расширяется.
+
 ## Готовность к критику
 
-Нужен разрешённый перенос полного CONTRACT-v2-draft.md на contracts/128-wait-guard.md (строка владельца — только orchestrator из реального слова), затем формы check_spec_ready/check_threat_model/check_precision_gate/check_provodka/check_sdacha --run и pre_critic на перенесённом кандидате. Сейчас check_spec_ready получает basename CONTRACT-v2-draft.md и обязан вернуть именованный rc2 NNN-<slug>; обход копированием в contracts в этой пачке запрещён заданием. Нельзя выдавать старый frozen-текст за проверенный v2.
+Контракт перенесён в contracts/128-wait-guard.md на базе 4bca87fbd; данная правка И4 выполняется с дословной строкой владельца из задания task-128-architect-g.md. Лист и acceptance.py используют канонический путь контракта; прежняя дверь DraftSpec с ожидаемым rc2 заменена штатными Spec/Precision. Mirror отдельно сравнивает перенесённый контракт и черновик. check_sdacha --run исполняется acceptance.py с pin shellcheck 0.11.0 и бюджетами 900/3000 секунд.
 
-После переноса из листа убирается только дверь DraftSpec (предмет этой двери — неканоническое имя временного черновика), добавляются штатные Spec/Precision по contracts/128-wait-guard.md. Остальные двери и исходы предреализационной пачки не меняются. После реализации Before заменяется обычной продуктовой дверью с rc0 (старый baseline фиксируется историческим снимком при необходимости), без ослабления ожидаемых исходов клеток. До этого батарею отдельно от реализации в CI не лендить.
+pre_critic и новый суд выполняет orchestrator. После реализации Before заменяется обычной продуктовой дверью с rc0 (старый baseline фиксируется историческим снимком при необходимости), без ослабления ожидаемых исходов клеток. До этого батарею отдельно от реализации в CI не лендить.
 
 ## Определение своего repo
 
-Выбран один источник: GitHub origin установки от расположения расширения. Станция: ssh://git@github.com/a3ka/dev-harness.git → dev-harness, что совпадает с short_repo. Не выбраны cwd/basename каталога/профиль или fallback literal. Не-GitHub/локальный origin означает неизвестность и fail-closed на устаревшем PR, а не угадывание. Ограничение owner уже потеряно входным форматом: одноимённый repo другого owner считается своим. Смысловую замену этого определения не делегируем implementer молча; если владелец выберет профиль — нужна правка черновика до заморозки.
+Выбран один источник: GitHub origin установки от расположения расширения. Он читается заново на каждом судимом wait с пригодным табло по И2; при отказе табло — fail-open с предупреждением без чтения origin. Станция: ssh://git@github.com/a3ka/dev-harness.git → dev-harness, что совпадает с short_repo. Не выбраны cwd/basename каталога/профиль или fallback literal. Не-GitHub/локальный origin означает неизвестность и fail-closed на устаревшем PR, а не угадывание. Ограничение owner уже потеряно входным форматом: одноимённый repo другого owner считается своим. Смысловую замену этого определения не делегируем implementer молча; если владелец выберет профиль — нужна правка черновика до заморозки.
 
 ## Наблюдение процесса для общего журнала main
 
 Без ручной А-нумерации в wip: требование «новые клетки должны быть красными на v1» нельзя буквально применять к каждой новой клетке: свой PR и предметная строка на v1 уже честны. Цена потенциального дефекта — ложная краснота честного соседа/ослабление оракула. Источник: задание п.3 и frozen128/1, измеряется Before (только новый поднабор красен) и Model/Stabs (все честные соседи зелены). Класс конструкции Н-39; закрыто явным различением адресного красного и контрольных новых клеток. Наблюдение для переноса orchestrator в общий журнал main, не новая запись А-NN на общей нумерации этой ветки.
+
+Наблюдение исправительного круга для переноса в main без А-нумерации: изменение порядка внешнего чтения нельзя подтвердить только rc/решением tool_call — c12/c13 были зелены при лишнем Git-чтении. Цена: необходимая правка модели и перепривязка одного стаба; источник: прозрачный Git-свидетель на базе 4bca87fb. Класс конструкции — проверка зависимости вычисления; закрыто переносом прежнего условия пригодности перед ownRepo и адресным наблюдением argv до/после.
 
 ## Фактический результат предреализационной пачки
 
@@ -60,10 +71,14 @@
 | Model | 0 | 29 клеток, 29 сошлись, расхождений 0 |
 | Stabs | 0 | 38 стабов, 38 поймано, непойманных 0; все 8 новых NAMED_RED/HONEST_NEIGHBOR True |
 | Ceilings | 0 | потолки в порядке |
-| DraftSpec | 2 | NOT_IMPLEMENTED: имя контракта вне грамматики NNN-<slug>.md |
+| Spec | 0 | OK по contracts/128-wait-guard.md |
+| Precision | 0 | OK по contracts/128-wait-guard.md |
+| Mirror | 0 | cmp: контракт и черновик совпали |
 | Threat | 0 | секция валидна: ЗАЩИЩАЕТ 3 / НЕ ЗАЩИЩАЕТ 5 буллетов |
 | Wiring | 0 | существующая проводка валидна |
+| Grammar | 0 | грамматика проводки валидна |
+| Sdacha | 0 | СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=2) |
 
 Адресное красное на production базы: c21-pr-chuzhoj, c23-pr-smes, c24-pr-nerazobran, c25-origin-neizvesten, c27-pr-podstroka, c30-origin-svezhij; acceptance независимо сравнил наблюдаемое множество с литеральным ожидаемым, exact=True. Новые контрольные c22/c26/c28/c29/c31 на базе зелены — это не потерянное предъявление.
 
---live/--load и формы перенесённого contracts/128-wait-guard.md в этой пачке NOT_RUN; это не уже пройденный pre_critic. После реализации требуется штатный станционный прогон/рестарт, как в черновике. Production, frozen-тексты и CI-конфигурация этой пачкой не менялись.
+--live/--load и pre_critic в этом исправительном круге NOT_RUN. После реализации требуется штатный станционный прогон/рестарт, как в контракте. Production, frozen-тексты и CI-конфигурация этой пачкой не менялись.
