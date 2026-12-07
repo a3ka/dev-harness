@@ -175,7 +175,7 @@ def prepare(base, branch, code):
     url = f'https://api.github.com/repos/fixture/fixture/commits/{tip}/check-runs?per_page=100'
     wfsha = digest(definition)
     response = {'total_count': 1, 'check_runs': [{'name': 'unit', 'id': 73,
-                'conclusion': 'success', 'head_sha': tip,
+                'status': 'completed', 'conclusion': 'success', 'head_sha': tip,
                 'app': {'slug': 'github-actions'}, 'wfsha': wfsha}]}
     args = [root, tip]
     if branch == 'writer':

@@ -34,6 +34,14 @@
 # сохраняется) — неизвестный ключ в нём (например `rowz`) до stdout не
 # доходит, о нём — предупреждение с точным путём (`defaults.contextPack.rowz`).
 #
+# 243 (ci.requiredChecks): необязательный repo-only лист политики итогов CI —
+# объект «событие → имя проверки» (события push, pull_request,
+# workflow_dispatch, schedule, merge_group; имя — по ASCII-шаблону
+# [A-Za-z0-9][A-Za-z0-9_.:/() ,+-]*). Его читает scripts/check_ci_gate.sh только
+# через этот резолвер. Отказы: CI_REQUIRED_CHECKS_VALUE (значение вне грамматики),
+# CI_REQUIRED_CHECKS_LAYER (лист в defaults слоя проекта). В merged —
+# ci.value.requiredChecks, побайтно равный объявленному, и ci.origin=repo.
+#
 # БИБЛИОТЕЧНЫЙ ШОВ (тот же М-0): `PROFILE_RESOLVER_LIB=1 source
 # scripts/profile_resolver.sh` — определена функция `profile_get`, основной код
 # НЕ исполняется (соглашение `NEXT_ID_LIB=1 source next_id.sh`).
@@ -159,6 +167,10 @@ SCHEMA_LEVELS='
   repo:git:behindWarningCommits:optional
 
   repo:ci:workflow:required
+  # 243: ci.requiredChecks — repo-only лист политики итогов CI (событие → имя
+  # проверки). Необязателен и живёт ТОЛЬКО в репо-слое; грамматику значения и
+  # запрет листа в defaults слоя проекта судит блок 243 ниже, до scan_levels.
+  repo:ci:requiredChecks:optional
 
   repo:barriers:mandatory:required
   repo:barriers:optional:required
@@ -746,6 +758,45 @@ scan_canon() {  # $1=level_label, $2=file, $3=json-path ("sourceCanon" | "defaul
   # Лишний ключ верхнего уровня в sourceCanon — тот же SOURCE_CANON_INVALID.
   # (покрыт выше единым extra-фильтром keys_unsorted)
 }
+
+# ── 243: ci.requiredChecks — политика итогов CI (repo-only лист) ─────────────
+# Необязательный лист репо-слоя: объект «событие → имя проверки», по которому
+# scripts/check_ci_gate.sh судит итог CI проверяемого sha. Грамматика живёт ТОЛЬКО
+# здесь: дверь зовёт этот резолвер целиком, второго разбора профиля у неё нет.
+# Замкнутый алфавит событий: push, pull_request, workflow_dispatch, schedule,
+# merge_group. Имя — строка по полному ASCII-шаблону
+# [A-Za-z0-9][A-Za-z0-9_.:/() ,+-]*: и начало, и конец точные (\A…\z), без
+# trim/casefold; NUL/CR/LF и прочие байты вне класса. null, массив, пустой объект,
+# неизвестное событие, пустое или нестроковое имя — CI_REQUIRED_CHECKS_VALUE.
+#
+# Известный лист в defaults слоя проекта — ошибка РАЗМЕЩЕНИЯ, а не значение: слой
+# в слиянии не участвует (имена итогов принадлежат конкретному workflow репо, чужой
+# унаследованный workflow/имя способен молча включить неверную политику), поэтому
+# CI_REQUIRED_CHECKS_LAYER — независимо от значения листа и от того, объявлен ли
+# он в репо-слое. Проверка стоит ДО scan_levels: слой с этим листом не получает
+# заодно предупреждения «неизвестный ключ». Авария jq (rc>1) — отказ, а не
+# отсутствие листа (992).
+_rc243=0
+jq -e '(.defaults | type) == "object" and (.defaults.ci | type) == "object" and (.defaults.ci | has("requiredChecks"))' \
+  "$PROJECT_JSON_FD" >/dev/null || _rc243=$?
+case "$_rc243" in
+  0) die_p "CI_REQUIRED_CHECKS_LAYER: ci.requiredChecks: разрешён только репо-слой harness.project.json" ;;
+  1) ;;
+  *) die_p "CI_REQUIRED_CHECKS_LAYER: ci.requiredChecks: проверка размещения не выполнилась (jq rc=$_rc243)" ;;
+esac
+_rc243=0
+jq -e '(.ci | type) == "object" and (.ci | has("requiredChecks"))' "$REPO_JSON_FD" >/dev/null || _rc243=$?
+case "$_rc243" in
+  0)
+    jq -e '.ci.requiredChecks | type == "object" and length > 0 and all(to_entries[];
+        (.key == "push" or .key == "pull_request" or .key == "workflow_dispatch" or .key == "schedule" or .key == "merge_group")
+        and (.value | type == "string" and test("\\A[A-Za-z0-9][A-Za-z0-9_.:/() ,+-]*\\z")))' "$REPO_JSON_FD" >/dev/null \
+      || die_p "CI_REQUIRED_CHECKS_VALUE: ci.requiredChecks: ожидается непустой объект «событие → имя проверки» (события push, pull_request, workflow_dispatch, schedule, merge_group; имя — ASCII [A-Za-z0-9][A-Za-z0-9_.:/() ,+-]*)"
+    ;;
+  1) ;;
+  *) die_p "CI_REQUIRED_CHECKS_VALUE: ci.requiredChecks: проверка объявления не выполнилась (jq rc=$_rc243)" ;;
+esac
+
 scan_levels repo   "$REPO_JSON_FD"
 scan_levels project "$PROJECT_JSON_FD"
 
@@ -1197,6 +1248,18 @@ MERGED="$(printf '%s' "$MERGED" | jq -c \
   if $b171 == null or (.git | type) != "object" or (.git.value | type) != "object" then .
   else .git.value.behindWarningCommits = $b171 end
 ')"
+
+# ── 243: ci.requiredChecks в merged ──────────────────────────────────────────
+# Лист repo-only: слияния нет, значение — объявленное репо-слоем побайтно, origin
+# repo (грамматику судил блок 243 выше, до слияния). Не объявлен — merged его не
+# несёт, дверь check_ci_gate.sh читает это как «ключа нет». ci.workflow сохраняется:
+# ветвь ci в большой сборке выше не тронута (якорь батареи 054), лист дописывается
+# отдельным юнитом. Имя --slurpfile — r, не repo/project: merge-вызов шва jq один
+# (батарея 226). Здесь нет set -e: сбой jq — отказ, а не пустой merged.
+MERGED="$(printf '%s' "$MERGED" | jq -c --slurpfile r "$REPO_JSON_FD" '
+  if ($r[0].ci | type) == "object" and ($r[0].ci | has("requiredChecks"))
+  then .ci.value.requiredChecks = $r[0].ci.requiredChecks | .ci.origin = "repo"
+  else . end')" || die_p "CI_REQUIRED_CHECKS_VALUE: ci.requiredChecks: слияние в merged не выполнилось (jq)"
 
 # ── 095-миграция: проверка алфавита contextPack.rows[].kind (контракт 095) ─
 # Контракт 095 (И-0 грамматики): kind ∈ {map, rules, reuse}. Вне алфавита —

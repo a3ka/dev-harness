@@ -23,6 +23,18 @@ LINKS = {
     'prefix-name': ('required-prefix', 'mobile-push'),
     'first-event': ('event-latest', 'mobile-push'),
     'foreign-sha': ('event-foreign-sha', 'mobile-push'),
+    'discard-run-no-path': ('event-no-path', 'mobile-push'),
+    'discard-run-no-sha': ('event-no-sha', 'mobile-push'),
+    'discard-run-no-event': ('event-no-event', 'mobile-push'),
+    'discard-run-no-id': ('event-no-id', 'mobile-push'),
+    'discard-run-path-nonstring': ('event-path-nonstring', 'mobile-push'),
+    'discard-run-id-noninteger': ('event-id-noninteger', 'mobile-push'),
+    'swallow-profile-error': ('gate-profile-broken', 'mobile-push'),
+    'swallow-incomplete-profile': ('gate-profile-incomplete', 'mobile-push'),
+    'success-before-max': ('event-latest-failure', 'mobile-push'),
+    'skip-foreign-validation': ('event-foreign-incomplete', 'event-foreign-sha'),
+    'validate-run-path-only': ('event-foreign-no-id', 'event-foreign-sha'),
+    'validate-run-id-only': ('event-foreign-incomplete', 'event-foreign-workflow'),
 }
 
 
@@ -70,7 +82,11 @@ import json, sys
 try:
     d=json.load(sys.stdin)
     runs=d["workflow_runs"]
+    assert type(runs) is list
     assert type(d["total_count"]) is int and d["total_count"] == len(runs)
+    assert all(type(r) is dict and type(r.get("path")) is str and
+               type(r.get("head_sha")) is str and type(r.get("event")) is str and
+               type(r.get("id")) is int for r in runs)
     runs=[r for r in runs if r["head_sha"] == sys.argv[1] and r["path"] == sys.argv[2]]
     assert runs
     print(max(runs, key=lambda r:r["id"])["event"])
@@ -174,6 +190,33 @@ def mutate(gate, resolver, name):
         gate = one(gate, 'max(runs, key=lambda r:r["id"])', 'min(runs, key=lambda r:r["id"])')
     elif name == 'foreign-sha':
         gate = one(gate, 'r["head_sha"] == sys.argv[1] and r["path"] == sys.argv[2]', 'r["path"] == sys.argv[2]')
+    elif name.startswith('discard-run-'):
+        field, typename = {
+            'no-path': ('path', 'str'), 'no-sha': ('head_sha', 'str'),
+            'no-event': ('event', 'str'), 'no-id': ('id', 'int'),
+            'path-nonstring': ('path', 'str'), 'id-noninteger': ('id', 'int'),
+        }[name.removeprefix('discard-run-')]
+        anchor = '    assert all(type(r) is dict and type(r.get("path")) is str and'
+        gate = one(gate, anchor,
+                   f'    runs=[r for r in runs if type(r.get("{field}")) is {typename}]\n' + anchor)
+    elif name in ('swallow-profile-error', 'swallow-incomplete-profile'):
+        gate = one(gate, "|| die 'CI_REQUIRED_CHECKS_PROFILE: resolver отказал'", '|| exit 0')
+    elif name == 'success-before-max':
+        gate = one(gate, '    assert runs',
+                   '    runs=[r for r in runs if r.get("conclusion") == "success"]\n    assert runs')
+    elif name == 'skip-foreign-validation':
+        # Reproduce production: skip foreign string SHAs only during validation,
+        # leaving total_count and the later sha/workflow selection untouched.
+        gate = one(gate, 'type(r.get("id")) is int for r in runs)',
+                   'type(r.get("id")) is int for r in runs if not '
+                   '(type(r) is dict and type(r.get("head_sha")) is str and r["head_sha"] != sys.argv[1]))')
+    elif name in ('validate-run-path-only', 'validate-run-id-only'):
+        full = ('    assert all(type(r) is dict and type(r.get("path")) is str and\n'
+                '               type(r.get("head_sha")) is str and type(r.get("event")) is str and\n'
+                '               type(r.get("id")) is int for r in runs)')
+        field, typename = ('path', 'str') if name == 'validate-run-path-only' else ('id', 'int')
+        gate = one(gate, full,
+                   f'    assert all(type(r) is dict and type(r.get("{field}")) is {typename} for r in runs)')
     else:
         raise RuntimeError('UNKNOWN_MUTATION ' + name)
     return gate, resolver

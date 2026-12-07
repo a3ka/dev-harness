@@ -6,7 +6,7 @@
   "workflowPaths": { "contracts": "contracts", "verdicts": "verdicts", "registry": "registry", "fixtures": "fixtures", "state": "." },
   "commands": { "test": "true", "build": "true", "typecheck": "true", "lint": "true" },
   "git": { "canonicalRemote": "ssh://git@github.com/a3ka/dev-harness.git" },
-  "ci": { "workflow": ".github/workflows/ci.yml" },
+  "ci": { "workflow": ".github/workflows/ci.yml", "requiredChecks": { "push": "legkij", "pull_request": "legkij" } },
   "barriers": { "mandatory": [], "optional": [] },
   "judges": { "policy": "station" },
   "processEkrany": {

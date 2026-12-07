@@ -30,9 +30,10 @@ make_repo() {  # <каталог>
   ci_green > "$WORK/curl.json"
 }
 
-# Ответы CI: один и тот же коммит, разные исходы.
+# Ответы CI: один и тот же коммит, разные исходы. Зелёный несёт status=completed —
+# фактическую схему check-runs GitHub (контракт 243 И4: записи обязаны быть завершены).
 ci_green() {
-  printf '{"total_count":2,"check_runs":[{"name":"ci","conclusion":"success"},{"name":"lint","conclusion":"success"}]}'
+  printf '{"total_count":2,"check_runs":[{"name":"ci","status":"completed","conclusion":"success"},{"name":"lint","status":"completed","conclusion":"success"}]}'
 }
 ci_red() {
   printf '{"total_count":2,"check_runs":[{"name":"ci","conclusion":"success"},{"name":"test","conclusion":"failure"}]}'

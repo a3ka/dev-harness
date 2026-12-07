@@ -30,8 +30,29 @@ CASES = (
     'profile-empty', 'profile-event-unknown', 'profile-nonstring', 'profile-array',
     'profile-empty-map', 'profile-name-lf', 'profile-name-nul', 'profile-warning',
     'profile-broken', 'future-tags',
+    'event-no-path', 'event-no-sha', 'event-no-event', 'event-no-id',
+    'event-path-nonstring', 'event-id-noninteger', 'event-latest-failure',
+    'gate-profile-broken', 'gate-profile-incomplete',
+    'event-foreign-incomplete', 'event-foreign-no-id', 'event-foreign-no-event',
+    'event-foreign-path-nonstring', 'event-foreign-id-bool', 'event-run-null',
+    'event-foreign-workflow',
 )
 # Literal expected outcomes, independent of the model's implementation.
+INCOMPLETE_RUNS = {
+    'event-no-path': ('path', None),
+    'event-no-sha': ('head_sha', None),
+    'event-no-event': ('event', None),
+    'event-no-id': ('id', None),
+    'event-path-nonstring': ('path', 42),
+    'event-id-noninteger': ('id', '11'),
+}
+FOREIGN_INCOMPLETE_RUNS = {
+    'event-foreign-incomplete': ('path', None),
+    'event-foreign-no-id': ('id', None),
+    'event-foreign-no-event': ('event', None),
+    'event-foreign-path-nonstring': ('path', 42),
+    'event-foreign-id-bool': ('id', True),
+}
 NEGATIVE = {
     'required-skipped', 'required-missing', 'required-prefix', 'other-failure',
     'other-pending', 'default-all-skipped', 'api-empty', 'api-truncated',
@@ -40,6 +61,8 @@ NEGATIVE = {
     'station-full-missing',
     'profile-layer', 'profile-null', 'profile-empty', 'profile-event-unknown',
     'profile-nonstring', 'profile-array', 'profile-empty-map', 'profile-name-lf',
+    *INCOMPLETE_RUNS, 'gate-profile-broken', 'gate-profile-incomplete',
+    *FOREIGN_INCOMPLETE_RUNS, 'event-run-null',
     'profile-name-nul', 'profile-broken',
 }
 REASONS = {
@@ -50,6 +73,11 @@ REASONS = {
     'event-wrong-workflow': 'CI_REQUIRED_CHECKS_EVENT',
     'event-truncated': 'CI_REQUIRED_CHECKS_EVENT',
     'profile-layer': 'CI_REQUIRED_CHECKS_LAYER',
+    **{case: 'CI_REQUIRED_CHECKS_EVENT' for case in INCOMPLETE_RUNS},
+    **{case: 'CI_REQUIRED_CHECKS_EVENT' for case in FOREIGN_INCOMPLETE_RUNS},
+    'event-run-null': 'CI_REQUIRED_CHECKS_EVENT',
+    'gate-profile-broken': 'CI_REQUIRED_CHECKS_PROFILE',
+    'gate-profile-incomplete': 'CI_REQUIRED_CHECKS_PROFILE',
 }
 CURL = r'''#!/usr/bin/env python3
 import json, os, sys
@@ -154,7 +182,7 @@ def world(base, case):
     if case in extra_events:
         event = extra_events[case]
         profile['ci']['requiredChecks'][event] = 'android-e2e'
-    if case in ('mobile-pr', 'event-latest', 'event-foreign-sha'):
+    if case in ('mobile-pr', 'event-latest', 'event-foreign-sha', 'event-latest-failure'):
         event = 'pull_request'
         checks = [('android-e2e', 'skipped'), ('ios-e2e', 'success')]
     if case == 'mobile-other-values':
@@ -191,7 +219,8 @@ def world(base, case):
               'profile-name-lf': {'push': 'android-e2e\n'}, 'profile-name-nul': {'push': 'a\x00b'}}
     if case in values: profile['ci']['requiredChecks'] = values[case]
     if case == 'profile-warning': profile['ci']['other243'] = True
-    put(root, 'harness.project.json', '{' if case == 'profile-broken' else json.dumps(profile))
+    if case == 'gate-profile-incomplete': profile.pop('repoId')
+    put(root, 'harness.project.json', '{' if case in ('profile-broken', 'gate-profile-broken') else json.dumps(profile))
     if case == 'default-no-profile': (root / 'harness.project.json').unlink()
     put(root, 'registry/harness-project.json', json.dumps(layer))
     put(root, '.github/workflows/mobile.yml', 'name: mobile\non: [push, pull_request]\njobs: {}\n')
@@ -216,7 +245,25 @@ def world(base, case):
     events = [dict(id=10, head_sha=sha, event=event, path=profile['ci']['workflow'], status='completed', conclusion='success')]
     if case == 'event-unknown': events[0]['event'] = 'alien'
     if case == 'event-latest': events.insert(0, dict(events[0], id=9, event='push'))
+    if case == 'event-latest-failure':
+        events[0]['conclusion'] = 'failure'
+        events.insert(0, dict(events[0], id=9, event='push', conclusion='success'))
+    if case in INCOMPLETE_RUNS or case in FOREIGN_INCOMPLETE_RUNS:
+        incomplete = dict(events[0], id=11, event='pull_request')
+        if case in FOREIGN_INCOMPLETE_RUNS:
+            incomplete['head_sha'] = 'f' * 40
+            field, value = FOREIGN_INCOMPLETE_RUNS[case]
+        else:
+            field, value = INCOMPLETE_RUNS[case]
+        if value is None:
+            incomplete.pop(field)
+        else:
+            incomplete[field] = value
+        events.append(incomplete)
     if case == 'event-foreign-sha': events.append(dict(events[0], id=11, event='push', head_sha='f' * 40))
+    if case == 'event-run-null': events.append(None)
+    if case == 'event-foreign-workflow':
+        events.append(dict(events[0], id=11, event='pull_request', path='.github/workflows/other.yml'))
     if case == 'event-wrong-workflow': events[0]['path'] = '.github/workflows/other.yml'
     if case == 'api-empty': entries = []
     config = dict(sha=proof_sha, checks={'total_count': len(entries) + (1 if case == 'api-truncated' else 0), 'check_runs': entries},
@@ -258,6 +305,10 @@ def execute(installation, base, case, curlbin, legacy=None):
         if case == 'profile-warning':
             valid = valid and any(s == 'профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: ci.other243' for s in result.stderr.decode().splitlines())
             valid = valid and 'other243' not in ci.get('value', {})
+    if case.startswith('gate-profile-'):
+        valid = valid and log.read_bytes() == b''
+    # In event-latest-failure, only ios succeeds: rc0 proves the selected event;
+    # requiring its spelling in diagnostics would reject the honest legacy canon.
     if old is not None:
         # Exact byte canon where the named required check is present or the old refusal is missing it.
         valid = valid and ((old.returncode, result.returncode) == (0, 1) if case == 'station-full-missing' else old.returncode == result.returncode)

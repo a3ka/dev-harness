@@ -284,3 +284,1014 @@ STDOUT
 STDERR
 
 END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.045}
+STDOUT
+CELLS 55 STABS 29
+STAB literal-legkij RED mobile-push NEIGHBOR station-reuse
+STAB default-legkij RED default-skipped NEIGHBOR station-full
+STAB skip-required RED required-skipped NEIGHBOR mobile-push
+STAB ignore-required RED required-missing NEIGHBOR mobile-push
+STAB event-from-env RED mobile-pr NEIGHBOR mobile-push
+STAB unknown-event RED event-unknown NEIGHBOR mobile-push
+STAB unknown-key RED profile-event-unknown NEIGHBOR profile-valid
+STAB empty-name RED profile-empty NEIGHBOR profile-valid
+STAB null-absent RED profile-null NEIGHBOR profile-absent
+STAB defaults-accepted RED profile-layer NEIGHBOR profile-valid
+STAB merged-drop RED profile-valid NEIGHBOR profile-absent
+STAB warning-drop RED profile-warning NEIGHBOR profile-valid
+STAB truncated-green RED api-truncated NEIGHBOR mobile-push
+STAB empty-green RED api-empty NEIGHBOR default-success
+STAB other-failure RED other-failure NEIGHBOR mobile-push
+STAB no-reuse-proof RED station-no-proof NEIGHBOR station-full
+STAB github-token-only RED token-gh NEIGHBOR mobile-push
+STAB prefix-name RED required-prefix NEIGHBOR mobile-push
+STAB first-event RED event-latest NEIGHBOR mobile-push
+STAB foreign-sha RED event-foreign-sha NEIGHBOR mobile-push
+STAB discard-run-no-path RED event-no-path NEIGHBOR mobile-push
+STAB discard-run-no-sha RED event-no-sha NEIGHBOR mobile-push
+STAB discard-run-no-event RED event-no-event NEIGHBOR mobile-push
+STAB discard-run-no-id RED event-no-id NEIGHBOR mobile-push
+STAB discard-run-path-nonstring RED event-path-nonstring NEIGHBOR mobile-push
+STAB discard-run-id-noninteger RED event-id-noninteger NEIGHBOR mobile-push
+STAB swallow-profile-error RED gate-profile-broken NEIGHBOR mobile-push
+STAB swallow-incomplete-profile RED gate-profile-incomplete NEIGHBOR mobile-push
+STAB success-before-max RED event-latest-failure NEIGHBOR mobile-push
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.077}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--model"], "expected": 0, "rc": 1, "seconds": 34.207}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+RED event-latest-failure expected=0 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbf\xd1\x80\xd0\xbe\xd0\xb2\xd0\xb5\xd1\x80\xd0\xbe\xd0\xba 2, \xd0\xb2\xd1\x81\xd0\xb5 success, \xd0\xbf\xd0\xbe ae5dc6313ab9 (probe/ci)\n'
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 1
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.035}
+STDOUT
+CELLS 55 STABS 29
+STAB literal-legkij RED mobile-push NEIGHBOR station-reuse
+STAB default-legkij RED default-skipped NEIGHBOR station-full
+STAB skip-required RED required-skipped NEIGHBOR mobile-push
+STAB ignore-required RED required-missing NEIGHBOR mobile-push
+STAB event-from-env RED mobile-pr NEIGHBOR mobile-push
+STAB unknown-event RED event-unknown NEIGHBOR mobile-push
+STAB unknown-key RED profile-event-unknown NEIGHBOR profile-valid
+STAB empty-name RED profile-empty NEIGHBOR profile-valid
+STAB null-absent RED profile-null NEIGHBOR profile-absent
+STAB defaults-accepted RED profile-layer NEIGHBOR profile-valid
+STAB merged-drop RED profile-valid NEIGHBOR profile-absent
+STAB warning-drop RED profile-warning NEIGHBOR profile-valid
+STAB truncated-green RED api-truncated NEIGHBOR mobile-push
+STAB empty-green RED api-empty NEIGHBOR default-success
+STAB other-failure RED other-failure NEIGHBOR mobile-push
+STAB no-reuse-proof RED station-no-proof NEIGHBOR station-full
+STAB github-token-only RED token-gh NEIGHBOR mobile-push
+STAB prefix-name RED required-prefix NEIGHBOR mobile-push
+STAB first-event RED event-latest NEIGHBOR mobile-push
+STAB foreign-sha RED event-foreign-sha NEIGHBOR mobile-push
+STAB discard-run-no-path RED event-no-path NEIGHBOR mobile-push
+STAB discard-run-no-sha RED event-no-sha NEIGHBOR mobile-push
+STAB discard-run-no-event RED event-no-event NEIGHBOR mobile-push
+STAB discard-run-no-id RED event-no-id NEIGHBOR mobile-push
+STAB discard-run-path-nonstring RED event-path-nonstring NEIGHBOR mobile-push
+STAB discard-run-id-noninteger RED event-id-noninteger NEIGHBOR mobile-push
+STAB swallow-profile-error RED gate-profile-broken NEIGHBOR mobile-push
+STAB swallow-incomplete-profile RED gate-profile-incomplete NEIGHBOR mobile-push
+STAB success-before-max RED event-latest-failure NEIGHBOR mobile-push
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.077}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--model"], "expected": 0, "rc": 0, "seconds": 46.932}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--stabs"], "expected": 0, "rc": 2, "seconds": 69.892}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 0
+STAB literal-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB default-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-required NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-required NAMED_RED True HONEST_NEIGHBOR True
+STAB event-from-env NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-event NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-key NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-name NAMED_RED True HONEST_NEIGHBOR True
+STAB null-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB defaults-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB merged-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB warning-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB truncated-green NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True
+STAB other-failure NAMED_RED True HONEST_NEIGHBOR True
+STAB no-reuse-proof NAMED_RED True HONEST_NEIGHBOR True
+STAB github-token-only NAMED_RED True HONEST_NEIGHBOR True
+STAB prefix-name NAMED_RED True HONEST_NEIGHBOR True
+STAB first-event NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-sha NAMED_RED True HONEST_NEIGHBOR True
+
+STDERR
+NOT_IMPLEMENTED: ANCHOR_NOT_UNIQUE '    assert all(type(r) is dict'
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.034}
+STDOUT
+CELLS 55 STABS 29
+STAB literal-legkij RED mobile-push NEIGHBOR station-reuse
+STAB default-legkij RED default-skipped NEIGHBOR station-full
+STAB skip-required RED required-skipped NEIGHBOR mobile-push
+STAB ignore-required RED required-missing NEIGHBOR mobile-push
+STAB event-from-env RED mobile-pr NEIGHBOR mobile-push
+STAB unknown-event RED event-unknown NEIGHBOR mobile-push
+STAB unknown-key RED profile-event-unknown NEIGHBOR profile-valid
+STAB empty-name RED profile-empty NEIGHBOR profile-valid
+STAB null-absent RED profile-null NEIGHBOR profile-absent
+STAB defaults-accepted RED profile-layer NEIGHBOR profile-valid
+STAB merged-drop RED profile-valid NEIGHBOR profile-absent
+STAB warning-drop RED profile-warning NEIGHBOR profile-valid
+STAB truncated-green RED api-truncated NEIGHBOR mobile-push
+STAB empty-green RED api-empty NEIGHBOR default-success
+STAB other-failure RED other-failure NEIGHBOR mobile-push
+STAB no-reuse-proof RED station-no-proof NEIGHBOR station-full
+STAB github-token-only RED token-gh NEIGHBOR mobile-push
+STAB prefix-name RED required-prefix NEIGHBOR mobile-push
+STAB first-event RED event-latest NEIGHBOR mobile-push
+STAB foreign-sha RED event-foreign-sha NEIGHBOR mobile-push
+STAB discard-run-no-path RED event-no-path NEIGHBOR mobile-push
+STAB discard-run-no-sha RED event-no-sha NEIGHBOR mobile-push
+STAB discard-run-no-event RED event-no-event NEIGHBOR mobile-push
+STAB discard-run-no-id RED event-no-id NEIGHBOR mobile-push
+STAB discard-run-path-nonstring RED event-path-nonstring NEIGHBOR mobile-push
+STAB discard-run-id-noninteger RED event-id-noninteger NEIGHBOR mobile-push
+STAB swallow-profile-error RED gate-profile-broken NEIGHBOR mobile-push
+STAB swallow-incomplete-profile RED gate-profile-incomplete NEIGHBOR mobile-push
+STAB success-before-max RED event-latest-failure NEIGHBOR mobile-push
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.063}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--model"], "expected": 0, "rc": 0, "seconds": 30.073}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--stabs"], "expected": 0, "rc": 0, "seconds": 77.417}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 0
+STAB literal-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB default-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-required NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-required NAMED_RED True HONEST_NEIGHBOR True
+STAB event-from-env NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-event NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-key NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-name NAMED_RED True HONEST_NEIGHBOR True
+STAB null-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB defaults-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB merged-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB warning-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB truncated-green NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True
+STAB other-failure NAMED_RED True HONEST_NEIGHBOR True
+STAB no-reuse-proof NAMED_RED True HONEST_NEIGHBOR True
+STAB github-token-only NAMED_RED True HONEST_NEIGHBOR True
+STAB prefix-name NAMED_RED True HONEST_NEIGHBOR True
+STAB first-event NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-sha NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-path NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-sha NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-event NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-id NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-path-nonstring NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-id-noninteger NAMED_RED True HONEST_NEIGHBOR True
+STAB swallow-profile-error NAMED_RED True HONEST_NEIGHBOR True
+STAB swallow-incomplete-profile NAMED_RED True HONEST_NEIGHBOR True
+STAB success-before-max NAMED_RED True HONEST_NEIGHBOR True
+STABS 29 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--repo", "."], "expected": 1, "rc": 1, "seconds": 40.703}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+RED event-no-path expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe 5a84e7590a9f (probe/ci)\n'
+RED event-no-sha expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe 2bb509f5ae85 (probe/ci)\n'
+ok event-no-event 
+ok event-no-id 
+RED event-path-nonstring expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe ae84bfd0932f (probe/ci)\n'
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+CELLS 55 FAILURES 3
+
+STDERR
+
+END
+{"command": ["fixtures/workshop_project/ci_required_checks_243/context.py"], "expected": 0, "rc": 0, "seconds": 0.691}
+STDOUT
+FROZEN_SOURCES 135 INTERSECTIONS 327 LEGKIJ_FILES 65
+
+STDERR
+
+END
+{"command": ["fixtures/workshop_project/ci_required_checks_243/measure.py"], "expected": 0, "rc": 0, "seconds": 0.385}
+STDOUT
+BEFORE_REPORT {"lines": 87, "files": 20, "matches": [{"path": ".omp/extensions/spawn-guard.ts", "line": 54, "text": "// КОНЪЮНКЦИЯ ФАКТОВ, а не название: origin cwd = канонический Complior-mob,"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 196, "text": "  // спавны (измерено 02.11: бэкенд Complior-back не мог поднять ни одного"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 240, "text": "const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 241, "text": "const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 242, "text": "const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';"}, {"path": "scripts/check_architecture_pin.sh", "line": 45, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/check_precision_gate.sh", "line": 534, "text": "# Заплата-долг (файл <ROOT>/.harness/registry/ci_parity_debt.txt, строки «ДО: …» и"}, {"path": "scripts/check_predposylki.sh", "line": 7, "text": "# `.harness/ci.json`), обязан нести поле `ПРЕДПОСЫЛКИ:` — маркер в первой колонке,"}, {"path": "scripts/check_predposylki.sh", "line": 54, "text": "if grep -Fq '.github/workflows/' \"$C\" || grep -Fq '.harness/ci.json' \"$C\"; then"}, {"path": "scripts/check_project_connection.sh", "line": 364, "text": "# иначе canon_R смотрит на $R/.harness/foo\\n, не находит и шумит «нет в"}, {"path": "scripts/check_spec_ready.sh", "line": 615, "text": "# слово владельца 2026-10-20 ~14:30 UTC — перестройка Complior-back по эталону, PR#150): контракт 109 v3"}, {"path": "scripts/check_spec_ready.sh", "line": 616, "text": "# переносит ЗОНУ implementer ПРОДУКТОВОГО репо на новые пути; implementer 109 коммитит в Complior-back,"}, {"path": "scripts/check_spec_ready.sh", "line": 619, "text": "# 007 (Complior-back): слово владельца 2026-10-26 — контракт 007 v2 переносит ЗОНУ implementer продуктового репо"}, {"path": "scripts/check_spec_ready.sh", "line": 621, "text": "# форк Complior-back .harness/forks/007-zone-move-gate.md. Тот же класс, что 109; только при пустом множестве коммитов роли."}, {"path": "scripts/check_verdict_karta.sh", "line": 29, "text": "# чужой путь. Каталог НЕ хардкодится: `.harness/verdicts` — пример имени, а не"}, {"path": "scripts/check_verdict_karta.sh", "line": 31, "text": "# {verdicts/critic/*, .harness/verdicts/critic/*}, никакого шаблона"}, {"path": "scripts/check_zones.sh", "line": 1432, "text": "      # приманку — минт через профильный реестр (`.harness/ledger/contracts.tsv`)"}, {"path": "scripts/check_zones.sh", "line": 1790, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/check_zones.sh", "line": 1801, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/connect_project.sh", "line": 7, "text": "# харнеса под `.harness/` и профиль `harness.project.json` → ровно один запуск"}, {"path": "scripts/connect_project.sh", "line": 17, "text": "# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` и профиль. Секреты"}, {"path": "scripts/connect_project.sh", "line": 18, "text": "# приходят из дома секретов станции в `.harness/.env` (режим 600, локальное"}, {"path": "scripts/connect_project.sh", "line": 22, "text": "#   env-v-indekse         — `.harness/.env` уже отслеживается git проекта: секреты"}, {"path": "scripts/connect_project.sh", "line": 24, "text": "#                           --cached .harness/.env`);"}, {"path": "scripts/connect_project.sh", "line": 93, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/connect_project.sh", "line": 111, "text": "# хелпера ядра, а не .harness/** продукта; выданный worktree и пин прежние."}, {"path": "scripts/connect_project.sh", "line": 139, "text": "elif [ -s .harness/NEXT_TASK.md ]; then"}, {"path": "scripts/connect_project.sh", "line": 140, "text": "  MSG=\"$(cat .harness/NEXT_TASK.md)\""}, {"path": "scripts/connect_project.sh", "line": 142, "text": "  MSG=\"Сессия проекта поднята без задания: прочитай .harness/HANDOFF.md и .harness/ROADMAP.md проекта, выбери предмет, доложи план.\""}, {"path": "scripts/connect_project.sh", "line": 187, "text": "git ls-files --error-unmatch -- .harness/.env >/dev/null 2>&1 \\"}, {"path": "scripts/connect_project.sh", "line": 188, "text": "  && otkaz \"env-v-indekse: .harness/.env отслеживается git проекта — секреты не пишутся; снять с учёта: git rm --cached .harness/.env\""}, {"path": "scripts/connect_project.sh", "line": 193, "text": "mkdir -p .harness/contracts .harness/verdicts .harness/registry .harness/fixtures"}, {"path": "scripts/connect_project.sh", "line": 197, "text": "if [ ! -f .harness/.env ] && [ ! -f .env ]; then"}, {"path": "scripts/connect_project.sh", "line": 199, "text": "  ( umask 077; grep -E '^(ZAI_API_KEY|MINIMAX_API_KEY|METERING_PROXY_URL|METERING_PROXY_TOKEN)=' \"$DOM_SEKRETOV\" > .harness/.env || true )"}, {"path": "scripts/connect_project.sh", "line": 202, "text": "grep -qxF '.harness/.env' .git/info/exclude 2>/dev/null || printf '.harness/.env\\n' >> .git/info/exclude"}, {"path": "scripts/connect_project.sh", "line": 205, "text": "if [ ! -f .harness/harness_pin.json ] && [ ! -f config/harness_pin.json ]; then"}, {"path": "scripts/connect_project.sh", "line": 208, "text": "  printf '{\"version\":\"%s\"}\\n' \"$VER\" > .harness/harness_pin.json"}, {"path": "scripts/connect_project.sh", "line": 222, "text": "      workflowPaths:{contracts:\".harness/contracts\",verdicts:\".harness/verdicts\","}, {"path": "scripts/connect_project.sh", "line": 223, "text": "        registry:\".harness/registry\",fixtures:\".harness/fixtures\",state:\".harness\"},"}, {"path": "scripts/connect_project.sh", "line": 225, "text": "      contextPack:{rows:[{kind:\"map\",path:\".harness/HANDOFF.md\","}, {"path": "scripts/connect_project.sh", "line": 228, "text": "      projectLayer:{version:\"v1\",profilePath:\".harness/project-layer.json\"}}' \\"}, {"path": "scripts/connect_project.sh", "line": 231, "text": "[ -f .harness/project-layer.json ] \\"}, {"path": "scripts/connect_project.sh", "line": 233, "text": "     > .harness/project-layer.json"}, {"path": "scripts/connect_project.sh", "line": 234, "text": "[ -s .harness/HANDOFF.md ] \\"}, {"path": "scripts/connect_project.sh", "line": 236, "text": "     > .harness/HANDOFF.md"}, {"path": "scripts/connect_project.sh", "line": 237, "text": "[ -s .harness/NABLIUDENIA.md ] || printf '# Наблюдения проекта %s\\n' \"$PID\" > .harness/NABLIUDENIA.md"}, {"path": "scripts/connect_project.sh", "line": 238, "text": "[ -s .harness/ROADMAP.md ]    || printf '# ROADMAP проекта %s\\n' \"$PID\"    > .harness/ROADMAP.md"}, {"path": "scripts/connect_project.sh", "line": 247, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/done_contract.sh", "line": 324, "text": "# Служебные пути ARCH_CI — корневые каталоги `.harness/` и `.review/`"}, {"path": "scripts/done_contract.sh", "line": 332, "text": "    .harness/*|.review/*) return 0 ;;"}, {"path": "scripts/done_contract.sh", "line": 484, "text": "# contracts под `.harness/tasks` или в корне `contracts/`. Тег-каталог всегда"}, {"path": "scripts/done_contract.sh", "line": 632, "text": "        # в `.harness/**` и `.review/**` (служебный хвост: вердикты/реестр/"}, {"path": "scripts/done_contract.sh", "line": 643, "text": "        # служебных каталогов `.harness/` и `.review/` (граница каталога:"}, {"path": "scripts/done_contract.sh", "line": 648, "text": "        # `.harness/**` и/или `.review/**`) — подъём по первому родителю,"}, {"path": "scripts/done_contract.sh", "line": 681, "text": "          # (только `.harness/**` и/или `.review/**`) — обход по первому родителю (обход merge"}, {"path": "scripts/done_contract.sh", "line": 1153, "text": "# хвост `.harness/**` частью поставки не является. Пусто — предмет не"}, {"path": "scripts/draft_nabludenia.sh", "line": 38, "text": "# <env>/.harness/nabludenia-drafts/ обязан быть HEAD репозитория <env>, а не"}, {"path": "scripts/draft_nabludenia.sh", "line": 75, "text": "# env непуст → черновики пишутся ВНУТРИ репо проекта (`<env>/.harness/"}, {"path": "scripts/draft_nabludenia.sh", "line": 97, "text": "  DRAFTS=\"$PROJ_ROOT/.harness/nabludenia-drafts\""}, {"path": "scripts/freeze_contract.sh", "line": 181, "text": "_CONTRACTS_ROOT=\"$_PROFILE_CONTRACTS_DIR\"   # например \".harness/tasks/\" или \"contracts/\""}, {"path": "scripts/freeze_contract.sh", "line": 230, "text": "  # dir — профильный (например, .harness/tasks). Теги frozen/contracts/<NNN>/<v>"}, {"path": "scripts/freeze_contract.sh", "line": 231, "text": "  # и frozen/.harness/tasks/<NNN>/<v> — это разные ТЕГИ; контракт 996 К1 явно"}, {"path": "scripts/freeze_contract.sh", "line": 864, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:`; при --freeze каждый"}, {"path": "scripts/gen_project_workflow.sh", "line": 6, "text": "# Источник — <R>/.harness/ci.json (замкнутый алфавит: schemaVersion/projectId/"}, {"path": "scripts/gen_project_workflow.sh", "line": 8, "text": "# обязан равняться projectId профиля <R>/.harness/harness.project.json — единственный"}, {"path": "scripts/gen_project_workflow.sh", "line": 46, "text": "          'источник — .harness/ci.json')"}, {"path": "scripts/gen_project_workflow.sh", "line": 64, "text": "    \"\"\"Манифест .harness/ci.json; вне замкнутого алфавита — manifest-nevaliden.\"\"\""}, {"path": "scripts/gen_project_workflow.sh", "line": 114, "text": "    \"\"\"Единственный источник identity — профиль .harness/harness.project.json.\"\"\""}, {"path": "scripts/gitw_teg_130.sh", "line": 80, "text": "  # лежат под .harness/. Станционный путь пуст под тегом → читаем проектный."}, {"path": "scripts/gitw_teg_130.sh", "line": 83, "text": "    names=\"$(objgit ls-tree --name-only \"$commit\" -- \".harness/$dir/\" 2>/dev/null)\""}, {"path": "scripts/gitw_teg_130.sh", "line": 84, "text": "    [ -n \"$names\" ] && { pre=\".harness/\"; pre_re='\\.harness/'; }"}, {"path": "scripts/lib_closed_subject.sh", "line": 203, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv;"}, {"path": "scripts/lib_zones.sh", "line": 445, "text": "# Complior-back (48a9deb6, 67c10db0, 9c87b339) созданы оркестратором под identity"}, {"path": "scripts/merge_architecture_pr.sh", "line": 49, "text": "#   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`"}, {"path": "scripts/merge_architecture_pr.sh", "line": 69, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/pre_critic.sh", "line": 274, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:` с полным списком"}, {"path": "scripts/verify_ci_parity.sh", "line": 175, "text": "# проекта 125): projectLayer.profilePath лежит ПОД `.harness/` (дверь 125"}, {"path": "scripts/verify_ci_parity.sh", "line": 192, "text": "    .harness/*)"}, {"path": "scripts/verify_ci_parity.sh", "line": 195, "text": "      # 136 v2-усиление (адверсарий B1, вердикт keep136adv): «ПОД .harness/» —"}, {"path": "scripts/verify_ci_parity.sh", "line": 198, "text": "      # $ROOT/.harness: выход через `..` или symlink на файл вне .harness/ —"}, {"path": "scripts/verify_ci_parity.sh", "line": 202, "text": "      # ВНУТРИ .harness/ канонизируется внутрь — проектный режим (контроль)."}, {"path": "scripts/verify_ci_parity.sh", "line": 205, "text": "        || { printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2; }"}, {"path": "scripts/verify_ci_parity.sh", "line": 210, "text": "        *) printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2 ;;"}, {"path": "scripts/verify_ci_parity.sh", "line": 218, "text": "      # венный jq читал дефолт .harness/registry — ИНОЕ место, чем резолвер"}, {"path": "scripts/zamok_predmeta.sh", "line": 137, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv"}, {"path": "scripts/zamok_predmeta.sh", "line": 275, "text": "GRP_MOB_REPO='Complior-mob'"}, {"path": "scripts/zamok_predmeta.sh", "line": 276, "text": "GRP_BACK_REPO='Complior-back'"}], "baseline": {"lines": 89, "files": 20, "commit": "6565542c1"}}
+AFTER_MODEL_REPORT {"lines": 87, "files": 20, "matches": [{"path": ".omp/extensions/spawn-guard.ts", "line": 54, "text": "// КОНЪЮНКЦИЯ ФАКТОВ, а не название: origin cwd = канонический Complior-mob,"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 196, "text": "  // спавны (измерено 02.11: бэкенд Complior-back не мог поднять ни одного"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 240, "text": "const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 241, "text": "const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 242, "text": "const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';"}, {"path": "scripts/check_architecture_pin.sh", "line": 45, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/check_precision_gate.sh", "line": 534, "text": "# Заплата-долг (файл <ROOT>/.harness/registry/ci_parity_debt.txt, строки «ДО: …» и"}, {"path": "scripts/check_predposylki.sh", "line": 7, "text": "# `.harness/ci.json`), обязан нести поле `ПРЕДПОСЫЛКИ:` — маркер в первой колонке,"}, {"path": "scripts/check_predposylki.sh", "line": 54, "text": "if grep -Fq '.github/workflows/' \"$C\" || grep -Fq '.harness/ci.json' \"$C\"; then"}, {"path": "scripts/check_project_connection.sh", "line": 364, "text": "# иначе canon_R смотрит на $R/.harness/foo\\n, не находит и шумит «нет в"}, {"path": "scripts/check_spec_ready.sh", "line": 615, "text": "# слово владельца 2026-10-20 ~14:30 UTC — перестройка Complior-back по эталону, PR#150): контракт 109 v3"}, {"path": "scripts/check_spec_ready.sh", "line": 616, "text": "# переносит ЗОНУ implementer ПРОДУКТОВОГО репо на новые пути; implementer 109 коммитит в Complior-back,"}, {"path": "scripts/check_spec_ready.sh", "line": 619, "text": "# 007 (Complior-back): слово владельца 2026-10-26 — контракт 007 v2 переносит ЗОНУ implementer продуктового репо"}, {"path": "scripts/check_spec_ready.sh", "line": 621, "text": "# форк Complior-back .harness/forks/007-zone-move-gate.md. Тот же класс, что 109; только при пустом множестве коммитов роли."}, {"path": "scripts/check_verdict_karta.sh", "line": 29, "text": "# чужой путь. Каталог НЕ хардкодится: `.harness/verdicts` — пример имени, а не"}, {"path": "scripts/check_verdict_karta.sh", "line": 31, "text": "# {verdicts/critic/*, .harness/verdicts/critic/*}, никакого шаблона"}, {"path": "scripts/check_zones.sh", "line": 1432, "text": "      # приманку — минт через профильный реестр (`.harness/ledger/contracts.tsv`)"}, {"path": "scripts/check_zones.sh", "line": 1790, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/check_zones.sh", "line": 1801, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/connect_project.sh", "line": 7, "text": "# харнеса под `.harness/` и профиль `harness.project.json` → ровно один запуск"}, {"path": "scripts/connect_project.sh", "line": 17, "text": "# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` и профиль. Секреты"}, {"path": "scripts/connect_project.sh", "line": 18, "text": "# приходят из дома секретов станции в `.harness/.env` (режим 600, локальное"}, {"path": "scripts/connect_project.sh", "line": 22, "text": "#   env-v-indekse         — `.harness/.env` уже отслеживается git проекта: секреты"}, {"path": "scripts/connect_project.sh", "line": 24, "text": "#                           --cached .harness/.env`);"}, {"path": "scripts/connect_project.sh", "line": 93, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/connect_project.sh", "line": 111, "text": "# хелпера ядра, а не .harness/** продукта; выданный worktree и пин прежние."}, {"path": "scripts/connect_project.sh", "line": 139, "text": "elif [ -s .harness/NEXT_TASK.md ]; then"}, {"path": "scripts/connect_project.sh", "line": 140, "text": "  MSG=\"$(cat .harness/NEXT_TASK.md)\""}, {"path": "scripts/connect_project.sh", "line": 142, "text": "  MSG=\"Сессия проекта поднята без задания: прочитай .harness/HANDOFF.md и .harness/ROADMAP.md проекта, выбери предмет, доложи план.\""}, {"path": "scripts/connect_project.sh", "line": 187, "text": "git ls-files --error-unmatch -- .harness/.env >/dev/null 2>&1 \\"}, {"path": "scripts/connect_project.sh", "line": 188, "text": "  && otkaz \"env-v-indekse: .harness/.env отслеживается git проекта — секреты не пишутся; снять с учёта: git rm --cached .harness/.env\""}, {"path": "scripts/connect_project.sh", "line": 193, "text": "mkdir -p .harness/contracts .harness/verdicts .harness/registry .harness/fixtures"}, {"path": "scripts/connect_project.sh", "line": 197, "text": "if [ ! -f .harness/.env ] && [ ! -f .env ]; then"}, {"path": "scripts/connect_project.sh", "line": 199, "text": "  ( umask 077; grep -E '^(ZAI_API_KEY|MINIMAX_API_KEY|METERING_PROXY_URL|METERING_PROXY_TOKEN)=' \"$DOM_SEKRETOV\" > .harness/.env || true )"}, {"path": "scripts/connect_project.sh", "line": 202, "text": "grep -qxF '.harness/.env' .git/info/exclude 2>/dev/null || printf '.harness/.env\\n' >> .git/info/exclude"}, {"path": "scripts/connect_project.sh", "line": 205, "text": "if [ ! -f .harness/harness_pin.json ] && [ ! -f config/harness_pin.json ]; then"}, {"path": "scripts/connect_project.sh", "line": 208, "text": "  printf '{\"version\":\"%s\"}\\n' \"$VER\" > .harness/harness_pin.json"}, {"path": "scripts/connect_project.sh", "line": 222, "text": "      workflowPaths:{contracts:\".harness/contracts\",verdicts:\".harness/verdicts\","}, {"path": "scripts/connect_project.sh", "line": 223, "text": "        registry:\".harness/registry\",fixtures:\".harness/fixtures\",state:\".harness\"},"}, {"path": "scripts/connect_project.sh", "line": 225, "text": "      contextPack:{rows:[{kind:\"map\",path:\".harness/HANDOFF.md\","}, {"path": "scripts/connect_project.sh", "line": 228, "text": "      projectLayer:{version:\"v1\",profilePath:\".harness/project-layer.json\"}}' \\"}, {"path": "scripts/connect_project.sh", "line": 231, "text": "[ -f .harness/project-layer.json ] \\"}, {"path": "scripts/connect_project.sh", "line": 233, "text": "     > .harness/project-layer.json"}, {"path": "scripts/connect_project.sh", "line": 234, "text": "[ -s .harness/HANDOFF.md ] \\"}, {"path": "scripts/connect_project.sh", "line": 236, "text": "     > .harness/HANDOFF.md"}, {"path": "scripts/connect_project.sh", "line": 237, "text": "[ -s .harness/NABLIUDENIA.md ] || printf '# Наблюдения проекта %s\\n' \"$PID\" > .harness/NABLIUDENIA.md"}, {"path": "scripts/connect_project.sh", "line": 238, "text": "[ -s .harness/ROADMAP.md ]    || printf '# ROADMAP проекта %s\\n' \"$PID\"    > .harness/ROADMAP.md"}, {"path": "scripts/connect_project.sh", "line": 247, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/done_contract.sh", "line": 324, "text": "# Служебные пути ARCH_CI — корневые каталоги `.harness/` и `.review/`"}, {"path": "scripts/done_contract.sh", "line": 332, "text": "    .harness/*|.review/*) return 0 ;;"}, {"path": "scripts/done_contract.sh", "line": 484, "text": "# contracts под `.harness/tasks` или в корне `contracts/`. Тег-каталог всегда"}, {"path": "scripts/done_contract.sh", "line": 632, "text": "        # в `.harness/**` и `.review/**` (служебный хвост: вердикты/реестр/"}, {"path": "scripts/done_contract.sh", "line": 643, "text": "        # служебных каталогов `.harness/` и `.review/` (граница каталога:"}, {"path": "scripts/done_contract.sh", "line": 648, "text": "        # `.harness/**` и/или `.review/**`) — подъём по первому родителю,"}, {"path": "scripts/done_contract.sh", "line": 681, "text": "          # (только `.harness/**` и/или `.review/**`) — обход по первому родителю (обход merge"}, {"path": "scripts/done_contract.sh", "line": 1153, "text": "# хвост `.harness/**` частью поставки не является. Пусто — предмет не"}, {"path": "scripts/draft_nabludenia.sh", "line": 38, "text": "# <env>/.harness/nabludenia-drafts/ обязан быть HEAD репозитория <env>, а не"}, {"path": "scripts/draft_nabludenia.sh", "line": 75, "text": "# env непуст → черновики пишутся ВНУТРИ репо проекта (`<env>/.harness/"}, {"path": "scripts/draft_nabludenia.sh", "line": 97, "text": "  DRAFTS=\"$PROJ_ROOT/.harness/nabludenia-drafts\""}, {"path": "scripts/freeze_contract.sh", "line": 181, "text": "_CONTRACTS_ROOT=\"$_PROFILE_CONTRACTS_DIR\"   # например \".harness/tasks/\" или \"contracts/\""}, {"path": "scripts/freeze_contract.sh", "line": 230, "text": "  # dir — профильный (например, .harness/tasks). Теги frozen/contracts/<NNN>/<v>"}, {"path": "scripts/freeze_contract.sh", "line": 231, "text": "  # и frozen/.harness/tasks/<NNN>/<v> — это разные ТЕГИ; контракт 996 К1 явно"}, {"path": "scripts/freeze_contract.sh", "line": 864, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:`; при --freeze каждый"}, {"path": "scripts/gen_project_workflow.sh", "line": 6, "text": "# Источник — <R>/.harness/ci.json (замкнутый алфавит: schemaVersion/projectId/"}, {"path": "scripts/gen_project_workflow.sh", "line": 8, "text": "# обязан равняться projectId профиля <R>/.harness/harness.project.json — единственный"}, {"path": "scripts/gen_project_workflow.sh", "line": 46, "text": "          'источник — .harness/ci.json')"}, {"path": "scripts/gen_project_workflow.sh", "line": 64, "text": "    \"\"\"Манифест .harness/ci.json; вне замкнутого алфавита — manifest-nevaliden.\"\"\""}, {"path": "scripts/gen_project_workflow.sh", "line": 114, "text": "    \"\"\"Единственный источник identity — профиль .harness/harness.project.json.\"\"\""}, {"path": "scripts/gitw_teg_130.sh", "line": 80, "text": "  # лежат под .harness/. Станционный путь пуст под тегом → читаем проектный."}, {"path": "scripts/gitw_teg_130.sh", "line": 83, "text": "    names=\"$(objgit ls-tree --name-only \"$commit\" -- \".harness/$dir/\" 2>/dev/null)\""}, {"path": "scripts/gitw_teg_130.sh", "line": 84, "text": "    [ -n \"$names\" ] && { pre=\".harness/\"; pre_re='\\.harness/'; }"}, {"path": "scripts/lib_closed_subject.sh", "line": 203, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv;"}, {"path": "scripts/lib_zones.sh", "line": 445, "text": "# Complior-back (48a9deb6, 67c10db0, 9c87b339) созданы оркестратором под identity"}, {"path": "scripts/merge_architecture_pr.sh", "line": 49, "text": "#   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`"}, {"path": "scripts/merge_architecture_pr.sh", "line": 69, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/pre_critic.sh", "line": 274, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:` с полным списком"}, {"path": "scripts/verify_ci_parity.sh", "line": 175, "text": "# проекта 125): projectLayer.profilePath лежит ПОД `.harness/` (дверь 125"}, {"path": "scripts/verify_ci_parity.sh", "line": 192, "text": "    .harness/*)"}, {"path": "scripts/verify_ci_parity.sh", "line": 195, "text": "      # 136 v2-усиление (адверсарий B1, вердикт keep136adv): «ПОД .harness/» —"}, {"path": "scripts/verify_ci_parity.sh", "line": 198, "text": "      # $ROOT/.harness: выход через `..` или symlink на файл вне .harness/ —"}, {"path": "scripts/verify_ci_parity.sh", "line": 202, "text": "      # ВНУТРИ .harness/ канонизируется внутрь — проектный режим (контроль)."}, {"path": "scripts/verify_ci_parity.sh", "line": 205, "text": "        || { printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2; }"}, {"path": "scripts/verify_ci_parity.sh", "line": 210, "text": "        *) printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2 ;;"}, {"path": "scripts/verify_ci_parity.sh", "line": 218, "text": "      # венный jq читал дефолт .harness/registry — ИНОЕ место, чем резолвер"}, {"path": "scripts/zamok_predmeta.sh", "line": 137, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv"}, {"path": "scripts/zamok_predmeta.sh", "line": 275, "text": "GRP_MOB_REPO='Complior-mob'"}, {"path": "scripts/zamok_predmeta.sh", "line": 276, "text": "GRP_BACK_REPO='Complior-back'"}], "baseline": {"lines": 89, "files": 20, "commit": "6565542c1"}}
+EXECUTABLE_LEGKIJ BEFORE 3 AFTER_MODEL 0
+REPORT_LINES BEFORE 87 AFTER_MODEL 87
+
+STDERR
+
+END
+{"command": ["bash", "scripts/check_ceilings.sh", "."], "expected": 0, "rc": 0, "seconds": 0.651}
+STDOUT
+
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 226 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+END
+
+BASELINE BEFORE EDITS: recorded from bg_820, OBJECT 0b9c2f74bd58bf9fe4beca969ba7aff004dd0729
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--repo", "."], "rc": 0}
+STDOUT
+ok mobile-push
+ok mobile-pr
+ok mobile-other-values
+ok required-skipped
+ok required-missing
+ok required-prefix
+ok other-failure
+ok other-pending
+ok default-success
+ok default-skipped
+ok default-all-skipped
+ok default-no-profile
+ok api-empty
+ok api-truncated
+ok api-malformed
+ok api-unavailable
+ok event-unknown
+ok event-latest
+ok event-foreign-sha
+ok event-wrong-workflow
+ok event-truncated
+ok token-gh
+ok station-reuse
+ok station-no-proof
+ok event-dispatch
+ok event-schedule
+ok event-merge-group
+ok station-full-missing
+ok station-api-proof
+ok station-matrix
+ok station-full
+ok station-missing
+ok profile-valid
+ok profile-absent
+ok profile-layer
+ok profile-null
+ok profile-empty
+ok profile-event-unknown
+ok profile-nonstring
+ok profile-array
+ok profile-empty-map
+ok profile-name-lf
+ok profile-name-nul
+ok profile-warning
+ok profile-broken
+ok future-tags
+CELLS 46 FAILURES 0
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.081}
+STDOUT
+CELLS 62 STABS 32
+STAB literal-legkij RED mobile-push NEIGHBOR station-reuse
+STAB default-legkij RED default-skipped NEIGHBOR station-full
+STAB skip-required RED required-skipped NEIGHBOR mobile-push
+STAB ignore-required RED required-missing NEIGHBOR mobile-push
+STAB event-from-env RED mobile-pr NEIGHBOR mobile-push
+STAB unknown-event RED event-unknown NEIGHBOR mobile-push
+STAB unknown-key RED profile-event-unknown NEIGHBOR profile-valid
+STAB empty-name RED profile-empty NEIGHBOR profile-valid
+STAB null-absent RED profile-null NEIGHBOR profile-absent
+STAB defaults-accepted RED profile-layer NEIGHBOR profile-valid
+STAB merged-drop RED profile-valid NEIGHBOR profile-absent
+STAB warning-drop RED profile-warning NEIGHBOR profile-valid
+STAB truncated-green RED api-truncated NEIGHBOR mobile-push
+STAB empty-green RED api-empty NEIGHBOR default-success
+STAB other-failure RED other-failure NEIGHBOR mobile-push
+STAB no-reuse-proof RED station-no-proof NEIGHBOR station-full
+STAB github-token-only RED token-gh NEIGHBOR mobile-push
+STAB prefix-name RED required-prefix NEIGHBOR mobile-push
+STAB first-event RED event-latest NEIGHBOR mobile-push
+STAB foreign-sha RED event-foreign-sha NEIGHBOR mobile-push
+STAB discard-run-no-path RED event-no-path NEIGHBOR mobile-push
+STAB discard-run-no-sha RED event-no-sha NEIGHBOR mobile-push
+STAB discard-run-no-event RED event-no-event NEIGHBOR mobile-push
+STAB discard-run-no-id RED event-no-id NEIGHBOR mobile-push
+STAB discard-run-path-nonstring RED event-path-nonstring NEIGHBOR mobile-push
+STAB discard-run-id-noninteger RED event-id-noninteger NEIGHBOR mobile-push
+STAB swallow-profile-error RED gate-profile-broken NEIGHBOR mobile-push
+STAB swallow-incomplete-profile RED gate-profile-incomplete NEIGHBOR mobile-push
+STAB success-before-max RED event-latest-failure NEIGHBOR mobile-push
+STAB skip-foreign-validation RED event-foreign-incomplete NEIGHBOR event-foreign-sha
+STAB validate-run-path-only RED event-foreign-no-id NEIGHBOR event-foreign-sha
+STAB validate-run-id-only RED event-foreign-incomplete NEIGHBOR event-foreign-workflow
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.127}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--model"], "expected": 0, "rc": 0, "seconds": 80.632}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+ok event-foreign-incomplete 
+ok event-foreign-no-id 
+ok event-foreign-no-event 
+ok event-foreign-path-nonstring 
+ok event-foreign-id-bool 
+ok event-run-null 
+ok event-foreign-workflow 
+CELLS 62 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--stabs"], "expected": 0, "rc": 0, "seconds": 150.118}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+ok event-foreign-incomplete 
+ok event-foreign-no-id 
+ok event-foreign-no-event 
+ok event-foreign-path-nonstring 
+ok event-foreign-id-bool 
+ok event-run-null 
+ok event-foreign-workflow 
+CELLS 62 FAILURES 0
+STAB literal-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB default-legkij NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-required NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-required NAMED_RED True HONEST_NEIGHBOR True
+STAB event-from-env NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-event NAMED_RED True HONEST_NEIGHBOR True
+STAB unknown-key NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-name NAMED_RED True HONEST_NEIGHBOR True
+STAB null-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB defaults-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB merged-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB warning-drop NAMED_RED True HONEST_NEIGHBOR True
+STAB truncated-green NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True
+STAB other-failure NAMED_RED True HONEST_NEIGHBOR True
+STAB no-reuse-proof NAMED_RED True HONEST_NEIGHBOR True
+STAB github-token-only NAMED_RED True HONEST_NEIGHBOR True
+STAB prefix-name NAMED_RED True HONEST_NEIGHBOR True
+STAB first-event NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-sha NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-path NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-sha NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-event NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-no-id NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-path-nonstring NAMED_RED True HONEST_NEIGHBOR True
+STAB discard-run-id-noninteger NAMED_RED True HONEST_NEIGHBOR True
+STAB swallow-profile-error NAMED_RED True HONEST_NEIGHBOR True
+STAB swallow-incomplete-profile NAMED_RED True HONEST_NEIGHBOR True
+STAB success-before-max NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-foreign-validation NAMED_RED True HONEST_NEIGHBOR True
+STAB validate-run-path-only NAMED_RED True HONEST_NEIGHBOR True
+STAB validate-run-id-only NAMED_RED True HONEST_NEIGHBOR True
+STABS 32 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--repo", "."], "expected": 1, "rc": 1, "seconds": 59.75}
+STDOUT
+ok mobile-push 
+ok mobile-pr 
+ok mobile-other-values 
+ok required-skipped 
+ok required-missing 
+ok required-prefix 
+ok other-failure 
+ok other-pending 
+ok default-success 
+ok default-skipped 
+ok default-all-skipped 
+ok default-no-profile 
+ok api-empty 
+ok api-truncated 
+ok api-malformed 
+ok api-unavailable 
+ok event-unknown 
+ok event-latest 
+ok event-foreign-sha 
+ok event-wrong-workflow 
+ok event-truncated 
+ok token-gh 
+ok station-reuse 
+ok station-no-proof 
+ok event-dispatch 
+ok event-schedule 
+ok event-merge-group 
+ok station-full-missing 
+ok station-api-proof 
+ok station-matrix 
+ok station-full 
+ok station-missing 
+ok profile-valid 
+ok profile-absent 
+ok profile-layer 
+ok profile-null 
+ok profile-empty 
+ok profile-event-unknown 
+ok profile-nonstring 
+ok profile-array 
+ok profile-empty-map 
+ok profile-name-lf 
+ok profile-name-nul 
+ok profile-warning 
+ok profile-broken 
+ok future-tags 
+ok event-no-path 
+ok event-no-sha 
+ok event-no-event 
+ok event-no-id 
+ok event-path-nonstring 
+ok event-id-noninteger 
+ok event-latest-failure 
+ok gate-profile-broken 
+ok gate-profile-incomplete 
+RED event-foreign-incomplete expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe 54dda5cf5ce7 (probe/ci)\n'
+RED event-foreign-no-id expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe 298d56d9a46f (probe/ci)\n'
+RED event-foreign-no-event expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe dcac636d71a4 (probe/ci)\n'
+RED event-foreign-path-nonstring expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe d12f86f16618 (probe/ci)\n'
+RED event-foreign-id-bool expected=1 rc=0 EFFECT=True stdout=b'' stderr=b'  ok   CI \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9: \xd0\xbe\xd0\xb1\xd1\x8f\xd0\xb7\xd0\xb0\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xb9 \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3 \xc2\xabandroid-e2e\xc2\xbb success, \xd0\xbf\xd1\x80\xd0\xbe\xd0\xbf\xd1\x83\xd1\x89\xd0\xb5\xd0\xbd\xd1\x8b \xd0\xb8\xd1\x82\xd0\xbe\xd0\xb3\xd0\xb8 \xd0\xb4\xd1\x80\xd1\x83\xd0\xb3\xd0\xb8\xd1\x85 \xd1\x81\xd0\xbe\xd0\xb1\xd1\x8b\xd1\x82\xd0\xb8\xd0\xb9 (1 \xd0\xb8\xd0\xb7 2), \xd0\xbf\xd0\xbe 1a9a776623b6 (probe/ci)\n'
+ok event-run-null 
+ok event-foreign-workflow 
+CELLS 62 FAILURES 5
+
+STDERR
+
+END
+{"command": ["fixtures/workshop_project/ci_required_checks_243/context.py"], "expected": 0, "rc": 0, "seconds": 0.731}
+STDOUT
+FROZEN_SOURCES 135 INTERSECTIONS 327 LEGKIJ_FILES 65
+
+STDERR
+
+END
+{"command": ["fixtures/workshop_project/ci_required_checks_243/measure.py"], "expected": 0, "rc": 0, "seconds": 0.443}
+STDOUT
+BEFORE_REPORT {"lines": 87, "files": 20, "matches": [{"path": ".omp/extensions/spawn-guard.ts", "line": 54, "text": "// КОНЪЮНКЦИЯ ФАКТОВ, а не название: origin cwd = канонический Complior-mob,"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 196, "text": "  // спавны (измерено 02.11: бэкенд Complior-back не мог поднять ни одного"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 240, "text": "const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 241, "text": "const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 242, "text": "const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';"}, {"path": "scripts/check_architecture_pin.sh", "line": 45, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/check_precision_gate.sh", "line": 534, "text": "# Заплата-долг (файл <ROOT>/.harness/registry/ci_parity_debt.txt, строки «ДО: …» и"}, {"path": "scripts/check_predposylki.sh", "line": 7, "text": "# `.harness/ci.json`), обязан нести поле `ПРЕДПОСЫЛКИ:` — маркер в первой колонке,"}, {"path": "scripts/check_predposylki.sh", "line": 54, "text": "if grep -Fq '.github/workflows/' \"$C\" || grep -Fq '.harness/ci.json' \"$C\"; then"}, {"path": "scripts/check_project_connection.sh", "line": 364, "text": "# иначе canon_R смотрит на $R/.harness/foo\\n, не находит и шумит «нет в"}, {"path": "scripts/check_spec_ready.sh", "line": 615, "text": "# слово владельца 2026-10-20 ~14:30 UTC — перестройка Complior-back по эталону, PR#150): контракт 109 v3"}, {"path": "scripts/check_spec_ready.sh", "line": 616, "text": "# переносит ЗОНУ implementer ПРОДУКТОВОГО репо на новые пути; implementer 109 коммитит в Complior-back,"}, {"path": "scripts/check_spec_ready.sh", "line": 619, "text": "# 007 (Complior-back): слово владельца 2026-10-26 — контракт 007 v2 переносит ЗОНУ implementer продуктового репо"}, {"path": "scripts/check_spec_ready.sh", "line": 621, "text": "# форк Complior-back .harness/forks/007-zone-move-gate.md. Тот же класс, что 109; только при пустом множестве коммитов роли."}, {"path": "scripts/check_verdict_karta.sh", "line": 29, "text": "# чужой путь. Каталог НЕ хардкодится: `.harness/verdicts` — пример имени, а не"}, {"path": "scripts/check_verdict_karta.sh", "line": 31, "text": "# {verdicts/critic/*, .harness/verdicts/critic/*}, никакого шаблона"}, {"path": "scripts/check_zones.sh", "line": 1432, "text": "      # приманку — минт через профильный реестр (`.harness/ledger/contracts.tsv`)"}, {"path": "scripts/check_zones.sh", "line": 1790, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/check_zones.sh", "line": 1801, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/connect_project.sh", "line": 7, "text": "# харнеса под `.harness/` и профиль `harness.project.json` → ровно один запуск"}, {"path": "scripts/connect_project.sh", "line": 17, "text": "# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` и профиль. Секреты"}, {"path": "scripts/connect_project.sh", "line": 18, "text": "# приходят из дома секретов станции в `.harness/.env` (режим 600, локальное"}, {"path": "scripts/connect_project.sh", "line": 22, "text": "#   env-v-indekse         — `.harness/.env` уже отслеживается git проекта: секреты"}, {"path": "scripts/connect_project.sh", "line": 24, "text": "#                           --cached .harness/.env`);"}, {"path": "scripts/connect_project.sh", "line": 93, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/connect_project.sh", "line": 111, "text": "# хелпера ядра, а не .harness/** продукта; выданный worktree и пин прежние."}, {"path": "scripts/connect_project.sh", "line": 139, "text": "elif [ -s .harness/NEXT_TASK.md ]; then"}, {"path": "scripts/connect_project.sh", "line": 140, "text": "  MSG=\"$(cat .harness/NEXT_TASK.md)\""}, {"path": "scripts/connect_project.sh", "line": 142, "text": "  MSG=\"Сессия проекта поднята без задания: прочитай .harness/HANDOFF.md и .harness/ROADMAP.md проекта, выбери предмет, доложи план.\""}, {"path": "scripts/connect_project.sh", "line": 187, "text": "git ls-files --error-unmatch -- .harness/.env >/dev/null 2>&1 \\"}, {"path": "scripts/connect_project.sh", "line": 188, "text": "  && otkaz \"env-v-indekse: .harness/.env отслеживается git проекта — секреты не пишутся; снять с учёта: git rm --cached .harness/.env\""}, {"path": "scripts/connect_project.sh", "line": 193, "text": "mkdir -p .harness/contracts .harness/verdicts .harness/registry .harness/fixtures"}, {"path": "scripts/connect_project.sh", "line": 197, "text": "if [ ! -f .harness/.env ] && [ ! -f .env ]; then"}, {"path": "scripts/connect_project.sh", "line": 199, "text": "  ( umask 077; grep -E '^(ZAI_API_KEY|MINIMAX_API_KEY|METERING_PROXY_URL|METERING_PROXY_TOKEN)=' \"$DOM_SEKRETOV\" > .harness/.env || true )"}, {"path": "scripts/connect_project.sh", "line": 202, "text": "grep -qxF '.harness/.env' .git/info/exclude 2>/dev/null || printf '.harness/.env\\n' >> .git/info/exclude"}, {"path": "scripts/connect_project.sh", "line": 205, "text": "if [ ! -f .harness/harness_pin.json ] && [ ! -f config/harness_pin.json ]; then"}, {"path": "scripts/connect_project.sh", "line": 208, "text": "  printf '{\"version\":\"%s\"}\\n' \"$VER\" > .harness/harness_pin.json"}, {"path": "scripts/connect_project.sh", "line": 222, "text": "      workflowPaths:{contracts:\".harness/contracts\",verdicts:\".harness/verdicts\","}, {"path": "scripts/connect_project.sh", "line": 223, "text": "        registry:\".harness/registry\",fixtures:\".harness/fixtures\",state:\".harness\"},"}, {"path": "scripts/connect_project.sh", "line": 225, "text": "      contextPack:{rows:[{kind:\"map\",path:\".harness/HANDOFF.md\","}, {"path": "scripts/connect_project.sh", "line": 228, "text": "      projectLayer:{version:\"v1\",profilePath:\".harness/project-layer.json\"}}' \\"}, {"path": "scripts/connect_project.sh", "line": 231, "text": "[ -f .harness/project-layer.json ] \\"}, {"path": "scripts/connect_project.sh", "line": 233, "text": "     > .harness/project-layer.json"}, {"path": "scripts/connect_project.sh", "line": 234, "text": "[ -s .harness/HANDOFF.md ] \\"}, {"path": "scripts/connect_project.sh", "line": 236, "text": "     > .harness/HANDOFF.md"}, {"path": "scripts/connect_project.sh", "line": 237, "text": "[ -s .harness/NABLIUDENIA.md ] || printf '# Наблюдения проекта %s\\n' \"$PID\" > .harness/NABLIUDENIA.md"}, {"path": "scripts/connect_project.sh", "line": 238, "text": "[ -s .harness/ROADMAP.md ]    || printf '# ROADMAP проекта %s\\n' \"$PID\"    > .harness/ROADMAP.md"}, {"path": "scripts/connect_project.sh", "line": 247, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/done_contract.sh", "line": 324, "text": "# Служебные пути ARCH_CI — корневые каталоги `.harness/` и `.review/`"}, {"path": "scripts/done_contract.sh", "line": 332, "text": "    .harness/*|.review/*) return 0 ;;"}, {"path": "scripts/done_contract.sh", "line": 484, "text": "# contracts под `.harness/tasks` или в корне `contracts/`. Тег-каталог всегда"}, {"path": "scripts/done_contract.sh", "line": 632, "text": "        # в `.harness/**` и `.review/**` (служебный хвост: вердикты/реестр/"}, {"path": "scripts/done_contract.sh", "line": 643, "text": "        # служебных каталогов `.harness/` и `.review/` (граница каталога:"}, {"path": "scripts/done_contract.sh", "line": 648, "text": "        # `.harness/**` и/или `.review/**`) — подъём по первому родителю,"}, {"path": "scripts/done_contract.sh", "line": 681, "text": "          # (только `.harness/**` и/или `.review/**`) — обход по первому родителю (обход merge"}, {"path": "scripts/done_contract.sh", "line": 1153, "text": "# хвост `.harness/**` частью поставки не является. Пусто — предмет не"}, {"path": "scripts/draft_nabludenia.sh", "line": 38, "text": "# <env>/.harness/nabludenia-drafts/ обязан быть HEAD репозитория <env>, а не"}, {"path": "scripts/draft_nabludenia.sh", "line": 75, "text": "# env непуст → черновики пишутся ВНУТРИ репо проекта (`<env>/.harness/"}, {"path": "scripts/draft_nabludenia.sh", "line": 97, "text": "  DRAFTS=\"$PROJ_ROOT/.harness/nabludenia-drafts\""}, {"path": "scripts/freeze_contract.sh", "line": 181, "text": "_CONTRACTS_ROOT=\"$_PROFILE_CONTRACTS_DIR\"   # например \".harness/tasks/\" или \"contracts/\""}, {"path": "scripts/freeze_contract.sh", "line": 230, "text": "  # dir — профильный (например, .harness/tasks). Теги frozen/contracts/<NNN>/<v>"}, {"path": "scripts/freeze_contract.sh", "line": 231, "text": "  # и frozen/.harness/tasks/<NNN>/<v> — это разные ТЕГИ; контракт 996 К1 явно"}, {"path": "scripts/freeze_contract.sh", "line": 864, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:`; при --freeze каждый"}, {"path": "scripts/gen_project_workflow.sh", "line": 6, "text": "# Источник — <R>/.harness/ci.json (замкнутый алфавит: schemaVersion/projectId/"}, {"path": "scripts/gen_project_workflow.sh", "line": 8, "text": "# обязан равняться projectId профиля <R>/.harness/harness.project.json — единственный"}, {"path": "scripts/gen_project_workflow.sh", "line": 46, "text": "          'источник — .harness/ci.json')"}, {"path": "scripts/gen_project_workflow.sh", "line": 64, "text": "    \"\"\"Манифест .harness/ci.json; вне замкнутого алфавита — manifest-nevaliden.\"\"\""}, {"path": "scripts/gen_project_workflow.sh", "line": 114, "text": "    \"\"\"Единственный источник identity — профиль .harness/harness.project.json.\"\"\""}, {"path": "scripts/gitw_teg_130.sh", "line": 80, "text": "  # лежат под .harness/. Станционный путь пуст под тегом → читаем проектный."}, {"path": "scripts/gitw_teg_130.sh", "line": 83, "text": "    names=\"$(objgit ls-tree --name-only \"$commit\" -- \".harness/$dir/\" 2>/dev/null)\""}, {"path": "scripts/gitw_teg_130.sh", "line": 84, "text": "    [ -n \"$names\" ] && { pre=\".harness/\"; pre_re='\\.harness/'; }"}, {"path": "scripts/lib_closed_subject.sh", "line": 203, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv;"}, {"path": "scripts/lib_zones.sh", "line": 445, "text": "# Complior-back (48a9deb6, 67c10db0, 9c87b339) созданы оркестратором под identity"}, {"path": "scripts/merge_architecture_pr.sh", "line": 49, "text": "#   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`"}, {"path": "scripts/merge_architecture_pr.sh", "line": 69, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/pre_critic.sh", "line": 274, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:` с полным списком"}, {"path": "scripts/verify_ci_parity.sh", "line": 175, "text": "# проекта 125): projectLayer.profilePath лежит ПОД `.harness/` (дверь 125"}, {"path": "scripts/verify_ci_parity.sh", "line": 192, "text": "    .harness/*)"}, {"path": "scripts/verify_ci_parity.sh", "line": 195, "text": "      # 136 v2-усиление (адверсарий B1, вердикт keep136adv): «ПОД .harness/» —"}, {"path": "scripts/verify_ci_parity.sh", "line": 198, "text": "      # $ROOT/.harness: выход через `..` или symlink на файл вне .harness/ —"}, {"path": "scripts/verify_ci_parity.sh", "line": 202, "text": "      # ВНУТРИ .harness/ канонизируется внутрь — проектный режим (контроль)."}, {"path": "scripts/verify_ci_parity.sh", "line": 205, "text": "        || { printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2; }"}, {"path": "scripts/verify_ci_parity.sh", "line": 210, "text": "        *) printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2 ;;"}, {"path": "scripts/verify_ci_parity.sh", "line": 218, "text": "      # венный jq читал дефолт .harness/registry — ИНОЕ место, чем резолвер"}, {"path": "scripts/zamok_predmeta.sh", "line": 137, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv"}, {"path": "scripts/zamok_predmeta.sh", "line": 275, "text": "GRP_MOB_REPO='Complior-mob'"}, {"path": "scripts/zamok_predmeta.sh", "line": 276, "text": "GRP_BACK_REPO='Complior-back'"}], "baseline": {"lines": 89, "files": 20, "commit": "6565542c1"}}
+AFTER_MODEL_REPORT {"lines": 87, "files": 20, "matches": [{"path": ".omp/extensions/spawn-guard.ts", "line": 54, "text": "// КОНЪЮНКЦИЯ ФАКТОВ, а не название: origin cwd = канонический Complior-mob,"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 196, "text": "  // спавны (измерено 02.11: бэкенд Complior-back не мог поднять ни одного"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 240, "text": "const EK_REMOTE = 'https://github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 241, "text": "const EK_REMOTE_SSH = 'ssh://git@github.com/a3ka/Complior-mob.git';"}, {"path": ".omp/extensions/spawn-guard.ts", "line": 242, "text": "const EK_REMOTE_SCP = 'git@github.com:a3ka/Complior-mob.git';"}, {"path": "scripts/check_architecture_pin.sh", "line": 45, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/check_precision_gate.sh", "line": 534, "text": "# Заплата-долг (файл <ROOT>/.harness/registry/ci_parity_debt.txt, строки «ДО: …» и"}, {"path": "scripts/check_predposylki.sh", "line": 7, "text": "# `.harness/ci.json`), обязан нести поле `ПРЕДПОСЫЛКИ:` — маркер в первой колонке,"}, {"path": "scripts/check_predposylki.sh", "line": 54, "text": "if grep -Fq '.github/workflows/' \"$C\" || grep -Fq '.harness/ci.json' \"$C\"; then"}, {"path": "scripts/check_project_connection.sh", "line": 364, "text": "# иначе canon_R смотрит на $R/.harness/foo\\n, не находит и шумит «нет в"}, {"path": "scripts/check_spec_ready.sh", "line": 615, "text": "# слово владельца 2026-10-20 ~14:30 UTC — перестройка Complior-back по эталону, PR#150): контракт 109 v3"}, {"path": "scripts/check_spec_ready.sh", "line": 616, "text": "# переносит ЗОНУ implementer ПРОДУКТОВОГО репо на новые пути; implementer 109 коммитит в Complior-back,"}, {"path": "scripts/check_spec_ready.sh", "line": 619, "text": "# 007 (Complior-back): слово владельца 2026-10-26 — контракт 007 v2 переносит ЗОНУ implementer продуктового репо"}, {"path": "scripts/check_spec_ready.sh", "line": 621, "text": "# форк Complior-back .harness/forks/007-zone-move-gate.md. Тот же класс, что 109; только при пустом множестве коммитов роли."}, {"path": "scripts/check_verdict_karta.sh", "line": 29, "text": "# чужой путь. Каталог НЕ хардкодится: `.harness/verdicts` — пример имени, а не"}, {"path": "scripts/check_verdict_karta.sh", "line": 31, "text": "# {verdicts/critic/*, .harness/verdicts/critic/*}, никакого шаблона"}, {"path": "scripts/check_zones.sh", "line": 1432, "text": "      # приманку — минт через профильный реестр (`.harness/ledger/contracts.tsv`)"}, {"path": "scripts/check_zones.sh", "line": 1790, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/check_zones.sh", "line": 1801, "text": "        # (.harness/contracts/137-ag100-karkas-fixtures.md:83-84), отказ только по форме строки (backticks и «;»)."}, {"path": "scripts/connect_project.sh", "line": 7, "text": "# харнеса под `.harness/` и профиль `harness.project.json` → ровно один запуск"}, {"path": "scripts/connect_project.sh", "line": 17, "text": "# Раскладка (И-6): в дереве проекта новое — ТОЛЬКО `.harness/` и профиль. Секреты"}, {"path": "scripts/connect_project.sh", "line": 18, "text": "# приходят из дома секретов станции в `.harness/.env` (режим 600, локальное"}, {"path": "scripts/connect_project.sh", "line": 22, "text": "#   env-v-indekse         — `.harness/.env` уже отслеживается git проекта: секреты"}, {"path": "scripts/connect_project.sh", "line": 24, "text": "#                           --cached .harness/.env`);"}, {"path": "scripts/connect_project.sh", "line": 93, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/connect_project.sh", "line": 111, "text": "# хелпера ядра, а не .harness/** продукта; выданный worktree и пин прежние."}, {"path": "scripts/connect_project.sh", "line": 139, "text": "elif [ -s .harness/NEXT_TASK.md ]; then"}, {"path": "scripts/connect_project.sh", "line": 140, "text": "  MSG=\"$(cat .harness/NEXT_TASK.md)\""}, {"path": "scripts/connect_project.sh", "line": 142, "text": "  MSG=\"Сессия проекта поднята без задания: прочитай .harness/HANDOFF.md и .harness/ROADMAP.md проекта, выбери предмет, доложи план.\""}, {"path": "scripts/connect_project.sh", "line": 187, "text": "git ls-files --error-unmatch -- .harness/.env >/dev/null 2>&1 \\"}, {"path": "scripts/connect_project.sh", "line": 188, "text": "  && otkaz \"env-v-indekse: .harness/.env отслеживается git проекта — секреты не пишутся; снять с учёта: git rm --cached .harness/.env\""}, {"path": "scripts/connect_project.sh", "line": 193, "text": "mkdir -p .harness/contracts .harness/verdicts .harness/registry .harness/fixtures"}, {"path": "scripts/connect_project.sh", "line": 197, "text": "if [ ! -f .harness/.env ] && [ ! -f .env ]; then"}, {"path": "scripts/connect_project.sh", "line": 199, "text": "  ( umask 077; grep -E '^(ZAI_API_KEY|MINIMAX_API_KEY|METERING_PROXY_URL|METERING_PROXY_TOKEN)=' \"$DOM_SEKRETOV\" > .harness/.env || true )"}, {"path": "scripts/connect_project.sh", "line": 202, "text": "grep -qxF '.harness/.env' .git/info/exclude 2>/dev/null || printf '.harness/.env\\n' >> .git/info/exclude"}, {"path": "scripts/connect_project.sh", "line": 205, "text": "if [ ! -f .harness/harness_pin.json ] && [ ! -f config/harness_pin.json ]; then"}, {"path": "scripts/connect_project.sh", "line": 208, "text": "  printf '{\"version\":\"%s\"}\\n' \"$VER\" > .harness/harness_pin.json"}, {"path": "scripts/connect_project.sh", "line": 222, "text": "      workflowPaths:{contracts:\".harness/contracts\",verdicts:\".harness/verdicts\","}, {"path": "scripts/connect_project.sh", "line": 223, "text": "        registry:\".harness/registry\",fixtures:\".harness/fixtures\",state:\".harness\"},"}, {"path": "scripts/connect_project.sh", "line": 225, "text": "      contextPack:{rows:[{kind:\"map\",path:\".harness/HANDOFF.md\","}, {"path": "scripts/connect_project.sh", "line": 228, "text": "      projectLayer:{version:\"v1\",profilePath:\".harness/project-layer.json\"}}' \\"}, {"path": "scripts/connect_project.sh", "line": 231, "text": "[ -f .harness/project-layer.json ] \\"}, {"path": "scripts/connect_project.sh", "line": 233, "text": "     > .harness/project-layer.json"}, {"path": "scripts/connect_project.sh", "line": 234, "text": "[ -s .harness/HANDOFF.md ] \\"}, {"path": "scripts/connect_project.sh", "line": 236, "text": "     > .harness/HANDOFF.md"}, {"path": "scripts/connect_project.sh", "line": 237, "text": "[ -s .harness/NABLIUDENIA.md ] || printf '# Наблюдения проекта %s\\n' \"$PID\" > .harness/NABLIUDENIA.md"}, {"path": "scripts/connect_project.sh", "line": 238, "text": "[ -s .harness/ROADMAP.md ]    || printf '# ROADMAP проекта %s\\n' \"$PID\"    > .harness/ROADMAP.md"}, {"path": "scripts/connect_project.sh", "line": 247, "text": "# .harness/registry ≠ резолверу — дверь сеет/сверяет одно место, make_task"}, {"path": "scripts/done_contract.sh", "line": 324, "text": "# Служебные пути ARCH_CI — корневые каталоги `.harness/` и `.review/`"}, {"path": "scripts/done_contract.sh", "line": 332, "text": "    .harness/*|.review/*) return 0 ;;"}, {"path": "scripts/done_contract.sh", "line": 484, "text": "# contracts под `.harness/tasks` или в корне `contracts/`. Тег-каталог всегда"}, {"path": "scripts/done_contract.sh", "line": 632, "text": "        # в `.harness/**` и `.review/**` (служебный хвост: вердикты/реестр/"}, {"path": "scripts/done_contract.sh", "line": 643, "text": "        # служебных каталогов `.harness/` и `.review/` (граница каталога:"}, {"path": "scripts/done_contract.sh", "line": 648, "text": "        # `.harness/**` и/или `.review/**`) — подъём по первому родителю,"}, {"path": "scripts/done_contract.sh", "line": 681, "text": "          # (только `.harness/**` и/или `.review/**`) — обход по первому родителю (обход merge"}, {"path": "scripts/done_contract.sh", "line": 1153, "text": "# хвост `.harness/**` частью поставки не является. Пусто — предмет не"}, {"path": "scripts/draft_nabludenia.sh", "line": 38, "text": "# <env>/.harness/nabludenia-drafts/ обязан быть HEAD репозитория <env>, а не"}, {"path": "scripts/draft_nabludenia.sh", "line": 75, "text": "# env непуст → черновики пишутся ВНУТРИ репо проекта (`<env>/.harness/"}, {"path": "scripts/draft_nabludenia.sh", "line": 97, "text": "  DRAFTS=\"$PROJ_ROOT/.harness/nabludenia-drafts\""}, {"path": "scripts/freeze_contract.sh", "line": 181, "text": "_CONTRACTS_ROOT=\"$_PROFILE_CONTRACTS_DIR\"   # например \".harness/tasks/\" или \"contracts/\""}, {"path": "scripts/freeze_contract.sh", "line": 230, "text": "  # dir — профильный (например, .harness/tasks). Теги frozen/contracts/<NNN>/<v>"}, {"path": "scripts/freeze_contract.sh", "line": 231, "text": "  # и frozen/.harness/tasks/<NNN>/<v> — это разные ТЕГИ; контракт 996 К1 явно"}, {"path": "scripts/freeze_contract.sh", "line": 864, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:`; при --freeze каждый"}, {"path": "scripts/gen_project_workflow.sh", "line": 6, "text": "# Источник — <R>/.harness/ci.json (замкнутый алфавит: schemaVersion/projectId/"}, {"path": "scripts/gen_project_workflow.sh", "line": 8, "text": "# обязан равняться projectId профиля <R>/.harness/harness.project.json — единственный"}, {"path": "scripts/gen_project_workflow.sh", "line": 46, "text": "          'источник — .harness/ci.json')"}, {"path": "scripts/gen_project_workflow.sh", "line": 64, "text": "    \"\"\"Манифест .harness/ci.json; вне замкнутого алфавита — manifest-nevaliden.\"\"\""}, {"path": "scripts/gen_project_workflow.sh", "line": 114, "text": "    \"\"\"Единственный источник identity — профиль .harness/harness.project.json.\"\"\""}, {"path": "scripts/gitw_teg_130.sh", "line": 80, "text": "  # лежат под .harness/. Станционный путь пуст под тегом → читаем проектный."}, {"path": "scripts/gitw_teg_130.sh", "line": 83, "text": "    names=\"$(objgit ls-tree --name-only \"$commit\" -- \".harness/$dir/\" 2>/dev/null)\""}, {"path": "scripts/gitw_teg_130.sh", "line": 84, "text": "    [ -n \"$names\" ] && { pre=\".harness/\"; pre_re='\\.harness/'; }"}, {"path": "scripts/lib_closed_subject.sh", "line": 203, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv;"}, {"path": "scripts/lib_zones.sh", "line": 445, "text": "# Complior-back (48a9deb6, 67c10db0, 9c87b339) созданы оркестратором под identity"}, {"path": "scripts/merge_architecture_pr.sh", "line": 49, "text": "#   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`"}, {"path": "scripts/merge_architecture_pr.sh", "line": 69, "text": "ARCH_REPO=\"${ARCH_REPO:-a3ka/CompliorOS-architecture}\""}, {"path": "scripts/pre_critic.sh", "line": 274, "text": "# .harness/ci.json), обязан нести поле `ПРЕДПОСЫЛКИ:` с полным списком"}, {"path": "scripts/verify_ci_parity.sh", "line": 175, "text": "# проекта 125): projectLayer.profilePath лежит ПОД `.harness/` (дверь 125"}, {"path": "scripts/verify_ci_parity.sh", "line": 192, "text": "    .harness/*)"}, {"path": "scripts/verify_ci_parity.sh", "line": 195, "text": "      # 136 v2-усиление (адверсарий B1, вердикт keep136adv): «ПОД .harness/» —"}, {"path": "scripts/verify_ci_parity.sh", "line": 198, "text": "      # $ROOT/.harness: выход через `..` или symlink на файл вне .harness/ —"}, {"path": "scripts/verify_ci_parity.sh", "line": 202, "text": "      # ВНУТРИ .harness/ канонизируется внутрь — проектный режим (контроль)."}, {"path": "scripts/verify_ci_parity.sh", "line": 205, "text": "        || { printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2; }"}, {"path": "scripts/verify_ci_parity.sh", "line": 210, "text": "        *) printf 'NOT_IMPLEMENTED: объявленный слой вне .harness/: %s\\n' \"$ROOT/$_sloi\" >&2; exit 2 ;;"}, {"path": "scripts/verify_ci_parity.sh", "line": 218, "text": "      # венный jq читал дефолт .harness/registry — ИНОЕ место, чем резолвер"}, {"path": "scripts/zamok_predmeta.sh", "line": 137, "text": "# отсутствии — запасной путь проекта .harness/registry/closed-without-done.tsv"}, {"path": "scripts/zamok_predmeta.sh", "line": 275, "text": "GRP_MOB_REPO='Complior-mob'"}, {"path": "scripts/zamok_predmeta.sh", "line": 276, "text": "GRP_BACK_REPO='Complior-back'"}], "baseline": {"lines": 89, "files": 20, "commit": "6565542c1"}}
+EXECUTABLE_LEGKIJ BEFORE 3 AFTER_MODEL 0
+REPORT_LINES BEFORE 87 AFTER_MODEL 87
+
+STDERR
+
+END
+{"command": ["bash", "scripts/check_ceilings.sh", "."], "expected": 0, "rc": 0, "seconds": 0.831}
+STDOUT
+
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 226 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+END
+{"phase": "baseline-before-edits", "note": "Recorded before correction run; appended after it to preserve existing evidence", "command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--repo", "."], "expected": 0, "rc": 0, "seconds": 83.96}
+STDOUT
+ok mobile-push
+ok mobile-pr
+ok mobile-other-values
+ok required-skipped
+ok required-missing
+ok required-prefix
+ok other-failure
+ok other-pending
+ok default-success
+ok default-skipped
+ok default-all-skipped
+ok default-no-profile
+ok api-empty
+ok api-truncated
+ok api-malformed
+ok api-unavailable
+ok event-unknown
+ok event-latest
+ok event-foreign-sha
+ok event-wrong-workflow
+ok event-truncated
+ok token-gh
+ok station-reuse
+ok station-no-proof
+ok event-dispatch
+ok event-schedule
+ok event-merge-group
+ok station-full-missing
+ok station-api-proof
+ok station-matrix
+ok station-full
+ok station-missing
+ok profile-valid
+ok profile-absent
+ok profile-layer
+ok profile-null
+ok profile-empty
+ok profile-event-unknown
+ok profile-nonstring
+ok profile-array
+ok profile-empty-map
+ok profile-name-lf
+ok profile-name-nul
+ok profile-warning
+ok profile-broken
+ok future-tags
+ok event-no-path
+ok event-no-sha
+ok event-no-event
+ok event-no-id
+ok event-path-nonstring
+ok event-id-noninteger
+ok event-latest-failure
+ok gate-profile-broken
+ok gate-profile-incomplete
+CELLS 55 FAILURES 0
+
+STDERR
+
+END
+{"phase": "baseline-scratch-setup-error", "command": ["bash", "fixtures/workshop_project/ci_required_checks_243/red_ci_required_checks_243.sh", "--repo", "."], "expected": 0, "rc": 2}
+STDOUT
+
+STDERR
+NOT_IMPLEMENTED: [Errno 2] No such file or directory: '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td2b563e5d/m/tmp/j/ci243-1te3evth'
+
+END

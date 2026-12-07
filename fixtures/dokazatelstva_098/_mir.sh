@@ -123,7 +123,7 @@ _d98_ci_runs() {
     printf '%s\n' "$id" >"$W/fake/idseq"
     app=1; [ "$slug" = harness-ci ] || app=999999
     wjson=""; [ -z "$wf" ] || wjson=",\"wfsha\":\"$wf\""
-    runs="$runs{\"id\":$id,\"name\":\"$name\",\"head_sha\":\"$sha\",\"conclusion\":\"$concl\",\"app\":{\"id\":$app,\"slug\":\"$slug\"}$wjson},"
+    runs="$runs{\"id\":$id,\"name\":\"$name\",\"head_sha\":\"$sha\",\"status\":\"completed\",\"conclusion\":\"$concl\",\"app\":{\"id\":$app,\"slug\":\"$slug\"}$wjson},"
   done
   printf '%s]\n' "${runs%,}"
 }
