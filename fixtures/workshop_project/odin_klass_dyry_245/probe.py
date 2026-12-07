@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""245: real CLIs, Git/grammar and real hook, independent in-memory expectations."""
+import argparse
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+sys.dont_write_bytecode = True
+import model
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = 'bb27b5ba29257e64f81af4cecdd2a4bc037c8148'
+SOURCE = HERE / 'source.json'
+ENV = {k:v for k,v in os.environ.items() if not k.startswith(('GIT_', 'HARNESS_', 'ODIN_', 'OMP_'))}
+ENV.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
+           PYTHONDONTWRITEBYTECODE='1')
+
+
+class Red(Exception):
+    pass
+
+
+def run(args, cwd=None, env=None, timeout=60):
+    return subprocess.run([str(x) for x in args], cwd=cwd, env={**ENV, **(env or {})},
+                          capture_output=True, text=True, timeout=timeout)
+
+
+def require(value, reason):
+    if not value:
+        raise Red(reason)
+
+
+def git(repo, *args):
+    p = run(['git', '-C', repo, '-c', 'user.name=architect',
+             '-c', 'user.email=architect@dev-harness.local',
+             '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', *args])
+    if p.returncode:
+        raise RuntimeError('GIT ' + repr(args) + p.stderr)
+    return p.stdout.strip()
+
+
+def put(root, path, text):
+    dest = root / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text)
+    return dest
+
+
+def install(base):
+    dest = base / 'installation'
+    dest.mkdir()
+    p = subprocess.run(['git', '-C', str(ROOT), 'archive', BASE, 'scripts', 'config',
+                        'registry', '.omp/extensions', 'harness.project.json', 'ops/server'], capture_output=True)
+    if p.returncode:
+        raise RuntimeError('PINNED_SNAPSHOT_MISSING ' + p.stderr.decode())
+    with tarfile.open(fileobj=io.BytesIO(p.stdout)) as archive:
+        archive.extractall(dest, filter='data')
+    return dest
+
+
+def overlay(installation, files):
+    for path, text in files.items():
+        put(installation, path, text)
+
+
+def trace(installation, base, name):
+    zone = base / 'journals'
+    zone.mkdir()
+    obj = 'a' * 40
+    valid = 'Judge245-A'
+    bad = 'Judge245Б'
+    header = '{"agent":"critic"}\n'
+    event = '{"type":"model_change","model":"test/model-A","resolvedModelIsFallback":false}\n'
+    message = json.dumps(dict(type='message', message=dict(role='user', content=[dict(text='OBJECT='+obj)])))+'\n'
+    put(zone, valid+'.jsonl', header+event+message)
+    if name != 'trace-valid': put(zone, bad+'.jsonl', header+event+message)
+    if name == 'trace-only-bad': (zone / (valid+'.jsonl')).unlink()
+    before = {p.name:p.read_bytes() for p in zone.iterdir()}
+    args = ['bash', installation / 'scripts/models_actual.sh', '--tsv', '--bind']
+    if name == 'trace-explicit-bad': args += ['--session', bad]
+    p = run(args, env={'HARNESS_SESSION_HOME':str(zone)})
+    expected = f'critic\ttest/model-A\tallowed\t{valid}\t{obj}\n'
+    if name in ('trace-explicit-bad', 'trace-only-bad'):
+        require(p.returncode == 2 and not p.stdout, 'TRACE_EMPTY_OR_EXPLICIT rc='+str(p.returncode))
+        if name == 'trace-explicit-bad': require(p.stderr.startswith('NOT_IMPLEMENTED: session-id вне алфавита '), 'EXPLICIT_DIAG')
+        else: require('SESSION_ID_SKIPPED' in p.stderr and 'NOT_IMPLEMENTED:' in p.stderr, 'EMPTY_DIAG')
+    else:
+        require(p.returncode == 0 and p.stdout == expected, 'TRACE_ZONE '+repr((p.returncode,p.stdout,p.stderr)))
+        require((p.stderr == '') if name == 'trace-valid' else
+                p.stderr == 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED '+bad+'\n', 'TRACE_WARNING '+repr(p.stderr))
+    require(before == {p.name:p.read_bytes() for p in zone.iterdir()}, 'TRACE_CHANGED')
+
+
+def gc(installation, base, name):
+    repo = base / 'repo'
+    repo.mkdir()
+    git(repo, 'init', '-q', '-b', 'main')
+    put(repo, 'initial', '245\n')
+    git(repo, 'add', '.'); git(repo, 'commit', '-qm', 'initial')
+    oid = git(repo, 'rev-parse', 'HEAD')
+    if name == 'gc-error':
+        args = ['--expect-kept', 'wip/245/absent']
+    else:
+        args = []
+        # A nonempty reachable branch must be collected without the age grace.
+        git(repo, 'branch', 'wip/245/collected', oid)
+        git(repo, 'update-ref', '-m', 'work event', 'refs/heads/wip/245/collected', oid)
+        log = repo / '.git/logs/refs/heads/wip/245/collected'
+        # A second valid reflog entry (same real OID) models completed work.
+        log.write_bytes(log.read_bytes()*2)
+        git(repo, 'worktree', 'add', '--no-checkout', base/'000-target', 'wip/245/collected')
+        if name == 'gc-wide':
+            # Genuine registered worktrees, not a Git double. Long paths force the
+            # producer beyond pipe capacity while awk's first match is early.
+            for i in range(90):
+                git(repo, 'worktree', 'add', '--detach',
+                    base / ('z%03d-' % i + 'x'*170), oid)
+            listing = git(repo, 'worktree', 'list', '--porcelain')
+            if len(listing.encode()) < 16000: raise RuntimeError('EMPTY_WIDE_CONTROL')
+    p = run(['bash', installation/'scripts/gc_agent_branches.sh', '--root', repo, *args],
+            env={'TMPDIR':str(base)})
+    if name == 'gc-error':
+        require(p.returncode == 1 and 'заявленная зависшая ветка не наблюдается' in p.stderr, 'GC_REAL_ERROR '+repr((p.returncode,p.stderr)))
+    else:
+        require(p.returncode == 0, 'GC_SIGPIPE '+repr((p.returncode,p.stderr)))
+        require('refs/heads/wip/245/collected' not in git(repo, 'for-each-ref', '--format=%(refname)'), 'GC_REF_NOT_REMOVED')
+    require(git(repo, 'rev-parse', 'HEAD') == oid, 'GC_HEAD_CHANGED')
+
+
+def cache_api():
+    # Existing real-world builder and strace witness, not a duplicate map parser.
+    source = ROOT / 'fixtures/workshop_project/kesh_karty_239'
+    sys.path.insert(0, str(source))
+    spec = importlib.util.spec_from_file_location('world239_245', source/'probe.py')
+    api = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(api)
+    sys.path.pop(0)
+    return api
+
+
+def cache(installation, base, name):
+    api = cache_api()
+    repo, state, journals, _ = api.world(base, installation, invalid=name != 'cache-valid')
+    obj = api.git(repo, 'rev-parse', 'HEAD')
+    before = (state/'uchet.jsonl').read_bytes()
+    future = api.git(repo, 'commit-tree', api.git(repo, 'rev-parse', 'HEAD^{tree}'),
+                     '-m', 'detached future snapshot', author='implementer') if name == 'cache-future' else None
+    def call():
+        return api.call(installation, repo, state, journals, base, obj, helper='cache', cache_failure=True)
+    if name == 'cache-budget':
+        runner = put(base, 'budget.py', '''import importlib.util, json, sys
+s=importlib.util.spec_from_file_location('subject245',sys.argv[1])
+m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+real=m.subprocess.run
+observed=[]
+def spy(argv, **kwargs):
+    if 'karta171' in argv: observed.append(kwargs.get('timeout'))
+    return real(argv, **kwargs)
+m.subprocess.run=spy
+sys.argv=[sys.argv[1],*sys.argv[2:]]
+rc=m.main()
+print(json.dumps(observed))
+sys.exit(rc)
+''')
+        p = run(['python3','-B',runner,installation/'scripts/lib_klass_nahodki.py',
+                 '--repo',repo,'--sostojanie',state,'--role','critic','--object',obj],
+                env={'HARNESS_PROJECT_LAYER_ROOT':str(repo)})
+        if p.returncode: raise RuntimeError('BUDGET_CONTROL_UNAVAILABLE '+p.stderr)
+        require(json.loads(p.stdout) == [1500,1500], 'MAP_BUDGET_NOT_PROPAGATED '+repr(p.stdout))
+        require(not list(installation.rglob('__pycache__')), 'PYTHON_CACHE_IN_INSTALLATION')
+        return
+    if name in ('cache-error', 'cache-timeout'):
+        helper = installation/'scripts/lib_klass_nahodki.py'
+        if name == 'cache-error':
+            # Actual Bash/parser unavailable; same history, no fake class decision.
+            (installation/'scripts/lib_karta_sdachi.sh').unlink()
+            for _ in range(3):
+                result, calls = call()
+                require(result.returncode == 2 and calls > 0, 'TOOL_FAILURE_CACHED')
+        else:
+            # Existing numeric deadline is an injected fault, not a new parser.
+            runner = put(base, 'deadline.py', '''import importlib.util, sys
+s=importlib.util.spec_from_file_location('subject245',sys.argv[1])
+m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+m.KARTA_TIMEOUT=0.001
+sys.argv=[sys.argv[1],*sys.argv[2:]]
+sys.exit(m.main())
+''')
+            command = ['python3','-B', runner, helper,'--repo',repo,'--sostojanie',state,'--role','critic','--object',obj]
+            for _ in range(2):
+                p = run(command, env={'HARNESS_PROJECT_LAYER_ROOT':str(repo)})
+                require(p.returncode == 2 and p.stdout == '' and p.stderr.startswith('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT '), 'TIMEOUT_NOT_NAMED '+repr((p.returncode,p.stderr)))
+        require((state/'uchet.jsonl').read_bytes() == before, 'ERROR_LEDGER_CHANGED')
+        return
+    expected_warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+        {'commit':obj, 'path':'verdicts/critic/contracts-362-v1.md',
+         'reason':'карта 16 строк: нет: К-17'}, ensure_ascii=False, separators=(',',':')) + '\n'
+    first, a = call()
+    if first.returncode == 2:
+        raise RuntimeError('CLASS_CONTROL_UNAVAILABLE ' + first.stderr)
+    if name == 'cache-valid':
+        require(first.returncode == 1 and first.stderr == 'ОТКАЗ: ODIN_KLASS К-06\n', 'COLD_POLICY')
+    else:
+        require(first.returncode == 0 and first.stdout == '' and first.stderr == expected_warning, 'COLD_INVALID '+repr((first.returncode,first.stderr)))
+    if a < 2: raise RuntimeError('EMPTY_PARSER_CONTROL')
+    second, b = call()
+    require((first.returncode,first.stdout,first.stderr) == (second.returncode,second.stdout,second.stderr), 'WARM_POLICY_CHANGED')
+    require(b == 0, 'INVALID_NOT_CACHED calls='+str(b))
+    c = None
+    if name == 'cache-object':
+        obj = 'f'*40
+        third, c = call()
+        require(c >= 2 and third.returncode == 0, 'OBJECT_NOT_INVALIDATED')
+    elif name == 'cache-grammar':
+        with (installation/'scripts/lib_karta_sdachi.sh').open('a') as f: f.write('\n# changed grammar bytes245\n')
+        third, c = call()
+        require(c >= 2 and third.returncode == 0, 'GRAMMAR_NOT_INVALIDATED')
+    elif name == 'cache-history':
+        api.git(repo, 'commit', '--allow-empty', '-qm', 'new HEAD, unchanged tree')
+        third, c = call()
+        require(c >= 2 and third.returncode == first.returncode and third.stderr == first.stderr,
+                'HEAD_HISTORY_NOT_INVALIDATED')
+    elif name == 'cache-live-ledger':
+        (state/'uchet.jsonl').write_text('{broken\n')
+        third, c = call()
+        require(third.returncode == 2 and 'ODIN_KLASS_UNAVAILABLE' in third.stderr, 'LEDGER_NOT_RECHECKED')
+        before = (state/'uchet.jsonl').read_bytes()
+    elif name == 'cache-corrupt':
+        with sqlite3.connect(state/'karta-cache/maps.sqlite3') as db:
+            db.execute("UPDATE maps SET stdout = 'broken'")
+        third, c = call()
+        require(c >= 2 and third.returncode == first.returncode and third.stderr == first.stderr, 'CORRUPT_NOT_RECALCULATED')
+    elif name == 'cache-future':
+        # Own Git universe: later tags do not change the pinned acceptance world.
+        api.git(repo, 'tag', 'frozen/contracts/245/2', future)
+        api.git(repo, 'tag', 'frozen/contracts/998/1', future)
+        third, c = call()
+        require(c == 0 and third.stderr == first.stderr, 'FUTURE_REFS_CHANGED_RESULT')
+    require((state/'uchet.jsonl').read_bytes() == before, 'CACHE_LEDGER_CHANGED')
+    print('OBSERVED',name,'cold',a,'warm',b,'after',c,flush=True)
+
+
+def hook(installation, base, name):
+    state = base/'state'
+    session = put(state, 'zones/dev/.omp/profiles/dev/agent/sessions/world/parent.jsonl', '{}\n')
+    # This seam is the process response consumed by the REAL hook. The class
+    # helper/grammar are separately exercised above, never inferred from this.
+    door = '#!/usr/bin/env bash\n'
+    warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'
+    reason = 'ОТКАЗ: ODIN_KLASS К-06'
+    if name in ('hook-responsive', 'hook-warning'):
+        door += "sleep 0.25\nprintf '%s\\n' '"+warning+"' '"+reason+"' >&2\nexit 1\n"
+    elif name == 'hook-map-timeout':
+        reason = 'NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT map'
+        door += "printf '%s\\n' '"+warning+"' '"+reason+"' >&2\nexit 2\n"
+    elif name == 'hook-deadline':
+        reason = 'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT'
+        door += "(sleep 0.7; touch '"+str(base/'orphan')+"') &\nsleep 2\nexit 0\n"
+    elif name == 'hook-config':
+        reason = 'NOT_IMPLEMENTED: ODIN_KLASS_TIMEOUT_CONFIG'
+        door += 'exit 0\n'
+    else: door += 'exit 0\n'
+    put(installation, 'scripts/zamok_predmeta.sh', door)
+    put(installation, 'scripts/check_closed_subject.sh', '#!/usr/bin/env bash\nexit 0\n')
+    event = put(base, 'input.json', json.dumps(dict(toolName='task', input=dict(tasks=[
+        dict(agent='critic',name='Judge245',isolated=True,task='SUBJECT=245\nOBJECT='+'a'*40)]))))
+    result = run(['node', HERE/'driver.mjs', installation/'.omp/extensions/spawn-guard.ts',event,session,state],
+                 cwd=base, env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':{
+                     'hook-deadline':'100','hook-config':'not-a-number',
+                     'hook-config-equivalent':'0002000'}.get(name,'2000')})
+    if result.returncode: raise RuntimeError('HOOK_DRIVER '+result.stderr)
+    data = json.loads(result.stdout)
+    require(data['events'] == [], 'EVENT_FILE_LEAK')
+    if name in ('hook-ok','hook-config-equivalent'):
+        require(data['result'] is None, 'HOOK_OK_BLOCKED')
+    else:
+        require(data['result'] == dict(block=True,reason=reason), 'HOOK_REASON '+repr(data['result']))
+        if name == 'hook-responsive': require(data['ticks'] >= 5, 'TUI_SYNCHRONOUS ticks='+str(data['ticks']))
+        if name == 'hook-deadline':
+            time.sleep(0.8)
+            require(not (base/'orphan').exists(), 'TIMEOUT_ORPHAN')
+
+
+def cell(template, base, name):
+    base.mkdir(parents=True)
+    installation = base/'installation'
+    shutil.copytree(template, installation)
+    try:
+        if name.startswith('trace-'): trace(installation, base, name)
+        elif name.startswith('gc-'): gc(installation, base, name)
+        elif name.startswith('cache-'): cache(installation, base, name)
+        elif name.startswith('hook-'): hook(installation, base, name)
+        else: raise RuntimeError('UNKNOWN_CELL '+name)
+        return True, ''
+    except Red as error:
+        return False, str(error)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--repo', type=Path)
+    for flag in ('model','stabs','catalog','sintaksis'): group.add_argument('--'+flag, action='store_true')
+    parser.add_argument('--case', choices=tuple(json.loads(SOURCE.read_text())['cases']))
+    args = parser.parse_args()
+    cases = tuple(json.loads(SOURCE.read_text())['cases'])
+    if not cases or len(cases) != len(set(cases)): raise RuntimeError('EMPTY_OR_DUPLICATE_CATALOG')
+    for red, neighbor in model.LINKS.values():
+        if red not in cases or neighbor not in cases or red == neighbor: raise RuntimeError('UNBOUND_STAB')
+    if args.catalog:
+        print('CELLS',len(cases),'STABS',len(model.LINKS))
+        for name,(red,neighbor) in model.LINKS.items(): print('STAB',name,'NAMED_RED',red,'HONEST_NEIGHBOR',neighbor)
+        return 0
+    if args.sintaksis:
+        for p in HERE.glob('*.py'): compile(p.read_text(),str(p),'exec')
+        p = run(['node','--check',HERE/'driver.mjs'])
+        if p.returncode: return p.returncode
+        p = run(['bash',ROOT/'scripts/validate_std.sh','bash',HERE/'red_odin_klass_dyry_245.sh'])
+        print(p.stdout,end=''); print(p.stderr,end='',file=sys.stderr)
+        return p.returncode
+    if args.case:
+        if args.stabs: raise RuntimeError('PARTIAL_STABS_NOT_ALLOWED')
+        cases = (args.case,)
+    scratch = ROOT/'tmp/j'
+    scratch.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='odin245-',dir=scratch) as temporary:
+        base = Path(temporary)
+        installation = install(base)
+        original = {p:(installation/p).read_text() for p in model.FILES}
+        honest = model.honest(original)
+        overlay(installation, {p:(args.repo.resolve()/p).read_text() for p in model.FILES} if args.repo else honest)
+        failures = 0
+        for name in cases:
+            ok, detail = cell(installation,base/'cells'/name,name)
+            print('ok' if ok else 'RED',name,detail,flush=True)
+            failures += not ok
+        print('CELLS',len(cases),'FAILURES',failures,flush=True)
+        if failures: return 1
+        if args.stabs:
+            alive = 0
+            for name,(red,neighbor) in model.LINKS.items():
+                overlay(installation,model.mutate(honest,name,original))
+                a = cell(installation,base/'stabs'/name/'red',red)
+                b = cell(installation,base/'stabs'/name/'neighbor',neighbor)
+                caught = not a[0] and b[0]
+                alive += not caught
+                print('STAB',name,'NAMED_RED',not a[0],'HONEST_NEIGHBOR',b[0],repr(a[1]),flush=True)
+            print('STABS',len(model.LINKS),'ЖИВЫХ',alive,flush=True)
+            return int(bool(alive))
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:
+        print('NOT_IMPLEMENTED:',error,file=sys.stderr)
+        sys.exit(2)
