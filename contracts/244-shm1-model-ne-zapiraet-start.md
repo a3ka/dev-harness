@@ -34,7 +34,11 @@
 
 ## Совместимость и замена frozen-обязательств
 
-ТРЕБУЕТСЯ-РЕШЕНИЕ-ВЛАДЕЛЬЦА: до freeze одним словом утвердить следующие замены и миграцию только соответствующих старых клеток. Это не строка РАЗРЕШИЛ и не разрешение автора менять норму. Маршрут — ADR docs/owner/adr/2026-11-21-plan-fable.md §2–3, прецедент contracts/242 §«Замена frozen-обязательств»; перечень переносится в PR. Полные commit/blob/sha256 — source.json.frozen.
+Замены утверждены словом R-0749; строка РАЗРЕШИЛ — при freeze. Источник: слово владельца R-0749, V-0308, через консультанта 2026-12-07 ~20:55 UTC:
+
+«да — для 244 (Ш-М1) утверждаю замены frozen-обязательств 136/2, 125/1, 085/3, 074/1 по таблице контракта: устаревшая трасса обновляется с записью; модель и байты models-db — информационно, сверка политики в launcher; ранний rc1 после receipt ждёт маркер без счёта нештатных; переснятие только tracked loop-пинов в том же PR; прочее не ослаблять; make_task/env-default и Ш-М2…М4 вне номера».
+
+Маршрут — ADR docs/owner/adr/2026-11-21-plan-fable.md §2–3, прецедент contracts/242 §«Замена frozen-обязательств»; перечень переносится в PR. Полные commit/blob/sha256 — source.json.frozen.
 
 | Прежнее обязательство | frozen-источник:строки | Замена | Подписывает |
 | --- | --- | --- | --- |
@@ -78,7 +82,17 @@ B = bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh; TMPDIR=
 После реализации: scoped 125/136, ops 074/085/093/997 — rc0 с точечной миграцией заменённых обещаний, без ослабления остатка. Orchestrator подключает CI check:shm1-start-244-family-selftest (B --repo ., --stabs, --catalog, --sintaksis и context.py, все rc0), замер и gen_ci_steps --write/--check. Нельзя подключать красное прежнее production до реализации.
 Порождение роли мигрирует тем же носителем: `npm run gen:harness` обновляет .omp/agents/orchestrator.md из roles/orchestrator.md, штатный check:gen остаётся зелёным. Ручная правка порождённого файла вместо генерации не является миграцией.
 
-Внешняя приёмка И5: после доставки консультант/root исполняет `python3 -B fixtures/workshop_project/shm1_start_244/deployment.py --installed-loop /home/harness/.local/bin/orch-loop` → rc0, FAILURES 0 и непустой census процессов. Нет root/фактов → rc2 NOT_IMPLEMENTED, оставшийся файл/процесс/указатель в заданиях → rc1 с именем. Путь установленного loop можно передать явно по фактической установке. `bash ops/server/install.sh verify` → rc0. Собственные пробы обоих project-loop: ранний rc1 ждёт маркер, счётчик не расходуется; после маркера и смены модели — живой omp с новым --model. Команды/сырые rc и время — в SDACHA до done; лабораторная проба не заменяет живое свидетельство. К-4 здесь исполняется существующим механизмом launcher/маркер, без ещё не существующего set_model.sh из К-3/Ш-М2.
+### Внешняя доставка и приёмка И5
+
+Исполнитель — консультант/root через orchestrator после done репо-части; общий done 244 требует отдельного живого свидетельства, а не модельной зелени. Входы только для чтения: `/tmp/dev-harness-verify/consultant/244-root-vhod/SHA256SUMS` и четыре root-скрипта рядом. Их sha256: session-pointer.sh `92b152ce77c4605cdffcb4c47b7f14616f24985eb6f3c1636c504166fb3c0a0b`, boot-sessions.sh `e7bae786d94da6a66017b9d457240a85ace40b93591ea2a7a159624ca3d0ff4f`, reseed-nudge.sh `eb262862149e64c3856226dd267d2efe9c851b915082a7b6239d86c347f5da6d`, sh1a-switch.sh `d9207f9a2480dc5a288680802372ddd1b8e0af521350646f5d1fa79ac30dd780`. Это снимок ДО доставки, не хеши будущего исправления и не доказательство живого состояния.
+
+Сверка входов выявляет обязательных потребителей снятия: `/root/boot-sessions.sh` (systemd dev-harness-sessions.service) запускает reseed-nudge как N7/окно reseed; `/root/reseed-nudge.sh` вызывает session-pointer; `/root/sh1a-switch.sh` вызывает его и читает `<name>-session-check.json` как r4. Консультант снимает запуск сторожа из boot и живой tmux, удаляет указатель/сторож из стартового маршрута; sh1a-switch больше не вызывает указатель и не требует JSON/r4, сохраняя проверки HARNESS_TOOLS_ROOT, --config и отсутствия станционных путей. Указатель по умолчанию пишет JSON для back, back2, mob, agent (не только back/mob); census стартовых заданий и прочих внешних вызывающих охватывает все четыре имени. Удаляются требования указателя в `/home/harness/consultant/{back,mob}-autostart.md` и в остальных найденных активных заданиях. Исторический архив и не относящиеся к указателю проверки не ослабляются.
+
+После доставки из репо принятого носителя: `sha256sum ops/server/user/orch-loop /home/harness/bin/orch-loop` и `cmp ops/server/user/orch-loop /home/harness/bin/orch-loop` → одинаковые sha256 и rc0; `python3 -B fixtures/workshop_project/shm1_start_244/deployment.py --installed-loop /home/harness/bin/orch-loop` → rc0, FAILURES 0 и непустой census процессов. Канонический install.sh доставляет в `$HOME/bin`, не `.local/bin`; при явном OPS_SERVER_BIN_DST консультант указывает фактический путь во всех командах. `bash ops/server/install.sh verify` → rc0 с HOME/адресатами той же установки (не root-default другого дома). boot-снимок запускает `/home/harness/dev-harness/ops/server/user/orch-loop` прямо из репо; консультант также фиксирует sha256 именно этого фактически исполняемого пути против принятого носителя. Проба deployment.py покрывает файлы/процессы и back/mob-задания, но не судит boot/sh1a и остальные задания.
+
+Дополнительная приёмка потребителей консультантом: `test -s /root/boot-sessions.sh && test -s /root/sh1a-switch.sh && ! grep -nE 'session-pointer[.]sh|reseed-nudge[.]sh|session-check[.]json|session-pointer[.]log' /root/boot-sessions.sh /root/sh1a-switch.sh` → rc0; каждый найденный активный startup-task проверяется тем же отсутствием ссылок при непустом файле. Для меняемых root-скриптов — `bash -n <файл>` → rc0. Сырые census вызывающих/заданий и процессов, sha256 до/после и команды/rc/время входят в SDACHA; непрочитанный вход или неполный census не считается отсутствием потребителя.
+
+Нет root/фактов → rc2 NOT_IMPLEMENTED; оставшийся файл/процесс/указатель в заданиях → rc1 с именем. Собственные живые пробы `/home/harness/back-loop.sh` и `/home/harness/mob-loop.sh`: ранний rc1 после receipt ждёт маркер без расхода счётчика; после маркера и смены модели — живой omp с новым --model. Снимки этих циклов и startup-task не предоставлены среди root-входов: их фактические команды/rc и время приносит консультант до общего done, они здесь не объявляются проверенными. К-4 исполняется существующим механизмом launcher/маркер, без ещё не существующего set_model.sh из К-3/Ш-М2.
 
 ## Зоны и проводка
 
@@ -99,7 +113,7 @@ B = bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh; TMPDIR=
 
 ПРЕДПОСЫЛКИ:
 - setting Linux bash/Git/Python3/node/jq, util-linux flock, pinned shellcheck 0.11.0, GitHub Actions для существующего selftest; новых secrets/variables/environments нет.
-- setting До freeze требуется слово владельца о таблице замен и owner-строка плана/ROADMAP; architect не пишет РАЗРЕШИЛ.
+- setting Замены frozen утверждены R-0749; до freeze остаются строка РАЗРЕШИЛ и owner-строка плана/ROADMAP; architect их не пишет.
 - setting Внешняя доставка и снятие указателя требуют полномочий консультанта/root и доступа к обоим проектным циклам; architect в изолированной копии их не имеет и не имитирует.
 
 ## Модель угроз
@@ -542,7 +556,7 @@ B = bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh; TMPDIR=
 
 ## Сдача
 
-Контракт не замораживается architect-ом. SDACHA несёт К-01…К-17 и сырые результаты; доказательство production RED отделено от зелёной disposable-модели. Замены frozen и внешние полномочия предъявляются владельцу через orchestrator до freeze; внешний done не объявляется исполненным по модельному прогону.
+Контракт не замораживается architect-ом. SDACHA несёт К-01…К-17 и сырые результаты; доказательство production RED отделено от зелёной disposable-модели. Замены frozen утверждены R-0749; строка РАЗРЕШИЛ — при freeze. Внешнюю доставку выполняет консультант после done репо-части; общий done не объявляется исполненным по модельному прогону.
 
 ## Незаполненные требования:
 нет

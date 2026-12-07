@@ -157,9 +157,9 @@ OBSERVED launch-refusal
 RED launch-refusal
 GREEN launch-check
 STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
-OBSERVED loop-refusal rc 1 2026-12-07T20:01:31Z сессия #1: старт
-2026-12-07T20:01:31Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T20:01:31Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+OBSERVED loop-refusal rc 1 2026-12-07T21:05:07Z сессия #1: старт
+2026-12-07T21:05:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T21:05:07Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
@@ -168,12 +168,12 @@ OBSERVED loop-crash unexpected refusal-wait instead of crash/clean termination
 RED loop-crash
 GREEN loop-clean
 STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
-OBSERVED loop-refusal rc 0 2026-12-07T20:01:32Z сессия #1: старт
-2026-12-07T20:01:32Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T20:01:32Z сессия #1: именованный отказ старта (rc=1); жду маркера /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-504aj_kj/refusal-counted/loop-refusal/restart
-2026-12-07T20:01:33Z сессия #2: старт
-2026-12-07T20:01:33Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T20:01:33Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+OBSERVED loop-refusal rc 0 2026-12-07T21:05:08Z сессия #1: старт
+2026-12-07T21:05:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T21:05:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-0_che2_y/refusal-counted/loop-refusal/restart
+2026-12-07T21:05:09Z сессия #2: старт
+2026-12-07T21:05:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T21:05:09Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
@@ -190,7 +190,7 @@ END_COMMAND
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
 RAW_RC 1
 STDOUT
-OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-lkp1nw30/installation/config/agent_models.json|
+OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-fkeg05gx/installation/config/agent_models.json|
 RED trace-other
 GREEN trace-same
 GREEN trace-missing
@@ -230,15 +230,15 @@ OBSERVED launch-refusal
 RED launch-refusal
 OBSERVED launch-unverifiable  
 RED launch-unverifiable
-OBSERVED loop-refusal rc 1 2026-12-07T20:02:08Z сессия #1: старт
-2026-12-07T20:02:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T20:02:08Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+OBSERVED loop-refusal rc 1 2026-12-07T21:05:41Z сессия #1: старт
+2026-12-07T21:05:41Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-07T21:05:42Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
 
 RED loop-refusal
 GREEN loop-crash
 GREEN loop-clean
 RED role-gate
-OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/tmp/j/shm1-244-lkp1nw30/installation/config/agent_models.json|
+OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-fkeg05gx/installation/config/agent_models.json|
 RED future-trace-other
 OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ agenty\nРАСХОЖДЕНИЕ pravila\nРАСХОЖДЕНИЕ politika\nРАСХОЖДЕНИЕ rasshireniya\n' check_project_session: поле agenty расходится
 check_project_session: поле pravila расходится
@@ -252,10 +252,10 @@ STDERR
 
 END_COMMAND
 
-COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t9cf6580ea/m/fixtures/workshop_project/shm1_start_244/context.py
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/fixtures/workshop_project/shm1_start_244/context.py
 RAW_RC 0
 STDOUT
-FROZEN_SOURCES 153 INTERSECTIONS 398
+FROZEN_SOURCES 153 INTERSECTIONS 423
 
 STDERR
 
@@ -298,29 +298,32 @@ STDERR
 
 END_COMMAND
 
-COMMAND bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
+COMMAND python3 -B fixtures/workshop_project/shm1_start_244/context.py --write
 RAW_RC 0
 STDOUT
-СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
-
-STDERR
-
-END_COMMAND
-
-COMMAND bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
-RAW_RC 0
-STDOUT
-СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
-
-STDERR
-
-END_COMMAND
-
-AUTHOR_TOOL_COMMAND python3 -B fixtures/workshop_project/shm1_start_244/context.py --snapshot && python3 -B fixtures/workshop_project/shm1_start_244/context.py --write
-RAW_RC 0
-STDOUT
-SNAPSHOT 153 TRACE_CONSUMERS 107
 FROZEN_SOURCES 153 INTERSECTIONS 423
+
+STDERR
+
+END_COMMAND
+
+COMMAND sha256sum /tmp/dev-harness-verify/consultant/244-root-vhod/session-pointer.sh /tmp/dev-harness-verify/consultant/244-root-vhod/boot-sessions.sh /tmp/dev-harness-verify/consultant/244-root-vhod/reseed-nudge.sh /tmp/dev-harness-verify/consultant/244-root-vhod/sh1a-switch.sh
+RAW_RC 0
+STDOUT
+92b152ce77c4605cdffcb4c47b7f14616f24985eb6f3c1636c504166fb3c0a0b  /tmp/dev-harness-verify/consultant/244-root-vhod/session-pointer.sh
+e7bae786d94da6a66017b9d457240a85ace40b93591ea2a7a159624ca3d0ff4f  /tmp/dev-harness-verify/consultant/244-root-vhod/boot-sessions.sh
+eb262862149e64c3856226dd267d2efe9c851b915082a7b6239d86c347f5da6d  /tmp/dev-harness-verify/consultant/244-root-vhod/reseed-nudge.sh
+d9207f9a2480dc5a288680802372ddd1b8e0af521350646f5d1fa79ac30dd780  /tmp/dev-harness-verify/consultant/244-root-vhod/sh1a-switch.sh
+
+STDERR
+
+END_COMMAND
+
+COMMAND env TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j PYTHONDONTWRITEBYTECODE=1 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=900 SDACHA_BUDZHET_SEK=3000 bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
+RAW_RC 0
+STDOUT
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=0)
+
 STDERR
 
 END_COMMAND
