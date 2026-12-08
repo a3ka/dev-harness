@@ -16,7 +16,7 @@ COMMANDS = [
     (['bash',B,'--sintaksis'],0),
     (['bash',B,'--model'],0),
     (['bash',B,'--stabs'],0),
-    (['bash',B,'--repo','.'],1),
+    (['bash',B,'--repo','.'],0),
     (['python3','-B',PREFIX+'context.py'],0),
     (['bash','scripts/check_spec_ready.sh','.',C],0),
     (['bash','scripts/check_provodka.sh','--grammar','.',C],0),
@@ -28,10 +28,11 @@ COMMANDS = [
 
 def main():
     env = os.environ.copy()
-    env.update(TMPDIR=str(ROOT/'tmp/j'),PYTHONDONTWRITEBYTECODE='1',
+    scratch = Path(os.environ.get('TMPDIR', '/tmp'))
+    env.update(TMPDIR=str(scratch),PYTHONDONTWRITEBYTECODE='1',
         SDACHA_TIMEOUT_SEK='1500',SDACHA_BUDZHET_SEK='3000',
         VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
-    (ROOT/'tmp/j').mkdir(parents=True,exist_ok=True)
+    scratch.mkdir(parents=True,exist_ok=True)
     start = int(sys.argv[1]) if len(sys.argv)>1 else 0
     with (HERE/'evidence.txt').open('a') as log:
         for command,expected in COMMANDS[start:]:

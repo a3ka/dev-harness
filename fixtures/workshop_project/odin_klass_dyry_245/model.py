@@ -4,6 +4,8 @@ LINKS = {
     'quiet-skip': ('trace-mixed', 'trace-valid'),
     'explicit-skips': ('trace-explicit-bad', 'trace-valid'),
     'empty-green': ('trace-only-bad', 'trace-valid'),
+    'newline-splice': ('bind-newline-basename', 'trace-valid'),
+    'tab-warning-suppressed': ('bind-multi-bad-basename', 'trace-valid'),
     'early-reader': ('gc-wide', 'gc-small'),
     'gc-swallow': ('gc-error', 'gc-small'),
     'invalid-not-cached': ('cache-invalid', 'cache-valid'),
@@ -33,6 +35,10 @@ def one(text, old, new):
     if text.count(old) != 1:
         raise RuntimeError('ANCHOR_NOT_UNIQUE ' + repr(old))
     return text.replace(old, new, 1)
+
+
+TRACE_LINES = "  mapfile -t _tsv_traces < <(find \"$ZONE\" -name '*.jsonl' -printf '%T@ %p\\n' 2>/dev/null | sort -rn | cut -d' ' -f2)"
+TRACE_NUL = "  mapfile -d '' -t _tsv_traces < <(find \"$ZONE\" -name '*.jsonl' -printf '%T@ %p\\0' 2>/dev/null | sort -zrn | cut -z -d' ' -f2-)"
 
 
 CACHE = '''def karta_cached(root, repo, path, blob, kesh):
@@ -111,6 +117,9 @@ function judgeAsync(args: string[]): Promise<Block | undefined> {
 def honest(files):
     files = dict(files)
     p = 'scripts/models_actual.sh'
+    files[p] = one(files[p], TRACE_LINES, TRACE_NUL)
+    files[p] = one(files[p], "      printf '%s\\n' \"$f\"", "      printf '%s\\0' \"$f\"")
+    files[p] = one(files[p], '    mapfile -t _selected < <(', "    mapfile -d '' -t _selected < <(")
     files[p] = one(files[p],
         "printf 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: %s\\n' \"$_session\" >&2; exit 2 ;;",
         "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;")
@@ -152,6 +161,12 @@ def mutate(files, name, original):
     if name == 'zone-aborts': files[trace] = original[trace]
     elif name == 'quiet-skip':
         files[trace] = one(files[trace], "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;", 'continue ;;')
+    elif name == 'newline-splice':
+        files[trace] = one(files[trace], TRACE_NUL, TRACE_LINES)
+    elif name == 'tab-warning-suppressed':
+        files[trace] = one(files[trace],
+            "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;",
+            "case \"$_session\" in *$'\\t'*) ;; *) printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2 ;; esac; continue ;;")
     elif name == 'explicit-skips':
         files[trace] = one(files[trace], '*[!A-Za-z0-9._-]*) printf', '*[!A-Za-z0-9._-]*) exit 0 ;;\n    impossible245) printf')
     elif name == 'empty-green':

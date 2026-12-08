@@ -100,6 +100,59 @@ def trace(installation, base, name):
     require(before == {p.name:p.read_bytes() for p in zone.iterdir()}, 'TRACE_CHANGED')
 
 
+def bind(installation, base, name):
+    zone = base / 'journals'
+    zone.mkdir()
+    obj = 'a' * 40
+    valid = 'Judge245-A'
+    data = ('{"agent":"critic"}\n'
+            '{"type":"model_change","model":"test/model-A","resolvedModelIsFallback":false}\n'
+            + json.dumps(dict(type='message', message=dict(
+                role='user', content=[dict(text='OBJECT='+obj)])))+'\n')
+    args = ['bash', installation/'scripts/models_actual.sh', '--tsv', '--bind']
+    env = {'HARNESS_SESSION_HOME':str(zone)}
+    if name == 'bind-newline-basename':
+        bad = 'bad\nForged'
+        put(zone, bad+'.jsonl', '{}\n')
+        forged = put(base, 'Forged.jsonl', data)
+        expected_explicit = (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Forged\n')
+        expected_mass = (2, '', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED '+bad+'\n'
+                         'NOT_IMPLEMENTED: model_change событий в зоне нет\n')
+        before = {p.name:p.read_bytes() for p in zone.iterdir()}
+        outside = forged.read_bytes()
+        observed = []
+        for extra in (['--session', 'Forged'], []):
+            p = run(args+extra, cwd=base, env=env)
+            result = (p.returncode, p.stdout, p.stderr)
+            observed.append(result)
+            print('OBSERVED', name, json.dumps(dict(
+                command=[str(arg) for arg in args+extra], rc=p.returncode,
+                stdout=p.stdout, stderr=p.stderr), ensure_ascii=False), flush=True)
+        require(before == {p.name:p.read_bytes() for p in zone.iterdir()}
+                and forged.read_bytes() == outside, 'BIND_TRACES_CHANGED')
+        require(observed[0] == expected_explicit and observed[1] == expected_mass,
+                'BIND_NEWLINE '+repr(observed))
+    else:
+        bad = ('Judge245Б', 'bad\tname', 'bad\x01name')
+        put(zone, valid+'.jsonl', data)
+        for session in bad:
+            put(zone, session+'.jsonl', data)
+        expected = f'critic\ttest/model-A\tallowed\t{valid}\t{obj}\n'
+        warnings = sorted('ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED '+session for session in bad)
+        before = {p.name:p.read_bytes() for p in zone.iterdir()}
+        p = run(args, cwd=base, env=env)
+        print('OBSERVED', name, json.dumps(dict(
+            command=[str(arg) for arg in args], rc=p.returncode,
+            stdout=p.stdout, stderr=p.stderr), ensure_ascii=False), flush=True)
+        require(before == {p.name:p.read_bytes() for p in zone.iterdir()}, 'BIND_TRACES_CHANGED')
+        require(p.returncode == 0 and p.stdout == expected, 'BIND_GOOD_TRACE '+repr(
+            (p.returncode, p.stdout, p.stderr)))
+        # Compare the complete multiset, including duplicate/missing warnings;
+        # TAB/control bytes remain data, never whitespace separators.
+        require(p.stderr.endswith('\n') and sorted(p.stderr[:-1].split('\n')) == warnings,
+                'BIND_WARNINGS '+repr(p.stderr))
+
+
 def gc(installation, base, name):
     repo = base / 'repo'
     repo.mkdir()
@@ -343,6 +396,7 @@ def cell(template, base, name):
     shutil.copytree(template, installation)
     try:
         if name.startswith('trace-'): trace(installation, base, name)
+        elif name.startswith('bind-'): bind(installation, base, name)
         elif name.startswith('gc-'): gc(installation, base, name)
         elif name.startswith('cache-'): cache(installation, base, name)
         elif name.startswith('hook-'): hook(installation, base, name)
@@ -377,9 +431,7 @@ def main():
     if args.case:
         if args.stabs: raise RuntimeError('PARTIAL_STABS_NOT_ALLOWED')
         cases = (args.case,)
-    scratch = ROOT/'tmp/j'
-    scratch.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='odin245-',dir=scratch) as temporary:
+    with tempfile.TemporaryDirectory(prefix='odin245-') as temporary:
         base = Path(temporary)
         installation = install(base)
         original = {p:(installation/p).read_text() for p in model.FILES}

@@ -5,6 +5,8 @@
     "trace-valid",
     "trace-explicit-bad",
     "trace-only-bad",
+    "bind-newline-basename",
+    "bind-multi-bad-basename",
     "gc-wide",
     "gc-small",
     "gc-error",

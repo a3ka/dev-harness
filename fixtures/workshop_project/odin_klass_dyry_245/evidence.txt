@@ -1286,3 +1286,292 @@ STDOUT
 STDERR
 
 END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.078}
+STDOUT
+CELLS 29 STABS 26
+STAB zone-aborts NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB quiet-skip NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB explicit-skips NAMED_RED trace-explicit-bad HONEST_NEIGHBOR trace-valid
+STAB empty-green NAMED_RED trace-only-bad HONEST_NEIGHBOR trace-valid
+STAB newline-splice NAMED_RED bind-newline-basename HONEST_NEIGHBOR trace-valid
+STAB tab-warning-suppressed NAMED_RED bind-multi-bad-basename HONEST_NEIGHBOR trace-valid
+STAB early-reader NAMED_RED gc-wide HONEST_NEIGHBOR gc-small
+STAB gc-swallow NAMED_RED gc-error HONEST_NEIGHBOR gc-small
+STAB invalid-not-cached NAMED_RED cache-invalid HONEST_NEIGHBOR cache-valid
+STAB cache-tool-error NAMED_RED cache-error HONEST_NEIGHBOR cache-valid
+STAB cache-timeout NAMED_RED cache-timeout HONEST_NEIGHBOR cache-valid
+STAB cache-skip-policy NAMED_RED cache-live-ledger HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-object NAMED_RED cache-object HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-content NAMED_RED cache-grammar HONEST_NEIGHBOR cache-valid
+STAB hook-synchronous NAMED_RED hook-responsive HONEST_NEIGHBOR hook-ok
+STAB warning-is-reason NAMED_RED hook-warning HONEST_NEIGHBOR hook-ok
+STAB generic-timeout NAMED_RED hook-map-timeout HONEST_NEIGHBOR hook-ok
+STAB timeout-open NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB timeout-orphan NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB no-deadline NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB old-map-budget NAMED_RED cache-budget HONEST_NEIGHBOR cache-valid
+STAB timeout-config-open NAMED_RED hook-config HONEST_NEIGHBOR hook-config-equivalent
+STAB head-not-invalidated NAMED_RED cache-history HONEST_NEIGHBOR cache-valid
+STAB future-verdict-hidden NAMED_RED cache-future-verdict HONEST_NEIGHBOR cache-future
+STAB double-door NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+STAB door-argv-changed NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.153}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--model"], "expected": 0, "rc": 2, "seconds": 0.174}
+STDOUT
+
+STDERR
+NOT_IMPLEMENTED: ANCHOR_NOT_UNIQUE 'mapfile -t _selected < <('
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.199}
+STDOUT
+CELLS 29 STABS 26
+STAB zone-aborts NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB quiet-skip NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB explicit-skips NAMED_RED trace-explicit-bad HONEST_NEIGHBOR trace-valid
+STAB empty-green NAMED_RED trace-only-bad HONEST_NEIGHBOR trace-valid
+STAB newline-splice NAMED_RED bind-newline-basename HONEST_NEIGHBOR trace-valid
+STAB tab-warning-suppressed NAMED_RED bind-multi-bad-basename HONEST_NEIGHBOR trace-valid
+STAB early-reader NAMED_RED gc-wide HONEST_NEIGHBOR gc-small
+STAB gc-swallow NAMED_RED gc-error HONEST_NEIGHBOR gc-small
+STAB invalid-not-cached NAMED_RED cache-invalid HONEST_NEIGHBOR cache-valid
+STAB cache-tool-error NAMED_RED cache-error HONEST_NEIGHBOR cache-valid
+STAB cache-timeout NAMED_RED cache-timeout HONEST_NEIGHBOR cache-valid
+STAB cache-skip-policy NAMED_RED cache-live-ledger HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-object NAMED_RED cache-object HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-content NAMED_RED cache-grammar HONEST_NEIGHBOR cache-valid
+STAB hook-synchronous NAMED_RED hook-responsive HONEST_NEIGHBOR hook-ok
+STAB warning-is-reason NAMED_RED hook-warning HONEST_NEIGHBOR hook-ok
+STAB generic-timeout NAMED_RED hook-map-timeout HONEST_NEIGHBOR hook-ok
+STAB timeout-open NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB timeout-orphan NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB no-deadline NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB old-map-budget NAMED_RED cache-budget HONEST_NEIGHBOR cache-valid
+STAB timeout-config-open NAMED_RED hook-config HONEST_NEIGHBOR hook-config-equivalent
+STAB head-not-invalidated NAMED_RED cache-history HONEST_NEIGHBOR cache-valid
+STAB future-verdict-hidden NAMED_RED cache-future-verdict HONEST_NEIGHBOR cache-future
+STAB double-door NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+STAB door-argv-changed NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.447}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--model"], "expected": 0, "rc": 0, "seconds": 135.222}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-ada2o74r/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-ada2o74r/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-ada2o74r/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"27da514c9535891aec1f7e741cb53571ec1678b1","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"27da514c9535891aec1f7e741cb53571ec1678b1","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"28cc6880b1277c860b3fdc55a27f2bb3927ff943","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"0d9c59cfa58df3353359a8908a5909e00285a221","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"28cc6880b1277c860b3fdc55a27f2bb3927ff943","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"0d9c59cfa58df3353359a8908a5909e00285a221","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 29 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--stabs"], "expected": 0, "rc": 0, "seconds": 362.437}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"e0ce83177faf1a0c5ca8a6ff3f20e7691f500f36","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"e0ce83177faf1a0c5ca8a6ff3f20e7691f500f36","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b5822de5e66bfdbd76f5e355fcb03972aba9278b","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"79c007a436a8f94bc18b9be9e447dd4521b46bfb","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b5822de5e66bfdbd76f5e355fcb03972aba9278b","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"79c007a436a8f94bc18b9be9e447dd4521b46bfb","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 29 FAILURES 0
+STAB zone-aborts NAMED_RED True HONEST_NEIGHBOR True "TRACE_ZONE (2, '', 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: Judge245Б\\n')"
+STAB quiet-skip NAMED_RED True HONEST_NEIGHBOR True "TRACE_WARNING ''"
+STAB explicit-skips NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB newline-splice NAMED_RED True HONEST_NEIGHBOR True "BIND_NEWLINE [(0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', '')]"
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/stabs/tab-warning-suppressed/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+STAB tab-warning-suppressed NAMED_RED True HONEST_NEIGHBOR True "BIND_WARNINGS 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\\x01name\\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\\n'"
+STAB early-reader NAMED_RED True HONEST_NEIGHBOR True "GC_SIGPIPE (141, '')"
+STAB gc-swallow NAMED_RED True HONEST_NEIGHBOR True "GC_REAL_ERROR (0, 'ЗАВИСШИХ ВЕТОК НЕТ\\nОТКАЗ: заявленная зависшая ветка не наблюдается после GC: refs/heads/wip/245/absent — пустая выборка на заявленное наличие\\nGC: слито и снесено 0 · зависших 0 · отказов OID 1 · TMP-РЕАП кандидатов 0 · мусорных worktree названо 0\\n')"
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB invalid-not-cached NAMED_RED True HONEST_NEIGHBOR True 'INVALID_NOT_CACHED calls=1'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-tool-error NAMED_RED True HONEST_NEIGHBOR True 'TOOL_FAILURE_CACHED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-timeout NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_NOT_NAMED (0, \'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4306229a359cd4ad121302906e660d9cf59e0283","path":"verdicts/critic/contracts-362-v1.md","reason":"cached timeout"}\\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"8b7232abc602dd2657706ace123b94820171d768","path":"verdicts/critic/contracts-361-v1.md","reason":"cached timeout"}\\n\')'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-skip-policy NAMED_RED True HONEST_NEIGHBOR True 'LEDGER_NOT_RECHECKED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-object NAMED_RED True HONEST_NEIGHBOR True 'OBJECT_NOT_INVALIDATED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-content NAMED_RED True HONEST_NEIGHBOR True 'GRAMMAR_NOT_INVALIDATED'
+STAB hook-synchronous NAMED_RED True HONEST_NEIGHBOR True 'TUI_SYNCHRONOUS ticks=0'
+STAB warning-is-reason NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'}"
+STAB generic-timeout NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ОТКАЗ: страж замка сломан (fail-closed)'}"
+STAB timeout-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+STAB timeout-orphan NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_ORPHAN'
+STAB no-deadline NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB old-map-budget NAMED_RED True HONEST_NEIGHBOR True "MAP_BUDGET_NOT_PROPAGATED '[180, 180]\\n'"
+STAB timeout-config-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB head-not-invalidated NAMED_RED True HONEST_NEIGHBOR True 'HEAD_HISTORY_NOT_INVALIDATED'
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9257fcded10d8de72a5fa732e82ffc37f6adc5b0","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9257fcded10d8de72a5fa732e82ffc37f6adc5b0","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+STAB future-verdict-hidden NAMED_RED True HONEST_NEIGHBOR True 'FUTURE_VERDICT_RESULT'
+STAB double-door NAMED_RED True HONEST_NEIGHBOR True 'DOOR_CALL_COUNT 2'
+STAB door-argv-changed NAMED_RED True HONEST_NEIGHBOR True "DOOR_ARGV_CHANGED [['/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/stabs/door-argv-changed/red/installation/scripts/zamok_predmeta.sh', '--sudit', '--sostojanie', '/proc/self/cwd/state/zamok', '--zhurnaly', '/proc/self/cwd/state', '--repo', '/tmp/dev-harness-verify/Architect245r/tmp/odin245-mwujyi0l/stabs/door-argv-changed/red', '/proc/self/cwd/state/.zamok140-event-1223050-3fjr2sbuf1n.json']]"
+STABS 26 ЖИВЫХ 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--repo", "."], "expected": 1, "rc": 1, "seconds": 106.318}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-d8dtenx_/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-d8dtenx_/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+RED bind-newline-basename BIND_NEWLINE [(0, 'critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', ''), (0, 'critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', '')]
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245r/tmp/odin245-d8dtenx_/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1bd6f20f054157315e600e3236ea31aa98c47547","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1bd6f20f054157315e600e3236ea31aa98c47547","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"d7158b588572d895e3b285494fad0459c5ad5627","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"2d5cdbc85f57e04c2f5b9ec64f112ea721a7a804","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"d7158b588572d895e3b285494fad0459c5ad5627","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"2d5cdbc85f57e04c2f5b9ec64f112ea721a7a804","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 29 FAILURES 1
+
+STDERR
+
+END
+{"command": ["python3", "-B", "fixtures/workshop_project/odin_klass_dyry_245/context.py"], "expected": 0, "rc": 0, "seconds": 0.399}
+STDOUT
+FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 29
+
+STDERR
+
+END
