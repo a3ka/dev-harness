@@ -570,10 +570,23 @@ k10() { # И-4в/И-5: живой субъект пишет через ссыл�
 }
 k11() { # И-5, регресс: батареи 054/055 зелёные на дереве с дельтой 058
   local r1=0 r2=0
+  local log1="$WORK/k11-054.log" log2="$WORK/k11-055.log"
   env -u HARNESS_SESSION_HOME -u HARNESS_SCRATCH -u XDG_STATE_HOME \
-    -u METERING_PROJECT -u METERING_ROLE bash "$ROOT/fixtures/_krasnye_054.sh" >/dev/null 2>&1 || r1=$?
+    -u METERING_PROJECT -u METERING_ROLE bash "$ROOT/fixtures/_krasnye_054.sh" >"$log1" 2>&1 || r1=$?
   env -u HARNESS_SESSION_HOME -u HARNESS_SCRATCH -u XDG_STATE_HOME \
-    -u METERING_PROJECT -u METERING_ROLE bash "$ROOT/fixtures/_krasnye_055.sh" >/dev/null 2>&1 || r2=$?
+    -u METERING_PROJECT -u METERING_ROLE bash "$ROOT/fixtures/_krasnye_055.sh" >"$log2" 2>&1 || r2=$?
+  if [ "$r1" -ne 0 ] || [ "$r2" -ne 0 ]; then
+    printf 'к11: _krasnye_054 rc=%s, _krasnye_055 rc=%s\n' "$r1" "$r2" >&2
+    # Только упавшие батареи: последние 60 строк, не более 8 КиБ на блок.
+    if [ "$r1" -ne 0 ]; then
+      printf '%s\n' '--- _krasnye_054: хвост ---' >&2
+      tail -n 60 "$log1" | tail -c 8192 >&2
+    fi
+    if [ "$r2" -ne 0 ]; then
+      printf '%s\n' '--- _krasnye_055: хвост ---' >&2
+      tail -n 60 "$log2" | tail -c 8192 >&2
+    fi
+  fi
   [ "$r1" -eq 0 ] && [ "$r2" -eq 0 ]
 }
 
