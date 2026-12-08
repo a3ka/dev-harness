@@ -57,6 +57,52 @@ def rounds(ledger, repo_id, subject, role, obj):
             s.get('rol') == role and (obj is None or s.get('object') == obj)]
 
 
+def technical_grant(args, states):
+    """Protected-origin authorization; consumption is the ordinary next START.
+
+    The existing door holds the subject mutex through accounting and START.
+    Owner intent is reviewed before publishing authorization on protected main;
+    author names and an untrusted ledger reason are not authentication.
+    """
+    if any(s['state'] == 'verdikt_zakommiten' for s in states):
+        return False
+    address = {'repoId': args.repo_id, 'subjectId': args.subject,
+               'rol': args.role, 'object': args.object}
+    granted = False
+    for row in (json.loads(line) for line in Path(args.ledger).read_bytes().splitlines() if line):
+        if not all(row.get(key) == value for key, value in address.items()):
+            continue
+        if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
+            return False
+        if row.get('t') != 'SANKCIJA' or row.get('kind') != 'tekhnicheskij-dopusk':
+            continue
+        if granted:
+            continue
+        authorization = row.get('authorization')
+        decision = row.get('ownerDecision')
+        if not isinstance(authorization, str) or not re.fullmatch('[0-9a-f]{40}', authorization):
+            continue
+        if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):
+            continue
+        expected = dict({key: row.get(key) for key in address},
+                        t='SANKCIJA', kind=row.get('kind'),
+                        ownerDecision=decision, authorization=authorization)
+        if row != expected:
+            continue
+        git = ['git', '-C', args.repo]
+        ancestor = subprocess.run(git + ['merge-base', '--is-ancestor', authorization,
+                                         'refs/remotes/origin/main'], capture_output=True)
+        if ancestor.returncode:
+            continue
+        message = subprocess.run(git + ['show', '-s', '--format=%B', authorization],
+                                 capture_output=True, check=True).stdout.decode()
+        payload = {key: value for key, value in expected.items() if key != 'authorization'}
+        canonical = 'JUDGES_TECHNICAL_GRANT ' + json.dumps(payload, sort_keys=True, separators=(',', ':'))
+        if message.splitlines().count(canonical) == 1:
+            granted = True
+    return granted
+
+
 def accounting(args):
     value = policy(Path(args.repo))
     if value is None:
@@ -68,8 +114,9 @@ def accounting(args):
     # Two retries means initial + two subsequent attempts; after three failures,
     # request arbitration. Independent causes do not erase the other counter.
     if args.phase == 'spawn' and (interruptions >= value['interruptionRetries'] or environment > value['environmentRetries']):
-        print('ARBITRATION_REQUIRED' if value['onExhaustion'] == 'arbiter' else 'BUDGET_EXHAUSTED')
-        return 0
+        if not technical_grant(args, states):
+            print('ARBITRATION_REQUIRED' if value['onExhaustion'] == 'arbiter' else 'BUDGET_EXHAUSTED')
+            return 0
     phase = rounds(Path(args.ledger), args.repo_id, args.subject, args.role, None)
     substantive = sum(s['state'] == 'verdikt_zakommiten' for s in phase)
     if args.phase == 'freeze':

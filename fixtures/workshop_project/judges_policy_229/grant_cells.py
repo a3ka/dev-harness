@@ -1,0 +1,122 @@
+"""229 v3: actual door, private Git origin, append-only one-use authorization.
+
+Owner intent is a publication prerequisite, not inferred from a Git author.
+Literal observations are captured before invoking the candidate.
+"""
+import json
+from pathlib import Path
+import tempfile
+
+GRANT_CASES = (
+    'grant-interruption', 'grant-environment', 'grant-stop',
+    'grant-second-use', 'grant-replayed-row', 'grant-future-refs',
+    'grant-other-repo', 'grant-other-subject', 'grant-other-role', 'grant-other-object',
+    'grant-missing', 'grant-malformed', 'grant-unpublished', 'grant-forged-message',
+    'grant-ordinary-sanction', 'grant-content-limit', 'grant-content-repeat',
+)
+
+
+def append(m, record):
+    with m.ledger.open('a') as stream:
+        stream.write(json.dumps(record) + '\n')
+
+
+def authorization(p, m, obj, name, bare):
+    payload = dict(t='SANKCIJA', kind='tekhnicheskij-dopusk', repoId='dev-harness',
+                   subjectId='141', rol='critic', object=obj, ownerDecision='R-0780/V-0339')
+    field = {'grant-other-repo': ('repoId', 'other'),
+             'grant-other-subject': ('subjectId', '142'),
+             'grant-other-role': ('rol', 'adversary'),
+             'grant-other-object': ('object', 'e' * 40)}.get(name)
+    if field:
+        payload[field[0]] = field[1]
+    if name == 'grant-malformed':
+        payload['ownerDecision'] = None
+    elif name == 'grant-ordinary-sanction':
+        payload['kind'] = 'soderzhatelnyj-povtor'
+    line = 'JUDGES_TECHNICAL_GRANT ' + json.dumps(payload, sort_keys=True, separators=(',', ':'))
+    if name == 'grant-forged-message':
+        line = 'untrusted comment containing ' + line
+    p.command(m.git(['commit', '-q', '--allow-empty', '-m', line]), 0)
+    cid = m.git(['rev-parse', 'HEAD']).stdout.strip()
+    if name != 'grant-unpublished':
+        # Private fixture publication, never the installation's refs or origin.
+        p.command(p.run(['git', '-C', str(bare), 'fetch', '-q', str(m.repo),
+                         cid + ':refs/heads/main']), 0)
+        p.command(m.git(['fetch', '-q', 'origin', 'main:refs/remotes/origin/main']), 0)
+    record = dict(payload, authorization=cid)
+    return record
+
+
+def grant_case(p, source, name):
+    with tempfile.TemporaryDirectory(prefix='jp229-grant-', dir=p.old.GIT_ENV['TMPDIR']) as tmp:
+        m, wt, branch, obj = p.world(tmp)
+        p.profile(m.repo, dict(p.DATA['defaults'], onExhaustion='stop' if name == 'grant-stop' else 'arbiter'))
+        bare = Path(tmp) / 'remote/dev-harness.git'
+        bare.parent.mkdir()
+        p.command(p.run(['git', 'init', '-q', '--bare', str(bare)]), 0)
+        p.command(m.git(['remote', 'set-url', 'origin', str(bare)]), 0)
+        reason = 'blok_sredy' if name == 'grant-environment' else 'obryv_bez_verdikta'
+        if name != 'grant-content-repeat':
+            p.add_failed(m, obj, 3, reason)
+        if name in ('grant-content-limit', 'grant-content-repeat'):
+            p.add_failed(m, obj, 2 if name == 'grant-content-limit' else 1, 'verdikt_zakommiten')
+        record = authorization(p, m, obj, name, bare)
+        if name != 'grant-missing':
+            append(m, record)
+        before = m.ledger.read_bytes()
+        config_before = (source / 'config/judges-policy.json').read_bytes()
+        profile_before = (m.repo / 'harness.project.json').read_bytes()
+        allowed = name in ('grant-interruption', 'grant-environment', 'grant-stop',
+                           'grant-second-use', 'grant-replayed-row', 'grant-future-refs')
+        door = source / 'scripts/zamok_predmeta.sh'
+        observations = []
+        if allowed:
+            argv = ['python3', str(source / 'scripts/judges_policy.py'), 'accounting',
+                    '--repo', str(m.repo), '--ledger', str(m.ledger), '--repo-id', 'dev-harness',
+                    '--subject', '141', '--role', 'critic', '--object', obj]
+            for index in range(2):
+                if name == 'grant-future-refs' and index == 1:
+                    p.command(m.git(['commit', '-q', '--allow-empty', '-m', 'later unrelated version']), 0)
+                    for tag in ('frozen/contracts/229/999', 'frozen/contracts/090/999'):
+                        p.command(m.git(['tag', tag]), 0)
+                        p.command(p.run(['git', '-C', str(bare), 'fetch', '-q', str(m.repo),
+                                         'refs/tags/' + tag + ':refs/tags/' + tag]), 0)
+                    p.command(m.git(['fetch', '-q', '--tags', 'origin']), 0)
+                observation = p.run(argv)
+                p.command(observation, 0)
+                observations.append(observation)
+                p.check(m.ledger.read_bytes() == before, 'GRANT_PREFLIGHT_CONSUMED_OR_REWROTE')
+        result = p.old.sudit(door, m, p.attempt(m, 'critic', 'Extra229', obj))
+        p.command(result, 0 if allowed else 1, None if allowed else 'OBJECT_UZHE_SUZHEN')
+        for observation in observations:
+            p.check(observation.stdout == b'retry\n' and observation.stderr == b'',
+                    'GRANT_ACCOUNTING_REFUSED ' + repr(observation.stdout))
+        p.check((source / 'config/judges-policy.json').read_bytes() == config_before,
+                'GRANT_CHANGED_GLOBAL_LIMIT')
+        p.check((m.repo / 'harness.project.json').read_bytes() == profile_before,
+                'GRANT_DISABLED_POLICY')
+        if not allowed:
+            p.check(m.ledger.read_bytes() == before, 'GRANT_REFUSAL_CHANGED_HISTORY')
+            if name != 'grant-content-repeat':
+                p.check('ARBITRATION_REQUIRED' in result.stderr, 'GRANT_WRONG_REFUSAL')
+            return
+        p.check(m.ledger.read_bytes().startswith(before), 'GRANT_REWROTE_HISTORY')
+        rows = [json.loads(line) for line in m.ledger.read_bytes()[len(before):].splitlines()]
+        p.check(len(rows) == 1 and rows[0].get('t') == 'START'
+                and rows[0].get('klass') == 'sudja' and rows[0].get('holder') == 'Extra229'
+                and rows[0].get('repoId') == 'dev-harness' and rows[0].get('subjectId') == '141'
+                and rows[0].get('rol') == 'critic' and rows[0].get('object') == obj,
+                'GRANT_OWN_START_MISSING ' + repr(rows))
+        # Release through the actual public door; the next attempt must fail even
+        # if the extra attempt ended technically or a grant row is replayed.
+        m.zhurnal('Extra229', sdal=True)
+        p.command(p.old.osvobodit(door, m, '141', 'Extra229'), 0)
+        if name == 'grant-replayed-row':
+            append(m, record)
+        before_second = m.ledger.read_bytes()
+        result = p.old.sudit(door, m, p.attempt(m, 'critic', 'ExtraAgain229', obj))
+        diagnosis = 'BUDGET_EXHAUSTED' if name == 'grant-stop' else 'ARBITRATION_REQUIRED'
+        p.command(result, 1, diagnosis)
+        p.check(m.ledger.read_bytes() == before_second, 'GRANT_SECOND_USE_WROTE_START')
+        print('GRANT229', name, 'one START; second refused; history unchanged')
