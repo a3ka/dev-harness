@@ -132,14 +132,21 @@ probe_run() { # $1=база HOME (toy-дом токена); $2=выходной 
     bash "$WORKSHOP" --probe "$R1" > "$2" 2>&1
 }
 live_run() { # $1=база HOME; $2=файл env-дампа SHIM; $3=внешний токен (опц.)
+  # 244: источник сева обязан быть конформной установкой даже без GitHub-дома.
+  # Явная toy-зона не зависит от формулы пути установки и живого профиля.
+  local agent="$1.state/dev/.omp/profiles/dev/agent"
+  mkdir -p "$agent"
+  touch "$agent/config.yml" "$agent/models.db" "$agent/skill-descriptions.db" "$agent/agent.db"
   if [ $# -ge 3 ] && [ -n "$3" ]; then
     env PATH="$SHIMDIR:$PATH" HOME="$1" XDG_STATE_HOME="$1.state" \
+      HARNESS_SESSION_HOME="$1.state/dev" \
       HARNESS_PROJECT_LAYER_ROOT="$LAYER" ODELIX_GITHUB_TOKEN="$3" \
       ZAI_API_KEY=toy-key MINIMAX_API_KEY=toy-key METERING_PROXY_TOKEN=toy-token \
       METERING_PROXY_URL=http://toy.invalid:1 \
       SHIM_ENV="$2" SHIM_OUT="$2.pid" bash "$WORKSHOP" "$R1"
   else
     env PATH="$SHIMDIR:$PATH" HOME="$1" XDG_STATE_HOME="$1.state" \
+      HARNESS_SESSION_HOME="$1.state/dev" \
       HARNESS_PROJECT_LAYER_ROOT="$LAYER" \
       ZAI_API_KEY=toy-key MINIMAX_API_KEY=toy-key METERING_PROXY_TOKEN=toy-token \
       METERING_PROXY_URL=http://toy.invalid:1 \
