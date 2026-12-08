@@ -151,7 +151,7 @@ step	check:obryv-adb-141-family-selftest	56	bash fixtures/workshop_project/obryv
 # на toy-установках: node + python3, без сети, gh, станции и omp). Замер в ЧИСТОМ клоне owner/train-s19b с `env -i`
 # (PATH=node:/usr/bin:/bin; урок Н-393): rc 0, «клеток 18, сошлось 18», ~20 с. `--live`/`--load` в CI НЕ подключаются
 # (нужны каталог сессий станции и omp). Вес 0 до первого замера окна (контракт 114).
-step	check:wait-guard-128-family-selftest	0	bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --model --seed 42 && bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --stabs --seed 42 && bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --catalog
+step	check:wait-guard-128-family-selftest	0	bash fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh
 # КОНТРАКТ 120: красная батарея спецификации mobility consumer v1 (режим --model: 52 клетки, миры в mktemp из пина,
 # продукта не требует). Замер в ЧИСТОМ клоне wip/120/architect с `env -i PATH=/usr/bin:/bin` (урок Н-393): rc 0,
 # «клеток 52, зелёных 52, красных 0», ~10 с. Живой режим на клоне продукта в CI НЕ подключается (нужен клон Complior-back).
