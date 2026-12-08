@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
-VERIFY = Path('/tmp/dev-harness-verify')
+VERIFY = Path(os.environ.get('TMPDIR', '/tmp/dev-harness-verify'))
 GOOD = 'Alpha_174'
 OTHER = 'Beta-174'
 BAD = 'Arbiter079Б1'
@@ -35,6 +35,7 @@ MODEL_GOOD = ('openai-codex/gpt-6-sol' if DECLARED != 'openai-codex/gpt-6-sol'
 MODEL_OTHER = 'anthropic/claude-sonnet-5-5'
 MODEL_BAD = 'zai/glm-5.3' if DECLARED != 'zai/glm-5.3' else 'zai/glm-5.3-174'
 BAD_ERROR = f'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: {BAD}'
+SKIPPED_WARNING = f'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED {BAD}\n'
 MISSING_ERROR = 'NOT_IMPLEMENTED: сессия не найдена: Missing174'
 
 
@@ -79,11 +80,12 @@ def cells(subject, zone, oracle):
     other3 = f'architect\t{MODEL_OTHER}\tallowed\n'
     good5 = (f'architect\t{MODEL_GOOD}\tallowed\t{GOOD}\t-\n'
              f'architect\t{MODEL_GOOD}\tdenied\t{GOOD}\t-\n')
+    other5 = f'architect\t{MODEL_OTHER}\tallowed\t{OTHER}\t-\n'
     rows = {}
     rows['legacy_tsv'] = verdict('legacy_tsv', call(subject, zone, '--tsv'), 0,
                                  f'architect\t{MODEL_BAD}\tallowed\n' + other3 + good3)
     rows['legacy_bind_invalid'] = verdict('legacy_bind_invalid', call(subject, zone, '--tsv', '--bind'),
-                                          2, '', BAD_ERROR + '\n')
+                                          0, other5 + good5, SKIPPED_WARNING)
     rows['legacy_human_last'] = human('legacy_human_last', call(subject, zone),
                                       MODEL_BAD)
     rows['selected_tsv'] = verdict('selected_tsv', call(subject, zone, '--tsv', '--session', GOOD), 0, good3)
@@ -125,7 +127,8 @@ def human(label, result, model=MODEL_GOOD, all_mode=False):
 
 
 # Honest model starts with the pinned pre-174 baseline, even after implementer
-# commits. All changes use unique code anchors, never a mock echo.
+# commits, and applies 174 selection plus the approved 245/I1 bulk-bind change.
+# All changes use unique code anchors, never a mock echo.
 SOURCE = subprocess.run(['git', '-C', str(ROOT), 'show',
                          'c3ccbcc8fc49cc4dabb24406237dd29e1ecf5adc:scripts/models_actual.sh'],
                         capture_output=True, check=True, text=True).stdout
@@ -155,6 +158,8 @@ FILTER_HUMAN = '''if [ -n "$SESSION_ID" ]; then
   [ "${#traces[@]}" -gt 0 ] || { printf 'NOT_IMPLEMENTED: сессия не найдена: %s\\n' "$SESSION_ID" >&2; exit 2; }
 fi
 '''
+ABORT_BAD = "printf 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: %s\\n' \"$_session\" >&2; exit 2 ;;"
+SKIP_BAD = "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;"
 
 
 def honest_source():
@@ -165,6 +170,7 @@ def honest_source():
     src = replace_one(src, '  shift\ndone\n\n# `--tsv`', '  shift\ndone\n\n' + VALIDATE + '\n# `--tsv`')
     src = replace_one(src, '  [ "${#_tsv_traces[@]}" -gt 0 ] ||', FILTER_TSV + '  [ "${#_tsv_traces[@]}" -gt 0 ] ||')
     src = replace_one(src, '[ "${#traces[@]}" -gt 0 ] ||', FILTER_HUMAN + '[ "${#traces[@]}" -gt 0 ] ||')
+    src = replace_one(src, ABORT_BAD, SKIP_BAD)
     return src
 
 
@@ -208,8 +214,7 @@ def main():
             ('no_missing_diagnosis', 'сессия не найдена: %s',
              'трейсов в зоне нет: %s', 'missing_id'),
             ('allow_invalid_argument', VALIDATE, '', 'invalid_id'),
-            ('legacy_skip_bad', 'if [ "$BIND" = "1" ]; then\n      _session=',
-             'if [ "$BIND" = "1" ]; then\n      case "$(basename "$f" .jsonl)" in *[!A-Za-z0-9._-]*) continue;; esac\n      _session=', 'legacy_bind_invalid'),
+            ('legacy_skip_bad', SKIP_BAD, 'continue ;;', 'legacy_bind_invalid'),
             ('no_flag_shows_all', '  [ "$ALL" -eq 1 ] || break\n', '', 'legacy_human_last'),
         ]
         failed = False
@@ -230,8 +235,12 @@ def main():
             imposter.write_text(text)
             result = cells(imposter, zone, oracle)
             caught = not result[branch]
-            print(f"174 STAB {name} {'caught' if caught else 'ZHIV'} @ {branch}")
-            failed |= not caught
+            # The quiet-skip impostor must still select a valid explicit ID
+            # without a warning; the bulk warning is what distinguishes it.
+            neighbor = control[branch] and (name != 'legacy_skip_bad' or result['selected_bind'])
+            print(f"174 STAB {name} {'caught' if caught else 'ZHIV'} @ {branch}"
+                  f" NAMED_RED {caught} HONEST_NEIGHBOR {neighbor}")
+            failed |= not (caught and neighbor)
         return 1 if failed else 0
 
 
