@@ -835,7 +835,7 @@ def c_overlay_unknown(ctx):
 # --- опечатка заголовка правил (малая правка предмета) ---
 
 def checker_world(ctx, drop_rule):
-    """Факты пары сессий: основная несёт правила, проектная — по выбору."""
+    """Факты пары сессий: правила установки 244 доставлены или потеряны."""
     tmp = ctx['tmp']
     base = Path(tmp) / ('pravila-ok' if not drop_rule else 'pravila-bad')
     if base.exists():
@@ -853,6 +853,15 @@ def checker_world(ctx, drop_rule):
              '- правило два (проба батареи 198).']
     (workdir / 'AGENTS.md').write_text('\n'.join(rules) + '\n\n## Дальше\n', encoding='utf-8')
     prompt = 'системный промпт основной сессии — строка базы 198.\n'
+    # 244: ожидание берётся из установки, не из main.argv/maincwd.
+    # Минимальная установка использует штатный генератор и независимое тело роли.
+    source = ctx.get('source', ctx['world_checker'])
+    (workdir / 'scripts').mkdir()
+    for name in ('gen-harness.ts', 'roles.ts'):
+        shutil.copy2(source / 'scripts' / name, workdir / 'scripts' / name)
+    (workdir / 'roles').mkdir()
+    (workdir / 'roles' / 'orchestrator.md').write_text(
+        '---\nrole: orchestrator\ntools: [bash]\n---\n' + prompt, encoding='utf-8')
     (workdir / 'prompt-main.md').write_text(prompt, encoding='utf-8')
     delivered = [prompt] + (rules if not drop_rule else rules[:-1])
     projhome = base / 'projhome'
@@ -866,7 +875,8 @@ def checker_world(ctx, drop_rule):
         'omp', '--profile', 'proj', '--model', 'toyprov0/tm-0',
         '--config', str(workdir / '.omp' / 'config.yml'),
         '--append-system-prompt', str(base / 'prompt-proj.md')]) + '\n', encoding='utf-8')
-    (base / 'proj.env').write_text('HOME=%s\nPWD=%s\n' % (projhome, workdir), encoding='utf-8')
+    (base / 'proj.env').write_text('HOME=%s\nPWD=%s\nHARNESS_TOOLS_ROOT=%s\n'
+                                   % (projhome, workdir, workdir), encoding='utf-8')
     return base
 
 
