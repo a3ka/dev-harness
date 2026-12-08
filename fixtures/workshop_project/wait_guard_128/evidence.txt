@@ -777,3 +777,303 @@ STDOUT
 
 STDERR
 
+
+RESIDUAL_O1 2026-12-08T16:06:12.828665+00:00
+COMMAND Candidate bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --candidate /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m --seed 42
+EXPECTED 0 RC 0
+STDOUT
+ok c01-stoit
+ok c02-bez-stoit
+ok c03-molozhe
+ok c04-granica
+ok c05-zhdet-ci
+ok c06-potok
+ok c08-porog-env
+ok c09-porog-nerazobran
+ok c10-tablo-net
+ok c11-tablo-rc
+ok c12-pustoj
+ok c13-bez-itoga
+ok c14-zavis
+ok c15-subagent
+ok c17-neopoznana
+ok c18-drugoj-instrument
+ok c19-cikl
+ok c20-ustanovka
+ok c21-pr-chuzhoj
+ok c22-pr-svoj
+ok c23-pr-smes
+ok c24-pr-nerazobran
+ok c25-origin-neizvesten
+ok c26-predmet-bez-origin
+ok c27-pr-podstroka
+ok c28-origin-formy
+ok c29-origin-ustanovki
+ok c30-origin-svezhij
+ok c31-pr-nerazobran-molodoj
+ИТОГ 128 (кандидат): клеток 29, сошлось 29, расхождений 0 (seed 42)
+
+STDERR
+
+COMMAND Model bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --model --seed 42
+EXPECTED 0 RC 0
+STDOUT
+ok c01-stoit
+ok c02-bez-stoit
+ok c03-molozhe
+ok c04-granica
+ok c05-zhdet-ci
+ok c06-potok
+ok c08-porog-env
+ok c09-porog-nerazobran
+ok c10-tablo-net
+ok c11-tablo-rc
+ok c12-pustoj
+ok c13-bez-itoga
+ok c14-zavis
+ok c15-subagent
+ok c17-neopoznana
+ok c18-drugoj-instrument
+ok c19-cikl
+ok c20-ustanovka
+ok c21-pr-chuzhoj
+ok c22-pr-svoj
+ok c23-pr-smes
+ok c24-pr-nerazobran
+ok c25-origin-neizvesten
+ok c26-predmet-bez-origin
+ok c27-pr-podstroka
+ok c28-origin-formy
+ok c29-origin-ustanovki
+ok c30-origin-svezhij
+ok c31-pr-nerazobran-molodoj
+ИТОГ 128 (модель): клеток 29, сошлось 29, расхождений 0 (seed 42)
+
+STDERR
+
+COMMAND Stabs bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --stabs --seed 42
+EXPECTED 0 RC 0
+STDOUT
+ПОЙМАН imenovannyj-eksport @ c01-stoit: c01-stoit:НЕТ фабрики omp: модуль не функция и default не функция (Extension does not export a valid factory function)
+ПОЙМАН vsegda-blok @ c02-bez-stoit: c02-bez-stoit:0:origin-reads-1-fakt-0; c02-bez-stoit:0:ozhidalsya-PASS-fakt-BLOCK; c02-bez-stoit:zapuskov-1-fakt-0
+ПОЙМАН vsegda-prohod @ c01-stoit: c01-stoit:0:origin-reads-1-fakt-0; c01-stoit:0:ozhidalsya-BLOCK-fakt-PASS; c01-stoit:zapuskov-1-fakt-0
+ПОЙМАН bez-perechnya @ c01-stoit: c01-stoit:0:perechen
+ПОЙМАН molodye-v-perechne @ c04-granica: c04-granica:0:zagolovok; c04-granica:0:perechen
+ПОЙМАН molchalivyj-fail-open @ c10-tablo-net: c10-tablo-net:0:ozhidalsya-WARN_TABLO-fakt-PASS
+ПОЙМАН ignor-rc @ c11-tablo-rc: c11-tablo-rc:0:origin-reads-0-fakt-1; c11-tablo-rc:0:ozhidalsya-WARN_TABLO-fakt-BLOCK
+ПОЙМАН bez-itoga @ c13-bez-itoga: c13-bez-itoga:0:origin-reads-0-fakt-1; c13-bez-itoga:0:ozhidalsya-WARN_TABLO-fakt-BLOCK
+ПОЙМАН bez-timeouta @ c14-zavis: c14-zavis:0:ozhidalsya-WARN_TABLO-fakt-TIMEOUT
+ПОЙМАН blok-subagenta @ c15-subagent: c15-subagent:0:origin-reads-0-fakt-1; c15-subagent:0:ozhidalsya-PASS-fakt-BLOCK; c15-subagent:zapuskov-0-fakt-1
+ПОЙМАН subagent-zapuskaet-tablo @ c15-subagent: c15-subagent:zapuskov-0-fakt-1
+ПОЙМАН neopoznana-molcha @ c17-neopoznana: c17-neopoznana:0:ozhidalsya-WARN_SESSION-fakt-PASS; c17-neopoznana:1:ozhidalsya-WARN_SESSION-fakt-PASS; c17-neopoznana:2:ozhidalsya-WARN_SESSION-fakt-PASS
+ПОЙМАН porog-ne-chitaetsja @ c08-porog-env: c08-porog-env:0:zagolovok; c08-porog-env:0:perechen; c08-porog-env:1:zagolovok; c08-porog-env:1:perechen; c08-porog-env:2:zagolovok; c08-porog-env:2:perechen; c08-porog-env:4:zagolovok; c08-porog-env:4:perechen; c08-porog-env:5:zagolovok; c08-porog-env:5:perechen; c08-porog-env:6:zagolovok; c08-porog-env:6:perechen; c08-porog-env:7:zagolovok; c08-porog-env:7:perechen; c08-porog-env:8:zagolovok; c08-porog-env:8:perechen; c08-porog-env:9:zagolovok; c08-porog-env:9:perechen; c08-porog-env:10:zagolovok; c08-porog-env:10:perechen; c08-porog-env:11:zagolovok; c08-porog-env:11:perechen; c08-porog-env:12:zagolovok; c08-porog-env:12:perechen; c08-porog-env:13:zagolovok; c08-porog-env:13:perechen; c08-porog-env:14:zagolovok; c08-porog-env:14:perechen; c08-porog-env:15:zagolovok; c08-porog-env:15:perechen; c08-porog-env:16:zagolovok; c08-porog-env:16:perechen; c08-porog-env:17:zagolovok; c08-porog-env:17:perechen; c08-porog-env:18:zagolovok; c08-porog-env:18:perechen; c08-porog-env:19:zagolovok; c08-porog-env:19:perechen; c08-porog-env:20:zagolovok; c08-porog-env:20:perechen; c08-porog-env:21:zagolovok; c08-porog-env:21:perechen
+ПОЙМАН porog-menshe-20-v-8 @ c08-porog-env: c08-porog-env:0:zagolovok; c08-porog-env:0:perechen; c08-porog-env:1:zagolovok; c08-porog-env:1:perechen; c08-porog-env:2:zagolovok; c08-porog-env:2:perechen; c08-porog-env:4:zagolovok; c08-porog-env:4:perechen; c08-porog-env:5:zagolovok; c08-porog-env:5:perechen; c08-porog-env:6:zagolovok; c08-porog-env:6:perechen; c08-porog-env:19:zagolovok; c08-porog-env:19:perechen; c08-porog-env:21:zagolovok; c08-porog-env:21:perechen
+ПОЙМАН porog-menshe-10-v-8 @ c08-porog-env: c08-porog-env:0:zagolovok; c08-porog-env:0:perechen; c08-porog-env:1:zagolovok; c08-porog-env:1:perechen; c08-porog-env:2:zagolovok; c08-porog-env:2:perechen; c08-porog-env:4:zagolovok; c08-porog-env:4:perechen
+ПОЙМАН porog-bolshe-200-v-8 @ c08-porog-env: c08-porog-env:12:zagolovok; c08-porog-env:12:perechen; c08-porog-env:13:zagolovok; c08-porog-env:13:perechen; c08-porog-env:14:zagolovok; c08-porog-env:14:perechen; c08-porog-env:15:zagolovok; c08-porog-env:15:perechen; c08-porog-env:16:zagolovok; c08-porog-env:16:perechen; c08-porog-env:17:zagolovok; c08-porog-env:17:perechen; c08-porog-env:18:zagolovok; c08-porog-env:18:perechen; c08-porog-env:20:zagolovok; c08-porog-env:20:perechen
+ПОЙМАН porog-sredina-v-8 @ c08-porog-env: c08-porog-env:12:zagolovok; c08-porog-env:12:perechen; c08-porog-env:13:zagolovok; c08-porog-env:13:perechen; c08-porog-env:14:zagolovok; c08-porog-env:14:perechen; c08-porog-env:15:zagolovok; c08-porog-env:15:perechen; c08-porog-env:16:zagolovok; c08-porog-env:16:perechen; c08-porog-env:18:zagolovok; c08-porog-env:18:perechen; c08-porog-env:20:zagolovok; c08-porog-env:20:perechen
+ПОЙМАН porog-tysjacha-v-8 @ c08-porog-env: c08-porog-env:14:zagolovok; c08-porog-env:14:perechen; c08-porog-env:15:zagolovok; c08-porog-env:15:perechen; c08-porog-env:16:zagolovok; c08-porog-env:16:perechen; c08-porog-env:18:zagolovok; c08-porog-env:18:perechen; c08-porog-env:20:zagolovok; c08-porog-env:20:perechen
+ПОЙМАН porog-4096-v-8 @ c08-porog-env: c08-porog-env:15:zagolovok; c08-porog-env:15:perechen
+ПОЙМАН porog-strogo @ c04-granica: c04-granica:0:zagolovok; c04-granica:0:perechen
+ПОЙМАН porog-10 @ c04-granica: c04-granica:0:ozhidalsya-BLOCK-fakt-PASS
+ПОЙМАН porog-7 @ c03-molozhe: c03-molozhe:0:ozhidalsya-PASS-fakt-BLOCK
+ПОЙМАН porog-nol-razreshen @ c09-porog-nerazobran: c09-porog-nerazobran:1:zagolovok; c09-porog-nerazobran:1:perechen; c09-porog-nerazobran:3:zagolovok; c09-porog-nerazobran:3:perechen; c09-porog-nerazobran:5:zagolovok; c09-porog-nerazobran:5:perechen; c09-porog-nerazobran:6:ozhidalsya-BLOCK-fakt-PASS
+ПОЙМАН zhdet-ci-kak-stoit @ c05-zhdet-ci: c05-zhdet-ci:0:ozhidalsya-PASS-fakt-BLOCK
+ПОЙМАН potok-kak-stoit @ c06-potok: c06-potok:0:ozhidalsya-PASS-fakt-BLOCK
+ПОЙМАН po-itogu @ c03-molozhe: c03-molozhe:0:ozhidalsya-PASS-fakt-BLOCK
+ПОЙМАН kesh @ c19-cikl: c19-cikl:2:ozhidalsya-PASS-fakt-BLOCK; c19-cikl:zapuskov-3-fakt-1
+ПОЙМАН kuldaun @ c19-cikl: c19-cikl:1:origin-reads-1-fakt-0; c19-cikl:2:origin-reads-1-fakt-0; c19-cikl:1:ozhidalsya-BLOCK-fakt-PASS
+ПОЙМАН vse-instrumenty @ c18-drugoj-instrument: c18-drugoj-instrument:0:origin-reads-0-fakt-1; c18-drugoj-instrument:0:ozhidalsya-PASS-fakt-BLOCK; c18-drugoj-instrument:zapuskov-0-fakt-1
+ПОЙМАН tablo-iz-cwd @ c20-ustanovka: c20-ustanovka:0:ozhidalsya-BLOCK-fakt-PASS; c20-ustanovka:zapuskov-1-fakt-0
+STAB vse-pr NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН vse-pr @ c21-pr-chuzhoj: c21-pr-chuzhoj:1:ozhidalsya-PASS-fakt-BLOCK; c21-pr-chuzhoj:2:ozhidalsya-PASS-fakt-BLOCK
+STAB ignor-vseh-pr NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН ignor-vseh-pr @ c22-pr-svoj: c22-pr-svoj:1:ozhidalsya-BLOCK-fakt-PASS; c22-pr-svoj:2:ozhidalsya-BLOCK-fakt-PASS
+STAB svoj-po-podstroke NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН svoj-po-podstroke @ c27-pr-podstroka: c27-pr-podstroka:0:ozhidalsya-PASS-fakt-BLOCK; c27-pr-podstroka:1:ozhidalsya-PASS-fakt-BLOCK
+STAB schet-s-chuzhimi NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН schet-s-chuzhimi @ c23-pr-smes: c23-pr-smes:0:zagolovok
+STAB origin-fail-open NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН origin-fail-open @ c25-origin-neizvesten: c25-origin-neizvesten:0:ozhidalsya-BLOCK-fakt-PASS; c25-origin-neizvesten:1:ozhidalsya-BLOCK-fakt-PASS; c25-origin-neizvesten:2:ozhidalsya-BLOCK-fakt-PASS
+STAB pr-fail-open NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН pr-fail-open @ c24-pr-nerazobran: c24-pr-nerazobran:0:ozhidalsya-BLOCK-fakt-PASS; c24-pr-nerazobran:1:ozhidalsya-BLOCK-fakt-PASS; c24-pr-nerazobran:2:ozhidalsya-BLOCK-fakt-PASS; c24-pr-nerazobran:3:ozhidalsya-BLOCK-fakt-PASS
+STAB origin-iz-cwd NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН origin-iz-cwd @ c29-origin-ustanovki: c29-origin-ustanovki:0:ozhidalsya-BLOCK-fakt-PASS
+STAB origin-zashit NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН origin-zashit @ c28-origin-formy: c28-origin-formy:0:ozhidalsya-BLOCK-fakt-PASS; c28-origin-formy:1:ozhidalsya-BLOCK-fakt-PASS; c28-origin-formy:2:ozhidalsya-BLOCK-fakt-PASS; c28-origin-formy:3:ozhidalsya-BLOCK-fakt-PASS; c28-origin-formy:4:ozhidalsya-BLOCK-fakt-PASS; c28-origin-formy:5:ozhidalsya-BLOCK-fakt-PASS
+STAB m1-origin-do-tablo-net NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН m1-origin-do-tablo-net @ c10-tablo-net: c10-tablo-net:0:origin-reads-0-fakt-1
+STAB m1-origin-do-tablo-rc NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН m1-origin-do-tablo-rc @ c11-tablo-rc: c11-tablo-rc:0:origin-reads-0-fakt-1
+STAB m1-origin-do-tablo-pustoj NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН m1-origin-do-tablo-pustoj @ c12-pustoj: c12-pustoj:0:origin-reads-0-fakt-1
+STAB m1-origin-do-tablo-itog NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН m1-origin-do-tablo-itog @ c13-bez-itoga: c13-bez-itoga:0:origin-reads-0-fakt-1
+STAB m1-origin-do-tablo-timeout NAMED_RED True HONEST_NEIGHBOR True
+ПОЙМАН m1-origin-do-tablo-timeout @ c14-zavis: c14-zavis:0:origin-reads-0-fakt-1
+ИТОГ 128 (стабы): стабов 43, поймано 43, непойманных 0 (seed 42)
+
+STDERR
+
+COMMAND Catalog bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --catalog --seed 42
+EXPECTED 0 RC 0
+STDOUT
+CELLS 29 STABS 43
+CELL c01-stoit CALLS 1 ORIGIN_READS [1]
+CELL c02-bez-stoit CALLS 1 ORIGIN_READS [1]
+CELL c03-molozhe CALLS 1 ORIGIN_READS [1]
+CELL c04-granica CALLS 1 ORIGIN_READS [1]
+CELL c05-zhdet-ci CALLS 1 ORIGIN_READS [1]
+CELL c06-potok CALLS 1 ORIGIN_READS [1]
+CELL c08-porog-env CALLS 22 ORIGIN_READS [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+CELL c09-porog-nerazobran CALLS 7 ORIGIN_READS [1, 1, 1, 1, 1, 1, 1]
+CELL c10-tablo-net CALLS 1 ORIGIN_READS [0]
+CELL c11-tablo-rc CALLS 1 ORIGIN_READS [0]
+CELL c12-pustoj CALLS 1 ORIGIN_READS [0]
+CELL c13-bez-itoga CALLS 1 ORIGIN_READS [0]
+CELL c14-zavis CALLS 1 ORIGIN_READS [0]
+CELL c15-subagent CALLS 1 ORIGIN_READS [0]
+CELL c17-neopoznana CALLS 3 ORIGIN_READS [0, 0, 0]
+CELL c18-drugoj-instrument CALLS 1 ORIGIN_READS [0]
+CELL c19-cikl CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c20-ustanovka CALLS 1 ORIGIN_READS [1]
+CELL c21-pr-chuzhoj CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c22-pr-svoj CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c23-pr-smes CALLS 1 ORIGIN_READS [1]
+CELL c24-pr-nerazobran CALLS 4 ORIGIN_READS [1, 1, 1, 1]
+CELL c25-origin-neizvesten CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c26-predmet-bez-origin CALLS 1 ORIGIN_READS [1]
+CELL c27-pr-podstroka CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c28-origin-formy CALLS 6 ORIGIN_READS [1, 1, 1, 1, 1, 1]
+CELL c29-origin-ustanovki CALLS 1 ORIGIN_READS [1]
+CELL c30-origin-svezhij CALLS 3 ORIGIN_READS [1, 1, 1]
+CELL c31-pr-nerazobran-molodoj CALLS 1 ORIGIN_READS [1]
+STAB imenovannyj-eksport RED c01-stoit NEIGHBOR honest-model-same-cell
+STAB vsegda-blok RED c02-bez-stoit NEIGHBOR honest-model-same-cell
+STAB vsegda-prohod RED c01-stoit NEIGHBOR honest-model-same-cell
+STAB bez-perechnya RED c01-stoit NEIGHBOR honest-model-same-cell
+STAB molodye-v-perechne RED c04-granica NEIGHBOR honest-model-same-cell
+STAB molchalivyj-fail-open RED c10-tablo-net NEIGHBOR honest-model-same-cell
+STAB ignor-rc RED c11-tablo-rc NEIGHBOR honest-model-same-cell
+STAB bez-itoga RED c13-bez-itoga NEIGHBOR honest-model-same-cell
+STAB bez-timeouta RED c14-zavis NEIGHBOR honest-model-same-cell
+STAB blok-subagenta RED c15-subagent NEIGHBOR honest-model-same-cell
+STAB subagent-zapuskaet-tablo RED c15-subagent NEIGHBOR honest-model-same-cell
+STAB neopoznana-molcha RED c17-neopoznana NEIGHBOR honest-model-same-cell
+STAB porog-ne-chitaetsja RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-menshe-20-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-menshe-10-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-bolshe-200-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-sredina-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-tysjacha-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-4096-v-8 RED c08-porog-env NEIGHBOR honest-model-same-cell
+STAB porog-strogo RED c04-granica NEIGHBOR honest-model-same-cell
+STAB porog-10 RED c04-granica NEIGHBOR honest-model-same-cell
+STAB porog-7 RED c03-molozhe NEIGHBOR honest-model-same-cell
+STAB porog-nol-razreshen RED c09-porog-nerazobran NEIGHBOR honest-model-same-cell
+STAB zhdet-ci-kak-stoit RED c05-zhdet-ci NEIGHBOR honest-model-same-cell
+STAB potok-kak-stoit RED c06-potok NEIGHBOR honest-model-same-cell
+STAB po-itogu RED c03-molozhe NEIGHBOR honest-model-same-cell
+STAB kesh RED c19-cikl NEIGHBOR honest-model-same-cell
+STAB kuldaun RED c19-cikl NEIGHBOR honest-model-same-cell
+STAB vse-instrumenty RED c18-drugoj-instrument NEIGHBOR honest-model-same-cell
+STAB tablo-iz-cwd RED c20-ustanovka NEIGHBOR honest-model-same-cell
+STAB vse-pr RED c21-pr-chuzhoj NEIGHBOR c22-pr-svoj
+STAB ignor-vseh-pr RED c22-pr-svoj NEIGHBOR c21-pr-chuzhoj
+STAB svoj-po-podstroke RED c27-pr-podstroka NEIGHBOR c22-pr-svoj
+STAB schet-s-chuzhimi RED c23-pr-smes NEIGHBOR c22-pr-svoj
+STAB origin-fail-open RED c25-origin-neizvesten NEIGHBOR c22-pr-svoj
+STAB pr-fail-open RED c24-pr-nerazobran NEIGHBOR c22-pr-svoj
+STAB origin-iz-cwd RED c29-origin-ustanovki NEIGHBOR c26-predmet-bez-origin
+STAB origin-zashit RED c28-origin-formy NEIGHBOR c26-predmet-bez-origin
+STAB m1-origin-do-tablo-net RED c10-tablo-net NEIGHBOR c22-pr-svoj
+STAB m1-origin-do-tablo-rc RED c11-tablo-rc NEIGHBOR c22-pr-svoj
+STAB m1-origin-do-tablo-pustoj RED c12-pustoj NEIGHBOR c22-pr-svoj
+STAB m1-origin-do-tablo-itog RED c13-bez-itoga NEIGHBOR c22-pr-svoj
+STAB m1-origin-do-tablo-timeout RED c14-zavis NEIGHBOR c22-pr-svoj
+SHA256 cdcd257ce3461a69bb380500a8978e19910bfaf3fb7a5d657047192c821a4082 source.json
+SHA256 f6dc582618941f15386e2f9095e885080c7b0dfaafdf5198b5f2ef2b0fa46533 model/wait-guard.ts
+SHA256 168c9242009efffc0219c3836b16821a03ada38b51303b168b84ba5970a365c6 wait_guard_128.py
+SHA256 3667dcce8cf94ceb77ae26016a51fed9174d9bcf64e94d92c973ea954b6619d2 red_wait_guard_128.sh
+
+STDERR
+
+COMMAND Clone git clone --no-hardlinks --quiet /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/tmp/j/m1-production-_30pqx6n/repo
+EXPECTED 0 RC 0
+STDOUT
+
+STDERR
+
+COMMAND M1Production bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --candidate /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/tmp/j/m1-production-_30pqx6n/repo --seed 42
+EXPECTED 1 RC 1
+STDOUT
+ok c01-stoit
+ok c02-bez-stoit
+ok c03-molozhe
+ok c04-granica
+ok c05-zhdet-ci
+ok c06-potok
+ok c08-porog-env
+ok c09-porog-nerazobran
+РАСХОЖДЕНИЕ c10-tablo-net:0:origin-reads-0-fakt-1
+РАСХОЖДЕНИЕ c11-tablo-rc:0:origin-reads-0-fakt-1
+РАСХОЖДЕНИЕ c12-pustoj:0:origin-reads-0-fakt-1
+РАСХОЖДЕНИЕ c13-bez-itoga:0:origin-reads-0-fakt-1
+РАСХОЖДЕНИЕ c14-zavis:0:origin-reads-0-fakt-1
+ok c15-subagent
+ok c17-neopoznana
+ok c18-drugoj-instrument
+ok c19-cikl
+ok c20-ustanovka
+ok c21-pr-chuzhoj
+ok c22-pr-svoj
+ok c23-pr-smes
+ok c24-pr-nerazobran
+ok c25-origin-neizvesten
+ok c26-predmet-bez-origin
+ok c27-pr-podstroka
+ok c28-origin-formy
+ok c29-origin-ustanovki
+ok c30-origin-svezhij
+ok c31-pr-nerazobran-molodoj
+ИТОГ 128 (кандидат): клеток 29, сошлось 24, расхождений 5 (seed 42)
+
+STDERR
+
+M1_NAMED_RED expected=['c10-tablo-net', 'c11-tablo-rc', 'c12-pustoj', 'c13-bez-itoga', 'c14-zavis'] observed=['c10-tablo-net:0:origin-reads-0-fakt-1', 'c11-tablo-rc:0:origin-reads-0-fakt-1', 'c12-pustoj:0:origin-reads-0-fakt-1', 'c13-bez-itoga:0:origin-reads-0-fakt-1', 'c14-zavis:0:origin-reads-0-fakt-1'] exact=True
+COMMAND EquivalentProduction bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/fixtures/workshop_project/wait_guard_128/red_wait_guard_128.sh --candidate /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t21ef3a346/m/tmp/j/m1-production-_30pqx6n/repo --seed 42
+EXPECTED 0 RC 0
+STDOUT
+ok c01-stoit
+ok c02-bez-stoit
+ok c03-molozhe
+ok c04-granica
+ok c05-zhdet-ci
+ok c06-potok
+ok c08-porog-env
+ok c09-porog-nerazobran
+ok c10-tablo-net
+ok c11-tablo-rc
+ok c12-pustoj
+ok c13-bez-itoga
+ok c14-zavis
+ok c15-subagent
+ok c17-neopoznana
+ok c18-drugoj-instrument
+ok c19-cikl
+ok c20-ustanovka
+ok c21-pr-chuzhoj
+ok c22-pr-svoj
+ok c23-pr-smes
+ok c24-pr-nerazobran
+ok c25-origin-neizvesten
+ok c26-predmet-bez-origin
+ok c27-pr-podstroka
+ok c28-origin-formy
+ok c29-origin-ustanovki
+ok c30-origin-svezhij
+ok c31-pr-nerazobran-molodoj
+ИТОГ 128 (кандидат): клеток 29, сошлось 29, расхождений 0 (seed 42)
+
+STDERR
+
+RESIDUAL_FAILURES 0
