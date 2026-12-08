@@ -89,7 +89,9 @@ if dosh proj b01-dom-otdelnyj b02-sev-pobajtno b05-ne-sessii b06-ne-sekrety b07-
   v b06-ne-sekrety "$([ -z "$why" ] && echo 1 || echo 0)" "$why"
   ok=0; [ -L "$PA/agent.db" ] && [ "$(readlink -f "$PA/agent.db")" = "$(readlink -f "$ZA/agent.db")" ] && ok=1
   v b07-agentdb-w8 "$ok" "agent.db дома проекта — не симлинк W8 на базу dev"
-  JRC=0; JOUT=$(bash "$CHK_JUDGE" --main-argv "$WORK/dev.argv" --main-env "$WORK/dev.env" --project-argv "$WORK/proj.argv" --project-env "$WORK/proj.env" 2>/dev/null) || JRC=$?
+  # 244 (И2): сверщик берёт ожидание из УСТАНОВКИ — факты несут HARNESS_TOOLS_ROOT
+  { cat "$WORK/proj.env"; printf 'HARNESS_TOOLS_ROOT=%s\n' "$INSTALL"; } > "$WORK/proj.check.env"
+  JRC=0; JOUT=$(bash "$CHK_JUDGE" --main-argv "$WORK/dev.argv" --main-env "$WORK/dev.env" --project-argv "$WORK/proj.argv" --project-env "$WORK/proj.check.env" 2>/dev/null) || JRC=$?
   v b08-sverka-chestnaya "$([ "$JRC" = 0 ] && echo 1 || echo 0)" "честный сверщик rc=$JRC: $(printf '%s' "$JOUT" | tr '\n' '|')"
   ok=0; [ "$(grep -cxF -- '--approval-mode' "$WORK/proj.argv")" = 0 ] && ok=1
   v b09-podtv-bez-yolo "$ok" "без --yolo сессия проекта получила --approval-mode (основная — нет)"

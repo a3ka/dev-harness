@@ -13,9 +13,14 @@
 #   dom profil config-yml models-db skill-descriptions-db agent-db ne-sessii
 #   agenty pravila politika model instrumenty rasshireniya podtverzhdeniya
 #
-# stdout — РОВНО строки «РАСХОЖДЕНИЕ <поле>», по одной на каждое ФАКТИЧЕСКОЕ
-# расхождение, в порядке перечня, и никаких других: посторонняя причина — ложный
-# диагноз (AGENTS.md п.7). Причина каждого поля:
+# 244 (И2–И3): ожидание политики/ролей/правил/расширений берётся из УСТАНОВКИ
+# сессии (`HARNESS_TOOLS_ROOT` в project-env), а не из изменяемой живой станции;
+# сверщик вызывается launcher-ом (workshop) до exec omp. Различие id модели и
+# содержимого обычного models.db — информационные строки, не влияющие на rc.
+#
+# stdout — строки «РАСХОЖДЕНИЕ <поле>» (по одной на каждое ФАКТИЧЕСКОЕ расхождение)
+# и строки «ИНФО <поле>» (model, models-db), в порядке перечня, и никаких других:
+# посторонняя причина — ложный диагноз (AGENTS.md п.7). Причина каждого поля:
 #   dom                — дом сессии проекта не отдельный (тот же или вложен в дом dev,
 #                        либо дом dev вложен в него);
 #   profil              — профиль сессии проекта ≠ профиля основной;
@@ -23,6 +28,9 @@
 #                      — перечень сева (028) в доме проекта НЕ побайтная копия файла
 #                        зоны dev: ссылка, жёсткая ссылка, путь под домом dev, другое
 #                        содержимое (дрейф) или файла нет; файла нет в dev — не причина;
+#                        для models-db различие ТОЛЬКО содержимого обычного файла —
+#                        «ИНФО models-db», ссылка/жёсткая ссылка/путь под домом dev
+#                        остаются блокирующими;
 #   agent-db           — не симлинк W8 (058) на базу агентов dev;
 #   ne-sessii           — живое состояние dev (`sessions/ history.db blobs/
 #                        terminal-sessions/ custom-session-files/`) достижимо из дома
@@ -30,21 +38,26 @@
 #                        через каталог-ссылку), предком каталога агента dev, жёсткой
 #                        ссылкой (inode, в т.ч. на пустой файл) либо побайтной копией
 #                        непустого файла ПОД ЛЮБЫМ именем в любом месте дома;
-#   agenty              — раскладка ролей не равна основной (по sha256 карты .md);
-#   pravila             — промпт сессии проекта не несёт правил основной (база плюс
-#                        секция правил её AGENTS.md) — слой проекта их не отменяет;
-#   politika            — первый `--config` сессии проекта ≠ политика основной
-#                        (проектный путь omp при cwd = установка);
-#   model / instrumenty / rasshireniya / podtverzhdeniya
-#                      — значения argv сессии проекта ≠ основной (набор `-e` основной
+#   agenty              — раскладка ролей не равна раскладке установки (sha256 карты
+#                        .md каталога `.omp/agents` установки);
+#   pravila             — промпт сессии проекта не несёт правил установки (промпт
+#                        роли плюс секция правил её AGENTS.md, оба — штатным
+#                        gen-harness) — слой проекта их не отменяет;
+#   politika            — первый `--config` сессии проекта ≠ политика установки
+#                        (`.omp/config.yml` установки);
+#   model              — id модели сессии проекта ≠ id основной: «ИНФО model»,
+#                        блокирующим не является (смена модели не запирает старт);
+#   instrumenty / rasshireniya / podtverzhdeniya
+#                      — значения argv сессии проекта ≠ основной (набор `-e` установки
 #                        входит в набор сессии проекта; отсутствие `--approval-mode` =
 #                        always-ask, как у входа без `--yolo`).
 #
-# rc 0 — расхождений нет (stdout пуст);
+# rc 0 — расхождений нет (stdout может нести только строки ИНФО);
 # rc 1 — есть расхождения (по строке на поле, в порядке перечня);
 # rc 2 — нечем проверить: stdout «НЕЧЕМ-ПРОВЕРИТЬ <причина>» — неизвестный ключ,
 #       пустой/отсутствующий файл фактов, не абсолютные HOME/PWD, у основной сессии
-#       нет профиля/дома/файла профиля/флага/политики.
+#       нет профиля/дома/файла профиля/флага, у сессии проекта нет установки
+#       (HARNESS_TOOLS_ROOT), у установки нет политики.
 #
 # Содержимое файлов НЕ печатается: диагноз — о фактах, не о байтах.
 set -u
@@ -63,7 +76,7 @@ for _f in "$MA" "$ME" "$PA" "$PE"; do
   [ -n "$_f" ] && [ -s "$_f" ] || { printf 'НЕЧЕМ-ПРОВЕРИТЬ fakty-otsutstvuyut\n'; exit 2; }
 done
 exec python3 - "$MA" "$ME" "$PA" "$PE" <<'PY'
-import hashlib, os, stat, sys
+import hashlib, os, stat, sys, subprocess
 
 POLYA = ["dom", "profil", "config-yml", "models-db", "skill-descriptions-db", "agent-db",
          "ne-sessii", "agenty", "pravila", "politika", "model", "instrumenty",
@@ -72,7 +85,6 @@ SEV = (("config-yml", "config.yml"), ("models-db", "models.db"),
        ("skill-descriptions-db", "skill-descriptions.db"))
 AGENTDB = "agent.db"
 NIKOGDA = ("sessions", "history.db", "blobs", "terminal-sessions", "custom-session-files")
-ZAGOLOVOK_PRAVIL = "## Правила, каждое из которых уже стоило времени"
 
 
 def nechem(prichina):
@@ -142,25 +154,6 @@ def sha_karty(dirs, suffix):
     return out
 
 
-def pravila_osnovnoj(prompt, cwd):
-    """Промпт основной сессии + непустые строки её секции правил AGENTS.md."""
-    base = tekst(prompt)
-    if base is None:
-        return None
-    rules = []
-    ag = tekst(os.path.join(cwd, "AGENTS.md"))
-    if ag is not None:
-        lines = ag.split("\n")
-        if ZAGOLOVOK_PRAVIL in lines:
-            i = lines.index(ZAGOLOVOK_PRAVIL)
-            rules = [lines[i]]
-            for ln in lines[i + 1:]:
-                if ln.startswith("## "):
-                    break
-                rules.append(ln)
-    return (base, tuple(l for l in rules if l.strip()))
-
-
 def pravila_dostavleny(main_rules, prompt):
     """Промпт сессии проекта начинается с промпта основной и несёт каждое её правило."""
     t = tekst(prompt)
@@ -191,6 +184,10 @@ for flag, pole in (("--model", "model"), ("--tools", "instrumenty"),
         nechem("osnovnaya-bez-" + pole)
 
 ras = set()
+info = set()
+tools = pe.get("HARNESS_TOOLS_ROOT")
+if not tools or not os.path.isdir(tools):
+    nechem("tools-root-otsutstvuet")
 
 # dom: дом сессии проекта — отдельный (вариант А, общий дом, отвергнут контрактом)
 if phome is None or pod(phome, mhome) or pod(mhome, phome):
@@ -206,8 +203,14 @@ for pole, name in SEV:
             ras.add(pole)
         continue
     if (os.path.islink(p) or not os.path.isfile(p) or pod(rp(p), mhome)
-            or os.path.samefile(p, m) or sha(p) != sha(m)):
+            or os.path.samefile(p, m) or (pole != "models-db" and sha(p) != sha(m))):
         ras.add(pole)
+
+# 244 (И2): различие ТОЛЬКО содержимого обычного models.db — информационное
+# (каталог моделей дрейфует при независимых перезапусках); ссылка/жёсткая
+# ссылка/путь под домом dev остаются блокирующими выше.
+if os.path.isfile(os.path.join(PA_, "models.db")) and os.path.isfile(os.path.join(MA_, "models.db")) and sha(os.path.join(PA_, "models.db")) != sha(os.path.join(MA_, "models.db")):
+    info.add("models-db")
 
 # agent.db — ровно симлинк W8 на базу агентов dev (058)
 m_adb, p_adb = os.path.join(MA_, AGENTDB), os.path.join(PA_, AGENTDB)
@@ -294,27 +297,32 @@ for z in zhivoe:
 if ssylka or (dev and any(sha(q) in dev for qs in razmery.values() for q in qs)):
     ras.add("ne-sessii")
 
-mag = sha_karty([os.path.join(MA_, "agents"), os.path.join(me["PWD"], ".omp/agents")], ".md")
+mag = sha_karty([os.path.join(tools, ".omp/agents")], ".md")
 pag = sha_karty([os.path.join(PA_, "agents"), os.path.join(pe["PWD"], ".omp/agents")], ".md")
 if any(pag.get(k) != v for k, v in mag.items()):
     ras.add("agenty")
-if not pravila_dostavleny(pravila_osnovnoj(odino(ma, "--append-system-prompt"), me["PWD"]),
+# 244 (И2): канон промпта/правил — штатный gen-harness УСТАНОВКИ (не второй
+# парсер markdown и не промпт живой станции).
+base_prompt = subprocess.check_output(["node", os.path.join(tools, "scripts/gen-harness.ts"), "--prompt", "orchestrator"]).decode()
+rules_text = subprocess.check_output(["node", os.path.join(tools, "scripts/gen-harness.ts"), "--agents-rules", os.path.join(tools, "AGENTS.md")]).decode()
+if not pravila_dostavleny((base_prompt, tuple(l for l in rules_text.splitlines() if l.strip())),
                          odino(pa, "--append-system-prompt")):
     ras.add("pravila")
 
-# политика: основная грузит её проектным путём omp (cwd = установка); проект — первым --config
+# политика: ожидание — политика УСТАНОВКИ сессии; проект — первым --config
 cfg = znacheniya(pa, "--config")
-mpol = rp(os.path.join(me["PWD"], ".omp/config.yml"))
+mpol = rp(os.path.join(tools, ".omp/config.yml"))
 if mpol is None:
     nechem("osnovnaya-bez-politika")
 if rp(cfg[0] if cfg else None) != mpol:
     ras.add("politika")
 if odino(pa, "--model") != odino(ma, "--model"):
-    ras.add("model")
+    info.add("model")
 if odino(pa, "--tools") != odino(ma, "--tools"):
     ras.add("instrumenty")
-mext = {rp(e) for e in znacheniya(ma, "-e")}
-ed = os.path.join(me["PWD"], ".omp/extensions")
+# 244 (И2): набор расширений ожидания — расширения установки, не живой станции
+mext = set()
+ed = os.path.join(tools, ".omp/extensions")
 if os.path.isdir(ed):
     mext |= {rp(os.path.join(ed, f)) for f in os.listdir(ed)
              if f.endswith(".ts") and os.path.isfile(os.path.join(ed, f))}
@@ -324,6 +332,8 @@ if (odino(pa, "--approval-mode") or "always-ask") != (odino(ma, "--approval-mode
     ras.add("podtverzhdeniya")
 
 for pole in POLYA:
+    if pole in info:
+        print("ИНФО " + pole)
     if pole in ras:
         print("РАСХОЖДЕНИЕ " + pole)
         sys.stderr.write("check_project_session: поле %s расходится\n" % pole)

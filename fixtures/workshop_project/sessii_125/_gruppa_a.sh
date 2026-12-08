@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Группа A батареи 125: сверщик сессий (субъект CHK). Источится раннером red_sessii_125.sh.
 # Мир: дом зоны dev Z (профиль dev; конфигурация + живое состояние dev), установка H
-# (политика, расширения, агенты), ОТДЕЛЬНЫЙ дом проекта P/home с честным севом
-# (побайтные копии перечня сева, agent.db — симлинк W8, своё состояние проекта), проект R.
+# (политика, расширения, агенты, штатные scripts/gen-harness.ts и AGENTS.md), ОТДЕЛЬНЫЙ
+# дом проекта P/home с честным севом (побайтные копии перечня сева, agent.db — симлинк W8,
+# своё состояние проекта), проект R.
+# 244 (И2–И3): ожидание политики/ролей/правил/расширений берётся из УСТАНОВКИ, поэтому
+# факты несут HARNESS_TOOLS_ROOT=$W/H, а промпты строятся штатным gen-harness установки;
+# различие id модели и содержимого обычного models.db — строки ИНФО, не влияющие на rc.
 # Факты запусков пишет сама клетка в формате стаба-omp (argv по строке, env KEY=VALUE).
 # Оракул — литерал ТОЧНОГО stdout клетки (все причины в порядке перечня, ни одной посторонней),
 # снятый ДО вызова субъекта (правило 8); значения случайны.
@@ -11,6 +15,8 @@ a_world() { # $1 = каталог мира
   A="$W/Z/.omp/profiles/dev/agent"; PA="$W/P/home/.omp/profiles/dev/agent"
   mkdir -p "$A/agents" "$A/sessions/2026" "$A/blobs" "$A/terminal-sessions" "$A/custom-session-files" \
     "$W/H/.omp/extensions" "$W/H/.omp/agents" "$W/R/.git" "$PA/sessions"
+  ln -s "$REPO/scripts" "$W/H/scripts"        # установка: штатный генератор промпта/правил
+  ln -s "$REPO/AGENTS.md" "$W/H/AGENTS.md"
   printf 'theme: toy-%s\n' "$RANDOM$RANDOM" > "$A/config.yml"
   for f in models.db agent.db skill-descriptions.db history.db; do printf '%s-%s' "$f" "$RANDOM$RANDOM" > "$A/$f"; done
   printf 'session-%s\n' "$RANDOM$RANDOM" > "$A/sessions/2026/s-$RANDOM.jsonl"
@@ -22,8 +28,18 @@ a_world() { # $1 = каталог мира
   printf '// ext\n' > "$W/H/.omp/extensions/guard-$RANDOM.ts"
   printf '# local agent %s\n' "$RANDOM" > "$W/H/.omp/agents/architect.md"
   cp "$W/H/.omp/agents/architect.md" "$A/agents/architect.md"   # честная раскладка ролей установки в профиль
-  printf '# роль\n\n## Правила, каждое из которых уже стоило время\n- правило %s\n' "$RANDOM" > "$W/prompt-main.md"
-  { cat "$W/prompt-main.md"; printf '## Маршруты проекта (R1-R3, контракт 060)\nHARNESS_WORKFLOW_ROOT=%s\n' "$W/R"; } > "$W/prompt-proj.md"
+  # промпты установки: тело роли + секция правил AGENTS.md (gen-harness), слой проекта — сверху
+  node "$REPO/scripts/gen-harness.ts" --agents-rules "$REPO/AGENTS.md" > "$W/rules.txt" \
+    || { printf 'мир 125/A сломан: gen-harness --agents-rules\n' >&2; exit 2; }
+  node "$REPO/scripts/gen-harness.ts" --prompt orchestrator > "$W/prompt-main.md" \
+    || { printf 'мир 125/A сломан: gen-harness --prompt\n' >&2; exit 2; }
+  cat "$W/rules.txt" >> "$W/prompt-main.md"
+  { cat "$W/prompt-main.md"; printf '\n## Маршруты проекта (R1-R3, контракт 060)\nHARNESS_WORKFLOW_ROOT=%s\n' "$W/R"; } > "$W/prompt-proj.md"
+  # ослабленная копия промпта: ОДНО правило установки выброшено (клетка a14)
+  WEAK_RULE=$(sed -n '2,$p' "$W/rules.txt" | grep -m1 -v '^[[:space:]]*$' || true)
+  [ -n "$WEAK_RULE" ] || { printf 'мир 125/A сломан: в секции правил нет тела\n' >&2; exit 2; }
+  { node "$REPO/scripts/gen-harness.ts" --prompt orchestrator; grep -v -F -x -- "$WEAK_RULE" "$W/rules.txt"; \
+    printf '\n## Маршруты проекта (R1-R3, контракт 060)\nHARNESS_WORKFLOW_ROOT=%s\n' "$W/R"; } > "$W/prompt-weak.md"
   # честный сев: побайтные копии перечня, agent.db — симлинк W8, роли — раскладка генератора
   for f in config.yml models.db skill-descriptions.db; do cp "$A/$f" "$PA/$f"; done
   ln -s "$A/agent.db" "$PA/agent.db"
@@ -48,7 +64,7 @@ a_proj() { # $1 = мир; $2.. = переопределения KEY=VAL (home pw
     [ -n "$approval" ] && printf '%s\n' --approval-mode "$approval"
     printf '%s\n' --append-system-prompt "$prompt" --tools "$tools"
   } > "$W/proj.argv"
-  printf 'HOME=%s\nPWD=%s\n' "$home" "$pwd" > "$W/proj.env"
+  printf 'HOME=%s\nPWD=%s\nHARNESS_TOOLS_ROOT=%s\n' "$home" "$pwd" "$W/H" > "$W/proj.env"
 }
 a_run() { # $1 = мир → OUT, RC
   RC=0
@@ -62,6 +78,7 @@ a_cell() { # $1 = id клетки; $2 = ожидаемый rc; $3 = ТОЧНЫЙ
   verdict "$id" "$ok" "rc=$RC ждали $want; ждали stdout «$(printf '%s' "$exp" | tr '\n' '|')»; вывод: «$(printf '%s' "$OUT" | tr '\n' '|')»"
 }
 r() { local p s=""; for p in "$@"; do s="$s${s:+$'\n'}РАСХОЖДЕНИЕ $p"; done; printf '%s' "$s"; }
+i() { local p s=""; for p in "$@"; do s="$s${s:+$'\n'}ИНФО $p"; done; printf '%s' "$s"; }
 a_new() { W=$(mktemp -d "$RUNDIR/a-XXXX"); a_world "$W"; a_main "$W"; PA="$W/P/home/.omp/profiles/dev/agent"; A="$W/Z/.omp/profiles/dev/agent"; }
 gruppa_a() {
   local W PA A pole fn
@@ -73,7 +90,11 @@ gruppa_a() {
   for pole in config-yml:config.yml models-db:models.db skill-descriptions-db:skill-descriptions.db; do
     fn=${pole#*:}; pole=${pole%%:*}
     a_new; a_proj "$W"; printf ' drift-%s' "$RANDOM" >> "$PA/$fn"      # тот же файл есть, содержимое ушло
-    a_cell "a03-drejf-$pole" 1 "$(r "$pole")" "$W"
+    if [ "$pole" = models-db ]; then   # 244: дрейф содержимого каталога моделей — ИНФО, не отказ
+      a_cell "a03-drejf-$pole" 0 "$(i models-db)" "$W"
+    else
+      a_cell "a03-drejf-$pole" 1 "$(r "$pole")" "$W"
+    fi
   done
   for pole in config-yml:config.yml models-db:models.db; do
     fn=${pole#*:}; pole=${pole%%:*}
@@ -126,23 +147,26 @@ gruppa_a() {
   a_new; a_proj "$W" approval=yolo
   a_cell a09-podtverzhdeniya 1 "$(r podtverzhdeniya)" "$W"
   a_new; a_proj "$W" model=toy/m2
-  a_cell a10-model 1 "$(r model)" "$W"
+  a_cell a10-model 0 "$(i model)" "$W"      # 244: смена модели не запирает старт
   a_new; a_proj "$W" tools=read
   a_cell a11-instrumenty 1 "$(r instrumenty)" "$W"
   a_new; cp "$W/H/.omp/config.yml" "$W/cfg-copy.yml"; a_proj "$W" cfg="$W/cfg-copy.yml"
   a_cell a12-politika 1 "$(r politika)" "$W"
   a_new; a_proj "$W" ext=
   a_cell a13-rasshireniya 1 "$(r rasshireniya)" "$W"
-  a_new; sed 's/^- правило /- ослаблено /' "$W/prompt-proj.md" > "$W/prompt-weak.md"; a_proj "$W" prompt="$W/prompt-weak.md"
+  a_new; a_proj "$W" prompt="$W/prompt-weak.md"      # одно правило установки выброшено
   a_cell a14-pravila 1 "$(r pravila)" "$W"
   a_new; a_proj "$W"; rm "$PA/agents/architect.md"
   a_cell a15-agenty 1 "$(r agenty)" "$W"
-  # составное расхождение: ровно три причины в порядке ПЕРЕЧНЯ (model раньше instrumenty — не алфавит)
+  # составное расхождение: ИНФО model + ровно две причины в порядке ПЕРЕЧНЯ (model раньше instrumenty — не алфавит)
   a_new; a_proj "$W" model=toy/m2 tools=read approval=yolo
-  a_cell a16-tri-prichiny 1 "$(r model instrumenty podtverzhdeniya)" "$W"
+  a_cell a16-tri-prichiny 1 "$(i model)"$'\n'"$(r instrumenty podtverzhdeniya)" "$W"
   # rc 2: нечем проверить
   a_new; a_proj "$W"; : > "$W/proj.argv"
   a_cell a17-nechem-pustye-fakty 2 "НЕЧЕМ-ПРОВЕРИТЬ fakty-otsutstvuyut" "$W"
   a_new; a_proj "$W"; rm "$A/config.yml"
   a_cell a18-nechem-osnovnaya-bez-config 2 "НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml" "$W"
+  # 244 (И2): без установки сессии сверять нечем — rc 2, не допуск
+  a_new; a_proj "$W"; grep -v '^HARNESS_TOOLS_ROOT=' "$W/proj.env" > "$W/proj.env.bez-ustanovki"; mv "$W/proj.env.bez-ustanovki" "$W/proj.env"
+  a_cell a27-net-ustanovki 2 "НЕЧЕМ-ПРОВЕРИТЬ tools-root-otsutstvuet" "$W"
 }

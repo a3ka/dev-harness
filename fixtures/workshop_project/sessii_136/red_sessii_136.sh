@@ -45,11 +45,13 @@
 # «ПОД .harness/» у профиля — свойство ФАЙЛА (канонизация: `..` и symlink
 # вне .harness/ = потерянный слой, rc 2 с именем объявленного пути;
 # symlink внутрь .harness/ — проектный режим, контроль d14) — d12/d13;
-# существующий trace.tsv обязан совпадать с конфигом установки
-# (подмена/дубль/лишняя строка/read-only — trassa-rashozhdenie rc 1 до
-# exec, файл не изменён; равен — повтор без записи, контроль c10) —
-# c6–c10; стабы s38 (префикс-только) и s39–s41 (trace принимается/
-# перезаписывается/дописывается).
+# 244 (И1): существующий trace.tsv, отличный от выведенного из конфига
+# установки, дверь ОБНОВЛЯЕТ с журналом «ИНФО trace-model» — сессия
+# поднимается (подмена/дубль/лишняя строка — c6–c8); записать нельзя
+# (read-only) — именованный отказ trace-write rc 1, файл не изменён (c9);
+# равен — повтор без записи и без события, контроль c10. Стабы s39–s41 —
+# адресные обманки без журнала/без перезаписи (принимает, перезаписывает
+# молча, дописывает).
 # 136 v3-достройка (ревьюер impl-v2 FAIL, R136c-B1, вердикт
 # /tmp/dev-harness-verify/orch/keep136rev/contracts-136-impl-v2.md):
 # ОСЬ E «путь реестра профиля» — дверь обязана брать путь реестра из
@@ -60,7 +62,8 @@
 # $REPO/registry) собственный jq давал .harness/registry — дверь сверяет
 # одно место, make_task читает другое, закоммиченный подложенный
 # registry/trace.tsv проходит (обход X Rev136c: rc 7 + TRACE evil-model) —
-# e1 (подмена: trassa-rashozhdenie rc 1 до exec, файл не изменён) и
+# e1 (подмена: 244 — обновление с журналом в ЭФФЕКТИВНОМ реестре, файл
+# переписан канонической строкой) и
 # e2 (КОНТРОЛЬ посева в эффективный реестр + TRACE брифа из него);
 # стаб s42 (дверь рег-путём своего jq) → e1+e2. Классы оси «объявлен» и
 # «объявлен иным путём внутри .harness/» уже несут строки осей B/C/D
@@ -595,36 +598,44 @@ k_c5() { mk_mir c5-jeksplizit; run_dver
   local out; printf 'orchestrator\tanthropic/opus\tallowed\n' > "$W/explicit.tsv"
   out="$(mkt_brief --model-trace "$W/explicit.tsv")" \
     && grep -Fq 'TRACE: role=orchestrator model=anthropic/opus fallback=allowed' <<<"$out"; }
-k_trassa_case() { # 136 v2-усиление (адверсарий B2, вердикт keep136adv):
-  # существующий trace.tsv ≠ выведенному из конфига установки — источник
-  # трассы один (И-6), рассогласование исключено по построению: подмена
-  # (чужая модель / дубль строк / лишняя строка / read-only файл) —
-  # именованный отказ trassa-rashozhdenie rc 1 ДО exec, файл не изменён
-  # (И-7: ни молчаливое принятие, ни перезапись, ни дописывание); конфиг
-  # клетки назначает оркестратору anthropic/claude-sonnet-5-5 (ожидание —
-  # той же jq-цепочкой, что у двери: одна грамматика значений).
+k_trassa_case() { # 244 (И1): существующий trace.tsv ≠ выведенному из конфига
+  # установки — источник трассы один (И-6), но расхождение больше не запирает
+  # старт: событие «ИНФО trace-model» в журнале запуска и полная перезапись
+  # одной канонической строкой ДО exec, сессия поднимается (двойник, rc 7).
+  # Записать нельзя (read-only) — именованный отказ trace-write rc 1, файл не
+  # изменён, exec нет. Конфиг клетки назначает оркестратору
+  # anthropic/claude-sonnet-5-5 (ожидание — той же jq-цепочкой, что у двери:
+  # одна грамматика значений).
   local slug="$1" soderzh="$2" tr
   mk_mir "$slug"
   DVER_CONFIG='{"roles":{"orchestrator":"default"},"tiers":{"default":{"model":"@sonnet136"}},"models":{"sonnet136":"anthropic/claude-sonnet-5-5"}}'
   tr="$SEED/.harness/records/trace.tsv"
+  printf 'orchestrator\tanthropic/claude-sonnet-5-5\tallowed\n' > "$W/tr.kanon"
   printf '%b' "$soderzh" > "$tr"
   [ "$slug" = c9-trassa-readonly ] && chmod 444 "$tr"
   cp "$tr" "$W/tr.before"; rm -f "$W/args.txt"; run_dver
-  [ "$DVER_RC" = 1 ] && grep -q 'trassa-rashozhdenie' "$W/dvor.err" \
-    && [ ! -e "$W/args.txt" ] && cmp -s "$W/tr.before" "$tr"; }
+  if [ "$slug" = c9-trassa-readonly ]; then
+    [ "$DVER_RC" = 1 ] && grep -q 'trace-write' "$W/dvor.err" \
+      && [ ! -e "$W/args.txt" ] && cmp -s "$W/tr.before" "$tr"
+    return
+  fi
+  [ "$DVER_RC" = 7 ] && [ -f "$W/args.txt" ] \
+    && grep -q 'ИНФО trace-model:' "$W/dvor.err" \
+    && cmp -s "$W/tr.kanon" "$tr"; }
 k_c6()  { k_trassa_case c6-trassa-podmena-modeli 'orchestrator\tevil-model\tallowed\n'; }
 k_c7()  { k_trassa_case c7-trassa-dubl-strok 'orchestrator\tfirst-model\tallowed\norchestrator\tsecond-model\tallowed\n'; }
 k_c8()  { k_trassa_case c8-trassa-lishnjaja-stroka 'orchestrator\tanthropic/claude-sonnet-5-5\tallowed\ncritic\tminimax/m1\tallowed\n'; }
 k_c9()  { k_trassa_case c9-trassa-readonly 'orchestrator\tevil-model\tallowed\n'; }
-k_c10() { # 136 v2-усиление КОНТРОЛЬ (адверсарий B2): существующий trace.tsv
-  # РАВЕН выведенному из конфига — повтор (И-7): без записи (байт-в-байт),
-  # дверь идёт дальше — сессия поднимается (exec двойника, rc 7).
+k_c10() { # 136 v2-усиление КОНТРОЛЬ (адверсарий B2) + 244: существующий trace.tsv
+  # РАВЕН выведенному из конфига — повтор: без записи (байт-в-байт) и без
+  # события изменения, дверь идёт дальше — сессия поднимается (exec двойника, rc 7).
   mk_mir c10-kontrol-trassa-ravna
   DVER_CONFIG='{"roles":{"orchestrator":"default"},"tiers":{"default":{"model":"@sonnet136"}},"models":{"sonnet136":"anthropic/claude-sonnet-5-5"}}'
   printf 'orchestrator\tanthropic/claude-sonnet-5-5\tallowed\n' > "$SEED/.harness/records/trace.tsv"
   cp "$SEED/.harness/records/trace.tsv" "$W/tr10.before"
   rm -f "$W/args.txt"; run_dver
   [ "$DVER_RC" = 7 ] && [ -f "$W/args.txt" ] \
+    && ! grep -q 'ИНФО trace-model:' "$W/dvor.err" \
     && cmp -s "$W/tr10.before" "$SEED/.harness/records/trace.tsv"; }
 k_d1() { mk_mir d1-p10; run_dver
   # сев двери: ПУСТОЙ перечень в ПЕРЕОПРЕДЕЛЁННОМ workflowPaths.registry
@@ -817,28 +828,27 @@ k_d14() { # 136 v2-усиление КОНТРОЛЬ (адверсарий B1): 
   local rc=0
   env HOME="$FH" bash "$(par_dir)" "$SEED" >"$W/par-d14.out" 2>&1 || rc=$?
   [ "$rc" = 1 ] && grep -q 'FAIL' "$W/par-d14.out"; }
-k_e1() { # ось E (Rev136c-B1): профиль БЕЗ workflowPaths целиком — законный
+k_e1() { # ось E (Rev136c-B1) + 244: профиль БЕЗ workflowPaths целиком — законный
   # вход 996 (repo:workflowPaths:optional); эффективный реестр ЕДИНОГО
   # project_paths_resolve — FALLBACK-NO-WORKFLOW $REPO/registry. Дверь,
   # берущая путь реестра СВОИМ jq (.workflowPaths.registry // ".harness/registry"),
   # судит .harness/registry ≠ $REPO/registry: закоммиченный подложенный
   # registry/trace.tsv (evil-model) она не видит, сеет .harness/registry и
-  # поднимает сессию — make_task читает подложку (обход X Rev136c). Ожидание
-  # из frozen И-6 + модель угроз («рассогласование trace.tsv ↔ конфиг исключено
-  # по построению», имя отказа — из B2 прошлого круга): trassa-rashozhdenie
-  # rc 1 ДО exec, подложенный файл не изменён, .harness/registry/trace.tsv
-  # не создаётся.
+  # поднимает сессию — make_task читает подложку (обход X Rev136c).
+  # Ожидание 244 (И1): дверь судит ЭФФЕКТИВНЫЙ реестр и устаревшую трассу
+  # ОБНОВЛЯЕТ с журналом — сессия поднимается (rc 7), подложенный файл переписан
+  # канонической строкой, .harness/registry/trace.tsv не создаётся.
   mk_mir e1-trassa-fallback-podmena nowf
   DVER_CONFIG='{"roles":{"orchestrator":"default"},"tiers":{"default":{"model":"@sonnet136"}},"models":{"sonnet136":"anthropic/claude-sonnet-5-5"}}'
   mkdir -p "$SEED/registry"
+  printf 'orchestrator\tanthropic/claude-sonnet-5-5\tallowed\n' > "$W/tr-e1.kanon"
   printf 'orchestrator\tevil-model\tallowed\n' > "$SEED/registry/trace.tsv"
-  cp "$SEED/registry/trace.tsv" "$W/tr-e1.before"
   git -C "$SEED" add registry/trace.tsv
   git -C "$SEED" -c user.name=t -c user.email=t@t commit -q -m 'planted trace'
   rm -f "$W/args.txt"; run_dver
-  [ "$DVER_RC" = 1 ] && grep -q 'trassa-rashozhdenie' "$W/dvor.err" \
-    && [ ! -e "$W/args.txt" ] \
-    && cmp -s "$W/tr-e1.before" "$SEED/registry/trace.tsv" \
+  [ "$DVER_RC" = 7 ] && [ -f "$W/args.txt" ] \
+    && grep -q 'ИНФО trace-model:' "$W/dvor.err" \
+    && cmp -s "$W/tr-e1.kanon" "$SEED/registry/trace.tsv" \
     && [ ! -e "$SEED/.harness/registry/trace.tsv" ]; }
 k_e2() { # ось E, КОНТРОЛЬ посева: профиль БЕЗ workflowPaths, реестр пуст —
   # дверь сеет трассу в ЭФФЕКТИВНЫЙ реестр резолвера ($REPO/registry/trace.tsv

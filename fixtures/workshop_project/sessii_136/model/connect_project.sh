@@ -246,18 +246,16 @@ REG_REL="${REG_ABS#"$KOREN_ABS"/}"
 [ "$REG_ABS" != "$REG_REL" ] || otkaz "registry-vne-kornja: $REG_ABS"
 mkdir -p "$REG_REL"
 
-# Трасса (семантика — см. блок резолва выше): подмена (чужая модель, дубль
-# строк, лишняя строка, read-only файл) — trassa-rashozhdenie rc 1 ДО exec,
-# файл не изменяется: ни молчаливое принятие, ни перезапись, ни дописывание
-# (И-7: повтор пишет только отсутствующее; пустой файл = отсутствующее);
-# равен конфигу — повтор без записи, сессия поднимается.
+# Трасса — обновляемая запись назначения; изменение не запирает старт.
+# 244 (И1): устаревшая трасса не причина отказа. Отличающаяся строка — событие
+# «ИНФО trace-model» в журнале запуска и полная перезапись одной канонической
+# строкой ДО exec; равная трасса события не печатает. Невозможность записи —
+# именованный отказ trace-write (не успешный старт с ложным файлом).
 TRASSA="$(printf 'orchestrator\t%s\tallowed\n' "$ORCH_MODEL")"
-if [ -s "$REG_REL/trace.tsv" ]; then
-  [ "$(cat "$REG_REL/trace.tsv" 2>/dev/null)" = "$TRASSA" ] \
-    || otkaz "trassa-rashozhdenie: $REG_REL/trace.tsv ≠ конфигу установки $HERE/config/agent_models.json"
-else
-  printf '%s\n' "$TRASSA" > "$REG_REL/trace.tsv"
+if [ -s "$REG_REL/trace.tsv" ] && [ "$(cat "$REG_REL/trace.tsv")" != "$TRASSA" ]; then
+  printf 'ИНФО trace-model: прежнее назначение=%s; обновляю %s\n' "$(cat "$REG_REL/trace.tsv")" "$REG_REL/trace.tsv" >&2
 fi
+printf '%s\n' "$TRASSA" > "$REG_REL/trace.tsv" || otkaz 'trace-write: не записать трассу'
 
 # 136 (НАБЛ-П10): сев ПУСТОГО перечня исключений паритета CI в workflowPaths
 # проекта (заполнение — объявления проекта с причинами, НЕ дело двери);

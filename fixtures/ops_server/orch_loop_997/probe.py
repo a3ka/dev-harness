@@ -30,6 +30,12 @@ DUPLICATE = 'ОТКАЗ: orch-loop уже запущен'
 # Everything above fd 2 is an undeclared helper fd whatever it points at —
 # /dev/null, a pipe dup or the lock file alike (adversary r2, fd 6 escape).
 AGENT_FD_ALLOWLIST = frozenset(('0', '1', '2'))
+# 244 (И4): the operator permits at most MARKER_BUDGET causally-restart
+# markers per observation. An honest loop converges after one (removed_crash_1);
+# a loop still demanding markers beyond the budget is stuck in a refusal
+# loop — the non-convergence itself is the mismatch (REFUSAL_LOOP), not a
+# timeout of the observer.
+MARKER_BUDGET = 3
 # Associations are executable, not claims in the contract. All defects are
 # observable on their assigned input; the same input must accept the model.
 MUTANTS = {
@@ -322,10 +328,43 @@ def run_case(text, case, identity='same'):
                     (control / 'release').touch()
                     time.sleep(1.5)
                     (control / 'relay-release').touch()
-            try:
-                first.wait(timeout=18)
-            except subprocess.TimeoutExpired:
-                errors.append('TIMEOUT')
+            # 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ
+            # старта, не падение: цикл сообщает ожидание и не запускает сессию вновь
+            # без маркера; счётчики не расходуются. Увидев ожидание, проверяющий
+            # ставит маркер (он причинно разрешает следующий запуск) — не более
+            # MARKER_BUDGET раз: дальше оператор перестаёт кормить, и несходимость
+            # цикла сама является расхождением.
+            marker = Path(env['ORCH_RESTART_MARKER'])
+            waits = []
+
+            def wait_lines():
+                text = ''
+                for stream in output_files:
+                    stream.seek(0)
+                    text += stream.read().decode(errors='replace')
+                try:
+                    text += Path(env['ORCH_LOG']).read_text()
+                except OSError:
+                    pass
+                return text.count('жду маркера')
+
+            deadline = time.monotonic() + 18
+            while first.poll() is None and time.monotonic() < deadline:
+                if len(waits) < MARKER_BUDGET and len(waits) < wait_lines() and not marker.exists():
+                    waits.append(sum(e['kind'] == 'agent_start' for e in events()))
+                    marker.touch()
+                time.sleep(0.05)
+            if first.poll() is None:
+                if len(waits) >= MARKER_BUDGET:
+                    errors.append('REFUSAL_LOOP')
+                else:
+                    errors.append('TIMEOUT')
+            if case == 'removed_crash_1':
+                # Отказ старта обязан быть ожиданием: сессия #2 не начата до маркера.
+                if not waits:
+                    errors.append('REFUSAL_WAIT')
+                elif waits[0] != 1:
+                    errors.append('REFUSAL_WAIT')
             for proc in processes[1:]:
                 try:
                     proc.wait(timeout=3)
