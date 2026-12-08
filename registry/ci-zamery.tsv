@@ -162,3 +162,4 @@ check:sh7-a-staged-242-family-selftest	700	600	0
 check:vynos-znachenij-234-family-selftest	900	600	0
 check:ci-required-checks-243-family-selftest	700	600	0
 check:shm1-start-244-family-selftest	90	1	0
+check:odin-klass-dyry-245-family-selftest	500	1	0
