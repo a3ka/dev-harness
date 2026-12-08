@@ -18,6 +18,7 @@
 ПЕРЕСЕЧЕНИЕ implementer: scripts/connect_project.sh — 142 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/connect_project.sh — 184 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/connect_project.sh — 235 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/connect_project.sh — 244 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_closed_subject.sh — 235 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 095 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 103 только 235; остальное неизменно
@@ -188,6 +189,7 @@
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 241 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 242 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 243 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 244 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только 235; остальное неизменно
@@ -284,6 +286,7 @@
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 241 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 242 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 243 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 244 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только 235; остальное неизменно
@@ -368,4 +371,5 @@
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 241 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 242 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 243 только 235; остальное неизменно
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 244 только 235; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только 235; остальное неизменно
