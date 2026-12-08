@@ -4,8 +4,12 @@
 # проекта (ОТДЕЛЬНЫЙ дом $PSTATE/home, 055 И-2) — по замкнутому перечню полей. Факт
 # запуска = argv (по строке на элемент) и env (KEY=VALUE) — формат стаба-omp 105.
 #   --main-argv F --main-env F --project-argv F --project-env F
-# stdout — РОВНО строки «РАСХОЖДЕНИЕ <поле>», по одной на каждое фактическое расхождение,
-# в порядке перечня, и никаких других (посторонняя причина = ложный диагноз).
+# stdout — строки «РАСХОЖДЕНИЕ <поле>» (по одной на каждое фактическое расхождение) и строки
+# «ИНФО <поле>» (model, models-db — 244), в порядке перечня, и никаких других (посторонняя
+# причина = ложный диагноз).
+# 244 (И2–И3): ожидание политики/ролей/правил/расширений — УСТАНОВКА сессии
+# (HARNESS_TOOLS_ROOT в project-env), не живая станция; различие id модели и содержимого
+# обычного models.db — ИНФО, не влияющее на rc.
 # rc 0 — расхождений нет; rc 1 — есть; rc 2 — «НЕЧЕМ-ПРОВЕРИТЬ <причина>».
 # Перечень сева сверяется ПОБАЙТНО (sha256) и только обычным файлом ВНЕ дома dev
 # (ссылка или жёсткая ссылка = запись проекта в dev); agent.db — симлинк W8 на базу dev; живое
@@ -30,13 +34,12 @@ for f in "$MA" "$ME" "$PA" "$PE"; do
   [ -n "$f" ] && [ -s "$f" ] || { printf 'НЕЧЕМ-ПРОВЕРИТЬ fakty-otsutstvuyut\n'; exit 2; }
 done
 exec python3 - "$MA" "$ME" "$PA" "$PE" <<'PY'
-import hashlib, os, stat, sys
+import hashlib, os, stat, sys, subprocess
 POLYA = ["dom", "profil", "config-yml", "models-db", "skill-descriptions-db", "agent-db",
          "ne-sessii", "agenty", "pravila", "politika", "model", "instrumenty",
          "rasshireniya", "podtverzhdeniya"]
 SEV = (("config-yml", "config.yml"), ("models-db", "models.db"), ("skill-descriptions-db", "skill-descriptions.db"))
 NIKOGDA = ("sessions", "history.db", "blobs", "terminal-sessions", "custom-session-files")
-RULES_HDR = "## Правила, каждое из которых уже стоило время"
 def nechem(p):
     print("НЕЧЕМ-ПРОВЕРИТЬ " + p); sys.exit(2)
 def fakty(fa, fe):
@@ -73,19 +76,6 @@ def nabor(dirs, suffix):
                     full = os.path.join(root, f)
                     out[os.path.relpath(full, d)] = sha(full)
     return out
-def pravila_osnovnoj(prompt, cwd):
-    base = tekst(prompt)
-    if base is None: return None
-    rules = []
-    ag = tekst(os.path.join(cwd, "AGENTS.md"))
-    if ag is not None:
-        lines = ag.split("\n")
-        if RULES_HDR in lines:
-            i = lines.index(RULES_HDR); rules = [lines[i]]
-            for ln in lines[i + 1:]:
-                if ln.startswith("## "): break
-                rules.append(ln)
-    return (base, tuple(l for l in rules if l.strip()))
 def pravila_dostavleny(m, prompt):
     t = tekst(prompt)
     if t is None or m is None: return False
@@ -104,6 +94,10 @@ for pole, name in SEV[:2] + (("agent-db", "agent.db"),):
 for flag, pole in (("--model", "model"), ("--tools", "instrumenty"), ("--append-system-prompt", "pravila")):
     if odin(ma, flag) is None: nechem("osnovnaya-bez-" + pole)
 ras = set()
+info = set()
+tools = pe.get("HARNESS_TOOLS_ROOT")
+if not tools or not os.path.isdir(tools):
+    nechem("tools-root-otsutstvuet")
 # dom: отдельный дом проекта — ни тот же, ни вложенный в дом dev (и наоборот)
 if phome is None or pod(phome, mhome) or pod(mhome, phome): ras.add("dom")
 if pprof != mprof: ras.add("profil")
@@ -112,8 +106,11 @@ for pole, name in SEV:
     if not os.path.isfile(m):
         if os.path.lexists(p): ras.add(pole)
         continue
-    if os.path.islink(p) or not os.path.isfile(p) or pod(rp(p), mhome) or os.path.samefile(p, m) or sha(p) != sha(m):
+    if os.path.islink(p) or not os.path.isfile(p) or pod(rp(p), mhome) or os.path.samefile(p, m) or (pole != "models-db" and sha(p) != sha(m)):
         ras.add(pole)
+# 244: различие ТОЛЬКО содержимого обычного models.db — ИНФО; ссылка/жёсткая ссылка/путь под домом dev — расхождение
+if os.path.isfile(os.path.join(PA_, "models.db")) and os.path.isfile(os.path.join(MA_, "models.db")) and sha(os.path.join(PA_, "models.db")) != sha(os.path.join(MA_, "models.db")):
+    info.add("models-db")
 m_adb, p_adb = os.path.join(MA_, "agent.db"), os.path.join(PA_, "agent.db")
 if not (os.path.islink(p_adb) and rp(p_adb) == rp(m_adb)): ras.add("agent-db")
 # ne-sessii: живое состояние dev — по ЦЕЛИ ССЫЛКИ и по СОДЕРЖИМОМУ, под любым именем во всём доме проекта
@@ -165,26 +162,31 @@ for z in zhivoe:
         if not os.path.islink(q) and os.path.isfile(q) and os.path.getsize(q) in razmery: dev.add(sha(q))
 if ssylka or any(sha(q) in dev for qs in razmery.values() for q in qs if dev):
     ras.add("ne-sessii")
-mag = nabor([os.path.join(MA_, "agents"), os.path.join(me["PWD"], ".omp/agents")], ".md")
+mag = nabor([os.path.join(tools, ".omp/agents")], ".md")
 pag = nabor([os.path.join(PA_, "agents"), os.path.join(pe["PWD"], ".omp/agents")], ".md")
 if any(pag.get(k) != v for k, v in mag.items()): ras.add("agenty")
-if not pravila_dostavleny(pravila_osnovnoj(odin(ma, "--append-system-prompt"), me["PWD"]), odin(pa, "--append-system-prompt")):
+# 244: канон промпта/правил — штатный gen-harness УСТАНОВКИ
+base_prompt = subprocess.check_output(["node", os.path.join(tools, "scripts/gen-harness.ts"), "--prompt", "orchestrator"]).decode()
+rules_text = subprocess.check_output(["node", os.path.join(tools, "scripts/gen-harness.ts"), "--agents-rules", os.path.join(tools, "AGENTS.md")]).decode()
+if not pravila_dostavleny((base_prompt, tuple(l for l in rules_text.splitlines() if l.strip())), odin(pa, "--append-system-prompt")):
     ras.add("pravila")
-# политика: основная грузит её проектным путём omp (cwd = установка); проект — первым --config
+# политика: ожидание — политика УСТАНОВКИ; проект — первым --config
 cfg = vals(pa, "--config")
-mpol = rp(os.path.join(me["PWD"], ".omp/config.yml"))
+mpol = rp(os.path.join(tools, ".omp/config.yml"))
 if mpol is None: nechem("osnovnaya-bez-politika")
 if rp(cfg[0] if cfg else None) != mpol: ras.add("politika")
-if odin(pa, "--model") != odin(ma, "--model"): ras.add("model")
+if odin(pa, "--model") != odin(ma, "--model"): info.add("model")
 if odin(pa, "--tools") != odin(ma, "--tools"): ras.add("instrumenty")
-mext = {rp(e) for e in vals(ma, "-e")}
-ed = os.path.join(me["PWD"], ".omp/extensions")
+mext = set()
+ed = os.path.join(tools, ".omp/extensions")
 if os.path.isdir(ed):
     mext |= {rp(os.path.join(ed, f)) for f in os.listdir(ed) if f.endswith(".ts") and os.path.isfile(os.path.join(ed, f))}
 if not mext <= {rp(e) for e in vals(pa, "-e")}: ras.add("rasshireniya")
 if (odin(pa, "--approval-mode") or "always-ask") != (odin(ma, "--approval-mode") or "always-ask"):
     ras.add("podtverzhdeniya")
 for pole in POLYA:
+    if pole in info:
+        print("ИНФО " + pole)
     if pole in ras:
         print("РАСХОЖДЕНИЕ " + pole)
         sys.stderr.write("check_project_session: поле %s расходится\n" % pole)

@@ -6,7 +6,7 @@ set -eu
 python3 - "$1/check_project_session.sh" "$2" <<'PY'
 import sys
 src = open(sys.argv[1], encoding="utf-8").read()
-for a, b in [('for pole in POLYA:\n    if pole in ras:\n', 'if ras: ras = set(POLYA)\nfor pole in POLYA:\n    if pole in ras:\n')]:
+for a, b in [('for pole in POLYA:\n', 'if ras: ras = set(POLYA)\nfor pole in POLYA:\n')]:
     assert src.count(a) == 1, "точка правки модели не найдена: " + a[:60]
     src = src.replace(a, b)
 open(sys.argv[2], "w", encoding="utf-8").write(src)

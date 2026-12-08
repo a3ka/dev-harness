@@ -355,27 +355,27 @@
     "c6-trassa-podmena-modeli": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": true,
-      "sut": "существующий trace.tsv с чужой моделью — trassa-rashozhdenie rc 1 до exec, файл не изменён, exec нет"
+      "sut": "существующий trace.tsv с чужой моделью — 244: событие «ИНФО trace-model» и полная перезапись одной канонической строкой ДО exec, сессия поднимается (rc 7)"
     },
     "c7-trassa-dubl-strok": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": true,
-      "sut": "существующий trace.tsv с дублем строк (две модели) — тот же отказ rc 1 до exec, файл не изменён"
+      "sut": "существующий trace.tsv с дублем строк (две модели) — то же обновление с журналом, каноническая строка одна, сессия поднимается (rc 7)"
     },
     "c8-trassa-lishnjaja-stroka": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": true,
-      "sut": "существующий trace.tsv = верная строка + лишняя строка — тот же отказ rc 1 до exec, файл не изменён"
+      "sut": "существующий trace.tsv = верная строка + лишняя строка — то же обновление с журналом, лишняя строка снята, сессия поднимается (rc 7)"
     },
     "c9-trassa-readonly": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": true,
-      "sut": "подменённый read-only trace.tsv — отказ rc 1 до exec ДО попытки записи, файл не изменён"
+      "sut": "подменённый read-only trace.tsv — записать нельзя: именованный отказ trace-write rc 1, exec нет, файл не изменён"
     },
     "c10-kontrol-trassa-ravna": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": false,
-      "sut": "КОНТРОЛЬ: trace.tsv равен выведенному из конфига — без записи, сессия поднимается (rc 7)"
+      "sut": "КОНТРОЛЬ: trace.tsv равен выведенному из конфига — без записи и без события изменения, сессия поднимается (rc 7)"
     },
     "d12-sloi-dotdot-vyhod": {
       "bol": "НАБЛ-П10",
@@ -395,7 +395,7 @@
     "e1-trassa-fallback-podmena": {
       "bol": "НАБЛ-П5",
       "krasnaya_sejchas": true,
-      "sut": "профиль без workflowPaths (FALLBACK-NO-WORKFLOW, реестр резолвера $REPO/registry) + закоммиченный подложенный registry/trace.tsv — trassa-rashozhdenie rc 1 до exec, файл не изменён, .harness/registry не трогается (Rev136c-B1)"
+      "sut": "профиль без workflowPaths (FALLBACK-NO-WORKFLOW, реестр резолвера $REPO/registry) + закоммиченный подложенный registry/trace.tsv — 244: обновление с журналом в ЭФФЕКТИВНОМ реестре, файл переписан канонической строкой, сессия поднимается (rc 7), .harness/registry не создаётся (Rev136c-B1)"
     },
     "e2-trassa-fallback-possev": {
       "bol": "НАБЛ-П5",
@@ -580,15 +580,22 @@
       "c6-trassa-podmena-modeli",
       "c7-trassa-dubl-strok",
       "c8-trassa-lishnjaja-stroka",
-      "c9-trassa-readonly"
+      "c9-trassa-readonly",
+      "e1-trassa-fallback-podmena"
     ],
     "s40-dver-trassa-perezapisyvaet": [
       "c6-trassa-podmena-modeli",
-      "c7-trassa-dubl-strok"
+      "c7-trassa-dubl-strok",
+      "c8-trassa-lishnjaja-stroka",
+      "c9-trassa-readonly",
+      "e1-trassa-fallback-podmena"
     ],
     "s41-dver-trassa-dopisyvaet": [
       "c6-trassa-podmena-modeli",
-      "c10-kontrol-trassa-ravna"
+      "c7-trassa-dubl-strok",
+      "c8-trassa-lishnjaja-stroka",
+      "c10-kontrol-trassa-ravna",
+      "e1-trassa-fallback-podmena"
     ],
     "s42-dver-reg-svoim-jq": [
       "e1-trassa-fallback-podmena",
@@ -956,31 +963,31 @@
     {
       "os": "C",
       "sostojanie": "существующий trace.tsv ≠ конфигу: чужая модель",
-      "svojstvo": "именованный отказ trassa-rashozhdenie rc 1 до exec, файл не изменён, двойник не вызывается",
+      "svojstvo": "244: событие «ИНФО trace-model» в журнале и полная перезапись одной канонической строкой ДО exec, двойник вызывается (rc 7)",
       "kletka": "c6-trassa-podmena-modeli"
     },
     {
       "os": "C",
       "sostojanie": "существующий trace.tsv ≠ конфигу: дубль строк",
-      "svojstvo": "тот же отказ rc 1 до exec, файл не изменён",
+      "svojstvo": "то же обновление с журналом, каноническая строка одна, rc 7",
       "kletka": "c7-trassa-dubl-strok"
     },
     {
       "os": "C",
       "sostojanie": "существующий trace.tsv ≠ конфигу: лишняя строка",
-      "svojstvo": "тот же отказ rc 1 до exec, файл не изменён",
+      "svojstvo": "то же обновление с журналом, лишняя строка снята, rc 7",
       "kletka": "c8-trassa-lishnjaja-stroka"
     },
     {
       "os": "C",
       "sostojanie": "существующий trace.tsv ≠ конфигу и read-only",
-      "svojstvo": "тот же отказ rc 1 до exec ДО попытки записи, файл не изменён",
+      "svojstvo": "записать нельзя — именованный отказ trace-write rc 1, двойник не вызывается, файл не изменён",
       "kletka": "c9-trassa-readonly"
     },
     {
       "os": "C",
       "sostojanie": "существующий trace.tsv = выведенному из конфига",
-      "svojstvo": "КОНТРОЛЬ: без записи (байт-в-байт), дверь идёт дальше (exec rc 7)",
+      "svojstvo": "КОНТРОЛЬ: без записи (байт-в-байт) и без события изменения, дверь идёт дальше (exec rc 7)",
       "kletka": "c10-kontrol-trassa-ravna"
     },
     {
@@ -1004,7 +1011,7 @@
     {
       "os": "E",
       "sostojanie": "workflowPaths отсутствует (законный вход 996: FALLBACK-NO-WORKFLOW, эффективный реестр резолвера $REPO/registry)",
-      "svojstvo": "закоммиченный подложенный registry/trace.tsv ≠ конфигу → trassa-rashozhdenie rc 1 ДО exec, файл не изменён, .harness/registry/trace.tsv не создаётся (дверь судит ЭФФЕКТИВНЫЙ реестр)",
+      "svojstvo": "закоммиченный подложенный registry/trace.tsv ≠ конфигу → 244: обновление с журналом в ЭФФЕКТИВНОМ реестре, файл переписан канонической строкой, rc 7; .harness/registry/trace.tsv не создаётся",
       "kletka": "e1-trassa-fallback-podmena"
     },
     {

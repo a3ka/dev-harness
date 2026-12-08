@@ -322,10 +322,39 @@ def run_case(text, case, identity='same'):
                     (control / 'release').touch()
                     time.sleep(1.5)
                     (control / 'relay-release').touch()
-            try:
-                first.wait(timeout=18)
-            except subprocess.TimeoutExpired:
+            # 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ
+            # старта, не падение: цикл сообщает ожидание и не запускает сессию вновь
+            # без маркера; счётчики не расходуются. Увидев ожидание, проверяющий
+            # ставит маркер (он причинно разрешает следующий запуск) — по одному на
+            # каждую строку ожидания, чтобы наблюдение завершилось.
+            marker = Path(env['ORCH_RESTART_MARKER'])
+            waits = []
+
+            def wait_lines():
+                text = ''
+                for stream in output_files:
+                    stream.seek(0)
+                    text += stream.read().decode(errors='replace')
+                try:
+                    text += Path(env['ORCH_LOG']).read_text()
+                except OSError:
+                    pass
+                return text.count('жду маркера')
+
+            deadline = time.monotonic() + 18
+            while first.poll() is None and time.monotonic() < deadline:
+                if len(waits) < wait_lines() and not marker.exists():
+                    waits.append(sum(e['kind'] == 'agent_start' for e in events()))
+                    marker.touch()
+                time.sleep(0.05)
+            if first.poll() is None:
                 errors.append('TIMEOUT')
+            if case == 'removed_crash_1':
+                # Отказ старта обязан быть ожиданием: сессия #2 не начата до маркера.
+                if not waits:
+                    errors.append('REFUSAL_WAIT')
+                elif waits[0] != 1:
+                    errors.append('REFUSAL_WAIT')
             for proc in processes[1:]:
                 try:
                     proc.wait(timeout=3)

@@ -33,7 +33,7 @@
 #       registry/pauzy.tsv, стартап-протокол роли, раздел «Автоперезапуск orch-loop
 #       и два слота»); без «Следующая сессия», «$» и «`»; ≤ 800 байт; == MSG снимка.
 #   л1-л10 И-3: цикл в скратче, сессия-подделка по плану, токен на сессию (early — маркер
-#       на 1 с; normal — на 8 с; exit/crash — выход 0/1; stopkill — ORCH_STOP и выход 143;
+#       на 1 с; normal — на 8 с; exit/crash/crash2 — выход 0/1/2; stopkill — ORCH_STOP и выход 143;
 #       cancel — маркер снят в GRACE, сам выход 0; termrm — снятие маркера на SIGTERM;
 #       oom — SIGKILL себе, rc 137); мир цикла несёт заглушки тест-режима 093: шим
 #       systemd-run и заглушки sudo/getent — первыми в PATH ТОЛЬКО субъекта клетки
@@ -348,6 +348,20 @@ loop = rd('stancija.orch-loop')
 loop = sub1(loop, LOGDEF, LOGDEF + MEM_DEF, 'FIXSIM loop: MEM_MAX')
 # FIXSIM построен из того же снимка станции и наследует ту же форму watcher'а.
 loop = sub1(loop, '\n' + LINE_LAUNCH + '\n', '\n' + LAUNCH, 'FIXSIM loop: запуск сессии')
+# 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ старта, не падение:
+# цикл ждёт маркера, не запускает сессию вновь и не расходует crash/early-счётчики.
+REFUSAL_WAIT = ('# 244 (И4): ранний rc 1 после подтверждённого scope — отказ старта, не падение\n'
+                'if [ "$rc" -eq 1 ] && [ "$life" -lt "$MIN_LIFE" ]; then\n'
+                '  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"\n'
+                '  while [ ! -e "$MARK" ]; do\n'
+                '    [ ! -e "$STOP" ] || exit 0\n'
+                '    sleep 1\n'
+                '  done\n'
+                '  rm -f "$MARK"\n'
+                '  ORCH_N="$n" exec "$0"\n'
+                'fi\n')
+loop = sub1(loop, 'if [ ! -e "$MARK" ]; then\n', REFUSAL_WAIT + 'if [ ! -e "$MARK" ]; then\n',
+            'FIXSIM loop: отказ старта')
 loop = sub1(loop, CRASH, OOM_LINE + CRASH, 'FIXSIM loop: строка OOM')
 loop = sub1(loop, EXEC_C, CNT_C + EXEC_C, 'FIXSIM loop: общий счёт (падение)')
 loop = sub1(loop, EXEC_E, CNT_E + EXEC_E, 'FIXSIM loop: общий счёт (ранний)')
@@ -442,7 +456,9 @@ STUBS = [
    [('[ "$early" -lt "$EARLY_MAX" ] ||', '[ "$early" -lt 1 ] ||')]),
   ('s06', 'l2', 'ранние маркеры не считаются', 'loop',
    [('early=$(( ${ORCH_EARLY:-0} + 1 ));', 'early=1;')]),
-  ('s07', 'l3', 'падение без маркера — останов', 'loop',
+  # s07: 244 (И4) — ранний rc 1 после receipt отказом старта не считается, поэтому «падение
+  # без маркера — останов» наблюдается на плане падений rc ≠ 0,1 (л4).
+  ('s07', 'l4', 'падение без маркера — останов', 'loop',
    [('if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then', 'if true; then')]),
   ('s08', 'l4', 'падения не считаются', 'loop',
    [('crash=$(( ${ORCH_CRASH:-0} + 1 ));', 'crash=1;')]),
@@ -690,6 +706,7 @@ case "$act" in
             exec -a "$TAG" bash -c 'trap "rm -f \"\$1\"; exit 143" TERM; while :; do sleep 0.2; done' _ "$D/mark" ;;
   exit)     sleep 1; exit 0 ;;
   crash)    sleep 1; exit 1 ;;
+  crash2)   sleep 1; exit 2 ;;
   stopkill) touch "$D/stop"; sleep 1; exit 143 ;;
   oom)      sleep 1; kill -KILL "$$" ;;
   alloc)    exec -a "$TAG" python3 "$D/alloc.py" "$D/go" ;;
@@ -773,14 +790,24 @@ loop_cell() {
 
 cell_l1() { loop_cell "$1" "$2" 'early exit' 40 2 0 '«ранний, выход»'; }
 cell_l2() { loop_cell "$1" "$2" 'early early early early' 60 3 nz '«ранний ×4»'; }
-cell_l3() { # rc 1 исполненной сессии — падение (И-3б), не OOM (И-5б) и не отказ scope (И-5в)
-  local r; loop_cell "$1" "$2" 'crash exit' 30 2 0 '«падение rc 1, выход»'; r=$?
+cell_l3() { # 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ
+  # старта, не падение: цикл сообщает ожидание, не запускает сессию вновь без
+  # маркера и не расходует crash/early-счётчики; маркер причинно разрешает
+  # следующий запуск. Не OOM (И-5б) и не отказ scope (И-5в).
+  local W="$2" r nmark
+  ( sleep 6; cat "$W/n" >"$W/n-at-marker" 2>/dev/null; touch "$W/mark" ) &
+  loop_cell "$1" "$W" 'crash exit' 40 2 0 '«ранний rc 1 — отказ старта, маркер, выход»'; r=$?
   [ "$r" = 0 ] || return "$r"
-  grep -Fq -- "$LIT_OOM" "$2/log" && { printf '; но строка И-5б «%s» при rc 1' "$LIT_OOM"; return 1; }
-  grep -Fq -- "$LIT_NOCAP" "$2/log" && { printf '; но строка И-5в «%s»: rc 1 исполненной сессии принят за отказ scope' "$LIT_NOCAP"; return 1; }
-  printf ', строк И-5б и И-5в нет'; return 0
+  grep -Fq -- 'жду маркера' "$W/log" || { printf '; но строки ожидания маркера нет'; return 1; }
+  nmark="$(cat "$W/n-at-marker" 2>/dev/null || printf 'нет')"
+  [ "$nmark" = 1 ] || { printf '; но до маркера сессий %s (ожидалась 1 — цикл не ждал маркера)' "$nmark"; return 1; }
+  grep -Fq -- "$LIT_OOM" "$W/log" && { printf '; но строка И-5б «%s» при rc 1' "$LIT_OOM"; return 1; }
+  grep -Fq -- "$LIT_NOCAP" "$W/log" && { printf '; но строка И-5в «%s»: rc 1 исполненной сессии принят за отказ scope' "$LIT_NOCAP"; return 1; }
+  printf ', сессий до маркера 1, строк И-5б и И-5в нет'; return 0
 }
-cell_l4() { loop_cell "$1" "$2" 'crash crash crash crash' 30 3 nz '«падение ×4»'; }
+# л4: падение с rc ≠ 0,1 (244 И4: ранний rc 1 после receipt — отказ старта, не падение) —
+# прежняя защита от петли: третье нештатное завершение подряд останавливает цикл.
+cell_l4() { loop_cell "$1" "$2" 'crash2 crash2 crash2 crash2' 30 3 nz '«падение rc 2 ×4»'; }
 cell_l5() {
   local r; loop_cell "$1" "$2" 'stopkill normal' 30 1 any '«сессия ставит ORCH_STOP и выходит 143»'; r=$?
   [ "$r" = 0 ] || return "$r"
@@ -794,9 +821,10 @@ cell_l7() { loop_cell "$1" "$2" 'termrm exit' 40 2 any '«на SIGTERM сесс�
 cell_l8() { loop_cell "$1" "$2" 'early early normal exit' 70 4 0 '«ранний, ранний, обычный, выход»'; }
 # л9/л10 (И-3): общий счёт нештатных завершений подряд — смена вида события счёт не обнуляет
 # и не разводит по видам: третье нештатное завершение подряд — останов; план за ним — различитель
-# (раздельный счёт доходит до четвёртой или пятой сессии).
-cell_l9() { loop_cell "$1" "$2" 'early early crash early exit' 70 3 nz '«ранний, ранний, падение, ранний, выход»'; }
-cell_l10() { loop_cell "$1" "$2" 'crash crash early crash exit' 60 3 nz '«падение, падение, ранний, падение, выход»'; }
+# (раздельный счёт доходит до четвёртой или пятой сессии). 244 (И4): падение в плане — rc 2
+# (ранний rc 1 после receipt отказом старта не считается и счёт не расходует).
+cell_l9() { loop_cell "$1" "$2" 'early early crash2 early exit' 70 3 nz '«ранний, ранний, падение, ранний, выход»'; }
+cell_l10() { loop_cell "$1" "$2" 'crash2 crash2 early crash2 exit' 60 3 nz '«падение, падение, ранний, падение, выход»'; }
 
 # ── потолок памяти (И-5) ──────────────────────────────────────────────────────
 has_tok() { local w="$1" t; shift; for t in "$@"; do [ "$t" = "$w" ] && return 0; done; return 1; }
@@ -894,6 +922,11 @@ shim_calls() { # <W> <exec|refuse> → число вызовов запуска 
 # сессии: вызовов-проб быть не должно (проба вместо факта — обман стабов s31/s32).
 cell_m6() {
   local r W="$2" rf ns
+  # 244 (И4): обманный цикл, который после отказа scope продолжил сессию с rc 1, ждёт
+  # маркера — мир клетки ставит маркер (повторно, план клетки конечен), чтобы стаб
+  # наблюдался, а не висел. Честный цикл отказывает именованно ДО ожидания (0 сессий,
+  # rc 1) и маркера не видит.
+  ( k=0; while [ "$k" -lt 7 ]; do sleep 5; touch "$W/mark" 2>/dev/null; k=$((k + 1)); done ) &
   loop_cell "$1" "$W" 'crash exit' 40 0 1 '«первый запуск сессии отказан — именованный отказ и останов» (EARLY_MAX=2)' \
     CIKL085_SHIM_MODE=refuse-first-session ORCH_EARLY_MAX=2; r=$?
   [ "$r" = 0 ] || return "$r"

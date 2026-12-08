@@ -1372,4 +1372,14 @@ fi
 printf '  инвентарь    полный, всегда-ask\n\n' >&2
 cd "$PROJECT"
 prepare_model_trace
+# 244 (И3): сверка фактов подготавливаемого запуска с УСТАНОВКОЙ до exec omp;
+# rc 1/2 сверщика сессию не запускают. Факты — формат 125 (argv по строке,
+# env KEY=VALUE, абсолютные HOME/PWD, HARNESS_TOOLS_ROOT — эта установка).
+SHM_CHECK="$PSTATE/session-check"
+mkdir -p "$SHM_CHECK"
+printf '%s\n' --profile "$PROFILE" --model "$LIVE_MODEL" "${YOLO_ARGS[@]}" --tools "$TOOLS" --append-system-prompt "$PROMPT_FILE" > "$SHM_CHECK/main.argv"
+printf 'HOME=%s\nPWD=%s\n' "${SEV_SRC%/.omp/profiles/*}" "$HERE" > "$SHM_CHECK/main.env"
+printf '%s\n' --profile "$PROFILE" --model "$LIVE_MODEL" --config "$POLICY_CFG" "${POLICY_EXT_ARGS[@]}" "${OVERLAY[@]}" "${RESUME_ARGS[@]}" "${YOLO_ARGS[@]}" --append-system-prompt "$PROMPT_FILE" --tools "$TOOLS" "$@" > "$SHM_CHECK/project.argv"
+printf 'HOME=%s\nPWD=%s\nHARNESS_TOOLS_ROOT=%s\n' "$HOME" "$PROJECT" "$HERE" > "$SHM_CHECK/project.env"
+bash "$HERE/scripts/check_project_session.sh" --main-argv "$SHM_CHECK/main.argv" --main-env "$SHM_CHECK/main.env" --project-argv "$SHM_CHECK/project.argv" --project-env "$SHM_CHECK/project.env" || die 'session-check: отказ сверки с установкой'
 exec omp --profile "$PROFILE" --model "$LIVE_MODEL" --config "$POLICY_CFG" "${POLICY_EXT_ARGS[@]}" "${OVERLAY[@]}" "${RESUME_ARGS[@]}" "${YOLO_ARGS[@]}" --append-system-prompt "$PROMPT_FILE" --tools "$TOOLS" "$@"

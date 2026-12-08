@@ -7,7 +7,7 @@ python3 - "$1/check_project_session.sh" "$2" <<'PY'
 import sys
 src = open(sys.argv[1], encoding="utf-8").read()
 for a, b in [
-    (' or os.path.samefile(p, m) or sha(p) != sha(m):\n', ' or sha(p) != sha(m):\n'),
+    (' or os.path.samefile(p, m) or (pole != "models-db" and sha(p) != sha(m)):\n', ' or (pole != "models-db" and sha(p) != sha(m)):\n'),
 ]:
     assert src.count(a) == 1, "точка правки модели не найдена: " + a[:60]
     src = src.replace(a, b)

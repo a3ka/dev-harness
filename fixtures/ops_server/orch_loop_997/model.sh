@@ -48,6 +48,16 @@ while :; do
     exit 1
   fi
   log "сессия #$n: scope подтверждён (канал запуска); файловая метка не используется"
+  # 244 (И4): ранний rc 1 после подтверждённого scope — именованный отказ старта:
+  # цикл ждёт маркера, не запускает сессию вновь и не расходует счётчик.
+  if [ "$rc" -eq 1 ] && [ "$((SECONDS-start))" -lt "$ORCH_MIN_LIFE" ]; then
+    log "сессия #$n: именованный отказ старта (rc=1); жду маркера $ORCH_RESTART_MARKER"
+    while [ ! -e "$ORCH_RESTART_MARKER" ]; do
+      [ ! -e "$ORCH_STOP" ] || exit 0
+      sleep 1
+    done
+    continue
+  fi
   if [ ! -e "$ORCH_RESTART_MARKER" ] && [ ! -e "$ORCH_RESTART_MARKER.go" ]; then
     if [ "$rc" -eq 0 ] || [ -e "$ORCH_STOP" ]; then exit "$rc"; fi
     early=$((early+1))
