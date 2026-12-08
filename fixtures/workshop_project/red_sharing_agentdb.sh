@@ -255,6 +255,9 @@ stub_devdb_of() { printf '%s/dev-harness-sessions/%s/zones/dev/.omp/profiles/dev
 mk_devdb() { # $1=база → создаёт живой маркерный DEVDB, печатает путь
   local d; d="$(devdb_of "$1")"
   mkdir -p "$(dirname -- "$d")"
+  # 244: основной профиль конформен сверщику до живого exec omp.
+  # agent.db остаётся маркерной; входы без DEVDB этот строитель не вызывают.
+  touch -- "$(dirname -- "$d")"/{config.yml,models.db,skill-descriptions.db}
   printf 'devmark-058\n' > "$d"
   printf '%s' "$d"
 }
