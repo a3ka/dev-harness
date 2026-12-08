@@ -128,6 +128,12 @@ class World:
         self.log = base / "exec.log"
         self.state = base / "state"
         self.station = base / "station"
+        # 244 checks the real seeded profile before exec; these are installation
+        # files, not session evidence. No 209 case requires their absence.
+        agent = self.station / ".omp/profiles/dev/agent"
+        agent.mkdir(parents=True)
+        for name in ("config.yml", "models.db", "skill-descriptions.db", "agent.db"):
+            (agent / name).write_bytes(b"")
         for i, (role, model, _) in enumerate(ROWS):
             trace_file(self.station, role, model, i)
         trace_file(self.station, "orchestrator", "toy/live-orchestrator", 20)
