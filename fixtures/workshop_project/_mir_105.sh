@@ -113,11 +113,20 @@ chmod +x "$SHIMDIR/omp"
 _run() { # $1=имя $2=режим(live|probe) ...=хвост аргументов
   local n="$1" mode="$2"; shift 2
   local h="${RUN_HOME:-$WORK/home-$n}"; mkdir -p "$h"
+  # 244: сверщик перед exec требует конформный источник сева установки.
+  # Пустые файлы — не живое состояние; launcher копирует сев и связывает agent.db.
+  local station="$h.station" agent
+  agent="$station/.omp/profiles/dev/agent"
+  mkdir -p "$agent"
+  for f in config.yml models.db skill-descriptions.db agent.db; do
+    : > "$agent/$f"
+  done
   local pre=()
   [ "$mode" = probe ] && pre=(--probe)
   rm -f "$WORK/$n.calls" "$WORK/$n.argv" "$WORK/$n.env"
   RC=0
   env PATH="$SHIMDIR:$PATH" HOME="$h" XDG_STATE_HOME="$h.state" \
+    HARNESS_SESSION_HOME="$station" \
     HARNESS_PROJECT_LAYER_ROOT="$LAYER" \
     ZAI_API_KEY=toy-key MINIMAX_API_KEY=toy-key METERING_PROXY_TOKEN=toy-token \
     METERING_PROXY_URL=http://toy.invalid:1 \
