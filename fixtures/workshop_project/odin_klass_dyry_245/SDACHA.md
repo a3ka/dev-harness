@@ -92,3 +92,11 @@ check_sdacha.sh . contracts/245-odin-klass-dyry-sessii.md --run: rc=0
 ```
 
 Final acceptance.py run completed successfully; its first attempt stopped honestly on the root-collision control and remains in evidence.txt. Not run: production implementation, scoped post-implementation suites, station performance probe, pre_critic/freeze/paid judges, CI generation or push. These remain the assigned downstream consumers, not author acceptance claims.
+
+## Precision correction — frozen 244
+
+The frozen 244/1 contract was read from Git commit c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50. Its implementer zone overlaps implementer-glm only at ops/server/README.md; this adds the explicit 244 intersection. The three CI paths remain owned by orchestrator in both contracts and need no cross-author declaration. The regenerated source.json/intersections.txt retain the original installation BASE bb27b5ba29257e64f81af4cecdd2a4bc037c8148, every prior source/declaration and all cells/stabs unchanged.
+
+Assigned acceptance.py rerun, recorded in evidence.txt: catalog rc0 (CELLS 27 STABS 24), syntax rc0, model rc0 (CELLS 27 FAILURES 0), stabs rc0 (STABS 24 ЖИВЫХ 0), production control rc1 (CELLS 27 FAILURES 19), context rc0 (FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 27), spec rc0, wiring grammar/full rc0, ceilings rc0, check_sdacha --run rc0 (двери=10 карта=17/17 дельта=3). Environment: TMPDIR=<copy>/tmp/j, SDACHA_TIMEOUT_SEK=1500, SDACHA_BUDZHET_SEK=3000 and the pinned shellcheck 0.11.0 from the assignment.
+
+Process observation for the main-only journal: the local delivery bundle advertises its main branch but not frozen/contracts/244/1 as a bundle ref; requesting that tag alongside main fails even though the frozen tag is already present in the isolated copy. The failed fetch was reported to orchestrator without switching delivery routes. No shared journal number or journal edit is made on this branch.

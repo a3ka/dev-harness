@@ -2424,6 +2424,43 @@
       ]
     },
     {
+      "ref": "frozen/contracts/244/1",
+      "commit": "c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50",
+      "path": "contracts/244-shm1-model-ne-zapiraet-start.md",
+      "blob": "b2690873c307e7e93878fea4bc0b7f971aaed880",
+      "sha256": "c642c3a3ee0ce0689f37136abc3b0aaa9cd7fc28a282bcc28dd356f7994eba39",
+      "zones": [
+        "ЗОНА implementer: scripts/connect_project.sh scripts/check_project_session.sh workshop roles/orchestrator.md .omp/agents/orchestrator.md ops/server/user/orch-loop ops/server/README.md fixtures/workshop_project/sessii_125/ fixtures/workshop_project/sessii_136/ fixtures/ops_server/",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 56,
+          "text": "И1. Трасса остаётся по эффективному workflowPaths.registry из единого resolver. Отсутствующая/пустая — сеется; существующая, отличная от вычисленной строки orchestrator<TAB>назначение<TAB>allowed, — событие «ИНФО trace-model: …» в stderr (журнал запуска) и полная перезапись одной канонической строкой до exec. Само расхождение больше не причина отказа; trassa-rashozhdenie удаляется из production. Равная трасса не печатает событие изменения. Нет конфига/jq — прежний trassa-net-konfiga; невозможность записи — именованный trace-write, не успешный старт с ложным файлом. Остальные объявления/пин/argv/секретные проверки прежние."
+        },
+        {
+          "line": 58,
+          "text": "И2. CLI сверщика сохраняет четыре --main/--project файла фактов. HARNESS_TOOLS_ROOT из project-env — установка сессии. politica/agenty/pravila/rasshireniya сверяются именно с ней, не с живым cwd/ролью станции; канон prompt/правил — штатный gen-harness, не второй парсер markdown. Различие id model и только содержимого обычного models.db печатаются самостоятельными строками «ИНФО model»/«ИНФО models-db» в порядке прежнего POLYA и не влияют на rc. Конфигурационные и state-поля сверяются с источником сева запуска, а не с изменяемым процессом станции. Нет необходимых фактов/установки — rc2 НЕЧЕМ-ПРОВЕРИТЬ, не допуск."
+        },
+        {
+          "line": 60,
+          "text": "И3. Ссылки/hardlinks models.db на станционный state, отсутствие файла, дом/профиль, config-yml, skill-descriptions-db, agent-db, ne-sessii, инструменты и подтверждения сохраняют прежнюю блокирующую семантику. Прочие действительные нарушения — РАСХОЖДЕНИЕ <поле>, rc1; одни INFO — rc0. workshop вызывает сверщик на фактах именно подготавливаемого argv/env до exec omp; rc1/2 не исполняют omp. Удаляется требование check_project_session в роли ведущего; успешный старт является достаточным фактом прохождения сверки, без чтения PID-указателя."
+        },
+        {
+          "line": 62,
+          "text": "И4. После подтверждённого scope ранний rc1 (life<MIN_LIFE) — отказ старта: исходная причина остаётся в журнале, цикл сообщает ожидание и не запускает сессию вновь без маркера; crash/early-счётчики не увеличиваются. Маркер причинно разрешает следующий запуск, в том числе с другой моделью. rc0 без маркера — штатный выход; rc≠0,1 и прежние ранние маркеры остаются прежней защитой от петли. Receipt, MemoryMax, singleton, стоп-файл и зачистка потомков не обходятся. Проектные loop получают тот же переход в обвязке консультанта."
+        },
+        {
+          "line": 64,
+          "text": "И5. Внешний указатель сверки и обслуживающий его сторож больше не запускаются и не являются предусловием первого спавна; строки back/mob-autostart снимаются. Доставка tracked loop через install.sh и внешние проектные циклы — обязательная часть done, исполнитель консультант через orchestrator. Проверка внешнего состояния оформляется отдельным фактическим свидетельством в SDACHA, не зеленью лаборатории."
+        },
+        {
+          "line": 87,
+          "text": "Исполнитель — консультант/root через orchestrator после done репо-части; общий done 244 требует отдельного живого свидетельства, а не модельной зелени. Входы только для чтения: `/tmp/dev-harness-verify/consultant/244-root-vhod/SHA256SUMS` и четыре root-скрипта рядом. Их sha256: session-pointer.sh `92b152ce77c4605cdffcb4c47b7f14616f24985eb6f3c1636c504166fb3c0a0b`, boot-sessions.sh `e7bae786d94da6a66017b9d457240a85ace40b93591ea2a7a159624ca3d0ff4f`, reseed-nudge.sh `eb262862149e64c3856226dd267d2efe9c851b915082a7b6239d86c347f5da6d`, sh1a-switch.sh `d9207f9a2480dc5a288680802372ddd1b8e0af521350646f5d1fa79ac30dd780`. Это снимок ДО доставки, не хеши будущего исправления и не доказательство живого состояния."
+        }
+      ]
+    },
+    {
       "ref": "frozen/contracts/993/1",
       "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
       "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
@@ -2537,6 +2574,7 @@
     "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 196 только И1–И5 245; остальные обязательства сохранены",
     "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 199 только И1–И5 245; остальные обязательства сохранены",
     "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 234 только И1–И5 245; остальные обязательства сохранены",
+    "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 244 только И1–И5 245; остальные обязательства сохранены",
     "ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 997 только И1–И5 245; остальные обязательства сохранены",
     "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 016 только И1–И5 245; остальные обязательства сохранены",
     "ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 026 только И1–И5 245; остальные обязательства сохранены",

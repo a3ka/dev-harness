@@ -168,6 +168,7 @@ CI-step check:odin-klass-dyry-245-family-selftest после реализаци�
 ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 196 только И1–И5 245; остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 199 только И1–И5 245; остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 234 только И1–И5 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 244 только И1–И5 245; остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 997 только И1–И5 245; остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 016 только И1–И5 245; остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 026 только И1–И5 245; остальные обязательства сохранены
