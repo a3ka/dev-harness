@@ -25,7 +25,7 @@
 # tool_call — ровно один пропуск; p09 дубль после рестарта (К-01: блок);
 # p10 после yield + START пишет РАСШИРЕНИЕ; p11 алфавит 104 не ослаблен; p12 чужой
 # инструмент (toolName≠task) не трогается; p13 fail-closed (дверь rc 2 → блок
-# «страж сломан»); p14 --uchet живого мира (приёмка 5в); m01 обманная
+# с терминальной причиной двери, 245 И4); p14 --uchet живого мира (приёмка 5в); m01 обманная
 # интеграция — блок вызова двери снят, приёмка обязана видеть симптом
 # (проход судьи до yield) — проверка проверяющего (tdd: не tautological).
 # p10 предъявляет false/true/missing/string/number/object у судьи; p15 —
@@ -72,12 +72,27 @@ import childProcess from 'node:child_process';
 import { syncBuiltinESMExports } from 'node:module';
 // Наблюдаем stderr и rc НАСТОЯЩЕГО дочернего процесса: хук при rc 0 их
 // наружу не передаёт. Дверь и её результат не заменяются двойником.
+// Контракт 245 (И4): хук ждёт дверь АСИНХРОННО (spawn), поэтому наблюдатель
+// видит и spawn: запись создаётся при запуске, status/stderr дописываются по
+// событиям самого процесса (слушатели не меняют поток хука). Проверка
+// предупреждения/замка/учёта ниже не ослаблена.
 const spawned = [];
 const realSpawnSync = childProcess.spawnSync;
 childProcess.spawnSync = (...args) => {
   const result = realSpawnSync(...args);
   if (Array.isArray(args[1]) && args[1].includes('--sudit')) spawned.push(result);
   return result;
+};
+const realSpawn = childProcess.spawn;
+childProcess.spawn = (...args) => {
+  const child = realSpawn(...args);
+  if (Array.isArray(args[1]) && args[1].includes('--sudit')) {
+    const record = { status: null, signal: null, stderr: '' };
+    spawned.push(record);
+    child.stderr?.on('data', data => { record.stderr += data.toString(); });
+    child.on('close', (status, signal) => { record.status = status; record.signal = signal; });
+  }
+  return child;
 };
 syncBuiltinESMExports();
 const [huk, casesFile] = process.argv.slice(2);
@@ -450,7 +465,10 @@ done
   out="$(begi "$HUK" "$W/p12/c.json")" && proba p12-int-ne-task ok || proba p12-int-ne-task krasno "$(printf '%s' "$out" | grep '^GOT' | head -1)"
 }
 
-# ── p13 fail-closed: дверь rc 2 → блок «страж сломан» ────────────────────────
+# ── p13 fail-closed: дверь rc 2 → блок с терминальной причиной двери ─────────
+# 245 И4 (замена 140/8:73, слово R-0756): прежнее «rc 2 всегда generic сломан»
+# заменено первой самостоятельной терминальной строкой stderr двери; блок
+# (fail-closed), отсутствие учёта и порядок прежние.
 {
   ST="$W/p13/st"; RE="$W/p13/repo"; WT="$W/p13/wt140"
   mkdir -p "$ST/zamok" "$(dirname "$(mir_sess "$ST")")" "$RE" "$WT"
@@ -459,7 +477,7 @@ done
   git -C "$WT" checkout -q -b wip/140/avtor 2>/dev/null
   chmod 000 "$ST/zamok"
   sobytie "$W/p13/ev.json" architect Arch140 true 'SUBJECT=140' "WORKTREE=$WT" 'BRANCH=wip/140/avtor' > /dev/null
-  kejs "$W/p13/c.json" p13 'block:сломан' "$W/p13/ev.json" "$(mir_sess "$ST")" "$RE"
+  kejs "$W/p13/c.json" p13 'block:NOT_IMPLEMENTED: учёт не создать' "$W/p13/ev.json" "$(mir_sess "$ST")" "$RE"
   out="$(begi "$HUK" "$W/p13/c.json")" && proba p13-int-fail-closed ok || proba p13-int-fail-closed krasno "$(printf '%s' "$out" | grep '^GOT' | head -1)"
   chmod 755 "$ST/zamok"
 }
