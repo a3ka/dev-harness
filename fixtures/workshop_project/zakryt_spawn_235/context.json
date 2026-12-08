@@ -6699,6 +6699,34 @@
     ]
   },
   {
+    "tag": "frozen/contracts/245/1",
+    "commit": "e9577715afca6a364a4876ad37339041dce274c4",
+    "path": "contracts/245-odin-klass-dyry-sessii.md",
+    "sha256": "1c1eb47684443d0ecfbb0b3c67d3567e507b9bf2365045688de81613228eeab5",
+    "zones": [
+      "ЗОНА implementer-glm: scripts/models_actual.sh scripts/gc_agent_branches.sh scripts/lib_klass_nahodki.py .omp/extensions/spawn-guard.ts fixtures/zashchita_main_104/_mir.sh fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/workshop_project/kesh_karty_239/probe.py ops/server/README.md",
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 14,
+        "text": "Предмет — изоляция плохого basename при массовой трассе, устранение раннего закрытия внутренних труб GC и неблокирующее ограниченное ожидание настоящего --sudit с честной причиной и кешированием исторически нештатной карты как нештатной. Production здесь остаётся красным до implementer-glm. Не включаются другие ошибки 104/140/171, новые роли, модели, пороги ctx и рефакторинг дверей."
+      },
+      {
+        "line": 20,
+        "text": "- .omp/extensions/spawn-guard.ts вызывает --sudit через spawnSync без бюджета. Хук уже пинует установку, нормализует isolated, блокирует закрытые предметы 235 и сохраняет особый процесс 140. Тяжёлый процесс заменяется асинхронным ожиданием; прочие решения не дублируются в TypeScript. Ранние синхронные отказы алфавита/отсутствия ctx сохраняют прежний интерфейс; consumers, ожидающие Promise, используют await."
+      },
+      {
+        "line": 104,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 106,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: ремонт существующих исполняемых потребителей; новых поведенческих норм роли нет. Реальные callers сохранены; CI подключается тем же PR после реализации, docs ops/server/README описывает async/budget/прогрев -B."
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/993/1",
     "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
     "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
