@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Красная батарея 128 (wait-guard). Движок и грамматика режимов/кодов —
 # докстринг wait_guard_128.py рядом (единый источник); ожидания — source.json.
-#   bash red_wait_guard_128.sh                    — субъект дерева (сегодня rc 1: предмет отсутствует)
+#   bash red_wait_guard_128.sh                    — субъект дерева (v1 красен на новых клетках v2)
 #   bash red_wait_guard_128.sh --model            — честная модель (rc 0)
 #   bash red_wait_guard_128.sh --stabs            — обманные стабы (rc 0 = 0 непойманных)
 #   bash red_wait_guard_128.sh --candidate <клон> — доставленное дерево implementer
