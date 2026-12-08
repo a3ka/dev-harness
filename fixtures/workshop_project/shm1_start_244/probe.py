@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Public CLIs; independent Git worlds; expected effects captured before execution."""
+import argparse
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+import model
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+DOC = json.loads((HERE / 'source.json').read_text())
+
+
+def env():
+    out = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'HARNESS_', 'ORCH_', 'S136_', 'SHIM_', 'METERING_'))}
+    out.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
+               GIT_AUTHOR_NAME='architect', GIT_AUTHOR_EMAIL='architect@dev-harness.local',
+               GIT_COMMITTER_NAME='architect', GIT_COMMITTER_EMAIL='architect@dev-harness.local',
+               PYTHONDONTWRITEBYTECODE='1')
+    return out
+
+
+def run(args, cwd=None, environment=None, timeout=90):
+    return subprocess.run([str(a) for a in args], cwd=cwd, env=environment or env(),
+                          capture_output=True, timeout=timeout)
+
+
+def checked(args, cwd=None, environment=None):
+    p = run(args, cwd, environment)
+    if p.returncode:
+        raise RuntimeError('WORLD_COMMAND ' + repr(args) + ' ' + p.stderr.decode()[-1500:])
+    return p.stdout
+
+
+def put(path, text, executable=False):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    if executable:
+        path.chmod(0o755)
+
+
+def install(base):
+    data = checked(['git', '-C', ROOT, 'archive', DOC['base']])
+    tools = base / 'installation'
+    tools.mkdir()
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        archive.extractall(tools, filter='data')
+    return tools
+
+
+def set_files(tools, files):
+    for key, text in files.items():
+        put(tools / key, text, key != 'roles/orchestrator.md')
+    checked(['node', tools / 'scripts/gen-harness.ts', '--into', tools / '.omp/agents'])
+
+
+def git(root, *args):
+    return checked(['git', '-C', root, '-c', 'core.hooksPath=/dev/null', *args])
+
+
+def trace_case(base, tools, name):
+    project = base / 'project'
+    project.mkdir()
+    git(project, 'init', '-q', '-b', 'main')
+    put(project / 'README.md', 'independent project\n')
+    git(project, 'add', '.')
+    git(project, 'commit', '-qm', 'world')
+    git(project, 'remote', 'add', 'origin', 'https://github.com/probe/project.git')
+    expected_model = json.loads((tools / 'config/agent_models.json').read_text())
+    tier = expected_model['roles']['orchestrator']
+    expected = 'orchestrator\t' + expected_model['models'][expected_model['tiers'][tier]['model'][1:]] + '\tallowed\n'
+    trace = project / '.harness/registry/trace.tsv'
+    if name != 'trace-missing':
+        put(trace, expected if name == 'trace-same' else 'orchestrator\tx/другая-модель\tallowed\n')
+    if name == 'trace-bad-config':
+        (tools / 'config/agent_models.json').rename(tools / 'config/agent_models.saved')
+    stub = base / 'launcher'
+    put(stub, '#!/bin/sh\nprintf "%s\\0" "$@" > "$SHM_ARGV"\n', True)
+    put(base / 'bin/omp', '#!/bin/sh\nprintf "omp/v10\\n"\n', True)
+    put(base / 'home/.config/dev-harness/secrets.env', 'METERING_PROXY_TOKEN=synthetic-244-token\n')
+    environment = env()
+    environment.update(HOME=str(base / 'home'), PATH=str(base / 'bin') + ':' + environment['PATH'],
+                       S136_PSTATE_BASE=str(base / 'state'), S136_WORKSHOP=str(stub),
+                       SHM_ARGV=str(base / 'argv'), HARNESS_PROJECT_LAYER_ROOT=str(project))
+    before = git(project, 'rev-parse', 'HEAD')
+    p = run(['bash', tools / 'scripts/connect_project.sh', project], base, environment)
+    if name == 'trace-bad-config':
+        (tools / 'config/agent_models.saved').rename(tools / 'config/agent_models.json')
+        return p.returncode == 1 and b'trassa-net-konfiga' in p.stderr and not (base / 'argv').exists()
+    argv = (base / 'argv').read_bytes().split(b'\0')[:-1] if (base / 'argv').exists() else []
+    launched = len(argv) == 4 and argv[:3] == [b'--yolo', str(project).encode(), b'--'] and bool(argv[3])
+    event = any(line.startswith('ИНФО trace-model:') for line in p.stderr.decode().splitlines())
+    record = any(line.startswith('ИНФО trace-model:') and 'orchestrator\tx/другая-модель\tallowed' in line
+                 for line in p.stderr.decode().splitlines())
+    ok = p.returncode == 0 and launched and trace.read_text() == expected and git(project, 'rev-parse', 'HEAD') == before
+    ok = ok and (event and record if name == 'trace-other' else not event)
+    if not ok:
+        print('OBSERVED', name, 'rc', p.returncode, p.stderr.decode()[-500:].replace('\n', '|'))
+    return ok
+
+
+def session_case(base, tools, name):
+    station, home, project = base / 'station', base / 'home', base / 'project'
+    ma, pa = station / '.omp/profiles/dev/agent', home / '.omp/profiles/dev/agent'
+    ma.mkdir(parents=True)
+    pa.mkdir(parents=True)
+    project.mkdir()
+    for f in ('config.yml', 'models.db', 'skill-descriptions.db', 'agent.db'):
+        put(ma / f, 'independent-' + f + '\n')
+        if f != 'agent.db':
+            shutil.copyfile(ma / f, pa / f)
+    (pa / 'agent.db').symlink_to(ma / 'agent.db')
+    shutil.copytree(tools / '.omp/agents', pa / 'agents')
+    prompt = checked(['node', tools / 'scripts/gen-harness.ts', '--prompt', 'orchestrator']).decode()
+    rules = checked(['node', tools / 'scripts/gen-harness.ts', '--agents-rules', tools / 'AGENTS.md']).decode()
+    put(base / 'main.prompt', prompt + rules)
+    put(base / 'project.prompt', prompt + rules + '\nproject-only\n')
+    policy = tools / '.omp/config.yml'
+    station_cwd = tools
+    if name == 'session-installation':
+        station_cwd = base / 'new-station'
+        put(station_cwd / '.omp/config.yml', 'new policy\n')
+        put(station_cwd / '.omp/agents/stale.md', 'new station role\n')
+        put(station_cwd / '.omp/extensions/new.ts', '//new\n')
+        put(base / 'main.prompt', 'new station rules\n')
+    extensions = sorted((tools / '.omp/extensions').glob('*.ts'))
+    model_id = 'toy/new' if name in ('session-model', 'session-both') else 'toy/old'
+    if name in ('session-cache', 'session-both'):
+        put(pa / 'models.db', 'different cache\n')
+    if name == 'session-cache-link':
+        (pa / 'models.db').unlink()
+        (pa / 'models.db').symlink_to(ma / 'models.db')
+    if name == 'session-policy-bad':
+        policy = base / 'wrong-config'
+        put(policy, 'wrong\n')
+    if name == 'session-role-bad':
+        put(pa / 'agents/orchestrator.md', 'wrong role\n')
+    if name == 'session-rules-bad':
+        put(base / 'project.prompt', 'wrong rules\n')
+    if name == 'session-extension-bad':
+        extensions = extensions[1:]
+    if name == 'session-config-bad':
+        put(pa / 'config.yml', 'wrong cache config\n')
+    if name == 'session-history-link':
+        put(ma / 'sessions/live.jsonl', 'unique live session\n')
+        (home / 'foreign-history').symlink_to(ma / 'sessions')
+    main = ['--profile', 'dev', '--model', 'toy/old', '--tools', 'read,bash', '--append-system-prompt', str(base / 'main.prompt')]
+    proj = ['--profile', 'dev', '--model', model_id, '--config', str(policy), '--tools', 'read,bash', '--append-system-prompt', str(base / 'project.prompt')]
+    for path in extensions:
+        proj += ['-e', str(path)]
+    put(base / 'main.argv', '\n'.join(main) + '\n')
+    put(base / 'project.argv', '\n'.join(proj) + '\n')
+    put(base / 'main.env', f'HOME={station}\nPWD={station_cwd}\n')
+    put(base / 'project.env', f'HOME={home}\nPWD={project}\nHARNESS_TOOLS_ROOT={tools}\n')
+    reasons = {'session-cache-link': 'models-db', 'session-policy-bad': 'politika',
+               'session-role-bad': 'agenty', 'session-rules-bad': 'pravila',
+               'session-extension-bad': 'rasshireniya', 'session-config-bad': 'config-yml',
+               'session-history-link': 'ne-sessii'}
+    expected = []
+    if name in ('session-cache', 'session-both'):
+        expected.append('ИНФО models-db')
+    if name in ('session-model', 'session-both'):
+        expected.append('ИНФО model')
+    if name in reasons:
+        expected.append('РАСХОЖДЕНИЕ ' + reasons[name])
+    command = ['bash', tools / 'scripts/check_project_session.sh']
+    for flag in ('main-argv', 'main-env', 'project-argv', 'project-env'):
+        command += ['--' + flag, base / flag.replace('-', '.')]
+    p = run(command, base)
+    ok = p.returncode == int(name in reasons) and p.stdout.decode().splitlines() == expected
+    if not ok:
+        print('OBSERVED', name, 'rc', p.returncode, repr(p.stdout.decode()), p.stderr.decode()[-300:])
+    return ok
+
+
+def launch_case(base, tools, name):
+    environment = env()
+    environment.update(SHM_TOOLS=str(tools), SHM_MODE=name, TMPDIR=str(base))
+    p = run(['bash', HERE / 'launch.sh'], base, environment)
+    if p.returncode == 2:
+        raise RuntimeError('LAUNCH_WORLD ' + p.stderr.decode()[-2000:])
+    if p.returncode:
+        print('OBSERVED', name, p.stdout.decode()[-500:], p.stderr.decode()[-500:])
+    return p.returncode == 0
+
+
+def loop_case(base, tools, name):
+    home = base / 'home'
+    home.mkdir()
+    mark = base / 'restart'
+    count = base / 'calls'
+    put(base / 'bin/systemd-run', '#!/bin/sh\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n', True)
+    put(base / 'bin/systemctl', '#!/bin/sh\nexit 1\n', True)
+    rc = 1 if name == 'loop-refusal' else 17 if name == 'loop-crash' else 0
+    put(base / 'agent', '#!/bin/sh\nprintf "launch\\n" >> "$SHM_CALLS"\nprintf "workshop ОТКАЗ: synthetic-start\\n" >&2\nexit ' + str(rc) + '\n', True)
+    environment = env()
+    environment.update(HOME=str(home), ORCH_REPO=str(tools), ORCH_ENV=str(base / 'absent'),
+                       ORCH_LOOP_AGENT_CMD=str(base / 'agent'), ORCH_RESTART_MARKER=str(mark),
+                       ORCH_LOG=str(base / 'loop.log'), ORCH_MIN_LIFE='120', ORCH_EARLY_WAIT='0',
+                       ORCH_EARLY_MAX='3', ORCH_EARLY='2', ORCH_CRASH='2', SHM_CALLS=str(count),
+                       PATH=str(base / 'bin') + ':' + environment['PATH'])
+    with (base / 'stdout').open('wb') as stdout, (base / 'stderr').open('wb') as stderr:
+        process = subprocess.Popen(['bash', str(tools / 'ops/server/user/orch-loop')], env=environment,
+                                   cwd=base, stdout=stdout, stderr=stderr, start_new_session=True)
+        try:
+            deadline = time.monotonic() + 8
+            while time.monotonic() < deadline and process.poll() is None:
+                log = (base / 'loop.log').read_text() if (base / 'loop.log').exists() else ''
+                if 'жду маркера' in log:
+                    break
+                time.sleep(0.03)
+            if name != 'loop-refusal' and process.poll() is None and 'жду маркера' in log:
+                print('OBSERVED', name, 'unexpected refusal-wait instead of crash/clean termination')
+                return False
+            if name == 'loop-refusal':
+                log = (base / 'loop.log').read_text()
+                first = process.poll() is None and count.read_text() == 'launch\n' and 'жду маркера' in log
+                time.sleep(0.15)
+                first = first and process.poll() is None and count.read_text() == 'launch\n'
+                # Restart is causal: changing the launcher before the marker yields the next model.
+                put(base / 'agent', '#!/bin/sh\nprintf "new-model %s %s\\n" "$ORCH_EARLY" "$ORCH_CRASH" >> "$SHM_CALLS"\nexit 0\n', True)
+                mark.touch()
+                code = process.wait(timeout=8)
+                ok = first and code == 0 and count.read_text() == 'launch\nnew-model 2 2\n'
+            else:
+                code = process.wait(timeout=8)
+                ok = code == (17 if name == 'loop-crash' else 0) and count.read_text() == 'launch\n'
+            if not ok:
+                print('OBSERVED', name, 'rc', process.poll(), (base / 'loop.log').read_text())
+            return ok
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                process.wait(timeout=5)
+
+
+def exercise(base, tools, files, cases):
+    set_files(tools, files)
+    results = {}
+    for case in cases:
+        world = base / case
+        world.mkdir(parents=True)
+        scenario = case
+        if case.startswith('future-'):
+            if not (tools / '.git').exists():
+                git(tools, 'init', '-q', '-b', 'main')
+                git(tools, 'commit', '-q', '--allow-empty', '-m', 'later independent installation')
+                git(tools, 'tag', 'frozen/contracts/244/99')
+                git(tools, 'tag', 'frozen/contracts/777/1')
+            case = case.removeprefix('future-')
+        if case == 'trace-old-refusal':
+            ok = 'trassa-rashozhdenie' not in files['scripts/connect_project.sh']
+        elif case.startswith('trace-'):
+            ok = trace_case(world, tools, case)
+        elif case.startswith('session-'):
+            ok = session_case(world, tools, case)
+        elif case.startswith('launch-'):
+            ok = launch_case(world, tools, case)
+        elif case.startswith('loop-'):
+            ok = loop_case(world, tools, case)
+        else:
+            ok = 'check_project_session' not in files['roles/orchestrator.md']
+        results[scenario] = ok
+        print('GREEN' if ok else 'RED', scenario, flush=True)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument('--repo', type=Path)
+    for key in ('model', 'stabs', 'catalog', 'sintaksis'):
+        modes.add_argument('--' + key, action='store_true')
+    parser.add_argument('--case', choices=DOC['cases'])
+    args = parser.parse_args()
+    cases, links = DOC['cases'], DOC['links']
+    if not cases or len(cases) != len(set(cases)) or any(r not in cases or g not in cases or r == g for r, g in links.values()):
+        raise RuntimeError('INVALID_CATALOG')
+    if args.case:
+        if not (args.repo or args.model):
+            parser.error('--case requires --repo or --model')
+        cases = [args.case]
+    if args.catalog:
+        print('KLETKI', len(cases), 'STABY', len(links))
+        print('\n'.join(cases))
+        return 0
+    if args.sintaksis:
+        for path in HERE.glob('*.py'):
+            compile(path.read_bytes(), str(path), 'exec')
+        original = {key: checked(['git', '-C', ROOT, 'show', DOC['base'] + ':' + key]).decode()
+                    for key in DOC['subjects']}
+        honest = model.honest(original)
+        for variant in [honest, *(model.mutate(honest, name) for name in links)]:
+            for key, text in variant.items():
+                if key == 'roles/orchestrator.md':
+                    continue
+                p = subprocess.run(['bash', '-n'], input=text.encode(), capture_output=True)
+                if p.returncode:
+                    raise RuntimeError('BASH_SYNTAX ' + key + repr(p.stderr))
+        for path in HERE.glob('*.sh'):
+            p = run(['bash', ROOT / 'scripts/validate_std.sh', 'bash', path])
+            sys.stdout.buffer.write(p.stdout)
+            sys.stderr.buffer.write(p.stderr)
+            if p.returncode:
+                return p.returncode
+        return 0
+    scratch = ROOT / 'tmp/j'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='shm1-244-', dir=scratch) as name:
+        base = Path(name)
+        tools = install(base)
+        original = {key: (tools / key).read_text() for key in DOC['subjects']}
+        honest = model.honest(original)
+        if args.stabs:
+            if not all(exercise(base / 'control', tools, honest, cases).values()):
+                raise RuntimeError('HONEST_CONTROL_RED')
+            alive = 0
+            for name, (red, green) in links.items():
+                results = exercise(base / name, tools, model.mutate(honest, name), (red, green))
+                killed = not results[red] and results[green]
+                alive += not killed
+                print('STAB', name, 'NAMED_RED', not results[red], 'HONEST_NEIGHBOR', results[green])
+            print('STABY', len(links), 'ZHIVYH', alive)
+            return int(alive != 0)
+        files = {key: (args.repo.resolve() / key).read_text() for key in DOC['subjects']} if args.repo else honest
+        results = exercise(base / 'cases', tools, files, cases)
+        print('KLETKI', len(results), 'KRASNYH', sum(not x for x in results.values()))
+        return int(not all(results.values()))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, tarfile.TarError) as error:
+        print('NOT_IMPLEMENTED:', error, file=sys.stderr)
+        sys.exit(2)
