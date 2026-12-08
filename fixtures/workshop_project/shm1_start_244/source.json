@@ -33,6 +33,9 @@
     "loop-refusal",
     "loop-crash",
     "loop-clean",
+    "loop-early-marker-rc1",
+    "loop-stop-file-rc1",
+    "loop-stale-marker",
     "role-gate",
     "future-trace-other",
     "future-session-installation"
@@ -93,6 +96,15 @@
     "refusal-counted": [
       "loop-refusal",
       "loop-clean"
+    ],
+    "refusal-priority": [
+      "loop-early-marker-rc1",
+      "loop-stop-file-rc1",
+      "loop-refusal"
+    ],
+    "stale-marker-permits": [
+      "loop-stale-marker",
+      "loop-refusal"
     ],
     "role-old-gate": [
       "role-gate",

@@ -25,7 +25,8 @@ CASES = ['trace-other', 'trace-same', 'trace-missing', 'trace-bad-config', 'trac
          'session-role-bad', 'session-rules-bad', 'session-extension-bad',
          'session-config-bad', 'session-history-link',
          'launch-check', 'launch-integration', 'launch-model-switch', 'launch-refusal', 'launch-unverifiable',
-         'loop-refusal', 'loop-crash', 'loop-clean', 'role-gate', 'future-trace-other',
+         'loop-refusal', 'loop-crash', 'loop-clean', 'loop-early-marker-rc1',
+         'loop-stop-file-rc1', 'loop-stale-marker', 'role-gate', 'future-trace-other',
          'future-session-installation']
 LINKS = {'trace-no-record': ['trace-other', 'trace-same'],
          'trace-no-rewrite': ['trace-other', 'trace-missing'],
@@ -41,6 +42,8 @@ LINKS = {'trace-no-record': ['trace-other', 'trace-same'],
          'refusal-crashes': ['loop-refusal', 'loop-clean'],
          'crash-waits': ['loop-crash', 'loop-clean'],
          'refusal-counted': ['loop-refusal', 'loop-clean'],
+         'refusal-priority': ['loop-early-marker-rc1', 'loop-stop-file-rc1', 'loop-refusal'],
+         'stale-marker-permits': ['loop-stale-marker', 'loop-refusal'],
          'role-old-gate': ['role-gate', 'trace-same']}
 
 
@@ -96,6 +99,8 @@ def snapshot():
 
 def verify(write=False):
     doc = json.loads((HERE / 'source.json').read_text())
+    if doc['cases'] != CASES or doc['links'] != LINKS:
+        raise RuntimeError('CATALOG_CANON_MISMATCH')
     if not {'125', '136', '085', '093', '997'} <= {r['number'] for r in doc['frozen']}:
         raise RuntimeError('FROZEN_NEIGHBOR_MISSING')
     for row in doc['frozen']:

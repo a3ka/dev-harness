@@ -18,7 +18,8 @@ TRACE_NEW = '''if [ -s "$REG_REL/trace.tsv" ] && [ "$(cat "$REG_REL/trace.tsv")"
 fi
 printf '%s\\n' "$TRASSA" > "$REG_REL/trace.tsv" || otkaz 'trace-write: не записать трассу'
 '''
-LOOP_NEW = '''if [ "$rc" -eq 1 ] && [ "$life" -lt "$MIN_LIFE" ]; then
+LOOP_REFUSAL = '[ "$rc" -eq 1 ] && [ "$life" -lt "$MIN_LIFE" ]'
+LOOP_NEW = '''if ''' + LOOP_REFUSAL + ''' && [ ! -e "$MARK" ] && [ ! -e "$GO" ] && [ ! -e "$STOP" ]; then
   log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"
   while [ ! -e "$MARK" ]; do
     [ ! -e "$STOP" ] || exit 0
@@ -122,6 +123,12 @@ def mutate(files, name):
     elif name == 'refusal-counted':
         key = 'ops/server/user/orch-loop'
         out[key] = one(out[key], '  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"', '  export ORCH_EARLY=3 ORCH_CRASH=3\n  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"')
+    elif name == 'refusal-priority':
+        key = 'ops/server/user/orch-loop'
+        out[key] = one(out[key], LOOP_REFUSAL + ' && [ ! -e "$MARK" ] && [ ! -e "$GO" ] && [ ! -e "$STOP" ]', LOOP_REFUSAL)
+    elif name == 'stale-marker-permits':
+        key = 'ops/server/user/orch-loop'
+        out[key] = one(out[key], 'rm -f "$MARK" "$GO"; n=', 'rm -f "$GO"; n=')
     elif name == 'role-old-gate':
         out['roles/orchestrator.md'] += '\nСессию внешнего проекта подключаю одной командой scripts/connect_project.sh и до раздачи работы предъявляю scripts/check_project_session.sh rc 0 против основной сессии.\n'
     else:

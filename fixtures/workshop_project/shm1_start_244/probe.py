@@ -197,46 +197,85 @@ def launch_case(base, tools, name):
 def loop_case(base, tools, name):
     home = base / 'home'
     home.mkdir()
-    mark = base / 'restart'
-    count = base / 'calls'
+    mark, stop, count = base / 'restart', base / 'stop', base / 'calls'
+    waiting = name in ('loop-refusal', 'loop-stale-marker')
+    early_marker = name == 'loop-early-marker-rc1'
+    stop_file = name == 'loop-stop-file-rc1'
     put(base / 'bin/systemd-run', '#!/bin/sh\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n', True)
     put(base / 'bin/systemctl', '#!/bin/sh\nexit 1\n', True)
-    rc = 1 if name == 'loop-refusal' else 17 if name == 'loop-crash' else 0
-    put(base / 'agent', '#!/bin/sh\nprintf "launch\\n" >> "$SHM_CALLS"\nprintf "workshop ОТКАЗ: synthetic-start\\n" >&2\nexit ' + str(rc) + '\n', True)
+    rc = 1 if waiting or early_marker or stop_file else 17 if name == 'loop-crash' else 0
+    agent = '#!/bin/sh\nprintf "launch\\n" >> "$SHM_CALLS"\nprintf "workshop ОТКАЗ: synthetic-start\\n" >&2\n'
+    if early_marker:
+        # A fourth call ends the defective uncounted loop, never a successful verdict.
+        agent += '[ "$(wc -l < "$SHM_CALLS")" -le 3 ] || exit 0\ntouch "$ORCH_RESTART_MARKER"\n'
+    if stop_file:
+        agent += 'touch "$ORCH_STOP"\n'
+    put(base / 'agent', agent + 'exit ' + str(rc) + '\n', True)
+    if name == 'loop-stale-marker':
+        # A request from before this loop/session is not permission after refusal.
+        mark.touch()
+    if early_marker or stop_file:
+        # Pin life=0, not elapsed host wall time; retain real dates for log timestamps.
+        date = shutil.which('date')
+        put(base / 'bin/date', '#!/bin/sh\nif [ "$1" = +%s ]; then printf "1700000000\\n"; else exec "' + date + '" "$@"; fi\n', True)
     environment = env()
     environment.update(HOME=str(home), ORCH_REPO=str(tools), ORCH_ENV=str(base / 'absent'),
                        ORCH_LOOP_AGENT_CMD=str(base / 'agent'), ORCH_RESTART_MARKER=str(mark),
-                       ORCH_LOG=str(base / 'loop.log'), ORCH_MIN_LIFE='120', ORCH_EARLY_WAIT='0',
-                       ORCH_EARLY_MAX='3', ORCH_EARLY='2', ORCH_CRASH='2', SHM_CALLS=str(count),
+                       ORCH_STOP=str(stop), ORCH_LOG=str(base / 'loop.log'), ORCH_MIN_LIFE='120',
+                       ORCH_EARLY_WAIT='0', ORCH_EARLY_MAX='3',
+                       ORCH_EARLY='0' if early_marker else '2',
+                       ORCH_CRASH='0' if early_marker else '2', SHM_CALLS=str(count),
                        PATH=str(base / 'bin') + ':' + environment['PATH'])
     with (base / 'stdout').open('wb') as stdout, (base / 'stderr').open('wb') as stderr:
         process = subprocess.Popen(['bash', str(tools / 'ops/server/user/orch-loop')], env=environment,
                                    cwd=base, stdout=stdout, stderr=stderr, start_new_session=True)
         try:
+            log = ''
             deadline = time.monotonic() + 8
             while time.monotonic() < deadline and process.poll() is None:
                 log = (base / 'loop.log').read_text() if (base / 'loop.log').exists() else ''
                 if 'жду маркера' in log:
                     break
                 time.sleep(0.03)
-            if name != 'loop-refusal' and process.poll() is None and 'жду маркера' in log:
-                print('OBSERVED', name, 'unexpected refusal-wait instead of crash/clean termination')
+            if not waiting and process.poll() is None and 'жду маркера' in log:
+                print('OBSERVED', name, 'unexpected refusal-wait instead of prior marker/stop/crash/clean semantics',
+                      'calls', count.read_text(), 'stop_exists', stop.exists(), 'log', log)
                 return False
-            if name == 'loop-refusal':
+            if waiting:
                 log = (base / 'loop.log').read_text()
                 first = process.poll() is None and count.read_text() == 'launch\n' and 'жду маркера' in log
                 time.sleep(0.15)
-                first = first and process.poll() is None and count.read_text() == 'launch\n'
-                # Restart is causal: changing the launcher before the marker yields the next model.
+                first = first and process.poll() is None and count.read_text() == 'launch\n' and not mark.exists()
+                if not first:
+                    print('OBSERVED', name, 'no causal wait', 'rc', process.poll(), 'calls', count.read_text(), 'log', log)
+                    return False
+                # Restart is causal: changing the launcher before the new marker yields the next model.
                 put(base / 'agent', '#!/bin/sh\nprintf "new-model %s %s\\n" "$ORCH_EARLY" "$ORCH_CRASH" >> "$SHM_CALLS"\nexit 0\n', True)
                 mark.touch()
                 code = process.wait(timeout=8)
-                ok = first and code == 0 and count.read_text() == 'launch\nnew-model 2 2\n'
+                ok = code == 0 and count.read_text() == 'launch\nnew-model 2 2\n'
             else:
                 code = process.wait(timeout=8)
-                ok = code == (17 if name == 'loop-crash' else 0) and count.read_text() == 'launch\n'
+                log = (base / 'loop.log').read_text()
+                # Canon ab33301a0, 085: shared early count, EARLY_MAX=3, stop consumed.
+                messages = [line.partition(' ')[2] for line in log.splitlines()]
+                if early_marker:
+                    expected = [
+                        'сессия #1: маркер через 0с (< 120с) — новая сессия через 0с (1/3)',
+                        'сессия #2: маркер через 0с (< 120с) — новая сессия через 0с (2/3)',
+                        'сессия #3: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен']
+                    ok = (code == 3 and count.read_text() == 'launch\n' * 3
+                          and [m for m in messages if ': маркер через ' in m] == expected
+                          and 'жду маркера' not in log and not mark.exists())
+                elif stop_file:
+                    ok = (code == 1 and count.read_text() == 'launch\n' and not stop.exists()
+                          and 'сессия #1: завершилась без маркера (rc=1, 0с) — цикл остановлен' in messages
+                          and 'жду маркера' not in log)
+                else:
+                    ok = code == (17 if name == 'loop-crash' else 0) and count.read_text() == 'launch\n'
             if not ok:
-                print('OBSERVED', name, 'rc', process.poll(), (base / 'loop.log').read_text())
+                print('OBSERVED', name, 'rc', process.poll(), 'calls', count.read_text(),
+                      'stop_exists', stop.exists(), 'log', (base / 'loop.log').read_text())
             return ok
         finally:
             if process.poll() is None:
@@ -284,7 +323,9 @@ def main():
     parser.add_argument('--case', choices=DOC['cases'])
     args = parser.parse_args()
     cases, links = DOC['cases'], DOC['links']
-    if not cases or len(cases) != len(set(cases)) or any(r not in cases or g not in cases or r == g for r, g in links.values()):
+    if (not cases or len(cases) != len(set(cases))
+            or any(len(linked) < 2 or len(set(linked)) != len(linked)
+                   or any(case not in cases for case in linked) for linked in links.values())):
         raise RuntimeError('INVALID_CATALOG')
     if args.case:
         if not (args.repo or args.model):
@@ -314,9 +355,7 @@ def main():
             if p.returncode:
                 return p.returncode
         return 0
-    scratch = ROOT / 'tmp/j'
-    scratch.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='shm1-244-', dir=scratch) as name:
+    with tempfile.TemporaryDirectory(prefix='shm1-244-') as name:
         base = Path(name)
         tools = install(base)
         original = {key: (tools / key).read_text() for key in DOC['subjects']}
@@ -325,11 +364,13 @@ def main():
             if not all(exercise(base / 'control', tools, honest, cases).values()):
                 raise RuntimeError('HONEST_CONTROL_RED')
             alive = 0
-            for name, (red, green) in links.items():
-                results = exercise(base / name, tools, model.mutate(honest, name), (red, green))
-                killed = not results[red] and results[green]
+            for name, linked in links.items():
+                red_cases, green = linked[:-1], linked[-1]
+                results = exercise(base / name, tools, model.mutate(honest, name), linked)
+                killed = all(not results[red] for red in red_cases) and results[green]
                 alive += not killed
-                print('STAB', name, 'NAMED_RED', not results[red], 'HONEST_NEIGHBOR', results[green])
+                print('STAB', name, 'NAMED_RED', all(not results[red] for red in red_cases),
+                      'HONEST_NEIGHBOR', results[green])
             print('STABY', len(links), 'ZHIVYH', alive)
             return int(alive != 0)
         files = {key: (args.repo.resolve() / key).read_text() for key in DOC['subjects']} if args.repo else honest
