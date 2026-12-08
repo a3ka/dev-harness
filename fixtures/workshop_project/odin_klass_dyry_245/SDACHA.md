@@ -35,6 +35,18 @@ Author deliverable: contract and executable construction only. Production remain
 - К-16 · чисто · вход: рисковый допуск судей; граница same-uid/runtime и нагрузка названы, budgets не означают skip class-check · - · -
 - К-17 · н/п · вход: инструмент станции, продуктовой операции/writers/scope_id модели188 нет · - · -
 
+## Дельта
+
+ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-245-v1.md
+
+- К-07 · снятие · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model --case cache-future-verdict · 0 · 0
+- К-11 · снятие · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model --case cache-future · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model --case hook-once · 0 · 0
+
+К-07/К-11: вариант (а) задания исправления — явное снятие собственного избыточного обещания 245 о полном результате при произвольной новой достижимости. Не меняются frozen-тексты, история --all, parser, author filter, warning, ключ/инвалидации 239 или таблица R-0756. Для известного набора вердиктов собственный/чужой теги в локальном и отдельном bare Git сохраняют полный результат и parser exec=0. Для нового достижимого critic-commit той же карты оракул заранее содержит дополнительное адресное предупреждение; обе операции добавления тегов судятся отдельно. Мутация future-verdict-hidden красна на расширении выборки и зелена на фиксированной выборке. Самописный guard формата не добавляется: используется настоящий Git/helper/parser и буквальная сверка потоков.
+
+К-08 (совет): инструментальный наблюдатель управляемой двери считает реальные исполнения и записывает argv, а клетка hook-once требует одно исполнение с прежними корнями/аргументами. Адресные мутации double-door (два последовательных judgeAsync) и door-argv-changed обязаны краснеть на ней; честный сосед hook-config отказывает до исполнения child. Снятие или граница здесь не закрыли бы уже данное обещание «ровно один раз»; канон процесса не знает числа исполнений, поэтому добавлена клетка с независимым наблюдением, не новый production-механизм. Остальные замечания карты критика не расширяют предмет; исходные клетки и scoped-проверки после реализации сохранены.
+
 ## Существующие соседи и миграция
 
 After implementation run original scoped suites 104/174/215, GC016/026/030, spawn140/199/235, class171 and cache239. The only intentional old-cell semantic change is cache239 invalid-map warm parser count. Hook consumer spies must observe async children without dropping warning/ledger/argv assertions. No changes to frozen historical artifacts.
@@ -49,6 +61,34 @@ acceptance.py runs assigned commands sequentially with TMPDIR=<copy>/tmp/j and p
 
 Initial construction controls exposed fixture defects, not product defects: pinned installation omitted validator pins, and --no-checkout detached worktrees appeared dirty to the real GC. The builder now includes ops/server and checks out detached controls. The tool-error mutation needed enough retries to fill each per-map entry before an incorrect cached success became observable; the live-ledger mutation now has a genuinely unaffected valid-map neighbor. The synchronous-hook mutation preserves the terminal cause so its named red is TUI_SYNCHRONOUS, not the unrelated warning selection defect. Failed attempts remain in evidence.txt; none was reported as product acceptance.
 
-The measured-input HEAD hypothesis is exercised independently with an empty commit preserving the tree: parser exec is recorded before/after. The selected design retains that dependency instead of silently weakening 239. Future-ref controls point both tags to a pre-existing unreachable nonjudge commit, not merely HEAD. This is a repair of the promised snapshot boundary, not a new product obligation.
+The measured-input HEAD hypothesis is exercised independently with an empty commit preserving the tree: parser exec is recorded before/after. The selected design retains that dependency instead of silently weakening 239. The old future-ref control used a nonjudge author and missed the critic branch. It is replaced by separate fixed-verdict-set and newly reachable critic-verdict controls; the latter explicitly expects the additional live warning while retaining zero parser exec for the same blob. This corrects the own overpromise identified in verdict 1, rather than suppressing a real warning or changing the frozen cache key.
 
 Watchdog provenance: consultant input `/tmp/dev-harness-verify/consultant/245-orch-peak-vhod/` supplies installed-orch-peak, its stat, history.txt, SHA256SUMS, orch-peak.log, journalctl from 06:00 and the 2026-10-03 backup. Installed sha256 c68d2a62cd39edcc323b1c8e9f16b2510da82eba7cf235096ae85ebacc2d94d2 equals ops/server/root/orch-peak in 4049723533017e014730c82ee2ac57c15c884e8c (234/E); mtime 2026-12-07 17:25:41Z records the 17:25 reinstall. Collected orch-peak.log ends at 09:00; supplied journalctl 16:30–17:15 records only normal orch-peak@ctx activations every 15 minutes, without errors. The earlier ordinary-uid journal query could not access those entries. No bytes of the installation before 17:25 were preserved; the October backup is not that snapshot. Historical causation of the live-subagent restart remains unproven; orch-peak production stays outside 245.
+
+Correction-round process observation for orchestrator's main-only journal (no number reserved here): future-ref fixtures must exercise an eligible judge author as well as a nonchanging snapshot. A nonjudge detached commit proves the cache key but not invariance of the live verdict selection; conflating these observations let a green model overpromise the whole result. Price/source: the committed critic FAIL 245 v1 and this repair round. Class: construction/oracle boundary. Closed locally by the explicit result/key distinction, eligible-critic counterexample and fixed-set honest neighbor; collector for any cross-family consequence remains orchestrator. No production or shared journal edits in this branch.
+
+The new argv observation exposed a fixture-only root collision in this isolated workstation path: an ancestor already contains `/zones/`, so the unchanged hook chose the outer session root before the synthetic world's marker. Honest control was red with DOOR_ARGV_CHANGED; raw failure remains in evidence.txt. The fixture now supplies the absolute Linux `/proc/self/cwd/state/...` alias to the same existing session, keeping all hook-created files inside its own world and preserving real hook root derivation. No production path parser is changed; this is construction repair, not another product promise.
+
+Final recorded return codes and named witness excerpts (acceptance.py resumed at command index 2 after the recorded fixture repair; unabridged command/stdout/stderr records are in evidence.txt):
+
+```text
+context.py --write: rc=0 FROZEN_SOURCES 141 INTERSECTIONS 112 CELLS 27
+B --catalog: rc=0 CELLS 27 STABS 24
+B --sintaksis: rc=0
+B --model --case hook-once: rc=0 CELLS 1 FAILURES 0
+B --model: rc=0 CELLS 27 FAILURES 0
+B --stabs: rc=0 STABS 24 ЖИВЫХ 0
+STAB future-verdict-hidden NAMED_RED True HONEST_NEIGHBOR True 'FUTURE_VERDICT_RESULT'
+STAB double-door NAMED_RED True HONEST_NEIGHBOR True 'DOOR_CALL_COUNT 2'
+STAB door-argv-changed NAMED_RED True HONEST_NEIGHBOR True DOOR_ARGV_CHANGED
+B --repo .: rc=1 CELLS 27 FAILURES 19
+context.py: rc=0 FROZEN_SOURCES 141 INTERSECTIONS 112 CELLS 27
+check_spec_ready.sh . contracts/245-odin-klass-dyry-sessii.md: rc=0
+check_provodka.sh --grammar . contracts/245-odin-klass-dyry-sessii.md: rc=0
+check_provodka.sh . contracts/245-odin-klass-dyry-sessii.md: rc=0
+check_ceilings.sh .: rc=0
+check_sdacha.sh . contracts/245-odin-klass-dyry-sessii.md --run: rc=0
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=3)
+```
+
+Final acceptance.py run completed successfully; its first attempt stopped honestly on the root-collision control and remains in evidence.txt. Not run: production implementation, scoped post-implementation suites, station performance probe, pre_critic/freeze/paid judges, CI generation or push. These remain the assigned downstream consumers, not author acceptance claims.

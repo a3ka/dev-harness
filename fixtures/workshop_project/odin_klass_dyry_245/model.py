@@ -21,6 +21,9 @@ LINKS = {
     'old-map-budget': ('cache-budget', 'cache-valid'),
     'timeout-config-open': ('hook-config', 'hook-config-equivalent'),
     'head-not-invalidated': ('cache-history', 'cache-valid'),
+    'future-verdict-hidden': ('cache-future-verdict', 'cache-future'),
+    'double-door': ('hook-once', 'hook-config'),
+    'door-argv-changed': ('hook-once', 'hook-config'),
 }
 FILES = ('scripts/models_actual.sh', 'scripts/gc_agent_branches.sh',
          'scripts/lib_klass_nahodki.py', '.omp/extensions/spawn-guard.ts')
@@ -187,6 +190,17 @@ def mutate(files, name, original):
     elif name == 'head-not-invalidated':
         files[lib] = one(files[lib], 'self._obshchie = (head, sorted(istoriya), cache_sostav(self.root))',
                         "self._obshchie = ('', [], cache_sostav(self.root))")
+    elif name == 'future-verdict-hidden':
+        files[lib] = one(files[lib], "'log', '--all', '--full-history'", "'log', 'HEAD', '--full-history'")
+    elif name == 'double-door':
+        files[hook] = one(files[hook], '        return await judgeAsync([\n',
+            "        await judgeAsync([\n"
+            "          DOOR_PATH, '--sudit', '--sostojanie', join(roots.sost, 'zamok'),\n"
+            "          '--zhurnaly', roots.zhurnaly, '--repo', process.cwd(), eventFile,\n"
+            "        ]);\n        return await judgeAsync([\n")
+    elif name == 'door-argv-changed':
+        files[hook] = one(files[hook], "'--zhurnaly', roots.zhurnaly, '--repo', process.cwd(), eventFile,",
+            "'--zhurnaly', roots.sost, '--repo', process.cwd(), eventFile,")
     else: raise RuntimeError('UNKNOWN_MUTATION ' + name)
     if files == original: raise RuntimeError('NOOP_MUTATION ' + name)
     return files

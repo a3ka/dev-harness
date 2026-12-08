@@ -29,7 +29,7 @@ COMMANDS = [
 def main():
     env = os.environ.copy()
     env.update(TMPDIR=str(ROOT/'tmp/j'),PYTHONDONTWRITEBYTECODE='1',
-        SDACHA_TIMEOUT_SEK='1200',SDACHA_BUDZHET_SEK='3000',
+        SDACHA_TIMEOUT_SEK='1500',SDACHA_BUDZHET_SEK='3000',
         VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     (ROOT/'tmp/j').mkdir(parents=True,exist_ok=True)
     start = int(sys.argv[1]) if len(sys.argv)>1 else 0

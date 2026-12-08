@@ -25,7 +25,9 @@
     "cache-budget",
     "hook-config",
     "hook-config-equivalent",
-    "cache-history"
+    "cache-history",
+    "cache-future-verdict",
+    "hook-once"
   ],
   "sources": [
     {

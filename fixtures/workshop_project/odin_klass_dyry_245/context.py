@@ -26,7 +26,8 @@ CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
          'cache-timeout','cache-live-ledger','cache-object','cache-grammar',
          'cache-corrupt','cache-future','hook-responsive','hook-warning',
          'hook-map-timeout','hook-deadline','hook-ok','cache-budget',
-         'hook-config','hook-config-equivalent','cache-history']
+         'hook-config','hook-config-equivalent','cache-history',
+         'cache-future-verdict','hook-once']
 
 
 def git(*args):

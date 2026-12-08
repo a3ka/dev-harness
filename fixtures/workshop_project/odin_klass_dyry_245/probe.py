@@ -152,8 +152,26 @@ def cache(installation, base, name):
     repo, state, journals, _ = api.world(base, installation, invalid=name != 'cache-valid')
     obj = api.git(repo, 'rev-parse', 'HEAD')
     before = (state/'uchet.jsonl').read_bytes()
-    future = api.git(repo, 'commit-tree', api.git(repo, 'rev-parse', 'HEAD^{tree}'),
-                     '-m', 'detached future snapshot', author='implementer') if name == 'cache-future' else None
+    future = None
+    origin = base/'origin.git'
+    if name in ('cache-future', 'cache-future-verdict'):
+        # A fixed verdict set and an expanded live set are different promises.
+        # Use a real judge author: implementer would hide the warning branch.
+        future = obj
+        if name == 'cache-future-verdict':
+            created = run(['git', '-C', repo, '-c', 'user.name=critic',
+                           '-c', 'user.email=critic@test.local', 'commit-tree',
+                           api.git(repo, 'rev-parse', 'HEAD^{tree}'),
+                           '-m', 'detached future judge verdict'],
+                          env={'GIT_AUTHOR_DATE':'2000-01-01T00:00:00Z',
+                               'GIT_COMMITTER_DATE':'2000-01-01T00:00:00Z'})
+            if created.returncode: raise RuntimeError('FUTURE_COMMIT '+created.stderr)
+            future = created.stdout.strip()
+        origin.mkdir()
+        api.git(origin, 'init', '--bare', '-q')
+        api.git(repo, 'tag', 'frozen/contracts/245/1', obj)
+        api.git(repo, 'push', str(origin), 'HEAD:refs/heads/main',
+                'refs/tags/frozen/contracts/245/1')
     def call():
         return api.call(installation, repo, state, journals, base, obj, helper='cache', cache_failure=True)
     if name == 'cache-budget':
@@ -204,6 +222,9 @@ sys.exit(m.main())
     expected_warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
         {'commit':obj, 'path':'verdicts/critic/contracts-362-v1.md',
          'reason':'карта 16 строк: нет: К-17'}, ensure_ascii=False, separators=(',',':')) + '\n'
+    future_warning = expected_warning.replace(obj, future) if future else ''
+    # Capture the full oracle before any subject call; don't re-read its disk.
+    expected_future = expected_warning + future_warning if name == 'cache-future-verdict' else expected_warning
     first, a = call()
     if first.returncode == 2:
         raise RuntimeError('CLASS_CONTROL_UNAVAILABLE ' + first.stderr)
@@ -239,12 +260,18 @@ sys.exit(m.main())
             db.execute("UPDATE maps SET stdout = 'broken'")
         third, c = call()
         require(c >= 2 and third.returncode == first.returncode and third.stderr == first.stderr, 'CORRUPT_NOT_RECALCULATED')
-    elif name == 'cache-future':
-        # Own Git universe: later tags do not change the pinned acceptance world.
-        api.git(repo, 'tag', 'frozen/contracts/245/2', future)
-        api.git(repo, 'tag', 'frozen/contracts/998/1', future)
-        third, c = call()
-        require(c == 0 and third.stderr == first.stderr, 'FUTURE_REFS_CHANGED_RESULT')
+    elif name in ('cache-future', 'cache-future-verdict'):
+        # Each ref addition has its own comparison, not one combined red point.
+        expected = (0, '', expected_future)
+        for ref in ('frozen/contracts/245/2', 'frozen/contracts/998/1'):
+            api.git(repo, 'tag', ref, future)
+            api.git(repo, 'push', str(origin), 'refs/tags/'+ref)
+            third, c = call()
+            require(c == 0, 'FUTURE_REFS_REPARSED calls='+str(c))
+            require((third.returncode, third.stdout, third.stderr) == expected,
+                    'FUTURE_VERDICT_RESULT' if name == 'cache-future-verdict' else 'FUTURE_REFS_CHANGED_RESULT')
+            require((state/'uchet.jsonl').read_bytes() == before, 'CACHE_LEDGER_CHANGED')
+            print('FUTURE', name, ref, repr(expected), 'parser_exec', c, flush=True)
     require((state/'uchet.jsonl').read_bytes() == before, 'CACHE_LEDGER_CHANGED')
     print('OBSERVED',name,'cold',a,'warm',b,'after',c,flush=True)
 
@@ -252,12 +279,22 @@ sys.exit(m.main())
 def hook(installation, base, name):
     state = base/'state'
     session = put(state, 'zones/dev/.omp/profiles/dev/agent/sessions/world/parent.jsonl', '{}\n')
+    # The outer worktree itself can contain /zones/. Use an absolute Linux
+    # cwd alias so the real hook sees only this world's session-layout marker.
+    context_state = Path('/proc/self/cwd/state')
+    session_context = context_state/session.relative_to(state)
     # This seam is the process response consumed by the REAL hook. The class
     # helper/grammar are separately exercised above, never inferred from this.
     door = '#!/usr/bin/env bash\n'
     warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'
     reason = 'ОТКАЗ: ODIN_KLASS К-06'
-    if name in ('hook-responsive', 'hook-warning'):
+    calls = base/'door-calls.jsonl'
+    if name == 'hook-once':
+        observer = put(base, 'observe.py',
+            'import json, sys\nwith open(sys.argv[1], "a") as log:\n'
+            '    log.write(json.dumps(sys.argv[2:])+"\\n")\n')
+        door += 'python3 -B "'+str(observer)+'" "'+str(calls)+'" "$0" "$@"\n'
+    if name in ('hook-responsive', 'hook-warning', 'hook-once'):
         door += "sleep 0.25\nprintf '%s\\n' '"+warning+"' '"+reason+"' >&2\nexit 1\n"
     elif name == 'hook-map-timeout':
         reason = 'NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT map'
@@ -273,13 +310,23 @@ def hook(installation, base, name):
     put(installation, 'scripts/check_closed_subject.sh', '#!/usr/bin/env bash\nexit 0\n')
     event = put(base, 'input.json', json.dumps(dict(toolName='task', input=dict(tasks=[
         dict(agent='critic',name='Judge245',isolated=True,task='SUBJECT=245\nOBJECT='+'a'*40)]))))
-    result = run(['node', HERE/'driver.mjs', installation/'.omp/extensions/spawn-guard.ts',event,session,state],
+    result = run(['node', HERE/'driver.mjs', installation/'.omp/extensions/spawn-guard.ts',event,session_context,state],
                  cwd=base, env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':{
                      'hook-deadline':'100','hook-config':'not-a-number',
                      'hook-config-equivalent':'0002000'}.get(name,'2000')})
     if result.returncode: raise RuntimeError('HOOK_DRIVER '+result.stderr)
     data = json.loads(result.stdout)
     require(data['events'] == [], 'EVENT_FILE_LEAK')
+    if name == 'hook-once':
+        observed = [json.loads(line) for line in calls.read_text().splitlines()] if calls.exists() else []
+        require(len(observed) == 1, 'DOOR_CALL_COUNT '+str(len(observed)))
+        expected = [str(installation/'scripts/zamok_predmeta.sh'), '--sudit',
+                    '--sostojanie', str(context_state/'zamok'), '--zhurnaly',
+                    str(session_context.parent.parent), '--repo', str(base)]
+        require(observed[0][:-1] == expected, 'DOOR_ARGV_CHANGED '+repr(observed))
+        event_path = Path(observed[0][-1])
+        require(event_path.parent == context_state and event_path.name.startswith('.zamok140-event-')
+                and event_path.suffix == '.json', 'DOOR_EVENT_ROOT_CHANGED')
     if name in ('hook-ok','hook-config-equivalent'):
         require(data['result'] is None, 'HOOK_OK_BLOCKED')
     else:
