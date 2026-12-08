@@ -134,7 +134,7 @@ _select_session_traces() {
 # SESSION_ROLE/declared сверки (другая роль — другая задача).
 if [ "$TSV" = "1" ]; then
   TAB="$(printf '\t')"
-  mapfile -t _tsv_traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\n' 2>/dev/null | sort -rn | cut -d' ' -f2)
+  mapfile -d '' -t _tsv_traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\0' 2>/dev/null | LC_ALL=C sort -z -rn | cut -z -d' ' -f2-)
   if [ -n "$SESSION_ID" ]; then
     mapfile -t _selected < <(_select_session_traces "${_tsv_traces[@]}")
     _tsv_traces=("${_selected[@]}")
@@ -239,7 +239,7 @@ mr="$(grep -oE '^model: \["@[a-z]+"\]' "$HERE/.omp/agents/$SESSION_ROLE.md" 2>/d
 declared="$(grep -oE "^\s+${mr}:\s*\"[^\"]+\"" "$HERE/.omp/config.yml" | sed 's/.*"\(.*\)"/\1/')"
 [ -n "$declared" ] || { printf 'NOT_IMPLEMENTED: роль модели @%s не объявлена в .omp/config.yml\n' "$mr" >&2; exit 2; }
 
-mapfile -t traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\n' 2>/dev/null | sort -rn | cut -d' ' -f2)
+mapfile -d '' -t traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\0' 2>/dev/null | LC_ALL=C sort -z -rn | cut -z -d' ' -f2-)
 if [ -n "$SESSION_ID" ]; then
   mapfile -t _selected < <(_select_session_traces "${traces[@]}")
   traces=("${_selected[@]}")
