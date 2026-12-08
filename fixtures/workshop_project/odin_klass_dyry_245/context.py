@@ -22,6 +22,7 @@ OWN = {
     'orchestrator':['registry/ci-steps.tsv','registry/ci-zamery.tsv','.github/workflows/ci.yml'],
 }
 CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
+         'bind-newline-basename','bind-multi-bad-basename',
          'gc-wide','gc-small','gc-error','cache-invalid','cache-valid','cache-error',
          'cache-timeout','cache-live-ledger','cache-object','cache-grammar',
          'cache-corrupt','cache-future','hook-responsive','hook-warning',
@@ -76,6 +77,7 @@ def main():
     args = p.parse_args()
     if args.snapshot: (HERE/'source.json').write_text(json.dumps(snapshot(),ensure_ascii=False,indent=2)+'\n')
     data = json.loads((HERE/'source.json').read_text())
+    if data['cases'] != CASES: raise RuntimeError('CATALOG_DRIFT')
     for row in data['sources']:
         raw = subprocess.check_output(['git','-C',str(ROOT),'show',row['commit']+':'+row['path']])
         if hashlib.sha256(raw).hexdigest() != row['sha256']: raise RuntimeError('SOURCE_DRIFT')

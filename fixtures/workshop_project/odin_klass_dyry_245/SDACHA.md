@@ -1,6 +1,6 @@
 # СДАЧА 245 — ODIN-KLASS: дыры сессии
 
-Author deliverable: contract and executable construction only. Production remains unchanged. Actual raw rc/stdout/stderr/timings are evidence.txt; these door rows are acceptance expectations, not a claim that product implementation has landed. No freeze, push or pre_critic by architect.
+Current door expectations describe the implemented candidate, including the newline-basename repair. Before implementation the production battery was red; the original Before observations below are historical evidence, not the current expected rc. The new repair cells remain red until the parallel production repair lands. Raw rc/stdout/stderr/timings are evidence.txt. No freeze, push or pre_critic by architect.
 
 ## Двери
 
@@ -8,7 +8,7 @@ Author deliverable: contract and executable construction only. Production remain
 - Syntax · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --sintaksis · 0 · 0
 - Model · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --stabs · 0 · 0
-- Before · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . · 1 · 1
+- Production · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . · 0 · 0
 - Context · fixtures/workshop_project/odin_klass_dyry_245/context.py · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/245-odin-klass-dyry-sessii.md · 0 · 0
@@ -21,7 +21,7 @@ Author deliverable: contract and executable construction only. Production remain
 - К-02 · чисто · вход: R-0731/V-0290, measured delta от 07.12, один предмет, orch-peak исключён без выдуманной атрибуции; вход консультанта 245-orch-peak-vhod фиксирует переустановку 17:25 и штатный журнал · - · -
 - К-03 · чисто · вход: таблица 104/140/239 в Совместимости, source.json pinned commit/blob/sha256; замены 104/2:32, 140/8:73, 239/1:41 и бюджеты 1500 с карта / 1800 с spawn утверждены словом R-0756/V-0313; прочее не ослаблять, строка РАЗРЕШИЛ — при freeze · - · -
 - К-04 · чисто · вход: context.py и intersections.txt, зоны implementer-glm на hook-наблюдатели 104/140 и миграцию 239; CI orchestrator · - · -
-- К-05 · чисто · вход: --repo . ожидает 1 до реализации, --model/--stabs ожидают 0; production не выдаётся за реализованный · - · -
+- К-05 · чисто · вход: --repo . ожидает 0 на исправленной реализации; историческое «до реализации красный» сохранено в evidence.txt, а не в заявленном rc; --model/--stabs ожидают 0 · - · -
 - К-06 · чисто · вход: нет snapshot/runtime, пустой control, nonunique mutation anchor и сбой strace дают rc2 NOT_IMPLEMENTED · - · -
 - К-07 · чисто · вход: реальные Bash CLI/Git/parser, hook через Node; независимый strace exec-свидетель, warm в новом процессе, собственный Git-мир · - · -
 - К-08 · чисто · вход: model.LINKS, --stabs с NAMED_RED/HONEST_NEIGHBOR; возврат причины, timeout, cache и внутренний pipe проверяются раздельно · - · -
@@ -100,3 +100,17 @@ The frozen 244/1 contract was read from Git commit c2de7ddc4bc5405fd6cebfbb1c40e
 Assigned acceptance.py rerun, recorded in evidence.txt: catalog rc0 (CELLS 27 STABS 24), syntax rc0, model rc0 (CELLS 27 FAILURES 0), stabs rc0 (STABS 24 ЖИВЫХ 0), production control rc1 (CELLS 27 FAILURES 19), context rc0 (FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 27), spec rc0, wiring grammar/full rc0, ceilings rc0, check_sdacha --run rc0 (двери=10 карта=17/17 дельта=3). Environment: TMPDIR=<copy>/tmp/j, SDACHA_TIMEOUT_SEK=1500, SDACHA_BUDZHET_SEK=3000 and the pinned shellcheck 0.11.0 from the assignment.
 
 Process observation for the main-only journal: the local delivery bundle advertises its main branch but not frozen/contracts/244/1 as a bundle ref; requesting that tag alongside main fails even though the frozen tag is already present in the isolated copy. The failed fetch was reported to orchestrator without switching delivery routes. No shared journal number or journal edit is made on this branch.
+
+## Узкий ремонт по adversary 245, вызов 1
+
+Блок 1 закрывается клеткой bind-newline-basename: в зоне только `bad\nForged.jsonl` с `{}`, за зоной в cwd — настоящая синтетическая модельная трасса `Forged.jsonl`. До проверки выполняются оба CLI-вызова (явный и массовый), их раздельные rc/stdout/stderr записываются в evidence.txt. Оракул заранее требует явный rc2 с точным «сессия не найдена», массовый rc2 без TSV с полным предупреждением и причиной отсутствия model_change; входные файлы неизменны. Адресный newline-splice возвращает строковый find/sort/cut/mapfile только в одноразовой installation; честный сосед trace-valid.
+
+Остаток TAB закрывается клеткой bind-multi-bad-basename: одна хорошая сессия и три разных плохих имени (не-ASCII, TAB, управляющий U+0001). Заранее ожидаются ровно одна хорошая TSV-строка и полное мультимножество отдельных предупреждений, без whitespace-нормализации. tab-warning-suppressed гасит только TAB-предупреждение и имеет честного соседа trace-valid. Привязки живут в model.LINKS; frozen-контракт и production не изменены.
+
+Наблюдение сдаточного листа: дверь Production и acceptance.py теперь ожидают rc0 на исправленной реализации. Исторический Before остаётся только свидетельством. В записанном прогоне ремонта ещё не исправленный production ожидаемо дал rc1; временная раздача команд с этим ожиданием удалена после замера и не подменяет дверь Production. Финальный check_sdacha --run на слитом исправлении выполняет orchestrator. Scratch батареи следует TMPDIR, для этого ремонта — /tmp/dev-harness-verify/Architect245r/tmp, вне копии.
+
+Наблюдение процесса для main-only журнала (без номера/изменения общего журнала в wip): после ленда реализации лист продолжал объявлять исторический Before rc1 как текущую дверь, поэтому честная реализация давала ложный отказ формы. Источник/цена: наблюдение adversary 245 и этот исправительный круг; класс — процедура перехода red→green. Закрыто локально разделением текущего rc0 и исторических свидетельств; ловец финального слитого результата — check_sdacha у orchestrator.
+
+Измеренный итог узкого ремонта (сырые команды/потоки — последние записи evidence.txt): --catalog rc0; --sintaksis rc0 с pinned shellcheck 0.11.0; --model rc0, CELLS 29 FAILURES 0; --stabs rc0, STABS 26 ЖИВЫХ 0, обе новые NAMED_RED True / HONEST_NEIGHBOR True; --repo . rc1, CELLS 29 FAILURES 1 — только bind-newline-basename, остальные 28 зелёные; context.py rc0, FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 29. В обоих вызовах production newline-клетки наблюдались rc0, поддельная TSV-строка Forged и пустой stderr. TAB-мутант оставил только два предупреждения из трёх и пойман BIND_WARNINGS.
+
+Первая попытка остановилась rc2 на неуникальном якоре модельного патча `mapfile -t _selected`: такой отбор есть и в TSV, и в человекочитаемом режиме. Якорь сужен к TSV-ветви, исходная ошибка сохранена в evidence.txt и не выдаётся за дефект production. Последующий полный назначенный прогон завершён с указанными выше rc. check_sdacha на ещё не слитом ремонте не заявляется зелёным и не запускался.
