@@ -314,11 +314,14 @@ except OSError:
       printf 'wip/%s — пустая, %s < грации %sч, выживает (грация Н-107)\n' "$branch" "${age_secs}s" "$wip_grace_hours" >&2
       continue
     fi
-    # старше грации — снести как падающую.
+    # старше грации — снести как падающую. Контракт 245 (И2): awk ДОЧИТЫВАЕТ
+    # вывод git до конца (первое совпадение запоминается флагом, без `exit`):
+    # ранний выход читателя закрывал бы трубу, а крупный реестр worktree давал
+    # producer SIGPIPE под pipefail. Общего trap/`|| true` нет.
     wt="$(g worktree list --porcelain 2>/dev/null \
           | awk -v br="$ref" '
               /^worktree / { wt = $2; next }
-              /^branch /   { if ($2 == br) { print wt; exit } }
+              /^branch /   { if ($2 == br && !found) { print wt; found = 1 } }
             ')"
     if [ -n "$wt" ] && [ "$wt" != "$ROOT" ] && [ -d "$wt" ]; then
       g worktree remove --force "$wt" 2>/dev/null || true
@@ -330,7 +333,7 @@ except OSError:
   wt="$(g worktree list --porcelain 2>/dev/null \
         | awk -v br="$ref" '
             /^worktree / { wt = $2; next }
-            /^branch /   { if ($2 == br) { print wt; exit } }
+            /^branch /   { if ($2 == br && !found) { print wt; found = 1 } }
           ')"
   if [ -n "$wt" ] && [ "$wt" != "$ROOT" ] && [ -d "$wt" ]; then
     g worktree remove --force "$wt" 2>/dev/null || true

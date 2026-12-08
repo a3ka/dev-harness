@@ -51,11 +51,14 @@ refs на уже существующий недостижимый из HEAD com
 
 Кешируется ТОЛЬКО результат парсера. Итог allow/deny, ledger, арбитраж, живые
 замки и бюджеты судятся заново при каждом вызове — сохранённая карта их не
-заменяет. Кешируются только rc 0; нештатная историческая карта, отказ
-инструмента и текущий allow/deny успешным кешем не становятся. Пустая,
-усечённая или повреждённая запись успешным результатом не считается: тогда
-честный холодный расчёт (или прежний именованный отказ инструмента), но не
-разрешение из непроверенного результата.
+заменяет. Кешируются ровно два вида результата парсера (контракт 245, И3):
+успешная карта rc 0 и historical-invalid (rc 1, непустой stdout, пустой
+stderr; отдельное пространство ключей, восстанавливается как rc 1 и заново
+печатает адресное предупреждение). Отказ инструмента, таймаут (rc 2,
+`ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT`, бюджет карты 1500 с) и текущий
+allow/deny не кешируются. Пустая, усечённая или повреждённая запись
+результатом не считается: тогда честный холодный расчёт (или прежний
+именованный отказ инструмента), но не разрешение из непроверенного результата.
 """
 import argparse
 import hashlib
@@ -92,7 +95,7 @@ GIT_TIMEOUT = 60
 # (И1): раскрытие реальной карты verdicts/critic (фаза 1) на живом репозитории
 # — 71 с (замер: 2947 blob'ов фазы, каждый через установочный реестр 232).
 # Бюджет покрывает штатное раскрытие ссылок; разбор самой карты — ~0.1 с.
-KARTA_TIMEOUT = 180
+KARTA_TIMEOUT = 1500
 
 # Состав вычисления карты (контракт 239, И2): байты штатной грамматики, её
 # нормализатора и установочных данных/схемы. Правка любого из них — новый
@@ -103,6 +106,9 @@ CACHE_SOSTAV = ('scripts/lib_karta_sdachi.sh', 'scripts/karta_registry.py',
 # картой, не в R, не в индексе, контракте или вердикте (И3).
 CACHE_KATALOG = 'karta-cache'
 CACHE_FAJL = 'maps.sqlite3'
+# Пространство ключей negative-записи historical-invalid (контракт 245 И3):
+# отдельный префикс над тем же ключом 239 — запись rc 1 не маскируется rc 0.
+NEGATIVE_PREFIKS = 'historical-invalid245:'
 
 
 def run(argv, env=None):
@@ -194,12 +200,17 @@ def karta(root, repo, path, blob):
     первой ошибки в stdout) и сбой инструмента карты — по коду возврата и
     stdout/stderr самого парсера.
     """
-    return subprocess.run(
-        ['bash', '-c',
-         'source "$1"; text="$(karta_tekst_bloha "$2" "$3")" || { printf "%s" "$text"; exit 3; }; '
-         'karta_proverit "$text" "$2" "$4" --content',
-         'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), str(repo), blob, path],
-        capture_output=True, text=True, timeout=KARTA_TIMEOUT)
+    try:
+        return subprocess.run(
+            ['bash', '-c',
+             'source "$1"; text="$(karta_tekst_bloha "$2" "$3")" || { printf "%s" "$text"; exit 3; }; '
+             'karta_proverit "$text" "$2" "$4" --content',
+             'karta171', str(root / 'scripts/lib_karta_sdachi.sh'), str(repo), blob, path],
+            capture_output=True, text=True, timeout=KARTA_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        # Исчерпанный бюджет — отдельная операционная причина (контракт 245 И5):
+        # не historical-invalid, не пропуск, не кеш; main() печатает её rc 2.
+        raise RuntimeError('KARTA_TIMEOUT %s %s с' % (path, KARTA_TIMEOUT))
 
 
 def cache_sostav(root):
@@ -231,7 +242,7 @@ def cache_kljuch(repo, object_id, head, istoriya, path, blob, sostav):
 class KartaCache:
     """Кеш раскрытой карты во внешнем S (контракт 239).
 
-    Хранится ТОЛЬКО успешный (rc 0) полный раскрытый результат штатной
+    Хранится ТОЛЬКО полный результат штатной (rc 0; и 245 И3: historical-invalid rc 1 — под отдельным ключом)
     грамматики: итог allow/deny, ledger, арбитраж и живые замки не кешируются
     и судятся заново при каждом вызове (И5). Общие части ключа — HEAD,
     достижимая из HEAD история и состав вычисления — считаются один раз на
@@ -325,8 +336,12 @@ def karta_cached(root, repo, path, blob, kesh):
     """Карта вердикта — из кеша, если запись цела, иначе штатный разбор.
 
     Без кеша (нет OBJECT) — прежний путь. Промах, пустая, усечённая или битая
-    запись — честный холодный разбор тем же штатным парсером; успешным
-    кешем считается только rc 0 (И4).
+    запись — честный холодный разбор тем же штатным парсером. Кешируются ровно
+    два вида полного результата (контракт 239 И4 + замена 245 И3): успешная
+    карта rc 0 и historical-invalid (ровно rc 1, непустой stdout, пустой
+    stderr) — вторая под отдельным пространством ключей, восстанавливается
+    именно как rc 1, а `check` заново печатает адресное предупреждение.
+    Сбой инструмента и таймаут не кешируются: они не доходят сюда результатом.
     """
     if kesh is None:
         return karta(root, repo, path, blob)
@@ -334,10 +349,35 @@ def karta_cached(root, repo, path, blob, kesh):
     stdout = kesh.prochitat(kljuch)
     if stdout is not None:
         return subprocess.CompletedProcess([], 0, stdout, '')
+    nedejstvitelnyj_kljuch = NEGATIVE_PREFIKS + kljuch
+    zapis = kesh.prochitat(nedejstvitelnyj_kljuch)
+    if zapis is not None:
+        rezultat = negative_razbor(zapis)
+        if rezultat is not None:
+            return rezultat
     result = karta(root, repo, path, blob)
     if result.returncode == 0 and result.stdout:
         kesh.zapisat(kljuch, result.stdout)
+    elif result.returncode == 1 and result.stdout and not result.stderr:
+        kesh.zapisat(nedejstvitelnyj_kljuch,
+                     json.dumps({'rc': 1, 'stdout': result.stdout, 'stderr': ''}))
     return result
+
+
+def negative_razbor(zapis):
+    """Целая negative-запись -> CompletedProcess rc 1; иное — None (холодный
+    расчёт, не разрешение): точный состав полей, rc ровно 1, stdout непустой,
+    stderr пустой."""
+    try:
+        record = json.loads(zapis)
+    except ValueError:
+        return None
+    if (isinstance(record, dict) and set(record) == {'rc', 'stdout', 'stderr'}
+            and type(record['rc']) is int and record['rc'] == 1
+            and isinstance(record['stdout'], str) and record['stdout']
+            and record['stderr'] == ''):
+        return subprocess.CompletedProcess([], 1, record['stdout'], '')
+    return None
 
 
 def sud_fields(text):
