@@ -277,3 +277,59 @@ check_sdacha --run, pre_critic и соседние батареи не запу�
 Сумма пяти режимов на 592.67 с ниже сохранённого замера 1408 с (вес 1410 с):
 роста относительно него не наблюдалось. Это замер текущей станции, не причинная
 оценка ускорения и не гарантия CI; реестры/веса не менялись.
+
+239 — честная модель historical-invalid по И3 контракта 245, база 1a59694e35706fc68b8e4d9a68b3525fe0a807de.
+Совместимость: R-0756 / contracts/245-odin-klass-dyry-sessii.md, таблица замены 239/1:41.
+cache_model.py сохраняет historical-invalid отдельно от положительного результата:
+ключ historical-invalid245:<контекстный ключ>, SHA-256 полного JSON-конверта
+{rc: 1, stdout: <непустая причина>, stderr: ""}; чтение восстанавливает ровно rc1.
+Повреждение конверта/дайджеста требует холодного расчёта. Исходный ключ, положительные
+записи и живые решения не менялись; rc2/сигнал/timeout и rc1 с stderr не сохраняются.
+Production scripts/, frozen-контракт и source.json не меняются.
+Н-39: build.MUTATIONS добавляет invalid-not-cached → invalid-map / INVALID_NOT_CACHED,
+честный сосед warm-read; прежние мутации и их различающие ветви сохранены.
+
+База приёмки обновлена по /tmp/dev-harness-verify/orch/ANSWER-239m.txt:
+impl245b.bundle, impl245=4d61a8395, поверх неё только авторская дельта 239.
+Миграция invalid-map в probe.py уже принадлежит базе Implementer245g;
+добавочная авторская правка probe.py лишь отдаёт выбор scratch стандартному tempfile
+(TMPDIR), вместо жёсткого ROOT/tmp. Frozen-контракт не переписывается.
+
+Все команды ниже выполнены последовательно с
+TMPDIR=/tmp/dev-harness-verify/Architect239m/tmp (вне копии).
+B = bash fixtures/workshop_project/kesh_karty_239/red_kesh_karty_239.sh
+COMMAND: B --model
+КЛЕТКИ 16 КРАСНЫХ 0
+CASE invalid-map ok {"cold": 2, "second": 0}
+TIMING model seconds=259.64 rc=0
+COMMAND: B --stabs
+КЛЕТКИ 16 КРАСНЫХ 0
+POIMAN invalid-not-cached invalid-map INVALID_NOT_CACHED
+NEIGHBOR invalid-not-cached warm-read ok
+МУТАЦИИ 9 СВЯЗИ 13 ЖИВЫХ 0
+TIMING stabs seconds=811.04 rc=0
+Каждая прежняя мутация поймана своей точной причиной; все честные соседи зелёные.
+COMMAND: B --catalog
+КЛЕТКИ 16 МУТАЦИИ 9 СВЯЗИ 13
+TIMING catalog seconds=0.10 rc=0
+COMMAND: VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck B --sintaksis
+СИНТАКСИС rc=0
+TIMING sintaksis seconds=0.21 rc=0
+COMMAND: B --repo .
+КЛЕТКИ 16 КРАСНЫХ 0
+CASE invalid-map ok {"cold": 2, "second": 0}
+TIMING repo seconds=485.30 rc=0
+Во всех трёх полных честных прогонах tree/history/object/map/grammar требуют cold=2,
+warm=0, ledger перечитывается; empty/truncated/deleted/unreadable дают cold=2.
+
+Исторический red-before: scripts/registry/config оригинальной базы 1a59694e3
+распакованы git archive в /tmp/dev-harness-verify/Architect239m/tmp/production-1a59694e3;
+production кандидата не подменялся моделью и HEAD рабочей копии не переключался.
+COMMAND: B --repo /tmp/dev-harness-verify/Architect239m/tmp/production-1a59694e3
+CASE invalid-map KRASNO INVALID_NOT_CACHED parser_calls=1
+КЛЕТКИ 16 КРАСНЫХ 1
+TIMING historical-repo seconds=661.19 rc=1
+Остальные клетки честной старой production зелёные: точный различающий отказ, не rc2 среды.
+
+Не запускались pre_critic/check_sdacha, соседние батареи 245 и живой станционный --sudit.
+Журналы main не менялись (вне зоны 239); новых процессных наблюдений в этой пачке нет.

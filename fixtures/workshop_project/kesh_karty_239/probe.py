@@ -304,8 +304,7 @@ def main():
             return 0
         if not shutil.which('strace'):
             raise Infrastructure('STRACE_MISSING')
-        (ROOT / 'tmp').mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix='cache239-', dir=ROOT / 'tmp') as scratch:
+        with tempfile.TemporaryDirectory(prefix='cache239-') as scratch:
             base = Path(scratch)
             template = base / 'source'
             source(template, args.repo.resolve() if args.repo else None)

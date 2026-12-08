@@ -24,6 +24,8 @@ MUTATIONS = {
                   [('map-change', 'MAP_NOT_INVALIDATED'), ('grammar-change', 'MAP_NOT_INVALIDATED')], 'warm-read'),
     'no-write': ('if result.returncode == 0:', 'if False:', [('warm-read', 'CACHE_NOT_READ')], 'uncached-policy'),
     'no-read': ('if row is not None:', 'if False:', [('warm-read', 'CACHE_NOT_READ')], 'first-write'),
+    'invalid-not-cached': ("elif result.returncode == 1 and result.stdout and result.stderr == '':",
+                           'elif False:', [('invalid-map', 'INVALID_NOT_CACHED')], 'warm-read'),
     'accept-empty': ('if valid_entry(row[0], row[1]):', 'if True:',
                      [('cache-empty', 'CORRUPT_CACHE_ACCEPTED'),
                       ('cache-truncated', 'CORRUPT_CACHE_ACCEPTED')], 'warm-read'),
