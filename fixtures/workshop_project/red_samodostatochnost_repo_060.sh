@@ -143,6 +143,12 @@ exit 0
 EOF
 chmod +x "$SHIM8/omp"
 
+# 244: источник сева к7/к8 принадлежит toy-миру, не унаследованной станции.
+# Пустая установка конформна session-check и не требует файлов/uid хозяина.
+STATION="$WORK/station"
+mkdir -p "$STATION/.omp/profiles/dev/agent"
+touch "$STATION/.omp/profiles/dev/agent"/{config.yml,models.db,skill-descriptions.db,agent.db}
+
 # ── счётчики ──────────────────────────────────────────────────────────────────
 honest_total=0; honest_green=0; honest_fail=""
 hcell() { # hcell <имя> <функция>
@@ -292,7 +298,7 @@ EOF
   cat >"$layer/registry/harness-project.json" <<'EOF'
 {"schemaVersion":1,"version":"v10","projectId":"toy060","workspaceId":"ws060"}
 EOF
-  out="$(HARNESS_PROJECT_LAYER_ROOT="$layer" HARNESS_SCRATCH="$WORK/scratch" \
+  out="$(HARNESS_SESSION_HOME="$STATION" HARNESS_PROJECT_LAYER_ROOT="$layer" HARNESS_SCRATCH="$WORK/scratch" \
     bash "$ROOT/workshop" --probe "$toy7" 2>"$WORK/k7.err")"; rc=$?
   [ $rc -eq 0 ] || return 1
   printf '%s\n' "$out" | grep -Fxq "WORKFLOW: $toy7" || return 1
@@ -325,7 +331,7 @@ EOF
 {"schemaVersion":1,"version":"v10","projectId":"toy060l","workspaceId":"ws060l"}
 EOF
   rm -f "$WORK/k8.env"
-  out="$(env PATH="$SHIM8:$PATH" HARNESS_PROJECT_LAYER_ROOT="$layer8" \
+  out="$(env PATH="$SHIM8:$PATH" HARNESS_SESSION_HOME="$STATION" HARNESS_PROJECT_LAYER_ROOT="$layer8" \
     HARNESS_SCRATCH="$WORK/scratch8" ZAI_API_KEY=toy-key MINIMAX_API_KEY=toy-key \
     METERING_PROXY_TOKEN=toy-token SHIM_ENV="$WORK/k8.env" \
     bash "$ROOT/workshop" "$toy8" 2>"$WORK/k8.err")"; rc=$?
