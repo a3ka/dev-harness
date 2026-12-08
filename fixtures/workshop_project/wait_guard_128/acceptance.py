@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -19,11 +20,67 @@ DRAFT = str((HERE / 'CONTRACT-v2-draft.md').relative_to(ROOT))
 CONTRACT = 'contracts/128-wait-guard.md'
 
 
+def residual():
+    """О-1/О-1a после реализации: честные контроли и m1 на настоящем production."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env['PYTHONDONTWRITEBYTECODE'] = '1'
+    scratch = ROOT / 'tmp' / 'j'
+    scratch.mkdir(parents=True, exist_ok=True)
+    failures = 0
+    with (HERE / 'evidence.txt').open('a', encoding='utf-8') as report:
+        report.write('\nRESIDUAL_O1 ' + datetime.datetime.now(datetime.timezone.utc).isoformat() + '\n')
+
+        def run(name, command, expected):
+            nonlocal failures
+            p = subprocess.run(command, cwd=ROOT, env=env, text=True,
+                               capture_output=True, timeout=900)
+            record = (f'COMMAND {name} ' + ' '.join(map(str, command)) + '\n' +
+                      f'EXPECTED {expected} RC {p.returncode}\nSTDOUT\n{p.stdout}\nSTDERR\n{p.stderr}\n')
+            report.write(record)
+            report.flush()
+            print(record, end='', flush=True)
+            failures += p.returncode != expected
+            return p
+
+        for name, args in [('Candidate', ['--candidate', str(ROOT)]),
+                           ('Model', ['--model']), ('Stabs', ['--stabs']),
+                           ('Catalog', ['--catalog'])]:
+            run(name, B + args + ['--seed', '42'], 0)
+        with tempfile.TemporaryDirectory(prefix='m1-production-', dir=scratch) as parent:
+            clone = Path(parent) / 'repo'
+            cloned = run('Clone', ['git', 'clone', '--no-hardlinks', '--quiet', str(ROOT), str(clone)], 0)
+            if cloned.returncode:
+                return 2
+            guard = clone / '.omp/extensions/wait-guard.ts'
+            original = guard.read_text(encoding='utf-8')
+            read = '    const own = await readOwnRepo();\n'
+            tablo = '    const t = await readTablo();\n'
+            if original.count(read) != 1 or original.count(tablo) != 1:
+                raise ValueError('NOT_IMPLEMENTED: m1 production anchor')
+            expected_red = {'c10-tablo-net', 'c11-tablo-rc', 'c12-pustoj',
+                            'c13-bez-itoga', 'c14-zavis'}
+            guard.write_text(original.replace(read, '').replace(tablo, read + tablo), encoding='utf-8')
+            p = run('M1Production', B + ['--candidate', str(clone), '--seed', '42'], 1)
+            observed = {line.split()[1] for line in p.stdout.splitlines()
+                        if line.startswith('РАСХОЖДЕНИЕ ')}
+            exact = observed == {cid + ':0:origin-reads-0-fakt-1' for cid in expected_red}
+            record = f'M1_NAMED_RED expected={sorted(expected_red)} observed={sorted(observed)} exact={exact}\n'
+            report.write(record)
+            print(record, end='', flush=True)
+            failures += not exact
+            # Честная эквивалентная запись условия пригодности, не ослабление проверки.
+            guard.write_text(original.replace('if (!t.usable)', 'if (t.usable === false)'), encoding='utf-8')
+            run('EquivalentProduction', B + ['--candidate', str(clone), '--seed', '42'], 0)
+        report.write(f'RESIDUAL_FAILURES {failures}\n')
+    print('RESIDUAL_FAILURES', failures, flush=True)
+    return int(bool(failures))
+
+
 def main():
     scratch = ROOT / 'tmp' / 'j'
     scratch.mkdir(parents=True, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
-    env.update(TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1',
+    env.update(TMPDIR=os.environ.get('TMPDIR', tempfile.gettempdir()), PYTHONDONTWRITEBYTECODE='1',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
                SDACHA_TIMEOUT_SEK='900', SDACHA_BUDZHET_SEK='3000')
     commands = [
@@ -80,4 +137,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(residual() if sys.argv[1:] == ['--residual'] else main())

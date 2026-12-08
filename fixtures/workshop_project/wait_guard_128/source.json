@@ -15,6 +15,7 @@
         "BLOCK"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c02-bez-stoit",
@@ -23,6 +24,7 @@
         "PASS"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c03-molozhe",
@@ -31,6 +33,7 @@
         "PASS"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c04-granica",
@@ -39,6 +42,7 @@
         "BLOCK"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c05-zhdet-ci",
@@ -47,6 +51,7 @@
         "PASS"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c06-potok",
@@ -55,6 +60,7 @@
         "PASS"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     },
     {
       "id": "c08-porog-env",
@@ -86,6 +92,7 @@
         "BLOCK"
       ],
       "zapuskov": 22
+      ,"origin_reads": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
     },
     {
       "id": "c09-porog-nerazobran",
@@ -109,6 +116,7 @@
         " 9",
         "10000"
       ]
+      ,"origin_reads": [1, 1, 1, 1, 1, 1, 1]
     },
     {
       "id": "c10-tablo-net",
@@ -117,6 +125,7 @@
         "WARN_TABLO"
       ],
       "zapuskov": 0
+      ,"origin_reads": [0]
     },
     {
       "id": "c11-tablo-rc",
@@ -125,6 +134,7 @@
         "WARN_TABLO"
       ],
       "zapuskov": 1
+      ,"origin_reads": [0]
     },
     {
       "id": "c12-pustoj",
@@ -133,6 +143,7 @@
         "WARN_TABLO"
       ],
       "zapuskov": 1
+      ,"origin_reads": [0]
     },
     {
       "id": "c13-bez-itoga",
@@ -141,6 +152,7 @@
         "WARN_TABLO"
       ],
       "zapuskov": 1
+      ,"origin_reads": [0]
     },
     {
       "id": "c14-zavis",
@@ -150,6 +162,7 @@
       ],
       "zapuskov": 1,
       "max_ms": 30000
+      ,"origin_reads": [0]
     },
     {
       "id": "c15-subagent",
@@ -158,6 +171,7 @@
         "PASS"
       ],
       "zapuskov": 0
+      ,"origin_reads": [0]
     },
     {
       "id": "c17-neopoznana",
@@ -168,6 +182,7 @@
         "WARN_SESSION"
       ],
       "zapuskov": 0
+      ,"origin_reads": [0, 0, 0]
     },
     {
       "id": "c18-drugoj-instrument",
@@ -176,6 +191,7 @@
         "PASS"
       ],
       "zapuskov": 0
+      ,"origin_reads": [0]
     },
     {
       "id": "c19-cikl",
@@ -186,6 +202,7 @@
         "PASS"
       ],
       "zapuskov": 3
+      ,"origin_reads": [1, 1, 1]
     },
     {
       "id": "c20-ustanovka",
@@ -194,19 +211,20 @@
         "BLOCK"
       ],
       "zapuskov": 1
+      ,"origin_reads": [1]
     }
     ,
-    {"id":"c21-pr-chuzhoj","intent":"чужой PR в 7, 8, 9 мин: каждый wait проходит, несмотря на итог табло и origin проекта","want":["PASS","PASS","PASS"],"zapuskov":3},
-    {"id":"c22-pr-svoj","intent":"свой PR в 7, 8, 9 мин: проход, блок ровно порога, блок старше порога","want":["PASS","BLOCK","BLOCK"],"zapuskov":3},
-    {"id":"c23-pr-smes","intent":"смесь своих предметной/PR и чужих PR: перечень и счёт только своих, порядок табло сохранён","want":["BLOCK"],"zapuskov":1},
-    {"id":"c24-pr-nerazobran","intent":"неконформные PR-токены у порога: fail-closed с PR_REPO_UNPARSEABLE на каждом вызове","want":["BLOCK","BLOCK","BLOCK","BLOCK"],"zapuskov":4},
-    {"id":"c25-origin-neizvesten","intent":"origin отсутствует/битый/не GitHub: устаревший PR блокирует с REPO_UNKNOWN","want":["BLOCK","BLOCK","BLOCK"],"zapuskov":3},
-    {"id":"c26-predmet-bez-origin","intent":"предметная строка своя без origin, без причины неопознанного PR","want":["BLOCK"],"zapuskov":1},
-    {"id":"c27-pr-podstroka","intent":"префикс, суффикс и другой регистр своего имени не делают чужой PR своим","want":["PASS","PASS","PASS"],"zapuskov":3},
-    {"id":"c28-origin-formy","intent":"GitHub https, ssh URL и scp origin, с .git и без него: свой PR блокирует; имя от seed, не dev-harness","want":["BLOCK","BLOCK","BLOCK","BLOCK","BLOCK","BLOCK"],"zapuskov":6},
-    {"id":"c29-origin-ustanovki","intent":"origin cwd называет другой repo: свой PR определяется origin установки, не cwd/env","want":["BLOCK"],"zapuskov":1},
-    {"id":"c30-origin-svezhij","intent":"три wait на одном табло после смены origin: блок, проход, блок; identity не залипает","want":["BLOCK","PASS","BLOCK"],"zapuskov":3},
-    {"id":"c31-pr-nerazobran-molodoj","intent":"неразбираемый PR моложе порога и без origin: проход, fail-closed не отменяет порог","want":["PASS"],"zapuskov":1}
+    {"id":"c21-pr-chuzhoj","intent":"чужой PR в 7, 8, 9 мин: каждый wait проходит, несмотря на итог табло и origin проекта","want":["PASS","PASS","PASS"],"zapuskov":3,"origin_reads":[1,1,1]},
+    {"id":"c22-pr-svoj","intent":"свой PR в 7, 8, 9 мин: проход, блок ровно порога, блок старше порога","want":["PASS","BLOCK","BLOCK"],"zapuskov":3,"origin_reads":[1,1,1]},
+    {"id":"c23-pr-smes","intent":"смесь своих предметной/PR и чужих PR: перечень и счёт только своих, порядок табло сохранён","want":["BLOCK"],"zapuskov":1,"origin_reads":[1]},
+    {"id":"c24-pr-nerazobran","intent":"неконформные PR-токены у порога: fail-closed с PR_REPO_UNPARSEABLE на каждом вызове","want":["BLOCK","BLOCK","BLOCK","BLOCK"],"zapuskov":4,"origin_reads":[1,1,1,1]},
+    {"id":"c25-origin-neizvesten","intent":"origin отсутствует/битый/не GitHub: устаревший PR блокирует с REPO_UNKNOWN","want":["BLOCK","BLOCK","BLOCK"],"zapuskov":3,"origin_reads":[1,1,1]},
+    {"id":"c26-predmet-bez-origin","intent":"предметная строка своя без origin, без причины неопознанного PR","want":["BLOCK"],"zapuskov":1,"origin_reads":[1]},
+    {"id":"c27-pr-podstroka","intent":"префикс, суффикс и другой регистр своего имени не делают чужой PR своим","want":["PASS","PASS","PASS"],"zapuskov":3,"origin_reads":[1,1,1]},
+    {"id":"c28-origin-formy","intent":"GitHub https, ssh URL и scp origin, с .git и без него: свой PR блокирует; имя от seed, не dev-harness","want":["BLOCK","BLOCK","BLOCK","BLOCK","BLOCK","BLOCK"],"zapuskov":6,"origin_reads":[1,1,1,1,1,1]},
+    {"id":"c29-origin-ustanovki","intent":"origin cwd называет другой repo: свой PR определяется origin установки, не cwd/env","want":["BLOCK"],"zapuskov":1,"origin_reads":[1]},
+    {"id":"c30-origin-svezhij","intent":"три wait на одном табло после смены origin: блок, проход, блок; identity не залипает","want":["BLOCK","PASS","BLOCK"],"zapuskov":3,"origin_reads":[1,1,1]},
+    {"id":"c31-pr-nerazobran-molodoj","intent":"неразбираемый PR моложе порога и без origin: проход, fail-closed не отменяет порог","want":["PASS"],"zapuskov":1,"origin_reads":[1]}
   ],
   "stubs": [
     {
@@ -561,5 +579,11 @@
     {"id":"pr-fail-open","cell":"c24-pr-nerazobran","neighbor":"c22-pr-svoj","defect":"неразбираемый PR молча пропускается","subst":[["  if (!pr || pr[1] === '.' || pr[1] === '..') return 'PR_REPO_UNPARSEABLE';\n","  if (!pr || pr[1] === '.' || pr[1] === '..') return null;\n"]]},
     {"id":"origin-iz-cwd","cell":"c29-origin-ustanovki","neighbor":"c26-predmet-bez-origin","defect":"origin читается в cwd проекта","subst":[["['-C', INSTALL, 'remote', 'get-url', 'origin']","['-C', process.cwd(), 'remote', 'get-url', 'origin']"]]},
     {"id":"origin-zashit","cell":"c28-origin-formy","neighbor":"c26-predmet-bez-origin","defect":"свой repo зашит dev-harness вместо origin","subst":[["      resolve(m && m[1] !== '.' && m[1] !== '..' ? m[1] : null);\n","      resolve('dev-harness');\n"]]}
+    ,
+    {"id":"m1-origin-do-tablo-net","cell":"c10-tablo-net","neighbor":"c22-pr-svoj","red_suffix":":origin-reads-0-fakt-1","defect":"m1: origin читается до проверки отсутствующего табло","subst":[["      const t = await runTablo();\n","      const own = await ownRepo();\n      const t = await runTablo();\n"],["      return judgeTablo(t.stdout, threshold(), await ownRepo());\n","      return judgeTablo(t.stdout, threshold(), own);\n"]]},
+    {"id":"m1-origin-do-tablo-rc","cell":"c11-tablo-rc","neighbor":"c22-pr-svoj","red_suffix":":origin-reads-0-fakt-1","defect":"m1: origin читается до проверки отказа табло rc1","subst":[["      const t = await runTablo();\n","      const own = await ownRepo();\n      const t = await runTablo();\n"],["      return judgeTablo(t.stdout, threshold(), await ownRepo());\n","      return judgeTablo(t.stdout, threshold(), own);\n"]]},
+    {"id":"m1-origin-do-tablo-pustoj","cell":"c12-pustoj","neighbor":"c22-pr-svoj","red_suffix":":origin-reads-0-fakt-1","defect":"m1: origin читается до проверки пустого табло","subst":[["      const t = await runTablo();\n","      const own = await ownRepo();\n      const t = await runTablo();\n"],["      return judgeTablo(t.stdout, threshold(), await ownRepo());\n","      return judgeTablo(t.stdout, threshold(), own);\n"]]},
+    {"id":"m1-origin-do-tablo-itog","cell":"c13-bez-itoga","neighbor":"c22-pr-svoj","red_suffix":":origin-reads-0-fakt-1","defect":"m1: origin читается до проверки оборванного табло","subst":[["      const t = await runTablo();\n","      const own = await ownRepo();\n      const t = await runTablo();\n"],["      return judgeTablo(t.stdout, threshold(), await ownRepo());\n","      return judgeTablo(t.stdout, threshold(), own);\n"]]},
+    {"id":"m1-origin-do-tablo-timeout","cell":"c14-zavis","neighbor":"c22-pr-svoj","red_suffix":":origin-reads-0-fakt-1","defect":"m1: origin читается до таймаута табло","subst":[["      const t = await runTablo();\n","      const own = await ownRepo();\n      const t = await runTablo();\n"],["      return judgeTablo(t.stdout, threshold(), await ownRepo());\n","      return judgeTablo(t.stdout, threshold(), own);\n"]]}
   ]
 }

@@ -318,9 +318,17 @@ sys.stderr.write(SPEC['stderr'])
 sys.exit(SPEC['rc'])
 '''
 
+# Прозрачный свидетель: журнал argv вне субъекта, затем настоящий Git, не его двойник.
+GIT_WITNESS = '''#!{python}
+import json, os, sys
+with open({log!r}, 'a', encoding='utf-8') as journal:
+    journal.write(json.dumps(sys.argv[1:]) + '\\n')
+os.execv('/usr/bin/git', ['/usr/bin/git', *sys.argv[1:]])
+'''
+
 DRIVER = r'''
 import { pathToFileURL } from 'node:url';
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const [guard, specFile] = process.argv.slice(2);
 const spec = JSON.parse(readFileSync(specFile, 'utf8'));
@@ -352,6 +360,7 @@ for (const [i, c] of spec.calls.entries()) {
   else if (c.ctx === 'undefined') ctx = { cwd: spec.cwd, hasUI: true, sessionManager: { getSessionFile: () => undefined, getSessionId: () => 'sid-128' } };
   else ctx = { cwd: spec.cwd, hasUI: true, sessionManager: { getSessionFile: () => c.session, getSessionId: () => 'sid-128' } };
   const event = { type: 'tool_call', toolName: c.tool, toolCallId: `call-${i}`, input: {} };
+  if (spec.gitLog) appendFileSync(spec.gitLog, JSON.stringify({ call: i }) + '\n');
   const t0 = Date.now();
   const r = { block: false, reason: null, context: [], threw: null, timeout: false, ms: 0 };
   for (const h of handlers) {
@@ -400,8 +409,17 @@ def run_cell(cid, subject_text, seed):
         proj = os.path.join(w, 'proj')
         for d in (inst_ext, inst_tab, proj):
             os.makedirs(d)
+        git_log = os.path.join(w, 'git_calls.jsonl')
+        witness_bin = os.path.join(w, 'bin')
+        os.makedirs(witness_bin)
+        witness = os.path.join(witness_bin, 'git')
+        open(witness, 'w', encoding='utf-8').write(
+            GIT_WITNESS.format(python=sys.executable, log=git_log))
+        os.chmod(witness, 0o755)
+        witness_path = witness_bin + os.pathsep + os.environ.get('PATH', os.defpath)
         git_env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
         git_env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+        git_env['PATH'] = witness_path
         for repo in (os.path.join(w, 'inst'), proj):
             subprocess.run(['git', '-C', repo, 'init', '-q'], env=git_env, check=True, capture_output=True)
         subprocess.run(['git', '-C', proj, 'config', '--local', 'remote.origin.url', calls[0]['project_origin']],
@@ -415,6 +433,7 @@ def run_cell(cid, subject_text, seed):
             open(os.path.join(dd, 'orch-tablo'), 'w', encoding='utf-8').write(
                 TABLO_TPL.format(spec=json.dumps(out_spec(decoy)), log=os.path.join(w, 'decoy_calls.log')))
         spec = {'cwd': proj, 'install': os.path.join(w, 'inst'), 'tabloPath': os.path.join(inst_tab, 'orch-tablo'), 'calls': []}
+        spec['gitLog'] = git_log
         for c in calls:
             t = c['tablo']
             script = None if t['kind'] == 'absent' else TABLO_TPL.format(
@@ -426,6 +445,7 @@ def run_cell(cid, subject_text, seed):
         open(drv, 'w', encoding='utf-8').write(DRIVER)
         env = {k: v for k, v in os.environ.items() if k != 'WAIT_GUARD_MIN' and not k.startswith('GIT_')}
         env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+        env['PATH'] = witness_path
         env['PYTHONDONTWRITEBYTECODE'] = '1'
         p = subprocess.run(['node', '--no-warnings', drv, guard, sf], capture_output=True, text=True, env=env, timeout=600)
         try:
@@ -438,6 +458,24 @@ def run_cell(cid, subject_text, seed):
         want = cell['want']
         if len(out['calls']) != len(want):
             return [f'{cid}:vyzovov-{len(want)}-fakt-{len(out["calls"])}']
+        # Ожидания origin_reads — литералы source.json, загруженные ДО субъекта.
+        # Журнал читается самим проверяющим; результат субъекта не свидетель Git.
+        records = [json.loads(line) for line in open(git_log, encoding='utf-8')]
+        setup = [['-C', repo, 'init', '-q'] for repo in (spec['install'], proj)]
+        setup.append(['-C', proj, 'config', '--local', 'remote.origin.url', calls[0]['project_origin']])
+        if records[:3] != setup:
+            raise ValueError('GIT_WITNESS_MISSING: init/config настоящих Git-миров')
+        reads, current = [0] * len(want), None
+        for record in records[3:]:
+            if isinstance(record, dict):
+                current = record['call']
+            elif record[-3:] == ['remote', 'get-url', 'origin']:
+                if current is None:
+                    raise ValueError('GIT_WITNESS_UNSCOPED: origin до первого tool_call')
+                reads[current] += 1
+        for i, (expected, observed) in enumerate(zip(cell['origin_reads'], reads)):
+            if expected != observed:
+                bad.append(f'{cid}:{i}:origin-reads-{expected}-fakt-{observed}')
         for i, (c, r, wnt) in enumerate(zip(calls, out['calls'], want)):
             fact = classify(r)
             if fact != wnt:
@@ -509,7 +547,8 @@ def run_stubs(only, seed):
             neighbor = run_cell(s['neighbor'], texts[s['id']], seed)
             # Краснота — именно предметный исход/счёт/перечень в назначенной клетке,
             # а не ошибка импорта/драйвера; сосед на том же мутанте остаётся зелёным.
-            named = any(':ozhidalsya-' in b or b.endswith(':zagolovok') or b.endswith(':perechen') for b in bad)
+            named = (any(b.endswith(s['red_suffix']) for b in bad) if 'red_suffix' in s else
+                     any(':ozhidalsya-' in b or b.endswith(':zagolovok') or b.endswith(':perechen') for b in bad))
             print(f'STAB {s["id"]} NAMED_RED {named} HONEST_NEIGHBOR {not neighbor}')
             if neighbor or not named:
                 print(f'НЕ ПОЙМАН {s["id"]}: сосед={neighbor}, адресное={bad}')
@@ -793,6 +832,9 @@ def main(argv):
         if any(o not in SRC['outcomes'] for o in c['want']):
             print(f'ОТКАЗ: клетка {c["id"]}: исход вне алфавита', file=sys.stderr)
             return 2
+        if (len(c.get('origin_reads', [])) != len(c['want']) or
+                any(type(n) is not int or n not in (0, 1) for n in c['origin_reads'])):
+            raise ValueError('INVALID_ORIGIN_READS ' + c['id'])
     for s in SRC['stubs']:
         if s['cell'] not in SRC_CELLS:
             print(f'ОТКАЗ: стаб {s["id"]}: нет клетки {s["cell"]}', file=sys.stderr)
@@ -831,7 +873,7 @@ def catalog():
         make_stub(model, s)
     print(f'CELLS {len(cells)} STABS {len(stubs)}')
     for c in SRC['cells']:
-        print('CELL', c['id'], 'CALLS', len(c['want']))
+        print('CELL', c['id'], 'CALLS', len(c['want']), 'ORIGIN_READS', c['origin_reads'])
     for s in SRC['stubs']:
         print('STAB', s['id'], 'RED', s['cell'], 'NEIGHBOR', s.get('neighbor', 'honest-model-same-cell'))
     for name in ('source.json', 'model/wait-guard.ts', 'wait_guard_128.py', 'red_wait_guard_128.sh'):
