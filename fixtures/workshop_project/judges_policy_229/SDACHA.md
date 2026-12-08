@@ -1,5 +1,7 @@
 # СДАЧА 229 v3 — однократный адресный технический допуск
 
+Фактические результаты и границы сверки кандидата: fixtures/workshop_project/judges_policy_229/EVIDENCE-v3.md.
+
 Основание: R-0780/V-0339, 08.12.2026; арбитраж 090 на 6f8b0c552 прочитан полностью. Эта пачка меняет только контракт и его семью, не production, общий config, роли, CI или живой учёт. Прежние Г-1…Г-9 и их клетки сохранены. Колонки дверей — проверяемые утверждения о rc; фактическое исполнение подтверждает check_sdacha --run, сырые команды/rc передаются отдельно на SHA кандидата.
 
 ## Существующее и выбор
@@ -14,18 +16,18 @@
 
 - Model · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs · 0 · 0
-- Production-red-v3 · python3 fixtures/workshop_project/judges_policy_229/production_red_v3.py · 0 · 0
+- Production-red-v3 · fixtures/workshop_project/judges_policy_229/production_red_v3.py · 0 · 0
 - Catalog · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --sintaksis · 0 · 0
-- Context · python3 fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
+- Context · fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/229-g1-g9-judges-policy.md · 0 · 0
 - Spec-ready · bash scripts/check_spec_ready.sh . contracts/229-g1-g9-judges-policy.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - Provodka · bash scripts/check_provodka.sh . contracts/229-g1-g9-judges-policy.md · 0 · 0
-- Profile-seed · python3 fixtures/workshop_project/judges_policy_229/profile_seed_229f.py · 0 · 0
+- Profile-seed · fixtures/workshop_project/judges_policy_229/profile_seed_229f.py · 0 · 0
 - Consumers · bash scripts/check_consumers.sh . contracts/229-g1-g9-judges-policy.md · 0 · 0
 
-Production-red-v3 — только приёмка ДО реализации: требует rc 1 настоящего полного W --repo . и точного множества новых положительных красных клеток, не подавляет произвольные падения. После реализации потребитель — W --repo . с rc 0; этот предреализационный адаптер не является rollout-гейтом.
+Production-red-v3 — только приёмка ДО реализации: требует rc 1 настоящего полного W --repo . и точного множества новых красных клеток, не подавляет произвольные падения. После реализации потребитель — W --repo . с rc 0; этот предреализационный адаптер не является rollout-гейтом. Предреализационная краснота включает отсутствие технического допуска и прежнее принятие технической SANKCIJA как содержательного D11-разрешения; новые инварианты не ослаблены.
 
 ## Карта классов
 
@@ -51,11 +53,13 @@ Production-red-v3 — только приёмка ДО реализации: т�
 
 ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/critic/contracts-229-v2.md
 
-- К-03 · канон/инструмент · python3 fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
-- К-08 · клетка · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs · 0 · 0
+- К-03 · канон/инструмент · fixtures/workshop_project/judges_policy_229/context.py · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model --case grant-replayed-row · 0 · 0
 
 Это новый v3 по слову владельца, не исправление блоков accept v2. Новые адресные мутации реализованы кодом build.py; связи и хеши генерирует source.json. Старые клетки не ослаблены. Модель не предназначена для переноса целиком поверх production: реализатор меняет только accounting и исключение технического kind из D11. Живую запись допуска 090 и rollout исполняет orchestrator после заморозки/реализации, не эта копия.
 
 ## Процессное наблюдение
 
 Без А-номера: общий журнал пишется только в main, вне зоны этой ветки. Выбор канала подлинности нельзя заменить Git-author или словами в reason: учёт доступен тому же uid, а имя автора подделывается git -c. Цена ошибки — самодельный допуск через технический предел. Источник — арбитраж 090 §4 и исследование rounds/SANKCIJA. Класс — конструкция доверия. Закрыто разделением защищённой публикации и cognitive-only сверки исходного слова; криптографическое отделение издателя от uid не обещается.
+
+Наблюдённый дефект процедуры: первый check_sdacha отверг команды с префиксом python3 до исполнения: алфавит двери допускает только bash <файл> либо непосредственно исполняемый <файл>. Закрыто прямыми shebang-командами, без правки общей двери. Второй запуск исполнил честную модель и весь stab-пак зелёными, затем обнаружил неточность предреализационного census: существующая D11 читает любой kind SANKCIJA, поэтому до реализации красна также новая негативная клетка содержательного повтора. Сырой --repo прогон установил точное множество; адаптер исправлен без изменения клетки/модели/инварианта. Цена — дополнительный полный production-прогон, поскольку check_sdacha выбрасывает stdout/stderr листовых команд и оставляет только несовпадение rc. Ловец — явное сохранение сырого предметного прогона в evidence перед общей дверью; общий журнал main оставлен orchestrator.

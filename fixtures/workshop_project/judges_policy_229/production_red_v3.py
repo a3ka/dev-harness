@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-implementation acceptance: production is red only on new grant positives.
+"""Pre-implementation acceptance: production is red only on new grant cells.
 
 This is not the post-implementation runner: after cutover use W --repo . directly.
 """
@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 EXPECTED = {'grant-interruption', 'grant-environment', 'grant-stop',
-            'grant-second-use', 'grant-replayed-row', 'grant-future-refs'}
+            'grant-second-use', 'grant-replayed-row', 'grant-future-refs', 'grant-content-repeat'}
 
 def main():
     result = subprocess.run(['bash', 'fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh',
