@@ -32,9 +32,13 @@
 // прошёл — вызова двери нет (семантика 104 переносится дословно и не
 // ослабляется). Дверь — scripts/zamok_predmeta.sh рядом с расширением (пин по
 // расположению, НЕ env); вся логика предмета (замок, единый учёт, порядок
-// судейства) живёт в двери, расширение только вызывает её и разбирает код
-// возврата: rc 0 — пропуск, rc 1 — именованный отказ двери (первая строка
-// stderr), rc 2 — «страж замка сломан» (fail-closed).
+// судейства) живёт в двери, расширение только вызывает её
+// АСИНХРОННО (контракт 245: event-loop не блокируется, бюджет ожидания
+// 1800 с, по исчерпании — группа TERM→KILL и блок) и разбирает код возврата:
+// rc 0 — пропуск, rc 1/2 — блок с первой самостоятельной терминальной строкой
+// stderr (`ОТКАЗ: `/`NOT_IMPLEMENTED: `, не предшествующее предупреждение);
+// нет терминальной строки, процесс не исполнился, сигнал — «страж замка
+// сломан» (fail-closed).
 //
 // ИЗОЛЯЦИЯ РАБОЧЕГО (контракт 199, инвариант 1) — слой нормализации item:
 // событие двери несёт items {agent, name, task, isolated}; флаг изоляции
@@ -82,7 +86,7 @@
 // алфавита 104 остаётся в силе. Без этой оговорки `bash fixtures/_krasnye_104.sh`
 // → rc 1 (красны red_huk_task_spavna и red_huk_alfavit_ustanovki).
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -444,13 +448,117 @@ function firstLine(text: string): string {
   return '';
 }
 
+// [245, И4/И5] Бюджет ожидания двери --sudit. Общий предел 1800 с (покрывает
+// предъявленный холодный прогрев карты 1226 с; бюджет одной карты — 1500 с в
+// lib_klass_nahodki.py). Шов ODIN_KLASS_SPAWN_TIMEOUT_MS ТОЛЬКО СНИЖАЕТ бюджет:
+// десятичное целое 100…1800000; любое иное значение — fail-closed
+// ODIN_KLASS_TIMEOUT_CONFIG, не бесконечность и не пропуск.
+const SPAWN_BUDGET_MS = 1800000;
+const SPAWN_BUDGET_MIN_MS = 100;
+const SPAWN_KILL_GRACE_MS = 1000;
+const SPAWN_REAP_WAIT_MS = 2000;
+
+function spawnBudget(): number | null {
+  const raw = process.env.ODIN_KLASS_SPAWN_TIMEOUT_MS;
+  if (raw === undefined) return SPAWN_BUDGET_MS;
+  if (!/^[0-9]+$/.test(raw)) return null;
+  const ms = Number(raw);
+  return ms >= SPAWN_BUDGET_MIN_MS && ms <= SPAWN_BUDGET_MS ? ms : null;
+}
+
+// Причина отказа двери (контракт 245, И4): первая САМОСТОЯТЕЛЬНАЯ терминальная
+// строка stderr — `ОТКАЗ: ` либо `NOT_IMPLEMENTED: `. Предшествующее
+// ПРЕДУПРЕЖДЕНИЕ (например, о пропущенной исторической карте) причиной отказа
+// не является и её не маскирует. Прежняя семантика сохранена для дверей без
+// префикса (прежнее «первая непустая строка», батарея 157): при отсутствии
+// терминальной строки причиной служит первая непустая строка, НЕ являющаяся
+// предупреждением; ни её, ни иной — пустая причина, и вызывающий закрывает
+// допуск именованным ZAMOK_BROKEN.
+function terminalReason(text: string): string {
+  let other = '';
+  for (const line of text.split('\n')) {
+    const t = line.trim();
+    if (t.startsWith('ОТКАЗ: ') || t.startsWith('NOT_IMPLEMENTED: ')) return t;
+    if (other === '' && t.length > 0 && !t.startsWith('ПРЕДУПРЕЖДЕНИЕ: ')) other = t;
+  }
+  return other;
+}
+
+// Асинхронный вызов двери предмета: дочерний процесс — в своей группе, ожидание
+// ограничено, по исчерпании бюджета вся группа TERM → KILL (ни отложенного
+// START, ни живого внука после возврата). Результат rc 0 — пропуск; rc 1/2 —
+// блок с терминальной причиной; нет терминальной строки / процесс не исполнился
+// / сигнал — именованный fail-closed. Promise никогда не отклоняется.
+function judgeAsync(args: string[]): Promise<Block | undefined> {
+  const budget = spawnBudget();
+  if (budget === null) {
+    return Promise.resolve({ block: true, reason: 'NOT_IMPLEMENTED: ODIN_KLASS_TIMEOUT_CONFIG' });
+  }
+  const { promise, resolve } = Promise.withResolvers<Block | undefined>();
+  let settled = false;
+  let timedOut = false;
+  let stderr = '';
+  let killer: NodeJS.Timeout | undefined;
+  let reaper: NodeJS.Timeout | undefined;
+  const finish = (value: Block | undefined): void => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    clearTimeout(killer);
+    clearTimeout(reaper);
+    resolve(value);
+  };
+  const child = spawn('bash', args, { detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+  const killGroup = (signal: NodeJS.Signals): void => {
+    try {
+      if (child.pid !== undefined) process.kill(-child.pid, signal);
+    } catch {
+      /* группа уже завершена */
+    }
+  };
+  child.stdout?.resume();
+  child.stderr?.setEncoding('utf8');
+  child.stderr?.on('data', (data: string) => {
+    stderr += data;
+  });
+  child.on('error', () => finish({ block: true, reason: `${ZAMOK_BROKEN}: дверь не исполнена` }));
+  const timer = setTimeout(() => {
+    timedOut = true;
+    killGroup('SIGTERM');
+    killer = setTimeout(() => {
+      killGroup('SIGKILL');
+      // Трубы удерживает чужой потомок вне группы — не ждём их бесконечно.
+      reaper = setTimeout(
+        () => finish({ block: true, reason: 'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT' }),
+        SPAWN_REAP_WAIT_MS,
+      );
+    }, SPAWN_KILL_GRACE_MS);
+  }, budget);
+  child.on('close', (status: number | null, signal: NodeJS.Signals | null) => {
+    if (timedOut) {
+      // Добить группу, даже если лидер уже вышел: ни живого внука после возврата.
+      killGroup('SIGKILL');
+      finish({ block: true, reason: 'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT' });
+    } else if (status === 0 && signal === null) {
+      finish(undefined);
+    } else if (status === null || signal !== null) {
+      finish({ block: true, reason: `${ZAMOK_BROKEN}: дверь не исполнена` });
+    } else if (status === 1 || status === 2) {
+      finish({ block: true, reason: terminalReason(stderr) || ZAMOK_BROKEN });
+    } else {
+      finish({ block: true, reason: ZAMOK_BROKEN });
+    }
+  });
+  return promise;
+}
+
 type PiLike = { on?: (name: string, handler: (...args: unknown[]) => unknown) => unknown };
 
 export default function register(pi: unknown): void {
   if (!isObject(pi)) return;
   const p = pi as PiLike;
   if (typeof p.on !== 'function') return;
-  p.on('tool_call', (call: unknown, ctx: unknown): Block | undefined => {
+  p.on('tool_call', (call: unknown, ctx: unknown): Block | undefined | Promise<Block | undefined> => {
     try {
       if (!isObject(call)) return undefined;
       // Хук не вмешивается в чужие инструменты: судится только task.
@@ -550,17 +658,22 @@ export default function register(pi: unknown): void {
         roots.sost,
         `.zamok140-event-${process.pid}-${Math.random().toString(36).slice(2)}.json`,
       );
-      try {
-        // Каталог состояния замка создаёт РАСШИРЕНИЕ — оно и есть писатель
-        // состояния (Н-85/Н-212: сессия вне null-allowlist на диск не пишет).
-        // Дверь требует существующий --sostojanie (иначе rc 2 «состояния нет»),
-        // а на живой станции каталога ещё нет — значит, его создаёт тот, кто
-        // состоянием владеет.
-        mkdirSync(join(roots.sost, 'zamok'), { recursive: true });
-        writeFileSync(eventFile, JSON.stringify({ tasks: taskItems(call.input) }), 'utf8');
-        const r = spawnSync(
-          'bash',
-          [
+      // [245, И4/И5] Тяжёлая дверь (class-check при холодной карте — минуты)
+      // ждётся АСИНХРОННО: event-loop TUI не блокируется, а допуск task
+      // выдаётся только по завершении двери (optimistic pass запрещён). Все
+      // исходы — внутри async-обёртки: event-файл убирается всегда, сбой
+      // записи/каталога — прежний BROKEN, а не отклонённый Promise.
+      return (async (): Promise<Block | undefined> => {
+        try {
+          // Каталог состояния замка создаёт РАСШИРЕНИЕ — оно и есть писатель
+          // состояния (Н-85/Н-212: сессия вне null-allowlist на диск не пишет).
+          // Дверь требует существующий --sostojanie (иначе rc 2 «состояния нет»),
+          // а на живой станции каталога ещё нет — значит, его создаёт тот, кто
+          // состоянием владеет.
+          mkdirSync(join(roots.sost, 'zamok'), { recursive: true });
+          writeFileSync(eventFile, JSON.stringify({ tasks: taskItems(call.input) }), 'utf8');
+          // Дверь вызывается РОВНО ОДИН раз, с прежними аргументами и корнями.
+          return await judgeAsync([
             DOOR_PATH,
             '--sudit',
             '--sostojanie',
@@ -570,27 +683,13 @@ export default function register(pi: unknown): void {
             '--repo',
             process.cwd(),
             eventFile,
-          ],
-          { encoding: 'utf8' },
-        );
-        if (r.error !== undefined || r.signal !== null || r.status === null) {
-          return { block: true, reason: `${ZAMOK_BROKEN}: дверь не исполнена` };
+          ]);
+        } catch {
+          return { block: true, reason: BROKEN };
+        } finally {
+          rmSync(eventFile, { force: true });
         }
-        if (r.status === 0) return undefined;
-        if (r.status === 1) {
-          const prichina = firstLine(r.stderr ?? '');
-          return {
-            block: true,
-            reason:
-              prichina.length > 0
-                ? prichina
-                : `${ZAMOK_BROKEN}: дверь отказала без причины`,
-          };
-        }
-        return { block: true, reason: ZAMOK_BROKEN };
-      } finally {
-        rmSync(eventFile, { force: true });
-      }
+      })();
       // [ZAMOK140] конец блока вызова двери
     } catch {
       return { block: true, reason: BROKEN };

@@ -163,8 +163,13 @@ def cell(template, name, base):
         first, a = call(installation, repo, state, journals, base, obj, helper='cache')
         second, b = call(installation, repo, state, journals, base, obj, helper='cache')
         policy(first, invalid=warning); policy(second, invalid=warning)
-        if a < 2 or b < 1:
-            raise Red('FAILURE_CACHED')
+        # 245 И3 (замена обещания 239 И4, слово R-0756): удостоверенный
+        # historical-invalid кешируется отдельной negative-записью — второй вызов
+        # тот же результат и то же предупреждение, но без повторного parser exec.
+        if a < 2:
+            raise Red('COLD_NOT_CHECKED', str(a))
+        if b != 0:
+            raise Red('INVALID_NOT_CACHED', f'parser_calls={b}')
         return {'cold': a, 'second': b}
     first, a = call(installation, repo, state, journals, base, obj)
     policy(first)

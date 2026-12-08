@@ -166,14 +166,18 @@ if [ "$TSV" = "1" ]; then
     _events="$(sed -E 's/"runtime":\{[^{}]*\},?//g' "$f" 2>/dev/null | grep -ohE '"type":"model_change"[^{]*"model":"[^"]+"[^{]*"resolvedModelIsFallback":[a-z]+' || true)"
     # `--bind` (контракт 104, Решение 2): привязка сессии и объекта суда.
     # session-id — basename JSONL без .jsonl (тот же примитив, что норма 037);
-    # алфавит [A-Za-z0-9._-] — TAB в значении невозможен по построению, вне
-    # алфавита строка отбрасывается с rc 2 (fail-closed). object-sha — первая
-    # строка `^OBJECT=[0-9a-f]{40}$` текста ЗАДАНИЯ сессии (сообщения роли
-    # user; jq -r разворачивает \n — якоря ^…$ работают построчно), иначе `-`.
+    # алфавит [A-Za-z0-9._-] — TAB в значении невозможен по построению. Контракт
+    # 245 (И1): чужой basename вне алфавита в МАССОВОЙ трассе не роняет остальные —
+    # он пропускается со строкой stderr `ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED <basename>`;
+    # остальные строки TSV прежние. Не осталось ни одной строки — rc 2 (ниже).
+    # Явный `--session` вне алфавита отказан выше (rc 2) и сюда не доходит.
+    # object-sha — первая строка `^OBJECT=[0-9a-f]{40}$` текста ЗАДАНИЯ сессии
+    # (сообщения роли user; jq -r разворачивает \n — якоря ^…$ работают
+    # построчно), иначе `-`.
     if [ "$BIND" = "1" ]; then
       _session="$(basename "$f" .jsonl)"
       case "$_session" in ''|*[!A-Za-z0-9._-]*)
-        printf 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: %s\n' "$_session" >&2; exit 2 ;;
+        printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\n' "$_session" >&2; continue ;;
       esac
       _object="$(jq -r 'select(.type == "message" and .message.role == "user") | .message.content[]?.text' "$f" 2>/dev/null \
                  | grep -m1 -E '^OBJECT=[0-9a-f]{40}$' | sed 's/^OBJECT=//' || true)"

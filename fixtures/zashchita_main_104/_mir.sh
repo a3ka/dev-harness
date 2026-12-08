@@ -86,7 +86,7 @@ const handler = handlers[handlers.length - 1];
 const cases = JSON.parse(readFileSync(casesFile, 'utf8'));
 let bad = 0;
 for (const c of cases) {
-  const got = handler(c.event);
+  const got = await handler(c.event);   // 245: дверь предмета ждётся асинхронно (Promise)
   const gotBlock = got !== undefined && got.block === true && typeof got.reason === 'string';
   const wantBlock = c.want !== 'pass';
   const ok = wantBlock ? (gotBlock && got.reason.includes(c.want)) : got === undefined;

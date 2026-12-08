@@ -41,6 +41,20 @@ childProcess.spawnSync = (...args) => {
     stdout:result.stdout,stderr:result.stderr});
   return result;
 };
+// 245 (И4): хук ждёт дверь асинхронно; наблюдаем и spawn — запись создаётся
+// при запуске, rc/stdout/stderr дописываются событиями самого процесса.
+const realSpawn = childProcess.spawn;
+childProcess.spawn = (...args) => {
+  const child = realSpawn(...args);
+  if (args[1]?.includes('--sudit')) {
+    const record = {argv:args[1],rc:null,stdout:'',stderr:''};
+    calls.push(record);
+    child.stdout?.on('data', data => { record.stdout += data.toString(); });
+    child.stderr?.on('data', data => { record.stderr += data.toString(); });
+    child.on('close', status => { record.rc = status; });
+  }
+  return child;
+};
 syncBuiltinESMExports();
 const [hook, inputFile, session] = process.argv.slice(2);
 const mod = await import(pathToFileURL(hook).href);
