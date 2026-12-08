@@ -6667,6 +6667,38 @@
     ]
   },
   {
+    "tag": "frozen/contracts/244/1",
+    "commit": "c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50",
+    "path": "contracts/244-shm1-model-ne-zapiraet-start.md",
+    "sha256": "c642c3a3ee0ce0689f37136abc3b0aaa9cd7fc28a282bcc28dd356f7994eba39",
+    "zones": [
+      "ЗОНА implementer: scripts/connect_project.sh scripts/check_project_session.sh workshop roles/orchestrator.md .omp/agents/orchestrator.md ops/server/user/orch-loop ops/server/README.md fixtures/workshop_project/sessii_125/ fixtures/workshop_project/sessii_136/ fixtures/ops_server/",
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 16,
+        "text": "ВНЕ: Ш-М2 (models-live.yml, set_model.sh, единый разбор реестра), Ш-М3 (прочие тексты ролей/«механика — не блок»), Ш-М4 (orch-peak и fallback). Второй PR Ш-М1 п.1 — отказ от сева trace.tsv и env-default make_task — НЕ здесь: прежний профильный default сохранён. Исторические frozen-тексты не правятся."
+      },
+      {
+        "line": 47,
+        "text": "| Каждый ранний rc≠0 попадает в общий счёт нештатных завершений | frozen/contracts/085/3:170–179,351–353 (И3 и сценарии л3/л4) | И4: ранний rc1 после receipt ожидает маркер без инкремента; прочие crash/early и scope hard прежние | владелец |"
+      },
+      {
+        "line": 80,
+        "text": "Форма: B --catalog и B --sintaksis → rc0; каталог непуст и уникален, Python compile, bash -n и pinned validate_std bash. python3 -B fixtures/workshop_project/shm1_start_244/context.py → rc0: immutable blob/sha и канон пересечений. bash scripts/check_ceilings.sh .; bash scripts/check_spec_ready.sh . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_provodka.sh --grammar . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_provodka.sh . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run → каждый rc0 на черновике. На done повторяются ПРОВОДКА и source-gate проекта при наличии harness.project.json. pre_critic запускает orchestrator."
+      },
+      {
+        "line": 106,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 110,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: перенос существующей сверки в launcher и точечная миграция уже подключённых семей 125/136/085, не новая обязанность роли. Блокирующая строка 125 удаляется по решению владельца. Существующие CI-потребители сохраняются; новая selftest-семья 244 добавляется orchestrator после реализации тем же PR, не имитируется до него. Реальный потребитель сверщика — workshop; инструкция эксплуатации обновляется в ops/server/README.md."
+      }
+    ]
+  },
+  {
     "tag": "frozen/contracts/993/1",
     "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
     "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
