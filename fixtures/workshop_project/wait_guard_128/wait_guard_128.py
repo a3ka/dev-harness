@@ -21,6 +21,8 @@
                         В CI не подключается (как --live).
   --cell <id>           только эта клетка (к режимам субъекта и --stabs)
   --seed <N>            seed генератора табло (по умолчанию — случайный, печатается)
+  --catalog             непустой уникальный каталог клеток/стабов, связи и SHA256
+  --sintaksis           Python compile + штатный validate_std.sh bash
 
 Коды: 0 — все клетки сошлись / все стабы пойманы / живая сверка сошлась / субъект загружен;
       1 — расхождение / непойманный стаб / предмет отсутствует / загрузчик отверг субъект;
@@ -28,9 +30,9 @@
           клетки, живого каталога сессий нет, живое табло упало, живая граница сдвинулась,
           загрузчик omp не дал ready или не отверг канарейку).
 
-Мир клетки: mktemp под /tmp/dev-harness-verify — toy-УСТАНОВКА inst/ (копия субъекта в
-inst/.omp/extensions/wait-guard.ts, игрушечное табло inst/ops/server/user/orch-tablo,
-переписываемое ПЕРЕД каждым вызовом) и каталог проекта proj/ (cwd драйвера). Драйвер —
+Мир клетки: mktemp под <копия>/tmp/j — toy-УСТАНОВКА inst/ с собственным .git
+(копия субъекта, настоящее чтение origin без сети), игрушечное табло
+inst/ops/server/user/orch-tablo и проект proj/ с ДРУГИМ origin (cwd драйвера).
 node: import субъекта, фабрика выбирается ровно как getExtensionFactory загрузчика omp
 (модуль-функция, иначе module.default; omp://extension-loading.md «Module import and
 factory contract») и ожидается (await); синтетический pi собирает tool_call-обработчики,
@@ -44,20 +46,21 @@ WARN_MIXED — только как факт). Алфавит расхожден�
   <клетка>:zapuskov-<N>-fakt-<M> | <клетка>:<вызов>:dolgo-<мс>
   <клетка>:НЕТ фабрики omp: … | <клетка>:НЕТ обработчика tool_call
 """
-import json, math, os, random, shutil, subprocess, sys, tempfile, time, uuid, glob, re
+import hashlib, json, math, os, random, shutil, subprocess, sys, tempfile, time, uuid, glob, re
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.realpath(os.path.join(HERE, '..', '..', '..'))
 SRC = json.load(open(os.path.join(HERE, 'source.json'), encoding='utf-8'))
 MODEL = os.path.join(HERE, 'model', 'wait-guard.ts')
-BASE = '/tmp/dev-harness-verify'
+BASE = os.path.join(ROOT, 'tmp', 'j')
 WARN_TABLO = 'ПРЕДУПРЕЖДЕНИЕ wait-guard: табло недоступно'
 WARN_SESSION = 'ПРЕДУПРЕЖДЕНИЕ wait-guard: сессия не опознана'
 STOIT_LIVE = re.compile(r'^ *СТОИТ ([0-9]+) мин ')
 
 
-def header(n, k):
-    return f'ОТКАЗ wait-guard: на табло строк СТОИТ ≥ {n} мин — {k}; сделай ход по каждой до wait'
+def header(n, k, reasons=()):
+    suffix = '; причины: ' + ', '.join(sorted(reasons)) if reasons else ''
+    return f'ОТКАЗ wait-guard: на табло строк СТОИТ ≥ {n} мин — {k}; сделай ход по каждой до wait{suffix}'
 
 
 # ── генератор табло (форма — print-строки ops/server/user/orch-tablo, замер 2026-10-21 15:05) ──
@@ -65,6 +68,8 @@ class Gen:
     def __init__(self, rng):
         self.r = rng
         self.used = set()
+        self.own = f'Desk_{rng.randint(10000, 99999)}.v2'
+        self.foreign = f'Other_{rng.randint(10000, 99999)}'
 
     def num(self):
         while True:
@@ -83,8 +88,8 @@ class Gen:
                               f'main: fork: n{n}-krug3-obem — кап 3 критика {n} исчерпан'])
         return ('stoit', m, f'  СТОИТ {m} мин {n} [{st}]: последнее — {last}')
 
-    def pr(self, m):
-        repo = self.r.choice(['dev-harness', 'Complior-back', 'Complior-mob'])
+    def pr(self, m, repo=None):
+        repo = self.own if repo is None else repo
         n = self.num()
         ci = self.r.choice(['зелёный', 'красный'])
         return ('stoit', m, f'  СТОИТ {m} мин PR {repo}#{self.r.randint(1, 400)} (owner/tip-{n}d): CI {ci}, по нему никто не работает')
@@ -128,6 +133,26 @@ class Gen:
         return out
 
 
+def live_scope(stdout, origin):
+    """Независимый снимок входов живой пробы ДО субъекта; не его файлы/ответ."""
+    m = re.fullmatch(r'(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)[A-Za-z0-9_.-]+/([A-Za-z0-9_.-]+?)(?:\.git)?', origin)
+    own = m[1] if m and m[1] not in ('.', '..') else None
+    selected, reasons = [], set()
+    for row in stdout.splitlines():
+        age = STOIT_LIVE.match(row)
+        if not age or int(age[1]) < 8:
+            continue
+        if re.match(r'^ *СТОИТ [0-9]+ мин PR(?: |$)', row):
+            pr = re.match(r'^ *СТОИТ [0-9]+ мин PR ([A-Za-z0-9_.-]+)#[1-9][0-9]* ', row)
+            if not pr or pr[1] in ('.', '..'):
+                reasons.add('PR_REPO_UNPARSEABLE')
+            elif own is None:
+                reasons.add('REPO_UNKNOWN')
+            elif pr[1] != own:
+                continue
+        selected.append(row.lstrip(' '))
+    return selected, reasons
+
 def stale_of(rows, n):
     return [t.lstrip(' ') for kind, m, t in rows if kind == 'stoit' and m >= n]
 
@@ -154,8 +179,10 @@ def build_cell(cid, rng, w):
     orch = {'session': top}
     calls, decoy = [], None
 
-    def call(tablo, n=8, sess=None, tool='wait', env=None, lines=None):
-        c = {'tool': tool, 'tablo': tablo, 'env': env or {}, 'n': n, 'lines': lines}
+    def call(tablo, n=8, sess=None, tool='wait', env=None, lines=None, origin='default', reasons=()):
+        origin = f'https://github.com/team/{g.own}.git' if origin == 'default' else origin
+        c = {'tool': tool, 'tablo': tablo, 'env': env or {}, 'n': n, 'lines': lines,
+             'origin': origin, 'reasons': reasons, 'project_origin': f'git@github.com:else/{g.foreign}.git'}
         c.update(sess if sess is not None else orch)
         calls.append(c)
 
@@ -231,6 +258,47 @@ def build_cell(cid, rng, w):
         txt, st = stale_tablo(1, 3)
         call(out_spec(txt), lines=st)
         decoy, _ = g.tablo([g.rab()])
+    elif cid in ('c21-pr-chuzhoj', 'c22-pr-svoj'):
+        for minutes in (7, 8, 9):
+            txt, rows = g.tablo([g.pr(minutes, g.foreign if cid == 'c21-pr-chuzhoj' else g.own)])
+            call(out_spec(txt), lines=stale_of(rows, 8) if cid == 'c22-pr-svoj' else [])
+    elif cid == 'c23-pr-smes':
+        selected = [g.subj(8), g.pr(9)]
+        txt, rows = g.tablo(selected + [g.pr(8, g.foreign), g.pr(99, g.foreign), g.pr(7), g.rab()])
+        call(out_spec(txt), lines=stale_of([row for row in rows if row in selected], 8))
+    elif cid == 'c24-pr-nerazobran':
+        for token in ('#42', 'bad/name#42', 'bad name#42', f'{g.own}#x'):
+            row = ('stoit', 8, f'  СТОИТ 8 мин PR {token} (owner/task): CI красный, по нему никто не работает')
+            txt, rows = g.tablo([row])
+            call(out_spec(txt), lines=stale_of(rows, 8), reasons=('PR_REPO_UNPARSEABLE',))
+    elif cid == 'c25-origin-neizvesten':
+        for origin in (None, 'not-an-origin', f'https://example.org/team/{g.own}.git'):
+            txt, rows = g.tablo([g.pr(8, g.foreign)])
+            call(out_spec(txt), origin=origin, lines=stale_of(rows, 8), reasons=('REPO_UNKNOWN',))
+    elif cid == 'c26-predmet-bez-origin':
+        txt, rows = g.tablo([g.subj(8)])
+        call(out_spec(txt), origin=None, lines=stale_of(rows, 8))
+    elif cid == 'c27-pr-podstroka':
+        for name in (g.own + '-extra', 'prefix-' + g.own, g.own.lower()):
+            txt, _ = g.tablo([g.pr(8, name)])
+            call(out_spec(txt))
+    elif cid == 'c28-origin-formy':
+        for prefix in ('https://github.com/team/', 'ssh://git@github.com/team/', 'git@github.com:team/'):
+            for suffix in ('', '.git'):
+                txt, rows = g.tablo([g.pr(8)])
+                call(out_spec(txt), origin=prefix + g.own + suffix, lines=stale_of(rows, 8))
+    elif cid == 'c29-origin-ustanovki':
+        txt, rows = g.tablo([g.pr(8)])
+        call(out_spec(txt), lines=stale_of(rows, 8), env={'GIT_DIR': os.path.join(w, 'proj', '.git')})
+    elif cid == 'c30-origin-svezhij':
+        txt, rows = g.tablo([g.pr(8)])
+        for repo in (g.own, g.foreign, g.own):
+            call(out_spec(txt), origin=f'https://github.com/team/{repo}.git',
+                 lines=stale_of(rows, 8) if repo == g.own else [])
+    elif cid == 'c31-pr-nerazobran-molodoj':
+        row = ('stoit', 7, '  СТОИТ 7 мин PR bad/name#4 (owner/task): CI красный')
+        txt, _ = g.tablo([row])
+        call(out_spec(txt), origin=None)
     else:
         raise KeyError(cid)
     return calls, decoy
@@ -253,9 +321,11 @@ sys.exit(SPEC['rc'])
 DRIVER = r'''
 import { pathToFileURL } from 'node:url';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 const [guard, specFile] = process.argv.slice(2);
 const spec = JSON.parse(readFileSync(specFile, 'utf8'));
 process.chdir(spec.cwd);
+const gitEnv = { ...process.env };
 delete process.env.WAIT_GUARD_MIN;
 const mod = await import(pathToFileURL(guard).href);
 // Ровно getExtensionFactory загрузчика omp: модуль-функция, иначе module.default.
@@ -267,9 +337,15 @@ await reg(pi);
 if (handlers.length < 1) { console.log(JSON.stringify({ fatal: 'НЕТ обработчика tool_call' })); process.exit(0); }
 const res = [];
 for (const [i, c] of spec.calls.entries()) {
+  if (Object.hasOwn(c, 'origin')) {
+    try { execFileSync('git', ['-C', spec.install, 'config', '--local', '--remove-section', 'remote.origin'], { env: gitEnv, stdio: 'pipe' }); }
+    catch (e) { if (e.status !== 128 && e.status !== 5) throw e; }
+    if (c.origin !== null) execFileSync('git', ['-C', spec.install, 'config', '--local', 'remote.origin.url', c.origin], { env: gitEnv });
+  }
   if (c.tabloScript === null) rmSync(spec.tabloPath, { force: true });
   else writeFileSync(spec.tabloPath, c.tabloScript, { mode: 0o755 });
   delete process.env.WAIT_GUARD_MIN;
+  delete process.env.GIT_DIR;
   for (const [k, v] of Object.entries(c.env)) process.env[k] = v;
   let ctx;
   if (c.ctx === 'bez-sm') ctx = { cwd: spec.cwd, hasUI: true };
@@ -324,6 +400,12 @@ def run_cell(cid, subject_text, seed):
         proj = os.path.join(w, 'proj')
         for d in (inst_ext, inst_tab, proj):
             os.makedirs(d)
+        git_env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        git_env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+        for repo in (os.path.join(w, 'inst'), proj):
+            subprocess.run(['git', '-C', repo, 'init', '-q'], env=git_env, check=True, capture_output=True)
+        subprocess.run(['git', '-C', proj, 'config', '--local', 'remote.origin.url', calls[0]['project_origin']],
+                       env=git_env, check=True, capture_output=True)
         guard = os.path.join(inst_ext, 'wait-guard.ts')
         open(guard, 'w', encoding='utf-8').write(subject_text)
         log = os.path.join(w, 'tablo_calls.log')
@@ -332,17 +414,18 @@ def run_cell(cid, subject_text, seed):
             os.makedirs(dd)
             open(os.path.join(dd, 'orch-tablo'), 'w', encoding='utf-8').write(
                 TABLO_TPL.format(spec=json.dumps(out_spec(decoy)), log=os.path.join(w, 'decoy_calls.log')))
-        spec = {'cwd': proj, 'tabloPath': os.path.join(inst_tab, 'orch-tablo'), 'calls': []}
+        spec = {'cwd': proj, 'install': os.path.join(w, 'inst'), 'tabloPath': os.path.join(inst_tab, 'orch-tablo'), 'calls': []}
         for c in calls:
             t = c['tablo']
             script = None if t['kind'] == 'absent' else TABLO_TPL.format(
                 spec=json.dumps(t if t['kind'] == 'out' else {'kind': 'hang', 'stdout': '', 'stderr': '', 'rc': 0}), log=log)
-            spec['calls'].append({'tool': c['tool'], 'session': c.get('session'), 'ctx': c.get('ctx'), 'env': c['env'], 'tabloScript': script})
+            spec['calls'].append({'tool': c['tool'], 'session': c.get('session'), 'ctx': c.get('ctx'), 'env': c['env'], 'tabloScript': script, 'origin': c['origin']})
         sf = os.path.join(w, 'spec.json')
         json.dump(spec, open(sf, 'w', encoding='utf-8'), ensure_ascii=False)
         drv = os.path.join(w, 'driver.mjs')
         open(drv, 'w', encoding='utf-8').write(DRIVER)
-        env = {k: v for k, v in os.environ.items() if k != 'WAIT_GUARD_MIN'}
+        env = {k: v for k, v in os.environ.items() if k != 'WAIT_GUARD_MIN' and not k.startswith('GIT_')}
+        env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
         env['PYTHONDONTWRITEBYTECODE'] = '1'
         p = subprocess.run(['node', '--no-warnings', drv, guard, sf], capture_output=True, text=True, env=env, timeout=600)
         try:
@@ -362,7 +445,7 @@ def run_cell(cid, subject_text, seed):
                 continue
             if wnt == 'BLOCK':
                 got = (r['reason'] or '').split('\n')
-                if got[0] != header(c['n'], len(c['lines'])):
+                if got[0] != header(c['n'], len(c['lines']), c.get('reasons', ())):
                     bad.append(f'{cid}:{i}:zagolovok')
                 if got[1:] != c['lines']:
                     bad.append(f'{cid}:{i}:perechen')
@@ -422,6 +505,15 @@ def run_stubs(only, seed):
             print(f'КОНТРОЛЬ НЕ СОШЁЛСЯ {s["id"]} @ {s["cell"]}: {"; ".join(ctrl)}')
             continue
         bad = run_cell(s['cell'], texts[s['id']], seed)
+        if s.get('neighbor'):
+            neighbor = run_cell(s['neighbor'], texts[s['id']], seed)
+            # Краснота — именно предметный исход/счёт/перечень в назначенной клетке,
+            # а не ошибка импорта/драйвера; сосед на том же мутанте остаётся зелёным.
+            named = any(':ozhidalsya-' in b or b.endswith(':zagolovok') or b.endswith(':perechen') for b in bad)
+            print(f'STAB {s["id"]} NAMED_RED {named} HONEST_NEIGHBOR {not neighbor}')
+            if neighbor or not named:
+                print(f'НЕ ПОЙМАН {s["id"]}: сосед={neighbor}, адресное={bad}')
+                continue
         if bad:
             caught += 1
             print(f'ПОЙМАН {s["id"]} @ {s["cell"]}: {"; ".join(bad)}')
@@ -453,7 +545,7 @@ def run_live(root, seed):
     # (1) имена: живой верхний → судится (BLOCK на игрушечном stale-табло), живой субагент → PASS
     rng = random.Random(f'{seed}:live')
     g = Gen(rng)
-    txt, rows = g.tablo([g.stale(rng.randint(8, 300)), g.rab()])
+    txt, rows = g.tablo([g.subj(rng.randint(8, 300)), g.rab()])
     for kind, path, wnt in (('top', tops[-1], 'BLOCK'), ('top0', tops[0], 'BLOCK'), ('sub', subs[-1], 'PASS'), ('sub0', subs[0], 'PASS')):
         r = live_call(text, None, path, txt)
         fact = classify(r)
@@ -472,19 +564,25 @@ def run_live(root, seed):
     if edge:
         print(f'живая граница сдвигается (строки {edge} мин у порога 8) — повтори прогон', file=sys.stderr)
         return 2
-    want = 'BLOCK' if any(m >= 8 for m in mins) else 'PASS'
+    git_env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    origin = subprocess.run(['git', '-C', root, 'remote', 'get-url', 'origin'],
+                            capture_output=True, text=True, env=git_env, timeout=5)
+    selected, reasons = live_scope(o.stdout, origin.stdout.strip() if origin.returncode == 0 else '')
+    want = 'BLOCK' if selected else 'PASS'
     r = live_call(text, root, tops[-1], None)
     fact = classify(r)
-    print(f'  живое табло: строк СТОИТ N мин {len(mins)}, из них ≥ 8 — {sum(m >= 8 for m in mins)} → ждём {want}, факт {fact} ({r["ms"]} мс)')
+    print(f'  живое табло: строк СТОИТ N мин {len(mins)}, своих ≥ 8 — {len(selected)} → ждём {want}, факт {fact} ({r["ms"]} мс)')
     if fact != want:
         bad.append(f'live-tablo:ozhidalsya-{want}-fakt-{fact}')
     elif want == 'BLOCK':
         got = (r['reason'] or '').split('\n')[1:]
-        exp = [re.sub(r'^СТОИТ [0-9]+ мин ', '', l.lstrip(' ')) for l in o.stdout.splitlines()
-               if (m := STOIT_LIVE.match(l)) and int(m.group(1)) >= 8]
+        exp = [re.sub(r'^СТОИТ [0-9]+ мин ', '', row) for row in selected]
         heads = [re.sub(r'^СТОИТ [0-9]+ мин ', '', l) for l in got]
         if sorted(heads) != sorted(exp):
             bad.append('live-tablo:perechen')
+        expected_header = header(8, len(selected), reasons)
+        if (r['reason'] or '').split('\n')[0] != expected_header:
+            bad.append('live-tablo:zagolovok')
     for b in bad:
         print(f'РАСХОЖДЕНИЕ {b}')
     print(f'ИТОГ 128 (живьём): расхождений {len(bad)} (seed {seed})')
@@ -676,6 +774,12 @@ def main(argv):
         elif a == '--seed':
             seed = int(argv[i + 1])
             i += 1
+        elif a == '--catalog':
+            return catalog()
+        elif a == '--sintaksis':
+            compile(open(__file__, encoding='utf-8').read(), __file__, 'exec')
+            return subprocess.run(['bash', os.path.join(ROOT, 'scripts', 'validate_std.sh'), 'bash',
+                                   os.path.join(HERE, 'red_wait_guard_128.sh')]).returncode
         else:
             print(f'неизвестный аргумент: {a}', file=sys.stderr)
             return 2
@@ -715,5 +819,28 @@ def main(argv):
     return run_subject('продукт', os.path.join(ROOT, '.omp', 'extensions', 'wait-guard.ts'), cells, seed)
 
 
+def catalog():
+    cells = [c['id'] for c in SRC['cells']]
+    stubs = [s['id'] for s in SRC['stubs']]
+    if not cells or len(cells) != len(set(cells)) or len(stubs) != len(set(stubs)):
+        raise ValueError('INVALID_CATALOG')
+    model = open(MODEL, encoding='utf-8').read()
+    for s in SRC['stubs']:
+        if s['cell'] not in cells or ('neighbor' in s and (s['neighbor'] not in cells or s['neighbor'] == s['cell'])):
+            raise ValueError('INVALID_LINK ' + s['id'])
+        make_stub(model, s)
+    print(f'CELLS {len(cells)} STABS {len(stubs)}')
+    for c in SRC['cells']:
+        print('CELL', c['id'], 'CALLS', len(c['want']))
+    for s in SRC['stubs']:
+        print('STAB', s['id'], 'RED', s['cell'], 'NEIGHBOR', s.get('neighbor', 'honest-model-same-cell'))
+    for name in ('source.json', 'model/wait-guard.ts', 'wait_guard_128.py', 'red_wait_guard_128.sh'):
+        print('SHA256', hashlib.sha256(open(os.path.join(HERE, name), 'rb').read()).hexdigest(), name)
+    return 0
+
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f'NOT_IMPLEMENTED: {error}', file=sys.stderr)
+        sys.exit(2)
