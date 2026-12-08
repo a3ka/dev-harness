@@ -6,6 +6,7 @@ other preflight operation remains real. Bindings live in MUTANTS, not prose.
 """
 import argparse
 import json
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -50,6 +51,10 @@ MUTANTS = {
     'skip-rest-land': 'runtime-land-red',
     'skip-rest-code': 'runtime-code-red',
     'skip-rest-npm': 'runtime-npm-red',
+    'state-substring': 'state-substring-outside',
+    'state-any-branch': 'state-detached',
+    'state-no-canonical': 'state-symlink-outside',
+    'state-without-common-dir': 'state-foreign-common-dir',
 }
 
 
@@ -204,6 +209,43 @@ def provenance(repo, path, branch, defect=''):
         return False
 
 
+def agent_base(env):
+    """Use the production selector, including its failure with no HOME."""
+    p = run(['bash', '-uc', 'source "$1"; agent_state_base', '_',
+             ROOT / 'scripts/lib_agent_state.sh'], env=env, check=False)
+    if p.returncode or not p.stdout or not Path(p.stdout).is_absolute():
+        return None
+    return Path(p.stdout).resolve()
+
+
+def root_hash(repo):
+    # spawn_agent hashes canonical ROOT, without a trailing newline.
+    return hashlib.sha256(os.fsencode(Path(repo).resolve())).hexdigest()[:8]
+
+
+def state_worktree(repo, path, branch, defect):
+    selected = agent_base(os.environ)
+    lexical = Path(path)
+    if defect == 'state-substring' and 'dev-harness-agent-state' in path:
+        return True
+    if selected is None:
+        return False
+    root = selected / 'dev-harness-worktrees' / root_hash(repo)
+    candidate = lexical if defect == 'state-no-canonical' else lexical.resolve()
+    if candidate.parent != root:
+        return False
+    if defect == 'state-any-branch':
+        return True
+    match = re.fullmatch(r'refs/heads/wip/([0-9]{3})/([^/]+)', branch)
+    if not match or candidate.name != f'wip-{match[1]}-{match[2]}':
+        return False
+    try:
+        return (Path(git(candidate, 'rev-parse', '--show-toplevel')).resolve() == candidate.resolve()
+                and (defect == 'state-without-common-dir' or common(candidate) == common(repo)))
+    except (RuntimeError, OSError):
+        return False
+
+
 def judge_worktrees(repo, defect=''):
     entries = git(repo, 'worktree', 'list', '--porcelain').split('\n\n')
     wtroot = str(Path(os.environ.get('TMPDIR', '/tmp')) / 'dev-harness-worktrees')
@@ -216,6 +258,8 @@ def judge_worktrees(repo, defect=''):
         branch = fields.get('branch', 'detached')
         old = re.fullmatch(re.escape(wtroot) + r'/[0-9a-f]{8}/.+', path)
         if old and re.fullmatch(r'refs/heads/wip/[0-9]{3}/.+', branch):
+            continue
+        if state_worktree(repo, path, branch, defect):
             continue
         if not provenance(repo, path, branch, defect):
             print(PREFIX + f'посторонний worktree: {path} (ветка {branch})', file=sys.stderr)
@@ -235,6 +279,10 @@ class World:
                   'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL',
                   'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL'):
             self.env.pop(k, None)
+        self.env.pop('HARNESS_AGENT_STATE_HOME', None)
+        self.env.pop('XDG_STATE_HOME', None)
+        self.env['HOME'] = str(base / 'home')
+        Path(self.env['HOME']).mkdir()
         git(base, 'init', '-q', '--bare', self.origin)
         git(base, 'init', '-q', '-b', 'main', self.repo)
         git(self.repo, 'config', 'user.name', 'architect')
@@ -256,6 +304,7 @@ class World:
         self.tools.mkdir()
         shutil.copy2(ROOT / 'scripts/gitw', self.tools / 'gitw')
         shutil.copy2(ROOT / 'scripts/ci_klass.sh', self.tools / 'ci_klass.sh')
+        shutil.copy2(ROOT / 'scripts/lib_agent_state.sh', self.tools / 'lib_agent_state.sh')
         if mode == 'model':
             body = git(ROOT, 'show', BASE + ':scripts/gitw_preflight_071.sh')
             begin = body.index('first=1\nwt_path=""')
@@ -331,6 +380,79 @@ class World:
                 'klass': 'sudja', 'rol': 'critic', 'object': self.object, 'isolated': True})
         return path
 
+    def agent(self, case):
+        """Real linked registration; only negative cases corrupt its backlink."""
+        self.env['HARNESS_AGENT_STATE_HOME'] = str(self.base / 'dev-harness-agent-state')
+        self.env['XDG_STATE_HOME'] = str(self.base / 'ignored-xdg')
+        if case in ('state-xdg-live', 'state-home-live'):
+            self.env.pop('HARNESS_AGENT_STATE_HOME')
+            self.env['XDG_STATE_HOME'] = str(self.base / 'xdg')
+        if case == 'state-home-live':
+            self.env.pop('XDG_STATE_HOME')
+        selected = agent_base(self.env)
+        if selected is None:
+            raise RuntimeError('fixture state selector failed')
+        root = selected / 'dev-harness-worktrees' / root_hash(self.repo)
+        author = 'architect-' + secrets.token_hex(3)
+        branch = f'wip/071/{author}'
+        path = root / f'wip-071-{author}'
+        if case == 'state-substring-outside':
+            path = self.base / 'not-the-dev-harness-agent-state' / path.name
+        elif case == 'state-outside':
+            path = self.base / 'outside' / path.name
+        elif case == 'state-foreign-hash':
+            path = root.parent / ('0' * 8 if root.name != '0' * 8 else '1' * 8) / path.name
+        actual_branch = {
+            'state-main': 'main', 'state-klon-main': 'klon-main',
+            'state-no-author': 'wip/071', 'state-other-number': f'wip/072/{author}',
+            'state-other-author': f'wip/071/{author}-other',
+        }.get(case, branch)
+        if case == 'state-main':
+            git(self.repo, 'checkout', '-qb', 'source-main')
+        if case == 'state-detached':
+            args = ['--detach']
+        elif case == 'state-main':
+            args = [path, 'main']
+        else:
+            args = ['-b', actual_branch]
+        if case == 'state-main':
+            git(self.repo, 'worktree', 'add', '-q', *args)
+        else:
+            git(self.repo, 'worktree', 'add', '-q', *args, path, self.object)
+        self.wts.append(path)
+        reported = path
+        if case in ('state-symlink-outside', 'state-dotdot-outside'):
+            outside = self.base / 'escaped' / path.name
+            outside.parent.mkdir()
+            git(self.repo, 'worktree', 'move', path, outside)
+            admin = Path(git(outside, 'rev-parse', '--absolute-git-dir'))
+            if case == 'state-symlink-outside':
+                path.symlink_to(outside, target_is_directory=True)
+            else:
+                # Lexical prefix matches the base, canonical target does not.
+                reported = Path(str(root) + '/../../../escaped/' + path.name)
+            (admin / 'gitdir').write_text(str(reported) + '/.git\n')
+            self.wts[-1] = outside
+        elif case == 'state-foreign-common-dir':
+            foreign = self.base / 'foreign'
+            git(self.base, 'clone', '-q', '--shared', self.repo, foreign)
+            shutil.rmtree(path)
+            git(foreign, 'worktree', 'add', '-q', '-b', branch, path, 'HEAD')
+        elif case == 'state-not-worktree':
+            (path / '.git').unlink()
+            self.wts.remove(path)
+        elif case in ('state-missing-home', 'state-relative-base'):
+            if case == 'state-missing-home':
+                for key in ('HARNESS_AGENT_STATE_HOME', 'XDG_STATE_HOME', 'HOME'):
+                    self.env.pop(key, None)
+            else:
+                self.env['HARNESS_AGENT_STATE_HOME'] = 'relative-state'
+        if case == 'state-base-alias-live':
+            alias = self.base / 'state-alias'
+            alias.symlink_to(selected, target_is_directory=True)
+            self.env['HARNESS_AGENT_STATE_HOME'] = str(alias)
+        return reported, ('detached' if case == 'state-detached' else 'refs/heads/' + actual_branch)
+
     def push(self):
         before = git(self.origin, 'rev-parse', 'main')
         heads = [(p, git(p, 'rev-parse', 'HEAD')) for p in self.wts]
@@ -348,7 +470,12 @@ class World:
 def _exercise(world, name):
     expected = 0
     reason = ''
-    if name == 'runtime-live':
+    if name.startswith('state-'):
+        path, branch = world.agent(name)
+        if name not in STATE_GREEN:
+            expected = 1
+            reason = f'посторонний worktree: {path} (ветка {branch})'
+    elif name == 'runtime-live':
         world.runtime()
     elif name in ('branch-plus-live', 'branch-unicode-live', 'branch-punctuation-live',
                   'branch-unrecorded', 'branch-invalid-git', 'branch-outside-prepare'):
@@ -509,6 +636,14 @@ CASES = ('clean', 'runtime-live', 'isolated-live', 'independent-live',
          'branch-unrecorded', 'branch-invalid-git', 'branch-outside-prepare',
          'registration-replaced', 'registration-nonce-mismatch', 'registration-root-marker')
 
+STATE_GREEN = ('state-override-live', 'state-xdg-live', 'state-home-live', 'state-base-alias-live')
+STATE_CASES = STATE_GREEN + (
+    'state-main', 'state-klon-main', 'state-detached', 'state-no-author',
+    'state-other-number', 'state-other-author', 'state-outside', 'state-substring-outside',
+    'state-symlink-outside', 'state-dotdot-outside', 'state-foreign-hash',
+    'state-not-worktree', 'state-foreign-common-dir', 'state-missing-home', 'state-relative-base')
+CASES += STATE_CASES
+
 
 def main():
     global ROOT
@@ -535,7 +670,8 @@ def main():
                 bad = World(root / (mutant + '-bad'), 'model', mutant)
                 good, detail = exercise(bad, case)
                 neighbour = World(root / (mutant + '-green'), 'model', mutant)
-                green, _ = exercise(neighbour, 'runtime-live')
+                neighbour_case = 'state-override-live' if mutant.startswith('state-') else 'runtime-live'
+                green, _ = exercise(neighbour, neighbour_case)
                 caught = not good and green
                 failures += not caught
                 print(f'STAB {mutant} {"caught" if caught else "ZHIV"} input={case} neighbour={green}')

@@ -207,6 +207,63 @@ wt_branch=""
 # неподтверждённое происхождение — отказ (fail-closed): путь, ветка и файл
 # внутри runtime сами по себе доказательство не являются.
 RESOLVER="$SELF_DIR/gitw_worktrees_071.py"
+# 071 «путь А» (R-0701 п.5, WT-071-234): постоянная база worktree агентов —
+# <agent_state_base>/dev-harness-worktrees/<hash8>/wip-<NNN>-<автор>. База —
+# из ЕДИНОГО источника lib_agent_state.sh рядом с предполётом (source, как
+# spawn_agent.sh); селектор исполняется отдельным bash -u: его отказ (нет
+# HOME) или относительное значение отключает только эту ногу (fail-closed
+# допуска, не весь предполёт). hash8 — SHA-256 canonical ROOT без завершающего
+# LF (конвенция spawn_agent.sh:687–691). Ветка refs/heads/wip/<NNN>/<автор>
+# обязана соответствовать каталогу wip-<NNN>-<автор> ПОСЛЕ канонизации пути
+# кандидата (симлинк/`..` наружу базы не проходят); toplevel и git-common-dir
+# настоящего Git кандидата обязаны равняться репозиторию push. Прежний допуск
+# под ${TMPDIR:-/tmp} и ветви runtime/isolated не заменяются и не ослабляются.
+STATE_WTROOT=""
+STATE_WTROOT_TRIED=0
+state_wtroot() {
+  [ "$STATE_WTROOT_TRIED" -eq 1 ] && return 0
+  STATE_WTROOT_TRIED=1
+  local selector out canon_root digest
+  selector="$SELF_DIR/lib_agent_state.sh"
+  [ -f "$selector" ] || return 0
+  out="$(bash -uc 'source "$1"; agent_state_base' _ "$selector" 2>/dev/null)" || return 0
+  case "$out" in /*) ;; *) return 0 ;; esac
+  out="$(cd "$out" 2>/dev/null && pwd -P)" || return 0
+  canon_root="$(git rev-parse --show-toplevel 2>/dev/null)" || return 0
+  canon_root="$(cd "$canon_root" 2>/dev/null && pwd -P)" || return 0
+  command -v sha256sum >/dev/null 2>&1 || return 0
+  digest="$(printf '%s' "$canon_root" | sha256sum 2>/dev/null)" || return 0
+  case "$digest" in
+    [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*' '*) ;;
+    *) return 0 ;;
+  esac
+  STATE_WTROOT="$out/dev-harness-worktrees/$(printf '%s' "${digest%% *}" | cut -c1-8)"
+}
+
+REPO_COMMON_DIR=""
+rcd="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" \
+  && REPO_COMMON_DIR="$(cd "$rcd" 2>/dev/null && pwd -P)"
+
+state_lane_admit() {  # <путь из списка> <ветка> → rc 0 допущен, rc 1 нет
+  local cand b nnn author top ccommon
+  cand="$(cd "$1" 2>/dev/null && pwd -P)" || return 1
+  [ "$(dirname "$cand")" = "$STATE_WTROOT" ] || return 1
+  b="${2#refs/heads/wip/}"
+  [ "$b" != "$2" ] || return 1
+  nnn="${b%%/*}"
+  author="${b#*/}"
+  [ "$nnn/$author" = "$b" ] || return 1
+  case "$nnn" in [0-9][0-9][0-9]) ;; *) return 1 ;; esac
+  [ "$(basename "$cand")" = "wip-$nnn-$author" ] || return 1
+  top="$(git -C "$cand" rev-parse --show-toplevel 2>/dev/null)" || return 1
+  top="$(cd "$top" 2>/dev/null && pwd -P)" || return 1
+  [ "$top" = "$cand" ] || return 1
+  ccommon="$(git -C "$cand" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || return 1
+  ccommon="$(cd "$ccommon" 2>/dev/null && pwd -P)" || return 1
+  [ "$ccommon" = "$REPO_COMMON_DIR" ] || return 1
+  return 0
+}
+
 wt_flush() {
   [ -z "$wt_path" ] && return 0
   if [ "$first" -ne 1 ]; then
@@ -219,6 +276,12 @@ wt_flush() {
         ;;
     esac
     res_out=""
+    if [ "$ok" -ne 1 ]; then
+      state_wtroot
+      if [ -n "$STATE_WTROOT" ] && state_lane_admit "$wt_path" "$wt_branch"; then
+        ok=1
+      fi
+    fi
     if [ "$ok" -ne 1 ] && [ -f "$RESOLVER" ] && command -v python3 >/dev/null 2>&1; then
       res_out="$(python3 "$RESOLVER" --repo "$PWD" --worktree "$wt_path" \
                   --branch "${wt_branch:-detached}" 2>&1)"
