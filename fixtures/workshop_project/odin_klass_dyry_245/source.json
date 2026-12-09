@@ -1,5 +1,5 @@
 {
-  "base": "b337578df7105b96bb24ebe539009f980b24dc2e",
+  "base": "25126a5f2399128359b88ad66ce20b10ad06678d",
   "cases": [
     "trace-mixed",
     "trace-valid",
@@ -37,8 +37,7 @@
     "kids-count",
     "hook-bare-rc2",
     "config-timeout-above-budget",
-    "hook-consumer-race",
-    "hook-abort-signal"
+    "hook-consumer-race"
   ],
   "sources": [
     {

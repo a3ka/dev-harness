@@ -4103,3 +4103,2123 @@ FROZEN_SOURCES 145 INTERSECTIONS 365 CELLS 38 MISSING 0
 STDERR
 
 END
+
+245 V2 BEFORE_IMPLEMENTATION
+{"command": ["python3", "-B", "fixtures/workshop_project/odin_klass_dyry_245/consumer_source.py"], "expected": 0, "rc": 0, "seconds": 0.112}
+STDOUT
+// packages/coding-agent/src/extensibility/extensions/runner.ts
+import { AsyncLocalStorage as A } from "async_hooks";
+var c2 = 30000;
+var x = c2;
+function _() {
+  throw new Error("This extension host does not support service-tier actions");
+}
+function kpt(t) {
+  x = t;
+}
+function N(t) {
+  return Number.isFinite(t) && t > 0 ? t : c2;
+}
+var SFe = 2000;
+var I = SFe;
+function Ppt(t) {
+  I = t;
+}
+function w(t) {
+  return t === "session_shutdown" ? I : x;
+}
+var P = Symbol("extensionHandlerTimeout");
+var R = Symbol("extensionHandlerAborted");
+var B = {
+  session_start: true,
+  session_switch: true,
+  session_branch: true
+};
+var k = {
+  session_before_switch: true,
+  session_before_branch: true,
+  session_before_compact: true,
+  session_before_tree: true,
+  session_before_shutdown: true
+};
+var M = {
+  session_stop: true,
+  session_before_shutdown: true
+};
+function T(t, n) {
+  if (!t)
+    return { signal: n };
+  if (!t.signal)
+    return { ...t, signal: n };
+  if (t.signal === n)
+    return t;
+  return { ...t, signal: AbortSignal.any([t.signal, n]) };
+}
+function D(t, n, o) {
+  const s = t.askDialog;
+  const a = t.formDialog;
+  const u = t.approve;
+  const d = async (l) => {
+    o?.pause();
+    try {
+      return await l();
+    } finally {
+      o?.resume();
+    }
+  };
+  const h = {
+    select: (l, c, f) => d(() => t.select(l, c, T(f, n))),
+    confirm: (l, c, f) => d(() => t.confirm(l, c, T(f, n))),
+    input: (l, c, f) => d(() => t.input(l, c, T(f, n))),
+    askDialog: s ? (l, c) => d(() => s.call(t, l, T(c, n))) : undefined,
+    formDialog: a ? (l, c) => d(() => a.call(t, l, T(c, n))) : undefined,
+    approve: u ? (l, c) => d(() => u.call(t, l, T(c, n))) : undefined,
+    custom: async (l, c) => {
+      let f = false;
+      let g = false;
+      try {
+        return await t.custom(async (...p) => {
+          const m = await l(...p);
+          if (!f) {
+            o?.pause();
+            g = true;
+          }
+          return m;
+        }, {
+          ...c,
+          signal: c?.signal ? AbortSignal.any([c.signal, n]) : n
+        });
+      } finally {
+        f = true;
+        if (g)
+          o?.resume();
+      }
+    },
+    editor: (l, c, f, g) => d(() => t.editor(l, c, T(f, n), g))
+  };
+  const i = new Map;
+  return new Proxy(t, {
+    get(l, c) {
+      if (Object.hasOwn(h, c)) {
+        return Reflect.get(h, c, h);
+      }
+      const f = i.get(c);
+      if (f)
+        return f;
+      const g = Reflect.get(l, c, l);
+      if (typeof g !== "function")
+        return g;
+      const p = g.bind(l);
+      i.set(c, p);
+      return p;
+    }
+  });
+}
+function U(t, n, o) {
+  const s = Object.create(t);
+  Object.defineProperty(s, "ui", {
+    value: D(t.ui, n, o),
+    enumerable: true,
+    configurable: true
+  });
+  return s;
+}
+async function H(t, n, o) {
+  if (o?.aborted)
+    return R;
+  const s = new AbortController;
+  const a = o ? AbortSignal.any([o, s.signal]) : s.signal;
+  const { promise: u, resolve: d } = Promise.withResolvers();
+  const h = () => d(R);
+  o?.addEventListener("abort", h, { once: true });
+  let i;
+  let l = n;
+  let c = performance.now();
+  let f = 0;
+  let g = false;
+  const p = () => {
+    if (i === undefined)
+      return;
+    clearTimeout(i);
+    i = undefined;
+  };
+  const m = () => {
+    if (g)
+      return;
+    g = true;
+    p();
+    s.abort(new DOMException(`Handler timed out after ${n}ms`, "TimeoutError"));
+    d(P);
+  };
+  const v = () => {
+    if (g || f > 0)
+      return;
+    c = performance.now();
+    i = setTimeout(m, Math.max(0, l));
+  };
+  const E = () => {
+    if (g)
+      return;
+    g = true;
+    p();
+  };
+  const S = {
+    pause: () => {
+      if (g)
+        return;
+      f++;
+      if (f !== 1)
+        return;
+      l = Math.max(0, l - (performance.now() - c));
+      p();
+      if (l <= 0)
+        m();
+    },
+    resume: () => {
+      if (g || f === 0)
+        return;
+      f--;
+      if (f === 0)
+        v();
+    }
+  };
+  v();
+  try {
+    if (o?.aborted)
+      return R;
+    const y = Promise.resolve(t(a, S));
+    const C = await Promise.race([y, u]);
+    if (C === P) {
+      await Promise.race([
+        y.then(() => {
+          return;
+        }, () => {
+          return;
+        }),
+        Bun.sleep(0)
+      ]);
+    }
+    return C;
+  } finally {
+    E();
+    o?.removeEventListener("abort", h);
+  }
+}
+async function L(t, n, o) {
+  if (o?.aborted)
+    return false;
+  const { promise: s, resolve: a } = Promise.withResolvers();
+  const u = setTimeout(a, Math.max(0, n - performance.now()), false);
+  const d = () => a(false);
+  o?.addEventListener("abort", d, { once: true });
+  try {
+    return await Promise.race([t.then(() => true), s]);
+  } finally {
+    clearTimeout(u);
+    o?.removeEventListener("abort", d);
+  }
+}
+var O = 32;
+var F = 100;
+async function aL(t) {
+  if (!t)
+    return false;
+  try {
+    if (!t.hasHandlers("session_shutdown"))
+      return false;
+    await t.emit({
+      type: "session_shutdown"
+    });
+    return true;
+  } finally {
+    t.disposeFileFallbacks();
+    t.clearManagedTimers();
+  }
+}
+var b = {
+  select: async (t, n, o) => {
+    return;
+  },
+  confirm: async (t, n, o) => false,
+  input: async (t, n, o) => {
+    return;
+  },
+  notify: () => {},
+  onTerminalInput: () => () => {},
+  rerenderMessage: () => {},
+  refreshTranscript: () => {},
+  getLinkClicksAvailable: Wk,
+  setStatus: () => {},
+  setWorkingMessage: () => {},
+  setWidget: () => {},
+  setFooter: () => {},
+  setHeader: () => {},
+  setTitle: () => {},
+  custom: async () => {
+    return;
+  },
+  setEditorText: () => {},
+  pasteToEditor: () => {},
+  getEditorText: () => "",
+  editor: async () => {
+    return;
+  },
+  addAutocompleteProvider: () => {},
+  setEditorComponent: () => {},
+  getEditorComponent: () => {
+    return;
+  },
+  get theme() {
+    return e;
+  },
+  getAllThemes: () => Promise.resolve([]),
+  getTheme: () => Promise.resolve(undefined),
+  setTheme: (t) => Promise.resolve({ success: false, error: "UI not available" }),
+  getToolsExpanded: () => false,
+  setToolsExpanded: () => {}
+};
+var K9 = Object.freeze({
+  kind: "main",
+  id: Xe,
+  name: Kv,
+  depth: 0
+});
+var Q9 = Object.freeze({
+  submit: () => Promise.reject(new Error("ctx.annotations is not available in this host.")),
+  open: () => Promise.reject(new Error("ctx.annotations is not available in this host."))
+});
+
+class df {
+  extensions;
+  runtime;
+  sessionManager;
+  modelRegistry;
+  settings;
+  localProtocolOptions;
+  agent;
+  #n;
+  #_ = "print";
+  #a;
+  #v = new Set;
+  #y;
+  #T = new Set;
+  #k = () => {
+    return;
+  };
+  #M = () => true;
+  #I = async () => {};
+  #N = () => {};
+  #B = () => false;
+  #l = () => {
+    return;
+  };
+  #d = async () => {};
+  #D = () => [];
+  #U;
+  #H;
+  #S = new A;
+  #L = () => null;
+  #O = async () => ({ cancelled: false });
+  #F = async () => ({ cancelled: false });
+  #$ = async () => ({ cancelled: false });
+  #W = async () => ({ cancelled: false });
+  #K = async () => {};
+  #R = () => {};
+  #q = () => false;
+  #j = () => {
+    return;
+  };
+  #z = async () => false;
+  #G;
+  #X;
+  #V;
+  #J;
+  #w = [];
+  #Y = new Set;
+  #s = new A;
+  #c;
+  #u = new Map;
+  #h = false;
+  #i;
+  #t = new Set;
+  #b = new Set;
+  #P;
+  #C = new Set;
+  #Q = new WeakMap;
+  #Z;
+  #f = [];
+  #g = [];
+  #p = new Z9((t, n, o) => this.emitError({ extensionPath: "<timer>", event: t, error: n, stack: o }));
+  #A = [];
+  #r = new Set;
+  #o = new Set;
+  markToolCallEmitted(t, n) {
+    if (this.#r.size >= 512) {
+      const o = this.#r.values().next().value;
+      if (o !== undefined)
+        this.#r.delete(o);
+    }
+    this.#r.add(`${t}:${n}`);
+  }
+  consumeToolCallEmitted(t, n) {
+    return this.#r.delete(`${t}:${n}`);
+  }
+  markLoopToolCall(t, n) {
+    if (this.#o.size >= 512) {
+      const o = this.#o.values().next().value;
+      if (o !== undefined)
+        this.#o.delete(o);
+    }
+    this.#o.add(`${t}:${n}`);
+  }
+  clearLoopToolCall(t, n) {
+    this.#o.delete(`${t}:${n}`);
+  }
+  consumeLoopToolCall(t, n) {
+    return this.#o.delete(`${t}:${n}`);
+  }
+  #m;
+  #E;
+  setNativeToolResolver(t) {
+    this.#m = t;
+  }
+  setToolCallPreflight(t) {
+    this.#E = t;
+  }
+  async runToolCallPreflightBefore(t, n, o, s) {
+    return this.#E?.before?.(t, n, o, s);
+  }
+  async runToolCallPreflightAfter(t, n, o) {
+    return this.#E?.after?.(t, n, o);
+  }
+  cancelToolCallPreflight(t) {
+    this.#E?.cancel?.(t);
+  }
+  hasNativeTool(t) {
+    return this.#m?.(t) !== undefined;
+  }
+  getNativeDelegationGuidance(t) {
+    return this.#m?.(t)?.tool.delegationGuidance ?? "";
+  }
+  async invokeNativeTool(t, n, o) {
+    const s = this.#m?.(t);
+    if (!s)
+      throw new Error(`invokeTool: no native built-in named "${t}" to delegate to`);
+    const a = o?.depth ?? 0;
+    if (a >= 8) {
+      throw new Error(`invokeTool: delegation depth exceeded 8 (recursive invokeTool for "${t}"?)`);
+    }
+    const u = `invoke-${t}-${Date.now().toString(36)}-${a}`;
+    return await s.tool.execute(u, n, o?.signal, o?.onUpdate, o?.callerContext ?? s.makeContext());
+  }
+  constructor(t, n, o, s, a, u, d, h, i, l = K9, c) {
+    this.extensions = t;
+    this.runtime = n;
+    this.sessionManager = s;
+    this.modelRegistry = a;
+    this.settings = d;
+    this.localProtocolOptions = h;
+    this.agent = l;
+    this.#n = b;
+    this.#V = u;
+    this.#J = c;
+    this.#L = i ?? (() => null);
+    this.runtime.getShortcutConflict = (f, g) => this.getShortcutConflict(f, g);
+  }
+  get cwd() {
+    return this.sessionManager.getCwd();
+  }
+  get sessionId() {
+    return this.sessionManager.getSessionId();
+  }
+  get sessionSettings() {
+    return this.settings;
+  }
+  initialize(t, n, o, s, a = "print") {
+    this.runtime.sendMessage = t.sendMessage;
+    this.runtime.sendUserMessage = t.sendUserMessage;
+    this.runtime.appendEntry = t.appendEntry;
+    this.runtime.getActiveTools = t.getActiveTools;
+    this.runtime.getAllTools = t.getAllTools;
+    this.runtime.setActiveTools = async (h) => {
+      const i = this.#c;
+      if (i)
+        await i;
+      await t.setActiveTools(h);
+    };
+    this.runtime.getCommands = t.getCommands;
+    this.runtime.setModel = t.setModel;
+    this.runtime.getThinkingLevel = t.getThinkingLevel;
+    this.runtime.setThinkingLevel = t.setThinkingLevel;
+    this.runtime.getServiceTiers = t.getServiceTiers ?? _;
+    this.runtime.setServiceTier = t.setServiceTier ?? _;
+    this.runtime.getSessionName = t.getSessionName;
+    this.runtime.setSessionName = t.setSessionName;
+    this.runtime.registerProvider = (h, i, l) => {
+      this.modelRegistry.registerProvider(h, i, l);
+    };
+    this.runtime.unregisterProvider = (h) => {
+      this.modelRegistry.unregisterProvider(h);
+    };
+    this.#k = n.getModel;
+    this.#M = n.isIdle;
+    this.#N = n.abort;
+    this.#B = n.hasPendingMessages;
+    this.#R = n.shutdown;
+    if (n.resolvePlanReview)
+      this.#q = n.resolvePlanReview;
+    if (n.getPendingPlanReview)
+      this.#j = n.getPendingPlanReview;
+    if (n.openPlanReview)
+      this.#z = n.openPlanReview;
+    this.#G = n.sessionModes;
+    this.#X = n.keybindings;
+    this.#l = n.getContextUsage;
+    this.#d = n.compact;
+    this.#D = n.getSystemPrompt;
+    this.#U = n.runEphemeralTurn;
+    this.#H = n.startLive;
+    if (o) {
+      this.#I = o.waitForIdle;
+      this.#O = o.newSession;
+      this.#F = o.branch;
+      this.#$ = o.navigateTree;
+      this.#W = o.switchSession;
+      this.#K = o.reload;
+      this.#l = o.getContextUsage;
+      this.#d = o.compact;
+    }
+    this.#n = s && this.#y ? Wte(s, this.#y) : s ?? b;
+    this.#_ = a;
+    this.#h = true;
+    this.disposeFileFallbacks();
+    for (const h of this.getLoadedExtensions())
+      this.#ee(h);
+    const u = this.#f.splice(0);
+    queueMicrotask(() => {
+      for (const h of u) {
+        this.emit({ type: "credential_disabled", ...h }).catch((i) => {
+          r("credential_disabled handler threw during initialize flush", {
+            provider: h.provider,
+            error: i instanceof Error ? i.message : String(i)
+          });
+        });
+      }
+    });
+    const d = this.#g.splice(0);
+    queueMicrotask(() => {
+      for (const h of d) {
+        this.emit({ type: "mcp_notification", ...h }).catch((i) => {
+          r("mcp_notification handler threw during initialize flush", {
+            server: h.server,
+            method: h.method,
+            error: i instanceof Error ? i.message : String(i)
+          });
+        });
+      }
+    });
+  }
+  async emitCredentialDisabled(t) {
+    if (!this.#h) {
+      if (this.#f.length >= O) {
+        this.#f.shift();
+      }
+      this.#f.push(t);
+      return;
+    }
+    await this.emit({ type: "credential_disabled", ...t });
+  }
+  async emitMcpNotification(t) {
+    if (!this.#h) {
+      if (this.#g.length >= F) {
+        this.#g.shift();
+      }
+      this.#g.push(t);
+      return;
+    }
+    await this.emit({ type: "mcp_notification", ...t });
+  }
+  async emitSessionStop(t) {
+    if (t.signal.aborted)
+      return;
+    return await this.emit({ type: "session_stop", ...t });
+  }
+  async emitCacheWarmingDecision(t) {
+    let n = t.action;
+    for (const o of this.extensions) {
+      const s = o.handlers.get(t.type);
+      if (!s || s.length === 0)
+        continue;
+      const a = this.createContext();
+      for (const u of s) {
+        const d = await this.#e(u, t, a, o, w(t.type));
+        if (d?.action !== undefined)
+          n = d.action;
+      }
+    }
+    return n;
+  }
+  setToolApprovalPreviewWaiter(t) {
+    this.#a = t;
+    return () => {
+      if (this.#a === t)
+        this.#a = undefined;
+    };
+  }
+  setUserWaitTracker(t) {
+    this.#y = t;
+  }
+  async waitForToolApprovalPreview(t) {
+    await this.#a?.(t);
+  }
+  hasSessionApproval(t) {
+    return this.#v.has(`${this.sessionId}\x00${t}`);
+  }
+  grantSessionApproval(t) {
+    this.#v.add(`${this.sessionId}\x00${t}`);
+  }
+  sessionApprovalKeys() {
+    const t = `${this.sessionId}\x00`;
+    const n = [];
+    for (const o of this.#v)
+      if (o.startsWith(t))
+        n.push(o.slice(t.length));
+    return n;
+  }
+  getUIContext() {
+    return this.#n;
+  }
+  hasUI() {
+    return this.#n !== b;
+  }
+  #ee(t) {
+    if (t.fileWriteFallbackHandlers.length > 0) {
+      this.#A.push(Rre(async (n) => {
+        if (this.#t.has(t))
+          return false;
+        const o = this.createContext();
+        for (const s of t.fileWriteFallbackHandlers) {
+          try {
+            if (await s(n, o))
+              return true;
+          } catch (a) {
+            r("Extension file write fallback handler threw; trying next handler", {
+              extension: t.path,
+              error: a instanceof Error ? a.message : String(a)
+            });
+          }
+        }
+        return false;
+      }));
+    }
+    if (t.fileDeleteFallbackHandlers.length > 0) {
+      this.#A.push(kre(async (n) => {
+        if (this.#t.has(t))
+          return false;
+        const o = this.createContext();
+        for (const s of t.fileDeleteFallbackHandlers) {
+          try {
+            if (await s(n, o))
+              return true;
+          } catch (a) {
+            r("Extension file delete fallback handler threw; trying next handler", {
+              extension: t.path,
+              error: a instanceof Error ? a.message : String(a)
+            });
+          }
+        }
+        return false;
+      }));
+    }
+  }
+  async addExtensions(t) {
+    if (t.length === 0)
+      return;
+    this.extensions.push(...t);
+    this.#i?.push(...t);
+    if (t.some((n) => n.transcriptPresenters.length > 0)) {
+      L5();
+    }
+    if (this.#h) {
+      for (const n of t)
+        this.#ee(n);
+    }
+    for (const n of t) {
+      const o = {
+        pending: new Set,
+        closed: false,
+        signal: AbortSignal.timeout(x)
+      };
+      this.#s.run(o, () => {
+        for (const s of this.#b) {
+          const a = s(n);
+          for (const u of n.tools.keys())
+            a(u);
+        }
+      });
+      o.closed = true;
+      try {
+        await this.#te(o.pending);
+      } catch (s) {
+        this.emitError({
+          extensionPath: n.path,
+          event: "tool_registration",
+          error: s instanceof Error ? s.message : String(s),
+          stack: s instanceof Error ? s.stack : undefined
+        });
+      }
+    }
+    if (this.#P)
+      await this.#se(t, this.#P);
+  }
+  getExtensionPaths() {
+    return this.extensions.map((t) => t.path);
+  }
+  getLoadedExtensions() {
+    return this.#i ?? this.extensions;
+  }
+  isExtensionActive(t) {
+    return this.extensions.some((n) => n.path === t);
+  }
+  setSuspendedExtensions(t) {
+    this.#i ??= [...this.extensions];
+    const n = [];
+    const o = [];
+    for (const s of this.#i) {
+      const a = t(s);
+      if (a === this.#t.has(s))
+        continue;
+      if (a) {
+        this.#t.add(s);
+        n.push(s);
+      } else {
+        this.#t.delete(s);
+        o.push(s);
+      }
+    }
+    if (n.length > 0 || o.length > 0) {
+      const s = this.#i.filter((a) => !this.#t.has(a));
+      this.extensions.splice(0, this.extensions.length, ...s);
+      for (const a of this.#C)
+        a();
+    }
+    return { suspended: n, resumed: o };
+  }
+  onSuspensionChange(t) {
+    this.#C.add(t);
+    return () => this.#C.delete(t);
+  }
+  getAllRegisteredTools() {
+    const t = [];
+    for (const n of this.extensions) {
+      for (const o of n.tools.values()) {
+        t.push(o);
+      }
+    }
+    return t;
+  }
+  getRegisteredTool(t) {
+    for (let n = this.extensions.length - 1;n >= 0; n -= 1) {
+      const o = this.extensions[n]?.tools.get(t);
+      if (o)
+        return o;
+    }
+    return;
+  }
+  onToolRegistered(t) {
+    const n = [];
+    const o = (s) => {
+      const a = (d) => {
+        const h = d.then(() => {
+          return;
+        }, () => {
+          return;
+        });
+        this.#c = h;
+        h.then(() => {
+          if (this.#c === h)
+            this.#c = undefined;
+        });
+        const i = this.#s.getStore();
+        if (i && !i.closed) {
+          i.pending.add(d);
+          d.then(() => i.pending.delete(d), () => {});
+          return;
+        }
+        d.catch((l) => {
+          this.emitError({
+            extensionPath: s.path,
+            event: "tool_registration",
+            error: l instanceof Error ? l.message : String(l),
+            stack: l instanceof Error ? l.stack : undefined
+          });
+        });
+      };
+      const u = (d) => {
+        const h = s.tools.get(d);
+        if (!h)
+          return;
+        try {
+          const i = this.#s.getStore();
+          const l = i && !i.closed ? i.signal : AbortSignal.timeout(x);
+          const c = t(h, l);
+          if (c)
+            a(c);
+        } catch (i) {
+          a(Promise.reject(i));
+        }
+      };
+      s.toolRegistrationListeners ??= new Set;
+      s.toolRegistrationListeners.add(u);
+      n.push({ extension: s, listener: u });
+      return u;
+    };
+    for (const s of this.extensions)
+      o(s);
+    this.#b.add(o);
+    return () => {
+      this.#b.delete(o);
+      for (const s of n) {
+        s.extension.toolRegistrationListeners?.delete(s.listener);
+      }
+    };
+  }
+  async#te(t) {
+    let n;
+    while (t.size > 0) {
+      const o = Array.from(t);
+      const s = await Promise.allSettled(o);
+      for (let a = 0;a < s.length; a += 1) {
+        t.delete(o[a]);
+        const u = s[a];
+        if (!n && u?.status === "rejected")
+          n = u;
+      }
+    }
+    if (n)
+      throw n.reason;
+  }
+  getComposerShapes() {
+    const t = new Map;
+    for (const n of this.extensions) {
+      for (const [o, s] of n.composerShapes)
+        t.set(o, s);
+    }
+    return [...t.values()];
+  }
+  static aggregateFlags(t) {
+    const n = new Map;
+    for (const o of t) {
+      for (const [s, a] of o.flags) {
+        n.set(s, a);
+      }
+    }
+    return n;
+  }
+  getFlags() {
+    return df.aggregateFlags(this.extensions);
+  }
+  getFlagValues() {
+    return new Map(this.runtime.flagValues);
+  }
+  setFlagValue(t, n) {
+    this.runtime.flagValues.set(t, n);
+  }
+  static #ne = new Set([
+    "ctrl+c",
+    "ctrl+d",
+    "ctrl+z",
+    "ctrl+k",
+    "ctrl+p",
+    "ctrl+l",
+    "ctrl+o",
+    "ctrl+t",
+    "ctrl+g",
+    "alt+m",
+    "ctrl+q",
+    "shift+tab",
+    "shift+ctrl+p",
+    "alt+enter",
+    "escape",
+    "enter"
+  ].map(Zs));
+  static #oe = Object.keys(yG).filter((t) => t.startsWith("app.") || t.startsWith("tui.editor.") || t.startsWith("tui.input."));
+  static #ie;
+  getShortcutConflict(t, n) {
+    const o = t.toLowerCase();
+    if (df.#ne.has(Zs(o)))
+      return { kind: "reserved" };
+    const s = new Set;
+    ym(s, o);
+    const a = (i) => {
+      const l = new Set;
+      for (const c of i)
+        ym(l, c.toLowerCase());
+      for (const c of s)
+        if (l.has(c))
+          return true;
+      return false;
+    };
+    const u = this.#X ?? (df.#ie ??= ju.inMemory());
+    const d = df.#oe.filter((i) => a(i === "app.approval.approve" ? mU(u) : i === "app.message.followUp" ? rje(u) : u.getKeys(i)));
+    if (d.length > 0)
+      return { kind: "keybinding", keybindings: d };
+    const h = this.extensions.findLast((i) => i.path !== n && a(i.shortcuts.keys()));
+    return h ? { kind: "extension", extensionPath: h.path } : undefined;
+  }
+  getShortcuts() {
+    const t = new Map;
+    const n = new Map;
+    for (const o of this.extensions) {
+      for (const [s, a] of o.shortcuts) {
+        const u = s.toLowerCase();
+        if (df.#ne.has(Zs(u))) {
+          r("Extension shortcut conflicts with built-in shortcut", {
+            key: s,
+            extensionPath: a.extensionPath
+          });
+          continue;
+        }
+        const d = new Set;
+        ym(d, u);
+        for (const h of d) {
+          const i = n.get(h);
+          const l = i === undefined ? undefined : t.get(i);
+          if (i === undefined || l === undefined)
+            continue;
+          r("Extension shortcut conflict", {
+            key: s,
+            extensionPath: a.extensionPath,
+            existingExtensionPath: l.extensionPath
+          });
+          t.delete(i);
+        }
+        for (const h of d)
+          n.set(h, u);
+        t.set(u, a);
+      }
+    }
+    return t;
+  }
+  onError(t) {
+    this.#T.add(t);
+    return () => this.#T.delete(t);
+  }
+  emitError(t) {
+    for (const n of this.#T) {
+      n(t);
+    }
+  }
+  hasHandlers(t) {
+    for (const n of this.extensions) {
+      const o = n.handlers.get(t);
+      if (o && o.length > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+  getMessageRenderer(t) {
+    for (const n of this.extensions) {
+      const o = n.messageRenderers.get(t);
+      if (o) {
+        return o;
+      }
+    }
+    return;
+  }
+  getAssistantThinkingRenderers() {
+    return this.extensions.flatMap((t) => t.assistantThinkingRenderers);
+  }
+  followSuspension(t) {
+    this.#Z = t === this ? undefined : t;
+  }
+  isExtensionSuspended(t) {
+    for (const n of this.#t)
+      if (n.resolvedPath === t)
+        return true;
+    return false;
+  }
+  #x() {
+    const t = this.#Z;
+    return t ? this.extensions.filter((n) => !t.isExtensionSuspended(n.resolvedPath)) : this.extensions;
+  }
+  getAssistantTextRenderers() {
+    if (!this.settings || !KT.get(this.settings))
+      return [];
+    return this.#x().flatMap((t) => t.assistantTextRenderers);
+  }
+  getTranscriptPresenters() {
+    if (!this.settings || !p7.get(this.settings))
+      return [];
+    const t = [];
+    for (const n of this.#x()) {
+      for (const o of n.transcriptPresenters) {
+        let s = this.#Q.get(o);
+        if (!s) {
+          let a = false;
+          const u = (d) => {
+            a = true;
+            this.emitError({ extensionPath: n.path, event: "transcript_presenter", ...d });
+          };
+          s = (d) => {
+            try {
+              const h = o(d);
+              const i = ayt(h);
+              if (i !== null)
+                return i;
+              if (h instanceof Promise)
+                h.catch(() => {});
+              if (!a)
+                u({ error: `Unknown transcript presentation ${Bun.inspect(h, { depth: 1 })}` });
+            } catch (h) {
+              if (!a) {
+                u(h instanceof Error ? { error: h.message, stack: h.stack } : { error: String(h) });
+              }
+            }
+            return "full";
+          };
+          this.#Q.set(o, s);
+        }
+        t.push(s);
+      }
+    }
+    return t;
+  }
+  getLinkSchemes() {
+    if (!this.settings || !KT.get(this.settings))
+      return [];
+    const t = new Map;
+    for (const n of this.#x()) {
+      for (const o of n.linkSchemes) {
+        const s = t.get(o);
+        if (!s)
+          t.set(o, n);
+        else if (s !== n && !this.#Y.has(o)) {
+          this.#Y.add(o);
+          r("Link scheme claimed by several extensions; the first loaded gets its clicks", {
+            scheme: o,
+            owner: s.path,
+            ignored: n.path
+          });
+        }
+      }
+    }
+    return [...t.keys()];
+  }
+  async emitLinkActivate(t, n) {
+    if (!this.settings || !KT.get(this.settings))
+      return false;
+    const o = t.indexOf(":");
+    if (o <= 0)
+      return false;
+    const s = t.slice(0, o).toLowerCase();
+    const a = this.#x().find((l) => l.linkSchemes.includes(s));
+    if (!a)
+      return false;
+    const u = a.handlers.get("link_activate");
+    if (!u || u.length === 0)
+      return true;
+    const d = { type: "link_activate", url: t, scheme: s };
+    const h = this.createContext();
+    const i = n && n !== this.#n ? Object.create(h, { ui: { value: n }, hasUI: { value: true } }) : h;
+    for (const l of u) {
+      try {
+        await this.runScoped(() => l(d, i));
+      } catch (c) {
+        const f = c instanceof Error ? c.message : String(c);
+        r("link_activate handler failed", { extensionPath: a.path, url: t, error: f });
+        this.emitError({
+          extensionPath: a.path,
+          event: d.type,
+          error: f,
+          stack: c instanceof Error ? c.stack : undefined
+        });
+      }
+    }
+    return true;
+  }
+  getRegisteredCommands(t) {
+    this.#w = [];
+    const n = new Map;
+    for (const o of this.extensions) {
+      for (const s of o.commands.values()) {
+        if (t?.has(s.name)) {
+          const a = `Extension command '${s.name}' from ${o.path} conflicts with built-in commands. Skipping.`;
+          this.#w.push({ type: "warning", message: a, path: o.path });
+          if (!this.hasUI()) {
+            r(a);
+          }
+          continue;
+        }
+        n.set(s.name, s);
+      }
+    }
+    return [...n.values()];
+  }
+  getCommandDiagnostics() {
+    return this.#w;
+  }
+  getCommand(t) {
+    for (let n = this.extensions.length - 1;n >= 0; n -= 1) {
+      const o = this.extensions[n]?.commands.get(t);
+      if (o) {
+        return o;
+      }
+    }
+    return;
+  }
+  runScoped(t) {
+    return t7(this.settings, t);
+  }
+  createContext(t, n, o = this.agent) {
+    const s = t ? () => t : this.#k;
+    const a = this.#U;
+    const u = this.#J;
+    const d = (i, l) => {
+      this.runtime.sendUserMessage(i, l);
+    };
+    const h = () => this.#G;
+    return {
+      ui: this.#n,
+      mode: this.#_,
+      getContextUsage: () => this.#l(),
+      compact: (i) => this.#d(i),
+      getAsyncJobSnapshot: () => this.#L(),
+      hasUI: this.hasUI(),
+      cwd: this.cwd,
+      sessionManager: this.sessionManager,
+      modelRegistry: this.modelRegistry,
+      isProjectTrusted: () => true,
+      agent: o,
+      get model() {
+        return s();
+      },
+      models: jte(this.modelRegistry, this.settings, s),
+      isIdle: () => this.#M(),
+      abort: () => this.#N(),
+      hasPendingMessages: () => this.#B(),
+      shutdown: () => this.#R(),
+      resolvePlanReview: (i, l, c) => this.#q(i, l, c),
+      getPendingPlanReview: () => this.#j(),
+      openPlanReview: () => this.#z(),
+      get sessionModes() {
+        return h();
+      },
+      getSystemPrompt: () => this.#D(),
+      runEphemeralTurn: a ? async (i) => {
+        if (this.#S.getStore()) {
+          throw new Error("runEphemeralTurn cannot be called recursively from an ephemeral turn hook");
+        }
+        const l = this.#s.getStore();
+        const c = [
+          i.signal,
+          n?.signal,
+          l && !l.closed ? l.signal : undefined
+        ].filter((p) => p !== undefined);
+        const f = i.onTextDelta;
+        const g = {
+          ...i,
+          onTextDelta: f ? (p) => this.#S.exit(() => f(p)) : undefined,
+          signal: c.length ? AbortSignal.any(c) : undefined
+        };
+        return await this.#S.run("ephemeral turn", () => a(g));
+      } : undefined,
+      startLive: this.#H,
+      localProtocolOptions: this.localProtocolOptions,
+      memory: this.#V?.(),
+      get annotations() {
+        return u ? u(() => this, d) : Q9;
+      },
+      setInterval: (i, l, ...c) => this.#p.setInterval(i, l, ...c),
+      setTimeout: (i, l, ...c) => this.#p.setTimeout(i, l, ...c),
+      clearTimer: (i) => this.#p.clear(i),
+      addAdditionalContext: n?.context?.addAdditionalContext,
+      invokeTool: n !== undefined && this.hasNativeTool(n.toolName) ? (i, l) => this.invokeNativeTool(n.toolName, i, {
+        signal: l?.signal ?? n.signal,
+        onUpdate: l?.onUpdate ?? n.onUpdate,
+        depth: (n.depth ?? 0) + 1,
+        callerContext: n.context
+      }) : undefined
+    };
+  }
+  shutdown() {
+    this.#R();
+  }
+  clearManagedTimers() {
+    this.#p.clearAll();
+  }
+  disposeFileFallbacks() {
+    for (const t of this.#A.splice(0))
+      t();
+  }
+  createCommandContext() {
+    return {
+      ...this.createContext(),
+      getContextUsage: () => this.#l(),
+      waitForIdle: () => this.#I(),
+      newSession: (t) => this.#O(t),
+      branch: (t) => this.#F(t),
+      navigateTree: (t, n) => this.#$(t, n),
+      switchSession: (t) => this.#W(t),
+      reload: () => this.#K(),
+      compact: (t) => this.#d(t)
+    };
+  }
+  #re(t) {
+    return k[t.type] === true;
+  }
+  #ae(t) {
+    return t.type === "session_shutdown";
+  }
+  async#e(t, n, o, s, a, u, d) {
+    const h = M[n.type] && "signal" in n && n.signal instanceof AbortSignal ? n.signal : undefined;
+    const i = [d, h].filter((p) => p !== undefined);
+    const l = i.length === 0 ? undefined : i.length === 1 ? i[0] : AbortSignal.any(i);
+    if (l?.aborted)
+      return;
+    const c = { pending: new Set, closed: false };
+    let f;
+    let g;
+    try {
+      f = await t7(this.settings, () => H(async (p, m) => {
+        c.signal = p;
+        let v;
+        try {
+          const E = U(o, p, n.type === "tool_call" || k[n.type] === true ? m : undefined);
+          v = await this.#s.run(c, () => t(n, E));
+        } catch (E) {
+          g = { error: E };
+        } finally {
+          c.closed = true;
+        }
+        try {
+          await this.#te(c.pending);
+        } catch (E) {
+          g ??= { error: E };
+        }
+        return v;
+      }, a, l));
+    } catch (p) {
+      g = { error: p };
+    } finally {
+      c.closed = true;
+    }
+    if (f === R)
+      return;
+    if (f === P) {
+      const p = `handler timed out after ${a}ms`;
+      r("Extension handler timed out", {
+        extensionPath: s.path,
+        event: n.type,
+        timeoutMs: a
+      });
+      this.emitError({
+        extensionPath: s.path,
+        event: n.type,
+        error: p
+      });
+      return u?.("timeout", p);
+    }
+    if (g) {
+      const p = g.error instanceof Error ? g.error.message : String(g.error);
+      const m = g.error instanceof Error ? g.error.stack : undefined;
+      this.emitError({
+        extensionPath: s.path,
+        event: n.type,
+        error: p,
+        stack: m
+      });
+      return u?.("error", p);
+    }
+    return f;
+  }
+  async emit(t) {
+    const n = await this.#se(this.extensions, t);
+    if (t.type === "session_start")
+      this.#P = t;
+    return n;
+  }
+  async#se(t, n) {
+    let o;
+    let s;
+    if (this.#ae(n)) {
+      const h = w(n.type);
+      const i = [];
+      for (const l of t) {
+        const c = l.handlers.get(n.type);
+        if (!c || c.length === 0)
+          continue;
+        o ??= this.createContext();
+        for (const f of c) {
+          i.push(this.#e(f, n, o, l, h));
+        }
+      }
+      if (i.length > 0)
+        await Promise.all(i);
+      return s;
+    }
+    const a = w(n.type);
+    const u = M[n.type] && "signal" in n && n.signal instanceof AbortSignal ? n.signal : undefined;
+    const d = this.#le(t, n.type, a);
+    try {
+      for (const h of t) {
+        const i = h.handlers.get(n.type);
+        if (!i || i.length === 0)
+          continue;
+        const l = d?.get(h);
+        if (l?.ready && !await L(l.ready, l.deadline, u) && !u?.aborted) {
+          r("Extension still handling an earlier event; delivering out of order", {
+            extensionPath: h.path,
+            event: n.type,
+            timeoutMs: a
+          });
+        }
+        o ??= this.createContext();
+        for (const c of i) {
+          const f = await this.#e(c, n, o, h, a);
+          if (this.#re(n) && f) {
+            s = f;
+            if (s.cancel) {
+              return s;
+            }
+          }
+          if (n.type === "session.compacting" && f) {
+            s = f;
+          }
+          if (n.type === "session_stop" && f) {
+            const g = f;
+            if (g.decision === "block") {
+              return g;
+            }
+            const p = g.additionalContext || g.reason;
+            if (g.continue === true && p) {
+              if (s) {
+                const m = s;
+                s = {
+                  continue: true,
+                  additionalContext: `${m.additionalContext || m.reason}
+
+${p}`
+                };
+              } else {
+                s = g;
+              }
+            }
+          }
+        }
+        l?.release();
+      }
+    } finally {
+      if (d)
+        for (const h of d.values())
+          h.release();
+    }
+    if (o !== undefined && this.agent.kind === "main" && B[n.type] === true) {
+      sKe();
+    }
+    return s;
+  }
+  #le(t, n, o) {
+    const s = this.#s.getStore();
+    if (s && !s.closed)
+      return;
+    const a = performance.now() + o;
+    let u;
+    for (const d of t) {
+      if (!d.handlers.get(n)?.length)
+        continue;
+      const h = this.#u.get(d);
+      const { promise: i, resolve: l } = Promise.withResolvers();
+      this.#u.set(d, i);
+      const c = () => {
+        l();
+        if (this.#u.get(d) === i)
+          this.#u.delete(d);
+      };
+      u ??= new Map;
+      u.set(d, { ready: h, deadline: a, release: c });
+    }
+    return u;
+  }
+  async emitAssistantMessage(t, n) {
+    if (!this.hasHandlers("assistant_message"))
+      return;
+    const o = this.createContext();
+    const s = t.content;
+    const a = s.map((i) => i.type === "text" ? i.text : undefined);
+    const u = (i) => {
+      const l = s[i];
+      return l?.type === "text" && a[i] !== l.text;
+    };
+    const d = () => s.map((i, l) => {
+      if (i.type !== "text" || !u(l))
+        return i;
+      const { textSignature: c, ...f } = i;
+      return { ...f, text: a[l] };
+    });
+    const h = (i) => {
+      const { text: l, textSignature: c, ...f } = i;
+      return f;
+    };
+    e:
+      for (const i of this.extensions) {
+        const l = i.handlers.get("assistant_message");
+        if (!l?.length)
+          continue;
+        for (const c of l) {
+          if (n?.aborted)
+            break e;
+          const f = structuredClone({ ...t, content: d() });
+          const g = { type: "assistant_message", message: f };
+          const p = await this.#e(c, g, o, i, x, undefined, n);
+          if (n?.aborted)
+            break e;
+          if (p?.content === undefined)
+            continue;
+          const m = p.content;
+          const v = structuredClone(d());
+          if (!Array.isArray(m) || m.length !== v.length || m.some((E, S) => {
+            const y = v[S];
+            if (!E || typeof E !== "object" || E.type !== y?.type)
+              return true;
+            if (E.type !== "text")
+              return !Bun.deepEquals(E, y);
+            return typeof E.text !== "string" || y?.type !== "text" || !Bun.deepEquals(h(E), h(y));
+          })) {
+            this.emitError({
+              extensionPath: i.path,
+              event: "assistant_message",
+              error: "content replacement may only change text in existing blocks; block positions, non-text blocks, and other metadata must remain unchanged"
+            });
+            continue;
+          }
+          for (const [E, S] of m.entries()) {
+            if (S.type === "text")
+              a[E] = S.text;
+          }
+        }
+      }
+    return s.some((i, l) => u(l)) ? d() : undefined;
+  }
+  async emitToolResult(t, n) {
+    const o = this.createContext(undefined, undefined, n);
+    const s = { ...t };
+    let a = false;
+    const u = [];
+    for (const h of this.extensions) {
+      const i = h.handlers.get("tool_result");
+      if (!i || i.length === 0)
+        continue;
+      for (const l of i) {
+        const c = await this.#e(l, s, o, h, x);
+        if (!c)
+          continue;
+        if (c.content !== undefined) {
+          s.content = c.content;
+          a = true;
+        }
+        if (c.details !== undefined) {
+          s.details = c.details;
+          a = true;
+        }
+        if (c.isError !== undefined) {
+          s.isError = c.isError;
+          a = true;
+        }
+        if (sd(c.additionalContext)) {
+          u.push(c.additionalContext);
+        }
+      }
+    }
+    const d = nh(u);
+    if (!a)
+      return d === undefined ? undefined : { additionalContext: d };
+    return {
+      content: s.content,
+      details: s.details,
+      isError: s.isError,
+      ...d !== undefined ? { additionalContext: d } : {}
+    };
+  }
+  async emitToolCall(t, n, o) {
+    const s = this.createContext(undefined, undefined, o);
+    const a = N((this.settings ? cGe.get(this.settings) : undefined) ?? x);
+    let u;
+    const d = { input: undefined, additionalContext: [] };
+    for (const h of this.extensions) {
+      const i = h.handlers.get("tool_call");
+      if (!i || i.length === 0)
+        continue;
+      for (const l of i) {
+        const c = await this.#e(l, t, s, h, a, (m, v) => ({
+          block: true,
+          reason: m === "timeout" ? `Extension ${h.path} timed out after ${a}ms` : `Extension ${h.path} failed: ${v}`
+        }), n);
+        if (!c)
+          continue;
+        if (c.block) {
+          return c;
+        }
+        const { additionalContext: f, input: g, ...p } = c;
+        Vte(d, c);
+        u = p;
+      }
+    }
+    if (n?.aborted) {
+      return { block: true, reason: `Tool execution was cancelled while an extension handler was pending` };
+    }
+    return Xte(u, d);
+  }
+  async emitUserBash(t) {
+    return this.emitUserEvent(t, "user_bash");
+  }
+  async emitUserPython(t) {
+    return this.emitUserEvent(t, "user_python");
+  }
+  async emitUserEvent(t, n) {
+    const o = this.createContext();
+    for (const s of this.extensions) {
+      const a = s.handlers.get(n);
+      if (!a || a.length === 0)
+        continue;
+      for (const u of a) {
+        const d = await this.#e(u, t, o, s, x);
+        if (d) {
+          return d;
+        }
+      }
+    }
+    return;
+  }
+  async emitResourcesDiscover(t, n) {
+    const o = this.createContext();
+    const s = [];
+    const a = [];
+    const u = [];
+    for (const d of this.extensions) {
+      const h = d.handlers.get("resources_discover");
+      if (!h || h.length === 0)
+        continue;
+      for (const i of h) {
+        const l = { type: "resources_discover", cwd: t, reason: n };
+        const c = await this.#e(i, l, o, d, x);
+        const f = c;
+        if (f?.skillPaths?.length) {
+          s.push(...f.skillPaths.map((g) => ({ path: g, extensionPath: d.path })));
+        }
+        if (f?.promptPaths?.length) {
+          a.push(...f.promptPaths.map((g) => ({ path: g, extensionPath: d.path })));
+        }
+        if (f?.themePaths?.length) {
+          u.push(...f.themePaths.map((g) => ({ path: g, extensionPath: d.path })));
+        }
+      }
+    }
+    return { skillPaths: s, promptPaths: a, themePaths: u };
+  }
+  async emitInput(t, n, o) {
+    if (!this.hasHandlers("input"))
+      return {};
+    const s = this.createContext();
+    let a = t;
+    let u = n;
+    for (const h of this.extensions) {
+      for (const i of h.handlers.get("input") ?? []) {
+        const l = { type: "input", text: a, images: u, source: o };
+        const c = await this.#e(i, l, s, h, x);
+        if (c?.handled)
+          return c;
+        if (c?.text !== undefined)
+          a = c.text;
+        if (c?.images !== undefined)
+          u = c.images;
+      }
+    }
+    const d = {};
+    if (a !== t)
+      d.text = a;
+    if (u !== n)
+      d.images = u;
+    return d;
+  }
+  async emitContext(t, n) {
+    if (!this.hasHandlers("context"))
+      return t;
+    const o = this.createContext();
+    let s;
+    try {
+      s = structuredClone(t);
+    } catch {
+      s = [...t];
+    }
+    for (let a = 0;a < s.length; a++) {
+      const u = s[a];
+      if (u)
+        MRe(u, a);
+    }
+    for (const a of this.extensions) {
+      const u = a.handlers.get("context");
+      if (!u || u.length === 0)
+        continue;
+      for (const d of u) {
+        const h = { type: "context", messages: s };
+        const i = await this.#e(d, h, o, a, x, undefined, n);
+        if (i && i.messages) {
+          const l = i.messages;
+          for (let c = 0;c < l.length; c++) {
+            const f = l[c];
+            if (!f || IRe(f) !== undefined)
+              continue;
+            const g = s[c];
+            if (!g)
+              continue;
+            const p = IRe(g);
+            if (p === undefined)
+              continue;
+            MRe(f, p);
+            if (!Bun.deepEquals(f, g))
+              Ide(f);
+          }
+          s = l;
+        }
+      }
+    }
+    for (const a of s) {
+      const u = IRe(a);
+      const d = u === undefined ? undefined : t[u];
+      if (d && u !== undefined)
+        MRe(d, u);
+      const h = d !== undefined && Bun.deepEquals(a, d);
+      Ide(a);
+      if (d)
+        Ide(d);
+      if (!h)
+        Cm(a);
+    }
+    for (const a of t)
+      Ide(a);
+    n?.throwIfAborted();
+    return s;
+  }
+  async emitBeforeProviderRequest(t, n, o) {
+    if (!this.hasHandlers("before_provider_request"))
+      return t;
+    const s = this.createContext(n);
+    let a = t;
+    for (const u of this.extensions) {
+      const d = u.handlers.get("before_provider_request");
+      if (!d || d.length === 0)
+        continue;
+      for (const h of d) {
+        const i = {
+          type: "before_provider_request",
+          payload: a
+        };
+        const l = await this.#e(h, i, s, u, x, undefined, o);
+        if (l !== undefined) {
+          a = l;
+        }
+      }
+    }
+    return a;
+  }
+  async emitAfterProviderResponse(t, n, o) {
+    if (!this.hasHandlers("after_provider_response"))
+      return;
+    const s = this.createContext(n);
+    for (const a of this.extensions) {
+      const u = a.handlers.get("after_provider_response");
+      if (!u || u.length === 0)
+        continue;
+      for (const d of u) {
+        const h = {
+          type: "after_provider_response",
+          status: t.status,
+          headers: t.headers,
+          requestId: t.requestId,
+          metadata: t.metadata
+        };
+        await this.#e(d, h, s, a, x, undefined, o);
+      }
+    }
+  }
+  async emitBeforeAgentStart(t, n, o, s = "prompt") {
+    if (!this.hasHandlers("before_agent_start"))
+      return;
+    const a = this.createContext();
+    const u = [];
+    let d = o;
+    let h = false;
+    for (const i of this.extensions) {
+      const l = i.handlers.get("before_agent_start");
+      if (!l || l.length === 0)
+        continue;
+      for (const c of l) {
+        const f = {
+          type: "before_agent_start",
+          reason: s,
+          prompt: t,
+          images: n,
+          systemPrompt: d
+        };
+        const g = await this.#e(c, f, a, i, x);
+        if (g) {
+          const p = g;
+          if (p.message) {
+            u.push(p.message);
+          }
+          if (p.systemPrompt !== undefined) {
+            d = typeof p.systemPrompt === "string" ? [p.systemPrompt] : p.systemPrompt;
+            h = true;
+          }
+        }
+      }
+    }
+    if (u.length > 0 || h) {
+      return {
+        messages: u.length > 0 ? u : undefined,
+        systemPrompt: h ? d : undefined
+      };
+    }
+    return;
+  }
+  async emitBeforeSubagentSpawn(t, n) {
+    if (!this.hasHandlers("before_subagent_spawn"))
+      return;
+    const o = this.createContext();
+    let s;
+    for (const a of this.extensions) {
+      const u = a.handlers.get("before_subagent_spawn");
+      if (!u || u.length === 0)
+        continue;
+      for (const d of u) {
+        const h = await this.#e(d, t, o, a, x, undefined, n);
+        if (!h)
+          continue;
+        const i = h;
+        if (i.block)
+          return i;
+        if (i.model !== undefined)
+          s = { model: i.model, note: i.note };
+      }
+    }
+    return s;
+  }
+}
+
+export { c2, kpt, SFe, Ppt, aL, K9, Q9, df };
+ 
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.102}
+STDOUT
+CELLS 37 STABS 38
+STAB zone-aborts NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB quiet-skip NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB explicit-skips NAMED_RED trace-explicit-bad HONEST_NEIGHBOR trace-valid
+STAB empty-green NAMED_RED trace-only-bad HONEST_NEIGHBOR trace-valid
+STAB newline-splice NAMED_RED bind-newline-basename HONEST_NEIGHBOR trace-valid
+STAB tab-warning-suppressed NAMED_RED bind-multi-bad-basename HONEST_NEIGHBOR trace-valid
+STAB selected-line-splice NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB selected-tsv-lines NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB selected-human-lines NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB basename-select-strips-lf NAMED_RED bind-trailing-lf-basename HONEST_NEIGHBOR trace-valid
+STAB basename-bind-strips-lf NAMED_RED bind-trailing-lf-basename HONEST_NEIGHBOR trace-valid
+STAB early-reader NAMED_RED gc-wide HONEST_NEIGHBOR gc-small
+STAB gc-swallow NAMED_RED gc-error HONEST_NEIGHBOR gc-small
+STAB invalid-not-cached NAMED_RED cache-invalid HONEST_NEIGHBOR cache-valid
+STAB cache-tool-error NAMED_RED cache-error HONEST_NEIGHBOR cache-valid
+STAB cache-timeout NAMED_RED cache-timeout HONEST_NEIGHBOR cache-valid
+STAB cache-skip-policy NAMED_RED cache-live-ledger HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-object NAMED_RED cache-object HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-content NAMED_RED cache-grammar HONEST_NEIGHBOR cache-valid
+STAB hook-synchronous NAMED_RED hook-responsive HONEST_NEIGHBOR hook-ok
+STAB warning-is-reason NAMED_RED hook-warning HONEST_NEIGHBOR hook-ok
+STAB generic-timeout NAMED_RED hook-map-timeout HONEST_NEIGHBOR hook-ok
+STAB timeout-open NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB timeout-orphan NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB no-deadline NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB old-map-budget NAMED_RED cache-budget HONEST_NEIGHBOR cache-valid
+STAB timeout-config-open NAMED_RED hook-config HONEST_NEIGHBOR hook-config-equivalent
+STAB head-not-invalidated NAMED_RED cache-history HONEST_NEIGHBOR cache-valid
+STAB future-verdict-hidden NAMED_RED cache-future-verdict HONEST_NEIGHBOR cache-future
+STAB double-door NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+STAB door-argv-changed NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+STAB gc-exit-first NAMED_RED gc-empty-wide HONEST_NEIGHBOR gc-small
+STAB hook-warning-ok NAMED_RED hook-warning-only HONEST_NEIGHBOR hook-ok
+STAB kids-lines NAMED_RED kids-count HONEST_NEIGHBOR trace-valid
+STAB consumer-timeout-low NAMED_RED config-timeout-above-budget HONEST_NEIGHBOR hook-ok
+STAB cache-tool-failure NAMED_RED cache-error HONEST_NEIGHBOR cache-valid
+STAB hook-outlives-consumer NAMED_RED hook-consumer-race HONEST_NEIGHBOR hook-ok
+STAB start-after-consumer-decision NAMED_RED hook-consumer-race HONEST_NEIGHBOR hook-ok
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.174}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--model"], "expected": 0, "rc": 0, "seconds": 247.012}
+STDOUT
+ok trace-mixed
+ok trace-valid
+ok trace-explicit-bad
+ok trace-only-bad
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+ok bind-nested-lf-dir
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-8o93bpmd/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+ok bind-trailing-lf-basename
+ok gc-wide
+ok gc-small
+ok gc-error
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid
+ok cache-error
+ok cache-timeout
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"7187973e1e11f5c4446fd0c28ff3c2774bfd9a0d","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"7187973e1e11f5c4446fd0c28ff3c2774bfd9a0d","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future
+ok hook-responsive
+ok hook-warning
+ok hook-map-timeout
+ok hook-deadline
+ok hook-ok
+ok cache-budget
+ok hook-config
+ok hook-config-equivalent
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4af6e48de06507f3683a151da6ab8fc03d74e660","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"42f3132b2a550b82f8cb2af0e898234bd63fd56c","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4af6e48de06507f3683a151da6ab8fc03d74e660","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"42f3132b2a550b82f8cb2af0e898234bd63fd56c","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict
+ok hook-once
+ok gc-empty-wide
+ok hook-warning-only
+OBSERVED kids-count (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  09.12 13:25  !!  test/model-A                   делегировано 2 (critic,reviewer)\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', '')
+ok kids-count
+ok hook-bare-rc2
+OBSERVED config-timeout-above-budget {
+  "key": "extensionHandlers.toolCallTimeoutMs",
+  "value": 1900000,
+  "type": "number",
+  "description": "Positive finite active-work timeout for extension tool_call handlers; invalid values use 30000ms, and time awaiting OMP-owned dialogs does not count"
+}
+ok config-timeout-above-budget
+OBSERVED hook-consumer-race {"consumerTimeoutMs": 5000, "decisionMs": 1120, "decidedBy": "hook", "decision": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "atDecision": "", "afterDecision": "", "pidsAtDecision": ["1121996", "1122001"], "liveAtDecision": [], "liveAfterDecision": [], "eventsAtDecision": [], "hookLateResult": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "exposed": false, "events": []}
+ok hook-consumer-race
+CELLS 37 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--stabs"], "expected": 0, "rc": 0, "seconds": 480.814}
+STDOUT
+ok trace-mixed
+ok trace-valid
+ok trace-explicit-bad
+ok trace-only-bad
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+ok bind-nested-lf-dir
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+ok bind-trailing-lf-basename
+ok gc-wide
+ok gc-small
+ok gc-error
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid
+ok cache-error
+ok cache-timeout
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6f483effefe18fead23d1ac9caf93ef3ab6868a5","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6f483effefe18fead23d1ac9caf93ef3ab6868a5","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future
+ok hook-responsive
+ok hook-warning
+ok hook-map-timeout
+ok hook-deadline
+ok hook-ok
+ok cache-budget
+ok hook-config
+ok hook-config-equivalent
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9a41bad1eb11d69c7b024e7c7034f64342e9e016","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4722a388024e28ee98570679e9bd215c48511217","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9a41bad1eb11d69c7b024e7c7034f64342e9e016","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4722a388024e28ee98570679e9bd215c48511217","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict
+ok hook-once
+ok gc-empty-wide
+ok hook-warning-only
+OBSERVED kids-count (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  09.12 13:27  !!  test/model-A                   делегировано 2 (critic,reviewer)\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', '')
+ok kids-count
+ok hook-bare-rc2
+OBSERVED config-timeout-above-budget {
+  "key": "extensionHandlers.toolCallTimeoutMs",
+  "value": 1900000,
+  "type": "number",
+  "description": "Positive finite active-work timeout for extension tool_call handlers; invalid values use 30000ms, and time awaiting OMP-owned dialogs does not count"
+}
+ok config-timeout-above-budget
+OBSERVED hook-consumer-race {"consumerTimeoutMs": 5000, "decisionMs": 1115, "decidedBy": "hook", "decision": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "atDecision": "", "afterDecision": "", "pidsAtDecision": ["1284975", "1284978"], "liveAtDecision": [], "liveAfterDecision": [], "eventsAtDecision": [], "hookLateResult": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "exposed": false, "events": []}
+ok hook-consumer-race
+CELLS 37 FAILURES 0
+STAB zone-aborts NAMED_RED True HONEST_NEIGHBOR True "TRACE_ZONE (2, '', 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: Judge245Б\\n')"
+STAB quiet-skip NAMED_RED True HONEST_NEIGHBOR True "TRACE_WARNING ''"
+STAB explicit-skips NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB newline-splice NAMED_RED True HONEST_NEIGHBOR True "BIND_NEWLINE [(0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', '')]"
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/tab-warning-suppressed/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+STAB tab-warning-suppressed NAMED_RED True HONEST_NEIGHBOR True "BIND_WARNINGS 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\\x01name\\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\\n'"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-line-splice/red/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+STAB selected-line-splice NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\n', '')), (['--tsv', '--bind', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', '')), (['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-A                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''))]"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-tsv-lines/red/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+STAB selected-tsv-lines NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\n', '')), (['--tsv', '--bind', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''))]"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/selected-human-lines/red/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+STAB selected-human-lines NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-A                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''))]"
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-B                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB basename-select-strips-lf NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\ttest/model-B\\tallowed\\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n')), (['--tsv', '--bind', '--session', 'Good'], (2, '', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\\n\\nNOT_IMPLEMENTED: model_change событий в зоне нет\\n'), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n')), (['--session', 'Good'], (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-B                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n'))]"
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncritic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB basename-bind-strips-lf NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--bind'], (0, 'critic\\ttest/model-B\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\ncritic\\ttest/model-A\\tallowed\\tNeighbor\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tNeighbor\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\\n\\n'))]"
+STAB early-reader NAMED_RED True HONEST_NEIGHBOR True "GC_SIGPIPE (141, '')"
+STAB gc-swallow NAMED_RED True HONEST_NEIGHBOR True "GC_REAL_ERROR (0, 'ЗАВИСШИХ ВЕТОК НЕТ\\nОТКАЗ: заявленная зависшая ветка не наблюдается после GC: refs/heads/wip/245/absent — пустая выборка на заявленное наличие\\nGC: слито и снесено 0 · зависших 0 · отказов OID 1 · TMP-РЕАП кандидатов 0 · мусорных worktree названо 0\\n')"
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB invalid-not-cached NAMED_RED True HONEST_NEIGHBOR True 'INVALID_NOT_CACHED calls=1'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-tool-error NAMED_RED True HONEST_NEIGHBOR True 'TOOL_FAILURE_CACHED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-timeout NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_NOT_NAMED (0, \'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4591a2b3d1592395e68715bc678ca88df06f2596","path":"verdicts/critic/contracts-362-v1.md","reason":"cached timeout"}\\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"5ded24031eec2c790b5a1049ee25c183cd090ba8","path":"verdicts/critic/contracts-361-v1.md","reason":"cached timeout"}\\n\')'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-skip-policy NAMED_RED True HONEST_NEIGHBOR True 'LEDGER_NOT_RECHECKED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-object NAMED_RED True HONEST_NEIGHBOR True 'OBJECT_NOT_INVALIDATED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-content NAMED_RED True HONEST_NEIGHBOR True 'GRAMMAR_NOT_INVALIDATED'
+STAB hook-synchronous NAMED_RED True HONEST_NEIGHBOR True 'TUI_SYNCHRONOUS ticks=0'
+STAB warning-is-reason NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'}"
+STAB generic-timeout NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ОТКАЗ: страж замка сломан (fail-closed)'}"
+STAB timeout-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+STAB timeout-orphan NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_ORPHAN'
+STAB no-deadline NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB old-map-budget NAMED_RED True HONEST_NEIGHBOR True "MAP_BUDGET_NOT_PROPAGATED '[180, 180]\\n'"
+STAB timeout-config-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB head-not-invalidated NAMED_RED True HONEST_NEIGHBOR True 'HEAD_HISTORY_NOT_INVALIDATED'
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1a76ea7a70152204a986ff33425bc647b0ba6193","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1a76ea7a70152204a986ff33425bc647b0ba6193","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+STAB future-verdict-hidden NAMED_RED True HONEST_NEIGHBOR True 'FUTURE_VERDICT_RESULT'
+STAB double-door NAMED_RED True HONEST_NEIGHBOR True 'DOOR_CALL_COUNT 2'
+STAB door-argv-changed NAMED_RED True HONEST_NEIGHBOR True "DOOR_ARGV_CHANGED [['/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/door-argv-changed/red/installation/scripts/zamok_predmeta.sh', '--sudit', '--sostojanie', '/proc/self/cwd/state/zamok', '--zhurnaly', '/proc/self/cwd/state', '--repo', '/tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/door-argv-changed/red', '/proc/self/cwd/state/.zamok140-event-1565179-7u2scfcymnw.json']]"
+STAB gc-exit-first NAMED_RED True HONEST_NEIGHBOR True "GC_SIGPIPE (141, '')"
+STAB hook-warning-ok NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'}"
+OBSERVED kids-count (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  09.12 13:32  !!  test/model-A                   делегировано 3 (critic,reviewer)\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', '')
+STAB kids-lines NAMED_RED True HONEST_NEIGHBOR True "KIDS_NOT_FILES ['  09.12 13:32  !!  test/model-A                   делегировано 3 (critic,reviewer)']"
+OBSERVED config-timeout-above-budget {
+  "key": "extensionHandlers.toolCallTimeoutMs",
+  "value": 30000,
+  "type": "number",
+  "description": "Positive finite active-work timeout for extension tool_call handlers; invalid values use 30000ms, and time awaiting OMP-owned dialogs does not count"
+}
+STAB consumer-timeout-low NAMED_RED True HONEST_NEIGHBOR True 'CONSUMER_TIMEOUT_BELOW_BUDGET 30000'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-tool-failure NAMED_RED True HONEST_NEIGHBOR True 'CACHE_ERROR_RESULT SUBJECT_UNAVAILABLE ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"7b48ab7d91d8da59209da443bdc64f7aecc160e0","path":"verdicts/critic/contracts-362-v1.md","reason":"tool-failure"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE karta171: line 1: /tmp/odin245w-7ZfXNL5x/odin245-wgth5x8v/stabs/cache-tool-failure/red/installation/scripts/lib_karta_sdachi.sh: No such file or directory\nkarta171: line 1: karta_tekst_bloha: command not found\n\n'
+OBSERVED hook-consumer-race {"consumerTimeoutMs": 5000, "decisionMs": 5006, "decidedBy": "consumer-timeout", "decision": {"block": true, "reason": "CONSUMER_TIMEOUT"}, "atDecision": "", "afterDecision": "START\n", "pidsAtDecision": ["1611419", "1611431"], "liveAtDecision": ["1611419", "1611431"], "liveAfterDecision": [], "eventsAtDecision": [".zamok140-event-1611320-qiyx4qk9t9m.json"], "hookLateResult": null, "exposed": false, "events": []}
+STAB hook-outlives-consumer NAMED_RED True HONEST_NEIGHBOR True "CONSUMER_LATE_EFFECT {'consumerTimeoutMs': 5000, 'decisionMs': 5006, 'decidedBy': 'consumer-timeout', 'decision': {'block': True, 'reason': 'CONSUMER_TIMEOUT'}, 'atDecision': '', 'afterDecision': 'START\\n', 'pidsAtDecision': ['1611419', '1611431'], 'liveAtDecision': ['1611419', '1611431'], 'liveAfterDecision': [], 'eventsAtDecision': ['.zamok140-event-1611320-qiyx4qk9t9m.json'], 'hookLateResult': None, 'exposed': False, 'events': []}"
+OBSERVED hook-consumer-race {"consumerTimeoutMs": 5000, "decisionMs": 5008, "decidedBy": "consumer-timeout", "decision": {"block": true, "reason": "CONSUMER_TIMEOUT"}, "atDecision": "", "afterDecision": "START\n", "pidsAtDecision": ["1617222", "1617225"], "liveAtDecision": ["1617222", "1617225"], "liveAfterDecision": [], "eventsAtDecision": [".zamok140-event-1617109-py79udrkup9.json"], "hookLateResult": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "exposed": false, "events": []}
+STAB start-after-consumer-decision NAMED_RED True HONEST_NEIGHBOR True "CONSUMER_LATE_EFFECT {'consumerTimeoutMs': 5000, 'decisionMs': 5008, 'decidedBy': 'consumer-timeout', 'decision': {'block': True, 'reason': 'CONSUMER_TIMEOUT'}, 'atDecision': '', 'afterDecision': 'START\\n', 'pidsAtDecision': ['1617222', '1617225'], 'liveAtDecision': ['1617222', '1617225'], 'liveAfterDecision': [], 'eventsAtDecision': ['.zamok140-event-1617109-py79udrkup9.json'], 'hookLateResult': {'block': True, 'reason': 'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT'}, 'exposed': False, 'events': []}"
+STABS 38 ЖИВЫХ 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--repo", "."], "expected": 1, "rc": 1, "seconds": 232.628}
+STDOUT
+ok trace-mixed
+ok trace-valid
+ok trace-explicit-bad
+ok trace-only-bad
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+ok bind-nested-lf-dir
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/odin245w-7ZfXNL5x/odin245-pzk9fhls/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+ok bind-trailing-lf-basename
+ok gc-wide
+ok gc-small
+ok gc-error
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid
+ok cache-error
+ok cache-timeout
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"5941dcd2d7851a9c6651d539712ef7c0911df850","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"5941dcd2d7851a9c6651d539712ef7c0911df850","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future
+ok hook-responsive
+ok hook-warning
+ok hook-map-timeout
+ok hook-deadline
+ok hook-ok
+ok cache-budget
+ok hook-config
+ok hook-config-equivalent
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4a01607dc52c7b5c6833f0363b39abe076efa248","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"279f39739632dfea15f29e4d4d7aff2dc4ae0020","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4a01607dc52c7b5c6833f0363b39abe076efa248","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"279f39739632dfea15f29e4d4d7aff2dc4ae0020","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict
+ok hook-once
+ok gc-empty-wide
+ok hook-warning-only
+OBSERVED kids-count (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  09.12 13:37  !!  test/model-A                   делегировано 2 (critic,reviewer)\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', '')
+ok kids-count
+RED hook-bare-rc2 HOOK_REASON {'block': True, 'reason': 'использование:'}
+OBSERVED config-timeout-above-budget {
+  "key": "extensionHandlers.toolCallTimeoutMs",
+  "value": 30000,
+  "type": "number",
+  "description": "Positive finite active-work timeout for extension tool_call handlers; invalid values use 30000ms, and time awaiting OMP-owned dialogs does not count"
+}
+RED config-timeout-above-budget CONSUMER_TIMEOUT_BELOW_BUDGET 30000
+OBSERVED hook-consumer-race {"consumerTimeoutMs": 5000, "decisionMs": 2014, "decidedBy": "hook", "decision": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "atDecision": "", "afterDecision": "", "pidsAtDecision": ["1746022", "1746024"], "liveAtDecision": [], "liveAfterDecision": [], "eventsAtDecision": [], "hookLateResult": {"block": true, "reason": "NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT"}, "exposed": false, "events": []}
+ok hook-consumer-race
+CELLS 37 FAILURES 2
+
+STDERR
+
+END
+{"command": ["python3", "-B", "fixtures/workshop_project/odin_klass_dyry_245/context.py"], "expected": 0, "rc": 0, "seconds": 0.489}
+STDOUT
+FROZEN_SOURCES 145 INTERSECTIONS 365 CELLS 37 MISSING 0
+
+STDERR
+
+END
+{"command": ["bash", "scripts/check_spec_ready.sh", ".", "contracts/245-odin-klass-dyry-sessii.md"], "expected": 0, "rc": 0, "seconds": 0.628}
+STDOUT
+OK
+
+STDERR
+
+END
+{"command": ["bash", "scripts/check_provodka.sh", "--grammar", ".", "contracts/245-odin-klass-dyry-sessii.md"], "expected": 0, "rc": 0, "seconds": 0.167}
+STDOUT
+
+STDERR
+
+END

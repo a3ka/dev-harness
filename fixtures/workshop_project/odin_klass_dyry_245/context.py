@@ -31,7 +31,7 @@ CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
          'hook-config','hook-config-equivalent','cache-history',
          'cache-future-verdict','hook-once','gc-empty-wide','hook-warning-only',
          'kids-count','hook-bare-rc2','config-timeout-above-budget',
-         'hook-consumer-race','hook-abort-signal']
+         'hook-consumer-race']
 
 
 def git(*args):

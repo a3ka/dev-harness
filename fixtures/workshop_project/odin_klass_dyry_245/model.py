@@ -36,6 +36,8 @@ LINKS = {
     'kids-lines': ('kids-count', 'trace-valid'),
     'consumer-timeout-low': ('config-timeout-above-budget', 'hook-ok'),
     'cache-tool-failure': ('cache-error', 'cache-valid'),
+    'hook-outlives-consumer': ('hook-consumer-race', 'hook-ok'),
+    'start-after-consumer-decision': ('hook-consumer-race', 'hook-ok'),
 }
 FILES = ('scripts/models_actual.sh', 'scripts/gc_agent_branches.sh',
          'scripts/lib_klass_nahodki.py', '.omp/extensions/spawn-guard.ts', '.omp/config.yml')
@@ -254,6 +256,12 @@ def mutate(files, name, original):
         files[hook] = one(files[hook], '}, Number(raw));', '}, 1800000);')
     elif name == 'consumer-timeout-low':
         files[config] = one(files[config], 'toolCallTimeoutMs: 1900000', 'toolCallTimeoutMs: 30000')
+    elif name == 'hook-outlives-consumer':
+        # 10000ms hook budget exceeds the real consumer's 5000ms deadline.
+        files[hook] = one(files[hook], '}, Number(raw));', '}, 10000);')
+    elif name == 'start-after-consumer-decision':
+        # Budget fires, but without group termination the door writes late START.
+        files[hook] = one(files[hook], 'process.kill(-child.pid, signal)', 'void signal')
     elif name == 'old-map-budget':
         files[lib] = one(files[lib], 'KARTA_TIMEOUT = 1500', 'KARTA_TIMEOUT = 180')
     elif name == 'timeout-config-open':

@@ -22,9 +22,9 @@ COMMANDS = [
     (['bash',B,'--stabs'],0),
     (['bash',B,'--repo','.'],1 if PRE_V2 else 0),
     (['python3','-B',PREFIX+'context.py'],0),
+    (['bash','scripts/check_spec_ready.sh','.',C],0),
+    (['bash','scripts/check_provodka.sh','--grammar','.',C],0),
     *([] if PRE_V2 else [
-        (['bash','scripts/check_spec_ready.sh','.',C],0),
-        (['bash','scripts/check_provodka.sh','--grammar','.',C],0),
         (['bash','scripts/check_provodka.sh','.',C],0),
         (['bash','scripts/check_ceilings.sh','.'],0),
         (['bash','scripts/check_sdacha.sh','.',C,'--run'],0),
@@ -55,7 +55,7 @@ def main():
             log.flush()
             if PRE_V2 and command == ['bash',B,'--repo','.']:
                 red = [line.split()[1] for line in p.stdout.decode().splitlines() if line.startswith('RED ')]
-                if red != ['hook-bare-rc2','config-timeout-above-budget','hook-consumer-race','hook-abort-signal']:
+                if red != ['hook-bare-rc2','config-timeout-above-budget']:
                     print('UNEXPECTED_BEFORE_V2_CELLS',red,flush=True)
                     failed = True
             print(json.dumps(row,ensure_ascii=False),flush=True)

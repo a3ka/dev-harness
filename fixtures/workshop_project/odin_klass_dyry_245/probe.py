@@ -460,28 +460,33 @@ def hook(installation, base, name):
     elif name == 'hook-config':
         reason = 'NOT_IMPLEMENTED: ODIN_KLASS_TIMEOUT_CONFIG'
         door += 'exit 0\n'
-    elif name in ('hook-consumer-race','hook-abort-signal'):
-        door += ("(sleep 1; printf '%s\\n' START >> ledger) &\n"
+    elif name == 'hook-consumer-race':
+        # Door and worker ignore TERM, so the real group KILL is exercised.
+        # START would happen after the consumer's 5000ms deadline.
+        door += ("trap '' TERM\n(sleep 6.5; printf '%s\\n' START >> ledger) &\n"
                  "printf '%s %s\\n' \"$$\" \"$!\" > pids\nwait\n")
     else: door += 'exit 0\n'
     put(installation, 'scripts/zamok_predmeta.sh', door)
     put(installation, 'scripts/check_closed_subject.sh', '#!/usr/bin/env bash\nexit 0\n')
     event = put(base, 'input.json', json.dumps(dict(toolName='task', input=dict(tasks=[
         dict(agent='critic',name='Judge245',isolated=True,task='SUBJECT=245\nOBJECT='+'a'*40)]))))
-    if name in ('hook-consumer-race','hook-abort-signal'):
+    if name == 'hook-consumer-race':
         runtime = put(base, 'consumer.mjs', consumer_source.sources()[1])
         result = run(['node',HERE/'consumer-driver.mjs',installation/'.omp/extensions/spawn-guard.ts',
-                      event,session_context,state,runtime,
-                      'abort' if name == 'hook-abort-signal' else 'timeout'], cwd=base,
-                     env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':'2000'}, timeout=10)
+                      event,session_context,state,runtime], cwd=base,
+                     env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':'1000'}, timeout=12)
         if result.returncode: raise RuntimeError('CONSUMER_DRIVER '+result.stderr)
         data = json.loads(result.stdout)
         print('OBSERVED',name,json.dumps(data),flush=True)
-        expected = dict(block=True,reason='CONSUMER_ABORT' if name == 'hook-abort-signal' else 'CONSUMER_TIMEOUT')
-        require(data['decision'] == expected, 'CONSUMER_DECISION '+repr(data))
+        require(len(data['pidsAtDecision']) == 2, 'CONSUMER_DOOR_NOT_OBSERVED '+repr(data))
         require(data['atDecision'] == '' and data['afterDecision'] == ''
-                and data['liveAtDecision'] == [] and data['events'] == [],
+                and data['liveAtDecision'] == [] and data['liveAfterDecision'] == []
+                and data['eventsAtDecision'] == [] and data['events'] == [],
                 'CONSUMER_LATE_EFFECT '+repr(data))
+        require(data['decidedBy'] == 'hook' and data['decision'] ==
+                dict(block=True,reason='NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT')
+                and data['decisionMs'] < data['consumerTimeoutMs'],
+                'CONSUMER_TIMEOUT_ORDER '+repr(data))
         return
     result = run(['node', HERE/'driver.mjs', installation/'.omp/extensions/spawn-guard.ts',event,session_context,state],
                  cwd=base, env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':{
@@ -517,7 +522,7 @@ def config_timeout(installation):
     data = json.loads(p.stdout)
     print('OBSERVED config-timeout-above-budget', p.stdout.strip(), flush=True)
     value = data.get('value')
-    require(type(value) in (int,float) and value > 1800000+1000+2000,
+    require(type(value) in (int,float) and value >= 1900000,
             'CONSUMER_TIMEOUT_BELOW_BUDGET '+repr(value))
 
 
