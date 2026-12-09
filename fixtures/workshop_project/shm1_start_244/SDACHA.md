@@ -1,6 +1,6 @@
 # СДАЧА 244 — Ш-М1: модель не запирает старт
 
-ПРЕДМЕТ: конечный пакет арбитража 244 по R-0826/V-0388: граница разрешения — выбор ветви раннего rc1 после receipt/зачистки при отсутствии MARK/GO/STOP, не публикация журнала. Ремонт Б-1 сохранён. Изменена только семья батареи; production и frozen-контракт не изменены. Внешняя доставка остаётся отдельным обязательным свидетельством до done.
+ПРЕДМЕТ: v2 В-1, R-0827/V-0388 — адресная замена 058/1 Границы-5 для живой проектной ветви launcher-а на fail-closed И2/И3. Production не изменён. Конечный пакет арбитража R-0826 и граница выбора ветви раннего rc1 сохранены. Внешняя доставка остаётся отдельным обязательным свидетельством до done.
 
 ## Двери
 
@@ -22,13 +22,13 @@
 
 - К-01 · чисто · вход: Catalog/Syntax/Context/Wiring/Grammar/Spec/Ceilings; pre_critic запускает orchestrator · - · -
 - К-02 · чисто · вход: PLAN-DELTA:171–180 и MODEL-SWITCH К-1/К-4/К-5, граница без Ш-М2…М4 и второго PR trace-default · - · -
-- К-03 · чисто · вход: source.json.frozen и таблица замен 136/2, 125/1, 085/3, 074/1; frozen-тексты не изменены, замены утверждены R-0749, строка РАЗРЕШИЛ — при freeze · - · -
+- К-03 · чисто · вход: source.json.frozen и таблица замен 136/2, 125/1, 085/3, 074/1, 058/1; v2 244 меняет только живой допуск 058 по R-0827, не dev/probe/пилот и не изоляцию; источники frozen не переписываются · - · -
 - К-04 · чисто · вход: context.py, intersections.txt, CI-зона orchestrator; внешняя доставка консультантом — отдельное обязательное свидетельство до done · - · -
 - К-05 · чисто · вход: --repo . красен предметно до реализации, --model/--stabs зелены, после implementer --repo . обязан дать rc0 · - · -
 - К-06 · чисто · вход: runtime/archive/якорь/timeout дают rc2 NOT_IMPLEMENTED; пропущенный secrets.env в первом мире исправлен до сдачи · - · -
 - К-07 · чисто · вход: настоящие CLI connect/checker/workshop/loop; real Git и extract-pin, live loop ждёт marker; launch-integration вызывает настоящий checker, не только его двойник · - · -
 - К-08 · чисто · вход: source.json.links и --stabs: NAMED_RED плюс HONEST_NEIGHBOR для каждой связи · - · -
-- К-09 · чисто · вход: model/cache/both, установка≠станция и её отрицательные политика/роль/правила/расширение, cache-link/history-link, launcher rc1/2, crash/clean; ранний marker+rc1, STOP+rc1, stale-marker до старта loop, новый marker до/после публикации строки ожидания · - · -
+- К-09 · чисто · вход: model/cache/both, установка≠станция и её отрицательные политика/роль/правила/расширение, cache-link/history-link, dom/agent-db/sev-missing/models-missing; живой W8, fresh/W8 без models.db, C2 без agent.db, пустой agent.db без DEVDB, честный R0 и dev без сева; прежние launcher rc1/2, crash/clean и FIFO-расписания сохранены · - · -
 - К-10 · чисто · вход: rc/точные строки INFO/РАСХОЖДЕНИЕ, канонические байты trace, NUL-argv launcher, отсутствие omp при отказе; три ранних запуска и снятый STOP; FIFO-фазы before/published/idle, ровно два запуска и сохранённые счётчики 2/2, второе ожидание без нового marker · - · -
 - К-11 · чисто · вход: ожидания в памяти до субъекта; immutable git archive base; future-trace-other/future-session-installation с новой собственной и чужой frozen-ссылкой установки · - · -
 - К-12 · чисто · вход: gen-harness — канон prompt/правил/ролей, compile Python, bash -n, pinned validate_std bash; context.py генерирует source/intersections · - · -
@@ -104,3 +104,34 @@ STAB publication-only NAMED_RED True HONEST_NEIGHBOR True
 Вторая мера: `jq '{cases: (.cases | length), stabs: (.links | length), frozen: (.frozen | length), trace_consumers: (.trace_consumers | length)}' fixtures/workshop_project/shm1_start_244/source.json` → rc0, cases=33, stabs=19, frozen=153, trace_consumers=107. Immutable census и intersections.txt не переснимались; `context.py --catalog-write` меняет только cases/links/boundary, затем проверяет прежний снимок, не переписывая frozen-контракт. Production/README/пин меняет следующий implementer; полный новый суд не заявляется.
 
 После вывода границы также в `B --catalog` исполнен только этот адресный CLI повторно: rc0, KLETKI 33 STABY 19 и полная строка НЕ ЗАЩИЩАЕТ; сырой stdout/stderr дописан в evidence.txt отдельно, прежний результат сборщика не переписан.
+
+## v2 В-1: допуск живого launcher-а
+
+Канон — И2/И3 и нынешний production, не безусловный rc0 058. `launch-w8` хранит непустую обычную базу проекта и требует неизменности её байтов, checker rc1/РАСХОЖДЕНИЕ agent-db, launcher rc1 и ноль запусков omp. `launch-sev-missing` удаляет обязательный config.yml источника; `launch-fresh-no-agentdb` предъявляет C2 без DEVDB; `launch-empty-refusal` оставляет пустую обычную базу при отсутствующем DEVDB. Последняя обязана остаться обычной пустой после rc2 сверщика и rc1 launcher-а: восстановление ссылки ПОСЛЕ отказа не разрешено. Честный `launch-r0` с существующим DEVDB разрешает штатную ссылку ДО сверки и запускается rc0; это не сужение R0.
+
+Неоднозначность задания «без models.db — ИНФО?» разрешена по И2/И3 без смягчения сверщика: обязательный файл источника отсутствует → НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db, checker rc2, launcher rc1, omp не запускается. Это обе независимые клетки fresh/W8; W8 сохраняет базу владельца. Отсутствующая проектная копия при существующем источнике отдельно проверяется `session-models-missing` → rc1 РАСХОЖДЕНИЕ models-db. ИНФО/rc0 относится к различию id модели и БАЙТОВ обычного models.db при наличии фактов — прежние session-model/cache/both остаются зелёными.
+
+Совет С-1 закрывается публичным CLI сверщика: session-sev-missing, session-dom, session-agent-db; связанные обманки и честные соседи — context.py/source.json. Live-ветви делегируют настоящему checker, обёртка только записывает его rc, а не задаёт исход. Dev-сосед без аргумента проекта и без сева не вызывает checker, не печатает AGENTDB/W8 и исполняет omp.
+
+Мутации применяются только к disposable installation: продолжение при W8; замещение пустого файла ссылкой ПОСЛЕ отказа; превращение расхождений в предупреждение rc0; превращение отсутствия обязательных фактов в предупреждение rc0. Каждая ветвь links[:-1] обязана отдельно покраснеть, links[-1] остаться зелёной. Изменённые предикаты имеют честные соседи integration/R0/dev и прежние информационные клетки. Расширения production/CI/зон нет.
+
+Приёмка задания — `acceptance.py --v2`: чистое env -i с PATH, HOME/TMPDIR вне копии, LANG=C.UTF-8 и pinned shellcheck; последовательно model, stabs, catalog, sintaksis, context, repo, spec, grammar, соседи 125/136. Полные COMMAND/RAW_RC/STDOUT/STDERR дописываются в evidence.txt, прежние свидетельства R-0826 не затираются.
+
+### Измеренные результаты v2
+
+Сборщик: `env -i PATH="$PATH" HOME=/tmp/dev-harness-verify/Architect244n/home TMPDIR=/tmp/dev-harness-verify/Architect244n/tmp LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/shm1_start_244/acceptance.py --v2` → rc0, 6m9s; команды последовательны, полный сырой вывод — evidence.txt (строки 522–1178).
+
+| Команда | raw rc | Сырой итог |
+| --- | --- | --- |
+| B --model | 0 | KLETKI 45 KRASNYH 0 |
+| B --stabs | 0 | STABY 23 ZHIVYH 0; каждая NAMED_RED True HONEST_NEIGHBOR True |
+| B --catalog | 0 | KLETKI 45 STABY 23 |
+| B --sintaksis | 0 | stdout/stderr пусты |
+| python3 -B context.py | 0 | MISSING 0; FROZEN_SOURCES 153 INTERSECTIONS 423 |
+| B --repo . | 0 | KLETKI 45 KRASNYH 0 |
+| check_spec_ready.sh | 0 | stdout пуст |
+| check_provodka.sh --grammar | 0 | stdout пуст |
+| sessii_125/red_sessii_125.sh | 0 | stderr `s125 red: зелёных 71, красных 0` |
+| sessii_136/red_sessii_136.sh | 0 | stdout `sessii_136: клеток 87, зелёных 87, красных 0` |
+
+Вторая мера: `jq '{cases: (.cases | length), stabs: (.links | length), frozen: (.frozen | length), trace_consumers: (.trace_consumers | length)}' fixtures/workshop_project/shm1_start_244/source.json` → rc0, cases=45, stabs=23, frozen=153, trace_consumers=107. Каталог обновлён `context.py --catalog-write`; census frozen и trace_consumers не переснимались, новые пути зон не добавлялись.

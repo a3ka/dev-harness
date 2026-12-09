@@ -112,6 +112,8 @@ def trace_case(base, tools, name):
 
 def session_case(base, tools, name):
     station, home, project = base / 'station', base / 'home', base / 'project'
+    if name == 'session-dom':
+        home = station / 'project-home'
     ma, pa = station / '.omp/profiles/dev/agent', home / '.omp/profiles/dev/agent'
     ma.mkdir(parents=True)
     pa.mkdir(parents=True)
@@ -152,6 +154,13 @@ def session_case(base, tools, name):
         extensions = extensions[1:]
     if name == 'session-config-bad':
         put(pa / 'config.yml', 'wrong cache config\n')
+    if name == 'session-agent-db':
+        (pa / 'agent.db').unlink()
+        put(pa / 'agent.db', 'project-owned-244\n')
+    if name == 'session-sev-missing':
+        (ma / 'config.yml').unlink()
+    if name == 'session-models-missing':
+        (pa / 'models.db').unlink()
     if name == 'session-history-link':
         put(ma / 'sessions/live.jsonl', 'unique live session\n')
         (home / 'foreign-history').symlink_to(ma / 'sessions')
@@ -166,7 +175,8 @@ def session_case(base, tools, name):
     reasons = {'session-cache-link': 'models-db', 'session-policy-bad': 'politika',
                'session-role-bad': 'agenty', 'session-rules-bad': 'pravila',
                'session-extension-bad': 'rasshireniya', 'session-config-bad': 'config-yml',
-               'session-history-link': 'ne-sessii'}
+               'session-history-link': 'ne-sessii', 'session-agent-db': 'agent-db',
+               'session-models-missing': 'models-db'}
     expected = []
     if name in ('session-cache', 'session-both'):
         expected.append('ИНФО models-db')
@@ -174,11 +184,17 @@ def session_case(base, tools, name):
         expected.append('ИНФО model')
     if name in reasons:
         expected.append('РАСХОЖДЕНИЕ ' + reasons[name])
+    if name == 'session-dom':
+        expected = ['РАСХОЖДЕНИЕ ' + field for field in
+                    ('dom', 'config-yml', 'models-db', 'skill-descriptions-db')]
+    if name == 'session-sev-missing':
+        expected = ['НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml']
     command = ['bash', tools / 'scripts/check_project_session.sh']
     for flag in ('main-argv', 'main-env', 'project-argv', 'project-env'):
         command += ['--' + flag, base / flag.replace('-', '.')]
     p = run(command, base)
-    ok = p.returncode == int(name in reasons) and p.stdout.decode().splitlines() == expected
+    expected_rc = 2 if name == 'session-sev-missing' else int(name in reasons or name == 'session-dom')
+    ok = p.returncode == expected_rc and p.stdout.decode().splitlines() == expected
     if not ok:
         print('OBSERVED', name, 'rc', p.returncode, repr(p.stdout.decode()), p.stderr.decode()[-300:])
     return ok
@@ -192,6 +208,10 @@ def launch_case(base, tools, name):
         raise RuntimeError('LAUNCH_WORLD ' + p.stderr.decode()[-2000:])
     if p.returncode:
         print('OBSERVED', name, p.stdout.decode()[-500:], p.stderr.decode()[-500:])
+    elif name in ('launch-w8', 'launch-sev-missing', 'launch-fresh-no-models',
+                  'launch-w8-no-models', 'launch-empty-refusal', 'launch-fresh-no-agentdb',
+                  'launch-r0', 'launch-dev'):
+        print(p.stdout.decode(), end='')
     return p.returncode == 0
 
 

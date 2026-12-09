@@ -114,6 +114,25 @@ def mutate(files, name):
         out['workshop'] = one(out['workshop'], LAUNCH_NEW, '')
     elif name == 'launch-ignores-check':
         out['workshop'] = one(out['workshop'], "|| die 'session-check: отказ сверки с установкой'", '|| true')
+    elif name == 'launch-w8-continues':
+        out['workshop'] = one(out['workshop'],
+                              "|| die 'session-check: отказ сверки с установкой'",
+                              '''|| { [ -f "$AGENTDB_PROJDB" ] && [ -s "$AGENTDB_PROJDB" ]; }''')
+    elif name == 'launch-empty-relinked':
+        out['workshop'] = one(out['workshop'],
+                              "|| die 'session-check: отказ сверки с установкой'",
+                              '''|| {
+  if [ -f "$AGENTDB_PROJDB" ] && [ ! -s "$AGENTDB_PROJDB" ]; then
+    ln -sf -- "$AGENTDB_DEVDB" "$AGENTDB_PROJDB"
+  fi
+  die 'session-check: отказ сверки с установкой'
+}''')
+    elif name == 'checker-warning-only':
+        key = 'scripts/check_project_session.sh'
+        out[key] = one(out[key], 'sys.exit(1 if ras else 0)', 'sys.exit(0)')
+    elif name == 'checker-missing-warning':
+        key = 'scripts/check_project_session.sh'
+        out[key] = one(out[key], '    sys.exit(2)', '    sys.exit(0)')
     elif name == 'refusal-crashes':
         key = 'ops/server/user/orch-loop'
         out[key] = one(out[key], LOOP_NEW, '')
