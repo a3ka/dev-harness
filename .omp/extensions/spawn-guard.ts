@@ -38,7 +38,9 @@
 // rc 0 — пропуск, rc 1/2 — блок с первой самостоятельной терминальной строкой
 // stderr (`ОТКАЗ: `/`NOT_IMPLEMENTED: `, не предшествующее предупреждение);
 // нет терминальной строки, процесс не исполнился, сигнал — «страж замка
-// сломан» (fail-closed).
+// сломан» (fail-closed). При rc2 голая строка без префикса причиной не
+// служит (245 v2, V2-г): результат ровно ZAMOK_BROKEN; голая именованная
+// причина rc1 сохраняется (157).
 //
 // ИЗОЛЯЦИЯ РАБОЧЕГО (контракт 199, инвариант 1) — слой нормализации item:
 // событие двери несёт items {agent, name, task, isolated}; флаг изоляции
@@ -469,26 +471,30 @@ function spawnBudget(): number | null {
 // Причина отказа двери (контракт 245, И4): первая САМОСТОЯТЕЛЬНАЯ терминальная
 // строка stderr — `ОТКАЗ: ` либо `NOT_IMPLEMENTED: `. Предшествующее
 // ПРЕДУПРЕЖДЕНИЕ (например, о пропущенной исторической карте) причиной отказа
-// не является и её не маскирует. Прежняя семантика сохранена для дверей без
-// префикса (прежнее «первая непустая строка», батарея 157): при отсутствии
+// не является и её не маскирует. [245 v2, V2-г/С-1 Rev245] Голая строка без
+// терминального префикса при rc2 причиной двери НЕ является: сломанная дверь
+// (её «использование:» — usage-мусор) закрывается ровно ZAMOK_BROKEN, а не
+// первой попавшейся строкой. При rc1 прежняя семантика сохранена для дверей
+// без префикса (прежнее «первая непустая строка», батарея 157): при отсутствии
 // терминальной строки причиной служит первая непустая строка, НЕ являющаяся
 // предупреждением; ни её, ни иной — пустая причина, и вызывающий закрывает
 // допуск именованным ZAMOK_BROKEN.
-function terminalReason(text: string): string {
+function terminalReason(text: string, bareReason: boolean): string {
   let other = '';
   for (const line of text.split('\n')) {
     const t = line.trim();
     if (t.startsWith('ОТКАЗ: ') || t.startsWith('NOT_IMPLEMENTED: ')) return t;
-    if (other === '' && t.length > 0 && !t.startsWith('ПРЕДУПРЕЖДЕНИЕ: ')) other = t;
+    if (bareReason && other === '' && t.length > 0 && !t.startsWith('ПРЕДУПРЕЖДЕНИЕ: ')) other = t;
   }
   return other;
 }
 
 // Асинхронный вызов двери предмета: дочерний процесс — в своей группе, ожидание
 // ограничено, по исчерпании бюджета вся группа TERM → KILL (ни отложенного
-// START, ни живого внука после возврата). Результат rc 0 — пропуск; rc 1/2 —
 // блок с терминальной причиной; нет терминальной строки / процесс не исполнился
-// / сигнал — именованный fail-closed. Promise никогда не отклоняется.
+// / сигнал — именованный fail-closed. При rc2 голая строка причиной не служит:
+// ровно ZAMOK_BROKEN (245 v2, V2-г), при rc1 наследие 157 сохранено.
+// Promise никогда не отклоняется.
 function judgeAsync(args: string[]): Promise<Block | undefined> {
   const budget = spawnBudget();
   if (budget === null) {
@@ -544,7 +550,7 @@ function judgeAsync(args: string[]): Promise<Block | undefined> {
     } else if (status === null || signal !== null) {
       finish({ block: true, reason: `${ZAMOK_BROKEN}: дверь не исполнена` });
     } else if (status === 1 || status === 2) {
-      finish({ block: true, reason: terminalReason(stderr) || ZAMOK_BROKEN });
+      finish({ block: true, reason: terminalReason(stderr, status === 1) || ZAMOK_BROKEN });
     } else {
       finish({ block: true, reason: ZAMOK_BROKEN });
     }
