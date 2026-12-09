@@ -18,6 +18,9 @@ scripts/zamok_predmeta.sh. Здесь только источник чисел (
   * предупреждение Г-4 — НЕ отказ: rc 0, запись JUDGES_POLICY_WARNING в тот же
     журнал и самостоятельная диагностика; запрос арбитра — не accept и не
     модельный вызов.
+  * технический отказ Г-3 (229 v3) перед отказом сверяется с адресным
+    техническим допуском: подтверждённая SANKCIJA kind=tekhnicheskij-dopusk
+    снимает только этот отказ; расход права — обычный START судьи адреса.
 
 Коды возврата: 0 — успех (значение/счёт/среда готовы),
                 1 — именованный отказ (JUDGE_SETUP_INPUT, JUDGE_OBJECT_MISMATCH,
@@ -116,13 +119,72 @@ def rounds(ledger, repo_id, subject, role, obj):
     return [s for s in starts if s.get('klass') == 'sudja' and
             s.get('rol') == role and (obj is None or s.get('object') == obj)]
 
+def technical_grant(args, states):
+    """Адресный технический допуск (229 v3) после технического предела Г-3.
+
+    Читается запись SANKCIJA kind=tekhnicheskij-dopusk в прежнем учёте на
+    буквальном адресе (repoId/subjectId/rol/object): JSON-объект ровно с
+    полями t, kind, repoId, subjectId, rol, object, ownerDecision,
+    authorization. authorization — commit-id разрешения в репозитории
+    адреса, предок доверенного refs/remotes/origin/main; полное сообщение
+    коммита несёт ровно одну самостоятельную строку
+    JUDGES_TECHNICAL_GRANT <JSON> (канон json.dumps(sort_keys=True,
+    separators=(',',':')) по всем полям, кроме authorization); сверка
+    побайтовая: вложенная цитата, подстрока и неопубликованный коммит права
+    не дают, автор коммита слово владельца не удостоверяет. Право снимает
+    только этот технический отказ и только пока на данном OBJECT нет
+    содержательного RELEASE verdikt_zakommiten; расход — первый последующий
+    START судьи данного адреса (независимо от holder/исхода/повторной
+    записи); сама проверка право не расходует, содержательный круг/D11/
+    ARBITRATION_REQUIRED этим правом не разрешаются. Мьютекс от accounting
+    до START держит дверь; новых журналов и писателя START нет.
+    """
+    if any(s['state'] == 'verdikt_zakommiten' for s in states):
+        return False
+    address = {'repoId': args.repo_id, 'subjectId': args.subject,
+               'rol': args.role, 'object': args.object}
+    granted = False
+    for row in (json.loads(line) for line in Path(args.ledger).read_bytes().splitlines() if line):
+        if not all(row.get(key) == value for key, value in address.items()):
+            continue
+        if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
+            return False
+        if row.get('t') != 'SANKCIJA' or row.get('kind') != 'tekhnicheskij-dopusk':
+            continue
+        if granted:
+            continue
+        authorization = row.get('authorization')
+        decision = row.get('ownerDecision')
+        if not isinstance(authorization, str) or not re.fullmatch('[0-9a-f]{40}', authorization):
+            continue
+        if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):
+            continue
+        expected = dict({key: row.get(key) for key in address},
+                        t='SANKCIJA', kind=row.get('kind'),
+                        ownerDecision=decision, authorization=authorization)
+        if row != expected:
+            continue
+        git = ['git', '-C', args.repo]
+        ancestor = subprocess.run(git + ['merge-base', '--is-ancestor', authorization,
+                                         'refs/remotes/origin/main'], capture_output=True)
+        if ancestor.returncode:
+            continue
+        message = subprocess.run(git + ['show', '-s', '--format=%B', authorization],
+                                 capture_output=True, check=True).stdout.decode()
+        payload = {key: value for key, value in expected.items() if key != 'authorization'}
+        canonical = 'JUDGES_TECHNICAL_GRANT ' + json.dumps(payload, sort_keys=True, separators=(',', ':'))
+        if message.splitlines().count(canonical) == 1:
+            granted = True
+    return granted
+
 
 def accounting(args):
     """Учётная точка: технические исходы (Г-3) и содержательный предел (Г-4).
 
     Печать на stdout — статус для двери:
       legacy               — эффективного judges.policy нет (прежний режим);
-      ARBITRATION_REQUIRED / BUDGET_EXHAUSTED — технический предел исчерпан;
+      ARBITRATION_REQUIRED / BUDGET_EXHAUSTED — технический предел исчерпан
+        и адресный технический допуск (229 v3) не подтверждён;
       WARNING <диагностика> — содержательный предел превышен (предупреждение);
       retry                — пределы не тронуты.
     """
@@ -138,9 +200,13 @@ def accounting(args):
     # стирают счётчик друг друга.
     if args.phase == 'spawn' and (interruptions > value['interruptionRetries']
                                   or environment > value['environmentRetries']):
-        print('ARBITRATION_REQUIRED' if value['onExhaustion'] == 'arbiter'
-              else 'BUDGET_EXHAUSTED')
-        return 0
+        # 229 v3: перед отказом — адресный технический допуск; подтверждённое
+        # право снимает только этот отказ (далее обычный путь, включая
+        # предупреждающий Г-4), неподтверждённое — прежний отказ без START.
+        if not technical_grant(args, states):
+            print('ARBITRATION_REQUIRED' if value['onExhaustion'] == 'arbiter'
+                  else 'BUDGET_EXHAUSTED')
+            return 0
     # Содержательный предел — по repoId/subjectId/роли, НЕ по сессии и НЕ по
     # OBJECT: смена OBJECT не обнуляет счёт. Открытый содержательный START на
     # точке заморозки (freeze) входит в факт.

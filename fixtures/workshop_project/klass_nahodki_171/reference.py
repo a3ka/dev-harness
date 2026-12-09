@@ -62,7 +62,12 @@ def check(root, repo, state, role):
         for path in paths:
             if not path.endswith('.md'):
                 continue
-            text = git(repo, 'show', commit + ':' + path)
+            shown = subprocess.run(['git', '-C', str(repo), 'show', commit + ':' + path],
+                                   capture_output=True, timeout=30)
+            if shown.returncode:
+                raise RuntimeError('TOOL_UNAVAILABLE git show: ' + shown.stderr.decode('utf-8', 'replace').strip())
+            raw = shown.stdout
+            text = raw.decode('utf-8', 'replace').rstrip('\n')
             if author == 'arbiter':  # arbiter-author
                 if Path(path).is_relative_to(Path(verdict_dir) / 'arbitration'):  # receipt-path
                     for line in text.splitlines():
@@ -87,6 +92,13 @@ def check(root, repo, state, role):
             # The existing grammar, including committed-history link resolution, is the oracle.
             if '## Карта классов' not in text.splitlines():
                 continue
+            try:
+                raw.decode('utf-8')
+            except UnicodeDecodeError as error:  # owner word harness/ODIN-KLASS-UTF8
+                print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+                    dict(commit=commit, path=path, reason='blob не UTF-8: ' + str(error)),
+                    ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # non-utf8-warning
+                continue  # non-utf8-skip-whole
             blob = git(repo, 'rev-parse', commit + ':' + path)
             p = subprocess.run(['bash', '-c',
                                 'source "$1"; text="$(karta_tekst_bloha "$3" "$5")" || { printf "%s" "$text"; exit 1; }; '
