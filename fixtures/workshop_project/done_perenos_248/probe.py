@@ -65,7 +65,7 @@ def different(oid, at=0):
 def make_world(home, case):
     root, target, _ = prior.world201.world(home, 'subject', 'station')
     put(root, target, prior.world201.contract_text('рисковый', 'станция'))
-    # Existing 201/224/247 constructor convention: real consumers gate, fixture
+    # Existing 201/224 constructor convention: real consumers gate, fixture
     # writers/readers fixed before F, never replacement Git or replacement done.
     for writer, reader in (('freeze_contract.sh', 'reader.sh'), ('lib_registry.sh', 'spawner.sh'),
                            ('done_contract.sh', 'speccer.sh')):

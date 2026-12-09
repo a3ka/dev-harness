@@ -1,8 +1,10 @@
 # СДАЧА 248 — адресный перенос объекта adversary → reviewer
 
-Новый предмет; предыдущего вердикта нет. Production scripts/config/registry в этой пачке не меняются. Фактические полные stdout/stderr/rc: evidence-core.txt и evidence-sdacha.txt, записаны verify.py в чистом окружении с внешним временным HOME/TMPDIR под /tmp/dev-harness-verify, pinned shellcheck, SDACHA_TIMEOUT_SEK=1200 и SDACHA_BUDZHET_SEK=4800.
+Исправительная пачка по слову владельца R-0849 (m4563). Production scripts/config/registry в этой пачке не меняются. Полные stdout/stderr/rc последовательных команд сохраняет verify.py в evidence-core.txt и evidence-sdacha.txt. Чистое окружение: PATH, LANG=C.UTF-8, pinned shellcheck, отдельные HOME/TMPDIR под `<cwd>/tmp/`, SDACHA_TIMEOUT_SEK=1800 и SDACHA_BUDZHET_SEK=2700 — штатный интерфейс 193 И3.
 
-Финальный `verify.py sdacha` → rc 0: `СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)`. Пройдены все команды секции «Двери», включая исправленную grammar, Syntax/Hygiene041 и production с ожидаемым rc 1. Предварительный core дал model rc0 (CELLS 43 FAILURES 0), stabs rc0 (STABS 17 LINKS 20 ZHIVYH 0), census rc0 (FROZEN 223 SOURCES 135 INTERSECTIONS 335 MISSING 0 EXTRA 0), production rc1 (ровно hit,crlf,equivalent-json,long-owner,future-installation-tags), consumer rc0. Его последний grammar rc1 исправлен явным заголовком конца ПРОВОДКА; сырой первоначальный отказ сохранён, финальная grammar повторена внутри зелёного листа. Наследственные предупреждения BASE SC2034/SC2295/SC1010 отмечены только в reference, как в 247; PROFILE_NAME/импорт 041 имеют точечные shellcheck-аннотации для внешней библиотеки.
+Двери и ожидаемые rc — ниже. Честная модель, адресные стабы, immutable census, production с ожидаемым rc 1, consumer и grammar проверяются последовательно в core, затем полный лист в sdacha. Наследственные предупреждения BASE SC2034/SC2295/SC1010 отмечены только в reference; PROFILE_NAME/импорт 041 имеют точечные shellcheck-аннотации для внешней библиотеки.
+
+Core исправления: model rc 0 (CELLS 43 FAILURES 0), stabs rc 0 (STABS 17 LINKS 20 ZHIVYH 0), census rc 0 (FROZEN 223 SOURCES 135 INTERSECTIONS 331 MISSING 0 EXTRA 0), production rc 1 с RED_CELLS ровно hit,crlf,equivalent-json,long-owner,future-installation-tags. Catalog, syntax/self-application, check_spec_ready и check_provodka --grammar — rc 0. Сырые трубы — evidence-core.txt.
 
 BASE модели и все sha256 носителей — source.json; build.py содержит единственный каталог адресных мутаций и связей, stabs.tsv — его побайтная проекция. Носители рендерятся в память и пишутся только в одноразовую installation с собственной .git; копий production-скрипта в семействе нет. Дельта к BASE не является инструкцией откатить более свежий production.
 
@@ -10,7 +12,7 @@ BASE модели и все sha256 носителей — source.json; build.py 
 
 Честный контроль: буквальная тройка blob/from/to, сообщение решения владельца на stderr и annotated done на исходном HEAD. Отказы сравниваются всей строкой и фактическим отсутствием тега. Н-39: каждый стаб предъявлен на своей наблюдаемой ветви и на отдельном честном same-object соседе. Пустая выборка/сбой инструмента rc2 не считаются поимкой. CRLF, перестановка JSON-ключей/пробелы/escape, R с более чем четырьмя цифрами — честные разрешённые эквиваленты, не подделки.
 
-Census: context.json фиксирует высшие frozen в момент авторства; context.py проверяет commit/blob/sha256 и обе стороны пересечения своих зон с чужими без зависимости от будущих тегов. Незамороженный 247 — отдельный закреплённый draft-снимок, общий файл реализуется строго последовательно 247→248. Смена frozen-смысла same-OBJECT 201/224 требует решения orchestrator до freeze, а не молчаливой подгонки продукта. Новый реестр и канон создаёт implementer; CI — orchestrator.
+Census: context.json фиксирует высшие frozen в момент авторства; context.py проверяет commit/blob/sha256 и обе стороны пересечения своих зон с чужими без зависимости от будущих тегов. Все источники — закреплённые frozen-снимки, незалендившихся draft-источников нет. Адресная замена same-OBJECT 201/224 разрешена дословным R-0849 в контракте, все прочие обязательства сохранены. Новый реестр и канон создаёт implementer; CI — orchestrator.
 
 ## Двери
 
@@ -27,9 +29,9 @@ Census: context.json фиксирует высшие frozen в момент ав
 ## Карта классов
 
 - К-01 · чисто · вход: исполняемые двери формы выше; чистое окружение, самостоятельный источник установки · - · -
-- К-02 · чисто · вход: m4543/R-0843, часть 2 stable/17, запись R-0840 дословно в migration.json; production не правился · - · -
-- К-03 · чисто · вход: Существующее; стандартный JSON Schema, существующие 201/224/247 миры; отказ от расширения owner-overrides обоснован · - · -
-- К-04 · чисто · вход: context.py, симметричный immutable census, DONE_OWNER implementer; пересечение 247 и порядок названы · - · -
+- К-02 · чисто · вход: m4563/R-0849 дословно в контракте, часть 2 stable/17, запись R-0840 дословно в migration.json; production не правился · - · -
+- К-03 · чисто · вход: Существующее; стандартный JSON Schema, существующие 201/224 миры и собственная методика build/probe; отказ от расширения owner-overrides обоснован · - · -
+- К-04 · чисто · вход: context.py, симметричный immutable frozen-only census, DONE_OWNER implementer; draft-зависимостей нет · - · -
 - К-05 · чисто · вход: полный CLI, фактические rc/полные трубы/annotated tag/HEAD, положительная и отрицательная сторона каждого обещания · - · -
 - К-06 · чисто · вход: ошибки построителя/неуникального якоря/недоступного Git-объекта/timeout — rc2 NOT_IMPLEMENTED; не поимка · - · -
 - К-07 · чисто · вход: independent .git/bare origin, HEAD/дерево проекта и установки против origin/main; future-installation-tags · - · -
@@ -48,4 +50,4 @@ Census: context.json фиксирует высшие frozen в момент ав
 
 Содержательный остаток — подлинность владельческого решения не удостоверяется грамматикой R-NNNN. Ловцы: штатный review записи и консультант. Публикация migration.json в production и живой done 244 — после freeze, не результаты этой пачки.
 
-Наблюдение для main-журнала без самовольной нумерации/правки общего файла в wip: маршруты установки расходятся по ref — config форм берётся из HEAD, исключения из origin/main. Локальная copy без remote URL всё ещё содержит origin/main refs, но gh без --repo сообщает «no git remotes found»; scoped поиск PR выполнен с явным --repo a3ka/dev-harness. Цена: один отвергнутый информационный вызов. Класс: инструмент/контекст изолированной копии. Закрыто явным адресом PR, общий механизм не менялся. HANDOFF main-числа устарели относительно BASE; дерево принято истиной.
+Наблюдение для main-журнала без самовольной нумерации/правки общего файла в wip: фактический изолированный cwd был detached на BASE без контракта, несмотря на переданный WORKTREE другой копии и заявление tip fe5c303db. Локальный ref wip/248/architect уже содержал нужный tip, а git worktree list показал единственную текущую копию: ветка выбрана в разрешённом cwd, внешняя копия не менялась. Цена: локализация несовпадения и доклад блокера. Класс: раздача/изоляция. Закрыто выбором существующего ref в разрешённой копии; внешние пути для записи не использованы.

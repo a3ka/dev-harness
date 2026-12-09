@@ -1081,50 +1081,5 @@
       "blob": "1e602a1504d090a37a078351a55446b7f8bf01aa",
       "sha256": "6dc0a7eb7afbd7c869afb0fe46033a11b511dbb9dad944e295d9273c6a1e34df"
     }
-  ],
-  "draft": {
-    "number": "247",
-    "commit": "db3b81eeb90fd8c6c38a7c29121058e36244076c",
-    "path": "contracts/247-done-nechislovye-metki-vyzova.md",
-    "blob": "e10873f9953e714617be6973b71a73d1251912be",
-    "sha256": "1f0282143852404e0b41d5d6371b451b86f24724ca11923406fcc133f18a06ac",
-    "zones": [
-      [
-        "architect",
-        "contracts/247-done-nechislovye-metki-vyzova.md"
-      ],
-      [
-        "architect",
-        "fixtures/workshop_project/done_metki_247/"
-      ],
-      [
-        "implementer",
-        "registry/karta-exceptions.json"
-      ],
-      [
-        "implementer",
-        "registry/karta-exceptions.schema.json"
-      ],
-      [
-        "implementer",
-        "scripts/done_contract.sh"
-      ],
-      [
-        "implementer",
-        "scripts/karta_registry.py"
-      ],
-      [
-        "orchestrator",
-        ".github/workflows/ci.yml"
-      ],
-      [
-        "orchestrator",
-        "registry/ci-steps.tsv"
-      ],
-      [
-        "orchestrator",
-        "registry/ci-zamery.tsv"
-      ]
-    ]
-  }
+  ]
 }

@@ -26,14 +26,15 @@ def main():
     if args.stage == 'sdacha':
         commands = [(['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0)]
     evidence = HERE / ('evidence-' + args.stage + '.txt')
-    with tempfile.TemporaryDirectory(prefix='arch248-', dir='/tmp/dev-harness-verify') as tmp, evidence.open('w') as log:
+    (ROOT / 'tmp').mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='arch248-', dir=ROOT / 'tmp') as tmp, evidence.open('w') as log:
         scratch = Path(tmp)
         (scratch / 'home').mkdir()
         (scratch / 'tmp').mkdir()
         env = {'PATH': os.environ['PATH'], 'HOME': str(scratch / 'home'), 'TMPDIR': str(scratch / 'tmp'),
                'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1',
                'VALIDATE_STD_SHELLCHECK': '/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
-               'SDACHA_TIMEOUT_SEK': '1200', 'SDACHA_BUDZHET_SEK': '4800'}
+               'SDACHA_TIMEOUT_SEK': '1800', 'SDACHA_BUDZHET_SEK': '2700'}
         log.write('PWD ' + str(ROOT) + '\nClean environment: PATH, HOME, TMPDIR, LANG, PYTHONDONTWRITEBYTECODE, pinned shellcheck, SDACHA budgets.\n')
         for command, expected in commands:
             print('RUN', ' '.join(command), flush=True)

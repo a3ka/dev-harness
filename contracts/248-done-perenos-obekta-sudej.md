@@ -5,7 +5,7 @@
 ПРОДУКТ: станция
 АРХИТЕКТУРА: н/п — станционная дверь, продуктовая модель 188 не объявлена.
 СДАЧА: fixtures/workshop_project/done_perenos_248/SDACHA.md
-КОНТЕКСТ: консультант m4543/R-0843; слово R-0840 о Complior-back 244; закреплённый BASE 36a332a5e023bdf70f4a74a91fe99f2dc699d341. SourceCanon не объявлен. Очередь — kontrol, не устаревшие числа HANDOFF.
+КОНТЕКСТ: слово владельца R-0849 через консультанта m4563; слово R-0840 о Complior-back 244; закреплённый BASE 36a332a5e023bdf70f4a74a91fe99f2dc699d341. SourceCanon не объявлен. Очередь — kontrol, не устаревшие числа HANDOFF.
 
 ХОТФИКС stable/17 f852a24ec280927e748140209f81c13b81421f59 (часть 2) — оформить
 
@@ -18,11 +18,11 @@
 ## Существующее
 
 - `scripts/done_contract.sh` уже выбирает свежие HEAD-носители общим селектором 224/231, требует accept adversary и его OBJECT, затем буквально сравнивает его с OBJECT reviewer. Меняется только последняя проверка; F/CID/OBJECT, влитость, рисковый класс, свежий FAIL, ПРОВОДКА/потребители и клапан сохраняются.
-- `_forms_root` определяется по SELF_DIR установки; формы 231 читаются из HEAD установки. Адресные исключения 247 читаются из опубликованного origin/main установки. 248 использует второй прецедент: один разрешённый commit origin/main, данные и схема из одного commit, не проектный ROOT и не рабочий файл.
+- `_forms_root` определяется по SELF_DIR установки; формы 231 читаются из HEAD установки. 248 разрешает один опубликованный commit origin/main установки и берёт данные и схему из него, не из проектного ROOT или рабочего файла.
 - `registry/owner-overrides.tsv` и `scripts/lib_owner.sh` (228/177) УЖЕ дают полный fail-closed разбор и буквальные сравнения. НЕ переиспользуются как формат: их замкнутые ключи относятся к четырём другим дверям; шесть полей SHA/scope/actor/срок не представляют независимые blob/from/to, R допускает лишь четыре цифры, источник — дерево ROOT/установки, не опубликованный commit. Впихивание объектов в scope расширило бы чужую грамматику и подменило scope. Эти файлы не меняются.
-- Канон JSON Schema + `scripts/validate_std.sh json` (189), отказ на повтор ключа JSON (231/247) и чтение immutable Git blob уже есть. Поэтому вместо нового самописного TSV-парсера выбрана отдельная JSON-проекция пяти полей хотфикса; общие реестры 228/232 не расширяются.
-- `fixtures/workshop_project/done_metki_247/{build.py,probe.py}` прочитаны на db3b81eeb90fd8c6c38a7c29121058e36244076c: переиспользованы адресная дельта к BASE, настоящий установщик с собственным origin и конструкторы миров 224→201; оракул не импортируется. Батарея 248 не зависит от будущих refs установки или от незалендившейся ветки 247.
-- Scoped поиск contracts/registry/scripts/fixtures/wip: единственная реализация переноса — часть 2 stable/17, сравнен дифф только done_contract.sh/config/done_object_transfer.tsv. wip/247/architect — другой ремонт той же двери. Открытые PR #1723/#1726/#1727 не реализуют 248. `context.json` фиксирует живые высшие frozen-блобы; DONE_OWNER вывода context.py подтверждает владельца done_contract.sh: implementer.
+- Канон JSON Schema + `scripts/validate_std.sh json` (189), отказ на повтор ключа JSON (231) и чтение immutable Git blob уже есть. Поэтому вместо нового самописного TSV-парсера выбрана отдельная JSON-проекция пяти полей хотфикса; общие реестры 228/232 не расширяются.
+- Собственные `fixtures/workshop_project/done_perenos_248/{build.py,probe.py}` содержат адресную дельту к BASE, настоящий установщик с собственным origin и конструкторы миров 224→201; оракул независим. Батарея не зависит от незалендившихся веток или будущих refs установки.
+- Scoped поиск contracts/registry/scripts/fixtures/wip: единственная реализация переноса — часть 2 stable/17, сравнен дифф только done_contract.sh/config/done_object_transfer.tsv. Открытые PR #1723/#1726/#1727 не реализуют 248. `context.json` фиксирует высшие frozen-блобы; DONE_OWNER вывода context.py подтверждает владельца done_contract.sh: implementer. 247 отклонён R-0849 и не является источником или предпосылкой.
 
 ## Решение и совместимость
 
@@ -30,7 +30,9 @@
 
 Запись stable/17 сохраняется тем же PR реализации БЕЗ изменения значений: blob `2544ab13e87a3ed10ef3a1138aee813e27c2d4fd`, from `61a2ed3d6f063fbbc5ef897f01c5bb08ee51dfeb`, to `9d927423348b35490ac510fcb3717aa0117355c3`, owner_ref `R-0840`; основание — migration.json. Самоприменение проверяет эту настоящую запись по канону; `B --migration` после реализации проверяет её наличие в production-реестре. Синтетическая положительная клетка имеет ту же форму переноса, не притворяется историческим blob.
 
-Затронута явная frozen-норма same-OBJECT 201 §(в) и 224 И7: единственная замена — санкционированный перенос по точной записи, при отсутствии записи прежнее равенство обязательно. Самостоятельно ослаблять соседние нормы или править их frozen-тексты нельзя. R-0843 разрешает оформить хотфикс; необходимость адресных v+1 этих обязательств до freeze разрешает orchestrator по действующему маршруту, не выдуманной строкой владельца.
+Затронута явная frozen-норма same-OBJECT 201 §(в) и 224 И7: единственная замена — перенос accept adversary на объект reviewer по точной записи реестра станции (blob вердикта + from + to + R-NNNN); при отсутствии записи прежнее равенство обязательно. Все прочие обязательства 201/224 сохраняются, frozen-тексты не правятся. Полномочие — слово владельца 2026-12-09, R-0849, получено через консультанта (m4563):
+
+> Разрешаю оформить stable/17 (часть 2) контрактом 248 с адресной заменой frozen 201 §(в) и 224 И7 (same-OBJECT) ТОЛЬКО для переноса accept adversary на объект reviewer по точной записи реестра станции (blob вердикта + from + to + R-NNNN), все прочие обязательства сохраняются; запись Complior-back 244 (R-0840) сохраняется.
 
 ## Инварианты
 
@@ -43,7 +45,7 @@
 
 ## Приёмочный критерий
 
-B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. HOME/TMPDIR — отдельный scratch вне копии, env -i с PATH, LANG=C.UTF-8 и pinned VALIDATE_STD_SHELLCHECK. Тяжёлые команды последовательны. Привязки стабов к различающим входам и честным соседям — ТОЛЬКО build.py→source.json/stabs.tsv, не проза контракта; каталог не является frozen-перечнем клеток.
+B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. HOME/TMPDIR — отдельные scratch под `<cwd>/tmp/`, env -i с PATH, LANG=C.UTF-8 и pinned VALIDATE_STD_SHELLCHECK. Тяжёлые команды последовательны. Привязки стабов к различающим входам и честным соседям — ТОЛЬКО build.py→source.json/stabs.tsv, не проза контракта; каталог не является frozen-перечнем клеток.
 
 - Дано честная модель на BASE; когда `B --model`; тогда rc 0, FAILURES 0: совпавшая тройка проходит с наблюдаемым сообщением/annotated tag, каждый неприменимый или непригодный источник даёт свой прежний отказ без тега; равные объекты проходят без записи. Конформные JSON-эквиваленты остаются зелёными.
 - Дано адресные обманные стабы; когда `B --stabs`; тогда rc 0, ZHIVYH 0: перед ними полный честный контроль, каждая связь отдельно NAMED_RED true и HONEST_NEIGHBOR true; сбой инструмента не считается поимкой.
@@ -51,7 +53,7 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 - `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --repo . --case hit` → красная: RED
 - Правило: `B --catalog`; `B --sintaksis`; `python3 -B fixtures/workshop_project/done_perenos_248/context.py` — каждый rc 0, census MISSING 0 EXTRA 0; bash -n, pinned shellcheck, compile Python без pycache, JSON Schema self-application зелёные.
 - Правило: `bash scripts/check_spec_ready.sh . contracts/248-done-perenos-obekta-sudej.md`; `bash scripts/check_provodka.sh --grammar . contracts/248-done-perenos-obekta-sudej.md`; `bash scripts/check_sdacha.sh . contracts/248-done-perenos-obekta-sudej.md --run` — каждый rc 0; SDACHA_TIMEOUT_SEK/SDACHA_BUDZHET_SEK задают последовательный бюджет, не отключают двери.
-- После реализации `B --migration` → rc 0; scoped регресс существующих 201/224/231/247 на кандидате → rc 0, кроме явно заменённой обязанности same-OBJECT: её старый отказ остаётся зелёным при отсутствии записи. Затем CI-step `check:done-perenos-248-family-selftest`: --repo ., --stabs, --catalog, --sintaksis, --migration и context.py, каждый rc 0. Команды проводит orchestrator; production-краснота до реализации в CI не подключается.
+- После реализации `B --migration` → rc 0; scoped регресс существующих 201/224/231 на кандидате → rc 0, кроме явно заменённой обязанности same-OBJECT: её старый отказ остаётся зелёным при отсутствии записи. Затем CI-step `check:done-perenos-248-family-selftest`: --repo ., --stabs, --catalog, --sintaksis, --migration и context.py, каждый rc 0. Команды проводит orchestrator; production-краснота до реализации в CI не подключается.
 
 Конформный контрпример — доступный самостоятельный Git-мир с прежним профилем/свежими вердиктами и реестром описанной грамматики; отрицательные грамматики обязаны отказать. Валидность: инвариантность к значениям SHA/NNN/пути/R/основания И расхождение на конформном входе. Конечная батарея не доказывает все программы и не допускает распознавание конкретной фикстуры.
 
@@ -64,7 +66,7 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 ЗОНА adversary: verdicts/adversary/
 ЗОНА reviewer: verdicts/review/
 
-Порядок: architect → critic → freeze → implementer ПОСЛЕ implementer 247, последовательно (общий scripts/done_contract.sh, не параллельные срезы/откат к BASE) → migration/CI orchestrator → adversary → reviewer → land/done. 247 и 248 не меняют грамматики друг друга; объединённый носитель обязан пройти обе батареи.
+Порядок: architect → critic → freeze → implementer → migration/CI orchestrator → adversary → reviewer → land/done. Реализация сохраняет прочие обязательства общего scripts/done_contract.sh; адресная дельта модели к BASE не предписывает откат production.
 
 <!-- BEGIN FROZEN CENSUS -->
 ПЕРЕСЕЧЕНИЕ architect: contracts/248-done-perenos-obekta-sudej.md — 993 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
@@ -89,7 +91,6 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 226 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 231 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 236 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
-ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 247 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
@@ -214,7 +215,6 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 247 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
@@ -313,7 +313,6 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 247 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
@@ -400,7 +399,6 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 247 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются
 <!-- END FROZEN CENSUS -->
 
@@ -426,4 +424,4 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 - Семантическая полнота суда, согласованная ложь/удаление позднего вердикта — прежние pre_judge/замок/reviewer, не новый реестр.
 
 ## Незаполненные требования:
-- До freeze orchestrator разрешает совместимость same-OBJECT 201/224 по R-0843 и проводит строку плана; после freeze реализация/миграция/CI и живой done 244 остаются своими этапами, не заявленным результатом архитектора.
+- До freeze orchestrator проводит строку плана; полномочие адресной замены same-OBJECT 201/224 дано R-0849 выше. После freeze реализация/миграция/CI и живой done 244 остаются своими этапами, не заявленным результатом архитектора.

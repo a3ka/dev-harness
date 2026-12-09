@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""248: symmetric zone census from immutable highest-frozen snapshot, plus draft 247.
+"""248: symmetric zone census from immutable highest-frozen snapshot.
 
 --capture is an authoring operation. Ordinary checks never rescan future refs.
 """
@@ -14,7 +14,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CONTRACT = 'contracts/248-done-perenos-obekta-sudej.md'
-DRAFT247 = 'db3b81eeb90fd8c6c38a7c29121058e36244076c'
 ROLE = r'[A-Za-z0-9_-]+'
 START, END = '<!-- BEGIN FROZEN CENSUS -->', '<!-- END FROZEN CENSUS -->'
 
@@ -63,14 +62,7 @@ def capture(text):
             records.append({'number': number, 'ref': tag, 'commit': commit, 'path': name,
                             'blob': git('rev-parse', commit + ':' + name).strip(),
                             'sha256': hashlib.sha256(content.encode()).hexdigest()})
-    name = 'contracts/247-done-nechislovye-metki-vyzova.md'
-    content = git('show', DRAFT247 + ':' + name)
-    # Store only relevant draft facts as a snapshot. Its commit need not become
-    # reachable from main to execute the permanent census after integration.
-    draft = {'number': '247', 'commit': DRAFT247, 'path': name,
-             'blob': git('rev-parse', DRAFT247 + ':' + name).strip(),
-             'sha256': hashlib.sha256(content.encode()).hexdigest(), 'zones': sorted(zones(content))}
-    return {'frozen_sample': len(latest), 'sources': records, 'draft': draft}
+    return {'frozen_sample': len(latest), 'sources': records}
 
 
 def rows_for(source, text):
@@ -82,9 +74,6 @@ def rows_for(source, text):
         for role, path in zones(text):
             if any(overlap(path, other) for _, other in zones(content)):
                 found.add((role, path, record['number']))
-    for role, path in zones(text):
-        if any(overlap(path, other) for _, other in source['draft']['zones']):
-            found.add((role, path, '247'))
     return found
 
 

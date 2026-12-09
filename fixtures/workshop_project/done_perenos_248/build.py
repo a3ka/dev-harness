@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """248: production-base + one transfer branch; mutation links live ONLY here."""
+# Методика build/probe заимствована из ветки wip/247/architect, в main не идёт.
+# Собственная копия 248; никаких импортов или Git-объектов той ветки не требуется.
 import hashlib
 import json
 import subprocess
@@ -87,8 +89,8 @@ def one(text, old, new):
 
 def reference():
     p = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':scripts/done_contract.sh'], capture_output=True, check=True)
-    # Same reference-only baseline exceptions as family 247; production is not
-    # changed. New transfer code is validated by the same pinned shellcheck.
+    # Reference-only baseline exceptions; production is not changed.
+    # New transfer code is validated by the same pinned shellcheck.
     model = one(p.stdout.decode(), OLD, NEW)
     return one(model, '#!/usr/bin/env bash\n',
                '#!/usr/bin/env bash\n# shellcheck disable=SC2034,SC2295,SC1010\n')
