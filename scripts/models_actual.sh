@@ -117,10 +117,15 @@ fi
 # буквальное: ни glob, ни regex, ни подстроки. Порядок совпавших файлов —
 # прежний (mtime от новых к старым).
 _select_session_traces() {
-  local f
+  local f _basename
   for f in "$@"; do
-    if [ "$(basename "$f" .jsonl)" = "$SESSION_ID" ]; then
-      printf '%s\n' "$f"
+    # basename без .jsonl — байтосохраняющими примитивами (арбитраж 245):
+    # command substitution срезала бы конечные LF идентичности, а имя ровно
+    # из `.jsonl` суффиксом не режется — прежнее правило basename. Выход
+    # NUL-разделён: путь не делится по байту, допустимому внутри него.
+    _basename="${f##*/}"; [ "$_basename" = .jsonl ] || _basename="${_basename%.jsonl}"
+    if [ "$_basename" = "$SESSION_ID" ]; then
+      printf '%s\0' "$f"
     fi
   done
 }
@@ -136,7 +141,7 @@ if [ "$TSV" = "1" ]; then
   TAB="$(printf '\t')"
   mapfile -d '' -t _tsv_traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\0' 2>/dev/null | LC_ALL=C sort -z -rn | cut -z -d' ' -f2-)
   if [ -n "$SESSION_ID" ]; then
-    mapfile -t _selected < <(_select_session_traces "${_tsv_traces[@]}")
+    mapfile -d '' -t _selected < <(_select_session_traces "${_tsv_traces[@]}")
     _tsv_traces=("${_selected[@]}")
     [ "${#_tsv_traces[@]}" -gt 0 ] || { printf 'NOT_IMPLEMENTED: сессия не найдена: %s\n' "$SESSION_ID" >&2; exit 2; }
   fi
@@ -175,7 +180,9 @@ if [ "$TSV" = "1" ]; then
     # (сообщения роли user; jq -r разворачивает \n — якоря ^…$ работают
     # построчно), иначе `-`.
     if [ "$BIND" = "1" ]; then
-      _session="$(basename "$f" .jsonl)"
+      # Тот же байтосохраняющий basename: конечные LF доходят до проверки
+      # алфавита и дают SESSION_ID_SKIPPED, а не молчаливую легализацию.
+      _session="${f##*/}"; [ "$_session" = .jsonl ] || _session="${_session%.jsonl}"
       case "$_session" in ''|*[!A-Za-z0-9._-]*)
         printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\n' "$_session" >&2; continue ;;
       esac
@@ -241,7 +248,7 @@ declared="$(grep -oE "^\s+${mr}:\s*\"[^\"]+\"" "$HERE/.omp/config.yml" | sed 's/
 
 mapfile -d '' -t traces < <(find "$ZONE" -name '*.jsonl' -printf '%T@ %p\0' 2>/dev/null | LC_ALL=C sort -z -rn | cut -z -d' ' -f2-)
 if [ -n "$SESSION_ID" ]; then
-  mapfile -t _selected < <(_select_session_traces "${traces[@]}")
+  mapfile -d '' -t _selected < <(_select_session_traces "${traces[@]}")
   traces=("${_selected[@]}")
   [ "${#traces[@]}" -gt 0 ] || { printf 'NOT_IMPLEMENTED: сессия не найдена: %s\n' "$SESSION_ID" >&2; exit 2; }
 fi
@@ -259,7 +266,9 @@ for f in "${traces[@]}"; do
   kids_dir="${f%.jsonl}"
   kids=0; roles=''
   if [ -d "$kids_dir" ]; then
-    kids="$(find "$kids_dir" -name '*.jsonl' 2>/dev/null | wc -l)"
+    # Счёт файлов, а не строк путей: NUL-разделённый вывод find не режет
+    # имена с LF (остаток отображения из решения арбитра закрыт дёшево).
+    kids="$(find "$kids_dir" -name '*.jsonl' -print0 2>/dev/null | tr -cd '\0' | wc -c)"
     roles="$(grep -rhoE '"agent"[[:space:]]*:[[:space:]]*"[a-z-]+"' "$kids_dir" 2>/dev/null \
              | sed 's/.*"\([a-z-]*\)"$/\1/' | sort -u | tr '\n' ',' | sed 's/,$//')"
   fi
