@@ -1,6 +1,6 @@
 # СДАЧА 245 — ODIN-KLASS: дыры сессии
 
-Current door expectations describe the implemented candidate, including the newline-basename repair. Before implementation the production battery was red; the original Before observations below are historical evidence, not the current expected rc. The new repair cells remain red until the parallel production repair lands. Raw rc/stdout/stderr/timings are evidence.txt. No freeze, push or pre_critic by architect.
+Current doors describe the repaired candidate, not the pre-repair OBJECT. Repair 2 below records the actual before-repair rc separately: only its two new cells are red on OBJECT=0331193a57cfa82ef18fe387e3b65d2615c55940. The production repair and its final green verification belong to implementer/reviewer; architect changes no production or frozen contract. Raw command/rc/stdout/stderr/timings are in evidence.txt.
 
 ## Двери
 
@@ -114,3 +114,56 @@ Process observation for the main-only journal: the local delivery bundle adverti
 Измеренный итог узкого ремонта (сырые команды/потоки — последние записи evidence.txt): --catalog rc0; --sintaksis rc0 с pinned shellcheck 0.11.0; --model rc0, CELLS 29 FAILURES 0; --stabs rc0, STABS 26 ЖИВЫХ 0, обе новые NAMED_RED True / HONEST_NEIGHBOR True; --repo . rc1, CELLS 29 FAILURES 1 — только bind-newline-basename, остальные 28 зелёные; context.py rc0, FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 29. В обоих вызовах production newline-клетки наблюдались rc0, поддельная TSV-строка Forged и пустой stderr. TAB-мутант оставил только два предупреждения из трёх и пойман BIND_WARNINGS.
 
 Первая попытка остановилась rc2 на неуникальном якоре модельного патча `mapfile -t _selected`: такой отбор есть и в TSV, и в человекочитаемом режиме. Якорь сужен к TSV-ветви, исходная ошибка сохранена в evidence.txt и не выдаётся за дефект production. Последующий полный назначенный прогон завершён с указанными выше rc. check_sdacha на ещё не слитом ремонте не заявляется зелёным и не запускался.
+
+## Ремонт 2 — решение арбитра о байтовых границах
+
+Основание: verdicts/arbitration/245-adversary-newline-path-arbitrage.md и verdicts/adversary/contracts-245-impl-v1-vyzov2.md. OBJECT до ремонта: 0331193a57cfa82ef18fe387e3b65d2615c55940. Новые клетки/стабы и их связи заданы кодом, не frozen-текстом. Прежние клетки и стабы сохранены.
+
+bind-nested-lf-dir: внутри зоны `bad<LF>fake/Good.jsonl` с test/model-A и OBJECT=a×40; снаружи, в cwd, `fake/Good.jsonl` с forged/model-X. Оба TSV-вида, массовый и явный отбор проверяют полные потоки. Человекочитаемый явный отбор сравнивается побайтно с заранее снятым честным контролем тех же данных/mtime/basename в обычном каталоге; rc этого режима не приравнивается к TSV. Контроль измеренно даёт rc1 и test/model-A, ошибочный отбор — rc2 после заголовка с пустым stderr. Все вызовы выполняются до итогового сравнения: первая красная ветвь не скрывает остальные.
+
+bind-trailing-lf-basename: в зоне `Good<LF>.jsonl` с отличимым test/model-B и честный Neighbor.jsonl с test/model-A. Массовый bind обязан дать только Neighbor и полное предупреждение `ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good<LF><LF>`; без bind прежняя семантика сохраняет оба события. Явный Good во всех трёх режимах обязан дать rc2, пустой stdout и точную причину `NOT_IMPLEMENTED: сессия не найдена: Good`; Neighbor отдельно остаётся зелёным в обеих TSV-проекциях. Входные JSONL не изменяются.
+
+Честная модель дополняет только одноразовую installation закреплённой BASE: оба построителя и оба потребителя списка NUL-безопасны, обе basename-операции не теряют LF и сохраняют особенность `.jsonl`. Архив installation теперь включает существующие `.omp/agents/architect.md` и `.omp/config.yml` с той же BASE, необходимые настоящему человекочитаемому CLI. Никакого двойника CLI/JSONL-парсера нет.
+
+Стаб selected-line-splice возвращает строковый выход селектора и обоих потребителей; selected-tsv-lines и selected-human-lines независимо ломают каждый потребитель. basename-select-strips-lf и basename-bind-strips-lf независимо возвращают command substitution в каждом из двух мест. Каждый красен своей новой клеткой, честный сосед trace-valid зелён. Все адресные результаты NAMED_RED True / HONEST_NEIGHBOR True записаны сырыми в evidence.txt.
+
+### Сквозной перечень на OBJECT (номера до ремонта)
+
+| Строки models_actual.sh | Данные и граница |
+| --- | --- |
+| 137 / 242 | find→sort→cut→mapfile: списки путей, уже NUL на OBJECT; оба сохранены |
+| 123 → 139 / 244 | селектор→mapfile: списки путей; все три перехода обязаны быть NUL, обе двери проверены |
+| 122 / 178 | basename→идентичность: конечные LF должны сохраняться до literal comparison / проверки алфавита |
+| 200 / 207 / 221 | read/while read: строки JSONL-квитков, model_change и пары id/target, НЕ пути; текстовая грамматика сохранена |
+| 202 / 204 / 209 / 210 / 219 | printf в sed: текстовые поля тех же событий, НЕ пути |
+| 227 | внешний TSV, НЕ внутренний транспорт пути |
+| 85 | printf в sha256sum: байты канонического корня, не список записей |
+| 136 / 160 | TAB-константа / текст заголовка JSONL, не список путей |
+| 98 / 101 / 111 / 141 / 143 / 145 / 180 / 231 / 238 / 240 / 246 / 248 | диагностические printf; не используются как внутренние разделители |
+| 250 / 279 / 284 / 285 | внешний человекочитаемый отчёт, не транспорт пути |
+| 152 / 159 / 166 / 182 / 196 / 256 / 257 | grep/sed/jq/date получают `"$f"` непосредственно как argv |
+| 262 | find→wc -l: отдельный остаток отображения ниже, не источник TSV/model binding |
+
+НЕ ЗАЩИЩАЕТ: точность человекочитаемого счёта делегирования при LF в путях дочерних файлов не доказана; ловец reviewer, адресная проверка `find "$kids_dir" -name '*.jsonl' | wc -l` (строка 262 на OBJECT). На TSV/model binding этот счёт не влияет; это не амнистия любого из пяти блокирующих переходов.
+
+НЕ ЗАЩИЩАЕТ: от прямой подмены доверенных JSONL/runtime тем же uid, в том числе подстановки источника через доступную ему ссылку; ловцы — изоляция и reviewer. Это не исключает обязанности сохранять байты имён при штатном чтении.
+
+### Измерено ДО ремонта production
+
+Команда: `TMPDIR=/tmp/dev-harness-verify/Architect245s/tmp python3 -B fixtures/workshop_project/odin_klass_dyry_245/acceptance.py --before-repair`; после исправления честной модели продолжена с индексом `2`. Режим before-repair проверяет ровно две ожидаемые красные клетки и не запускает downstream done/SDACHA-двери. Обычный запуск acceptance.py и дверь Production по-прежнему требуют rc0 исправленной реализации.
+
+| Команда | rc | Наблюдение |
+| --- | --- | --- |
+| B --catalog | 0 | CELLS 31 STABS 31 |
+| B --sintaksis | 0 | pinned shellcheck 0.11.0 |
+| B --model | 0 | CELLS 31 FAILURES 0 |
+| B --stabs (последовательно) | 0 | STABS 31 ЖИВЫХ 0 |
+| B --repo . | 1 | CELLS 31 FAILURES 2: только bind-nested-lf-dir и bind-trailing-lf-basename; остальные зелены |
+| python3 -B fixtures/workshop_project/odin_klass_dyry_245/context.py | 0 | FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 31 |
+
+B = bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh. Сырые команды и полный вывод — evidence.txt, секции `245 REPAIR 2 BEFORE_REPAIR`; это краснота production на OBJECT, НЕ после-ремонтная зелень. Финальные B --repo ., check_sdacha --run и scoped 104/174/215/222 на едином SHA ремонта выполняет reviewer/orchestrator. Живой --sudit, модельное полномочие adversary и бюджет судов этой пачкой не менялись.
+
+### Наблюдение процесса для main-only журнала
+
+Класс: конструкция честного контроля. Цена/источник: первый B --model rc1 (91.158 с), сырой вывод сохранён. Историческая модель ремонтировала только TSV-построитель списка; прежде не исполнявшийся человеческий режим наследовал строковый построитель из BASE и давал ложную красноту уже дополненной модели. Закрыто добавлением того же NUL-примитива во второй построитель модели и включением настоящего конфигурационного окружения human CLI; повторный B --model rc0. Shared NABLIUDENIA_ARCHITECT.md и номер А-NN здесь не изменяются: запись делает orchestrator только в main. Хрупкость early-reader под параллельной нагрузкой остаётся адресным наблюдением adversary, ловец orchestrator/CI; настоящий последовательный selftest этой пачки зелёный, детерминизация сверх ремонта не добавлялась.
+
