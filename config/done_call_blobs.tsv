@@ -1,0 +1,9 @@
+# Реестр blob→call: исторические вердикты с нечисловой меткой «вызов=» (хотфикс stable/16, R-0843).
+# blob-sha носителя на HEAD проекта<TAB>номер вызова<TAB>основание. Номер = номер раунда из имени файла.
+fef5f95f278687003e320f01fe9e92940e140592	3	Complior-back 231 adversary impl-3
+d5a5b26d8760dc06abc4c97dcee80933bf462ed3	4	Complior-back 231 adversary impl-4
+57219b925e2667ad01416ee97a1480f3348a55e1	5	Complior-back 231 adversary impl-5
+03e467c0364502f3d26f131f77cde157a8f4bd11	6	Complior-back 231 adversary impl-6
+f58bdcdac335b715649ac3c2bc5ba155ebeeacc7	7	Complior-back 231 adversary impl-7
+76f930071b2b4882265abf103b3d34182b516c84	8	Complior-back 231 adversary impl-8
+0e00d63969e06046fbdb4ea805204d0fcfde5a11	9	Complior-back 231 adversary impl-9

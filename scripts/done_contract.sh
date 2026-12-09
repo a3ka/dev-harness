@@ -226,6 +226,20 @@ _select_round_verdict() {
             token="${token#SANKCIJA }"
             token="${token%% *}"
             [ -z "$call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+            # ХОТФИКС stable/16 (R-0843): историческая нечисловая метка вызова
+            # снимается ТОЛЬКО записью реестра config/done_call_blobs.tsv по
+            # blob-sha носителя на HEAD (контент-адрес: правка текста вердикта
+            # меняет blob, и запись перестаёт совпадать). Нет записи — прежний отказ.
+            if ! [[ "$token" =~ ^[1-9][0-9]*(/[1-9][0-9]*)?$ ]]; then
+              _cb_blob="$(git -C "$ROOT" rev-parse "HEAD:$f" 2>/dev/null)" || _cb_blob=''
+              _cb_call=''
+              if [ -n "$_cb_blob" ]; then
+                while IFS=$'\t' read -r _cb_b _cb_c _cb_rest; do
+                  [ "$_cb_b" = "$_cb_blob" ] && { _cb_call="$_cb_c"; break; }
+                done <<< "$_call_blobs"
+              fi
+              [ -n "$_cb_call" ] && token="$_cb_call"
+            fi
             [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]] \
               || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
             call="${BASH_REMATCH[1]}" denominator="${BASH_REMATCH[3]}"
@@ -439,6 +453,10 @@ _forms_reserved="$(jq -r '.reserved[]' "$_forms_file")" || die "done: DONE_FORMS
 _forms_station="$(jq -r '.station_lines[]' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 _forms_external="$(jq -r '.external_pattern' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 _forms_plain="$(jq -r '.plain_call_from_record' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
+# ХОТФИКС stable/16 (R-0843): реестр blob→call исторических нечисловых меток
+# вызова (blob40<TAB>call<TAB>основание); строки с # — комментарии. Нет файла —
+# пустой реестр, поведение прежнее.
+_call_blobs="$(git -C "$_forms_root" show "HEAD:config/done_call_blobs.tsv" 2>/dev/null | grep -Ev '^(#|$)' | grep -E '^[0-9a-f]{40}'$'\t''[1-9][0-9]{0,8}('$'\t''|$)')" || _call_blobs=''
 
 TARGET="${1:?использование: $0 <contracts/NNN-*.md> \"<причина>\" [корень]}"
 REASON="${2-}"  # пустая причина допустима — проверяется ниже отдельной веткой
