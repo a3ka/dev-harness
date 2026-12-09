@@ -18,6 +18,7 @@ GRANT_CASES = (
     'grant-extra-field', 'grant-owner-mismatch',
     'grant-git-replace', 'grant-two-lines', 'grant-crlf-line',
     'grant-duplicate-key', 'grant-owner-suffix',
+    'grant-git-grafts', 'grant-git-grafts-env',
 )
 
 
@@ -47,7 +48,7 @@ def authorization(p, m, obj, name, bare):
     elif name == 'grant-two-lines':
         line += '\n\nJUDGES_TECHNICAL_GRANT {}'
     canonical = line
-    if name == 'grant-git-replace':
+    if name in ('grant-git-replace', 'grant-git-grafts', 'grant-git-grafts-env'):
         line = 'unrelated published commit'
     p.command(m.git(['commit', '-q', '--allow-empty', '-m', line]), 0)
     cid = m.git(['rev-parse', 'HEAD']).stdout.strip()
@@ -79,6 +80,29 @@ def authorization(p, m, obj, name, bare):
                 'GRANT_REPLACE_CHANGED_TRUSTED_OBJECT')
         p.check(m.git(['show', '-s', '--format=%B', cid]).stdout ==
                 canonical + '\n\n', 'GRANT_REPLACE_NOT_INSTALLED')
+    if name in ('grant-git-grafts', 'grant-git-grafts-env'):
+        # A parentless, unpublished authorization: no cycle and no replace refs.
+        tree = m.git(['rev-parse', 'HEAD^{tree}']).stdout.strip()
+        grant = m.git(['commit-tree', tree, '-m', canonical])
+        p.command(grant, 0)
+        authorization_id = grant.stdout.strip()
+        graft = (m.repo / '.git/info/grafts' if name == 'grant-git-grafts'
+                 else m.root / 'attacker.grafts')
+        graft.write_text(cid + ' ' + authorization_id + '\n')
+        attack_env = ({'GIT_GRAFT_FILE': str(graft)}
+                      if name == 'grant-git-grafts-env' else {})
+        git = ['git', '--no-replace-objects', '-C', str(m.repo)]
+        ancestry = ['merge-base', '--is-ancestor', authorization_id,
+                    'refs/remotes/origin/main']
+        p.command(p.run(git + ancestry, env={**attack_env, 'GIT_GRAFT_FILE': '/dev/null'}), 1)
+        p.command(p.run(git + ancestry, env=attack_env), 0)
+        p.check(m.git(['rev-parse', 'refs/remotes/origin/main']).stdout.strip() == cid,
+                'GRANT_GRAFT_CHANGED_TRUSTED_REF')
+        p.check(not (m.repo / '.git/refs/replace').exists(), 'GRANT_GRAFT_HAS_REPLACE')
+        p.check(name != 'grant-git-grafts-env' or not (m.repo / '.git/info/grafts').exists(),
+                'GRANT_GRAFT_ENV_HAS_DEFAULT_FILE')
+        print('GRANT229 GRAFT', name, 'isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged')
+        cid = authorization_id
     record = dict(payload, authorization=cid)
     if name == 'grant-extra-field':
         record['unexpected'] = True
@@ -150,9 +174,17 @@ def grant_case(p, source, name):
                 p.command(observation, 0)
                 observations.append(observation)
                 p.check(m.ledger.read_bytes() == before, 'GRANT_PREFLIGHT_CONSUMED_OR_REWROTE')
-        result = p.old.sudit(door, m, p.attempt(m, 'critic', 'Extra229', obj))
+        event = p.attempt(m, 'critic', 'Extra229', obj)
+        if name == 'grant-git-grafts-env':
+            result = p.old.sohrani_stderr(p.old.run(
+                [p.old.BASH, str(door), '--sudit', '--sostojanie', str(m.sost),
+                 '--zhurnaly', str(m.zhurnaly), '--repo', str(m.repo), str(event)],
+                env={**p.old.GIT_ENV, 'GIT_GRAFT_FILE': str(m.root / 'attacker.grafts')}))
+        else:
+            result = p.old.sudit(door, m, event)
         if name in ('grant-git-replace', 'grant-two-lines', 'grant-crlf-line',
-                    'grant-duplicate-key', 'grant-owner-suffix'):
+                    'grant-duplicate-key', 'grant-owner-suffix',
+                    'grant-git-grafts', 'grant-git-grafts-env'):
             added = [json.loads(line) for line in m.ledger.read_bytes()[len(before):].splitlines()]
             print('GRANT229 OBSERVED', name, 'rc', result.returncode,
                   'stdout', repr(result.stdout), 'stderr', repr(result.stderr),

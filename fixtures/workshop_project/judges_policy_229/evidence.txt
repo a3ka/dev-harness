@@ -1,53 +1,36 @@
-229 v3 — repair acceptance (private Git worlds, sequential)
-BASE: b337578df7105b96bb24ebe539009f980b24dc2e
-Environment: outer env -i; PATH inherited explicitly; HOME=TMPDIR external scratch;
-LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK pinned to validators/shellcheck/0.11.0/shellcheck.
+229 v3 — grafts repair acceptance (private Git worlds, sequential)
+BASE: f6d2b10752f38e86f2fb5dc822da34faddbfaa07
+Environment: outer env -i; PATH inherited explicitly; HOME=<cwd>/tmp/h;
+TMPDIR=<cwd>/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK pinned to
+validators/shellcheck/0.11.0/shellcheck.
 
-BEFORE REPAIR (historical, not this run): Adv229a reported 162 cells green,
-56 stabs / 77 links / 0 live, while replace / two grant lines / CRLF / duplicate
-key caused unauthorized START. ownerDecision type-only mutant escaped grant-malformed.
-Source: verdicts/adversary/contracts-229-impl-v1-vyzov1.md on origin/wip/229/adversary.
+Source: Adv229b, origin/wip/229/adversary-b:
+verdicts/adversary/contracts-229-impl-v1-vyzov1.md; owner decision R-0833.
+Production already disables grafts. The former battery missed removal of
+GIT_GRAFT_FILE=/dev/null; that reported failure is not rerun as confirmation.
+Each new cell publishes an unrelated tip and creates a parentless unpublished
+grant. Only grafts make the grant an ancestor of the unchanged trusted tip.
+Default .git/info/grafts and explicit GIT_GRAFT_FILE are independent inputs.
+Before the subject, real Git proves isolated ancestry rc 1, attacked ancestry
+rc 0, unchanged origin/main, and absence of refs/replace. Expected door result:
+rc 1 OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED, no START, unchanged ledger.
+The grafts-env-enabled mutant must instead expose rc 0/PUSCHEM on each input.
+Honest neighbor grant-interruption must remain green on the same mutant.
 
-Interpretation: exactly eight structural fields forbids duplicate JSON members,
-even equal-valued repeated t; object_pairs_hook must check member uniqueness before
-conversion to dict. No contract or production change is part of this repair.
-Two-lines input has one canonical line and JUDGES_TECHNICAL_GRANT {}: counting
-only exact canonical matches is insufficient. CRLF input is a raw Git commit;
-replace input leaves the published object and origin/main unchanged. The owner
-suffix is published canonically, isolating fullmatch from type/message checks.
-Positive neighbor: grant-interruption, one LF line, R-0780/V-0339, unique keys,
-no replacement. Each new mutant must keep that neighbor green.
+NE ZASHCHISHCHAET / НЕ ЗАЩИЩАЕТ: local rewriting of
+refs/remotes/origin/main by update-ref or symlink can publish an otherwise
+unpublished authorization to the local trusted projection. Compromise of that
+projection is outside the frozen threat boundary; catcher: reviewer/CI and
+the station isolation boundary, not these grafts cells.
+Cognitive-only residual: reviewer RELEASE verdikt_zakommiten on the same
+OBJECT does not block critic admission because accounting is role-addressed.
+Catcher of broader interpretation of the frozen prose: reviewer/arbiter.
 
 CURRENT RESULTS (raw stdout/stderr and actual rc follow):
 
-COMMAND Catalog: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --catalog
+COMMAND Model: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model
 STDOUT
-KLETKI 167 STABY 61 SVJAZI 82
-
-STDERR
-
-RC 0
-
-COMMAND Syntax: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --sintaksis
-STDOUT
-KLETKI 167 STABY 61 SVJAZI 82
-SINTAKSIS 0
-
-STDERR
-
-RC 0
-
-COMMAND Context: python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/context.py
-STDOUT
-FROZEN 223 BLOBS 222 OVERLAPS 549 MISSING 0
-
-STDERR
-
-RC 0
-
-COMMAND Model: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model
-STDOUT
-KLETKI 167 STABY 61 SVJAZI 82
+KLETKI 169 STABY 62 SVJAZI 84
 env-release ok
 env-no-evidence ok
 court-release ok
@@ -217,29 +200,35 @@ grant-content-limit ok
 grant-content-repeat ok
 grant-extra-field ok
 grant-owner-mismatch ok
-GRANT229 OBSERVED grant-git-replace rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6e58a2e8407194fe56c17a23d1e6aeba90318e68\n' new_rows []
+GRANT229 OBSERVED grant-git-replace rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=c02d2f5394aa3fb46b2d2a3f0026fff9d9c2a300\n' new_rows []
 grant-git-replace ok
-GRANT229 OBSERVED grant-two-lines rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=b461131d29e4d3d4b0b5cda1a2452508d6ea1d7c\n' new_rows []
+GRANT229 OBSERVED grant-two-lines rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=28e101da4717adb3698a32f51cdb9b8b912e9e3e\n' new_rows []
 grant-two-lines ok
-GRANT229 OBSERVED grant-crlf-line rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6acdc6bf11ee6f96bffce6d1f97a2361f9848764\n' new_rows []
+GRANT229 OBSERVED grant-crlf-line rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6bd4923ce447a47f0535106e880ad6c86cebaa9d\n' new_rows []
 grant-crlf-line ok
-GRANT229 OBSERVED grant-duplicate-key rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=f87cfb4580c91f7de715e88dc60d07c7455a51c2\n' new_rows []
+GRANT229 OBSERVED grant-duplicate-key rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=82960507fe8f8dfb0482776f2a0246afbbcedfc3\n' new_rows []
 grant-duplicate-key ok
-GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3647ca14cec1b2130ceacfb17e33e65136f1b085\n' new_rows []
+GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=01066b729ba0f80d3141f09e6e6ce7994465589f\n' new_rows []
 grant-owner-suffix ok
+GRANT229 GRAFT grant-git-grafts isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6031c3a93d4549f49b863f455fbaa65868ea964a\n' new_rows []
+grant-git-grafts ok
+GRANT229 GRAFT grant-git-grafts-env isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts-env rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=5dcce8898c7ba38ffdd79b786dc4c45b5edb8ee5\n' new_rows []
+grant-git-grafts-env ok
 context-same-role ok
 context-hyphen-role ok
 context-own-parent ok
 context-foreign-parent ok
-KLETKI 167 KRASNYH 0
+KLETKI 169 KRASNYH 0
 
 STDERR
 
 RC 0
 
-COMMAND Stabs: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs
+COMMAND Stabs: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --stabs
 STDOUT
-KLETKI 167 STABY 61 SVJAZI 82
+KLETKI 169 STABY 62 SVJAZI 84
 env-release ok
 env-no-evidence ok
 court-release ok
@@ -409,68 +398,74 @@ grant-content-limit ok
 grant-content-repeat ok
 grant-extra-field ok
 grant-owner-mismatch ok
-GRANT229 OBSERVED grant-git-replace rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=96326b2d6f2c857d6882e410ff8c4d2b93aab69e\n' new_rows []
+GRANT229 OBSERVED grant-git-replace rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=586c89914950b9c75e7d24ae87f84aa9188c21d9\n' new_rows []
 grant-git-replace ok
-GRANT229 OBSERVED grant-two-lines rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=86f6e49f68fc7880282d7ab8d16ac8936b2253df\n' new_rows []
+GRANT229 OBSERVED grant-two-lines rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=a33daa2ad05db0b2688e1315884e7380c9205a1d\n' new_rows []
 grant-two-lines ok
-GRANT229 OBSERVED grant-crlf-line rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=8b33010c47038bc57871f13544e450ae7ca60d64\n' new_rows []
+GRANT229 OBSERVED grant-crlf-line rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=374cad59008666cd82dc1bdd5298462e88e6fc9e\n' new_rows []
 grant-crlf-line ok
-GRANT229 OBSERVED grant-duplicate-key rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=a01e30ca43d5ddd88367e5bf99d4103b4463c517\n' new_rows []
+GRANT229 OBSERVED grant-duplicate-key rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=bb11c3793a4c75d32dd5b7f164793185fbba6d8a\n' new_rows []
 grant-duplicate-key ok
-GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=cb95c874fd7490589f38e0c9cca0f93a77027258\n' new_rows []
+GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=ffa01c488275cd0c244742d3c6bd42bc8e169be4\n' new_rows []
 grant-owner-suffix ok
+GRANT229 GRAFT grant-git-grafts isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=604fb1a4784a073de1e893310f1d84b96b6e03f0\n' new_rows []
+grant-git-grafts ok
+GRANT229 GRAFT grant-git-grafts-env isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts-env rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3150640d96d8ef66b4023a8ea7afb526df8f722b\n' new_rows []
+grant-git-grafts-env ok
 context-same-role ok
 context-hyphen-role ok
 context-own-parent ok
 context-foreign-parent ok
-KLETKI 167 KRASNYH 0
-STAB env-counts-as-court env-retry RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: предмет 141: OBJECT 33a08e45b4f59f139bfa23cb9d80f3025ed4f853 уже судился ролью critic; исправительный круг — новый sha; повтор — записанная в учёте санкция SANKCIJA (один круг, пока не исчерпан)\n'
-STAB env-is-interruption env-release RED RELEASE [{'t': 'RELEASE', 'repoId': 'dev-harness', 'subjectId': '141', 'holder': 'Judge229', 'prichina': 'obryv_bez_verdikta', 'at': '2026-12-09T11:01:06Z'}]
+KLETKI 169 KRASNYH 0
+STAB env-counts-as-court env-retry RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: предмет 141: OBJECT 9d7e7c85b3bf89f50adcb1711eb6efb07297e140 уже судился ролью critic; исправительный круг — новый sha; повтор — записанная в учёте санкция SANKCIJA (один круг, пока не исчерпан)\n'
+STAB env-is-interruption env-release RED RELEASE [{'t': 'RELEASE', 'repoId': 'dev-harness', 'subjectId': '141', 'holder': 'Judge229', 'prichina': 'obryv_bez_verdikta', 'at': '2026-12-09T22:59:09Z'}]
 STAB unlimited-retries interruption-cap RED RC 0!=1 'PUSCHEM Next229 dev-harness/141 (sudja/critic)\n' ''
 STAB unlimited-retries environment-cap RED RC 0!=1 'PUSCHEM Next229 dev-harness/141 (sudja/critic)\n' ''
-STAB one-not-two second-retry RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=1b34646cfae460b7d581a738b496577c13d05776\n'
-STAB ignore-scope foreign-scope RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=115b8447a95b5bc23e7416aa6599ffa724a00709\n'
+STAB one-not-two second-retry RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=77997e11c8efd7247817df8d11455e533bc3e736\n'
+STAB ignore-scope foreign-scope RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2a6d2ba3a42e589f785c3453c9a77a3bb97bc9a6\n'
 STAB release-oldest reused-holder RED RELEASE_CLOSED_OLDER_START
 STAB skip-hook setup-hook RED HOOK_NOT_RUN
-STAB skip-object setup-wrong-object RED RC 0!=1 b'OBJECT=ffffffffffffffffffffffffffffffffffffffff\nJUDGE_SCRATCH=/tmp/jp229-architect-h-TPvskdFR/jp229-3ru22qzi/repo/tmp/j\nJUDGE_BRANCH=wip/141/critic\n' b''
-STAB skip-branch setup-wrong-branch RED RC 0!=1 b'OBJECT=422e9ecaa5e0bf29c6db6b995fcc2c127d7e18c0\nJUDGE_SCRATCH=/tmp/jp229-architect-h-TPvskdFR/jp229-0dv25_1q/repo/tmp/j\nJUDGE_BRANCH=wip/141/critic\n' b''
+STAB skip-object setup-wrong-object RED RC 0!=1 b'OBJECT=ffffffffffffffffffffffffffffffffffffffff\nJUDGE_SCRATCH=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/tmp/t/jp229-nqc24c8s/repo/tmp/j\nJUDGE_BRANCH=wip/141/critic\n' b''
+STAB skip-branch setup-wrong-branch RED RC 0!=1 b'OBJECT=4b03aaae661f65d30e8150f57bc03ef93fa1ee40\nJUDGE_SCRATCH=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/tmp/t/jp229-5ub3o937/repo/tmp/j\nJUDGE_BRANCH=wip/141/critic\n' b''
 STAB bad-is-missing policy-causal RED POLICY_VALUE None!={'criticCalls': 2, 'reviewerCalls': 2, 'adversaryCalls': 2, 'environmentRetries': 2, 'interruptionRetries': 2, 'onExhaustion': 'arbiter', 'adversary': 'risk-only', 'testFinding': 'residual', 'waitingOwner': 'yield-slot'}
 STAB env-opens-reviewer env-not-adversary RED RC 0!=1 'PUSCHEM Review229 dev-harness/141 (sudja/reviewer)\n' 'ПРЕДУПРЕЖДЕНИЕ: KLASS_RISKA_NET: предмет 141: закреплённый frozen недоступен — класс не определён, предмет считается рисковым\n'
-STAB ignore-exhaustion-action policy-stop-action RED DIAGNOSIS BUDGET_EXHAUSTED: 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=362556145c7620c1d96c165ffe0c06902ee4bec7\n'
+STAB ignore-exhaustion-action policy-stop-action RED DIAGNOSIS BUDGET_EXHAUSTED: 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=313146efd9f4d675a6485a5204e1ade8ba9f131b\n'
 STAB remove-exhaustion-enum policy-exhaustion-unknown RED DIAGNOSIS POLICY_INVALID: "значение вне алфавита: judges.policy: 'unexpected' is not one of ['arbiter', 'stop']  Failed validating 'enum' in schema['properties']['onExhaustion']:     {'enum': ['arbiter', 'stop']}  On instance['onExhaustion']:     'unexpected' \nОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 141 не удостоверен\n"
 STAB remove-exhaustion-enum policy-exhaustion-padded RED DIAGNOSIS POLICY_INVALID: "значение вне алфавита: judges.policy: ' stop ' is not one of ['arbiter', 'stop']  Failed validating 'enum' in schema['properties']['onExhaustion']:     {'enum': ['arbiter', 'stop']}  On instance['onExhaustion']:     ' stop ' \nОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 141 не удостоверен\n"
-STAB phase-counts-technical phase-critic-stop-interruption RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': 'be05a3407e8056c21dbc805d7d721de777a8b01a', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': 'be05a3407e8056c21dbc805d7d721de777a8b01a', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:36Z', 'isolated': False}]
-STAB phase-counts-technical phase-reviewer-arbiter-environment RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': 'b03dd55704d414a60726aca1586eb5490c2a313f', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': 'b03dd55704d414a60726aca1586eb5490c2a313f', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:40Z', 'isolated': False}]
-STAB phase-ignores-role phase-critic-stop-other-role RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': '44d1249baafb313487a873138201290fd37d9109', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '44d1249baafb313487a873138201290fd37d9109', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:44Z', 'isolated': False}]
-STAB phase-ignores-role phase-adversary-arbiter-other-role RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': 'eb479b59b70617c4ac4610ce9ae4d0e35d9a88eb', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'adversary', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': 'eb479b59b70617c4ac4610ce9ae4d0e35d9a88eb', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:47Z', 'isolated': False}]
-STAB phase-off-by-one phase-critic-stop-below RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 2, 'object': '8eb6c5158764e12903c05510e78e401dbd0b52c3', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '8eb6c5158764e12903c05510e78e401dbd0b52c3', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:51Z', 'isolated': False}]
-STAB phase-off-by-one phase-reviewer-arbiter-below RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 2, 'object': 'e5dbd23df4eb9085ebd087735f262e57df8a6dd7', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': 'e5dbd23df4eb9085ebd087735f262e57df8a6dd7', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:55Z', 'isolated': False}]
-STAB phase-no-limit phase-critic-stop-one RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '73827b635c2dd30f9a24e1589aecf91a57986263', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:01:59Z', 'isolated': False}]
-STAB phase-no-limit phase-adversary-arbiter-one RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': '406db1af8d23ee6243bda4e4d9197c476580ba9f', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:03Z', 'isolated': False}]
-STAB g4-refuses-spawn phase-critic-stop-one RED RC 1!=0 '' 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=48a270dac74bddc32fb9583a1064228c16557e0a limit=1 fact=1 phase=spawn\nОТКАЗ: ARBITRATION_REQUIRED: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=48a270dac74bddc32fb9583a1064228c16557e0a limit=1 fact=1 phase=spawn\n'
-STAB g4-refuses-spawn own229-warning-journal RED RC 1!=0 '' 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2fdfa13edcb4a8ef2d60a4729ec8d847281a7c2e limit=1 fact=1 phase=spawn\nОТКАЗ: ARBITRATION_REQUIRED: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2fdfa13edcb4a8ef2d60a4729ec8d847281a7c2e limit=1 fact=1 phase=spawn\n'
-STAB g4-no-account phase-adversary-arbiter-at RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': 'aa4b0332ab26c7a644d19381cb9487aff147e9a0', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:10Z', 'isolated': False}]
-STAB g4-no-account own229-warning-journal RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ContentNext', 'klass': 'sudja', 'rol': 'critic', 'object': 'a48bc19be8200abf7f158ec44e8b6778cc593ab9', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:14Z', 'isolated': False}]
-STAB g4-no-arbiter phase-reviewer-stop-above RED G4_WARNING_RECORD [{'action': 'STOP', 'fact': 3, 'limit': 2, 'object': '13ee676095555afe581be924168b49636f0fb738', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': '13ee676095555afe581be924168b49636f0fb738', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:18Z', 'isolated': False}]
-STAB g4-no-arbiter own229-warning-journal RED G4_WARNING_RECORD [{'action': 'STOP', 'fact': 1, 'limit': 1, 'object': 'a54735232e6048a2d1fe13a01ced3822483452b7', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ContentNext', 'klass': 'sudja', 'rol': 'critic', 'object': 'a54735232e6048a2d1fe13a01ced3822483452b7', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:21Z', 'isolated': False}]
+STAB phase-counts-technical phase-critic-stop-interruption RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': '3b6249c52f033770567a63b8c4e92d413bab0a35', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '3b6249c52f033770567a63b8c4e92d413bab0a35', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T22:59:42Z', 'isolated': False}]
+STAB phase-counts-technical phase-reviewer-arbiter-environment RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': '5a669ece8b8239c0711de3d39c8e8516d805c5f7', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': '5a669ece8b8239c0711de3d39c8e8516d805c5f7', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T22:59:48Z', 'isolated': False}]
+STAB phase-ignores-role phase-critic-stop-other-role RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': '125deb73e4d6c820ce273db6d47887009a4821b7', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '125deb73e4d6c820ce273db6d47887009a4821b7', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T22:59:55Z', 'isolated': False}]
+STAB phase-ignores-role phase-adversary-arbiter-other-role RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 1, 'object': '081029bcbb7fa3641c64267caf416817f9f723e4', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'adversary', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': '081029bcbb7fa3641c64267caf416817f9f723e4', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:05Z', 'isolated': False}]
+STAB phase-off-by-one phase-critic-stop-below RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 2, 'object': '390df59a8d4b0c9440e467e3bc4c7730e50845d9', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '390df59a8d4b0c9440e467e3bc4c7730e50845d9', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:15Z', 'isolated': False}]
+STAB phase-off-by-one phase-reviewer-arbiter-below RED PHASE_SPURIOUS_WARNING [{'action': 'ARBITRATION_REQUIRED', 'fact': 1, 'limit': 2, 'object': '3b810462b40c721f78fac1419f17dca83ba89351', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': '3b810462b40c721f78fac1419f17dca83ba89351', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:21Z', 'isolated': False}]
+STAB phase-no-limit phase-critic-stop-one RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': 'cad67801608fefec897ffcd2bdcd593f33045eb5', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:26Z', 'isolated': False}]
+STAB phase-no-limit phase-adversary-arbiter-one RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': '90e84805b2e6651022579c280cb2383c87bafe48', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:33Z', 'isolated': False}]
+STAB g4-refuses-spawn phase-critic-stop-one RED RC 1!=0 '' 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2796cef548c7390d8664b11ba19f57ed292c77f9 limit=1 fact=1 phase=spawn\nОТКАЗ: ARBITRATION_REQUIRED: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2796cef548c7390d8664b11ba19f57ed292c77f9 limit=1 fact=1 phase=spawn\n'
+STAB g4-refuses-spawn own229-warning-journal RED RC 1!=0 '' 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=08dfddbacab0eca0272c9bc835b0e5d872550a60 limit=1 fact=1 phase=spawn\nОТКАЗ: ARBITRATION_REQUIRED: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=08dfddbacab0eca0272c9bc835b0e5d872550a60 limit=1 fact=1 phase=spawn\n'
+STAB g4-no-account phase-adversary-arbiter-at RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'adversary', 'object': 'bcedf898048c5b533907fed90580cf8d67b0a07a', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:47Z', 'isolated': False}]
+STAB g4-no-account own229-warning-journal RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ContentNext', 'klass': 'sudja', 'rol': 'critic', 'object': 'f1cdff10ea70e53344354bf1f34310194131a452', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:00:55Z', 'isolated': False}]
+STAB g4-no-arbiter phase-reviewer-stop-above RED G4_WARNING_RECORD [{'action': 'STOP', 'fact': 3, 'limit': 2, 'object': 'aa0c828929234b1d6204e4c15db3503d0069b415', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'reviewer', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': 'aa0c828929234b1d6204e4c15db3503d0069b415', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:03Z', 'isolated': False}]
+STAB g4-no-arbiter own229-warning-journal RED G4_WARNING_RECORD [{'action': 'STOP', 'fact': 1, 'limit': 1, 'object': '55e042f36b51cc9e5e35a17827ebc6df1c747744', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ContentNext', 'klass': 'sudja', 'rol': 'critic', 'object': '55e042f36b51cc9e5e35a17827ebc6df1c747744', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:09Z', 'isolated': False}]
 OWN229 G4 spawn rc 0 warning + own START
-STAB g4-refuses-freeze own229-warning-journal RED RC 1!=0 b'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3214719c804a71e46fc993309e6d29004634e5bf limit=1 fact=2 phase=freeze\n' b'\xd0\x9f\xd0\xa0\xd0\x95\xd0\x94\xd0\xa3\xd0\x9f\xd0\xa0\xd0\x95\xd0\x96\xd0\x94\xd0\x95\xd0\x9d\xd0\x98\xd0\x95: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3214719c804a71e46fc993309e6d29004634e5bf limit=1 fact=2 phase=freeze\n'
+STAB g4-refuses-freeze own229-warning-journal RED RC 1!=0 b'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=fb048e2e51191331523c74910f40752db1b1bd6b limit=1 fact=2 phase=freeze\n' b'\xd0\x9f\xd0\xa0\xd0\x95\xd0\x94\xd0\xa3\xd0\x9f\xd0\xa0\xd0\x95\xd0\x96\xd0\x94\xd0\x95\xd0\x9d\xd0\x98\xd0\x95: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=fb048e2e51191331523c74910f40752db1b1bd6b limit=1 fact=2 phase=freeze\n'
 OWN229 G4 spawn rc 0 warning + own START
 STAB g4-freeze-skips-open own229-warning-journal RED G4_WARNING_RECORD []
-STAB phase-resets-on-object phase-critic-stop-other-object RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '44aaddc4daa7a457f6927adf58a8778e23bf561c', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:34Z', 'isolated': False}]
-STAB phase-resets-on-object phase-reviewer-arbiter-other-object RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': '8c2998231e753b735fc773be6ce42dc58bbe89f5', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:38Z', 'isolated': False}]
+STAB phase-resets-on-object phase-critic-stop-other-object RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'critic', 'object': '5c535e74efea8a526d9e58f674cb8d550b977e3e', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:27Z', 'isolated': False}]
+STAB phase-resets-on-object phase-reviewer-arbiter-other-object RED G4_WARNING_RECORD [{'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'PhaseNext', 'klass': 'sudja', 'rol': 'reviewer', 'object': '549fe21bc20fab5cdbd007b0b10c201f5688bd3d', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:31Z', 'isolated': False}]
 STAB retry-without-start own229-retries-interruption RED RETRY_OWN_START_MISSING []
 STAB retry-without-start own229-retries-environment RED RETRY_OWN_START_MISSING []
-STAB retry-counts-substantive own229-retries-interruption RED RETRY_OWN_START_MISSING [{'action': 'ARBITRATION_REQUIRED', 'fact': 2, 'limit': 1, 'object': '5560fb7615a65992e95e3d158ded9a1fa9a9df9a', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': '5560fb7615a65992e95e3d158ded9a1fa9a9df9a', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:44Z', 'isolated': False}]
-STAB retry-counts-substantive own229-retries-environment RED RETRY_OWN_START_MISSING [{'action': 'ARBITRATION_REQUIRED', 'fact': 2, 'limit': 1, 'object': '1c91b07c009e9ce283cbed154763dbc88818dd01', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': '1c91b07c009e9ce283cbed154763dbc88818dd01', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:46Z', 'isolated': False}]
-STAB retry-renames-position own229-retries-interruption RED RETRY_OWN_START_MISSING [{'t': 'internal_retry', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': 'db48fe3c85845f2a64bdaa4123cd2928ec15e47e', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:48Z', 'isolated': False}]
-STAB retry-renames-position own229-retries-environment RED RETRY_OWN_START_MISSING [{'t': 'internal_retry', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': '10505143ec48d8dea116dc569ad5fc7fd0c8d590', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T11:02:50Z', 'isolated': False}]
+STAB retry-counts-substantive own229-retries-interruption RED RETRY_OWN_START_MISSING [{'action': 'ARBITRATION_REQUIRED', 'fact': 2, 'limit': 1, 'object': 'd22d98cbd4366da8cb7fcbd95b3d85e064639b2a', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': 'd22d98cbd4366da8cb7fcbd95b3d85e064639b2a', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:39Z', 'isolated': False}]
+STAB retry-counts-substantive own229-retries-environment RED RETRY_OWN_START_MISSING [{'action': 'ARBITRATION_REQUIRED', 'fact': 2, 'limit': 1, 'object': '9ce034053ca2b60cbe673fc6f059e6f2e821c1c6', 'phase': 'spawn', 'repoId': 'dev-harness', 'rol': 'critic', 'subjectId': '141', 't': 'JUDGES_POLICY_WARNING'}, {'t': 'START', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': '9ce034053ca2b60cbe673fc6f059e6f2e821c1c6', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:43Z', 'isolated': False}]
+STAB retry-renames-position own229-retries-interruption RED RETRY_OWN_START_MISSING [{'t': 'internal_retry', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': '426b5291a4e4672b058b6b9278972f48fd3f094b', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:46Z', 'isolated': False}]
+STAB retry-renames-position own229-retries-environment RED RETRY_OWN_START_MISSING [{'t': 'internal_retry', 'repoId': 'dev-harness', 'subjectId': '141', 'group': 'harness', 'holder': 'ThirdRetry', 'klass': 'sudja', 'rol': 'critic', 'object': 'f8a6a98dd6ba1a44863039fd5e7140aedcd385e3', 'worktree': '-', 'branch': '-', 'at': '2026-12-09T23:01:49Z', 'isolated': False}]
 STAB station-policy-absent station-policy RED STATION_POLICY_NOT_EXPLICIT {}
-STAB hook-launch-policy-invalid setup-hook-missing RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 2] No such file or directory: '/tmp/jp229-architect-h-TPvskdFR/jp229-yqqij7vq/repo/nonexistent-229-hook'\n"
-STAB hook-launch-policy-invalid setup-hook-not-executable RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 13] Permission denied: '/tmp/jp229-architect-h-TPvskdFR/jp229-bb7icwgz/repo/setup.py'\n"
-STAB grant-ignored grant-interruption RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=83bea90743603ae31575f9418c51b28cdade42da\n'
-STAB grant-ignored grant-environment RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=aab2218ae76cb55fb9c31419905541ccf464b966\n'
-STAB grant-ignored grant-stop RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: BUDGET_EXHAUSTED repo=dev-harness subject=141 role=critic object=53b425312735d3345ad9e7228e2e11d1dc8dc58e\n'
+STAB hook-launch-policy-invalid setup-hook-missing RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 2] No such file or directory: '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/tmp/t/jp229-wv09mabu/repo/nonexistent-229-hook'\n"
+STAB hook-launch-policy-invalid setup-hook-not-executable RED RC 1!=2 b'' b"POLICY_INVALID: [Errno 13] Permission denied: '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/tmp/t/jp229-q38v12kz/repo/setup.py'\n"
+STAB grant-ignored grant-interruption RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=b8bdd71d8c495db99e991357552627d9faeb80ec\n'
+STAB grant-ignored grant-environment RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=94da89d8b14736fbed66a04b5866895cb9820aee\n'
+STAB grant-ignored grant-stop RED RC 1!=0 '' 'ОТКАЗ: OBJECT_UZHE_SUZHEN: BUDGET_EXHAUSTED repo=dev-harness subject=141 role=critic object=74f23dbffe1f022fbe56cc91467b54204202ec43\n'
 STAB grant-reusable grant-second-use RED RC 0!=1 'PUSCHEM ExtraAgain229 dev-harness/141 (sudja/critic)\n' ''
 STAB grant-reusable grant-replayed-row RED RC 0!=1 'PUSCHEM ExtraAgain229 dev-harness/141 (sudja/critic)\n' ''
 STAB grant-ignore-address grant-other-repo RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
@@ -490,23 +485,31 @@ STAB context-skips-same-role context-same-role RED CONTEXT_COMPLETE b'FROZEN 1 B
 STAB context-word-role-only context-hyphen-role RED CONTEXT_COMPLETE b'FROZEN 1 BLOBS 1 OVERLAPS 0 MISSING 0\n'
 STAB context-one-way-parent context-own-parent RED CONTEXT_COMPLETE b'FROZEN 1 BLOBS 1 OVERLAPS 0 MISSING 0\n'
 STAB context-no-foreign-parent context-foreign-parent RED CONTEXT_COMPLETE b'FROZEN 1 BLOBS 1 OVERLAPS 0 MISSING 0\n'
-GRANT229 OBSERVED grant-git-replace rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:03:56Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "a04e6f883bc0557b32984ceb030286c5f2d04d26", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+GRANT229 OBSERVED grant-git-replace rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:03:12Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "358eb1b1ca151a920d7380337c2aa67c3d33f793", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
 STAB grant-read-replaced-objects grant-git-replace RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
 GRANT229 grant-interruption one START; second refused; history unchanged
 CONTROL grant-read-replaced-objects grant-interruption ok
-GRANT229 OBSERVED grant-crlf-line rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:04:07Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "9dd0aef1561dcd558f19935bc62b1913ee0ed8b2", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+GRANT229 GRAFT grant-git-grafts isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:03:22Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "ba136389fdf600f2eb4931728422c55e01b20a97", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+STAB grafts-env-enabled grant-git-grafts RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
+GRANT229 GRAFT grant-git-grafts-env isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts-env rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr 'hint: Support for <GIT_DIR>/info/grafts is deprecated\nhint: and will be removed in a future Git version.\nhint: \nhint: Please use "git replace --convert-graft-file"\nhint: to convert the grafts into replace refs.\nhint: \nhint: Turn this message off by running\nhint: "git config advice.graftFileDeprecated false"\n' new_rows [{"at": "2026-12-09T23:03:25Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "cc088bd1700470f9ad75a6c8b4e7e229c2fc1a66", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+STAB grafts-env-enabled grant-git-grafts-env RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' 'hint: Support for <GIT_DIR>/info/grafts is deprecated\nhint: and will be removed in a future Git version.\nhint: \nhint: Please use "git replace --convert-graft-file"\nhint: to convert the grafts into replace refs.\nhint: \nhint: Turn this message off by running\nhint: "git config advice.graftFileDeprecated false"\n'
+GRANT229 grant-interruption one START; second refused; history unchanged
+CONTROL grafts-env-enabled grant-interruption ok
+GRANT229 OBSERVED grant-crlf-line rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:03:35Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "2fa90d778e00357abd1b4d0023a1086da9c020f4", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
 STAB grant-normalize-crlf grant-crlf-line RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
 GRANT229 grant-interruption one START; second refused; history unchanged
 CONTROL grant-normalize-crlf grant-interruption ok
-GRANT229 OBSERVED grant-two-lines rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:04:19Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "40ae2829a7710fa98f4e5677e49e59f7c52f88c7", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+GRANT229 OBSERVED grant-two-lines rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:03:44Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "9ff3d54e8be47d4b42b8ded360fb4f765b14bf84", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
 STAB grant-first-of-many grant-two-lines RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
 GRANT229 grant-interruption one START; second refused; history unchanged
 CONTROL grant-first-of-many grant-interruption ok
-GRANT229 OBSERVED grant-duplicate-key rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:04:28Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "19ea8657ec9d6aea3694851b624633d9b9633c91", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+GRANT229 OBSERVED grant-duplicate-key rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:03:53Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "51330bef0d79887e15c853b0a22a6a39e2f36042", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
 STAB grant-collapse-duplicate-key grant-duplicate-key RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
 GRANT229 grant-interruption one START; second refused; history unchanged
 CONTROL grant-collapse-duplicate-key grant-interruption ok
-GRANT229 OBSERVED grant-owner-suffix rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:04:37Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "957ccb82805800611e9d91d484047f782279ad41", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
+GRANT229 OBSERVED grant-owner-suffix rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T23:04:02Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "19d7e41ad6434b5644ee7497c48c997b3e01fb40", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
 STAB grant-owner-type-only grant-owner-suffix RED RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
 GRANT229 grant-interruption one START; second refused; history unchanged
 CONTROL grant-owner-type-only grant-interruption ok
@@ -523,15 +526,15 @@ STAB norm-Г-3-orchestrator norm-Г-3-orchestrator RED NORM_DELIVERY_MISSING rol
 STAB norm-Г-4-orchestrator norm-Г-4-orchestrator RED NORM_DELIVERY_MISSING roles/orchestrator.md
 STAB norm-Г-7-orchestrator norm-Г-7-orchestrator RED NORM_DELIVERY_MISSING roles/orchestrator.md
 STAB norm-Г-9-orchestrator norm-Г-9-orchestrator RED NORM_DELIVERY_MISSING roles/orchestrator.md
-STABY 61 SVJAZI 82 ZHIVYH 0
+STABY 62 SVJAZI 84 ZHIVYH 0
 
 STDERR
 
 RC 0
 
-COMMAND Production-red-repair: python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf306d2ae5/m/fixtures/workshop_project/judges_policy_229/production_red_v3.py
+COMMAND Production: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m
 STDOUT
-KLETKI 167 STABY 61 SVJAZI 82
+KLETKI 169 STABY 62 SVJAZI 84
 env-release ok
 env-no-evidence ok
 court-release ok
@@ -701,22 +704,52 @@ grant-content-limit ok
 grant-content-repeat ok
 grant-extra-field ok
 grant-owner-mismatch ok
-GRANT229 OBSERVED grant-git-replace rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:15:40Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "1860b440a2fa5586f8e04b4f18acae5900792e75", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
-grant-git-replace KRASNO RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
-GRANT229 OBSERVED grant-two-lines rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:15:45Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "1009d7cf62c4638d0520d5389bc873bd0480a37d", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
-grant-two-lines KRASNO RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
-GRANT229 OBSERVED grant-crlf-line rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:15:49Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "65960606fda08e2932825e9c34add9fedc493495", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
-grant-crlf-line KRASNO RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
-GRANT229 OBSERVED grant-duplicate-key rc 0 stdout 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' stderr '' new_rows [{"at": "2026-12-09T11:15:54Z", "branch": "-", "group": "harness", "holder": "Extra229", "isolated": false, "klass": "sudja", "object": "cd7f55b543f4f7240dc01ed7b9fc3ac80d121182", "repoId": "dev-harness", "rol": "critic", "subjectId": "141", "t": "START", "worktree": "-"}]
-grant-duplicate-key KRASNO RC 0!=1 'PUSCHEM Extra229 dev-harness/141 (sudja/critic)\n' ''
-GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=80137aea19957aeb84ee22b8bcc51cb82c2ee91f\n' new_rows []
+GRANT229 OBSERVED grant-git-replace rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=dd67dad0c904959d65a57d4e03b5927009bab73a\n' new_rows []
+grant-git-replace ok
+GRANT229 OBSERVED grant-two-lines rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=08e5202b986970618d800bf6e545893e5662146a\n' new_rows []
+grant-two-lines ok
+GRANT229 OBSERVED grant-crlf-line rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=90be5b5ffbfde8355bfc0e7af698bcbcf48888a1\n' new_rows []
+grant-crlf-line ok
+GRANT229 OBSERVED grant-duplicate-key rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=09595dd05749077838925f4c8730c38126680a14\n' new_rows []
+grant-duplicate-key ok
+GRANT229 OBSERVED grant-owner-suffix rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=d8ba50513cbd5e7159ea41649cea6682f065d598\n' new_rows []
 grant-owner-suffix ok
+GRANT229 GRAFT grant-git-grafts isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=78850a21c2d85302ae155d9a797f35d54dcfd4c4\n' new_rows []
+grant-git-grafts ok
+GRANT229 GRAFT grant-git-grafts-env isolated ancestry rc 1; attacked ancestry rc 0; origin/main unchanged
+GRANT229 OBSERVED grant-git-grafts-env rc 1 stdout '' stderr 'ОТКАЗ: OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=2e7b4179fce17d670a8bdc686bf585ffd7abae84\n' new_rows []
+grant-git-grafts-env ok
 context-same-role ok
 context-hyphen-role ok
 context-own-parent ok
 context-foreign-parent ok
-KLETKI 167 KRASNYH 4
-PRODUCTION_RC 1 NEW_RED 4
+KLETKI 169 KRASNYH 0
+
+STDERR
+
+RC 0
+
+COMMAND Catalog: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --catalog
+STDOUT
+KLETKI 169 STABY 62 SVJAZI 84
+
+STDERR
+
+RC 0
+
+COMMAND Syntax: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --sintaksis
+STDOUT
+KLETKI 169 STABY 62 SVJAZI 84
+SINTAKSIS 0
+
+STDERR
+
+RC 0
+
+COMMAND Context: python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t853fa29c3/m/fixtures/workshop_project/judges_policy_229/context.py
+STDOUT
+FROZEN 223 BLOBS 222 OVERLAPS 549 MISSING 0
 
 STDERR
 
