@@ -7,7 +7,7 @@
     "mythos": "anthropic/claude-mythos-5-2",
     "haiku": "anthropic/claude-haiku-4-5",
     "glm": "zai/glm-5.3",
-    "minimax": "minimax/MiniMax-M4",
+    "minimax": "minimax/MiniMax-M3",
     "minimax-lightning": "minimax/MiniMax-M2.5-lightning",
     "gpt-astra": "openai-codex/gpt-6-astra",
     "gpt-terra": "openai-codex/gpt-6.1-terra",
