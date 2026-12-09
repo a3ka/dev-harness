@@ -1,0 +1,3 @@
+# Решения владельца на L3 для ТОЧНОЙ редакции текста контракта (хотфикс stable/17, R-0843).
+# blob текста (git hash-object)<TAB>R-NNNN<TAB>основание.
+5a9c79c8729985bc83e2eabc0d6d90f7852e288d	R-0830	Complior-back .harness/contracts/106-ha108b-deadline-mail.md (accept Critic106B на OBJECT 01d48a12)

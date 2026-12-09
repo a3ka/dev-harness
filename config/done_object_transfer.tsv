@@ -1,0 +1,3 @@
+# Перенос accept адверсария на объект ревьюера по слову владельца (хотфикс stable/17, R-0843).
+# blob вердикта на HEAD проекта<TAB>OBJECT вердикта<TAB>OBJECT ревьюера<TAB>R-NNNN<TAB>основание.
+2544ab13e87a3ed10ef3a1138aee813e27c2d4fd	61a2ed3d6f063fbbc5ef897f01c5bb08ee51dfeb	9d927423348b35490ac510fcb3717aa0117355c3	R-0840	Complior-back 244 adversary impl-3 (Adversary244C) → head #1313

@@ -1086,7 +1086,24 @@ if [ "$risk_class" = "рисковый" ]; then
   [ "$_anorm" = "accept" ] || die "done: свежий вердикт адверсария $afresh не accept"
   _aobject="$(cd "$ROOT" && git cat-file -p "HEAD:$afresh" 2>/dev/null | tr -d '\r' | sed -nE 's/^OBJECT=([0-9a-f]{40})$/\1/p' | sed -n 1p)"
   [ -n "$_aobject" ] || die "done: вердикт адверсария $afresh без строки OBJECT=<40 hex> — объект не назван"
-  [ "$_aobject" = "$object_sha" ] || die "done: accept адверсария $afresh на объект $_aobject, ревьюера — на $object_sha: требуется тот же объект"
+  if [ "$_aobject" != "$object_sha" ]; then
+    # ХОТФИКС stable/17 (R-0843): перенос accept адверсария на объект ревьюера —
+    # ТОЛЬКО записью config/done_object_transfer.tsv установки
+    # (blob вердикта на HEAD<TAB>from<TAB>to<TAB>R-NNNN<TAB>основание). Все три
+    # ключа обязаны совпасть; нет записи — прежний отказ.
+    _ot_blob="$(cd "$ROOT" && git rev-parse "HEAD:$afresh" 2>/dev/null)" || _ot_blob=''
+    _ot_ok=''
+    if [ -n "$_ot_blob" ]; then
+      while IFS=$'\t' read -r _ot_b _ot_from _ot_to _ot_r _ot_rest; do
+        if [ "$_ot_b" = "$_ot_blob" ] && [ "$_ot_from" = "$_aobject" ] && [ "$_ot_to" = "$object_sha" ] && [[ "$_ot_r" =~ ^R-[0-9]{4,}$ ]]; then
+          _ot_ok="$_ot_r"
+          break
+        fi
+      done < <(git -C "$_forms_root" show "HEAD:config/done_object_transfer.tsv" 2>/dev/null | grep -Ev '^(#|$)' || true)
+    fi
+    [ -n "$_ot_ok" ] || die "done: accept адверсария $afresh на объект $_aobject, ревьюера — на $object_sha: требуется тот же объект"
+    printf 'done: accept адверсария %s перенесён %s → %s решением владельца %s\n' "$afresh" "$_aobject" "$object_sha" "$_ot_ok" >&2
+  fi
 fi
 
 # (а²) ТОЖДЕСТВО ГИТ-ДЕРЕВЬЕВ ПРИ F == CID ─────────────────────────────────

@@ -787,8 +787,27 @@ arch187_line() {
   ARCH187_LEVEL="$lvl"
   ARCH187_COMPONENTS="$ids"
   if [ "$lvl" = "L3" ]; then
-    ARCH187_REFUSAL="ARCH_OWNER: уровень L3 требует решения владельца: $line"
-    return 1
+    # ХОТФИКС stable/17 (R-0843): решение владельца на ТОЧНУЮ редакцию — запись
+    # config/arch_l3_owner.tsv (blob текста<TAB>R-NNNN<TAB>основание) из HEAD
+    # установки. Контент-адрес: любая правка текста меняет blob, запись перестаёт
+    # совпадать. Нет записи — прежний отказ ARCH_OWNER. Прочие проверки двери
+    # (пин, членство, зоны, операции) идут как прежде.
+    local _l3_blob='' _l3_ok='' _l3_b _l3_r _l3_rest _l3_root
+    _l3_root="$(cd "${SELF_DIR:-$(dirname "${BASH_SOURCE[0]}")}/.." 2>/dev/null && pwd -P)" || _l3_root=''
+    _l3_blob="$(git hash-object -- "$file" 2>/dev/null)" || _l3_blob=''
+    if [ -n "$_l3_blob" ] && [ -n "$_l3_root" ]; then
+      while IFS=$'\t' read -r _l3_b _l3_r _l3_rest; do
+        if [ "$_l3_b" = "$_l3_blob" ] && [[ "$_l3_r" =~ ^R-[0-9]{4,}$ ]]; then
+          _l3_ok="$_l3_r"
+          break
+        fi
+      done < <(git -C "$_l3_root" show "HEAD:config/arch_l3_owner.tsv" 2>/dev/null | grep -Ev '^(#|$)' || true)
+    fi
+    if [ -z "$_l3_ok" ]; then
+      ARCH187_REFUSAL="ARCH_OWNER: уровень L3 требует решения владельца: $line"
+      return 1
+    fi
+    printf 'ARCH_OWNER: L3 допущен решением владельца %s на редакцию %s\n' "$_l3_ok" "$_l3_blob" >&2
   fi
   return 0
 }
