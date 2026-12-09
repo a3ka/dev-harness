@@ -44,6 +44,10 @@ def main():
     catalog = json.loads((HERE / 'source.json').read_text())
     with (HERE / 'evidence.txt').open('ab' if args.submission or args.form else 'wb') as evidence:
         evidence.write(('PWD ' + str(ROOT) + '\nTMPDIR ' + str(scratch) + '\n').encode())
+        evidence.write((catalog['boundary'] + '\n'
+                        '085: причина красных л2/л9 у Adv244c при rc0 у других не установлена; '
+                        'нагрузка не объявляется доказанной причиной. Батарея 085 здесь не изменялась '
+                        'и не перезапускалась для подтверждения прежнего отказа.\n').encode())
         for revision in ('ab33301a0', '1a59694e3'):
             command = ['git', 'show', revision + ':ops/server/user/orch-loop']
             result = subprocess.run(command, cwd=ROOT, capture_output=True, check=True)

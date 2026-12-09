@@ -1,5 +1,7 @@
-PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m
-TMPDIR /tmp/dev-harness-verify/Architect244c/tmp
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7ca2c30fd/m
+TMPDIR /tmp/dev-harness-verify/Architect244m/tmp
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+085: причина красных л2/л9 у Adv244c при rc0 у других не установлена; нагрузка не объявляется доказанной причиной. Батарея 085 здесь не изменялась и не перезапускалась для подтверждения прежнего отказа.
 SOURCE_COMMAND git show ab33301a0:ops/server/user/orch-loop
 RAW_RC 0
 life=$(( $(date +%s) - start ))
@@ -84,7 +86,7 @@ END_SOURCE
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
 RAW_RC 0
 STDOUT
-KLETKI 31 STABY 17
+KLETKI 33 STABY 19
 trace-other
 trace-same
 trace-missing
@@ -113,6 +115,8 @@ loop-clean
 loop-early-marker-rc1
 loop-stop-file-rc1
 loop-stale-marker
+loop-marker-in-window
+loop-marker-after-publication
 role-gate
 future-trace-other
 future-session-installation
@@ -160,10 +164,14 @@ GREEN loop-clean
 GREEN loop-early-marker-rc1
 GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
-KLETKI 31 KRASNYH 0
+KLETKI 33 KRASNYH 0
 
 STDERR
 
@@ -200,6 +208,10 @@ GREEN loop-clean
 GREEN loop-early-marker-rc1
 GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
@@ -250,66 +262,85 @@ RED launch-refusal
 GREEN launch-check
 STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-refusal no causal wait rc 1 calls launch
- log 2026-12-08T22:38:53Z сессия #1: старт
-2026-12-08T22:38:53Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+ log 2026-12-09T12:56:07Z сессия #1: старт
+2026-12-09T12:56:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:07Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-crashes NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-crash unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
-2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/crash-waits/loop-crash/restart
+ stop_exists False log 2026-12-09T12:56:08Z сессия #1: старт
+2026-12-09T12:56:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/crash-waits/loop-crash/restart
 
 RED loop-crash
 GREEN loop-clean
 STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-refusal rc 0 calls launch
 new-model 3 3
- stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
-2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-counted/loop-refusal/restart
-2026-12-08T22:38:55Z сессия #2: старт
-2026-12-08T22:38:55Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:55Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+ stop_exists False log 2026-12-09T12:56:08Z сессия #1: старт
+2026-12-09T12:56:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-counted/loop-refusal/restart
+2026-12-09T12:56:09Z сессия #2: старт
+2026-12-09T12:56:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:09Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-counted NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:38:56Z сессия #1: старт
-2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-early-marker-rc1/restart
+launch
+ stop_exists False log 2026-12-09T12:56:10Z сессия #1: старт
+2026-12-09T12:56:10Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:10Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-priority/loop-early-marker-rc1/restart
+2026-12-09T12:56:10Z сессия #2: старт
 
 RED loop-early-marker-rc1
 OBSERVED loop-stop-file-rc1 rc 0 calls launch
- stop_exists True log 2026-12-08T22:38:56Z сессия #1: старт
-2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-stop-file-rc1/restart
+ stop_exists True log 2026-12-09T12:56:10Z сессия #1: старт
+2026-12-09T12:56:10Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:10Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-priority/loop-stop-file-rc1/restart
 
 RED loop-stop-file-rc1
 GREEN loop-refusal
 STAB refusal-priority NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-stale-marker no causal wait rc 3 calls launch
- log 2026-12-08T22:38:58Z сессия #1: старт
-2026-12-08T22:38:58Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:58Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
+ log 2026-12-09T12:56:11Z сессия #1: старт
+2026-12-09T12:56:11Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:11Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
 
 RED loop-stale-marker
 GREEN loop-refusal
 STAB stale-marker-permits NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-after-publication PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T12:56:13Z сессия #1: старт
+2026-12-09T12:56:13Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:13Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/rm-after-log/loop-marker-after-publication/restart
+
+RED loop-marker-after-publication
+GREEN loop-refusal
+STAB rm-after-log NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-in-window PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T12:56:14Z сессия #1: старт
+2026-12-09T12:56:14Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:15Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/publication-only/loop-marker-in-window/restart
+
+RED loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+STAB publication-only NAMED_RED True HONEST_NEIGHBOR True
 RED role-gate
 GREEN trace-same
 STAB role-old-gate NAMED_RED True HONEST_NEIGHBOR True
-STABY 17 ZHIVYH 0
+STABY 19 ZHIVYH 0
 
 STDERR
 
 END_COMMAND
 
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
-RAW_RC 1
+RAW_RC 0
 STDOUT
 GREEN trace-other
 GREEN trace-same
@@ -336,30 +367,23 @@ GREEN launch-unverifiable
 GREEN loop-refusal
 GREEN loop-crash
 GREEN loop-clean
-OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:39:30Z сессия #1: старт
-2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-early-marker-rc1/restart
-2026-12-08T22:39:30Z сессия #2: старт
-
-RED loop-early-marker-rc1
-OBSERVED loop-stop-file-rc1 rc 0 calls launch
- stop_exists True log 2026-12-08T22:39:30Z сессия #1: старт
-2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-stop-file-rc1/restart
-
-RED loop-stop-file-rc1
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
-KLETKI 31 KRASNYH 2
+KLETKI 33 KRASNYH 0
 
 STDERR
 
 END_COMMAND
 
-COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m/fixtures/workshop_project/shm1_start_244/context.py
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7ca2c30fd/m/fixtures/workshop_project/shm1_start_244/context.py
 RAW_RC 0
 STDOUT
 FROZEN_SOURCES 153 INTERSECTIONS 423
@@ -368,3 +392,45 @@ STDERR
 
 END_COMMAND
 
+COMMAND env TMPDIR=/tmp/dev-harness-verify/Architect244m/tmp bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
+RAW_RC 0
+STDOUT
+KLETKI 33 STABY 19
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+trace-other
+trace-same
+trace-missing
+trace-bad-config
+trace-old-refusal
+session-model
+session-cache
+session-both
+session-honest
+session-cache-link
+session-installation
+session-policy-bad
+session-role-bad
+session-rules-bad
+session-extension-bad
+session-config-bad
+session-history-link
+launch-check
+launch-integration
+launch-model-switch
+launch-refusal
+launch-unverifiable
+loop-refusal
+loop-crash
+loop-clean
+loop-early-marker-rc1
+loop-stop-file-rc1
+loop-stale-marker
+loop-marker-in-window
+loop-marker-after-publication
+role-gate
+future-trace-other
+future-session-installation
+
+STDERR
+
+END_COMMAND

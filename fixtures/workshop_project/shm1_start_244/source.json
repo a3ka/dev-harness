@@ -36,6 +36,8 @@
     "loop-early-marker-rc1",
     "loop-stop-file-rc1",
     "loop-stale-marker",
+    "loop-marker-in-window",
+    "loop-marker-after-publication",
     "role-gate",
     "future-trace-other",
     "future-session-installation"
@@ -105,6 +107,14 @@
     "stale-marker-permits": [
       "loop-stale-marker",
       "loop-refusal"
+    ],
+    "rm-after-log": [
+      "loop-marker-after-publication",
+      "loop-refusal"
+    ],
+    "publication-only": [
+      "loop-marker-in-window",
+      "loop-marker-after-publication"
     ],
     "role-old-gate": [
       "role-gate",
@@ -2499,5 +2509,6 @@
   ],
   "wip": [
     "refs/heads/wip/244/architect-a"
-  ]
+  ],
+  "boundary": "НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer."
 }

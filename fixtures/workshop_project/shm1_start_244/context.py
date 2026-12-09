@@ -26,7 +26,8 @@ CASES = ['trace-other', 'trace-same', 'trace-missing', 'trace-bad-config', 'trac
          'session-config-bad', 'session-history-link',
          'launch-check', 'launch-integration', 'launch-model-switch', 'launch-refusal', 'launch-unverifiable',
          'loop-refusal', 'loop-crash', 'loop-clean', 'loop-early-marker-rc1',
-         'loop-stop-file-rc1', 'loop-stale-marker', 'role-gate', 'future-trace-other',
+         'loop-stop-file-rc1', 'loop-stale-marker', 'loop-marker-in-window',
+         'loop-marker-after-publication', 'role-gate', 'future-trace-other',
          'future-session-installation']
 LINKS = {'trace-no-record': ['trace-other', 'trace-same'],
          'trace-no-rewrite': ['trace-other', 'trace-missing'],
@@ -44,7 +45,13 @@ LINKS = {'trace-no-record': ['trace-other', 'trace-same'],
          'refusal-counted': ['loop-refusal', 'loop-clean'],
          'refusal-priority': ['loop-early-marker-rc1', 'loop-stop-file-rc1', 'loop-refusal'],
          'stale-marker-permits': ['loop-stale-marker', 'loop-refusal'],
+         'rm-after-log': ['loop-marker-after-publication', 'loop-refusal'],
+         'publication-only': ['loop-marker-in-window', 'loop-marker-after-publication'],
          'role-old-gate': ['role-gate', 'trace-same']}
+BOUNDARY = ('НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и '
+            'публикацией её диагностической строки; журнал не является атомарным барьером '
+            'разрешения. Маркер после проверки — намеренный запрос следующего запуска; '
+            'ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.')
 
 
 def git(*args):
@@ -89,7 +96,7 @@ def snapshot():
     readers = [p.split(':', 1)[1] for p in git(
         'grep', '-l', '-e', 'trace.tsv', '-e', 'HARNESS_MODEL_TRACE',
         '-e', 'trassa-rashozhdenie', BASE, '--', '.', ':!verdicts').decode().splitlines()]
-    doc = dict(base=BASE, subjects=list(SUBJECTS), cases=CASES, links=LINKS,
+    doc = dict(base=BASE, subjects=list(SUBJECTS), cases=CASES, links=LINKS, boundary=BOUNDARY,
                frozen=rows, trace_consumers=readers,
                wip=git('for-each-ref', '--format=%(refname)', 'refs/heads/wip/244').decode().splitlines())
     (HERE / 'source.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
@@ -99,7 +106,7 @@ def snapshot():
 
 def verify(write=False):
     doc = json.loads((HERE / 'source.json').read_text())
-    if doc['cases'] != CASES or doc['links'] != LINKS:
+    if doc['cases'] != CASES or doc['links'] != LINKS or doc.get('boundary') != BOUNDARY:
         raise RuntimeError('CATALOG_CANON_MISMATCH')
     if not {'125', '136', '085', '093', '997'} <= {r['number'] for r in doc['frozen']}:
         raise RuntimeError('FROZEN_NEIGHBOR_MISSING')
@@ -127,8 +134,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--snapshot', action='store_true')
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--catalog-write', action='store_true')
     args = parser.parse_args()
     try:
+        if args.catalog_write:
+            doc = json.loads((HERE / 'source.json').read_text())
+            doc.update(cases=CASES, links=LINKS, boundary=BOUNDARY)
+            (HERE / 'source.json').write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n')
         snapshot() if args.snapshot else verify(args.write)
     except (OSError, RuntimeError, subprocess.SubprocessError) as error:
         print('NOT_IMPLEMENTED:', error, file=sys.stderr)

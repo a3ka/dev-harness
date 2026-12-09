@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import select
 import signal
 import subprocess
 import sys
@@ -194,7 +195,134 @@ def launch_case(base, tools, name):
     return p.returncode == 0
 
 
+LOOP_PHASE_SHIM = r'''#!/usr/bin/env python3
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+def phase(label):
+    with open(os.environ['SHM_EVENTS'], 'w') as stream:
+        stream.write(label + '\n')
+    with open(os.environ['SHM_RELEASE'], 'rb', buffering=0) as stream:
+        if stream.read(3) != b'go\n':
+            raise RuntimeError('PHASE_NOT_RELEASED')
+
+number = len(Path(os.environ['SHM_CALLS']).read_text().splitlines()) if Path(os.environ['SHM_CALLS']).exists() else 0
+if Path(sys.argv[0]).name == 'sleep':
+    if sys.argv[1:] == ['1']:
+        phase('idle ' + str(number))
+        sys.exit(0)
+    os.execv(os.environ['SHM_REAL_SLEEP'], [os.environ['SHM_REAL_SLEEP'], *sys.argv[1:]])
+data = sys.stdin.buffer.read()
+waiting = 'именованный отказ старта (rc=1); жду маркера '.encode() in data
+if waiting:
+    phase('before ' + str(number))
+result = subprocess.run([os.environ['SHM_REAL_TEE'], *sys.argv[1:]], input=data)
+if result.returncode:
+    sys.exit(result.returncode)
+if waiting:
+    phase('published ' + str(number))
+'''
+
+
+def loop_schedule_case(base, tools, name):
+    """Control publication and idle phases, never infer ordering from a delay."""
+    home, mark, stop = base / 'home', base / 'restart', base / 'stop'
+    count, log = base / 'calls', base / 'loop.log'
+    home.mkdir()
+    events, release = base / 'events', base / 'release'
+    os.mkfifo(events)
+    os.mkfifo(release)
+    event_fd = os.open(events, os.O_RDWR | os.O_NONBLOCK)
+    release_fd = os.open(release, os.O_RDWR)
+    put(base / 'bin/systemd-run', '#!/bin/sh\nwhile [ "$1" != -- ]; do shift; done\nshift\nexec "$@"\n', True)
+    put(base / 'bin/systemctl', '#!/bin/sh\nexit 1\n', True)
+    for binary in ('tee', 'sleep'):
+        put(base / 'bin' / binary, LOOP_PHASE_SHIM, True)
+    put(base / 'bin/date', '#!/bin/sh\nif [ "$1" = +%s ]; then printf "1700000000\\n"; else exec "' + shutil.which('date') + '" "$@"; fi\n', True)
+    put(base / 'agent', '#!/bin/sh\nprintf "launch %s %s\\n" "$ORCH_EARLY" "$ORCH_CRASH" >> "$SHM_CALLS"\nexit 1\n', True)
+    environment = env()
+    environment.update(HOME=str(home), ORCH_REPO=str(tools), ORCH_ENV=str(base / 'absent'),
+                       ORCH_LOOP_AGENT_CMD=str(base / 'agent'), ORCH_RESTART_MARKER=str(mark),
+                       ORCH_STOP=str(stop), ORCH_LOG=str(log), ORCH_MIN_LIFE='120',
+                       ORCH_EARLY_WAIT='0', ORCH_EARLY_MAX='3', ORCH_EARLY='2', ORCH_CRASH='2',
+                       SHM_CALLS=str(count), SHM_EVENTS=str(events), SHM_RELEASE=str(release),
+                       SHM_REAL_TEE=shutil.which('tee'), SHM_REAL_SLEEP=shutil.which('sleep'),
+                       PATH=str(base / 'bin') + ':' + environment['PATH'])
+    # Oracle captured before the subject. These are the complete diagnostic messages.
+    expected_calls = 'launch 2 2\n' * 2
+    expected_messages = [
+        message for n in (1, 2) for message in (
+            f'сессия #{n}: старт',
+            f'сессия #{n}: scope подтверждён (канал запуска); файловая метка не используется',
+            f'сессия #{n}: именованный отказ старта (rc=1); жду маркера {mark}')]
+    phases = []
+    with (base / 'stdout').open('wb') as stdout, (base / 'stderr').open('wb') as stderr:
+        process = subprocess.Popen(['bash', str(tools / 'ops/server/user/orch-loop')], env=environment,
+                                   cwd=base, stdout=stdout, stderr=stderr, start_new_session=True)
+        try:
+            def expect(label, action=None):
+                if not select.select([event_fd], [], [], 8)[0]:
+                    raise AssertionError('PHASE_TIMEOUT ' + label)
+                actual = os.read(event_fd, 4096).decode().strip()
+                phases.append(actual)
+                if actual != label:
+                    raise AssertionError('PHASE_EXPECTED ' + label + ' ACTUAL ' + actual)
+                if action:
+                    action()
+                os.write(release_fd, b'go\n')
+
+            def before():
+                assert count.read_text() == 'launch 2 2\n'
+                assert not mark.exists() and not Path(str(mark) + '.go').exists()
+                assert [line.partition(' ')[2] for line in log.read_text().splitlines()] == expected_messages[:2]
+                if name == 'loop-marker-in-window':
+                    mark.touch()
+
+            def published():
+                assert [line.partition(' ')[2] for line in log.read_text().splitlines()] == expected_messages[:3]
+                if name == 'loop-marker-after-publication':
+                    mark.touch()
+                    # Ordered writes can share a filesystem clock tick. This
+                    # valid touch stays strictly newer for the cutoff mutant's
+                    # honest neighbor; phase ordering still uses FIFOs.
+                    stamp = max(mark.stat().st_mtime_ns, log.stat().st_mtime_ns + 1)
+                    os.utime(mark, ns=(stamp, stamp))
+
+            def idle():
+                assert process.poll() is None and count.read_text() == expected_calls
+                assert not mark.exists() and not Path(str(mark) + '.go').exists()
+                assert [line.partition(' ')[2] for line in log.read_text().splitlines()] == expected_messages
+                # No new request: a second refusal has reached its blocking wait.
+                # STOP ends this wait, never licenses a third launch.
+                stop.touch()
+
+            expect('before 1', before)
+            expect('published 1', published)
+            expect('before 2')
+            expect('published 2')
+            expect('idle 2', idle)
+            code = process.wait(timeout=8)
+            assert code == 0 and count.read_text() == expected_calls and not mark.exists()
+            print('SCHEDULE', name, 'PHASES', ','.join(phases), 'CALLS', 2, 'COUNTERS', '2/2')
+            return True
+        except (AssertionError, subprocess.TimeoutExpired) as error:
+            print('OBSERVED', name, str(error), 'PHASES', phases, 'rc', process.poll(),
+                  'calls', count.read_text() if count.exists() else '',
+                  'log', log.read_text() if log.exists() else '')
+            return False
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+                process.wait(timeout=5)
+            os.close(event_fd)
+            os.close(release_fd)
+
+
 def loop_case(base, tools, name):
+    if name in ('loop-marker-in-window', 'loop-marker-after-publication'):
+        return loop_schedule_case(base, tools, name)
     home = base / 'home'
     home.mkdir()
     mark, stop, count = base / 'restart', base / 'stop', base / 'calls'
@@ -333,9 +461,11 @@ def main():
         cases = [args.case]
     if args.catalog:
         print('KLETKI', len(cases), 'STABY', len(links))
+        print(DOC['boundary'])
         print('\n'.join(cases))
         return 0
     if args.sintaksis:
+        compile(LOOP_PHASE_SHIM, 'loop-phase-shim', 'exec')
         for path in HERE.glob('*.py'):
             compile(path.read_bytes(), str(path), 'exec')
         original = {key: checked(['git', '-C', ROOT, 'show', DOC['base'] + ':' + key]).decode()

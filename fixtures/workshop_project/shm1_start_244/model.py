@@ -129,6 +129,14 @@ def mutate(files, name):
     elif name == 'stale-marker-permits':
         key = 'ops/server/user/orch-loop'
         out[key] = one(out[key], 'rm -f "$MARK" "$GO"; n=', 'rm -f "$GO"; n=')
+    elif name in ('rm-after-log', 'publication-only'):
+        key = 'ops/server/user/orch-loop'
+        log = '  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"'
+        # A publication cutoff rejects requests predating the journal write;
+        # the unconditional repair also loses legitimate post-publication requests.
+        cutoff = ('  rm -f "$MARK" "$GO"' if name == 'rm-after-log'
+                  else '  [[ "$MARK" -nt "$LOG" ]] || rm -f "$MARK" "$GO"')
+        out[key] = one(out[key], log, log + '\n' + cutoff)
     elif name == 'role-old-gate':
         out['roles/orchestrator.md'] += '\nСессию внешнего проекта подключаю одной командой scripts/connect_project.sh и до раздачи работы предъявляю scripts/check_project_session.sh rc 0 против основной сессии.\n'
     else:
