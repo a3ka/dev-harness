@@ -1,0 +1,210 @@
+# evidence 246 — бюджет кругов не останавливает починку
+
+ROOT=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tcf97480ed/m
+BASE=91c3fd1f10c9dabe7110a1b34535e04cf2b9c769
+SCRATCH_HOME=/tmp/dev-harness-verify/Architect246a/home
+SCRATCH_TMP=/tmp/dev-harness-verify/Architect246a/tmp
+ACCEPT_ENV=env -i PATH=/usr/bin:/bin HOME=/tmp/dev-harness-verify/Architect246a/home TMPDIR=/tmp/dev-harness-verify/Architect246a/tmp LANG=C.UTF-8 LC_ALL=C.UTF-8 PWD=$ROOT VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+
+## catalog
+
+COMMAND=bash $ROOT/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --catalog
+RC=0
+STDOUT:
+CELLS 44 STABS 19 PRODUCTION_RED 31
+STDERR: empty
+
+## syntax
+
+COMMAND=bash $ROOT/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --sintaksis
+RC=0
+STDOUT:
+CELLS 44 STABS 19 PRODUCTION_RED 31
+SYNTAX 0
+STDERR: empty
+
+## honest model
+
+COMMAND=bash $ROOT/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --model
+RC=0
+STDOUT:
+CELLS 44 STABS 19 PRODUCTION_RED 31
+ok account-critic-repair
+ok account-critic-ordinary
+ok account-adversary-repair
+ok account-adversary-ordinary
+ok account-reviewer-repair
+ok account-reviewer-ordinary
+ok account-history
+ok account-freeze
+ok lock-repair
+ok lock-same-object
+ok lock-invalid
+ok helper-valid
+ok helper-invalid
+ok proof-valid
+ok proof-missing-block
+ok proof-missing-reference
+ok proof-non-descendant
+ok proof-foreign-subject
+ok proof-foreign-repo
+ok proof-foreign-role
+ok proof-substring
+ok proof-block-substring
+ok proof-unaddressed
+ok proof-accept
+ok proof-wrong-author
+ok proof-duplicate
+ok proof-no-evidence
+ok proof-stale
+ok proof-equal-object
+ok freeze-repair
+ok freeze-text-repair
+ok freeze-second-repair
+ok freeze-ordinary-cap
+ok freeze-one
+ok freeze-second-cap
+ok freeze-arbiter
+ok freeze-foreign-arbiter
+ok future-snapshot
+ok norm-critic
+ok norm-orchestrator
+ok norm-reviewer
+ok norm-adversary
+ok norm-arbiter
+ok norm-architect
+CELLS 44 FAILURES 0
+STDERR: empty
+
+## production red boundary (historical, pre-implementation)
+
+COMMAND=bash $ROOT/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --repo .
+RC=1
+STDOUT:
+CELLS 44 STABS 19 PRODUCTION_RED 31
+RED account-critic-repair REPAIR_WARNING (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=7f2583ec4caedf7d17783e0c755e73860a12b518 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=7f2583ec4caedf7d17783e0c755e73860a12b518 limit=2 fact=2 phase=spawn\n')
+ok account-critic-ordinary
+RED account-adversary-repair REPAIR_WARNING (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=adversary object=4de0d7e2420c25cb213fdee118d564bcb3683720 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=adversary object=4de0d7e2420c25cb213fdee118d564bcb3683720 limit=2 fact=2 phase=spawn\n')
+ok account-adversary-ordinary
+RED account-reviewer-repair REPAIR_WARNING (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=reviewer object=c9fd3fea1d74fd956d3480bd52fb4fb0b1f9fd5e limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=reviewer object=c9fd3fea1d74fd956d3480bd52fb4fb0b1f9fd5e limit=2 fact=2 phase=spawn\n')
+ok account-reviewer-ordinary
+RED account-history REPAIR_SPENT_BUDGET (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=47374dd24f248cf9c0ff9fe1ab7d24a3597d709c limit=1 fact=1 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=47374dd24f248cf9c0ff9fe1ab7d24a3597d709c limit=1 fact=1 phase=spawn\n')
+RED account-freeze REPAIR_WARNING (0, 'retry\n', '')
+RED lock-repair LOCK_REPAIR ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6b83045073a5ea14a7ad9c5ee46bc6abbf95cd6e limit=2 fact=2 phase=spawn
+
+ok lock-same-object
+RED lock-invalid LOCK_PROOF ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=fe02ee9f1d0a989994e472ce2412962f97bd1787 limit=2 fact=2 phase=spawn
+
+RED helper-valid HELPER_VALID (2, '', "python3: can't open file '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tcf97480ed/m/scripts/judges_repair.py': [Errno 2] No such file or directory\n")
+RED helper-invalid HELPER_INVALID (2, '', "python3: can't open file '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tcf97480ed/m/scripts/judges_repair.py': [Errno 2] No such file or directory\n")
+RED proof-valid REPAIR_WARNING (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=dd94f956ee8903dfe0d94d3e7013cebe7ba77780 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=dd94f956ee8903dfe0d94d3e7013cebe7ba77780 limit=2 fact=2 phase=spawn\n')
+RED proof-missing-block PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=d77238235c548ecdeb7b853148ff0e34655e7f46 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=d77238235c548ecdeb7b853148ff0e34655e7f46 limit=2 fact=2 phase=spawn\n')
+RED proof-missing-reference PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=202749a07aa974817aa8d66b86faff9004d53788 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=202749a07aa974817aa8d66b86faff9004d53788 limit=2 fact=2 phase=spawn\n')
+RED proof-non-descendant PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=1c32170d59defc6635e902eeae32933f3cd812b6 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=1c32170d59defc6635e902eeae32933f3cd812b6 limit=2 fact=2 phase=spawn\n')
+RED proof-foreign-subject PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=843b887a518cd86f02a4a3c2bfaef698197f5976 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=843b887a518cd86f02a4a3c2bfaef698197f5976 limit=2 fact=2 phase=spawn\n')
+RED proof-foreign-repo PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=e08cf73081e287bdc8f84920132928570f4178c6 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=e08cf73081e287bdc8f84920132928570f4178c6 limit=2 fact=2 phase=spawn\n')
+RED proof-foreign-role PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3df89707245edc4114beab6e481fbe1782e81182 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=3df89707245edc4114beab6e481fbe1782e81182 limit=2 fact=2 phase=spawn\n')
+ok proof-substring
+RED proof-block-substring PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=f7f66fcd77e4539f75de451febf259b826a090e2 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=f7f66fcd77e4539f75de451febf259b826a090e2 limit=2 fact=2 phase=spawn\n')
+RED proof-unaddressed PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=ef3f9dde1462f29828faf08fb94fc62df40e557c limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=ef3f9dde1462f29828faf08fb94fc62df40e557c limit=2 fact=2 phase=spawn\n')
+RED proof-accept PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=c66b2097d955561e85782dc5e108c2d254f7ecee limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=c66b2097d955561e85782dc5e108c2d254f7ecee limit=2 fact=2 phase=spawn\n')
+RED proof-wrong-author PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=a538e6bf3a3f774e22abac87bf1dd1a57606bee limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=a538e6bf3a3f774e22abac87bf1dd1a57606bee limit=2 fact=2 phase=spawn\n')
+RED proof-duplicate PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6e7566333298955f580caa574d3a863481f35185 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=6e7566333298955f580caa574d3a863481f35185 limit=2 fact=2 phase=spawn\n')
+RED proof-no-evidence PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=409c60be72f80ab38c0e12cec6475e7dfb54cd8b limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=409c60be72f80ab38c0e12cec6475e7dfb54cd8b limit=2 fact=2 phase=spawn\n')
+RED proof-stale PROOF_INVALID (0, 'WARNING ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=ce65ed348311fba1d02b565e56b0494bf7dbe70 limit=2 fact=2 phase=spawn\n', 'ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED repo=dev-harness subject=141 role=critic object=ce65ed348311fba1d02b565e56b0494bf7dbe70 limit=2 fact=2 phase=spawn\n')
+ok proof-equal-object
+RED freeze-repair FREEZE_REPAIR   ok   план не заведён: проверка «вне плана» не применяется
+ОТКАЗ: кап кругов: критик прошёл уже 3 кругов по contracts/001, а вердикта арбитра по этому предмету нет (титул арбитража обязан нести «(контракт 001)») — третий круг обязан созывать арбитра либо заморозка идёт словом владельца (строка «РАЗРЕШИЛ-ВЛАДЕЛЕЦ:» в причине)
+
+ok freeze-text-repair
+RED freeze-second-repair FREEZE_REPAIR   ok   план не заведён: проверка «вне плана» не применяется
+ОТКАЗ: кап кругов: критик прошёл уже 3 кругов по contracts/001, а вердикта арбитра по этому предмету нет (титул арбитража обязан нести «(контракт 001)») — третий круг обязан созывать арбитра либо заморозка идёт словом владельца (строка «РАЗРЕШИЛ-ВЛАДЕЛЕЦ:» в причине)
+
+ok freeze-ordinary-cap
+ok freeze-one
+ok freeze-second-cap
+ok freeze-arbiter
+ok freeze-foreign-arbiter
+ok future-snapshot
+RED norm-critic NORM_MISSING norm-critic
+RED norm-orchestrator NORM_MISSING norm-orchestrator
+RED norm-reviewer NORM_MISSING norm-reviewer
+RED norm-adversary NORM_MISSING norm-adversary
+RED norm-arbiter NORM_MISSING norm-arbiter
+RED norm-architect NORM_MISSING norm-architect
+CELLS 44 FAILURES 31
+STDERR: empty
+NOTE=failures совпали с PRODUCTION_RED; UNEXPECTED_PRODUCTION_RED не напечатан
+
+## context census
+
+COMMAND=$ROOT/fixtures/workshop_project/bjudzhet_krugov_246/context.py
+RC=0
+STDOUT:
+FROZEN 223 INTERSECTIONS 449 MISSING 0
+STDERR: empty
+
+## ceilings
+
+COMMAND=bash $ROOT/scripts/check_ceilings.sh .
+RC=0
+STDOUT:
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 229 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+STDERR: empty
+
+## spec ready
+
+COMMAND=bash $ROOT/scripts/check_spec_ready.sh . contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md
+RC=0
+STDOUT:
+OK
+STDERR: empty
+
+## wiring grammar
+
+COMMAND=bash $ROOT/scripts/check_provodka.sh --grammar . contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md
+RC=0
+STDOUT:
+OK
+STDERR: empty
+
+## adversarial stubs
+
+COMMAND=bash $ROOT/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --stabs
+RC=0
+STDOUT:
+CELLS 44 STABS 19 PRODUCTION_RED 31
+STAB cap-still-blocks NAMED_RED True HONEST_NEIGHBOR True
+STAB repair-spends-budget NAMED_RED True HONEST_NEIGHBOR True
+STAB unconditional-allow NAMED_RED True HONEST_NEIGHBOR True
+STAB substring-record NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-address NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-role NAMED_RED True HONEST_NEIGHBOR True
+STAB non-descendant NAMED_RED True HONEST_NEIGHBOR True
+STAB unaddressed-diff NAMED_RED True HONEST_NEIGHBOR True
+STAB accept-as-proof NAMED_RED True HONEST_NEIGHBOR True
+STAB wrong-author NAMED_RED True HONEST_NEIGHBOR True
+STAB unanchored-block NAMED_RED True HONEST_NEIGHBOR True
+STAB freeze-counts-repair NAMED_RED True HONEST_NEIGHBOR True
+STAB freeze-drops-all NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-critic NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-orchestrator NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-reviewer NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-adversary NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-arbiter NAMED_RED True HONEST_NEIGHBOR True
+STAB norm-architect NAMED_RED True HONEST_NEIGHBOR True
+STABS 19 ЖИВЫХ 0
+STDERR: empty
+
+## delivery sheet
+
+COMMAND=bash $ROOT/scripts/check_sdacha.sh . contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md --run
+RC=0
+STDOUT:
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+STDERR: empty
+SDACHA_TIMEOUT_SEK=3600
+SDACHA_BUDZHET_SEK=3600
