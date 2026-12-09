@@ -1725,8 +1725,11 @@ def main():
             NAREESTR.clear()
             for name in sorted(CELLS):
                 CELLS[name](ctx)
-                restore_worlds(ctx)
-            print('CELLS=%d FAILURES=%d NA-РЕЕСТР=%d' % (len(CELLS), len(FAILED), len(NAREESTR)))
+            # Итоговая строка — замороженная форма (её парсит клетка-сосед
+            # 222 sosed-198-door-cells регэксом ^CELLS=\d+ FAILURES=\d+$);
+            # NA-счётчик правки R-0841 — ОТДЕЛЬНОЙ строкой.
+            print('CELLS=%d FAILURES=%d' % (len(CELLS), len(FAILED)))
+            print('NA-РЕЕСТР=%d' % len(NAREESTR))
             return 0 if not FAILED else 1
         if args.stabs:
             caught = 0
@@ -1750,7 +1753,8 @@ def main():
         NAREESTR.clear()
         for _name, fn in REPO_CELLS:
             fn(source, tmp)
-        print('REPO_CELLS=%d FAILURES=%d NA-РЕЕСТР=%d' % (len(REPO_CELLS), len(FAILED), len(NAREESTR)))
+        print('REPO_CELLS=%d FAILURES=%d' % (len(REPO_CELLS), len(FAILED)))
+        print('NA-РЕЕСТР=%d' % len(NAREESTR))
         return 0 if not FAILED else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
