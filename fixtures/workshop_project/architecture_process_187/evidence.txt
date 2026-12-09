@@ -1,6 +1,6 @@
-187/4; clean env; private Git worlds; production unchanged.
+187/4 repair (Crit187a FAIL closed); clean env; private Git worlds; production unchanged.
 
-$ python3 /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t229da4101/m/fixtures/workshop_project/architecture_process_187/context.py
+$ python3 /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.local/state/dev-harness-agent-state/dev-harness-worktrees/c907157c/wip-187-architect-r/fixtures/workshop_project/architecture_process_187/context.py
 FROZEN_BLOBS=222 OVERLAPS=366 MISSING=0
 
 RC=0 EXPECTED=0
@@ -11,7 +11,7 @@ SYNTAX_PY=12 SHELLCHECK_RC=0
 RC=0 EXPECTED=0
 
 $ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --catalog
-CELLS=157 STABS=147 DANGLING=[]
+CELLS=161 STABS=151 DANGLING=[]
 
 RC=0 EXPECTED=0
 
@@ -32,6 +32,8 @@ GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-reused: rc=0 expected=0
 GREEN owner-task-future-tags: rc=0 expected=0
@@ -54,6 +56,8 @@ GREEN owner-freeze-substring: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-reused: rc=0 expected=0
 GREEN owner-freeze-future-tags: rc=0 expected=0
@@ -174,7 +178,7 @@ GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[
 GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
 GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
 GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
-CELLS=157 STABS=0 FAILURES=0
+CELLS=161 STABS=0 FAILURES=0
 
 RC=0 EXPECTED=0
 
@@ -204,6 +208,10 @@ GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-firstparent-blind caught @ owner-task-merge-record
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-norefs-green caught @ owner-task-no-refs
 GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-reused: rc=0 expected=0
 GREEN owner-task-future-tags: rc=0 expected=0
@@ -229,6 +237,10 @@ GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
 STAB owner-component-blind caught @ owner-freeze-components
 GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-firstparent-blind-freeze caught @ owner-freeze-merge-record
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-norefs-green-freeze caught @ owner-freeze-no-refs
 GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
 STAB owner-revocation-blind caught @ owner-freeze-revoked
 GREEN owner-freeze-reused: rc=0 expected=0
@@ -477,14 +489,14 @@ STAB brief-S6-leak-failure caught @ brief-cleanup-failure
 GREEN brief-cleanup-success: rc=0 expected=0
 GREEN brief-stderr-fable-static: rc=0 expected=0
 GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
-STAB brief-signal-S1-normal-only-term caught @ brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=['tmp.7UMY55J4HA'] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S1-normal-only-term caught @ brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=['tmp.2SsL3Zdj5t'] neighbor=True stdout=b'' stderr=b''
 GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
-STAB brief-signal-S1-normal-only-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.tw2bs6qxBR'] neighbor=True stdout=b'' stderr=b''
-STAB brief-signal-S2-no-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.AvPVkIvI1z'] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S1-normal-only-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.i2X4tMvmPn'] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S2-no-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.k9W18E3kEL'] neighbor=True stdout=b'' stderr=b''
 GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
 GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
 STAB brief-signal-S4-remove-neighbor caught @ brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=False stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
-CELLS=157 STABS=147 FAILURES=0
+CELLS=161 STABS=151 FAILURES=0
 
 RC=0 EXPECTED=0
 
@@ -505,6 +517,8 @@ GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
 RED owner-task-reused: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
 RED owner-task-future-tags: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
@@ -527,6 +541,8 @@ GREEN owner-freeze-substring: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
 GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
 RED owner-freeze-reused: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
 RED owner-freeze-future-tags: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
@@ -647,7 +663,7 @@ GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[
 GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
 GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
 GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
-CELLS=157 STABS=0 FAILURES=12
+CELLS=161 STABS=0 FAILURES=12
 
 RC=1 EXPECTED=1
 EXACT_NEW_RED_SET=True; COUNT=12
@@ -658,6 +674,89 @@ OK
 RC=0 EXPECTED=0
 
 $ bash scripts/check_provodka.sh --grammar . contracts/187-arhitektura-v-processe.md
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --wiring .
+
+RC=0 EXPECTED=0
+
+$ bash scripts/gen_ci_steps.sh --check
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh . contracts/187-arhitektura-v-processe.md
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_precision_gate.sh . contracts/187-arhitektura-v-processe.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_ceilings.sh .
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 228 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/arch_component_170/red_arch_component_170.sh --model
+170 required ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 legacy ok rc=0 stderr=''
+170 document ok rc=0 stderr=''
+170 brief_kind ok rc=0 stderr=''
+170 architect_rules ok rc=0 stderr=''
+170 critic_rules ok rc=0 stderr=''
+170 arbiter_rules ok rc=0 stderr=''
+170 implementer_plain ok rc=0 stderr=''
+170 adversary_plain ok rc=0 stderr=''
+170 reviewer_plain ok rc=0 stderr=''
+170 multi_component ok rc=0 stderr=''
+170 wrong_project ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id'
+170 architecture_missing ok rc=1 stderr='ОТКАЗ: ARCHITECTURE_NET: нет каталога architecture/'
+170 brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 implementer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 adversary_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 reviewer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 brief_over_budget ok rc=1 stderr='ОТКАЗ: режь задачу: 42738 > 40000'
+170 class_dot ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_parens ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_semicolon ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_risk_tail ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_upper_c ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 second_malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id' npm_calls=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/arch_component_170/red_arch_component_170.sh --repo .
+170 required ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 legacy ok rc=0 stderr=''
+170 document ok rc=0 stderr=''
+170 brief_kind ok rc=0 stderr=''
+170 architect_rules ok rc=0 stderr=''
+170 critic_rules ok rc=0 stderr=''
+170 arbiter_rules ok rc=0 stderr=''
+170 implementer_plain ok rc=0 stderr=''
+170 adversary_plain ok rc=0 stderr=''
+170 reviewer_plain ok rc=0 stderr=''
+170 multi_component ok rc=0 stderr=''
+170 wrong_project ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id: ../escape'
+170 architecture_missing ok rc=1 stderr='ОТКАЗ: ARCHITECTURE_NET: нет каталога architecture/ в проекте: /tmp/acceptance-187-3y47ox2m/tmp/context-pack-095-arch-170-2142120-16277/repo/architecture'
+170 brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 implementer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 adversary_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 reviewer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 brief_over_budget ok rc=1 stderr='ОТКАЗ: режь задачу: 42762 > 40000'
+170 class_dot ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_parens ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_semicolon ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_risk_tail ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_upper_c ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 second_malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id: ../x' npm_calls=0
 
 RC=0 EXPECTED=0
 ACCEPTANCE_FAILURES=[]

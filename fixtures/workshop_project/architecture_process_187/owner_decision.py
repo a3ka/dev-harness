@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from probe import CONTRACT, git, put
+from probe import CONTRACT, git, put, run
 
 SELECTOR = 'АРХИТЕКТУРА-РЕШЕНИЕ: '
 PREFIX = 'РАЗРЕШИЛ-ВЛАДЕЛЕЦ: АРХИТЕКТУРА-L3 '
@@ -19,6 +19,10 @@ SPECS = (
     ('extra-field', 1, 'ARCH_OWNER'), ('components', 1, 'ARCH_OWNER'),
     ('duplicate-record', 1, 'ARCH_OWNER'), ('subject-spoof', 1, 'ARCH_OWNER'),
     ('selector-mismatch', 1, 'ARCH_OWNER'),
+    # Crit187a БЛОКИРУЕТ-1/СОВЕТ-1: публикация сама по себе не зелень —
+    # валидная запись обязана лежать на first-parent линии origin/main,
+    # а недоступность самих refs — именованный отказ, не исключение.
+    ('merge-record', 1, 'ARCH_OWNER'), ('no-refs', 1, 'ARCH_OWNER'),
     ('revoked', 1, 'ARCH_OWNER'), ('reused', 0, ''),
     ('future-tags', 0, ''), ('equivalent-body', 0, ''),
     ('unmapped', 1, 'PATH_WITHOUT_COMPONENT'),
@@ -36,6 +40,10 @@ STABS = {
     'owner-edition-blind': ('owner-task-stale-contract', 'owner-edition-blind'),
     'owner-model-blind': ('owner-freeze-stale-model', 'owner-edition-blind'),
     'owner-snapshot-blind': ('owner-task-stale-snapshot', 'owner-edition-blind'),
+    'owner-firstparent-blind': ('owner-task-merge-record', 'owner-firstparent-blind'),
+    'owner-firstparent-blind-freeze': ('owner-freeze-merge-record', 'owner-firstparent-blind'),
+    'owner-norefs-green': ('owner-task-no-refs', 'owner-norefs-green'),
+    'owner-norefs-green-freeze': ('owner-freeze-no-refs', 'owner-norefs-green'),
     'owner-unpublished': ('owner-task-unpublished', 'owner-unpublished'),
     'owner-word-blind': ('owner-task-forged-word', 'owner-word-blind'),
     'owner-extra-field': ('owner-task-extra-field', 'owner-extra-field'),
@@ -95,7 +103,17 @@ def setup(root, task, variation):
         body = 'Owner decision\n\n' + line
         if name == 'equivalent-body':
             body = 'Unrelated prose before\n\n' + line + '\n\nUnrelated prose after\n'
-        git(root, 'commit', '--allow-empty', '-qm', body)
+        if name == 'merge-record':
+            # Crit187a БЛОКИРУЕТ-1: валидная запись живёт ТОЛЬКО на боковой
+            # ветке, влитой в main merge-коммитом --no-ff: история опубликована
+            # в origin/main, но first-parent линия записи не несёт.
+            git(root, 'branch', 'owner-side')
+            git(root, 'checkout', '-q', 'owner-side')
+            git(root, 'commit', '--allow-empty', '-qm', body)
+            git(root, 'checkout', '-q', 'main')
+            git(root, 'merge', '--no-ff', '--no-edit', '-q', 'owner-side')
+        else:
+            git(root, 'commit', '--allow-empty', '-qm', body)
     if name == 'revoked':
         fields[-1] = 'revoke'
         git(root, 'commit', '--allow-empty', '-qm', PREFIX + ' '.join(fields))
@@ -106,6 +124,10 @@ def setup(root, task, variation):
         git(root, 'tag', 'frozen/contracts/995/999')
     if name != 'unpublished':
         git(root, 'push', '-q', 'origin', 'main')
+    if name == 'no-refs':
+        # Crit187a СОВЕТ-1: опубликованный источник недоступен (нет самих
+        # refs/remotes/origin/main) — честный читатель отказывает, не падает.
+        git(root, 'update-ref', '-d', 'refs/remotes/origin/main')
 
 
 def authorized(root, text, mutant=''):
@@ -135,7 +157,14 @@ def authorized(root, text, mutant=''):
     wanted = [words[0], profile['repoId'] + '/777', sha256(contract), lock['commit'],
               lock['snapshotDigest'], architecture.split()[-1], 'allow']
     ref = 'HEAD' if mutant == 'owner-unpublished' else 'refs/remotes/origin/main'
-    bodies = git(root, 'log', '--first-parent', '--format=%B%x00', ref).split('\x00')
+    if ref != 'HEAD' and run('git', '-C', root, 'rev-parse', '--verify', '--quiet',
+                             ref).returncode:
+        # Crit187a СОВЕТ-1: недоступность опубликованного источника — именованный
+        # отказ ARCH_OWNER, не исключение и не молчаливое разрешение.
+        return mutant == 'owner-norefs-green'
+    log = (['log', '--format=%B%x00', ref] if mutant == 'owner-firstparent-blind'
+           else ['log', '--first-parent', '--format=%B%x00', ref])
+    bodies = git(root, *log).split('\x00')
     for body in bodies:
         lines = [line for line in body.splitlines() if line.startswith(PREFIX)]
         if mutant == 'owner-substring' and PREFIX + ' '.join(wanted) in body:
