@@ -15,6 +15,7 @@ import tempfile
 import time
 sys.dont_write_bytecode = True
 import model
+import consumer_source
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -226,6 +227,21 @@ def bind_bytes(installation, base, name):
     require(not failed, 'BIND_BYTES '+repr(failed))
 
 
+def kids(installation, base):
+    zone = base/'journals'
+    parent = '{"agent":"critic"}\n{"type":"model_change","model":"test/model-A","resolvedModelIsFallback":false}\n'
+    put(zone, 'Parent.jsonl', parent)
+    put(zone, 'Parent/child\nwith-lf.jsonl', '{"agent":"critic"}\n')
+    put(zone, 'Parent/Neighbor.jsonl', '{"agent":"reviewer"}\n')
+    command = ['bash', installation/'scripts/models_actual.sh', '--session', 'Parent']
+    p = run(command, cwd=base, env={'HARNESS_SESSION_HOME':str(zone)})
+    print('OBSERVED kids-count', repr((p.returncode,p.stdout,p.stderr)), flush=True)
+    require(p.returncode in (0,1) and p.stderr == '', 'KIDS_CONTROL_UNAVAILABLE')
+    lines = [line for line in p.stdout.splitlines() if 'делегировано' in line]
+    require(len(lines) == 1 and lines[0].endswith('делегировано 2 (critic,reviewer)'),
+            'KIDS_NOT_FILES '+repr(lines))
+
+
 def gc(installation, base, name):
     repo = base / 'repo'
     repo.mkdir()
@@ -241,10 +257,12 @@ def gc(installation, base, name):
         git(repo, 'branch', 'wip/245/collected', oid)
         git(repo, 'update-ref', '-m', 'work event', 'refs/heads/wip/245/collected', oid)
         log = repo / '.git/logs/refs/heads/wip/245/collected'
-        # A second valid reflog entry (same real OID) models completed work.
-        log.write_bytes(log.read_bytes()*2)
+        if name != 'gc-empty-wide':
+            log.write_bytes(log.read_bytes()*2)
+        else:
+            os.utime(log, (1,1))
         git(repo, 'worktree', 'add', '--no-checkout', base/'000-target', 'wip/245/collected')
-        if name == 'gc-wide':
+        if name in ('gc-wide', 'gc-empty-wide'):
             # Genuine registered worktrees, not a Git double. Long paths force the
             # producer beyond pipe capacity while awk's first match is early.
             for i in range(90):
@@ -299,7 +317,12 @@ def cache(installation, base, name):
         api.git(repo, 'push', str(origin), 'HEAD:refs/heads/main',
                 'refs/tags/frozen/contracts/245/1')
     def call():
-        return api.call(installation, repo, state, journals, base, obj, helper='cache', cache_failure=True)
+        try:
+            return api.call(installation, repo, state, journals, base, obj, helper='cache', cache_failure=True)
+        except api.Infrastructure as error:
+            if name == 'cache-error' and str(error).startswith('SUBJECT_UNAVAILABLE '):
+                raise Red('CACHE_ERROR_RESULT '+str(error)) from error
+            raise RuntimeError('CACHE_WITNESS '+str(error)) from error
     if name == 'cache-budget':
         runner = put(base, 'budget.py', '''import importlib.util, json, sys
 s=importlib.util.spec_from_file_location('subject245',sys.argv[1])
@@ -428,14 +451,43 @@ def hook(installation, base, name):
     elif name == 'hook-deadline':
         reason = 'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT'
         door += "(sleep 0.7; touch '"+str(base/'orphan')+"') &\nsleep 2\nexit 0\n"
+    elif name == 'hook-warning-only':
+        reason = 'ОТКАЗ: страж замка сломан (fail-closed)'
+        door += "printf '%s\\n' '"+warning+"' >&2\nexit 1\n"
+    elif name == 'hook-bare-rc2':
+        reason = 'ОТКАЗ: страж замка сломан (fail-closed)'
+        door += "printf '%s\\n' 'использование:' >&2\nexit 2\n"
     elif name == 'hook-config':
         reason = 'NOT_IMPLEMENTED: ODIN_KLASS_TIMEOUT_CONFIG'
         door += 'exit 0\n'
+    elif name == 'hook-consumer-race':
+        # Door and worker ignore TERM, so the real group KILL is exercised.
+        # START would happen after the consumer's 5000ms deadline.
+        door += ("trap '' TERM\n(sleep 6.5; printf '%s\\n' START >> ledger) &\n"
+                 "printf '%s %s\\n' \"$$\" \"$!\" > pids\nwait\n")
     else: door += 'exit 0\n'
     put(installation, 'scripts/zamok_predmeta.sh', door)
     put(installation, 'scripts/check_closed_subject.sh', '#!/usr/bin/env bash\nexit 0\n')
     event = put(base, 'input.json', json.dumps(dict(toolName='task', input=dict(tasks=[
         dict(agent='critic',name='Judge245',isolated=True,task='SUBJECT=245\nOBJECT='+'a'*40)]))))
+    if name == 'hook-consumer-race':
+        runtime = put(base, 'consumer.mjs', consumer_source.sources()[1])
+        result = run(['node',HERE/'consumer-driver.mjs',installation/'.omp/extensions/spawn-guard.ts',
+                      event,session_context,state,runtime], cwd=base,
+                     env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':'1000'}, timeout=12)
+        if result.returncode: raise RuntimeError('CONSUMER_DRIVER '+result.stderr)
+        data = json.loads(result.stdout)
+        print('OBSERVED',name,json.dumps(data),flush=True)
+        require(len(data['pidsAtDecision']) == 2, 'CONSUMER_DOOR_NOT_OBSERVED '+repr(data))
+        require(data['atDecision'] == '' and data['afterDecision'] == ''
+                and data['liveAtDecision'] == [] and data['liveAfterDecision'] == []
+                and data['eventsAtDecision'] == [] and data['events'] == [],
+                'CONSUMER_LATE_EFFECT '+repr(data))
+        require(data['decidedBy'] == 'hook' and data['decision'] ==
+                dict(block=True,reason='NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT')
+                and data['decisionMs'] < data['consumerTimeoutMs'],
+                'CONSUMER_TIMEOUT_ORDER '+repr(data))
+        return
     result = run(['node', HERE/'driver.mjs', installation/'.omp/extensions/spawn-guard.ts',event,session_context,state],
                  cwd=base, env={'ODIN_KLASS_SPAWN_TIMEOUT_MS':{
                      'hook-deadline':'100','hook-config':'not-a-number',
@@ -463,6 +515,17 @@ def hook(installation, base, name):
             require(not (base/'orphan').exists(), 'TIMEOUT_ORPHAN')
 
 
+def config_timeout(installation):
+    p = run(['omp','config','get','extensionHandlers.toolCallTimeoutMs','--json'], cwd=installation)
+    if p.returncode:
+        raise RuntimeError('OMP_CONFIG_UNAVAILABLE '+p.stderr)
+    data = json.loads(p.stdout)
+    print('OBSERVED config-timeout-above-budget', p.stdout.strip(), flush=True)
+    value = data.get('value')
+    require(type(value) in (int,float) and value >= 1900000,
+            'CONSUMER_TIMEOUT_BELOW_BUDGET '+repr(value))
+
+
 def cell(template, base, name):
     base.mkdir(parents=True)
     installation = base/'installation'
@@ -473,7 +536,9 @@ def cell(template, base, name):
             bind_bytes(installation, base, name)
         elif name.startswith('bind-'): bind(installation, base, name)
         elif name.startswith('gc-'): gc(installation, base, name)
+        elif name == 'kids-count': kids(installation, base)
         elif name.startswith('cache-'): cache(installation, base, name)
+        elif name == 'config-timeout-above-budget': config_timeout(installation)
         elif name.startswith('hook-'): hook(installation, base, name)
         else: raise RuntimeError('UNKNOWN_CELL '+name)
         return True, ''
@@ -498,8 +563,9 @@ def main():
         return 0
     if args.sintaksis:
         for p in HERE.glob('*.py'): compile(p.read_text(),str(p),'exec')
-        p = run(['node','--check',HERE/'driver.mjs'])
-        if p.returncode: return p.returncode
+        for driver in HERE.glob('*.mjs'):
+            p = run(['node','--check',driver])
+            if p.returncode: return p.returncode
         p = run(['bash',ROOT/'scripts/validate_std.sh','bash',HERE/'red_odin_klass_dyry_245.sh'])
         print(p.stdout,end=''); print(p.stderr,end='',file=sys.stderr)
         return p.returncode
@@ -513,23 +579,26 @@ def main():
         honest = model.honest(original)
         overlay(installation, {p:(args.repo.resolve()/p).read_text() for p in model.FILES} if args.repo else honest)
         failures = 0
+        controls = {}
         for name in cases:
             ok, detail = cell(installation,base/'cells'/name,name)
-            print('ok' if ok else 'RED',name,detail,flush=True)
+            controls[name] = ok
+            print(('ok '+name) if ok else ('RED '+name+' '+detail),flush=True)
             failures += not ok
         print('CELLS',len(cases),'FAILURES',failures,flush=True)
-        if failures: return 1
+        if failures and not args.stabs: return 1
         if args.stabs:
             alive = 0
             for name,(red,neighbor) in model.LINKS.items():
                 overlay(installation,model.mutate(honest,name,original))
                 a = cell(installation,base/'stabs'/name/'red',red)
                 b = cell(installation,base/'stabs'/name/'neighbor',neighbor)
-                caught = not a[0] and b[0]
+                # A baseline-red branch cannot demonstrate mutation sensitivity.
+                caught = not a[0] and b[0] and controls[red] and controls[neighbor]
                 alive += not caught
                 print('STAB',name,'NAMED_RED',not a[0],'HONEST_NEIGHBOR',b[0],repr(a[1]),flush=True)
             print('STABS',len(model.LINKS),'ЖИВЫХ',alive,flush=True)
-            return int(bool(alive))
+            return int(bool(alive or failures))
     return 0
 
 
