@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Pre-implementation acceptance: production is red only on new grant cells.
+"""Pre-repair acceptance: current production is red only on new adversary cells.
 
-This is not the post-implementation runner: after cutover use W --repo . directly.
+After production repair use W --repo . directly; this is not a rollout gate.
 """
 from pathlib import Path
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-EXPECTED = {'grant-interruption', 'grant-environment', 'grant-stop',
-            'grant-second-use', 'grant-replayed-row', 'grant-future-refs', 'grant-content-repeat'}
+EXPECTED = {'grant-git-replace', 'grant-two-lines', 'grant-crlf-line', 'grant-duplicate-key'}
 
 def main():
     result = subprocess.run(['bash', 'fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh',

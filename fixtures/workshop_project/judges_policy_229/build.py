@@ -210,7 +210,7 @@ MUTATIONS.update({
         'scripts/judges_policy.py', 'if ancestor.returncode:', 'if False:',
         ['grant-unpublished']),
     'grant-trust-ledger': (
-        'scripts/judges_policy.py', 'if message.splitlines().count(canonical) == 1:',
+        'scripts/judges_policy.py', 'if grant_lines == [canonical.encode()]:',
         'if True:', ['grant-forged-message', 'grant-owner-mismatch']),
     'grant-no-intent': (
         'scripts/judges_policy.py',
@@ -249,6 +249,30 @@ MUTATIONS.update({
         'context.py', " or path.startswith(other + '/')", '',
         ['context-foreign-parent']),
 })
+MUTATIONS.update({
+    'grant-read-replaced-objects': (
+        'scripts/judges_policy.py',
+        "git = ['git', '--no-replace-objects', '-C', args.repo]",
+        "git = ['git', '-C', args.repo]", ['grant-git-replace']),
+    'grant-normalize-crlf': (
+        'scripts/judges_policy.py', "message.split(b'\\n')",
+        "message.replace(b'\\r\\n', b'\\n').split(b'\\n')", ['grant-crlf-line']),
+    'grant-first-of-many': (
+        'scripts/judges_policy.py', 'if grant_lines == [canonical.encode()]:',
+        'if canonical.encode() in grant_lines:', ['grant-two-lines']),
+    'grant-collapse-duplicate-key': (
+        'scripts/judges_policy.py', 'if len(pairs) != len(dict(pairs)):',
+        'if False:', ['grant-duplicate-key']),
+    'grant-owner-type-only': (
+        'scripts/judges_policy.py',
+        "if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):",
+        'if not isinstance(decision, str):', ['grant-owner-suffix']),
+})
+# Same public positive control for each newly weakened predicate.
+MUTATION_CONTROLS = {name: ['grant-interruption'] for name in (
+    'grant-read-replaced-objects', 'grant-normalize-crlf', 'grant-first-of-many',
+    'grant-collapse-duplicate-key', 'grant-owner-type-only')}
+
 for _path, _rules in DATA['norms'].items():
     for _g, _line in _rules.items():
         _case = f'norm-{_g}-{Path(_path).stem}'
@@ -325,6 +349,7 @@ fi
                 'fates': {code: ('BITYJ_VHOD' if code in MERGED else code)
                           for code in inventory(original('scripts/zamok_predmeta.sh'))},
                 'nositeli': {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(carriers)},
+                'stab_controls': MUTATION_CONTROLS,
                 'stab_vhod': {name: values[3] for name, values in MUTATIONS.items()}}
     put(HERE / 'source.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     print('CARRIERS', len(carriers), 'STABS', len(MUTATIONS), 'LINKS', sum(len(v[3]) for v in MUTATIONS.values()))
