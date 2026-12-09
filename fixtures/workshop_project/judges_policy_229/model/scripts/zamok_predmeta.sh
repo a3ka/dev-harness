@@ -1162,7 +1162,7 @@ krugov_suda() {  # <NNN> <rol> <object> → число кругов
 sankcija_ucheta() {  # <NNN> <rol> <object> → 0 санкция есть | 1 нет
   jq -se --arg r "$REPO_ID" --arg n "$1" --arg roli "$2" --arg o "$3" \
     'any(.[]; .t == "SANKCIJA" and .repoId == $r and .subjectId == $n
-              and .rol == $roli and .object == $o)' \
+              and .rol == $roli and .object == $o and .kind != "tekhnicheskij-dopusk")' \
     "$LEDGER" >/dev/null 2>&1
 }
 # [D16 slovo] СЛОВО владельца — строка SLOVO в учёте (санкция сверх лимита).

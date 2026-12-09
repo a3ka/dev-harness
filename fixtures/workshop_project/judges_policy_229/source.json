@@ -2,15 +2,15 @@
   "base": "78672b79bac88b9c3765b3d9b53cd983d4a13728",
   "frozen": {
     "140": {
-      "ref": "refs/tags/frozen/contracts/140/7",
+      "ref": "refs/tags/frozen/contracts/140/8",
       "file": "contracts/140-odin-agent-na-predmet.md",
-      "commit": "73f515549a53516eb5115ac32ecd03ba1befffe4",
+      "commit": "c1235af79345d0536b8b029e2554914d433dbdf1",
       "zones": [
         "ЗОНА architect: contracts/140-odin-agent-na-predmet.md fixtures/workshop_project/odin_agent_140/",
         "ЗОНА critic: verdicts/critic/",
         "ЗОНА adversary: verdicts/adversary/",
         "ЗОНА reviewer: verdicts/review/",
-        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml registry/dostavki/",
         "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только производная материализация генератором.",
         "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только производная материализация генератором.",
@@ -75,6 +75,7 @@
         "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только одна строка step self-test батареи 140, материализация генератором, чужие строки не трогаются.",
         "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только один замер self-test батареи 140, чужие замеры не трогаются.",
         "ПЕРЕСЕЧЕНИЕ implementer: .omp/extensions/spawn-guard.ts — 099 architect-зона (заморожена 099/1; файл на main вырос из материала 4952f3ff2): дельта 140 — предметный суд вызовом двери ПОСЛЕ алфавита ролей; семантика 099 (замеры 1–3 арбитража: `task` вне алфавита, batch/flat, fail-closed) и его продолжение 104 (пин установки по расположению расширения) переносятся дословно и не ослабляются.",
+        "ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 234 дельта (140 v8): ТОЛЬКО миграция мира production-батареи (копирование harness.project.json собранной установки в каждый production-мир без изменения клеток, ожиданий, проверок и набора CASES); приёмка F неизменна: после реализации 234 `--repo <собранная-установка>` → rc 0.",
         "ПЕРЕСЕЧЕНИЕ implementer: fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh — 041 architect-зона (батарея гигиены): новый профиль четырёх классов для новой двери; раннее покрытие классов — клетки g01–g06 батареи 140 (замер этой пачки)."
       ]
     },
@@ -1123,30 +1124,46 @@
   "nositeli": {
     "model/ci.yml": "0af6a6b64794de7e02c5e17c7d532d8fa22b7e5fce51b803a46439e6637cb269",
     "model/config/judges-policy.json": "ec9523de01438182ddb5b37a482e93248859ddcc0293d03bee051fb0d91c452f",
-    "model/harness.project.json": "2f27139740ad416375f0360f3f536218b31001c7aca64b1293ae758b2d5319c4",
-    "model/judges_policy.py": "f7bbe74e7a5ffd9931daa537e3ceb2fa1057ebada7d4f22615b6e6d5c95da3dc",
-    "model/registry/harness-project.json": "fbcfe0f448b5fecbd7bcf9c15a6c6560c5efe6ce4a34f4f92ca80946ea1dae16",
+    "model/context.py": "2f9d6bf4ab8b33ba5b9db444865a912f4b0151de0bf73a9f4509eaad53063edc",
+    "model/harness.project.json": "c1e084cb682b84878b1ad593818df16d092dfee4f53ba0ad2b492a220d2a8d14",
+    "model/judges_policy.py": "75ac6ea4e8732df5104cc93991af8d926f560052155f2368783afa3c1f97dee8",
+    "model/registry/harness-project.json": "5113c5b50dfad0b3d2ca1f40b68eecbf7ac5e7a38a5cf4deb1a14cb07ced798e",
     "model/roles/adversary.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
     "model/roles/architect.md": "0efd78489d3135ff38f4d47a12e3e4befcd60aaa40fc324b53ebc1889798484f",
     "model/roles/critic.md": "ecb6f98321d3398134df934c78195558be2a4c3b1ccf24d202b86369ba660d2c",
     "model/roles/orchestrator.md": "79b95f36de6b4777c2b63c551548e4926c43babc2e144e8b3aae66eec6fd0891",
     "model/roles/reviewer.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
-    "model/scripts/judges_policy.py": "0f239db63a808c92c18fb0ad021d4b93610e1a00916cea7c91cd1293cc0fc997",
+    "model/scripts/judges_policy.py": "32a1b0ab0e8f91ea59c6c43da2d1f773485a183f2f819aa9564391a68aec12cd",
     "model/scripts/pre_judge.sh": "31220c3f3ad5cd4ef2d5d478def25cc1f42857ca58f9def746678ce88c275697",
     "model/scripts/profile_resolver.sh": "caaea5efe1d8b3264a0a32cf5ca62c30ba6553ae0798f2f69b01e99ebacf4781",
-    "model/scripts/zamok_predmeta.sh": "9073eb056cc7dace15caabdee6fd2baafa6651799c8f66ba18476a13cbc30230",
-    "stabs/bad-is-missing/scripts/judges_policy.py": "3e8bc3304cbe232d0c02f39ac2e4a4fbddaf2d5eca5348a0b2e94f39756c8167",
-    "stabs/env-counts-as-court/scripts/zamok_predmeta.sh": "cfebf1b41db7dd454017ddb26138e45fcc1f40f49675e070a551659e9ec6047c",
-    "stabs/env-is-interruption/scripts/zamok_predmeta.sh": "4f31e8321cf9647a44518e854e24c550f7d56b183a48ba924cd092dec9422927",
-    "stabs/env-opens-reviewer/scripts/zamok_predmeta.sh": "7619bff194bb390504517748770788eab289c46170e6e06c3bf04cfa061f9df7",
-    "stabs/g4-freeze-skips-open/scripts/judges_policy.py": "72e36a74713fa757c631f60f37739e6460cad105f26d43972cd768875b03ecee",
-    "stabs/g4-no-account/scripts/judges_policy.py": "0a57ea4a56592f664a0afc62a0b5a5d9e6224abe6a181292ea621fe77fc06011",
-    "stabs/g4-no-arbiter/scripts/judges_policy.py": "d656d8f4ab417377a55925e86c89e2535781bd09fe9252a277e0da33297a97e0",
-    "stabs/g4-refuses-freeze/scripts/judges_policy.py": "e4263f67d0814aeda259b541e44a669822687747d40b1fff5e185b8648c09aa4",
-    "stabs/g4-refuses-spawn/scripts/zamok_predmeta.sh": "72c2335f5d73507cd3584c32fec2849d8490ecbc89351facdd90ba0b11e0cfb2",
-    "stabs/hook-launch-policy-invalid/scripts/judges_policy.py": "509d56a025463dfa85a2512e62a0099e8c8a3b7857b89417aa3e00716282f256",
-    "stabs/ignore-exhaustion-action/scripts/judges_policy.py": "6cf52218aa35740efeef07a3bc32a8585fe2a8e0ec24e40be05307cbf7f23fd9",
-    "stabs/ignore-scope/scripts/judges_policy.py": "56b9ed55bea1a8f76b00c1603b07ea775301c09bb516d67d73a9f5ef939d7cbd",
+    "model/scripts/zamok_predmeta.sh": "f290ddb81c9658442a226dae95d8235fc21740c042429eac1969ae8184ff2d75",
+    "stabs/bad-is-missing/scripts/judges_policy.py": "4b1410b0aa53f78f14c5c88f907c79a5d3af2ea8f5f6556c96f11725ec730ec6",
+    "stabs/context-no-foreign-parent/context.py": "8881682a2c3127f0d6335408b873458aa965c22209e459a52b82340a41a32a2a",
+    "stabs/context-one-way-parent/context.py": "5eabf5974f1794a109c07ffbe575ca73f7ac5a22194259490a2eb5aa73303078",
+    "stabs/context-skips-same-role/context.py": "dd8d888a67af5c3be20b9f748320f8a85256f4e239e1011f9a304e0608d4bf29",
+    "stabs/context-word-role-only/context.py": "fb9262945690353ba8a288e8fc9caa78409431f56d1b7f56f87545aca587afb4",
+    "stabs/env-counts-as-court/scripts/zamok_predmeta.sh": "ef31304dd7da31ac56a241b37b568f7c357d934929872258dc60fb0bc11ead7a",
+    "stabs/env-is-interruption/scripts/zamok_predmeta.sh": "40a0e69ca13ac11a9107fb22585abff45cba567fde14b8ee954a3258d71a5cb2",
+    "stabs/env-opens-reviewer/scripts/zamok_predmeta.sh": "5d6067b33ea44e68a68129719409238f8acee8b1813ea13e4eb18c77ffc10522",
+    "stabs/g4-freeze-skips-open/scripts/judges_policy.py": "15aee2ee70039e6c944cf5018f26a3c2e645e9b44a092d960e763c0afd89b5e2",
+    "stabs/g4-no-account/scripts/judges_policy.py": "38301217afbb8fcf76b7cb5c9b5061298c9a461ba8a7b8605490e6644ae91544",
+    "stabs/g4-no-arbiter/scripts/judges_policy.py": "63de9d94db0d1e611880e9008c5fbf33feaf10be0d2c4211db2fcb96cf936d5b",
+    "stabs/g4-refuses-freeze/scripts/judges_policy.py": "96f6d587f933cbda726b70396da10f9d8970fc63a33293362e8e7af56bc3eb26",
+    "stabs/g4-refuses-spawn/scripts/zamok_predmeta.sh": "4e1fa4db28db3e6955c427419136be309615c326d321c8919b82f694921ec552",
+    "stabs/grant-as-d11/scripts/zamok_predmeta.sh": "9073eb056cc7dace15caabdee6fd2baafa6651799c8f66ba18476a13cbc30230",
+    "stabs/grant-content-bypass/scripts/judges_policy.py": "b6dd97e9bfc2eedd6e359b78f23b23fcbd242d527570742cc79fb8a908489ac4",
+    "stabs/grant-extra-field-accepted/scripts/judges_policy.py": "9d4655e8ddb679e286d7d7ae829d1e582f34657ddfc6a53c2a5ff73fb6576097",
+    "stabs/grant-ignore-address/scripts/judges_policy.py": "4d89fc1a0a46c57f259a85d09bf81f79777fa1a79f478489404007a7bfe4534f",
+    "stabs/grant-ignored/scripts/judges_policy.py": "8982a295358c13b67e75cc4ad0df83727dbdfc5c6040dab1dc2e9a086f78418a",
+    "stabs/grant-no-intent/scripts/judges_policy.py": "4f670f972e3432af0273ee412a1c8c190715e281b0b813d74f335f35490cc949",
+    "stabs/grant-no-kind/scripts/judges_policy.py": "fd5711b0a942b936cb68e5d3eec97a2369dde7edb58136c3e7a4649c711edf52",
+    "stabs/grant-reusable/scripts/judges_policy.py": "5e0792f7d481b06dd8903ee85e2b1b6364b7dd9a11c4f73ad928a2818293b285",
+    "stabs/grant-rewrite-history/scripts/judges_policy.py": "1770827ed4abcdbc01c50ee0ff7ae0e1bed08d8ddbb8895c34d0352903be1a33",
+    "stabs/grant-trust-ledger/scripts/judges_policy.py": "3b3b02f5140fea1fafc81e00fd41a6d2dee5303fa10b3dfe8a1cfaa86bf3741e",
+    "stabs/grant-trust-unpublished/scripts/judges_policy.py": "be4be6ac06f0c42b15e62dfa9f36a365cf8ded0358d8a65e3d104f00c1b66e8b",
+    "stabs/hook-launch-policy-invalid/scripts/judges_policy.py": "6b79e388d04f244db3bb72d5d1ebfd6ee18590a05117f0c992a248d55012e7d2",
+    "stabs/ignore-exhaustion-action/scripts/judges_policy.py": "c3b1bc213a0fcad5a2fab863bc8d371485036eb821c7e13af0d978c88b5b1895",
+    "stabs/ignore-scope/scripts/judges_policy.py": "8b9ea145f25305a1e510bd056e52c87d5f7fb33cf3266cb1cc0eca87ddba7604",
     "stabs/norm-Г-1-orchestrator/roles/orchestrator.md": "bb1e7ea31f318366f71c6005fe80a1636d8c740ace312dbee5fb2bca5ccff4bc",
     "stabs/norm-Г-2-adversary/roles/adversary.md": "7cc16f7afd315bce2574a12c9461e4d2b539d88a8b88575d4c0a2870e7545ebe",
     "stabs/norm-Г-2-critic/roles/critic.md": "87674d4532eaf1cbf1ef8998559aecc0901d8d23942880ef5a4c66ea713d3159",
@@ -1160,22 +1177,22 @@
     "stabs/norm-Г-7-orchestrator/roles/orchestrator.md": "d0ebd159c8bc5fe7d4e6ae40c3305dc14eceacdba5e194cc77aa94da90cf3c01",
     "stabs/norm-Г-8-critic/roles/critic.md": "8b60137436be0887791451a650a5891c856ca8a3d2ceebcd3d79013290faeef1",
     "stabs/norm-Г-9-orchestrator/roles/orchestrator.md": "caa520b13b158b8691aa3c960c70b902a4ce230b2a79298940b38d0402b72ce2",
-    "stabs/one-not-two/scripts/judges_policy.py": "e833df59c13936e8b72fedb7902a0fc5a5db21cc05e92ba75bb58ec3d20beff1",
-    "stabs/phase-counts-technical/scripts/judges_policy.py": "976d0197ec21913892b863718f05b3eaeb5cabd63e35d3bf446eb3e54ab35a4c",
-    "stabs/phase-ignores-role/scripts/judges_policy.py": "3141e2ef36439ddea79db90d6ef514f3d748d8e6a81d10e4e2f5b95818f180f8",
-    "stabs/phase-no-limit/scripts/judges_policy.py": "f37d6e5c04693acaa7f418da770ebd43a1c614eda320052a7776375873ceffbd",
-    "stabs/phase-off-by-one/scripts/judges_policy.py": "3bb479abea7a2ce571caea4670dbd3f7b5f2e73035e8315c799d436ea989d5d5",
-    "stabs/phase-resets-on-object/scripts/judges_policy.py": "2d880f9400d441933b59ef917cb620f654ce8a43d7074dee5c4daf193b8693b6",
-    "stabs/release-oldest/scripts/judges_policy.py": "72a2c6442a40299d4c224ab405294601aaef6039cdf7fd392536223e5e9280e9",
+    "stabs/one-not-two/scripts/judges_policy.py": "fda0b4b2b5f4dd70207530ef6620efab36940a2401878dd74271b5868be5a44b",
+    "stabs/phase-counts-technical/scripts/judges_policy.py": "b52f0447878c123f733453446f42f2823ccfaa6b6490a1df29fafb3d92a6c3c0",
+    "stabs/phase-ignores-role/scripts/judges_policy.py": "e49b69798b1e2c58295aed9d2cd53d03f49fb20c4a4aef897cbe156e7f7d4c99",
+    "stabs/phase-no-limit/scripts/judges_policy.py": "27434abcbe4eab15243e884583abe48b481b2b3b5b03d009d9b13db6552e92d5",
+    "stabs/phase-off-by-one/scripts/judges_policy.py": "d6803f05fd1e12f1eee2576cd05d2d5071f63f5960ecedb6d82620f4f7188a73",
+    "stabs/phase-resets-on-object/scripts/judges_policy.py": "706e071262c851d1a0b7537bdd4fc12ca2b7ac5bba3c9f9764f751d8cd364d1e",
+    "stabs/release-oldest/scripts/judges_policy.py": "69fd06e8a0f0bc5c321aa6db1ceb569c8ea4d5cb1b326ce6f36b46a6e5832849",
     "stabs/remove-exhaustion-enum/config/judges-policy.json": "9f49eac592ac9ab2ad8b9a011ac8856374bcddb4511c4319fa88800cdfd55ad8",
-    "stabs/retry-counts-substantive/scripts/judges_policy.py": "976d0197ec21913892b863718f05b3eaeb5cabd63e35d3bf446eb3e54ab35a4c",
-    "stabs/retry-renames-position/scripts/zamok_predmeta.sh": "a0cf6b88b7ad0ec7f374a9632516c176774753af29df77304b1c899197f6927e",
-    "stabs/retry-without-start/scripts/zamok_predmeta.sh": "40461b6ef9d40d435285b895f04b181a65b3a880abf5fd985691fa0ff6db3101",
-    "stabs/skip-branch/scripts/judges_policy.py": "cfac01d53aff0fa28335670c3a4bfefbfd793eb12758a4d5a95342a334f7d00c",
-    "stabs/skip-hook/scripts/judges_policy.py": "b2a38a0a66f54e565dc9cd80613623253e1b1938e39463bfb8617be291ad20d8",
-    "stabs/skip-object/scripts/judges_policy.py": "64c8acb2ee59c972f939b6c4d7dede2b79ae7da01ee1ce99b4d3d6df546b4cc5",
-    "stabs/station-policy-absent/harness.project.json": "caf6faac1b668e2facc75e45f092b34caddd5cb1f9a2814f347265d89178613b",
-    "stabs/unlimited-retries/scripts/judges_policy.py": "11d88a9001754de282517755a8a6a25de824f959c2bbffad03d53b71e4042bcc"
+    "stabs/retry-counts-substantive/scripts/judges_policy.py": "b52f0447878c123f733453446f42f2823ccfaa6b6490a1df29fafb3d92a6c3c0",
+    "stabs/retry-renames-position/scripts/zamok_predmeta.sh": "15a4c62fa3b6a8e6f1f6159653b237961071414c216ca5dae2963e2e9445e43b",
+    "stabs/retry-without-start/scripts/zamok_predmeta.sh": "63b0e8ccd3cf3b812336984d4e8a2820b3f9c40db268f8cb2da31905c6ba7057",
+    "stabs/skip-branch/scripts/judges_policy.py": "96d4bb65919f5e4ceedbdc7a51e91fdc9955fcdf2aedac56686d2dbe8ab1977a",
+    "stabs/skip-hook/scripts/judges_policy.py": "27e084370e12824e5aee3093f3c8d034e4cac2b596055f7b883fa1cb0f6cfcff",
+    "stabs/skip-object/scripts/judges_policy.py": "42be1bce9e5a8164b652dbc8ba34268708664d209742309d284602f701edd826",
+    "stabs/station-policy-absent/harness.project.json": "df5c89df776d3604ca93df207eebec61d21909032242c55b401ff722eef5962e",
+    "stabs/unlimited-retries/scripts/judges_policy.py": "17432b739a97d156d1e5b7c757140a9f70a18ff1263a3d21382bb3985d8936ab"
   },
   "stab_vhod": {
     "env-counts-as-court": [
@@ -1275,6 +1292,58 @@
     "hook-launch-policy-invalid": [
       "setup-hook-missing",
       "setup-hook-not-executable"
+    ],
+    "grant-ignored": [
+      "grant-interruption",
+      "grant-environment",
+      "grant-stop"
+    ],
+    "grant-reusable": [
+      "grant-second-use",
+      "grant-replayed-row"
+    ],
+    "grant-ignore-address": [
+      "grant-other-repo",
+      "grant-other-subject",
+      "grant-other-role",
+      "grant-other-object"
+    ],
+    "grant-trust-unpublished": [
+      "grant-unpublished"
+    ],
+    "grant-trust-ledger": [
+      "grant-forged-message",
+      "grant-owner-mismatch"
+    ],
+    "grant-no-intent": [
+      "grant-malformed"
+    ],
+    "grant-content-bypass": [
+      "grant-content-limit"
+    ],
+    "grant-no-kind": [
+      "grant-ordinary-sanction"
+    ],
+    "grant-as-d11": [
+      "grant-content-repeat"
+    ],
+    "grant-rewrite-history": [
+      "grant-interruption"
+    ],
+    "grant-extra-field-accepted": [
+      "grant-extra-field"
+    ],
+    "context-skips-same-role": [
+      "context-same-role"
+    ],
+    "context-word-role-only": [
+      "context-hyphen-role"
+    ],
+    "context-one-way-parent": [
+      "context-own-parent"
+    ],
+    "context-no-foreign-parent": [
+      "context-foreign-parent"
     ],
     "norm-Г-2-critic": [
       "norm-Г-2-critic"

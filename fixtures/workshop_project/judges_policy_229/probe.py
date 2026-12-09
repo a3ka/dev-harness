@@ -24,6 +24,8 @@ from catalog import MERGED, inventory
 from build import MUTATIONS
 from phase_cells import PHASE_CASES, INVALID, phase_case
 from own_cells import OWN_CASES, own_case
+from grant_cells import GRANT_CASES, grant_case
+from context_cells import CONTEXT_CASES, context_case
 DATA = json.loads((HERE / 'policy.json').read_bytes())
 
 spec = importlib.util.spec_from_file_location('old140', ROOT / 'fixtures/workshop_project/odin_agent_140/probe.py')
@@ -302,11 +304,17 @@ NORMS = {f'norm-{g}-{Path(path).stem}': (path, line)
          for path, rules in DATA['norms'].items() for g, line in rules.items()}
 CASES = (*LOCK_CASES, *SETUP_CASES, *PHASE_CASES, *('grammar-' + x for x in INPUTS),
          'grammar-GRAMMATIKA_IMENI', 'grammar-GRAMMATIKA_SUBEKTA', 'code-budget', *NORMS)
-CASES += (*OWN_CASES, 'station-policy')
+CASES += (*OWN_CASES, 'station-policy', *GRANT_CASES, *CONTEXT_CASES)
 
 
 def cell(source, name):
     try:
+        if name in CONTEXT_CASES:
+            context_case(sys.modules[__name__], source, name)
+            return None
+        if name in GRANT_CASES:
+            grant_case(sys.modules[__name__], source, name)
+            return None
         if name in OWN_CASES:
             own_case(sys.modules[__name__], source, name)
             return None
