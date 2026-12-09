@@ -12,7 +12,6 @@
 зоне architect семьи 198 (probe.py, stabs/, matrix_reestra_198.sh) и текст
 контракта v+1 по РАЗРЕШИЛ-ВЛАДЕЛЕЦ R-0841.
 
-ПРЕДЫДУЩИЙ ВЕРДИКТ: verdicts/review/contracts-198-impl-v1.md
 
 Воспроизведение отказа ДО правки (одноразовая копия, все судьи → @glm):
 `--model` умирает трейсбеком `IndexError: list index out of range` в
@@ -39,7 +38,6 @@ c_door_verdict_foreign_fb (probe.py:629 v3 — выбор «чужой» из pr
 - Stabs · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs · 0 · 0
 - Repo · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --repo . · 0 · 0
 - Matrix · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/matrix_reestra_198.sh · 0 · 0
-- Shellcheck-matrix · bash scripts/validate_std.sh bash fixtures/workshop_project/modeli_tolko_v_reestre_198/matrix_reestra_198.sh · 0 · 0
 - Spec-ready · bash scripts/check_spec_ready.sh . contracts/198-modeli-tolko-v-reestre.md · 0 · 0
 - Provodka-grammar · bash scripts/check_provodka.sh --grammar . contracts/198-modeli-tolko-v-reestre.md · 0 · 0
 
@@ -66,5 +64,6 @@ c_door_verdict_foreign_fb (probe.py:629 v3 — выбор «чужой» из pr
 ## Дельта
 
 - К-08 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs · 0 · 0
-- К-09/К-14 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model · 0 · 0
+- К-14 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs · 0 · 0
 - К-07 · канон/инструмент · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/matrix_reestra_198.sh · 0 · 0
