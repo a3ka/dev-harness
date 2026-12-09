@@ -1222,11 +1222,14 @@ krugov_suda() {  # <NNN> <rol> <object> → число кругов
 # ПОЛНЫМ адресом (repoId, subjectId, rol, object), равными событию (замкнутые
 # алфавиты: rol из JUDGES, object 40-hex, subjectId [0-9]{3}); сравнение
 # литеральное jq-фильтром, склеек из чужого текста нет; SLOVO (лимит группы)
-# санкцией повтора не является.
+# санкцией повтора не является. Типизированная техническая SANKCIJA
+# kind=tekhnicheskij-dopusk (229 v3) санкцией повтора тоже НЕ является:
+# она снимает только технический отказ Г-3 в учёте (judges_policy.py) и
+# содержательного круга по этому OBJECT не открывает.
 sankcija_ucheta() {  # <NNN> <rol> <object> → 0 санкция есть | 1 нет
   jq -se --arg r "$REPO_ID" --arg n "$1" --arg roli "$2" --arg o "$3" \
     'any(.[]; .t == "SANKCIJA" and .repoId == $r and .subjectId == $n
-              and .rol == $roli and .object == $o)' \
+              and .rol == $roli and .object == $o and .kind != "tekhnicheskij-dopusk")' \
     "$LEDGER" >/dev/null 2>&1
 }
 # [D16 slovo] СЛОВО владельца — строка SLOVO в учёте (санкция сверх лимита).
