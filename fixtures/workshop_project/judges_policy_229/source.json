@@ -1124,6 +1124,7 @@
   "nositeli": {
     "model/ci.yml": "0af6a6b64794de7e02c5e17c7d532d8fa22b7e5fce51b803a46439e6637cb269",
     "model/config/judges-policy.json": "ec9523de01438182ddb5b37a482e93248859ddcc0293d03bee051fb0d91c452f",
+    "model/context.py": "2f9d6bf4ab8b33ba5b9db444865a912f4b0151de0bf73a9f4509eaad53063edc",
     "model/harness.project.json": "c1e084cb682b84878b1ad593818df16d092dfee4f53ba0ad2b492a220d2a8d14",
     "model/judges_policy.py": "75ac6ea4e8732df5104cc93991af8d926f560052155f2368783afa3c1f97dee8",
     "model/registry/harness-project.json": "5113c5b50dfad0b3d2ca1f40b68eecbf7ac5e7a38a5cf4deb1a14cb07ced798e",
@@ -1137,6 +1138,10 @@
     "model/scripts/profile_resolver.sh": "caaea5efe1d8b3264a0a32cf5ca62c30ba6553ae0798f2f69b01e99ebacf4781",
     "model/scripts/zamok_predmeta.sh": "f290ddb81c9658442a226dae95d8235fc21740c042429eac1969ae8184ff2d75",
     "stabs/bad-is-missing/scripts/judges_policy.py": "4b1410b0aa53f78f14c5c88f907c79a5d3af2ea8f5f6556c96f11725ec730ec6",
+    "stabs/context-no-foreign-parent/context.py": "8881682a2c3127f0d6335408b873458aa965c22209e459a52b82340a41a32a2a",
+    "stabs/context-one-way-parent/context.py": "5eabf5974f1794a109c07ffbe575ca73f7ac5a22194259490a2eb5aa73303078",
+    "stabs/context-skips-same-role/context.py": "dd8d888a67af5c3be20b9f748320f8a85256f4e239e1011f9a304e0608d4bf29",
+    "stabs/context-word-role-only/context.py": "fb9262945690353ba8a288e8fc9caa78409431f56d1b7f56f87545aca587afb4",
     "stabs/env-counts-as-court/scripts/zamok_predmeta.sh": "ef31304dd7da31ac56a241b37b568f7c357d934929872258dc60fb0bc11ead7a",
     "stabs/env-is-interruption/scripts/zamok_predmeta.sh": "40a0e69ca13ac11a9107fb22585abff45cba567fde14b8ee954a3258d71a5cb2",
     "stabs/env-opens-reviewer/scripts/zamok_predmeta.sh": "5d6067b33ea44e68a68129719409238f8acee8b1813ea13e4eb18c77ffc10522",
@@ -1147,6 +1152,7 @@
     "stabs/g4-refuses-spawn/scripts/zamok_predmeta.sh": "4e1fa4db28db3e6955c427419136be309615c326d321c8919b82f694921ec552",
     "stabs/grant-as-d11/scripts/zamok_predmeta.sh": "9073eb056cc7dace15caabdee6fd2baafa6651799c8f66ba18476a13cbc30230",
     "stabs/grant-content-bypass/scripts/judges_policy.py": "b6dd97e9bfc2eedd6e359b78f23b23fcbd242d527570742cc79fb8a908489ac4",
+    "stabs/grant-extra-field-accepted/scripts/judges_policy.py": "9d4655e8ddb679e286d7d7ae829d1e582f34657ddfc6a53c2a5ff73fb6576097",
     "stabs/grant-ignore-address/scripts/judges_policy.py": "4d89fc1a0a46c57f259a85d09bf81f79777fa1a79f478489404007a7bfe4534f",
     "stabs/grant-ignored/scripts/judges_policy.py": "8982a295358c13b67e75cc4ad0df83727dbdfc5c6040dab1dc2e9a086f78418a",
     "stabs/grant-no-intent/scripts/judges_policy.py": "4f670f972e3432af0273ee412a1c8c190715e281b0b813d74f335f35490cc949",
@@ -1306,7 +1312,8 @@
       "grant-unpublished"
     ],
     "grant-trust-ledger": [
-      "grant-forged-message"
+      "grant-forged-message",
+      "grant-owner-mismatch"
     ],
     "grant-no-intent": [
       "grant-malformed"
@@ -1322,6 +1329,21 @@
     ],
     "grant-rewrite-history": [
       "grant-interruption"
+    ],
+    "grant-extra-field-accepted": [
+      "grant-extra-field"
+    ],
+    "context-skips-same-role": [
+      "context-same-role"
+    ],
+    "context-word-role-only": [
+      "context-hyphen-role"
+    ],
+    "context-one-way-parent": [
+      "context-own-parent"
+    ],
+    "context-no-foreign-parent": [
+      "context-foreign-parent"
     ],
     "norm-Г-2-critic": [
       "norm-Г-2-critic"

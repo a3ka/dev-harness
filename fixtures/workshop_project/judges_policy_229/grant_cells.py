@@ -3,8 +3,10 @@
 Owner intent is a publication prerequisite, not inferred from a Git author.
 Literal observations are captured before invoking the candidate.
 """
+import copy
 import json
 from pathlib import Path
+import shutil
 import tempfile
 
 GRANT_CASES = (
@@ -13,6 +15,7 @@ GRANT_CASES = (
     'grant-other-repo', 'grant-other-subject', 'grant-other-role', 'grant-other-object',
     'grant-missing', 'grant-malformed', 'grant-unpublished', 'grant-forged-message',
     'grant-ordinary-sanction', 'grant-content-limit', 'grant-content-repeat',
+    'grant-extra-field', 'grant-owner-mismatch',
 )
 
 
@@ -45,7 +48,30 @@ def authorization(p, m, obj, name, bare):
                          cid + ':refs/heads/main']), 0)
         p.command(m.git(['fetch', '-q', 'origin', 'main:refs/remotes/origin/main']), 0)
     record = dict(payload, authorization=cid)
+    if name == 'grant-extra-field':
+        record['unexpected'] = True
+    elif name == 'grant-owner-mismatch':
+        record['ownerDecision'] = 'R-0781/V-0340'
     return record
+
+
+def future_door_control(p, door, m, obj, before):
+    """Two copies of the same Git world, not a second accounting-only probe."""
+    with tempfile.TemporaryDirectory(prefix='jp229-twin-', dir=p.old.GIT_ENV['TMPDIR']) as tmp:
+        shutil.copytree(m.root, tmp, dirs_exist_ok=True)
+        twin = copy.copy(m)
+        twin.root = Path(tmp)
+        for attr in ('sost', 'zhurnaly', 'repo', 'ledger'):
+            setattr(twin, attr, twin.root / getattr(m, attr).relative_to(m.root))
+        p.command(twin.git(['remote', 'set-url', 'origin',
+                            str(twin.root / 'remote/dev-harness.git')]), 0)
+        p.check(twin.ledger.read_bytes() == before, 'GRANT_TWIN_INITIAL_HISTORY')
+        result = p.old.sudit(door, twin, p.attempt(twin, 'critic', 'Extra229', obj))
+        p.command(result, 0)
+        p.check(twin.ledger.read_bytes().startswith(before), 'GRANT_TWIN_REWROTE_HISTORY')
+        rows = [json.loads(line) for line in twin.ledger.read_bytes()[len(before):].splitlines()]
+        p.check(len(rows) == 1 and rows[0].get('t') == 'START', 'GRANT_TWIN_START')
+        return result, [{key: value for key, value in row.items() if key != 'at'} for row in rows]
 
 
 def grant_case(p, source, name):
@@ -71,6 +97,7 @@ def grant_case(p, source, name):
                            'grant-second-use', 'grant-replayed-row', 'grant-future-refs')
         door = source / 'scripts/zamok_predmeta.sh'
         observations = []
+        baseline = future_door_control(p, door, m, obj, before) if name == 'grant-future-refs' else None
         if allowed:
             argv = ['python3', str(source / 'scripts/judges_policy.py'), 'accounting',
                     '--repo', str(m.repo), '--ledger', str(m.ledger), '--repo-id', 'dev-harness',
@@ -108,6 +135,14 @@ def grant_case(p, source, name):
                 and rows[0].get('repoId') == 'dev-harness' and rows[0].get('subjectId') == '141'
                 and rows[0].get('rol') == 'critic' and rows[0].get('object') == obj,
                 'GRANT_OWN_START_MISSING ' + repr(rows))
+        if baseline is not None:
+            baseline_result, baseline_rows = baseline
+            p.check((result.returncode, result.stdout, result.stderr) ==
+                    (baseline_result.returncode, baseline_result.stdout, baseline_result.stderr),
+                    'GRANT_FUTURE_DOOR_RESULT_CHANGED')
+            p.check([{key: value for key, value in row.items() if key != 'at'} for row in rows]
+                    == baseline_rows, 'GRANT_FUTURE_DOOR_EFFECT_CHANGED')
+            print('GRANT229 future door before/after: identical rc/output/START; timestamps excluded')
         # Release through the actual public door; the next attempt must fail even
         # if the extra attempt ended technically or a grant row is replayed.
         m.zhurnal('Extra229', sdal=True)

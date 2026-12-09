@@ -211,7 +211,7 @@ MUTATIONS.update({
         ['grant-unpublished']),
     'grant-trust-ledger': (
         'scripts/judges_policy.py', 'if message.splitlines().count(canonical) == 1:',
-        'if True:', ['grant-forged-message']),
+        'if True:', ['grant-forged-message', 'grant-owner-mismatch']),
     'grant-no-intent': (
         'scripts/judges_policy.py',
         "if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):",
@@ -232,6 +232,22 @@ MUTATIONS.update({
         'scripts/judges_policy.py', '    return granted\n',
         "    if granted:\n        Path(args.ledger).write_bytes(b'')\n    return granted\n",
         ['grant-interruption']),
+    'grant-extra-field-accepted': (
+        'scripts/judges_policy.py', 'if row != expected:', 'if False:',
+        ['grant-extra-field']),
+    'context-skips-same-role': (
+        'context.py', 'if any(overlaps(path, other) for author, other in foreign)',
+        'if any(overlaps(path, other) and role != author for author, other in foreign)',
+        ['context-same-role']),
+    'context-word-role-only': (
+        'context.py', "ROLE = r'[A-Za-z0-9_-]+'", "ROLE = r'\\w+'",
+        ['context-hyphen-role']),
+    'context-one-way-parent': (
+        'context.py', " or other.startswith(path + '/')", '',
+        ['context-own-parent']),
+    'context-no-foreign-parent': (
+        'context.py', " or path.startswith(other + '/')", '',
+        ['context-foreign-parent']),
 })
 for _path, _rules in DATA['norms'].items():
     for _g, _line in _rules.items():
@@ -245,6 +261,7 @@ def build():
     helper = one(helper, "    from jsonschema import Draft202012Validator\n",
                  "    if value == 'station':\n        value = load_config()['defaults']\n    from jsonschema import Draft202012Validator\n")
     put(model / 'scripts/judges_policy.py', helper)
+    put(model / 'context.py', (HERE / 'context.py').read_text())
     put(model / 'config/judges-policy.json', json.dumps(DATA, ensure_ascii=False, indent=2) + '\n')
     station = json.loads((ROOT / 'harness.project.json').read_bytes())
     station.pop('contextPack', None)
