@@ -1,6 +1,6 @@
 {
   "base": "0217bfc6a1c922a98ae27b4216284aa7677f2f63",
-  "kletki": 23,
+  "kletki": 24,
   "nositeli": {
     "model/done_contract.sh": "d739a58cbfeffebed346b531d5ba78d1fba73e69702ef158d655c8ac0cc73b7a",
     "model/karta-exceptions.schema.json": "8321bb3af8d5a6272705f45455cb2343717e1c326d22ace0d55505f8eaf163ab",
@@ -11,7 +11,8 @@
     "stabs/subject-registry/done_contract.sh": "ae189a7636167d0f6f2c72a9f2334ff31ea4fe31e3198a4dc21db67288125812",
     "stabs/call-mismatch-allowed/done_contract.sh": "16621722d118e594812e87101eac0fc9226858975d059933ac029e68858d9152",
     "stabs/plain-covered/done_contract.sh": "251a3b9f776abe1efbc944b1a32aff2f1c87eeb5f904de484a54a0244b1085f0",
-    "stabs/duplicate-allowed/done_contract.sh": "d5a8cf0dd6b1b748955b15ad68f897a580822c24af05c1656db56a9ad1ef63fd"
+    "stabs/duplicate-allowed/done_contract.sh": "d5a8cf0dd6b1b748955b15ad68f897a580822c24af05c1656db56a9ad1ef63fd",
+    "stabs/duplicate-key-allowed/done_contract.sh": "49d9687b1b2cc6845d776933fce5a7d678ab95922886c62f7b3ee6ed0c56bc7c"
   },
   "stab_vhod": [
     {
@@ -49,6 +50,10 @@
     {
       "stab": "stabs/duplicate-allowed/done_contract.sh",
       "case": "duplicate-blob-review"
+    },
+    {
+      "stab": "stabs/duplicate-key-allowed/done_contract.sh",
+      "case": "duplicate-key-registry"
     }
   ]
 }

@@ -42,6 +42,7 @@ CASES = (
     'broken-registry-review', 'incomplete-record-review', 'call-space-review',
     'call-zero-review', 'call-negative-review', 'uppercase-blob-review',
     'duplicate-blob-review', 'worktree-registry-review', 'subject-registry-review',
+    'duplicate-key-registry',
     'prefix-blob-review', 'call-mismatch-review', 'plain-marker-review',
     'other-path-record-review', 'other-subject-record-review', 'no-origin-review',
     'numeric-review', 'numeric-adversary', 'hotfix-kept-adversary',
@@ -172,6 +173,11 @@ def make_world(work, case):
         registry = '{"version": 1, "exceptions": []}\n'
     elif case == 'broken-registry-review':
         registry = '{\n'
+    elif case == 'duplicate-key-registry':
+        # Один повтор верхнеуровневого ключа при валидной адресной записи:
+        # JSON Schema видит последнее значение, повторы судит отдельный читатель.
+        registry = registry_with([hit_record]).replace(
+            '"version": 1,', '"version": 1, "version": 1,', 1)
     elif case in ('incomplete-record-review', 'call-space-review', 'call-zero-review',
                   'call-negative-review', 'uppercase-blob-review', 'duplicate-blob-review',
                   'prefix-blob-review', 'call-mismatch-review', 'plain-marker-review',

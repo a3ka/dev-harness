@@ -1,57 +1,403 @@
-# 247-fix (m4540/m4543, R-0843): сырые прогоны исправительного круга — числа из вывода, не из головы.
-# Копия: /tmp/dev-harness-verify/arch247b/repo (клон wip/247/architect, база 2e1ff3547).
-# Среда каждого прогона: env -i PATH HOME=/tmp/dev-harness-verify/arch247b/home
-#   TMPDIR=/tmp/dev-harness-verify/arch247b/scratch-tmp LANG=C.UTF-8
-#   VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
-
-1. Н-39 (временная дословная копия цикла pre_critic.sh:164–203, вне репо:
-   bash /tmp/dev-harness-verify/arch247b/n39.sh contracts/247-done-nechislovye-metki-vyzova.md)
-   вывод: чисто
-   rc=0
-   (report-all вариант n39-all.sh: VSEGO 0 — однострочных и парных срабатываний нет)
-
-2. python3 -B fixtures/workshop_project/done_metki_247/build.py
-   вывод: NOSITELI 10 STABY 8 SVJAZI 9
-   (source.json переснят: kletki 23; sha256 носителей не изменились — модель и стабы байт-в-байт)
-
-3. W --catalog
-   вывод: KLETKI 23 STABY 8 SVJAZI 9 (+ список 23 клеток, последняя hotfix-kept-adversary)
-   rc=0
-
-4. W --model
-   вывод: 23 строки GREEN (hit-review/hit-adversary/numeric-review/numeric-adversary/
-   hotfix-kept-adversary RAW_RC 0; остальные 18 RAW_RC 1); последняя строка: KLETKI 23 KRASNYH 0
-   rc=0
-
-5. W --stabs
-   вывод: CONTROL 23 GREEN; 8 стабов RED каждый на своей клетке отдельным прогоном
-   (no-registry-lookup красит hit-review и hit-adversary); последняя строка:
-   STABY 8 SVJAZI 9 ZHIVYH 0
-   rc=0
-6. W --repo .
-   вывод: красными РОВНО hit-review, hit-adversary, hotfix-kept-adversary
-   (клетка регресса миграции хотфикса красна на production: нечисловая метка без механизма,
-   отказ adversary: verdicts/adversary/contracts-777-impl-7.md); 20 клеток зелёные;
-   последняя строка: KLETKI 23 KRASNYH 3
-   rc=1
-
-7. W --sintaksis
-   вывод: SINTAKSIS 11 SHELLCHECK 2
-   rc=0
-
-8. python3 -B fixtures/workshop_project/done_metki_247/context.py
-   вывод: FROZEN 223 BLOBS 223 OVERLAPS 328 DECLARED 328 MISSING 0 EXTRA 0
-   rc=0
-
-9. bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md
-   вывод: OK
-   rc=0
-
-10. bash scripts/check_provodka.sh --grammar . contracts/247-done-nechislovye-metki-vyzova.md
-    вывод: (пусто)
-    rc=0
-
-11. bash scripts/check_sdacha.sh . contracts/247-done-nechislovye-metki-vyzova.md --run
-    (SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000, env -i, СОЛО; 243.61 с)
-    вывод: СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=0)
-    rc=0
+$ bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --model
+MODEL hit-review GREEN  RAW_RC 0 
+MODEL hit-adversary GREEN  RAW_RC 0 
+MODEL miss-other-blob-review GREEN  RAW_RC 1 
+MODEL no-record-review GREEN  RAW_RC 1 
+MODEL empty-registry-review GREEN  RAW_RC 1 
+MODEL broken-registry-review GREEN  RAW_RC 1 
+MODEL incomplete-record-review GREEN  RAW_RC 1 
+MODEL call-space-review GREEN  RAW_RC 1 
+MODEL call-zero-review GREEN  RAW_RC 1 
+MODEL call-negative-review GREEN  RAW_RC 1 
+MODEL uppercase-blob-review GREEN  RAW_RC 1 
+MODEL duplicate-blob-review GREEN  RAW_RC 1 
+MODEL worktree-registry-review GREEN  RAW_RC 1 
+MODEL subject-registry-review GREEN  RAW_RC 1 
+MODEL duplicate-key-registry GREEN  RAW_RC 1 
+MODEL prefix-blob-review GREEN  RAW_RC 1 
+MODEL call-mismatch-review GREEN  RAW_RC 1 
+MODEL plain-marker-review GREEN  RAW_RC 1 
+MODEL other-path-record-review GREEN  RAW_RC 1 
+MODEL other-subject-record-review GREEN  RAW_RC 1 
+MODEL no-origin-review GREEN  RAW_RC 1 
+MODEL numeric-review GREEN  RAW_RC 0 
+MODEL numeric-adversary GREEN  RAW_RC 0 
+MODEL hotfix-kept-adversary GREEN  RAW_RC 0 
+KLETKI 24 KRASNYH 0
+RC 0
+$ bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs
+CONTROL hit-review GREEN  RAW_RC 0 
+CONTROL hit-adversary GREEN  RAW_RC 0 
+CONTROL miss-other-blob-review GREEN  RAW_RC 1 
+CONTROL no-record-review GREEN  RAW_RC 1 
+CONTROL empty-registry-review GREEN  RAW_RC 1 
+CONTROL broken-registry-review GREEN  RAW_RC 1 
+CONTROL incomplete-record-review GREEN  RAW_RC 1 
+CONTROL call-space-review GREEN  RAW_RC 1 
+CONTROL call-zero-review GREEN  RAW_RC 1 
+CONTROL call-negative-review GREEN  RAW_RC 1 
+CONTROL uppercase-blob-review GREEN  RAW_RC 1 
+CONTROL duplicate-blob-review GREEN  RAW_RC 1 
+CONTROL worktree-registry-review GREEN  RAW_RC 1 
+CONTROL subject-registry-review GREEN  RAW_RC 1 
+CONTROL duplicate-key-registry GREEN  RAW_RC 1 
+CONTROL prefix-blob-review GREEN  RAW_RC 1 
+CONTROL call-mismatch-review GREEN  RAW_RC 1 
+CONTROL plain-marker-review GREEN  RAW_RC 1 
+CONTROL other-path-record-review GREEN  RAW_RC 1 
+CONTROL other-subject-record-review GREEN  RAW_RC 1 
+CONTROL no-origin-review GREEN  RAW_RC 1 
+CONTROL numeric-review GREEN  RAW_RC 0 
+CONTROL numeric-adversary GREEN  RAW_RC 0 
+CONTROL hotfix-kept-adversary GREEN  RAW_RC 0 
+stabs/no-registry-lookup/done_contract.sh hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+stabs/no-registry-lookup/done_contract.sh hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md\n'
+stabs/prefix-match/done_contract.sh prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/case-insensitive/done_contract.sh uppercase-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/worktree-registry/done_contract.sh worktree-registry-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/subject-registry/done_contract.sh subject-registry-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-mismatch-allowed/done_contract.sh call-mismatch-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/plain-covered/done_contract.sh plain-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicate-allowed/done_contract.sh duplicate-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicate-key-allowed/done_contract.sh duplicate-key-registry RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STABY 9 SVJAZI 10 ZHIVYH 0
+RC 0
+$ bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --catalog
+KLETKI 24 STABY 9 SVJAZI 10
+hit-review
+hit-adversary
+miss-other-blob-review
+no-record-review
+empty-registry-review
+broken-registry-review
+incomplete-record-review
+call-space-review
+call-zero-review
+call-negative-review
+uppercase-blob-review
+duplicate-blob-review
+worktree-registry-review
+subject-registry-review
+duplicate-key-registry
+prefix-blob-review
+call-mismatch-review
+plain-marker-review
+other-path-record-review
+other-subject-record-review
+no-origin-review
+numeric-review
+numeric-adversary
+hotfix-kept-adversary
+RC 0
+$ bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --sintaksis
+SINTAKSIS 12 SHELLCHECK 2
+RC 0
+$ python3 -B fixtures/workshop_project/done_metki_247/context.py
+ИСТОЧНИК frozen/contracts/002/7 060b1942443f16b492a8fb62c1b996169224b03a
+ contracts/002-approval-mode-steward.md
+ИСТОЧНИК frozen/contracts/003/6 23946e6e6585bac8e8e64be97c3257a9ea09a946
+ contracts/003-skills-metta-adaptacija.md
+ИСТОЧНИК frozen/contracts/004/1 30f0a5ef3535227e07d2d2ac6e52ff295066760d
+ contracts/004-potolki-dokumentov.md
+ИСТОЧНИК frozen/contracts/005/2 ebab21d7c368a8844eb21fe8820b2d35ac6b51e7
+ contracts/005-avtonomija-proksi.md
+ИСТОЧНИК frozen/contracts/006/1 4775f8cc9210a25044574128c5c411b37d264a60
+ contracts/006-scoped-izolirovannyj-gejt.md
+ИСТОЧНИК frozen/contracts/007/1 e8ee8569afcb1b03ea6df47a244858519d6e6da6
+ contracts/007-scoped-ci-i-deflake-metering.md
+ИСТОЧНИК frozen/contracts/008/2 d1dedc8adb62383908e5d9e606aed6df08c3d519
+ contracts/008-deshevye-sudejskie-krugi.md
+ИСТОЧНИК frozen/contracts/011/3 aea7c052407001a1a764505a0ffd018d8da6b776
+ contracts/011-prijomka-sudi-i-gigiiena-rannera.md
+ИСТОЧНИК frozen/contracts/015/2 8b9def6f51270743f18c54828b26c8fdcfe8700c
+ contracts/015-jadro-avtonomnosti-nabljudenij.md
+ИСТОЧНИК frozen/contracts/016/5 f08d3bc9986684f97e71101e5c11649852b9603d
+ contracts/016-izoljacija-agenta.md
+ИСТОЧНИК frozen/contracts/020/2 c7ca4156230d81770a4f9aa0eda36e7bade454df
+ contracts/020-shardirovanie-ci-antiplatsebo.md
+ИСТОЧНИК frozen/contracts/021/2 4b23d46feab70c2679b1d1c3d27c1f95a0072b09
+ contracts/021-sud-okna-svoej-vetki.md
+ИСТОЧНИК frozen/contracts/027/3 06792d37899e82994815569d7ac0d6ff07438a24
+ contracts/027-doc-priemka.md
+ИСТОЧНИК frozen/contracts/036/4 6d37c306d1b141be116681d30d0c7af0862731a5
+ contracts/036-spec-tochnost-prefriz-gejt.md
+ИСТОЧНИК frozen/contracts/038/2 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3
+ contracts/038-provodka-done-gejt.md
+ИСТОЧНИК frozen/contracts/039/1 a2d06ea51ae20bf75f9fd1c9098143bc014550b7
+ contracts/039-check-protected-rename.md
+ИСТОЧНИК frozen/contracts/040/2 f22542399713187eef30d9033d4cacc3eb74efda
+ contracts/040-batching-git-vyzovov.md
+ИСТОЧНИК frozen/contracts/043/3 a70d6ac02d01699675927c97fe55e6374faffc27
+ contracts/043-precizionnyj-prefriz-gejt.md
+ИСТОЧНИК frozen/contracts/045/3 a70d6ac02d01699675927c97fe55e6374faffc27
+ contracts/045-pre-exchange-guard-gitw.md
+ИСТОЧНИК frozen/contracts/054/1 b78d81d5e560738b772f00b777d1058d44435b9e
+ contracts/054-profil-dva-sloja-launcher-proekta.md
+ИСТОЧНИК frozen/contracts/055/1 563db171aa8609bc6f4e9aa825de08c398d840eb
+ contracts/055-izoljacija-sostojanija-po-projectid.md
+ИСТОЧНИК frozen/contracts/057/1 939dc641863cfa22298acfd4ca3fd084f72228a2
+ contracts/057-batareja-054-chestnyj-izmeritel.md
+ИСТОЧНИК frozen/contracts/058/1 b92ca52a399932dff600cdc7bfbccef3ac0233e7
+ contracts/058-sharing-agentdb-dev-zona.md
+ИСТОЧНИК frozen/contracts/059/1 1e5ee7a4ec3e849b0bd749d1c1375b83be164480
+ contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md
+ИСТОЧНИК frozen/contracts/060/2 80b3bbbd51c9afeb6f4e584af84db292a245e872
+ contracts/060-samodostatochnost-repo-mint-reestr-boli.md
+ИСТОЧНИК frozen/contracts/062/1 09f66a12842a28e2fd5d9ae2867ecadd97b328c0
+ contracts/062-atribucija-okna-potrebitelej.md
+ИСТОЧНИК frozen/contracts/063/1 10319877ce86e34f9c39eebbff41b14df7867b9b
+ contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md
+ИСТОЧНИК frozen/contracts/070/1 602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c
+ contracts/070-github-chtenie-ro-token-v-sessiju.md
+ИСТОЧНИК frozen/contracts/071/3 5e541a6284f65cf50339640bef4622204b8dc3e5
+ contracts/071-predpolet-gitw-push-main.md
+ИСТОЧНИК frozen/contracts/072/1 bdb9893e13b7821c8750627141f60bed4c63ebc3
+ contracts/072-dver-perezapuska-sessii.md
+ИСТОЧНИК frozen/contracts/078/1 e66f75b6c591a85714f50c87800e619f2bd18901
+ contracts/078-limit-aktivnyh-kontraktov.md
+ИСТОЧНИК frozen/contracts/083/3 70f8011dee645a86512448eabd8d2589cd5712ae
+ contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md
+ИСТОЧНИК frozen/contracts/084/1 e64ad53076b9c045962ade01d3ecc80d54db1837
+ contracts/084-reestr-plana.md
+ИСТОЧНИК frozen/contracts/087/2 7c35e8b9ac2e9fb772d05a54fb07cbf06d6fd632
+ contracts/087-ci-b-klassy-izmenenij-hesh-koda.md
+ИСТОЧНИК frozen/contracts/090/2 93c604d1f2fe2be8890bc6d408e9e55070e78de9
+ contracts/090-fix-orch-peak-home-install-safe-dir.md
+ИСТОЧНИК frozen/contracts/092/1 b6daee0a0205d1e1008948e4332781dd9d10dd34
+ contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md
+ИСТОЧНИК frozen/contracts/093/4 e47816784c5a4ac2656cb4bab4d48f9b3c2411e4
+ contracts/093-granica-ispolneniya-i-postavka-ops.md
+ИСТОЧНИК frozen/contracts/094/2 e29e426050b67308e6a874dcf33cff23ad468ee6
+ contracts/094-prinyatie-i-publikatsiya-kandidata.md
+ИСТОЧНИК frozen/contracts/095/1 ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8
+ contracts/095-profil-i-vhod-agenta-contextpack.md
+ИСТОЧНИК frozen/contracts/099/1 430522cefa0350bae1ac610559a01ed0e7f17283
+ contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md
+ИСТОЧНИК frozen/contracts/100/1 dfec709dff4ca711a1edf84acf3915c308168fc1
+ contracts/100-doverennye-isklyucheniya-main-ci.md
+ИСТОЧНИК frozen/contracts/103/1 28b26c64ae94dea8ab445c90b61634bde8334e15
+ contracts/103-profilnye-puti-vmesto-harness-layout.md
+ИСТОЧНИК frozen/contracts/105/1 e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e
+ contracts/105-lanuncher-politika-proekta.md
+ИСТОЧНИК frozen/contracts/109/6 06b1424a5fc39af7a0d4dc77b1c3585a4e3bb506
+ contracts/109-cmp-bck-004-stend-evidence.md
+ИСТОЧНИК frozen/contracts/110/1 201805d77fd61ff74e6efaecfcddf5a778e53e92
+ contracts/110-done-volny.md
+ИСТОЧНИК frozen/contracts/112/2 24672c6adb0df52df18a4b2a808a12471de70d23
+ contracts/112-podklyuchenie-proekta.md
+ИСТОЧНИК frozen/contracts/113/1 45c541701e6091c2f4a25d506daef5bb98558989
+ contracts/113-bystryj-check-charter.md
+ИСТОЧНИК frozen/contracts/114/1 4d07f00035de7ef925a852f4138a69001abb0ef1
+ contracts/114-vesa-lane-ci.md
+ИСТОЧНИК frozen/contracts/140/8 c1235af79345d0536b8b029e2554914d433dbdf1
+ contracts/140-odin-agent-na-predmet.md
+ИСТОЧНИК frozen/contracts/141/3 c31903d0d774c9a8278f886c389a92e4385a0204
+ contracts/141-obryv-adb-diagnostika.md
+ИСТОЧНИК frozen/contracts/142/4 c6cb8a082bd69a2955f08e67147d61619d38a8ad
+ contracts/142-skaner-sekretov.md
+ИСТОЧНИК frozen/contracts/143/6 8c1360265adcba5def1af6bd6931993b356ab495
+ contracts/143-mob-ci-razdelenie.md
+ИСТОЧНИК frozen/contracts/145/4 282bbcd0cb392893f0b1d7a74007775c8ba9a698
+ contracts/145-faden-dvizok.md
+ИСТОЧНИК frozen/contracts/146/1 fbc23ab7e8aed5021c0ff2d633f5b2222dc4c17a
+ contracts/146-shablon-dvizhenie.md
+ИСТОЧНИК frozen/contracts/147/6 a57ba33373638fc9eac54a33ac27f76b12136315
+ contracts/147-gespraech-vhod-menu.md
+ИСТОЧНИК frozen/contracts/148/5 9dfeee43eaa74468ec8ab731f89f539504c7d1f4
+ contracts/148-vkladki-tabov.md
+ИСТОЧНИК frozen/contracts/149/2 926028aa3a457b84707e998018f94c65555d79eb
+ contracts/149-gespraech-tekst-chat.md
+ИСТОЧНИК frozen/contracts/153/1 bda15e0ee2c2adcb3e26645d56860c1f13f8954e
+ contracts/153-nul-v-puti-istochnika.md
+ИСТОЧНИК frozen/contracts/154/2 a4869ca8fe2833475f307625957050048e323241
+ contracts/154-schet-vyzovov-kritika.md
+ИСТОЧНИК frozen/contracts/157/1 bb344b215f735411b41c350fd2f7f5dbdb15d15d
+ contracts/157-spawn-guard-proektnye-sessii.md
+ИСТОЧНИК frozen/contracts/158/4 bcd5b796a1e9328ba9440b358ea1f7e0068d8fec
+ contracts/158-ekrannyj-nabor.md
+ИСТОЧНИК frozen/contracts/159/2 1a67dfb285494b9748ae548dfa1fcf9de816f9ee
+ contracts/159-pustoj-produkt-krasnyj.md
+ИСТОЧНИК frozen/contracts/163/1 81e8ff6333a4bca1767d0fe4057d0307d360d5bf
+ contracts/163-revizija-ci-mob.md
+ИСТОЧНИК frozen/contracts/166/2 8cd1a1cd6e12ee6a35c64f2d4b1ce38894c07aae
+ contracts/166-snyatie-ogranichitelya-modelej.md
+ИСТОЧНИК frozen/contracts/167/2 587b04f787339a52a51ccba31844812f853dd7b7
+ contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md
+ИСТОЧНИК frozen/contracts/168/1 0c8abd952d27931e61cc4fcd2d22407b74df7f99
+ contracts/168-izveshchenie-proektov-o-mekhanizmakh.md
+ИСТОЧНИК frozen/contracts/169/1 5d48155f2623b6f6cdc7b112fe42510c54f96b71
+ contracts/169-model-trace-put-i-project-brief.md
+ИСТОЧНИК frozen/contracts/170/1 272e756d84ed6fe71b44d6f62682c2de5d4ea761
+ contracts/170-arch-component-brief-vhod-zadanija.md
+ИСТОЧНИК frozen/contracts/171/3 56ddb28efb06e92f9f1ec77ecfef378d1de0580f
+ contracts/171-odin-klass-povtor-klassa-nahodki.md
+ИСТОЧНИК frozen/contracts/172/2 26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0
+ contracts/172-predverie-sudejskoj-provodki.md
+ИСТОЧНИК frozen/contracts/173/1 06dd41c94bd423d79ea0c1c4339c446f092baf4b
+ contracts/173-normalizaciya-imyon-modelej-sudi.md
+ИСТОЧНИК frozen/contracts/174/1 8ce8808a5f16ac1e0b47b87c04d72bfb58e0c898
+ contracts/174-models-actual-session.md
+ИСТОЧНИК frozen/contracts/175/3 0698aa18a5c70bd28380c1c99af6bd9dc2dec340
+ contracts/175-tablo-bez-demo.md
+ИСТОЧНИК frozen/contracts/177/1 3260ccdd6d45fd9270a3e51821268fa37468c8ab
+ contracts/177-zones-proektnyj-reestr.md
+ИСТОЧНИК frozen/contracts/178/1 715dd615ee768d28ab695095da22ab6318c31ba5
+ contracts/178-sigpipe-check-consumers.md
+ИСТОЧНИК frozen/contracts/181/1 ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7
+ contracts/181-remont-dverej-sdachi-done.md
+ИСТОЧНИК frozen/contracts/182/2 d7b18b463e77c5bb8c09ef31e4b613cc56b652ce
+ contracts/182-plan-posle-perezapuska.md
+ИСТОЧНИК frozen/contracts/184/1 c3812a6e1534d2755635a9823cfc4584a6945202
+ contracts/184-vneshnyaya-zamena-podkljucheniya-proekta.md
+ИСТОЧНИК frozen/contracts/185/1 b95f2abf671e7bb5c1a34a1edc83d143f80d366d
+ contracts/185-pre-judge-proektnyj-rezhim.md
+ИСТОЧНИК frozen/contracts/186/2 1b515ada88cdc7330b5be4c2b6fdf49829e90156
+ contracts/186-hranitel-arhitektury.md
+ИСТОЧНИК frozen/contracts/187/3 ac91200c8cbb46dcd4a5c5737a39857940bb348b
+ contracts/187-arhitektura-v-processe.md
+ИСТОЧНИК frozen/contracts/188/2 857d7b11dd443303441cf06fd6f773b9594372a1
+ contracts/188-roli-po-arhitekture.md
+ИСТОЧНИК frozen/contracts/189/1 b8d02f4997956bd75ecf70c9f5af1dc4fabfc278
+ contracts/189-standartnye-validatory-i-kanon.md
+ИСТОЧНИК frozen/contracts/190/1 b25edae81b4de1936f3c7f90717d7ea0f653f979
+ contracts/190-zamer-svyazki.md
+ИСТОЧНИК frozen/contracts/191/1 c3f1335a7ea99872b43705a778e67d5a6b736b6e
+ contracts/191-forma-do-kritika.md
+ИСТОЧНИК frozen/contracts/192/1 2209698f861714e562afcbd793d2688de51d1861
+ contracts/192-normy-roley-svyazki.md
+ИСТОЧНИК frozen/contracts/193/3 f059ac84873eec9580359912978fa5792b349994
+ contracts/193-svyazka-sdatochnyj-list.md
+ИСТОЧНИК frozen/contracts/195/1 464e9e4d8514dc50626c531d37b68049b812da51
+ contracts/195-potrebiteli-116-okno-pr-sliyanij.md
+ИСТОЧНИК frozen/contracts/196/1 c0ec72e343fdbfdefadb3a8b9614966aaf619999
+ contracts/196-lokalnye-artefakty-ci-stanciya.md
+ИСТОЧНИК frozen/contracts/197/4 d0ca56b83355128028c78b29b705c15d397ee93e
+ contracts/197-mob-ci-artefakty-lokalno.md
+ИСТОЧНИК frozen/contracts/198/1 c2d63cb9f78f48c311d190b3fdcb7af8598c20bb
+ contracts/198-modeli-tolko-v-reestre.md
+ИСТОЧНИК frozen/contracts/199/1 14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb
+ contracts/199-sol-v-izolyacii.md
+ИСТОЧНИК frozen/contracts/200/1 97eb6ed852f408136e95c6a7929ae9c28567dfb1
+ contracts/200-okno-zamorozki-check-contract-frozen.md
+ИСТОЧНИК frozen/contracts/201/2 6081ed201c732a15bbe61f5a59f6c36aa8c23e28
+ contracts/201-done-dver-soderzhatelnaja-sverka.md
+ИСТОЧНИК frozen/contracts/203/1 28e47b0e1d97b50ce326614b69923bb3b4563591
+ contracts/203-dver-brifa-arhitektury.md
+ИСТОЧНИК frozen/contracts/204/1 fd294feda1b08c36d08f90dd3b2d50e3f083d445
+ contracts/204-karta-vyzova-po-faze.md
+ИСТОЧНИК frozen/contracts/205/1 1873075ec47cd79a03634ca0aa4af7e78215940b
+ contracts/205-provodka-gate-profilja.md
+ИСТОЧНИК frozen/contracts/206/1 6e82cf0560b5f2a61da356903edb407be90b1259
+ contracts/206-sreda-sudji.md
+ИСТОЧНИК frozen/contracts/207/1 f3693b9d9e59ad1bbabb17ae1b36bd85d26446d7
+ contracts/207-check-zones-incr-odin-sud-okna.md
+ИСТОЧНИК frozen/contracts/208/1 03ffef9eacf1ce17482cd1448d18e410e02eb02b
+ contracts/208-zamok-object-predok.md
+ИСТОЧНИК frozen/contracts/209/1 71cf86c6fb6ae5420e04296b355b651ae3a266fb
+ contracts/209-zasev-trassy-proekta.md
+ИСТОЧНИК frozen/contracts/210/1 95aeaf386ec9b28022139d4f2ca893526cac4a25
+ contracts/210-charter-tekst-do-tega.md
+ИСТОЧНИК frozen/contracts/211/1 22ecc955c7aecca3fcd26700c6bc3299dcb881c3
+ contracts/211-d52-bootstrap-sudej.md
+ИСТОЧНИК frozen/contracts/212/1 0868aacc6dba067025f8481083c0f76c80ad4772
+ contracts/212-replace-posle-lenda.md
+ИСТОЧНИК frozen/contracts/217/2 71a4796f83236014d2261dce93bbdcb5967be018
+ contracts/217-incr-pustoe-okno.md
+ИСТОЧНИК frozen/contracts/218/1 b3333704e7c704176b56ba2fb19f082796b1d763
+ contracts/218-okno-frozen-v-pr.md
+ИСТОЧНИК frozen/contracts/219/1 37c1b897ef229cac61f1cf50697ae923a860f78b
+ contracts/219-uchetnye-puti-ci-klass.md
+ИСТОЧНИК frozen/contracts/221/1 67288e882139c2bf261ea593d903578d664f7792
+ contracts/221-mint-line-proekt.md
+ИСТОЧНИК frozen/contracts/222/1 244370cb4fd21c849bbf0396561b83cb931e73c4
+ contracts/222-sudja-ljubaja-model.md
+ИСТОЧНИК frozen/contracts/223/1 59719f4043d2eb6a11d9151bb65b98251669acc4
+ contracts/223-arch-ci-review.md
+ИСТОЧНИК frozen/contracts/224/2 6081ed201c732a15bbe61f5a59f6c36aa8c23e28
+ contracts/224-svezhest-verdikta-done.md
+ИСТОЧНИК frozen/contracts/226/2 c3a4c81fd00025c25462145dfc53791bc5f4cab6
+ contracts/226-arch-door-profile-key.md
+ИСТОЧНИК frozen/contracts/227/2 058b6ff63c38fd9210e758b38fb1d4b4251f98e8
+ contracts/227-sh5f-zashivki-otchet.md
+ИСТОЧНИК frozen/contracts/228/2 f59eb0fb06ef9db67e16167963c65e5521bb850f
+ contracts/228-sh3-owner-overrides.md
+ИСТОЧНИК frozen/contracts/229/3 cf7ed42d118ba4eec7d6edce620faf7c1e15ed7b
+ contracts/229-g1-g9-judges-policy.md
+ИСТОЧНИК frozen/contracts/231/1 6081ed201c732a15bbe61f5a59f6c36aa8c23e28
+ contracts/231-sovmestimost-doski-224.md
+ИСТОЧНИК frozen/contracts/232/1 27bdfae85bbac91feb8beebd8e1ab967a3c28c02
+ contracts/232-gramm-karta-krome.md
+ИСТОЧНИК frozen/contracts/233/1 970ad18afeea4825d7abc20309f6634fda2b8e7b
+ contracts/233-zamok-verdikt-impl-v.md
+ИСТОЧНИК frozen/contracts/234/2 75c9538a29ddd23e68e765f60cf90196e223bba6
+ contracts/234-vynos-zashityh-znachenij.md
+ИСТОЧНИК frozen/contracts/235/2 9153833f537a600600c6f6c030f6822013c81717
+ contracts/235-zakryt-spawn.md
+ИСТОЧНИК frozen/contracts/236/1 db33fc6393b1fc4d46f14b156f8418dd562188a6
+ contracts/236-okna-istorii.md
+ИСТОЧНИК frozen/contracts/238/1 3c3ac240eab294896d12ffa9c64293983ca45807
+ contracts/238-land-generated.md
+ИСТОЧНИК frozen/contracts/239/1 de3359ba620caab751c9cf0c7e917d086b642e64
+ contracts/239-kesh-karty-sudit.md
+ИСТОЧНИК frozen/contracts/241/1 0dcbf9d5f7d47bb3f897732d98d640fa1c50e0c9
+ contracts/241-sh7-b-check-zones-istorija.md
+ИСТОЧНИК frozen/contracts/242/1 c34eb94d4ac2a8173f3a2365c6b466a2ec00066f
+ contracts/242-sh7-a-check-staged-vetka.md
+ИСТОЧНИК frozen/contracts/243/1 c791773bc0d4dcaf33d9b11e142b45ce5c62a4bb
+ contracts/243-sh5a-ci-required-checks.md
+ИСТОЧНИК frozen/contracts/244/1 c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50
+ contracts/244-shm1-model-ne-zapiraet-start.md
+ИСТОЧНИК frozen/contracts/245/2 ad8b5ae4b25f4d6e7162ca2920fcae8256ec34b9
+ contracts/245-odin-klass-dyry-sessii.md
+ИСТОЧНИК frozen/contracts/992/2 aff50503e90a44bcd308e357595da1f1e07fde86
+ contracts/992-oshibka-eto-otkaz.md
+ИСТОЧНИК frozen/contracts/993/1 950dd973efb443ba56a329909cecc0671abff3ac
+ contracts/993-cmp-bck-121-validator-5-8-3.md
+ИСТОЧНИК frozen/contracts/994/1 1fe7d8f1fe449aa340a89a196322bc6ac9028b59
+ contracts/994-provodka-vneshnij-ci-guard.md
+ИСТОЧНИК frozen/contracts/995/5 ffbbc99e7fc4d6bbd390d585585d7933547508f9
+ contracts/995-cmp-mob-001-android-pilot.md
+ИСТОЧНИК frozen/contracts/996/2 d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8
+ contracts/996-rezhim-proekta-polnyj-cikl.md
+ИСТОЧНИК frozen/contracts/997/1 d67c32a458956539d8672234f9394721384de04c
+ contracts/997-orch-loop-metka-perezapuska.md
+ИСТОЧНИК frozen/contracts/998/1 c609c2ef5bc46497973402d49b0fbe0f959c802a
+ contracts/998-pravila-modelei.md
+FROZEN 223 BLOBS 223 OVERLAPS 328 DECLARED 328 MISSING 0 EXTRA 0
+RC 0
+$ bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --repo .
+REPO hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+REPO hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md\n'
+REPO miss-other-blob-review GREEN  RAW_RC 1 
+REPO no-record-review GREEN  RAW_RC 1 
+REPO empty-registry-review GREEN  RAW_RC 1 
+REPO broken-registry-review GREEN  RAW_RC 1 
+REPO incomplete-record-review GREEN  RAW_RC 1 
+REPO call-space-review GREEN  RAW_RC 1 
+REPO call-zero-review GREEN  RAW_RC 1 
+REPO call-negative-review GREEN  RAW_RC 1 
+REPO uppercase-blob-review GREEN  RAW_RC 1 
+REPO duplicate-blob-review GREEN  RAW_RC 1 
+REPO worktree-registry-review GREEN  RAW_RC 1 
+REPO subject-registry-review GREEN  RAW_RC 1 
+REPO duplicate-key-registry GREEN  RAW_RC 1 
+REPO prefix-blob-review GREEN  RAW_RC 1 
+REPO call-mismatch-review GREEN  RAW_RC 1 
+REPO plain-marker-review GREEN  RAW_RC 1 
+REPO other-path-record-review GREEN  RAW_RC 1 
+REPO other-subject-record-review GREEN  RAW_RC 1 
+REPO no-origin-review GREEN  RAW_RC 1 
+REPO numeric-review GREEN  RAW_RC 0 
+REPO numeric-adversary GREEN  RAW_RC 0 
+REPO hotfix-kept-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-7.md\n'
+KLETKI 24 KRASNYH 3
+RC 1
+$ bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md
+OK
+RC 0
+$ bash scripts/check_provodka.sh --grammar . contracts/247-done-nechislovye-metki-vyzova.md
+RC 0
+$ bash scripts/check_sdacha.sh . contracts/247-done-nechislovye-metki-vyzova.md --run
+СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=2)
+RC 0
+CENSUS dirs=9 tsv_rows=10 cells=24

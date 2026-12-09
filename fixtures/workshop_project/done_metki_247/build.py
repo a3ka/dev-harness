@@ -194,6 +194,10 @@ MUTATIONS = {
         DUP_CHECK,
         '  :  # 247 стаб: дубли blob допускаются\n',
         ['duplicate-blob-review']),
+    'duplicate-key-allowed': (
+        '  python3 - "$__file" <<\'PY_247_REGISTRY_KEYS\' >/dev/null 2>&1 || return 0\n',
+        '  : <<\'PY_247_REGISTRY_KEYS\'\n',
+        ['duplicate-key-registry']),
 }
 
 
