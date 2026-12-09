@@ -26,9 +26,12 @@ g, put, commit, run, checked = prior.g, prior.put, prior.commit, prior.run, prio
 
 NN = '777'
 TAG = f'done/contracts/{NN}/1'
-RISK_CASES = {'hit-adversary', 'numeric-adversary'}
+RISK_CASES = {'hit-adversary', 'numeric-adversary', 'hotfix-kept-adversary'}
 MARKER = 'вызов=узкий №3 (ОДИН узкий вызов)'
 MARKER_PLAIN = 'вызов=узкий №2 (проба plain)'
+# Форма хотфикса stable/16 (config/done_call_blobs.tsv): adversary impl-N,
+# метка «узкий №N …», call=N из имени; запись после миграции — без map.
+MARKER_HOTFIX = 'вызов=узкий №7 по слову владельца R-0742'
 VARIANT_TAIL = 'примечание=побайтово иной исторический текст\n'
 DATE_LINE = 'дата=2026-12-01'
 
@@ -41,13 +44,12 @@ CASES = (
     'duplicate-blob-review', 'worktree-registry-review', 'subject-registry-review',
     'prefix-blob-review', 'call-mismatch-review', 'plain-marker-review',
     'other-path-record-review', 'other-subject-record-review', 'no-origin-review',
-    'numeric-review', 'numeric-adversary',
+    'numeric-review', 'numeric-adversary', 'hotfix-kept-adversary',
 )
 
 
-def record(blobsha, call):
-    return {'blob': blobsha, 'call': call,
-            'reason': 'историческая нечисловая метка вызова 247 (синтез батареи)',
+def record(blobsha, call, reason='историческая нечисловая метка вызова 247 (синтез батареи)'):
+    return {'blob': blobsha, 'call': call, 'reason': reason,
             'author': 'fixture', 'date': '2026-12-09', 'owner_ref': 'R-9999'}
 
 
@@ -111,8 +113,11 @@ def make_world(work, case):
                           tail=VARIANT_TAIL if case == 'miss-other-blob-review' else '')
     adversary_path = ''
     if risk:
-        adversary_path = carrier('adversary', 'impl-3',
-                                 marker if case == 'hit-adversary' else 'вызов=3/9')
+        if case == 'hotfix-kept-adversary':
+            adversary_path = carrier('adversary', 'impl-7', MARKER_HOTFIX)
+        else:
+            adversary_path = carrier('adversary', 'impl-3',
+                                     marker if case == 'hit-adversary' else 'вызов=3/9')
     foreign_path = ''
     if case == 'other-subject-record-review':
         foreign_path = 'verdicts/review/contracts-778-impl-3.md'
@@ -151,10 +156,15 @@ def make_world(work, case):
         rec = {k: v for k, v in record(review_blob, '3').items() if k != 'call'}
     if case == 'plain-marker-review':
         rec = record(review_blob, '5')
-    hit_record = record(adversary_blob if case == 'hit-adversary' else review_blob, '3')
+    hit_record = record(
+        adversary_blob if case in ('hit-adversary', 'hotfix-kept-adversary') else review_blob,
+        '7' if case == 'hotfix-kept-adversary' else '3',
+        reason='миграция stable/16: строка config/done_call_blobs.tsv в реестр 232 (синтез батареи)'
+        if case == 'hotfix-kept-adversary'
+        else 'историческая нечисловая метка вызова 247 (синтез батареи)')
 
     registry, worktree_record, subject_record, no_origin = plain_registry(), '', False, False
-    if case in ('hit-review', 'hit-adversary'):
+    if case in ('hit-review', 'hit-adversary', 'hotfix-kept-adversary'):
         registry = registry_with([hit_record])
     elif case in ('miss-other-blob-review', 'no-record-review'):
         registry = registry_with([rec]) if variant else plain_registry()
@@ -181,7 +191,8 @@ def make_world(work, case):
         commit(root, 'subject self-served registry')
 
     head = g(root, 'rev-parse', 'HEAD')
-    expected = 0 if case in ('hit-review', 'hit-adversary', 'numeric-review', 'numeric-adversary') else 1
+    expected = 0 if case in ('hit-review', 'hit-adversary', 'numeric-review',
+                             'numeric-adversary', 'hotfix-kept-adversary') else 1
     refusing = review_path
     marker_line = '' if expected == 0 else f'done: VERDICT_ROUND_CONFLICT: review: {refusing}\n'
     return {'root': root, 'target': target, 'expected': expected, 'marker': marker_line,

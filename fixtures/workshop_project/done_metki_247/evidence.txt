@@ -1,0 +1,57 @@
+# 247-fix (m4540/m4543, R-0843): сырые прогоны исправительного круга — числа из вывода, не из головы.
+# Копия: /tmp/dev-harness-verify/arch247b/repo (клон wip/247/architect, база 2e1ff3547).
+# Среда каждого прогона: env -i PATH HOME=/tmp/dev-harness-verify/arch247b/home
+#   TMPDIR=/tmp/dev-harness-verify/arch247b/scratch-tmp LANG=C.UTF-8
+#   VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+
+1. Н-39 (временная дословная копия цикла pre_critic.sh:164–203, вне репо:
+   bash /tmp/dev-harness-verify/arch247b/n39.sh contracts/247-done-nechislovye-metki-vyzova.md)
+   вывод: чисто
+   rc=0
+   (report-all вариант n39-all.sh: VSEGO 0 — однострочных и парных срабатываний нет)
+
+2. python3 -B fixtures/workshop_project/done_metki_247/build.py
+   вывод: NOSITELI 10 STABY 8 SVJAZI 9
+   (source.json переснят: kletki 23; sha256 носителей не изменились — модель и стабы байт-в-байт)
+
+3. W --catalog
+   вывод: KLETKI 23 STABY 8 SVJAZI 9 (+ список 23 клеток, последняя hotfix-kept-adversary)
+   rc=0
+
+4. W --model
+   вывод: 23 строки GREEN (hit-review/hit-adversary/numeric-review/numeric-adversary/
+   hotfix-kept-adversary RAW_RC 0; остальные 18 RAW_RC 1); последняя строка: KLETKI 23 KRASNYH 0
+   rc=0
+
+5. W --stabs
+   вывод: CONTROL 23 GREEN; 8 стабов RED каждый на своей клетке отдельным прогоном
+   (no-registry-lookup красит hit-review и hit-adversary); последняя строка:
+   STABY 8 SVJAZI 9 ZHIVYH 0
+   rc=0
+6. W --repo .
+   вывод: красными РОВНО hit-review, hit-adversary, hotfix-kept-adversary
+   (клетка регресса миграции хотфикса красна на production: нечисловая метка без механизма,
+   отказ adversary: verdicts/adversary/contracts-777-impl-7.md); 20 клеток зелёные;
+   последняя строка: KLETKI 23 KRASNYH 3
+   rc=1
+
+7. W --sintaksis
+   вывод: SINTAKSIS 11 SHELLCHECK 2
+   rc=0
+
+8. python3 -B fixtures/workshop_project/done_metki_247/context.py
+   вывод: FROZEN 223 BLOBS 223 OVERLAPS 328 DECLARED 328 MISSING 0 EXTRA 0
+   rc=0
+
+9. bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md
+   вывод: OK
+   rc=0
+
+10. bash scripts/check_provodka.sh --grammar . contracts/247-done-nechislovye-metki-vyzova.md
+    вывод: (пусто)
+    rc=0
+
+11. bash scripts/check_sdacha.sh . contracts/247-done-nechislovye-metki-vyzova.md --run
+    (SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000, env -i, СОЛО; 243.61 с)
+    вывод: СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=0)
+    rc=0

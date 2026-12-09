@@ -1,6 +1,6 @@
 {
   "base": "0217bfc6a1c922a98ae27b4216284aa7677f2f63",
-  "kletki": 22,
+  "kletki": 23,
   "nositeli": {
     "model/done_contract.sh": "d739a58cbfeffebed346b531d5ba78d1fba73e69702ef158d655c8ac0cc73b7a",
     "model/karta-exceptions.schema.json": "8321bb3af8d5a6272705f45455cb2343717e1c326d22ace0d55505f8eaf163ab",
