@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 sys.dont_write_bytecode = True
-from build import BASE, HEADING, MUTATIONS, NORM, ROLES, installation, reference, mutate
+from build import BASE, G4_NEW, HEADING, MUTATIONS, NORM, ROLES, installation, reference, mutate
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -23,9 +23,10 @@ CASES = tuple('account-' + role + '-' + mode for role in ('critic', 'adversary',
     'proof-valid', 'proof-missing-block', 'proof-missing-reference', 'proof-non-descendant',
     'proof-foreign-subject', 'proof-foreign-repo', 'proof-foreign-role', 'proof-substring',
     'proof-block-substring', 'proof-unaddressed', 'proof-accept', 'proof-wrong-author',
-    'proof-duplicate', 'proof-no-evidence', 'proof-stale', 'proof-equal-object',
-    'freeze-repair', 'freeze-text-repair', 'freeze-second-repair', 'freeze-ordinary-cap', 'freeze-one', 'freeze-second-cap',
-    'freeze-arbiter', 'freeze-foreign-arbiter', 'future-snapshot') + tuple('norm-' + r for r in ROLES)
+    'proof-duplicate', 'proof-no-evidence', 'proof-stale', 'proof-stale-addressed', 'proof-equal-object',
+    'freeze-repair', 'freeze-invalid-receipt', 'freeze-text-repair', 'freeze-second-repair', 'freeze-ordinary-cap', 'freeze-one', 'freeze-second-cap',
+    'freeze-arbiter', 'freeze-foreign-arbiter', 'future-snapshot') + tuple('norm-' + r for r in ROLES) \
+    + ('norm-g4-config', 'norm-g4-role')
 INVALID = {'missing-block', 'missing-reference', 'non-descendant', 'foreign-subject',
            'foreign-repo', 'foreign-role', 'block-substring', 'unaddressed', 'accept',
            'wrong-author', 'duplicate', 'no-evidence', 'stale', 'equal-object'}
@@ -33,7 +34,8 @@ INVALID = {'missing-block', 'missing-reference', 'non-descendant', 'foreign-subj
 PRODUCTION_RED = ({'account-' + role + '-repair' for role in ('critic', 'adversary', 'reviewer')}
                   | {'account-history', 'account-freeze', 'lock-repair', 'lock-invalid', 'helper-valid', 'helper-invalid',
                      'proof-valid', 'freeze-repair', 'freeze-second-repair'}
-                  | {'proof-' + name for name in INVALID if name != 'equal-object'} | {'norm-' + r for r in ROLES})
+                  | {'proof-' + name for name in INVALID if name != 'equal-object'} | {'norm-' + r for r in ROLES}
+                  | {'proof-stale-addressed', 'freeze-invalid-receipt', 'norm-g4-config', 'norm-g4-role'})
 
 
 class Infrastructure(RuntimeError):
@@ -85,6 +87,10 @@ def make_proof(repo, role='critic', subject='141', variant='valid', path=None):
     checked = git(repo, 'rev-parse', 'HEAD')
     actual_subject = '999' if variant == 'foreign-subject' else subject
     defect = {'id': 'B1', 'paths': ['subject.txt'], 'evidence': 'reproduce: subject.txt contains broken; rc=1'}
+    if variant == 'stale-addressed':
+        # The newer same-class verdict lands inside the block paths: STALE_VERDICT
+        # is the only distinguisher, UNADDRESSED_DIFF cannot fire (Crit246a advice 1).
+        defect['paths'].append(path)
     if variant == 'contract-diff':
         defect['paths'].append('contracts/001-x.md')
     if variant == 'no-evidence':
@@ -98,7 +104,7 @@ def make_proof(repo, role='critic', subject='141', variant='valid', path=None):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(body)
     verdict = commit(repo, 'committed concrete defect', 'architect' if variant == 'wrong-author' else role)
-    if variant == 'stale':
+    if variant in ('stale', 'stale-addressed'):
         p.write_text(body + '\nСОВЕТ: next verdict\n')
         commit(repo, 'newer verdict', role)
     row = {'repoId': 'other' if variant == 'foreign-repo' else 'dev-harness',
@@ -183,9 +189,9 @@ def freeze_case(source, name, tmp):
     if name != 'freeze-one':
         if name == 'freeze-second-repair':
             v = repo / 'verdicts/critic/contracts-001-v2.md'
-        if name in ('freeze-repair', 'freeze-text-repair', 'freeze-second-repair'):
-            obj, _, _ = make_proof(repo, subject='001', path=str(v.relative_to(repo)),
-                                   variant='contract-diff' if name == 'freeze-text-repair' else 'valid')
+        if name in ('freeze-repair', 'freeze-invalid-receipt', 'freeze-text-repair', 'freeze-second-repair'):
+            variant = {'freeze-text-repair': 'contract-diff', 'freeze-invalid-receipt': 'unaddressed'}.get(name, 'valid')
+            obj, _, _ = make_proof(repo, subject='001', path=str(v.relative_to(repo)), variant=variant)
             v.write_text('accept\nOBJECT=' + obj + '\n')
             commit(repo, 'accept repaired defect', 'critic')
         else:
@@ -202,7 +208,13 @@ def freeze_case(source, name, tmp):
         commit(repo, 'arbitration', 'arbiter')
     before = git(repo, 'for-each-ref', '--format=%(refname):%(objectname)', 'refs/tags/frozen/')
     p = freeze(source, repo)
-    if name in ('freeze-ordinary-cap', 'freeze-second-cap', 'freeze-foreign-arbiter', 'freeze-text-repair'):
+    if name == 'freeze-invalid-receipt':
+        # Nonconform receipt-OBJECT is a named freeze refusal before any tag (Crit246a advice 2).
+        require(p.returncode == 1 and 'ОТКАЗ: JUDGES_REPAIR_INVALID' in p.stderr and 'кап кругов' not in p.stderr,
+                'FREEZE_INVALID_RECEIPT ' + repr((p.returncode, p.stdout, p.stderr)))
+        require(git(repo, 'for-each-ref', '--format=%(refname):%(objectname)', 'refs/tags/frozen/') == before,
+                'FREEZE_INVALID_TAGGED')
+    elif name in ('freeze-ordinary-cap', 'freeze-second-cap', 'freeze-foreign-arbiter', 'freeze-text-repair'):
         require(p.returncode == 1 and 'вердикта арбитра по этому предмету нет' in p.stderr,
                 'FREEZE_CAP ' + repr((p.returncode, p.stdout, p.stderr)))
         require(git(repo, 'for-each-ref', '--format=%(refname):%(objectname)', 'refs/tags/frozen/') == before,
@@ -212,6 +224,19 @@ def freeze_case(source, name, tmp):
 
 
 def cell(source, name, tmp):
+    if name.startswith('norm-g4-'):
+        # Г-4 migrates by extension only: every 229 sentence stays byte-for-byte
+        # in both carriers and only the 246 sentence is added (Crit246a К-03/К-08).
+        carrier = name[8:]
+        if carrier == 'config':
+            value = json.loads((source / 'config/judges-policy.json').read_bytes())['norms']['roles/orchestrator.md']['Г-4']
+        else:
+            found = [ln for ln in (source / 'roles/orchestrator.md').read_text().splitlines()
+                     if ln.startswith('Содержательный предел judges.policy')]
+            require(len(found) == 1 and found[0] == G4_NEW, 'G4_MIGRATION_ROLE ' + repr(found))
+            return
+        require(value == G4_NEW, 'G4_MIGRATION_CONFIG ' + repr(value))
+        return
     if name.startswith('norm-'):
         lines = (source / ('roles/' + name[5:] + '.md')).read_text().splitlines()
         require(HEADING in lines and NORM in lines[lines.index(HEADING) + 1:], 'NORM_MISSING ' + name)
@@ -296,6 +321,10 @@ def cell(source, name, tmp):
             return
         require(p.returncode == 0 and p.stdout.startswith('JUDGES_REPAIR_INVALID ') and p.stderr == '',
                 'PROOF_INVALID ' + repr((p.returncode, p.stdout, p.stderr)))
+    elif name == 'proof-stale-addressed':
+        p = accounting(source, m, role, obj)
+        require(p.returncode == 0 and p.stdout.startswith('JUDGES_REPAIR_INVALID STALE_VERDICT') and p.stderr == '',
+                'STALE_VERDICT ' + repr((p.returncode, p.stdout, p.stderr)))
     elif name.endswith('-ordinary'):
         p = accounting(source, m, role, checked)
         ordinary(p)

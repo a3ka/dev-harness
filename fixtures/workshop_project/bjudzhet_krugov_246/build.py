@@ -20,10 +20,12 @@ NORM = ('Повторная проверка исправления доказа
         'Исчерпание счёта само по себе не требует слова владельца и не разрешает оставить доказанный дефект.')
 G4_OLD = json.loads(subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':config/judges-policy.json'],
                                  capture_output=True, check=True).stdout)['norms']['roles/orchestrator.md']['Г-4']
-G4_NEW = ('Содержательный предел judges.policy предупреждает с записью в учёт, не отказывает spawn/freeze, '
-          'включая onExhaustion=stop. Подтверждённый повтор исправления доказанного дефекта (246) '
-          'не расходует этот предел и не порождает ARBITRATION_REQUIRED. Для нового поиска и '
-          'спорного/недоказанного прежний маршрут арбитража сохраняется; accept из исключения не следует.')
+G4_ADDITION = ('Подтверждённый повтор исправления доказанного дефекта (246) не расходует этот предел '
+               'и не порождает ARBITRATION_REQUIRED; для нового поиска и спорного/недоказанного '
+               'прежний маршрут арбитража сохраняется, accept из исключения не следует.')
+# Г-4 мигрирует ТОЛЬКО расширением: каждое прежнее предложение 229 остаётся
+# побайтно, добавляется одно предложение 246 (R-0833; блок К-03/К-08 Crit246a).
+G4_NEW = G4_OLD + ' ' + G4_ADDITION
 
 
 def one(text, before, after):
@@ -133,6 +135,16 @@ MUTATIONS = {
         '        [ "$_repair_kind" != repair ] || continue\n', '        :\n', 'FREEZE_REPAIR'),
     'freeze-drops-all': ('freeze-ordinary-cap', 'freeze-one', 'scripts/freeze_contract.sh',
         'if [ "$circles" -ge 3 ]; then', 'if false; then', 'FREEZE_CAP'),
+    'g4-subtract-config': ('norm-g4-config', 'account-critic-ordinary', 'config/judges-policy.json',
+        G4_NEW, G4_ADDITION, 'G4_MIGRATION_CONFIG'),
+    'g4-subtract-role': ('norm-g4-role', 'account-critic-ordinary', 'roles/orchestrator.md',
+        G4_NEW, G4_ADDITION, 'G4_MIGRATION_ROLE'),
+    'stale-bypass': ('proof-stale-addressed', 'proof-valid', 'scripts/judges_repair.py',
+        "raise ValueError('STALE_VERDICT')", 'pass', 'STALE_VERDICT'),
+    'freeze-invalid-receipt-bypass': ('freeze-invalid-receipt', 'freeze-repair', 'scripts/freeze_contract.sh',
+        '        _repair_kind="$(python3 "$SELF_DIR/judges_repair.py" --repo "$ROOT" --subject "$NNN" --role critic --object "$_repair_object" --freeze-contract "$TARGET")" || exit 1',
+        '        _repair_kind="$(python3 "$SELF_DIR/judges_repair.py" --repo "$ROOT" --subject "$NNN" --role critic --object "$_repair_object" --freeze-contract "$TARGET")" || :',
+        'FREEZE_INVALID_RECEIPT'),
 }
 for role in ROLES:
     MUTATIONS['norm-' + role] = ('norm-' + role, 'account-critic-ordinary',
