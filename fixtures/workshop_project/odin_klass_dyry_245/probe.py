@@ -59,7 +59,8 @@ def install(base):
     dest = base / 'installation'
     dest.mkdir()
     p = subprocess.run(['git', '-C', str(ROOT), 'archive', BASE, 'scripts', 'config',
-                        'registry', '.omp/extensions', 'harness.project.json', 'ops/server'], capture_output=True)
+                        'registry', '.omp/extensions', '.omp/agents/architect.md',
+                        '.omp/config.yml', 'harness.project.json', 'ops/server'], capture_output=True)
     if p.returncode:
         raise RuntimeError('PINNED_SNAPSHOT_MISSING ' + p.stderr.decode())
     with tarfile.open(fileobj=io.BytesIO(p.stdout)) as archive:
@@ -151,6 +152,78 @@ def bind(installation, base, name):
         # TAB/control bytes remain data, never whitespace separators.
         require(p.stderr.endswith('\n') and sorted(p.stderr[:-1].split('\n')) == warnings,
                 'BIND_WARNINGS '+repr(p.stderr))
+
+
+def bind_bytes(installation, base, name):
+    """Exercise each mode before checking, so one red cannot hide another."""
+    zone = base/'journals'
+    zone.mkdir()
+    obj = 'a'*40
+    def data(model_name):
+        return ('{"agent":"critic"}\n'
+                + json.dumps(dict(type='model_change', model=model_name,
+                                  resolvedModelIsFallback=False), separators=(',', ':'))+'\n'
+                + json.dumps(dict(type='message', message=dict(role='user',
+                    content=[dict(text='OBJECT='+obj)])))+'\n')
+    def journal(root, path, model_name, mtime):
+        dest = put(root, path, data(model_name))
+        os.utime(dest, (mtime, mtime))
+        return dest
+    nested = name == 'bind-nested-lf-dir'
+    if nested:
+        journal(zone, 'bad\nfake/Good.jsonl', 'test/model-A', 2000)
+        journal(base, 'fake/Good.jsonl', 'forged/model-X', 2000)
+        control = base/'control'
+        journal(control, 'Good.jsonl', 'test/model-A', 2000)
+        plain = 'critic\ttest/model-A\tallowed\n'
+        bound = plain.rstrip('\n')+'\tGood\t'+obj+'\n'
+    else:
+        journal(zone, 'Good\n.jsonl', 'test/model-B', 2000)
+        journal(zone, 'Neighbor.jsonl', 'test/model-A', 1000)
+        plain = 'critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n'
+        bound = 'critic\ttest/model-A\tallowed\tNeighbor\t'+obj+'\n'
+    roots = [zone, base/'fake'] if nested else [zone]
+    def snapshot():
+        return {str(p):p.read_bytes() for root in roots for p in root.rglob('*.jsonl')}
+    before = snapshot()
+    script = ['bash', installation/'scripts/models_actual.sh']
+    checks = []
+    def observe(flags, expected, target=zone):
+        p = run(script+flags, cwd=base, env={'HARNESS_SESSION_HOME':str(target)})
+        actual = (p.returncode, p.stdout, p.stderr)
+        print('OBSERVED', name, json.dumps(dict(command=[str(x) for x in script+flags],
+            zone=str(target), rc=p.returncode, stdout=p.stdout, stderr=p.stderr),
+            ensure_ascii=False), flush=True)
+        checks.append((flags, actual, expected))
+        return actual
+    # Freeze all expected streams in memory before invoking the candidate.
+    missing = (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\n')
+    warning = '' if nested else 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n'
+    for binding in (False, True):
+        flags = ['--tsv']+(['--bind'] if binding else [])
+        observe(flags, (0, bound if binding else plain, warning if binding else ''))
+        observe(flags+['--session', 'Good'],
+                (0, bound if binding else plain, '') if nested else missing)
+    if nested:
+        # Same bytes, mtime and basename under an ordinary directory: the
+        # human gate may return 0 or 1, but must not silently die with rc2.
+        p = run(script+['--session', 'Good'], cwd=base,
+                env={'HARNESS_SESSION_HOME':str(control)})
+        expected = (p.returncode, p.stdout, p.stderr)
+        if p.returncode not in (0, 1) or p.stderr or 'test/model-A' not in p.stdout:
+            raise RuntimeError('HUMAN_HONEST_CONTROL '+repr(expected))
+        print('CONTROL', name, json.dumps(dict(rc=p.returncode, stdout=p.stdout,
+            stderr=p.stderr), ensure_ascii=False), flush=True)
+        observe(['--session', 'Good'], expected)
+    else:
+        observe(['--session', 'Good'], missing)
+        # The conforming neighbor must remain selectable in both projections.
+        for binding in (False, True):
+            observe(['--tsv']+(['--bind'] if binding else [])+['--session', 'Neighbor'],
+                    (0, bound if binding else 'critic\ttest/model-A\tallowed\n', ''))
+    require(before == snapshot(), 'BIND_TRACES_CHANGED')
+    failed = [(flags, actual, expected) for flags, actual, expected in checks if actual != expected]
+    require(not failed, 'BIND_BYTES '+repr(failed))
 
 
 def gc(installation, base, name):
@@ -396,6 +469,8 @@ def cell(template, base, name):
     shutil.copytree(template, installation)
     try:
         if name.startswith('trace-'): trace(installation, base, name)
+        elif name in ('bind-nested-lf-dir', 'bind-trailing-lf-basename'):
+            bind_bytes(installation, base, name)
         elif name.startswith('bind-'): bind(installation, base, name)
         elif name.startswith('gc-'): gc(installation, base, name)
         elif name.startswith('cache-'): cache(installation, base, name)

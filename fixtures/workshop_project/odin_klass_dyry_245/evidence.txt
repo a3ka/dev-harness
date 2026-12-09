@@ -1575,3 +1575,424 @@ FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 29
 STDERR
 
 END
+
+245 REPAIR 2 BEFORE_REPAIR
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--catalog"], "expected": 0, "rc": 0, "seconds": 0.053}
+STDOUT
+CELLS 31 STABS 31
+STAB zone-aborts NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB quiet-skip NAMED_RED trace-mixed HONEST_NEIGHBOR trace-valid
+STAB explicit-skips NAMED_RED trace-explicit-bad HONEST_NEIGHBOR trace-valid
+STAB empty-green NAMED_RED trace-only-bad HONEST_NEIGHBOR trace-valid
+STAB newline-splice NAMED_RED bind-newline-basename HONEST_NEIGHBOR trace-valid
+STAB tab-warning-suppressed NAMED_RED bind-multi-bad-basename HONEST_NEIGHBOR trace-valid
+STAB selected-line-splice NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB selected-tsv-lines NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB selected-human-lines NAMED_RED bind-nested-lf-dir HONEST_NEIGHBOR trace-valid
+STAB basename-select-strips-lf NAMED_RED bind-trailing-lf-basename HONEST_NEIGHBOR trace-valid
+STAB basename-bind-strips-lf NAMED_RED bind-trailing-lf-basename HONEST_NEIGHBOR trace-valid
+STAB early-reader NAMED_RED gc-wide HONEST_NEIGHBOR gc-small
+STAB gc-swallow NAMED_RED gc-error HONEST_NEIGHBOR gc-small
+STAB invalid-not-cached NAMED_RED cache-invalid HONEST_NEIGHBOR cache-valid
+STAB cache-tool-error NAMED_RED cache-error HONEST_NEIGHBOR cache-valid
+STAB cache-timeout NAMED_RED cache-timeout HONEST_NEIGHBOR cache-valid
+STAB cache-skip-policy NAMED_RED cache-live-ledger HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-object NAMED_RED cache-object HONEST_NEIGHBOR cache-valid
+STAB cache-ignore-content NAMED_RED cache-grammar HONEST_NEIGHBOR cache-valid
+STAB hook-synchronous NAMED_RED hook-responsive HONEST_NEIGHBOR hook-ok
+STAB warning-is-reason NAMED_RED hook-warning HONEST_NEIGHBOR hook-ok
+STAB generic-timeout NAMED_RED hook-map-timeout HONEST_NEIGHBOR hook-ok
+STAB timeout-open NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB timeout-orphan NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB no-deadline NAMED_RED hook-deadline HONEST_NEIGHBOR hook-ok
+STAB old-map-budget NAMED_RED cache-budget HONEST_NEIGHBOR cache-valid
+STAB timeout-config-open NAMED_RED hook-config HONEST_NEIGHBOR hook-config-equivalent
+STAB head-not-invalidated NAMED_RED cache-history HONEST_NEIGHBOR cache-valid
+STAB future-verdict-hidden NAMED_RED cache-future-verdict HONEST_NEIGHBOR cache-future
+STAB double-door NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+STAB door-argv-changed NAMED_RED hook-once HONEST_NEIGHBOR hook-config
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--sintaksis"], "expected": 0, "rc": 0, "seconds": 0.127}
+STDOUT
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--model"], "expected": 0, "rc": 1, "seconds": 91.158}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  forged/model-X                 делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+RED bind-nested-lf-dir BIND_BYTES [(['--session', 'Good'], (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  forged/model-X                 делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', ''))]
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z17tw3tl/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+RED bind-trailing-lf-basename BIND_BYTES [(['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\n'))]
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"e83bd34734fdc48e045a50e6099c24dc407c5d76","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"e83bd34734fdc48e045a50e6099c24dc407c5d76","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b96f2a6d3328e10f24b095e6a112a7129409932e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"25ed3db88e3637f8b71063d26156a4925f8fb80e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b96f2a6d3328e10f24b095e6a112a7129409932e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"25ed3db88e3637f8b71063d26156a4925f8fb80e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 31 FAILURES 2
+
+STDERR
+
+END
+
+245 REPAIR 2 BEFORE_REPAIR
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--model"], "expected": 0, "rc": 0, "seconds": 101.506}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+ok bind-nested-lf-dir 
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-z0vd04jy/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+ok bind-trailing-lf-basename 
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"763f845d90096245d0dceac7f4ceae1b523b472e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"763f845d90096245d0dceac7f4ceae1b523b472e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b121e68cb7fddd84cbf6e42efba1005bff2c3f56","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9926756d27a51213d54f87debdcd3dcc975e03a4","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b121e68cb7fddd84cbf6e42efba1005bff2c3f56","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9926756d27a51213d54f87debdcd3dcc975e03a4","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 31 FAILURES 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--stabs"], "expected": 0, "rc": 0, "seconds": 204.219}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-nested-lf-dir/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+ok bind-nested-lf-dir 
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+ok bind-trailing-lf-basename 
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1d079f88f4864ff36bae3f9cbd9a86200209b74e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"1d079f88f4864ff36bae3f9cbd9a86200209b74e","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6709de171d5deb02a0261c160bf170824455a917","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9b1f3fa3464c337d92d068f94ac527c36e933bd3","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6709de171d5deb02a0261c160bf170824455a917","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"9b1f3fa3464c337d92d068f94ac527c36e933bd3","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 31 FAILURES 0
+STAB zone-aborts NAMED_RED True HONEST_NEIGHBOR True "TRACE_ZONE (2, '', 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: Judge245Б\\n')"
+STAB quiet-skip NAMED_RED True HONEST_NEIGHBOR True "TRACE_WARNING ''"
+STAB explicit-skips NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+STAB empty-green NAMED_RED True HONEST_NEIGHBOR True 'TRACE_EMPTY_OR_EXPLICIT rc=0'
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/newline-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tForged\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB newline-splice NAMED_RED True HONEST_NEIGHBOR True "BIND_NEWLINE [(0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tForged\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', '')]"
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/tab-warning-suppressed/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+STAB tab-warning-suppressed NAMED_RED True HONEST_NEIGHBOR True "BIND_WARNINGS 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\\x01name\\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\\n'"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-line-splice/red/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+STAB selected-line-splice NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\n', '')), (['--tsv', '--bind', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', '')), (['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-A                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''))]"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-tsv-lines/red/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+STAB selected-tsv-lines NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\n', '')), (['--tsv', '--bind', '--session', 'Good'], (0, 'critic\\tforged/model-X\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''))]"
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/selected-human-lines/red/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+STAB selected-human-lines NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-A                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''))]"
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-B                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-select-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB basename-select-strips-lf NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\\ttest/model-B\\tallowed\\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n')), (['--tsv', '--bind', '--session', 'Good'], (2, '', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\\n\\nNOT_IMPLEMENTED: model_change событий в зоне нет\\n'), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n')), (['--session', 'Good'], (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\\n\\n  01.01 00:33  !!  test/model-B                   делегировано 0\\n\\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\\n'))]"
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncritic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Good\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/basename-bind-strips-lf/red/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+STAB basename-bind-strips-lf NAMED_RED True HONEST_NEIGHBOR True "BIND_BYTES [(['--tsv', '--bind'], (0, 'critic\\ttest/model-B\\tallowed\\tGood\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\ncritic\\ttest/model-A\\tallowed\\tNeighbor\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', ''), (0, 'critic\\ttest/model-A\\tallowed\\tNeighbor\\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\n', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\\n\\n'))]"
+STAB early-reader NAMED_RED True HONEST_NEIGHBOR True "GC_SIGPIPE (141, '')"
+STAB gc-swallow NAMED_RED True HONEST_NEIGHBOR True "GC_REAL_ERROR (0, 'ЗАВИСШИХ ВЕТОК НЕТ\\nОТКАЗ: заявленная зависшая ветка не наблюдается после GC: refs/heads/wip/245/absent — пустая выборка на заявленное наличие\\nGC: слито и снесено 0 · зависших 0 · отказов OID 1 · TMP-РЕАП кандидатов 0 · мусорных worktree названо 0\\n')"
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB invalid-not-cached NAMED_RED True HONEST_NEIGHBOR True 'INVALID_NOT_CACHED calls=1'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-tool-error NAMED_RED True HONEST_NEIGHBOR True 'TOOL_FAILURE_CACHED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-timeout NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_NOT_NAMED (0, \'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"82de14d1386b4620ddbeec6a9a7091f31485a79c","path":"verdicts/critic/contracts-362-v1.md","reason":"cached timeout"}\\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"b0ec13b3503a1d2b831fdc6ad95fa1a1a642c9e1","path":"verdicts/critic/contracts-361-v1.md","reason":"cached timeout"}\\n\')'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-skip-policy NAMED_RED True HONEST_NEIGHBOR True 'LEDGER_NOT_RECHECKED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-object NAMED_RED True HONEST_NEIGHBOR True 'OBJECT_NOT_INVALIDATED'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB cache-ignore-content NAMED_RED True HONEST_NEIGHBOR True 'GRAMMAR_NOT_INVALIDATED'
+STAB hook-synchronous NAMED_RED True HONEST_NEIGHBOR True 'TUI_SYNCHRONOUS ticks=0'
+STAB warning-is-reason NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {}'}"
+STAB generic-timeout NAMED_RED True HONEST_NEIGHBOR True "HOOK_REASON {'block': True, 'reason': 'ОТКАЗ: страж замка сломан (fail-closed)'}"
+STAB timeout-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+STAB timeout-orphan NAMED_RED True HONEST_NEIGHBOR True 'TIMEOUT_ORPHAN'
+STAB no-deadline NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB old-map-budget NAMED_RED True HONEST_NEIGHBOR True "MAP_BUDGET_NOT_PROPAGATED '[180, 180]\\n'"
+STAB timeout-config-open NAMED_RED True HONEST_NEIGHBOR True 'HOOK_REASON None'
+OBSERVED cache-valid cold 2 warm 0 after None
+STAB head-not-invalidated NAMED_RED True HONEST_NEIGHBOR True 'HEAD_HISTORY_NOT_INVALIDATED'
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"dff3cd074b2e794f9050d7960ddd7de6d94230cc","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"dff3cd074b2e794f9050d7960ddd7de6d94230cc","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+STAB future-verdict-hidden NAMED_RED True HONEST_NEIGHBOR True 'FUTURE_VERDICT_RESULT'
+STAB double-door NAMED_RED True HONEST_NEIGHBOR True 'DOOR_CALL_COUNT 2'
+STAB door-argv-changed NAMED_RED True HONEST_NEIGHBOR True "DOOR_ARGV_CHANGED [['/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/door-argv-changed/red/installation/scripts/zamok_predmeta.sh', '--sudit', '--sostojanie', '/proc/self/cwd/state/zamok', '--zhurnaly', '/proc/self/cwd/state', '--repo', '/tmp/dev-harness-verify/Architect245s/tmp/odin245-xus35md4/stabs/door-argv-changed/red', '/proc/self/cwd/state/.zamok140-event-2135858-eu5rizw2gwp.json']]"
+STABS 31 ЖИВЫХ 0
+
+STDERR
+
+END
+{"command": ["bash", "fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh", "--repo", "."], "expected": 1, "rc": 1, "seconds": 105.438}
+STDOUT
+ok trace-mixed 
+ok trace-valid 
+ok trace-explicit-bad 
+ok trace-only-bad 
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Forged"], "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: сессия не найдена: Forged\n"}
+OBSERVED bind-newline-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-newline-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\nForged\nNOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+ok bind-newline-basename 
+OBSERVED bind-multi-bad-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-multi-bad-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tJudge245-A\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": "ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\tname\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED bad\u0001name\nПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Judge245Б\n"}
+ok bind-multi-bad-basename 
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/journals", "rc": 0, "stdout": "critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+CONTROL bind-nested-lf-dir {"rc": 1, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n", "stderr": ""}
+OBSERVED bind-nested-lf-dir {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-nested-lf-dir/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+RED bind-nested-lf-dir BIND_BYTES [(['--tsv', '--session', 'Good'], (0, 'critic\tforged/model-X\tallowed\n', ''), (0, 'critic\ttest/model-A\tallowed\n', '')), (['--tsv', '--bind', '--session', 'Good'], (0, 'critic\tforged/model-X\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', ''), (0, 'critic\ttest/model-A\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', '')), (['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n', ''), (1, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n  01.01 00:33  !!  test/model-A                   делегировано 0\n\nсессий показано: 1 · гейт по ПОСЛЕДНЕЙ: РАСХОЖДЕНИЕ\n', ''))]
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\ncritic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-B\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncritic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: model_change событий в зоне нет\n"}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--session", "Good"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 2, "stdout": "роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\n", "stderr": ""}
+OBSERVED bind-trailing-lf-basename {"command": ["bash", "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/installation/scripts/models_actual.sh", "--tsv", "--bind", "--session", "Neighbor"], "zone": "/tmp/dev-harness-verify/Architect245s/tmp/odin245-q615z8fi/cells/bind-trailing-lf-basename/journals", "rc": 0, "stdout": "critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n", "stderr": ""}
+RED bind-trailing-lf-basename BIND_BYTES [(['--tsv', '--session', 'Good'], (2, '', 'NOT_IMPLEMENTED: model_change событий в зоне нет\n'), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\n')), (['--tsv', '--bind'], (0, 'critic\ttest/model-B\tallowed\tGood\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ncritic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', ''), (0, 'critic\ttest/model-A\tallowed\tNeighbor\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n', 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED Good\n\n')), (['--tsv', '--bind', '--session', 'Good'], (2, '', 'NOT_IMPLEMENTED: model_change событий в зоне нет\n'), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\n')), (['--session', 'Good'], (2, 'роль сессии architect, заявлена модель openai-codex/gpt-6.1-sol\n\n', ''), (2, '', 'NOT_IMPLEMENTED: сессия не найдена: Good\n'))]
+ok gc-wide 
+ok gc-small 
+ok gc-error 
+OBSERVED cache-invalid cold 2 warm 0 after None
+ok cache-invalid 
+OBSERVED cache-valid cold 2 warm 0 after None
+ok cache-valid 
+ok cache-error 
+ok cache-timeout 
+OBSERVED cache-live-ledger cold 2 warm 0 after 0
+ok cache-live-ledger 
+OBSERVED cache-object cold 2 warm 0 after 2
+ok cache-object 
+OBSERVED cache-grammar cold 2 warm 0 after 2
+ok cache-grammar 
+OBSERVED cache-corrupt cold 2 warm 0 after 2
+ok cache-corrupt 
+FUTURE cache-future frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6540a0daa8f133105770edbb851720b28f1913c3","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"6540a0daa8f133105770edbb851720b28f1913c3","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future cold 2 warm 0 after 0
+ok cache-future 
+ok hook-responsive 
+ok hook-warning 
+ok hook-map-timeout 
+ok hook-deadline 
+ok hook-ok 
+ok cache-budget 
+ok hook-config 
+ok hook-config-equivalent 
+OBSERVED cache-history cold 2 warm 0 after 2
+ok cache-history 
+FUTURE cache-future-verdict frozen/contracts/245/2 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"17f1e45df60f13edf7f2ac4ebb45d53275c6ea83","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"f1285266e168f844c270106ae49874d366520f0d","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+FUTURE cache-future-verdict frozen/contracts/998/1 (0, '', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"17f1e45df60f13edf7f2ac4ebb45d53275c6ea83","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"f1285266e168f844c270106ae49874d366520f0d","path":"verdicts/critic/contracts-362-v1.md","reason":"карта 16 строк: нет: К-17"}\n') parser_exec 0
+OBSERVED cache-future-verdict cold 2 warm 0 after 0
+ok cache-future-verdict 
+ok hook-once 
+CELLS 31 FAILURES 2
+
+STDERR
+
+END
+{"command": ["python3", "-B", "fixtures/workshop_project/odin_klass_dyry_245/context.py"], "expected": 0, "rc": 0, "seconds": 0.423}
+STDOUT
+FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 31
+
+STDERR
+
+END
+
+245 REPAIR 2 TRANSPORT CENSUS
+OBJECT=0331193a57cfa82ef18fe387e3b65d2615c55940
+Source: scripts/models_actual.sh on OBJECT, read and scoped search printf|mapfile|read -r|basename|kids=|find .
+137/242: find/sort/cut/mapfile carry path lists, NUL already on OBJECT.
+123 -> 139/244: selector stdout and BOTH selected-list consumers carry path lists; repair must retain NUL at every edge.
+122/178: basename -> identity; command substitution strips final LF, so both identities require byte-preserving extraction before literal selection / alphabet validation.
+200/207/221: read/while read carry JSONL receipt/model_change lines and id/target event pairs, NOT paths.
+202/204/209/210/219: printf -> sed carry text fields of those events, NOT paths.
+227: external TSV output, NOT internal path transport.
+85: printf -> sha256sum carries canonical-root bytes, not a record list.
+136/160: TAB constant / JSONL header text, not path records.
+98/101/111/141/143/145/180/231/238/240/246/248: diagnostic printf, never used as internal separators.
+250/279/284/285: human report printf, not path transport.
+152/159/166/182/196/256/257: grep/sed/jq/date receive "$f" directly in argv.
+262: find "$kids_dir" -name '*.jsonl' | wc -l is a separate human delegation-count residual; exact count with LF paths is NOT PROVED, reviewer is the named catcher. It does not choose TSV/model-binding sources. No dynamic claim for this residual.
+Existing same-uid trusted JSONL/runtime replacement remains outside the guarantee; this does NOT exempt ordinary byte-preserving path reads.
+Controls use actual CLI and pinned .omp/config.yml + .omp/agents/architect.md, no human-mode CLI double. First model failure above exposed an incomplete historical model (human list builder still line-delimited); that model-only construction was repaired, not production.
+Latest sequential run: --model rc0 CELLS 31 FAILURES 0; --stabs rc0 STABS 31 ЖИВЫХ 0; --repo . rc1 CELLS 31 FAILURES 2 exactly bind-nested-lf-dir / bind-trailing-lf-basename; context rc0 FROZEN_SOURCES 142 INTERSECTIONS 113 CELLS 31. Earlier --catalog/--sintaksis rc0. Full commands and unabridged separate stdout/stderr above are BEFORE production repair.
+Production/frozen contract/CI/judge budgets/model authority unchanged. Final green on a single repaired SHA and scoped 104/174/215/222 belong to downstream reviewer/orchestrator.

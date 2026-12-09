@@ -23,6 +23,7 @@ OWN = {
 }
 CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
          'bind-newline-basename','bind-multi-bad-basename',
+         'bind-nested-lf-dir','bind-trailing-lf-basename',
          'gc-wide','gc-small','gc-error','cache-invalid','cache-valid','cache-error',
          'cache-timeout','cache-live-ledger','cache-object','cache-grammar',
          'cache-corrupt','cache-future','hook-responsive','hook-warning',

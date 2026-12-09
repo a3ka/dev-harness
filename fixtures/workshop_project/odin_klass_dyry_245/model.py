@@ -6,6 +6,11 @@ LINKS = {
     'empty-green': ('trace-only-bad', 'trace-valid'),
     'newline-splice': ('bind-newline-basename', 'trace-valid'),
     'tab-warning-suppressed': ('bind-multi-bad-basename', 'trace-valid'),
+    'selected-line-splice': ('bind-nested-lf-dir', 'trace-valid'),
+    'selected-tsv-lines': ('bind-nested-lf-dir', 'trace-valid'),
+    'selected-human-lines': ('bind-nested-lf-dir', 'trace-valid'),
+    'basename-select-strips-lf': ('bind-trailing-lf-basename', 'trace-valid'),
+    'basename-bind-strips-lf': ('bind-trailing-lf-basename', 'trace-valid'),
     'early-reader': ('gc-wide', 'gc-small'),
     'gc-swallow': ('gc-error', 'gc-small'),
     'invalid-not-cached': ('cache-invalid', 'cache-valid'),
@@ -40,6 +45,8 @@ def one(text, old, new):
 TRACE_LINES = "  mapfile -t _tsv_traces < <(find \"$ZONE\" -name '*.jsonl' -printf '%T@ %p\\n' 2>/dev/null | sort -rn | cut -d' ' -f2)"
 TRACE_NUL = "  mapfile -d '' -t _tsv_traces < <(find \"$ZONE\" -name '*.jsonl' -printf '%T@ %p\\0' 2>/dev/null | sort -zrn | cut -z -d' ' -f2-)"
 
+SELECT_BASENAME = '    _basename="${f##*/}"; [ "$_basename" = .jsonl ] || _basename="${_basename%.jsonl}"\n    if [ "$_basename" = "$SESSION_ID" ]; then'
+BIND_BASENAME = '      _session="${f##*/}"; [ "$_session" = .jsonl ] || _session="${_session%.jsonl}"'
 
 CACHE = '''def karta_cached(root, repo, path, blob, kesh):
     if kesh is None:
@@ -118,8 +125,15 @@ def honest(files):
     files = dict(files)
     p = 'scripts/models_actual.sh'
     files[p] = one(files[p], TRACE_LINES, TRACE_NUL)
+    files[p] = one(files[p], TRACE_LINES.removeprefix('  ').replace('_tsv_traces', 'traces'),
+                   TRACE_NUL.removeprefix('  ').replace('_tsv_traces', 'traces'))
     files[p] = one(files[p], "      printf '%s\\n' \"$f\"", "      printf '%s\\0' \"$f\"")
-    files[p] = one(files[p], '    mapfile -t _selected < <(', "    mapfile -d '' -t _selected < <(")
+    for indent in ('    ', '  '):
+        files[p] = one(files[p], '\n'+indent+'mapfile -t _selected < <(',
+                       '\n'+indent+"mapfile -d '' -t _selected < <(")
+    files[p] = one(files[p], '    if [ "$(basename "$f" .jsonl)" = "$SESSION_ID" ]; then', SELECT_BASENAME)
+    files[p] = one(files[p], '  local f\n', '  local f _basename\n')
+    files[p] = one(files[p], '      _session="$(basename "$f" .jsonl)"', BIND_BASENAME)
     files[p] = one(files[p],
         "printf 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: %s\\n' \"$_session\" >&2; exit 2 ;;",
         "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;")
@@ -163,6 +177,20 @@ def mutate(files, name, original):
         files[trace] = one(files[trace], "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;", 'continue ;;')
     elif name == 'newline-splice':
         files[trace] = one(files[trace], TRACE_NUL, TRACE_LINES)
+    elif name == 'selected-line-splice':
+        files[trace] = one(files[trace], "      printf '%s\\0' \"$f\"", "      printf '%s\\n' \"$f\"")
+        for indent in ('    ', '  '):
+            files[trace] = one(files[trace], '\n'+indent+"mapfile -d '' -t _selected < <(",
+                               '\n'+indent+'mapfile -t _selected < <(')
+    elif name in ('selected-tsv-lines', 'selected-human-lines'):
+        indent = '    ' if name == 'selected-tsv-lines' else '  '
+        files[trace] = one(files[trace], '\n'+indent+"mapfile -d '' -t _selected < <(",
+                           '\n'+indent+'mapfile -t _selected < <(')
+    elif name == 'basename-select-strips-lf':
+        files[trace] = one(files[trace], SELECT_BASENAME,
+                           '    if [ "$(basename "$f" .jsonl)" = "$SESSION_ID" ]; then')
+    elif name == 'basename-bind-strips-lf':
+        files[trace] = one(files[trace], BIND_BASENAME, '      _session="$(basename "$f" .jsonl)"')
     elif name == 'tab-warning-suppressed':
         files[trace] = one(files[trace],
             "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;",
