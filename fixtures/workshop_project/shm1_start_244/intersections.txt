@@ -112,7 +112,7 @@
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 030 Ш-М1 244 (§Совместимость)
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 054 Ш-М1 244 (§Совместимость)
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 055 Ш-М1 244 (§Совместимость)
-ПЕРЕСЕЧЕНИЕ implementer: workshop — 058 Ш-М1 244 (§Совместимость)
+ПЕРЕСЕЧЕНИЕ implementer: workshop — 058 замена 058/1 И-1 R1/W8, C2 и Границы-5 только для живого launcher-а на fail-closed 244 И2/И3 (v2, R-0827); dev-режим/пилот и остальное 058 сохранены
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 060 Ш-М1 244 (§Совместимость)
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 070 Ш-М1 244 (§Совместимость)
 ПЕРЕСЕЧЕНИЕ implementer: workshop — 105 Ш-М1 244 (§Совместимость)

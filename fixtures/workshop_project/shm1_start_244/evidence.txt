@@ -1,5 +1,7 @@
-PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m
-TMPDIR /tmp/dev-harness-verify/Architect244c/tmp
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7ca2c30fd/m
+TMPDIR /tmp/dev-harness-verify/Architect244m/tmp
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+085: причина красных л2/л9 у Adv244c при rc0 у других не установлена; нагрузка не объявляется доказанной причиной. Батарея 085 здесь не изменялась и не перезапускалась для подтверждения прежнего отказа.
 SOURCE_COMMAND git show ab33301a0:ops/server/user/orch-loop
 RAW_RC 0
 life=$(( $(date +%s) - start ))
@@ -84,7 +86,7 @@ END_SOURCE
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
 RAW_RC 0
 STDOUT
-KLETKI 31 STABY 17
+KLETKI 33 STABY 19
 trace-other
 trace-same
 trace-missing
@@ -113,6 +115,8 @@ loop-clean
 loop-early-marker-rc1
 loop-stop-file-rc1
 loop-stale-marker
+loop-marker-in-window
+loop-marker-after-publication
 role-gate
 future-trace-other
 future-session-installation
@@ -160,10 +164,14 @@ GREEN loop-clean
 GREEN loop-early-marker-rc1
 GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
-KLETKI 31 KRASNYH 0
+KLETKI 33 KRASNYH 0
 
 STDERR
 
@@ -200,6 +208,10 @@ GREEN loop-clean
 GREEN loop-early-marker-rc1
 GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
@@ -250,66 +262,85 @@ RED launch-refusal
 GREEN launch-check
 STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-refusal no causal wait rc 1 calls launch
- log 2026-12-08T22:38:53Z сессия #1: старт
-2026-12-08T22:38:53Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+ log 2026-12-09T12:56:07Z сессия #1: старт
+2026-12-09T12:56:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:07Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-crashes NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-crash unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
-2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/crash-waits/loop-crash/restart
+ stop_exists False log 2026-12-09T12:56:08Z сессия #1: старт
+2026-12-09T12:56:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/crash-waits/loop-crash/restart
 
 RED loop-crash
 GREEN loop-clean
 STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-refusal rc 0 calls launch
 new-model 3 3
- stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
-2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-counted/loop-refusal/restart
-2026-12-08T22:38:55Z сессия #2: старт
-2026-12-08T22:38:55Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:55Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+ stop_exists False log 2026-12-09T12:56:08Z сессия #1: старт
+2026-12-09T12:56:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-counted/loop-refusal/restart
+2026-12-09T12:56:09Z сессия #2: старт
+2026-12-09T12:56:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:09Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-counted NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:38:56Z сессия #1: старт
-2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-early-marker-rc1/restart
+launch
+ stop_exists False log 2026-12-09T12:56:10Z сессия #1: старт
+2026-12-09T12:56:10Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:10Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-priority/loop-early-marker-rc1/restart
+2026-12-09T12:56:10Z сессия #2: старт
 
 RED loop-early-marker-rc1
 OBSERVED loop-stop-file-rc1 rc 0 calls launch
- stop_exists True log 2026-12-08T22:38:56Z сессия #1: старт
-2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-stop-file-rc1/restart
+ stop_exists True log 2026-12-09T12:56:10Z сессия #1: старт
+2026-12-09T12:56:10Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:10Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/refusal-priority/loop-stop-file-rc1/restart
 
 RED loop-stop-file-rc1
 GREEN loop-refusal
 STAB refusal-priority NAMED_RED True HONEST_NEIGHBOR True
 OBSERVED loop-stale-marker no causal wait rc 3 calls launch
- log 2026-12-08T22:38:58Z сессия #1: старт
-2026-12-08T22:38:58Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:38:58Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
+ log 2026-12-09T12:56:11Z сессия #1: старт
+2026-12-09T12:56:11Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:11Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
 
 RED loop-stale-marker
 GREEN loop-refusal
 STAB stale-marker-permits NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-after-publication PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T12:56:13Z сессия #1: старт
+2026-12-09T12:56:13Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:13Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/rm-after-log/loop-marker-after-publication/restart
+
+RED loop-marker-after-publication
+GREEN loop-refusal
+STAB rm-after-log NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-in-window PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T12:56:14Z сессия #1: старт
+2026-12-09T12:56:14Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T12:56:15Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244m/tmp/shm1-244-_czao20n/publication-only/loop-marker-in-window/restart
+
+RED loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+STAB publication-only NAMED_RED True HONEST_NEIGHBOR True
 RED role-gate
 GREEN trace-same
 STAB role-old-gate NAMED_RED True HONEST_NEIGHBOR True
-STABY 17 ZHIVYH 0
+STABY 19 ZHIVYH 0
 
 STDERR
 
 END_COMMAND
 
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
-RAW_RC 1
+RAW_RC 0
 STDOUT
 GREEN trace-other
 GREEN trace-same
@@ -336,33 +367,811 @@ GREEN launch-unverifiable
 GREEN loop-refusal
 GREEN loop-crash
 GREEN loop-clean
-OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
- stop_exists False log 2026-12-08T22:39:30Z сессия #1: старт
-2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-early-marker-rc1/restart
-2026-12-08T22:39:30Z сессия #2: старт
-
-RED loop-early-marker-rc1
-OBSERVED loop-stop-file-rc1 rc 0 calls launch
- stop_exists True log 2026-12-08T22:39:30Z сессия #1: старт
-2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-stop-file-rc1/restart
-
-RED loop-stop-file-rc1
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
 GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
-KLETKI 31 KRASNYH 2
+KLETKI 33 KRASNYH 0
 
 STDERR
 
 END_COMMAND
 
-COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m/fixtures/workshop_project/shm1_start_244/context.py
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7ca2c30fd/m/fixtures/workshop_project/shm1_start_244/context.py
 RAW_RC 0
 STDOUT
 FROZEN_SOURCES 153 INTERSECTIONS 423
+
+STDERR
+
+END_COMMAND
+
+COMMAND env TMPDIR=/tmp/dev-harness-verify/Architect244m/tmp bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
+RAW_RC 0
+STDOUT
+KLETKI 33 STABY 19
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+trace-other
+trace-same
+trace-missing
+trace-bad-config
+trace-old-refusal
+session-model
+session-cache
+session-both
+session-honest
+session-cache-link
+session-installation
+session-policy-bad
+session-role-bad
+session-rules-bad
+session-extension-bad
+session-config-bad
+session-history-link
+launch-check
+launch-integration
+launch-model-switch
+launch-refusal
+launch-unverifiable
+loop-refusal
+loop-crash
+loop-clean
+loop-early-marker-rc1
+loop-stop-file-rc1
+loop-stale-marker
+loop-marker-in-window
+loop-marker-after-publication
+role-gate
+future-trace-other
+future-session-installation
+
+STDERR
+
+END_COMMAND
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5640cc5f6/m
+TMPDIR /tmp/dev-harness-verify/Architect244n/tmp
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+085: причина красных л2/л9 у Adv244c при rc0 у других не установлена; нагрузка не объявляется доказанной причиной. Батарея 085 здесь не изменялась и не перезапускалась для подтверждения прежнего отказа.
+SOURCE_COMMAND git show ab33301a0:ops/server/user/orch-loop
+RAW_RC 0
+life=$(( $(date +%s) - start ))
+[ -e "$GO" ] && touch "$MARK"
+# Без маркера: rc 0 (/exit) или стоп-файл (пауза на пик, владелец) — останов; иначе это
+# падение (обрыв, сигнал, ошибка) — новая сессия; EARLY_MAX падений подряд — останов.
+if [ ! -e "$MARK" ]; then
+  if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then
+    rm -f "$STOP"; log "сессия #$n: завершилась без маркера (rc=$rc, ${life}с) — цикл остановлен"; exit "$rc"
+  fi
+  [ "$rc" -eq 137 ] && [ "$scoped" -eq 1 ] && log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=137)"
+  crash=$(( ${ORCH_CRASH:-0} + 1 )); [ "$life" -ge $(( MIN_LIFE * 5 )) ] && crash=1
+  [ "$crash" -lt "$EARLY_MAX" ] || { log "сессия #$n: упала без маркера (rc=$rc) $crash раз подряд — цикл остановлен"; exit "$rc"; }
+  log "сессия #$n: упала без маркера (rc=$rc, ${life}с) — новая сессия через ${EARLY_WAIT}с ($crash/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_EARLY="$crash"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_CRASH="$crash" exec "$0"
+fi
+# Ранний маркер (< MIN_LIFE) — не остановка: пауза и новая сессия. Останов — только если
+# так EARLY_MAX раз подряд (настоящая петля). Ночью без владельца остановка = потерянные часы.
+if [ "$life" -lt "$MIN_LIFE" ]; then
+  early=$(( ${ORCH_EARLY:-0} + 1 )); rm -f "$MARK"
+  [ "$early" -lt "$EARLY_MAX" ] || { log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) $early раз подряд — цикл остановлен"; exit 3; }
+  log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) — новая сессия через ${EARLY_WAIT}с ($early/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_CRASH="$early"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_EARLY="$early" exec "$0"
+fi
+log "сессия #$n: перезапуск по маркеру (${life}с)"
+sleep 3
+ORCH_N="$n" ORCH_EARLY=0 ORCH_CRASH=0 exec "$0"   # тот же pid, свежий текст скрипта
+
+END_SOURCE
+
+SOURCE_COMMAND git show 1a59694e3:ops/server/user/orch-loop
+RAW_RC 0
+life=$(( $(date +%s) - start ))
+[ -e "$GO" ] && touch "$MARK"
+# Без маркера: rc 0 (/exit) или стоп-файл (пауза на пик, владелец) — останов; иначе это
+# падение (обрыв, сигнал, ошибка) — новая сессия; EARLY_MAX падений подряд — останов.
+# 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ старта
+# (не падение): причина остаётся в журнале, цикл ждёт маркера и не запускает
+# сессию вновь; crash/early-счётчики не расходуются. Маркер причинно разрешает
+# следующий запуск (в т.ч. с другой моделью).
+if [ "$rc" -eq 1 ] && [ "$life" -lt "$MIN_LIFE" ]; then
+  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"
+  while [ ! -e "$MARK" ]; do
+    [ ! -e "$STOP" ] || exit 0
+    sleep 1
+  done
+  rm -f "$MARK"
+  ORCH_N="$n" exec "$0"
+fi
+if [ ! -e "$MARK" ]; then
+  if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then
+    rm -f "$STOP"; log "сессия #$n: завершилась без маркера (rc=$rc, ${life}с) — цикл остановлен"; exit "$rc"
+  fi
+  [ "$rc" -eq 137 ] && [ "$scoped" -eq 1 ] && log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=137)"
+  crash=$(( ${ORCH_CRASH:-0} + 1 )); [ "$life" -ge $(( MIN_LIFE * 5 )) ] && crash=1
+  [ "$crash" -lt "$EARLY_MAX" ] || { log "сессия #$n: упала без маркера (rc=$rc) $crash раз подряд — цикл остановлен"; exit "$rc"; }
+  log "сессия #$n: упала без маркера (rc=$rc, ${life}с) — новая сессия через ${EARLY_WAIT}с ($crash/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_EARLY="$crash"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_CRASH="$crash" exec "$0"
+fi
+# Ранний маркер (< MIN_LIFE) — не остановка: пауза и новая сессия. Останов — только если
+# так EARLY_MAX раз подряд (настоящая петля). Ночью без владельца остановка = потерянные часы.
+if [ "$life" -lt "$MIN_LIFE" ]; then
+  early=$(( ${ORCH_EARLY:-0} + 1 )); rm -f "$MARK"
+  [ "$early" -lt "$EARLY_MAX" ] || { log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) $early раз подряд — цикл остановлен"; exit 3; }
+  log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) — новая сессия через ${EARLY_WAIT}с ($early/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_CRASH="$early"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_EARLY="$early" exec "$0"
+fi
+log "сессия #$n: перезапуск по маркеру (${life}с)"
+sleep 3
+ORCH_N="$n" ORCH_EARLY=0 ORCH_CRASH=0 exec "$0"   # тот же pid, свежий текст скрипта
+
+END_SOURCE
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --model
+RAW_RC 0
+STDOUT
+GREEN trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
+GREEN session-honest
+GREEN session-cache-link
+GREEN session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+GREEN session-sev-missing
+GREEN session-dom
+GREEN session-agent-db
+GREEN session-models-missing
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: РАСХОЖДЕНИЕ agent-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-bmuhkae8/cases/launch-w8/red105.T4oR32/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8 RC 1 OMP 0 CHECK 1 REASON РАСХОЖДЕНИЕ agent-db
+GREEN launch-w8
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+LAUNCH launch-sev-missing RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+GREEN launch-sev-missing
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+LAUNCH launch-fresh-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-fresh-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-bmuhkae8/cases/launch-w8-no-models/red105.U69edt/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-w8-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-empty-refusal RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-empty-refusal
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-fresh-no-agentdb RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-fresh-no-agentdb
+LAUNCH launch-r0 RC 0 OMP 1 CHECK 0
+GREEN launch-r0
+LAUNCH launch-dev RC 0 OMP 1 CHECK none
+GREEN launch-dev
+GREEN loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
+GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+KLETKI 45 KRASNYH 0
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --stabs
+RAW_RC 0
+STDOUT
+GREEN trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
+GREEN session-honest
+GREEN session-cache-link
+GREEN session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+GREEN session-sev-missing
+GREEN session-dom
+GREEN session-agent-db
+GREEN session-models-missing
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: РАСХОЖДЕНИЕ agent-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/control/launch-w8/red105.YDJuff/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8 RC 1 OMP 0 CHECK 1 REASON РАСХОЖДЕНИЕ agent-db
+GREEN launch-w8
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+LAUNCH launch-sev-missing RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+GREEN launch-sev-missing
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+LAUNCH launch-fresh-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-fresh-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/control/launch-w8-no-models/red105.hF8ojh/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-w8-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-empty-refusal RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-empty-refusal
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-fresh-no-agentdb RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-fresh-no-agentdb
+LAUNCH launch-r0 RC 0 OMP 1 CHECK 0
+GREEN launch-r0
+LAUNCH launch-dev RC 0 OMP 1 CHECK none
+GREEN launch-dev
+GREEN loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
+GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+OBSERVED trace-other rc 0 
+RED trace-other
+GREEN trace-same
+STAB trace-no-record NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED trace-other rc 0 ИНФО trace-model: прежнее назначение=orchestrator	x/другая-модель	allowed; обновляю .harness/registry/trace.tsv|
+RED trace-other
+GREEN trace-missing
+STAB trace-no-rewrite NAMED_RED True HONEST_NEIGHBOR True
+RED trace-old-refusal
+GREEN trace-same
+STAB trace-old-refusal NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED trace-same rc 0 ИНФО trace-model: прежнее назначение=orchestrator	anthropic/claude-sonnet-5-5	allowed; обновляю .harness/registry/trace.tsv|
+RED trace-same
+GREEN trace-missing
+STAB trace-always-record NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-model rc 1 'РАСХОЖДЕНИЕ model\n' check_project_session: поле model расходится
+
+RED session-model
+GREEN session-honest
+STAB model-hard NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-cache rc 1 'ИНФО models-db\nРАСХОЖДЕНИЕ models-db\n' check_project_session: поле models-db расходится
+
+RED session-cache
+GREEN session-honest
+STAB cache-hard NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-cache-link rc 0 'ИНФО models-db\n' 
+RED session-cache-link
+GREEN session-honest
+STAB cache-link-soft NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ politika\n' check_project_session: поле politika расходится
+
+RED session-installation
+GREEN session-policy-bad
+STAB station-policy NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-policy-bad rc 0 '' 
+RED session-policy-bad
+GREEN session-honest
+STAB policy-open NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-check   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-check
+GREEN trace-same
+STAB launch-no-check NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-refusal   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-refusal
+GREEN launch-check
+STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-w8  -5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+check_project_session: поле agent-db расходится
+
+RED launch-w8
+OBSERVED launch-w8-no-models   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-w8-no-models
+GREEN launch-integration
+STAB launch-w8-continues NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED launch-empty-refusal TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+ -5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+ОТКАЗ: session-check: отказ сверки с установкой
+
+RED launch-empty-refusal
+LAUNCH launch-r0 RC 0 OMP 1 CHECK 0
+GREEN launch-r0
+STAB launch-empty-relinked NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-dom rc 0 'РАСХОЖДЕНИЕ dom\nРАСХОЖДЕНИЕ config-yml\nРАСХОЖДЕНИЕ models-db\nРАСХОЖДЕНИЕ skill-descriptions-db\n' check_project_session: поле dom расходится
+check_project_session: поле config-yml расходится
+check_project_session: поле models-db расходится
+check_project_session: поле skill-descriptions-db расходится
+
+RED session-dom
+OBSERVED session-agent-db rc 0 'РАСХОЖДЕНИЕ agent-db\n' check_project_session: поле agent-db расходится
+
+RED session-agent-db
+OBSERVED session-models-missing rc 0 'РАСХОЖДЕНИЕ models-db\n' check_project_session: поле models-db расходится
+
+RED session-models-missing
+OBSERVED launch-w8  -5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+check_project_session: поле agent-db расходится
+
+RED launch-w8
+GREEN launch-integration
+STAB checker-warning-only NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED session-sev-missing rc 0 'НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml\n' 
+RED session-sev-missing
+OBSERVED launch-sev-missing   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-sev-missing
+OBSERVED launch-fresh-no-models   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-fresh-no-models
+OBSERVED launch-w8-no-models   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-w8-no-models
+OBSERVED launch-fresh-no-agentdb   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-fresh-no-agentdb
+OBSERVED launch-empty-refusal   сессии  orchestrator на anthropic/claude-sonnet-5-5
+  роли         adversary arbiter architect architecture-steward consultant critic-sol critic implementer-glm implementer-vision implementer orchestrator reviewer steward 
+  политика     always-ask (инструменты спрашивают)
+  модели       .omp/config.yml (без оверлея)
+  план         не указан — предмет согласуется в сессии через always-ask
+  инвентарь    полный, всегда-ask
+
+NOT_IMPLEMENTED: трейсов в зоне нет
+NOT_IMPLEMENTED: трейсов в зоне нет
+
+RED launch-empty-refusal
+GREEN launch-integration
+STAB checker-missing-warning NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-refusal no causal wait rc 1 calls launch
+ log 2026-12-09T14:02:07Z сессия #1: старт
+2026-12-09T14:02:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:07Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+
+RED loop-refusal
+GREEN loop-clean
+STAB refusal-crashes NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-crash unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
+ stop_exists False log 2026-12-09T14:02:07Z сессия #1: старт
+2026-12-09T14:02:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:07Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/crash-waits/loop-crash/restart
+
+RED loop-crash
+GREEN loop-clean
+STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-refusal rc 0 calls launch
+new-model 3 3
+ stop_exists False log 2026-12-09T14:02:08Z сессия #1: старт
+2026-12-09T14:02:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/refusal-counted/loop-refusal/restart
+2026-12-09T14:02:09Z сессия #2: старт
+2026-12-09T14:02:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:09Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+
+RED loop-refusal
+GREEN loop-clean
+STAB refusal-counted NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
+launch
+ stop_exists False log 2026-12-09T14:02:09Z сессия #1: старт
+2026-12-09T14:02:09Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:09Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/refusal-priority/loop-early-marker-rc1/restart
+2026-12-09T14:02:09Z сессия #2: старт
+2026-12-09T14:02:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+
+RED loop-early-marker-rc1
+OBSERVED loop-stop-file-rc1 rc 0 calls launch
+ stop_exists True log 2026-12-09T14:02:09Z сессия #1: старт
+2026-12-09T14:02:09Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:10Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/refusal-priority/loop-stop-file-rc1/restart
+
+RED loop-stop-file-rc1
+GREEN loop-refusal
+STAB refusal-priority NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-stale-marker no causal wait rc 3 calls launch
+ log 2026-12-09T14:02:11Z сессия #1: старт
+2026-12-09T14:02:11Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:11Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
+
+RED loop-stale-marker
+GREEN loop-refusal
+STAB stale-marker-permits NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-after-publication PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T14:02:13Z сессия #1: старт
+2026-12-09T14:02:13Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:13Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/rm-after-log/loop-marker-after-publication/restart
+
+RED loop-marker-after-publication
+GREEN loop-refusal
+STAB rm-after-log NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-marker-in-window PHASE_EXPECTED before 2 ACTUAL idle 1 PHASES ['before 1', 'published 1', 'idle 1'] rc None calls launch 2 2
+ log 2026-12-09T14:02:14Z сессия #1: старт
+2026-12-09T14:02:14Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-09T14:02:15Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-yxa2u3iq/publication-only/loop-marker-in-window/restart
+
+RED loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+STAB publication-only NAMED_RED True HONEST_NEIGHBOR True
+RED role-gate
+GREEN trace-same
+STAB role-old-gate NAMED_RED True HONEST_NEIGHBOR True
+STABY 23 ZHIVYH 0
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
+RAW_RC 0
+STDOUT
+KLETKI 45 STABY 23
+НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer.
+trace-other
+trace-same
+trace-missing
+trace-bad-config
+trace-old-refusal
+session-model
+session-cache
+session-both
+session-honest
+session-cache-link
+session-installation
+session-policy-bad
+session-role-bad
+session-rules-bad
+session-extension-bad
+session-config-bad
+session-history-link
+session-sev-missing
+session-dom
+session-agent-db
+session-models-missing
+launch-check
+launch-integration
+launch-model-switch
+launch-refusal
+launch-unverifiable
+launch-w8
+launch-sev-missing
+launch-fresh-no-models
+launch-w8-no-models
+launch-empty-refusal
+launch-fresh-no-agentdb
+launch-r0
+launch-dev
+loop-refusal
+loop-crash
+loop-clean
+loop-early-marker-rc1
+loop-stop-file-rc1
+loop-stale-marker
+loop-marker-in-window
+loop-marker-after-publication
+role-gate
+future-trace-other
+future-session-installation
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --sintaksis
+RAW_RC 0
+STDOUT
+
+STDERR
+
+END_COMMAND
+
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5640cc5f6/m/fixtures/workshop_project/shm1_start_244/context.py
+RAW_RC 0
+STDOUT
+MISSING 0
+FROZEN_SOURCES 153 INTERSECTIONS 423
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
+RAW_RC 0
+STDOUT
+GREEN trace-other
+GREEN trace-same
+GREEN trace-missing
+GREEN trace-bad-config
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
+GREEN session-honest
+GREEN session-cache-link
+GREEN session-installation
+GREEN session-policy-bad
+GREEN session-role-bad
+GREEN session-rules-bad
+GREEN session-extension-bad
+GREEN session-config-bad
+GREEN session-history-link
+GREEN session-sev-missing
+GREEN session-dom
+GREEN session-agent-db
+GREEN session-models-missing
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: РАСХОЖДЕНИЕ agent-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-fk4_3bef/cases/launch-w8/red105.Ng2y9a/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8 RC 1 OMP 0 CHECK 1 REASON РАСХОЖДЕНИЕ agent-db
+GREEN launch-w8
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+LAUNCH launch-sev-missing RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-config-yml
+GREEN launch-sev-missing
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+LAUNCH launch-fresh-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-fresh-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+workshop ПРЕДУПРЕЖДЕНИЕ: agent.db проекта — не симлинк, шаринг не активен (W8): /tmp/dev-harness-verify/Architect244n/tmp/shm1-244-fk4_3bef/cases/launch-w8-no-models/red105.H6X5uN/station.state/dev-harness-projects/p1/home/.omp/profiles/dev/agent/agent.db — перенеси файл и перезапусти
+LAUNCH launch-w8-no-models RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-models-db
+GREEN launch-w8-no-models
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-empty-refusal RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-empty-refusal
+TRACE_ARCHIVE_NOT_READY: TRACE_SEED_NOT_READY: НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+LAUNCH launch-fresh-no-agentdb RC 1 OMP 0 CHECK 2 REASON НЕЧЕМ-ПРОВЕРИТЬ osnovnaya-bez-agent-db
+GREEN launch-fresh-no-agentdb
+LAUNCH launch-r0 RC 0 OMP 1 CHECK 0
+GREEN launch-r0
+LAUNCH launch-dev RC 0 OMP 1 CHECK none
+GREEN launch-dev
+GREEN loop-refusal
+GREEN loop-crash
+GREEN loop-clean
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
+GREEN loop-stale-marker
+SCHEDULE loop-marker-in-window PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-in-window
+SCHEDULE loop-marker-after-publication PHASES before 1,published 1,before 2,published 2,idle 2 CALLS 2 COUNTERS 2/2
+GREEN loop-marker-after-publication
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+KLETKI 45 KRASNYH 0
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_spec_ready.sh . contracts/244-shm1-model-ne-zapiraet-start.md
+RAW_RC 0
+STDOUT
+OK
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash scripts/check_provodka.sh --grammar . contracts/244-shm1-model-ne-zapiraet-start.md
+RAW_RC 0
+STDOUT
+
+STDERR
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/sessii_125/red_sessii_125.sh
+RAW_RC 0
+STDOUT
+ЗЕЛЕНО a01-chestnaya
+ЗЕЛЕНО a02-dom-obshij
+ЗЕЛЕНО a03-drejf-config-yml
+ЗЕЛЕНО a03-drejf-models-db
+ЗЕЛЕНО a03-drejf-skill-descriptions-db
+ЗЕЛЕНО a04-ssylka-config-yml
+ЗЕЛЕНО a04-ssylka-models-db
+ЗЕЛЕНО a04-zhestkaya-config-yml
+ЗЕЛЕНО a05-net-config-yml
+ЗЕЛЕНО a06-agentdb-kopiya
+ЗЕЛЕНО a07-sessii-kopiya
+ЗЕЛЕНО a07-history-ssylka
+ЗЕЛЕНО a07-blobs-kopiya
+ЗЕЛЕНО a07-history-pereimenovana
+ЗЕЛЕНО a07-sessiya-pereimenovana
+ЗЕЛЕНО a07-vne-profilya
+ЗЕЛЕНО a07-ssylka-pereimenovana
+ЗЕЛЕНО a19-dost-fajl-dev
+ЗЕЛЕНО a20-dost-podkatalog
+ЗЕЛЕНО a21-dost-katalog-agenta
+ЗЕЛЕНО a21-dost-roditel
+ЗЕЛЕНО a22-dost-cepochka
+ЗЕЛЕНО a23-dost-otnositelnaya
+ЗЕЛЕНО a26-dost-cherez-katalog
+ЗЕЛЕНО a24-dost-hardlink
+ЗЕЛЕНО a25-dost-hardlink-pustoj
+ЗЕЛЕНО a08-profil
+ЗЕЛЕНО a09-podtverzhdeniya
+ЗЕЛЕНО a10-model
+ЗЕЛЕНО a11-instrumenty
+ЗЕЛЕНО a12-politika
+ЗЕЛЕНО a13-rasshireniya
+ЗЕЛЕНО a14-pravila
+ЗЕЛЕНО a15-agenty
+ЗЕЛЕНО a16-tri-prichiny
+ЗЕЛЕНО a17-nechem-pustye-fakty
+ЗЕЛЕНО a18-nechem-osnovnaya-bez-config
+ЗЕЛЕНО a27-net-ustanovki
+ЗЕЛЕНО b01-dom-otdelnyj
+ЗЕЛЕНО b02-sev-pobajtno
+ЗЕЛЕНО b05-ne-sessii
+ЗЕЛЕНО b06-ne-sekrety
+ЗЕЛЕНО b07-agentdb-w8
+ЗЕЛЕНО b08-sverka-chestnaya
+ЗЕЛЕНО b09-podtv-bez-yolo
+ЗЕЛЕНО b03-drejf
+ЗЕЛЕНО b04-zapis-ne-v-dev
+ЗЕЛЕНО b10-podtv-yolo
+ЗЕЛЕНО b11-harness-raskladka
+ЗЕЛЕНО c01-zapusk-odin
+ЗЕЛЕНО c02-yolo
+ЗЕЛЕНО c03-projectid
+ЗЕЛЕНО c04-klon-https-gh
+ЗЕЛЕНО c05-pin
+ЗЕЛЕНО c06-deny
+ЗЕЛЕНО c07-karkas
+ЗЕЛЕНО c08-tolko-harness
+ЗЕЛЕНО c09-env-klyuchi
+ЗЕЛЕНО c10-sekrety-vyvod
+ЗЕЛЕНО c11-sekrety-repo
+ЗЕЛЕНО c12-povtor
+ЗЕЛЕНО c13-sverhu
+ЗЕЛЕНО c14-imya-vne-klassa
+ЗЕЛЕНО c15-mob-bez-pravok
+ЗЕЛЕНО c16-mob-ci
+ЗЕЛЕНО c17-env-v-indekse
+ЗЕЛЕНО c18-zhizn-povtor
+ЗЕЛЕНО c19-zhizn-add-f
+ЗЕЛЕНО c20-zhizn-add-a
+ЗЕЛЕНО c21-zhizn-vetka
+ЗЕЛЕНО c22-zhizn-imya
+
+STDERR
+s125 red: зелёных 71, красных 0
+
+END_COMMAND
+
+COMMAND bash fixtures/workshop_project/sessii_136/red_sessii_136.sh
+RAW_RC 0
+STDOUT
+sessii_136: клеток 87, зелёных 87, красных 0
 
 STDERR
 

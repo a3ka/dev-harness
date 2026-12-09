@@ -114,6 +114,25 @@ def mutate(files, name):
         out['workshop'] = one(out['workshop'], LAUNCH_NEW, '')
     elif name == 'launch-ignores-check':
         out['workshop'] = one(out['workshop'], "|| die 'session-check: отказ сверки с установкой'", '|| true')
+    elif name == 'launch-w8-continues':
+        out['workshop'] = one(out['workshop'],
+                              "|| die 'session-check: отказ сверки с установкой'",
+                              '''|| { [ -f "$AGENTDB_PROJDB" ] && [ -s "$AGENTDB_PROJDB" ]; }''')
+    elif name == 'launch-empty-relinked':
+        out['workshop'] = one(out['workshop'],
+                              "|| die 'session-check: отказ сверки с установкой'",
+                              '''|| {
+  if [ -f "$AGENTDB_PROJDB" ] && [ ! -s "$AGENTDB_PROJDB" ]; then
+    ln -sf -- "$AGENTDB_DEVDB" "$AGENTDB_PROJDB"
+  fi
+  die 'session-check: отказ сверки с установкой'
+}''')
+    elif name == 'checker-warning-only':
+        key = 'scripts/check_project_session.sh'
+        out[key] = one(out[key], 'sys.exit(1 if ras else 0)', 'sys.exit(0)')
+    elif name == 'checker-missing-warning':
+        key = 'scripts/check_project_session.sh'
+        out[key] = one(out[key], '    sys.exit(2)', '    sys.exit(0)')
     elif name == 'refusal-crashes':
         key = 'ops/server/user/orch-loop'
         out[key] = one(out[key], LOOP_NEW, '')
@@ -129,6 +148,14 @@ def mutate(files, name):
     elif name == 'stale-marker-permits':
         key = 'ops/server/user/orch-loop'
         out[key] = one(out[key], 'rm -f "$MARK" "$GO"; n=', 'rm -f "$GO"; n=')
+    elif name in ('rm-after-log', 'publication-only'):
+        key = 'ops/server/user/orch-loop'
+        log = '  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"'
+        # A publication cutoff rejects requests predating the journal write;
+        # the unconditional repair also loses legitimate post-publication requests.
+        cutoff = ('  rm -f "$MARK" "$GO"' if name == 'rm-after-log'
+                  else '  [[ "$MARK" -nt "$LOG" ]] || rm -f "$MARK" "$GO"')
+        out[key] = one(out[key], log, log + '\n' + cutoff)
     elif name == 'role-old-gate':
         out['roles/orchestrator.md'] += '\nСессию внешнего проекта подключаю одной командой scripts/connect_project.sh и до раздачи работы предъявляю scripts/check_project_session.sh rc 0 против основной сессии.\n'
     else:
