@@ -18,7 +18,8 @@
       "lint": "true"
     },
     "git": {
-      "canonicalRemote": "ssh://git@example.invalid/dev-harness.git"
+      "canonicalRemote": "ssh://git@example.invalid/dev-harness.git",
+      "behindWarningCommits": 50
     },
     "ci": {
       "workflow": "ci.yml"
