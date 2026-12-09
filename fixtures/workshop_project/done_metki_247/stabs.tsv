@@ -1,0 +1,9 @@
+stabs/no-registry-lookup/done_contract.sh	hit-review
+stabs/no-registry-lookup/done_contract.sh	hit-adversary
+stabs/prefix-match/done_contract.sh	prefix-blob-review
+stabs/case-insensitive/done_contract.sh	uppercase-blob-review
+stabs/worktree-registry/done_contract.sh	worktree-registry-review
+stabs/subject-registry/done_contract.sh	subject-registry-review
+stabs/call-mismatch-allowed/done_contract.sh	call-mismatch-review
+stabs/plain-covered/done_contract.sh	plain-marker-review
+stabs/duplicate-allowed/done_contract.sh	duplicate-blob-review
