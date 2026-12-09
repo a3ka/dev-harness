@@ -5660,73 +5660,77 @@
     ]
   },
   {
-    "tag": "frozen/contracts/229/2",
-    "commit": "73dc53453d38158a048d92504d6075712b8d9017",
+    "tag": "frozen/contracts/229/3",
+    "commit": "cf7ed42d118ba4eec7d6edce620faf7c1e15ed7b",
     "path": "contracts/229-g1-g9-judges-policy.md",
-    "sha256": "6faa7b995a5378bee6c3c9f3c971b155e0637d7391da86770ea9d0b5ae6899e4",
+    "sha256": "25bdc28204d42c0f1b042e96ec20a67e684b724e3ea82c44758ad4f2a6646034",
     "zones": [
       "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 24,
+        "line": 25,
         "text": "| Г-4: бюджет → арбитр | critic §Быстрый-процесс, orchestrator §Бюджет, freeze_contract:475–574, R-0085 из задания — арбитр/SANKCIJA самостоятельно | пределы данными judges.policy; исчерпание выдаёт адресный ARBITRATION_REQUIRED, orchestrator вызывает arbiter без нового разрешения. Shell не притворяется модельным спавном |"
       },
       {
-        "line": 25,
+        "line": 26,
         "text": "| Г-5: тестовая находка не блок | действующий §Порог допускает блок за обязательную модель/проверку; адресные остановки по adversary переданы заданием (R-0074/R-0080), не являются общим разрешением скрывать production-дефект | при testFinding=residual — ОСТАТОК architect; честность production и классификация находки cognitive-only, ловцы reviewer/arbiter; это изменение нормы, не автоматическая перекраска FAIL |"
       },
       {
-        "line": 36,
+        "line": 37,
         "text": "154 — закрытый-заменённый предшественник, не действующее пересечение норм. Счёт запусков судей ведёт собственная Г-4 229: предупреждение с записью в учёт, без отказа spawn/freeze по ADR 2026-11-21-plan-v9.md п.1."
       },
       {
-        "line": 53,
+        "line": 60,
         "text": "1. **Г-1.** prepare сохраняет прежние проверки публикации/детектора/OBJECT. Новый `pre_judge.sh setup --repo R --object O --subject N --role ROLE` вызывается в собственной isolated-копии до предметных команд; HEAD=O, ветка ровно wip/N/ROLE. ROLE из critic/adversary/reviewer/arbiter, N три ASCII-цифры, O 40 lowercase hex. Создаётся короткий R/tmp/j (JUDGE_SCRATCH), symlink наружу запрещён. hooks.judgeSetup исполняется argv-массивом в R с JUDGE_SCRATCH/HARNESS_HEAD/HARNESS_CONTRACT/HARNESS_STAGE=judgeSetup. Ненулевой hook даёт rc 2, БЛОК-СРЕДЫ с командой/rc; не частичный готовый блок. make_task включает готовую команду setup и СРЕДА; фактический pwd берётся после клонирования, адрес доставки WORKTREE не подменяет его."
       },
       {
-        "line": 56,
+        "line": 63,
         "text": "4. **Г-4.** criticCalls/reviewerCalls/adversaryCalls — предупреждающие фазовые пределы содержательных вызовов по repoId/subjectId/роли, не по сессии или OBJECT; исходная станционная конфигурация 2/2/2, onExhaustion=arbiter. Завершённый START/RELEASE verdikt_zakommiten расходует один вызов; обрыв/среда не расходуют содержательный лимит и учитываются отдельно по Г-3. При факте N−1 следующий вызов допустим без бюджетного предупреждения; при N/N+1 — предупреждение до START, включая запрос с новым OBJECT. Превышение Г-4 само по себе не отказывает spawn/freeze: rc 0, запись JUDGES_POLICY_WARNING в тот же журнал и самостоятельная диагностика ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED с repo/subject/role/object/limit/fact/phase. В учёте запись несёт t, repoId, subjectId, rol, object, limit, fact, phase и action=ARBITRATION_REQUIRED. История не переписывается. На accounting-точке freeze тот же журнал пересчитывается независимо, включая ещё открытый содержательный START; превышение также предупреждает и записывается, rc 0. Это не accept, не тег и не обход прочих дверей полного freeze."
       },
       {
-        "line": 57,
+        "line": 64,
         "text": "Исчерпание содержательного бюджета переводит к арбитру по §Остановка, не стоп: orchestrator создаёт один arbiter-вызов на адрес с позицией автора, не следующий полный critic. Это правило Г-4 действует и для полного объекта с onExhaustion=stop; ключ и его алфавит сохраняются для технического выхода Г-3. Адресная SANKCIJA для повторного суда того же OBJECT, accept, OBJECT/авторство/изолированность и остальные защиты сохраняются: предупреждение не даёт нового полномочия на суд. «К ВЛАДЕЛЬЦУ» — единственный автоматический выход к владельцу; арбитраж сам по себе не accept. Исполнение модельного вызова cognitive-only в orchestrator, ловец журнал task/СУД и reviewer; CLI не создаёт START арбитра."
       },
       {
-        "line": 58,
+        "line": 65,
         "text": "5. **Г-5.** testFinding=residual: доказанный дефект production по инварианту остаётся FAIL, находка только к тесту при честном production — ОСТАТОК с адресом architect. Нельзя механически объявить код честным по зелёной батарее или менять первую строку чужого вердикта. Классификация cognitive-only, ловец содержательный reviewer/arbiter; механическая часть — доставка нормы через role-канал."
       },
       {
-        "line": 61,
+        "line": 68,
         "text": "8. **Г-8.** Полный объект имеет только criticCalls/reviewerCalls/adversaryCalls (целые ≥1), environmentRetries/interruptionRetries (целые ≥0), onExhaustion (arbiter|stop), adversary (risk-only), testFinding (residual|block), waitingOwner (yield-slot). Все поля обязательны; JSON boolean не integer. station раскрывается из конфигурации установки. null/массив/неполный объект/неизвестное поле известной policy — fail-closed до START; отсутствие эффективного ключа не ошибка. Неизвестные ИМЕНА других ключей сохраняют М-0 предупреждение. Профиль читается через существующий resolver, не raw profile_get с fallback на битом JSON. Объект сливается юнитом. Схема/значения — один конфиг, потребители чисел не дублируют."
       },
       {
-        "line": 78,
+        "line": 75,
+        "text": "Форма записи — JSON-объект ровно с полями t, kind, repoId, subjectId, rol, object, ownerDecision, authorization; дополнительных полей нет. t/kind — указанные литералы; repoId — уже разрешённый профильный идентификатор, subjectId — три ASCII-цифры, rol — critic|adversary|reviewer|arbiter (прежний алфавит судей), object/authorization — 40 lowercase hex; ownerDecision — `R-[0-9]+/V-[0-9]+` с полным совпадением. JSON хранит поля структурно: байты значений не служат разделителями; адрес сравнивается буквальным равенством, не regex из ввода."
+      },
+      {
+        "line": 95,
         "text": "- Один журнал; `W --model --case own229-retries-interruption` и `W --model --case own229-retries-environment` → rc 0: два технических исхода → третий собственный START при содержательном лимите 1; следующий запрос после третьего технического RELEASE → rc 1 ARBITRATION_REQUIRED без START. `W --model --case own229-warning-journal` → rc 0: превышение Г-4 даёт запись предупреждения/запрос арбитра и rc 0 spawn, затем accounting freeze на том же журнале → предупреждение/запись и rc 0. Полный freeze по-прежнему требует accept и прочие двери."
       },
       {
-        "line": 85,
+        "line": 103,
         "text": "- Rollout до done: orchestrator предъявляет три последовательных настоящих суда одноразового проекта с setup и нулём RELEASE obryv_bez_verdikta на вспомогательной операции; отдельно БЛОК-СРЕДЫ → ремонт → автоматический повтор, исчерпание → ровно один task arbiter, тестовый ОСТАТОК при честном коде и production-FAIL, обычный/рисковый порядок, пропуск ожидающего owner предмета. Фактические СУД/START/RELEASE/task-трассы и команды/rc прикладываются к review. Это живая поведенческая приёмка cognitive-only норм, не выдаётся за уже исполненную локальной статикой."
       },
       {
-        "line": 100,
+        "line": 119,
         "text": "- От ложного описания судьёй команды среды или ложной декларации честности production: содержание не выводится из формата; ловцы reviewer/arbiter, реальные трассы и production-контрпример."
       },
       {
-        "line": 287,
+        "line": 696,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 290,
+        "line": 699,
         "text": "- role=roles/orchestrator.md «Содержательный предел judges.policy предупреждает с записью в учёт, не отказывает spawn/freeze, включая onExhaustion=stop. При ARBITRATION_REQUIRED созови arbiter автоматически с открытыми блоками и позицией автора; accept и ещё один critic из запроса арбитража не следуют. Владельцу только К ВЛАДЕЛЬЦУ; повторный запрос одного адреса не порождает второго арбитра.»"
       },
       {
-        "line": 292,
+        "line": 701,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: роли — канал поведения; существующий замок — механика счёта и формата, батарея — приёмка. Чистый guard не выдаётся за замену роли. Все канонические строки для прочих ролей берутся из policy.json; новые числа в роли не добавляются."
       },
       {
-        "line": 298,
+        "line": 707,
         "text": "Граница остаточного риска: автоматический формат БЛОК-СРЕДЫ не доказывает правду команды и честность production; предложен действующий содержательный reviewer/arbiter, а не самописный семантический оракул. Дробление Г-1…Г-9 не предлагается; общий файл замка и role-канал последовательно в одном номере."
       }
     ]
