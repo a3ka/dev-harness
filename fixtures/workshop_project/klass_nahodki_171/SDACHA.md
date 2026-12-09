@@ -10,6 +10,8 @@
 
 Счёт до → после: клетки 57 → 70; стабы 27 → 30; связи 45 → 58. Независимая AST-мера: CASES=43, HISTORICAL_CASES=14, COMMITTED_CASES=13, словарь MUTATIONS=30, связи словаря плюс extend=58.
 
+Хотфикс ODIN-KLASS-UTF8 (слово владельца 2026-12-09, `harness/ODIN-KLASS-UTF8`): blob вердикта, не декодируемый как UTF-8 (Complior-back 09.12: публикация через `tee | head` обрезала вердикты на 8192 байте посреди кириллицы), — историческая карта вне грамматики по правилу 171/7: пропуск целиком с `ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED` и reason `blob не UTF-8: …`, а не `KARTA_UNAVAILABLE` rc 2. Клетка `historical-non-utf8` (на harness-stable/13 красная: `RESULT_RC 2!=0 … KARTA_REGISTRY_INVALID`), стабы `non-utf8-warning-stdout`, `non-utf8-counts`. Счёт: клетки 70 → 71; стабы 30 → 32; связи 58 → 60; HISTORICAL_CASES=15.
+
 Исторические замеры до production, сохранённые из листа Reviewer171b на OBJECT `815cda9ff6e5c73386b70eb36da57f8c2f9de6a7` (не результаты v3):
 
 | Команда W | rc | Наблюдение | Секунды |

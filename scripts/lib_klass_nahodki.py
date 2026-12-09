@@ -149,11 +149,13 @@ def history(repo, verdict_dir):
 
 
 def blob_stream(repo, pairs):
-    """Тексты файлов (коммит, путь) — одним `git cat-file --batch`.
+    """Байты файлов (коммит, путь) — одним `git cat-file --batch`.
 
     Ответы приходят в порядке запросов; отсутствующий путь (файл удалён этим
     коммитом) — пропуск, а не ошибка: судить нечего. Отдаётся и полный SHA
-    blob'а: по нему карта разрешается установочным реестром 232.
+    blob'а: по нему карта разрешается установочным реестром 232. Байты
+    отдаются сырыми: валидность UTF-8 судит `check` (слово владельца
+    harness/ODIN-KLASS-UTF8).
     """
     if not pairs:
         return
@@ -179,7 +181,7 @@ def blob_stream(repo, pairs):
         size = int(header[2])
         body = out.read(size)
         out.read(1)                        # перевод строки после содержимого
-        yield commit, path, blob, body.decode('utf-8', 'replace')
+        yield commit, path, blob, body
     out.close()
     proc.wait()
     writer.join(timeout=1)
@@ -422,8 +424,9 @@ def check(root, repo, state, role, object_id=None):
     occurrences = {}
     receipts = []
     seen = set()
-    for commit, path, blob, text in blob_stream(repo, pairs):
+    for commit, path, blob, body in blob_stream(repo, pairs):
         author = authors.get((commit, path), '')
+        text = body.decode('utf-8', 'replace')
         lines = text.splitlines()
         if author == 'arbiter':           # arbiter-author: запись арбитра
             if Path(path).is_relative_to(Path(verdict_dir) / 'arbitration'):  # receipt-path
@@ -448,6 +451,17 @@ def check(root, repo, state, role, object_id=None):
         # Существующая грамматика, включая раскрытие ссылок по committed-фазе, — орфей.
         if '## Карта классов' not in lines:
             continue
+        try:
+            body.decode('utf-8')
+        except UnicodeDecodeError as error:
+            # Слово владельца harness/ODIN-KLASS-UTF8 (09.12): blob, не
+            # декодируемый как UTF-8 (усечённая публикация), — историческая
+            # карта вне грамматики по правилу 171/7: пропуск целиком с
+            # адресным предупреждением, а не отказ инструмента.
+            print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+                {'commit': commit, 'path': path, 'reason': 'blob не UTF-8: ' + str(error)},
+                ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # non-utf8-warning
+            continue  # non-utf8-skip-whole
         p = karta_cached(root, repo, path, blob, kesh)
         if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
             # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
