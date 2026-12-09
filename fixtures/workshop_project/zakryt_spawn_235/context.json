@@ -6703,12 +6703,12 @@
     ]
   },
   {
-    "tag": "frozen/contracts/245/1",
-    "commit": "e9577715afca6a364a4876ad37339041dce274c4",
+    "tag": "frozen/contracts/245/2",
+    "commit": "ad8b5ae4b25f4d6e7162ca2920fcae8256ec34b9",
     "path": "contracts/245-odin-klass-dyry-sessii.md",
-    "sha256": "1c1eb47684443d0ecfbb0b3c67d3567e507b9bf2365045688de81613228eeab5",
+    "sha256": "be76dda76065708650bce1e5e1a8e62a99dd417b09d2732c2f5b19aadd288a93",
     "zones": [
-      "ЗОНА implementer-glm: scripts/models_actual.sh scripts/gc_agent_branches.sh scripts/lib_klass_nahodki.py .omp/extensions/spawn-guard.ts fixtures/zashchita_main_104/_mir.sh fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/workshop_project/kesh_karty_239/probe.py ops/server/README.md",
+      "ЗОНА implementer-glm: scripts/models_actual.sh scripts/gc_agent_branches.sh scripts/lib_klass_nahodki.py .omp/extensions/spawn-guard.ts .omp/config.yml fixtures/zashchita_main_104/_mir.sh fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/workshop_project/kesh_karty_239/probe.py ops/server/README.md",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
@@ -6721,11 +6721,15 @@
         "text": "- .omp/extensions/spawn-guard.ts вызывает --sudit через spawnSync без бюджета. Хук уже пинует установку, нормализует isolated, блокирует закрытые предметы 235 и сохраняет особый процесс 140. Тяжёлый процесс заменяется асинхронным ожиданием; прочие решения не дублируются в TypeScript. Ранние синхронные отказы алфавита/отсутствия ctx сохраняют прежний интерфейс; consumers, ожидающие Promise, используют await."
       },
       {
-        "line": 104,
+        "line": 50,
+        "text": "Слово владельца R-0828 / V-0389 от 2026-12-09: «Для 245 разрешаю вариант А: поднять extensionHandlers.toolCallTimeoutMs станции выше бюджета двери (1800000 мс + kill-grace) штатным путём конфига, 245 v2 под свойства закрытия Б-1 (а)–(в) из Rev245, и один дополнительный adversary на допустимой модели тира. Смены моделей не разрешаю.» И1–И5, Frontier и остальные frozen-обязательства сохраняются."
+      },
+      {
+        "line": 120,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 106,
+        "line": 122,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: ремонт существующих исполняемых потребителей; новых поведенческих норм роли нет. Реальные callers сохранены; CI подключается тем же PR после реализации, docs ops/server/README описывает async/budget/прогрев -B."
       }
     ]
