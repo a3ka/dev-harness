@@ -254,6 +254,10 @@ MUTATIONS.update({
         'scripts/judges_policy.py',
         "git = ['git', '--no-replace-objects', '-C', args.repo]",
         "git = ['git', '-C', args.repo]", ['grant-git-replace']),
+    'grafts-env-enabled': (
+        'scripts/judges_policy.py',
+        "git_env = {**os.environ, 'GIT_GRAFT_FILE': os.devnull}",
+        "git_env = dict(os.environ)", ['grant-git-grafts', 'grant-git-grafts-env']),
     'grant-normalize-crlf': (
         'scripts/judges_policy.py', "message.split(b'\\n')",
         "message.replace(b'\\r\\n', b'\\n').split(b'\\n')", ['grant-crlf-line']),
@@ -271,7 +275,7 @@ MUTATIONS.update({
 # Same public positive control for each newly weakened predicate.
 MUTATION_CONTROLS = {name: ['grant-interruption'] for name in (
     'grant-read-replaced-objects', 'grant-normalize-crlf', 'grant-first-of-many',
-    'grant-collapse-duplicate-key', 'grant-owner-type-only')}
+    'grant-collapse-duplicate-key', 'grant-owner-type-only', 'grafts-env-enabled')}
 
 for _path, _rules in DATA['norms'].items():
     for _g, _line in _rules.items():

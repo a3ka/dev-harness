@@ -1150,6 +1150,7 @@
     "stabs/g4-no-arbiter/scripts/judges_policy.py": "314cadbc0fd8c88809867f3241b6fe9d04426f6b9108893cba1a4adc6b67a6cc",
     "stabs/g4-refuses-freeze/scripts/judges_policy.py": "b9a0aad751d9747ba27fc69cc4f7806c930473bd2848c20fe47b1f5c48928894",
     "stabs/g4-refuses-spawn/scripts/zamok_predmeta.sh": "4e1fa4db28db3e6955c427419136be309615c326d321c8919b82f694921ec552",
+    "stabs/grafts-env-enabled/scripts/judges_policy.py": "a99760a6693454acb807e805ae3fcbedd883a0bb0b2b55a459cfd379168e58cd",
     "stabs/grant-as-d11/scripts/zamok_predmeta.sh": "9073eb056cc7dace15caabdee6fd2baafa6651799c8f66ba18476a13cbc30230",
     "stabs/grant-collapse-duplicate-key/scripts/judges_policy.py": "8ce75012f20cfba4fa8909c1b6fb23bc3d5d9b611b4c3068c6ef2c843875f268",
     "stabs/grant-content-bypass/scripts/judges_policy.py": "df3bf0e0238c560e9fd46264d18970533c710f5626e8349049a1f537f9f0ab20",
@@ -1213,6 +1214,9 @@
       "grant-interruption"
     ],
     "grant-owner-type-only": [
+      "grant-interruption"
+    ],
+    "grafts-env-enabled": [
       "grant-interruption"
     ]
   },
@@ -1369,6 +1373,10 @@
     ],
     "grant-read-replaced-objects": [
       "grant-git-replace"
+    ],
+    "grafts-env-enabled": [
+      "grant-git-grafts",
+      "grant-git-grafts-env"
     ],
     "grant-normalize-crlf": [
       "grant-crlf-line"

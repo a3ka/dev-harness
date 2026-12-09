@@ -426,6 +426,9 @@ def main():
                                       else ('RC 1!=2', 'POLICY_INVALID'))
                             check(error is not None and all(token in error for token in tokens),
                                   'STAB_WRONG_REASON ' + name + ' ' + case + ': ' + repr(error))
+                        if name == 'grafts-env-enabled':
+                            check(error is not None and 'RC 0!=1' in error and 'PUSCHEM' in error,
+                                  'STAB_WRONG_REASON ' + name + ' ' + case + ': ' + repr(error))
                         print('STAB', name, case, 'ZHIV' if error is None else 'RED ' + error)
                     for case in MUTATION_CONTROLS.get(name, ()):
                         error = cell(dest, case)

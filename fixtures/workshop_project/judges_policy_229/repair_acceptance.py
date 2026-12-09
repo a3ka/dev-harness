@@ -12,32 +12,40 @@ W = ['bash', str(HERE / 'red_judges_policy_229.sh')]
 
 def main():
     commands = [
+        ('Model', W + ['--model']),
+        ('Stabs', W + ['--stabs']),
+        ('Production', W + ['--repo', str(ROOT)]),
         ('Catalog', W + ['--catalog']),
         ('Syntax', W + ['--sintaksis']),
         ('Context', ['python3', '-B', str(HERE / 'context.py')]),
-        ('Model', W + ['--model']),
-        ('Stabs', W + ['--stabs']),
-        ('Production-red-repair', ['python3', '-B', str(HERE / 'production_red_v3.py')]),
     ]
-    header = '''229 v3 — repair acceptance (private Git worlds, sequential)
-BASE: b337578df7105b96bb24ebe539009f980b24dc2e
-Environment: outer env -i; PATH inherited explicitly; HOME=TMPDIR external scratch;
-LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK pinned to validators/shellcheck/0.11.0/shellcheck.
+    header = '''229 v3 — grafts repair acceptance (private Git worlds, sequential)
+BASE: f6d2b10752f38e86f2fb5dc822da34faddbfaa07
+Environment: outer env -i; PATH inherited explicitly; HOME=<cwd>/tmp/h;
+TMPDIR=<cwd>/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK pinned to
+validators/shellcheck/0.11.0/shellcheck.
 
-BEFORE REPAIR (historical, not this run): Adv229a reported 162 cells green,
-56 stabs / 77 links / 0 live, while replace / two grant lines / CRLF / duplicate
-key caused unauthorized START. ownerDecision type-only mutant escaped grant-malformed.
-Source: verdicts/adversary/contracts-229-impl-v1-vyzov1.md on origin/wip/229/adversary.
+Source: Adv229b, origin/wip/229/adversary-b:
+verdicts/adversary/contracts-229-impl-v1-vyzov1.md; owner decision R-0833.
+Production already disables grafts. The former battery missed removal of
+GIT_GRAFT_FILE=/dev/null; that reported failure is not rerun as confirmation.
+Each new cell publishes an unrelated tip and creates a parentless unpublished
+grant. Only grafts make the grant an ancestor of the unchanged trusted tip.
+Default .git/info/grafts and explicit GIT_GRAFT_FILE are independent inputs.
+Before the subject, real Git proves isolated ancestry rc 1, attacked ancestry
+rc 0, unchanged origin/main, and absence of refs/replace. Expected door result:
+rc 1 OBJECT_UZHE_SUZHEN: ARBITRATION_REQUIRED, no START, unchanged ledger.
+The grafts-env-enabled mutant must instead expose rc 0/PUSCHEM on each input.
+Honest neighbor grant-interruption must remain green on the same mutant.
 
-Interpretation: exactly eight structural fields forbids duplicate JSON members,
-even equal-valued repeated t; object_pairs_hook must check member uniqueness before
-conversion to dict. No contract or production change is part of this repair.
-Two-lines input has one canonical line and JUDGES_TECHNICAL_GRANT {}: counting
-only exact canonical matches is insufficient. CRLF input is a raw Git commit;
-replace input leaves the published object and origin/main unchanged. The owner
-suffix is published canonically, isolating fullmatch from type/message checks.
-Positive neighbor: grant-interruption, one LF line, R-0780/V-0339, unique keys,
-no replacement. Each new mutant must keep that neighbor green.
+NE ZASHCHISHCHAET / НЕ ЗАЩИЩАЕТ: local rewriting of
+refs/remotes/origin/main by update-ref or symlink can publish an otherwise
+unpublished authorization to the local trusted projection. Compromise of that
+projection is outside the frozen threat boundary; catcher: reviewer/CI and
+the station isolation boundary, not these grafts cells.
+Cognitive-only residual: reviewer RELEASE verdikt_zakommiten on the same
+OBJECT does not block critic admission because accounting is role-addressed.
+Catcher of broader interpretation of the frozen prose: reviewer/arbiter.
 
 CURRENT RESULTS (raw stdout/stderr and actual rc follow):
 '''
