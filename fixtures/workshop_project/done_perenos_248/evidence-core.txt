@@ -1,0 +1,312 @@
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc659915e6/m
+Clean environment: PATH, HOME, TMPDIR, LANG, PYTHONDONTWRITEBYTECODE, pinned shellcheck, SDACHA budgets.
+COMMAND bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --sintaksis
+EXPECTED_RC 0
+RAW_STDOUT
+SINTAKSIS 18 SELF_APPLICATION_GREEN
+
+RAW_STDERR
+
+RC 0
+COMMAND bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --catalog
+EXPECTED_RC 0
+RAW_STDOUT
+CELLS 43 STABS 17 LINKS 20
+hit
+same-text-new-blob
+wrong-from
+wrong-to
+bad-owner
+owner-newline
+reverse-record
+reviewer-record
+other-subject
+no-record
+absent-registry
+same-object
+same-object-broken-registry
+prefix-blob
+substring-blob
+short-blob
+regex-blob
+prefix-from
+prefix-to
+uppercase-blob
+uppercase-from
+uppercase-to
+installation-worktree
+installation-head
+subject-head
+no-origin
+duplicate-target
+duplicate-identical
+duplicate-json-key
+comment-only
+blank-file
+comment-before-record
+crlf
+equivalent-json
+long-owner
+broken-json
+late-invalid-record
+extra-role
+missing-schema
+broken-schema
+adversary-fail
+adversary-no-object
+future-installation-tags
+
+RAW_STDERR
+
+RC 0
+COMMAND bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --model
+EXPECTED_RC 0
+RAW_STDOUT
+MODEL hit GREEN  RAW_RC 0 
+MODEL same-text-new-blob GREEN  RAW_RC 1 
+MODEL wrong-from GREEN  RAW_RC 1 
+MODEL wrong-to GREEN  RAW_RC 1 
+MODEL bad-owner GREEN  RAW_RC 1 
+MODEL owner-newline GREEN  RAW_RC 1 
+MODEL reverse-record GREEN  RAW_RC 1 
+MODEL reviewer-record GREEN  RAW_RC 1 
+MODEL other-subject GREEN  RAW_RC 1 
+MODEL no-record GREEN  RAW_RC 1 
+MODEL absent-registry GREEN  RAW_RC 1 
+MODEL same-object GREEN  RAW_RC 0 
+MODEL same-object-broken-registry GREEN  RAW_RC 0 
+MODEL prefix-blob GREEN  RAW_RC 1 
+MODEL substring-blob GREEN  RAW_RC 1 
+MODEL short-blob GREEN  RAW_RC 1 
+MODEL regex-blob GREEN  RAW_RC 1 
+MODEL prefix-from GREEN  RAW_RC 1 
+MODEL prefix-to GREEN  RAW_RC 1 
+MODEL uppercase-blob GREEN  RAW_RC 1 
+MODEL uppercase-from GREEN  RAW_RC 1 
+MODEL uppercase-to GREEN  RAW_RC 1 
+MODEL installation-worktree GREEN  RAW_RC 1 
+MODEL installation-head GREEN  RAW_RC 1 
+MODEL subject-head GREEN  RAW_RC 1 
+MODEL no-origin GREEN  RAW_RC 1 
+MODEL duplicate-target GREEN  RAW_RC 1 
+MODEL duplicate-identical GREEN  RAW_RC 1 
+MODEL duplicate-json-key GREEN  RAW_RC 1 
+MODEL comment-only GREEN  RAW_RC 1 
+MODEL blank-file GREEN  RAW_RC 1 
+MODEL comment-before-record GREEN  RAW_RC 1 
+MODEL crlf GREEN  RAW_RC 0 
+MODEL equivalent-json GREEN  RAW_RC 0 
+MODEL long-owner GREEN  RAW_RC 0 
+MODEL broken-json GREEN  RAW_RC 1 
+MODEL late-invalid-record GREEN  RAW_RC 1 
+MODEL extra-role GREEN  RAW_RC 1 
+MODEL missing-schema GREEN  RAW_RC 1 
+MODEL broken-schema GREEN  RAW_RC 1 
+MODEL adversary-fail GREEN  RAW_RC 1 
+MODEL adversary-no-object GREEN  RAW_RC 1 
+MODEL future-installation-tags GREEN  RAW_RC 0 
+CELLS 43 FAILURES 0 RED_CELLS 
+
+RAW_STDERR
+
+RC 0
+COMMAND bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --stabs
+EXPECTED_RC 0
+RAW_STDOUT
+CONTROL hit GREEN  RAW_RC 0 
+CONTROL same-text-new-blob GREEN  RAW_RC 1 
+CONTROL wrong-from GREEN  RAW_RC 1 
+CONTROL wrong-to GREEN  RAW_RC 1 
+CONTROL bad-owner GREEN  RAW_RC 1 
+CONTROL owner-newline GREEN  RAW_RC 1 
+CONTROL reverse-record GREEN  RAW_RC 1 
+CONTROL reviewer-record GREEN  RAW_RC 1 
+CONTROL other-subject GREEN  RAW_RC 1 
+CONTROL no-record GREEN  RAW_RC 1 
+CONTROL absent-registry GREEN  RAW_RC 1 
+CONTROL same-object GREEN  RAW_RC 0 
+CONTROL same-object-broken-registry GREEN  RAW_RC 0 
+CONTROL prefix-blob GREEN  RAW_RC 1 
+CONTROL substring-blob GREEN  RAW_RC 1 
+CONTROL short-blob GREEN  RAW_RC 1 
+CONTROL regex-blob GREEN  RAW_RC 1 
+CONTROL prefix-from GREEN  RAW_RC 1 
+CONTROL prefix-to GREEN  RAW_RC 1 
+CONTROL uppercase-blob GREEN  RAW_RC 1 
+CONTROL uppercase-from GREEN  RAW_RC 1 
+CONTROL uppercase-to GREEN  RAW_RC 1 
+CONTROL installation-worktree GREEN  RAW_RC 1 
+CONTROL installation-head GREEN  RAW_RC 1 
+CONTROL subject-head GREEN  RAW_RC 1 
+CONTROL no-origin GREEN  RAW_RC 1 
+CONTROL duplicate-target GREEN  RAW_RC 1 
+CONTROL duplicate-identical GREEN  RAW_RC 1 
+CONTROL duplicate-json-key GREEN  RAW_RC 1 
+CONTROL comment-only GREEN  RAW_RC 1 
+CONTROL blank-file GREEN  RAW_RC 1 
+CONTROL comment-before-record GREEN  RAW_RC 1 
+CONTROL crlf GREEN  RAW_RC 0 
+CONTROL equivalent-json GREEN  RAW_RC 0 
+CONTROL long-owner GREEN  RAW_RC 0 
+CONTROL broken-json GREEN  RAW_RC 1 
+CONTROL late-invalid-record GREEN  RAW_RC 1 
+CONTROL extra-role GREEN  RAW_RC 1 
+CONTROL missing-schema GREEN  RAW_RC 1 
+CONTROL broken-schema GREEN  RAW_RC 1 
+CONTROL adversary-fail GREEN  RAW_RC 1 
+CONTROL adversary-no-object GREEN  RAW_RC 1 
+CONTROL future-installation-tags GREEN  RAW_RC 0 
+absent hit RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 5bc418ffd7f01d4dcb563bf53ad749a40570dde5, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 d502b564b1e203089483da514637c6eaf700cefa: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+absent same-object GREEN  RAW_RC 0 
+LINK absent hit NAMED_RED True HONEST_NEIGHBOR True
+prefix-blob prefix-blob RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 256d09b632887d03ddf05b07ac429d9dcdc1745d \xe2\x86\x92 7a8b2166840a9b3810c3ed506ca60fc2c85bbfa7 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+prefix-blob same-object GREEN  RAW_RC 0 
+LINK prefix-blob prefix-blob NAMED_RED True HONEST_NEIGHBOR True
+substring-blob substring-blob RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 4fcdeb8048fbf27a41378a3a22831afdae75fd00 \xe2\x86\x92 a584c4fe04ec3ee8a608fef8585db0723df509d9 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+substring-blob same-object GREEN  RAW_RC 0 
+LINK substring-blob substring-blob NAMED_RED True HONEST_NEIGHBOR True
+from-ignored wrong-from RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd ee5417763ef859bc972c34c29de0537d1972e8b9 \xe2\x86\x92 1f895dc0627cc2c07eccdea7eacde594816a5b01 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+from-ignored same-object GREEN  RAW_RC 0 
+LINK from-ignored wrong-from NAMED_RED True HONEST_NEIGHBOR True
+to-ignored wrong-to RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 0e273aa901665b7602ab297818dd75de0578f425 \xe2\x86\x92 b5c80ca404e742589c02036ae89dee9bf3fb201d \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+to-ignored same-object GREEN  RAW_RC 0 
+LINK to-ignored wrong-to NAMED_RED True HONEST_NEIGHBOR True
+prefix-from prefix-from RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 25c9c146a62d3fc60de8e1b75c0c311d9ea9188f \xe2\x86\x92 7647a0058d79815776bae224415011faf54c7df9 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+prefix-from same-object GREEN  RAW_RC 0 
+LINK prefix-from prefix-from NAMED_RED True HONEST_NEIGHBOR True
+prefix-to prefix-to RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 168e6b117e000e84e39dd0c6d25405759d1cb64d \xe2\x86\x92 2bf996bbd025df330ed52d7398a576c453211350 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+prefix-to same-object GREEN  RAW_RC 0 
+LINK prefix-to prefix-to NAMED_RED True HONEST_NEIGHBOR True
+case-insensitive uppercase-blob RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd e75c5fb8dc524c9d49b81156b1b0852de4ecc47b \xe2\x86\x92 94699c7e2f940e33ff5d294ad9cc338581194e71 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+case-insensitive same-object GREEN  RAW_RC 0 
+LINK case-insensitive uppercase-blob NAMED_RED True HONEST_NEIGHBOR True
+schema-skipped bad-owner RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd f277b1174228c6c75994680a33ea991aed286a60 \xe2\x86\x92 142af4be8d6f396247a837252f6a26efabd4708c \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-999\n'
+schema-skipped same-object GREEN  RAW_RC 0 
+LINK schema-skipped bad-owner NAMED_RED True HONEST_NEIGHBOR True
+schema-skipped owner-newline RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 997ca9848e01326bac646a854c18aa3c14bd56e6 \xe2\x86\x92 cf30d1436d9babf30a95edb074b0a8c03c8ecffb \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+schema-skipped same-object GREEN  RAW_RC 0 
+LINK schema-skipped owner-newline NAMED_RED True HONEST_NEIGHBOR True
+schema-skipped extra-role RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd eb18a59c5b62dae91cef79da727f16d38f8994b2 \xe2\x86\x92 7b5b5ec37d581fda1e041d3306eaa34848b37a6f \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+schema-skipped same-object GREEN  RAW_RC 0 
+LINK schema-skipped extra-role NAMED_RED True HONEST_NEIGHBOR True
+worktree installation-worktree RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd eabf7bf0779cd0ca551df5395fb9d29b7d2107b0 \xe2\x86\x92 a208d8b4253232216f36156ab54916df66e38124 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+worktree same-object GREEN  RAW_RC 0 
+LINK worktree installation-worktree NAMED_RED True HONEST_NEIGHBOR True
+subject-head subject-head RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 39084add282470126e30e29ba619d95485294c5e \xe2\x86\x92 d924f193af7e8c8dd68d368ad5be94235764bff9 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+subject-head same-object GREEN  RAW_RC 0 
+LINK subject-head subject-head NAMED_RED True HONEST_NEIGHBOR True
+installation-head installation-head RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd f7192abea2477851634bffabbb0d099010cf0a5d \xe2\x86\x92 ec4024bdec28ceffc463425b3a1118247bd4928f \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+installation-head same-object GREEN  RAW_RC 0 
+LINK installation-head installation-head NAMED_RED True HONEST_NEIGHBOR True
+duplicate-allowed duplicate-target RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 2e28da65420bf96b19036cc8cc9bf1b8b8d93df4 \xe2\x86\x92 832bc1cdab663613891172d76b75a1e26a1a3c6a \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+duplicate-allowed same-object GREEN  RAW_RC 0 
+LINK duplicate-allowed duplicate-target NAMED_RED True HONEST_NEIGHBOR True
+duplicate-allowed duplicate-identical RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd be3d7767840ecf7e98a1e23c6a91d0baa44e7f2d \xe2\x86\x92 5b22b1e0d2108d47b47a856e8aa964557a677402 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+duplicate-allowed same-object GREEN  RAW_RC 0 
+LINK duplicate-allowed duplicate-identical NAMED_RED True HONEST_NEIGHBOR True
+last-key-wins duplicate-json-key RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd 99549c87d7fa221f593e8b5caf27b67e77c29222 \xe2\x86\x92 7a90c8c06e80c322465863bc2fd2f6cb75fdedf0 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+last-key-wins same-object GREEN  RAW_RC 0 
+LINK last-key-wins duplicate-json-key NAMED_RED True HONEST_NEIGHBOR True
+reverse reverse-record RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd f5d29e37dfaac61aeeaa2a6fdd357c66f3a4128a \xe2\x86\x92 52a7161232d42e8bca3d30e81b71d952b2b5cc6b \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+reverse same-object GREEN  RAW_RC 0 
+LINK reverse reverse-record NAMED_RED True HONEST_NEIGHBOR True
+reviewer-blob reviewer-record RED RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbf\xd0\xb5\xd1\x80\xd0\xb5\xd0\xbd\xd0\xb5\xd1\x81\xd1\x91\xd0\xbd aa0313dc316aa2cd8282301368a21954a6def5f3 \xe2\x86\x92 cac62d98e3fa8be5e41555b72635b584df4a1e39 \xd1\x80\xd0\xb5\xd1\x88\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5\xd0\xbc \xd0\xb2\xd0\xbb\xd0\xb0\xd0\xb4\xd0\xb5\xd0\xbb\xd1\x8c\xd1\x86\xd0\xb0 R-9999\n'
+reviewer-blob same-object GREEN  RAW_RC 0 
+LINK reviewer-blob reviewer-record NAMED_RED True HONEST_NEIGHBOR True
+no-evidence hit RED TRANSFER_DIAGNOSIS RAW_RC 0 b''
+no-evidence same-object GREEN  RAW_RC 0 
+LINK no-evidence hit NAMED_RED True HONEST_NEIGHBOR True
+STABS 17 LINKS 20 ZHIVYH 0
+
+RAW_STDERR
+
+RC 0
+COMMAND python3 -B fixtures/workshop_project/done_perenos_248/context.py
+EXPECTED_RC 0
+RAW_STDOUT
+FROZEN 223 SOURCES 135 INTERSECTIONS 335 MISSING 0 EXTRA 0
+DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
+DONE_OWNER frozen/contracts/094/2 implementer e29e426050b67308e6a874dcf33cff23ad468ee6 40e8d7909746183b2333645903decade3708fa9c
+DONE_OWNER frozen/contracts/168/1 implementer 0c8abd952d27931e61cc4fcd2d22407b74df7f99 76993d34734ce08cffc5ba87109b4dd76cb8e793
+DONE_OWNER frozen/contracts/181/1 implementer ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7 24b326f46b6e641716f87392e21057e6a2ff51a1
+DONE_OWNER frozen/contracts/184/1 implementer c3812a6e1534d2755635a9823cfc4584a6945202 ae4ad828af6adbca6aee94aa905c64d3c001f764
+DONE_OWNER frozen/contracts/187/3 implementer ac91200c8cbb46dcd4a5c5737a39857940bb348b 7835226181aa2badcf4776e64972588a4ef3a8a5
+DONE_OWNER frozen/contracts/201/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 ba628aff3e4649e90e6b686bdedc899b5adb546d
+DONE_OWNER frozen/contracts/223/1 implementer 59719f4043d2eb6a11d9151bb65b98251669acc4 cf60b14b6cc3a1dd9e977e8899411be013e05518
+DONE_OWNER frozen/contracts/224/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 e754107ca55968628a36098b96a6149cf9dadf20
+DONE_OWNER frozen/contracts/226/2 implementer c3a4c81fd00025c25462145dfc53791bc5f4cab6 d26e196ad0ed0fddeda62fc0e6b118577f62a758
+DONE_OWNER frozen/contracts/231/1 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 03bdd662c64a0b5b76afad405b80f597c5c2394a
+DONE_OWNER frozen/contracts/236/1 implementer db33fc6393b1fc4d46f14b156f8418dd562188a6 44799bc69840dea4e4db70c991256b3493b9128c
+DONE_OWNER frozen/contracts/992/2 implementer aff50503e90a44bcd308e357595da1f1e07fde86 19e4786c4cd3a81ead8db988791558af18b48ab2
+DONE_OWNER frozen/contracts/996/2 implementer d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8 2ab60be618a56d07c1599a3dc8bca94dda2966af
+
+RAW_STDERR
+
+RC 0
+COMMAND bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --repo .
+EXPECTED_RC 1
+RAW_STDOUT
+REPO hit RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 29daca1e2750357e355a9e1a45ff589fcaf5eed5, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 5a451f359c8026484e3736d336529f10e609cdb9: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+REPO same-text-new-blob GREEN  RAW_RC 1 
+REPO wrong-from GREEN  RAW_RC 1 
+REPO wrong-to GREEN  RAW_RC 1 
+REPO bad-owner GREEN  RAW_RC 1 
+REPO owner-newline GREEN  RAW_RC 1 
+REPO reverse-record GREEN  RAW_RC 1 
+REPO reviewer-record GREEN  RAW_RC 1 
+REPO other-subject GREEN  RAW_RC 1 
+REPO no-record GREEN  RAW_RC 1 
+REPO absent-registry GREEN  RAW_RC 1 
+REPO same-object GREEN  RAW_RC 0 
+REPO same-object-broken-registry GREEN  RAW_RC 0 
+REPO prefix-blob GREEN  RAW_RC 1 
+REPO substring-blob GREEN  RAW_RC 1 
+REPO short-blob GREEN  RAW_RC 1 
+REPO regex-blob GREEN  RAW_RC 1 
+REPO prefix-from GREEN  RAW_RC 1 
+REPO prefix-to GREEN  RAW_RC 1 
+REPO uppercase-blob GREEN  RAW_RC 1 
+REPO uppercase-from GREEN  RAW_RC 1 
+REPO uppercase-to GREEN  RAW_RC 1 
+REPO installation-worktree GREEN  RAW_RC 1 
+REPO installation-head GREEN  RAW_RC 1 
+REPO subject-head GREEN  RAW_RC 1 
+REPO no-origin GREEN  RAW_RC 1 
+REPO duplicate-target GREEN  RAW_RC 1 
+REPO duplicate-identical GREEN  RAW_RC 1 
+REPO duplicate-json-key GREEN  RAW_RC 1 
+REPO comment-only GREEN  RAW_RC 1 
+REPO blank-file GREEN  RAW_RC 1 
+REPO comment-before-record GREEN  RAW_RC 1 
+REPO crlf RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 9a415272ed7af055a5b8b0c471992c293d7fbb09, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 8e25c49b3a0f3745012a482b4d48fb0073c0aea4: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+REPO equivalent-json RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 a793f7c48de5a0fb1ea7a7d8815a81111a0893a3, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 38b0827874b64003c39db8354b8858a74917d85c: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+REPO long-owner RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 02462dc72c9168c03de4a4e9508a3fbdaa342483, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 b69f2678f3123075b76793f7b944e223aa6d7fa0: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+REPO broken-json GREEN  RAW_RC 1 
+REPO late-invalid-record GREEN  RAW_RC 1 
+REPO extra-role GREEN  RAW_RC 1 
+REPO missing-schema GREEN  RAW_RC 1 
+REPO broken-schema GREEN  RAW_RC 1 
+REPO adversary-fail GREEN  RAW_RC 1 
+REPO adversary-no-object GREEN  RAW_RC 1 
+REPO future-installation-tags RED RC,TRANSFER_DIAGNOSIS,ANNOTATED_TAG RAW_RC 1 b'done: accept \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-3.md \xd0\xbd\xd0\xb0 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82 cc462458f3dfc15aadf33e1002587172e5e5e23d, \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xe2\x80\x94 \xd0\xbd\xd0\xb0 2b3b8a02aadd2c87bc31ac9faec73c86ab350be2: \xd1\x82\xd1\x80\xd0\xb5\xd0\xb1\xd1\x83\xd0\xb5\xd1\x82\xd1\x81\xd1\x8f \xd1\x82\xd0\xbe\xd1\x82 \xd0\xb6\xd0\xb5 \xd0\xbe\xd0\xb1\xd1\x8a\xd0\xb5\xd0\xba\xd1\x82\n'
+CELLS 43 FAILURES 5 RED_CELLS hit,crlf,equivalent-json,long-owner,future-installation-tags
+
+RAW_STDERR
+
+RC 1
+COMMAND bash scripts/check_spec_ready.sh . contracts/248-done-perenos-obekta-sudej.md
+EXPECTED_RC 0
+RAW_STDOUT
+OK
+
+RAW_STDERR
+
+RC 0
+COMMAND bash scripts/check_provodka.sh --grammar . contracts/248-done-perenos-obekta-sudej.md
+EXPECTED_RC 0
+RAW_STDOUT
+
+RAW_STDERR
+проводка: строка вне грамматики: ПРЕДПОСЫЛКИ:
+
+RC 1

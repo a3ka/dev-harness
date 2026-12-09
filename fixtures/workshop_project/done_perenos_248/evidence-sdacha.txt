@@ -1,0 +1,10 @@
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc659915e6/m
+Clean environment: PATH, HOME, TMPDIR, LANG, PYTHONDONTWRITEBYTECODE, pinned shellcheck, SDACHA budgets.
+COMMAND bash scripts/check_sdacha.sh . contracts/248-done-perenos-obekta-sudej.md --run
+EXPECTED_RC 0
+RAW_STDOUT
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+
+RAW_STDERR
+
+RC 0
