@@ -1,30 +1,26 @@
 # СДАЧА 245 — ODIN-KLASS: дыры сессии
 
-Current doors describe the repaired candidate, not the pre-repair OBJECT. Repair 2 below records the actual before-repair rc separately: only its two new cells are red on OBJECT=0331193a57cfa82ef18fe387e3b65d2615c55940. The production repair and its final green verification belong to implementer/reviewer; architect changes no production or frozen contract. Raw command/rc/stdout/stderr/timings are in evidence.txt.
+Текущий статус v2: БЛОКЕР ПОТРЕБИТЕЛЯ, НЕ ГОТОВО К ЗАМОРОЗКЕ. Реальный omp 18.18.8 не передаёт внутренний AbortSignal в handler(event,ctx); добавление фиктивного ctx.signal запрещено. Достижимые ремонты и полный назначенный прогон сохранены ниже, исторические разделы относятся только к своим OBJECT. Двери сейчас честно красны; нулевые исторические rc не являются приёмкой v2.
 
 ## Двери
 
 - Catalog · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --sintaksis · 0 · 0
-- Model · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model · 0 · 0
-- Stabs · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --stabs · 0 · 0
-- Production · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . · 0 · 0
+- Model · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --model · 0 · 1
+- Stabs · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --stabs · 0 · 1
+- Production · bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . · 0 · 1
 - Context · fixtures/workshop_project/odin_klass_dyry_245/context.py · 0 · 0
-- Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
-- Spec · bash scripts/check_spec_ready.sh . contracts/245-odin-klass-dyry-sessii.md · 0 · 0
-- Wiring · bash scripts/check_provodka.sh --grammar . contracts/245-odin-klass-dyry-sessii.md · 0 · 0
-- WiringFull · bash scripts/check_provodka.sh . contracts/245-odin-klass-dyry-sessii.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: Catalog/Syntax/Context/Ceilings/Spec/Wiring и check_sdacha --run; pre_critic запускает orchestrator · - · -
+- К-01 · чисто · вход: текущие Catalog/Syntax/Context rc0; Model/Stabs rc1, freeze/pre_critic/done не предъявлены из-за недоступного AbortSignal; прежние Ceilings/Spec/Wiring ниже — исторические, не текущие · - · -
 - К-02 · чисто · вход: R-0731/V-0290, measured delta от 07.12, один предмет, orch-peak исключён без выдуманной атрибуции; вход консультанта 245-orch-peak-vhod фиксирует переустановку 17:25 и штатный журнал · - · -
 - К-03 · чисто · вход: таблица 104/140/239 в Совместимости, source.json pinned commit/blob/sha256; замены 104/2:32, 140/8:73, 239/1:41 и бюджеты 1500 с карта / 1800 с spawn утверждены словом R-0756/V-0313; прочее не ослаблять, строка РАЗРЕШИЛ — при freeze · - · -
 - К-04 · чисто · вход: context.py и intersections.txt, зоны implementer-glm на hook-наблюдатели 104/140 и миграцию 239; CI orchestrator · - · -
 - К-05 · чисто · вход: --repo . ожидает 0 на исправленной реализации; историческое «до реализации красный» сохранено в evidence.txt, а не в заявленном rc; --model/--stabs ожидают 0 · - · -
 - К-06 · чисто · вход: нет snapshot/runtime, пустой control, nonunique mutation anchor и сбой strace дают rc2 NOT_IMPLEMENTED · - · -
 - К-07 · чисто · вход: реальные Bash CLI/Git/parser, hook через Node; независимый strace exec-свидетель, warm в новом процессе, собственный Git-мир · - · -
-- К-08 · чисто · вход: model.LINKS, --stabs с NAMED_RED/HONEST_NEIGHBOR; возврат причины, timeout, cache и внутренний pipe проверяются раздельно · - · -
+- К-08 · чисто · вход: model.LINKS, --stabs 36 ЖИВЫХ 0 с зелёными базовыми контролями каждой привязки; весь прогон rc1 из-за двух честных consumer-red, отсутствие отменяющей модели не выдаётся за закрытый gate · - · -
 - К-09 · чисто · вход: массовый/явный/пустой TSV, широкий/малый GC и настоящий отказ, invalid/tool-error/timeout/live-ledger/cache dependency, hook rc0/rc1/rc2/timeout · - · -
 - К-10 · чисто · вход: stdout/stderr/rc отдельно, точная TSV и причина hook, refs/HEAD/ledger, таймеры event-loop, event cleanup и отсутствие отложенного внука · - · -
 - К-11 · чисто · вход: literal expected output и снимки в памяти до subject; disk subject не перечитывается как oracle; immutable BASE · - · -
@@ -167,3 +163,69 @@ B = bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.s
 
 Класс: конструкция честного контроля. Цена/источник: первый B --model rc1 (91.158 с), сырой вывод сохранён. Историческая модель ремонтировала только TSV-построитель списка; прежде не исполнявшийся человеческий режим наследовал строковый построитель из BASE и давал ложную красноту уже дополненной модели. Закрыто добавлением того же NUL-примитива во второй построитель модели и включением настоящего конфигурационного окружения human CLI; повторный B --model rc0. Shared NABLIUDENIA_ARCHITECT.md и номер А-NN здесь не изменяются: запись делает orchestrator только в main. Хрупкость early-reader под параллельной нагрузкой остаётся адресным наблюдением adversary, ловец orchestrator/CI; настоящий последовательный selftest этой пачки зелёный, детерминизация сверх ремонта не добавлялась.
 
+## v2 — R-0828 / V-0389, Rev245 Б-1 / О-1
+
+База этой пачки — origin/main b337578df7105b96bb24ebe539009f980b24dc2e. Рабочая копия — изолированный каталог `/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2a916dbc1/m`, ветка `wip/245/architect-v`. Входные файлы задания/вердиктов прочитаны полностью; production и конфиг станции не изменены.
+
+Команда назначенного последовательного прогона: `env -i PATH="$PATH" HOME=/tmp/dev-harness-verify/245v-uUNho7 TMPDIR=/tmp/dev-harness-verify/245v-uUNho7 LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/odin_klass_dyry_245/acceptance.py --before-v2`. Итоговый rc1 — НЕ успешная приёмка: ожидаемые автором Model/Stabs rc0 не получены. Все команды всё равно исполнены последовательно; полные потоки в evidence.txt, секция `245 V2 BEFORE_IMPLEMENTATION`.
+
+| Команда | rc | Наблюдение |
+| --- | --- | --- |
+| consumer_source.py | 0 | настоящий исходник runner.ts извлечён из установленного omp; сохранён в evidence |
+| B --catalog | 0 | CELLS 38 STABS 36 |
+| B --sintaksis | 0 | Python compile, оба Node driver, pinned shellcheck |
+| B --model | 1 | CELLS 38 FAILURES 2: только hook-consumer-race и hook-abort-signal |
+| B --stabs | 1 | базовые CELLS 38 FAILURES 2; STABS 36 ЖИВЫХ 0; каждый именованный мутант отличим от своего зелёного базового контроля |
+| B --repo . | 1 | CELLS 38 FAILURES 4: ровно hook-bare-rc2, config-timeout-above-budget, hook-consumer-race, hook-abort-signal |
+| context.py | 0 | FROZEN_SOURCES 145 INTERSECTIONS 365 CELLS 38 MISSING 0 |
+
+### До реализации v2 — сырые красные строки
+
+```text
+RED hook-bare-rc2 HOOK_REASON {'block': True, 'reason': 'использование:'}
+RED config-timeout-above-budget CONSUMER_TIMEOUT_BELOW_BUDGET 30000
+OBSERVED hook-consumer-race {"decision": {"block": true, "reason": "CONSUMER_TIMEOUT"}, "atDecision": "", "afterDecision": "START\n", "liveAtDecision": ["313470", "313477"], "hookLateResult": null, "exposed": false, "events": []}
+OBSERVED hook-abort-signal {"decision": {"block": true, "reason": "CONSUMER_ABORT"}, "atDecision": "", "afterDecision": "START\n", "liveAtDecision": ["315609", "315611"], "hookLateResult": null, "exposed": false, "events": []}
+CELLS 38 FAILURES 4
+```
+
+Это разные предъявления внешней отмены и таймаута, не объединённая клетка. H/T/D/U в consumer.mjs берутся побайтно из бинаря omp 18.18.8; единственный Bun.sleep(0) предоставлен Node timers/promises как один scheduler turn. Запускается настоящий spawn-guard.ts; ctx не получает сигнал, которого в настоящем U нет. Оба процесса из liveAtDecision — лидер двери и его рабочий потомок; после решения появляется START. Эти же клетки красны на модели: моделировать отсутствующий runtime API как существующий означало бы подделать честный контроль.
+
+Не выполнено и не объявлено готовым: честная отменяющая модель v2, её адресные мутации «нет отмены по AbortSignal» / «START после отказа», зелёный Model/Stabs и pre_critic/freeze. Точная недостающая предпосылка — штатный доступ hook к AbortSignal его invocation и согласованная доставка отмены до решения потребителя. Изменять omp или его публичный API текущая раздача не разрешает. Блокер доложен Main; никто не разрешал ослабить V2-б. Настройка бюджета модели проверена настоящим `omp config get ... --json`: 1900000; production остаётся 30000.
+
+### О-1 — способ и свидетельства
+
+| Блок | Способ | Клетка / адресный стаб | Наблюдение прогона |
+| --- | --- | --- | --- |
+| первый GC-reader | клетка: стандарт Git не гарантирует, что consumer дочитает pipe | gc-empty-wide / gc-exit-first | честный rc0; мутант GC_SIGPIPE (141,''); сосед gc-small зелён |
+| только warning | клетка: сравнение именованного результата | hook-warning-only / hook-warning-ok | честный ZAMOK_BROKEN; мутант вернул предупреждение; сосед hook-ok зелён |
+| счёт дочерних файлов | канон NUL + клетка эффекта | kids-count / kids-lines | честно «делегировано 2»; мутант «делегировано 3»; trace-valid зелён |
+| кеш отказа инструмента | клетка с настоящим parser/strace | cache-error / cache-tool-failure | CACHE_ERROR_RESULT SUBJECT_UNAVAILABLE … tool-failure; НЕТ traceback; cache-valid зелён |
+| бюджет потребителя | штатный runtime config | config-timeout-above-budget / consumer-timeout-low | честно value1900000; мутант value30000 названно красен; hook-ok зелён |
+
+Для SUBJECT_UNAVAILABLE только в cache-error преобразуется реальный предметный результат в Red; остальные сбои witness остаются именованным rc2. --stabs больше не скрывает адресные измерения за иной красной клеткой, но никогда не возвращает rc0 при красном базовом контроле; в зачёт мутации входят только зелёные базовые ветви.
+
+### Сквозной перечень транспорта на b337578df (С-4)
+
+`scripts/models_actual.sh`; снят grep по printf/mapfile/read/basename/find и местам чтения файлов:
+
+| Строки | Данные / потребитель / граница |
+| --- | --- |
+| 142,249 | find→sort -z→cut -z→mapfile -d '': оба списка ПУТЕЙ NUL-терминированы |
+| 128→144,251 | селектор printf '%s\\0'→оба mapfile -d '': ПУТИ |
+| 126–127,185 | `${f##*/}` / `${...%.jsonl}`: идентичность basename без потери конечного LF; `.jsonl` сохранено особо; literal comparison |
+| 207,214,228 | while/read: JSONL-квитки, model_change, id/target; НЕ пути |
+| 165,209,211,216,217,226 | printf→grep/sed: текст заголовка/поля JSONL; НЕ пути |
+| 234 | внешний TSV; НЕ внутренний транспорт пути |
+| 85 | printf→sha256sum: байты канонического корня; НЕ список |
+| 141,257,288,293–294 | TAB-константа и внешний человекочитаемый отчёт |
+| 98,101,111,146,148,150,187,238,245,247,253,255 | диагностические printf; не внутренние разделители |
+| 157,164,171,189,203,263,264 | grep/sed/jq/date получают `"$f"` непосредственно как argv |
+| 244,246 | чтение установочных роли/конфига; путь фиксирован, не список JSONL |
+| 266,271–273 | производный kids_dir передаётся quoted; find -print0→tr -cd '\\0'→wc -c считает файлы, grep рекурсивно читает роли |
+
+Прежний текст остатка отображения выше — исторический, на старом OBJECT. Теперь kids-count отдельно зелён на production, а kids-lines пойман своей причиной; исключение для прямой same-uid подмены JSONL не расширено.
+
+### Наблюдение процесса — только для main
+
+Класс: конструкция seam / проверка существующего API. Источник/цена: v2-задание предполагало доступный AbortSignal хука; чтение настоящего runner.ts и назначенный прогон (610.16 с) доказали, что сигнал остаётся в приватном invocation scope, а U оборачивает только UI. Без этого чтения фикстура с ctx.signal дала бы ложную зелень и повторила Б-1 на живой станции. Не закрыто: нужен владелец runtime/API, ловец Main/critic до freeze. Общий журнал и номер А-NN в wip не изменены.

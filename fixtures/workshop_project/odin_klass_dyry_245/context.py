@@ -18,7 +18,7 @@ OWN = {
         'fixtures/zashchita_main_104/_mir.sh',
         'fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh',
         'fixtures/workshop_project/odin_agent_140/process_ekrany_140.py',
-        'fixtures/workshop_project/kesh_karty_239/probe.py','ops/server/README.md'],
+        'fixtures/workshop_project/kesh_karty_239/probe.py','ops/server/README.md','.omp/config.yml'],
     'orchestrator':['registry/ci-steps.tsv','registry/ci-zamery.tsv','.github/workflows/ci.yml'],
 }
 CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
@@ -29,11 +29,19 @@ CASES = ['trace-mixed','trace-valid','trace-explicit-bad','trace-only-bad',
          'cache-corrupt','cache-future','hook-responsive','hook-warning',
          'hook-map-timeout','hook-deadline','hook-ok','cache-budget',
          'hook-config','hook-config-equivalent','cache-history',
-         'cache-future-verdict','hook-once']
+         'cache-future-verdict','hook-once','gc-empty-wide','hook-warning-only',
+         'kids-count','hook-bare-rc2','config-timeout-above-budget',
+         'hook-consumer-race','hook-abort-signal']
 
 
 def git(*args):
     return subprocess.check_output(['git','-C',str(ROOT),*args]).decode().strip()
+
+
+def overlaps(left, right):
+    left, right = left.rstrip('/'), right.rstrip('/')
+    return (left == right or left.startswith(right+'/') or right.startswith(left+'/')
+            or fnmatch.fnmatchcase(left,right) or fnmatch.fnmatchcase(right,left))
 
 
 def snapshot():
@@ -57,11 +65,9 @@ def snapshot():
             for old in match[2].split():
                 for author,owned in OWN.items():
                     for new in owned:
-                        if (new == old or old.endswith('/') and new.startswith(old)
-                            or new.endswith('/') and old.startswith(new) or fnmatch.fnmatchcase(new,old)):
+                        if not old.startswith('verdicts/') and overlaps(new,old):
                             zones.append(line)
-                            if author != match[1] or author == 'implementer-glm':
-                                declarations.add(f'ПЕРЕСЕЧЕНИЕ {author}: {new} — {number} только И1–И5 245; остальные обязательства сохранены')
+                            declarations.add(f'ПЕРЕСЕЧЕНИЕ {author}: {new} — {number} только И1–И5 и v2 245; остальные обязательства сохранены')
         if zones or number in ('080','074','016','140','104','174','171','193','204','232','235','239'):
             sources.append(dict(ref=ref,commit=git('rev-parse',ref+'^{}'),path=path,
                 blob=git('rev-parse',ref+':'+path),sha256=hashlib.sha256(raw).hexdigest(),
@@ -93,7 +99,7 @@ def main():
     actual = [line for line in (ROOT/CONTRACT).read_text().splitlines() if line.startswith('ПЕРЕСЕЧЕНИЕ ')]
     if actual != data['declarations']: raise RuntimeError('INTERSECTION_DRIFT')
     if (HERE/'intersections.txt').read_text() != declarations: raise RuntimeError('GENERATED_DRIFT')
-    print('FROZEN_SOURCES',len(data['sources']),'INTERSECTIONS',len(actual),'CELLS',len(data['cases']))
+    print('FROZEN_SOURCES',len(data['sources']),'INTERSECTIONS',len(actual),'CELLS',len(data['cases']),'MISSING',len(set(data['declarations'])-set(actual)))
     return 0
 
 

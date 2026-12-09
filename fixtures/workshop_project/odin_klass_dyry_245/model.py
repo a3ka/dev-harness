@@ -31,9 +31,14 @@ LINKS = {
     'future-verdict-hidden': ('cache-future-verdict', 'cache-future'),
     'double-door': ('hook-once', 'hook-config'),
     'door-argv-changed': ('hook-once', 'hook-config'),
+    'gc-exit-first': ('gc-empty-wide', 'gc-small'),
+    'hook-warning-ok': ('hook-warning-only', 'hook-ok'),
+    'kids-lines': ('kids-count', 'trace-valid'),
+    'consumer-timeout-low': ('config-timeout-above-budget', 'hook-ok'),
+    'cache-tool-failure': ('cache-error', 'cache-valid'),
 }
 FILES = ('scripts/models_actual.sh', 'scripts/gc_agent_branches.sh',
-         'scripts/lib_klass_nahodki.py', '.omp/extensions/spawn-guard.ts')
+         'scripts/lib_klass_nahodki.py', '.omp/extensions/spawn-guard.ts', '.omp/config.yml')
 
 
 def one(text, old, new):
@@ -123,6 +128,7 @@ function judgeAsync(args: string[]): Promise<Block | undefined> {
 
 def honest(files):
     files = dict(files)
+    files['.omp/config.yml'] += '\nextensionHandlers:\n  toolCallTimeoutMs: 1900000\n'
     p = 'scripts/models_actual.sh'
     files[p] = one(files[p], TRACE_LINES, TRACE_NUL)
     files[p] = one(files[p], TRACE_LINES.removeprefix('  ').replace('_tsv_traces', 'traces'),
@@ -137,6 +143,9 @@ def honest(files):
     files[p] = one(files[p],
         "printf 'NOT_IMPLEMENTED: session-id вне алфавита [A-Za-z0-9._-]: %s\\n' \"$_session\" >&2; exit 2 ;;",
         "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;")
+    files[p] = one(files[p],
+        'find "$kids_dir" -name \'*.jsonl\' 2>/dev/null | wc -l',
+        'find "$kids_dir" -name \'*.jsonl\' -print0 2>/dev/null | tr -cd \'\\0\' | wc -c')
     p = 'scripts/gc_agent_branches.sh'
     # Drain both real Git producers: early awk exit is SIGPIPE under pipefail.
     old = '/^branch /   { if ($2 == br) { print wt; exit } }'
@@ -171,7 +180,7 @@ def honest(files):
 
 def mutate(files, name, original):
     files = dict(files)
-    trace, gc, lib, hook = FILES
+    trace, gc, lib, hook, config = FILES
     if name == 'zone-aborts': files[trace] = original[trace]
     elif name == 'quiet-skip':
         files[trace] = one(files[trace], "printf 'ПРЕДУПРЕЖДЕНИЕ: SESSION_ID_SKIPPED %s\\n' \"$_session\" >&2; continue ;;", 'continue ;;')
@@ -199,6 +208,15 @@ def mutate(files, name, original):
         files[trace] = one(files[trace], '*[!A-Za-z0-9._-]*) printf', '*[!A-Za-z0-9._-]*) exit 0 ;;\n    impossible245) printf')
     elif name == 'empty-green':
         files[trace] = one(files[trace], '[ "$_tsv_found" -gt 0 ] ||', '[ "$_tsv_found" -ge 0 ] ||')
+    elif name == 'kids-lines':
+        files[trace] = one(files[trace],
+            'find "$kids_dir" -name \'*.jsonl\' -print0 2>/dev/null | tr -cd \'\\0\' | wc -c',
+            'find "$kids_dir" -name \'*.jsonl\' 2>/dev/null | wc -l')
+    elif name == 'gc-exit-first':
+        old = '/^branch /   { if ($2 == br && !found) { print wt; found=1 } }'
+        if files[gc].count(old) != 2:
+            raise RuntimeError('GC_ANCHORS')
+        files[gc] = files[gc].replace(old, '/^branch /   { if ($2 == br) { print wt; exit } }', 1)
     elif name == 'early-reader': files[gc] = original[gc]
     elif name == 'gc-swallow':
         files[gc] = one(files[gc], '[ "$fails" -eq 0 ] && [ "$garbage_named" -eq 0 ] || exit 1', 'exit 0')
@@ -206,6 +224,10 @@ def mutate(files, name, original):
         files[lib] = one(files[lib], 'elif result.returncode == 1 and result.stdout and not result.stderr:  # cache-invalid245', 'elif False:  # cache-invalid245')
     elif name == 'cache-tool-error':
         files[lib] = one(files[lib], '    if result.returncode == 0 and result.stdout:\n', "    if result.returncode not in (0, 1):\n        kesh.zapisat(key, 'К-06\\tн/п\\n')\n    if result.returncode == 0 and result.stdout:\n")
+    elif name == 'cache-tool-failure':
+        files[lib] = one(files[lib],
+            "elif result.returncode == 1 and result.stdout and not result.stderr:  # cache-invalid245\n        kesh.zapisat(invalid_key, json.dumps(dict(rc=1, stdout=result.stdout, stderr='')))",
+            "elif result.returncode != 0:\n        kesh.zapisat(invalid_key, json.dumps(dict(rc=1, stdout='tool-failure', stderr='')))")
     elif name == 'cache-timeout':
         files[lib] = one(files[lib], '    result = karta(root, repo, path, blob)\n    if result.returncode', "    try:\n        result = karta(root, repo, path, blob)\n    except subprocess.TimeoutExpired:\n        result = subprocess.CompletedProcess([], 1, 'cached timeout', '')\n    if result.returncode")
     elif name == 'cache-skip-policy':
@@ -224,8 +246,14 @@ def mutate(files, name, original):
         files[hook] = one(files[hook], "resolve({block:true, reason:'NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT'});", 'resolve(undefined);')
     elif name == 'timeout-orphan':
         files[hook] = one(files[hook], 'process.kill(-child.pid, signal)', 'process.kill(child.pid, signal)')
+    elif name == 'hook-warning-ok':
+        files[hook] = one(files[hook],
+            "s.startsWith('ОТКАЗ: ') || s.startsWith('NOT_IMPLEMENTED: ')",
+            "s.startsWith('ОТКАЗ: ') || s.startsWith('NOT_IMPLEMENTED: ') || s.startsWith('ПРЕДУПРЕЖДЕНИЕ: ')")
     elif name == 'no-deadline':
         files[hook] = one(files[hook], '}, Number(raw));', '}, 1800000);')
+    elif name == 'consumer-timeout-low':
+        files[config] = one(files[config], 'toolCallTimeoutMs: 1900000', 'toolCallTimeoutMs: 30000')
     elif name == 'old-map-budget':
         files[lib] = one(files[lib], 'KARTA_TIMEOUT = 1500', 'KARTA_TIMEOUT = 180')
     elif name == 'timeout-config-open':
