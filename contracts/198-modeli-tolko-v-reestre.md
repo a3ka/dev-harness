@@ -551,7 +551,7 @@ Crit198V2 блок (2), арбитраж 198-1 РЕШЕНИЕ 1): перечис
   краснота door_spawn_foreign_refused «нет чужой модели»; после правки тот
   же мир → `CELLS=30 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0.
 
-замер: `ls -d fixtures/workshop_project/modeli_tolko_v_reestre_198/* | wc -l` = 6 census fixtures/workshop_project/modeli_tolko_v_reestre_198/*
+замер: `ls -d fixtures/workshop_project/modeli_tolko_v_reestre_198/* | wc -l` = 5 census fixtures/workshop_project/modeli_tolko_v_reestre_198/*
 замер: `ls fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_* | wc -l` = 19 census fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_*
 привязки STAB_BIND: `grep -c "^    ('decoy_" fixtures/workshop_project/modeli_tolko_v_reestre_198/probe.py` = 18 (19-й файл — компонент двойника decoy_registry_lookup_helper.sh, ставится инсталлером decoy_door_helper_fallback.sh, отдельной привязки не требует: его дефект наблюдается через дверь)
 
