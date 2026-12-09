@@ -75,11 +75,11 @@ with open(p, 'w', encoding='utf-8') as f:
 PYEOF
 }
 
-# ── миры: полная копия дерева своим .git, правка только реестра ─────────────
+# ── миры: одноразовый КЛОН дерева своим .git (история и теги frozen/*
+# нужны барьерам 173/222: git show frozen/contracts/… и REFERENCE_BASE),
+# правка только реестра ──────────────────────────────────────────────────────
 build_world() { # $1 = путь мира, $2 = перестановка
-  mkdir -p "$1"
-  git -C "$root" archive HEAD | tar -x -C "$1" || return 1
-  git -C "$1" init -q || return 1
+  git clone -q "$root" "$1" || return 1
   permute "$1" "$2" || return 1
 }
 
@@ -108,7 +108,8 @@ for perm in "${PERMUTATIONS[@]}"; do
     name=${entry%%:*}
     cmd=${entry#*:}
     runs=$((runs + 1))
-    if bash "$w/${cmd//@WORLD@/$w}"; then
+    read -r -a argv <<< "${cmd//@WORLD@/$w}"
+    if bash "$w/${argv[0]}" "${argv[@]:1}"; then
       printf 'MATRIX %s / %s OK\n' "$perm" "$name"
     else
       printf 'MATRIX %s / %s КРАСНО\n' "$perm" "$name"
