@@ -143,6 +143,17 @@ MUTATIONS = {
         'if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid',
         'if p.returncode == 1 and p.stdout:  # historical-invalid',
         [('karta-stderr-error', 'RESULT_RC')]),
+    # Hotfix ODIN-KLASS-UTF8: non-UTF-8 blob is skipped with an addressed warning.
+    'non-utf8-warning-stdout': (
+        'scripts/lib_klass_nahodki.py',
+        'file=sys.stderr)  # non-utf8-warning',
+        'file=sys.stdout)  # non-utf8-warning',
+        [('historical-non-utf8', 'RESULT_STDOUT')]),
+    'non-utf8-counts': (
+        'scripts/lib_klass_nahodki.py',
+        'continue  # non-utf8-skip-whole',
+        'pass  # non-utf8-skip-whole',
+        [('historical-non-utf8', 'RESULT_DIAG')]),
 }
 # Production :206-207: even an archived/deleted accept is not FAIL evidence.
 MUTATIONS['accept-is-fail'][3].extend([

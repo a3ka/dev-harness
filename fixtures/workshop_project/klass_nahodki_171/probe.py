@@ -33,7 +33,7 @@ HISTORICAL_CASES = (
     'historical-phrase', 'historical-mixed', 'historical-mixed-receipt',
     'historical-git-error', 'historical-profile-error', 'historical-ledger-error',
     'historical-record-error', 'historical-record-schema-error', 'historical-state-error',
-    'historical-arbiter', 'historical-valid')
+    'historical-arbiter', 'historical-valid', 'historical-non-utf8')
 CASES += HISTORICAL_CASES
 CASES += COMMITTED_CASES
 
@@ -201,6 +201,26 @@ def historical_cell(source, name, base):
             expected_rc = 0
         if name == 'historical-arbiter':
             expected_stderr = ''
+    elif name == 'historical-non-utf8':
+        # Б1 09.12: публикация через `tee | head` обрезала вердикт на 8192 байте
+        # посреди кириллицы. Такой blob — историческая карта вне грамматики:
+        # пропуск целиком с адресным предупреждением (слово владельца
+        # harness/ODIN-KLASS-UTF8), а не отказ инструмента; его блок не считается.
+        verdict(repo, state, '362', 1, transform=lambda text: text + '\n## Проза\nусечено')
+        path = 'verdicts/critic/contracts-362-v1.md'
+        data = (repo / path).read_bytes()[:-1]
+        (repo / path).write_bytes(data)
+        git(repo, 'add', path)
+        git(repo, 'commit', '-q', '--amend', '--no-edit')
+        commit = git(repo, 'rev-parse', 'HEAD')
+        try:
+            data.decode('utf-8')
+            raise Infrastructure('FIXTURE_DECODES ' + path)
+        except UnicodeDecodeError as error:
+            reason = 'blob не UTF-8: ' + str(error)
+        expected_stderr = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+            {'commit': commit, 'path': path, 'reason': reason},
+            ensure_ascii=False, separators=(',', ':')) + '\n'
     elif name == 'historical-valid':
         verdict(repo, state, '362', 1, status='чисто')
     elif name in ('historical-record-error', 'historical-record-schema-error'):
@@ -246,6 +266,10 @@ def historical_cell(source, name, base):
         p = run(cmd, env={'HARNESS_PROJECT_LAYER_ROOT': str(repo)})
         # Only the specified old policy refusal is a product red, not an infrastructure red.
         if p.returncode == 2 and p.stderr.startswith('NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_INVALID '):
+            raise Red('RESULT_RC', f'2!={expected_rc}; stdout={p.stdout!r}; stderr={p.stderr!r}')
+        # Pre-hotfix refusal on a non-UTF-8 blob (harness-stable/13) is the product red of this cell.
+        if (name == 'historical-non-utf8' and p.returncode == 2 and p.stderr.startswith(
+                'NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE KARTA_REGISTRY_INVALID')):
             raise Red('RESULT_RC', f'2!={expected_rc}; stdout={p.stdout!r}; stderr={p.stderr!r}')
         assertion(p, expected_rc, '', expected_stderr)
     if before != (state / 'uchet.jsonl').read_bytes() or head != git(repo, 'rev-parse', 'HEAD'):
