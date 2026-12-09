@@ -1,7 +1,90 @@
+PWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m
+TMPDIR /tmp/dev-harness-verify/Architect244c/tmp
+SOURCE_COMMAND git show ab33301a0:ops/server/user/orch-loop
+RAW_RC 0
+life=$(( $(date +%s) - start ))
+[ -e "$GO" ] && touch "$MARK"
+# Без маркера: rc 0 (/exit) или стоп-файл (пауза на пик, владелец) — останов; иначе это
+# падение (обрыв, сигнал, ошибка) — новая сессия; EARLY_MAX падений подряд — останов.
+if [ ! -e "$MARK" ]; then
+  if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then
+    rm -f "$STOP"; log "сессия #$n: завершилась без маркера (rc=$rc, ${life}с) — цикл остановлен"; exit "$rc"
+  fi
+  [ "$rc" -eq 137 ] && [ "$scoped" -eq 1 ] && log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=137)"
+  crash=$(( ${ORCH_CRASH:-0} + 1 )); [ "$life" -ge $(( MIN_LIFE * 5 )) ] && crash=1
+  [ "$crash" -lt "$EARLY_MAX" ] || { log "сессия #$n: упала без маркера (rc=$rc) $crash раз подряд — цикл остановлен"; exit "$rc"; }
+  log "сессия #$n: упала без маркера (rc=$rc, ${life}с) — новая сессия через ${EARLY_WAIT}с ($crash/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_EARLY="$crash"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_CRASH="$crash" exec "$0"
+fi
+# Ранний маркер (< MIN_LIFE) — не остановка: пауза и новая сессия. Останов — только если
+# так EARLY_MAX раз подряд (настоящая петля). Ночью без владельца остановка = потерянные часы.
+if [ "$life" -lt "$MIN_LIFE" ]; then
+  early=$(( ${ORCH_EARLY:-0} + 1 )); rm -f "$MARK"
+  [ "$early" -lt "$EARLY_MAX" ] || { log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) $early раз подряд — цикл остановлен"; exit 3; }
+  log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) — новая сессия через ${EARLY_WAIT}с ($early/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_CRASH="$early"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_EARLY="$early" exec "$0"
+fi
+log "сессия #$n: перезапуск по маркеру (${life}с)"
+sleep 3
+ORCH_N="$n" ORCH_EARLY=0 ORCH_CRASH=0 exec "$0"   # тот же pid, свежий текст скрипта
+
+END_SOURCE
+
+SOURCE_COMMAND git show 1a59694e3:ops/server/user/orch-loop
+RAW_RC 0
+life=$(( $(date +%s) - start ))
+[ -e "$GO" ] && touch "$MARK"
+# Без маркера: rc 0 (/exit) или стоп-файл (пауза на пик, владелец) — останов; иначе это
+# падение (обрыв, сигнал, ошибка) — новая сессия; EARLY_MAX падений подряд — останов.
+# 244 (И4): ранний rc 1 ПОСЛЕ подтверждённого scope — именованный отказ старта
+# (не падение): причина остаётся в журнале, цикл ждёт маркера и не запускает
+# сессию вновь; crash/early-счётчики не расходуются. Маркер причинно разрешает
+# следующий запуск (в т.ч. с другой моделью).
+if [ "$rc" -eq 1 ] && [ "$life" -lt "$MIN_LIFE" ]; then
+  log "сессия #$n: именованный отказ старта (rc=1); жду маркера $MARK"
+  while [ ! -e "$MARK" ]; do
+    [ ! -e "$STOP" ] || exit 0
+    sleep 1
+  done
+  rm -f "$MARK"
+  ORCH_N="$n" exec "$0"
+fi
+if [ ! -e "$MARK" ]; then
+  if [ "$rc" -eq 0 ] || [ -e "$STOP" ]; then
+    rm -f "$STOP"; log "сессия #$n: завершилась без маркера (rc=$rc, ${life}с) — цикл остановлен"; exit "$rc"
+  fi
+  [ "$rc" -eq 137 ] && [ "$scoped" -eq 1 ] && log "сессия #$n: OOM: omp убит потолком памяти (MemoryMax=$MEM_MAX, rc=137)"
+  crash=$(( ${ORCH_CRASH:-0} + 1 )); [ "$life" -ge $(( MIN_LIFE * 5 )) ] && crash=1
+  [ "$crash" -lt "$EARLY_MAX" ] || { log "сессия #$n: упала без маркера (rc=$rc) $crash раз подряд — цикл остановлен"; exit "$rc"; }
+  log "сессия #$n: упала без маркера (rc=$rc, ${life}с) — новая сессия через ${EARLY_WAIT}с ($crash/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_EARLY="$crash"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_CRASH="$crash" exec "$0"
+fi
+# Ранний маркер (< MIN_LIFE) — не остановка: пауза и новая сессия. Останов — только если
+# так EARLY_MAX раз подряд (настоящая петля). Ночью без владельца остановка = потерянные часы.
+if [ "$life" -lt "$MIN_LIFE" ]; then
+  early=$(( ${ORCH_EARLY:-0} + 1 )); rm -f "$MARK"
+  [ "$early" -lt "$EARLY_MAX" ] || { log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) $early раз подряд — цикл остановлен"; exit 3; }
+  log "сессия #$n: маркер через ${life}с (< ${MIN_LIFE}с) — новая сессия через ${EARLY_WAIT}с ($early/$EARLY_MAX)"
+  sleep "$EARLY_WAIT"
+  export ORCH_CRASH="$early"   # общий счёт нештатных завершений подряд (контракт 085, И-3)
+  ORCH_N="$n" ORCH_EARLY="$early" exec "$0"
+fi
+log "сессия #$n: перезапуск по маркеру (${life}с)"
+sleep 3
+ORCH_N="$n" ORCH_EARLY=0 ORCH_CRASH=0 exec "$0"   # тот же pid, свежий текст скрипта
+
+END_SOURCE
+
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --catalog
 RAW_RC 0
 STDOUT
-KLETKI 28 STABY 15
+KLETKI 31 STABY 17
 trace-other
 trace-same
 trace-missing
@@ -27,6 +110,9 @@ launch-unverifiable
 loop-refusal
 loop-crash
 loop-clean
+loop-early-marker-rc1
+loop-stop-file-rc1
+loop-stale-marker
 role-gate
 future-trace-other
 future-session-installation
@@ -71,10 +157,13 @@ GREEN launch-unverifiable
 GREEN loop-refusal
 GREEN loop-crash
 GREEN loop-clean
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
+GREEN loop-stale-marker
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
-KLETKI 28 KRASNYH 0
+KLETKI 31 KRASNYH 0
 
 STDERR
 
@@ -108,6 +197,9 @@ GREEN launch-unverifiable
 GREEN loop-refusal
 GREEN loop-crash
 GREEN loop-clean
+GREEN loop-early-marker-rc1
+GREEN loop-stop-file-rc1
+GREEN loop-stale-marker
 GREEN role-gate
 GREEN future-trace-other
 GREEN future-session-installation
@@ -157,31 +249,60 @@ OBSERVED launch-refusal
 RED launch-refusal
 GREEN launch-check
 STAB launch-ignores-check NAMED_RED True HONEST_NEIGHBOR True
-OBSERVED loop-refusal rc 1 2026-12-07T21:05:07Z сессия #1: старт
-2026-12-07T21:05:07Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T21:05:07Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
+OBSERVED loop-refusal no causal wait rc 1 calls launch
+ log 2026-12-08T22:38:53Z сессия #1: старт
+2026-12-08T22:38:53Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:54Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-crashes NAMED_RED True HONEST_NEIGHBOR True
-OBSERVED loop-crash unexpected refusal-wait instead of crash/clean termination
+OBSERVED loop-crash unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
+ stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
+2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/crash-waits/loop-crash/restart
+
 RED loop-crash
 GREEN loop-clean
 STAB crash-waits NAMED_RED True HONEST_NEIGHBOR True
-OBSERVED loop-refusal rc 0 2026-12-07T21:05:08Z сессия #1: старт
-2026-12-07T21:05:08Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T21:05:08Z сессия #1: именованный отказ старта (rc=1); жду маркера /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-0_che2_y/refusal-counted/loop-refusal/restart
-2026-12-07T21:05:09Z сессия #2: старт
-2026-12-07T21:05:09Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T21:05:09Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
+OBSERVED loop-refusal rc 0 calls launch
+new-model 3 3
+ stop_exists False log 2026-12-08T22:38:54Z сессия #1: старт
+2026-12-08T22:38:54Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:54Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-counted/loop-refusal/restart
+2026-12-08T22:38:55Z сессия #2: старт
+2026-12-08T22:38:55Z сессия #2: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:55Z сессия #2: завершилась без маркера (rc=0, 0с) — цикл остановлен
 
 RED loop-refusal
 GREEN loop-clean
 STAB refusal-counted NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
+ stop_exists False log 2026-12-08T22:38:56Z сессия #1: старт
+2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-early-marker-rc1/restart
+
+RED loop-early-marker-rc1
+OBSERVED loop-stop-file-rc1 rc 0 calls launch
+ stop_exists True log 2026-12-08T22:38:56Z сессия #1: старт
+2026-12-08T22:38:56Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:56Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-ajask55b/refusal-priority/loop-stop-file-rc1/restart
+
+RED loop-stop-file-rc1
+GREEN loop-refusal
+STAB refusal-priority NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED loop-stale-marker no causal wait rc 3 calls launch
+ log 2026-12-08T22:38:58Z сессия #1: старт
+2026-12-08T22:38:58Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:38:58Z сессия #1: маркер через 0с (< 120с) 3 раз подряд — цикл остановлен
+
+RED loop-stale-marker
+GREEN loop-refusal
+STAB stale-marker-permits NAMED_RED True HONEST_NEIGHBOR True
 RED role-gate
 GREEN trace-same
 STAB role-old-gate NAMED_RED True HONEST_NEIGHBOR True
-STABY 15 ZHIVYH 0
+STABY 17 ZHIVYH 0
 
 STDERR
 
@@ -190,69 +311,55 @@ END_COMMAND
 COMMAND bash fixtures/workshop_project/shm1_start_244/red_shm1_start_244.sh --repo .
 RAW_RC 1
 STDOUT
-OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-fkeg05gx/installation/config/agent_models.json|
-RED trace-other
+GREEN trace-other
 GREEN trace-same
 GREEN trace-missing
 GREEN trace-bad-config
-RED trace-old-refusal
-OBSERVED session-model rc 1 'РАСХОЖДЕНИЕ model\n' check_project_session: поле model расходится
-
-RED session-model
-OBSERVED session-cache rc 1 'РАСХОЖДЕНИЕ models-db\n' check_project_session: поле models-db расходится
-
-RED session-cache
-OBSERVED session-both rc 1 'РАСХОЖДЕНИЕ models-db\nРАСХОЖДЕНИЕ model\n' check_project_session: поле models-db расходится
-check_project_session: поле model расходится
-
-RED session-both
+GREEN trace-old-refusal
+GREEN session-model
+GREEN session-cache
+GREEN session-both
 GREEN session-honest
 GREEN session-cache-link
-OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ agenty\nРАСХОЖДЕНИЕ pravila\nРАСХОЖДЕНИЕ politika\nРАСХОЖДЕНИЕ rasshireniya\n' check_project_session: поле agenty расходится
-check_project_session: поле pravila расходится
-check_project_session: поле politika расходится
-check_project_session: поле rasshireniya расходится
-
-RED session-installation
+GREEN session-installation
 GREEN session-policy-bad
 GREEN session-role-bad
 GREEN session-rules-bad
 GREEN session-extension-bad
 GREEN session-config-bad
 GREEN session-history-link
-OBSERVED launch-check  
-RED launch-check
-OBSERVED launch-integration  
-RED launch-integration
-OBSERVED launch-model-switch  
-RED launch-model-switch
-OBSERVED launch-refusal  
-RED launch-refusal
-OBSERVED launch-unverifiable  
-RED launch-unverifiable
-OBSERVED loop-refusal rc 1 2026-12-07T21:05:41Z сессия #1: старт
-2026-12-07T21:05:41Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
-2026-12-07T21:05:42Z сессия #1: упала без маркера (rc=1) 3 раз подряд — цикл остановлен
-
-RED loop-refusal
+GREEN launch-check
+GREEN launch-integration
+GREEN launch-model-switch
+GREEN launch-refusal
+GREEN launch-unverifiable
+GREEN loop-refusal
 GREEN loop-crash
 GREEN loop-clean
-RED role-gate
-OBSERVED trace-other rc 1 connect ОТКАЗ: trassa-rashozhdenie: .harness/registry/trace.tsv ≠ конфигу установки /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j/shm1-244-fkeg05gx/installation/config/agent_models.json|
-RED future-trace-other
-OBSERVED session-installation rc 1 'РАСХОЖДЕНИЕ agenty\nРАСХОЖДЕНИЕ pravila\nРАСХОЖДЕНИЕ politika\nРАСХОЖДЕНИЕ rasshireniya\n' check_project_session: поле agenty расходится
-check_project_session: поле pravila расходится
-check_project_session: поле politika расходится
-check_project_session: поле rasshireniya расходится
+OBSERVED loop-early-marker-rc1 unexpected refusal-wait instead of prior marker/stop/crash/clean semantics calls launch
+ stop_exists False log 2026-12-08T22:39:30Z сессия #1: старт
+2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-early-marker-rc1/restart
+2026-12-08T22:39:30Z сессия #2: старт
 
-RED future-session-installation
-KLETKI 28 KRASNYH 15
+RED loop-early-marker-rc1
+OBSERVED loop-stop-file-rc1 rc 0 calls launch
+ stop_exists True log 2026-12-08T22:39:30Z сессия #1: старт
+2026-12-08T22:39:30Z сессия #1: scope подтверждён (канал запуска); файловая метка не используется
+2026-12-08T22:39:30Z сессия #1: именованный отказ старта (rc=1); жду маркера /tmp/dev-harness-verify/Architect244c/tmp/shm1-244-4162fbhv/cases/loop-stop-file-rc1/restart
+
+RED loop-stop-file-rc1
+GREEN loop-stale-marker
+GREEN role-gate
+GREEN future-trace-other
+GREEN future-session-installation
+KLETKI 31 KRASNYH 2
 
 STDERR
 
 END_COMMAND
 
-COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/fixtures/workshop_project/shm1_start_244/context.py
+COMMAND python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t51b3dc79d/m/fixtures/workshop_project/shm1_start_244/context.py
 RAW_RC 0
 STDOUT
 FROZEN_SOURCES 153 INTERSECTIONS 423
@@ -261,69 +368,3 @@ STDERR
 
 END_COMMAND
 
-COMMAND bash scripts/check_ceilings.sh .
-RAW_RC 0
-STDOUT
-
-STDERR
-  ok   персоны: 13 файл(ов), потолок 90112 байт
-  ok   правила: 1 файл(ов), потолок 30720 байт
-  ok   раздел требований: 227 черновик(ов) судится, замороженные — по тегам
-потолки в порядке
-
-END_COMMAND
-
-COMMAND bash scripts/check_spec_ready.sh . contracts/244-shm1-model-ne-zapiraet-start.md
-RAW_RC 0
-STDOUT
-OK
-
-STDERR
-
-END_COMMAND
-
-COMMAND bash scripts/check_provodka.sh --grammar . contracts/244-shm1-model-ne-zapiraet-start.md
-RAW_RC 0
-STDOUT
-
-STDERR
-
-END_COMMAND
-
-COMMAND bash scripts/check_provodka.sh . contracts/244-shm1-model-ne-zapiraet-start.md
-RAW_RC 0
-STDOUT
-
-STDERR
-
-END_COMMAND
-
-COMMAND python3 -B fixtures/workshop_project/shm1_start_244/context.py --write
-RAW_RC 0
-STDOUT
-FROZEN_SOURCES 153 INTERSECTIONS 423
-
-STDERR
-
-END_COMMAND
-
-COMMAND sha256sum /tmp/dev-harness-verify/consultant/244-root-vhod/session-pointer.sh /tmp/dev-harness-verify/consultant/244-root-vhod/boot-sessions.sh /tmp/dev-harness-verify/consultant/244-root-vhod/reseed-nudge.sh /tmp/dev-harness-verify/consultant/244-root-vhod/sh1a-switch.sh
-RAW_RC 0
-STDOUT
-92b152ce77c4605cdffcb4c47b7f14616f24985eb6f3c1636c504166fb3c0a0b  /tmp/dev-harness-verify/consultant/244-root-vhod/session-pointer.sh
-e7bae786d94da6a66017b9d457240a85ace40b93591ea2a7a159624ca3d0ff4f  /tmp/dev-harness-verify/consultant/244-root-vhod/boot-sessions.sh
-eb262862149e64c3856226dd267d2efe9c851b915082a7b6239d86c347f5da6d  /tmp/dev-harness-verify/consultant/244-root-vhod/reseed-nudge.sh
-d9207f9a2480dc5a288680802372ddd1b8e0af521350646f5d1fa79ac30dd780  /tmp/dev-harness-verify/consultant/244-root-vhod/sh1a-switch.sh
-
-STDERR
-
-END_COMMAND
-
-COMMAND env TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t417682164/m/tmp/j PYTHONDONTWRITEBYTECODE=1 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=900 SDACHA_BUDZHET_SEK=3000 bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run
-RAW_RC 0
-STDOUT
-СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=0)
-
-STDERR
-
-END_COMMAND

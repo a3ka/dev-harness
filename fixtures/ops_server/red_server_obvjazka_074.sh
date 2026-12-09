@@ -176,8 +176,9 @@ declare -A PIN=( # фиксированные пины репо: tip реали�
   # (ORCH_RESTART_MARKER); пересъём пина — явный коммит в этой таблице, прочие
   # пины и снимок живой станции (SNAP ниже) не меняются.
   # 244: перепин user/orch-loop — ранний rc 1 после подтверждённого scope ждёт
-  # маркера, не расходуя crash/early-счёт (И4); остальные пины не тронуты.
-  ['user/orch-loop']='472b952c8fa09ce6a029b80fd80afb50fd35838b89e23988ad7e09c3627416d2'
+  # маркера, не расходуя crash/early-счёт (И4), и только при отсутствии на выходе
+  # маркера, $MARK.go и стоп-файла (Б-1, R-0805); остальные пины не тронуты.
+  ['user/orch-loop']='83ee20ee48f3e3253f3eef9647b7342aa286fcea00ff1f6a630b4ab3b889cee3'
   ['root/orch-peak']='c68d2a62cd39edcc323b1c8e9f16b2510da82eba7cf235096ae85ebacc2d94d2'
   ['root/systemd/orch-peak@.service']='a7e4e4453ae5fdc4e47758143d8b313ce0fe2b97ad187e3a34c317eaabca1a8f'
   ['root/systemd/orch-peak-warn.timer']='c1aca85614566ce281b90e51001a3158d10bac6366470c09c29ba9ed0921bc01'
