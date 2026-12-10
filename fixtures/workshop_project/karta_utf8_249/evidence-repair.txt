@@ -1,0 +1,15 @@
+BEFORE model repair; new fixture on original parent-only model
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --model --case moved-to-other-subdir
+Environment: env -i PATH inherited, HOME=<cwd>/tmp/h TMPDIR=<cwd>/tmp/t LANG=C.UTF-8 GIT_CEILING_DIRECTORIES=<cwd>/tmp
+Battery RC 1; subject CLI RC 0 (false acceptance)
+RED moved-to-other-subdir RESULT,UNEXPECTED_SKIP,REFUSAL_REASON
+Subject stdout decoded: КАРТА: 17/17 зелёный\n
+Subject stderr decoded: ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":"4c3403bfaa56c719b4b495887e4faa7494c638f1","path":"verdicts/critic/sub/contracts-249-v1-broken.md","blob":"0ebd30a9747557a38f629c4f731251d5931253f3","reason":"blob не UTF-8: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data"}\n
+CELLS 1 FAILURES 1 RED_CELLS moved-to-other-subdir
+
+AFTER recursive model repair; identical command and environment
+Battery RC 0; subject CLI RC 1
+OK moved-to-other-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+CELLS 1 FAILURES 0 RED_CELLS
+
+Full post-repair family, addressed stub, sibling relocation and honest neighbor: evidence.txt/evidence.json (verify.py).

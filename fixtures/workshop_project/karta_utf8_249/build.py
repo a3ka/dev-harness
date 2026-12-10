@@ -11,6 +11,7 @@ LINKS = {
     'all-errors': ('registry-invalid', 'clean-reference'),
     'current-replace': ('current-head', 'clean-direct'),
     'missing-found': ('missing-reference', 'clean-reference'),
+    'parent-dir-only': ('moved-to-other-subdir', 'history-subdir-absent'),
 }
 
 
@@ -44,7 +45,7 @@ def install(repo, target, model=False, stab=None):
             commit, path = sys.argv[4:6]
             # Never tolerate any blob still present in the current critic tree.
             entries = subprocess.run(['git', '-C', root, 'ls-tree', '-r', 'HEAD', '--',
-                                      str(Path(path).parent)], capture_output=True, check=True).stdout
+                                      'verdicts/critic/'], capture_output=True, check=True).stdout
             if any(row.split(b'\\t', 1)[0].split()[-1].decode() == blob
                    for row in entries.splitlines()):
                 raise
@@ -75,3 +76,6 @@ def install(repo, target, model=False, stab=None):
         replace(library, '                    [ -z "${videli[$nom]:-}" ] || continue',
                 '                    [ -n "${K193_TEKST[$nom]:-}" ] || continue\n'
                 '                    [ -z "${videli[$nom]:-}" ] || continue')
+    elif stab == 'parent-dir-only':
+        replace(registry, "                                      'verdicts/critic/'], capture_output=True, check=True).stdout\n",
+                "                                      str(Path(path).parent)], capture_output=True, check=True).stdout\n")
