@@ -1068,7 +1068,61 @@ if [ "$risk_class" = "рисковый" ]; then
   [ "$_anorm" = "accept" ] || die "done: свежий вердикт адверсария $afresh не accept"
   _aobject="$(cd "$ROOT" && git cat-file -p "HEAD:$afresh" 2>/dev/null | tr -d '\r' | sed -nE 's/^OBJECT=([0-9a-f]{40})$/\1/p' | sed -n 1p)"
   [ -n "$_aobject" ] || die "done: вердикт адверсария $afresh без строки OBJECT=<40 hex> — объект не назван"
-  [ "$_aobject" = "$object_sha" ] || die "done: accept адверсария $afresh на объект $_aobject, ревьюера — на $object_sha: требуется тот же объект"
+  # 248: адресный перенос объекта адверсария на объект ревьюера. Равенство
+  # объектов остаётся нормой; исключение — ТОЛЬКО точная запись опубликованного
+  # origin/main УСТАНОВКИ (config/done_object_transfer.json и её схема): полный
+  # Git-blob выбранного вердикта адверсария на HEAD проекта, его OBJECT (from) и
+  # OBJECT ревьюера (to), плюс R-NNNN владельца. Рабочие деревья, индексы и
+  # неопубликованный HEAD установки, корень проекта и окружение источниками НЕ
+  # являются; запись читается ОДИН раз из разрешённого commit-а. Сомнение
+  # (нет ref/файла/схемы, непригодный файл, повтор ключа JSON, повтор пары
+  # (blob,from), нет точной записи) — прежний отказ, тега нет.
+  if [ "$_aobject" != "$object_sha" ]; then
+    _ot_owner='' _ot_file='' _ot_schema=''
+    _ot_blob="$(git -C "$ROOT" rev-parse --verify "HEAD:$afresh" 2>/dev/null)" || _ot_blob=''
+    _ot_commit="$(git -C "$_forms_root" rev-parse --verify 'origin/main^{commit}' 2>/dev/null)" || _ot_commit=''
+    if _new_done_tmp; then _ot_file="$_DONE_TMP_LAST"; fi
+    if _new_done_tmp; then _ot_schema="$_DONE_TMP_LAST"; fi
+    if [ -n "$_ot_blob" ] && [ -n "$_ot_commit" ] && [ -n "$_ot_file" ] && [ -n "$_ot_schema" ] \
+       && git -C "$_forms_root" show "$_ot_commit:config/done_object_transfer.json" > "$_ot_file" 2>/dev/null \
+       && git -C "$_forms_root" show "$_ot_commit:config/done_object_transfer.schema.json" > "$_ot_schema" 2>/dev/null \
+       && VALIDATE_STD_PINS="$_forms_root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$_ot_schema" "$_ot_file" >/dev/null 2>&1; then
+      # Формат целиком судится схемой выше; здесь — повтор ключа JSON (json и jq
+      # его не видят, последний ключ молча побеждает), повтор пары (blob,from) по
+      # ВСЕМ записям файла и буквальное равенство трёх полей. Любое нарушение,
+      # в том числе после подходящей записи, — отказ.
+      _ot_owner="$(python3 -B - "$_ot_file" "$_ot_blob" "$_aobject" "$object_sha" 2>/dev/null <<'PY_DONE_OBJECT_TRANSFER_248'
+import json
+import sys
+
+
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate transfer key")
+    return result
+
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    data = json.load(stream, object_pairs_hook=unique)
+rows = data["transfers"]
+seen = set()
+for row in rows:
+    key = (row["blob"], row["from"])
+    if key in seen:
+        raise ValueError("ambiguous transfer")
+    seen.add(key)
+blob, origin, target = sys.argv[2:]
+for row in rows:
+    if row["blob"] == blob and row["from"] == origin and row["to"] == target:
+        print(row["owner_ref"])
+        break
+PY_DONE_OBJECT_TRANSFER_248
+)" || _ot_owner=''
+    fi
+    [ -n "$_ot_owner" ] || die "done: accept адверсария $afresh на объект $_aobject, ревьюера — на $object_sha: требуется тот же объект"
+    printf 'done: accept адверсария %s перенесён %s → %s решением владельца %s\n' "$afresh" "$_aobject" "$object_sha" "$_ot_owner" >&2
+  fi
 fi
 
 # (а²) ТОЖДЕСТВО ГИТ-ДЕРЕВЬЕВ ПРИ F == CID ─────────────────────────────────
