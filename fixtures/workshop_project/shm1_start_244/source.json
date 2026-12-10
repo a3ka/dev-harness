@@ -25,17 +25,31 @@
     "session-extension-bad",
     "session-config-bad",
     "session-history-link",
+    "session-sev-missing",
+    "session-dom",
+    "session-agent-db",
+    "session-models-missing",
     "launch-check",
     "launch-integration",
     "launch-model-switch",
     "launch-refusal",
     "launch-unverifiable",
+    "launch-w8",
+    "launch-sev-missing",
+    "launch-fresh-no-models",
+    "launch-w8-no-models",
+    "launch-empty-refusal",
+    "launch-fresh-no-agentdb",
+    "launch-r0",
+    "launch-dev",
     "loop-refusal",
     "loop-crash",
     "loop-clean",
     "loop-early-marker-rc1",
     "loop-stop-file-rc1",
     "loop-stale-marker",
+    "loop-marker-in-window",
+    "loop-marker-after-publication",
     "role-gate",
     "future-trace-other",
     "future-session-installation"
@@ -85,6 +99,31 @@
       "launch-refusal",
       "launch-check"
     ],
+    "launch-w8-continues": [
+      "launch-w8",
+      "launch-w8-no-models",
+      "launch-integration"
+    ],
+    "launch-empty-relinked": [
+      "launch-empty-refusal",
+      "launch-r0"
+    ],
+    "checker-warning-only": [
+      "session-dom",
+      "session-agent-db",
+      "session-models-missing",
+      "launch-w8",
+      "launch-integration"
+    ],
+    "checker-missing-warning": [
+      "session-sev-missing",
+      "launch-sev-missing",
+      "launch-fresh-no-models",
+      "launch-w8-no-models",
+      "launch-fresh-no-agentdb",
+      "launch-empty-refusal",
+      "launch-integration"
+    ],
     "refusal-crashes": [
       "loop-refusal",
       "loop-clean"
@@ -105,6 +144,14 @@
     "stale-marker-permits": [
       "loop-stale-marker",
       "loop-refusal"
+    ],
+    "rm-after-log": [
+      "loop-marker-after-publication",
+      "loop-refusal"
+    ],
+    "publication-only": [
+      "loop-marker-in-window",
+      "loop-marker-after-publication"
     ],
     "role-old-gate": [
       "role-gate",
@@ -2499,5 +2546,6 @@
   ],
   "wip": [
     "refs/heads/wip/244/architect-a"
-  ]
+  ],
+  "boundary": "НЕ ЗАЩИЩАЕТ: от принятия нового маркера между выбором ветви ожидания и публикацией её диагностической строки; журнал не является атомарным барьером разрешения. Маркер после проверки — намеренный запрос следующего запуска; ловцы соблюдения этой границы — адресная клетка 244 в CI и reviewer."
 }
