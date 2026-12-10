@@ -423,7 +423,18 @@ def check(root, repo, state, role, object_id=None):
                 ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # non-utf8-warning
             continue  # non-utf8-skip-whole
         p = karta_cached(root, repo, path, blob, kesh)
-        if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
+        # Хотфикс stable/23 (R-0843 V-0408 в): адресные предупреждения пропуска,
+        # напечатанные самим инструментом карты (non-UTF-8 blob в раскрытии
+        # ссылок), пробрасываются и отказом инструмента не считаются; отказ —
+        # только по прочему stderr.
+        skip_prefix = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED '
+        tool_err = []
+        for err_line in (p.stderr or '').splitlines():
+            if err_line.startswith(skip_prefix):
+                print(err_line, file=sys.stderr)  # tool-skip-warning
+            elif err_line.strip():
+                tool_err.append(err_line)
+        if p.returncode == 1 and p.stdout and not tool_err:  # historical-invalid
             # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
             # ни один её класс не угадывается и не учитывается (в том числе
             # строки «блок» до ошибки). На месте пропуска — адресное
@@ -434,7 +445,7 @@ def check(root, repo, state, role, object_id=None):
             continue  # historical-skip-whole
         if p.returncode:
             # Отказ инструмента карты (Git/реестр/таймаут) — И4: rc 2, а не пропуск.
-            raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + p.stderr)
+            raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + '\n'.join(tool_err))
         for line in p.stdout.splitlines():
             klass, status = line.split('\t')
             if status != 'блок':         # block-status
