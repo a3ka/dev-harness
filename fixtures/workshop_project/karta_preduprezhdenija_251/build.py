@@ -16,6 +16,8 @@ LINKS = {
     'substring-prefix': ('embedded-prefix', 'warning-invalid'),
     'cache-loses-warning': ('cache-valid', 'clean'),
     'negative-cache-miss': ('cache-invalid', 'warning-invalid'),
+    'mixed-rc0-cache-miss': ('cache-mixed-rc0', 'cache-valid'),
+    'mixed-rc0-cache-reject': ('cache-mixed-rc0', 'cache-valid'),
 }
 
 
@@ -42,7 +44,8 @@ def warning_record(zapis):
     if (isinstance(record, dict) and set(record) == {'rc', 'stdout', 'stderr'}
             and type(record['rc']) is int and record['rc'] in (0, 1)
             and isinstance(record['stdout'], str) and record['stdout']
-            and isinstance(record['stderr'], str) and warning_only(record['stderr'])):
+            and isinstance(record['stderr'], str)
+            and (record['rc'] == 0 or warning_only(record['stderr']))):
         return subprocess.CompletedProcess([], record['rc'], record['stdout'], record['stderr'])
     return None
 ''')
@@ -53,7 +56,7 @@ def warning_record(zapis):
             return result
     stdout = kesh.prochitat(kljuch)
 ''')
-    text = replace(text, '    if result.returncode == 0 and result.stdout:\n', '''    if result.returncode == 0 and result.stdout and result.stderr and warning_only(result.stderr):
+    text = replace(text, '    if result.returncode == 0 and result.stdout:\n', '''    if result.returncode == 0 and result.stdout and result.stderr:
         kesh.zapisat(WARNING_PREFIKS + kljuch, json.dumps(
             {'rc': 0, 'stdout': result.stdout, 'stderr': result.stderr}))
     elif result.returncode == 0 and result.stdout and not result.stderr:
@@ -88,6 +91,12 @@ def warning_record(zapis):
     elif stab == 'negative-cache-miss':
         text = replace(text, '    elif result.returncode == 1 and result.stdout and warning_only(result.stderr):',
                        '    elif result.returncode == 1 and result.stdout and not result.stderr:')
+    elif stab == 'mixed-rc0-cache-miss':
+        text = replace(text, '    if result.returncode == 0 and result.stdout and result.stderr:',
+                       '    if result.returncode == 0 and result.stdout and result.stderr and warning_only(result.stderr):')
+    elif stab == 'mixed-rc0-cache-reject':
+        text = replace(text, "(record['rc'] == 0 or warning_only(record['stderr']))",
+                       "warning_only(record['stderr'])")
     return text
 
 

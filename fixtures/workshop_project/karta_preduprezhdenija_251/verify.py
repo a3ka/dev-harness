@@ -18,6 +18,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--regressions', action='store_true')
     parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--fix1', action='store_true')
+    parser.add_argument('--forms', action='store_true', help='resume only correction form gates')
     args = parser.parse_args()
     home, tmp = ROOT / 'tmp/h', ROOT / 'tmp/t'
     home.mkdir(parents=True, exist_ok=True); tmp.mkdir(parents=True, exist_ok=True)
@@ -37,8 +39,15 @@ def main():
     if args.regressions:
         commands = [(['bash', f'fixtures/workshop_project/{family}/red_{family}.sh', '--repo', '.'], 0)
                     for family in ('klass_nahodki_171', 'odin_klass_dyry_245')]
+    if args.fix1:
+        commands = commands[:3] + [
+            (['bash', 'scripts/check_sdacha.sh', '.', C, '--run'], 0),
+            (['bash', 'scripts/pre_critic.sh', '--repo', str(ROOT), C], 0)]
+        if args.forms:
+            commands = commands[3:]
     results = []
-    suffix = '-regressions' if args.regressions else '-capture' if args.capture else ''
+    suffix = ('-fix1-forms' if args.fix1 and args.forms else '-fix1' if args.fix1
+              else '-regressions' if args.regressions else '-capture' if args.capture else '')
     for command, expected in commands:
         start = time.monotonic()
         p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=3000)

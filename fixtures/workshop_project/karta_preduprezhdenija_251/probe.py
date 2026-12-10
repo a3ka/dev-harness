@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CELLS = ('clean', 'warning-valid', 'warning-invalid', 'tool-error', 'mixed-invalid',
          'embedded-prefix', 'near-prefix', 'warning-rc2-empty', 'warning-rc2-stdout',
-         'blank-lines', 'other-blob-blocks', 'cache-valid', 'cache-invalid',
+         'blank-lines', 'other-blob-blocks', 'cache-valid', 'cache-mixed-rc0', 'cache-invalid',
          'cache-error', 'future-tags', 'real-reference')
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'HARNESS_', 'ODIN_'))}
 ENV.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
@@ -130,7 +130,7 @@ def cell(template, base, name):
         'reason': 'карта 16 строк: нет: К-17'}, ensure_ascii=False, separators=(',', ':')) + '\n'
     emitted = '' if name in ('clean', 'real-reference') else warning
     if name in ('tool-error', 'cache-error'): emitted = 'TOOL251_ERROR\n'
-    if name == 'mixed-invalid': emitted += 'TOOL251_ERROR\n'
+    if name in ('mixed-invalid', 'cache-mixed-rc0'): emitted += 'TOOL251_ERROR\n'
     if name == 'embedded-prefix': emitted = 'context: ' + warning
     if name == 'near-prefix': emitted = warning.replace('SKIPPED ', 'SKIPPED: ', 1)
     if name == 'blank-lines': emitted = '\n  \n' + warning + '\n\t\n'

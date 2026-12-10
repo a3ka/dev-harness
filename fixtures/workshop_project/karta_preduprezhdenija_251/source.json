@@ -39,6 +39,7 @@
     "blank-lines",
     "other-blob-blocks",
     "cache-valid",
+    "cache-mixed-rc0",
     "cache-invalid",
     "cache-error",
     "future-tags",
@@ -68,6 +69,14 @@
     "negative-cache-miss": [
       "cache-invalid",
       "warning-invalid"
+    ],
+    "mixed-rc0-cache-miss": [
+      "cache-mixed-rc0",
+      "cache-valid"
+    ],
+    "mixed-rc0-cache-reject": [
+      "cache-mixed-rc0",
+      "cache-valid"
     ]
   }
 }
