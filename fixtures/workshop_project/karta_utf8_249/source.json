@@ -1,0 +1,66 @@
+{
+  "base": "9e9ec0b0eca96ebb87e7a80b2a72da4c88f66fa2",
+  "sources": {
+    "scripts/lib_karta_sdachi.sh": {
+      "blob": "e4d5cdc07617bff3de74c99cdd02ccfc8f4f859b",
+      "sha256": "a0975ae2e73d7572c6adadd177332548a08dbea1f33b0f7c5f888bfdf8f506bf"
+    },
+    "scripts/karta_registry.py": {
+      "blob": "52e8f59db0214ea8ba02cce160afcb3ef81c9469",
+      "sha256": "14a5d530d67e61011c107686592ba18e444980b97e53b8014540ace6715a1a07"
+    },
+    "scripts/lib_klass_nahodki.py": {
+      "blob": "fccf6a9768f54687f0d8c43e0e64b495a54d73b5",
+      "sha256": "e8cef987af1c89b8e6efb8e9db916ee4d5c6692fedf002f5beb3a3223beb8bf2"
+    },
+    "registry/karta-exceptions.json": {
+      "blob": "7962a3dc2f27612e7682f40f0d5c4b75938cc9be",
+      "sha256": "9f9c1484a215b86614f57571efe58baca92af7122b8e89491c9c2579b319b39f"
+    },
+    "registry/karta-exceptions.schema.json": {
+      "blob": "d2f56400a2bf4e13a230bd1655f99da142287826",
+      "sha256": "5079e766fcc233cb4c0977d34665328eae662a9bb47f38c068a0eee4e4eb0210"
+    }
+  },
+  "cells": [
+    "clean-direct",
+    "clean-reference",
+    "history-8191",
+    "history-8192",
+    "history-file",
+    "current-head",
+    "current-file",
+    "current-map",
+    "historical-still-head",
+    "missing-reference",
+    "changed-reference",
+    "registry-invalid",
+    "phase-isolation",
+    "future-tags",
+    "moved-to-other-subdir",
+    "moved-to-sibling-subdir",
+    "history-subdir-absent"
+  ],
+  "links": {
+    "silent-skip": [
+      "history-8192",
+      "clean-reference"
+    ],
+    "all-errors": [
+      "registry-invalid",
+      "clean-reference"
+    ],
+    "current-replace": [
+      "current-head",
+      "clean-direct"
+    ],
+    "missing-found": [
+      "missing-reference",
+      "clean-reference"
+    ],
+    "parent-dir-only": [
+      "moved-to-other-subdir",
+      "history-subdir-absent"
+    ]
+  }
+}

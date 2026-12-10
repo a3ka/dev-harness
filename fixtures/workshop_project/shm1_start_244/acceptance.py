@@ -29,6 +29,7 @@ def main():
     parser.add_argument('--form', action='store_true')
     parser.add_argument('--before-repair', action='store_true')
     parser.add_argument('--repair', action='store_true')
+    parser.add_argument('--v2', action='store_true')
     args = parser.parse_args()
     environment = os.environ.copy()
     scratch = Path(environment.get('TMPDIR', '/tmp/dev-harness-verify/Architect244c/tmp')).resolve()
@@ -38,12 +39,28 @@ def main():
     environment.update(TMPDIR=str(scratch), SDACHA_TIMEOUT_SEK='900',
                        SDACHA_BUDZHET_SEK='1800', PYTHONDONTWRITEBYTECODE='1')
     checks = [('submission', ['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0)] if args.submission else CHECKS[6:] if args.form else CHECKS[:6] if args.repair else CHECKS
+    if args.v2:
+        checks = [
+            ('model', ['bash', RUNNER, '--model'], 0),
+            ('stabs', ['bash', RUNNER, '--stabs'], 0),
+            ('catalog', ['bash', RUNNER, '--catalog'], 0),
+            ('syntax', ['bash', RUNNER, '--sintaksis'], 0),
+            ('context', ['python3', '-B', str(HERE / 'context.py')], 0),
+            ('production-after', ['bash', RUNNER, '--repo', '.'], 0),
+            ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
+            ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),
+            ('neighbor-125', ['bash', 'fixtures/workshop_project/sessii_125/red_sessii_125.sh'], 0),
+            ('neighbor-136', ['bash', 'fixtures/workshop_project/sessii_136/red_sessii_136.sh'], 0)]
     if args.before_repair:
         checks = [(('production-before' if name == 'production-after' else name), command,
                    1 if name == 'production-after' else expected) for name, command, expected in checks]
     catalog = json.loads((HERE / 'source.json').read_text())
-    with (HERE / 'evidence.txt').open('ab' if args.submission or args.form else 'wb') as evidence:
+    with (HERE / 'evidence.txt').open('ab' if args.submission or args.form or args.v2 else 'wb') as evidence:
         evidence.write(('PWD ' + str(ROOT) + '\nTMPDIR ' + str(scratch) + '\n').encode())
+        evidence.write((catalog['boundary'] + '\n'
+                        '085: причина красных л2/л9 у Adv244c при rc0 у других не установлена; '
+                        'нагрузка не объявляется доказанной причиной. Батарея 085 здесь не изменялась '
+                        'и не перезапускалась для подтверждения прежнего отказа.\n').encode())
         for revision in ('ab33301a0', '1a59694e3'):
             command = ['git', 'show', revision + ':ops/server/user/orch-loop']
             result = subprocess.run(command, cwd=ROOT, capture_output=True, check=True)

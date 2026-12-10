@@ -1,0 +1,157 @@
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --repro-author
+RC 0 EXPECTED 0
+STDOUT
+BEFORE {"cell": "author-with-space", "expected": 1, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+AFTER {"cell": "author-with-space", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-tdmd2kg_/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-tdmd2kg_/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+
+STDERR
+
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --model
+RC 0 EXPECTED 0
+STDOUT
+GREEN clean {"cell": "clean", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-unrelated {"cell": "new-unrelated", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-overlap-missing {"cell": "new-overlap-missing", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-rbfyssqj/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-rbfyssqj/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN new-overlap-declared {"cell": "new-overlap-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN declaration-comment {"cell": "declaration-comment", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ll2k55zc/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ll2k55zc/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN declaration-other-path {"cell": "declaration-other-path", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-qe4mz4kf/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-qe4mz4kf/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN old-deleted {"cell": "old-deleted", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-e_u_gtv6/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-e_u_gtv6/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 95, in verify\n    raise AssertionError('SNAPSHOT_TAG_CHANGED ' + tag)\nAssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/018/1\n", "unchanged": true}
+GREEN old-rewritten {"cell": "old-rewritten", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-zxjdghvj/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-zxjdghvj/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 95, in verify\n    raise AssertionError('SNAPSHOT_TAG_CHANGED ' + tag)\nAssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/018/1\n", "unchanged": true}
+GREEN own-later {"cell": "own-later", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN future-pair {"cell": "future-pair", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN honest-write {"cell": "honest-write", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=3 INTERSECTIONS=3\n", "stderr": "", "unchanged": true}
+GREEN frozen-block-changed {"cell": "frozen-block-changed", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-d6hfjvl1/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 138, in <module>\n    assert text.split(begin, 1)[1].split(end, 1)[0] == frozen.split(begin, 1)[1].split(end, 1)[0], 'frozen contract intersection drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen contract intersection drift\n", "unchanged": true}
+GREEN author-with-space {"cell": "author-with-space", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-83z81b0n/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-83z81b0n/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN author-with-space-declared {"cell": "author-with-space-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN author-unicode {"cell": "author-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-xc6sn0x1/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-xc6sn0x1/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN author-unicode-declared {"cell": "author-unicode-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN multi-path-unicode {"cell": "multi-path-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-lnjbwgyg/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-lnjbwgyg/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh/раздел.λ\n", "unchanged": true}
+GREEN multi-path-unicode-declared {"cell": "multi-path-unicode-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+CELLS 18 FAILURES 0
+
+STDERR
+
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --stabs
+RC 0 EXPECTED 0
+STDOUT
+GREEN clean {"cell": "clean", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-unrelated {"cell": "new-unrelated", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-overlap-missing {"cell": "new-overlap-missing", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-48_lxygi/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-48_lxygi/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN new-overlap-declared {"cell": "new-overlap-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN declaration-comment {"cell": "declaration-comment", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-wuadztfz/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-wuadztfz/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN declaration-other-path {"cell": "declaration-other-path", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-d1nmgi5f/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-d1nmgi5f/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN old-deleted {"cell": "old-deleted", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-0gifk_8x/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-0gifk_8x/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 95, in verify\n    raise AssertionError('SNAPSHOT_TAG_CHANGED ' + tag)\nAssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/018/1\n", "unchanged": true}
+GREEN old-rewritten {"cell": "old-rewritten", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-oocqnopa/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-oocqnopa/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 95, in verify\n    raise AssertionError('SNAPSHOT_TAG_CHANGED ' + tag)\nAssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/018/1\n", "unchanged": true}
+GREEN own-later {"cell": "own-later", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN future-pair {"cell": "future-pair", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN honest-write {"cell": "honest-write", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=3 INTERSECTIONS=3\n", "stderr": "", "unchanged": true}
+GREEN frozen-block-changed {"cell": "frozen-block-changed", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-mcfmj5fz/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 138, in <module>\n    assert text.split(begin, 1)[1].split(end, 1)[0] == frozen.split(begin, 1)[1].split(end, 1)[0], 'frozen contract intersection drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen contract intersection drift\n", "unchanged": true}
+GREEN author-with-space {"cell": "author-with-space", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-nklkcasi/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-nklkcasi/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN author-with-space-declared {"cell": "author-with-space-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN author-unicode {"cell": "author-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ims7tlkf/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ims7tlkf/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh\n", "unchanged": true}
+GREEN author-unicode-declared {"cell": "author-unicode-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN multi-path-unicode {"cell": "multi-path-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-bicea9zs/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 134, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-bicea9zs/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 114, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 scripts/check_closed_subject.sh/раздел.λ\n", "unchanged": true}
+GREEN multi-path-unicode-declared {"cell": "multi-path-unicode-declared", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+CELLS 18 FAILURES 0
+STAB always-green NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-new NAMED_RED True HONEST_NEIGHBOR True
+STAB count-only NAMED_RED True HONEST_NEIGHBOR True
+STAB author-token-only NAMED_RED True HONEST_NEIGHBOR True
+STABS 4 ЖИВЫХ 0
+
+STDERR
+
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --repo .
+RC 1 EXPECTED 1
+STDOUT
+GREEN clean {"cell": "clean", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-unrelated {"cell": "new-unrelated", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=2 INTERSECTIONS=2\n", "stderr": "", "unchanged": true}
+GREEN new-overlap-missing {"cell": "new-overlap-missing", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-bi25xrbs/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED new-overlap-declared {"cell": "new-overlap-declared", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-yfzg_jtl/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+GREEN declaration-comment {"cell": "declaration-comment", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ovvez3kp/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+GREEN declaration-other-path {"cell": "declaration-other-path", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-pm6dc6y2/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+GREEN old-deleted {"cell": "old-deleted", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-c7o8ysf6/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+GREEN old-rewritten {"cell": "old-rewritten", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-xrikgb4k/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED own-later {"cell": "own-later", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-km5_oyr5/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED future-pair {"cell": "future-pair", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-vvrx5yyq/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+GREEN honest-write {"cell": "honest-write", "expected": 0, "rc": 0, "stdout": "FROZEN_SOURCES=3 INTERSECTIONS=3\n", "stderr": "", "unchanged": true}
+GREEN frozen-block-changed {"cell": "frozen-block-changed", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-ggr52065/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 89, in <module>\n    assert rest.split(end, 1)[0] == canonical, 'frozen contract intersection drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen contract intersection drift\n", "unchanged": true}
+RED author-with-space {"cell": "author-with-space", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-xj85oz_f/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED author-with-space-declared {"cell": "author-with-space-declared", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-io102924/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED author-unicode {"cell": "author-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-yis5jxfx/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED author-unicode-declared {"cell": "author-unicode-declared", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-xv6guivv/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED multi-path-unicode {"cell": "multi-path-unicode", "expected": 1, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-o12o7dq4/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+RED multi-path-unicode-declared {"cell": "multi-path-unicode-declared", "expected": 0, "rc": 1, "stdout": "", "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/tmp/perepis250-oauoi029/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 85, in <module>\n    assert (HERE / 'context.json').read_text() == payload, 'frozen context drift'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: frozen context drift\n", "unchanged": true}
+CELLS 18 FAILURES 9
+
+STDERR
+
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --catalog
+RC 0 EXPECTED 0
+STDOUT
+CELLS 18 STABS 4
+CELL clean
+CELL new-unrelated
+CELL new-overlap-missing
+CELL new-overlap-declared
+CELL declaration-comment
+CELL declaration-other-path
+CELL old-deleted
+CELL old-rewritten
+CELL own-later
+CELL future-pair
+CELL honest-write
+CELL frozen-block-changed
+CELL author-with-space
+CELL author-with-space-declared
+CELL author-unicode
+CELL author-unicode-declared
+CELL multi-path-unicode
+CELL multi-path-unicode-declared
+LINK always-green new-overlap-missing clean
+LINK ignore-new new-overlap-missing clean
+LINK count-only old-rewritten clean
+LINK author-token-only author-with-space author-with-space-declared
+
+STDERR
+
+$ bash fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh --sintaksis
+RC 0 EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t68a4cf1af/m/fixtures/workshop_project/perepis_ustojchivost_250/context.py
+RC 0 EXPECTED 0
+STDOUT
+FROZEN 223 SOURCES 135 INTERSECTIONS 328 MISSING 0 EXTRA 0
+
+STDERR
+
+$ bash scripts/check_spec_ready.sh . contracts/250-perepis-ustojchivost.md
+RC 0 EXPECTED 0
+STDOUT
+OK
+
+STDERR
+
+$ bash scripts/check_provodka.sh --grammar . contracts/250-perepis-ustojchivost.md
+RC 0 EXPECTED 0
+STDOUT
+
+STDERR
+
+$ bash scripts/check_sdacha.sh . contracts/250-perepis-ustojchivost.md --run
+RC 0 EXPECTED 0
+STDOUT
+СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=1)
+
+STDERR
+
+$ bash scripts/check_provodka.sh . contracts/250-perepis-ustojchivost.md
+RC 1 EXPECTED 1
+STDOUT
+
+STDERR
+проводка: guard не подключён: fixtures/workshop_project/perepis_ustojchivost_250/red_perepis_250.sh не вызывается в .githooks/ или .github/workflows/

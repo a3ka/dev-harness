@@ -325,7 +325,10 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
         # ТОЧНОМУ исходному blob; не перечисленный blob идёт прежней грамматикой,
         # без нормализующего обхода. Байты читает сам читатель реестра (или Git,
         # если реестра в установке нет) — второго чтения blob здесь нет.
-        telo="$(karta_tekst_bloha "$root" "$blob")" || { printf '%s' "$telo"; return 1; }
+        rc=0
+        telo="$(karta_tekst_bloha "$root" "$blob" --historical "${blob_kommit[$blob]:-}" "$f")" || rc=$?
+        [ "$rc" != 3 ] || continue
+        [ "$rc" = 0 ] || { printf '%s' "$telo"; return 1; }
         karta_metadannye "$telo"
         [ "$K193_TEMA" = "$tema" ] && [ "$K193_ROL" = critic ] \
             && [ -n "$K193_VYZOV" ] || continue
@@ -498,7 +501,7 @@ karta_tekst_bloha() {
     fi
     [ -r "$K232_SCRIPTS/karta_registry.py" ] \
         || { printf 'KARTA_REGISTRY_INVALID: нет читателя реестра: %s' "$K232_SCRIPTS/karta_registry.py"; return 1; }
-    python3 -B "$K232_SCRIPTS/karta_registry.py" "$1" "$2"
+    python3 -B "$K232_SCRIPTS/karta_registry.py" "$@"
 }
 
 # Текст рабочего файла, разрешённый реестром по blob СЫРЫХ байтов (232 И8).

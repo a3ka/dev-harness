@@ -30,6 +30,21 @@ bash:
     - match: "php -r *"
       approval: deny
 
+
+# ── ПОРЯДОК ТАЙМАУТОВ ПОТРЕБИТЕЛЯ (контракт 245 v2, V2-а) ─────────────────────
+# Предел tool_call ожидания обработчиков расширений поднят ВЫШЕ бюджета двери
+# предмета, чтобы решение приходило от стража, а не от общего таймаута omp.
+# Слово владельца R-0828/V-0389 (вариант А): бюджет ожидания двери --sudit —
+# 1800000 мс (SPAWN_BUDGET_MS), TERM→KILL грация — 1000, доколачивание труб —
+# 2000; 1900000 покрывает всё с резервом 97000 мс. Откат к дефолту 30000
+# ломает порядок (дверь не успевает решить своей причиной
+# `NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT`) — ловец клетка
+# config-timeout-above-budget батареи 245. Судится РАСПАРСЕННЫМ рантаймом
+# (omp config get extensionHandlers.toolCallTimeoutMs --json), не текстом
+# файла. Модель/тир, argv двери и бюджет карты значением не трогаются.
+extensionHandlers:
+  toolCallTimeoutMs: 1900000
+
 # ── ПОЛИТИКА ПОДТВЕРЖДЕНИЙ (контракт 002, критерий 1) ─────────────────────────
 # Режим входа — свойство СЕССИИ, а не её инвентаря. Прежняя конструкция делила
 # входы на `--talk` (чтение) и `--work` (полный инвентарь), и обещание «в
@@ -49,13 +64,13 @@ modelRoles:
   task-glm: "zai/glm-5.3"  # фолбек: anthropic/claude-sonnet-5-5
   smol: "minimax/MiniMax-M2.5-lightning"
   slow: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
-  advisor: "openai-codex/gpt-6.1-terra"  # фолбек: openai-codex/gpt-6.1-sol
+  advisor: "openai-codex/gpt-6.1-terra"  # фолбек: zai/glm-5.3
   apex-sol: "openai-codex/gpt-6.1-terra"  # фолбек: zai/glm-5.3
   audit: "anthropic/claude-opus-5-5"  # фолбек: openai-codex/gpt-6.1-sol
   plan: "openai-codex/gpt-6-astra"  # фолбек: anthropic/claude-fable-5-2
-  consultant: "openai-codex/gpt-6.1-sol"  # фолбек: openai-codex/gpt-6-astra
+  consultant: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
   steward: "anthropic/claude-haiku-4-5"  # фолбек: openai-codex/gpt-6-luna
-  steward-arch: "openai-codex/gpt-6.1-sol"  # фолбек: openai-codex/gpt-6-astra
+  steward-arch: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
 # ── /modelRoles ──
 
 # ── Изоляция спавна субагентов (контракт 067: backend auto, шаг А контракта 012) ─
@@ -128,6 +143,21 @@ retry:
     vision: ["openai-codex/gpt-6.1-sol"]
     task-glm: ["anthropic/claude-sonnet-5-5"]
     slow: ["zai/glm-5.3"]
+    advisor: ["zai/glm-5.3"]
+    apex-sol: ["zai/glm-5.3"]
     audit: ["openai-codex/gpt-6.1-sol"]
     plan: ["anthropic/claude-fable-5-2"]
+    consultant: ["zai/glm-5.3"]
+    steward-arch: ["zai/glm-5.3"]
   # ── /fallbackChains ──
+
+# Порог сворачивания контекста ведущих сессий — слово владельца 2026-12-10 ~20:55 UTC «да V-0438 а» (R-0876).
+# Замер 10.12: ведущая сессия на Sonnet копила контекст до потолка omp для окна 1M (690 000) и перечитывала
+# его каждым шагом — Б1+Б2 523 млн токенов повторного чтения за 8,5 ч, ведущие сессии ≈ 69% расхода Claude;
+# недельное окно второй учётки Claude 0 → 27% за 22 ч. Порог 350 000 — тот же, что у architect (слово 2026-11-02).
+# Фиксированный триггер (f) для anthropic/claude-sonnet-5-5: ведущие сессии и субагенты на Sonnet (фолбек
+# task-glm); субагенты с task.agentCompactionThresholdOverrides сохраняют свой порог. Сворачивание не обрывает
+# сессию: последние compaction.keepRecentTokens остаются дословно, середина заменяется итогом.
+compaction:
+  modelThresholds:
+    anthropic/claude-sonnet-5-5: "f350000"

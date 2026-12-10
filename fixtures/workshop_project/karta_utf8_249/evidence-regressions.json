@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/normy_roley_svyazki_192/red_normy_roley_svyazki_192.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.11,
+    "stdout": "GREEN critic/karta\nGREEN critic/delta\nGREEN critic/granica\nGREEN architect/sdacha\nGREEN architect/sposoby\nGREEN architect/delta\nGREEN architect/format\nGREEN architect/rashod\nGREEN orchestrator/spawn\nGREEN arbiter/granica\nGREEN adversary/ostatok\nGREEN reviewer/ostatok\nGREEN critic/klass-к-01\nGREEN critic/klass-к-02\nGREEN critic/klass-к-03\nGREEN critic/klass-к-04\nGREEN critic/klass-к-05\nGREEN critic/klass-к-06\nGREEN critic/klass-к-07\nGREEN critic/klass-к-08\nGREEN critic/klass-к-09\nGREEN critic/klass-к-10\nGREEN critic/klass-к-11\nGREEN critic/klass-к-12\nGREEN critic/klass-к-13\nGREEN critic/klass-к-14\nGREEN critic/klass-к-15\nGREEN critic/klass-к-16\nGREEN critic/klass-к-17\nGREEN critic-sol/svyazka\nGREEN istochnik/edinstvennyj\nGREEN critic/kap-tri\nGREEN critic/kap-arbitrazh\nGREEN critic/kap-uzkij\nGREEN critic/kap-soglasen\nGREEN critic/net-pyati\nGREEN critic/net-soglasiya\nGREEN critic/net-isprav\nGREEN critic/net-nazvannogo\nGREEN architect/starshij-poryadok\nGREEN orchestrator/starshij-poryadok\nGREEN arbiter/starshij-poryadok\nGREEN adversary/starshij-poryadok\nGREEN reviewer/starshij-poryadok\nGREEN critic-sol/starshij-poryadok\nGREEN repo/agents-parity\nCELLS=46 GREEN=46\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 52.4,
+    "stdout": "KLETKI 136 KRASNYH 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 65.17,
+    "stdout": "KLETKI=71 ZELENYE=71 KRASNYE=0\n",
+    "stderr": ""
+  }
+]

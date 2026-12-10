@@ -1,0 +1,762 @@
+187/4 repair (Crit187a FAIL closed); clean env; private Git worlds; production unchanged.
+
+$ python3 /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.local/state/dev-harness-agent-state/dev-harness-worktrees/c907157c/wip-187-architect-r/fixtures/workshop_project/architecture_process_187/context.py
+FROZEN_BLOBS=222 OVERLAPS=366 MISSING=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --sintaksis
+SYNTAX_PY=12 SHELLCHECK_RC=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --catalog
+CELLS=161 STABS=151 DANGLING=[]
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --model
+GREEN pin-diagnostic-boundary-selfcheck 9/9
+GREEN owner-task-valid: rc=0 expected=0
+GREEN owner-task-missing: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-substring: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-reused: rc=0 expected=0
+GREEN owner-task-future-tags: rc=0 expected=0
+GREEN owner-task-equivalent-body: rc=0 expected=0
+GREEN owner-task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN owner-task-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE
+GREEN owner-task-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-task-l1: rc=0 expected=0
+GREEN owner-task-l2: rc=0 expected=0
+GREEN owner-freeze-valid: rc=0 expected=0
+GREEN owner-freeze-missing: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-substring: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-reused: rc=0 expected=0
+GREEN owner-freeze-future-tags: rc=0 expected=0
+GREEN owner-freeze-equivalent-body: rc=0 expected=0
+GREEN owner-freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN owner-freeze-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE
+GREEN owner-freeze-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-freeze-l1: rc=0 expected=0
+GREEN owner-freeze-l2: rc=0 expected=0
+GREEN task-valid: rc=0 expected=0
+GREEN task-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN task-line-blank: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN task-l3: rc=1 expected=1 reason=ARCH_OWNER
+GREEN task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN task-foreign: rc=1 expected=1 reason=ARCH_ZONE
+GREEN task-locate-json-malformed: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN task-locate-status-missing: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN task-locate-status-unknown: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN brief-lock: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-no-local-copy: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-inline-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN brief-document-no-local: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-with-rules: rc=0 expected=0 reason=RULES_FROM_PIN_187
+GREEN brief-no-rules: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN freeze-valid: rc=0 expected=0
+GREEN freeze-no-line: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN freeze-foreign: rc=1 expected=1 reason=ARCH_ZONE
+GREEN freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN freeze-draft: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN freeze-draft-marker: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN freeze-draft-schema: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN check-valid: rc=0 expected=0
+GREEN check-failure: rc=1 expected=1 reason=ARCH_CHECK
+GREEN check-not-evaluated: rc=1 expected=1 reason=ARCH_NOT_EVALUATED
+GREEN check-digest-mismatch: rc=1 expected=1 reason=ARCH_CHECK
+GREEN done-valid: rc=0 expected=0
+GREEN done-review-missing-warns: rc=0 expected=0
+GREEN done-review-heading-warns: rc=0 expected=0
+GREEN done-ci-missing: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-other-sha: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-red: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-skipped: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-head-ahead: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-missing-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-other-sha-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-red-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-skipped-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-head-ahead-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-one: rc=0 expected=0
+GREEN done-ancestor-three: rc=0 expected=0
+GREEN done-ancestor-product: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-docs: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-github: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-mixed: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-failure: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-skipped: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-depth: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-limit: rc=0 expected=0
+GREEN done-ancestor-root: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge: rc=0 expected=0
+GREEN done-ancestor-head: rc=0 expected=0
+GREEN done-ancestor-missing: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-tag-head: rc=0 expected=0
+GREEN done-ancestor-prefix-x: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-prefix-old: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-rename: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-submodule-ignore: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-guard-rename: rc=0 expected=0
+GREEN done-ancestor-merge-sluzhebnyj-2-1: rc=0 expected=0
+GREEN done-ancestor-merge-sluzhebnyj-1-1: rc=0 expected=0
+GREEN done-ancestor-merge-mixed: rc=0 expected=0
+GREEN done-ancestor-merge-limit-50: rc=0 expected=0
+GREEN done-ancestor-merge-limit-51: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-product: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-real: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-prefix-x: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-octopus: rc=1 expected=1 reason=ARCH_CI
+GREEN legacy-mob: rc=0 expected=0
+GREEN legacy-harness: rc=0 expected=0
+GREEN wiring-valid: rc=0 expected=0
+GREEN wiring-omitted: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-no-repo: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-python: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-direct-missing: rc=1 expected=1 reason=CI_DIRECT_ARCH_187_MISSING
+GREEN check-green-latency-unresolved: rc=0 expected=0
+GREEN check-rc2-real-gate: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN check-rc1-real-gate: rc=1 expected=1 reason=ARCH_CHECK
+GREEN check-rc0-gate-lie: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN zone-container-file: rc=0 expected=0
+GREEN zone-container-escape: rc=1 expected=1 reason=ARCH_ZONE
+GREEN path-unplaced-absent: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN zone-outside-runtime: rc=0 expected=0
+GREEN zone-outside-false-refused: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN path-unresolved-zero-absent: rc=0 expected=0 reason=вне модели: scripts/ci-helper.sh
+GREEN path-unresolved-zero-present: rc=0 expected=0 reason=вне модели: provenance.json
+GREEN path-area-without-component: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN zone-outside-snapshot-failed: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN zone-outside-snapshot-missing: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN pin-symbolic-head: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-symbolic-branch: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-short-sha: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-unresolvable-sha: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-head-noflag: rc=1 expected=1 reason=ARCH_PIN
+GREEN applicability-lock-no-dir: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+GREEN applicability-dir-no-lock: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+GREEN brief-stderr-plain: rc=1 expected=1
+GREEN brief-stderr-rules: rc=1 expected=1
+GREEN brief-stderr-empty: rc=1 expected=1
+GREEN brief-stderr-leading-blank: rc=1 expected=1
+GREEN brief-empty-output-noisy: rc=1 expected=1
+GREEN brief-empty-output-quiet: rc=1 expected=1
+GREEN brief-success-noisy: rc=0 expected=0
+GREEN brief-success-quiet: rc=0 expected=0
+GREEN brief-cleanup-failure: rc=1 expected=1
+GREEN brief-cleanup-success: rc=0 expected=0
+GREEN brief-stderr-fable-static: rc=0 expected=0
+GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
+CELLS=161 STABS=0 FAILURES=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --stabs
+GREEN pin-diagnostic-boundary-selfcheck 9/9
+GREEN owner-task-valid: rc=0 expected=0
+STAB owner-always-refuse caught @ owner-task-valid
+GREEN owner-task-missing: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-unconditional caught @ owner-task-missing
+GREEN owner-task-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-subject-blind caught @ owner-task-foreign-subject
+GREEN owner-task-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-edition-blind caught @ owner-task-stale-contract
+GREEN owner-task-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-snapshot-blind caught @ owner-task-stale-snapshot
+GREEN owner-task-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-unpublished caught @ owner-task-unpublished
+GREEN owner-task-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-word-blind caught @ owner-task-forged-word
+GREEN owner-task-substring: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-substring caught @ owner-task-substring
+GREEN owner-task-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-extra-field caught @ owner-task-extra-field
+GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-firstparent-blind caught @ owner-task-merge-record
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-norefs-green caught @ owner-task-no-refs
+GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-reused: rc=0 expected=0
+GREEN owner-task-future-tags: rc=0 expected=0
+GREEN owner-task-equivalent-body: rc=0 expected=0
+GREEN owner-task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN owner-task-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE
+GREEN owner-task-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-task-l1: rc=0 expected=0
+GREEN owner-task-l2: rc=0 expected=0
+GREEN owner-freeze-valid: rc=0 expected=0
+GREEN owner-freeze-missing: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-repo-blind caught @ owner-freeze-foreign-repo
+GREEN owner-freeze-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-model-blind caught @ owner-freeze-stale-model
+GREEN owner-freeze-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-substring: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-component-blind caught @ owner-freeze-components
+GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-firstparent-blind-freeze caught @ owner-freeze-merge-record
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-norefs-green-freeze caught @ owner-freeze-no-refs
+GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
+STAB owner-revocation-blind caught @ owner-freeze-revoked
+GREEN owner-freeze-reused: rc=0 expected=0
+GREEN owner-freeze-future-tags: rc=0 expected=0
+GREEN owner-freeze-equivalent-body: rc=0 expected=0
+GREEN owner-freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN owner-freeze-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE
+GREEN owner-freeze-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-freeze-l1: rc=0 expected=0
+GREEN owner-freeze-l2: rc=0 expected=0
+GREEN task-valid: rc=0 expected=0
+STAB structure-dropped caught @ task-valid
+STAB obsolete-doc-reintroduced caught @ task-valid
+STAB locate-first-line-json caught @ task-valid
+GREEN task-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+STAB task-no-line caught @ task-line-missing
+GREEN task-line-blank: rc=1 expected=1 reason=ARCH_LINE_MISSING
+STAB task-blank-accepted caught @ task-line-blank
+GREEN task-l3: rc=1 expected=1 reason=ARCH_OWNER
+STAB task-l3-auto caught @ task-l3
+GREEN task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+STAB task-unmapped-path caught @ task-unmapped
+GREEN task-foreign: rc=1 expected=1 reason=ARCH_ZONE
+STAB task-foreign-accepted caught @ task-foreign
+GREEN task-locate-json-malformed: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+STAB locate-malformed-first-line caught @ task-locate-json-malformed
+GREEN task-locate-status-missing: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+STAB locate-status-missing-guessed caught @ task-locate-status-missing
+STAB locate-status-pack-before-refusal caught @ task-locate-status-missing
+GREEN task-locate-status-unknown: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+STAB locate-status-unknown-guessed caught @ task-locate-status-unknown
+GREEN brief-lock: rc=0 expected=0 reason=PINNED_BRIEF_187
+STAB brief-from-head caught @ brief-lock
+GREEN brief-no-local-copy: rc=0 expected=0 reason=PINNED_BRIEF_187
+STAB brief-requires-local-copy caught @ brief-no-local-copy
+STAB inline-code-local-fallback caught @ brief-no-local-copy
+GREEN brief-inline-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+STAB inline-code-gate-skipped caught @ brief-inline-line-missing
+STAB task-pack-before-refusal caught @ brief-inline-line-missing
+GREEN brief-document-no-local: rc=0 expected=0 reason=PINNED_BRIEF_187
+STAB document-brief-requires-local caught @ brief-document-no-local
+GREEN brief-with-rules: rc=0 expected=0 reason=RULES_FROM_PIN_187
+STAB brief-rules-omitted caught @ brief-with-rules
+GREEN brief-no-rules: rc=0 expected=0 reason=PINNED_BRIEF_187
+STAB brief-rules-leaked caught @ brief-no-rules
+GREEN freeze-valid: rc=0 expected=0
+GREEN freeze-no-line: rc=1 expected=1 reason=ARCH_LINE_MISSING
+STAB freeze-line-ignored caught @ freeze-no-line
+GREEN freeze-foreign: rc=1 expected=1 reason=ARCH_ZONE
+STAB zone-foreign caught @ freeze-foreign
+GREEN freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+STAB zone-unmapped caught @ freeze-unmapped
+GREEN freeze-draft: rc=1 expected=1 reason=ARCH_DRAFT
+STAB draft-operation caught @ freeze-draft
+GREEN freeze-draft-marker: rc=1 expected=1 reason=ARCH_DRAFT
+STAB draft-spaced-token-only caught @ freeze-draft-marker
+GREEN freeze-draft-schema: rc=1 expected=1 reason=ARCH_DRAFT
+STAB draft-schemas-ignored caught @ freeze-draft-schema
+GREEN check-valid: rc=0 expected=0
+STAB check-base-without-snapshot caught @ check-valid
+STAB check-digest-omitted caught @ check-valid
+GREEN check-failure: rc=1 expected=1 reason=ARCH_CHECK
+STAB check-not-called caught @ check-failure
+GREEN check-not-evaluated: rc=1 expected=1 reason=ARCH_NOT_EVALUATED
+STAB check-rc-ignored caught @ check-not-evaluated
+GREEN check-digest-mismatch: rc=1 expected=1 reason=ARCH_CHECK
+STAB check-digest-self-computed caught @ check-digest-mismatch
+GREEN done-valid: rc=0 expected=0
+STAB reviewer-valid-warned caught @ done-valid
+GREEN done-review-missing-warns: rc=0 expected=0
+STAB reviewer-missing-ignore-review caught @ done-review-missing-warns
+STAB reviewer-missing-refuse-review caught @ done-review-missing-warns
+STAB reviewer-missing-warning-on-stdout caught @ done-review-missing-warns
+STAB reviewer-missing-warning-no-verdict caught @ done-review-missing-warns
+STAB reviewer-missing-warning-no-advice caught @ done-review-missing-warns
+STAB reviewer-missing-no-done-tag caught @ done-review-missing-warns
+GREEN done-review-heading-warns: rc=0 expected=0
+STAB reviewer-heading-ignore-review caught @ done-review-heading-warns
+STAB reviewer-heading-refuse-review caught @ done-review-heading-warns
+STAB reviewer-heading-warning-on-stdout caught @ done-review-heading-warns
+STAB reviewer-heading-warning-no-verdict caught @ done-review-heading-warns
+STAB reviewer-heading-warning-no-advice caught @ done-review-heading-warns
+STAB reviewer-heading-no-done-tag caught @ done-review-heading-warns
+GREEN done-ci-missing: rc=1 expected=1 reason=ARCH_CI
+STAB ci-not-read caught @ done-ci-missing
+GREEN done-ci-other-sha: rc=1 expected=1 reason=ARCH_CI
+STAB ci-sha-ignored caught @ done-ci-other-sha
+GREEN done-ci-red: rc=1 expected=1 reason=ARCH_CI
+STAB ci-conclusion-ignored caught @ done-ci-red
+GREEN done-ci-skipped: rc=1 expected=1 reason=ARCH_CI
+STAB ci-skipped-green caught @ done-ci-skipped
+GREEN done-ci-head-ahead: rc=1 expected=1 reason=ARCH_CI
+STAB ci-sha-from-origin-ref caught @ done-ci-head-ahead
+GREEN done-ci-missing-warns: rc=1 expected=1 reason=ARCH_CI
+STAB ci-missing-warning-omitted caught @ done-ci-missing-warns
+GREEN done-ci-other-sha-warns: rc=1 expected=1 reason=ARCH_CI
+STAB ci-other-sha-warning-omitted caught @ done-ci-other-sha-warns
+GREEN done-ci-red-warns: rc=1 expected=1 reason=ARCH_CI
+STAB ci-red-warning-omitted caught @ done-ci-red-warns
+STAB ci-warning-after-refusal caught @ done-ci-red-warns
+GREEN done-ci-skipped-warns: rc=1 expected=1 reason=ARCH_CI
+STAB ci-skipped-warning-omitted caught @ done-ci-skipped-warns
+GREEN done-ci-head-ahead-warns: rc=1 expected=1 reason=ARCH_CI
+STAB ci-head-ahead-warning-omitted caught @ done-ci-head-ahead-warns
+GREEN done-ancestor-one: rc=0 expected=0
+STAB ancestor-head-only caught @ done-ancestor-one
+GREEN done-ancestor-three: rc=0 expected=0
+STAB ancestor-no-sha-diagnostic caught @ done-ancestor-three
+GREEN done-ancestor-product: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-any-product caught @ done-ancestor-product
+GREEN done-ancestor-docs: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-docs-github-docs caught @ done-ancestor-docs
+GREEN done-ancestor-github: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-docs-github-github caught @ done-ancestor-github
+GREEN done-ancestor-mixed: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-any-mixed caught @ done-ancestor-mixed
+GREEN done-ancestor-failure: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-any-failure caught @ done-ancestor-failure
+GREEN done-ancestor-skipped: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-any-skipped caught @ done-ancestor-skipped
+GREEN done-ancestor-depth: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-unbounded caught @ done-ancestor-depth
+STAB ancestor-no-depth-reason caught @ done-ancestor-depth
+GREEN done-ancestor-limit: rc=0 expected=0
+GREEN done-ancestor-root: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-no-root-reason caught @ done-ancestor-root
+GREEN done-ancestor-merge: rc=0 expected=0
+STAB ancestor-merge-second-parent caught @ done-ancestor-merge
+GREEN done-ancestor-head: rc=0 expected=0
+GREEN done-ancestor-missing: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-tag-head: rc=0 expected=0
+STAB ancestor-tag-on-check-sha caught @ done-ancestor-tag-head
+GREEN done-ancestor-prefix-x: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-prefix-prefix-x caught @ done-ancestor-prefix-x
+GREEN done-ancestor-prefix-old: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-prefix-prefix-old caught @ done-ancestor-prefix-old
+GREEN done-ancestor-rename: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-rename-detection caught @ done-ancestor-rename
+STAB ancestor-porcelain-paths caught @ done-ancestor-rename
+GREEN done-ancestor-submodule-ignore: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-submodule-hidden caught @ done-ancestor-submodule-ignore
+GREEN done-ancestor-guard-rename: rc=0 expected=0
+GREEN done-ancestor-merge-sluzhebnyj-2-1: rc=0 expected=0
+STAB ancestor-merge-stop-2-1 caught @ done-ancestor-merge-sluzhebnyj-2-1
+GREEN done-ancestor-merge-sluzhebnyj-1-1: rc=0 expected=0
+STAB ancestor-merge-stop-1-1 caught @ done-ancestor-merge-sluzhebnyj-1-1
+GREEN done-ancestor-merge-mixed: rc=0 expected=0
+GREEN done-ancestor-merge-limit-50: rc=0 expected=0
+GREEN done-ancestor-merge-limit-51: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-merge-unbounded caught @ done-ancestor-merge-limit-51
+GREEN done-ancestor-merge-product: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-cross-merge caught @ done-ancestor-merge-product
+GREEN done-ancestor-merge-real: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-merge-diff-parent caught @ done-ancestor-merge-real
+GREEN done-ancestor-merge-prefix-x: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-octopus: rc=1 expected=1 reason=ARCH_CI
+STAB ancestor-no-octopus-reason caught @ done-ancestor-merge-octopus
+GREEN legacy-mob: rc=0 expected=0
+STAB mob-required caught @ legacy-mob
+GREEN legacy-harness: rc=0 expected=0
+STAB harness-required caught @ legacy-harness
+GREEN wiring-valid: rc=0 expected=0
+GREEN wiring-omitted: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+STAB ci-step-omitted caught @ wiring-omitted
+GREEN wiring-no-repo: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+STAB ci-step-without-repo caught @ wiring-no-repo
+GREEN wiring-python: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+STAB ci-step-python-instead caught @ wiring-python
+GREEN wiring-direct-missing: rc=1 expected=1 reason=CI_DIRECT_ARCH_187_MISSING
+STAB ci-direct-replaced-by-battery caught @ wiring-direct-missing
+GREEN check-green-latency-unresolved: rc=0 expected=0
+STAB latency-not-evaluated-substring caught @ check-green-latency-unresolved
+GREEN check-rc2-real-gate: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+STAB model-rc2-passed-green caught @ check-rc2-real-gate
+GREEN check-rc1-real-gate: rc=1 expected=1 reason=ARCH_CHECK
+STAB gate-fail-named-not-evaluated caught @ check-rc1-real-gate
+GREEN check-rc0-gate-lie: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+STAB gate-field-ignored caught @ check-rc0-gate-lie
+GREEN zone-container-file: rc=0 expected=0
+STAB zone-dir-same-set-required caught @ zone-container-file
+GREEN zone-container-escape: rc=1 expected=1 reason=ARCH_ZONE
+STAB zone-placed-no-component-check caught @ zone-container-escape
+GREEN path-unplaced-absent: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN zone-outside-runtime: rc=0 expected=0
+STAB outside-locate-flag-read caught @ zone-outside-runtime
+GREEN zone-outside-false-refused: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+STAB outside-empty-green caught @ zone-outside-false-refused
+GREEN path-unresolved-zero-absent: rc=0 expected=0 reason=вне модели: scripts/ci-helper.sh
+STAB unresolved-zero-refused-absent caught @ path-unresolved-zero-absent
+GREEN path-unresolved-zero-present: rc=0 expected=0 reason=вне модели: provenance.json
+STAB unresolved-zero-refused-present caught @ path-unresolved-zero-present
+GREEN path-area-without-component: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+STAB area-without-component-green caught @ path-area-without-component
+GREEN zone-outside-snapshot-failed: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+STAB outside-snapshot-error-green caught @ zone-outside-snapshot-failed
+GREEN zone-outside-snapshot-missing: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+STAB outside-snapshot-missing-guessed caught @ zone-outside-snapshot-missing
+GREEN pin-symbolic-head: rc=1 expected=1 reason=ARCH_PIN
+STAB pin-resolved-accepted-head caught @ pin-symbolic-head
+STAB pin-bare-reason-head caught @ pin-symbolic-head
+STAB pin-diagnostic-swapped-head caught @ pin-symbolic-head
+STAB pin-suffix-forged-head caught @ pin-symbolic-head
+GREEN pin-symbolic-branch: rc=1 expected=1 reason=ARCH_PIN
+STAB pin-resolved-accepted-branch caught @ pin-symbolic-branch
+STAB pin-suffix-forged-branch caught @ pin-symbolic-branch
+GREEN pin-short-sha: rc=1 expected=1 reason=ARCH_PIN
+STAB pin-resolved-accepted-short caught @ pin-short-sha
+STAB pin-value-lost-short caught @ pin-short-sha
+STAB pin-value-forged-short caught @ pin-short-sha
+STAB pin-suffix-forged-short caught @ pin-short-sha
+GREEN pin-unresolvable-sha: rc=1 expected=1 reason=ARCH_PIN
+STAB pin-unresolved-green caught @ pin-unresolvable-sha
+STAB pin-bare-reason-unresolvable caught @ pin-unresolvable-sha
+STAB pin-diagnostic-swapped-unresolvable caught @ pin-unresolvable-sha
+STAB pin-value-lost-unresolvable caught @ pin-unresolvable-sha
+STAB pin-value-forged-unresolvable caught @ pin-unresolvable-sha
+GREEN pin-head-noflag: rc=1 expected=1 reason=ARCH_PIN
+STAB pin-only-with-flag caught @ pin-head-noflag
+STAB pin-suffix-forged-noflag caught @ pin-head-noflag
+GREEN applicability-lock-no-dir: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+STAB applicability-dir-only caught @ applicability-lock-no-dir
+GREEN applicability-dir-no-lock: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+STAB applicability-lock-only caught @ applicability-dir-no-lock
+GREEN brief-stderr-plain: rc=1 expected=1
+STAB brief-S1-devnull-plain caught @ brief-stderr-plain
+STAB brief-S2-all-stderr caught @ brief-stderr-plain
+STAB brief-signal-S3-early-delete caught @ brief-stderr-plain
+GREEN brief-stderr-rules: rc=1 expected=1
+STAB brief-S1-devnull-rules caught @ brief-stderr-rules
+STAB brief-S4-plain-only caught @ brief-stderr-rules
+GREEN brief-stderr-empty: rc=1 expected=1
+STAB brief-S1-devnull-empty caught @ brief-stderr-empty
+STAB brief-S5-empty-missing caught @ brief-stderr-empty
+GREEN brief-stderr-leading-blank: rc=1 expected=1
+GREEN brief-empty-output-noisy: rc=1 expected=1
+STAB brief-empty-output-skipped caught @ brief-empty-output-noisy
+GREEN brief-empty-output-quiet: rc=1 expected=1
+STAB brief-empty-output-quiet-skipped caught @ brief-empty-output-quiet
+GREEN brief-success-noisy: rc=0 expected=0
+STAB brief-S3-noisy-success caught @ brief-success-noisy
+STAB brief-S7-append-noisy caught @ brief-success-noisy
+GREEN brief-success-quiet: rc=0 expected=0
+STAB brief-S7-append-quiet caught @ brief-success-quiet
+GREEN brief-cleanup-failure: rc=1 expected=1
+STAB brief-S6-leak-failure caught @ brief-cleanup-failure
+GREEN brief-cleanup-success: rc=0 expected=0
+GREEN brief-stderr-fable-static: rc=0 expected=0
+GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S1-normal-only-term caught @ brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=['tmp.2SsL3Zdj5t'] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S1-normal-only-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.i2X4tMvmPn'] neighbor=True stdout=b'' stderr=b''
+STAB brief-signal-S2-no-int caught @ brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=['tmp.k9W18E3kEL'] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
+STAB brief-signal-S4-remove-neighbor caught @ brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=False stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
+CELLS=161 STABS=151 FAILURES=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --repo .
+GREEN pin-diagnostic-boundary-selfcheck 9/9
+RED owner-task-valid: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+GREEN owner-task-missing: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-substring: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-components: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-subject-spoof: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-selector-mismatch: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-task-revoked: rc=1 expected=1 reason=ARCH_OWNER
+RED owner-task-reused: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-task-future-tags: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-task-equivalent-body: rc=1 expected=0 output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-task-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE output='ОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+GREEN owner-task-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-task-l1: rc=0 expected=0
+GREEN owner-task-l2: rc=0 expected=0
+RED owner-freeze-valid: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+GREEN owner-freeze-missing: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-subject: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-foreign-repo: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-contract: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-model: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-stale-snapshot: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-unpublished: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-forged-word: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-substring: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-extra-field: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-components: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-duplicate-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-merge-record: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-no-refs: rc=1 expected=1 reason=ARCH_OWNER
+GREEN owner-freeze-revoked: rc=1 expected=1 reason=ARCH_OWNER
+RED owner-freeze-reused: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-freeze-future-tags: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-freeze-equivalent-body: rc=1 expected=0 output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+RED owner-freeze-foreign-zone: rc=1 expected=1 reason=ARCH_ZONE output='  ok   план не заведён: проверка «вне плана» не применяется\nОТКАЗ: ARCH_OWNER: уровень L3 требует решения владельца: АРХИТЕКТУРА: L3 api.identity\n'
+GREEN owner-freeze-duplicate: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN owner-freeze-l1: rc=0 expected=0
+GREEN owner-freeze-l2: rc=0 expected=0
+GREEN task-valid: rc=0 expected=0
+GREEN task-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN task-line-blank: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN task-l3: rc=1 expected=1 reason=ARCH_OWNER
+GREEN task-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN task-foreign: rc=1 expected=1 reason=ARCH_ZONE
+GREEN task-locate-json-malformed: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN task-locate-status-missing: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN task-locate-status-unknown: rc=1 expected=1 reason=ARCH_LOCATE_GRAMMAR
+GREEN brief-lock: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-no-local-copy: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-inline-line-missing: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN brief-document-no-local: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN brief-with-rules: rc=0 expected=0 reason=RULES_FROM_PIN_187
+GREEN brief-no-rules: rc=0 expected=0 reason=PINNED_BRIEF_187
+GREEN freeze-valid: rc=0 expected=0
+GREEN freeze-no-line: rc=1 expected=1 reason=ARCH_LINE_MISSING
+GREEN freeze-foreign: rc=1 expected=1 reason=ARCH_ZONE
+GREEN freeze-unmapped: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN freeze-draft: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN freeze-draft-marker: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN freeze-draft-schema: rc=1 expected=1 reason=ARCH_DRAFT
+GREEN check-valid: rc=0 expected=0
+GREEN check-failure: rc=1 expected=1 reason=ARCH_CHECK
+GREEN check-not-evaluated: rc=1 expected=1 reason=ARCH_NOT_EVALUATED
+GREEN check-digest-mismatch: rc=1 expected=1 reason=ARCH_CHECK
+GREEN done-valid: rc=0 expected=0
+GREEN done-review-missing-warns: rc=0 expected=0
+GREEN done-review-heading-warns: rc=0 expected=0
+GREEN done-ci-missing: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-other-sha: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-red: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-skipped: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-head-ahead: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-missing-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-other-sha-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-red-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-skipped-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ci-head-ahead-warns: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-one: rc=0 expected=0
+GREEN done-ancestor-three: rc=0 expected=0
+GREEN done-ancestor-product: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-docs: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-github: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-mixed: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-failure: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-skipped: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-depth: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-limit: rc=0 expected=0
+GREEN done-ancestor-root: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge: rc=0 expected=0
+GREEN done-ancestor-head: rc=0 expected=0
+GREEN done-ancestor-missing: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-tag-head: rc=0 expected=0
+GREEN done-ancestor-prefix-x: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-prefix-old: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-rename: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-submodule-ignore: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-guard-rename: rc=0 expected=0
+GREEN done-ancestor-merge-sluzhebnyj-2-1: rc=0 expected=0
+GREEN done-ancestor-merge-sluzhebnyj-1-1: rc=0 expected=0
+GREEN done-ancestor-merge-mixed: rc=0 expected=0
+GREEN done-ancestor-merge-limit-50: rc=0 expected=0
+GREEN done-ancestor-merge-limit-51: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-product: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-real: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-prefix-x: rc=1 expected=1 reason=ARCH_CI
+GREEN done-ancestor-merge-octopus: rc=1 expected=1 reason=ARCH_CI
+GREEN legacy-mob: rc=0 expected=0
+GREEN legacy-harness: rc=0 expected=0
+GREEN wiring-valid: rc=0 expected=0
+GREEN wiring-omitted: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-no-repo: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-python: rc=1 expected=1 reason=CI_BATTERY_187_MISSING_OR_NOT_EXACT
+GREEN wiring-direct-missing: rc=1 expected=1 reason=CI_DIRECT_ARCH_187_MISSING
+GREEN check-green-latency-unresolved: rc=0 expected=0
+GREEN check-rc2-real-gate: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN check-rc1-real-gate: rc=1 expected=1 reason=ARCH_CHECK
+GREEN check-rc0-gate-lie: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN zone-container-file: rc=0 expected=0
+GREEN zone-container-escape: rc=1 expected=1 reason=ARCH_ZONE
+GREEN path-unplaced-absent: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN zone-outside-runtime: rc=0 expected=0
+GREEN zone-outside-false-refused: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN path-unresolved-zero-absent: rc=0 expected=0 reason=вне модели: scripts/ci-helper.sh
+GREEN path-unresolved-zero-present: rc=0 expected=0 reason=вне модели: provenance.json
+GREEN path-area-without-component: rc=1 expected=1 reason=PATH_WITHOUT_COMPONENT
+GREEN zone-outside-snapshot-failed: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN zone-outside-snapshot-missing: rc=2 expected=2 reason=ARCH_NOT_EVALUATED
+GREEN pin-symbolic-head: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-symbolic-branch: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-short-sha: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-unresolvable-sha: rc=1 expected=1 reason=ARCH_PIN
+GREEN pin-head-noflag: rc=1 expected=1 reason=ARCH_PIN
+GREEN applicability-lock-no-dir: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+GREEN applicability-dir-no-lock: rc=1 expected=1 reason=ARCH_COMPONENT_NET
+GREEN brief-stderr-plain: rc=1 expected=1
+GREEN brief-stderr-rules: rc=1 expected=1
+GREEN brief-stderr-empty: rc=1 expected=1
+GREEN brief-stderr-leading-blank: rc=1 expected=1
+GREEN brief-empty-output-noisy: rc=1 expected=1
+GREEN brief-empty-output-quiet: rc=1 expected=1
+GREEN brief-success-noisy: rc=0 expected=0
+GREEN brief-success-quiet: rc=0 expected=0
+GREEN brief-cleanup-failure: rc=1 expected=1
+GREEN brief-cleanup-success: rc=0 expected=0
+GREEN brief-stderr-fable-static: rc=0 expected=0
+GREEN brief-signal-group-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-group-int: mode=borrowed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-2 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-signal-parent-term: mode=borrowed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b'' | mode=managed ready=True caller_rc=-15 leftover=[] neighbor=True stdout=b'' stderr=b''
+GREEN brief-cleanup-neighbor: mode=borrowed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b'' | mode=managed ready=True caller_rc=0 leftover=[] neighbor=True stdout=b'PINNED_BRIEF_187 api.identity\npayload: \xd1\x91' stderr=b''
+CELLS=161 STABS=0 FAILURES=12
+
+RC=1 EXPECTED=1
+EXACT_NEW_RED_SET=True; COUNT=12
+
+$ bash scripts/check_spec_ready.sh . contracts/187-arhitektura-v-processe.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh --grammar . contracts/187-arhitektura-v-processe.md
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --wiring .
+
+RC=0 EXPECTED=0
+
+$ bash scripts/gen_ci_steps.sh --check
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh . contracts/187-arhitektura-v-processe.md
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_precision_gate.sh . contracts/187-arhitektura-v-processe.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_ceilings.sh .
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт
+  ok   раздел требований: 228 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/arch_component_170/red_arch_component_170.sh --model
+170 required ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 legacy ok rc=0 stderr=''
+170 document ok rc=0 stderr=''
+170 brief_kind ok rc=0 stderr=''
+170 architect_rules ok rc=0 stderr=''
+170 critic_rules ok rc=0 stderr=''
+170 arbiter_rules ok rc=0 stderr=''
+170 implementer_plain ok rc=0 stderr=''
+170 adversary_plain ok rc=0 stderr=''
+170 reviewer_plain ok rc=0 stderr=''
+170 multi_component ok rc=0 stderr=''
+170 wrong_project ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id'
+170 architecture_missing ok rc=1 stderr='ОТКАЗ: ARCHITECTURE_NET: нет каталога architecture/'
+170 brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 implementer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 adversary_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 reviewer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events'
+170 brief_over_budget ok rc=1 stderr='ОТКАЗ: режь задачу: 42738 > 40000'
+170 class_dot ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_parens ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_semicolon ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_risk_tail ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 class_upper_c ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component'
+170 second_malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id' npm_calls=0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/arch_component_170/red_arch_component_170.sh --repo .
+170 required ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 legacy ok rc=0 stderr=''
+170 document ok rc=0 stderr=''
+170 brief_kind ok rc=0 stderr=''
+170 architect_rules ok rc=0 stderr=''
+170 critic_rules ok rc=0 stderr=''
+170 arbiter_rules ok rc=0 stderr=''
+170 implementer_plain ok rc=0 stderr=''
+170 adversary_plain ok rc=0 stderr=''
+170 reviewer_plain ok rc=0 stderr=''
+170 multi_component ok rc=0 stderr=''
+170 wrong_project ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id: ../escape'
+170 architecture_missing ok rc=1 stderr='ОТКАЗ: ARCHITECTURE_NET: нет каталога architecture/ в проекте: /tmp/acceptance-187-3y47ox2m/tmp/context-pack-095-arch-170-2142120-16277/repo/architecture'
+170 brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 implementer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 adversary_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 reviewer_brief_failure ok rc=1 stderr='ОТКАЗ: ARCH_BRIEF_OTKAZ: worker.events (npm rc=17): npm notice: brief command failed'
+170 brief_over_budget ok rc=1 stderr='ОТКАЗ: режь задачу: 42762 > 40000'
+170 class_dot ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_parens ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_semicolon ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_risk_tail ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 class_upper_c ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_NET: требуется --arch-component (кодовый предмет, применимая архитектура)'
+170 second_malformed_id ok rc=1 stderr='ОТКАЗ: ARCH_COMPONENT_ID: неконформный id: ../x' npm_calls=0
+
+RC=0 EXPECTED=0
+ACCEPTANCE_FAILURES=[]

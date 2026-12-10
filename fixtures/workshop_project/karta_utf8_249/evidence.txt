@@ -1,0 +1,132 @@
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --model
+RC 0 EXPECTED 0
+STDOUT
+OK clean-direct rc= 0 reason= accepted
+OK clean-reference rc= 0 reason= accepted
+OK history-8191 rc= 0 reason= accepted
+OK history-8192 rc= 0 reason= accepted
+OK history-file rc= 0 reason= accepted
+OK current-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-file rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-map rc= 1 reason= KARTA_REGISTRY_INVALID
+OK historical-still-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK missing-reference rc= 1 reason= отсутствует вызов 1
+OK changed-reference rc= 1 reason= отсутствует вызов 99
+OK registry-invalid rc= 1 reason= normalization differs
+OK phase-isolation rc= 1 reason= отсутствует вызов 1
+OK future-tags rc= 0 reason= accepted
+OK moved-to-other-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK moved-to-sibling-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK history-subdir-absent rc= 0 reason= accepted
+CELLS 17 FAILURES 0 RED_CELLS 
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --stabs
+RC 0 EXPECTED 0
+STDOUT
+OK clean-direct rc= 0 reason= accepted
+OK clean-reference rc= 0 reason= accepted
+OK history-8191 rc= 0 reason= accepted
+OK history-8192 rc= 0 reason= accepted
+OK history-file rc= 0 reason= accepted
+OK current-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-file rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-map rc= 1 reason= KARTA_REGISTRY_INVALID
+OK historical-still-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK missing-reference rc= 1 reason= отсутствует вызов 1
+OK changed-reference rc= 1 reason= отсутствует вызов 99
+OK registry-invalid rc= 1 reason= normalization differs
+OK phase-isolation rc= 1 reason= отсутствует вызов 1
+OK future-tags rc= 0 reason= accepted
+OK moved-to-other-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK moved-to-sibling-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK history-subdir-absent rc= 0 reason= accepted
+RED history-8192 WARNING_ACCOUNTING rc= 0 stdout= b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n' stderr= b''
+OK clean-reference rc= 0 reason= accepted
+STAB silent-skip NAMED_RED True HONEST_NEIGHBOR True
+RED registry-invalid REFUSAL_REASON rc= 1 stdout= b'' stderr= b'\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: \xd0\xbe\xd1\x82\xd1\x81\xd1\x83\xd1\x82\xd1\x81\xd1\x82\xd0\xb2\xd1\x83\xd0\xb5\xd1\x82 \xd0\xb2\xd1\x8b\xd0\xb7\xd0\xbe\xd0\xb2 1 (\xd0\x9a-01)\n'
+OK clean-reference rc= 0 reason= accepted
+STAB all-errors NAMED_RED True HONEST_NEIGHBOR True
+RED current-head RESULT,REFUSAL_REASON rc= 0 stdout= b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n' stderr= b''
+OK clean-direct rc= 0 reason= accepted
+STAB current-replace NAMED_RED True HONEST_NEIGHBOR True
+RED missing-reference RESULT,REFUSAL_REASON rc= 0 stdout= b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n' stderr= b'\xd0\x9f\xd0\xa0\xd0\x95\xd0\x94\xd0\xa3\xd0\x9f\xd0\xa0\xd0\x95\xd0\x96\xd0\x94\xd0\x95\xd0\x9d\xd0\x98\xd0\x95: ODIN_KLASS_KARTA_SKIPPED {"commit":"6e8612fa35ea28a27baac031cb74cf2b781fa261","path":"verdicts/critic/contracts-249-v1-broken.md","blob":"894146d3deffe837b92cb1431aa798d2e29abc7a","reason":"blob \xd0\xbd\xd0\xb5 UTF-8: \'utf-8\' codec can\'t decode byte 0xd1 in position 8191: unexpected end of data"}\n'
+OK clean-reference rc= 0 reason= accepted
+STAB missing-found NAMED_RED True HONEST_NEIGHBOR True
+RED moved-to-other-subdir RESULT,UNEXPECTED_SKIP,REFUSAL_REASON rc= 0 stdout= b'\xd0\x9a\xd0\x90\xd0\xa0\xd0\xa2\xd0\x90: 17/17 \xd0\xb7\xd0\xb5\xd0\xbb\xd1\x91\xd0\xbd\xd1\x8b\xd0\xb9\n' stderr= b'\xd0\x9f\xd0\xa0\xd0\x95\xd0\x94\xd0\xa3\xd0\x9f\xd0\xa0\xd0\x95\xd0\x96\xd0\x94\xd0\x95\xd0\x9d\xd0\x98\xd0\x95: ODIN_KLASS_KARTA_SKIPPED {"commit":"6907bf42d041a99849fdaa0ed562fa360c6de59c","path":"verdicts/critic/sub/contracts-249-v1-broken.md","blob":"0ebd30a9747557a38f629c4f731251d5931253f3","reason":"blob \xd0\xbd\xd0\xb5 UTF-8: \'utf-8\' codec can\'t decode byte 0xd1 in position 8191: unexpected end of data"}\n'
+OK history-subdir-absent rc= 0 reason= accepted
+STAB parent-dir-only NAMED_RED True HONEST_NEIGHBOR True
+STABS 5 ЖИВЫХ 0
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --repo .
+RC 1 EXPECTED 1
+STDOUT
+OK clean-direct rc= 0 reason= accepted
+OK clean-reference rc= 0 reason= accepted
+RED history-8191 RESULT,WARNING_ACCOUNTING,STDERR,FULL_RESOLVED_MAP rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8190: unexpected end of data\n"
+RED history-8192 RESULT,WARNING_ACCOUNTING,STDERR,FULL_RESOLVED_MAP rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data\n"
+RED history-file RESULT,WARNING_ACCOUNTING,STDERR,FULL_RESOLVED_MAP rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data\n"
+OK current-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-file rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-map rc= 1 reason= KARTA_REGISTRY_INVALID
+OK historical-still-head rc= 1 reason= KARTA_REGISTRY_INVALID
+RED missing-reference WARNING_ACCOUNTING,REFUSAL_REASON rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data\n"
+OK changed-reference rc= 1 reason= отсутствует вызов 99
+OK registry-invalid rc= 1 reason= normalization differs
+OK phase-isolation rc= 1 reason= отсутствует вызов 1
+RED future-tags RESULT,WARNING_ACCOUNTING,STDERR,FULL_RESOLVED_MAP rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data\n"
+OK moved-to-other-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK moved-to-sibling-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+RED history-subdir-absent RESULT,WARNING_ACCOUNTING,STDERR,FULL_RESOLVED_MAP rc= 1 stdout= b'' stderr= b"\xd0\x9e\xd0\xa2\xd0\x9a\xd0\x90\xd0\x97: verdicts/critic/sub/contracts-249-v1-vyzov2.md: KARTA_REGISTRY_INVALID: 'utf-8' codec can't decode byte 0xd1 in position 8191: unexpected end of data\n"
+CELLS 17 FAILURES 6 RED_CELLS history-8191,history-8192,history-file,missing-reference,future-tags,history-subdir-absent
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --catalog
+RC 0 EXPECTED 0
+STDOUT
+CELLS 17 STABS 5
+LINK silent-skip history-8192 clean-reference
+LINK all-errors registry-invalid clean-reference
+LINK current-replace current-head clean-direct
+LINK missing-found missing-reference clean-reference
+LINK parent-dir-only moved-to-other-subdir history-subdir-absent
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --sintaksis
+RC 0 EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t694a3818a/m/fixtures/workshop_project/karta_utf8_249/context.py
+RC 0 EXPECTED 0
+STDOUT
+FROZEN 223 SOURCES 135 INTERSECTIONS 318 MISSING 0 EXTRA 0
+
+STDERR
+
+$ bash scripts/check_spec_ready.sh . contracts/249-karta-nedekodiruemyj-blob.md
+RC 0 EXPECTED 0
+STDOUT
+OK
+
+STDERR
+
+$ bash scripts/check_provodka.sh --grammar . contracts/249-karta-nedekodiruemyj-blob.md
+RC 0 EXPECTED 0
+STDOUT
+
+STDERR
+
+$ bash scripts/check_sdacha.sh . contracts/249-karta-nedekodiruemyj-blob.md --run
+RC 0 EXPECTED 0
+STDOUT
+СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=2)
+
+STDERR
