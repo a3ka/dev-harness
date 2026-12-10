@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "transfers": [
+    {
+      "blob": "2544ab13e87a3ed10ef3a1138aee813e27c2d4fd",
+      "from": "61a2ed3d6f063fbbc5ef897f01c5bb08ee51dfeb",
+      "to": "9d927423348b35490ac510fcb3717aa0117355c3",
+      "owner_ref": "R-0840",
+      "reason": "Complior-back 244 adversary impl-3 (Adversary244C) → head #1313"
+    }
+  ]
+}

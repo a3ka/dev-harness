@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "transfers"],
+  "properties": {
+    "version": {"const": 1},
+    "transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["blob", "from", "to", "owner_ref", "reason"],
+        "properties": {
+          "blob": {"$ref": "#/$defs/oid"},
+          "from": {"$ref": "#/$defs/oid"},
+          "to": {"$ref": "#/$defs/oid"},
+          "owner_ref": {"type": "string", "pattern": "^R-[0-9]{4,}$", "not": {"pattern": "[^R0-9-]"}},
+          "reason": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n\\t]+$", "not": {"pattern": "[\\r\\n\\t]"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "oid": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"}
+  }
+}
