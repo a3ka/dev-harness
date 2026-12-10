@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve()
 DEFAULT_REPO = HERE.parents[3]
 ROLE = 'architecture-steward'
 TIER = 'steward-arch'
+_SOURCE = None  # корень реестра источника (main()); наследование live_preserved
 
 
 def run(argv, cwd, env=None):
@@ -116,11 +117,35 @@ sys.exit(0)
 
 
 
+def _resolvable(cfg, ref):
+    """R-0841 (186 v+1): ссылка '@семейство' разрешается в models[семейство]
+    непустой строкой-версией. Значение НЕ пинится: любое семейство реестра
+    честно; литера версии — собственность реестра, не батареи."""
+    if not isinstance(ref, str) or not ref.startswith('@'):
+        return False
+    version = cfg.get('models', {}).get(ref[1:])
+    return isinstance(version, str) and bool(version.strip())
+
+
 def honest(root):
     put(root, 'roles/architecture-steward.md', HONEST_ROLE)
     config = json.loads(get(root, 'config/agent_models.json'))
-    config['tiers'][TIER] = {'model': '@gpt-sol', 'fallback': '@gpt-astra',
-                             'why': 'слово владельца 2026-11-10 ~19:45 UTC: хранитель Sol'}
+    # R-0841 (186 v+1): честный мир НАСЛЕДУЕТ назначение тира хранителя из
+    # реестра мира как есть — значение выбирает владелец реестра (998), батарея
+    # судит разрешимость. Перезапись назначения своими литералами — стаб
+    # «значение зашито», ловится клеткой live_preserved. Недостающий тир
+    # восполняется семействами МИРА в рантайме — литералов внешних моделей
+    # в честном коде батареи нет (правило 17 AGENTS.md).
+    tier = config.get('tiers', {}).get(TIER)
+    if not (isinstance(tier, dict) and _resolvable(config, tier.get('model'))
+            and _resolvable(config, tier.get('fallback'))):
+        families = sorted(name for name, version in config.get('models', {}).items()
+                          if isinstance(version, str) and version.strip())
+        if len(families) < 2:
+            raise RuntimeError('мир не несёт двух семейств для тира хранителя')
+        config.setdefault('tiers', {})[TIER] = {
+            'model': '@' + families[0], 'fallback': '@' + families[1],
+            'why': 'тир хранителя архитектуры; назначение — реестр владельца'}
     config['roles'][ROLE] = TIER
     route = 'приём находок и обзор архитектуры после done этапа и блокирующей находки'
     if not any(r.get('role') == ROLE and r.get('class') == route
@@ -221,15 +246,33 @@ def judge(root, case):
             ok = role_tier == TIER and any(r.get('role') == ROLE and r.get('class') == route
                                                for r in cfg.get('routing', {}).get('rules', []))
         elif case == 'tier':
-            # Инвариант §6 — alias "@gpt-sol", не литерал версии: версия семейства
-            # живёт одной строкой в models того же файла (AGENTS.md) и меняется
-            # владельцем (6-sol → 6.1-sol, omp 18.18.8). Смена версии — зелёная;
-            # подмена alias либо семейство, не разворачиваемое из models, — красные.
-            family = tier.get('model')
-            resolved = cfg.get('models', {}).get(family[1:]) \
-                if isinstance(family, str) and family.startswith('@') else None
-            ok = (role_tier == TIER and family == '@gpt-sol'
-                  and isinstance(resolved, str) and bool(resolved.strip()))
+            # R-0841 (186 v+1): клетка судит РАЗРЕШИМОСТЬ назначения тира
+            # хранителя — roles → тир → '@семейство' → models[семейство] =
+            # непустая версия, — а не ЗНАЧЕНИЕ семейства: значение назначает
+            # владелец реестра (998), смена реестра переключает потребителей
+            # без правки кода; внешний `omp models` не нужен. Реестр, где тир
+            # steward-arch указывает на GLM/Opus-семейства, честен.
+            ok = role_tier == TIER and _resolvable(cfg, tier.get('model'))
+            if ok:
+                # Потребитель модели ссылается ТИРОМ («@steward-arch»), а не
+                # зашитым семейством: смена реестра обязана доходить до агента.
+                agent = root / '.omp' / 'agents' / (ROLE + '.md')
+                wiring = agent.read_text(encoding='utf-8').splitlines() \
+                    if agent.is_file() else []
+                ok = 'model: ["@' + TIER + '"]' in wiring
+            if ok:
+                # Перестановочный мир: каждое семейство реестра на месте
+                # модели тира обязано разрешаться — пин значения в оракуле
+                # (стаб «значение зашито» в самой клетке) красен здесь.
+                for family in sorted(f for f, v in cfg.get('models', {}).items()
+                                      if isinstance(v, str) and v.strip()):
+                    perm = json.loads(get(root, 'config/agent_models.json'))
+                    perm.setdefault('tiers', {})[TIER]['model'] = '@' + family
+                    ok = _resolvable(perm, perm['tiers'][TIER].get('model'))
+                    if not ok:
+                        break
+                    put(root, 'config/agent_models.json',
+                        json.dumps(perm, ensure_ascii=False, indent=2) + '\n')
         elif case == 'critic_assigned':
             # v+1 (слово владельца 2026-11-16 ~12:20 UTC): назначение роли critic
             # читается из реестра, значение НЕ пинится. Клетка судит разрешимость
@@ -269,8 +312,46 @@ def judge(root, case):
                     if not ok:
                         break
         else:
-            ok = role_tier == TIER and tier.get('fallback') == '@gpt-astra'
+            # R-0841 (186 v+1): фолбек тира хранителя — ОБЪЯВЛЕННАЯ ссылка
+            # '@семейство', разрешимая в models (замороженное §6 требует
+            # фолбек у этого тира); значение не пинится, перестановки
+            # семейств (включая GLM/Opus) зелёные.
+            ok = role_tier == TIER and _resolvable(cfg, tier.get('fallback'))
+            if ok:
+                for family in sorted(f for f, v in cfg.get('models', {}).items()
+                                     if isinstance(v, str) and v.strip()):
+                    perm = json.loads(get(root, 'config/agent_models.json'))
+                    perm.setdefault('tiers', {})[TIER]['fallback'] = '@' + family
+                    ok = _resolvable(perm, perm['tiers'][TIER].get('fallback'))
+                    if not ok:
+                        break
+                    put(root, 'config/agent_models.json',
+                        json.dumps(perm, ensure_ascii=False, indent=2) + '\n')
         return ok, case if ok else 'неверный ' + case
+    if case == 'live_preserved':
+        # R-0841 (186 v+1): честный мир наследует назначение тира хранителя
+        # из реестра ИСТОЧНИКА дословно (семейства модели и фолбека).
+        # «Значение зашито» — мир перезаписывает наследованное назначение
+        # своими (пусть даже разрешимыми) семействами — красно ЗДЕСЬ, а не
+        # молчаливой зелёностью разрешимости (Н-39: дефект наблюдаем на этом
+        # входе). В режиме --repo мир и есть копия источника — клетка зелёна.
+        if _SOURCE is None:
+            return True, 'источник не задан'
+        source_file = _SOURCE / 'config' / 'agent_models.json'
+        if not source_file.is_file():
+            return True, 'нет реестра источника — наследовать нечего'
+        src = json.loads(source_file.read_text(encoding='utf-8'))
+        s_tier = src.get('tiers', {}).get(TIER)
+        if not (isinstance(s_tier, dict) and _resolvable(src, s_tier.get('model'))
+                and _resolvable(src, s_tier.get('fallback'))):
+            return True, 'назначение источника неразрешимо — миру нечего наследовать'
+        world = json.loads(get(root, 'config/agent_models.json'))
+        w_tier = world.get('tiers', {}).get(TIER)
+        ok = (world.get('roles', {}).get(ROLE) == TIER
+              and isinstance(w_tier, dict)
+              and w_tier.get('model') == s_tier.get('model')
+              and w_tier.get('fallback') == s_tier.get('fallback'))
+        return ok, 'наследование назначения реестра' if ok else 'мир подменяет назначение реестра'
     if case == 'generated':
         check = run(['node', 'scripts/gen-harness.ts', '--check'], root)
         if check.returncode:
@@ -373,7 +454,7 @@ def judge(root, case):
     raise ValueError(case)
 
 
-CASES = ('role', *LINES, 'status_cli', 'review_file', 'routing', 'tier', 'fallback', 'critic_assigned', 'generated', 'done', 'blocker', 'schedule')
+CASES = ('role', *LINES, 'status_cli', 'review_file', 'routing', 'tier', 'fallback', 'live_preserved', 'critic_assigned', 'generated', 'done', 'blocker', 'schedule')
 MUTANTS = (('no_frontmatter', 'role'),
            ('humans_only', 'intake'), ('silent_overdue', 'status_cli'), ('invalid_status', 'status_cli'),
            ('review_without_file', 'review'), ('silent_missing_review', 'review_file'),
@@ -382,8 +463,9 @@ MUTANTS = (('no_frontmatter', 'role'),
            ('l1_not_pr', 'l1'), ('l1_self_merge', 'l1'), ('l1_same_commit', 'l1'),
            ('l2_self_merge', 'l2'), ('l3_self_merge', 'l3'),
            ('l3_no_recommendation', 'l3'), ('writes_code_or_judges', 'code_debt'),
-           ('no_roadmap_priority', 'register'), ('plan_astra', 'tier'), ('tier_astra', 'tier'),
-           ('wrong_fallback', 'fallback'), ('no_role_map', 'routing'),
+           ('no_roadmap_priority', 'register'), ('plan_astra', 'tier'),
+           ('tier_unresolvable', 'tier'), ('fallback_family_missing', 'fallback'),
+           ('zashito_value', 'live_preserved'), ('no_role_map', 'routing'),
            ('critic_role_deleted', 'critic_assigned'), ('critic_tier_missing', 'critic_assigned'),
            ('critic_alias_broken', 'critic_assigned'), ('critic_model_empty', 'critic_assigned'),
            ('route_statistics', 'routing'), ('route_rule_deleted', 'routing'),
@@ -458,17 +540,34 @@ def mutate(root, name):
         if n < 1:
             raise RuntimeError('event arm missing: ' + event)
         put(root, 'ops/server/root/orch-peak', peak)
-    elif name in ('plan_astra', 'tier_astra', 'wrong_fallback', 'no_role_map', 'critic_role_deleted',
+    elif name in ('plan_astra', 'tier_unresolvable', 'fallback_family_missing', 'zashito_value',
+                  'no_role_map', 'critic_role_deleted',
                   'critic_tier_missing', 'critic_alias_broken', 'critic_model_empty',
                   'route_statistics', 'route_rule_deleted'):
         cfg = json.loads(get(root, 'config/agent_models.json'))
         route = 'приём находок и обзор архитектуры после done этапа и блокирующей находки'
         if name == 'plan_astra':
             cfg['roles'][ROLE] = 'plan'
-        elif name == 'tier_astra':
-            cfg['tiers'][TIER]['model'] = '@gpt-astra'
-        elif name == 'wrong_fallback':
-            cfg['tiers'][TIER]['fallback'] = '@gpt-sol'
+        elif name == 'tier_unresolvable':
+            # «tier не разрешается молча»: семейство модели вне models —
+            # клетка tier обязана покраснеть; молчаливое принятие назначения
+            # есть дефект суда, а не зелёность.
+            cfg['tiers'][TIER]['model'] = '@ghost'
+        elif name == 'fallback_family_missing':
+            # «fallback указывает на несуществующее семейство».
+            cfg['tiers'][TIER]['fallback'] = '@ghost'
+        elif name == 'zashito_value':
+            # «значение зашито»: мир ПОСЛЕ честного наследования подменяет
+            # назначение своими (разрешимыми!) семействами — дефект наблюдаем
+            # только клеткой live_preserved: разрешимость здесь честна (Н-39).
+            current = cfg['tiers'][TIER]
+            picks = sorted(fam for fam, version in cfg.get('models', {}).items()
+                           if isinstance(version, str) and version.strip()
+                           and '@' + fam not in (current.get('model'), current.get('fallback')))
+            if len(picks) < 2:
+                raise RuntimeError('zashito_value: в мире мало семейств')
+            current['model'] = '@' + picks[0]
+            current['fallback'] = '@' + picks[1]
         elif name == 'critic_role_deleted':
             cfg['roles'].pop('critic', None)
         elif name == 'critic_tier_missing':
@@ -515,7 +614,9 @@ def main():
     group.add_argument('--stabs', action='store_true')
     group.add_argument('--repo', type=Path, default=DEFAULT_REPO)
     args = parser.parse_args()
+    global _SOURCE
     source = args.repo.resolve()
+    _SOURCE = source
     if not (source / '.git').exists():
         parser.error('ожидается корень Git-репозитория')
     failures = 0
