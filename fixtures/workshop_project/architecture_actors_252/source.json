@@ -1,0 +1,285 @@
+{
+  "base": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+  "inputs": [
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "scripts/merge_architecture_pr.sh",
+      "blob": "c5855a2bd93dab57e94cfa49ce4904a9b5eca81b",
+      "sha256": "4c20e3a9d9a3c1bd5607265d5bb3f81c3fa8fa54e55030f48e25ff6f072c0524"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "scripts/check_sud_model.sh",
+      "blob": "e1704f042e01e09e54598e935ab06cfee2169b45",
+      "sha256": "af08626caf08240eda08ff295e8aede8f40765f5cf0ccf3cc56de802f7cfd183"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "scripts/models_actual.sh",
+      "blob": "ef63c3f117b615d069d750e96c6ffbdded5937f0",
+      "sha256": "421bb1a68475584b961a66014bced085a740fec1e373800981e20f6c26bee304"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "scripts/roles.ts",
+      "blob": "cc6a2d9f11f50a3c193de90e50aa77d547a5a929",
+      "sha256": "c2dbbf4683c997553197fc93efeaadaf5d15842a4df3075f3aeab9b018e15496"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "config/agent_models.json",
+      "blob": "8a3a0ffd905b85e699b69649f902eb5f5bef29d9",
+      "sha256": "fd238fbd3aaa4c7ff672aba51d555d867df253932fba95226602d22c21be9597"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "contracts/186-hranitel-arhitektury.md",
+      "blob": "8992ff8ab10ca91a7d95e3f0d7e9df4e3719eb8b",
+      "sha256": "c18b650fd237522a4e847f5872aa8c4754c7bef65330cfa4fa7391824394f6c8"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "fixtures/workshop_project/architecture_steward_186/door_probe.py",
+      "blob": "6bcb44ac86b1cd1116da5018ea9623a0453810a0",
+      "sha256": "4776f1cd86d6135d55f67b178f38334c71b92062b81e6275e51a115b98d5aa4e"
+    },
+    {
+      "commit": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+      "path": "fixtures/workshop_project/architecture_steward_186/door_control.py",
+      "blob": "2f18572ac5b192eda1ee7ea9cab718ae3a7a5d03",
+      "sha256": "ee94e0e65b2e5e515365f59989709cf8fc1fa2fc3e52c02f675576a3d26b0ff5"
+    }
+  ],
+  "cells": {
+    "one-account": [
+      0,
+      null
+    ],
+    "detached": [
+      0,
+      null
+    ],
+    "steward-author": [
+      0,
+      null
+    ],
+    "renamed-sessions": [
+      0,
+      null
+    ],
+    "same-model-actors": [
+      0,
+      null
+    ],
+    "registry-permuted": [
+      0,
+      null
+    ],
+    "evidence-ancestor": [
+      0,
+      null
+    ],
+    "worktree-shadow": [
+      0,
+      null
+    ],
+    "sud-field-order": [
+      0,
+      null
+    ],
+    "sud-tab-separator": [
+      0,
+      null
+    ],
+    "other-head": [
+      1,
+      "VERDICT_OBJECT_MISMATCH"
+    ],
+    "fail": [
+      1,
+      "NO_CRITIC_ACCEPT_ON_HEAD"
+    ],
+    "escalate": [
+      1,
+      "NO_CRITIC_ACCEPT_ON_HEAD"
+    ],
+    "critic-is-author": [
+      1,
+      "ACTORS_NOT_INDEPENDENT"
+    ],
+    "merger-is-author": [
+      1,
+      "ACTORS_NOT_INDEPENDENT"
+    ],
+    "merger-is-critic": [
+      1,
+      "ACTORS_NOT_INDEPENDENT"
+    ],
+    "model-foreign": [
+      1,
+      "CRITIC_MODEL_MISMATCH"
+    ],
+    "model-bare": [
+      1,
+      "CRITIC_MODEL_MISMATCH"
+    ],
+    "model-padding": [
+      1,
+      "CRITIC_MODEL_MISMATCH"
+    ],
+    "model-delimiter": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "invalid-session": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "no-verdict": [
+      1,
+      "NO_COMMITTED_CRITIC_VERDICT"
+    ],
+    "worktree-only": [
+      1,
+      "NO_COMMITTED_CRITIC_VERDICT"
+    ],
+    "worktree-repair": [
+      1,
+      "NO_CRITIC_ACCEPT_ON_HEAD"
+    ],
+    "unreachable-ref": [
+      1,
+      "EVIDENCE_REF_NOT_AUTHORIZED"
+    ],
+    "not-in-head": [
+      1,
+      "EVIDENCE_REF_NOT_AUTHORIZED"
+    ],
+    "verdict-after-ref": [
+      1,
+      "NO_COMMITTED_CRITIC_VERDICT"
+    ],
+    "wrong-author-binding": [
+      1,
+      "VERDICT_BINDING_MISMATCH"
+    ],
+    "wrong-pr-binding": [
+      1,
+      "VERDICT_BINDING_MISMATCH"
+    ],
+    "trace-other-head": [
+      1,
+      "ACTOR_TRACE_MISMATCH"
+    ],
+    "author-base-object": [
+      0,
+      null
+    ],
+    "merger-unbound": [
+      0,
+      null
+    ],
+    "trace-author-denied": [
+      1,
+      "ACTOR_TRACE_MISMATCH"
+    ],
+    "trace-critic-wrong-role": [
+      1,
+      "ACTOR_TRACE_MISMATCH"
+    ],
+    "trace-critic-foreign-model": [
+      1,
+      "ACTOR_TRACE_MISMATCH"
+    ],
+    "trace-missing": [
+      2,
+      "DOOR_INFRA_ERROR:"
+    ],
+    "duplicate-model-field": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "foreign-model-field": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "registry-unresolved": [
+      1,
+      "CRITIC_MODEL_UNRESOLVED"
+    ],
+    "ci-red": [
+      1,
+      "CI_NOT_GREEN_ON_HEAD"
+    ],
+    "ci-page-two-red": [
+      1,
+      "CI_NOT_GREEN_ON_HEAD"
+    ],
+    "architecture-missing": [
+      1,
+      "CI_NOT_GREEN_ON_HEAD"
+    ],
+    "architecture-foreign-app": [
+      1,
+      "CI_NOT_GREEN_ON_HEAD"
+    ],
+    "checkout-main": [
+      1,
+      "CHECKOUT_NOT_AT_PR_HEAD"
+    ],
+    "checkout-dirty": [
+      1,
+      "CHECKOUT_DIRTY"
+    ],
+    "baseline-fail": [
+      1,
+      "BASELINE_NOT_PASS"
+    ],
+    "l2": [
+      1,
+      "L2_OWNER_APPROVAL_REQUIRED"
+    ],
+    "l3": [
+      1,
+      "L3_OWNER_APPROVAL_REQUIRED"
+    ],
+    "no-work-item": [
+      1,
+      "NO_COMPLIOR_ID"
+    ]
+  },
+  "links": {
+    "foreign-head": [
+      "other-head",
+      "one-account"
+    ],
+    "fail-accepted": [
+      "fail",
+      "one-account"
+    ],
+    "self-judge": [
+      "critic-is-author",
+      "one-account"
+    ],
+    "wrong-model": [
+      "model-foreign",
+      "one-account"
+    ],
+    "worktree-evidence": [
+      "worktree-repair",
+      "one-account"
+    ],
+    "unreachable": [
+      "unreachable-ref",
+      "one-account"
+    ],
+    "skip-trace": [
+      "trace-author-denied",
+      "one-account"
+    ],
+    "unpinned-merge": [
+      "one-account",
+      "ci-red"
+    ]
+  }
+}
