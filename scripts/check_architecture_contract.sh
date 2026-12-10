@@ -44,8 +44,11 @@
 # ЧТО СУДИТСЯ (порядок шва: строка → pin → членство → зоны):
 #   * строка `АРХИТЕКТУРА: L1|L2|L3 <id,…>` — самостоятельная строка; список
 #     непустой, без дублей и прозы (id: [A-Za-z0-9_][A-Za-z0-9._-]*). Пустая или
-#     отсутствующая строка — ARCH_LINE_MISSING; L3 — отказ до решения владельца
-#     (ARCH_OWNER);
+#     отсутствующая строка — ARCH_LINE_MISSING; L3 — только с ОПУБЛИКОВАННЫМ
+#     решением владельца на точный предмет и редакцию (контракт 187 v4, раздел
+#     «СВИДЕТЕЛЬСТВО ВЛАДЕЛЬЦА ДЛЯ L3»): нет записи/грамматики/совпадения —
+#     ARCH_OWNER, rc 1, до выдачи пака и до создания frozen-тега; допуск L3
+#     остальные проверки (pin, членство, зоны, операции) НЕ заменяет;
 #   * грамматика закреплённого pin — сразу ПОСЛЕ строки «АРХИТЕКТУРА:» и ДО
 #     зон (arch187_line → arch187_model_prepare → arch187_element_ids →
 #     arch187_zones), и ДО вопроса о флаге `--arch-component`: неконформный
@@ -737,8 +740,24 @@ arch187_model_check() {
   return 0
 }
 
+# arch187_id_conform <id> — id компонента конформен грамматике строки
+# «АРХИТЕКТУРА:» ([A-Za-z0-9_][A-Za-z0-9._-]*). ОДНА грамматика на строку
+# предмета и на поле components записи решения владельца (187 v4).
+arch187_id_conform() {
+  case "${1:-}" in
+    ''|[!A-Za-z0-9_]*|*[^A-Za-z0-9._-]*|*..*) return 1 ;;
+  esac
+  return 0
+}
+
 # arch187_line <file> — строка `АРХИТЕКТУРА:` текста.
 # ARCH187_LEVEL, ARCH187_COMPONENTS; возврат 1 с ARCH187_REFUSAL.
+#
+# Уровень L3 здесь НЕ отказывает: строка судится ГРАММАТИКОЙ (уровень, список
+# id, дубли), а допуск L3 — отдельная проверка опубликованного решения
+# владельца (arch187_owner_l3, контракт 187 v4), которая идёт следом в
+# arch187_check_text и до pin/зон. Безусловный отказ L3 в этой функции —
+# прежнее поведение до v4.
 arch187_line() {
   local file="${1:-}" raw line rest lvl ids id seen=""
   ARCH187_LEVEL=""
@@ -773,12 +792,10 @@ arch187_line() {
   while [ -n "$rest2" ]; do
     id="${rest2%%,*}"
     if [ "$rest2" = "$id" ]; then rest2=""; else rest2="${rest2#*,}"; fi
-    case "$id" in
-      ''|[!A-Za-z0-9_]*|*[^A-Za-z0-9._-]*|*..*)
-        ARCH187_REFUSAL="ARCH_LINE_MISSING: неконформный id компонента: $id"
-        return 1
-        ;;
-    esac
+    if ! arch187_id_conform "$id"; then
+      ARCH187_REFUSAL="ARCH_LINE_MISSING: неконформный id компонента: $id"
+      return 1
+    fi
     case " $seen " in
       *" $id "*) ARCH187_REFUSAL="ARCH_LINE_MISSING: дубль id компонента: $id"; return 1 ;;
     esac
@@ -786,10 +803,6 @@ arch187_line() {
   done
   ARCH187_LEVEL="$lvl"
   ARCH187_COMPONENTS="$ids"
-  if [ "$lvl" = "L3" ]; then
-    ARCH187_REFUSAL="ARCH_OWNER: уровень L3 требует решения владельца: $line"
-    return 1
-  fi
   return 0
 }
 
@@ -1008,13 +1021,372 @@ arch187_operations() {
   return 0
 }
 
-# arch187_check_text <file> <mode> <repo> — строка архитектуры, зоны и (для
-# контракта) операция. mode: task | contract.
+# ── КОНТРАКТ 187 v4: СВИДЕТЕЛЬСТВО ВЛАДЕЛЬЦА ДЛЯ L3 ──────────────────────────
+# Обещание v4 — L3 проходит дверь только с ОПУБЛИКОВАННЫМ решением владельца
+# на точный предмет и редакцию. Решение — самостоятельная строка тела коммита
+# проекта, достижимого по FIRST-PARENT истории опубликованного защищённого
+# `refs/remotes/origin/main`:
+#
+#   РАЗРЕШИЛ-ВЛАДЕЛЕЦ: АРХИТЕКТУРА-L3 <R-NNNN/V-NNNN> <repoId/subjectId>
+#   <contractSha256> <modelCommit> <snapshotDigest> <components> <allow|revoke>
+#
+# ровно семь непустых полей, разделённых ОДНИМ пробелом после буквального
+# префикса; строка целиком — без кавычек, отступа, CR, повторения и хвоста.
+# Проверяемый текст (контракт и выданное задание) несёт ровно одну
+# самостоятельную строку `АРХИТЕКТУРА-РЕШЕНИЕ: R-NNNN/V-NNNN`; идентификатор
+# совпадает буквально. repoId — из ЭФФЕКТИВНОГО профиля проекта, subjectId —
+# из аргумента `--contract` для make_task (и совпадает с `SUBJECT=NNN`
+# задания: задание не может само сменить предмет решения) либо из имени
+# выбранного контракта для остальных дверей. contractSha256 — SHA-256 ПОЛНЫХ
+# байтов выбранного HEAD-блоба профильного контракта; modelCommit и
+# snapshotDigest буквально равны `.commit` и `.snapshotDigest` применимого
+# lock; components — строка проверяемого текста.
+#
+# Читатель фиксирует commit `origin/main` ДО чтения: рабочее дерево, локальная
+# ветка, теги и непушенный коммит решением не являются. Выбирается самый новый
+# first-parent коммит с записью для пары decision+repoId/subjectId; в нём
+# должна быть ровно ОДНА конформная запись этой пары — дубли, хвост и лишнее
+# поле не дают fallback к старому allow. Только полное буквальное совпадение
+# всех полей при `allow` допускает L3. Нет опубликованной записи/refs, неверная
+# грамматика, поддельный ID, чужой предмет, компоненты, прежний
+# контракт/модель/снимок, `revoke` — ARCH_OWNER, rc 1. Fetch дверь не делает и
+# branch protection по сети не проверяет. Расходуемого токена нет: повторный
+# make_task/freeze/pre_critic проверяют ОДНО решение без записи состояния.
+
+ARCH187_OWNER_PREFIX='РАЗРЕШИЛ-ВЛАДЕЛЕЦ: АРХИТЕКТУРА-L3 '
+ARCH187_OWNER_SELECTOR='АРХИТЕКТУРА-РЕШЕНИЕ: '
+
+# arch187_decision_conform <значение> — decision грамматики контракта:
+# `R-NNNN/V-NNNN` (ровно 13 символов). Цифры — ПЕРЕЧИСЛЕНИЕМ, а не диапазоном:
+# набор символов не зависит от локали (как arch187_pin_full_sha).
+arch187_decision_conform() {
+  local v="${1:-}" i c
+  [ "${#v}" -eq 13 ] || return 1
+  [ "${v:0:2}" = "R-" ] || return 1
+  [ "${v:6:3}" = "/V-" ] || return 1
+  for i in 2 3 4 5 9 10 11 12; do
+    c="${v:i:1}"
+    case "$c" in
+      0|1|2|3|4|5|6|7|8|9) ;;
+      *) return 1 ;;
+    esac
+  done
+  return 0
+}
+
+# arch187_subject_conform <значение> — subjectId: ровно три цифры (перечислением).
+arch187_subject_conform() {
+  local v="${1:-}" i c
+  [ "${#v}" -eq 3 ] || return 1
+  for i in 0 1 2; do
+    c="${v:i:1}"
+    case "$c" in
+      0|1|2|3|4|5|6|7|8|9) ;;
+      *) return 1 ;;
+    esac
+  done
+  return 0
+}
+
+# arch187_hex_conform <значение> <длина> — ровно N символов [0-9a-f]
+# (перечислением, набор не зависит от локали).
+arch187_hex_conform() {
+  local v="${1:-}" n="${2:-}" i c
+  case "$n" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  [ "${#v}" -eq "$n" ] || return 1
+  for (( i = 0; i < n; i++ )); do
+    c="${v:i:1}"
+    case "$c" in
+      0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f) ;;
+      *) return 1 ;;
+    esac
+  done
+  return 0
+}
+
+# arch187_repo_id_conform <значение> — repoId: [A-Za-z0-9_][A-Za-z0-9._-]*.
+arch187_repo_id_conform() {
+  case "${1:-}" in
+    ''|[!A-Za-z0-9_]*|*[^A-Za-z0-9._-]*) return 1 ;;
+  esac
+  return 0
+}
+
+# arch187_sha256_file <файл> — SHA-256 ПОЛНЫХ байтов файла (64 hex). Инструмент
+# проверяется РЕАЛЬНЫМ вызовом и формой ответа, а не наличием в PATH.
+arch187_sha256_file() {
+  local f="${1:-}" out=""
+  [ -n "$f" ] && [ -f "$f" ] || return 1
+  command -v sha256sum >/dev/null 2>&1 || return 1
+  out="$(sha256sum < "$f" 2>/dev/null | cut -d' ' -f1)" || out=""
+  arch187_hex_conform "$out" 64 || return 1
+  printf '%s' "$out"
+  return 0
+}
+
+# arch187_owner_word — из stdin: ровно ОДНА самостоятельная строка
+# `АРХИТЕКТУРА-РЕШЕНИЕ: R-NNNN/V-NNNN`; печатает идентификатор. Две строки,
+# строка с отступом/CR/хвостом, пустое значение — отказ (rc 1).
+arch187_owner_word() {
+  local line tail n=0 word=""
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      "$ARCH187_OWNER_SELECTOR"*)
+        tail="${line#"$ARCH187_OWNER_SELECTOR"}"
+        n=$((n + 1))
+        word="$tail"
+        ;;
+    esac
+  done
+  [ "$n" -eq 1 ] || return 1
+  arch187_decision_conform "$word" || return 1
+  printf '%s' "$word"
+  return 0
+}
+
+# arch187_owner_fields <хвост строки записи> — поля записи ровно как
+# `split(' ')`: пустые поля от двойных и крайних пробелов СОХРАНЯЮТСЯ (пробел —
+# разделитель; байты данных разделителями не служат). Результат — массив
+# ARCH187_OWNER_FIELDS.
+arch187_owner_fields() {
+  local s="${1:-}"
+  ARCH187_OWNER_FIELDS=()
+  while :; do
+    ARCH187_OWNER_FIELDS+=("${s%% *}")
+    case "$s" in
+      *' '*) s="${s#* }" ;;
+      *) break ;;
+    esac
+  done
+  return 0
+}
+
+# arch187_repo_id <repo> — repoId ЭФФЕКТИВНОГО профиля проекта (тот же канал
+# чтения, что у arch187_scope и done_contract.sh: полный резолвер профиля).
+# ARCH187_REPO_ID; rc 1 — профиль не прочитан.
+arch187_repo_id() {
+  local repo="${1:-}" self merged id=""
+  ARCH187_REPO_ID=""
+  [ -n "$repo" ] && [ -f "$repo/harness.project.json" ] || return 1
+  self="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  merged="$(HARNESS_PROJECT_LAYER_ROOT="${HARNESS_PROJECT_LAYER_ROOT:-$repo}" \
+      bash "$self/profile_resolver.sh" --repo "$repo" 2>/dev/null)" || return 1
+  id="$(printf '%s' "$merged" | jq -r 'if (.repoId | type) == "object" then (.repoId.value // empty) else (.repoId // empty) end' 2>/dev/null)" || id=""
+  [ -n "$id" ] || return 1
+  ARCH187_REPO_ID="$id"
+  return 0
+}
+
+# arch187_owner_subject <путь контракта> — subjectId из ИМЕНИ выбранного
+# контракта: ведущий прогон цифр basename, ровно три цифры.
+arch187_owner_subject() {
+  local name="${1:-}" digits
+  name="${name##*/}"
+  digits="${name%%[!0-9]*}"
+  arch187_subject_conform "$digits" || return 1
+  printf '%s' "$digits"
+  return 0
+}
+
+# arch187_owner_l3 <текст> <repo> [subject] <путь-контракта> — допуск L3 по
+# опубликованному решению владельца. 0 — допуск (ровно одно опубликованное
+# `allow` на точный предмет и редакцию); 1 — ARCH187_REFUSAL с ARCH_OWNER.
+arch187_owner_l3() {
+  local text="${1:-}" repo="${2:-}" subject="${3:-}" cpath="${4:-}"
+  local word cword csha pin digest comps repo_id sha tmp line rest body
+  local n=0 subj="" cand_n=0 cand_fields=0 found=0
+  local cand0="" cand1="" cand2="" cand3="" cand4="" cand5="" cand6=""
+  ARCH187_REFUSAL=""
+  ARCH187_REFUSAL_RC="1"
+  if [ -z "$text" ] || [ ! -f "$text" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: проверяемый текст не читается: $text"
+    return 1
+  fi
+  if [ -z "$repo" ] || [ ! -d "$repo" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: корень проекта не задан — предмет решения не определён"
+    return 1
+  fi
+  if [ -z "$cpath" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: путь профильного контракта не передан — редакция решения не определена"
+    return 1
+  fi
+  # (1) Строка «АРХИТЕКТУРА-РЕШЕНИЕ:» проверяемого текста — ровно одна, конформная.
+  word="$(arch187_owner_word < "$text" 2>/dev/null)" || word=""
+  if [ -z "$word" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: текст не несёт ровно одной конформной строки «АРХИТЕКТУРА-РЕШЕНИЕ: R-NNNN/V-NNNN»"
+    return 1
+  fi
+  # (2) Контракт — выбранный HEAD-блоб: его байты дают contractSha256, его же
+  #     строка решения обязана совпадать с текстом буквально.
+  tmp="$(mktemp 2>/dev/null || true)"
+  if [ -z "$tmp" ] || [ ! -f "$tmp" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: временный файл HEAD-блоба контракта не создать"
+    return 1
+  fi
+  if ! git -C "$repo" cat-file -p "HEAD:$cpath" > "$tmp" 2>/dev/null; then
+    rm -f "$tmp"
+    ARCH187_REFUSAL="ARCH_OWNER: HEAD-блоб профильного контракта не читается: $cpath"
+    return 1
+  fi
+  csha="$(arch187_sha256_file "$tmp")" || csha=""
+  cword="$(arch187_owner_word < "$tmp" 2>/dev/null)" || cword=""
+  rm -f "$tmp"
+  if [ -z "$csha" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: SHA-256 HEAD-блоба контракта не вычислен: $cpath"
+    return 1
+  fi
+  if [ -z "$cword" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: контракт не несёт ровно одной конформной строки «АРХИТЕКТУРА-РЕШЕНИЕ: R-NNNN/V-NNNN»"
+    return 1
+  fi
+  if [ "$cword" != "$word" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: идентификатор решения в контракте ($cword) не совпадает с проверяемым текстом ($word)"
+    return 1
+  fi
+  # (3) Предмет решения: repoId эффективного профиля + subjectId; задание не
+  #     может само сменить предмет — строка SUBJECT= (если она есть) обязана
+  #     быть ровно одной и совпадать с предметом.
+  if ! arch187_repo_id "$repo"; then
+    ARCH187_REFUSAL="ARCH_OWNER: repoId эффективного профиля проекта не прочитан"
+    return 1
+  fi
+  repo_id="$ARCH187_REPO_ID"
+  if ! arch187_repo_id_conform "$repo_id"; then
+    ARCH187_REFUSAL="ARCH_OWNER: repoId профиля вне грамматики поля предмета: $repo_id"
+    return 1
+  fi
+  if [ -z "$subject" ]; then
+    subject="$(arch187_owner_subject "$cpath")" || subject=""
+  fi
+  if ! arch187_subject_conform "$subject"; then
+    ARCH187_REFUSAL="ARCH_OWNER: subjectId решения вне грамматики ([0-9]{3}): $subject"
+    return 1
+  fi
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      SUBJECT=*)
+        n=$((n + 1))
+        subj="$line"
+        ;;
+    esac
+  done < "$text"
+  if [ "$n" -gt 0 ]; then
+    if [ "$n" -ne 1 ] || [ "$subj" != "SUBJECT=$subject" ]; then
+      ARCH187_REFUSAL="ARCH_OWNER: строка «SUBJECT=» текста не совпадает с предметом решения (SUBJECT=$subject)"
+      return 1
+    fi
+  fi
+  # (4) modelCommit и snapshotDigest — буквально из применимого lock; грамматика
+  #     полей записи соблюдается и для ожидаемых значений (неконформный pin
+  #     записью решения прикрыть нельзя).
+  pin="$(arch187_pin "$repo")" || pin=""
+  digest="$(arch187_snapshot_digest "$repo")" || digest=""
+  if [ -z "$pin" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: в architecture.lock.json нет .commit — modelCommit решения не определён"
+    return 1
+  fi
+  if [ -z "$digest" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: в architecture.lock.json нет .snapshotDigest — снимок решения не определён"
+    return 1
+  fi
+  if ! arch187_hex_conform "$pin" 40; then
+    ARCH187_REFUSAL="ARCH_OWNER: modelCommit применимого lock вне грамматики ([0-9a-f]{40}): $pin"
+    return 1
+  fi
+  if ! arch187_hex_conform "$digest" 64; then
+    ARCH187_REFUSAL="ARCH_OWNER: snapshotDigest применимого lock вне грамматики ([0-9a-f]{64}): $digest"
+    return 1
+  fi
+  comps="$ARCH187_COMPONENTS"
+  if [ -z "$comps" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: строка «АРХИТЕКТУРА:» не назвала компонентов — поле components решения не определено"
+    return 1
+  fi
+  # (5) Опубликованный источник: commit origin/main фиксируется ДО чтения.
+  #     Недоступность самих published refs — именованный отказ, не исключение.
+  sha="$(git -C "$repo" rev-parse --verify --quiet refs/remotes/origin/main 2>/dev/null || true)"
+  if [ -z "$sha" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: опубликованный refs/remotes/origin/main недоступен — решение не прочитано"
+    return 1
+  fi
+  # (6) Самый новый first-parent коммит с записью для пары decision+предмет;
+  #     в нём — ровно одна конформная запись этой пары (без fallback к старому
+  #     allow) и полное буквальное совпадение всех семи полей при allow.
+  while IFS= read -r -d '' body; do
+    cand_n=0
+    cand_fields=0
+    while IFS= read -r line || [ -n "$line" ]; do
+      case "$line" in
+        "$ARCH187_OWNER_PREFIX"*)
+          rest="${line#"$ARCH187_OWNER_PREFIX"}"
+          arch187_owner_fields "$rest"
+          if [ "${#ARCH187_OWNER_FIELDS[@]}" -ge 2 ] \
+            && [ "${ARCH187_OWNER_FIELDS[0]}" = "$word" ] \
+            && [ "${ARCH187_OWNER_FIELDS[1]}" = "$repo_id/$subject" ]; then
+            cand_n=$((cand_n + 1))
+            cand_fields="${#ARCH187_OWNER_FIELDS[@]}"
+            if [ "$cand_fields" -eq 7 ]; then
+              cand0="${ARCH187_OWNER_FIELDS[0]}"
+              cand1="${ARCH187_OWNER_FIELDS[1]}"
+              cand2="${ARCH187_OWNER_FIELDS[2]}"
+              cand3="${ARCH187_OWNER_FIELDS[3]}"
+              cand4="${ARCH187_OWNER_FIELDS[4]}"
+              cand5="${ARCH187_OWNER_FIELDS[5]}"
+              cand6="${ARCH187_OWNER_FIELDS[6]}"
+            fi
+          fi
+          ;;
+      esac
+    done <<< "$body"
+    if [ "$cand_n" -eq 0 ]; then
+      continue
+    fi
+    found=1
+    if [ "$cand_n" -ne 1 ]; then
+      ARCH187_REFUSAL="ARCH_OWNER: в новейшем коммите с записью для пары $word $repo_id/$subject записей несколько ($cand_n) — дубли не дают fallback к старому allow"
+      return 1
+    fi
+    if [ "$cand_fields" -ne 7 ]; then
+      ARCH187_REFUSAL="ARCH_OWNER: запись решения для пары $word $repo_id/$subject несёт не семь полей ($cand_fields) — хвост и лишнее поле не дают fallback к старому allow"
+      return 1
+    fi
+    if [ "$cand0" != "$word" ] || [ "$cand1" != "$repo_id/$subject" ] \
+      || [ "$cand2" != "$csha" ] || [ "$cand3" != "$pin" ] \
+      || [ "$cand4" != "$digest" ] || [ "$cand5" != "$comps" ] \
+      || [ "$cand6" != "allow" ]; then
+      ARCH187_REFUSAL="ARCH_OWNER: опубликованная запись для пары $word $repo_id/$subject не совпадает с редакцией контракта, моделью, снимком, компонентами либо отозвана"
+      return 1
+    fi
+    return 0
+  done < <(git -C "$repo" log --first-parent --format='%B%x00' "$sha" 2>/dev/null)
+  if [ "$found" = "0" ]; then
+    ARCH187_REFUSAL="ARCH_OWNER: в first-parent истории опубликованного origin/main нет записи решения для пары $word $repo_id/$subject"
+  else
+    ARCH187_REFUSAL="ARCH_OWNER: опубликованная запись решения для пары $word $repo_id/$subject не прочитана"
+  fi
+  return 1
+}
+
+# arch187_check_text <file> <mode> <repo> [subject] [contract] — строка
+# архитектуры, допуск L3 (187 v4), зоны и (для контракта) операция.
+# mode: task | contract. subject — предмет решения владельца (для make_task —
+# аргумент `--contract`; пусто — из имени выбранного контракта); contract —
+# путь профильного контракта относительно корня (его HEAD-блоб — редакция
+# решения).
 arch187_check_text() {
-  local file="${1:-}" mode="${2:-task}" repo="${3:-}"
+  local file="${1:-}" mode="${2:-task}" repo="${3:-}" subject="${4:-}" cpath="${5:-}"
   ARCH187_REFUSAL=""
   ARCH187_REFUSAL_RC="1"
   arch187_line "$file" || return 1
+  # КОНТРАКТ 187 v4: L3 — только с опубликованным решением владельца на точный
+  # предмет и редакцию. Допуск идёт ПОСЛЕ грамматики строки (дубль id остаётся
+  # ARCH_LINE_MISSING) и ДО pin/членства/зон: отказ — до выдачи пака и до
+  # создания frozen-тега, а допуск остальные проверки не заменяет.
+  if [ "$ARCH187_LEVEL" = "L3" ]; then
+    arch187_owner_l3 "$file" "$repo" "$subject" "$cpath" || return 1
+  fi
   arch187_model_prepare "$repo" || return 1
   # КОНТРАКТ 203: членство id строки «АРХИТЕКТУРА:» в модели ПО ПИНУ — ДО зон
   # и ДО вопроса о флаге `--arch-component`.
@@ -1104,7 +1476,9 @@ fi
 trap 'arch187_cleanup' EXIT
 
 if [ "$model_only" = "0" ]; then
-  arch187_check_text "$contract_file" contract "$repo" || {
+  # КОНТРАКТ 187 v4: предмет решения владельца для L3 — из имени выбранного
+  # контракта, редакция — HEAD-блоб этого контракта.
+  arch187_check_text "$contract_file" contract "$repo" "" "$contract" || {
     printf '%s\n' "$ARCH187_REFUSAL" >&2
     # rc двери — по КЛАССУ отказа: ARCH_NOT_EVALUATED — вердикта модели нет
     # (rc 2, как у check-канала), прочие именованные отказы — rc 1.
