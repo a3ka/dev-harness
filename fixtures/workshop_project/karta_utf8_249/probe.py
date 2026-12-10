@@ -16,8 +16,11 @@ ROOT = HERE.parents[2]
 CELLS = ('clean-direct', 'clean-reference', 'history-8191', 'history-8192',
          'history-file', 'current-head', 'current-file', 'current-map',
          'historical-still-head', 'missing-reference', 'changed-reference',
-         'registry-invalid', 'phase-isolation', 'future-tags')
+         'registry-invalid', 'phase-isolation', 'future-tags',
+         'moved-to-other-subdir', 'moved-to-sibling-subdir', 'history-subdir-absent')
 PREFIX = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED '
+MOVED = ('moved-to-other-subdir', 'moved-to-sibling-subdir')
+SUBDIR = MOVED + ('history-subdir-absent',)
 
 
 def run(argv, cwd=None):
@@ -57,11 +60,14 @@ def execute(installation, scratch, name):
     git(repo, 'init', '-q')
     directory = repo / 'verdicts/critic'
     directory.mkdir(parents=True)
+    if name in SUBDIR:
+        directory /= 'sub'
+        directory.mkdir()
     source = directory / 'contracts-249-v1-vyzov1.md'
     source.write_text(verdict(7 if name == 'missing-reference' else 1))
     commit(repo)
     warning = None
-    if name.startswith('history-') or name in ('missing-reference', 'historical-still-head', 'future-tags'):
+    if name.startswith('history-') or name in ('missing-reference', 'historical-still-head', 'future-tags') + MOVED:
         hist = directory / 'contracts-249-v1-broken.md'
         size = 8191 if name == 'history-8191' else 8192
         raw = broken(1 if name == 'missing-reference' else 7, size)
@@ -70,9 +76,16 @@ def execute(installation, scratch, name):
             commit(repo)
         hist.write_bytes(raw)
         sha = commit(repo)
-        blob = git(repo, 'rev-parse', 'HEAD:verdicts/critic/' + hist.name)
-        warning = {'commit': sha, 'path': 'verdicts/critic/' + hist.name, 'blob': blob}
-        if name != 'historical-still-head':
+        blob = git(repo, 'rev-parse', 'HEAD:' + hist.relative_to(repo).as_posix())
+        warning = {'commit': sha, 'path': hist.relative_to(repo).as_posix(), 'blob': blob}
+        if name in MOVED:
+            target = repo / 'verdicts/critic'
+            if name == 'moved-to-sibling-subdir':
+                target /= 'sibling'
+                target.mkdir()
+            hist.rename(target / 'moved.md')
+            commit(repo)
+        elif name != 'historical-still-head':
             hist.unlink()
             commit(repo)
     if name == 'registry-invalid':
@@ -110,14 +123,14 @@ def execute(installation, scratch, name):
         current.write_bytes(text)
         commit(repo)
     before = (git(repo, 'rev-parse', 'HEAD'), git(repo, 'write-tree'), current.read_bytes())
-    rel = 'verdicts/critic/' + current.name
+    rel = current.relative_to(repo).as_posix()
     content = name in ('history-file', 'current-file')
     argv = ['bash', installation / 'scripts/check_verdict_karta.sh', repo]
     if content:
         argv.append('--file')
     argv.append(rel)
     expected_rc = 1 if name in ('current-head', 'current-file', 'current-map', 'historical-still-head',
-                                'missing-reference', 'changed-reference', 'registry-invalid', 'phase-isolation') else 0
+                                'missing-reference', 'changed-reference', 'registry-invalid', 'phase-isolation') + MOVED else 0
     expected_stdout = b'' if expected_rc else 'КАРТА: 17/17 зелёный\n'.encode()
     expected_map = ''.join(f'К-{i:02}\t' + ('блок' if i == 2 else 'чисто') + '\n'
                            for i in range(1, 18)).encode()
@@ -133,7 +146,7 @@ def execute(installation, scratch, name):
         if line.startswith(PREFIX):
             record = json.loads(line[len(PREFIX):])
             warnings.append(record)
-    should_warn = warning is not None and name != 'historical-still-head'
+    should_warn = warning is not None and name not in ('historical-still-head',) + MOVED
     if should_warn:
         if len(warnings) != 1 or any(warnings[0].get(k) != v for k, v in warning.items()) \
                 or not warnings[0].get('reason', '').startswith('blob не UTF-8: '):
@@ -170,7 +183,7 @@ def execute(installation, scratch, name):
         print('RED', name, ','.join(errors), 'rc=', result.returncode,
               'stdout=', repr(result.stdout), 'stderr=', repr(result.stderr))
     else:
-        print('OK', name)
+        print('OK', name, 'rc=', result.returncode, 'reason=', reason if expected_rc else 'accepted')
     return not errors
 
 

@@ -643,19 +643,19 @@
     },
     {
       "number": "186",
-      "ref": "frozen/contracts/186/2",
-      "commit": "1b515ada88cdc7330b5be4c2b6fdf49829e90156",
+      "ref": "frozen/contracts/186/3",
+      "commit": "8d47f490573557c24aa8a3a255c90f24285ecc0b",
       "path": "contracts/186-hranitel-arhitektury.md",
-      "blob": "42c02f928d8303e95a7d818a680de61ea2c31da6",
-      "sha256": "7f115cea9099d2ee54aa03f43e556982265e91531a5f5d907f73f474d63e09c1"
+      "blob": "8992ff8ab10ca91a7d95e3f0d7e9df4e3719eb8b",
+      "sha256": "c18b650fd237522a4e847f5872aa8c4754c7bef65330cfa4fa7391824394f6c8"
     },
     {
       "number": "187",
-      "ref": "frozen/contracts/187/3",
-      "commit": "ac91200c8cbb46dcd4a5c5737a39857940bb348b",
+      "ref": "frozen/contracts/187/4",
+      "commit": "07456acd92cccdb6f4e0b48105d10672d293cac4",
       "path": "contracts/187-arhitektura-v-processe.md",
-      "blob": "7835226181aa2badcf4776e64972588a4ef3a8a5",
-      "sha256": "245e96e1f9abc2979c1b264066713ab2122d64e1ff4e72386949b7fa5fcd32e5"
+      "blob": "d621dc77bde98917f58bde19663161ac06d2fd93",
+      "sha256": "82b08d6db0540ea2bb61020e30910849ac398fb0f160222964b13c449e4ccd77"
     },
     {
       "number": "188",
@@ -731,11 +731,11 @@
     },
     {
       "number": "198",
-      "ref": "frozen/contracts/198/1",
-      "commit": "c2d63cb9f78f48c311d190b3fdcb7af8598c20bb",
+      "ref": "frozen/contracts/198/2",
+      "commit": "4cd30f39797ba7463d67b7acdc2aeedd9df484ea",
       "path": "contracts/198-modeli-tolko-v-reestre.md",
-      "blob": "1c4f26f700e11c469fe7fde47a0f64a0c389605b",
-      "sha256": "5b10df82b685c9e864833e5f3a1767d5cde73dee8f93b4e79fc1ddc288b2fbec"
+      "blob": "5f482ae95ee06680ad26612739b75a341b2936b4",
+      "sha256": "3ed0f21990ac516b613c1efb883bee498eaefd9f3281d4f564df147f72f5bb66"
     },
     {
       "number": "199",

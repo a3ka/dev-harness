@@ -23,6 +23,7 @@ def main():
     tmp.mkdir(parents=True, exist_ok=True)
     env = {'PATH': os.environ['PATH'], 'HOME': str(home), 'TMPDIR': str(tmp), 'LANG': 'C.UTF-8',
            'PYTHONDONTWRITEBYTECODE': '1',
+           'GIT_CEILING_DIRECTORIES': str(ROOT / 'tmp'),
            'VALIDATE_STD_SHELLCHECK': '/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
            'SDACHA_TIMEOUT_SEK': '1800', 'SDACHA_BUDZHET_SEK': '2700'}
     commands = [(B + ['--model'], 0), (B + ['--stabs'], 0), (B + ['--repo', '.'], 1),

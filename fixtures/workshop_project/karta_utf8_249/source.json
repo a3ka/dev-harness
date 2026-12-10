@@ -36,7 +36,10 @@
     "changed-reference",
     "registry-invalid",
     "phase-isolation",
-    "future-tags"
+    "future-tags",
+    "moved-to-other-subdir",
+    "moved-to-sibling-subdir",
+    "history-subdir-absent"
   ],
   "links": {
     "silent-skip": [
@@ -54,6 +57,10 @@
     "missing-found": [
       "missing-reference",
       "clean-reference"
+    ],
+    "parent-dir-only": [
+      "moved-to-other-subdir",
+      "history-subdir-absent"
     ]
   }
 }
