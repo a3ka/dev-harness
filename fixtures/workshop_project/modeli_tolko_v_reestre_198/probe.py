@@ -28,6 +28,14 @@ bool|отсутствует (отсутствие = ручная подмена 
 --stabs (каждый обманный стаб пойман на СВОЕМ входе), --repo <корень>
 (живое дерево: красное до замены, зелёное после).
 
+# Правка R-0841 (слово владельца, 2026-12-09): «чужая» модель для клеток
+# двери выводится ИЗ ЖИВОГО РЕЕСТРА (id другого СЕМЕЙСТВА, чем назначенные
+# роли), не из primary других судей — реестр, где все судьи на одном
+# семействе (GLM/Opus в духе owner-PR #1719/#1000), больше не роняет
+# батарею IndexError и не красит клетку ложной краснотой. Деградировавший
+# реестр (нет чужих семейств) — именованный статус N/A-РЕЕСТР с причиной:
+# громко, не падение и не молчаливое зелёное.
+
 Шовные repo-клетки судят СВОЙСТВО, не дословные токены (правка по вердикту
 Crit198V1, мутации MU-1/MU-2): красна любая форма собственного чтения
 реестра швом, различимая якорями испытания (имя файла/jq/значения — в
@@ -117,6 +125,12 @@ def toy_registry(source_repo, judges_only=False):
     toy = {}
     for i, fam in enumerate(sorted(reg.get('models', {}).keys())):
         toy[fam] = 'toyprov%d/tm-%d' % (i, i)
+    literal_toy = {mid: toy[fam] for fam, mid in reg['models'].items()}
+    for spec in reg['tiers'].values():
+        for field in ('model', 'fallback'):
+            ref = spec.get(field)
+            if isinstance(ref, str) and not ref.startswith('@') and ref in literal_toy:
+                spec[field] = literal_toy[ref]
     reg['models'] = toy
     if judges_only:
         keep = set(JUDGES)
@@ -214,6 +228,7 @@ def parse_tsv(out):
 
 CELLS = {}
 FAILED = []
+NAREESTR = []
 
 
 def cell(name):
@@ -229,6 +244,15 @@ def check(cond, name, reason):
         print('CELL %s КРАСНА: %s' % (name, reason), flush=True)
         return False
     print('CELL %s OK' % name, flush=True)
+    return True
+
+def na_reestr(name, reason):
+    """Именованный статус N/A-реестр (правка R-0841): вход реестра деградировал
+    — нет семейства/модели для ИСПЫТАНИЯ этой клетки. Громко (строка в выводе
+    и счётчик итога), не падение батареи и не молчаливое зелёное: клетка НЕ
+    исполнялась и зелёным не считается."""
+    NAREESTR.append(name)
+    print('CELL %s N/A-РЕЕСТР: %s' % (name, reason), flush=True)
     return True
 
 
@@ -270,6 +294,31 @@ def fallback_of(reg, role):
     return o[3]
 
 
+def foreign_of(reg, role):
+    """«Чужая» модель ИЗ ЖИВОГО РЕЕСТРА (правка R-0841): id ЛЮБОГО другого
+    семейства, чем семейства назначенных роли (primary/fallback). Прежний
+    вывод — primary ДРУГОГО СУДЬИ — падал IndexError на конформном реестре,
+    где все судьи на одном семействе (owner-PR в духе #1719/#1000), и красил
+    клетку ложной краснотой «нет чужой модели»; чужая модель в таком реестре
+    ЕСТЬ — в секции models. Модель, разделяемая ролями одного семейства с
+    назначением роли, остаётся СОБСТВЕННОЙ (104 вход 10). Возвращает
+    (id, None) | (None, 'именованная причина') — IndexError запрещён."""
+    o = oracle(reg, role)
+    assert o[0] == 0, o
+    own = {m for m in (o[2], o[3]) if m != '-'}
+    models = reg.get('models', {})
+    fam_of_id = {}
+    for fam, mid in sorted(models.items()):
+        fam_of_id.setdefault(mid, fam)
+    own_fams = {fam_of_id[m] for m in own if m in fam_of_id}
+    for fam, mid in sorted(models.items()):
+        if fam not in own_fams and mid not in own:
+            return (mid, None)
+    return (None, 'в реестре нет модели другого семейства — семейства '
+            'назначенных роли (%s) исчерпывают models' %
+            '/'.join(sorted(own_fams) or ['нерезолвленные литералы']))
+
+
 # --- резолвер: роль × тир × запасная × значения ---
 
 @cell('resolver_matrix_base')
@@ -307,8 +356,11 @@ def c_primary_swap(ctx):
     fams = sorted(reg['models'])
     spec = reg['tiers'][tier]
     old = spec['model']
-    new = [f for f in fams if '@' + f != old][0]
-    spec['model'] = '@' + new
+    cands = [f for f in fams if reg['models'][f] != primary_of(reg, role)]
+    if not cands:
+        return na_reestr('resolver_primary_swap',
+                         'в реестре одно семейство — переставлять primary не на что')
+    spec['model'] = '@' + cands[0]
     write_registry(world, reg)
     try:
         return expect_cli(world, role, 'resolver_primary_swap')
@@ -324,7 +376,10 @@ def c_family_version_swap(ctx):
     reg = world_reg(world)
     role = 'critic'
     tier = reg['roles'][role]
-    fam = reg['tiers'][tier]['model'].lstrip('@')
+    spec = reg['tiers'][tier]
+    ref = spec['model']
+    fam = ref[1:] if ref.startswith('@') else sorted(reg['models'])[0]
+    spec['model'] = '@' + fam
     old = reg['models'][fam]
     reg['models'][fam] = old + '-v2'
     write_registry(world, reg)
@@ -332,6 +387,7 @@ def c_family_version_swap(ctx):
         return expect_cli(world, role, 'resolver_family_version_swap')
     finally:
         reg['models'][fam] = old
+        spec['model'] = ref
         write_registry(world, reg)
 
 
@@ -418,14 +474,14 @@ def c_model_empty(ctx):
     world = ctx['world_full']
     reg = world_reg(world)
     tier = reg['roles']['critic']
-    fam = reg['tiers'][tier]['model'].lstrip('@')
-    old = reg['models'][fam]
-    reg['models'][fam] = ''
+    spec = reg['tiers'][tier]
+    old = spec['model']
+    spec['model'] = ''
     write_registry(world, reg)
     try:
         return expect_cli(world, 'critic', 'resolver_model_empty')
     finally:
-        reg['models'][fam] = old
+        spec['model'] = old
         write_registry(world, reg)
 
 
@@ -560,34 +616,32 @@ def c_door_spawn_fallback(ctx):
 
 @cell('door_spawn_foreign_refused')
 def c_door_spawn_foreign(ctx):
-    """«Чужая» = primary ДРУГОГО судьи — выбор ВЫЧИСЛЯЕТСЯ из реестра мира, не
-    литералом роли: модель, разделяемая ролями, для двери СОБСТВЕННАЯ (104 вход
-    10), owner-PR #1000 свёл primary critic и adversary к одному семейству.
-    Контракт 222: запрет «чужой тир на спавне» СНЯТ — объявленная в реестре
-    модель принимается любой ролью; необъявленная — отказ rc 1."""
+    """«Чужая» = объявленная в реестре модель ДРУГОГО семейства, чем
+    назначенные роли — вывод ИЗ ЖИВОГО РЕЕСТРА (правка R-0841), не из
+    primary других судей: реестр, где все судьи на одном семействе
+    (owner-PR в духе #1719/#1000), — конформный вход, чужая модель в нём
+    ЕСТЬ в секции models; прежний вывод красил клетку ложной краснотой
+    «нет чужой модели». Модель, разделяемая ролями одного семейства с
+    назначением, для двери СОБСТВЕННАЯ (104 вход 10). Контракт 222:
+    объявленная модель принимается любой ролью; необъявленная — отказ
+    rc 1; семейств в реестре нет — именованный N/A-реестр, не падение."""
     world = ctx['world_door']
     reg = world_reg(world)
-    own = {primary_of(reg, 'critic'), fallback_of(reg, 'critic')}
-    chuzhie = [primary_of(reg, j) for j in JUDGES if j != 'critic'
-               and oracle(reg, j)[0] == 0 and primary_of(reg, j) not in own]
+    m, why = foreign_of(reg, 'critic')
     ok = True
-    if not chuzhie:
-        ok = check(False, 'door_spawn_foreign_refused',
-                   'реестр изменился: нет чужой модели — primary всех '
-                   'судей совпадает с primary/фолбэком критика, '
-                   'отказ двери проверять нечем') and ok
+    if m is None:
+        ok = na_reestr('door_spawn_foreign_refused', why) and ok
     else:
-        m = chuzhie[0]
         r = door(world, ['--spawn', 'critic', m, '--root', str(world)], world.parent)
         ok = check(r.returncode == 0, 'door_spawn_foreign_refused',
-                   'primary другого судьи объявлен в реестре — спавн на ней законен (222): rc=%d stderr=%r'
+                   'объявленная модель другого семейства — спавн на ней законен (222): rc=%d stderr=%r'
                    % (r.returncode, r.stderr.strip()[:100])) and ok
     r = door(world, ['--spawn', 'critic', UNDECLARED, '--root', str(world)], world.parent)
     ok = check(r.returncode == 1 and 'не объявлена' in r.stderr,
                'door_spawn_foreign_refused',
                'необъявленная в реестре модель обязана отказывать rc 1 «модель не объявлена»: rc=%d stderr=%r'
                % (r.returncode, r.stderr.strip()[:100])) and ok
-    if ok:
+    if ok and m is not None:
         check(True, 'door_spawn_foreign_refused', '')
     return ok
 
@@ -623,17 +677,217 @@ def c_door_verdict_fallback(ctx):
 
 @cell('door_verdict_foreign_fallback')
 def c_door_verdict_foreign_fb(ctx):
+    """Denied на ЧУЖОЙ модели — rc 1 «фолбэк вне списка». «Чужая» выводится
+    ИЗ ЖИВОГО РЕЕСТРА — id другого семейства (правка R-0841): прежний вывод
+    «primary другого судьи, не из own критика» падал IndexError на
+    конформном реестре, где все судьи на одном семействе (сейчас — судьи на
+    GLM/Opus), убивая батарею трейсбеком. Реестр без чужих семейств —
+    именованный N/A-реестр, не падение и не молчаливое зелёное."""
     world = ctx['world_door']
     reg = world_reg(world)
-    own = {primary_of(reg, 'critic'), fallback_of(reg, 'critic')}
-    m = [primary_of(reg, j) for j in JUDGES
-         if oracle(reg, j)[0] == 0 and primary_of(reg, j) not in own][0]
+    m, why = foreign_of(reg, 'critic')
+    if m is None:
+        return na_reestr('door_verdict_foreign_fallback', why)
     t = verdict_world_files(world.parent, m, 'denied')
     r = door(world, ['--verdict', 'critic', '--trace', str(t), '--object', 'a' * 40,
                      '--session', 's-198', '--root', str(world)], world.parent)
     return check(r.returncode == 1 and 'фолбэк вне списка' in r.stderr,
                  'door_verdict_foreign_fallback',
-                 'denied на чужой модели: rc=%d stderr=%r' % (r.returncode, r.stderr.strip()[:100]))
+                 'denied на чужой модели %s: rc=%d stderr=%r'
+                 % (m, r.returncode, r.stderr.strip()[:100]))
+
+
+@cell('door_foreign_from_registry')
+def c_door_foreign_from_registry(ctx):
+    """«Чужая модель выводится из реестра» (правка R-0841, воспроизведение
+    отказа): реестр, где ВСЕ судьи на ОДНОМ семействе (primary каждого
+    совпадает с собственными критика), а иные семейства в models ЕСТЬ.
+    Прежний вывод «чужой» из primary судей на таком реестре падал
+    IndexError; правильный вывод даёт модель ДРУГОГО семейства ИЗ РЕЕСТРА —
+    её нет ни у одного судьи — и дверь обязана её судить: spawn rc 0
+    (объявлена, 222), denied-вердикт rc 1 «фолбэк вне списка»."""
+    world = ctx['world_door']
+    reg = world_reg(world)
+    ref = reg['tiers'][reg['roles']['critic']]['model']
+    saved = {}
+    for j in JUDGES:
+        if j in reg['roles']:
+            spec = reg['tiers'][reg['roles'][j]]
+            saved[j] = (spec.get('model'), spec.get('fallback'))
+            spec['model'], spec['fallback'] = ref, None
+    write_registry(world, reg)
+    try:
+        reg2 = world_reg(world)
+        primaries = {primary_of(reg2, j) for j in JUDGES if oracle(reg2, j)[0] == 0}
+        m, why = foreign_of(reg2, 'critic')
+        if not (set(reg2['models'].values()) - primaries):
+            return na_reestr('door_foreign_from_registry', why)
+        ok = check(m is not None, 'door_foreign_from_registry',
+                   'чужая модель не выведена из реестра (%s) — вывод вернулся к '
+                   'primary судей либо литералу' % why)
+        if m is None:
+            return ok
+        ok = check(m not in primaries, 'door_foreign_from_registry',
+                   'чужая модель %r совпала с primary судьи — она не «чужая» '
+                   'реестра, испытание пустое' % m) and ok
+        r = door(world, ['--spawn', 'critic', m, '--root', str(world)], world.parent)
+        ok = check(r.returncode == 0, 'door_foreign_from_registry',
+                   'spawn на объявленной модели другого семейства (222): rc=%d stderr=%r'
+                   % (r.returncode, r.stderr.strip()[:100])) and ok
+        t = verdict_world_files(world.parent, m, 'denied')
+        r = door(world, ['--verdict', 'critic', '--trace', str(t), '--object', 'a' * 40,
+                         '--session', 's-198', '--root', str(world)], world.parent)
+        ok = check(r.returncode == 1 and 'фолбэк вне списка' in r.stderr,
+                   'door_foreign_from_registry',
+                   'denied на чужой из реестра: rc=%d stderr=%r'
+                   % (r.returncode, r.stderr.strip()[:100])) and ok
+        return ok
+    finally:
+        for j, (mo, fb) in saved.items():
+            spec = reg['tiers'][reg['roles'][j]]
+            spec['model'], spec['fallback'] = mo, fb
+        write_registry(world, reg)
+
+
+def foreign_cell_observation(ctx):
+    """Исполнить настоящую клетку в отдельном процессе, наблюдая её rc,
+    предметный вывод и собственные счётчики; стаб меняет только субъект."""
+    code = """
+import runpy
+import sys
+from pathlib import Path
+subject = runpy.run_path(sys.argv[1])
+if len(sys.argv) > 3:
+    runpy.run_path(sys.argv[3], init_globals={'subject': subject})
+result = subject['CELLS']['door_foreign_from_registry'](
+    {'world_door': Path(sys.argv[2])})
+print('CELL_RESULT=%s FAILURES=%d NA=%d' %
+      (result, len(subject['FAILED']), len(subject['NAREESTR'])))
+"""
+    argv = ['python3', '-c', code, str(HERE), str(ctx['world_door'])]
+    if 'foreign_cell_decoy' in ctx:
+        argv.append(str(ctx['foreign_cell_decoy']))
+    return run(argv, ctx['world_door'].parent)
+
+
+@cell('door_foreign_single_family_na')
+def c_door_foreign_single_family_na(ctx):
+    """Односемейный конформный реестр: сама клетка даёт N/A с причиной и
+    счётчиком, не ложную красноту и не молчаливое зелёное. Алиас и literal."""
+    world = ctx['world_door']
+    reg = world_reg(world)
+    fam = sorted(reg['models'])[0]
+    single = dict(reg)
+    single['models'] = {fam: reg['models'][fam]}
+    single['tiers'] = {t: dict(spec, model='@' + fam, fallback='@' + fam)
+                       for t, spec in reg['tiers'].items()}
+    prefix = 'CELL door_foreign_from_registry N/A-РЕЕСТР: '
+    ok = True
+    try:
+        for ref in ('@' + fam, reg['models'][fam]):
+            single['tiers'][reg['roles']['critic']]['model'] = ref
+            write_registry(world, single)
+            r = foreign_cell_observation(ctx)
+            lines = r.stdout.splitlines()
+            ok = check(r.returncode == 0 and not r.stderr and len(lines) == 2
+                       and lines[0].startswith(prefix)
+                       and bool(lines[0][len(prefix):].strip())
+                       and lines[1] == 'CELL_RESULT=True FAILURES=0 NA=1',
+                       'door_foreign_single_family_na',
+                       'односемейный реестр обязан дать именованный N/A и '
+                       'счётчик 1, не FAIL/молчание: rc=%d stdout=%r stderr=%r'
+                       % (r.returncode, r.stdout, r.stderr)) and ok
+        return ok
+    finally:
+        write_registry(world, reg)
+
+
+@cell('door_foreign_literal_parity')
+def c_door_foreign_literal_parity(ctx):
+    """Эквивалентные @семейство и literal не меняют вердикт клетки."""
+    world = ctx['world_door']
+    reg = world_reg(world)
+    if len(reg['models']) < 2:
+        return na_reestr('door_foreign_literal_parity',
+                         'в реестре одно семейство — чужой модели для сравнения нет')
+    fam = sorted(reg['models'])[0]
+    paired = dict(reg)
+    paired['tiers'] = {t: dict(spec) for t, spec in reg['tiers'].items()}
+    observations = []
+    try:
+        for ref in ('@' + fam, reg['models'][fam]):
+            paired['tiers'][reg['roles']['critic']]['model'] = ref
+            write_registry(world, paired)
+            observations.append(foreign_cell_observation(ctx))
+        alias, literal = observations
+        return check(alias.returncode == literal.returncode == 0
+                     and alias.stderr == literal.stderr == ''
+                     and alias.stdout == literal.stdout
+                     and alias.stdout.splitlines()[-1:] ==
+                     ['CELL_RESULT=True FAILURES=0 NA=0'],
+                     'door_foreign_literal_parity',
+                     'эквивалентные alias/literal обязаны быть зелены без N/A: '
+                     'alias=%r literal=%r' %
+                     ((alias.returncode, alias.stdout, alias.stderr),
+                      (literal.returncode, literal.stdout, literal.stderr)))
+    finally:
+        write_registry(world, reg)
+
+
+@cell('door_foreign_na_named')
+def c_door_foreign_na(ctx):
+    """«IndexError → именованный отказ» (правка R-0841): реестр БЕЗ чужих
+    семейств — models исчерпывается семейством назначенных роли. Вывод
+    чужой обязан дать именованный статус N/A-реестр — не падение батареи
+    IndexError и не молчаливое зелёное; дверь на этом реестре остаётся
+    честной: spawn на primary rc 0, denied-вердикт на ОБЪЯВЛЕННОМ фолбэке
+    rc 0."""
+    world = ctx['world_door']
+    reg = world_reg(world)
+    fams = sorted(reg.get('models', {}))
+    if not fams:
+        return na_reestr('door_foreign_na_named',
+                         'секция models пуста — мир для деградации не построить')
+    fam = fams[0]
+    saved_models = dict(reg['models'])
+    # ВСЕ тиры — в оставшееся семейство: реестр остаётся КОНФОРМНЫМ и для
+    # selector-пути двери (declaredModels разрешает КАЖДЫЙ тир; висячий
+    # не-судейский тир — REGISTRY_INVALID, отказ по чужой причине).
+    saved_tiers = {t: (spec.get('model'), spec.get('fallback'))
+                   for t, spec in reg['tiers'].items()}
+    for spec in reg['tiers'].values():
+        spec['model'], spec['fallback'] = '@' + fam, '@' + fam
+    reg['models'] = {fam: saved_models[fam]}
+    write_registry(world, reg)
+    try:
+        reg2 = world_reg(world)
+        try:
+            got = foreign_of(reg2, 'critic')
+        except IndexError:
+            return check(False, 'door_foreign_na_named',
+                         'вывод чужой упал IndexError на реестре без чужих '
+                         'семейств — регрессия правки R-0841 (пустой [0])')
+        ok = check(got[0] is None and bool(got[1]), 'door_foreign_na_named',
+                   'вывод чужой на реестре без чужих семейств обязан давать '
+                   '(None, именованная причина); получено %r' % (got,))
+        primary = primary_of(reg2, 'critic')
+        r = door(world, ['--spawn', 'critic', primary, '--root', str(world)], world.parent)
+        ok = check(r.returncode == 0, 'door_foreign_na_named',
+                   'дверь на деградированном реестре честна: spawn на primary rc 0; '
+                   'rc=%d stderr=%r' % (r.returncode, r.stderr.strip()[:100])) and ok
+        t = verdict_world_files(world.parent, primary, 'denied')
+        r = door(world, ['--verdict', 'critic', '--trace', str(t), '--object', 'a' * 40,
+                         '--session', 's-198', '--root', str(world)], world.parent)
+        ok = check(r.returncode == 0, 'door_foreign_na_named',
+                   'denied на объявленном фолбэке (то же семейство) материализуется rc 0: '
+                   'rc=%d stderr=%r' % (r.returncode, r.stderr.strip()[:100])) and ok
+        return ok
+    finally:
+        reg['models'] = saved_models
+        for t, (mo, fb) in saved_tiers.items():
+            spec = reg['tiers'][t]
+            spec['model'], spec['fallback'] = mo, fb
+        write_registry(world, reg)
 
 
 @cell('door_swap_green')
@@ -645,8 +899,11 @@ def c_door_swap_green(ctx):
     spec = reg['tiers'][tier]
     old = spec['model']
     fams = sorted(reg['models'])
-    new = [f for f in fams if '@' + f != old][0]
-    spec['model'] = '@' + new
+    cands = [f for f in fams if reg['models'][f] != primary_of(reg, 'critic')]
+    if not cands:
+        return na_reestr('door_swap_green',
+                         'в реестре одно семейство — переставлять primary не на что')
+    spec['model'] = '@' + cands[0]
     write_registry(world, reg)
     try:
         m = primary_of(reg, 'critic')
@@ -669,9 +926,13 @@ def c_door_stale_primary(ctx):
     tier = reg['roles']['critic']
     spec = reg['tiers'][tier]
     old = spec['model']
-    stale = reg['models'][old.lstrip('@')]
+    stale = primary_of(reg, 'critic')
     fams = sorted(reg['models'])
-    new = [f for f in fams if '@' + f != old][0]
+    cands = [f for f in fams if reg['models'][f] != stale]
+    if not cands:
+        return na_reestr('door_stale_primary',
+                         'в реестре одно семейство — перестановки primary нет')
+    new = cands[0]
     spec['model'] = '@' + new
     write_registry(world, reg)
     try:
@@ -743,7 +1004,10 @@ def c_gen_follows(ctx):
     reg = world_reg(world)
     role = 'critic'
     tier = reg['roles'][role]
-    fam = reg['tiers'][tier]['model'].lstrip('@')
+    spec = reg['tiers'][tier]
+    ref = spec['model']
+    fam = ref[1:] if ref.startswith('@') else sorted(reg['models'])[0]
+    spec['model'] = '@' + fam
     reg['models'][fam] = reg['models'][fam] + '-v9'
     write_registry(world, reg)
     try:
@@ -764,6 +1028,7 @@ def c_gen_follows(ctx):
                      % (line in cfg, fm in agent, g2.returncode))
     finally:
         reg['models'][fam] = reg['models'][fam].replace('-v9', '')
+        spec['model'] = ref
         write_registry(world, reg)
         run(['node', 'scripts/gen-harness.ts'], world)
 
@@ -777,6 +1042,9 @@ def c_gen_chain(ctx):
     spec = reg['tiers'][tier]
     old_fb, old_auto = spec.get('fallback'), spec.get('autoFallback')
     fams = sorted(reg['models'])
+    if len(fams) < 2:
+        return na_reestr('gen_fallback_chain',
+                         'в реестре меньше двух семейств — фолбек на иное семейство не построить')
     spec['fallback'], spec['autoFallback'] = '@' + fams[1], True
     write_registry(world, reg)
     run(['node', 'scripts/gen-harness.ts'], world)
@@ -968,16 +1236,20 @@ def cell_repo_door_judges(root, tmp):
                  '--spawn', j, m, '--root', str(root)], tmp)
         ok = check(r.returncode == 0, 'repo_door_judges',
                    '%s на назначенной primary: rc=%d stderr=%r' % (j, r.returncode, r.stderr.strip()[:100])) and ok
-    values = sorted(set(primaries.values()))
-    if len(values) >= 2:
-        j = sorted(primaries)[0]
-        foreign = [v for v in values if v != primaries[j]][0]
+    # «Чужая» — ИЗ ЖИВОГО РЕЕСТРА (правка R-0841): объявленный id ДРУГОГО
+    # семейства, чем назначенные судьи, — не из primary судей: на реестре,
+    # где все судьи на одном семействе, прежний len(values)>=2 был молчаливым
+    # зелёным (проверка выпадала). Контракт 222: запрет «чужой тир на спавне»
+    # снят — объявленная модель принимается любой ролью.
+    j0 = sorted(primaries)[0] if primaries else 'critic'
+    foreign, why = foreign_of(reg, j0)
+    if foreign is None:
+        ok = na_reestr('repo_door_judges', why) and ok
+    else:
         r = run(['bash', str(root / 'scripts' / 'check_sud_model.sh'),
-                 '--spawn', j, foreign, '--root', str(root)], tmp)
-        # Контракт 222: запрет «чужой тир на спавне» снят — объявленная в реестре
-        # модель принимается любой ролью.
+                 '--spawn', j0, foreign, '--root', str(root)], tmp)
         ok = check(r.returncode == 0, 'repo_door_judges',
-                   '%s на объявленной чужой модели обязан проходить: rc=%d' % (j, r.returncode)) and ok
+                   '%s на объявленной чужой модели обязан проходить: rc=%d' % (j0, r.returncode)) and ok
     j = sorted(primaries)[0] if primaries else 'critic'
     r = run(['bash', str(root / 'scripts' / 'check_sud_model.sh'),
              '--spawn', j, UNDECLARED, '--root', str(root)], tmp)
@@ -1458,6 +1730,12 @@ def mutant_repo(ctx, decoy, rel, full=False, extra=()):
 
 # Привязка: стаб → (клетка, установщик). Каждый дефект наблюдаем ИМЕННО на этой клетке.
 STAB_BIND = [
+    ('decoy_foreign_na_red.py', 'door_foreign_single_family_na',
+     lambda ctx, d: ctx.__setitem__('foreign_cell_decoy', STABS / d)),
+    ('decoy_foreign_na_silent.py', 'door_foreign_single_family_na',
+     lambda ctx, d: ctx.__setitem__('foreign_cell_decoy', STABS / d)),
+    ('decoy_foreign_literal_alias.py', 'door_foreign_literal_parity',
+     lambda ctx, d: ctx.__setitem__('foreign_cell_decoy', STABS / d)),
     ('decoy_hardcode_glm.ts', 'resolver_primary_swap',
      lambda ctx, d: install_decoy(ctx['world_full'], d, 'scripts/roles.ts')),
     ('decoy_always_primary.ts', 'resolver_fallback_swap',
@@ -1482,6 +1760,8 @@ STAB_BIND = [
      lambda ctx, d: install_decoy(ctx['world_checker'], d, 'scripts/check_project_session.sh')),
     ('decoy_workshop_fable_grep.sh', 'repo_seam_no_registry_read',
      lambda ctx, d: ctx.__setitem__('repo_root', mutant_repo(ctx, d, 'workshop'))),
+    ('decoy_door_verdict_foreign_ok.sh', 'door_verdict_foreign_fallback',
+     lambda ctx, d: install_decoy(ctx['world_door'], d, 'scripts/check_sud_model.sh')),
     ('decoy_workshop_fable_respell.sh', 'repo_seam_fable_no_registry_values',
      lambda ctx, d: ctx.__setitem__('repo_root', mutant_repo(ctx, d, 'workshop'))),
     ('decoy_door_jq_resolve.sh', 'repo_seam_no_registry_read',
@@ -1516,6 +1796,7 @@ def build_ctx(tmp, source_repo):
 def restore_worlds(ctx):
     """После клеток-перестановок миры возвращаются к базовому состоянию."""
     src = ctx['source']
+    ctx.pop('foreign_cell_decoy', None)
     for key in ('world_full', 'world_door', 'world_gen'):
         world = ctx[key]
         reg = toy_registry(src, judges_only=(key == 'world_door'))
@@ -1549,10 +1830,14 @@ def main():
         ctx = build_ctx(tmp, source)
         if args.model:
             FAILED.clear()
+            NAREESTR.clear()
             for name in sorted(CELLS):
                 CELLS[name](ctx)
-                restore_worlds(ctx)
+            # Итоговая строка — замороженная форма (её парсит клетка-сосед
+            # 222 sosed-198-door-cells регэксом ^CELLS=\d+ FAILURES=\d+$);
+            # NA-счётчик правки R-0841 — ОТДЕЛЬНОЙ строкой.
             print('CELLS=%d FAILURES=%d' % (len(CELLS), len(FAILED)))
+            print('NA-РЕЕСТР=%d' % len(NAREESTR))
             return 0 if not FAILED else 1
         if args.stabs:
             caught = 0
@@ -1573,9 +1858,11 @@ def main():
             return 0 if caught == total else 1
         # --repo
         FAILED.clear()
+        NAREESTR.clear()
         for _name, fn in REPO_CELLS:
             fn(source, tmp)
         print('REPO_CELLS=%d FAILURES=%d' % (len(REPO_CELLS), len(FAILED)))
+        print('NA-РЕЕСТР=%d' % len(NAREESTR))
         return 0 if not FAILED else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

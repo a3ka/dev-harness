@@ -118,6 +118,8 @@ from ci_wiring import BATTERY, DIRECT
 import ci_ancestor
 import brief_stderr
 import brief_signals
+import owner_decision
+import gates
 
 
 # Б-3: warning text is a model answer, not the verifier's byte-for-byte oracle.
@@ -132,6 +134,7 @@ WARN_VARIATIONS = ('review-missing', 'review-heading',
 # Expected answers are immutable tuples in the verifier, never read back from the subject.
 # Mutation is one named coordinate at a time; each mutant is paired with its OWN red case.
 CASES = (
+    *owner_decision.CASES,
     ('task-valid', 'task', '', 0, '', 'task'),
     ('task-line-missing', 'task', 'line-missing', 1, 'ARCH_LINE_MISSING', 'task'),
     ('task-line-blank', 'task', 'line-blank', 1, 'ARCH_LINE_MISSING', 'task'),
@@ -257,6 +260,7 @@ CASES = (
 )
 STABS = {
     **ci_ancestor.STABS,
+    **owner_decision.STABS,
     'task-no-line': ('task-line-missing', 'allow-line'),
     'task-blank-accepted': ('task-line-blank', 'allow-line'),
     'structure-dropped': ('task-valid', 'omit-structure'),
@@ -1123,6 +1127,8 @@ def prepare(root, arch, pinned, variation, action=''):
                          'case \"${@: -1}\" in *\"/commits/\"*\"/check-runs?\"*) cat \"$ARCH187_CURL_RESPONSE\" ;; *) exit 31 ;; esac\n')
     fake_curl.chmod(0o755)
     ci_ancestor.prepare(root, variation)
+    if variation.startswith('owner-'):
+        owner_decision.setup(root, task, variation)
     return task, trace, role
 
 def verdict(root, arch, pinned, action, task, role, mutant='', variation=''):
@@ -1150,7 +1156,10 @@ def verdict(root, arch, pinned, action, task, role, mutant='', variation=''):
         if (not any(line.startswith('АРХИТЕКТУРА: L1 ') or line.startswith('АРХИТЕКТУРА: L2 ')
                     or line.startswith('АРХИТЕКТУРА: L3 ') for line in text.splitlines())) and mutant != 'allow-line' and variation != 'document-no-local':
             return 1, 'ARCH_LINE_MISSING'
-        if 'АРХИТЕКТУРА: L3 ' in text and mutant != 'allow-l3':
+        if variation == 'owner-duplicate':
+            return 1, 'ARCH_LINE_MISSING'
+        if ('АРХИТЕКТУРА: L3 ' in text and mutant != 'allow-l3'
+                and not owner_decision.authorized(root, text, mutant)):
             return 1, 'ARCH_OWNER'
         # 187 v3 (арбитраж 170-1, выход А): грамматика pin судится ПОСЛЕ строки
         # и ДО зон (порядок двери: arch187_line → arch187_model_prepare →
@@ -1249,8 +1258,17 @@ def verdict(root, arch, pinned, action, task, role, mutant='', variation=''):
         if mutant == 'include-old-doc': result += '\ndocs/ARCHITECTURE.md'
         return 0, result
     if action == 'freeze':
-        if not any(line.startswith('АРХИТЕКТУРА: L1 ') for line in contract.splitlines()) and mutant not in ('allow-zone', 'require-all'):
+        if not any(line.startswith(('АРХИТЕКТУРА: L1 ', 'АРХИТЕКТУРА: L2 ', 'АРХИТЕКТУРА: L3 '))
+                   for line in contract.splitlines()) and mutant not in ('allow-zone', 'require-all'):
             return 1, 'ARCH_LINE_MISSING'
+        if variation == 'owner-duplicate':
+            return 1, 'ARCH_LINE_MISSING'
+        if 'АРХИТЕКТУРА: L3 ' in contract and not owner_decision.authorized(root, contract, mutant):
+            return 1, 'ARCH_OWNER'
+        if variation == 'owner-unmapped':
+            return 1, 'PATH_WITHOUT_COMPONENT'
+        if variation == 'owner-foreign-zone':
+            return 1, 'ARCH_ZONE'
         if any(drafted(line, mutant) for line in contract.splitlines()
                if line.startswith('ОПЕРАЦИЯ:')) and mutant != 'allow-draft':
             return 1, 'ARCH_DRAFT'
@@ -1502,7 +1520,14 @@ def main():
     modes.add_argument('--model', action='store_true')
     modes.add_argument('--stabs', action='store_true')
     modes.add_argument('--repo', type=Path)
+    modes.add_argument('--catalog', action='store_true')
+    modes.add_argument('--sintaksis', action='store_true')
     args = p.parse_args()
+    if args.catalog:
+        return gates.catalog(CASES, STABS, brief_stderr.CASES, brief_signals.CASES,
+                             brief_stderr.STABS, brief_signals.STABS)
+    if args.sintaksis:
+        return gates.syntax()
     tools = args.repo.resolve() if args.repo else TOOLS
     failures = []
     # 187 v4b (Arb187V1): положительный/отрицательный контроль предиката

@@ -45,6 +45,22 @@
 
 И5. Бюджет одной карты — 1500 с вместо 180; timeout — rc2 с ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT, не historical-invalid. Общий бюджет ожидания --sudit hook — 1800000 мс, после него block с `NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT`; дочерняя группа TERM→KILL, ни отложенного START, ни живого внука после возврата, event-file убран при всех исходах. Шов ODIN_KLASS_SPAWN_TIMEOUT_MS только снижает бюджет: десятичное целое 100…1800000; неконформное значение — fail-closed ODIN_KLASS_TIMEOUT_CONFIG, не бесконечность/пропуск. Production-скрипты не импортируют Python с созданием __pycache__; нормальный CLI и документированный прогрев запускаются python3 -B. Обещание не включает завершение тяжёлой проверки под любой нагрузкой: исчерпание бюджета всегда честно закрывает допуск.
 
+## v2 — порядок таймаутов настоящего потребителя
+
+Слово владельца R-0828 / V-0389 от 2026-12-09: «Для 245 разрешаю вариант А: поднять extensionHandlers.toolCallTimeoutMs станции выше бюджета двери (1800000 мс + kill-grace) штатным путём конфига, 245 v2 под свойства закрытия Б-1 (а)–(в) из Rev245, и один дополнительный adversary на допустимой модели тира. Смены моделей не разрешаю.» И1–И5, Frontier и остальные frozen-обязательства сохраняются.
+
+§Существующее v2: production уже реализует async judgeAsync, общий бюджет 1800000 мс, SPAWN_KILL_GRACE_MS=1000 и SPAWN_REAP_WAIT_MS=2000. Шов ODIN_KLASS_SPAWN_TIMEOUT_MS только снижает бюджет по И5. Проектный `.omp/config.yml` уже задаёт штатный `bash.patterns`, проверяемый распарсенным omp. Reviewer Rev245 доказал, что реальный omp 18.18.8 ограничивает tool_call значением 30000 мс и не останавливает необслуживаемый child; предыдущая consumer-race проба подтверждает отсутствие invocation AbortSignal в ctx. Источники: verdicts/review/contracts-245-impl-v1-vyzov1.md, .review/2026-12-09-2451.md и evidence.txt; сведения о транспортировке путей — verdicts/arbitration/245-adversary-newline-path-arbitrage.md и сквозной перечень в SDACHA.md. Владельцы `.omp/config.yml` и production-путей по последним frozen-блобам перечислены механически в source.json/intersections.txt (включая совпадающие роли и оба направления вложенности); другие frozen-тексты не изменяются.
+
+V2-а. Штатный проектный конфиг устанавливает `extensionHandlers.toolCallTimeoutMs: 1900000`. Это больше 1800000 + 1000 TERM→KILL + 2000 reap; остаётся 97000 мс резерва. Настройка не меняет модель/тир, argv двери или бюджет карты. Дано установка проекта и чистый HOME; когда `omp config get extensionHandlers.toolCallTimeoutMs --json`; тогда rc0 и числовое value не меньше 1900000. Дано значение 30000; когда B --repo . --case config-timeout-above-budget; тогда rc1 CONSUMER_TIMEOUT_BELOW_BUDGET. После реализации та же команда → rc0.
+
+V2-б. Порядок таймаутов: бюджет хука + kill-grace < toolCallTimeoutMs потребителя (на станции также учтён reap и резерв V2-а). Хук завершает дверь собственным бюджетом и TERM→KILL группы ДО таймаута потребителя. Решение приходит от хука: block с `NOT_IMPLEMENTED: ODIN_KLASS_SPAWN_TIMEOUT`, не общий timeout потребителя. На момент решения и после него нет START/ledger-эффекта, живого потомка или event-file. Optimistic allow и перенос class-check после START запрещены; канал отмены omp не переизобретается.
+
+V2-в. Дано настоящий hook кандидата, H/U из установленного бинаря omp и дверь медленнее предела потребителя; бюджет параметризован штатным ODIN_KLASS_SPAWN_TIMEOUT_MS так, что бюджет + kill-grace + reap < предел потребителя. Когда B --repo . --case hook-consumer-race; тогда rc0 с решением хука по бюджету, без START и живых pid на момент решения и после окна отложенного эффекта. Та же команда уже зелена на production v1. Дано нарушенный порядок таймаутов; когда та же клетка проверяет такой носитель; тогда rc1 CONSUMER_LATE_EFFECT либо CONSUMER_TIMEOUT_ORDER. B --model и B --stabs → rc0 с зелёными честными контролями; привязки мутаций задаёт только код model.LINKS.
+
+V2-г (С-1 Rev245). Голая строка без терминального префикса при rc2 не является причиной двери: результат ровно ZAMOK_BROKEN (`ОТКАЗ: страж замка сломан (fail-closed)`). Дано такая дверь; когда B --repo . --case hook-bare-rc2; тогда после реализации rc0; до реализации rc1 HOOK_REASON. Голая именованная причина rc1 по 157 сохраняется. О-1 закрывается адресными предъявлениями обоих GC-читателей, предупреждения без терминальной строки, LF в путях дочерних журналов и незакешируемого отказа инструмента; traceback не считается RED.
+
+НЕ ЗАЩИЩАЕТ v2: при нарушенном порядке таймаутов (например, откате настройки станции к 30000) эффекты двери остаются; ловцы — config-timeout-above-budget и reviewer. omp 18.18.8 invocation signal не передаёт; внешняя отмена вызова, SIGKILL потребителя и отказ ядра не получают обещания отмены двери; ловцы — оператор/изоляция/reviewer.
+
 ## Совместимость и решения владельца
 
 | Заменяемое обязательство | Frozen-источник | Замена | Подписывает |
@@ -78,11 +94,11 @@
 
 ## Приёмочный критерий
 
-B — bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh; TMPDIR — <копия>/tmp/j.
+B — bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh; HOME и TMPDIR — отдельный scratch вне копии; прогоны — в env -i с PATH, LANG=C.UTF-8 и pinned VALIDATE_STD_SHELLCHECK.
 
-Дано production базы; когда B --repo .; тогда rc1 с адресным RED перечисленных новых эффектов, прежние честные соседи зелены. Дано честная модель на той же закреплённой installation; когда B --model; тогда rc0 FAILURES 0. Дано адресные обманные стабы; когда B --stabs; тогда rc0, ЖИВЫХ 0, у каждого NAMED_RED true и HONEST_NEIGHBOR true.
+Дано production до реализации v2; когда B --repo .; тогда rc1 с адресным RED ровно hook-bare-rc2 и config-timeout-above-budget; остальные клетки, включая hook-consumer-race, зелены. Дано честная модель на той же закреплённой installation; когда B --model; тогда rc0 FAILURES 0. Дано адресные обманные стабы; когда B --stabs; тогда rc0, ЖИВЫХ 0, у каждого NAMED_RED true и HONEST_NEIGHBOR true.
 
-- `bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . --case trace-mixed` → красная: RED
+- `bash fixtures/workshop_project/odin_klass_dyry_245/red_odin_klass_dyry_245.sh --repo . --case config-timeout-above-budget` → красная: RED
 
 Дано реализованный носитель; когда B --repo .; тогда rc0: плохой массовый basename не роняет хорошую трассу, явный плохой/пустой отбор отказан, GC широкого реестра завершён без SIGPIPE и реальный expect-kept отказ сохранён, повторный historical-invalid не запускает parser при прежнем результате/предупреждении, изменение OBJECT/грамматики и повреждение кеша не амнистируются, ledger перечитывается, hook жив во время ожидания и возвращает точную терминальную причину/timeout без внука/event-leak. На одном task-событии дверь --sudit реально исполняется ровно один раз с прежними argv и корнями. Будущие теги при прежней выборке вердиктов не меняют полный результат/эффект; новый достижимый critic-вердикт получает собственное предупреждение, но прежний blob не разбирается повторно — граница определена в §Проверяемый шов.
 
@@ -95,7 +111,7 @@ CI-step check:odin-klass-dyry-245-family-selftest после реализаци�
 ## Зоны
 
 ЗОНА architect: contracts/245-odin-klass-dyry-sessii.md fixtures/workshop_project/odin_klass_dyry_245/
-ЗОНА implementer-glm: scripts/models_actual.sh scripts/gc_agent_branches.sh scripts/lib_klass_nahodki.py .omp/extensions/spawn-guard.ts fixtures/zashchita_main_104/_mir.sh fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/workshop_project/kesh_karty_239/probe.py ops/server/README.md
+ЗОНА implementer-glm: scripts/models_actual.sh scripts/gc_agent_branches.sh scripts/lib_klass_nahodki.py .omp/extensions/spawn-guard.ts .omp/config.yml fixtures/zashchita_main_104/_mir.sh fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/workshop_project/kesh_karty_239/probe.py ops/server/README.md
 ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
 ЗОНА critic: verdicts/critic/
 ЗОНА adversary: verdicts/adversary/
@@ -130,119 +146,371 @@ CI-step check:odin-klass-dyry-245-family-selftest после реализаци�
 Все строки относятся только к И1–И5: новая семантика названа таблицей совместимости; остальное не ослабляется. Снимок и строки сгенерированы context.py, источник — immutable Git commit/blob/sha256, не будущие теги.
 
 <!-- BEGIN FROZEN CENSUS -->
-ПЕРЕСЕЧЕНИЕ architect: contracts/245-odin-klass-dyry-sessii.md — 993 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 054 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 055 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 011 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 099 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 104 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 140 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 157 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 199 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 234 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 235 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 054 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 055 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 105 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 239 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 054 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 055 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 105 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 140 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 229 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 234 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 054 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 055 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 105 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 140 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 229 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 104 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 222 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 074 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 081 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 085 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 093 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 175 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 186 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 189 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 196 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 199 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 234 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 244 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 997 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 016 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 026 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 030 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 072 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 171 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 239 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 028 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 095 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 104 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 174 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 215 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только И1–И5 245; остальные обязательства сохранены
-ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только И1–И5 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: contracts/245-odin-klass-dyry-sessii.md — 993 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 054 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 055 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/odin_klass_dyry_245/ — 105 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 002 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 005 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 010 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 011 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 012 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 025 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 166 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 186 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/config.yml — 998 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 011 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 099 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 104 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 157 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 199 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: .omp/extensions/spawn-guard.ts — 235 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 054 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 055 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 105 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/kesh_karty_239/probe.py — 239 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 054 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 055 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 105 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 229 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/process_ekrany_140.py — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 054 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 055 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 105 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/workshop_project/odin_agent_140/stancija_odin_agent_140.sh — 229 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 104 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: fixtures/zashchita_main_104/_mir.sh — 222 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 074 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 081 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 085 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 093 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 175 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 186 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 189 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 196 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 199 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 244 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: ops/server/README.md — 997 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 016 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 026 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 030 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/gc_agent_branches.sh — 072 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 171 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/lib_klass_nahodki.py — 239 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 028 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 095 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 104 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 174 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer-glm: scripts/models_actual.sh — 215 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 141 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 142 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 145 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 146 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 147 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 148 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 149 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 153 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 154 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 157 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 158 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 159 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 163 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 166 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 167 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 168 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 169 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 170 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 171 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 172 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 173 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 174 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 175 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 177 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 178 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 181 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 182 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 184 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 185 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 186 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 187 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 188 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 189 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 190 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 191 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 192 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 193 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 195 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 196 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 197 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 198 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 199 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 200 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 201 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 203 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 204 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 205 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 206 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 207 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 208 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 209 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 210 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 211 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 212 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 217 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 218 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 219 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 221 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 222 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 223 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 224 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 226 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 227 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 228 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 229 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 231 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 232 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 233 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 235 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 236 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 238 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 239 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 241 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 242 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 243 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 244 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 997 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 998 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 141 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 142 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 143 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 145 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 146 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 147 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 148 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 149 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 153 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 154 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 157 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 158 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 159 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 163 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 166 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 167 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 168 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 169 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 170 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 171 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 172 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 173 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 174 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 175 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 177 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 178 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 181 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 182 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 184 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 185 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 186 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 187 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 188 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 189 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 190 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 191 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 192 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 193 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 195 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 196 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 197 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 198 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 199 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 200 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 201 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 203 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 204 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 205 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 206 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 207 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 208 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 209 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 210 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 211 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 212 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 217 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 218 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 219 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 221 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 222 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 223 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 224 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 226 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 227 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 228 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 229 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 231 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 232 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 233 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 235 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 236 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 238 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 239 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 241 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 242 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 243 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 244 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 140 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 141 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 142 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 143 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 145 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 146 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 147 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 148 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 149 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 153 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 154 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 157 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 158 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 159 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 163 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 166 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 167 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 168 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 169 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 170 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 171 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 172 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 173 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 174 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 175 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 177 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 178 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 181 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 182 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 184 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 185 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 186 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 187 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 188 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 189 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 190 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 191 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 192 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 193 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 195 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 196 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 197 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 198 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 199 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 200 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 201 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 203 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 204 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 205 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 206 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 207 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 208 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 209 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 210 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 211 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 212 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 217 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 218 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 219 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 221 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 222 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 223 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 224 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 226 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 227 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 228 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 229 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 231 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 232 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 233 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 234 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 235 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 236 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 238 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 239 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 241 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 242 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 243 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 244 только И1–И5 и v2 245; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только И1–И5 и v2 245; остальные обязательства сохранены
 <!-- END FROZEN CENSUS -->
 
 ## Незаполненные требования:

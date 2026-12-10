@@ -1,0 +1,1121 @@
+{
+  "base": "b337578df7105b96bb24ebe539009f980b24dc2e",
+  "frozen": {
+    "001": {
+      "tag": "frozen/contracts/001/1",
+      "commit": "9a821fb31b9205a5d58a78006dabbbad0e440576",
+      "path": "contracts/001-fikstura-antiplacebo.md"
+    },
+    "002": {
+      "tag": "frozen/contracts/002/7",
+      "commit": "060b1942443f16b492a8fb62c1b996169224b03a",
+      "path": "contracts/002-approval-mode-steward.md"
+    },
+    "003": {
+      "tag": "frozen/contracts/003/6",
+      "commit": "23946e6e6585bac8e8e64be97c3257a9ea09a946",
+      "path": "contracts/003-skills-metta-adaptacija.md"
+    },
+    "004": {
+      "tag": "frozen/contracts/004/1",
+      "commit": "30f0a5ef3535227e07d2d2ac6e52ff295066760d",
+      "path": "contracts/004-potolki-dokumentov.md"
+    },
+    "005": {
+      "tag": "frozen/contracts/005/2",
+      "commit": "ebab21d7c368a8844eb21fe8820b2d35ac6b51e7",
+      "path": "contracts/005-avtonomija-proksi.md"
+    },
+    "006": {
+      "tag": "frozen/contracts/006/1",
+      "commit": "4775f8cc9210a25044574128c5c411b37d264a60",
+      "path": "contracts/006-scoped-izolirovannyj-gejt.md"
+    },
+    "007": {
+      "tag": "frozen/contracts/007/1",
+      "commit": "e8ee8569afcb1b03ea6df47a244858519d6e6da6",
+      "path": "contracts/007-scoped-ci-i-deflake-metering.md"
+    },
+    "008": {
+      "tag": "frozen/contracts/008/2",
+      "commit": "d1dedc8adb62383908e5d9e606aed6df08c3d519",
+      "path": "contracts/008-deshevye-sudejskie-krugi.md"
+    },
+    "010": {
+      "tag": "frozen/contracts/010/2",
+      "commit": "abec38c5d07017d42096e5017ccba50898d72cde",
+      "path": "contracts/010-topologija-orkestrator-arhitektor.md"
+    },
+    "011": {
+      "tag": "frozen/contracts/011/3",
+      "commit": "aea7c052407001a1a764505a0ffd018d8da6b776",
+      "path": "contracts/011-prijomka-sudi-i-gigiiena-rannera.md"
+    },
+    "012": {
+      "tag": "frozen/contracts/012/3",
+      "commit": "eb520eb2a5e8f08c132dd84dd7c9ea20c324f413",
+      "path": "contracts/012-izoljacija-progonov.md"
+    },
+    "013": {
+      "tag": "frozen/contracts/013/3",
+      "commit": "0bc7d6c6c20a722cb9a7f90354d028da76ed9ad5",
+      "path": "contracts/013-processnye-artefakty-i-schet-krugov.md"
+    },
+    "014": {
+      "tag": "frozen/contracts/014/2",
+      "commit": "0bc7d6c6c20a722cb9a7f90354d028da76ed9ad5",
+      "path": "contracts/014-default-skratch-vne-dereva-pri-tmpdir.md"
+    },
+    "015": {
+      "tag": "frozen/contracts/015/2",
+      "commit": "8b9def6f51270743f18c54828b26c8fdcfe8700c",
+      "path": "contracts/015-jadro-avtonomnosti-nabljudenij.md"
+    },
+    "016": {
+      "tag": "frozen/contracts/016/5",
+      "commit": "f08d3bc9986684f97e71101e5c11649852b9603d",
+      "path": "contracts/016-izoljacija-agenta.md"
+    },
+    "017": {
+      "tag": "frozen/contracts/017/1",
+      "commit": "96816915595941171147590c2583d435d41c5706",
+      "path": "contracts/017-deflejk-metiringa.md"
+    },
+    "018": {
+      "tag": "frozen/contracts/018/1",
+      "commit": "67c613c25ae0fda93c02d384cc47c227b48b797a",
+      "path": "contracts/018-vetka-na-agenta.md"
+    },
+    "019": {
+      "tag": "frozen/contracts/019/2",
+      "commit": "209ba25f9dc8b07981461875959e215e357e8589",
+      "path": "contracts/019-ustav-draft-klyuchi.md"
+    },
+    "020": {
+      "tag": "frozen/contracts/020/2",
+      "commit": "c7ca4156230d81770a4f9aa0eda36e7bade454df",
+      "path": "contracts/020-shardirovanie-ci-antiplatsebo.md"
+    },
+    "021": {
+      "tag": "frozen/contracts/021/2",
+      "commit": "4b23d46feab70c2679b1d1c3d27c1f95a0072b09",
+      "path": "contracts/021-sud-okna-svoej-vetki.md"
+    },
+    "022": {
+      "tag": "frozen/contracts/022/1",
+      "commit": "27cca5367a5872b3703a06a95f32793064bb545d",
+      "path": "contracts/022-pre-push-charter-i-bez-avtopusha.md"
+    },
+    "023": {
+      "tag": "frozen/contracts/023/1",
+      "commit": "854d15163f84c297dda1a544ca5005f48e331b79",
+      "path": "contracts/023-rezervacija-nomera-dver-po-tegu.md"
+    },
+    "024": {
+      "tag": "frozen/contracts/024/6",
+      "commit": "8d065d8fe833a91cd4ec01c501147cd384c265ab",
+      "path": "contracts/024-detektor-utechek-osnovnogo-chekauta.md"
+    },
+    "025": {
+      "tag": "frozen/contracts/025/5",
+      "commit": "347121161512a20a324b8251a1598e4dc8aff925",
+      "path": "contracts/025-sreda-cwd-rc.md"
+    },
+    "026": {
+      "tag": "frozen/contracts/026/4",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/026-zhnec-tmp.md"
+    },
+    "027": {
+      "tag": "frozen/contracts/027/3",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/027-doc-priemka.md"
+    },
+    "028": {
+      "tag": "frozen/contracts/028/3",
+      "commit": "eaf1a2f5ebbf0c1d4362f1d01f674e688b1f8262",
+      "path": "contracts/028-home-sessii-vne-dereva.md"
+    },
+    "029": {
+      "tag": "frozen/contracts/029/2",
+      "commit": "e1a39716e97efcd88e9fc1c662878e1056e98154",
+      "path": "contracts/029-auto-konsultant-forkov.md"
+    },
+    "030": {
+      "tag": "frozen/contracts/030/1",
+      "commit": "f7c7ddccb544f303522c53585e520ff9b4bcb97d",
+      "path": "contracts/030-inventar-i-gonki-spavna.md"
+    },
+    "031": {
+      "tag": "frozen/contracts/031/4",
+      "commit": "dc550fdaaeb1bfa9733a90a9da97f2f75948f0ed",
+      "path": "contracts/031-strazh-semejstvo-mint-i-bazlajn.md"
+    },
+    "032": {
+      "tag": "frozen/contracts/032/2",
+      "commit": "3e9a36889f3cad0db443032266831a9194ffffb5",
+      "path": "contracts/032-spawn-pinning-worktree.md"
+    },
+    "033": {
+      "tag": "frozen/contracts/033/2",
+      "commit": "bd9c167560c3d62e512bdcc640ff6486a5ecdf0a",
+      "path": "contracts/033-union-semantika-zon-check-zones.md"
+    },
+    "034": {
+      "tag": "frozen/contracts/034/1",
+      "commit": "f3ace2e7b42f208e52e46e661800051b6ce77a8a",
+      "path": "contracts/034-ranner-probe-only-i-autentichnost-zamera.md"
+    },
+    "035": {
+      "tag": "frozen/contracts/035/2",
+      "commit": "1f933ec616d904ff02bd681f995110d2a57736e1",
+      "path": "contracts/035-zhnets-tmp.md"
+    },
+    "036": {
+      "tag": "frozen/contracts/036/4",
+      "commit": "6d37c306d1b141be116681d30d0c7af0862731a5",
+      "path": "contracts/036-spec-tochnost-prefriz-gejt.md"
+    },
+    "037": {
+      "tag": "frozen/contracts/037/3",
+      "commit": "cef6e551bcfbee5afabdfff6e7b37d4e5947d05e",
+      "path": "contracts/037-samodostatochnyj-cwd-i-priemnik-task.md"
+    },
+    "038": {
+      "tag": "frozen/contracts/038/2",
+      "commit": "7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3",
+      "path": "contracts/038-provodka-done-gejt.md"
+    },
+    "039": {
+      "tag": "frozen/contracts/039/1",
+      "commit": "a2d06ea51ae20bf75f9fd1c9098143bc014550b7",
+      "path": "contracts/039-check-protected-rename.md"
+    },
+    "040": {
+      "tag": "frozen/contracts/040/2",
+      "commit": "f22542399713187eef30d9033d4cacc3eb74efda",
+      "path": "contracts/040-batching-git-vyzovov.md"
+    },
+    "041": {
+      "tag": "frozen/contracts/041/1",
+      "commit": "f813b6d0da034ce89a9f4610f6fafe36bdd37881",
+      "path": "contracts/041-gigiena-parsjaschih-gardov.md"
+    },
+    "042": {
+      "tag": "frozen/contracts/042/1",
+      "commit": "10d1966a21bd452fd7b28b2b8327d4b3b82230c9",
+      "path": "contracts/042-excuse-for-otstavshij-roditel.md"
+    },
+    "043": {
+      "tag": "frozen/contracts/043/3",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/043-precizionnyj-prefriz-gejt.md"
+    },
+    "044": {
+      "tag": "frozen/contracts/044/1",
+      "commit": "aace01dd1f1b4959bcea061fc54c3e5e485934ba",
+      "path": "contracts/044-bulk-peresnjatie-bazlajna.md"
+    },
+    "045": {
+      "tag": "frozen/contracts/045/3",
+      "commit": "a70d6ac02d01699675927c97fe55e6374faffc27",
+      "path": "contracts/045-pre-exchange-guard-gitw.md"
+    },
+    "046": {
+      "tag": "frozen/contracts/046/1",
+      "commit": "7b0f536ebfceace9e3fd79813f408fb20a94b7c8",
+      "path": "contracts/046-germetichnoe-okruzhenie-check-protected.md"
+    },
+    "047": {
+      "tag": "frozen/contracts/047/2",
+      "commit": "714d6097af136ca4561225f05ae36cca7dbf5237",
+      "path": "contracts/047-blizhnec-priznanija-chernovika-check-zones.md"
+    },
+    "048": {
+      "tag": "frozen/contracts/048/1",
+      "commit": "c099799e11928e219672275cf67c2aede89a210e",
+      "path": "contracts/048-priemka-spec-odelix-i-konspektov.md"
+    },
+    "049": {
+      "tag": "frozen/contracts/049/1",
+      "commit": "b3b0c933d70046fb951a996116872866060f05b0",
+      "path": "contracts/049-dver-minta-zamena-na-frozen.md"
+    },
+    "050": {
+      "tag": "frozen/contracts/050/1",
+      "commit": "2239a770b1b361ae2902c1888ed3834af6fca3be",
+      "path": "contracts/050-faza-b-slozhnost-narezka-ac-reslop.md"
+    },
+    "051": {
+      "tag": "frozen/contracts/051/1",
+      "commit": "5788d09e3e626b0bddc55891e019c59bc9c623a2",
+      "path": "contracts/051-zhivoj-rezhim-fork-route-otvetchennye.md"
+    },
+    "052": {
+      "tag": "frozen/contracts/052/2",
+      "commit": "fef3eba5e02d8b36c6f43edbb9ade1d06dc400dd",
+      "path": "contracts/052-karta-perenosimosti.md"
+    },
+    "053": {
+      "tag": "frozen/contracts/053/1",
+      "commit": "a10d19305d01f4cbc08e64aa2e0023c884c9a300",
+      "path": "contracts/053-snimki-standartov-i-gistov.md"
+    },
+    "054": {
+      "tag": "frozen/contracts/054/1",
+      "commit": "b78d81d5e560738b772f00b777d1058d44435b9e",
+      "path": "contracts/054-profil-dva-sloja-launcher-proekta.md"
+    },
+    "055": {
+      "tag": "frozen/contracts/055/1",
+      "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
+      "path": "contracts/055-izoljacija-sostojanija-po-projectid.md"
+    },
+    "056": {
+      "tag": "frozen/contracts/056/1",
+      "commit": "72a359d242cd0c1f376bc1b172d1c6d3bb7035aa",
+      "path": "contracts/056-dver-retake-ahead.md"
+    },
+    "057": {
+      "tag": "frozen/contracts/057/1",
+      "commit": "939dc641863cfa22298acfd4ca3fd084f72228a2",
+      "path": "contracts/057-batareja-054-chestnyj-izmeritel.md"
+    },
+    "058": {
+      "tag": "frozen/contracts/058/1",
+      "commit": "b92ca52a399932dff600cdc7bfbccef3ac0233e7",
+      "path": "contracts/058-sharing-agentdb-dev-zona.md"
+    },
+    "059": {
+      "tag": "frozen/contracts/059/1",
+      "commit": "1e5ee7a4ec3e849b0bd749d1c1375b83be164480",
+      "path": "contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md"
+    },
+    "060": {
+      "tag": "frozen/contracts/060/2",
+      "commit": "80b3bbbd51c9afeb6f4e584af84db292a245e872",
+      "path": "contracts/060-samodostatochnost-repo-mint-reestr-boli.md"
+    },
+    "061": {
+      "tag": "frozen/contracts/061/1",
+      "commit": "96b95041f3bc0ec90101118c662728e84842cb7a",
+      "path": "contracts/061-uchetnyj-marshrut.md"
+    },
+    "062": {
+      "tag": "frozen/contracts/062/1",
+      "commit": "09f66a12842a28e2fd5d9ae2867ecadd97b328c0",
+      "path": "contracts/062-atribucija-okna-potrebitelej.md"
+    },
+    "063": {
+      "tag": "frozen/contracts/063/1",
+      "commit": "10319877ce86e34f9c39eebbff41b14df7867b9b",
+      "path": "contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md"
+    },
+    "064": {
+      "tag": "frozen/contracts/064/1",
+      "commit": "3adf767fab9f18741c7ad0f7c094cb722e94c613",
+      "path": "contracts/064-raskrytie-home-rantajmom-proksi-ucheta.md"
+    },
+    "065": {
+      "tag": "frozen/contracts/065/1",
+      "commit": "2ddfd11d33f927f103f5189e91d2c7950d866cfb",
+      "path": "contracts/065-perenos-strok-sankeij-v-merge-lendy.md"
+    },
+    "066": {
+      "tag": "frozen/contracts/066/1",
+      "commit": "94e0ed55a426d9273d992101d16e6962c88e27b9",
+      "path": "contracts/066-extractpin-pochinka.md"
+    },
+    "067": {
+      "tag": "frozen/contracts/067/1",
+      "commit": "29aa3ec09b8fa2e2e1b866c04c0764d37f3f6437",
+      "path": "contracts/067-isolyacija-backend-auto.md"
+    },
+    "068": {
+      "tag": "frozen/contracts/068/1",
+      "commit": "cc4904ccf22fecd62e23d4f1827977fdf0fd0e84",
+      "path": "contracts/068-porjadok-pachki-i-mint-stroka.md"
+    },
+    "069": {
+      "tag": "frozen/contracts/069/1",
+      "commit": "3626145fd56f96b9531f3a40d90462dc9dca1b9c",
+      "path": "contracts/069-pr-marshrut-minimalnyj.md"
+    },
+    "070": {
+      "tag": "frozen/contracts/070/1",
+      "commit": "602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c",
+      "path": "contracts/070-github-chtenie-ro-token-v-sessiju.md"
+    },
+    "071": {
+      "tag": "frozen/contracts/071/3",
+      "commit": "5e541a6284f65cf50339640bef4622204b8dc3e5",
+      "path": "contracts/071-predpolet-gitw-push-main.md"
+    },
+    "072": {
+      "tag": "frozen/contracts/072/1",
+      "commit": "bdb9893e13b7821c8750627141f60bed4c63ebc3",
+      "path": "contracts/072-dver-perezapuska-sessii.md"
+    },
+    "073": {
+      "tag": "frozen/contracts/073/1",
+      "commit": "57c6cd757be9a99d8849d8bd1010e5decfb64b20",
+      "path": "contracts/073-get-zon-na-merge-head.md"
+    },
+    "074": {
+      "tag": "frozen/contracts/074/2",
+      "commit": "67f965fde0d47c50809424cfd53c954f3d15bb8c",
+      "path": "contracts/074-server-obvjazka-edinyy-istochnik.md"
+    },
+    "078": {
+      "tag": "frozen/contracts/078/1",
+      "commit": "e66f75b6c591a85714f50c87800e619f2bd18901",
+      "path": "contracts/078-limit-aktivnyh-kontraktov.md"
+    },
+    "079": {
+      "tag": "frozen/contracts/079/2",
+      "commit": "e1c20ff1179ac6f3beae6a3ef9079ae9dc5b2669",
+      "path": "contracts/079-pokrytie-invariantov-083-088-krasnymi-kletkami.md"
+    },
+    "080": {
+      "tag": "frozen/contracts/080/4",
+      "commit": "2d6deb6c9fd987c28cc4804dee13b2bba0ade265",
+      "path": "contracts/080-dver-bugfiks-perezapuska.md"
+    },
+    "081": {
+      "tag": "frozen/contracts/081/1",
+      "commit": "8329d85a6d1cfeed52c7a0ad706242a6c964d951",
+      "path": "contracts/081-obshchij-git-konfig-strazh.md"
+    },
+    "082": {
+      "tag": "frozen/contracts/082/2",
+      "commit": "46619bb025da6da5332b0244d6617fbcb095bf95",
+      "path": "contracts/082-per-kejsnyj-dedlajn-verify-antiplacebo.md"
+    },
+    "083": {
+      "tag": "frozen/contracts/083/3",
+      "commit": "70f8011dee645a86512448eabd8d2589cd5712ae",
+      "path": "contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md"
+    },
+    "084": {
+      "tag": "frozen/contracts/084/1",
+      "commit": "e64ad53076b9c045962ade01d3ecc80d54db1837",
+      "path": "contracts/084-reestr-plana.md"
+    },
+    "085": {
+      "tag": "frozen/contracts/085/3",
+      "commit": "9f76ecf0d0c851402bdd036f27cf41d2e8ac927b",
+      "path": "contracts/085-cikl-perezapuska-repo.md"
+    },
+    "086": {
+      "tag": "frozen/contracts/086/1",
+      "commit": "377d80998563962b312ad395d6bd418cc48b2223",
+      "path": "contracts/086-gejty-svedenija-integracii.md"
+    },
+    "087": {
+      "tag": "frozen/contracts/087/2",
+      "commit": "7c35e8b9ac2e9fb772d05a54fb07cbf06d6fd632",
+      "path": "contracts/087-ci-b-klassy-izmenenij-hesh-koda.md"
+    },
+    "088": {
+      "tag": "frozen/contracts/088/1",
+      "commit": "79f0756f981870abb9d554dc839145182b2b7de9",
+      "path": "contracts/088-v-polete-nichego-dver-i-ukazatel-handoff.md"
+    },
+    "090": {
+      "tag": "frozen/contracts/090/2",
+      "commit": "93c604d1f2fe2be8890bc6d408e9e55070e78de9",
+      "path": "contracts/090-fix-orch-peak-home-install-safe-dir.md"
+    },
+    "091": {
+      "tag": "frozen/contracts/091/1",
+      "commit": "4bee92474fcee3935973adfc39236e0d06c8fbac",
+      "path": "contracts/091-rotaciya-handoff.md"
+    },
+    "092": {
+      "tag": "frozen/contracts/092/1",
+      "commit": "b6daee0a0205d1e1008948e4332781dd9d10dd34",
+      "path": "contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md"
+    },
+    "093": {
+      "tag": "frozen/contracts/093/4",
+      "commit": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
+      "path": "contracts/093-granica-ispolneniya-i-postavka-ops.md"
+    },
+    "094": {
+      "tag": "frozen/contracts/094/2",
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
+      "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md"
+    },
+    "095": {
+      "tag": "frozen/contracts/095/1",
+      "commit": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+      "path": "contracts/095-profil-i-vhod-agenta-contextpack.md"
+    },
+    "097": {
+      "tag": "frozen/contracts/097/1",
+      "commit": "1447c86b30507d120c6d85c0f9691d4d4d07ccc9",
+      "path": "contracts/097-doverennaya-osnova-i-podgotovka-obekta.md"
+    },
+    "098": {
+      "tag": "frozen/contracts/098/1",
+      "commit": "ff51125845cc782964d18e7a40891c181f1f3f7d",
+      "path": "contracts/098-proizvodstvennye-dokazatelstva-do-publikacii.md"
+    },
+    "099": {
+      "tag": "frozen/contracts/099/1",
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "path": "contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md"
+    },
+    "100": {
+      "tag": "frozen/contracts/100/1",
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "path": "contracts/100-doverennye-isklyucheniya-main-ci.md"
+    },
+    "103": {
+      "tag": "frozen/contracts/103/1",
+      "commit": "28b26c64ae94dea8ab445c90b61634bde8334e15",
+      "path": "contracts/103-profilnye-puti-vmesto-harness-layout.md"
+    },
+    "104": {
+      "tag": "frozen/contracts/104/2",
+      "commit": "745d45f8941841964f69da375a73e9c867825d10",
+      "path": "contracts/104-uzkij-doverennyj-gejt-sudi.md"
+    },
+    "105": {
+      "tag": "frozen/contracts/105/1",
+      "commit": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e",
+      "path": "contracts/105-lanuncher-politika-proekta.md"
+    },
+    "106": {
+      "tag": "frozen/contracts/106/1",
+      "commit": "20fb53843bd467bd56f46ee9dd45315078fd669a",
+      "path": "contracts/106-cmp-bck-133-spec-5-8-4.md"
+    },
+    "107": {
+      "tag": "frozen/contracts/107/1",
+      "commit": "cd15c80761b44fe0ab513b5d1dd720718bcaf6dd",
+      "path": "contracts/107-cmp-mob-003-erstinformation.md"
+    },
+    "108": {
+      "tag": "frozen/contracts/108/1",
+      "commit": "596413745e76c948c25f1fd8c44ba6b263461029",
+      "path": "contracts/108-cmp-mob-004-start.md"
+    },
+    "109": {
+      "tag": "frozen/contracts/109/6",
+      "commit": "06b1424a5fc39af7a0d4dc77b1c3585a4e3bb506",
+      "path": "contracts/109-cmp-bck-004-stend-evidence.md"
+    },
+    "110": {
+      "tag": "frozen/contracts/110/1",
+      "commit": "201805d77fd61ff74e6efaecfcddf5a778e53e92",
+      "path": "contracts/110-done-volny.md"
+    },
+    "111": {
+      "tag": "frozen/contracts/111/5",
+      "commit": "bd4d74dfbcba6e82ed9ca157f3f08ed8faff9bb0",
+      "path": "contracts/111-cmp-mob-first-run.md"
+    },
+    "112": {
+      "tag": "frozen/contracts/112/2",
+      "commit": "24672c6adb0df52df18a4b2a808a12471de70d23",
+      "path": "contracts/112-podklyuchenie-proekta.md"
+    },
+    "113": {
+      "tag": "frozen/contracts/113/1",
+      "commit": "45c541701e6091c2f4a25d506daef5bb98558989",
+      "path": "contracts/113-bystryj-check-charter.md"
+    },
+    "114": {
+      "tag": "frozen/contracts/114/1",
+      "commit": "4d07f00035de7ef925a852f4138a69001abb0ef1",
+      "path": "contracts/114-vesa-lane-ci.md"
+    },
+    "115": {
+      "tag": "frozen/contracts/115/1",
+      "commit": "721c937aa0233c165de4992ccb6ad4ddadbed154",
+      "path": "contracts/115-standarty-bekenda-do-003.md"
+    },
+    "116": {
+      "tag": "frozen/contracts/116/4",
+      "commit": "82086d20a81f51086109dc16eb8e94afa96d75b1",
+      "path": "contracts/116-cmp-mob-005-mission.md"
+    },
+    "117": {
+      "tag": "frozen/contracts/117/5",
+      "commit": "754a30403dd601d53c04dbe3884d61d0b383eae7",
+      "path": "contracts/117-cmp-mob-vkhod-splash.md"
+    },
+    "118": {
+      "tag": "frozen/contracts/118/3",
+      "commit": "4def2fb29b95c42130c8dd58d74330ef5d149380",
+      "path": "contracts/118-erstinformation.md"
+    },
+    "119": {
+      "tag": "frozen/contracts/119/2",
+      "commit": "ecf5697932efb55f330f2a0c9310126e94e586ae",
+      "path": "contracts/119-import-315-additivnoe-sliyanie.md"
+    },
+    "120": {
+      "tag": "frozen/contracts/120/1",
+      "commit": "37280b8b2313f3ec31b09b5f79836497812e3425",
+      "path": "contracts/120-mobility-consumer-spec.md"
+    },
+    "121": {
+      "tag": "frozen/contracts/121/1",
+      "commit": "b16db831904dedac73097ce0a60ad7475156f0ee",
+      "path": "contracts/121-cmp-bck-003-yadro-bd.md"
+    },
+    "122": {
+      "tag": "frozen/contracts/122/7",
+      "commit": "824bdfb6e3cdfdb89f1f4736331814173a352ba1",
+      "path": "contracts/122-ci-proekta.md"
+    },
+    "123": {
+      "tag": "frozen/contracts/123/3",
+      "commit": "2fd679c3111605fdc6a87cc9f38246c3540db338",
+      "path": "contracts/123-mob-sverka-maketa.md"
+    },
+    "124": {
+      "tag": "frozen/contracts/124/2",
+      "commit": "df61cab2f3a321738b9c89a40cd78958aaf90e4b",
+      "path": "contracts/124-push-produkta.md"
+    },
+    "125": {
+      "tag": "frozen/contracts/125/1",
+      "commit": "8f5262686662fa8a2be8d74165f26ec2b4ecc01f",
+      "path": "contracts/125-sessii-proektov.md"
+    },
+    "127": {
+      "tag": "frozen/contracts/127/2",
+      "commit": "5d98a1cd745ce08eeb21b89f8e05750c4e769a0e",
+      "path": "contracts/127-back-http-chislo.md"
+    },
+    "128": {
+      "tag": "frozen/contracts/128/2",
+      "commit": "1935fb5c08cbff391ab46191254b398cf1a644a8",
+      "path": "contracts/128-wait-guard.md"
+    },
+    "129": {
+      "tag": "frozen/contracts/129/2",
+      "commit": "d21816fc33bd76c8a90b37e681d0045547544ca4",
+      "path": "contracts/129-fallback-subagent.md"
+    },
+    "130": {
+      "tag": "frozen/contracts/130/1",
+      "commit": "d21816fc33bd76c8a90b37e681d0045547544ca4",
+      "path": "contracts/130-teg-posle-teksta.md"
+    },
+    "131": {
+      "tag": "frozen/contracts/131/1",
+      "commit": "d21816fc33bd76c8a90b37e681d0045547544ca4",
+      "path": "contracts/131-poezd-bez-dogonyalok.md"
+    },
+    "132": {
+      "tag": "frozen/contracts/132/2",
+      "commit": "557f87d39ce09193a6e4a9315dc9b29f240cfcd9",
+      "path": "contracts/132-ekran-shablon.md"
+    },
+    "133": {
+      "tag": "frozen/contracts/133/2",
+      "commit": "da4c4dddb08d8f5ce4a432692fdb09cb68ed429e",
+      "path": "contracts/133-dovodka-ui.md"
+    },
+    "135": {
+      "tag": "frozen/contracts/135/1",
+      "commit": "ca277b3ac80c052bdb6b984953fa3ba23c64bab5",
+      "path": "contracts/135-first-run-ekran.md"
+    },
+    "136": {
+      "tag": "frozen/contracts/136/2",
+      "commit": "522f21ce9d6d34f6722adb5437497b6feeb74589",
+      "path": "contracts/136-dovodka-sessij-proektov.md"
+    },
+    "138": {
+      "tag": "frozen/contracts/138/1",
+      "commit": "da7029ead57b660316ae8c3020d9a759e06ec3e1",
+      "path": "contracts/138-start-ekran.md"
+    },
+    "139": {
+      "tag": "frozen/contracts/139/3",
+      "commit": "b90958b80bc3bcd4c54b04ef1b50e1d0dfe7fbab",
+      "path": "contracts/139-e2e-avtoperezapusk.md"
+    },
+    "140": {
+      "tag": "frozen/contracts/140/8",
+      "commit": "c1235af79345d0536b8b029e2554914d433dbdf1",
+      "path": "contracts/140-odin-agent-na-predmet.md"
+    },
+    "141": {
+      "tag": "frozen/contracts/141/3",
+      "commit": "c31903d0d774c9a8278f886c389a92e4385a0204",
+      "path": "contracts/141-obryv-adb-diagnostika.md"
+    },
+    "142": {
+      "tag": "frozen/contracts/142/4",
+      "commit": "c6cb8a082bd69a2955f08e67147d61619d38a8ad",
+      "path": "contracts/142-skaner-sekretov.md"
+    },
+    "143": {
+      "tag": "frozen/contracts/143/6",
+      "commit": "8c1360265adcba5def1af6bd6931993b356ab495",
+      "path": "contracts/143-mob-ci-razdelenie.md"
+    },
+    "145": {
+      "tag": "frozen/contracts/145/4",
+      "commit": "282bbcd0cb392893f0b1d7a74007775c8ba9a698",
+      "path": "contracts/145-faden-dvizok.md"
+    },
+    "146": {
+      "tag": "frozen/contracts/146/1",
+      "commit": "fbc23ab7e8aed5021c0ff2d633f5b2222dc4c17a",
+      "path": "contracts/146-shablon-dvizhenie.md"
+    },
+    "147": {
+      "tag": "frozen/contracts/147/6",
+      "commit": "a57ba33373638fc9eac54a33ac27f76b12136315",
+      "path": "contracts/147-gespraech-vhod-menu.md"
+    },
+    "148": {
+      "tag": "frozen/contracts/148/5",
+      "commit": "9dfeee43eaa74468ec8ab731f89f539504c7d1f4",
+      "path": "contracts/148-vkladki-tabov.md"
+    },
+    "149": {
+      "tag": "frozen/contracts/149/2",
+      "commit": "926028aa3a457b84707e998018f94c65555d79eb",
+      "path": "contracts/149-gespraech-tekst-chat.md"
+    },
+    "151": {
+      "tag": "frozen/contracts/151/1",
+      "commit": "7f3629b5f3fbdc9176dcfd969e4dfdddf9e46d7e",
+      "path": "contracts/151-gespraech-otdacha.md"
+    },
+    "153": {
+      "tag": "frozen/contracts/153/1",
+      "commit": "bda15e0ee2c2adcb3e26645d56860c1f13f8954e",
+      "path": "contracts/153-nul-v-puti-istochnika.md"
+    },
+    "154": {
+      "tag": "frozen/contracts/154/2",
+      "commit": "a4869ca8fe2833475f307625957050048e323241",
+      "path": "contracts/154-schet-vyzovov-kritika.md"
+    },
+    "157": {
+      "tag": "frozen/contracts/157/1",
+      "commit": "bb344b215f735411b41c350fd2f7f5dbdb15d15d",
+      "path": "contracts/157-spawn-guard-proektnye-sessii.md"
+    },
+    "158": {
+      "tag": "frozen/contracts/158/4",
+      "commit": "bcd5b796a1e9328ba9440b358ea1f7e0068d8fec",
+      "path": "contracts/158-ekrannyj-nabor.md"
+    },
+    "159": {
+      "tag": "frozen/contracts/159/2",
+      "commit": "1a67dfb285494b9748ae548dfa1fcf9de816f9ee",
+      "path": "contracts/159-pustoj-produkt-krasnyj.md"
+    },
+    "161": {
+      "tag": "frozen/contracts/161/1",
+      "commit": "6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0",
+      "path": "contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md"
+    },
+    "162": {
+      "tag": "frozen/contracts/162/3",
+      "commit": "82842c994397756459bbcd607b3007005d6b16ea",
+      "path": "contracts/162-standart-koda-mob.md"
+    },
+    "163": {
+      "tag": "frozen/contracts/163/1",
+      "commit": "81e8ff6333a4bca1767d0fe4057d0307d360d5bf",
+      "path": "contracts/163-revizija-ci-mob.md"
+    },
+    "166": {
+      "tag": "frozen/contracts/166/2",
+      "commit": "8cd1a1cd6e12ee6a35c64f2d4b1ce38894c07aae",
+      "path": "contracts/166-snyatie-ogranichitelya-modelej.md"
+    },
+    "167": {
+      "tag": "frozen/contracts/167/2",
+      "commit": "587b04f787339a52a51ccba31844812f853dd7b7",
+      "path": "contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md"
+    },
+    "168": {
+      "tag": "frozen/contracts/168/1",
+      "commit": "0c8abd952d27931e61cc4fcd2d22407b74df7f99",
+      "path": "contracts/168-izveshchenie-proektov-o-mekhanizmakh.md"
+    },
+    "169": {
+      "tag": "frozen/contracts/169/1",
+      "commit": "5d48155f2623b6f6cdc7b112fe42510c54f96b71",
+      "path": "contracts/169-model-trace-put-i-project-brief.md"
+    },
+    "170": {
+      "tag": "frozen/contracts/170/1",
+      "commit": "272e756d84ed6fe71b44d6f62682c2de5d4ea761",
+      "path": "contracts/170-arch-component-brief-vhod-zadanija.md"
+    },
+    "171": {
+      "tag": "frozen/contracts/171/3",
+      "commit": "56ddb28efb06e92f9f1ec77ecfef378d1de0580f",
+      "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md"
+    },
+    "172": {
+      "tag": "frozen/contracts/172/2",
+      "commit": "26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0",
+      "path": "contracts/172-predverie-sudejskoj-provodki.md"
+    },
+    "173": {
+      "tag": "frozen/contracts/173/1",
+      "commit": "06dd41c94bd423d79ea0c1c4339c446f092baf4b",
+      "path": "contracts/173-normalizaciya-imyon-modelej-sudi.md"
+    },
+    "174": {
+      "tag": "frozen/contracts/174/1",
+      "commit": "8ce8808a5f16ac1e0b47b87c04d72bfb58e0c898",
+      "path": "contracts/174-models-actual-session.md"
+    },
+    "175": {
+      "tag": "frozen/contracts/175/3",
+      "commit": "0698aa18a5c70bd28380c1c99af6bd9dc2dec340",
+      "path": "contracts/175-tablo-bez-demo.md"
+    },
+    "177": {
+      "tag": "frozen/contracts/177/1",
+      "commit": "3260ccdd6d45fd9270a3e51821268fa37468c8ab",
+      "path": "contracts/177-zones-proektnyj-reestr.md"
+    },
+    "178": {
+      "tag": "frozen/contracts/178/1",
+      "commit": "715dd615ee768d28ab695095da22ab6318c31ba5",
+      "path": "contracts/178-sigpipe-check-consumers.md"
+    },
+    "180": {
+      "tag": "frozen/contracts/180/1",
+      "commit": "ac7bedcfd8bfe66c7cd670ffab53b8c7fb7df2e5",
+      "path": "contracts/180-verdict-sessii-profil.md"
+    },
+    "181": {
+      "tag": "frozen/contracts/181/1",
+      "commit": "ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7",
+      "path": "contracts/181-remont-dverej-sdachi-done.md"
+    },
+    "182": {
+      "tag": "frozen/contracts/182/2",
+      "commit": "d7b18b463e77c5bb8c09ef31e4b613cc56b652ce",
+      "path": "contracts/182-plan-posle-perezapuska.md"
+    },
+    "184": {
+      "tag": "frozen/contracts/184/1",
+      "commit": "c3812a6e1534d2755635a9823cfc4584a6945202",
+      "path": "contracts/184-vneshnyaya-zamena-podkljucheniya-proekta.md"
+    },
+    "185": {
+      "tag": "frozen/contracts/185/1",
+      "commit": "b95f2abf671e7bb5c1a34a1edc83d143f80d366d",
+      "path": "contracts/185-pre-judge-proektnyj-rezhim.md"
+    },
+    "186": {
+      "tag": "frozen/contracts/186/2",
+      "commit": "1b515ada88cdc7330b5be4c2b6fdf49829e90156",
+      "path": "contracts/186-hranitel-arhitektury.md"
+    },
+    "188": {
+      "tag": "frozen/contracts/188/2",
+      "commit": "857d7b11dd443303441cf06fd6f773b9594372a1",
+      "path": "contracts/188-roli-po-arhitekture.md"
+    },
+    "189": {
+      "tag": "frozen/contracts/189/1",
+      "commit": "b8d02f4997956bd75ecf70c9f5af1dc4fabfc278",
+      "path": "contracts/189-standartnye-validatory-i-kanon.md"
+    },
+    "190": {
+      "tag": "frozen/contracts/190/1",
+      "commit": "b25edae81b4de1936f3c7f90717d7ea0f653f979",
+      "path": "contracts/190-zamer-svyazki.md"
+    },
+    "191": {
+      "tag": "frozen/contracts/191/1",
+      "commit": "c3f1335a7ea99872b43705a778e67d5a6b736b6e",
+      "path": "contracts/191-forma-do-kritika.md"
+    },
+    "192": {
+      "tag": "frozen/contracts/192/1",
+      "commit": "2209698f861714e562afcbd793d2688de51d1861",
+      "path": "contracts/192-normy-roley-svyazki.md"
+    },
+    "193": {
+      "tag": "frozen/contracts/193/3",
+      "commit": "f059ac84873eec9580359912978fa5792b349994",
+      "path": "contracts/193-svyazka-sdatochnyj-list.md"
+    },
+    "195": {
+      "tag": "frozen/contracts/195/1",
+      "commit": "464e9e4d8514dc50626c531d37b68049b812da51",
+      "path": "contracts/195-potrebiteli-116-okno-pr-sliyanij.md"
+    },
+    "196": {
+      "tag": "frozen/contracts/196/1",
+      "commit": "c0ec72e343fdbfdefadb3a8b9614966aaf619999",
+      "path": "contracts/196-lokalnye-artefakty-ci-stanciya.md"
+    },
+    "197": {
+      "tag": "frozen/contracts/197/4",
+      "commit": "d0ca56b83355128028c78b29b705c15d397ee93e",
+      "path": "contracts/197-mob-ci-artefakty-lokalno.md"
+    },
+    "198": {
+      "tag": "frozen/contracts/198/1",
+      "commit": "c2d63cb9f78f48c311d190b3fdcb7af8598c20bb",
+      "path": "contracts/198-modeli-tolko-v-reestre.md"
+    },
+    "199": {
+      "tag": "frozen/contracts/199/1",
+      "commit": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb",
+      "path": "contracts/199-sol-v-izolyacii.md"
+    },
+    "200": {
+      "tag": "frozen/contracts/200/1",
+      "commit": "97eb6ed852f408136e95c6a7929ae9c28567dfb1",
+      "path": "contracts/200-okno-zamorozki-check-contract-frozen.md"
+    },
+    "201": {
+      "tag": "frozen/contracts/201/2",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/201-done-dver-soderzhatelnaja-sverka.md"
+    },
+    "203": {
+      "tag": "frozen/contracts/203/1",
+      "commit": "28e47b0e1d97b50ce326614b69923bb3b4563591",
+      "path": "contracts/203-dver-brifa-arhitektury.md"
+    },
+    "204": {
+      "tag": "frozen/contracts/204/1",
+      "commit": "fd294feda1b08c36d08f90dd3b2d50e3f083d445",
+      "path": "contracts/204-karta-vyzova-po-faze.md"
+    },
+    "205": {
+      "tag": "frozen/contracts/205/1",
+      "commit": "1873075ec47cd79a03634ca0aa4af7e78215940b",
+      "path": "contracts/205-provodka-gate-profilja.md"
+    },
+    "206": {
+      "tag": "frozen/contracts/206/1",
+      "commit": "6e82cf0560b5f2a61da356903edb407be90b1259",
+      "path": "contracts/206-sreda-sudji.md"
+    },
+    "207": {
+      "tag": "frozen/contracts/207/1",
+      "commit": "f3693b9d9e59ad1bbabb17ae1b36bd85d26446d7",
+      "path": "contracts/207-check-zones-incr-odin-sud-okna.md"
+    },
+    "208": {
+      "tag": "frozen/contracts/208/1",
+      "commit": "03ffef9eacf1ce17482cd1448d18e410e02eb02b",
+      "path": "contracts/208-zamok-object-predok.md"
+    },
+    "209": {
+      "tag": "frozen/contracts/209/1",
+      "commit": "71cf86c6fb6ae5420e04296b355b651ae3a266fb",
+      "path": "contracts/209-zasev-trassy-proekta.md"
+    },
+    "210": {
+      "tag": "frozen/contracts/210/1",
+      "commit": "95aeaf386ec9b28022139d4f2ca893526cac4a25",
+      "path": "contracts/210-charter-tekst-do-tega.md"
+    },
+    "211": {
+      "tag": "frozen/contracts/211/1",
+      "commit": "22ecc955c7aecca3fcd26700c6bc3299dcb881c3",
+      "path": "contracts/211-d52-bootstrap-sudej.md"
+    },
+    "212": {
+      "tag": "frozen/contracts/212/1",
+      "commit": "0868aacc6dba067025f8481083c0f76c80ad4772",
+      "path": "contracts/212-replace-posle-lenda.md"
+    },
+    "215": {
+      "tag": "frozen/contracts/215/2",
+      "commit": "7719e51c01837082dcf17d1681abb78de18b1c2a",
+      "path": "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md"
+    },
+    "217": {
+      "tag": "frozen/contracts/217/2",
+      "commit": "71a4796f83236014d2261dce93bbdcb5967be018",
+      "path": "contracts/217-incr-pustoe-okno.md"
+    },
+    "218": {
+      "tag": "frozen/contracts/218/1",
+      "commit": "b3333704e7c704176b56ba2fb19f082796b1d763",
+      "path": "contracts/218-okno-frozen-v-pr.md"
+    },
+    "219": {
+      "tag": "frozen/contracts/219/1",
+      "commit": "37c1b897ef229cac61f1cf50697ae923a860f78b",
+      "path": "contracts/219-uchetnye-puti-ci-klass.md"
+    },
+    "221": {
+      "tag": "frozen/contracts/221/1",
+      "commit": "67288e882139c2bf261ea593d903578d664f7792",
+      "path": "contracts/221-mint-line-proekt.md"
+    },
+    "222": {
+      "tag": "frozen/contracts/222/1",
+      "commit": "244370cb4fd21c849bbf0396561b83cb931e73c4",
+      "path": "contracts/222-sudja-ljubaja-model.md"
+    },
+    "223": {
+      "tag": "frozen/contracts/223/1",
+      "commit": "59719f4043d2eb6a11d9151bb65b98251669acc4",
+      "path": "contracts/223-arch-ci-review.md"
+    },
+    "224": {
+      "tag": "frozen/contracts/224/2",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/224-svezhest-verdikta-done.md"
+    },
+    "226": {
+      "tag": "frozen/contracts/226/2",
+      "commit": "c3a4c81fd00025c25462145dfc53791bc5f4cab6",
+      "path": "contracts/226-arch-door-profile-key.md"
+    },
+    "227": {
+      "tag": "frozen/contracts/227/2",
+      "commit": "058b6ff63c38fd9210e758b38fb1d4b4251f98e8",
+      "path": "contracts/227-sh5f-zashivki-otchet.md"
+    },
+    "228": {
+      "tag": "frozen/contracts/228/2",
+      "commit": "f59eb0fb06ef9db67e16167963c65e5521bb850f",
+      "path": "contracts/228-sh3-owner-overrides.md"
+    },
+    "229": {
+      "tag": "frozen/contracts/229/3",
+      "commit": "cf7ed42d118ba4eec7d6edce620faf7c1e15ed7b",
+      "path": "contracts/229-g1-g9-judges-policy.md"
+    },
+    "231": {
+      "tag": "frozen/contracts/231/1",
+      "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+      "path": "contracts/231-sovmestimost-doski-224.md"
+    },
+    "232": {
+      "tag": "frozen/contracts/232/1",
+      "commit": "27bdfae85bbac91feb8beebd8e1ab967a3c28c02",
+      "path": "contracts/232-gramm-karta-krome.md"
+    },
+    "233": {
+      "tag": "frozen/contracts/233/1",
+      "commit": "970ad18afeea4825d7abc20309f6634fda2b8e7b",
+      "path": "contracts/233-zamok-verdikt-impl-v.md"
+    },
+    "234": {
+      "tag": "frozen/contracts/234/2",
+      "commit": "75c9538a29ddd23e68e765f60cf90196e223bba6",
+      "path": "contracts/234-vynos-zashityh-znachenij.md"
+    },
+    "235": {
+      "tag": "frozen/contracts/235/2",
+      "commit": "9153833f537a600600c6f6c030f6822013c81717",
+      "path": "contracts/235-zakryt-spawn.md"
+    },
+    "236": {
+      "tag": "frozen/contracts/236/1",
+      "commit": "db33fc6393b1fc4d46f14b156f8418dd562188a6",
+      "path": "contracts/236-okna-istorii.md"
+    },
+    "237": {
+      "tag": "frozen/contracts/237/1",
+      "commit": "273e418bf94db5cb02c653696316b0fa224e9c4d",
+      "path": "contracts/237-krasnyj-main.md"
+    },
+    "238": {
+      "tag": "frozen/contracts/238/1",
+      "commit": "3c3ac240eab294896d12ffa9c64293983ca45807",
+      "path": "contracts/238-land-generated.md"
+    },
+    "239": {
+      "tag": "frozen/contracts/239/1",
+      "commit": "de3359ba620caab751c9cf0c7e917d086b642e64",
+      "path": "contracts/239-kesh-karty-sudit.md"
+    },
+    "241": {
+      "tag": "frozen/contracts/241/1",
+      "commit": "0dcbf9d5f7d47bb3f897732d98d640fa1c50e0c9",
+      "path": "contracts/241-sh7-b-check-zones-istorija.md"
+    },
+    "242": {
+      "tag": "frozen/contracts/242/1",
+      "commit": "c34eb94d4ac2a8173f3a2365c6b466a2ec00066f",
+      "path": "contracts/242-sh7-a-check-staged-vetka.md"
+    },
+    "243": {
+      "tag": "frozen/contracts/243/1",
+      "commit": "c791773bc0d4dcaf33d9b11e142b45ce5c62a4bb",
+      "path": "contracts/243-sh5a-ci-required-checks.md"
+    },
+    "244": {
+      "tag": "frozen/contracts/244/1",
+      "commit": "c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50",
+      "path": "contracts/244-shm1-model-ne-zapiraet-start.md"
+    },
+    "245": {
+      "tag": "frozen/contracts/245/1",
+      "commit": "e9577715afca6a364a4876ad37339041dce274c4",
+      "path": "contracts/245-odin-klass-dyry-sessii.md"
+    },
+    "991": {
+      "tag": "frozen/contracts/991/3",
+      "commit": "801b9e16a2dc243a49625960dda3b2d0aeb23ab3",
+      "path": "contracts/991-complior-repeticiya-p107-p111.md"
+    },
+    "992": {
+      "tag": "frozen/contracts/992/2",
+      "commit": "aff50503e90a44bcd308e357595da1f1e07fde86",
+      "path": "contracts/992-oshibka-eto-otkaz.md"
+    },
+    "993": {
+      "tag": "frozen/contracts/993/1",
+      "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
+      "path": "contracts/993-cmp-bck-121-validator-5-8-3.md"
+    },
+    "994": {
+      "tag": "frozen/contracts/994/1",
+      "commit": "1fe7d8f1fe449aa340a89a196322bc6ac9028b59",
+      "path": "contracts/994-provodka-vneshnij-ci-guard.md"
+    },
+    "995": {
+      "tag": "frozen/contracts/995/5",
+      "commit": "ffbbc99e7fc4d6bbd390d585585d7933547508f9",
+      "path": "contracts/995-cmp-mob-001-android-pilot.md"
+    },
+    "996": {
+      "tag": "frozen/contracts/996/2",
+      "commit": "d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8",
+      "path": "contracts/996-rezhim-proekta-polnyj-cikl.md"
+    },
+    "997": {
+      "tag": "frozen/contracts/997/1",
+      "commit": "d67c32a458956539d8672234f9394721384de04c",
+      "path": "contracts/997-orch-loop-metka-perezapuska.md"
+    },
+    "998": {
+      "tag": "frozen/contracts/998/1",
+      "commit": "c609c2ef5bc46497973402d49b0fbe0f959c802a",
+      "path": "contracts/998-pravila-modelei.md"
+    },
+    "999": {
+      "tag": "frozen/contracts/999/2",
+      "commit": "51b9141956766f63125baba897407421714db924",
+      "path": "contracts/999-cmp-mob-002-navigatsiya.md"
+    }
+  },
+  "files": {
+    "scripts/check_architecture_contract.sh": "58b76d0885bb681cc3d9fe4fbbf0943e75f25561c0262f699bed6a0698a22a95",
+    "scripts/make_task.sh": "3a7135d4a438b17972041e24080673b25b10a38a1cf1cac507ed4954bc7d57f6",
+    "scripts/lib_owner.sh": "edea88d55ec94d108fce145f3654b01224b753d3078008c12836457415f8bd5c",
+    "registry/owner-overrides.tsv": "0897fd35a7ef9fb2d80922ccfeed4d53f997b5d23a679aace1cf74a7dd72c4c7"
+  }
+}
