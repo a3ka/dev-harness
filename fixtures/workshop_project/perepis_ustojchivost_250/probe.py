@@ -9,15 +9,20 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import types
 import build
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CELLS = ('clean', 'new-unrelated', 'new-overlap-missing', 'new-overlap-declared',
          'declaration-comment', 'declaration-other-path', 'old-deleted', 'old-rewritten',
-         'own-later', 'future-pair', 'honest-write', 'frozen-block-changed')
+         'own-later', 'future-pair', 'honest-write', 'frozen-block-changed',
+         'author-with-space', 'author-with-space-declared',
+         'author-unicode', 'author-unicode-declared',
+         'multi-path-unicode', 'multi-path-unicode-declared')
+GRAMMAR_NEGATIVE = {'author-with-space', 'author-unicode', 'multi-path-unicode'}
 NEGATIVE = {'new-overlap-missing', 'declaration-comment', 'declaration-other-path',
-            'old-deleted', 'old-rewritten', 'frozen-block-changed'}
+            'old-deleted', 'old-rewritten', 'frozen-block-changed'} | GRAMMAR_NEGATIVE
 
 
 def run(argv, cwd):
@@ -45,9 +50,9 @@ def put(root, path, text):
     dest.write_text(text)
 
 
-def freeze(root, number, version, zone, declaration=''):
+def freeze(root, number, version, zone, declaration='', author='implementer'):
     path = 'contracts/' + number + ('-zakryt-spawn.md' if number == '235' else '-world.md')
-    body = '# Controlled contract ' + number + '\nЗОНА implementer: ' + zone + '\n' + declaration + '\n'
+    body = '# Controlled contract ' + number + '\nЗОНА ' + author + ': ' + zone + '\n' + declaration + '\n'
     if number == '235':
         body += '<!-- BEGIN FROZEN CENSUS -->\nhistorical canonical block\n<!-- END FROZEN CENSUS -->\n'
     put(root, path, body)
@@ -91,6 +96,15 @@ def cell(source, name):
             elif name == 'declaration-other-path':
                 declaration = correct.replace(zone, zone + '.other')
             freeze(root, '812', '1', zone, declaration)
+        elif name.startswith(('author-', 'multi-path-')):
+            author = 'Alex Smith' if name.startswith('author-with-space') else 'Алексей Smith.👩'
+            if name.startswith('multi-path-'):
+                zone += '/раздел.λ'
+            declaration = ('ПЕРЕСЕЧЕНИЕ ' + author + ': ' + zone
+                           + ' — 235 только новый предмет; остальное неизменно')
+            paths = 'scripts/сосед.sh ' + zone if name.startswith('multi-path-') else zone
+            freeze(root, '812', '1', paths,
+                   declaration if name.endswith('-declared') else '', author)
         if name in ('own-later', 'future-pair'):
             git(root, 'commit', '--allow-empty', '-qm', 'later own version')
             git(root, 'tag', 'frozen/contracts/235/9')
@@ -121,6 +135,9 @@ def cell(source, name):
                 raise RuntimeError('SUBJECT_TOOL_FAILURE ' + stderr)
         channels = (result.stdout == (b'' if expected_rc else expected_stdout)
                     and (bool(stderr) if expected_rc else stderr == ''))
+        if name in GRAMMAR_NEGATIVE:
+            channels = channels and stderr.splitlines()[-1:] == [
+                'AssertionError: NEW_INTERSECTION_MISSING frozen/contracts/812/1 ' + zone]
         ok = result.returncode == expected_rc and channels and before == after
         return ok, {'cell': name, 'expected': expected_rc, 'rc': result.returncode,
                     'stdout': result.stdout.decode(), 'stderr': stderr, 'unchanged': before == after}
@@ -141,6 +158,23 @@ def baseline():
     return result.stdout.decode()
 
 
+def reproduce_author():
+    """Replay the critic's conformant input against the named old and new models."""
+    previous = '56e33d8206b413c0963a3e7d79436bf941cfe7ad'
+    path = str(HERE.relative_to(ROOT) / 'build.py')
+    result = run(['git', '-C', ROOT, 'show', previous + ':' + path], ROOT)
+    if result.returncode:
+        raise RuntimeError('PRIOR_MODEL_MISSING ' + result.stderr.decode())
+    old = types.ModuleType('prior_model_250')
+    exec(compile(result.stdout.decode(), previous + ':' + path, 'exec'), old.__dict__)
+    before_ok, before = cell(old.model(baseline()), 'author-with-space')
+    after_ok, after = cell(build.model(baseline()), 'author-with-space')
+    print('BEFORE', json.dumps(before, ensure_ascii=False))
+    print('AFTER', json.dumps(after, ensure_ascii=False))
+    return int(not (not before_ok and before['rc'] == 0 and before['unchanged']
+                    and after_ok and after['rc'] == 1))
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -149,8 +183,11 @@ def main():
     mode.add_argument('--stabs', action='store_true')
     mode.add_argument('--catalog', action='store_true')
     mode.add_argument('--sintaksis', action='store_true')
+    mode.add_argument('--repro-author', action='store_true')
     parser.add_argument('--case', choices=CELLS)
     args = parser.parse_args()
+    if args.repro_author:
+        return reproduce_author()
     if args.catalog:
         print('CELLS', len(CELLS), 'STABS', len(build.LINKS))
         for name in CELLS:
