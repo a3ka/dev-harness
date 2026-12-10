@@ -37,6 +37,16 @@ import re
 import subprocess
 import sys
 
+try:
+    from judges_repair import classify
+except ModuleNotFoundError as error:
+    if error.name != 'judges_repair':
+        raise
+    # Установка без helper 246 (частичная копия scripts/): прежний режим —
+    # исключение не выдаётся и не удостоверяется, дверь работает как до 246.
+    def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
+        return 'ordinary'
+
 INSTALL = Path(__file__).resolve().parents[1]
 ROLES = ('critic', 'adversary', 'reviewer', 'arbiter')
 JUDGE_ROLES = ('critic', 'adversary', 'reviewer')
@@ -203,6 +213,19 @@ def technical_grant(args, states):
     return granted
 
 
+def spent_by_repair(args, state):
+    """Удостоверенный повтор исправления доказанного дефекта (246) в истории.
+
+    Неудостоверенная строка допуска исключения не даёт: такой круг остаётся
+    обычным и расходует бюджет (fail-closed, без второго журнала).
+    """
+    try:
+        return classify(args.repo, args.role, state.get('object'), args.subject,
+                        args.repo_id) == 'repair'
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError):
+        return False
+
+
 def accounting(args):
     """Учётная точка: технические исходы (Г-3) и содержательный предел (Г-4).
 
@@ -211,8 +234,19 @@ def accounting(args):
       ARBITRATION_REQUIRED / BUDGET_EXHAUSTED — технический предел исчерпан
         и адресный технический допуск (229 v3) не подтверждён;
       WARNING <диагностика> — содержательный предел превышен (предупреждение);
+      repair               — удостоверенный повтор исправления доказанного дефекта
+        (246): содержательный предел не применяется и не расходуется;
+      JUDGES_REPAIR_INVALID <причина> — явная неконформная строка допуска 246:
+        единственный статус без записи в учёт (дверь отказывает до START);
       retry                — пределы не тронуты.
     """
+    # 246: классификация повтора исправления доказанного дефекта идёт ДО
+    # политики; неконформная строка допуска — отказ без записи в журнал.
+    try:
+        repair_kind = classify(args.repo, args.role, args.object, args.subject, args.repo_id)
+    except ValueError as error:
+        print('JUDGES_REPAIR_INVALID ' + str(error))
+        return 0
     value = policy(Path(args.repo))
     if value is None:
         print('legacy')
@@ -234,13 +268,26 @@ def accounting(args):
             return 0
     # Содержательный предел — по repoId/subjectId/роли, НЕ по сессии и НЕ по
     # OBJECT: смена OBJECT не обнуляет счёт. Открытый содержательный START на
-    # точке заморозки (freeze) входит в факт.
+    # точке заморозки (freeze) входит в факт. Завершённый удостоверенный повтор
+    # исправления доказанного дефекта (246) в факт НЕ входит: история остаётся
+    # в журнале, бюджет нового поиска он не расходует.
     phase = rounds(Path(args.ledger), args.repo_id, args.subject, args.role, None)
-    substantive = sum(s['state'] == 'verdikt_zakommiten' for s in phase)
-    if args.phase == 'freeze':
-        substantive += sum(s['state'] == 'open' for s in phase)
+
+    def fact(rows):
+        counted = sum(s['state'] == 'verdikt_zakommiten' for s in rows)
+        if args.phase == 'freeze':
+            counted += sum(s['state'] == 'open' for s in rows)
+        return counted
+
     limit = value.get(args.role + 'Calls')
-    if limit is not None and substantive + (args.phase == 'spawn') > limit:
+    over = limit is not None and repair_kind != 'repair'
+    substantive = fact(phase)
+    # Фильтр 246 только УМЕНЬШАЕТ факт, поэтому ниже предела он результата не
+    # меняет: удостоверение истории запрашивается лишь при превышении.
+    if over and substantive + (args.phase == 'spawn') > limit:
+        phase = [s for s in phase if not spent_by_repair(args, s)]
+        substantive = fact(phase)
+    if over and substantive + (args.phase == 'spawn') > limit:
         action = 'ARBITRATION_REQUIRED'
         record = {'t': 'JUDGES_POLICY_WARNING', 'repoId': args.repo_id,
                   'subjectId': args.subject, 'rol': args.role, 'object': args.object,
@@ -252,7 +299,7 @@ def accounting(args):
         print('ПРЕДУПРЕЖДЕНИЕ: ' + message, file=sys.stderr)
         print('WARNING ' + message)
     else:
-        print('retry')
+        print('repair' if repair_kind == 'repair' else 'retry')
     return 0
 
 

@@ -1578,10 +1578,14 @@ EOF
       retry_status="$(python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" accounting \
         --repo "$REPO" --ledger "$LEDGER" --repo-id "$REPO_ID" --subject "$sv" --role "$rol" --object "$obj")" || {
           mutexi_snyat_vse; otp BITYJ_VHOD 'judges.policy accounting unavailable'; }
-      if [ "$retry_status" = ARBITRATION_REQUIRED ] || [ "$retry_status" = BUDGET_EXHAUSTED ]; then
-        mutexi_snyat_vse
-        otp OBJECT_UZHE_SUZHEN "$retry_status repo=$REPO_ID subject=$sv role=$rol object=$obj"
-      fi
+      case "$retry_status" in
+        ARBITRATION_REQUIRED|BUDGET_EXHAUSTED|JUDGES_REPAIR_INVALID*)
+          # 246: неконформная строка допуска — именованный отказ ДО START, без
+          # записи в учёт; удостоверенный повтор (`repair`) идёт обычным путём.
+          mutexi_snyat_vse
+          otp OBJECT_UZHE_SUZHEN "$retry_status repo=$REPO_ID subject=$sv role=$rol object=$obj"
+          ;;
+      esac
     fi
     # [D11 uzhe-suzhen] повторный круг ТОЙ ЖЕ РОЛИ на ТОМ ЖЕ OBJECT (208):
     # допуск ТОЛЬКО по записанной в учёте санкции SANKCIJA (полный адрес:
