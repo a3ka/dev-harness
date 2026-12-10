@@ -2,9 +2,9 @@
 
 Исправительная пачка по слову владельца R-0849 (m4563). Production scripts/config/registry в этой пачке не меняются. Полные stdout/stderr/rc последовательных команд сохраняет verify.py в evidence-core.txt и evidence-sdacha.txt. Чистое окружение: PATH, LANG=C.UTF-8, pinned shellcheck, отдельные HOME/TMPDIR под `<cwd>/tmp/`, SDACHA_TIMEOUT_SEK=1800 и SDACHA_BUDZHET_SEK=2700 — штатный интерфейс 193 И3.
 
-Двери и ожидаемые rc — ниже. Честная модель, адресные стабы, immutable census, production с ожидаемым rc 1, consumer и grammar проверяются последовательно в core, затем полный лист в sdacha. Наследственные предупреждения BASE SC2034/SC2295/SC1010 отмечены только в reference; PROFILE_NAME/импорт 041 имеют точечные shellcheck-аннотации для внешней библиотеки.
+Двери и ожидаемые rc — ниже. Честная модель, адресные стабы, immutable census, production после ленда с ожидаемым rc 0, consumer и grammar проверяются последовательно в core, затем полный лист в sdacha. Наследственные предупреждения BASE SC2034/SC2295/SC1010 отмечены только в reference; PROFILE_NAME/импорт 041 имеют точечные shellcheck-аннотации для внешней библиотеки.
 
-Core исправления: model rc 0 (CELLS 43 FAILURES 0), stabs rc 0 (STABS 17 LINKS 20 ZHIVYH 0), census rc 0 (FROZEN 223 SOURCES 135 INTERSECTIONS 331 MISSING 0 EXTRA 0), production rc 1 с RED_CELLS ровно hit,crlf,equivalent-json,long-owner,future-installation-tags. Catalog, syntax/self-application, check_spec_ready и check_provodka --grammar — rc 0. Сырые трубы — evidence-core.txt.
+Исторический core исправления (до ленда реализации): model rc 0 (CELLS 43 FAILURES 0), stabs rc 0 (STABS 17 LINKS 20 ZHIVYH 0), census rc 0 (FROZEN 223 SOURCES 135 INTERSECTIONS 331 MISSING 0 EXTRA 0), production rc 1 с RED_CELLS ровно hit,crlf,equivalent-json,long-owner,future-installation-tags. Catalog, syntax/self-application, check_spec_ready и check_provodka --grammar — rc 0. Сырые трубы — evidence-core.txt.
 
 BASE модели и все sha256 носителей — source.json; build.py содержит единственный каталог адресных мутаций и связей, stabs.tsv — его побайтная проекция. Носители рендерятся в память и пишутся только в одноразовую installation с собственной .git; копий production-скрипта в семействе нет. Дельта к BASE не является инструкцией откатить более свежий production.
 
@@ -19,7 +19,7 @@ Census: context.json фиксирует высшие frozen в момент ав
 - Catalog · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --stabs · 0 · 0
-- ProductionBefore · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --repo . · 1 · 1
+- ProductionAfter · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --repo . · 0 · 0
 - Syntax · bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh --sintaksis · 0 · 0
 - Hygiene041 · bash fixtures/workshop_project/done_perenos_248/hygiene.sh · 0 · 0
 - Context · fixtures/workshop_project/done_perenos_248/context.py · 0 · 0
