@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 """250 reference overlay; never applied to the candidate tree."""
+import inspect
 from pathlib import Path
 
 BASE = 'e2c879d7be04b0bb5cc00b1826d6c96df8c4884a'
 SUBJECT = 'fixtures/workshop_project/zakryt_spawn_235/context.py'
 LINKS = {'always-green': ('new-overlap-missing', 'clean'),
          'ignore-new': ('new-overlap-missing', 'clean'),
-         'count-only': ('old-rewritten', 'clean')}
+         'count-only': ('old-rewritten', 'clean'),
+         'author-token-only': ('author-with-space', 'author-with-space-declared')}
+
+
+def zone_rows(text):
+    """Existing census split-at-first-colon grammar; retain the literal author."""
+    for line in text.splitlines():
+        if not line.startswith('ЗОНА '):
+            continue
+        role, delimiter, body = line[len('ЗОНА '):].partition(':')
+        if not delimiter or not role.strip() or '\t' in role:
+            raise ValueError('INVALID_ZONE_AUTHOR ' + line)
+        for path in body.split():
+            yield role, path, line
 
 TAIL = r'''
 # Explicit snapshot of ref identities; live additions are checked forward.
@@ -36,15 +50,14 @@ def verify(snapshot, live, records, rows):
                  if re.fullmatch('contracts/' + number + r'-[^/]+\.md', p)]
         assert len(paths) == 1, 'FROZEN_CONTRACT_AMBIGUOUS ' + tag
         text = g('show', tag + '^{commit}:' + paths[0])
-        for role, body in re.findall(r'^ЗОНА ([A-Za-z0-9_-]+): (.+)$', text, re.M):
+        for role, path, _ in zone_rows(text):
             if role in ('critic', 'adversary', 'reviewer', 'arbiter'):
                 continue
-            for path in body.split():
-                if any(overlaps(path, own) for owner, own_paths in ZONES.items()
-                       if owner not in ('critic', 'adversary', 'reviewer', 'arbiter')
-                       for own in own_paths):
-                    pattern = r'^ПЕРЕСЕЧЕНИЕ ' + re.escape(role + ': ' + path) + r' — 235 [^\r\n]+$'
-                    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path
+            if any(overlaps(path, own) for owner, own_paths in ZONES.items()
+                   if owner not in ('critic', 'adversary', 'reviewer', 'arbiter')
+                   for own in own_paths):
+                pattern = r'^ПЕРЕСЕЧЕНИЕ ' + re.escape(role + ': ' + path) + r' — 235 [^\r\n]+$'
+                assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path
 
 
 if __name__ == '__main__':
@@ -83,6 +96,26 @@ def model(source, mutant=None):
     source = replace(source, 'def census():', 'def census(tags=None):')
     source = replace(source, "for tag in g('tag', '-l', 'frozen/contracts/*/*').splitlines():",
                      "for tag in (g('tag', '-l', 'frozen/contracts/*/*').splitlines() if tags is None else tags):")
+    source = replace(source, 'def census(tags=None):',
+                     inspect.getsource(zone_rows) + '\n\ndef census(tags=None):')
+    source = replace(source, """            for line in text.splitlines():
+                if not line.startswith('ЗОНА '): continue
+                for old in line.split(':', 1)[1].split():
+                    for role, news in ZONES.items():
+                        # Verdict directories are shared append-only channels, not foreign files.
+                        if role in ('critic', 'adversary', 'reviewer', 'arbiter'): continue
+                        for new in news:
+                            if overlaps(new, old):
+                                intersections.add((role, new, n))
+                                matched.append(line)""",
+                     """            for _, old, line in zone_rows(text):
+                for role, news in ZONES.items():
+                    # Verdict directories are shared append-only channels, not foreign files.
+                    if role in ('critic', 'adversary', 'reviewer', 'arbiter'): continue
+                    for new in news:
+                        if overlaps(new, old):
+                            intersections.add((role, new, n))
+                            matched.append(line)""")
     source = source.split("if __name__ == '__main__':", 1)[0] + TAIL
     if mutant == 'always-green':
         source = replace(source, '        verify(snapshot, live, records, rows)', '        pass')
@@ -91,6 +124,11 @@ def model(source, mutant=None):
     elif mutant == 'count-only':
         source = replace(source, '        verify(snapshot, live, records, rows)',
                          "        assert len(snapshot) == len(live), 'TAG_COUNT_CHANGED'")
+    elif mutant == 'author-token-only':
+        source = replace(source, '        for role, path, _ in zone_rows(text):',
+                         """        for role, path in ((role, path)
+                           for role, body in re.findall(r'^ЗОНА ([A-Za-z0-9_-]+): (.+)$', text, re.M)
+                           for path in body.split()):""")
     elif mutant is not None:
         raise RuntimeError('UNKNOWN_MUTANT ' + mutant)
     compile(source, str(Path(SUBJECT)), 'exec')

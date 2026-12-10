@@ -15,7 +15,13 @@
     "own-later",
     "future-pair",
     "honest-write",
-    "frozen-block-changed"
+    "frozen-block-changed",
+    "author-with-space",
+    "author-with-space-declared",
+    "author-unicode",
+    "author-unicode-declared",
+    "multi-path-unicode",
+    "multi-path-unicode-declared"
   ],
   "links": {
     "always-green": [
@@ -29,6 +35,10 @@
     "count-only": [
       "old-rewritten",
       "clean"
+    ],
+    "author-token-only": [
+      "author-with-space",
+      "author-with-space-declared"
     ]
   }
 }

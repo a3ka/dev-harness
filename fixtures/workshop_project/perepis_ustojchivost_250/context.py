@@ -22,8 +22,8 @@ def git(*args):
 
 
 def zones(text):
-    return {(role, path) for role, body in re.findall(r'^ЗОНА ([A-Za-z0-9_-]+): (.*)$', text, re.M)
-            for path in body.split() if not path.startswith('verdicts/')}
+    return {(role, path) for role, path, _ in build.zone_rows(text)
+            if not path.startswith('verdicts/')}
 
 
 def overlap(a, b):

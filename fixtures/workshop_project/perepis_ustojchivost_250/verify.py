@@ -25,7 +25,8 @@ def main():
            'PYTHONDONTWRITEBYTECODE': '1',
            'VALIDATE_STD_SHELLCHECK': '/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
            'SDACHA_TIMEOUT_SEK': '1800', 'SDACHA_BUDZHET_SEK': '2700'}
-    commands = [(B + ['--model'], 0), (B + ['--stabs'], 0), (B + ['--repo', '.'], 1),
+    commands = [(B + ['--repro-author'], 0),
+                (B + ['--model'], 0), (B + ['--stabs'], 0), (B + ['--repo', '.'], 1),
                 (B + ['--catalog'], 0), (B + ['--sintaksis'], 0),
                 (['python3', '-B', str(HERE / 'context.py')], 0),
                 (['bash', 'scripts/check_spec_ready.sh', '.', C], 0),
