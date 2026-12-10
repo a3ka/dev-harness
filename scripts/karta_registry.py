@@ -60,7 +60,7 @@ def git(root, *args):
     p = subprocess.run(['git', '-C', root, *args], capture_output=True)
     if p.returncode:
         fail('blob unavailable')
-    return p.stdout.decode()
+    return p.stdout
 
 
 def pairs(items):
@@ -116,7 +116,23 @@ def main():
         body = raw.decode()
     else:
         blob = sys.argv[2]
-        body = git(root, 'cat-file', '-p', blob)
+        raw = git(root, 'cat-file', '-p', blob)
+        try:
+            body = raw.decode('utf-8')
+        except UnicodeDecodeError as error:
+            if len(sys.argv) != 6 or sys.argv[3] != '--historical':
+                raise
+            commit, path = sys.argv[4:6]
+            # Never tolerate any blob still present in the current critic tree.
+            entries = subprocess.run(['git', '-C', root, 'ls-tree', '-r', 'HEAD', '--',
+                                      'verdicts/critic/'], capture_output=True, check=True).stdout
+            if any(row.split(b'\t', 1)[0].split()[-1].decode() == blob
+                   for row in entries.splitlines()):
+                raise
+            print('ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ' + json.dumps(
+                {'commit': commit, 'path': path, 'blob': blob, 'reason': 'blob не UTF-8: ' + str(error)},
+                ensure_ascii=False, separators=(',', ':')), file=sys.stderr)
+            return 3
     if not POLICY.exists():
         print(body, end='')
         return 0
