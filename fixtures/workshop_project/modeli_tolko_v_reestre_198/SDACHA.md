@@ -32,6 +32,37 @@ c_door_verdict_foreign_fb (probe.py:629 v3 — выбор «чужой» из pr
 Вес 0 до первого замера окна (локальный замер полного прогона ~6 мин;
 тяжёлый lane, последовательный). Замер ci-zamery — за оркестратором.
 
+Запуск листа (штатные швы 193 И3):
+`SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700 bash scripts/check_sdacha.sh "$PWD" contracts/198-modeli-tolko-v-reestre.md --run`.
+Матрица сохраняет все перестановки и клетки; прямое воспроизведение
+2026-12-10 заняло 317,49 с, поэтому умолчание 300 с не подходит.
+
+К-01 Crit198b: при HOME/TMPDIR внутри копии клетка 186 `no_git` удаляла
+собственную `.git`, после чего Git находил `.git` внешнего checkout:
+вместо инфраструктурного rc 2 получался rc 1 CHECKOUT_NOT_AT_PR_HEAD.
+С родительским env и тем же внутренним TMPDIR отказ сохраняется:
+причина — граница Git-discovery, не HOME, LANG или git-конфиг.
+Матрица теперь помещает временные миры под свой канонический scratch и
+передаёт его Git через GIT_CEILING_DIRECTORIES. Контроль — существующие
+клетки `no_git` (rc 2) и `l1_merge` (rc 0); батарея 186 не меняется.
+Все записи остаются внутри копии; внешний TMPDIR не используется.
+
+Повтор 2026-12-10, последовательно, `env -i` с PATH станции,
+HOME=`$PWD/tmp/h`, TMPDIR=`$PWD/tmp/t`, LANG=C.UTF-8 и
+VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck:
+матрица → `MATRIX_WORLDS=4 MATRIX_RUNS=20 FAILURES=0`, rc 0 (237,77 с);
+`--model` → `CELLS=30 FAILURES=0`, rc 0;
+`--stabs` → `STABS=18 CAUGHT=18`, rc 0;
+`--repo .` → `REPO_CELLS=12 FAILURES=0`, rc 0.
+`bash -n` и shellcheck матрицы, check_spec_ready (включая census),
+check_provodka --grammar → каждый rc 0. Лист с указанными швами →
+`СДАЧА: лист зелёный (двери=6 карта=17/17 дельта=5)`, rc 0 (838,13 с).
+Адресный контроль `door_probe.py --model` с внутренним TMPDIR:
+родительский env без ceiling → rc 1 (`no_git` красна);
+чистый env с ceiling → rc 0 (`no_git` rc 2, `l1_merge` rc 0).
+
+
+
 ## Двери
 
 - Model · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model · 0 · 0
@@ -63,6 +94,7 @@ c_door_verdict_foreign_fb (probe.py:629 v3 — выбор «чужой» из pr
 
 ## Дельта
 
+- К-01 · канон/инструмент · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/matrix_reestra_198.sh · 0 · 0
 - К-08 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs · 0 · 0
 - К-09 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model · 0 · 0
 - К-14 · клетка · bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs · 0 · 0

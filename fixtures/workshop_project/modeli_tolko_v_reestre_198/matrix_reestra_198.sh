@@ -34,6 +34,12 @@ root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel) || exit 2
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/matrix198-XXXXXX") || exit 2
 trap 'rm -rf "$scratch"' EXIT
 
+# Все временные миры — под собственной границей Git-discovery. Без неё
+# клетка 186 no_git после удаления .git находит репозиторий судьи, если
+# его TMPDIR лежит внутри checkout. Собственные .git соседних миров видны.
+scratch=$(cd "$scratch" && pwd -P) || exit 2
+export TMPDIR="$scratch" GIT_CEILING_DIRECTORIES="$scratch"
+
 # ── перестановка реестра мира: семейства позиционно, без литералов ──────────
 permute() { # $1 = мир, $2 = имя перестановки
   python3 - "$1" "$2" <<'PYEOF'
