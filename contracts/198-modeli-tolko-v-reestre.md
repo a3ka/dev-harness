@@ -446,6 +446,9 @@ python) ДО вызова субъекта; значения миров — toy-
   door_stale_primary, gen_fallback_chain (одно семейство — N/A-реестр, не
   IndexError) и в repo_door_judges (чужая — из реестра, проверка не
   выпадает молча на реестре с одним семейством у судей).
+  Сам барьер сохраняет N/A с причиной и счётчиком на односемейном входе
+  как при alias, так и при эквивалентном literal; при наличии чужой модели
+  остаётся различающим, а эквивалентная запись назначения не меняет результат.
 - Правило; перестановка реестра критика (toy-реплика owner-PR #1000) без
   правки кода: НОВАЯ модель проходит дверь rc 0 (door_swap_green), СТАРАЯ
   отказывает rc 1 (door_stale_primary — краснота двусторонняя, не «любая
@@ -539,32 +542,25 @@ Crit198V2 блок (2), арбитраж 198-1 РЕШЕНИЕ 1): перечис
 НЕ разрешают альтернативный источник: обязательства Р2/Р3
 «ожидание/модель — только от резолвера» категоричны.
 
-Команды приёмки (rc; v3 — 2026-11-16/17, правка R-0841 — 2026-12-09,
-перемерены на живом дереве ветки wip/198/architect-a, HEAD 3feb00011):
-- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model` → `CELLS=30 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0 (реализация в main; новые клетки R-0841 зелёны)
-- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs` → `STABS=18 CAUGHT=18` rc 0 (новый стаб decoy_door_verdict_foreign_ok пойман клеткой door_verdict_foreign_fallback)
-- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --repo .` → `REPO_CELLS=12 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0
-- красное ДО правки R-0841 (воспроизведение отказа, одноразовая копия
-  реестра, все судьи → @glm): `--model` умирает трейсбеком
-  `IndexError: list index out of range` в c_door_verdict_foreign_fb
-  (probe.py, выбор «чужой» из primary судей `[...][0]`), до этого ложная
-  краснота door_spawn_foreign_refused «нет чужой модели»; после правки тот
-  же мир → `CELLS=30 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0.
+Команды приёмки (2026-12-10, ремонт Crit198d; чистый env с HOME/TMPDIR
+внутри копии, неизменные Р1–Р4):
+- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --model` → `CELLS=32 FAILURES=0` + строка `NA-РЕЕСТР=0`, rc 0.
+- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --stabs` → `STABS=21 CAUGHT=21`, rc 0 (живых 0; привязки — только STAB_BIND).
+- `bash fixtures/workshop_project/modeli_tolko_v_reestre_198/red_modeli_reestra_198.sh --repo .` → `REPO_CELLS=12 FAILURES=0` + строка `NA-РЕЕСТР=0`, rc 0.
+- Та же команда `--model` на конформном односемейном реестре (все тиры
+  model/fallback указывают на оставшееся семейство) → `CELLS=32 FAILURES=0`,
+  именованные N/A с причинами и `NA-РЕЕСТР=8`, rc 0; на эквивалентном
+  literal вместо alias критика в исходном реестре → `CELLS=32 FAILURES=0`,
+  `NA-РЕЕСТР=0`, rc 0. Ложное красное и молчаливое зелёное различаются
+  адресными исполняемыми предъявлениями батареи.
 
 замер: `ls -d fixtures/workshop_project/modeli_tolko_v_reestre_198/* | wc -l` = 5 census fixtures/workshop_project/modeli_tolko_v_reestre_198/*
-замер: `ls fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_* | wc -l` = 19 census fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_*
-привязки STAB_BIND: `grep -c "^    ('decoy_" fixtures/workshop_project/modeli_tolko_v_reestre_198/probe.py` = 18 (19-й файл — компонент двойника decoy_registry_lookup_helper.sh, ставится инсталлером decoy_door_helper_fallback.sh, отдельной привязки не требует: его дефект наблюдается через дверь)
+замер: `ls fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_* | wc -l` = 22 census fixtures/workshop_project/modeli_tolko_v_reestre_198/stabs/decoy_*
+привязки STAB_BIND: `grep -c "^    ('decoy_" fixtures/workshop_project/modeli_tolko_v_reestre_198/probe.py` = 21 (один дополнительный файл — компонент двойника, отдельной привязки не требует).
 
-Счёты по выводу команд (2026-12-09, живое дерево, правка R-0841): `--model`
-→ `CELLS=30 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0; `--stabs` → `STABS=18 CAUGHT=18`
-rc 0; `--repo .` → `REPO_CELLS=12 FAILURES=0` + строка `NA-РЕЕСТР=0` rc 0; матрица →
-`MATRIX_WORLDS=4 MATRIX_RUNS=20 FAILURES=0` rc 0; клеток-функций в
-probe.py `grep -c '^@cell('` = 30 (мир-клетки, из них новые R-0841:
-door_foreign_from_registry, door_foreign_na_named), записей REPO_CELLS
-`grep -c "^    ('repo_" …/probe.py` = 12; прежние счёты v3 (красные до
-реализации: `CELLS=28 FAILURES=27`, `REPO_CELLS=12 FAILURES=23`) —
-вердикты Crit198V1/V2, мутации MU-1/MU-2/MU-4/MU-5 и их замеры
-неизменны.
+Счёты сверены с AST и деревом: `grep -c '^@cell('` в probe.py = 32
+(мир-клетки); `grep -c "^    ('repo_" …/probe.py` = 12.
+Матрица сохраняет итог `MATRIX_WORLDS=4 MATRIX_RUNS=20 FAILURES=0`, rc 0.
 
 Демаркация конформности (019): конформный вход — реестр живой грамматики
 (семейство → непустой «провайдер/id»; тир: model «@семейство»|литерал,
