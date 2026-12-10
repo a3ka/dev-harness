@@ -44,18 +44,18 @@ tools:
 # ── modelRoles: СГЕНЕРИРОВАНО из config/agent_models.json — правь только там ──
 modelRoles:
   default: "anthropic/claude-sonnet-5-5"  # фолбек: zai/glm-5.3
-  vision: "minimax/MiniMax-M3"  # фолбек: anthropic/claude-opus-5-5
+  vision: "minimax/MiniMax-M3"  # фолбек: openai-codex/gpt-6.1-sol
   task: "minimax/MiniMax-M3"
   task-glm: "zai/glm-5.3"  # фолбек: anthropic/claude-sonnet-5-5
   smol: "minimax/MiniMax-M2.5-lightning"
-  slow: "zai/glm-5.3"  # фолбек: anthropic/claude-opus-5-5
-  advisor: "anthropic/claude-opus-5-5"  # фолбек: zai/glm-5.3
-  apex-sol: "zai/glm-5.3"  # фолбек: anthropic/claude-opus-5-5
-  audit: "anthropic/claude-opus-5-5"  # фолбек: zai/glm-5.3
-  plan: "anthropic/claude-opus-5-5"  # фолбек: zai/glm-5.3
-  consultant: "zai/glm-5.3"  # фолбек: anthropic/claude-opus-5-5
+  slow: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
+  advisor: "openai-codex/gpt-6.1-terra"  # фолбек: zai/glm-5.3
+  apex-sol: "openai-codex/gpt-6.1-terra"  # фолбек: zai/glm-5.3
+  audit: "anthropic/claude-opus-5-5"  # фолбек: openai-codex/gpt-6.1-sol
+  plan: "openai-codex/gpt-6-astra"  # фолбек: anthropic/claude-fable-5-2
+  consultant: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
   steward: "anthropic/claude-haiku-4-5"  # фолбек: openai-codex/gpt-6-luna
-  steward-arch: "zai/glm-5.3"  # фолбек: anthropic/claude-opus-5-5
+  steward-arch: "openai-codex/gpt-6.1-sol"  # фолбек: zai/glm-5.3
 # ── /modelRoles ──
 
 # ── Изоляция спавна субагентов (контракт 067: backend auto, шаг А контракта 012) ─
@@ -125,13 +125,13 @@ retry:
   # ── fallbackChains: СГЕНЕРИРОВАНО из config/agent_models.json (fallback + autoFallback) — правь только там ──
   fallbackChains:
     default: ["zai/glm-5.3"]
-    vision: ["anthropic/claude-opus-5-5"]
+    vision: ["openai-codex/gpt-6.1-sol"]
     task-glm: ["anthropic/claude-sonnet-5-5"]
-    slow: ["anthropic/claude-opus-5-5"]
+    slow: ["zai/glm-5.3"]
     advisor: ["zai/glm-5.3"]
-    apex-sol: ["anthropic/claude-opus-5-5"]
-    audit: ["zai/glm-5.3"]
-    plan: ["zai/glm-5.3"]
-    consultant: ["anthropic/claude-opus-5-5"]
-    steward-arch: ["anthropic/claude-opus-5-5"]
+    apex-sol: ["zai/glm-5.3"]
+    audit: ["openai-codex/gpt-6.1-sol"]
+    plan: ["anthropic/claude-fable-5-2"]
+    consultant: ["zai/glm-5.3"]
+    steward-arch: ["zai/glm-5.3"]
   # ── /fallbackChains ──
