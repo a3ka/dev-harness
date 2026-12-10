@@ -1,0 +1,34 @@
+{
+  "base": "e2c879d7be04b0bb5cc00b1826d6c96df8c4884a",
+  "path": "fixtures/workshop_project/zakryt_spawn_235/context.py",
+  "blob": "ea564980864a2922fff178ae43eb7728bc31215d",
+  "sha256": "749ef0ca98d7018af677d377f15dc7cdb41f4b051e4711bdde712bcf4c45365e",
+  "cells": [
+    "clean",
+    "new-unrelated",
+    "new-overlap-missing",
+    "new-overlap-declared",
+    "declaration-comment",
+    "declaration-other-path",
+    "old-deleted",
+    "old-rewritten",
+    "own-later",
+    "future-pair",
+    "honest-write",
+    "frozen-block-changed"
+  ],
+  "links": {
+    "always-green": [
+      "new-overlap-missing",
+      "clean"
+    ],
+    "ignore-new": [
+      "new-overlap-missing",
+      "clean"
+    ],
+    "count-only": [
+      "old-rewritten",
+      "clean"
+    ]
+  }
+}
