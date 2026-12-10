@@ -4,3 +4,4 @@
 7b3a5ddfdca2b7be905e6ae262e9960fd89191ac	R-0830	Complior-back .harness/contracts/106-ha108b-deadline-mail.md (accept Critic106C вызов 3 на OBJECT 83b13020e32974749ebe267521ffa26e3a1264fb; +api.loader, +5 строк ОПЕРАЦИЯ)
 2bbc375f2aa83b36b4291e8ce8f60685fe058643	R-0862	Complior-back .harness/contracts/106-ha108b-deadline-mail.md v2 (wip/106/architect 870bd060; +documents.coordinator, +api.identity по R-0862)
 8d4e683452d81d0eb13b2d8569b9e8feea51074b	R-0862	Complior-back .harness/contracts/106-ha108b-deadline-mail.md v2.2 (wip/106/architect 315a2dbe; к 2bbc375f только шапка, строка ~131 приёмки, запись v2.2 истории — сверено консультантом)
+71cf0152d463f1ef51919e5af29ec632693ea006	R-0862	Complior-back .harness/contracts/106-ha108b-deadline-mail.md v2.3 (wip/106/architect d54af549; к 8d4e6834 только строка ПЕРЕСЕЧЕНИЕ под 255 и запись v2.3 — сверено консультантом)
