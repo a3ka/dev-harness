@@ -1,0 +1,126 @@
+{
+  "base": "36a332a5e023bdf70f4a74a91fe99f2dc699d341",
+  "schema_sha256": "2b41bfdc81a9208a3d83ec21c1027aedd18c6fd7830887734b1c0b7b3b698c36",
+  "carriers": {
+    "model": "30f8fe4295cf1b300fbfaa5b11a00653a1b3a44ee508feb0b5364f269b6fc5f6",
+    "absent": "8bc3052316bf5877dc191bd7522bd7432a4d4dbc8901c077f02d2ecd20af9773",
+    "prefix-blob": "d649c1924498e62311150da752c2c77d12b75791fe663ff574273c9a621bedda",
+    "substring-blob": "551df622ad1e931d3ad06ec59e8379b01e7e3951969df7a59933cfc5a2b69e7f",
+    "from-ignored": "abc9cfac7be0da2f90ed5d55abd3e1657af800d59bb553f228e324c8d6bf899b",
+    "to-ignored": "99b5c8ccb2d7c68514c8b7c09c518244fc8b7fd45c9ed7b16c771cb007c31beb",
+    "prefix-from": "e5d76bb9694121b45f03906137248efc6ba8cabc07174424a88f4f83f255505a",
+    "prefix-to": "325137e763b4241e203342b069b1f9c33944c5b3e9a359cff224601927eba062",
+    "case-insensitive": "037e23649d5d1ba962dd74e044d1008b84fd91248bccaa3384ab2e9b60e76666",
+    "schema-skipped": "37a6a0edb7070899c540dee9086ba9499a231ed0a146899b2b689eee1e876e7f",
+    "worktree": "a027a13f08f085dac707aa50d393635ee401d09c19579b899cd72a79ed648cbe",
+    "subject-head": "3e8842be5a611a504ccaddc653fcabe8425209719bbe09681ccfd4188ee1af4b",
+    "installation-head": "9786f3ebd5b9317a64fdfd959fd0a73a4b4ec4e98ed7b0b2e294e3eb7e7a9801",
+    "duplicate-allowed": "9aee46bc284dd36637a7b47719ae655ebf500833631710f2a5015a29399218b0",
+    "last-key-wins": "11ad8858ce39df622833b0f0208729ab5a11bf507da409a8e8a83d25cf167975",
+    "reverse": "93b2c468870973e6c90089c3c08e5b7c08fefbf6101f7e9b798272e71b882bfa",
+    "reviewer-blob": "31e3590842912b21debaae92e86bdf428e4a482a00a78a1b2fa36c0cb6cb860f",
+    "no-evidence": "70cc4d42a615ae6d4fe27b25b8ac3a8a01889149666a5ce227bb390d5da95cc6"
+  },
+  "links": [
+    {
+      "stab": "absent",
+      "case": "hit",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "prefix-blob",
+      "case": "prefix-blob",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "substring-blob",
+      "case": "substring-blob",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "from-ignored",
+      "case": "wrong-from",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "to-ignored",
+      "case": "wrong-to",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "prefix-from",
+      "case": "prefix-from",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "prefix-to",
+      "case": "prefix-to",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "case-insensitive",
+      "case": "uppercase-blob",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "schema-skipped",
+      "case": "bad-owner",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "schema-skipped",
+      "case": "owner-newline",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "schema-skipped",
+      "case": "extra-role",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "worktree",
+      "case": "installation-worktree",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "subject-head",
+      "case": "subject-head",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "installation-head",
+      "case": "installation-head",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "duplicate-allowed",
+      "case": "duplicate-target",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "duplicate-allowed",
+      "case": "duplicate-identical",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "last-key-wins",
+      "case": "duplicate-json-key",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "reverse",
+      "case": "reverse-record",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "reviewer-blob",
+      "case": "reviewer-record",
+      "neighbor": "same-object"
+    },
+    {
+      "stab": "no-evidence",
+      "case": "hit",
+      "neighbor": "same-object"
+    }
+  ]
+}
