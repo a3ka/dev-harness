@@ -390,6 +390,11 @@ B = bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_predupre
 - guard=fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh
 ПРОВОДКА-ЭНФОРСМЕНТ: обработка диагностического канала существующим consumer; новой поведенческой нормы роли нет, исполняемая приёмка подключается orchestrator после реализации.
 
+## Предпосылки
+
+ПРЕДПОСЫЛКИ:
+- setting Git, bash, Python3/jsonschema и pinned shellcheck установки; новых secrets/variables/environments/settings GitHub нет. omp и сеть не требуются. Production 249 для сквозного ленда, строка плана и слово владельца на указанную frozen-границу до freeze.
+
 ## Модель угроз
 
 - ЗАЩИЩАЕТ: warning исторического пропуска не превращается в отказ или молчание; настоящее ненулевое завершение не получает амнистию; холодный/тёплый пути различают ошибку и историческую карту, чужие блоки сохраняются. Источник входа — измеренный Б2 и поддерживаемые ответы процесса карты.
