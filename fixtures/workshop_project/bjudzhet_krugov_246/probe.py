@@ -16,7 +16,15 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 spec = importlib.util.spec_from_file_location('policy229', ROOT / 'fixtures/workshop_project/judges_policy_229/probe.py')
 jp = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(jp)
+# The borrowed probe imports its own sibling build module. Keep that import
+# separate from this family's already-loaded build, even as 229 gains exports.
+family_build = sys.modules.pop('build')
+family_path = sys.path[:]
+try:
+    spec.loader.exec_module(jp)
+finally:
+    sys.modules['build'] = family_build
+    sys.path[:] = family_path
 CASES = tuple('account-' + role + '-' + mode for role in ('critic', 'adversary', 'reviewer')
               for mode in ('repair', 'ordinary')) + (
     'account-history', 'account-freeze', 'lock-repair', 'lock-same-object', 'lock-invalid', 'helper-valid', 'helper-invalid',
