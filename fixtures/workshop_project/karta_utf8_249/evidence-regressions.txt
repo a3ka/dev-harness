@@ -1,0 +1,66 @@
+$ bash fixtures/workshop_project/normy_roley_svyazki_192/red_normy_roley_svyazki_192.sh --repo .
+RC 0 EXPECTED 0
+STDOUT
+GREEN critic/karta
+GREEN critic/delta
+GREEN critic/granica
+GREEN architect/sdacha
+GREEN architect/sposoby
+GREEN architect/delta
+GREEN architect/format
+GREEN architect/rashod
+GREEN orchestrator/spawn
+GREEN arbiter/granica
+GREEN adversary/ostatok
+GREEN reviewer/ostatok
+GREEN critic/klass-к-01
+GREEN critic/klass-к-02
+GREEN critic/klass-к-03
+GREEN critic/klass-к-04
+GREEN critic/klass-к-05
+GREEN critic/klass-к-06
+GREEN critic/klass-к-07
+GREEN critic/klass-к-08
+GREEN critic/klass-к-09
+GREEN critic/klass-к-10
+GREEN critic/klass-к-11
+GREEN critic/klass-к-12
+GREEN critic/klass-к-13
+GREEN critic/klass-к-14
+GREEN critic/klass-к-15
+GREEN critic/klass-к-16
+GREEN critic/klass-к-17
+GREEN critic-sol/svyazka
+GREEN istochnik/edinstvennyj
+GREEN critic/kap-tri
+GREEN critic/kap-arbitrazh
+GREEN critic/kap-uzkij
+GREEN critic/kap-soglasen
+GREEN critic/net-pyati
+GREEN critic/net-soglasiya
+GREEN critic/net-isprav
+GREEN critic/net-nazvannogo
+GREEN architect/starshij-poryadok
+GREEN orchestrator/starshij-poryadok
+GREEN arbiter/starshij-poryadok
+GREEN adversary/starshij-poryadok
+GREEN reviewer/starshij-poryadok
+GREEN critic-sol/starshij-poryadok
+GREEN repo/agents-parity
+CELLS=46 GREEN=46
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo .
+RC 0 EXPECTED 0
+STDOUT
+KLETKI 136 KRASNYH 0
+
+STDERR
+
+$ bash fixtures/workshop_project/klass_nahodki_171/red_klass_nahodki_171.sh --repo .
+RC 0 EXPECTED 0
+STDOUT
+KLETKI=71 ZELENYE=71 KRASNYE=0
+
+STDERR
