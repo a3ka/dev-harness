@@ -641,3 +641,240 @@ rc=1, before leaf commands; stderr verbatim:
 ОТКАЗ: предыдущий вердикт не закоммичен (AGENTS п.9): verdicts/critic/contracts-229-v3.md
 The assigned base 9ccb0e68a lacks the correcting critic verdict. Read-only inspection found it on origin/wip/229/critic at d4158348da0425aeb8aa7a4d9e59a83242c6b1ac (critic author; only verdicts/critic/contracts-229-v3.md).
 Main was asked to authorize integration of that out-of-zone prerequisite, or a gate on a disposable verification clone. No checker predicate or SDACHA previous-verdict field was weakened.
+
+## 246 architect-fix: regenerate 229 carriers
+
+COMMAND=python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/judges_policy_229/build.py
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=0
+STDOUT:
+CARRIERS 71 STABS 56 LINKS 77
+
+STDERR:
+
+
+246 architect-fix: fixture Г-4 equals build246.G4_NEW and production config byte-for-byte; exact role line present.
+
+## 246 architect-fix: G4 honest model
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --model --case norm-Г-4-orchestrator
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=0
+STDOUT:
+KLETKI 162 STABY 56 SVJAZI 77
+norm-Г-4-orchestrator ok
+KLETKI 1 KRASNYH 0
+
+STDERR:
+
+
+## 246 architect-fix: G4 origin/main negative control
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t/g4-before-q6a7wswa --case norm-Г-4-orchestrator
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=1
+STDOUT:
+KLETKI 162 STABY 56 SVJAZI 77
+norm-Г-4-orchestrator KRASNO NORM_DELIVERY_MISSING roles/orchestrator.md
+KLETKI 1 KRASNYH 1
+
+STDERR:
+
+
+## 246 architect-fix: G4 delivery mutation
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t/g4-stab-a7nhjd4w --case norm-Г-4-orchestrator
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=1
+STDOUT:
+KLETKI 162 STABY 56 SVJAZI 77
+norm-Г-4-orchestrator KRASNO NORM_DELIVERY_MISSING roles/orchestrator.md
+KLETKI 1 KRASNYH 1
+
+STDERR:
+
+
+## 246 architect-fix: Production 229 with implementation overlay
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/judges_policy_229/red_judges_policy_229.sh --repo .
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=0
+STDOUT:
+KLETKI 162 STABY 56 SVJAZI 77
+env-release ok
+env-no-evidence ok
+court-release ok
+env-not-adversary ok
+env-retry ok
+second-retry ok
+environment-cap ok
+interruption-cap ok
+foreign-scope ok
+reused-holder ok
+policy-invalid ok
+policy-limit-effect ok
+policy-stop-action ok
+policy-null ok
+policy-boolean ok
+policy-array ok
+policy-incomplete ok
+policy-string ok
+policy-unknown-field ok
+policy-boolean-count ok
+policy-negative-count ok
+policy-critic-limit-zero ok
+policy-critic-limit-negative ok
+policy-critic-limit-boolean ok
+policy-critic-limit-string ok
+policy-critic-limit-fraction ok
+policy-critic-limit-null ok
+policy-adversary-limit-zero ok
+policy-adversary-limit-negative ok
+policy-adversary-limit-boolean ok
+policy-adversary-limit-string ok
+policy-adversary-limit-fraction ok
+policy-adversary-limit-null ok
+policy-reviewer-limit-zero ok
+policy-reviewer-limit-negative ok
+policy-reviewer-limit-boolean ok
+policy-reviewer-limit-string ok
+policy-reviewer-limit-fraction ok
+policy-reviewer-limit-null ok
+policy-exhaustion-unknown ok
+policy-exhaustion-empty ok
+policy-exhaustion-null ok
+policy-exhaustion-number ok
+policy-exhaustion-upper-stop ok
+policy-exhaustion-mixed-arbiter ok
+policy-exhaustion-spaces ok
+policy-exhaustion-padded ok
+setup-hook ok
+setup-hook-fails ok
+setup-hook-missing ok
+setup-hook-not-executable ok
+setup-wrong-object ok
+setup-wrong-branch ok
+policy-absent ok
+policy-causal ok
+policy-layer ok
+phase-critic-stop-one ok
+phase-critic-stop-below ok
+phase-critic-stop-at ok
+phase-critic-stop-above ok
+phase-critic-stop-interruption ok
+phase-critic-stop-environment ok
+phase-critic-stop-other-role ok
+phase-critic-stop-other-object ok
+phase-critic-stop-unsanctioned ok
+phase-critic-arbiter-one ok
+phase-critic-arbiter-below ok
+phase-critic-arbiter-at ok
+phase-critic-arbiter-above ok
+phase-critic-arbiter-interruption ok
+phase-critic-arbiter-environment ok
+phase-critic-arbiter-other-role ok
+phase-critic-arbiter-other-object ok
+phase-critic-arbiter-unsanctioned ok
+phase-adversary-stop-one ok
+phase-adversary-stop-below ok
+phase-adversary-stop-at ok
+phase-adversary-stop-above ok
+phase-adversary-stop-interruption ok
+phase-adversary-stop-environment ok
+phase-adversary-stop-other-role ok
+phase-adversary-stop-other-object ok
+phase-adversary-stop-unsanctioned ok
+phase-adversary-arbiter-one ok
+phase-adversary-arbiter-below ok
+phase-adversary-arbiter-at ok
+phase-adversary-arbiter-above ok
+phase-adversary-arbiter-interruption ok
+phase-adversary-arbiter-environment ok
+phase-adversary-arbiter-other-role ok
+phase-adversary-arbiter-other-object ok
+phase-adversary-arbiter-unsanctioned ok
+phase-reviewer-stop-one ok
+phase-reviewer-stop-below ok
+phase-reviewer-stop-at ok
+phase-reviewer-stop-above ok
+phase-reviewer-stop-interruption ok
+phase-reviewer-stop-environment ok
+phase-reviewer-stop-other-role ok
+phase-reviewer-stop-other-object ok
+phase-reviewer-stop-unsanctioned ok
+phase-reviewer-arbiter-one ok
+phase-reviewer-arbiter-below ok
+phase-reviewer-arbiter-at ok
+phase-reviewer-arbiter-above ok
+phase-reviewer-arbiter-interruption ok
+phase-reviewer-arbiter-environment ok
+phase-reviewer-arbiter-other-role ok
+phase-reviewer-arbiter-other-object ok
+phase-reviewer-arbiter-unsanctioned ok
+grammar-AGENT_NET ok
+grammar-IMJA_NET ok
+grammar-SUBJECT_NET_V_ZADANII ok
+grammar-SUBEKT_DVA_V_ZADANII ok
+grammar-PIN_NET ok
+grammar-GRAMMATIKA_PINA ok
+grammar-RASHOZHDENIE_PINA ok
+grammar-OBJECT_OTSTUTSVUET ok
+grammar-SUBEKT_DVA_OBJECTA ok
+grammar-GRAMMATIKA_IMENI ok
+grammar-GRAMMATIKA_SUBEKTA ok
+code-budget ok
+norm-Г-2-critic ok
+norm-Г-5-critic ok
+norm-Г-8-critic ok
+norm-Г-2-adversary ok
+norm-Г-5-adversary ok
+norm-Г-2-reviewer ok
+norm-Г-5-reviewer ok
+norm-Г-6-architect ok
+norm-Г-1-orchestrator ok
+norm-Г-3-orchestrator ok
+norm-Г-4-orchestrator ok
+norm-Г-7-orchestrator ok
+norm-Г-9-orchestrator ok
+OWN229 obryv_bez_verdikta third START rc 0; next rc 1; unchanged journal
+own229-retries-interruption ok
+OWN229 blok_sredy third START rc 0; next rc 1; unchanged journal
+own229-retries-environment ok
+OWN229 G4 spawn rc 0 warning + own START
+OWN229 G4 freeze rc 0 same journal warning; no START
+own229-warning-journal ok
+station-policy ok
+GRANT229 grant-interruption one START; second refused; history unchanged
+grant-interruption ok
+GRANT229 grant-environment one START; second refused; history unchanged
+grant-environment ok
+GRANT229 grant-stop one START; second refused; history unchanged
+grant-stop ok
+GRANT229 grant-second-use one START; second refused; history unchanged
+grant-second-use ok
+GRANT229 grant-replayed-row one START; second refused; history unchanged
+grant-replayed-row ok
+GRANT229 future door before/after: identical rc/output/START; timestamps excluded
+GRANT229 grant-future-refs one START; second refused; history unchanged
+grant-future-refs ok
+grant-other-repo ok
+grant-other-subject ok
+grant-other-role ok
+grant-other-object ok
+grant-missing ok
+grant-malformed ok
+grant-unpublished ok
+grant-forged-message ok
+grant-ordinary-sanction ok
+grant-content-limit ok
+grant-content-repeat ok
+grant-extra-field ok
+grant-owner-mismatch ok
+context-same-role ok
+context-hyphen-role ok
+context-own-parent ok
+context-foreign-parent ok
+KLETKI 162 KRASNYH 0
+
+STDERR:
+

@@ -210,3 +210,74 @@ RC=0
 STDOUT:
 СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=2)
 STDERR: empty
+
+## 246 architect-fix: Production 246 with implementation overlay
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh --repo .
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=0
+STDOUT:
+CELLS 48 STABS 23 PRODUCTION_RED 35
+ok account-critic-repair
+ok account-critic-ordinary
+ok account-adversary-repair
+ok account-adversary-ordinary
+ok account-reviewer-repair
+ok account-reviewer-ordinary
+ok account-history
+ok account-freeze
+ok lock-repair
+ok lock-same-object
+ok lock-invalid
+ok helper-valid
+ok helper-invalid
+ok proof-valid
+ok proof-missing-block
+ok proof-missing-reference
+ok proof-non-descendant
+ok proof-foreign-subject
+ok proof-foreign-repo
+ok proof-foreign-role
+ok proof-substring
+ok proof-block-substring
+ok proof-unaddressed
+ok proof-accept
+ok proof-wrong-author
+ok proof-duplicate
+ok proof-no-evidence
+ok proof-stale
+ok proof-stale-addressed
+ok proof-equal-object
+ok freeze-repair
+ok freeze-invalid-receipt
+ok freeze-text-repair
+ok freeze-second-repair
+ok freeze-ordinary-cap
+ok freeze-one
+ok freeze-second-cap
+ok freeze-arbiter
+ok freeze-foreign-arbiter
+ok future-snapshot
+ok norm-critic
+ok norm-orchestrator
+ok norm-reviewer
+ok norm-adversary
+ok norm-arbiter
+ok norm-architect
+ok norm-g4-config
+ok norm-g4-role
+CELLS 48 FAILURES 0
+
+STDERR:
+
+
+## 246 architect-fix: current 246 delivery sheet with implementation overlay
+
+COMMAND=bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/scripts/check_sdacha.sh . contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md --run
+ENV=env -i PATH inherited; HOME=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/h; TMPDIR=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t330369860/m/tmp/t; LANG=C.UTF-8; VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
+RC=0
+STDOUT:
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=2)
+
+STDERR:
+
