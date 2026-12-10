@@ -2,3 +2,4 @@
 # blob вердикта на HEAD проекта<TAB>OBJECT вердикта<TAB>OBJECT ревьюера<TAB>R-NNNN<TAB>основание.
 2544ab13e87a3ed10ef3a1138aee813e27c2d4fd	61a2ed3d6f063fbbc5ef897f01c5bb08ee51dfeb	9d927423348b35490ac510fcb3717aa0117355c3	R-0840	Complior-back 244 adversary impl-3 (Adversary244C) → head #1313
 e11ba9aa1bd25da8093b9fd69c37d8127fb5ece6	f379336778ba9e3a5e3422825fe2b45ce12db9e9	c66922b358f59f3990c5951dd5257cf283284b37	R-0860	Complior-mob 235 adversary v11 (Adversary235R15, accept на f3793367) → head #450 c66922b3; дельта R16 — только стиль/underline/клетки, сверено консультантом
+f7fc2bd141f2c7e7789bcc903a6b9816458293d1	52a3e8793f241aec2dcd4e0df16f86428c8dad8f	936fcb0c1f94b5a67c130afd74ce006bd044e5cb	R-0864	Complior-agent 164 adversary impl-v5 (accept на 52a3e879) → объект ревьюера 936fcb0c; дельта только .harness/fixtures/ag164/*, сверено консультантом
