@@ -57,6 +57,12 @@ def rounds(ledger, repo_id, subject, role, obj):
             (obj is None or s.get('object') == obj)]
 
 
+def grant_record(pairs):
+    if len(pairs) != len(dict(pairs)):
+        raise ValueError('duplicate grant key')
+    return dict(pairs)
+
+
 def technical_grant(args, states):
     """Protected-origin authorization; consumption is the ordinary next START.
 
@@ -69,7 +75,13 @@ def technical_grant(args, states):
     address = {'repoId': args.repo_id, 'subjectId': args.subject,
                'rol': args.role, 'object': args.object}
     granted = False
-    for row in (json.loads(line) for line in Path(args.ledger).read_bytes().splitlines() if line):
+    for line in Path(args.ledger).read_bytes().split(b'\n'):
+        if not line:
+            continue
+        try:
+            row = json.loads(line, object_pairs_hook=grant_record)
+        except ValueError:
+            continue
         if not all(row.get(key) == value for key, value in address.items()):
             continue
         if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
@@ -89,16 +101,19 @@ def technical_grant(args, states):
                         ownerDecision=decision, authorization=authorization)
         if row != expected:
             continue
-        git = ['git', '-C', args.repo]
+        git = ['git', '--no-replace-objects', '-C', args.repo]
+        git_env = {**os.environ, 'GIT_GRAFT_FILE': os.devnull}
         ancestor = subprocess.run(git + ['merge-base', '--is-ancestor', authorization,
-                                         'refs/remotes/origin/main'], capture_output=True)
+                                         'refs/remotes/origin/main'], capture_output=True, env=git_env)
         if ancestor.returncode:
             continue
         message = subprocess.run(git + ['show', '-s', '--format=%B', authorization],
-                                 capture_output=True, check=True).stdout.decode()
+                                 capture_output=True, check=True, env=git_env).stdout
         payload = {key: value for key, value in expected.items() if key != 'authorization'}
         canonical = 'JUDGES_TECHNICAL_GRANT ' + json.dumps(payload, sort_keys=True, separators=(',', ':'))
-        if message.splitlines().count(canonical) == 1:
+        grant_lines = [line for line in message.split(b'\n')
+                       if line.startswith(b'JUDGES_TECHNICAL_GRANT ')]
+        if grant_lines == [canonical.encode()]:
             granted = True
     return granted
 

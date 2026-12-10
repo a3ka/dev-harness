@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 from catalog import MERGED, inventory
-from build import MUTATIONS
+from build import MUTATIONS, MUTATION_CONTROLS
 from phase_cells import PHASE_CASES, INVALID, phase_case
 from own_cells import OWN_CASES, own_case
 from grant_cells import GRANT_CASES, grant_case
@@ -344,6 +344,7 @@ def catalog():
     for rel, digest in source['nositeli'].items():
         check(hashlib.sha256((HERE / rel).read_bytes()).hexdigest() == digest, 'CARRIER_CHANGED ' + rel)
     check(source['stab_vhod'] == {k: v[3] for k, v in MUTATIONS.items()}, 'CATALOG_LINKS_CHANGED')
+    check(source['stab_controls'] == MUTATION_CONTROLS, 'CATALOG_CONTROLS_CHANGED')
     check(len(CASES) == len(set(CASES)) and CASES, 'EMPTY_OR_DUPLICATE_CASES')
     check(all(c in CASES for v in source['stab_vhod'].values() for c in v), 'UNKNOWN_CELL')
     print('KLETKI', len(CASES), 'STABY', len(MUTATIONS), 'SVJAZI', sum(len(v[3]) for v in MUTATIONS.values()))
@@ -425,7 +426,14 @@ def main():
                                       else ('RC 1!=2', 'POLICY_INVALID'))
                             check(error is not None and all(token in error for token in tokens),
                                   'STAB_WRONG_REASON ' + name + ' ' + case + ': ' + repr(error))
+                        if name == 'grafts-env-enabled':
+                            check(error is not None and 'RC 0!=1' in error and 'PUSCHEM' in error,
+                                  'STAB_WRONG_REASON ' + name + ' ' + case + ': ' + repr(error))
                         print('STAB', name, case, 'ZHIV' if error is None else 'RED ' + error)
+                    for case in MUTATION_CONTROLS.get(name, ()):
+                        error = cell(dest, case)
+                        check(error is None, 'STAB_FALSE_RED ' + name + ' ' + case + ': ' + repr(error))
+                        print('CONTROL', name, case, 'ok')
             print('STABY', len(MUTATIONS), 'SVJAZI', sum(len(v[3]) for v in MUTATIONS.values()), 'ZHIVYH', live)
             return int(bool(live))
         return 0
