@@ -1155,7 +1155,10 @@ if [ "$KIND" = task ]; then
         _arch187_text="$_A187_FILE"
       fi
     fi
-    arch187_check_text "$_arch187_text" task "$REPO_ABS" || die "$ARCH187_REFUSAL"
+    # КОНТРАКТ 187 v4: ожидаемый предмет решения владельца для L3 передаёт
+    # make_task — аргумент `--contract` (он же обязан совпадать с `SUBJECT=`
+    # выданного задания); редакция — HEAD-блоб выбранного профильного контракта.
+    arch187_check_text "$_arch187_text" task "$REPO_ABS" "${CONTRACT:-}" "${CPATH:-}" || die "$ARCH187_REFUSAL"
   fi
   if [ "$ARCH_COMPONENT_SET" = "1" ]; then
     if [ "$_arch187_scope" = "1" ]; then

@@ -320,7 +320,9 @@ if [ -x "$SELF_DIR/check_architecture_contract.sh" ]; then
     if [ -n "$_a187_text" ] && [ -f "$_a187_text" ]; then
       g cat-file -p "HEAD:$TARGET" > "$_a187_text" 2>/dev/null || true
       if arch187_code_subject "$_a187_text"; then
-        arch187_check_text "$_a187_text" contract "$ROOT" || die "$ARCH187_REFUSAL"
+        # КОНТРАКТ 187 v4: для L3 предмет решения владельца берётся из имени
+        # выбранного контракта, редакция — HEAD-блоб этого контракта.
+        arch187_check_text "$_a187_text" contract "$ROOT" "" "$TARGET" || die "$ARCH187_REFUSAL"
       fi
       rm -f "$_a187_text"
     fi

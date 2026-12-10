@@ -4251,33 +4251,41 @@
     ]
   },
   {
-    "tag": "frozen/contracts/187/3",
-    "commit": "ac91200c8cbb46dcd4a5c5737a39857940bb348b",
+    "tag": "frozen/contracts/187/4",
+    "commit": "07456acd92cccdb6f4e0b48105d10672d293cac4",
     "path": "contracts/187-arhitektura-v-processe.md",
-    "sha256": "245e96e1f9abc2979c1b264066713ab2122d64e1ff4e72386949b7fa5fcd32e5",
+    "sha256": "82b08d6db0540ea2bb61020e30910849ac398fb0f160222964b13c449e4ccd77",
     "zones": [
       "ЗОНА implementer: scripts/make_task.sh scripts/freeze_contract.sh scripts/pre_critic.sh scripts/done_contract.sh scripts/check_architecture_contract.sh",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 30,
+        "line": 14,
+        "text": "- v4: `registry/owner-overrides.tsv` и `scripts/lib_owner.sh` (228/177) уже задают буквальное сравнение и срок, но их закрытые ключи обслуживают исторические исключения коммит/путь/актор; они не описывают L3, digest снимка и редакцию контракта. Новый ключ сломал бы frozen 228 и потребовал бы нового писателя. Переиспользуется канал самостоятельной строки `РАЗРЕШИЛ-ВЛАДЕЛЕЦ:` в теле коммита (как в `check_charter.sh`), с публикацией через защищённый main проекта; нового журнала и писателя нет. Читатель — прежний `check_architecture_contract.sh`, ожидаемый предмет передаёт `make_task.sh`."
+      },
+      {
+        "line": 28,
+        "text": "Основание: R-0830, V-0391 (09.12.2026), адресный v+1 после frozen/contracts/187/3. Обещание — L3 проходит дверь только с опубликованным решением на точный предмет и редакцию; наблюдение — rc, пак `make_task`, эффект frozen-тега. Затронут только безусловный `ARCH_OWNER`; L1/L2, грамматика строки, pin, членство, ВСЕ зоны, схемы операций, check/CI/reviewer и остальные frozen-обязательства сохраняются. Допуск L3 не заменяет проверку явно записанных предпосылок контракта существующими дверями. Издатель публикует решение только после их закрытия."
+      },
+      {
+        "line": 46,
+        "text": "НЕ ЗАЩИЩАЕТ: клиентскую отправку и runtime admission свидетельство НЕ разрешает; они вне предмета. Компрометация origin/main, ложь издателя о слове владельца, закрытии предпосылок или защищённости remote — cognitive-only, ловцы reviewer и владелец."
+      },
+      {
+        "line": 54,
         "text": "`make_task --arch-component` доставляет brief `--compact` из **точного** SHA `architecture.lock.json`: `--with-rules` для architect/critic/arbiter, без него для implementer/adversary/reviewer. Две версии модели (local и lock) в одном пакете не смешиваются; `STRUCTURE.md` присутствует, устаревший `docs/ARCHITECTURE.md` в backend пакете отсутствует. Отсутствие локального `architecture/` не мешает закреплённому brief."
       },
       {
-        "line": 49,
-        "text": "- Дано: backend toy без строки задания, с пустой строкой, L3 или немаппленным путём; когда `make_task` собирает пак; тогда rc 1 (`ARCH_LINE_MISSING`/`ARCH_OWNER`/`PATH_WITHOUT_COMPONENT` соответственно), пак не создан. Для валидного задания rc 0; brief из A, не B; `--with-rules` ровно для architect/critic/arbiter; `STRUCTURE.md` есть, `docs/ARCHITECTURE.md` отсутствует. На mob и harness архитектурной строки не требуют."
+        "line": 74,
+        "text": "- Дано backend без/с пустой строкой архитектуры; когда `make_task`/freeze; тогда rc 1 `ARCH_LINE_MISSING`. Дано честный backend; тогда pinned brief из A, не B, `STRUCTURE.md` есть, `docs/ARCHITECTURE.md` нет, `--with-rules` ровно для architect/critic/arbiter; отсутствие локальной architecture/ не отменяет brief. Входы и npm-граница frozen 170 сохраняются."
       },
       {
-        "line": 58,
-        "text": "- Дано (v3, голый прогон до ремонта): когда `bash fixtures/workshop_project/architecture_process_187/red_architecture_process_187.sh --repo .` на двери до ремонта implementer 187а; тогда rc 1 ровно с пятью красными клетками (pin-symbolic-head, pin-symbolic-branch, pin-short-sha, pin-head-noflag, applicability-lock-no-dir), прочие 56 зелёны; после ремонта rc 0, CELLS=61. Согласование с 170 v2: на собранной отремонтированной двери клетки 170 `symbolic_pin`/`lock_without_dir` зеленеют (`red_arch_component_170.sh --repo <собранный клон>` — приёмка 170, не копия здесь)."
-      },
-      {
-        "line": 155,
+        "line": 480,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 158,
+        "line": 483,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: двери судят byte-структуру строки, путь/компонент, check-rc, pin и check-run; содержательную архитектурную оценку получают от отдельного предмета 188."
       }
     ]
