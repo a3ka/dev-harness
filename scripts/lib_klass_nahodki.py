@@ -41,6 +41,15 @@
 `ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {"commit":…,"path":…,"reason":…}` —
 stdout и итоговый rc от пропуска не меняются.
 
+Адресные предупреждения пропуска, напечатанные САМИМ инструментом карты
+(контракт 251 И1, R-0843/V-0408 «в»), потребитель пробрасывает в свой stderr
+как есть и отказом не считает: строка, начинающаяся ровно с
+`ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ` (префикс в позиции 0), печатается
+отдельной строкой stderr в прежнем порядке ровно один раз за использование
+результата карты; прочие непустые строки stderr — настоящие ошибки
+инструмента (прежний rc 2 `KARTA_UNAVAILABLE`), как и раньше. Пропуск целиком
+при rc 1 сохраняется, а к отказу инструмента warning не приписывается.
+
 Кеш карты (контракт 239): успешный (rc 0) полный раскрытый результат штатной
 грамматики сохраняется во внешнем S (`<--sostojanie>/karta-cache`) под ключом
 идентичности вычисления: OBJECT, идентичность R, HEAD и достижимая из HEAD
@@ -54,7 +63,12 @@ refs на уже существующий недостижимый из HEAD com
 заменяет. Кешируются ровно два вида результата парсера (контракт 245, И3):
 успешная карта rc 0 и historical-invalid (rc 1, непустой stdout, пустой
 stderr; отдельное пространство ключей, восстанавливается как rc 1 и заново
-печатает адресное предупреждение). Отказ инструмента, таймаут (rc 2,
+печатает адресное предупреждение). Полный warning-канал сохраняется вместе с
+результатом (контракт 251 И3): успешная карта rc 0 с непустым stderr и
+historical-invalid с warning лежат в том же кеше (у rc 0 с warning — под
+отдельным пространством ключей) и восстанавливаются с тем же полным stderr —
+тёплый путь не запускает парсер заново и не теряет предупреждение. Отказ
+инструмента, таймаут (rc 2,
 `ODIN_KLASS_UNAVAILABLE KARTA_TIMEOUT`, бюджет карты 1500 с) и текущий
 allow/deny не кешируются. Пустая, усечённая или повреждённая запись
 результатом не считается: тогда честный холодный расчёт (или прежний
@@ -109,6 +123,18 @@ CACHE_FAJL = 'maps.sqlite3'
 # Пространство ключей negative-записи historical-invalid (контракт 245 И3):
 # отдельный префикс над тем же ключом 239 — запись rc 1 не маскируется rc 0.
 NEGATIVE_PREFIKS = 'historical-invalid245:'
+# Адресное предупреждение пропуска, печатаемое САМИМ инструментом карты
+# (контракт 251 И1, R-0843/V-0408 «в»): точный префикс строки в позиции 0.
+# Потребитель пробрасывает такую строку в свой stderr как есть и отказом
+# инструмента её не считает; сходная строка без точного префикса — настоящая
+# ошибка инструмента.
+SKIP_PREFIX = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED '
+# Пространство ключей записи с warning-каналом (контракт 251 И3): тот же
+# внешний S и та же таблица кеша 239, отдельный префикс над ключом. Под ним
+# лежит успешная карта rc 0 с непустым stderr целиком (stdout и stderr), чтобы
+# тёплый путь восстановил полный канал и не запускал парсер заново. Записи
+# без warning остаются в прежних пространствах и читаются как прежде.
+WARNING_PREFIKS = 'tool-warnings251:'
 
 
 def run(argv, env=None):
@@ -338,16 +364,24 @@ def karta_cached(root, repo, path, blob, kesh):
     """Карта вердикта — из кеша, если запись цела, иначе штатный разбор.
 
     Без кеша (нет OBJECT) — прежний путь. Промах, пустая, усечённая или битая
-    запись — честный холодный разбор тем же штатным парсером. Кешируются ровно
-    два вида полного результата (контракт 239 И4 + замена 245 И3): успешная
-    карта rc 0 и historical-invalid (ровно rc 1, непустой stdout, пустой
-    stderr) — вторая под отдельным пространством ключей, восстанавливается
-    именно как rc 1, а `check` заново печатает адресное предупреждение.
-    Сбой инструмента и таймаут не кешируются: они не доходят сюда результатом.
+    запись — честный холодный разбор тем же штатным парсером. Кешируются
+    ровно три вида полного результата (контракт 239 И4 + замена 245 И3 +
+    251 И3): успешная карта rc 0 без warning-канала, historical-invalid (ровно
+    rc 1, непустой stdout, без настоящих ошибок) и успешная карта rc 0 с
+    непустым stderr — последняя под отдельным пространством ключей вместе с
+    полным stderr, чтобы тёплый путь восстановил полный канал и не запускал
+    парсер заново. Negative-запись восстанавливается именно как rc 1 (с тем
+    же warning), а `check` заново печатает адресное предупреждение. Сбой
+    инструмента и таймаут не кешируются: они не доходят сюда результатом.
     """
     if kesh is None:
         return karta(root, repo, path, blob)
     kljuch = kesh.kljuch(path, blob)
+    warned = kesh.prochitat(WARNING_PREFIKS + kljuch)
+    if warned is not None:
+        result = warning_record(warned)
+        if result is not None:
+            return result
     stdout = kesh.prochitat(kljuch)
     if stdout is not None:
         return subprocess.CompletedProcess([], 0, stdout, '')
@@ -358,18 +392,50 @@ def karta_cached(root, repo, path, blob, kesh):
         if rezultat is not None:
             return rezultat
     result = karta(root, repo, path, blob)
-    if result.returncode == 0 and result.stdout:
+    if result.returncode == 0 and result.stdout and result.stderr:
+        # Канон BASE: любой rc 0 с непустым stdout кешируется независимо от
+        # stderr (контракт 251 И3) — полный канал ложится под своим ключом.
+        kesh.zapisat(WARNING_PREFIKS + kljuch, json.dumps(
+            {'rc': 0, 'stdout': result.stdout, 'stderr': result.stderr}, ensure_ascii=False))
+    elif result.returncode == 0 and result.stdout:
         kesh.zapisat(kljuch, result.stdout)
-    elif result.returncode == 1 and result.stdout and not result.stderr:
-        kesh.zapisat(nedejstvitelnyj_kljuch,
-                     json.dumps({'rc': 1, 'stdout': result.stdout, 'stderr': ''}))
+    elif result.returncode == 1 and result.stdout and warning_only(result.stderr):
+        kesh.zapisat(nedejstvitelnyj_kljuch, json.dumps(
+            {'rc': 1, 'stdout': result.stdout, 'stderr': result.stderr}, ensure_ascii=False))
     return result
+
+
+def warning_only(stderr):
+    """stderr без настоящих ошибок: пусто или только адресные warning.
+
+    Префикс должен стоять в позиции 0 (контракт 251 И1): сходная строка без
+    точного префикса — настоящая ошибка инструмента.
+    """
+    return all(not line.strip() or line.startswith(SKIP_PREFIX)
+               for line in (stderr or '').splitlines())
+
+
+def warning_record(zapis):
+    """Целая запись успешной карты с warning-каналом -> CompletedProcess rc 0;
+    иное — None (холодный расчёт, не разрешение): точный состав полей, rc
+    ровно 0, stdout непустой, stderr — строки инструмента как есть (при rc 0
+    канон BASE кеширует результат независимо от stderr)."""
+    try:
+        record = json.loads(zapis)
+    except ValueError:
+        return None
+    if (isinstance(record, dict) and set(record) == {'rc', 'stdout', 'stderr'}
+            and type(record['rc']) is int and record['rc'] == 0
+            and isinstance(record['stdout'], str) and record['stdout']
+            and isinstance(record['stderr'], str) and record['stderr']):
+        return subprocess.CompletedProcess([], 0, record['stdout'], record['stderr'])
+    return None
 
 
 def negative_razbor(zapis):
     """Целая negative-запись -> CompletedProcess rc 1; иное — None (холодный
     расчёт, не разрешение): точный состав полей, rc ровно 1, stdout непустой,
-    stderr пустой."""
+    stderr — пусто (старая запись) или только адресные warning (251 И3)."""
     try:
         record = json.loads(zapis)
     except ValueError:
@@ -377,8 +443,8 @@ def negative_razbor(zapis):
     if (isinstance(record, dict) and set(record) == {'rc', 'stdout', 'stderr'}
             and type(record['rc']) is int and record['rc'] == 1
             and isinstance(record['stdout'], str) and record['stdout']
-            and record['stderr'] == ''):
-        return subprocess.CompletedProcess([], 1, record['stdout'], '')
+            and isinstance(record['stderr'], str) and warning_only(record['stderr'])):
+        return subprocess.CompletedProcess([], 1, record['stdout'], record['stderr'])
     return None
 
 
@@ -463,7 +529,18 @@ def check(root, repo, state, role, object_id=None):
                 ensure_ascii=False, separators=(',', ':')), file=sys.stderr)  # non-utf8-warning
             continue  # non-utf8-skip-whole
         p = karta_cached(root, repo, path, blob, kesh)
-        if p.returncode == 1 and p.stdout and not p.stderr:  # historical-invalid
+        # Контракт 251 И1: адресные предупреждения пропуска, напечатанные
+        # самим инструментом карты, пробрасываются в stderr как есть, в
+        # прежнем порядке и ровно один раз за использование результата; отказом
+        # инструмента они не считаются. Прочие непустые строки stderr —
+        # настоящие ошибки инструмента.
+        tool_err = []
+        for err_line in (p.stderr or '').splitlines():
+            if err_line.startswith(SKIP_PREFIX):
+                print(err_line, file=sys.stderr)  # tool-skip-warning
+            elif err_line.strip():
+                tool_err.append(err_line)
+        if p.returncode == 1 and p.stdout and not tool_err:  # historical-invalid
             # Карта вне грамматики (старая форма вердикта) — пропуск ЦЕЛИКОМ:
             # ни один её класс не угадывается и не учитывается (в том числе
             # строки «блок» до ошибки). На месте пропуска — адресное
@@ -474,7 +551,7 @@ def check(root, repo, state, role, object_id=None):
             continue  # historical-skip-whole
         if p.returncode:
             # Отказ инструмента карты (Git/реестр/таймаут) — И4: rc 2, а не пропуск.
-            raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + p.stderr)
+            raise RuntimeError('KARTA_UNAVAILABLE ' + p.stdout + '\n'.join(tool_err))
         for line in p.stdout.splitlines():
             klass, status = line.split('\t')
             if status != 'блок':         # block-status
