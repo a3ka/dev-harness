@@ -56,6 +56,8 @@ B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`. H
 - После реализации `B --migration` → rc 0; scoped регресс существующих 201/224/231 на кандидате → rc 0, кроме явно заменённой обязанности same-OBJECT: её старый отказ остаётся зелёным при отсутствии записи. Затем CI-step `check:done-perenos-248-family-selftest`: --repo ., --stabs, --catalog, --sintaksis, --migration и context.py, каждый rc 0. Команды проводит orchestrator; production-краснота до реализации в CI не подключается.
 
 Конформный контрпример — доступный самостоятельный Git-мир с прежним профилем/свежими вердиктами и реестром описанной грамматики; отрицательные грамматики обязаны отказать. Валидность: инвариантность к значениям SHA/NNN/пути/R/основания И расхождение на конформном входе. Конечная батарея не доказывает все программы и не допускает распознавание конкретной фикстуры.
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/248-done-perenos-obekta-sudej.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
 
 ## Зоны и порядок
 
