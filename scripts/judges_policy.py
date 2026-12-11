@@ -119,6 +119,16 @@ def rounds(ledger, repo_id, subject, role, obj):
     return [s for s in starts if s.get('klass') == 'sudja' and
             s.get('rol') == role and (obj is None or s.get('object') == obj)]
 
+def grant_record(pairs):
+    """Строгий разбор JSON-объекта записи допуска: повтор ключа (в том
+    числе равнозначный повтор t) — ошибка разбора, а не свёртывание
+    последним значением; «ровно восемь структурных полей» тем самым
+    проверяется по сырому тексту, без молчаливых дублей.
+    """
+    if len(pairs) != len(dict(pairs)):
+        raise ValueError('duplicate grant key')
+    return dict(pairs)
+
 def technical_grant(args, states):
     """Адресный технический допуск (229 v3) после технического предела Г-3.
 
@@ -126,12 +136,17 @@ def technical_grant(args, states):
     буквальном адресе (repoId/subjectId/rol/object): JSON-объект ровно с
     полями t, kind, repoId, subjectId, rol, object, ownerDecision,
     authorization. authorization — commit-id разрешения в репозитории
-    адреса, предок доверенного refs/remotes/origin/main; полное сообщение
-    коммита несёт ровно одну самостоятельную строку
-    JUDGES_TECHNICAL_GRANT <JSON> (канон json.dumps(sort_keys=True,
-    separators=(',',':')) по всем полям, кроме authorization); сверка
-    побайтовая: вложенная цитата, подстрока и неопубликованный коммит права
-    не дают, автор коммита слово владельца не удостоверяет. Право снимает
+    адреса, предок доверенного refs/remotes/origin/main; предковость и
+    сообщение читаются без локальных подмен объектов (--no-replace-objects,
+    grafts отключены), поэтому refs/replace не меняет ни того, ни другого.
+    Полное сообщение делится только по байту LF: самостоятельных строк с
+    префиксом JUDGES_TECHNICAL_GRANT требуется РОВНО одна, и она побайтово
+    равна канону json.dumps(sort_keys=True, separators=(',',':')) по всем
+    полям, кроме authorization; вторая строка допуска, хвостовой CR,
+    вложенная цитата, подстрока и неопубликованный коммит права не дают,
+    автор коммита слово владельца не удостоверяет. Строка записи из учёта
+    разбирается строго (grant_record): повтор ключа JSON — не допуск.
+    Право снимает
     только этот технический отказ и только пока на данном OBJECT нет
     содержательного RELEASE verdikt_zakommiten; расход — первый последующий
     START судьи данного адреса (независимо от holder/исхода/повторной
@@ -144,7 +159,13 @@ def technical_grant(args, states):
     address = {'repoId': args.repo_id, 'subjectId': args.subject,
                'rol': args.role, 'object': args.object}
     granted = False
-    for row in (json.loads(line) for line in Path(args.ledger).read_bytes().splitlines() if line):
+    for line in Path(args.ledger).read_bytes().split(b'\n'):
+        if not line:
+            continue
+        try:
+            row = json.loads(line, object_pairs_hook=grant_record)
+        except ValueError:
+            continue
         if not all(row.get(key) == value for key, value in address.items()):
             continue
         if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
@@ -164,16 +185,20 @@ def technical_grant(args, states):
                         ownerDecision=decision, authorization=authorization)
         if row != expected:
             continue
-        git = ['git', '-C', args.repo]
+        git = ['git', '--no-replace-objects', '-C', args.repo]
+        git_env = {**os.environ, 'GIT_GRAFT_FILE': os.devnull}
         ancestor = subprocess.run(git + ['merge-base', '--is-ancestor', authorization,
-                                         'refs/remotes/origin/main'], capture_output=True)
+                                         'refs/remotes/origin/main'], capture_output=True,
+                                  env=git_env)
         if ancestor.returncode:
             continue
         message = subprocess.run(git + ['show', '-s', '--format=%B', authorization],
-                                 capture_output=True, check=True).stdout.decode()
+                                 capture_output=True, check=True, env=git_env).stdout
         payload = {key: value for key, value in expected.items() if key != 'authorization'}
         canonical = 'JUDGES_TECHNICAL_GRANT ' + json.dumps(payload, sort_keys=True, separators=(',', ':'))
-        if message.splitlines().count(canonical) == 1:
+        grant_lines = [line for line in message.split(b'\n')
+                       if line.startswith(b'JUDGES_TECHNICAL_GRANT ')]
+        if grant_lines == [canonical.encode()]:
             granted = True
     return granted
 
