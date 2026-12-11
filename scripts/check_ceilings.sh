@@ -29,6 +29,8 @@ command -v wc >/dev/null 2>&1 || skip "нет wc — размеры нечем �
 
 PERSONA_LIMIT=90112
 RULE_LIMIT=30720
+# AGENTS.md (устав) — свой потолок: 30720→31744, слово владельца 2026-12-10 V-0434 (R-0870), правило 246.
+AGENTS_LIMIT=31744
 
 shopt -s dotglob nullglob
 
@@ -57,9 +59,10 @@ else
   for f in "${rules[@]}"; do
     size=$(wc -c < "$f" 2>/dev/null) || { bad "файл-правило $f: размер нечитаем — битая ссылка или права"; continue; }
     case "$size" in ''|*[!0-9]*) bad "файл-правило $f: размер нечитаем ($size)"; continue ;; esac
-    [ "$size" -gt "$RULE_LIMIT" ] && bad "файл-правило $f: $size байт > потолка $RULE_LIMIT"
+    lim=$RULE_LIMIT; [ "$f" = "$REPO/AGENTS.md" ] && lim=$AGENTS_LIMIT
+    [ "$size" -gt "$lim" ] && bad "файл-правило $f: $size байт > потолка $lim"
   done
-  ok "правила: ${#rules[@]} файл(ов), потолок $RULE_LIMIT байт"
+  ok "правила: ${#rules[@]} файл(ов), потолок $RULE_LIMIT байт (AGENTS.md — $AGENTS_LIMIT)"
 fi
 
 # ── раздел «Незаполненные требования:» у незамороженных черновиков ────────────
