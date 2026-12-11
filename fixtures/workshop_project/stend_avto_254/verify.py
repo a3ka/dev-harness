@@ -13,6 +13,8 @@ COMMANDS = [
     ('production-before', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
     ('catalog', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--catalog'], 0),
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
+    ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
+    ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
     ('consumer', ['bash', str(ROOT / 'scripts/check_spec_ready.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 0),

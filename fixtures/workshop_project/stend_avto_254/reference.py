@@ -64,6 +64,7 @@ def reconcile(config):
             target[name] = git(repo, 'rev-parse', 'refs/remotes/origin/main')
             history = git(repo, 'rev-list', '--first-parent', target[name]).splitlines()
             if old[name] not in history:
+                save(state / 'attempt.json', {'target': target, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'rc': 1, 'reason': 'SOURCE_FAILED'})
                 return 1, 'SOURCE_FAILED'
             commits = git(repo, 'rev-list', '--first-parent', '--reverse', old[name] + '..' + target[name]).splitlines()
             pending.extend({'repo': name, 'sha': sha} for sha in commits)

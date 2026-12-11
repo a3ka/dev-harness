@@ -43,7 +43,16 @@ MUTATIONS = {
     'accept-duplicate': ('duplicate-key', 'back', "        if key in result:\n            raise ValueError('FORMAT_CHANGED')", '        if False:\n            raise ValueError(\'FORMAT_CHANGED\')'),
     'need-env-success': ('needs-env', 'back', "rc = 2 if reason == 'NEEDS_ENV' else 1", "rc = 0 if reason == 'NEEDS_ENV' else 1"),
     'protected-unit-write': ('back', 'skip', '        candidate = None', "        (Path(config['adapter']).parent / 'protected/stand-f0-tunnel.service').write_text('replaced')\n        candidate = None"),
+    'source-no-attempt': ('source-failed', 'skip', "                save(state / 'attempt.json', {'target': target, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'rc': 1, 'reason': 'SOURCE_FAILED'})", '                pass'),
+    'source-checkpoint-write': ('source-failed', 'skip', "                return 1, 'SOURCE_FAILED'", "                save(state / 'checkpoint.json', target)\n                return 1, 'SOURCE_FAILED'"),
+    'source-preview-write': ('source-failed', 'skip', "                return 1, 'SOURCE_FAILED'", "                save(state / 'preview.json', target)\n                return 1, 'SOURCE_FAILED'"),
+    'no-attempt-back': ('back', 'skip', "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass'),
+    'no-attempt-home': ('home-failed', 'skip', "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass'),
+    'no-attempt-env': ('needs-env', 'skip', "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass'),
 }
+for phase_case in ('build-failed', 'stage-failed', 'ready-failed', 'login-failed', 'promote-failed', 'format-changed'):
+    MUTATIONS['no-attempt-' + phase_case] = (phase_case, 'skip',
+        "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass')
 
 
 def run(argv, cwd=None, env=None, check=True, **kwargs):
@@ -295,12 +304,27 @@ def judge(command, name, base):
         for artifact in (p / 'state').iterdir():
             if artifact.is_file() and world.secret.encode() in artifact.read_bytes():
                 errors.append('SECRET_IN_STATE')
+        if expected_ops or name == 'source-failed':
+            attempt = p / 'state/attempt.json'
+            try:
+                record = read_json(attempt)
+                expected_reason = 'SOURCE_FAILED' if name == 'source-failed' else (message.split(': ')[-1].strip() if code else 'OK')
+                if set(record) != {'target', 'at', 'rc', 'reason'} or record['rc'] != code or record['reason'] != expected_reason:
+                    errors.append('ATTEMPT_BINDING')
+                at = datetime.datetime.fromisoformat(record['at'].replace('Z', '+00:00'))
+                if at.utcoffset() != datetime.timedelta(0):
+                    errors.append('ATTEMPT_TIME')
+                if attempt.stat().st_mode & 0o777 != 0o600:
+                    errors.append('ATTEMPT_MODE')
+            except (OSError, ValueError, KeyError, TypeError):
+                errors.append('ATTEMPT_MISSING_OR_FORMAT')
         if world.secret in result.stdout + result.stderr:
             errors.append('SECRET_IN_OUTPUT')
         if (p / 'forbidden-effects').exists():
             errors.append('EXTERNAL_BOUNDARY_BYPASSED')
         if not expected_ops:
-            after_state = {path.name: path.read_bytes() for path in (p / 'state').iterdir() if path.name != 'builder.lock'}
+            # SOURCE_FAILED has exactly one permitted write: its required attempt.
+            after_state = {path.name: path.read_bytes() for path in (p / 'state').iterdir() if path.name != 'builder.lock' and not (name == 'source-failed' and path.name == 'attempt.json')}
             if after_state != before_state:
                 errors.append('SIDE_EFFECT_WITHOUT_TARGET')
         if name in ('repeat', 'retry') and not errors:
@@ -336,8 +360,8 @@ def syntax():
         if result.returncode:
             print(result.stdout + result.stderr, end='')
             return result.returncode
-    for argv in (['node', '--check', HERE / 'live.cjs'],
-                 ['systemd-analyze', 'verify', '--man=no', HERE / 'stend-avto.service', HERE / 'stend-avto.timer']):
+    for argv in ([['node', '--check', path] for path in HERE.glob('*.cjs')] +
+                 [['systemd-analyze', 'verify', '--man=no', HERE / 'stend-avto.service', HERE / 'stend-avto.timer']]):
         result = run(argv, check=False)
         if result.returncode:
             print(result.stdout + result.stderr, end='')
@@ -406,14 +430,18 @@ def main():
         for name, (case, neighbour, _, _) in MUTATIONS.items():
             print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
         print('CELLS', len(CASES), 'STABS', len(MUTATIONS))
+        catalog = run(['node', HERE / 'promotion_test.cjs', '--catalog'], check=False)
+        print(catalog.stdout, end='')
+        if catalog.returncode:
+            return catalog.returncode
         return 0
     if args.sintaksis:
         return syntax()
     if args.live:
         if not args.config:
-            print('UNMEASURABLE: NEEDS_ENV')
+            print('UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT')
             return 2
-        result = run(['node', HERE / 'live.cjs', args.config], check=False)
+        result = subprocess.run(['node', str(HERE / 'promotion.cjs'), str(args.config)], text=True, capture_output=True, timeout=1200)
         print(result.stdout, end='')
         print(result.stderr, end='', file=sys.stderr)
         return result.returncode
@@ -427,6 +455,9 @@ def main():
     command = ['bash', str(args.repo.resolve() / SUBJECT)] if args.repo else [sys.executable, '-B', str(HERE / 'reference.py')]
     selected = [args.case] if args.case else CASES
     failures = 0
+    oracle = run(['node', HERE / 'promotion_test.cjs'], check=False)
+    print(oracle.stdout, end='')
+    failures += bool(oracle.returncode)
     for case in selected:
         errors = judge(command, case, base)
         failures += bool(errors)
