@@ -1,0 +1,82 @@
+{
+  "base": "1304c788278bb0efbb53eec3a9cfaaef6b9fdcbf",
+  "sources": {
+    "scripts/lib_klass_nahodki.py": {
+      "blob": "fccf6a9768f54687f0d8c43e0e64b495a54d73b5",
+      "sha256": "e8cef987af1c89b8e6efb8e9db916ee4d5c6692fedf002f5beb3a3223beb8bf2"
+    },
+    "scripts/lib_karta_sdachi.sh": {
+      "blob": "e4d5cdc07617bff3de74c99cdd02ccfc8f4f859b",
+      "sha256": "a0975ae2e73d7572c6adadd177332548a08dbea1f33b0f7c5f888bfdf8f506bf"
+    },
+    "scripts/karta_registry.py": {
+      "blob": "52e8f59db0214ea8ba02cce160afcb3ef81c9469",
+      "sha256": "14a5d530d67e61011c107686592ba18e444980b97e53b8014540ace6715a1a07"
+    },
+    "fixtures/workshop_project/karta_utf8_249/build.py": {
+      "blob": "f4884f9d8f5a9127c3f8187aa2160cc800b07fc8",
+      "sha256": "81afaeae01a61cc8024409141fdbc09eb4a34e3b5d6663ca1202118d773a86f1"
+    },
+    "harness.project.json": {
+      "blob": "4cafa5523c8ecbbb947fb008f1e772336ce573be",
+      "sha256": "11e7399d4b804cb5189c32becc404bf83e5d9542336550dbcb3ab8f38e0588d8"
+    },
+    "registry/harness-project.json": {
+      "blob": "cc2a7c56b36a411804621cd32ab2b7c258309cc6",
+      "sha256": "a47c9420087caf2abddc5e2979cc9c59cf936f30430ea5ee321e6d9d3ba8de30"
+    }
+  },
+  "cells": [
+    "clean",
+    "warning-valid",
+    "warning-invalid",
+    "tool-error",
+    "mixed-invalid",
+    "embedded-prefix",
+    "near-prefix",
+    "warning-rc2-empty",
+    "warning-rc2-stdout",
+    "blank-lines",
+    "other-blob-blocks",
+    "cache-valid",
+    "cache-mixed-rc0",
+    "cache-invalid",
+    "cache-error",
+    "future-tags",
+    "real-reference"
+  ],
+  "links": {
+    "warning-means-success": [
+      "warning-rc2-empty",
+      "warning-valid"
+    ],
+    "silent-warning": [
+      "warning-valid",
+      "clean"
+    ],
+    "ignore-tool-error": [
+      "mixed-invalid",
+      "warning-invalid"
+    ],
+    "substring-prefix": [
+      "embedded-prefix",
+      "warning-invalid"
+    ],
+    "cache-loses-warning": [
+      "cache-valid",
+      "clean"
+    ],
+    "negative-cache-miss": [
+      "cache-invalid",
+      "warning-invalid"
+    ],
+    "mixed-rc0-cache-miss": [
+      "cache-mixed-rc0",
+      "cache-valid"
+    ],
+    "mixed-rc0-cache-reject": [
+      "cache-mixed-rc0",
+      "cache-valid"
+    ]
+  }
+}
