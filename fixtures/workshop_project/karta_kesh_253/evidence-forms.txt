@@ -1,0 +1,40 @@
+$ bash scripts/check_sdacha.sh . contracts/253-karta-kesh-kljuch.md --run
+RC 1 EXPECTED 0
+STDOUT
+
+STDERR
+ОТКАЗ: строка 14: команда не существует (алфавит: bash <файл> | <файл>): python3 -B fixtures/workshop_project/karta_kesh_253/context.py
+
+$ bash scripts/check_fork_route.sh --root .
+RC 1 EXPECTED 0
+STDOUT
+
+STDERR
+без подтверждения класса — свидетельство отсутствует: 122-obekt-sborki-utro
+
+$ bash scripts/pre_critic.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfef031576/m contracts/253-karta-kesh-kljuch.md
+RC 1 EXPECTED 0
+STDOUT
+
+STDERR
+  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=2
+  ok   гейт трека: 
+  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)
+  ok   модель угроз красна
+  ok   потолки красны
+  ok   проводка красна
+ОТКАЗ: сдаточный лист красен (rc=1): ОТКАЗ: строка 14: команда не существует (алфавит: bash <файл> | <файл>): python3 -B fixtures/workshop_project/karta_kesh_253/context.py
+
+$ bash scripts/check_provodka.sh . contracts/253-karta-kesh-kljuch.md
+RC 1 EXPECTED 0
+STDOUT
+
+STDERR
+проводка: guard не подключён: fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh не вызывается в .githooks/ или .github/workflows/
+
+$ bash scripts/check_project_sources.sh --stage done
+RC 1 EXPECTED 0
+STDOUT
+
+STDERR
+ОТКАЗ: usage: bash scripts/check_project_sources.sh --repo R --contract <CONTRACT> --stage <pre_critic|done>

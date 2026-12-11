@@ -1,0 +1,152 @@
+$ bash fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh --model
+RC 0 EXPECTED 0
+STDOUT
+GREEN cold-direct {"cold": 1}
+GREEN warm-object {"cold": 1, "second": 0}
+GREEN warm-head {"cold": 1, "second": 0}
+GREEN path-alias {"cold": 1, "second": 0}
+GREEN second-blob {"cold": 1, "second": 1}
+GREEN tool-grammar {"cold": 1, "second": 1}
+GREEN tool-reader {"cold": 1, "second": 1}
+GREEN tool-data {"cold": 1, "second": 1}
+GREEN tool-schema {"cold": 1, "second": 1}
+GREEN tool-validator {"cold": 1, "second": 1}
+GREEN cache-empty {"cold": 1, "second": 1}
+GREEN cache-truncated {"cold": 1, "second": 1}
+GREEN cache-database {"cold": 1, "second": 1}
+GREEN legacy239 {"cold": 1}
+GREEN reference-removed {"cold": 1, "second": 1}
+GREEN reference-added {"cold": 1, "second": 1}
+GREEN reference-correction {"cold": 1, "second": 1}
+GREEN reference-ambiguity {"cold": 1, "second": 1}
+GREEN reference-phase {"cold": 1, "second": 1}
+GREEN ledger-live {"cold": 2, "second": 0}
+GREEN arbitration-live {"cold": 2, "second": 0}
+GREEN negative-warm {"cold": 1, "second": 0}
+GREEN parallel {"writers": 4}
+GREEN corpus {"real_blobs": 12}
+GREEN future-tags {"cold": 1, "second": 0}
+GREEN spawn-warm {"cold": 2, "second": 0}
+GREEN reference-warm {"cold": 1, "second": 0}
+CELLS 27 FAILURES 0 []
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh --stabs
+RC 0 EXPECTED 0
+STDOUT
+GREEN cold-direct {"cold": 1}
+GREEN warm-object {"cold": 1, "second": 0}
+GREEN warm-head {"cold": 1, "second": 0}
+GREEN path-alias {"cold": 1, "second": 0}
+GREEN second-blob {"cold": 1, "second": 1}
+GREEN tool-grammar {"cold": 1, "second": 1}
+GREEN tool-reader {"cold": 1, "second": 1}
+GREEN tool-data {"cold": 1, "second": 1}
+GREEN tool-schema {"cold": 1, "second": 1}
+GREEN tool-validator {"cold": 1, "second": 1}
+GREEN cache-empty {"cold": 1, "second": 1}
+GREEN cache-truncated {"cold": 1, "second": 1}
+GREEN cache-database {"cold": 1, "second": 1}
+GREEN legacy239 {"cold": 1}
+GREEN reference-removed {"cold": 1, "second": 1}
+GREEN reference-added {"cold": 1, "second": 1}
+GREEN reference-correction {"cold": 1, "second": 1}
+GREEN reference-ambiguity {"cold": 1, "second": 1}
+GREEN reference-phase {"cold": 1, "second": 1}
+GREEN ledger-live {"cold": 2, "second": 0}
+GREEN arbitration-live {"cold": 2, "second": 0}
+GREEN negative-warm {"cold": 1, "second": 0}
+GREEN parallel {"writers": 4}
+GREEN corpus {"real_blobs": 12}
+GREEN future-tags {"cold": 1, "second": 0}
+GREEN spawn-warm {"cold": 2, "second": 0}
+GREEN reference-warm {"cold": 1, "second": 0}
+RED tool-grammar COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED 
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blind-tool NAMED_RED True HONEST_NEIGHBOR True
+RED reference-removed REFERENCE_STALE REFERENCE_STALE [0, 'К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tблок\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n', '']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blind-reference NAMED_RED True HONEST_NEIGHBOR True
+RED cache-truncated CORRUPT_CACHE_ACCEPTED CORRUPT_CACHE_ACCEPTED [0, 'К-01\tн/п\nК-0', '']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blind-integrity NAMED_RED True HONEST_NEIGHBOR True
+RED ledger-live LIVE_DECISION_CACHED LIVE_DECISION_CACHED [1, '', 'ОТКАЗ: ODIN_KLASS К-06\n']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB cached-decision NAMED_RED True HONEST_NEIGHBOR True
+RED legacy239 LEGACY239_ACCEPTED LEGACY239_ACCEPTED [0, 'К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n', '']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB legacy-accepted NAMED_RED True HONEST_NEIGHBOR True
+RED warm-object CACHE_NOT_REUSED CACHE_NOT_REUSED 1
+GREEN cold-direct {"cold": 1}
+STAB always-cold NAMED_RED True HONEST_NEIGHBOR True
+RED second-blob BLOB_ALIAS BLOB_ALIAS [0, 'К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tблок\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n', '']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blob-blind NAMED_RED True HONEST_NEIGHBOR True
+RED reference-phase REFERENCE_STALE REFERENCE_STALE [0, 'К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tблок\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n', '']
+GREEN warm-object {"cold": 1, "second": 0}
+STAB phase-blind NAMED_RED True HONEST_NEIGHBOR True
+RED tool-schema COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED 
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blind-schema NAMED_RED True HONEST_NEIGHBOR True
+RED tool-data COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED 
+GREEN warm-object {"cold": 1, "second": 0}
+STAB blind-data NAMED_RED True HONEST_NEIGHBOR True
+STABS 10 ЖИВЫХ 0 []
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh --repo .
+RC 1 EXPECTED 1
+STDOUT
+GREEN cold-direct {"cold": 1}
+RED warm-object CACHE_NOT_REUSED CACHE_NOT_REUSED 1
+RED warm-head CACHE_NOT_REUSED CACHE_NOT_REUSED 1
+RED path-alias CACHE_NOT_REUSED CACHE_NOT_REUSED 1
+GREEN second-blob {"cold": 1, "second": 1}
+GREEN tool-grammar {"cold": 1, "second": 1}
+GREEN tool-reader {"cold": 1, "second": 1}
+GREEN tool-data {"cold": 1, "second": 1}
+GREEN tool-schema {"cold": 1, "second": 1}
+RED tool-validator COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED 
+GREEN cache-empty {"cold": 1, "second": 1}
+GREEN cache-truncated {"cold": 1, "second": 1}
+GREEN cache-database {"cold": 1, "second": 1}
+RED legacy239 LEGACY239_ACCEPTED LEGACY239_ACCEPTED [0, 'К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n', '']
+GREEN reference-removed {"cold": 1, "second": 1}
+GREEN reference-added {"cold": 1, "second": 1}
+GREEN reference-correction {"cold": 1, "second": 1}
+GREEN reference-ambiguity {"cold": 1, "second": 1}
+GREEN reference-phase {"cold": 1, "second": 1}
+GREEN ledger-live {"cold": 2, "second": 0}
+GREEN arbitration-live {"cold": 2, "second": 2}
+GREEN negative-warm {"cold": 1, "second": 0}
+RED parallel PARALLEL_WRITE_LOST PARALLEL_WRITE_LOST 
+RED corpus CORPUS_CACHE_NOT_REUSED CORPUS_CACHE_NOT_REUSED (1, 1)
+GREEN future-tags {"cold": 1, "second": 0}
+RED spawn-warm CACHE_NOT_REUSED CACHE_NOT_REUSED 2
+RED reference-warm CACHE_NOT_REUSED CACHE_NOT_REUSED 1
+CELLS 27 FAILURES 9 [('warm-object', 'CACHE_NOT_REUSED'), ('warm-head', 'CACHE_NOT_REUSED'), ('path-alias', 'CACHE_NOT_REUSED'), ('tool-validator', 'COMPOSITION_NOT_INVALIDATED'), ('legacy239', 'LEGACY239_ACCEPTED'), ('parallel', 'PARALLEL_WRITE_LOST'), ('corpus', 'CORPUS_CACHE_NOT_REUSED'), ('spawn-warm', 'CACHE_NOT_REUSED'), ('reference-warm', 'CACHE_NOT_REUSED')]
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh --catalog
+RC 0 EXPECTED 0
+STDOUT
+CELLS 27 STABS 10
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh --sintaksis
+RC 0 EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfef031576/m/fixtures/workshop_project/karta_kesh_253/context.py
+RC 0 EXPECTED 0
+STDOUT
+FROZEN 227 SOURCES 139 INTERSECTIONS 337 CELLS 27 STABS 10 CORPUS 12 MISSING 0 EXTRA 0
+
+STDERR

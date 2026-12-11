@@ -1,0 +1,188 @@
+{
+  "base": "9dcec3fb7089fa2f08bf8aaf56c07e056a0def6f",
+  "sources": {
+    "scripts/lib_klass_nahodki.py": {
+      "blob": "fccf6a9768f54687f0d8c43e0e64b495a54d73b5",
+      "sha256": "e8cef987af1c89b8e6efb8e9db916ee4d5c6692fedf002f5beb3a3223beb8bf2"
+    },
+    "scripts/lib_karta_sdachi.sh": {
+      "blob": "40a8eeb52ce5efcf74c6cbc9719ff17bdd8d2c0c",
+      "sha256": "a78f78d2fbff2dff4bf712f4f4a951e7688de4d3f93dd6888437b6f0c20488cc"
+    },
+    "scripts/karta_registry.py": {
+      "blob": "6fc5636c5c0a6f8b11327191f93eaac14cc8a68b",
+      "sha256": "471d0fb3a102a9b5aca6fb05cc3eadd9048dd1cf27bdad253717b47551ef1b28"
+    },
+    "scripts/validate_std.sh": {
+      "blob": "10d0f9e65f5ff383cfdb75679279404a6400f8bb",
+      "sha256": "903a5fa5dfee8e61aa0506d1931992ebcb4ff98ecf201a797126b44cdf51eef4"
+    },
+    "registry/karta-exceptions.json": {
+      "blob": "7962a3dc2f27612e7682f40f0d5c4b75938cc9be",
+      "sha256": "9f9c1484a215b86614f57571efe58baca92af7122b8e89491c9c2579b319b39f"
+    },
+    "registry/karta-exceptions.schema.json": {
+      "blob": "d2f56400a2bf4e13a230bd1655f99da142287826",
+      "sha256": "5079e766fcc233cb4c0977d34665328eae662a9bb47f38c068a0eee4e4eb0210"
+    },
+    "ops/server/validators.tsv": {
+      "blob": "90e97344dd4ac603e2c18a8464af72ece4dbe122",
+      "sha256": "552cdb582bf7ec8b6a1a28e833fde262c6357fe7b88140d383832b06103ab209"
+    }
+  },
+  "cells": [
+    "cold-direct",
+    "warm-object",
+    "warm-head",
+    "path-alias",
+    "second-blob",
+    "tool-grammar",
+    "tool-reader",
+    "tool-data",
+    "tool-schema",
+    "tool-validator",
+    "cache-empty",
+    "cache-truncated",
+    "cache-database",
+    "legacy239",
+    "reference-removed",
+    "reference-added",
+    "reference-correction",
+    "reference-ambiguity",
+    "reference-phase",
+    "ledger-live",
+    "arbitration-live",
+    "negative-warm",
+    "parallel",
+    "corpus",
+    "future-tags",
+    "spawn-warm",
+    "reference-warm"
+  ],
+  "links": {
+    "blind-tool": [
+      "tool-grammar",
+      "COMPOSITION_NOT_INVALIDATED",
+      "warm-object"
+    ],
+    "blind-reference": [
+      "reference-removed",
+      "REFERENCE_STALE",
+      "warm-object"
+    ],
+    "blind-integrity": [
+      "cache-truncated",
+      "CORRUPT_CACHE_ACCEPTED",
+      "warm-object"
+    ],
+    "cached-decision": [
+      "ledger-live",
+      "LIVE_DECISION_CACHED",
+      "warm-object"
+    ],
+    "legacy-accepted": [
+      "legacy239",
+      "LEGACY239_ACCEPTED",
+      "warm-object"
+    ],
+    "always-cold": [
+      "warm-object",
+      "CACHE_NOT_REUSED",
+      "cold-direct"
+    ],
+    "blob-blind": [
+      "second-blob",
+      "BLOB_ALIAS",
+      "warm-object"
+    ],
+    "phase-blind": [
+      "reference-phase",
+      "REFERENCE_STALE",
+      "warm-object"
+    ],
+    "blind-schema": [
+      "tool-schema",
+      "COMPOSITION_NOT_INVALIDATED",
+      "warm-object"
+    ],
+    "blind-data": [
+      "tool-data",
+      "COMPOSITION_NOT_INVALIDATED",
+      "warm-object"
+    ]
+  },
+  "corpus": [
+    {
+      "path": "verdicts/critic/contracts-016-v5.md",
+      "blob": "304203af8f4d708214f047327c34623ad77f7bf7",
+      "sha256": "dd4fba56cf3c338a21f17b892bb07da92facf09396778c63e9a981b973dfba91"
+    },
+    {
+      "path": "verdicts/critic/contracts-143-v7.md",
+      "blob": "4a4aa409818957b95989ba0f4a6e6f227ab0677a",
+      "sha256": "d385a63c723f85c2c36adc87d7b3120de349450c41ccbfef58e7873f905db839"
+    },
+    {
+      "path": "verdicts/critic/contracts-171-v3.md",
+      "blob": "35f3eadf60bf714ce13b176c4b57a498ded93e33",
+      "sha256": "7132ec815fbdc2d9c9b9ee23a2169a2d857178a0aea2151ed32fb9202e9a78fb"
+    },
+    {
+      "path": "verdicts/critic/contracts-186-v3.md",
+      "blob": "31dedbd0c4e9f33c88f8034953c010e88a4f4437",
+      "sha256": "e55e536b4f7392836c33a431f32c4dc321036e4edb1b57cb4b59b4678d139e28"
+    },
+    {
+      "path": "verdicts/critic/contracts-198-v2-vyzov1-fail.md",
+      "blob": "aa1c4f0e22b4eae963f161f00db27004e366a0de",
+      "sha256": "dca727846b9e8bffd1240073700052e1af23db8d73d82946411a88dde3b8f223"
+    },
+    {
+      "path": "verdicts/critic/contracts-207-v1.md",
+      "blob": "7f22a48c6b0b0207b184fc2fcdf6b996330e1b98",
+      "sha256": "37f8ddd6fca98934268e048271ea4494f7ea1282e393e573df9f01d36aeb2786"
+    },
+    {
+      "path": "verdicts/critic/contracts-215-v1-vyzov1-fail.md",
+      "blob": "25be928ab78fdd8e7365d02747e65d84b83bf1d2",
+      "sha256": "da94a1a199832e9974127b6da4c4c43671dfe496066501cd87da9df4c1c7eb65"
+    },
+    {
+      "path": "verdicts/critic/contracts-219-v1.md",
+      "blob": "9759f429d81fdb12ded9eb230a03b395657a1604",
+      "sha256": "afc8966e56dc17afad958041f62a8079648c2cddd435ef5c87dc47fa3c34db95"
+    },
+    {
+      "path": "verdicts/critic/contracts-229-v2.md",
+      "blob": "a4c0f7fb836d06e2e177ebdd42badf13448b9fd1",
+      "sha256": "c2578f47bd1af5a6ce5de97fa34110b776fe085d3d1f4a6f054c038c3661fc10"
+    },
+    {
+      "path": "verdicts/critic/contracts-239-v1-vyzov1-fail.md",
+      "blob": "f4556add75fb6da1008b6e510894b792d46de4aa",
+      "sha256": "c02d5ddebf3f319f5e0b8e1ceb4c53b66080f3afb2b5233739fb41cc48d9bd08"
+    },
+    {
+      "path": "verdicts/critic/contracts-244-v2.md",
+      "blob": "cc3fde13c691a2051c311a05cef161b3ee90f199",
+      "sha256": "83a0dcd60c4cda2f73c76489618854d33b796faa251c882d5747bd3939017920"
+    },
+    {
+      "path": "verdicts/critic/contracts-250-v1.md",
+      "blob": "f2d5a14096aaff79e76b778255a181d2cdb9093a",
+      "sha256": "56bb1390ab7bffb7628489b2aacb6064d309a6ceeb3abf08bdf6c5511d1b28b7"
+    }
+  ],
+  "consumers": {
+    "scripts/consumers.d/done_contract.sh__check_spec_ready_sh.tsv": "scripts/done_contract.sh\tscripts/check_spec_ready.sh\n",
+    "scripts/consumers.d/freeze_contract.sh__check_check_contract_ready.tsv": "scripts/freeze_contract.sh\tfixtures/check_check_contract_ready/\n",
+    "scripts/consumers.d/freeze_contract.sh__drill_contract_change.tsv": "scripts/freeze_contract.sh\tfixtures/drill_contract_change/\n",
+    "scripts/consumers.d/freeze_contract.sh__spawn_agent_sh.tsv": "scripts/freeze_contract.sh\tscripts/spawn_agent.sh\n",
+    "scripts/consumers.d/lib_registry.sh__check_spec_ready_sh.tsv": "scripts/lib_registry.sh\tscripts/check_spec_ready.sh\n",
+    "scripts/consumers.d/lib_registry.sh__spawn_agent_sh.tsv": "scripts/lib_registry.sh\tscripts/spawn_agent.sh\n"
+  },
+  "concurrent251": {
+    "commit": "0bd18e6a4d859d34978617561cb3777d8daf01d4",
+    "frozen": false
+  }
+}
