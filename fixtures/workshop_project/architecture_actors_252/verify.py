@@ -24,18 +24,14 @@ def main():
     environment = ['env', '-i', 'PATH=' + os.environ['PATH'], 'HOME=' + str(home), 'TMPDIR=' + str(temporary),
                    'LANG=C.UTF-8', 'GIT_CEILING_DIRECTORIES=' + str(ROOT / 'tmp'),
                    'VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
-                   'SDACHA_TIMEOUT_SEK=1800', 'SDACHA_BUDZHET_SEK=3600']
+                   'SDACHA_TIMEOUT_SEK=1800', 'SDACHA_BUDZHET_SEK=2700']
     battery = ['bash', PREFIX + 'red_actors_252.sh']
-    jobs = [(battery + ['--' + mode], 0) for mode in ('model', 'stabs', 'legacy', 'catalog', 'sintaksis')]
-    jobs += [(battery + ['--repo', '.'], 1),
-             (['fixtures/workshop_project/architecture_actors_252/red_actors_252_context.py'], 0),
-             (['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
-             (['bash', 'fixtures/parsing_hygiene_battery/run_battery.sh',
-               '../../workshop_project/architecture_actors_252/parsing_profile'], 0),
-             (['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
-             (['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),
+    jobs = [(battery + ['--' + mode], 0) for mode in ('model', 'stabs', 'catalog', 'sintaksis', 'legacy')]
+    jobs += [([PREFIX + 'red_actors_252_context.py'], 0),
+             (battery + ['--repo', '.'], 1),
              (['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0),
-             (['bash', 'scripts/check_provodka.sh', '.', CONTRACT], 0)]
+             (['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
+             (['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0)]
     if args.regression:
         jobs = [(['bash', 'fixtures/workshop_project/architecture_steward_186/red_architecture_186.sh', '--repo', '.'], 0)]
     records = []

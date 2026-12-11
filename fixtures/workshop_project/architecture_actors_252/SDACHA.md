@@ -2,13 +2,13 @@
 
 Шов — публичный CLI scripts/merge_architecture_pr.sh, не приватные функции. Собственный Git-мир архитектуры и собственная установка харнесса; origin/main управляемый и без сети. Синтетические JSONL подаются настоящим models_actual и check_sud_model; фейковые только gh/npm (API сети и baseline-адаптер). Вердикт в Git харнесса судит внешний SHA, не свой собственный коммит. Пин BASE/context/source не зависит от будущих тэгов установки. Реальный PR не сливается.
 
-Предмет автора — контракт+красные предъявления+модель, production не правился. --repo до реализации намеренно rc1: старый интерфейс отказывает на evidence-флаги; --legacy отдельно воспроизводит исходный AUTHOR_IS_MERGER с прежними двумя аргументами на одном аккаунте. После реализации --repo должен быть rc0; слово владельца на замену frozen186 ещё требуется. Ни freeze, ни реальный merge не объявлены.
+Исправительный круг после adversary 252 вызов 1: production a21f46bef намеренно красен на новых предъявлениях повторной СУД, неконформного blob и недоступного gh/порядка проверки аргументов. Модель усилена в той же зоне; production/frozen не изменены. Временное ожидание --repo rc1 действует до исправления implementer-ом.
 
 ## Двери
 
 - Model · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --stabs · 0 · 0
-- Repo-after-implementation · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo . · 0 · 0
+- Repo-after-adversary-red · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo . · 1 · 1
 - Legacy · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --legacy · 0 · 0
 - Catalog · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --sintaksis · 0 · 0
@@ -28,8 +28,8 @@
 - К-05 · чисто · вход: rc-команды контракта, список дверей этого листа, исполняемый verify.py со строгими ожиданиями · - · -
 - К-06 · чисто · вход: отсутствие трассы — субъектный DOOR_INFRA_ERROR rc2; GIT_WORLD/SYNTAX/PINNED недоступность — батарея NOT_IMPLEMENTED rc2, не поимка; старый usage распознаётся как интерфейсный RED · - · -
 - К-07 · чисто · вход: полный --model с настоящими Git/адаптером/model gate и реальным toy-merge, тот же шов в --repo; нет копии check_sud_model · - · -
-- К-08 · чисто · вход: build.LINKS — удаление/замена операций object/accept/independence/model/blob/ancestry/trace/head-pin; каждый свой вход и честный сосед · - · -
-- К-09 · чисто · вход: architect/steward, один аккаунт, одинаковые модели разных акторов, author object=base/merger object=-, перестановка реестра, dirty evidence shadow и detached checkout · - · -
+- К-08 · чисто · вход: build.LINKS — адресные мутации с предметным эффектом rc0 либо точной ошибочной причиной ACTOR_TRACE_MISMATCH у self-judge (rc1 без stderr); NAMED_RED/HONEST_NEIGHBOR и ЖИВЫХ 0. Traceback/произвольный rc1/rc2 не считаются поимкой. Остаток legacy186 вне зоны: door_probe.py:857–863,898–902,1096–1098 — сломанные стабы и принятие синтаксической ошибки как caught · - · -
+- К-09 · чисто · вход: regular blob против симлинка 120000/исполняемого 100755 (оба с каноническими байтами verdict), режим проверяется двумя адресными стабами; UTF-8/СУД/аргументы с честными соседями · - · -
 - К-10 · чисто · вход: негативы требуют точную самостоятельную строку причины и ноль merge-вызовов; before-fingerprint refs/HEAD/index/files; позитивы — merge argv и второй родитель · - · -
 - К-11 · чисто · вход: ожидания rc/reason/head/installation fingerprint сняты до субъекта в память; исполняемый субъект не перечитывается как оракул исхода · - · -
 - К-12 · чисто · вход: Git plumbing для commit/blob/ancestry; реальный 104/166 validator/adapter; каноническая шапка и закрытые имена СУД вместо substring-поиска; bash -n/shellcheck/ast · - · -
@@ -45,6 +45,18 @@
 
 Перенос старого door_probe после freeze обязан сохранить все независимые отрицательные механизмы 186 (в том числе строгие model field/registry/symlink/checkout). Заменяемая семантика: author_merger больше не означает один GitHub-login, а одинаковый actor; review transport/state/body/commit_id получает committed verdict/СУД/OBJECT. Позитивы с отдельными GitHub-login не заменяют one-account контроль. Прочие probe.py/pin_probe.py роли/пина остаются неизменными. Ни замена transport, ни арность нового CLI не разрешают удалить старые сценарии без переноса их исходного различения.
 
+## Усиление по adversary 252
+
+Проверяемые классы: повторная зарезервированная строка СУД: с пробелом/без/после пустой строки; невалидный UTF-8 d0 0a, NUL и начальный BOM; отсутствие gh; аргументы ref/path/session/flag/PR вне грамматики при отказавшем и отсутствующем gh. Для неконформных аргументов журнал внешних вызовов обязан быть пустым. Все отказы требуют точную причину, правильный rc, отсутствие merge/traceback и неизменность Git-миров. Честные соседние narrative-prose/narrative-unicode сохраняют обычную прозу, кириллицу, replacement character и внутренний BOM; one-account сохраняет regular 100644.
+
+Каталог генерируется из probe.CELLS/build.LINKS командой `red_actors_252_context.py --refresh-catalog`: обновляется только source.json, исторический context/frozen/контракт не захватываются повторно. Счёт и фактические красные production — evidence.json/evidence.txt.
+
+Каталог усиленного кандидата: CELLS 70, STABS 14 (из --catalog/--stabs); source.json содержит тот же каталог. Краснота production до исправления: FAILURES 14; режимы 120000/100755 уже отвергаются production, но теперь удаление этой проверки различимо.
+
+К-08 вне зоны: в architecture_steward_186/door_probe.py:863 нужен отступ тела if, :900–901 — `if` и завершающее `:`; :1098 нельзя засчитывать любой rc1 за caught. Следует разобрать мутанта ast.parse до исполнения и потребовать предметный эффект со своим честным соседом. Файл не изменён.
+
 ## Наблюдение процесса
 
 Кандидат в общий main-журнал без А-номера: задание первоначально требовало вердикт «закоммичен/на ветке head», что при OBJECT=конечный head того же PR задавало SHA-самоссылку. Предыдущий architect остановился на верном замечании; повтор получил явное решение об отдельном коммите харнесса. Цена — прерванная попытка и повторный вызов. Класс конструкции — смешение носителя свидетельства с объектом суда; закрыто разделением двух Git-миров и тестом worktree/unreachable evidence. Общий NABLIUDENIA_ARCHITECT.md в wip не меняется по правилу журнала; запись на main — за ведущей сессией.
+
+Кандидат в main-журнал этого круга без А-номера: legacy186 принимал IndentationError за поимку стаба (door_probe.py:1098). Класс конструкции — смешение отказа инструмента с наблюдаемым дефектом. Закрыто в 252 требованием предметного эффекта rc0 либо адресной именованной дельты rc1 без stderr плюс честный сосед; ремонт legacy186 остаётся за исполнителем его зоны. Общий журнал в wip не менялся.

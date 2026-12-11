@@ -4,6 +4,8 @@ keys = ('--evidence-ref', '--verdict', '--author-session', '--critic-session', '
 if len(options) != 10 or tuple(options[::2]) != keys:
     refuse('EVIDENCE_ARGUMENT_INVALID')
 evidence_ref, verdict, author_session, critic_session, merger_session = options[1::2]
+if not re.fullmatch(r'[1-9][0-9]*', number):
+    refuse('EVIDENCE_ARGUMENT_INVALID')
 if not sha_re.fullmatch(evidence_ref):
     refuse('EVIDENCE_ARGUMENT_INVALID')
 if not re.fullmatch(r'verdicts/critic/architecture-[1-9][0-9]*-[0-9a-f]{40}\.md', verdict):
@@ -15,10 +17,13 @@ harness = Path(registry_path).resolve().parent.parent
 
 
 def git_evidence(*args):
-    p = subprocess.run(['git', '-C', str(harness), *args], capture_output=True, text=True)
+    p = subprocess.run(['git', '-C', str(harness), *args], capture_output=True)
     if p.returncode:
         refuse('NO_COMMITTED_CRITIC_VERDICT')
-    return p.stdout
+    try:
+        return p.stdout.decode('utf-8')
+    except UnicodeDecodeError:
+        refuse('CRITIC_VERDICT_INVALID')
 
 
 admitted = all(subprocess.run(['git', '-C', str(harness), 'merge-base', '--is-ancestor',
@@ -31,6 +36,8 @@ raw = git_evidence('show', evidence_ref + ':' + verdict)
 entry = git_evidence('ls-tree', evidence_ref, '--', verdict).split()
 if not entry or entry[0] != '100644':
     refuse('NO_COMMITTED_CRITIC_VERDICT')
+if '\x00' in raw or raw.startswith('\ufeff'):
+    refuse('CRITIC_VERDICT_INVALID')
 lines = raw.split('\n')
 if len(lines) < 7 or lines[6] != '':
     refuse('CRITIC_VERDICT_INVALID')
@@ -45,7 +52,7 @@ if lines[2:5] != ['REPOSITORY=' + repo, 'PR=' + number, 'AUTHOR_SESSION=' + auth
     refuse('VERDICT_BINDING_MISMATCH')
 if verdict != 'verdicts/critic/architecture-' + number + '-' + sha + '.md':
     refuse('VERDICT_BINDING_MISMATCH')
-reserved = ('OBJECT=', 'REPOSITORY=', 'PR=', 'AUTHOR_SESSION=', 'СУД: ')
+reserved = ('OBJECT=', 'REPOSITORY=', 'PR=', 'AUTHOR_SESSION=', 'СУД:')
 if any(line.startswith(reserved) for line in lines[7:]):
     refuse('CRITIC_VERDICT_INVALID')
 if not lines[5].startswith('СУД: '):

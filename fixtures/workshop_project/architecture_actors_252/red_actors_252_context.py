@@ -66,11 +66,15 @@ def rows(records, text):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--refresh-catalog', action='store_true',
+                        help='Refresh only source.json; never recapture frozen refs or edit the contract.')
     args = parser.parse_args()
     manifest = {'base': build.BASE, 'inputs': [record(build.BASE, path) for path in INPUTS],
                 'cells': dict(CELLS), 'links': {name: list(value[:2]) for name, value in build.LINKS.items()}}
     contract = ROOT / CONTRACT
     text = contract.read_text()
+    if args.refresh_catalog:
+        (HERE / 'source.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     if args.capture:
         (HERE / 'source.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
         latest = {}
