@@ -1,45 +1,87 @@
-FAIL
-OBJECT=db3b81eeb90fd8c6c38a7c29121058e36244076c
+accept
+OBJECT=e85b8e4ad87f7e3fba0978fd9d47555604a60522
 
-СУД: repo=dev-harness; предмет=247; фаза=контракт v1; роль=critic; вызов=1/2; модель-план=openai-codex/gpt-6.1-terra; сессия=Crit247b-2; модель-факт=openai-codex/gpt-6.1-terra; SHA=db3b81eeb90fd8c6c38a7c29121058e36244076c; предыдущий=нет, предыдущие попытки прерваны без вердикта; исключение=нет.
+СУД: repo=dev-harness; предмет=247; фаза=контракт v1; роль=critic; вызов=2/2; модель-план=openai-codex/gpt-6.1-terra; сессия=Crit247c; модель-факт=openai-codex/gpt-6.1-terra; SHA=e85b8e4ad87f7e3fba0978fd9d47555604a60522; предыдущий=Crit247b-2 FAIL 96c785851; исключение=нет.
 
-## Блокирующие находки
+## Повтор и граница
 
-БЛОКИРУЕТ contracts/247-done-nechislovye-metki-vyzova.md:34 — адресный допуск противоречит действующим frozen-обязательствам; решение о законном переходе оставлено открытым до freeze (:442–445).
-ОБЯЗАТЕЛЬСТВО: frozen 224/1 И4 требует CONFLICT без тега при неконформном вызове; frozen 231/1 И4 сохраняет проверку всех полей по этой грамматике. AGENTS.md правила 10–11 не позволяют молча ослаблять frozen-норму.
-СОСТОЯНИЕ: носитель adversary impl-3 содержит `вызов=узкий ...`, его полный blob зарегистрирован и call=3; предъявлен именно этот сценарий и хотфикс.
-НАБЛЮДЕНИЕ: 247 требует rc 0 и annotated done, а действующие frozen-обязательства требуют CONFLICT. Ссылка на R-0168 из 232 разрешает адресное изменение 193, не устанавливает разрешение на 224/231. Контракт сам называет полномочную строку и v+1 незаполненным решением; решения владельца на изменение этих норм в предъявленном кандидате нет.
-КЛАСС: К-03.
-СВОЙСТВО ЗАКРЫТИЯ: полномочная роль принимает адресное изменение разрешённого риска и обеспечивает согласованный законный маршрут для всех затронутых frozen-обязательств, включая 224 и 231, прежде чем требовать несовместимого поведения; если полномочия нет — вопрос владельцу. Критик не выдаёт строку владельца.
+Проверены прежние блоки и последствия исправления, а не новый полный суд. К-03 закрыт: contracts/247-done-nechislovye-metki-vyzova.md:30–38 адресует 224/1 И4, 224/2 И4 и 231/1 И4 и запрещает freeze и раздачу несовместимого поведения до адресного разрешения и согласованных v+1; 181/1 Д1 сохраняется. По заданию слово владельца получено R-0891 п.6: одобрена строка из OWNER_QUESTION.md. Это не заменяет её надлежащую запись и заморозку v+1. К-16 закрыт: :97 прямо называет раздельные ref и существующего ловца reviewer; согласованность политик не обещается.
 
-БЛОКИРУЕТ contracts/247-done-nechislovye-metki-vyzova.md:76 — необходимый остаточный риск раздельной ref-политики отсутствует в контрактном НЕ ЗАЩИЩАЕТ.
-ОБЯЗАТЕЛЬСТВО: предъявленное задание требует назвать этот остаток с ловцом; граница угроз должна называть остающийся риск.
-СОСТОЯНИЕ: `scripts/done_contract.sh:414–415` берёт формы из HEAD установки, а контракт :44 требует реестр и схему из origin/main установки; эти ref могут расходиться.
-НАБЛЮДЕНИЕ: НЕ ЗАЩИЩАЕТ :81–87 этот рассинхрон не называет. SDACHA.md называет лишь кандидата будущей записи об унификации, что не является ловцом в границе контракта.
-КЛАСС: К-16.
-СВОЙСТВО ЗАКРЫТИЯ: явно назвать свойство остаточного риска и существующего ответственного ловца, не переобъявляя fail-closed как общую согласованность политик.
+Прежние советы учтены: контекст называет семь переносимых записей, CONTROL описан один раз; добавлены клетка повторного JSON-ключа и адресная мутация отключения существующей проверки. Для исправления предметных блоков дополнительных новых предикатов не введено; честный сосед — hit-review с единственным version. Проверены изменения снимка census: --snapshot фиксирует источники на 1ca782d75 и отклоняет изменения зон; он не доказывает отсутствие будущих пересечений, для них нужен живой precision-гейт перед freeze.
 
-## Остатки и решения
+Хотфикс: contracts/247-done-nechislovye-metki-vyzova.md:20–28 явно оформляет stable/16 и миграцию семи записей. Новый режим строже на совпадении: опубликованный источник, проверка всего реестра, дублей, call=имени и plain-формы; при отсутствии записи сохраняет отказ. Сам перенос и историческую истинность call синтетический тест не доказывает: названные ловцы — review миграционного PR и запуск done 231. Это не утверждение, что реализация уже существует.
 
-СОВЕТ contracts/247-done-nechislovye-metki-vyzova.md:49 — батарея при честной модели не различает удаление проверки повторов JSON-ключей. Это тестовый остаток, не дефект честного production; ловец reviewer и очередь architect (judges.policy.testFinding=residual). Вход — прямо запрещённый контрактом повтор JSON-ключа, механизм — удаление существующего в модели блока `PY_247_REGISTRY_KEYS`, а не добавление произвольного фильтра. См. собственную атаку ниже.
+## До freeze
 
-СОВЕТ contracts/247-done-nechislovye-metki-vyzova.md:7 — контекст называет 9 записей, хотя :24–26 и хотфикс называют 7 переносимых строк, Б1 содержит 8 blob (один без поля вызова), девятый impl-2 числовой. Сверка `git diff origin/main origin/owner/stable-16-done-call-blobs -- scripts/done_contract.sh config/done_call_blobs.tsv` rc 0: семь записей impl-3…9. Привести контекст к измеренной численности.
+Необходимо материализовать решение R-0891 в строке РАЗРЕШИЛ-ВЛАДЕЛЕЦ по 224/231 в надлежащем изменяющем коммите/REASON; оформить и заморозить согласованные v+1 действующих 224/231 с critic до freeze 247; строка плана 247 и остальные штатные условия freeze. Оркестратору также сверить/дополнить текущий HANDOFF фактической моделью и независимостью: в доступном на OBJECT HANDOFF запись Crit247c не установлена. Для нового контракта 247 отдельная строка разрешения сама по себе не требуется; здесь она нужна для адресного изменения прежних frozen. До done — публикация семи мигрированных записей и реальный done 231.
 
-СОВЕТ contracts/247-done-nechislovye-metki-vyzova.md:60 — заявлен полный честный контроль перед каждым стабом, но `probe.py:315–323` делает один общий CONTROL перед циклом связей; результаты стабильных стационарных миров от этого не становятся ложными, но счётное описание следует исправить. Ловец reviewer.
+## Проверки
 
-Хотфикс: да, явное оформление и миграция необходимы по условию R-0843; они есть в :22–28. На совпадении blob и call=имени предполагаемый 247 сохраняет допуск, но строже хотфикса по опубликованному источнику, валидности всего реестра, дублям и plain-форме; на отсутствии записи сохраняет отказ. Сам перенос живых семи записей и их истинность батареей не доказаны: это названный риск миграции, ловец review PR и прогон done 231. На HEAD нет реализованной миграции, что соответствует порядку после freeze.
+- `git remote -v` rc 0 (origin отсутствовал); `git remote add origin … && git fetch origin wip/247/critic wip/247/architect && git switch -C wip/247/critic e85b8e4ad87f7e3fba0978fd9d47555604a60522` rc 0. `git rev-parse origin/wip/247/critic origin/wip/247/architect` rc 0: соответственно OBJECT и 1ca782d753892177db60e917d45c92bf84377d17; последняя — предок OBJECT, а не его tip.
+- `bash scripts/pre_judge.sh setup --repo "$PWD" --object e85b8e4ad87f7e3fba0978fd9d47555604a60522 --subject 247 --role critic` rc 0.
+- `git diff db3b81eeb e85b8e4ad` по контракту, листу, probe, build и context; `git show` двух последующих коммитов; rc 0.
+- `env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/check_sdacha.sh "$PWD" contracts/247-done-nechislovye-metki-vyzova.md --run` rc 0: `СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=2)`. Включает восемь последовательных дверей, отдельный сырой вывод каждой не наблюдался.
+- `bash scripts/pre_judge.sh verdict --repo "$PWD" --file "$PWD/verdicts/critic/contracts-247-v1.md"` первый вызов rc 1, `KARTA_NE_SHTATNA`: ссылка К-01 вне грамматики; карта вердикта исправлена.
+- `bash scripts/check_precision_gate.sh "$PWD" contracts/247-done-nechislovye-metki-vyzova.md` rc 0, `OK`.
 
-До freeze также необходимы строка плана 247 и accept по этому OBJECT; вердикт принимается только после сверки учёта. В доступном на OBJECT HANDOFF записи запуска 247 нет; попытка запросить Main через agent://Main отклонена Н-85, поэтому фактическая запись в текущем state не подтверждена. Требуется дописать/сверить HANDOFF с фактической моделью и независимостью до материализации. Новый контракт сам по себе не требует `РАЗРЕШИЛ-ВЛАДЕЛЕЦ` в коммите 247; это не устраняет необходимость полномочного перехода чужих frozen-норм.
+Не проверены живой перенос, production-реализация, CI и фактический done 231; pre_critic не повторялся по заданию. Ранее выполненная атака и её сырой вывод сохранены побайтно в verdicts/critic/contracts-247-v1-vyzov1-fail.md.
 
-## Проверки и сырые атаки
+## Карта классов
 
-- `git remote -v` rc 0, origin отсутствовал; `git remote add origin ... && git fetch origin wip/247/critic && git switch -C wip/247/critic db3b81eeb90fd8c6c38a7c29121058e36244076c && git rev-parse origin/wip/247/critic` rc 0, ответ совпал с OBJECT.
-- `bash scripts/pre_judge.sh setup --repo "$PWD" --object db3b81eeb90fd8c6c38a7c29121058e36244076c --subject 247 --role critic` rc 0.
-- `env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash scripts/check_sdacha.sh "$PWD" contracts/247-done-nechislovye-metki-vyzova.md --run` rc 0: `СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=0)`. Лист проверил заявленные rc восьми команд последовательно, включая --model, --stabs, --repo, context и грамматику; не утверждаю, что видел их отдельный сырой вывод в этом прогоне.
-- `bash scripts/check_precision_gate.sh "$PWD" contracts/247-done-nechislovye-metki-vyzova.md` rc 0: `OK`.
-- `git show frozen/contracts/224/1:contracts/224-svezhest-verdikta-done.md` rc 0; `git diff 2e1ff3547 db3b81eeb --stat` rc 0; источник Б1 прочитан. Census и подключение потребителя входят в сдаточный прогон.
-- Самостоятельный `env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs` rc 0, сырой итог: CONTROL все 23 GREEN; далее:
+К-01: чисто — без изменений с вызова 1, кроме сдаточного argv и снимка context; precision rc 0.
+К-02: чисто — без изменений с вызова 1; разрешение R-0891 сообщено заданием.
+К-03: чисто — закрыт: контракт :30–38 и адресный переход до freeze.
+К-04: чисто — изменён census: context.py --snapshot, неизменность зон; живой precision rc 0.
+К-05: чисто — без изменений с вызова 1, кроме числа клеток в критерии :71–75.
+К-06: чисто — без изменений с вызова 1; snapshot сообщает rc 2 при недоступном Git-объекте.
+К-07: чисто — без изменений с вызова 1, кроме снимка census.
+К-08: чисто — исправлен совет: probe.py duplicate-key-registry, build.py duplicate-key-allowed.
+К-09: чисто — без изменений с вызова 1, кроме клетки повторного ключа.
+К-10: чисто — без изменений с вызова 1; новая клетка использует прежний оракул.
+К-11: чисто — без изменений с вызова 1.
+К-12: чисто — без изменений с вызова 1; проверка JSON-ключей осталась существующей.
+К-13: н/п — без изменений с вызова 1: секреты не предмет.
+К-14: чисто — исправленный сосед: hit-review без повтора version; см. лист сдачи.
+К-15: чисто — исправлены семь записей и один CONTROL; счёт 24/9/10 в листе.
+К-16: чисто — закрыт: контракт :97, остаточный риск и reviewer.
+К-17: н/п — без изменений с вызова 1: продуктовая модель 188 не объявлена.
+
+## Модельный след
+
+`bash scripts/models_actual.sh --tsv --bind --session Crit247c` rc 0, полный вывод:
 ```
+critic	openai-codex/gpt-6.1-terra	allowed	Crit247c	e85b8e4ad87f7e3fba0978fd9d47555604a60522
+critic	openai-codex/gpt-6.1-terra	allowed	Crit247c	e85b8e4ad87f7e3fba0978fd9d47555604a60522
+```
+
+## Адресный прогон стабов
+
+`env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs` rc 0. Сырой вывод:
+```
+CONTROL hit-review GREEN  RAW_RC 0
+CONTROL hit-adversary GREEN  RAW_RC 0
+CONTROL miss-other-blob-review GREEN  RAW_RC 1
+CONTROL no-record-review GREEN  RAW_RC 1
+CONTROL empty-registry-review GREEN  RAW_RC 1
+CONTROL broken-registry-review GREEN  RAW_RC 1
+CONTROL incomplete-record-review GREEN  RAW_RC 1
+CONTROL call-space-review GREEN  RAW_RC 1
+CONTROL call-zero-review GREEN  RAW_RC 1
+CONTROL call-negative-review GREEN  RAW_RC 1
+CONTROL uppercase-blob-review GREEN  RAW_RC 1
+CONTROL duplicate-blob-review GREEN  RAW_RC 1
+CONTROL worktree-registry-review GREEN  RAW_RC 1
+CONTROL subject-registry-review GREEN  RAW_RC 1
+CONTROL duplicate-key-registry GREEN  RAW_RC 1
+CONTROL prefix-blob-review GREEN  RAW_RC 1
+CONTROL call-mismatch-review GREEN  RAW_RC 1
+CONTROL plain-marker-review GREEN  RAW_RC 1
+CONTROL other-path-record-review GREEN  RAW_RC 1
+CONTROL other-subject-record-review GREEN  RAW_RC 1
+CONTROL no-origin-review GREEN  RAW_RC 1
+CONTROL numeric-review GREEN  RAW_RC 0
+CONTROL numeric-adversary GREEN  RAW_RC 0
+CONTROL hotfix-kept-adversary GREEN  RAW_RC 0
 stabs/no-registry-lookup/done_contract.sh hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
 stabs/no-registry-lookup/done_contract.sh hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md\n'
 stabs/prefix-match/done_contract.sh prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
@@ -49,42 +91,6 @@ stabs/subject-registry/done_contract.sh subject-registry-review RED RC,DIAGNOSIS
 stabs/call-mismatch-allowed/done_contract.sh call-mismatch-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
 stabs/plain-covered/done_contract.sh plain-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
 stabs/duplicate-allowed/done_contract.sh duplicate-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
-STABY 8 SVJAZI 9 ZHIVYH 0
-```
-- Собственная атака в одноразовых Git-мирах внутри `tmp/j`: загрузил модель, удалил только блок `python3 ... PY_247_REGISTRY_KEYS`, вызвал `probe.suite(mutant, CASES, 'MUTANT', root)` для 23 клеток. Команда `env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B "$PWD/tmp/attack247.py"` rc 0. Сырой вывод: `ATTACK removing duplicate JSON key rejection`; все 23 `MUTANT ... GREEN` (пять положительных RAW_RC 0, 18 отказных RAW_RC 1); `RED 0`.
-- Честный сосед и достижимый эффект той же мутации: `env -i PATH="$PATH" HOME="$PWD/tmp/j" TMPDIR="$PWD/tmp/j" LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B "$PWD/tmp/attack247-neighbor.py"` rc 0. В опубликованном реестре одно значение version продублировано при неизменной валидной записи hit-review; модель и мутант получают тот же мир. Сырой вывод:
-```
-honest rc 0 stdout b'' stderr b'' tags 'done/contracts/777/1'
-honest-duplicate rc 1 stdout b'' stderr b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n' tags ''
-mutant-duplicate rc 0 stdout b'' stderr b'' tags 'done/contracts/777/1'
-```
-
-Не проверены живой done 231, реальный перенос записей, будущая реализация и CI-проводка; pre_critic не повторял по заданию. Синтетическая батарея не проверяет достоверность исторических вызовов.
-
-## Карта классов
-
-К-01: чисто — check_sdacha --run rc 0, precision rc 0.
-К-02: чисто — вход задания и Б1; hotfix diff rc 0.
-К-03: блок — несовместимые frozen-обязательства 224/231.
-К-04: чисто — context входит в check_sdacha rc 0; зоны перечислены.
-К-05: чисто — приёмочные команды :54–64 и лист; check_sdacha rc 0.
-К-06: чисто — вход: контракт :68 задаёт rc 2 NOT_IMPLEMENTED для отсутствия инструмента.
-К-07: чисто — check_sdacha rc 0 включает --model и --repo.
-К-08: чисто — --stabs rc 0; обнаруженный тестовый остаток JSON-ключа указан отдельно.
-К-09: чисто — вход: каталог CASES probe.py и обе роли в --stabs.
-К-10: чисто — вход: probe.py suite проверяет трубы, HEAD и тип/цель тега.
-К-11: чисто — вход: ожидания make_world до вызова субъекта.
-К-12: чисто — вход: схема и validate_std json в модели.
-К-13: н/п — секреты и внешние строки секрета не предмет.
-К-14: чисто — честный сосед в собственной атаке rc 0; полный перебор эквивалентов не заявляется.
-К-15: чисто — вход: фактический diff хотфикса и --stabs; две неточности в советах.
-К-16: блок — неназванный остаточный риск раздельных ref.
-К-17: н/п — станционная дверь, продуктовая модель 188 не объявлена.
-
-## Модельный след
-
-`bash scripts/models_actual.sh --tsv --bind --session Crit247b-2` rc 0; полный вывод без удаления строк:
-```
-critic	openai-codex/gpt-6.1-terra	allowed	Crit247b-2	db3b81eeb90fd8c6c38a7c29121058e36244076c
-critic	openai-codex/gpt-6.1-terra	allowed	Crit247b-2	db3b81eeb90fd8c6c38a7c29121058e36244076c
+stabs/duplicate-key-allowed/done_contract.sh duplicate-key-registry RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STABY 9 SVJAZI 10 ZHIVYH 0
 ```
