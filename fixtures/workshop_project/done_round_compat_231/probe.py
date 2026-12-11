@@ -368,6 +368,7 @@ def main():
     modes.add_argument('--repo', type=Path)
     for mode in ('model', 'stabs', 'sintaksis', 'catalog', 'regression224'):
         modes.add_argument('--' + mode, action='store_true')
+    parser.add_argument('--exception247-only', action='store_true')
     args = parser.parse_args()
     scratch = ROOT / 'tmp/scratch-arch231'
     scratch.mkdir(parents=True, exist_ok=True)
@@ -378,8 +379,12 @@ def main():
     source, saved = carriers()
     model = saved['model/done_contract.sh']
     tools = (args.repo or ROOT).resolve()
+    spec247 = importlib.util.spec_from_file_location('exception247', HERE.parent / 'svezhest_verdikta_done_224/exception247.py')
+    exception247 = importlib.util.module_from_spec(spec247)
+    spec247.loader.exec_module(exception247)
     if args.catalog:
         print('KLETKI', len(CASES), 'STABY', len({x['stab'] for x in source['stab_vhod']}), 'SVJAZI', len(source['stab_vhod']))
+        exception247.catalog()
         print('\n'.join(CASES))
         return 0
     if args.sintaksis:
@@ -394,10 +399,16 @@ def main():
             compile(path.read_bytes(), str(path), 'exec')
         print('SINTAKSIS', len(saved) + 1, 'SHELLCHECK', 2)
         return 0
+    exception_red = 0
+    if not args.regression224:
+        candidate = None if args.model or args.stabs else (tools / 'scripts/done_contract.sh').read_bytes()
+        exception_red = exception247.check(candidate, tools, model=args.model, stabs=args.stabs)
+        if args.exception247_only or (args.stabs and exception_red):
+            return int(exception_red != 0)
     if args.regression224:
         with tempfile.TemporaryDirectory(prefix='regress224-', dir=os.environ['TMPDIR']) as temp:
             subject = prior.install(Path(temp), model, ROOT)
-            result = subprocess.run(['bash', str(HERE.parent / 'svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh'), '--repo', str(subject.parents[1])], check=False)
+            result = subprocess.run(['bash', str(HERE.parent / 'svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh'), '--repo', str(subject.parents[1]), '--legacy-only'], check=False)
             print('REGRESSION224_RAW_RC', result.returncode)
             return result.returncode
     if args.stabs:
@@ -411,7 +422,7 @@ def main():
         print('STABY', len({x['stab'] for x in source['stab_vhod']}), 'SVJAZI', len(source['stab_vhod']), 'ZHIVYH', alive)
         return int(alive != 0)
     candidate = model if args.model else (tools / 'scripts/done_contract.sh').read_bytes()
-    red = suite(candidate, CASES, 'MODEL' if args.model else 'REPO', tools)
+    red = exception_red + suite(candidate, CASES, 'MODEL' if args.model else 'REPO', tools)
     print('KLETKI', len(CASES), 'KRASNYH', red)
     return int(red != 0)
 
