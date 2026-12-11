@@ -18,7 +18,7 @@ Production без механизма: красными ровно hit-review, hi
 - Stabs · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs · 0 · 0
 - Repo · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --repo . · 1 · 1
 - Sintaksis · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --sintaksis · 0 · 0
-- Context · python3 -B fixtures/workshop_project/done_metki_247/context.py --snapshot · 0 · 0
+- Context · fixtures/workshop_project/done_metki_247/context.py --snapshot · 0 · 0
 - Consumer · bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/247-done-nechislovye-metki-vyzova.md · 0 · 0
 
@@ -64,8 +64,8 @@ Production без механизма: красными ровно hit-review, hi
 Наблюдение процесса для main-журнала (без номера и без записи вне зоны): задание и вердикт ссылались на 224/1, но дерево содержит действующий 224/2; вопрос владельцу должен включать обе версии и не смешивать номер 231 продукта с 231 харнесса. Цена — адресная сверка highest frozen перед оформлением перехода; класс — полнота полномочного перехода; закрыто census по высшим frozen и явным перечислением 224/2. Отдельная запись А-NNN возможна только оркестратором в main, не в этой wip-ветке.
 
 Исправление чистого клона: прежний Context читал живые `frozen/contracts/*`;
-без тегов падал с `EMPTY_FROZEN_SAMPLE`. Сдаточная команда теперь явно вызывает
-Python и `--snapshot`: commit-адреса владельцев берутся из исторического
+без тегов падал с `EMPTY_FROZEN_SAMPLE`. Сдаточная команда теперь явно задаёт
+`--snapshot` (Python — штатным shebang): commit-адреса владельцев берутся из исторического
 evidence.txt на 1ca782d75, тексты — из соответствующих Git-объектов. Рабочие
 теги, ветка, origin и будущие заморозки на результат не влияют. Область зон
 сравнивается с контрактом того же снимка; расширение зоны требует нового полного
@@ -78,3 +78,8 @@ refs был включён в постоянную сдаточную дверь
 честное дерево в отказ. Цена — прерванная подготовка второго критика; класс —
 несамодостаточный оракул контекста; закрыто явным историческим снимком и проверкой
 неизменности зоны. Запись А-NNN — только в main, не в этой ветке.
+
+Предпосылка полного `pre_critic`: штатный precision-гейт требует полный реестр
+тегов относительно origin (`missing-remote` — отдельный отказ до листа).
+Отсутствие frozen-тегов проверяется напрямую командой Context; полный `pre_critic`
+проверяется в отдельном чистом клоне с полным реестром, без ослабления гейта.
