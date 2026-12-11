@@ -1,118 +1,53 @@
-# СДАЧА 224 — числовой порядок и граница девяти цифр
+# СДАЧА 224 v3 — адресное исключение И4 (R-0891 п.6)
 
-Обещание: полный done CLI выбирает максимальный числовой круг отдельно для review/adversary, сохраняет прежние проверки F/CID/OBJECT и все объявления поддерживаемых полей СУД. Наблюдение: rc, раздельные stdout/stderr, done-тег на исходном HEAD; при отказе тега нет, HEAD неизменен. Ожидания — литералы в памяти до запуска субъекта, не значения из результата или диска субъекта.
+Обещание: остальные обязательства 224/2 и 181/1 Д1 неизменны; нечисловая метка получает call только по точному полному blob опубликованного реестра 232 с call=номеру имени (247). Иной blob/нет записи — прежний CONFLICT без тега.
 
-Источник исправления: единственный блок К-08 Adv224, `0968979ed582624ba9081b584cf087e420367b35:verdicts/adversary/contracts-224-impl-v1.md`, прочитан целиком. База задания и фактический HEAD после fetch/switch: `4841a1a06693e902cdbd919e1fb1e7f510ed12e2`. Исправляется только семья фикстуры; production, frozen-контракт, CI, реестры и прежние семейства не меняются. Это ремонт проверки, не дефект честной production и не самостоятельное разрешение freeze/done.
+§Существующее: прежние 100 клеток и 23 стаба/62 связи source.json не переписываются. Их установки не публикуют origin/main реестра, поэтому их носители незарегистрированы. Registered-мир и его оракул НЕ дублируются: exception247.py вызывает suite батареи 247 из неизменяемого e85b8e4ad87f7e3fba0978fd9d47555604a60522. Новый предметный код двери не написан.
 
-## Существующее и дельта конструкции
+Наблюдение: реальный CLI, rc, раздельные трубы, annotated done на исходном HEAD; отказ без тега, HEAD неизменен. Ожидания/ключи blob снимаются 247 в память до субъекта. Пин не зависит от будущих собственных/чужих frozen; отсутствие объекта — rc2 NOT_IMPLEMENTED. Получение снимка: штатный fetch ветки 247, а не чтение живого ref при проверке.
 
-`probe.py` уже строит настоящие Git-миры через world201.world/build, реальные F/OBJECT, две несравнимые ветви и два merge-коммита. `suite` сравнивает rc/трубы/тег/HEAD, регрессии дополнительно сравнивает побайтно с до-224 дверью. Исторические 186/129/190 и настоящий world201.live остаются положительными контролями. Модель и старые мутации генерируются `build.py`; их код не изменён.
+STAB_BIND задан только кодом exception247.py: полный честный контроль предшествует адресным предъявлениям. Используются исходные стабы/клетки 247, не второй lookup или парсер. Граница шире точного blob краснеет на prefix-blob-review; безусловный CONFLICT — на hit-review. В --catalog отдельный EXCEPTION247 census дополняет прежний каталог, не изменяя его идентификаторы.
 
-КЛЕТКИ: 100. МУТАЦИИ: 23. СВЯЗИ: 62. Носители: 25; bash-носители с обёрткой: 26. Числа взяты из build/catalog; независимая мера — фактические model/stabs-прогоны. Прежние 92 клетки и 56 адресных связей сохранены.
+ProductionBefore: --repo . красен только EXCEPTION247 hit-review (RAW_RC 1, ожидание rc0/annotated done). miss-other-blob-review, no-record-review и prefix-blob-review зелёные (RAW_RC 1, CONFLICT); все прежние клетки зелёные. После реализации обе production-команды должны дать rc0; до реализации их ожидаемый rc1 — свидетельство красноты, не зелёная production.
 
-Добавлены четыре сценария для каждой роли:
-
-- `nine-ten-late-fail`: v9 accept, v10 FAIL; rc 1, диагноз называет impl-v10.md, done-тега нет.
-- `nine-ten-accept`: v9 FAIL, v10 accept; rc 0, тег указывает на исходный HEAD, обе трубы пусты.
-- `nine-digit`: единственный impl-v999999999 accept без СУД-метаданных; rc 0. Отсутствие метаданных изолирует границу номера имени от ограничений полей вызова/фазы.
-- `ten-digit`: единственный impl-v1000000000 accept без СУД-метаданных; rc 1, `done: VERDICT_ROUND_INVALID: <роль>: <полный путь>`, done-тега нет.
-
-Для пары v9/v10 номера и даты записываются сразу на двух независимых носителях, не переименовываются после merge. СУД несёт вызов=9/10 и вызов=10/10, даты 2026-11-24 и 2026-11-25; OBJECT один настоящий. До вызова CLI merge-base в обе стороны обязан вернуть 1; носители лендятся двумя --no-ff merge. Adversary-миры сохраняют независимый review accept на том же OBJECT.
-
-## Закрытие К-08
-
-Способ — клетка. Снятие числового порядка или границы девяти цифр ослабило бы frozen-обязательство; граница угроз здесь неприменима. Git/date проверяют объекты/даты, но не выбор максимума двери, поэтому требуется поведенческая клетка на существующем публичном шве.
-
-Н-39: architect привязал стабы к различающим ветвям кодом MUTATIONS/build.py. `replace_one` требует ровно один якорь; старый/новый фрагменты совпадают с операциями предъявленных production-мутантов:
-
-- st22-lexical-order: `if [ "$key" -gt "$best" ]; then` → `if [[ "$key" > "$best" ]]; then`. Отдельные связи к late-fail и accept обеих ролей; каждой связи нужна собственная краснота.
-- st23-eight-digit-limit: `[ "${#version}" -le 9 ]` → `[ "${#version}" -le 8 ]`. Отдельные связи к nine-digit обеих ролей. Ten-digit не приписывается этому стабу: на десяти цифрах он отказывает честно.
-
-Как и прежние стабы, новые — полные bash-носители модели с одной заменённой операцией, не двойник Git. Модель не является оракулом ожидаемого результата. Каждый носитель проверяется bash -n, затем вызывается полный CLI. Ошибка среды/синтаксиса — rc 2, не поимка стаба.
-
-Единственный редактируемый реестр связей — MUTATIONS/build.py. Генератор выпускает source.json и требуемый stabs.tsv; carriers() сравнивает TSV побайтно с каноническими строками из manifest до любых режимов, без собственного TSV-парсера. `--catalog` потребляет ту же карту; отдельного ручного словаря нет.
+Среда: env -i, PATH станции, LANG=C.UTF-8, HOME=$PWD/tmp/h, TMPDIR=$PWD/tmp/t, GIT_CEILING_DIRECTORIES=$PWD/tmp, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700. Сырые результаты — tmp/vplus-evidence/224-*.stdout/stderr и results.json в рабочей копии. Проверки листа и pre_critic выполняются отдельно; они не вызывают себя из листа.
 
 ## Двери
 
-W — `bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh`.
-
-Все прогоны выполнены последовательно в выданной isolated-копии. TMPDIR=`$PWD/tmp/architect224d`, вне временных субъектов; VALIDATE_STD_SHELLCHECK=`/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`. Baseline --stabs снят до изменения файлов; остальные — после генерации.
-
-- Repo · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . · 0 · 0
+- ProductionBefore · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . · 1 · 1
+- ExceptionBefore · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . --exception247-only · 1 · 1
 - Model · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --stabs · 0 · 0
-- Sintaksis · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --sintaksis · 0 · 0
 - Catalog · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --catalog · 0 · 0
+- Sintaksis · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --sintaksis · 0 · 0
 - Compatibility · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --compatibility · 0 · 0
-- Independent-mutants · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --independent-mutants · 0 · 0
+- IndependentMutants · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --independent-mutants · 0 · 0
+- Consumer · bash scripts/check_spec_ready.sh . contracts/224-svezhest-verdikta-done.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: семь перечисленных дверей батареи, последовательный запуск; общие pre_critic/check_sdacha этим исправительным заданием не запускались · - · -
-- К-02 · чисто · вход: task-architect224d и один блок К-08 закоммиченного Adv224; frozen-текст не правится · - · -
-- К-03 · чисто · вход: world201.live и исторические 186/129/190, --compatibility rc 0 · - · -
-- К-04 · чисто · вход: только семья fixtures/workshop_project/svezhest_verdikta_done_224/ · - · -
-- К-05 · чисто · вход: полный CLI; v10 FAIL и десятизначный номер отказывают до тега · - · -
-- К-06 · чисто · вход: прежний fail-closed среды/синтаксиса в suite/install, не менялся · - · -
-- К-07 · чисто · вход: --model, все восемь новых клеток зелены, включая положительные полярности · - · -
-- К-08 · чисто · вход: st22 и st23 красны каждой из шести новых адресных связей отдельно; --stabs 23/62/0 · - · -
-- К-09 · чисто · вход: прежние RECORDS-клетки и четыре independent-mutants сохранены · - · -
-- К-10 · чисто · вход: rc/обе трубы/тег/HEAD и побайтная legacy-regress в неизменённом suite · - · -
-- К-11 · чисто · вход: литеральные ожидания, HEAD до субъекта и хеши носителей в carriers · - · -
-- К-12 · чисто · вход: Git/date/bash -n/validate_std shellcheck; TSV генерируется и побайтно сравнивается с единым источником · - · -
-- К-13 · н/п · новых секретов и сети в оракуле нет · - · -
-- К-14 · чисто · вход: nine-ten-accept и nine-digit обеих ролей, положительные historical/frozen201 · - · -
-- К-15 · чисто · вход: build/catalog 100/23/62, фактические model/stabs 100/0 и 23/62/0 · - · -
-- К-16 · чисто · вход: F/CID/OBJECT/same-OBJECT не ослаблены; согласованная ложь остаётся за прежней границей pre_judge/замок/origin · - · -
-- К-17 · н/п · станционная фикстура без продуктовой модели, новых writer/scope_id нет · - · -
+- К-01 · чисто · вход: двери выше, check_sdacha --run и pre_critic в заданной чистой среде · - · -
+- К-02 · чисто · вход: task-224-architect-vplus.md, только И4 по R-0891 п.6 · - · -
+- К-03 · чисто · вход: закреплённая 247, прежние 224/2 и 181/1 Д1 сохраняются · - · -
+- К-04 · чисто · вход: только контракт/собственная семья, production и реестры не меняются · - · -
+- К-05 · чисто · вход: полный CLI, трубы/annotated tag/HEAD в 247 suite · - · -
+- К-06 · чисто · вход: отсутствие снимка/ошибка инструмента — rc2, не поимка · - · -
+- К-07 · чисто · вход: --model, зарегистрированный hit и прежние исторические соседи · - · -
+- К-08 · чисто · вход: --stabs, адресные STAB_BIND и прежние связи · - · -
+- К-09 · чисто · вход: same-marker/different-blob, no-record, prefix-blob · - · -
+- К-10 · чисто · вход: отказ CONFLICT целой строкой и отсутствие эффекта в 247 · - · -
+- К-11 · чисто · вход: ожидания и blob-ключи в памяти до субъекта; immutable Git snapshot · - · -
+- К-12 · чисто · вход: готовая 247 suite/схема/стабы, не новый парсер или оракул · - · -
+- К-13 · н/п · новые секреты/наружные каналы не вводятся · - · -
+- К-14 · чисто · вход: hit-review GREEN и исторический compatibility контроль · - · -
+- К-15 · чисто · вход: --catalog, отдельный EXCEPTION247 census и source.json прежней семьи · - · -
+- К-16 · чисто · вход: единственное полномочное исключение И4; прочие поля и F/CID/OBJECT неизменны · - · -
+- К-17 · н/п · станционный предмет, продуктовых writer/scope_id нет · - · -
 
 ## Дельта
 
-- К-08 · клетка · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --stabs · 0 · 0
-
-## Сырые результаты
-
-```text
-ДО, --stabs, rc 0:
-STABY 21 SVJAZI 56 ZHIVYH 0
-
-Генерация, rc 0:
-NOSITELI 25 STABY 23 SVJAZI 62
---catalog, rc 0:
-KLETKI 100 STABY 23 SVJAZI 62
---sintaksis, rc 0:
-SINTAKSIS 26 SHELLCHECK 2
---repo ., rc 0:
-KLETKI 100 KRASNYH 0
---model, rc 0:
-KLETKI 100 KRASNYH 0
-MODEL_RC=0
-
-ПОСЛЕ, --stabs, rc 0:
-stabs/st22-lexical-order/done_contract.sh review-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
-stabs/st22-lexical-order/done_contract.sh review-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1
-stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
-stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1
-stabs/st23-eight-digit-limit/done_contract.sh review-nine-digit RED RC,TAG_TARGET,STDERR rc=1
-stabs/st23-eight-digit-limit/done_contract.sh adversary-nine-digit RED RC,TAG_TARGET,STDERR rc=1
-STABY 23 SVJAZI 62 ZHIVYH 0
-STABS_RC=0
---independent-mutants, rc 0:
-INDEPENDENT_MUTANTS 4 ZHIVYH 0
-INDEPENDENT_RC=0
---compatibility, rc 0:
-world201.live (0, '')
-HISTORIC_RAW historic186 RAW 0 b'' b''
-HISTORIC_RAW historic186 GREEN
-HISTORIC_RAW historic129 RAW 0 b'' b''
-HISTORIC_RAW historic129 GREEN
-HISTORIC_RAW historic190 RAW 0 b'' b''
-HISTORIC_RAW historic190 GREEN
-COMPATIBILITY_RC=0
-```
-
-У положительных nine-ten-клеток st22 stderr называет impl-v9.md не accept; у nine-digit st23 — `VERDICT_ROUND_INVALID` с ролью и impl-v999999999.md. Честные model/production проходят все новые клетки. В выдержке выше строки с rc=1 приведены без длинного байтового stderr; полный вывод находится в транскрипте прогона. До-стабы заняли 215.35 с; --repo — 142.58 с; последовательная цепь model/stabs/independent/compatibility — 567.37 с. Это длительности команд, не отдельные оценки вложенных режимов.
+Новый согласованный v+1, не исправительный круг критика. Предыдущие измерения 224/2 сохранены в Git; их повторная проза не является новым листом.
 
 ## Наблюдение процесса
 
-Кандидат для main-журнала без самовольного А-номера: числовой максимум и его лексикографическая подмена неразличимы на однозначных раундах; зелёные 92 клетки и 21/56/0 не доказывали разноразрядность. Источник — Adv224 К-08, класс — конструкция проверки. Закрыто настоящими v9/v10-мирами обеих полярностей и двумя границами ширины для обеих ролей; новые шесть адресных связей красны. NABLIUDENIA_ARCHITECT.md в wip не меняется. WORKTREE из задания — адрес доставки; записи и коммит сделаны только в фактически выданной isolated-копии.
+Новых дефектов конструкции сверх предмета не обнаружено. При fetch существующие локальные frozen tag-object отличаются от origin, но тексты обеих заданных frozen-версий совпали побайтно с main (обе diff rc0); теги не переставлялись. Журнал А-NN в wip не меняется: его запись допускается только коммитом main.

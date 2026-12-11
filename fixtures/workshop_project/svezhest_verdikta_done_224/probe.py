@@ -23,6 +23,8 @@ SCENARIOS = ('parallel', 'late-fail', 'duplicate', 'missing', 'conflict', 'date-
              'second-conflict', 'repeat-call', 'call-explanation', 'second-invalid',
              'singleton-unnumbered', 'nine-ten-late-fail', 'nine-ten-accept',
              'nine-digit', 'ten-digit')
+# No origin/main registry is installed for these legacy worlds: their blobs
+# are unregistered. Registered/mismatched blobs reuse the pinned 247 battery.
 # Each cell edits one historical carrier, preserving its OBJECT and Git history.
 # The boolean is the independent literal oracle: True means CONFLICT, no tag.
 RECORDS = {
@@ -419,6 +421,8 @@ def main():
     group.add_argument('--repo', type=Path)
     for mode in ('model', 'stabs', 'sintaksis', 'catalog', 'compatibility', 'independent-mutants'):
         group.add_argument('--' + mode, action='store_true')
+    parser.add_argument('--exception247-only', action='store_true')
+    parser.add_argument('--legacy-only', action='store_true')
     args = parser.parse_args()
     for tool in ('git', 'bash', 'jq', 'date', 'stat'):
         if not shutil.which(tool):
@@ -427,6 +431,8 @@ def main():
     model, baseline = saved['model/done_contract.sh'], saved['model/station.sh']
     if args.catalog:
         print('KLETKI', len(CASES), 'STABY', len({x['stab'] for x in source['stab_vhod']}), 'SVJAZI', len(source['stab_vhod']))
+        import exception247
+        exception247.catalog()
         print('\n'.join(CASES))
         for link in source['stab_vhod']:
             print(link['stab'], '->', link['case'])
@@ -437,11 +443,18 @@ def main():
             checked(['bash', '-n', file])
         for file in (HERE / 'model/done_contract.sh', HERE / 'red_svezhest_verdikta_done_224.sh'):
             checked(['bash', REPO / 'scripts/validate_std.sh', 'bash', file])
-        for file in (Path(__file__), HERE / 'build.py'):
+        for file in (Path(__file__), HERE / 'build.py', HERE / 'exception247.py'):
             compile(file.read_bytes(), str(file), 'exec')
         print('SINTAKSIS', len(files), 'SHELLCHECK', 2)
         return 0
     tools_repo = (args.repo or REPO).resolve()
+    exception_red = 0
+    if not (args.compatibility or args.independent_mutants or args.legacy_only):
+        import exception247
+        candidate = None if args.model or args.stabs else (tools_repo / 'scripts/done_contract.sh').read_bytes()
+        exception_red = exception247.check(candidate, tools_repo, model=args.model, stabs=args.stabs)
+        if args.exception247_only or (args.stabs and exception_red):
+            return int(exception_red != 0)
     if args.compatibility:
         with tempfile.TemporaryDirectory(prefix='compat224-', dir=os.environ.get('TMPDIR')) as temp:
             work = Path(temp)
@@ -500,7 +513,7 @@ def main():
         print('STABY', len({x['stab'] for x in source['stab_vhod']}), 'SVJAZI', len(source['stab_vhod']), 'ZHIVYH', alive)
         return int(alive != 0)
     candidate = model if args.model else (tools_repo / 'scripts/done_contract.sh').read_bytes()
-    red = suite(candidate, baseline, CASES, 'MODEL' if args.model else 'REPO', tools_repo)
+    red = exception_red + suite(candidate, baseline, CASES, 'MODEL' if args.model else 'REPO', tools_repo)
     print('KLETKI', len(CASES), 'KRASNYH', red)
     return int(red != 0)
 
