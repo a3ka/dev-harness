@@ -4,9 +4,12 @@ import argparse
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import subprocess
 import sys
+import tempfile
 import time
+sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -14,12 +17,43 @@ B = ['bash', 'fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh']
 C = 'contracts/253-karta-kesh-kljuch.md'
 
 
+def critic_repro():
+    sys.path.insert(0, str(HERE))
+    import cache_model
+    expected = (0, 'К-01\tблок\n',
+                'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED test\nother diagnostic\n')
+    calls = []
+    def parser(*args):
+        calls.append(args)
+        return subprocess.CompletedProcess([], *expected)
+    original_key = cache_model.key
+    try:
+        cache_model.key = lambda *args: 'critic253-constant-key'
+        with tempfile.TemporaryDirectory(prefix='critic253-') as scratch:
+            cache = SimpleNamespace(state=Path(scratch))
+            for attempt in range(2):
+                result = cache_model.cached(parser, HERE, HERE, 'critic.md', 'a' * 40, cache)
+                actual = (result.returncode, result.stdout, result.stderr)
+                print('attempt=', attempt, 'result=', repr(actual), flush=True)
+                if actual != expected:
+                    return 1
+        print('parser_calls=', len(calls), flush=True)
+        return int(len(calls) != 1)
+    finally:
+        cache_model.key = original_key
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--forms', action='store_true')
     parser.add_argument('--core', action='store_true')
     parser.add_argument('--forms-repaired', action='store_true')
+    parser.add_argument('--fix1', action='store_true')
+    parser.add_argument('--fix1-forms', action='store_true')
+    parser.add_argument('--critic-repro', action='store_true')
     args = parser.parse_args()
+    if args.critic_repro:
+        return critic_repro()
     home, tmp = ROOT / 'tmp/h', ROOT / 'tmp/t'
     home.mkdir(parents=True, exist_ok=True); tmp.mkdir(parents=True, exist_ok=True)
     env = dict(PATH=os.environ['PATH'], HOME=str(home), TMPDIR=str(tmp), LANG='C.UTF-8',
@@ -36,9 +70,10 @@ def main():
              (['bash', 'scripts/check_project_sources.sh', '--repo', str(ROOT),
                '--contract', C, '--stage', 'done'], 0)]
     repaired = [forms[0], forms[2], forms[4]]
-    commands = repaired if args.forms_repaired else forms if args.forms else core if args.core else core + forms
+    fix1 = core + [(['python3', '-B', str(HERE / 'verify.py'), '--critic-repro'], 0)] + repaired
+    commands = fix1 if args.fix1 else repaired if args.forms_repaired or args.fix1_forms else forms if args.forms else core if args.core else core + forms
     results = []
-    suffix = '-forms-repaired' if args.forms_repaired else '-forms' if args.forms else '-core' if args.core else ''
+    suffix = '-fix1-forms' if args.fix1_forms else '-fix1' if args.fix1 else '-forms-repaired' if args.forms_repaired else '-forms' if args.forms else '-core' if args.core else ''
     for command, expected in commands:
         start = time.monotonic()
         p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=3300)

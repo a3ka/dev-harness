@@ -21,7 +21,9 @@ CELLS = ('cold-direct', 'warm-object', 'warm-head', 'path-alias', 'second-blob',
          'cache-empty', 'cache-truncated', 'cache-database', 'legacy239',
          'reference-removed', 'reference-added', 'reference-correction',
          'reference-ambiguity', 'reference-phase', 'ledger-live', 'arbitration-live',
-         'negative-warm', 'parallel', 'corpus', 'future-tags', 'spawn-warm', 'reference-warm')
+         'negative-warm', 'parallel', 'corpus', 'future-tags', 'spawn-warm', 'reference-warm',
+         'cache-mixed-rc0', 'cache-error', 'cache-empty-output', 'cache-mixed-rc1',
+         'reference-history-only')
 ENV = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
 ENV.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
            GIT_CONFIG_NOSYSTEM='1', PYTHONDONTWRITEBYTECODE='1')
@@ -61,6 +63,21 @@ def driver(args):
     if mode == 'seed239':
         cache.zapisat(cache.kljuch(path, blob), OTHER)
         return 0
+    if mode in ('cache-mixed-rc0', 'cache-error', 'cache-empty-output', 'cache-mixed-rc1'):
+        # Process-channel seam from 251: execute the real parser, then change
+        # only its channels/status. The external strace still sees every exec.
+        parser = lib.karta
+        def fault(*args):
+            result = parser(*args)
+            result.stderr += 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED test\nother diagnostic\n'
+            if mode == 'cache-error':
+                result.returncode = 2
+            elif mode == 'cache-mixed-rc1':
+                result.returncode = 1
+            elif mode == 'cache-empty-output':
+                result.stdout = ''
+            return result
+        lib.karta = fault
     result = lib.karta_cached(installation, repo, path, blob, cache)
     print(json.dumps([result.returncode, result.stdout, result.stderr], ensure_ascii=False))
     return 0
@@ -121,6 +138,20 @@ def cell(template, name, base, canonical):
     blob = git(repo, 'rev-parse', 'HEAD:' + path)
     expected = [0, DIRECT, '']
     object_id = 'b' * 40
+    if name in ('cache-mixed-rc0', 'cache-error', 'cache-empty-output', 'cache-mixed-rc1'):
+        warning = 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED test\nother diagnostic\n'
+        expected = [2 if name == 'cache-error' else 1 if name == 'cache-mixed-rc1' else 0,
+                    '' if name == 'cache-empty-output' else DIRECT, warning]
+        first, a = call(installation, repo, state, path, blob, mode=name)
+        second, b = call(installation, repo, state, path, blob, mode=name)
+        expect(first, expected, 'PROCESS_CHANNELS_CHANGED')
+        expect(second, expected, 'PROCESS_CHANNELS_CHANGED')
+        require(a > 0, 'COLD_NOT_CHECKED')
+        if name == 'cache-mixed-rc0':
+            require(b == 0, 'CACHE_NOT_REUSED', str(b))
+        else:
+            require(b > 0, 'ERROR_CACHED', name)
+        return {'cold': a, 'second': b, 'parser_calls': a + b}
     if name.startswith('reference-'):
         link = 'verdicts/critic/contracts-361-v1-call2.md'
         put(repo, link, verdict(call=2, linked=True)); commit(repo, 'linked map')
@@ -242,6 +273,17 @@ def cell(template, name, base, canonical):
         put(repo, 'verdicts/critic/contracts-361-v1-other.md', verdict(status='н/п'))
         commit(repo, 'different author same call', 'implementer')
         expected = [1, 'неоднозначный вызов 1', '']; cold_required = True
+    elif name == 'reference-history-only':
+        before_tree = git(repo, 'rev-parse', 'HEAD^{tree}')
+        other = 'verdicts/critic/contracts-361-v1-other.md'
+        put(repo, other, verdict(status='н/п'))
+        commit(repo, 'historical ambiguous source', 'implementer')
+        (repo / other).unlink()
+        commit(repo, 'remove historical source', 'implementer')
+        if git(repo, 'rev-parse', 'HEAD^{tree}') != before_tree:
+            raise RuntimeError('HISTORY_WORLD_TREE_CHANGED')
+        # The source remains in reachable history although no tree bytes differ.
+        expected = [1, 'неоднозначный вызов 1', '']; cold_required = True
     elif name == 'reference-phase':
         path = 'verdicts/critic/contracts-361-v2-call2.md'
         expected = [1, 'отсутствует вызов 1 (К-01)', '']; cold_required = True
@@ -297,6 +339,8 @@ def main():
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
         expected = ''.join('\t'.join((name, *values)) + '\n' for name, values in LINKS.items())
         require((HERE / 'stabs.tsv').read_text() == expected, 'STABS_CATALOG_DRIFT')
+        for name, binding in LINKS.items():
+            print('STAB_BIND', name, *binding)
         return 0
     if args.sintaksis:
         for path in HERE.glob('*.py'):

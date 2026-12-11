@@ -79,7 +79,8 @@ def cached(parser, root, repo, path, blob, cache):
     result = parser(root, repo, path, blob)
     warnings_only = all(not line.strip() or line.startswith(
         'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED ') for line in result.stderr.splitlines())
-    cacheable = result.returncode in (0, 1) and result.stdout and warnings_only
+    cacheable = result.stdout and (result.returncode == 0 or
+                                  (result.returncode == 1 and warnings_only))
     if connection is not None:
         try:
             if cacheable:

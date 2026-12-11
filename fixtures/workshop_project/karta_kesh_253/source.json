@@ -57,7 +57,12 @@
     "corpus",
     "future-tags",
     "spawn-warm",
-    "reference-warm"
+    "reference-warm",
+    "cache-mixed-rc0",
+    "cache-error",
+    "cache-empty-output",
+    "cache-mixed-rc1",
+    "reference-history-only"
   ],
   "links": {
     "blind-tool": [
@@ -109,6 +114,16 @@
       "tool-data",
       "COMPOSITION_NOT_INVALIDATED",
       "warm-object"
+    ],
+    "mixed-rc0-cold": [
+      "cache-mixed-rc0",
+      "CACHE_NOT_REUSED",
+      "negative-warm"
+    ],
+    "blind-history": [
+      "reference-history-only",
+      "REFERENCE_STALE",
+      "reference-warm"
     ]
   },
   "corpus": [

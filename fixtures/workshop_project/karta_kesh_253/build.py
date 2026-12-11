@@ -24,6 +24,8 @@ LINKS = {
     'phase-blind': ('reference-phase', 'REFERENCE_STALE', 'warm-object'),
     'blind-schema': ('tool-schema', 'COMPOSITION_NOT_INVALIDATED', 'warm-object'),
     'blind-data': ('tool-data', 'COMPOSITION_NOT_INVALIDATED', 'warm-object'),
+    'mixed-rc0-cold': ('cache-mixed-rc0', 'CACHE_NOT_REUSED', 'negative-warm'),
+    'blind-history': ('reference-history-only', 'REFERENCE_STALE', 'reference-warm'),
 }
 MUTATIONS = {
     'blind-tool': ('composition = [(name, digest((root / name).read_bytes())',
@@ -39,6 +41,10 @@ MUTATIONS = {
                      'composition = [(name, "constant" if name.endswith("schema.json") else digest((root / name).read_bytes())'),
     'blind-data': ('composition = [(name, digest((root / name).read_bytes())',
                    'composition = [(name, "constant" if name.endswith("exceptions.json") else digest((root / name).read_bytes())'),
+    'mixed-rc0-cold': ('cacheable = result.stdout and (result.returncode == 0 or',
+                       'cacheable = warnings_only and result.stdout and (result.returncode == 0 or'),
+    'blind-history': ('context = [str(repo.resolve()), path, digest(history), digest(current)]',
+                      'context = [str(repo.resolve()), path, "constant", digest(current)]'),
 }
 
 

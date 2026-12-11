@@ -8,3 +8,5 @@ blob-blind	second-blob	BLOB_ALIAS	warm-object
 phase-blind	reference-phase	REFERENCE_STALE	warm-object
 blind-schema	tool-schema	COMPOSITION_NOT_INVALIDATED	warm-object
 blind-data	tool-data	COMPOSITION_NOT_INVALIDATED	warm-object
+mixed-rc0-cold	cache-mixed-rc0	CACHE_NOT_REUSED	negative-warm
+blind-history	reference-history-only	REFERENCE_STALE	reference-warm

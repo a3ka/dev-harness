@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/253-karta-kesh-kljuch.md",
+      "--run"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 789.36,
+    "stdout": "СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=3)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/pre_critic.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t04583b5a6/m",
+      "contracts/253-karta-kesh-kljuch.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 800.6,
+    "stdout": "КРИТИК: дверь зелёная\n",
+    "stderr": "  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=2\n  ok   гейт трека: \n  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)\n  ok   модель угроз красна\n  ok   потолки красны\n  ok   проводка красна\n  ok   сдаточный лист красен\n"
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/check_project_sources.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t04583b5a6/m",
+      "--contract",
+      "contracts/253-karta-kesh-kljuch.md",
+      "--stage",
+      "done"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 1.34,
+    "stdout": "",
+    "stderr": ""
+  }
+]

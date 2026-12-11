@@ -1,0 +1,102 @@
+[
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh",
+      "--model"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 162.34,
+    "stdout": "GREEN cold-direct {\"cold\": 1}\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nGREEN warm-head {\"cold\": 1, \"second\": 0}\nGREEN path-alias {\"cold\": 1, \"second\": 0}\nGREEN second-blob {\"cold\": 1, \"second\": 1}\nGREEN tool-grammar {\"cold\": 1, \"second\": 1}\nGREEN tool-reader {\"cold\": 1, \"second\": 1}\nGREEN tool-data {\"cold\": 1, \"second\": 1}\nGREEN tool-schema {\"cold\": 1, \"second\": 1}\nGREEN tool-validator {\"cold\": 1, \"second\": 1}\nGREEN cache-empty {\"cold\": 1, \"second\": 1}\nGREEN cache-truncated {\"cold\": 1, \"second\": 1}\nGREEN cache-database {\"cold\": 1, \"second\": 1}\nGREEN legacy239 {\"cold\": 1}\nGREEN reference-removed {\"cold\": 1, \"second\": 1}\nGREEN reference-added {\"cold\": 1, \"second\": 1}\nGREEN reference-correction {\"cold\": 1, \"second\": 1}\nGREEN reference-ambiguity {\"cold\": 1, \"second\": 1}\nGREEN reference-phase {\"cold\": 1, \"second\": 1}\nGREEN ledger-live {\"cold\": 2, \"second\": 0}\nGREEN arbitration-live {\"cold\": 2, \"second\": 0}\nGREEN negative-warm {\"cold\": 1, \"second\": 0}\nGREEN parallel {\"writers\": 4}\nGREEN corpus {\"real_blobs\": 12}\nGREEN future-tags {\"cold\": 1, \"second\": 0}\nGREEN spawn-warm {\"cold\": 2, \"second\": 0}\nGREEN reference-warm {\"cold\": 1, \"second\": 0}\nGREEN cache-mixed-rc0 {\"cold\": 1, \"second\": 0, \"parser_calls\": 1}\nGREEN cache-error {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-empty-output {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-mixed-rc1 {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN reference-history-only {\"cold\": 1, \"second\": 1}\nCELLS 32 FAILURES 0 []\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh",
+      "--stabs"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 199.27,
+    "stdout": "GREEN cold-direct {\"cold\": 1}\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nGREEN warm-head {\"cold\": 1, \"second\": 0}\nGREEN path-alias {\"cold\": 1, \"second\": 0}\nGREEN second-blob {\"cold\": 1, \"second\": 1}\nGREEN tool-grammar {\"cold\": 1, \"second\": 1}\nGREEN tool-reader {\"cold\": 1, \"second\": 1}\nGREEN tool-data {\"cold\": 1, \"second\": 1}\nGREEN tool-schema {\"cold\": 1, \"second\": 1}\nGREEN tool-validator {\"cold\": 1, \"second\": 1}\nGREEN cache-empty {\"cold\": 1, \"second\": 1}\nGREEN cache-truncated {\"cold\": 1, \"second\": 1}\nGREEN cache-database {\"cold\": 1, \"second\": 1}\nGREEN legacy239 {\"cold\": 1}\nGREEN reference-removed {\"cold\": 1, \"second\": 1}\nGREEN reference-added {\"cold\": 1, \"second\": 1}\nGREEN reference-correction {\"cold\": 1, \"second\": 1}\nGREEN reference-ambiguity {\"cold\": 1, \"second\": 1}\nGREEN reference-phase {\"cold\": 1, \"second\": 1}\nGREEN ledger-live {\"cold\": 2, \"second\": 0}\nGREEN arbitration-live {\"cold\": 2, \"second\": 0}\nGREEN negative-warm {\"cold\": 1, \"second\": 0}\nGREEN parallel {\"writers\": 4}\nGREEN corpus {\"real_blobs\": 12}\nGREEN future-tags {\"cold\": 1, \"second\": 0}\nGREEN spawn-warm {\"cold\": 2, \"second\": 0}\nGREEN reference-warm {\"cold\": 1, \"second\": 0}\nGREEN cache-mixed-rc0 {\"cold\": 1, \"second\": 0, \"parser_calls\": 1}\nGREEN cache-error {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-empty-output {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-mixed-rc1 {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN reference-history-only {\"cold\": 1, \"second\": 1}\nRED tool-grammar COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED \nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blind-tool NAMED_RED True HONEST_NEIGHBOR True\nRED reference-removed REFERENCE_STALE REFERENCE_STALE [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tблок\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blind-reference NAMED_RED True HONEST_NEIGHBOR True\nRED cache-truncated CORRUPT_CACHE_ACCEPTED CORRUPT_CACHE_ACCEPTED [0, 'К-01\\tн/п\\nК-0', '']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blind-integrity NAMED_RED True HONEST_NEIGHBOR True\nRED ledger-live LIVE_DECISION_CACHED LIVE_DECISION_CACHED [1, '', 'ОТКАЗ: ODIN_KLASS К-06\\n']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB cached-decision NAMED_RED True HONEST_NEIGHBOR True\nRED legacy239 LEGACY239_ACCEPTED LEGACY239_ACCEPTED [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tн/п\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB legacy-accepted NAMED_RED True HONEST_NEIGHBOR True\nRED warm-object CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nGREEN cold-direct {\"cold\": 1}\nSTAB always-cold NAMED_RED True HONEST_NEIGHBOR True\nRED second-blob BLOB_ALIAS BLOB_ALIAS [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tблок\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blob-blind NAMED_RED True HONEST_NEIGHBOR True\nRED reference-phase REFERENCE_STALE REFERENCE_STALE [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tблок\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB phase-blind NAMED_RED True HONEST_NEIGHBOR True\nRED tool-schema COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED \nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blind-schema NAMED_RED True HONEST_NEIGHBOR True\nRED tool-data COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED \nGREEN warm-object {\"cold\": 1, \"second\": 0}\nSTAB blind-data NAMED_RED True HONEST_NEIGHBOR True\nRED cache-mixed-rc0 CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nGREEN negative-warm {\"cold\": 1, \"second\": 0}\nSTAB mixed-rc0-cold NAMED_RED True HONEST_NEIGHBOR True\nRED reference-history-only REFERENCE_STALE REFERENCE_STALE [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tблок\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN reference-warm {\"cold\": 1, \"second\": 0}\nSTAB blind-history NAMED_RED True HONEST_NEIGHBOR True\nSTABS 12 ЖИВЫХ 0 []\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 1,
+    "rc": 1,
+    "seconds": 118.38,
+    "stdout": "GREEN cold-direct {\"cold\": 1}\nRED warm-object CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nRED warm-head CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nRED path-alias CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nGREEN second-blob {\"cold\": 1, \"second\": 1}\nGREEN tool-grammar {\"cold\": 1, \"second\": 1}\nGREEN tool-reader {\"cold\": 1, \"second\": 1}\nGREEN tool-data {\"cold\": 1, \"second\": 1}\nGREEN tool-schema {\"cold\": 1, \"second\": 1}\nRED tool-validator COMPOSITION_NOT_INVALIDATED COMPOSITION_NOT_INVALIDATED \nGREEN cache-empty {\"cold\": 1, \"second\": 1}\nGREEN cache-truncated {\"cold\": 1, \"second\": 1}\nGREEN cache-database {\"cold\": 1, \"second\": 1}\nRED legacy239 LEGACY239_ACCEPTED LEGACY239_ACCEPTED [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tн/п\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN reference-removed {\"cold\": 1, \"second\": 1}\nGREEN reference-added {\"cold\": 1, \"second\": 1}\nGREEN reference-correction {\"cold\": 1, \"second\": 1}\nGREEN reference-ambiguity {\"cold\": 1, \"second\": 1}\nGREEN reference-phase {\"cold\": 1, \"second\": 1}\nGREEN ledger-live {\"cold\": 2, \"second\": 0}\nGREEN arbitration-live {\"cold\": 2, \"second\": 2}\nGREEN negative-warm {\"cold\": 1, \"second\": 0}\nRED parallel PARALLEL_WRITE_LOST PARALLEL_WRITE_LOST \nRED corpus CORPUS_CACHE_NOT_REUSED CORPUS_CACHE_NOT_REUSED (1, 1)\nGREEN future-tags {\"cold\": 1, \"second\": 0}\nRED spawn-warm CACHE_NOT_REUSED CACHE_NOT_REUSED 2\nRED reference-warm CACHE_NOT_REUSED CACHE_NOT_REUSED 1\nRED cache-mixed-rc0 PROCESS_CHANNELS_CHANGED PROCESS_CHANNELS_CHANGED [0, 'К-01\\tн/п\\nК-02\\tн/п\\nК-03\\tн/п\\nК-04\\tн/п\\nК-05\\tн/п\\nК-06\\tблок\\nК-07\\tн/п\\nК-08\\tн/п\\nК-09\\tн/п\\nК-10\\tн/п\\nК-11\\tн/п\\nК-12\\tн/п\\nК-13\\tн/п\\nК-14\\tн/п\\nК-15\\tн/п\\nК-16\\tн/п\\nК-17\\tн/п\\n', '']\nGREEN cache-error {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-empty-output {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN cache-mixed-rc1 {\"cold\": 1, \"second\": 1, \"parser_calls\": 2}\nGREEN reference-history-only {\"cold\": 1, \"second\": 1}\nCELLS 32 FAILURES 10 [('warm-object', 'CACHE_NOT_REUSED'), ('warm-head', 'CACHE_NOT_REUSED'), ('path-alias', 'CACHE_NOT_REUSED'), ('tool-validator', 'COMPOSITION_NOT_INVALIDATED'), ('legacy239', 'LEGACY239_ACCEPTED'), ('parallel', 'PARALLEL_WRITE_LOST'), ('corpus', 'CORPUS_CACHE_NOT_REUSED'), ('spawn-warm', 'CACHE_NOT_REUSED'), ('reference-warm', 'CACHE_NOT_REUSED'), ('cache-mixed-rc0', 'PROCESS_CHANNELS_CHANGED')]\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh",
+      "--catalog"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.06,
+    "stdout": "CELLS 32 STABS 12\nSTAB_BIND blind-tool tool-grammar COMPOSITION_NOT_INVALIDATED warm-object\nSTAB_BIND blind-reference reference-removed REFERENCE_STALE warm-object\nSTAB_BIND blind-integrity cache-truncated CORRUPT_CACHE_ACCEPTED warm-object\nSTAB_BIND cached-decision ledger-live LIVE_DECISION_CACHED warm-object\nSTAB_BIND legacy-accepted legacy239 LEGACY239_ACCEPTED warm-object\nSTAB_BIND always-cold warm-object CACHE_NOT_REUSED cold-direct\nSTAB_BIND blob-blind second-blob BLOB_ALIAS warm-object\nSTAB_BIND phase-blind reference-phase REFERENCE_STALE warm-object\nSTAB_BIND blind-schema tool-schema COMPOSITION_NOT_INVALIDATED warm-object\nSTAB_BIND blind-data tool-data COMPOSITION_NOT_INVALIDATED warm-object\nSTAB_BIND mixed-rc0-cold cache-mixed-rc0 CACHE_NOT_REUSED negative-warm\nSTAB_BIND blind-history reference-history-only REFERENCE_STALE reference-warm\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/karta_kesh_253/red_karta_kesh_253.sh",
+      "--sintaksis"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.09,
+    "stdout": "SYNTAX 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t04583b5a6/m/fixtures/workshop_project/karta_kesh_253/context.py"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.95,
+    "stdout": "FROZEN 227 SOURCES 139 INTERSECTIONS 337 CELLS 32 STABS 12 CORPUS 12 MISSING 0 EXTRA 0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t04583b5a6/m/fixtures/workshop_project/karta_kesh_253/verify.py",
+      "--critic-repro"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.19,
+    "stdout": "attempt= 0 result= (0, 'К-01\\tблок\\n', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED test\\nother diagnostic\\n')\nattempt= 1 result= (0, 'К-01\\tблок\\n', 'ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED test\\nother diagnostic\\n')\nparser_calls= 1\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/253-karta-kesh-kljuch.md",
+      "--run"
+    ],
+    "expected": 0,
+    "rc": 1,
+    "seconds": 1.1,
+    "stdout": "",
+    "stderr": "ОТКАЗ: строка 41: команда не существует: python3 -B fixtures/workshop_project/karta_kesh_253/verify.py --critic-repro\n"
+  }
+]
