@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Sequential author checks with unmodified stdout/stderr/rc evidence."""
+from pathlib import Path
+import os
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+COMMANDS = [
+    ('model', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--model'], 0),
+    ('stabs', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--stabs'], 0),
+    ('production-before', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    ('catalog', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--catalog'], 0),
+    ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
+    ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
+    ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
+    ('consumer', ['bash', str(ROOT / 'scripts/check_spec_ready.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 0),
+    ('grammar', ['bash', str(ROOT / 'scripts/check_provodka.sh'), '--grammar', str(ROOT), 'contracts/254-stend-avto.md'], 0),
+    ('provodka-done-dry', ['bash', str(ROOT / 'scripts/check_provodka.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 1),
+]
+
+def main():
+    failures = 0
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+    if sys.argv[1:] == ['--sdacha']:
+        command = ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT), 'contracts/254-stend-avto.md', '--run']
+        r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1200)
+        (HERE / 'evidence-sdacha.txt').write_text('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
+        print(r.stdout, end='')
+        print(r.stderr, end='', file=sys.stderr)
+        return r.returncode
+    if sys.argv[1:]:
+        raise SystemExit('usage: verify.py [--sdacha]')
+    with (HERE / 'evidence.txt').open('w') as stream:
+        for name, command, expected in COMMANDS:
+            r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=600)
+            stream.write('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
+            stream.flush()
+            print(name, 'rc', r.returncode, 'expected', expected, flush=True)
+            failures += r.returncode != expected
+    print('AUTHOR_CHECK_FAILURES', failures)
+    return int(bool(failures))
+
+if __name__ == '__main__':
+    raise SystemExit(main())

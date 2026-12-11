@@ -1,0 +1,196 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+STDOUT:
+CELL skip GREEN
+CELL back GREEN
+CELL mob GREEN
+CELL backlog GREEN
+CELL repeat GREEN
+CELL feature GREEN
+CELL source-failed GREEN
+CELL build-failed GREEN
+CELL stage-failed GREEN
+CELL ready-failed GREEN
+CELL login-failed GREEN
+CELL home-failed GREEN
+CELL promote-failed GREEN
+CELL needs-env GREEN
+CELL format-changed GREEN
+CELL equivalent-json GREEN
+CELL duplicate-key GREEN
+CELL newline GREEN
+CELL busy GREEN
+CELL concurrent GREEN
+CELL retry GREEN
+CELL future-tags GREEN
+CELLS 22 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+STDOUT:
+CELL skip GREEN
+CELL back GREEN
+CELL mob GREEN
+CELL backlog GREEN
+CELL repeat GREEN
+CELL feature GREEN
+CELL source-failed GREEN
+CELL build-failed GREEN
+CELL stage-failed GREEN
+CELL ready-failed GREEN
+CELL login-failed GREEN
+CELL home-failed GREEN
+CELL promote-failed GREEN
+CELL needs-env GREEN
+CELL format-changed GREEN
+CELL equivalent-json GREEN
+CELL duplicate-key GREEN
+CELL newline GREEN
+CELL busy GREEN
+CELL concurrent GREEN
+CELL retry GREEN
+CELL future-tags GREEN
+CELLS 22 FAILURES 0
+STAB always-build CASE skip NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB ignore-mob CASE mob NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHECKPOINT,PUBLICATION_BINDING,PUBLICATION_LINKS,PUBLISHED_BEFORE_MEASUREMENT,BACKLOG_JOURNAL NEIGHBOR_ERRORS 
+STAB each-merge-build CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
+STAB journal-missing CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS BACKLOG_JOURNAL NEIGHBOR_ERRORS 
+STAB pass-without-login CASE login-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB pass-without-home CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB red-advances CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB publish-before-probe CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_BEFORE_MEASUREMENT NEIGHBOR_ERRORS 
+STAB secret-publication CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLICATION_BINDING,SECRET_IN_STATE NEIGHBOR_ERRORS 
+STAB no-lock CASE busy NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH NEIGHBOR_ERRORS 
+STAB second-parent CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS BACKLOG_JOURNAL NEIGHBOR_ERRORS 
+STAB accept-format CASE format-changed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB accept-duplicate CASE duplicate-key NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,BACKLOG_JOURNAL,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB need-env-success CASE needs-env NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB protected-unit-write CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PROTECTED_UNIT_CHANGED NEIGHBOR_ERRORS 
+STABS 15 ZHIVYH 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m
+STDOUT:
+RED: SUBJECT_MISSING
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+STDOUT:
+CASE skip
+CASE back
+CASE mob
+CASE backlog
+CASE repeat
+CASE feature
+CASE source-failed
+CASE build-failed
+CASE stage-failed
+CASE ready-failed
+CASE login-failed
+CASE home-failed
+CASE promote-failed
+CASE needs-env
+CASE format-changed
+CASE equivalent-json
+CASE duplicate-key
+CASE newline
+CASE busy
+CASE concurrent
+CASE retry
+CASE future-tags
+STAB always-build CASE skip NEIGHBOUR back
+STAB ignore-mob CASE mob NEIGHBOUR back
+STAB each-merge-build CASE backlog NEIGHBOUR back
+STAB journal-missing CASE backlog NEIGHBOUR skip
+STAB pass-without-login CASE login-failed NEIGHBOUR skip
+STAB pass-without-home CASE home-failed NEIGHBOUR skip
+STAB red-advances CASE home-failed NEIGHBOUR skip
+STAB publish-before-probe CASE back NEIGHBOUR skip
+STAB secret-publication CASE back NEIGHBOUR skip
+STAB no-lock CASE busy NEIGHBOUR back
+STAB second-parent CASE backlog NEIGHBOUR skip
+STAB accept-format CASE format-changed NEIGHBOUR skip
+STAB accept-duplicate CASE duplicate-key NEIGHBOUR back
+STAB need-env-success CASE needs-env NEIGHBOUR back
+STAB protected-unit-write CASE back NEIGHBOUR skip
+CELLS 22 STABS 15
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+STDOUT:
+SYNTAX 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+STDOUT:
+CELL newline GREEN
+CELLS 1 FAILURES 0
+CELL equivalent-json GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_avto_254: класс delimiter-collision      — закрыт (rc 0)
+CELL equivalent-json GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_avto_254: класс regex-injection          — закрыт (rc 0)
+CELL duplicate-key GREEN
+CELLS 1 FAILURES 0
+CELL back GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_avto_254: класс silent-drop              — закрыт (rc 0)
+CELL back GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_avto_254: класс self-application-green   — закрыт (rc 0)
+БАТАРЕЯ stend_avto_254: итог 4/4 классов закрыто
+
+STDERR:
+
+RC: 0
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/fixtures/workshop_project/stend_avto_254/context.py
+STDOUT:
+FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
+DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
+DONE_OWNER frozen/contracts/094/2 implementer e29e426050b67308e6a874dcf33cff23ad468ee6 40e8d7909746183b2333645903decade3708fa9c
+DONE_OWNER frozen/contracts/168/1 implementer 0c8abd952d27931e61cc4fcd2d22407b74df7f99 76993d34734ce08cffc5ba87109b4dd76cb8e793
+DONE_OWNER frozen/contracts/181/1 implementer ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7 24b326f46b6e641716f87392e21057e6a2ff51a1
+DONE_OWNER frozen/contracts/184/1 implementer c3812a6e1534d2755635a9823cfc4584a6945202 ae4ad828af6adbca6aee94aa905c64d3c001f764
+DONE_OWNER frozen/contracts/187/4 implementer 07456acd92cccdb6f4e0b48105d10672d293cac4 d621dc77bde98917f58bde19663161ac06d2fd93
+DONE_OWNER frozen/contracts/201/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 ba628aff3e4649e90e6b686bdedc899b5adb546d
+DONE_OWNER frozen/contracts/223/1 implementer 59719f4043d2eb6a11d9151bb65b98251669acc4 cf60b14b6cc3a1dd9e977e8899411be013e05518
+DONE_OWNER frozen/contracts/224/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 e754107ca55968628a36098b96a6149cf9dadf20
+DONE_OWNER frozen/contracts/226/2 implementer c3a4c81fd00025c25462145dfc53791bc5f4cab6 d26e196ad0ed0fddeda62fc0e6b118577f62a758
+DONE_OWNER frozen/contracts/231/1 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 03bdd662c64a0b5b76afad405b80f597c5c2394a
+DONE_OWNER frozen/contracts/236/1 implementer db33fc6393b1fc4d46f14b156f8418dd562188a6 44799bc69840dea4e4db70c991256b3493b9128c
+DONE_OWNER frozen/contracts/996/2 implementer d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8 2ab60be618a56d07c1599a3dc8bca94dda2966af
+DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac108de0cd 96e478ac9a8ee0ecde2a762904af2d59291d2770
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m contracts/254-stend-avto.md
+STDOUT:
+OK
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m contracts/254-stend-avto.md
+STDOUT:
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/scripts/check_provodka.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m contracts/254-stend-avto.md
+STDOUT:
+
+STDERR:
+проводка: guard не подключён: fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh не вызывается в .githooks/ или .github/workflows/
+
+RC: 1

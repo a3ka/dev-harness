@@ -1,0 +1,7 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t85ca63673/m contracts/254-stend-avto.md --run
+STDOUT:
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+
+STDERR:
+
+RC: 0
