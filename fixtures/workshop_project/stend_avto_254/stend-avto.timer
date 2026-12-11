@@ -1,0 +1,12 @@
+[Unit]
+Description=STEND-AVTO 254 — poll both main refs
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=1s
+Persistent=false
+Unit=stend-avto.service
+
+[Install]
+WantedBy=timers.target
