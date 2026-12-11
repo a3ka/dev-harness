@@ -1,0 +1,164 @@
+$ bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --model
+RC 0 EXPECTED 0
+STDOUT
+OBSERVED {"cell": "clean", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+OBSERVED {"cell": "warning-valid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"75942040e1625d9f5679e5ff148f6f04b1f6d170\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "warning-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"305c2ebb7359804f200908cc5626bf5fbb8c5caa\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"26ce33e687797209a9aa8d371686753715a2cce7\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "tool-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\nTOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "mixed-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"8e7a03e0688b9104cbfa520e2cfcbeee537f2846\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "embedded-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17context: ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"21652dbfd3393613ceb12c9c65bf877d45bdfc18\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 1}]}
+OBSERVED {"cell": "near-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED: {\"commit\": \"84d3e8024e0e539e80a7e7bafc67ec3b13d8e61e\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 1}]}
+OBSERVED {"cell": "warning-rc2-empty", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"8c25118d1b63773d6327d2d3916dad016c0d9053\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE \n", "parser_exec": 1}]}
+OBSERVED {"cell": "warning-rc2-stdout", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"1db2020cff0f62c1a7f77384035dbfe2074a8805\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "blank-lines", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"16d7c6fdef206b6244cede8675dfa2bf273a5bcf\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "other-blob-blocks", "errors": [], "observed": [{"attempt": 0, "rc": 1, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"67bcdb15611d70dff9ca1093697efe164893636a\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"c27689d904704344b2f21217089c0e9df0d8cf7a\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\nОТКАЗ: ODIN_KLASS К-06\n", "parser_exec": 3}]}
+OBSERVED {"cell": "cache-valid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"b4c0fec03844f14394ee0f24cea56484d39ec644\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"b4c0fec03844f14394ee0f24cea56484d39ec644\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "cache-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"26212fc9d43cd1ac82bb628c64411b6410cb3371\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"6fd9aed8654072ae80af629ff1ef8d05cef9d695\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"26212fc9d43cd1ac82bb628c64411b6410cb3371\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"6fd9aed8654072ae80af629ff1ef8d05cef9d695\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "cache-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}, {"attempt": 1, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "future-tags", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a8b2ba3ba8ed256ea51eaa4c01067fd37388d24d\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a8b2ba3ba8ed256ea51eaa4c01067fd37388d24d\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "real-reference", "errors": [], "observed": [{"attempt": 0, "rc": 1, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"e459e8fd4848e6918f1c9e8806ee549913f53adc\",\"path\":\"verdicts/critic/broken.md\",\"blob\":\"04cc7557b7061752d058afbaacd5bdbb754feb23\",\"reason\":\"blob не UTF-8: 'utf-8' codec can't decode byte 0xd1 in position 8199: unexpected end of data\"}\nОТКАЗ: ODIN_KLASS К-06\n", "parser_exec": 2}]}
+CELLS 16 FAILURES 0
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --stabs
+RC 0 EXPECTED 0
+STDOUT
+OBSERVED {"cell": "clean", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+OBSERVED {"cell": "warning-valid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a222cf458db7c68961b0a67b18c3f286ff974b58\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "warning-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"90db23f4124ceebbbf202b722cbb48b35f06d56c\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"49c0121ceaa773900b576d09b2f4a27314909dfa\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "tool-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\nTOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "mixed-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"adf2fc5a4caecc778f8353a9ef66fcf9508f9bcc\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "embedded-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17context: ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"be6d595d1d03f5f0a04951824ff11b6efff45b9e\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 1}]}
+OBSERVED {"cell": "near-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED: {\"commit\": \"d218309ec6f0eb3d8bf97897c4fe3fd8d66cabcb\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 1}]}
+OBSERVED {"cell": "warning-rc2-empty", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"194bdcb17ae4a566c313534f166bf5362b14199e\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE \n", "parser_exec": 1}]}
+OBSERVED {"cell": "warning-rc2-stdout", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"b2aeae5ef677672d8d4ff70391ac3407c4deb1b9\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nNOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "blank-lines", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"486b64baa10ac55569e11d977621de3ca7c7d4a8\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+OBSERVED {"cell": "other-blob-blocks", "errors": [], "observed": [{"attempt": 0, "rc": 1, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"efad2575c46741eba17fa7cedf94d858bbfec761\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"c6e5201fd0d28e0d79af74f0427f26d4ce7578b9\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\nОТКАЗ: ODIN_KLASS К-06\n", "parser_exec": 3}]}
+OBSERVED {"cell": "cache-valid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a5200e2e1be7c9300949a3f533727c062d5caacc\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a5200e2e1be7c9300949a3f533727c062d5caacc\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "cache-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"9ab43bd03ae2b59942bb688f322ee7d7ab49121c\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"621cc879ed7ab319fb6fa3fbdb546a29aea96393\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"9ab43bd03ae2b59942bb688f322ee7d7ab49121c\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"621cc879ed7ab319fb6fa3fbdb546a29aea96393\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "cache-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}, {"attempt": 1, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n", "parser_exec": 1}]}
+OBSERVED {"cell": "future-tags", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"e626f2d4975768d910e38e50600ddbf6096a21d0\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"e626f2d4975768d910e38e50600ddbf6096a21d0\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 0}]}
+OBSERVED {"cell": "real-reference", "errors": [], "observed": [{"attempt": 0, "rc": 1, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"4cd3a78974ff11a9c3ec051bbd54c8b09ff06ac6\",\"path\":\"verdicts/critic/broken.md\",\"blob\":\"04cc7557b7061752d058afbaacd5bdbb754feb23\",\"reason\":\"blob не UTF-8: 'utf-8' codec can't decode byte 0xd1 in position 8199: unexpected end of data\"}\nОТКАЗ: ODIN_KLASS К-06\n", "parser_exec": 2}]}
+CELLS 16 FAILURES 0
+OBSERVED {"cell": "warning-rc2-empty", "errors": ["RESULT_RC", "TOOL_REFUSAL", "WARNING_FORWARD"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"2c933c958152ba8b60e36273153e2a0040b793d0\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+RED warning-rc2-empty RESULT_RC,TOOL_REFUSAL,WARNING_FORWARD
+OBSERVED {"cell": "warning-valid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"6c622d475e36c4b1953bb38898de8fbfe500c6a7\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB warning-means-success NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED {"cell": "warning-valid", "errors": ["CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+RED warning-valid CHANNEL_BYTES
+OBSERVED {"cell": "clean", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB silent-warning NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED {"cell": "mixed-invalid", "errors": ["RESULT_RC", "TOOL_REFUSAL", "TOOL_REASON", "WARNING_FORWARD"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"b6bc04a9a0d0244d27f8e55b2b062fe6cab687ca\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"40e0a34f6d3126b46f4855f71312388de7ac2a0c\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+RED mixed-invalid RESULT_RC,TOOL_REFUSAL,TOOL_REASON,WARNING_FORWARD
+OBSERVED {"cell": "warning-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"56073f40736fea286e30a88e7e84b7625ab6ddea\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"ac15b6972b9e8ef32881800613c3a1d4aadfb79c\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB ignore-tool-error NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED {"cell": "embedded-prefix", "errors": ["RESULT_RC", "TOOL_REFUSAL", "FALSE_WARNING"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "context: ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"fdee14c1cafc13dbd7e30d11d64ec00bbf4f3a0f\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"475335349d1a103b87ad9e7f98693076111bba61\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+RED embedded-prefix RESULT_RC,TOOL_REFUSAL,FALSE_WARNING
+OBSERVED {"cell": "warning-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"f0f06c087ab755ff3ab7f8aac5dcd4bebf81267a\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"cc569f1996c71707b22d1a223b8dc2c1bf713703\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB substring-prefix NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED {"cell": "cache-valid", "errors": ["CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"71e7f448f1efde1cfe10cf9d5d7f2b9bfa26305c\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 0}]}
+RED cache-valid CHANNEL_BYTES
+OBSERVED {"cell": "clean", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB cache-loses-warning NAMED_RED True HONEST_NEIGHBOR True
+OBSERVED {"cell": "cache-invalid", "errors": ["WARM_PARSER_EXEC"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"e4099c76ea8fb379cde9a49d130e56e2ac36ea0e\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"c13f94865a9cf0cbe8eeeb0a11c73eae43ac239f\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"e4099c76ea8fb379cde9a49d130e56e2ac36ea0e\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"c13f94865a9cf0cbe8eeeb0a11c73eae43ac239f\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 1}]}
+RED cache-invalid WARM_PARSER_EXEC
+OBSERVED {"cell": "warning-invalid", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"bb98d426d8c89b7454a113d0903938ffd5c60c94\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\":\"c207e07f086360ede0d99648755fe42352e91df1\",\"path\":\"verdicts/critic/contracts-362-v1.md\",\"reason\":\"карта 16 строк: нет: К-17\"}\n", "parser_exec": 2}]}
+CELLS 2 FAILURES 1
+STAB negative-cache-miss NAMED_RED True HONEST_NEIGHBOR True
+STABS 6 ЖИВЫХ 0
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --repo .
+RC 1 EXPECTED 1
+STDOUT
+OBSERVED {"cell": "clean", "errors": [], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+OBSERVED {"cell": "warning-valid", "errors": ["CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+RED warning-valid CHANNEL_BYTES
+OBSERVED {"cell": "warning-invalid", "errors": ["RESULT_RC", "CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"b536ee927243c41d9ff62ad7b23298e7ec1be8e5\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+RED warning-invalid RESULT_RC,CHANNEL_BYTES
+OBSERVED {"cell": "tool-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\nTOOL251_ERROR\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "mixed-invalid", "errors": ["WARNING_FORWARD"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"a55fde897716d5d52fd2499b2a0063234ceb68fd\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\nTOOL251_ERROR\n\n", "parser_exec": 1}]}
+RED mixed-invalid WARNING_FORWARD
+OBSERVED {"cell": "embedded-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17context: ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"8482d03e58d3b1ed4064e35b95fafcf73138b34b\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "near-prefix", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED: {\"commit\": \"3d0508b9a0a19bf882751bb5e70c56f76a32e60b\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "warning-rc2-empty", "errors": ["WARNING_FORWARD"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"2afe00b6ea3ec83cb73b7529cde021d0c0d2e6c6\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+RED warning-rc2-empty WARNING_FORWARD
+OBSERVED {"cell": "warning-rc2-stdout", "errors": ["WARNING_FORWARD"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE К-01\tн/п\nК-02\tн/п\nК-03\tн/п\nК-04\tн/п\nК-05\tн/п\nК-06\tн/п\nК-07\tн/п\nК-08\tн/п\nК-09\tн/п\nК-10\tн/п\nК-11\tн/п\nК-12\tн/п\nК-13\tн/п\nК-14\tн/п\nК-15\tн/п\nК-16\tн/п\nК-17\tн/п\nПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"d3a2063c8e021a3540d8ca1f265be27f638e4677\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+RED warning-rc2-stdout WARNING_FORWARD
+OBSERVED {"cell": "blank-lines", "errors": ["CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}]}
+RED blank-lines CHANNEL_BYTES
+OBSERVED {"cell": "other-blob-blocks", "errors": ["RESULT_RC", "CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"ad65900cfb59b294d92bf7de7465231ad5139d5b\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 2}]}
+RED other-blob-blocks RESULT_RC,CHANNEL_BYTES
+OBSERVED {"cell": "cache-valid", "errors": ["CHANNEL_BYTES", "CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 0}]}
+RED cache-valid CHANNEL_BYTES,CHANNEL_BYTES
+OBSERVED {"cell": "cache-invalid", "errors": ["RESULT_RC", "CHANNEL_BYTES", "RESULT_RC", "CHANNEL_BYTES", "WARM_PARSER_EXEC"], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"1213b7028265920869578ca5429a3de17759dc97\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}, {"attempt": 1, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17ПРЕДУПРЕЖДЕНИЕ: ODIN_KLASS_KARTA_SKIPPED {\"commit\": \"1213b7028265920869578ca5429a3de17759dc97\", \"path\": \"verdicts/critic/contracts-361-v1.md\", \"reason\": \"historical dependency skipped\"}\n\n", "parser_exec": 1}]}
+RED cache-invalid RESULT_RC,CHANNEL_BYTES,RESULT_RC,CHANNEL_BYTES,WARM_PARSER_EXEC
+OBSERVED {"cell": "cache-error", "errors": [], "observed": [{"attempt": 0, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n\n", "parser_exec": 1}, {"attempt": 1, "rc": 2, "stdout": "", "stderr": "NOT_IMPLEMENTED: ODIN_KLASS_UNAVAILABLE KARTA_UNAVAILABLE карта 16 строк: нет: К-17TOOL251_ERROR\n\n", "parser_exec": 1}]}
+OBSERVED {"cell": "future-tags", "errors": ["CHANNEL_BYTES", "CHANNEL_BYTES"], "observed": [{"attempt": 0, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 2}, {"attempt": 1, "rc": 0, "stdout": "", "stderr": "", "parser_exec": 0}]}
+RED future-tags CHANNEL_BYTES,CHANNEL_BYTES
+OBSERVED {"cell": "real-reference", "errors": ["REAL_REFERENCE"], "observed": [{"attempt": 0, "rc": 1, "stdout": "", "stderr": "ОТКАЗ: ODIN_KLASS К-06\n", "parser_exec": 2}]}
+RED real-reference REAL_REFERENCE
+CELLS 16 FAILURES 11
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --catalog
+RC 0 EXPECTED 0
+STDOUT
+CELLS 16 STABS 6
+STAB_BIND warning-means-success warning-rc2-empty warning-valid
+STAB_BIND silent-warning warning-valid clean
+STAB_BIND ignore-tool-error mixed-invalid warning-invalid
+STAB_BIND substring-prefix embedded-prefix warning-invalid
+STAB_BIND cache-loses-warning cache-valid clean
+STAB_BIND negative-cache-miss cache-invalid warning-invalid
+
+STDERR
+
+$ bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --sintaksis
+RC 0 EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t166022f33/m/fixtures/workshop_project/karta_preduprezhdenija_251/context.py
+RC 0 EXPECTED 0
+STDOUT
+FROZEN 227 SOURCES 138 INTERSECTIONS 326 MISSING 0 EXTRA 0
+
+STDERR
+
+$ bash scripts/check_spec_ready.sh . contracts/251-karta-preduprezhdenija-proboshenie.md
+RC 0 EXPECTED 0
+STDOUT
+OK
+
+STDERR
+
+$ bash scripts/check_provodka.sh --grammar . contracts/251-karta-preduprezhdenija-proboshenie.md
+RC 0 EXPECTED 0
+STDOUT
+
+STDERR
+
+$ bash scripts/check_sdacha.sh . contracts/251-karta-preduprezhdenija-proboshenie.md --run
+RC 0 EXPECTED 0
+STDOUT
+СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=0)
+
+STDERR
+
+$ bash scripts/check_provodka.sh . contracts/251-karta-preduprezhdenija-proboshenie.md
+RC 1 EXPECTED 1
+STDOUT
+
+STDERR
+проводка: guard не подключён: fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh не вызывается в .githooks/ или .github/workflows/

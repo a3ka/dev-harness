@@ -1,0 +1,15 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t166022f33/m/fixtures/workshop_project/karta_preduprezhdenija_251/context.py",
+      "--capture"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "seconds": 3.75,
+    "stdout": "FROZEN 227 SOURCES 138 INTERSECTIONS 326 MISSING 0 EXTRA 0\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,6 @@
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t166022f33/m/fixtures/workshop_project/karta_preduprezhdenija_251/context.py --capture
+RC 0 EXPECTED 0
+STDOUT
+FROZEN 227 SOURCES 138 INTERSECTIONS 326 MISSING 0 EXTRA 0
+
+STDERR
