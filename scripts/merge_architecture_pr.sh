@@ -3,25 +3,31 @@
 # её приёмка — красная проба на сам scripts/merge_architecture_pr.sh (клетки door *, режимы --repo/--stabs), не сам скрипт;
 # контракт 186 §Проводка: guard=scripts/merge_architecture_pr.sh (проводка 038 видит подключение по реестру ci-steps).
 #
-# ДВЕРЬ СЛИЯНИЯ L1 в CompliorOS-architecture (контракт 186, §Предмет 4).
+# ДВЕРЬ СЛИЯНИЯ L1 в CompliorOS-architecture (контракт 186 §Предмет 4; контракт 252 — шаги 2–3).
 # Запускает ТОЛЬКО станционный оркестратор (мейнтейнер L1 — не автор PR).
 #
-#   bash scripts/merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>
+#   bash scripts/merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR> \
+#     --evidence-ref <sha40> --verdict verdicts/critic/architecture-<PR>-<head>.md \
+#     --author-session <id> --critic-session <id> --merger-session <id>
 #
 # Порядок (каждый шаг — именованный отказ БЕЗ слияния):
 #   1. заголовок PR несёт РОВНО ОДИН COMPLIOR-<NNN>: грамматика регистрозависима,
 #      `complior-186` и `COMPLIOR-186a` идентификатором работы не являются;
-#   2. identity сливающего (gh api user) ≠ автору PR: логины сравниваются ТОЛЬКО
-#      через casefold (логины GitHub регистронезависимы) — юникод-lookalike, пробел
-#      и суффикс `[bot]` дают ДРУГОЙ аккаунт; пустой логин автора — rc 2 (нечем
-#      судить), не слияние;
-#   3. accept критика на ТОМ ЖЕ head SHA: APPROVED, автор вердикта ≠ автор PR,
-#      первая строка body — дословно `accept`, единственная строка `СУД: ` несёт
-#      ровно одно поле `модель-факт=<модель>` и кончается `; SHA=<head>`.
-#      Имя поля ограничено слева началом строки СУД либо разделителем `;` с
-#      опциональными пробелами/табами: подстрока `модель-факт=` внутри ЧУЖОГО
-#      имени поля (`ложная-модель-факт=`, `замечание=модель-факт=`) полем не
-#      является — поле не найдено или поле не одно → отказ, слияния нет.
+#   2. ТРИ РАЗНЫХ АКТОРА по реальной трассе: session-id автора ветки, session-id
+#      критика и session-id сливающего оркестратора попарно различны. Акторы —
+#      рабочие сессии станции (`models_actual.sh --tsv --bind --session`), а НЕ
+#      логины GitHub: станция может иметь ОДИН аккаунт, и тогда «разные
+#      GitHub-identity» недостижимо. Роль автора — architect либо
+#      architecture-steward; роль критика — critic; роль сливающего —
+#      orchestrator. Одинаковая модель у разных акторов разрешена (контракт
+#      166); самосуд и авторское слияние — нет;
+#   3. accept критика — ЗАКОММИЧЕН в харнессе на ТОЧНОМ head SHA PR: blob
+#      `verdicts/critic/architecture-<PR>-<head>.md` читается из полного
+#      `--evidence-ref`, который обязан быть предком И HEAD харнесса самой
+#      двери, И его `refs/remotes/origin/main`. GitHub-review, файл рабочего
+#      дерева и коммит в самом архитектурном PR источниками допуска НЕ являются.
+#      Шапка вердикта каноническая: `accept`, `OBJECT=<head>`, `REPOSITORY=…`,
+#      `PR=…`, `AUTHOR_SESSION=…`, строка `СУД: …` с закрытым набором полей.
 #      Ожидаемая модель — НАЗНАЧЕНИЕ роли critic в реестре харнесса двери
 #      (config/agent_models.json: roles.critic → тир → alias @семейство →
 #      models), а не семейство GLM и не env-override; сравнение с ПОЛНОЙ
@@ -29,7 +35,8 @@
 #      NFKC, без bare-эквивалентности, без сравнения по семейству и без
 #      fallback. Цепочка назначения завершается ТОЛЬКО полной строкой модели:
 #      алиас-цикл и алиас-в-алиас — неразрешённое назначение. Неразрешённое
-#      назначение → CRITIC_MODEL_UNRESOLVED (rc 1), слияния нет;
+#      назначение → CRITIC_MODEL_UNRESOLVED (rc 1), слияния нет. Трасса критика
+#      сверяется НАСТОЯЩИМ `check_sud_model.sh` (роль/сессия/объект/модель);
 #   4. check-runs на head: ВСЕ страницы (`gh api --paginate`), все runs
 #      completed+success, есть run `architecture`, и его app.slug=github-actions;
 #   5. локальный checkout — ТО дерево, которое принято: `git rev-parse HEAD` обязан
@@ -59,18 +66,22 @@
 set -uo pipefail
 
 usage() {
-  printf 'использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n' >&2
+  printf 'использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR> --evidence-ref <sha40> --verdict <путь> --author-session <id> --critic-session <id> --merger-session <id>\n' >&2
   exit 2
 }
 
-[ "$#" -eq 2 ] || usage
+# Нулевой вызов — судить нечего (usage, rc 2). Любой другой неполный, лишний или
+# переставленный набор аргументов — именованный отказ EVIDENCE_ARGUMENT_INVALID
+# (rc 1, слияния нет): старый двухаргументный API удалён.
+[ "$#" -eq 0 ] && usage
+[ "$#" -eq 12 ] || { printf '%s\n' EVIDENCE_ARGUMENT_INVALID; exit 1; }
 PROJECT="$1"
 PR_NUMBER="$2"
+# PR — положительное десятичное число (контракт 252 §Интерфейс и грамматика).
+# Сверка идёт ДО обращения к GitHub: неконформный аргумент — именованный отказ
+# rc 1, а не инфраструктурный сбой чужого инструмента.
+[[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || { printf '%s\n' EVIDENCE_ARGUMENT_INVALID; exit 1; }
 ARCH_REPO="${ARCH_REPO:-a3ka/CompliorOS-architecture}"
-# Станционные настройки двери: список аккаунтов критика. Модель его суда НЕ
-# переопределяется env: она берётся из назначения роли critic в реестре
-# config/agent_models.json (контракт 186 §Дельта v+1).
-CRITIC_LOGINS="${ARCH_CRITIC_LOGINS:-critic}"
 # Реестр назначений — соседний с scripts/ каталог дерева харнесса САМОЙ двери;
 # путь разрешается ОТ РЕАЛЬНОГО файла скрипта: симлинки раскрываются
 # (readlink -f), поэтому запуск по симлинку из чужого дерева НЕ подменяет
@@ -83,55 +94,18 @@ SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")" || {
 SCRIPT_ROOT="$(cd -- "$(dirname -- "$SCRIPT_PATH")" && pwd -P)"
 REGISTRY="$SCRIPT_ROOT/../config/agent_models.json"
 
-exec python3 - "$PROJECT" "$PR_NUMBER" "$ARCH_REPO" "$CRITIC_LOGINS" "$REGISTRY" <<'PY'
+exec python3 - "$PROJECT" "$PR_NUMBER" "$ARCH_REPO" "$REGISTRY" "${@:3}" <<'PY'
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
-project, number, repo, critic_logins, registry_path = sys.argv[1:6]
+project, number, repo, registry_path = sys.argv[1:5]
+options = sys.argv[5:]
 
-
-def assigned_critic_model():
-    """Модель назначения роли critic из реестра харнесса двери (контракт 186 v+1).
-
-    Цепочка: roles["critic"] → имя тира → tiers[тир].model (алиас @семейство) →
-    models[семейство] → полная строка модели. Любой неразрешённый шаг — None:
-    неразрешённое назначение, а не тихий fallback.
-    """
-    try:
-        with open(registry_path, encoding='utf-8') as handle:
-            registry = json.load(handle)
-    except (OSError, ValueError):
-        return None
-    if not isinstance(registry, dict):
-        return None
-    roles = registry.get('roles')
-    tiers = registry.get('tiers')
-    name = roles.get('critic') if isinstance(roles, dict) else None
-    tier = tiers.get(name) if isinstance(tiers, dict) and isinstance(name, str) else None
-    alias = tier.get('model') if isinstance(tier, dict) else None
-    models = registry.get('models')
-    model = (models.get(alias[1:])
-             if isinstance(models, dict) and isinstance(alias, str) and alias.startswith('@')
-             else None)
-    # Пустая строка модели — неразрешённое назначение; непустая сохраняется
-    # БАЙТ В БАЙТ (сравнение ниже — без нормализации).
-    if not isinstance(model, str) or not model.strip():
-        return None
-    # Н-3 (вердикт Adv186Impl): цепочка назначения завершается ТОЛЬКО полной
-    # строкой модели. Алиас-цикл (`models.glm='@glm'`) и алиас-в-алиас
-    # (`models.glm='@gpt-sol'`) — неразрешимое назначение, а не модель:
-    # CRITIC_MODEL_UNRESOLVED rc 1, слияния нет. Алиасность ЧУЖОЙ семьи
-    # назначение critic не ломает.
-    if model.strip().startswith('@'):
-        return None
-    return model
-
-
-# Логины GitHub регистронезависимы: единственная допустимая нормализация — casefold.
-# Ни NFKC, ни trim, ни срез `[bot]`: иной байт в логине = иной аккаунт.
-critics = {name.strip().casefold() for name in critic_logins.split(',') if name.strip()}
 work_item_re = re.compile(r'\bCOMPLIOR-[0-9]+\b')
 sha_re = re.compile(r'[0-9a-f]{40}\Z')
 protected_sections = ('resources', 'authority', 'policies', 'repositoryLayout',
@@ -148,6 +122,22 @@ def broken(message):
     """Инфраструктурный сбой: красным не зачитывается (rc 2)."""
     print('DOOR_INFRA_ERROR: ' + message, file=sys.stderr)
     raise SystemExit(2)
+
+
+def git_env():
+    """Окружение для вызовов git.
+
+    Переопределения пути репозитория извне (GIT_DIR/GIT_WORK_TREE/…) снимаются:
+    иначе чужое окружение перенаправило бы чтение коммитов харнесса на чужой
+    репозиторий — а доверенный origin/main здесь и есть разрешение допуска.
+    Тот же приём, что в scripts/check_sud_model.sh.
+    """
+    env = dict(os.environ)
+    for name in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
+                 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_COMMON_DIR', 'GIT_CEILING_DIRECTORIES',
+                 'GIT_TEMPLATE_DIR'):
+        env.pop(name, None)
+    return env
 
 
 def call(argv, cwd):
@@ -194,6 +184,43 @@ def app_slug(run):
     return app.get('slug') if isinstance(app, dict) else None
 
 
+def assigned_critic_model():
+    """Модель назначения роли critic из реестра харнесса двери (контракт 186 v+1).
+
+    Цепочка: roles["critic"] → имя тира → tiers[тир].model (алиас @семейство) →
+    models[семейство] → полная строка модели. Любой неразрешённый шаг — None:
+    неразрешённое назначение, а не тихий fallback.
+    """
+    try:
+        with open(registry_path, encoding='utf-8') as handle:
+            registry = json.load(handle)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(registry, dict):
+        return None
+    roles = registry.get('roles')
+    tiers = registry.get('tiers')
+    name = roles.get('critic') if isinstance(roles, dict) else None
+    tier = tiers.get(name) if isinstance(tiers, dict) and isinstance(name, str) else None
+    alias = tier.get('model') if isinstance(tier, dict) else None
+    models = registry.get('models')
+    model = (models.get(alias[1:])
+             if isinstance(models, dict) and isinstance(alias, str) and alias.startswith('@')
+             else None)
+    # Пустая строка модели — неразрешённое назначение; непустая сохраняется
+    # БАЙТ В БАЙТ (сравнение ниже — без нормализации).
+    if not isinstance(model, str) or not model.strip():
+        return None
+    # Н-3 (вердикт Adv186Impl): цепочка назначения завершается ТОЛЬКО полной
+    # строкой модели. Алиас-цикл (`models.glm='@glm'`) и алиас-в-алиас
+    # (`models.glm='@gpt-sol'`) — неразрешимое назначение, а не модель:
+    # CRITIC_MODEL_UNRESOLVED rc 1, слияния нет. Алиасность ЧУЖОЙ семьи
+    # назначение critic не ломает.
+    if model.strip().startswith('@'):
+        return None
+    return model
+
+
 # Ожидаемая модель судьи — НАЗНАЧЕНИЕ роли critic в реестре харнесса двери.
 # Неразрешённое назначение (нет файла, не разобран JSON, нет roles.critic/тира/
 # алиаса, пустая строка модели) — именованный отказ rc 1, НЕ fallback на GLM.
@@ -215,62 +242,126 @@ if not sha_re.fullmatch(sha):
 if not author:
     broken('в PR нет автора — слияние невозможно судить')
 
-operator_response = gh_json(['api', 'user'])
-if not isinstance(operator_response, dict):
-    broken('gh api user: ответ не разобран как объект')
-operator = operator_response.get('login') or ''
-if not operator:
-    broken('gh api user: нет login оператора')
-if author.casefold() == operator.casefold():
-    refuse('AUTHOR_IS_MERGER')
+# ── Шаги 2–3 (контракт 252): три разных актора и закоммиченный critic accept ──
+# Канонический вызов: флаги по одному, в указанном порядке. Повтор, пропуск,
+# лишний флаг и неконформное значение — именованный отказ без слияния.
+keys = ('--evidence-ref', '--verdict', '--author-session', '--critic-session', '--merger-session')
+if len(options) != 10 or tuple(options[::2]) != keys:
+    refuse('EVIDENCE_ARGUMENT_INVALID')
+evidence_ref, verdict, author_session, critic_session, merger_session = options[1::2]
+if not sha_re.fullmatch(evidence_ref):
+    refuse('EVIDENCE_ARGUMENT_INVALID')
+# Путь вердикта — ровно `verdicts/critic/architecture-<PR>-<head>.md`: закрытый
+# алфавит имени, никакого произвольного пути, `..`, абсолютного пути или symlink.
+if not re.fullmatch(r'verdicts/critic/architecture-[1-9][0-9]*-[0-9a-f]{40}\.md', verdict):
+    refuse('EVIDENCE_ARGUMENT_INVALID')
+if any(not re.fullmatch(r'[A-Za-z0-9._-]+', s)
+       for s in (author_session, critic_session, merger_session)):
+    refuse('EVIDENCE_ARGUMENT_INVALID')
+# Корень харнесса — realpath файла двери, не cwd и не каталог симлинка.
+harness = Path(registry_path).resolve().parent.parent
 
-reviews = gh_json(['api', 'repos/%s/pulls/%s/reviews' % (repo, number)])
-if not isinstance(reviews, list):
-    broken('список review PR не разобран как массив')
-accepted = False
-for review in reviews:
-    if not isinstance(review, dict):
-        continue
-    body = review.get('body') or ''
-    login = ((review.get('user') or {}).get('login')) or ''
-    if review.get('state') != 'APPROVED':
-        continue
-    if review.get('commit_id') != sha:
-        continue
-    if login.casefold() not in critics:
-        continue
-    if login.casefold() == author.casefold():
-        continue
-    # accept — дословно ПЕРВАЯ строка body: без пробелов, без другого регистра.
-    lines = body.splitlines()
-    if not lines or lines[0] != 'accept':
-        continue
-    # СУД — ровно одна строка, с ровно одним полем модель-факт=<модель критика>
-    # и `; SHA=<head>` в конце. Значение поля сравнивается с ПОЛНОЙ строкой
-    # назначенной модели ЛИТЕРАЛЬНО (байтово): без strip/casefold/NFKC, без
-    # bare-эквивалентности, без сравнения по семейству и без допуска fallback.
-    sud = [line for line in lines if line.startswith('СУД: ')]
-    if len(sud) != 1:
-        continue
-    # Н-1 (вердикт Adv186Impl): имя поля `модель-факт=` ограничено слева
-    # началом строки СУД либо разделителем поля `;` с опциональными
-    # пробелами/табами. Вхождение подстроки внутри ЧУЖОГО имени поля
-    # (`ложная-модель-факт=`, `замечание=модель-факт=`) полем НЕ является:
-    # поле не найдено или поле не одно — отказ, слияния нет.
-    bounded = re.findall(r'(?:\A|;[ \t]*)модель-факт=', sud[0][5:])
-    if len(bounded) != 1:
-        continue
-    fields = sud[0].split('модель-факт=')
-    if len(fields) != 2:
-        continue
-    if fields[1].split(';', 1)[0] != critic_model:
-        continue
-    if not sud[0].endswith('; SHA=' + sha):
-        continue
-    accepted = True
-    break
-if not accepted:
+
+def git_evidence(*args):
+    p = subprocess.run(['git', '-C', str(harness), *args],
+                       capture_output=True, text=True, env=git_env())
+    if p.returncode:
+        refuse('NO_COMMITTED_CRITIC_VERDICT')
+    return p.stdout
+
+
+# Доверенный --evidence-ref: предок И HEAD харнесса, И его origin/main. Дверь не
+# fetch-ит неизвестный origin и не читает альтернативный checkout — за доверенный
+# origin/main отвечает уже разрешённая установка станции.
+admitted = all(subprocess.run(['git', '-C', str(harness), 'merge-base', '--is-ancestor',
+                               evidence_ref, ref], capture_output=True, env=git_env()).returncode == 0
+               for ref in ('HEAD', 'refs/remotes/origin/main'))
+if not admitted:
+    refuse('EVIDENCE_REF_NOT_AUTHORIZED')
+raw = git_evidence('show', evidence_ref + ':' + verdict)
+# Симлинк-блоб вердиктом не является, даже если его цель в checkout валидна.
+entry = git_evidence('ls-tree', evidence_ref, '--', verdict).split()
+if not entry or entry[0] != '100644':
+    refuse('NO_COMMITTED_CRITIC_VERDICT')
+lines = raw.split('\n')
+if len(lines) < 7 or lines[6] != '':
+    refuse('CRITIC_VERDICT_INVALID')
+if lines[0] != 'accept':
     refuse('NO_CRITIC_ACCEPT_ON_HEAD')
+if not lines[1].startswith('OBJECT='):
+    refuse('CRITIC_VERDICT_INVALID')
+evidence_object = lines[1][7:]
+if evidence_object != sha:
+    refuse('VERDICT_OBJECT_MISMATCH')
+if lines[2:5] != ['REPOSITORY=' + repo, 'PR=' + number, 'AUTHOR_SESSION=' + author_session]:
+    refuse('VERDICT_BINDING_MISMATCH')
+if verdict != 'verdicts/critic/architecture-' + number + '-' + sha + '.md':
+    refuse('VERDICT_BINDING_MISMATCH')
+reserved = ('OBJECT=', 'REPOSITORY=', 'PR=', 'AUTHOR_SESSION=', 'СУД: ')
+if any(line.startswith(reserved) for line in lines[7:]):
+    refuse('CRITIC_VERDICT_INVALID')
+if not lines[5].startswith('СУД: '):
+    refuse('CRITIC_VERDICT_INVALID')
+# Разделитель `;` внутрь значения не входит. Имена полей — замкнутый набор;
+# только горизонтальная подушка ПОСЛЕ разделителя — форма записи, не данные.
+pairs = [part.lstrip(' \t').partition('=') for part in lines[5][5:].split(';')]
+names = ('repo', 'предмет', 'фаза', 'роль', 'вызов', 'модель-план',
+         'предыдущий', 'исключение', 'сессия', 'модель-факт', 'SHA')
+if len(pairs) != len(names) or {p[0] for p in pairs} != set(names) or any(p[1] != '=' for p in pairs):
+    refuse('CRITIC_VERDICT_INVALID')
+fields = {name: value for name, _, value in pairs}
+if (fields['repo'] != repo or fields['предмет'] != work_item_re.findall(title)[0]
+        or fields['фаза'] != 'L1' or fields['роль'] != 'critic'
+        or not re.fullmatch(r'[1-9][0-9]*/[1-9][0-9]*', fields['вызов'])
+        or fields['сессия'] != critic_session or fields['SHA'] != sha
+        or not re.fullmatch(r'(?:нет|verdicts/critic/[A-Za-z0-9._-]+\.md)', fields['предыдущий'])
+        or not re.fullmatch(r'(?:нет|SANKCIJA-[A-Za-z0-9._-]+)', fields['исключение'])):
+    refuse('CRITIC_VERDICT_INVALID')
+if fields['модель-факт'] != critic_model:
+    refuse('CRITIC_MODEL_MISMATCH')
+if fields['модель-план'] != critic_model:
+    refuse('CRITIC_MODEL_MISMATCH')
+# Три разных актора: автор ветки, критик и сливающий оркестратор. Один
+# GitHub-аккаунт на все три — законно; одна и та же сессия — самосуд или
+# авторское слияние (контракт 252, инвариант И1).
+if len({author_session, critic_session, merger_session}) != 3:
+    refuse('ACTORS_NOT_INDEPENDENT')
+# Настоящий адаптер трассы и настоящий гейт модели. Второго формата трассы и
+# второго резолвера моделей здесь нет.
+for session, roles in ((author_session, ('architect', 'architecture-steward')),
+                       (critic_session, ('critic',)), (merger_session, ('orchestrator',))):
+    result = subprocess.run(['bash', str(harness / 'scripts/models_actual.sh'),
+                             '--tsv', '--bind', '--session', session],
+                            capture_output=True, text=True, env=git_env())
+    if result.returncode:
+        broken('models_actual unavailable')
+    rows = [tuple(line.split('\t')) for line in result.stdout.splitlines()]
+    if not rows or any(len(row) != 5 for row in rows):
+        broken('models_actual malformed')
+    for row in rows:
+        role = row[0]
+        model = critic_model if session == critic_session else row[1]
+        if role not in roles:
+            refuse('ACTOR_TRACE_MISMATCH')
+        # Объект суда у критика — точный head PR; у автора и мержера — штатный
+        # sha40 либо «-»: их задание не обязано знать будущий head.
+        expected_object = sha if session == critic_session else row[4]
+        if expected_object != '-' and not sha_re.fullmatch(expected_object):
+            refuse('ACTOR_TRACE_MISMATCH')
+        if row != (role, model, 'allowed', session, expected_object):
+            refuse('ACTOR_TRACE_MISMATCH')
+    if session == critic_session:
+        with tempfile.TemporaryDirectory(prefix='critic-252-', dir=os.environ.get('TMPDIR')) as directory:
+            trace = Path(directory) / 'trace.tsv'
+            trace.write_text(result.stdout)
+            gate = subprocess.run(['bash', str(harness / 'scripts/check_sud_model.sh'),
+                                   '--verdict', 'critic', '--trace', str(trace),
+                                   '--object', sha, '--session', critic_session,
+                                   '--root', str(harness)], capture_output=True, text=True)
+        if gate.returncode == 2:
+            broken('check_sud_model unavailable')
+        if gate.returncode:
+            refuse('CRITIC_TRACE_REJECTED')
 
 runs = []
 for page in gh_pages(['api', '--paginate',
@@ -291,7 +382,7 @@ if any(app_slug(run) != 'github-actions' for run in architecture):
 
 # Б-1 (ревьюер 186 вызов 1): слияние судит ТО дерево, которое принято. Проверка
 # checkout обязана предшествовать `npm run check`: иначе check классифицирует
-# ЧУЖОЕ дерево (main, подменённый в рабочем дереве baseline), а слит будет PR
+# ЧУЖОЕ дерево (main, подменённый baseline в рабочем дереве), а слит будет PR
 # head. Сравнивается РАЗРЕШЁННЫЙ sha, не имя ветки: detached на head-коммите и
 # иная ветка на том же sha — законны. Отказ Git-метаданных (нет .git, мелкий
 # клон) — rc 2 «нечем судить» (call() так и поступает), не слияние.
