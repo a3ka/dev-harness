@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --stabs · 0 · 0
-- Production-before · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --repo . · 1 · 1
+- Production-after · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/karta_preduprezhdenija_251/red_karta_preduprezhdenija_251.sh --sintaksis · 0 · 0
 - Census · fixtures/workshop_project/karta_preduprezhdenija_251/context.py · 0 · 0
