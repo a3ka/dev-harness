@@ -437,3 +437,11 @@ B = `bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh`. Вс�
 - Компрометация host/root/main/PATH/доверенного adapter — cognitive-only, ловцы изоляция станции/reviewer. Fixture не sandbox произвольного вредоносного кода.
 - Корректность auth engine/доменных функций, визуальная точность всех экранов и клиентский пилот — прежние продуктовые контракты/reviewer, reuse §2. Вход→видимая главная остаётся обязательством И4.
 - Доступность tunnel/Expo и подлинность согласования — cognitive-only, ловец консультант перед enable. Синтетический adapter доказывает порядок/effects, НЕ настоящий вход; ловец обязательная --live и reviewer до done.
+
+## Незаполненные требования:
+- Строка плана 254 и слово владельца на неё до freeze: запрос приведён выше; слово R-0905 «начать сейчас» уже есть.
+- Критик и заморозка контракта (freeze).
+- Production-реализация ops/server/stend, ops/server/user/stend-avto, install.sh stend и README — implementer после freeze.
+- CI-проводка шага — orchestrator после реализации.
+- Настоящее browser-доказательство login→главная; окно миграции, preview и credentialRef — согласование с консультантом до enable.
+- Суды adversary и reviewer.
