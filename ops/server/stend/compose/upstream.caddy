@@ -1,0 +1,13 @@
+# Итоговый upstream кандидата: этот файл публикуется атомарным rename в
+# адресат оператора (контракт 254, И3). Статику отдаёт web-export мобильного
+# выбранного SHA, /api — кандидатный backend.
+:80 {
+	root * /srv/web
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

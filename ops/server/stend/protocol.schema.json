@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {"type":"string","minLength":1,"not":{"pattern":"[\\r\\n\\u0000]"}},
+    "path": {"allOf":[{"$ref":"#/$defs/text"},{"pattern":"^/"}]},
+    "sha": {"type":"string","minLength":40,"maxLength":40,"pattern":"^[0-9a-f]{40}$"},
+    "target": {"type":"object","additionalProperties":false,"required":["back","mob"],"properties":{"back":{"$ref":"#/$defs/sha"},"mob":{"$ref":"#/$defs/sha"}}},
+    "config": {
+      "type":"object","additionalProperties":false,
+      "required":["version","stateDir","back","mob","adapter","previewUrl","apiUrl","email","credentialRef","secretFile"],
+      "properties": {
+        "version":{"const":1},
+        "stateDir":{"$ref":"#/$defs/path"},"back":{"$ref":"#/$defs/path"},"mob":{"$ref":"#/$defs/path"},
+        "adapter":{"$ref":"#/$defs/path"},"secretFile":{"$ref":"#/$defs/path"},
+        "previewUrl":{"$ref":"#/$defs/text"},"apiUrl":{"$ref":"#/$defs/text"},
+        "email":{"$ref":"#/$defs/text"},"credentialRef":{"$ref":"#/$defs/text"}
+      }
+    },
+    "request": {
+      "type":"object","additionalProperties":false,"required":["version","operation","target"],
+      "properties":{"version":{"const":1},"operation":{"enum":["build","stage","ready","login","home","promote","discard"]},"target":{"$ref":"#/$defs/target"}}
+    },
+    "response": {
+      "type":"object","additionalProperties":false,"required":["version","ok","reason","candidate"],
+      "properties":{"version":{"const":1},"ok":{"type":"boolean"},"candidate":{"$ref":"#/$defs/text"},"reason":{"enum":["OK","BUILD_FAILED","STAGE_FAILED","READY_FAILED","LOGIN_FAILED","HOME_FAILED","PROMOTE_FAILED","NEEDS_ENV"]}}
+    }
+  },
+  "oneOf":[{"$ref":"#/$defs/config"},{"$ref":"#/$defs/request"},{"$ref":"#/$defs/response"}]
+}

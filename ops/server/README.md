@@ -718,6 +718,79 @@ sudo bash ops/server/install.sh verify-start   # rc 0
 `/usr/local/sbin/.rollback`) переопределяет каталог предыдущей версии;
 шины юнита и systemctl — `OPS_SERVER_UNIT` / `OPS_SERVER_SYSTEMCTL`.
 
+## STEND-AVTO (контракт 254 — main бэка/моба → проверенный стенд F0)
+
+Стенд собирает последнюю пару first-parent `main` двух репозиториев, проверяет
+её настоящим входом в браузере и только после этого публикует адрес
+превью. Живой F0 (`127.0.0.1:18080`, юнит `stand-f0-tunnel`) и `expo-qr-go`
+не трогаются: у кандидата свои Compose-проект, сеть, том и порт.
+
+Файлы (единый источник — `ops/server/stend/`, точка входа — `ops/server/user/stend-avto`):
+
+| файл | назначение |
+|---|---|
+| `ops/server/user/stend-avto` | точка входа: `bash ops/server/user/stend-avto reconcile --config ABS_JSON`. Наружу — одна закрытая строка: `SKIP` / `BUSY` / `BUILT` / `RED: <причина>` / `UNMEASURABLE: NEEDS_ENV` |
+| `ops/server/stend/stend_avto.py` | рантайм реконсиляции: fetch origin main → сверка принятой пары → журнал → фазы build→stage→ready→login→home→promote → публикация `preview.json` → продвижение `checkpoint.json` |
+| `ops/server/stend/protocol.schema.json` | грамматика config/response (побайтная копия канона фикстуры 254; второй словарь не заводится) |
+| `ops/server/stend/adapter/stend_adapter.py` | production adapter: настоящий Compose/browser/proxy (фикстурный adapter доказывает только границу внешнего эффекта) |
+| `ops/server/stend/adapter/deploy.schema.json` | грамматика приватного файла параметров развёртывания оператора |
+| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свой порт; PG18 + bootstrap + role-bootstrap + api + Caddy |
+| `ops/server/stend/compose/Caddyfile.candidate`, `compose/upstream.caddy` | proxy и публикуемый итоговый upstream (публикация — атомарный rename файла) |
+| `ops/server/stend/probe/login_home.cjs` | браузерное доказательство A01→A02→A05: анонимный отказ, отказ неверному паролю, вход с видимым `f0-w01` |
+| `ops/server/stend/stend-avto.service`, `stend-avto.timer` | юниты: oneshot-реконсиляция раз в 60 с (`OnUnitInactiveSec=60s`), старт — через 30 с после boot |
+| `ops/server/stend/config/stend.json.example`, `config/deploy.json.example` | образцы config'а реконсиляции и параметров развёртывания (без секретов) |
+
+Адресаты (установка ОПТ-IN, без enable/start):
+
+```sh
+bash <репо>/ops/server/install.sh stend-avto
+# → ~/bin/stend-avto (755), рантайм и юниты — в ~/.local/state/dev-harness/stend
+#   и ~/.config/systemd/user; каждая копия перечитывается sha256 против
+#   источника. Таймер НЕ включается: включение — оператор после приёмки.
+bash <репо>/ops/server/install.sh verify-stend-avto
+# → rc 0 «сверка stend-avto: N/N» или rc 1 «ОТКАЗ: расхождение <путь>».
+```
+
+Швы адресатов: `OPS_SERVER_STEND_DST` (корень рантайма) и
+`OPS_SERVER_STEND_UNIT_DST` (юниты), плюс общий `OPS_SERVER_BIN_DST`.
+Состояние стенда (`stateDir`) оператор создаёт сам: `0700`, в нём лежит
+принятая пара `checkpoint.json` — операторская проверенная запись, а не
+угадывание HEAD.
+
+Логи и приватная сводка:
+
+- `stateDir/journal.jsonl` — append-only журнал изменений: back, затем mob,
+  хронологически внутри репозитория; side-parent коммиты не журналируются.
+- `stateDir/attempt.json` (0600) — последняя попытка: `{target, at, rc,
+  reason}`; причина закрытая. Пишется на каждом RED/NEEDS_ENV, включая
+  `SOURCE_FAILED`; `preview.json` при этом остаётся побайтно прежним.
+- `stateDir/preview.json` (0600) — ЕДИНСТВЕННАЯ выдача владельцу: `version`,
+  `back`, `mob`, `builtAt`, `previewUrl`, `apiUrl`, `login={email,
+  credentialRef}`. `credentialRef` — ссылка на приватное хранилище, не
+  пароль; пароль, bearer и секреты БД/Git в дерево, argv и вывод не
+  попадают.
+- `stateDir/builder.lock` — kernel flock на весь проход: второй процесс
+  получает `BUSY` (rc 0) и не пишет ничего; после падения владельца замок
+  не остаётся.
+
+Включение и выключение (оператор, после приёмки и согласования с
+консультантом):
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now stend-avto.timer   # опрашивает оба main раз в 60 с
+systemctl --user disable --now stend-avto.timer  # выключить опрос
+```
+
+Ручной прогон того же пути (таймер и человек ходят одной дверью):
+`bash ~/bin/stend-avto reconcile --config ~/.config/dev-harness/stend.json`.
+
+Откат: откат публикации — это прежняя пара в `preview.json` и прежний
+`checkpoint.json` (при RED они не двигаются); чтобы вернуть прежние файлы
+рантайма, ставится предыдущая ревизия репо тем же `install.sh stend-avto`
+(сверка — `verify-stend-avto`). Кандидат снимается адресно (`docker compose
+down --volumes` в его проекте): прежние образ, БД и конфиг остаются.
+
 ## Обслуживание .git/config (снятие/возврат +i)
 
 

@@ -1,0 +1,8 @@
+{
+	admin off
+	auto_https off
+}
+
+# Публикуемый итоговый upstream лежит в общем каталоге: подмена файла
+# атомарным rename видна Caddy после reload (контракт 254, И3).
+import /etc/caddy/upstream/*.caddy

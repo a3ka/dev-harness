@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# ops/server/user/stend-avto — 254 STEND-AVTO: reconcile пары main (back/mob).
+#
+# Публичный шов (И7 контракта 254):
+#   bash ops/server/user/stend-avto reconcile --config ABS_JSON
+#
+# Это только точка входа. Рантайм — ops/server/stend/stend_avto.py, грамматика
+# config/response — ops/server/stend/protocol.schema.json (побайтная копия
+# канона). Установленная раскладка: bin/stend-avto + stend/stend_avto.py;
+# в репо — ops/server/user/stend-avto + ops/server/stend/stend_avto.py.
+# Наружу — одна закрытая строка (SKIP/BUSY/BUILT/RED/UNMEASURABLE); секреты
+# и stderr рантайма наружу не попадают.
+set -uo pipefail
+
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+
+runtime=''
+for candidate in \
+  "$SELF_DIR/../stend/stend_avto.py" \
+  "${OPS_SERVER_STEND_DST:-$HOME/.local/state/dev-harness/stend}/stend_avto.py"
+do
+  if [ -f "$candidate" ]; then
+    runtime="$candidate"
+    break
+  fi
+done
+
+if [ -z "$runtime" ]; then
+  printf 'RED: FORMAT_CHANGED\n'
+  exit 1
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+  printf 'UNMEASURABLE: NEEDS_ENV\n'
+  exit 2
+fi
+
+exec python3 -B "$runtime" "$@"

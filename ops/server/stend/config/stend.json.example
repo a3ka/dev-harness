@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "stateDir": "/home/harness/.local/state/dev-harness/stend/state",
+  "back": "/home/harness/src/complior-back",
+  "mob": "/home/harness/src/complior-mob",
+  "adapter": "/home/harness/.local/state/dev-harness/stend/adapter/stend_adapter.py",
+  "previewUrl": "https://candidate-web.example.test",
+  "apiUrl": "https://candidate-api.example.test",
+  "email": "stand@example.test",
+  "credentialRef": "vault:stand-login",
+  "secretFile": "/home/harness/.config/dev-harness/stend-password"
+}

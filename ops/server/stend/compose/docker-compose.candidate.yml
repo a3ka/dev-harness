@@ -1,0 +1,86 @@
+# Кандидатный контур STEND-AVTO (контракт 254): СВОЙ проект, СВОЯ сеть,
+# СВОЙ том и СВОЙ порт. Живой F0 (проект stand-f0, порт 18080, общий том
+# pgdata) не затрагивается: здесь отдельные backend, отдельная PG18 и
+# отдельный proxy. Шаблон подставляет рантайм (ops/server/stend/adapter).
+name: ${PROJECT}
+
+services:
+  pg:
+    image: postgres:18
+    restart: "no"
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - stend
+
+  bootstrap:
+    image: ${IMAGE}
+    command: ["node", "server/infrastructure/deployment/bootstrap.js"]
+    restart: "no"
+    environment:
+      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+    depends_on:
+      pg:
+        condition: service_healthy
+    networks:
+      - stend
+
+  role-bootstrap:
+    image: ${IMAGE}
+    command: ["node", "tests/tools/role-bootstrap.js"]
+    restart: "no"
+    environment:
+      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    networks:
+      - stend
+
+  api:
+    image: ${IMAGE}
+    restart: "no"
+    env_file:
+      - ${API_ENV_FILE}
+    environment:
+      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:${API_PORT}:3000"
+    depends_on:
+      role-bootstrap:
+        condition: service_completed_successfully
+    networks:
+      - stend
+
+  caddy:
+    image: caddy:2
+    restart: "no"
+    volumes:
+      - ${CADDY_CONFIG}:/etc/caddy/Caddyfile:ro
+      - ${UPSTREAM_DIR}:/etc/caddy/upstream:ro
+      - ${WEB_DIR}:/srv/web:ro
+    ports:
+      - "127.0.0.1:${PREVIEW_PORT}:80"
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - stend
+
+networks:
+  stend:
+    name: ${NETWORK}
+
+volumes:
+  pgdata:
+    name: ${VOLUME}
