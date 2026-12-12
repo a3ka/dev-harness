@@ -123,8 +123,10 @@
 #           ОПТ-IN установка файлов и юнитов, БЕЗ enable/start (включение и
 #           запуск — оператор после станционной приёмки, И6). Копии: точка
 #           входа <BIN_DST>/stend-avto (755), рантайм и юниты — из
-#           <SRC_ROOT>/stend/ в <STEND_DST> (дерево файлов, 644) и его
-#           .service/.timer — в <STEND_UNIT_DST> (644, плоско, по имени).
+#           <SRC_ROOT>/stend/ в <STEND_DST> (дерево файлов; 755 для файлов,
+#           исполняемых в источнике — их зовёт сервис как программы, 644 для
+#           прочих) и его .service/.timer — в <STEND_UNIT_DST> (644, плоско,
+#           по имени).
 #           Каждая копия атомарна (tmp + mv) и перечитывается sha256 против
 #           источника (расхождение — именованный отказ rc 1). Ничего не
 #           включается, не запускается и не удаляется: живой F0
@@ -132,9 +134,11 @@
 #           редактируются и не останавливаются (И6). Состояние стенда
 #           (stateDir) оператор создаёт сам и кладёт туда принятую пару.
 #   verify-stend-avto — только читает: побайтно сверяет установленную точку
-#           входа, рантайм и юниты с источниками; все равны — rc 0 и
-#           «сверка stend-avto: N/N»; любое расхождение (правка, порча,
-#           недокачанный файл) — rc 1 с stderr «ОТКАЗ: расхождение <путь>».
+#           входа, рантайм и юниты с источниками И сверяет режим каждой
+#           копии (755 для исполняемых в источнике, 644 для прочих); все
+#           равны — rc 0 и «сверка stend-avto: N/N»; любое расхождение
+#           (правка, порча, недокачанный файл, сбитый режим) — rc 1 с stderr
+#           «ОТКАЗ: расхождение <путь>».
 #
 # Швы (инвариант 6): OPS_SERVER_SRC (умолчание — каталог скрипта), адресаты
 # OPS_SERVER_BIN_DST / OPS_SERVER_SBIN_DST / OPS_SERVER_ETC_DST, и OPS_SERVER_MAIN
@@ -260,6 +264,12 @@ check_one() { # <адресат> <источник> — sha256 адресата 
   a="$(sha256sum <"$1" | cut -d' ' -f1)"
   b="$(sha256sum <"$2" | cut -d' ' -f1)"
   [ "$a" = "$b" ] || { printf 'ОТКАЗ: расхождение %s\n' "$1" >&2; return 1; }
+}
+check_mode() { # <адресат> <ожидаемый режим> — режим адресата vs ожидаемый
+  local a
+  [ -e "$1" ] || { printf 'ОТКАЗ: расхождение %s (нет файла)\n' "$1" >&2; return 1; }
+  a="$(stat -c %a -- "$1" 2>/dev/null || printf '')"
+  [ "$a" = "$2" ] || { printf 'ОТКАЗ: расхождение %s (режим %s, ожидался %s)\n' "$1" "$a" "$2" >&2; return 1; }
 }
 # ── контракт 189: стандартные валидаторы (пины — ops/server/validators.tsv) ────
 # URL официального архива релиза: <инструмент> <версия> → URL; rc 1 — схема
@@ -766,6 +776,19 @@ stend_units() { # перечень юнитов рантайма (.service/.time
 stend_rel() { # <путь файла в src> — путь относительно ops/server/stend
   printf '%s' "${1#"$SRC_ROOT/stend/"}"
 }
+# Исполняемость источника: сервис зовёт adapter и пробу как программы, поэтому
+# файл, у которого у ВЛАДЕЛЬЦА стоит бит исполнения, ставится 755, а прочие —
+# 644 (как раньше). Решение принимается по биту владельца в источнике, а не по
+# umask и не по правам читателя.
+stend_owner_exec() { # <путь> — 0, если у владельца файла стоит бит исполнения
+  case "$(stat -c %a -- "$1" 2>/dev/null || printf '')" in
+    *[1357]) return 0 ;;
+  esac
+  return 1
+}
+stend_mode() { # <источник> — режим установки: 755 либо 644
+  if stend_owner_exec "$1"; then printf '755'; else printf '644'; fi
+}
 # Атомарная копия (tmp + mv): читающий процесс не видит файл наполовину.
 stend_copy() { # <источник> <адресат> <режим>
   local src="$1" dst="$2" mode="$3" tmp
@@ -789,7 +812,7 @@ install_stend_avto() {
     rel="$(stend_rel "$src")"
     dst="$STEND_DST/$rel"
     mkdir -p "$(dirname "$dst")" || die_write "$dst"
-    stend_copy "$src" "$dst" 644
+    stend_copy "$src" "$dst" "$(stend_mode "$src")"
   done < <(stend_files)
   while IFS= read -r src; do
     stend_copy "$src" "$STEND_UNIT_DST/$(basename "$src")" 644
@@ -812,14 +835,17 @@ verify_stend_avto() {
     || { printf 'ОТКАЗ: нет источника %s\n' "$SRC_ROOT/user/stend-avto" >&2; return 1; }
   n=$((n + 1))
   check_one "$BIN_DST/stend-avto" "$SRC_ROOT/user/stend-avto" || rc=1
+  check_mode "$BIN_DST/stend-avto" 755 || rc=1
   while IFS= read -r src; do
     rel="$(stend_rel "$src")"
     n=$((n + 1))
     check_one "$STEND_DST/$rel" "$src" || rc=1
+    check_mode "$STEND_DST/$rel" "$(stend_mode "$src")" || rc=1
   done < <(stend_files)
   while IFS= read -r src; do
     n=$((n + 1))
     check_one "$STEND_UNIT_DST/$(basename "$src")" "$src" || rc=1
+    check_mode "$STEND_UNIT_DST/$(basename "$src")" 644 || rc=1
   done < <(stend_units)
   [ "$rc" -eq 0 ] && printf 'сверка stend-avto: %d/%d\n' "$n" "$n"
   return "$rc"
