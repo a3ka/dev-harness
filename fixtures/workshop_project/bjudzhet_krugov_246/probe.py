@@ -28,6 +28,8 @@ finally:
 CASES = tuple('account-' + role + '-' + mode for role in ('critic', 'adversary', 'reviewer')
               for mode in ('repair', 'ordinary')) + (
     'account-history', 'account-freeze', 'lock-repair', 'lock-same-object', 'lock-invalid', 'helper-valid', 'helper-invalid',
+    'cross-reviewer-after-adversary', 'cross-adversary-after-reviewer',
+    'invalid-role-adversary', 'invalid-role-reviewer', 'proof-judge-author',
     'proof-valid', 'proof-missing-block', 'proof-missing-reference', 'proof-non-descendant',
     'proof-foreign-subject', 'proof-foreign-repo', 'proof-foreign-role', 'proof-substring',
     'proof-block-substring', 'proof-unaddressed', 'proof-accept', 'proof-wrong-author',
@@ -37,13 +39,9 @@ CASES = tuple('account-' + role + '-' + mode for role in ('critic', 'adversary',
     + ('norm-g4-config', 'norm-g4-role')
 INVALID = {'missing-block', 'missing-reference', 'non-descendant', 'foreign-subject',
            'foreign-repo', 'foreign-role', 'block-substring', 'unaddressed', 'accept',
-           'wrong-author', 'duplicate', 'no-evidence', 'stale', 'equal-object'}
-# Production differs only at these newly specified correction/proof/norm effects.
-PRODUCTION_RED = ({'account-' + role + '-repair' for role in ('critic', 'adversary', 'reviewer')}
-                  | {'account-history', 'account-freeze', 'lock-repair', 'lock-invalid', 'helper-valid', 'helper-invalid',
-                     'proof-valid', 'freeze-repair', 'freeze-second-repair'}
-                  | {'proof-' + name for name in INVALID if name != 'equal-object'} | {'norm-' + r for r in ROLES}
-                  | {'proof-stale-addressed', 'freeze-invalid-receipt', 'norm-g4-config', 'norm-g4-role'})
+           'wrong-author', 'judge-author', 'duplicate', 'no-evidence', 'stale', 'equal-object'}
+# The reviewer-red production candidate differs only on the two cross-class paths.
+PRODUCTION_RED = {'cross-reviewer-after-adversary', 'cross-adversary-after-reviewer'}
 
 
 class Infrastructure(RuntimeError):
@@ -111,7 +109,9 @@ def make_proof(repo, role='critic', subject='141', variant='valid', path=None):
     p = repo / path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(body)
-    verdict = commit(repo, 'committed concrete defect', 'architect' if variant == 'wrong-author' else role)
+    author = 'architect' if variant == 'wrong-author' else (
+        'reviewer' if variant == 'judge-author' else role)
+    verdict = commit(repo, 'committed concrete defect', author)
     if variant in ('stale', 'stale-addressed'):
         p.write_text(body + '\nСОВЕТ: next verdict\n')
         commit(repo, 'newer verdict', role)
@@ -167,6 +167,54 @@ def ordinary(p, reason='ORDINARY_BUDGET'):
     require(p.returncode == 0 and p.stdout.startswith('WARNING ARBITRATION_REQUIRED ')
             and p.stderr.startswith('ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED '),
             reason + ' ' + repr((p.returncode, p.stdout, p.stderr)))
+
+
+def prepare_lock(m, wt, branch, obj, tmp):
+    bare = tmp / 'remote/dev-harness.git'
+    bare.parent.mkdir()
+    git(m.repo, 'init', '-q', '--bare', str(bare))
+    git(m.repo, 'remote', 'set-url', 'origin', str(bare))
+    git(wt, 'remote', 'set-url', 'origin', str(bare))
+    git(wt, 'fetch', '-q', str(m.repo), obj)
+    git(wt, 'checkout', '-q', '-B', branch, obj)
+    git(wt, 'push', '-q', 'origin', branch)
+    git(m.repo, 'fetch', '-q', 'origin', branch)
+
+
+def cross_class(source, name, tmp):
+    _, role, _, owner = name.split('-')
+    m, wt, branch, obj, _, _ = world(tmp, role=owner)
+    before = m.ledger.read_bytes()
+    check_repair(accounting(source, m, owner, obj), 'CROSS_OWNER_REPAIR')
+    require(m.ledger.read_bytes() == before, 'CROSS_OWNER_ACCOUNT_CHANGED_LEDGER')
+    m.start('141', 'Owner246', klass='sudja', rol=owner, obj=obj, zanyat=False)
+    m.release('141', 'Owner246', 'verdikt_zakommiten')
+    prepare_lock(m, wt, branch, obj, tmp)
+    before = m.ledger.read_bytes()
+    helper = run(['python3', '-B', source / 'scripts/judges_repair.py', '--repo', m.repo,
+                  '--role', role, '--object', obj, '--subject', '141', '--repo-id', 'dev-harness'])
+    helper_ok = (helper.returncode, helper.stdout, helper.stderr) == (0, 'ordinary\n', '')
+    require(m.ledger.read_bytes() == before, 'CROSS_HELPER_CHANGED_LEDGER')
+    account = accounting(source, m, role, obj)
+    # Accounting's established under-budget ordinary status is "retry".
+    account_ok = (account.returncode, account.stdout, account.stderr) == (0, 'retry\n', '')
+    require(m.ledger.read_bytes() == before, 'CROSS_ACCOUNT_CHANGED_LEDGER')
+    # Exercise the real door even when accounting is wrong: both observations
+    # belong to this path, not to another cell or an inferred implementation.
+    door = jp.old.sudit(source / 'scripts/zamok_predmeta.sh', m,
+                        jp.attempt(m, role, 'Other246', obj))
+    after = m.ledger.read_bytes()
+    suffix = after[len(before):].splitlines() if after.startswith(before) else []
+    added = [json.loads(row) for row in suffix]
+    start_ok = (len(added) == 1 and added[0].get('t') == 'START'
+                and added[0].get('holder') == 'Other246' and added[0].get('rol') == role
+                and added[0].get('object') == obj)
+    require(helper_ok and account_ok and door.returncode == 0 and start_ok
+            and 'ARBITRATION_REQUIRED' not in door.stderr, 'CROSS_ROLE_ORDINARY ' +
+            repr({'account': (account.returncode, account.stdout, account.stderr),
+                  'helper': (helper.returncode, helper.stdout, helper.stderr),
+                  'door': (door.returncode, door.stdout, door.stderr),
+                  'added': added, 'prefix_unchanged': after.startswith(before)}))
 
 
 def freeze_world(source, tmp):
@@ -252,6 +300,19 @@ def cell(source, name, tmp):
     if name.startswith('freeze-'):
         freeze_case(source, name, tmp)
         return
+    if name.startswith('cross-'):
+        cross_class(source, name, tmp)
+        return
+    if name.startswith('invalid-role-'):
+        # A receipt claiming adversary but carrying critic path/author is not
+        # conformant for any class: it must never become another class's ordinary.
+        m, _, _, obj, _, _ = world(tmp, variant='foreign-role')
+        before = m.ledger.read_bytes()
+        p = accounting(source, m, name.removeprefix('invalid-role-'), obj)
+        require(p.returncode == 0 and p.stdout.startswith('JUDGES_REPAIR_INVALID ')
+                and p.stderr == '', 'INVALID_ALL_ROLES ' + repr((p.returncode, p.stdout, p.stderr)))
+        require(m.ledger.read_bytes() == before, 'INVALID_ROLE_CHANGED_LEDGER')
+        return
     role = name.split('-')[1] if name.startswith('account-') and name.split('-')[1] in ROLES else 'critic'
     variant = name[6:] if name.startswith('proof-') else (
         'missing-reference' if name in ('lock-invalid', 'helper-invalid') else 'valid')
@@ -285,15 +346,7 @@ def cell(source, name, tmp):
             m.ledger.write_bytes(before)
         return
     if name.startswith('lock-'):
-        bare = tmp / 'remote/dev-harness.git'
-        bare.parent.mkdir()
-        git(m.repo, 'init', '-q', '--bare', str(bare))
-        git(m.repo, 'remote', 'set-url', 'origin', str(bare))
-        git(wt, 'remote', 'set-url', 'origin', str(bare))
-        git(wt, 'fetch', '-q', str(m.repo), obj)
-        git(wt, 'checkout', '-q', '-B', branch, obj)
-        git(wt, 'push', '-q', 'origin', branch)
-        git(m.repo, 'fetch', '-q', 'origin', branch)
+        prepare_lock(m, wt, branch, obj, tmp)
         if name == 'lock-same-object':
             m.start('141', 'Already246', klass='sudja', rol=role, obj=obj, zanyat=False)
             m.release('141', 'Already246', 'verdikt_zakommiten')
@@ -327,6 +380,9 @@ def cell(source, name, tmp):
         if variant == 'equal-object':
             ordinary(p, 'PROOF_KIND')
             return
+        if variant == 'judge-author':
+            require(p.returncode == 0 and p.stdout == 'JUDGES_REPAIR_INVALID VERDICT_AUTHOR\n'
+                    and p.stderr == '', 'VERDICT_AUTHOR ' + repr((p.returncode, p.stdout, p.stderr)))
         require(p.returncode == 0 and p.stdout.startswith('JUDGES_REPAIR_INVALID ') and p.stderr == '',
                 'PROOF_INVALID ' + repr((p.returncode, p.stdout, p.stderr)))
     elif name == 'proof-stale-addressed':

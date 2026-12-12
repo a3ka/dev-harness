@@ -334,3 +334,114 @@ RC=0
 COMMAND=bash scripts/check_threat_model.sh . C
 RC=0
 SUMMARY=модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+
+## Reviewer246a red strengthening — current acceptance (Architect246d)
+
+All earlier sections are historical measurements of their named candidates.
+Their CELLS 48 / STABS 23 counts are preserved as observed, not current census.
+CURRENT_CATALOG=CELLS 53 STABS 25 PRODUCTION_RED 2
+PWD=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t555ff4214/m
+PRODUCTION=15823f627797d314406bc106e602d2d025afd7b4
+BRANCH=wip/246/architect-d
+ENV=env -i PATH inherited HOME=<PWD>/tmp/h TMPDIR=<PWD>/tmp/t LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700
+All commands below ran sequentially, solo, in that environment.
+B=bash fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh
+C=contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md
+
+R246-1: cross-reviewer-after-adversary and cross-adversary-after-reviewer
+each construct their own Git world, authenticate the owner's repair under an
+exhausted owner budget, retain its completed START/RELEASE, then exercise the
+other class's helper, accounting and real zamok_predmeta.sh on the SAME OBJECT.
+The helper's ordinary classification maps to accounting's established retry
+status under the other class's unspent budget. Expected effects are retained in
+memory: no accounting/helper write; old ledger bytes unchanged; exactly one
+appended START for the other role/object and no other ledger additions.
+invalid-role-adversary / invalid-role-reviewer and existing proof-foreign-role
+keep a receipt conformant for no class INVALID rather than ignoring it.
+
+ОСТАТОК-A: proof-judge-author uses a critic-addressed verdict committed by reviewer.
+It requires the exact VERDICT_AUTHOR refusal. proof-valid is its same-class author
+neighbor. The any-judge-author mutant reproduces m3-class's weakened author test.
+foreign-role-blocks reinstates the reviewed ADDRESS rejection, with the owner's
+account-adversary-repair as its honest neighbor.
+
+COMMAND=B --model
+RC=0
+SUMMARY=CELLS 53 FAILURES 0
+New cells: ok cross-reviewer-after-adversary; ok cross-adversary-after-reviewer;
+ok invalid-role-adversary; ok invalid-role-reviewer; ok proof-judge-author.
+Existing proof-foreign-role and all account-*-repair owner controls remain ok.
+STDERR: empty
+
+COMMAND=B --stabs
+RC=0
+SUMMARY=STABS 25 ЖИВЫХ 0
+All 25 rows: NAMED_RED True HONEST_NEIGHBOR True.
+New rows:
+STAB foreign-role-blocks NAMED_RED True HONEST_NEIGHBOR True
+STAB any-judge-author NAMED_RED True HONEST_NEIGHBOR True
+STDERR: empty
+
+COMMAND=B --catalog
+RC=0
+STDOUT: CELLS 53 STABS 25 PRODUCTION_RED 2
+STDERR: empty
+COMMAND=B --sintaksis
+RC=0
+STDOUT: CELLS 53 STABS 25 PRODUCTION_RED 2; SYNTAX 0
+STDERR: empty
+COMMAND=python3 -B fixtures/workshop_project/bjudzhet_krugov_246/context.py
+RC=0
+STDOUT: FROZEN 223 INTERSECTIONS 449 MISSING 0
+STDERR: empty
+The census source/pins and frozen contract were not rewritten; no cell counts
+are hardcoded in context.py or the shell entrypoint.
+
+COMMAND=B --repo .
+RC=1
+SUMMARY=CELLS 53 FAILURES 2
+RED cross-reviewer-after-adversary CROSS_ROLE_ORDINARY:
+  accounting rc0 stdout="JUDGES_REPAIR_INVALID ADDRESS\n" stderr=""
+  helper rc1 stdout="" stderr="ОТКАЗ: JUDGES_REPAIR_INVALID ADDRESS\n"
+  door rc1 stdout="" stderr="ОТКАЗ: OBJECT_UZHE_SUZHEN: JUDGES_REPAIR_INVALID ADDRESS repo=dev-harness subject=141 role=reviewer object=7c496366984c3c28132300b9eb42f2accd87d972\n"
+  added=[]; prefix_unchanged=True
+RED cross-adversary-after-reviewer CROSS_ROLE_ORDINARY:
+  accounting rc0 stdout="JUDGES_REPAIR_INVALID ADDRESS\n" stderr=""
+  helper rc1 stdout="" stderr="ОТКАЗ: JUDGES_REPAIR_INVALID ADDRESS\n"
+  door rc1 stdout="" stderr="ОТКАЗ: OBJECT_UZHE_SUZHEN: JUDGES_REPAIR_INVALID ADDRESS repo=dev-harness subject=141 role=adversary object=a34d889f3c3b8a802f73391338cad5d559c0a923\n"
+  added=[]; prefix_unchanged=True
+All other 51 cells printed ok, including the three INVALID role controls,
+proof-judge-author and the owner's account-adversary-repair.
+The two cells each record door rc1; per-case --case invocations were not repeated.
+STDERR: empty (subject stderr captured in the RED observations above)
+
+COMMAND=bash scripts/check_threat_model.sh . C
+RC=0
+STDOUT: модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+COMMAND=bash scripts/check_spec_ready.sh . C
+RC=0
+STDOUT: OK
+COMMAND=bash scripts/check_provodka.sh --grammar . C
+RC=0
+STDOUT: empty
+COMMAND=bash scripts/check_sdacha.sh . C --run
+RC=0
+STDOUT: СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=4)
+STDERR: empty for all four gates.
+
+An initial honest-control run exposed a checker expectation error: ordinary
+accounting prints retry, not ordinary. The oracle was corrected to require the
+helper's exact ordinary plus accounting's exact retry and the real door effect;
+the complete honest-control run above then passed. No production was changed.
+
+С-2: prior 229 regeneration also moved the neighboring 224 pin /2 -> /3 and
+added intersection 247; acknowledged in SDACHA.md. This patch changes no 229 files.
+R246-2: no generator cell added: this family has no generation-layer seam.
+The already-reported gen:harness failure was not rerun; repair belongs to
+implementer (.omp/agents generation), outside this assignment.
+
+Process reflection: the delivery sheet's predecessor field accepts a committed
+K-class critic map at HEAD, not this implementation review's R246-* block format.
+The existing critic pointer remains valid; the new review is cited with its
+immutable commit/path separately. No norm or gate was changed to force it through.
+No A-number was minted in this wip branch (shared journal is main-only).
