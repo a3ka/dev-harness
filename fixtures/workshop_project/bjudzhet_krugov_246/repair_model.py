@@ -62,15 +62,16 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     actual_repo = profile['repoId']['value']
     verdict_dir = profile['workflowPaths']['verdicts']['value'].rstrip('/')
     if (row['repoId'] != actual_repo or (repo_id is not None and row['repoId'] != repo_id)
-            or row['role'] != role or (subject is not None and row['subjectId'] != subject)):
+            or (subject is not None and row['subjectId'] != subject)):
         raise ValueError('ADDRESS')
-    directory = {'critic': 'critic', 'adversary': 'adversary', 'reviewer': 'review'}[role]
+    proof_role = row['role']
+    directory = {'critic': 'critic', 'adversary': 'adversary', 'reviewer': 'review'}[proof_role]
     path = row['verdictPath']
     if not path.startswith(verdict_dir + '/' + directory + '/') or not path.endswith('.md'):
         raise ValueError('VERDICT_PATH')
     commit = row['verdictCommit']
     require_ancestor(repo, commit, obj)
-    if git(repo, 'show', '-s', '--format=%an', commit).strip() != role:
+    if git(repo, 'show', '-s', '--format=%an', commit).strip() != proof_role:
         raise ValueError('VERDICT_AUTHOR')
     changed = git(repo, 'diff-tree', '--no-commit-id', '--name-only', '-r', commit).splitlines()
     if path not in changed:
@@ -90,7 +91,7 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
         raise ValueError('COURT_ROW')
     fields = dict(piece.strip().split('=', 1) for piece in court[0][5:].split(';') if '=' in piece)
     if any(fields.get(k) != v for k, v in
-           [('repo', row['repoId']), ('предмет', row['subjectId']), ('роль', role)]):
+           [('repo', row['repoId']), ('предмет', row['subjectId']), ('роль', proof_role)]):
         raise ValueError('COURT_ADDRESS')
     # Each block is its own standard Markdown section, not a quoted substring.
     heading = '## БЛОК ' + row['blockId']
@@ -105,7 +106,7 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     history = git(repo, 'log', '--format=%H', commit + '..' + obj, '--',
                   verdict_dir + '/' + directory + '/').splitlines()
     for newer in history:
-        if git(repo, 'show', '-s', '--format=%an', newer).strip() != role:
+        if git(repo, 'show', '-s', '--format=%an', newer).strip() != proof_role:
             continue
         for name in git(repo, 'diff-tree', '--no-commit-id', '--name-only', '-r', newer,
                         '--', verdict_dir + '/' + directory + '/').splitlines():
@@ -120,6 +121,8 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     delta = set(filter(None, delta))
     if not delta or not delta.issubset(set(defect['paths'])):
         raise ValueError('UNADDRESSED_DIFF')
+    if proof_role != role:
+        return 'ordinary'
     if freeze_contract in delta:
         return 'ordinary'
     return 'repair'
