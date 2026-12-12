@@ -718,6 +718,135 @@ sudo bash ops/server/install.sh verify-start   # rc 0
 `/usr/local/sbin/.rollback`) переопределяет каталог предыдущей версии;
 шины юнита и systemctl — `OPS_SERVER_UNIT` / `OPS_SERVER_SYSTEMCTL`.
 
+## STEND-AVTO (контракт 254 — main бэка/моба → проверенный стенд F0)
+
+Стенд собирает последнюю пару first-parent `main` двух репозиториев, проверяет
+её настоящим входом в браузере и только после этого публикует адрес
+превью. Живой F0 (`127.0.0.1:18080`, юнит `stand-f0-tunnel`) и `expo-qr-go`
+не трогаются: у кандидата свои Compose-проект, сеть, том и порт.
+
+Идентичность кандидата — пара SHA (`back`+`mob`): `sha256` от неё даёт имя
+Compose-проекта, сети, тома, порт-слоты и каталоги кандидата. Поэтому
+выпуск следующий не занимает ресурсы действующего контура: сборка не
+затирает web предыдущего, `down --volumes` снимает только объём своего
+кандидата. Порты кандидата лежат в собственных диапазонах (API
+`20000–39999`, превью `40000–59999`), слот выводится из той же пары SHA
+(пространство слотов — 20000 на диапазон), поэтому разные пары SHA могут
+делить один слот; порты станции в эти диапазоны попадать не должны —
+иначе развёртывание останавливается с `NEEDS_ENV`. Захват слота уже
+опубликованного контура закрывает проверка в фазе `stage`: при совпадении
+слотов кандидат не поднимается — отказ именованный (`RED: STAGE_FAILED`),
+а не молчаливый; проверка идёт до подъёма контура в Compose, повтор той же
+identity (той же пары SHA) принимается.
+
+Файлы (единый источник — `ops/server/stend/`, точка входа — `ops/server/user/stend-avto`):
+
+| файл | назначение |
+|---|---|
+| `ops/server/user/stend-avto` | точка входа: `bash ops/server/user/stend-avto reconcile --config ABS_JSON`. Наружу — одна закрытая строка: `SKIP` / `BUSY` / `BUILT` / `RED: <причина>` / `UNMEASURABLE: NEEDS_ENV` |
+| `ops/server/stend/stend_avto.py` | рантайм реконсиляции: fetch origin main → сверка принятой пары → журнал → резервирование всех записей публикации → фазы build→stage→ready→login→home→promote → публикация `preview.json` → продвижение `checkpoint.json` → попытка (`attempt.json`) |
+| `ops/server/stend/protocol.schema.json` | грамматика config/response (побайтная копия канона фикстуры 254; второй словарь не заводится) |
+| `ops/server/stend/adapter/stend_adapter.py` | production adapter: настоящий Compose/browser/proxy (фикстурный adapter доказывает только границу внешнего эффекта) |
+| `ops/server/stend/adapter/deploy.schema.json` | грамматика приватного файла параметров развёртывания оператора |
+| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свои порты; PG18 + bootstrap + role-bootstrap + api + Caddy |
+| `ops/server/stend/compose/Caddyfile.candidate` | конфигурация Caddy кандидата: свой web-export и свой API (`admin localhost:2019` — локальный admin-API, нужен для `caddy reload`; наружу не выставлен) |
+| `ops/server/stend/compose/upstream.caddy` | публикуемый итоговый upstream: адрес опубликованного кандидата для станционного reverse-proxy (публикация — атомарный rename файла) |
+| `ops/server/stend/probe/login_home.cjs` | браузерное доказательство A01→A02→A05: анонимный отказ, отказ неверному паролю, вход с видимым `f0-w01` |
+| `ops/server/stend/stend-avto.service`, `stend-avto.timer` | юниты: oneshot-реконсиляция раз в 60 с (`OnUnitInactiveSec=60s`), старт — через 30 с после boot |
+| `ops/server/stend/config/stend.json.example`, `config/deploy.json.example` | образцы config'а реконсиляции и параметров развёртывания (без секретов) |
+
+Файл параметров развёртывания (приватный, `STEND_AVTO_DEPLOY`) описывает
+станцию: `apiUrl`/`previewUrl` и `apiPort`/`previewPort` — вход и порты
+станционного reverse-proxy (порт в URL должен совпадать с объявленным —
+явный порт в адресе или неявный порт схемы `80`/`443`, и ни один порт
+станции не должен попадать в диапазоны слотов кандидата — иначе
+развёртывание останавливается с `NEEDS_ENV`). Кандидат публикуется на
+loopback станции и слушает собственные порт-слоты, поэтому его адрес —
+`http://127.0.0.1:<слот>`; браузерная проба идёт против кандидата (его
+превью и его API), и web-export запекает адрес API кандидата. Опубликованный
+upstream указывает front на порт превью опубликованного кандидата.
+
+`apiEnv` — остальные переменные окружения кандидатного backend (грамматика
+продукта: `ALLOWED_ORIGINS` — перечень точных origin через запятую). Adapter
+дописывает к ним `BASE_URL` кандидата и его origin в `ALLOWED_ORIGINS`: проба
+ходит с адреса превью кандидата, а не со станции.
+
+Адресаты (установка ОПТ-IN, без enable/start):
+
+```sh
+bash <репо>/ops/server/install.sh stend-avto
+# → ~/bin/stend-avto (755), рантайм и юниты — в ~/.local/state/dev-harness/stend
+#   и ~/.config/systemd/user; каждая копия перечитывается sha256 против
+#   источника. Таймер НЕ включается: включение — оператор после приёмки.
+bash <репо>/ops/server/install.sh verify-stend-avto
+# → rc 0 «сверка stend-avto: N/N» или rc 1 «ОТКАЗ: расхождение <путь>».
+```
+
+Швы адресатов: `OPS_SERVER_STEND_DST` (корень рантайма) и
+`OPS_SERVER_STEND_UNIT_DST` (юниты), плюс общий `OPS_SERVER_BIN_DST`.
+Состояние стенда (`stateDir`) оператор создаёт сам: `0700`, в нём лежит
+принятая пара `checkpoint.json` — операторская проверенная запись, а не
+угадывание HEAD.
+
+Логи и приватная сводка:
+
+- `stateDir/journal.jsonl` — append-only журнал изменений: back, затем mob,
+  хронологически внутри репозитория; side-parent коммиты не журналируются.
+- `stateDir/attempt.json` (0600) — последняя попытка: `{target, at, rc,
+  reason}`; причина закрытая. Пишется на каждом RED/NEEDS_ENV, включая
+  `SOURCE_FAILED`; `preview.json` при этом остаётся побайтно прежним.
+- `stateDir/preview.json` (0600) — ЕДИНСТВЕННАЯ выдача владельцу: `version`,
+  `back`, `mob`, `builtAt`, `previewUrl`, `apiUrl`, `login={email,
+  credentialRef}`. `credentialRef` — ссылка на приватное хранилище, не
+  пароль; пароль, bearer и секреты БД/Git в дерево, argv и вывод не
+  попадают.
+- `stateDir/builder.lock` — kernel flock на весь проход: второй процесс
+  получает `BUSY` (rc 0) и не пишет ничего; после падения владельца замок
+  не остаётся.
+
+Публикация (порядок закрыт):
+
+1. Все записи публикации (`preview.json`, `checkpoint.json`, `attempt.json`)
+   резервируются ДО любого эффекта кандидата: временный путь каждой записи
+   тот же, что у самой публикации, — отказ любой из них виден заранее,
+   прежние `preview.json`/`checkpoint.json` остаются побайтно прежними,
+   попытка записывается как `RED: PROMOTE_FAILED`.
+2. Фазы `build→stage→ready→login→home→promote` идут по порядку; отказ любой
+   фазы — `RED: <ФАЗА>_FAILED` (или `UNMEASURABLE: NEEDS_ENV`), публикация
+   не двигается, кандидат снимается адресовно.
+3. В фазе `promote` кандидат сначала перечитывает свою конфигурацию
+   (`caddy reload`) и ТОЛЬКО после успешного перечитывания итоговый
+   upstream публикуется атомарным rename: отказ перечитывания оставляет
+   прежний upstream и прежний публичный контур нетронутыми.
+4. `preview.json`, `checkpoint.json` и `attempt.json` пишутся «всё или
+   ничего»: отказ ЛЮБОЙ записи после promote возвращает прежние байты
+   приватных файлов И прежний опубликованный контур — прежняя пара
+   публикуется тем же доверенным протоколом (upstream возвращается к
+   прежнему выпуску), кандидат снимается адресовно, попытка записывается
+   как `RED: PROMOTE_FAILED`.
+
+Включение и выключение (оператор, после приёмки и согласования с
+консультантом):
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now stend-avto.timer   # опрашивает оба main раз в 60 с
+systemctl --user disable --now stend-avto.timer  # выключить опрос
+```
+
+Ручной прогон того же пути (таймер и человек ходят одной дверью):
+`bash ~/bin/stend-avto reconcile --config ~/.config/dev-harness/stend.json`.
+
+Откат: откат публикации — это прежняя пара в `preview.json` и прежний
+`checkpoint.json` (при RED они не двигаются); отказ записи ПОСЛЕ promote
+откатывает и опубликованный контур: прежняя пара публикуется тем же
+доверенным протоколом, поэтому upstream возвращается к прежнему выпуску.
+Чтобы вернуть прежние файлы рантайма, ставится предыдущая ревизия репо тем
+же `install.sh stend-avto` (сверка — `verify-stend-avto`). Кандидат снимается
+адресно (`docker compose down --volumes` в его проекте и по его плану — оба
+выведены из пары SHA кандидата): прежние образ, БД, конфиг, порты и
+опубликованный upstream остаются.
+
 ## Обслуживание .git/config (снятие/возврат +i)
 
 
