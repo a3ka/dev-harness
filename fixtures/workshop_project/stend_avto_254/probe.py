@@ -38,7 +38,7 @@ MUTATIONS = {
     'pass-without-home': ('home-failed', 'skip', "'login', 'home', 'promote'", "'login', 'promote'"),
     'red-advances': ('home-failed', 'skip', '        if rc:\n', '        if False:\n'),
     'publish-before-probe': ('back', 'skip', '        candidate = None', "        save(state / 'preview.json', {'version': 1, **target})\n        candidate = None"),
-    'secret-publication': ('back', 'skip', "            save(state / 'preview.json', publication)", "            publication['password'] = Path(config['secretFile']).read_text()\n            save(state / 'preview.json', publication)"),
+    'secret-publication': ('back', 'skip', "                save(state / 'preview.json', publication)", "                publication['password'] = Path(config['secretFile']).read_text()\n                save(state / 'preview.json', publication)"),
     'no-lock': ('busy', 'back', '            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)', '            pass'),
     'second-parent': ('backlog', 'skip', "'rev-list', '--first-parent', '--reverse'", "'rev-list', '--reverse'"),
     'accept-format': ('format-changed', 'skip', "                reason, rc = 'FORMAT_CHANGED', 1", "                reason, rc = 'OK', 0"),
@@ -57,10 +57,15 @@ for phase_case in ('build-failed', 'stage-failed', 'ready-failed', 'login-failed
         "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass')
 MUTATIONS.update({
     'accept-side-parent': ('side-parent', 'back', 'if old[name] not in history:', 'if False:'),
-    'checkpoint-no-reservation': ('checkpoint-failed', 'back',
-        "            save(state / 'checkpoint.preflight', target)\n            (state / 'checkpoint.preflight').unlink()", '            pass'),
+    'no-restore-preview': ('post-promote-checkpoint-failed', 'publication-success',
+        "            restore_bytes(state / 'preview.json', previous['preview'])", '            pass'),
+    'no-restore-checkpoint': ('post-promote-attempt-failed', 'publication-success',
+        "            restore_bytes(state / 'checkpoint.json', previous['checkpoint'])", '            pass'),
+    'no-promote-compensation': ('post-promote-preview-failed', 'publication-success',
+        "                subprocess.run([config['adapter']], input=json.dumps({'version': 1, 'operation': 'promote', 'target': old}), capture_output=True, text=True, timeout=30)", '                pass'),
     'direct-preview-write': ('preview-write-failed', 'preview-write-success',
-        "    os.replace(temp, path)", "    path.write_bytes(temp.read_bytes())\n    temp.unlink()"),
+        "        stream.write('\\n')\n    os.replace(temp, path)",
+        "        stream.write('\\n')\n    path.write_bytes(temp.read_bytes())\n    temp.unlink()"),
 })
 
 

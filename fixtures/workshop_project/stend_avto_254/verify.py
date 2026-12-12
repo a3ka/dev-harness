@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import subprocess
 import sys
+import regressions
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -14,7 +15,11 @@ COMMANDS = [
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
     ('installation', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 0),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
-    ('production-after', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 0),
+    ('production-after-adversary-red', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    *[('production-cell-' + case,
+       ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 1)
+      for case in (*[name for name in regressions.WRITE_FAILURES if name != 'checkpoint-failed'],
+                   'candidate-slot-collision', 'station-ports-mismatch')],
     ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
@@ -33,10 +38,13 @@ def main():
         print(r.stdout, end='')
         print(r.stderr, end='', file=sys.stderr)
         return r.returncode
-    if sys.argv[1:]:
-        raise SystemExit('usage: verify.py [--sdacha]')
-    with (HERE / 'evidence.txt').open('w') as stream:
-        for name, command, expected in COMMANDS:
+    red_only = sys.argv[1:] == ['--red-cases']
+    if sys.argv[1:] and not red_only:
+        raise SystemExit('usage: verify.py [--sdacha | --red-cases]')
+    commands = [(name, command, expected) for name, command, expected in COMMANDS
+                if not red_only or name.startswith('production-cell-')]
+    with (HERE / 'evidence.txt').open('a' if red_only else 'w') as stream:
+        for name, command, expected in commands:
             r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1800)
             stream.write('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
             stream.flush()

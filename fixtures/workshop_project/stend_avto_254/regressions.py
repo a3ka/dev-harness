@@ -12,9 +12,19 @@ import tempfile
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
-CASES = ('checkpoint-failed', 'preview-write-failed', 'preview-write-success',
-         'adapter-reload-failed', 'adapter-promote-success', 'candidate-identity',
-         'candidate-repeat', 'candidate-discard')
+WRITE_FAILURES = {
+    'checkpoint-failed': ('checkpoint', False),
+    'promote-preview-failed': ('preview', False),
+    'promote-attempt-failed': ('attempt', False),
+    'post-promote-preview-failed': ('preview', True),
+    'post-promote-checkpoint-failed': ('checkpoint', True),
+    'post-promote-attempt-failed': ('attempt', True),
+}
+CASES = tuple(WRITE_FAILURES) + (
+    'publication-success', 'preview-write-failed', 'preview-write-success',
+    'adapter-reload-failed', 'adapter-promote-success', 'candidate-identity',
+    'candidate-repeat', 'candidate-discard', 'candidate-slot-collision',
+    'station-ports-mismatch', 'station-ports-match')
 # Mutation, distinguishing input, green neighbour, exact source edit.
 ADAPTER_MUTATIONS = {
     'reload-no-rollback': ('adapter-reload-failed', 'adapter-promote-success',
@@ -30,6 +40,12 @@ ADAPTER_MUTATIONS = {
     'promote-direct-write': ('adapter-promote-success', 'candidate-repeat',
                             '    os.replace(temp, upstream)\n    try:',
                             '    upstream.write_bytes(temp.read_bytes())\n    try:'),
+    'colliding-slots': ('candidate-slot-collision', 'candidate-repeat',
+                        '    slot = int(identity[:8], 16) % 20000',
+                        '    slot = int(identity[:8], 16) % 10000'),
+    'ignore-default-url-ports': ('station-ports-mismatch', 'station-ports-match',
+                               "        port = parts.port or {'http': 80, 'https': 443}[parts.scheme]",
+                               '        port = parts.port or document[port_key]'),
 }
 
 
@@ -54,21 +70,45 @@ def judge(command, name, base, adapter_path=None):
     runtime, adapter = subject_paths(command)
     with tempfile.TemporaryDirectory(prefix='regression254-', dir=base) as temp:
         folder = Path(temp)
-        if name == 'checkpoint-failed':
+        if name in WRITE_FAILURES or name == 'publication-success':
             world = World(folder)
             world.merge('back')
-            paths = [folder / 'active.json', folder / 'state/preview.json', folder / 'state/checkpoint.json']
+            paths = [folder / 'active.json', folder / 'state/preview.json',
+                     folder / 'state/checkpoint.json', folder / 'upstream.caddy']
+            paths[-1].write_bytes(b'# previous upstream\n')
             before = [path.read_bytes() for path in paths]
-            (folder / 'state/checkpoint.tmp').mkdir()
+            if name in WRITE_FAILURES:
+                field, delayed = WRITE_FAILURES[name]
+                if delayed:
+                    world.settings(block_after_promote=field)
+                else:
+                    (folder / ('state/' + field + '.tmp')).mkdir()
             result = world.invoke(command)
             errors = []
+            if name == 'publication-success':
+                if (result.returncode, result.stdout, result.stderr) != (0, 'BUILT\n', ''):
+                    errors.append('PUBLICATION_SUCCESS_REASON')
+                for path in paths[:3]:
+                    value = json.loads(path.read_bytes())
+                    if any(value.get(key) != sha for key, sha in world.target.items()):
+                        errors.append('SUCCESS_PAIR_' + path.stem.upper())
+                if paths[-1].read_bytes() == before[-1]:
+                    errors.append('SUCCESS_UPSTREAM_UNCHANGED')
+                return errors
             if (result.returncode, result.stdout, result.stderr) != (1, 'RED: PROMOTE_FAILED\n', ''):
-                errors.append('CHECKPOINT_FAILURE_REASON')
-            if [path.read_bytes() for path in paths] != before:
-                errors.append('PROMOTE_FAILED_CHANGED_RELEASE')
-            attempt = json.loads((folder / 'state/attempt.json').read_text())
-            if (attempt.get('rc'), attempt.get('reason')) != (1, 'PROMOTE_FAILED'):
-                errors.append('CHECKPOINT_ATTEMPT')
+                errors.append('WRITE_FAILURE_REASON')
+            for path, previous in zip(paths, before):
+                if path.read_bytes() != previous:
+                    errors.append('PROMOTE_FAILED_CHANGED_' + path.stem.upper())
+            operations = [event['operation'] for event in world.events()]
+            if delayed and 'promote' not in operations:
+                errors.append('POST_PROMOTE_NOT_REACHED')
+            attempt_path = folder / 'state/attempt.json'
+            # A blocked attempt writer cannot itself persist the failure receipt.
+            if field != 'attempt':
+                attempt = json.loads(attempt_path.read_text()) if attempt_path.exists() else {}
+                if (attempt.get('rc'), attempt.get('reason')) != (1, 'PROMOTE_FAILED'):
+                    errors.append('WRITE_FAILURE_ATTEMPT')
             if (folder / 'active-db').read_bytes() != b'old-database-stays':
                 errors.append('PREVIOUS_DB_CHANGED')
             return errors
@@ -105,6 +145,43 @@ def judge(command, name, base, adapter_path=None):
                   'previewPort': 1235, 'buildDir': str(folder / 'build'),
                   'upstreamFile': str(upstream), 'pgUser': 'u', 'pgDb': 'd',
                   'pgPassword': 'synthetic-only', 'apiEnv': {}}
+        if name.startswith('station-ports-'):
+            errors = []
+            for explicit in (False, True):
+                document = dict(deploy, apiUrl='https://api.example.test',
+                                previewUrl='http://preview.example.test')
+                if explicit:
+                    document.update(apiUrl='https://api.example.test:443',
+                                    previewUrl='http://preview.example.test:80')
+                if name == 'station-ports-match':
+                    document.update(apiPort=443, previewPort=80)
+                try:
+                    module.check_station_ports(document)
+                except (module.NeedsEnv, ValueError) as error:
+                    if name == 'station-ports-match' or not str(error):
+                        errors.append('MATCHING_STATION_PORTS_REJECTED')
+                else:
+                    if name == 'station-ports-mismatch':
+                        errors.append('URL_PORT_MISMATCH_ACCEPTED')
+            return errors
+        if name == 'candidate-slot-collision':
+            values = []
+            for index in (113, 184):
+                try:
+                    values.append(dict(module.compose_values(
+                        deploy, {'back': format(index, '040x'), 'mob': 'b' * 40},
+                        'synthetic:collision')))
+                except (module.NeedsEnv, module.PhaseFailed) as error:
+                    # A closed, named refusal is also a valid collision policy.
+                    reason = getattr(error, 'reason', '') or str(error)
+                    return [] if reason else ['COLLISION_REFUSAL_UNNAMED']
+            errors = []
+            for key in ('API_PORT', 'PREVIEW_PORT'):
+                if values[0][key] == values[1][key]:
+                    errors.append('COLLIDING_' + key)
+            if values[0]['PROJECT'] == values[1]['PROJECT']:
+                errors.append('COLLIDING_PROJECT')
+            return errors
         active = {'back': 'a' * 40, 'mob': 'b' * 40}
         successor = {'back': 'c' * 40, 'mob': 'd' * 40}
         calls = []

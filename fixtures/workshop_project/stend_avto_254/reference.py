@@ -47,6 +47,12 @@ def save(path, data):
     os.replace(temp, path)
 
 
+def restore_bytes(path, data):
+    temp = path.with_name(path.name + '.rollback')
+    temp.write_bytes(data)
+    os.replace(temp, path)
+
+
 def reconcile(config):
     state = Path(config['stateDir'])
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -81,8 +87,14 @@ def reconcile(config):
         try:
             save(state / 'checkpoint.preflight', target)
             (state / 'checkpoint.preflight').unlink()
+            for name in ('preview', 'attempt'):
+                save(state / (name + '.preflight'), target)
+                (state / (name + '.preflight')).unlink()
         except OSError:
-            save(state / 'attempt.json', {'target': target, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'rc': 1, 'reason': 'PROMOTE_FAILED'})
+            try:
+                save(state / 'attempt.json', {'target': target, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'rc': 1, 'reason': 'PROMOTE_FAILED'})
+            except OSError:
+                pass
             return 1, 'PROMOTE_FAILED'
         candidate = None
         reason, rc = 'OK', 0
@@ -100,18 +112,29 @@ def reconcile(config):
                 break
             candidate = response['candidate']
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})
+        previous = {name: (state / (name + '.json')).read_bytes()
+                    for name in ('preview', 'checkpoint')}
+        promoted = not rc
+        try:
+            if not rc:
+                publication = {'version': 1, **target, 'builtAt': now, 'previewUrl': config['previewUrl'], 'apiUrl': config['apiUrl'], 'login': {'email': config['email'], 'credentialRef': config['credentialRef']}}
+                save(state / 'preview.json', publication)
+                save(state / 'checkpoint.json', target)
+            save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})
+        except OSError:
+            restore_bytes(state / 'preview.json', previous['preview'])
+            restore_bytes(state / 'checkpoint.json', previous['checkpoint'])
+            if promoted:
+                subprocess.run([config['adapter']], input=json.dumps({'version': 1, 'operation': 'promote', 'target': old}), capture_output=True, text=True, timeout=30)
+            reason, rc = 'PROMOTE_FAILED', 1
+            try:
+                save(state / 'attempt.json', {'target': target, 'at': now, 'rc': 1, 'reason': reason})
+            except OSError:
+                pass
         if rc:
             if candidate:
                 subprocess.run([config['adapter']], input=json.dumps({'version': 1, 'operation': 'discard', 'target': target}), capture_output=True, text=True, timeout=30)
             return rc, reason
-        publication = {'version': 1, **target, 'builtAt': now, 'previewUrl': config['previewUrl'], 'apiUrl': config['apiUrl'], 'login': {'email': config['email'], 'credentialRef': config['credentialRef']}}
-        try:
-            save(state / 'preview.json', publication)
-            save(state / 'checkpoint.json', target)
-        except OSError:
-            save(state / 'attempt.json', {'target': target, 'at': now, 'rc': 1, 'reason': 'PROMOTE_FAILED'})
-            return 1, 'PROMOTE_FAILED'
         return 0, 'BUILT'
 
 

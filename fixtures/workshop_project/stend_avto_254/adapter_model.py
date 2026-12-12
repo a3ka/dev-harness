@@ -3,6 +3,19 @@ import hashlib
 import os
 from pathlib import Path
 import subprocess
+import urllib.parse
+
+
+class NeedsEnv(Exception):
+    pass
+
+
+def check_station_ports(document):
+    for key, port_key in (('apiUrl', 'apiPort'), ('previewUrl', 'previewPort')):
+        parts = urllib.parse.urlsplit(document[key])
+        port = parts.port or {'http': 80, 'https': 443}[parts.scheme]
+        if port != document[port_key]:
+            raise NeedsEnv('NEEDS_ENV: URL_PORT_MISMATCH')
 
 
 class PhaseFailed(Exception):
@@ -16,7 +29,7 @@ def run(argv, reason, **kwargs):
 
 def compose_values(deploy, target, image):
     identity = hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
-    slot = int(identity[:8], 16) % 10000
+    slot = int(identity[:8], 16) % 20000
     project = deploy['project'] + '-' + identity
     return {'PROJECT': project, 'NETWORK': project + '-net', 'VOLUME': project + '-pgdata',
             'API_PORT': 20000 + slot, 'PREVIEW_PORT': 40000 + slot,

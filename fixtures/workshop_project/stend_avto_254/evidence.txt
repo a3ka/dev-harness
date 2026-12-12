@@ -1,4 +1,4 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -38,6 +38,12 @@ CELL retry GREEN
 CELL future-tags GREEN
 CELL side-parent GREEN
 CELL checkpoint-failed GREEN
+CELL promote-preview-failed GREEN
+CELL promote-attempt-failed GREEN
+CELL post-promote-preview-failed GREEN
+CELL post-promote-checkpoint-failed GREEN
+CELL post-promote-attempt-failed GREEN
+CELL publication-success GREEN
 CELL preview-write-failed GREEN
 CELL preview-write-success GREEN
 CELL adapter-reload-failed GREEN
@@ -45,12 +51,15 @@ CELL adapter-promote-success GREEN
 CELL candidate-identity GREEN
 CELL candidate-repeat GREEN
 CELL candidate-discard GREEN
-CELLS 31 FAILURES 0
+CELL candidate-slot-collision GREEN
+CELL station-ports-mismatch GREEN
+CELL station-ports-match GREEN
+CELLS 40 FAILURES 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -90,6 +99,12 @@ CELL retry GREEN
 CELL future-tags GREEN
 CELL side-parent GREEN
 CELL checkpoint-failed GREEN
+CELL promote-preview-failed GREEN
+CELL promote-attempt-failed GREEN
+CELL post-promote-preview-failed GREEN
+CELL post-promote-checkpoint-failed GREEN
+CELL post-promote-attempt-failed GREEN
+CELL publication-success GREEN
 CELL preview-write-failed GREEN
 CELL preview-write-success GREEN
 CELL adapter-reload-failed GREEN
@@ -97,14 +112,17 @@ CELL adapter-promote-success GREEN
 CELL candidate-identity GREEN
 CELL candidate-repeat GREEN
 CELL candidate-discard GREEN
-CELLS 31 FAILURES 0
+CELL candidate-slot-collision GREEN
+CELL station-ports-mismatch GREEN
+CELL station-ports-match GREEN
+CELLS 40 FAILURES 0
 STAB always-build CASE skip NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
 STAB ignore-mob CASE mob NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHECKPOINT,PUBLICATION_BINDING,PUBLICATION_LINKS,PUBLISHED_BEFORE_MEASUREMENT,BACKLOG_JOURNAL,ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
 STAB each-merge-build CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
 STAB journal-missing CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS BACKLOG_JOURNAL NEIGHBOR_ERRORS 
 STAB pass-without-login CASE login-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
 STAB pass-without-home CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
-STAB red-advances CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES NEIGHBOR_ERRORS 
+STAB red-advances CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
 STAB publish-before-probe CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_BEFORE_MEASUREMENT NEIGHBOR_ERRORS 
 STAB secret-publication CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLICATION_BINDING,SECRET_IN_STATE NEIGHBOR_ERRORS 
 STAB no-lock CASE busy NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH NEIGHBOR_ERRORS 
@@ -126,19 +144,23 @@ STAB no-attempt-login-failed CASE login-failed NAMED_RED True HONEST_NEIGHBOR Tr
 STAB no-attempt-promote-failed CASE promote-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
 STAB no-attempt-format-changed CASE format-changed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
 STAB accept-side-parent CASE side-parent NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,FAILED_PREVIEW_BYTES,BACKLOG_JOURNAL,ATTEMPT_BINDING,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
-STAB checkpoint-no-reservation CASE checkpoint-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_RELEASE NEIGHBOR_ERRORS 
+STAB no-restore-preview CASE post-promote-checkpoint-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_PREVIEW NEIGHBOR_ERRORS 
+STAB no-restore-checkpoint CASE post-promote-attempt-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_CHECKPOINT NEIGHBOR_ERRORS 
+STAB no-promote-compensation CASE post-promote-preview-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
 STAB direct-preview-write CASE preview-write-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS NONATOMIC_PREVIEW_WRITE NEIGHBOR_ERRORS 
 STAB reload-no-rollback CASE adapter-reload-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RELOAD_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
 STAB fixed-candidate CASE candidate-identity NAMED_RED True HONEST_NEIGHBOR True ERRORS SHARED_PROJECT,SHARED_NETWORK,SHARED_VOLUME,SHARED_API_PORT,SHARED_PREVIEW_PORT,SHARED_WEB_DIR NEIGHBOR_ERRORS 
 STAB discard-active CASE candidate-discard NAMED_RED True HONEST_NEIGHBOR True ERRORS DISCARD_ACTIVE_PROJECT,DISCARD_ACTIVE_PLAN NEIGHBOR_ERRORS 
 STAB promote-no-publication CASE adapter-promote-success NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_SUCCESS_PUBLICATION,PROMOTE_NOT_ATOMIC NEIGHBOR_ERRORS 
 STAB promote-direct-write CASE adapter-promote-success NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_NOT_ATOMIC NEIGHBOR_ERRORS 
-STABS 35 ZHIVYH 0
+STAB colliding-slots CASE candidate-slot-collision NAMED_RED True HONEST_NEIGHBOR True ERRORS COLLIDING_API_PORT,COLLIDING_PREVIEW_PORT NEIGHBOR_ERRORS 
+STAB ignore-default-url-ports CASE station-ports-mismatch NAMED_RED True HONEST_NEIGHBOR True ERRORS URL_PORT_MISMATCH_ACCEPTED NEIGHBOR_ERRORS 
+STABS 39 ZHIVYH 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
 STDOUT:
 CASE skip
 CASE back
@@ -164,6 +186,12 @@ CASE retry
 CASE future-tags
 CASE side-parent
 CASE checkpoint-failed
+CASE promote-preview-failed
+CASE promote-attempt-failed
+CASE post-promote-preview-failed
+CASE post-promote-checkpoint-failed
+CASE post-promote-attempt-failed
+CASE publication-success
 CASE preview-write-failed
 CASE preview-write-success
 CASE adapter-reload-failed
@@ -171,6 +199,9 @@ CASE adapter-promote-success
 CASE candidate-identity
 CASE candidate-repeat
 CASE candidate-discard
+CASE candidate-slot-collision
+CASE station-ports-mismatch
+CASE station-ports-match
 STAB always-build CASE skip NEIGHBOUR back
 STAB ignore-mob CASE mob NEIGHBOUR back
 STAB each-merge-build CASE backlog NEIGHBOUR back
@@ -199,14 +230,18 @@ STAB no-attempt-login-failed CASE login-failed NEIGHBOUR skip
 STAB no-attempt-promote-failed CASE promote-failed NEIGHBOUR skip
 STAB no-attempt-format-changed CASE format-changed NEIGHBOUR skip
 STAB accept-side-parent CASE side-parent NEIGHBOUR back
-STAB checkpoint-no-reservation CASE checkpoint-failed NEIGHBOUR back
+STAB no-restore-preview CASE post-promote-checkpoint-failed NEIGHBOUR publication-success
+STAB no-restore-checkpoint CASE post-promote-attempt-failed NEIGHBOUR publication-success
+STAB no-promote-compensation CASE post-promote-preview-failed NEIGHBOUR publication-success
 STAB direct-preview-write CASE preview-write-failed NEIGHBOUR preview-write-success
 STAB reload-no-rollback CASE adapter-reload-failed NEIGHBOUR adapter-promote-success
 STAB fixed-candidate CASE candidate-identity NEIGHBOUR candidate-repeat
 STAB discard-active CASE candidate-discard NEIGHBOUR candidate-repeat
 STAB promote-no-publication CASE adapter-promote-success NEIGHBOUR candidate-repeat
 STAB promote-direct-write CASE adapter-promote-success NEIGHBOUR candidate-repeat
-CELLS 31 STABS 35
+STAB colliding-slots CASE candidate-slot-collision NEIGHBOUR candidate-repeat
+STAB ignore-default-url-ports CASE station-ports-mismatch NEIGHBOUR station-ports-match
+CELLS 40 STABS 39
 LIVE_ORACLE_STAB no-reconcile REASON RECONCILE_NOT_MEASURED NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB no-count REASON MEASUREMENT_MISSING NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB zero-publications REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
@@ -224,21 +259,21 @@ LIVE_ORACLE_STAB wrong-pair REASON PUBLISHED_PAIR NEIGHBOUR honest-reordered
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
 STDOUT:
 SYNTAX 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
 STDOUT:
 INSTALL_FILES 15 FAILURES 0
 
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/context.py
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/context.py
 STDOUT:
 FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -259,7 +294,7 @@ DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac10
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -299,6 +334,12 @@ CELL retry GREEN
 CELL future-tags GREEN
 CELL side-parent GREEN
 CELL checkpoint-failed GREEN
+CELL promote-preview-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELL promote-attempt-failed RED WRITE_FAILURE_REASON,PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_PREVIEW,PROMOTE_FAILED_CHANGED_CHECKPOINT,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELL post-promote-preview-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELL post-promote-checkpoint-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELL post-promote-attempt-failed RED WRITE_FAILURE_REASON,PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_PREVIEW,PROMOTE_FAILED_CHANGED_CHECKPOINT,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELL publication-success GREEN
 CELL preview-write-failed GREEN
 CELL preview-write-success GREEN
 CELL adapter-reload-failed GREEN
@@ -306,22 +347,25 @@ CELL adapter-promote-success GREEN
 CELL candidate-identity GREEN
 CELL candidate-repeat GREEN
 CELL candidate-discard GREEN
-CELLS 31 FAILURES 0
+CELL candidate-slot-collision RED COLLIDING_API_PORT,COLLIDING_PREVIEW_PORT
+CELL station-ports-mismatch RED URL_PORT_MISMATCH_ACCEPTED
+CELL station-ports-match GREEN
+CELLS 40 FAILURES 7
 
 STDERR:
 кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=26161 preview=46161
 кандидат identity=e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda project=synthetic254-e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda api=27305 preview=47305
 кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=26161 preview=46161
 
-RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
 STDOUT:
 UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT
 
 STDERR:
 
 RC: 2
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_ceilings.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/scripts/check_ceilings.sh
 STDOUT:
 
 STDERR:
@@ -331,7 +375,7 @@ STDERR:
 потолки в порядке
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -438,23 +482,177 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m contracts/254-stend-avto.md
 STDOUT:
 OK
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
 
 RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case promote-preview-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL promote-preview-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case promote-attempt-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL promote-attempt-failed RED WRITE_FAILURE_REASON,PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_PREVIEW,PROMOTE_FAILED_CHANGED_CHECKPOINT,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case post-promote-preview-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL post-promote-preview-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case post-promote-checkpoint-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL post-promote-checkpoint-failed RED PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case post-promote-attempt-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL post-promote-attempt-failed RED WRITE_FAILURE_REASON,PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_PREVIEW,PROMOTE_FAILED_CHANGED_CHECKPOINT,PROMOTE_FAILED_CHANGED_UPSTREAM
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case candidate-slot-collision
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL candidate-slot-collision RED COLLIDING_API_PORT,COLLIDING_PREVIEW_PORT
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t742f36cdb/m --case station-ports-mismatch
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL station-ports-mismatch RED URL_PORT_MISMATCH_ACCEPTED
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1

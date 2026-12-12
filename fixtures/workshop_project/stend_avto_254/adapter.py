@@ -22,7 +22,21 @@ if operation == 'home':
     # Snapshot before subject can publish; never re-read this as expected truth.
     (world / 'before-home.json').write_bytes((world / 'state/preview.json').read_bytes())
 if operation == 'promote' and settings.get('failure') != operation:
-    (world / 'active.json').write_text(json.dumps(target))
+    snapshot = world / 'active-before-promote'
+    if not snapshot.exists():
+        snapshot.write_bytes((world / 'active.json').read_bytes())
+        if (world / 'upstream.caddy').exists():
+            (world / 'upstream-before-promote').write_bytes((world / 'upstream.caddy').read_bytes())
+    rollback = target == json.loads(snapshot.read_bytes())
+    (world / 'active.json').write_bytes(snapshot.read_bytes() if rollback else json.dumps(target).encode())
+    if (world / 'upstream.caddy').exists():
+        (world / 'upstream.caddy').write_bytes(
+            (world / 'upstream-before-promote').read_bytes() if rollback
+            else ('release ' + json.dumps(target)).encode())
+    blocked = settings.get('block_after_promote')
+    if blocked and not (world / 'blocked-once').exists():
+        (world / ('state/' + blocked + '.tmp')).mkdir()
+        (world / 'blocked-once').touch()
 if operation == 'build':
     # Separate candidate DB, old active DB must survive every phase.
     (world / 'candidate-db').write_text('candidate-only')
