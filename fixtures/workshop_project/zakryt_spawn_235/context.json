@@ -5455,28 +5455,32 @@
     ]
   },
   {
-    "tag": "frozen/contracts/224/2",
-    "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+    "tag": "frozen/contracts/224/3",
+    "commit": "55239cea8300f49985a4baf22e1aeb0009ff89c3",
     "path": "contracts/224-svezhest-verdikta-done.md",
-    "sha256": "bcb49931c69c691b8e2eccc6b608396a547eaef18ee2b14e960daef785d97f9c",
+    "sha256": "f63d3171a87ac6fffbfb7da080f443f3f7cfdb084f8934ad982fc6a6952e8207",
     "zones": [
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 48,
-        "text": "4. В каждой самостоятельной строке `СУД: ` проверяются ВСЕ объявления поддерживаемых полей независимо от порядка: `вызов=N` или `вызов=N/M`, обе записи поколения `фаза=` из инварианта 2, `дата=YYYY-MM-DD`. Левая граница — начало содержимого, пробел или `;`; вызов/дата заканчиваются пробелом, `;` или концом, фаза — своим терминатором. Повтор вызова/поколения/даты, даже равного, в одной или нескольких строках — rc 1 `done: VERDICT_ROUND_CONFLICT: <роль>: <файл>`, без тега. Неконформный вызов/дата, конфликт с применимым по конфигу номером, несовпадающий явный `-vyzovN`, поколение без вызова или противоречащее явной версии — CONFLICT. Свободные пояснения/прочие поля и filename-only сохраняются."
+        "line": 50,
+        "text": "4. В каждой самостоятельной строке `СУД: ` проверяются ВСЕ объявления поддерживаемых полей независимо от порядка: `вызов=N` или `вызов=N/M`, обе записи поколения `фаза=` из инварианта 2, `дата=YYYY-MM-DD`. Левая граница — начало содержимого, пробел или `;`; вызов/дата заканчиваются пробелом, `;` или концом, фаза — своим терминатором. Повтор вызова/поколения/даты, даже равного, в одной или нескольких строках — rc 1 `done: VERDICT_ROUND_CONFLICT: <роль>: <файл>`, без тега. Неконформный вызов/дата, конфликт с применимым по конфигу номером, несовпадающий явный `-vyzovN`, поколение без вызова или противоречащее явной версии — CONFLICT. Единственное исключение для нечисловой метки: только форма explicit/legacy конфига 231, объявляющая вызов в имени, чей ПОЛНЫЙ blob точно зарегистрирован в опубликованном реестре 232 и call равен номеру вызова в имени (247), получает номер из реестра; numbered, plain и все иные нечисловые метки — CONFLICT без тега, также при объявленном поколении фазы. Прочие проверки сохраняются, 181/1 Д1 не меняется. Свободные пояснения/прочие поля и filename-only сохраняются."
       },
       {
-        "line": 51,
+        "line": 53,
         "text": "7. Остальные обязательства неизменны: OBJECT-грамматика; CID последнего accept равен/потомок последнего F; связь F/OBJECT и tree-равенство при F==CID; продуктовая влитость; frozen-класс риска; свежий adversary accept на том же OBJECT; профиль/source/ARCH_CI; закоммиченность; ПРОВОДКА/потребители; причина; env-гигиена; максимум версии/клапан v>1. Снятие ancestry МЕЖДУ вердиктами не снимает ancestry F/CID/OBJECT. Frozen 201/1 и 186/2 не меняются."
       },
       {
-        "line": 172,
+        "line": 108,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 247 только адресное исключение И4 по R-0891 п.6; его registered-клетки переиспользуются, прочие обязательства и 181/1 Д1 сохраняются"
+      },
+      {
+        "line": 176,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 175,
+        "line": 179,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистая механика выбора в существующем писателе; новых поведенческих норм роли нет. CI check:svezhest-verdikta-done-224-family-selftest вызывает перечисленные режимы; полная проводка зеленеет с подключением orchestrator, а не объявляется зелёной заранее."
       }
     ]
@@ -5748,60 +5752,64 @@
     ]
   },
   {
-    "tag": "frozen/contracts/231/1",
-    "commit": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28",
+    "tag": "frozen/contracts/231/2",
+    "commit": "55239cea8300f49985a4baf22e1aeb0009ff89c3",
     "path": "contracts/231-sovmestimost-doski-224.md",
-    "sha256": "51f24406d8111dadbaab38c9d6d798f81d66876ef509222f9360b6363f0f3f1b",
+    "sha256": "3e9fe8682023d71b16713eab91d9927de2939b21e03e43cae98dae00ad8c8a79",
     "zones": [
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
-        "line": 111,
+        "line": 115,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 038 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 112,
+        "line": 116,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 094 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 113,
+        "line": 117,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 168 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 114,
+        "line": 118,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 184 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 115,
+        "line": 119,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 187 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 116,
+        "line": 120,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 201 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 117,
+        "line": 121,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 223 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 119,
+        "line": 123,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 226 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 120,
+        "line": 124,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 121,
+        "line": 125,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только совместимость 231; прочие двери сохраняются"
       },
       {
-        "line": 189,
+        "line": 126,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 247 только адресное исключение И4 R-0891 п.6; зарегистрированные клетки переиспользуются, прочие обязательства и 181/1 Д1 сохраняются"
+      },
+      {
+        "line": 194,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 192,
+        "line": 197,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистая механика существующего писателя done; новых поведенческих норм роли нет. Потребители батареи — исполнимый сдаточный лист и собственный CI-шаг orchestrator после реализации. Отсутствие подключения до этого не объявляется зелёным done."
       }
     ]
@@ -6683,10 +6691,10 @@
     ]
   },
   {
-    "tag": "frozen/contracts/244/1",
-    "commit": "c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50",
+    "tag": "frozen/contracts/244/2",
+    "commit": "e579e0b0c95861dc282ed3cd269c89907f2392ec",
     "path": "contracts/244-shm1-model-ne-zapiraet-start.md",
-    "sha256": "c642c3a3ee0ce0689f37136abc3b0aaa9cd7fc28a282bcc28dd356f7994eba39",
+    "sha256": "f80f6f73cd3145b7ae38ee847654b01b17d5e06929a0e2eaa82cd5e3a03100b5",
     "zones": [
       "ЗОНА implementer: scripts/connect_project.sh scripts/check_project_session.sh workshop roles/orchestrator.md .omp/agents/orchestrator.md ops/server/user/orch-loop ops/server/README.md fixtures/workshop_project/sessii_125/ fixtures/workshop_project/sessii_136/ fixtures/ops_server/",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
@@ -6701,15 +6709,15 @@
         "text": "| Каждый ранний rc≠0 попадает в общий счёт нештатных завершений | frozen/contracts/085/3:170–179,351–353 (И3 и сценарии л3/л4) | И4: ранний rc1 после receipt ожидает маркер без инкремента; прочие crash/early и scope hard прежние | владелец |"
       },
       {
-        "line": 80,
+        "line": 93,
         "text": "Форма: B --catalog и B --sintaksis → rc0; каталог непуст и уникален, Python compile, bash -n и pinned validate_std bash. python3 -B fixtures/workshop_project/shm1_start_244/context.py → rc0: immutable blob/sha и канон пересечений. bash scripts/check_ceilings.sh .; bash scripts/check_spec_ready.sh . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_provodka.sh --grammar . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_provodka.sh . contracts/244-shm1-model-ne-zapiraet-start.md; bash scripts/check_sdacha.sh . contracts/244-shm1-model-ne-zapiraet-start.md --run → каждый rc0 на черновике. На done повторяются ПРОВОДКА и source-gate проекта при наличии harness.project.json. pre_critic запускает orchestrator."
       },
       {
-        "line": 106,
+        "line": 119,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 110,
+        "line": 123,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: перенос существующей сверки в launcher и точечная миграция уже подключённых семей 125/136/085, не новая обязанность роли. Блокирующая строка 125 удаляется по решению владельца. Существующие CI-потребители сохраняются; новая selftest-семья 244 добавляется orchestrator после реализации тем же PR, не имитируется до него. Реальный потребитель сверщика — workshop; инструкция эксплуатации обновляется в ops/server/README.md."
       }
     ]
@@ -6831,10 +6839,10 @@
     ]
   },
   {
-    "tag": "frozen/contracts/248/1",
-    "commit": "fcd1e192d981be1642ae8894c0850cc29cbf17ff",
+    "tag": "frozen/contracts/248/2",
+    "commit": "03b6e3ef792b2e1c517ea6156e5525ac108de0cd",
     "path": "contracts/248-done-perenos-obekta-sudej.md",
-    "sha256": "409c2647069ac8b4838efebabf5accb12eba521627bf096cc6d6b01388267f8c",
+    "sha256": "4b4b71c7890d9eda28dca60cdd9b2c11ffe8dc3b46c4f67e9111d9df2af6e962",
     "zones": [
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
@@ -6852,1339 +6860,1339 @@
         "text": "> Разрешаю оформить stable/17 (часть 2) контрактом 248 с адресной заменой frozen 201 §(в) и 224 И7 (same-OBJECT) ТОЛЬКО для переноса accept adversary на объект reviewer по точной записи реестра станции (blob вердикта + from + to + R-NNNN), все прочие обязательства сохраняются; запись Complior-back 244 (R-0840) сохраняется."
       },
       {
-        "line": 69,
+        "line": 71,
         "text": "Порядок: architect → critic → freeze → implementer → migration/CI orchestrator → adversary → reviewer → land/done. Реализация сохраняет прочие обязательства общего scripts/done_contract.sh; адресная дельта модели к BASE не предписывает откат production."
       },
       {
-        "line": 72,
+        "line": 74,
         "text": "ПЕРЕСЕЧЕНИЕ architect: contracts/248-done-perenos-obekta-sudej.md — 993 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 73,
+        "line": 75,
         "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/done_perenos_248/ — 054 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 74,
+        "line": 76,
         "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/done_perenos_248/ — 055 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 75,
+        "line": 77,
         "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/done_perenos_248/ — 105 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 76,
+        "line": 78,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.json — 002 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 77,
+        "line": 79,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.json — 003 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 78,
+        "line": 80,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.schema.json — 002 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 79,
+        "line": 81,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.schema.json — 003 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 80,
+        "line": 82,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.tsv — 002 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 81,
+        "line": 83,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: config/done_object_transfer.tsv — 003 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 82,
+        "line": 84,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 038 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 83,
+        "line": 85,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 094 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 84,
+        "line": 86,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 168 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 85,
+        "line": 87,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 181 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 86,
+        "line": 88,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 184 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 87,
+        "line": 89,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 187 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 88,
+        "line": 90,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 201 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 89,
+        "line": 91,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 223 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 90,
+        "line": 92,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 224 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 91,
+        "line": 93,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 226 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 92,
+        "line": 94,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 231 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 93,
+        "line": 95,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 236 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 94,
+        "line": 96,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 95,
+        "line": 97,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 96,
+        "line": 98,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 97,
+        "line": 99,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 98,
+        "line": 100,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 99,
+        "line": 101,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 100,
+        "line": 102,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 101,
+        "line": 103,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 102,
+        "line": 104,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 103,
+        "line": 105,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 104,
+        "line": 106,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 105,
+        "line": 107,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 106,
+        "line": 108,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 107,
+        "line": 109,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 108,
+        "line": 110,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 109,
+        "line": 111,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 110,
+        "line": 112,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 111,
+        "line": 113,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 112,
+        "line": 114,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 113,
+        "line": 115,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 114,
+        "line": 116,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 115,
+        "line": 117,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 116,
+        "line": 118,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 117,
+        "line": 119,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 118,
+        "line": 120,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 119,
+        "line": 121,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 120,
+        "line": 122,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 121,
+        "line": 123,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 122,
+        "line": 124,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 123,
+        "line": 125,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 124,
+        "line": 126,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 125,
+        "line": 127,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 126,
+        "line": 128,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 127,
+        "line": 129,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 128,
+        "line": 130,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 129,
+        "line": 131,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 130,
+        "line": 132,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 131,
+        "line": 133,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 132,
+        "line": 134,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 133,
+        "line": 135,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 134,
+        "line": 136,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 135,
+        "line": 137,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 136,
+        "line": 138,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 137,
+        "line": 139,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 138,
+        "line": 140,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 139,
+        "line": 141,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 140 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 140,
+        "line": 142,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 141 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 141,
+        "line": 143,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 142 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 142,
+        "line": 144,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 145 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 143,
+        "line": 145,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 146 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 144,
+        "line": 146,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 147 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 145,
+        "line": 147,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 148 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 146,
+        "line": 148,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 149 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 147,
+        "line": 149,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 153 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 148,
+        "line": 150,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 154 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 149,
+        "line": 151,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 157 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 150,
+        "line": 152,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 158 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 151,
+        "line": 153,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 159 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 152,
+        "line": 154,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 163 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 153,
+        "line": 155,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 166 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 154,
+        "line": 156,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 167 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 155,
+        "line": 157,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 168 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 156,
+        "line": 158,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 169 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 157,
+        "line": 159,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 170 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 158,
+        "line": 160,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 171 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 159,
+        "line": 161,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 172 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 160,
+        "line": 162,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 173 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 161,
+        "line": 163,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 174 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 162,
+        "line": 164,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 175 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 163,
+        "line": 165,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 177 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 164,
+        "line": 166,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 178 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 165,
+        "line": 167,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 181 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 166,
+        "line": 168,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 182 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 167,
+        "line": 169,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 184 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 168,
+        "line": 170,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 185 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 169,
+        "line": 171,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 186 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 170,
+        "line": 172,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 187 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 171,
+        "line": 173,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 188 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 172,
+        "line": 174,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 189 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 173,
+        "line": 175,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 190 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 174,
+        "line": 176,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 191 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 175,
+        "line": 177,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 192 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 176,
+        "line": 178,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 193 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 177,
+        "line": 179,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 195 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 178,
+        "line": 180,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 196 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 179,
+        "line": 181,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 197 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 180,
+        "line": 182,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 198 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 181,
+        "line": 183,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 199 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 182,
+        "line": 184,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 200 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 183,
+        "line": 185,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 201 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 184,
+        "line": 186,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 203 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 185,
+        "line": 187,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 204 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 186,
+        "line": 188,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 205 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 187,
+        "line": 189,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 206 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 188,
+        "line": 190,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 207 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 189,
+        "line": 191,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 208 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 190,
+        "line": 192,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 209 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 191,
+        "line": 193,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 210 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 192,
+        "line": 194,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 211 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 193,
+        "line": 195,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 212 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 194,
+        "line": 196,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 217 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 195,
+        "line": 197,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 218 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 196,
+        "line": 198,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 219 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 197,
+        "line": 199,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 221 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 198,
+        "line": 200,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 222 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 199,
+        "line": 201,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 223 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 200,
+        "line": 202,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 224 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 201,
+        "line": 203,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 226 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 202,
+        "line": 204,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 227 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 203,
+        "line": 205,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 228 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 204,
+        "line": 206,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 229 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 205,
+        "line": 207,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 231 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 206,
+        "line": 208,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 232 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 207,
+        "line": 209,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 233 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 208,
+        "line": 210,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 234 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 209,
+        "line": 211,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 235 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 210,
+        "line": 212,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 236 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 211,
+        "line": 213,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 238 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 212,
+        "line": 214,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 239 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 213,
+        "line": 215,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 241 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 214,
+        "line": 216,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 242 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 215,
+        "line": 217,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 216,
+        "line": 218,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 217,
+        "line": 219,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 218,
+        "line": 220,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 219,
+        "line": 221,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 220,
+        "line": 222,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 221,
+        "line": 223,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 997 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 222,
+        "line": 224,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 998 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 223,
+        "line": 225,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 224,
+        "line": 226,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 225,
+        "line": 227,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 226,
+        "line": 228,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 227,
+        "line": 229,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 228,
+        "line": 230,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 229,
+        "line": 231,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 230,
+        "line": 232,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 231,
+        "line": 233,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 232,
+        "line": 234,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 233,
+        "line": 235,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 234,
+        "line": 236,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 235,
+        "line": 237,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 236,
+        "line": 238,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 140 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 237,
+        "line": 239,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 141 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 238,
+        "line": 240,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 142 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 239,
+        "line": 241,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 143 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 240,
+        "line": 242,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 145 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 241,
+        "line": 243,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 146 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 242,
+        "line": 244,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 147 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 243,
+        "line": 245,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 148 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 244,
+        "line": 246,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 149 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 245,
+        "line": 247,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 153 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 246,
+        "line": 248,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 154 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 247,
+        "line": 249,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 157 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 248,
+        "line": 250,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 158 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 249,
+        "line": 251,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 159 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 250,
+        "line": 252,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 163 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 251,
+        "line": 253,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 166 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 252,
+        "line": 254,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 167 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 253,
+        "line": 255,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 168 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 254,
+        "line": 256,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 169 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 255,
+        "line": 257,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 170 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 256,
+        "line": 258,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 171 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 257,
+        "line": 259,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 172 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 258,
+        "line": 260,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 173 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 259,
+        "line": 261,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 174 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 260,
+        "line": 262,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 175 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 261,
+        "line": 263,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 177 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 262,
+        "line": 264,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 178 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 263,
+        "line": 265,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 181 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 264,
+        "line": 266,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 182 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 265,
+        "line": 267,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 184 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 266,
+        "line": 268,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 185 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 267,
+        "line": 269,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 186 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 268,
+        "line": 270,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 187 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 269,
+        "line": 271,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 188 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 270,
+        "line": 272,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 189 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 271,
+        "line": 273,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 190 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 272,
+        "line": 274,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 191 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 273,
+        "line": 275,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 192 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 274,
+        "line": 276,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 193 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 275,
+        "line": 277,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 195 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 276,
+        "line": 278,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 196 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 277,
+        "line": 279,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 197 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 278,
+        "line": 280,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 198 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 279,
+        "line": 281,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 199 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 280,
+        "line": 282,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 200 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 281,
+        "line": 283,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 201 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 282,
+        "line": 284,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 203 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 283,
+        "line": 285,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 204 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 284,
+        "line": 286,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 205 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 285,
+        "line": 287,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 206 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 286,
+        "line": 288,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 207 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 287,
+        "line": 289,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 208 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 288,
+        "line": 290,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 209 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 289,
+        "line": 291,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 210 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 290,
+        "line": 292,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 211 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 291,
+        "line": 293,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 212 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 292,
+        "line": 294,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 217 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 293,
+        "line": 295,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 218 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 294,
+        "line": 296,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 219 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 295,
+        "line": 297,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 221 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 296,
+        "line": 298,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 222 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 297,
+        "line": 299,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 223 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 298,
+        "line": 300,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 224 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 299,
+        "line": 301,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 226 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 300,
+        "line": 302,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 227 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 301,
+        "line": 303,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 228 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 302,
+        "line": 304,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 229 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 303,
+        "line": 305,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 231 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 304,
+        "line": 306,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 232 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 305,
+        "line": 307,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 233 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 306,
+        "line": 308,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 234 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 307,
+        "line": 309,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 235 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 308,
+        "line": 310,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 236 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 309,
+        "line": 311,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 238 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 310,
+        "line": 312,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 239 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 311,
+        "line": 313,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 241 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 312,
+        "line": 314,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 242 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 313,
+        "line": 315,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 314,
+        "line": 316,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 315,
+        "line": 317,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 316,
+        "line": 318,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 317,
+        "line": 319,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 318,
+        "line": 320,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 319,
+        "line": 321,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 320,
+        "line": 322,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 321,
+        "line": 323,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 322,
+        "line": 324,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 140 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 323,
+        "line": 325,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 141 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 324,
+        "line": 326,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 142 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 325,
+        "line": 327,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 143 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 326,
+        "line": 328,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 145 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 327,
+        "line": 329,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 146 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 328,
+        "line": 330,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 147 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 329,
+        "line": 331,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 148 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 330,
+        "line": 332,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 149 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 331,
+        "line": 333,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 153 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 332,
+        "line": 334,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 154 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 333,
+        "line": 335,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 157 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 334,
+        "line": 336,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 158 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 335,
+        "line": 337,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 159 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 336,
+        "line": 338,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 163 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 337,
+        "line": 339,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 166 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 338,
+        "line": 340,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 167 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 339,
+        "line": 341,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 168 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 340,
+        "line": 342,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 169 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 341,
+        "line": 343,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 170 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 342,
+        "line": 344,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 171 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 343,
+        "line": 345,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 172 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 344,
+        "line": 346,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 173 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 345,
+        "line": 347,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 174 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 346,
+        "line": 348,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 175 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 347,
+        "line": 349,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 177 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 348,
+        "line": 350,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 178 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 349,
+        "line": 351,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 181 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 350,
+        "line": 352,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 182 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 351,
+        "line": 353,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 184 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 352,
+        "line": 354,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 185 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 353,
+        "line": 355,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 186 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 354,
+        "line": 356,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 187 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 355,
+        "line": 357,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 188 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 356,
+        "line": 358,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 189 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 357,
+        "line": 359,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 190 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 358,
+        "line": 360,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 191 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 359,
+        "line": 361,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 192 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 360,
+        "line": 362,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 193 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 361,
+        "line": 363,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 195 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 362,
+        "line": 364,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 196 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 363,
+        "line": 365,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 197 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 364,
+        "line": 366,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 198 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 365,
+        "line": 367,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 199 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 366,
+        "line": 368,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 200 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 367,
+        "line": 369,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 201 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 368,
+        "line": 370,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 203 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 369,
+        "line": 371,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 204 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 370,
+        "line": 372,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 205 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 371,
+        "line": 373,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 206 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 372,
+        "line": 374,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 207 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 373,
+        "line": 375,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 208 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 374,
+        "line": 376,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 209 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 375,
+        "line": 377,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 210 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 376,
+        "line": 378,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 211 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 377,
+        "line": 379,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 212 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 378,
+        "line": 380,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 217 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 379,
+        "line": 381,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 218 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 380,
+        "line": 382,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 219 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 381,
+        "line": 383,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 221 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 382,
+        "line": 384,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 222 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 383,
+        "line": 385,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 223 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 384,
+        "line": 386,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 224 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 385,
+        "line": 387,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 226 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 386,
+        "line": 388,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 227 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 387,
+        "line": 389,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 228 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 388,
+        "line": 390,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 229 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 389,
+        "line": 391,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 231 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 390,
+        "line": 392,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 232 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 391,
+        "line": 393,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 233 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 392,
+        "line": 394,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 234 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 393,
+        "line": 395,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 235 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 394,
+        "line": 396,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 236 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 395,
+        "line": 397,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 238 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 396,
+        "line": 398,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 239 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 397,
+        "line": 399,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 241 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 398,
+        "line": 400,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 242 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 399,
+        "line": 401,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 243 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 400,
+        "line": 402,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 244 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 401,
+        "line": 403,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 245 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 402,
+        "line": 404,
         "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только перенос объекта 248; прочие обязательства и чужие строки сохраняются"
       },
       {
-        "line": 405,
+        "line": 407,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 407,
+        "line": 409,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: адресное исключение существующей двери, новые поведенческие нормы роли не вводятся; подключение CI-step и замер выполняет orchestrator штатным gen_ci_steps.sh --write/--check, чужие строки неизменны."
       }
     ]
@@ -10813,6 +10821,1356 @@
       {
         "line": 403,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: ремонт контекстной сверки существующей CI-семьи; новая поведенческая норма роли не вводится, publish-хук не меняется. Свой CI-step и замер проводит orchestrator."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/251/1",
+    "commit": "55239cea8300f49985a4baf22e1aeb0009ff89c3",
+    "path": "contracts/251-karta-preduprezhdenija-proboshenie.md",
+    "sha256": "1e7b73ec4f51a9091f9eea3e34b9ccabbe4b2b200c446ec1b722bc5675dcefb6",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 61,
+        "text": "ПЕРЕСЕЧЕНИЕ architect: contracts/251-karta-preduprezhdenija-proboshenie.md — 993 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 62,
+        "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/karta_preduprezhdenija_251/ — 054 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 63,
+        "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/karta_preduprezhdenija_251/ — 055 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 64,
+        "text": "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/karta_preduprezhdenija_251/ — 105 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 65,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_klass_nahodki.py — 171 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 66,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_klass_nahodki.py — 239 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 67,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_klass_nahodki.py — 245 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 68,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 69,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 70,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 71,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 005 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 72,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 006 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 73,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 007 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 74,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 008 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 75,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 011 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 76,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 015 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 77,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 016 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 78,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 020 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 79,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 021 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 80,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 027 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 81,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 036 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 82,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 038 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 83,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 039 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 84,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 040 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 85,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 043 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 86,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 045 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 87,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 057 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 88,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 058 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 89,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 059 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 90,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 060 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 91,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 062 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 92,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 063 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 93,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 070 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 94,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 071 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 95,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 072 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 96,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 078 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 97,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 083 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 98,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 084 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 99,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 087 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 100,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 090 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 101,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 092 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 102,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 103,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 104,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 105,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 106,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 107,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 108,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 109,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 110,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 114 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 111,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 140 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 112,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 141 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 113,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 142 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 114,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 145 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 115,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 146 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 116,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 147 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 117,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 148 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 118,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 149 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 119,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 153 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 120,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 154 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 121,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 157 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 122,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 158 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 123,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 159 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 124,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 163 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 125,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 166 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 126,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 167 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 127,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 168 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 128,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 169 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 129,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 170 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 130,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 171 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 131,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 172 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 132,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 173 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 133,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 174 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 134,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 175 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 135,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 177 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 136,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 178 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 137,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 181 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 138,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 182 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 139,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 184 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 140,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 185 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 141,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 186 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 142,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 187 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 143,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 188 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 144,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 189 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 145,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 190 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 146,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 191 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 147,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 192 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 148,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 193 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 149,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 195 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 150,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 196 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 151,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 197 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 152,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 198 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 153,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 199 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 154,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 200 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 155,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 201 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 156,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 203 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 157,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 204 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 158,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 205 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 159,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 206 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 160,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 207 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 161,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 208 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 162,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 209 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 163,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 210 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 164,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 211 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 165,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 212 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 166,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 217 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 167,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 218 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 168,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 219 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 169,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 221 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 170,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 222 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 171,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 223 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 172,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 224 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 173,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 226 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 174,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 227 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 175,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 228 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 176,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 229 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 177,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 231 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 178,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 232 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 179,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 233 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 180,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 234 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 181,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 235 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 182,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 236 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 183,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 238 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 184,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 239 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 185,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 241 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 186,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 242 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 187,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 243 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 188,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 244 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 189,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 245 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 190,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 246 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 191,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 248 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 192,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 249 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 193,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 250 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 194,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 195,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 196,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 197,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 997 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 198,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 998 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 199,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 083 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 200,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 084 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 201,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 087 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 202,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 090 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 203,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 092 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 204,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 093 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 205,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 094 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 206,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 095 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 207,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 103 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 208,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 110 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 209,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 112 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 210,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 113 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 211,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 114 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 212,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 140 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 213,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 141 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 214,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 142 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 215,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 143 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 216,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 145 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 217,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 146 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 218,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 147 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 219,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 148 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 220,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 149 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 221,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 153 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 222,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 154 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 223,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 157 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 224,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 158 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 225,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 159 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 226,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 163 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 227,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 166 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 228,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 167 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 229,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 168 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 230,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 169 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 231,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 170 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 232,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 171 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 233,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 172 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 234,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 173 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 235,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 174 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 236,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 175 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 237,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 177 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 238,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 178 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 239,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 181 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 240,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 182 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 241,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 184 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 242,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 185 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 243,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 186 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 244,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 187 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 245,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 188 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 246,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 189 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 247,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 190 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 248,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 191 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 249,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 192 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 250,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 193 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 251,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 195 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 252,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 196 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 253,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 197 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 254,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 198 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 255,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 199 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 256,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 200 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 257,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 201 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 258,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 203 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 259,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 204 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 260,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 205 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 261,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 206 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 262,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 207 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 263,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 208 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 264,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 209 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 265,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 210 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 266,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 211 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 267,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 212 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 268,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 217 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 269,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 218 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 270,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 219 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 271,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 221 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 272,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 222 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 273,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 223 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 274,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 224 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 275,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 226 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 276,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 227 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 277,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 228 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 278,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 229 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 279,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 231 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 280,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 232 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 281,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 233 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 282,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 234 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 283,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 235 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 284,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 236 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 285,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 238 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 286,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 239 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 287,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 241 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 288,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 242 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 289,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 243 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 290,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 244 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 291,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 245 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 292,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 246 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 293,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 248 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 294,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 249 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 295,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 250 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 296,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 297,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 298,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 299,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 997 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 300,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 998 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 301,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 114 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 302,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 140 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 303,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 141 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 304,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 142 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 305,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 143 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 306,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 145 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 307,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 146 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 308,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 147 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 309,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 148 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 310,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 149 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 311,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 153 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 312,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 154 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 313,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 157 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 314,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 158 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 315,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 159 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 316,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 163 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 317,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 166 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 318,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 167 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 319,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 168 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 320,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 169 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 321,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 170 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 322,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 171 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 323,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 172 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 324,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 173 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 325,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 174 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 326,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 175 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 327,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 177 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 328,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 178 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 329,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 181 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 330,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 182 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 331,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 184 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 332,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 185 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 333,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 186 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 334,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 187 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 335,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 188 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 336,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 189 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 337,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 190 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 338,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 191 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 339,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 192 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 340,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 193 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 341,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 195 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 342,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 196 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 343,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 197 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 344,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 198 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 345,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 199 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 346,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 200 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 347,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 201 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 348,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 203 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 349,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 204 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 350,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 205 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 351,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 206 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 352,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 207 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 353,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 208 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 354,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 209 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 355,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 210 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 356,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 211 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 357,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 212 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 358,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 217 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 359,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 218 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 360,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 219 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 361,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 221 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 362,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 222 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 363,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 223 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 364,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 224 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 365,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 226 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 366,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 227 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 367,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 228 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 368,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 229 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 369,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 231 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 370,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 232 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 371,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 233 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 372,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 234 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 373,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 235 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 374,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 236 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 375,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 238 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 376,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 239 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 377,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 241 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 378,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 242 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 379,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 243 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 380,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 244 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 381,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 245 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 382,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 246 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 383,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 248 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 384,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 249 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 385,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 250 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 386,
+        "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только проброс предупреждений карты 251; прочие обязательства и чужие строки сохраняются"
+      },
+      {
+        "line": 389,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 391,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: обработка диагностического канала существующим consumer; новой поведенческой нормы роли нет, исполняемая приёмка подключается orchestrator после реализации."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/252/1",
+    "commit": "f7656c2508585716926bc74643da46354d4f0faa",
+    "path": "contracts/252-architecture-actors.md",
+    "sha256": "1edf5c56b7a8b082dcdf58434eab180c0e4f420c50bae841c8412db8933f9c34",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 25,
+        "text": "Строгое литеральное сравнение полной назначенной модели 186 сохраняется ДО check_sud_model: более широкая bare-эквивалентность 173 и разрешённый fallback 104 не расширяют допуск двери. CRITIC_MODEL_UNRESOLVED остаётся rc1, не fallback. Все прочие обязательства 186, в том числе checkout/CI/baseline/L2/L3, роли хранителя, post-merge pin 4а и правила GitHub-репозитория, НЕ заменяются. Открытый запрос: forks/252-frozen186-actors.md, ОТВЕЧЕНО: нет; freeze без слова владельца запрещён."
+      },
+      {
+        "line": 35,
+        "text": "PROJECT — существующий корень checkout архитектуры; PR — положительное десятичное число. SHA40 — `[0-9a-f]{40}`, не символический ref и не abbreviated SHA. PATH — ровно `verdicts/critic/architecture-<PR>-<headRefOid>.md`; закрытый алфавит имени `[a-z0-9./-]`, никакого произвольного пути, `..`, абсолютного пути или symlink. Каждый session-id — непустой `[A-Za-z0-9._-]+`; сравнение строк только буквальное. Повтор/пропуск/лишний флаг и неконформный аргумент — EVIDENCE_ARGUMENT_INVALID, rc1, без merge. Репозиторий архитектуры задаётся прежним ARCH_REPO/default; REPOSITORY вердикта должен совпадать буквально, не по похожему имени."
+      },
+      {
+        "line": 495,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 497,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: enforcement уже существующей независимости суда/мержера; красная батарея fixtures/workshop_project/architecture_actors_252/red_actors_252.sh, роли не получают нового общего обязательства. Обновление роли — миграция синтаксиса существующего вызова 186, не самостоятельная норма."
       }
     ]
   },
