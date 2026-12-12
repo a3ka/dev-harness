@@ -41,10 +41,14 @@ LOGIN_PROBE = RUNTIME / 'probe/login_home.cjs'
 READY_TIMEOUT = 180
 READY_STEP = 3
 # Слоты портов кандидата: слот выводится из пары SHA, диапазоны — свои,
-# порты станции (файл параметров оператора) в них не попадают.
+# порты станции (файл параметров оператора) в них не попадают. Пространство
+# слотов — 20000 на диапазон: разные пары SHA не делят слот (И3).
 CANDIDATE_API_BASE = 20000
 CANDIDATE_PREVIEW_BASE = 40000
-CANDIDATE_SLOTS = 10000
+CANDIDATE_SLOTS = 20000
+# Неявные порты URL станции: без явного порта в адресе действует порт
+# схемы (HTTP — 80, HTTPS — 443).
+DEFAULT_URL_PORTS = {'http': 80, 'https': 443}
 
 
 class NeedsEnv(Exception):
@@ -89,11 +93,20 @@ def load_deploy():
 
 def check_station_ports(document):
     """Параметры станции должны быть согласованы: порт в URL — тот же, что
-    объявлен, и ни один порт станции не попадает в слоты кандидата (иначе
-    кандидат занял бы адрес станции) — развёртывание не измеряемо."""
+    объявлен (явный порт в адресе или неявный порт схемы 80/443), и ни один
+    порт станции не попадает в слоты кандидата (иначе кандидат занял бы адрес
+    станции) — развёртывание не измеряемо."""
     for key, port_key in (('apiUrl', 'apiPort'), ('previewUrl', 'previewPort')):
-        parts = urllib.parse.urlsplit(document[key])
-        if parts.port is not None and parts.port != document[port_key]:
+        try:
+            parts = urllib.parse.urlsplit(document[key])
+            explicit = parts.port
+        except ValueError as error:
+            raise NeedsEnv('адрес станции не разбирается: ' + document[key]) from error
+        default = DEFAULT_URL_PORTS.get(parts.scheme)
+        if default is None:
+            raise NeedsEnv('неизвестная схема адреса станции: ' + document[key])
+        port = default if explicit is None else explicit
+        if port != document[port_key]:
             raise NeedsEnv('порт в URL станции не совпадает с объявленным портом')
     for port in (document['apiPort'], document['previewPort']):
         if CANDIDATE_API_BASE <= port < CANDIDATE_API_BASE + CANDIDATE_SLOTS:
@@ -178,6 +191,38 @@ def candidate_slot(identity):
     return int(identity[:8], 16) % CANDIDATE_SLOTS
 
 
+def published_identity(upstream):
+    """Идентичность контура, опубликованного в итоговом upstream.
+
+    Пустая строка — upstream опубликован не этой обвязкой (или его нет):
+    тогда сверять слоты не с чем.
+    """
+    try:
+        text = Path(upstream).read_text()
+    except OSError:
+        return ''
+    marker = '# identity='
+    for line in text.splitlines():
+        if line.startswith(marker):
+            return line[len(marker):].split(' ')[0]
+    return ''
+
+
+def check_published_slot(deploy, values):
+    """Кандидат не занимает порт-слот опубликованного контура (И3).
+
+    Опубликованный контур и новый кандидат — разные пары SHA; совпадение
+    слотов означало бы, что новый выпуск перехватил бы адрес действующего.
+    Совпадение отказывается ИМЕНОВАННО, а не проходит молча.
+    """
+    published = published_identity(deploy['upstreamFile'])
+    if not published or published == values['IDENTITY']:
+        return
+    if candidate_slot(published) == candidate_slot(values['IDENTITY']):
+        note('порт-слот совпал с опубликованным контуром: ' + published)
+        raise PhaseFailed('STAGE_FAILED')
+
+
 def compose_values(deploy, target, image):
     """Значения подстановки шаблона compose — свои сеть/том/порт, не F0.
 
@@ -240,6 +285,7 @@ def stage(deploy, target, image):
     пары SHA) — выпуски не затирают друг друга (И3).
     """
     values = compose_values(deploy, target, image)
+    check_published_slot(deploy, values)
     folder = Path(values['WEB_DIR']).parent
     folder.mkdir(parents=True, exist_ok=True)
     os.chmod(folder, 0o700)

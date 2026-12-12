@@ -15,10 +15,13 @@ first-parent историей → append-only журнал изменений �
 checkpoint → фазы build→stage→ready→login→home→promote через доверенный
 adapter → атомарная публикация preview.json → продвижение checkpoint.json.
 Один межпроцессный flock на stateDir покрывает весь проход (И2); занятый —
-BUSY без чужих записей. Запись checkpoint резервируется до любого эффекта
-кандидата, публикация пишется «всё или ничего»: при любом RED/NEEDS_ENV
-пишется приватный attempt.json, а preview, checkpoint и прежний контур
-остаются побайтно прежними (И3/И5).
+BUSY без чужих записей. Публикация — транзакция «всё или ничего»: ДО promote
+проверяются ВСЕ записи публикации (preview, checkpoint, attempt — временный
+путь каждой записи тот же, что у самой публикации), а отказ ЛЮБОЙ записи
+после promote возвращает прежние байты приватных файлов и прежний
+опубликованный контур (прежняя пара публикуется тем же доверенным
+протоколом). При любом RED/NEEDS_ENV пишется приватный attempt.json, а
+preview, checkpoint и прежний контур остаются побайтно прежними (И3/И5).
 """
 import datetime
 import fcntl
@@ -158,6 +161,51 @@ def write_attempt_safe(state, target, rc, reason):
         pass
 
 
+def preflight_publication(state, target):
+    """Предполётная проверка ВСЕХ записей публикации (И3/И5).
+
+    Временный путь каждой записи — тот же, что у самой публикации
+    (preview.tmp/checkpoint.tmp/attempt.tmp): отказ любой записи виден ДО
+    promote, опубликованный контур не трогается.
+    """
+    for name in ('checkpoint', 'preview', 'attempt'):
+        probe = state / (name + '.preflight')
+        try:
+            save(probe, target)
+        except OSError:
+            return False
+        try:
+            probe.unlink()
+        except OSError:
+            pass
+    return True
+
+
+def discard_candidate(config, config_path, target):
+    """Кандидат снимается адресовно: только его проект, сеть, том и web."""
+    try:
+        call_adapter(config, config_path,
+                     {'version': 1, 'operation': 'discard', 'target': target})
+    except AdapterFailure:
+        pass
+
+
+def rollback_publication(state, config, config_path, accepted, previous):
+    """Откат публикации: прежние байты приватных файлов и прежний
+    опубликованный контур — внешний эффект promote (И3/И5).
+
+    Прежняя пара публикуется тем же доверенным протоколом: опубликованный
+    upstream и публичный контур возвращаются к прежнему выпуску.
+    """
+    restore_bytes(state / 'preview.json', previous['preview'])
+    restore_bytes(state / 'checkpoint.json', previous['checkpoint'])
+    try:
+        call_adapter(config, config_path,
+                     {'version': 1, 'operation': 'promote', 'target': accepted})
+    except AdapterFailure:
+        pass
+
+
 def git(repo, *args):
     """Настоящий git: fetch origin main и first-parent диапазон (И1)."""
     result = subprocess.run(['git', '-C', repo, *args],
@@ -271,15 +319,10 @@ def reconcile_locked(config, config_path, state):
         except SourceFailed:
             write_attempt(state, target, 1, 'SOURCE_FAILED')
             return 1, 'SOURCE_FAILED'
-        try:
-            # Резервирование записи checkpoint ДО любого эффекта кандидата:
-            # временный путь тот же, что у save(checkpoint.json), — отказ
-            # записи виден до публикации, прежнее состояние остаётся
-            # побайтно прежним (И3/И5).
-            save(state / 'checkpoint.preflight', target)
-            (state / 'checkpoint.preflight').unlink()
-        except OSError:
-            write_attempt(state, target, 1, 'PROMOTE_FAILED')
+        if not preflight_publication(state, target):
+            # Отказ любой записи публикации (preview/checkpoint/attempt) виден
+            # ДО promote: опубликованный контур не трогается (И3/И5).
+            write_attempt_safe(state, target, 1, 'PROMOTE_FAILED')
             return 1, 'PROMOTE_FAILED'
         candidate = None
         reason, rc = 'OK', 0
@@ -293,14 +336,11 @@ def reconcile_locked(config, config_path, state):
                 break
             candidate = response['candidate']
         if rc:
-            write_attempt(state, target, rc, reason)
+            # Причина отказа остаётся закрытой и без записи attempt'а.
+            write_attempt_safe(state, target, rc, reason)
             if candidate:
-                # Кандидат снимается адресно; прежние image/БД/конфиг остаются.
-                try:
-                    call_adapter(config, config_path,
-                                 {'version': 1, 'operation': 'discard', 'target': target})
-                except AdapterFailure:
-                    pass
+                # Кандидат снимается адресовно; прежние image/БД/конфиг остаются.
+                discard_candidate(config, config_path, target)
             return rc, reason
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         publication = {
@@ -312,18 +352,21 @@ def reconcile_locked(config, config_path, state):
             'apiUrl': config['apiUrl'],
             'login': {'email': config['email'], 'credentialRef': config['credentialRef']},
         }
-        previous = read_bytes(state / 'preview.json')
+        previous = {'preview': read_bytes(state / 'preview.json'),
+                    'checkpoint': read_bytes(state / 'checkpoint.json')}
         try:
-            # Публикация — только после зелёного promote (И5); preview атомарный.
+            # Публикация — только после зелёного promote (И5); всё или
+            # ничего: отказ ЛЮБОЙ записи (preview, checkpoint, attempt)
+            # возвращает прежние байты приватных файлов и прежний
+            # опубликованный контур — внешний эффект promote (И3/И5).
             save(state / 'preview.json', publication)
             save(state / 'checkpoint.json', target)
-        except OSError:
-            # Всё или ничего: отказ записи checkpoint возвращает прежние байты
-            # preview — прежнее состояние остаётся согласованным (И3/И5).
-            restore_bytes(state / 'preview.json', previous)
-            write_attempt(state, target, 1, 'PROMOTE_FAILED')
+            write_attempt(state, target, 0, 'OK')
+        except Exception:
+            rollback_publication(state, config, config_path, accepted, previous)
+            write_attempt_safe(state, target, 1, 'PROMOTE_FAILED')
+            discard_candidate(config, config_path, target)
             return 1, 'PROMOTE_FAILED'
-        write_attempt(state, target, 0, 'OK')
         return 0, 'BUILT'
     except NeedsEnv:
         write_attempt_safe(state, target, 2, 'NEEDS_ENV')
