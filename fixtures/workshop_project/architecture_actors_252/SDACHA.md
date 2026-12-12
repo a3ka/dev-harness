@@ -8,7 +8,7 @@
 
 - Model · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --stabs · 0 · 0
-- Repo-after-adversary-red · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo . · 1 · 1
+- Repo-after-implementation · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo . · 0 · 0
 - Legacy · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --legacy · 0 · 0
 - Catalog · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --sintaksis · 0 · 0
