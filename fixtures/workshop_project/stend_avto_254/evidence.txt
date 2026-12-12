@@ -1,4 +1,4 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -50,7 +50,7 @@ CELLS 31 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -138,7 +138,7 @@ STABS 35 ZHIVYH 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
 STDOUT:
 CASE skip
 CASE back
@@ -224,21 +224,21 @@ LIVE_ORACLE_STAB wrong-pair REASON PUBLISHED_PAIR NEIGHBOUR honest-reordered
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
 STDOUT:
 SYNTAX 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
 STDOUT:
 INSTALL_FILES 15 FAILURES 0
 
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/context.py
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/context.py
 STDOUT:
 FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -259,7 +259,7 @@ DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac10
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -298,27 +298,30 @@ CELL concurrent GREEN
 CELL retry GREEN
 CELL future-tags GREEN
 CELL side-parent GREEN
-CELL checkpoint-failed RED PROMOTE_FAILED_CHANGED_RELEASE
+CELL checkpoint-failed GREEN
 CELL preview-write-failed GREEN
 CELL preview-write-success GREEN
-CELL adapter-reload-failed RED RELOAD_CHANGED_UPSTREAM
+CELL adapter-reload-failed GREEN
 CELL adapter-promote-success GREEN
-CELL candidate-identity RED SHARED_PROJECT,SHARED_NETWORK,SHARED_VOLUME,SHARED_API_PORT,SHARED_PREVIEW_PORT,SHARED_WEB_DIR
+CELL candidate-identity GREEN
 CELL candidate-repeat GREEN
-CELL candidate-discard RED DISCARD_ACTIVE_PROJECT,DISCARD_ACTIVE_PLAN
-CELLS 31 FAILURES 4
+CELL candidate-discard GREEN
+CELLS 31 FAILURES 0
 
 STDERR:
+кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=26161 preview=46161
+кандидат identity=e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda project=synthetic254-e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda api=27305 preview=47305
+кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=26161 preview=46161
 
-RC: 1
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
 STDOUT:
 UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT
 
 STDERR:
 
 RC: 2
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/scripts/check_ceilings.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_ceilings.sh
 STDOUT:
 
 STDERR:
@@ -328,7 +331,7 @@ STDERR:
 потолки в порядке
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -435,20 +438,20 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
 STDOUT:
 OK
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t603db4493/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t8fad3d12e/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:

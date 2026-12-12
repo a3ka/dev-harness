@@ -14,7 +14,7 @@ COMMANDS = [
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
     ('installation', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 0),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
-    ('production-after-adversary-red', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    ('production-after', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 0),
     ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),

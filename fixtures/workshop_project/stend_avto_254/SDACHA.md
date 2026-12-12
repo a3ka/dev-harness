@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
-- Production-after-adversary-red · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 1 · 1
+- Production-after · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live · 2 · 2
@@ -84,7 +84,7 @@ upstreamFile — окончательный файл upstream именно пр�
 
 ## Команды автора и граница результата
 
-`VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/stend_avto_254/verify.py` сохраняет evidence.txt. Та же ENV и `verify.py --sdacha` сохраняют evidence-sdacha.txt. До реализации --repo красен SUBJECT_MISSING, --live без среды rc2; installation и реальный Docker/browser не выдаются за выполненные. Полный done-provodka до CI остаётся ожидаемо rc1, --grammar требуется rc0. Незаполненные требования контракта сохранены.
+`VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/stend_avto_254/verify.py` сохраняет evidence.txt. Та же ENV и `verify.py --sdacha` сохраняют evidence-sdacha.txt. После исправления production ожидается rc0; --installation проверяет одноразовые адресаты, не живую установку. --live без среды остаётся rc2; реальный Docker/browser и включение не выдаются за выполненные. --grammar требуется rc0; полный done-гейт не заявлен этим листом.
 
 ## Рефлексия процесса
 
@@ -104,9 +104,9 @@ upstreamFile — окончательный файл upstream именно пр�
 
 Рефлексия для main-журнала без самовольного А-номера: прежние --repo клетки исполняли fixture adapter, поэтому зелёный полный контроль не проверял production promote/discard. Закрыто отдельными импортируемыми adapter-швами с наблюдением реальных команд и upstream; live-эффекты остаются у обязательного станционного прогона. Цена — один adversary FAIL и ремонт батареи. Общий журнал в wip не меняется.
 
-## Измерено Architect254f
+## История до исправления — Architect254f
 
-Последовательно в env -i: PATH станции, HOME=<pwd>/tmp/h, TMPDIR=<pwd>/tmp/t, LANG=C.UTF-8, pinned shellcheck 0.11.0, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Полные stdout/stderr/rc — evidence.txt и evidence-sdacha.txt.
+Следующие результаты относятся к production до исправления implementer 6fd850a; это не текущие ожидания дверей. Тогда команды выполнялись последовательно в env -i: PATH станции, HOME=<pwd>/tmp/h, TMPDIR=<pwd>/tmp/t, LANG=C.UTF-8, pinned shellcheck 0.11.0, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Исторические трубы сохранены в Git-снимке 6fd850a:fixtures/workshop_project/stend_avto_254/evidence.txt и evidence-sdacha.txt того же снимка. Текущие полные stdout/stderr/rc в рабочих evidence.txt и evidence-sdacha.txt обновлены штатным verify.py после исправления.
 
 | Команда | rc | Наблюдение |
 |---|---:|---|
@@ -125,3 +125,27 @@ upstreamFile — окончательный файл upstream именно пр�
 Каждая красная production-клетка дополнительно прогнана отдельно командой B --repo . --case NAME: checkpoint-failed → rc1 PROMOTE_FAILED_CHANGED_RELEASE; adapter-reload-failed → rc1 RELOAD_CHANGED_UPSTREAM; candidate-identity → rc1 SHARED_PROJECT/NETWORK/VOLUME/API_PORT/PREVIEW_PORT/WEB_DIR; candidate-discard → rc1 DISCARD_ACTIVE_PROJECT/DISCARD_ACTIVE_PLAN. Все честные соседи зелёные в полном production-прогоне. Сохранившиеся ранее мутации адресованы accept-side-parent и direct-preview-write; их именованные ошибки и честные соседи записаны в evidence.txt.
 
 Успешная публикация upstream теперь наблюдается через настоящий os.replace: ровно один rename конечного upstream, не просто изменённые байты. promote-direct-write красен PROMOTE_NOT_ATOMIC, честный candidate-repeat зелён. Разделение кандидатов проверяет также back-only и mob-only изменения, а не только одновременную смену обоих SHA. За пределами fixtures изменений нет; production-ремонт — зона implementer.
+
+## После исправления — Architect254g
+
+База — implementer 6fd850a. Изменены только ожидаемый production rc в двери и verify.py, разграничение истории и текущего результата, сгенерированные свидетельства. Контракт, клетки и стабы не изменены.
+
+Соло, последовательно в указанном выше env -i выполнены `verify.py --sdacha` и `verify.py`: оба rc0; `AUTHOR_CHECK_FAILURES 0`. Полные сырые трубы — evidence-sdacha.txt и evidence.txt.
+
+| Команда | rc | Наблюдение |
+|---|---:|---|
+| check_sdacha.sh . contracts/254-stend-avto.md --run | 0 | двери=11 карта=17/17 дельта=3 |
+| check_spec_ready.sh . contracts/254-stend-avto.md | 0 | OK |
+| check_provodka.sh --grammar . contracts/254-stend-avto.md | 0 | без диагностик |
+| check_threat_model.sh . contracts/254-stend-avto.md | 0 | секция валидна |
+| B --repo . | 0 | CELLS 31 FAILURES 0 |
+| B --model | 0 | CELLS 31 FAILURES 0 |
+| B --stabs | 0 | STABS 35 ZHIVYH 0; LIVE_ORACLE_STABS 13 ZHIVYH 0 |
+| B --catalog | 0 | CELLS 31 STABS 35 |
+| B --sintaksis | 0 | SYNTAX 0 |
+| B --installation | 0 | INSTALL_FILES 15 FAILURES 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/context.py | 0 | MISSING 0 EXTRA 0 |
+
+--live без config вернул ожидаемый rc2 NEEDS_ENV: CANDIDATE_MEASUREMENT; это не live-приёмка и не разрешение включения.
+
+Рефлексия для main-журнала без А-нумерации в wip: после ремонта production исторический rc1 оставался одновременно в исполняемой двери и генераторе evidence. Цена — отказ check_sdacha на уже исправленном субъекте; класс — процедура перехода красное→зелёное. Закрыто совместным обновлением обоих ожиданий до rc0 с сохранением прежнего результата как истории и последовательным повтором штатных проверок. Общий журнал вне зоны не менялся.
