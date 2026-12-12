@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
-- ProductionBefore · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 1 · 1
+- Production-after · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live · 2 · 2
@@ -90,8 +90,28 @@ upstreamFile — окончательный файл upstream именно пр�
 
 Наблюдение для общего main-журнала без самовольной нумерации/правки в wip: локальная копия стартовала detached не на назначенном tip, хотя прежний tip был доступен объектом. Раздача явно дала недеструктивный switch -C и разрешила абсолютные пути в pwd. Цена: переключение локальной ветки, отказ относительной записи и отказы невидимых якорей. Класс: инструменты/изоляция. Закрыто явной веткой wip/254/architect-c, абсолютными путями своей копии и чтением точных диапазонов перед edit. WORKTREE доставки и другие деревья не менялись. Запись А-NNN — только через Main в main.
 
-## Измерено в исправительном круге
+## Измерено в исправительном круге до реализации
 
 verify.py → rc0, `AUTHOR_CHECK_FAILURES 0`; полные трубы — evidence.txt. Модель: `CELLS 22 FAILURES 0`; предметные мутации: `STABS 27 ZHIVYH 0`; оценка live-свидетельств: `LIVE_ORACLE_STABS 13 ZHIVYH 0`. В evidence.txt честные source-failed и skip зелёные; source без attempt, source с записью checkpoint/preview и save attempt → pass на back/home-failed/needs-env (также остальных фазах отказа) красные, каждый честный сосед зелёный. --repo → rc1 `RED: SUBJECT_MISSING`; --live без среды → rc2 `UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT`. --catalog/--sintaksis/check_ceilings → rc0.
 
-check_sdacha --run → rc0: `СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=3)`; полные трубы/rc — evidence-sdacha.txt. Первый запуск отверг строку `node <файл>`: алфавит двери допускает `bash <файл>` либо executable `<файл>`. Строки дельты исправлены на исполняемый promotion_test.cjs; повтор измерил указанный rc0, без изменения обязательства. Настоящий candidate-контур здесь не предоставлен и не запускался; live-приёмка и production остаются незаполненными требованиями, не заявленным успехом.
+check_sdacha --run до реализации → rc0: `СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=3)`; полные трубы/rc — evidence-sdacha.txt. Первый запуск отверг строку `node <файл>`: алфавит двери допускает `bash <файл>` либо executable `<файл>`. Строки дельты исправлены на исполняемый promotion_test.cjs; повтор измерил указанный rc0, без изменения обязательства. Настоящий candidate-контур здесь не предоставлен и не запускался; live-приёмка и production на том этапе оставались незаполненными требованиями, не заявленным успехом.
+
+## Переход листа к состоянию после реализации
+
+База production: 0df4e6922c36af1544378dd19dcd771ada08f308. Текущая дверь Production-after требует rc0 той же команды --repo ., как предписывает замороженная приёмка 254. Прежний rc1 SUBJECT_MISSING и evidence выше — история до реализации, не ожидаемый результат текущей двери. Остальные двери, карта классов, дельта, клетки и стабы сохранены; frozen-контракт, production и CI не меняются.
+
+Рефлексия для main-журнала без А-номера: машинная дверь ProductionBefore сохранила ожидание отсутствующего production после его реализации. Цена — отказ check_sdacha на строке 9; закрыто переходом к уже предписанному frozen-контрактом этапу Production-after, не ослаблением проверки. Общий NABLIUDENIA_ARCHITECT.md в wip не меняется.
+
+### Измерено Architect254e после реализации
+
+Прогоны последовательные, env -i с PATH станции, HOME=<pwd>/tmp/h, TMPDIR=<pwd>/tmp/t, LANG=C.UTF-8; для check_sdacha — pinned shellcheck 0.11.0, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Текущие результаты ниже не заменяют исторические evidence.txt/evidence-sdacha.txt.
+
+| Команда | rc | Наблюдение |
+|---|---:|---|
+| bash scripts/check_sdacha.sh . contracts/254-stend-avto.md --run | 0 | двери=11 карта=17/17 дельта=3 |
+| bash scripts/check_spec_ready.sh . contracts/254-stend-avto.md | 0 | OK |
+| bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . | 0 | CELLS 22 FAILURES 0 |
+| bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs | 0 | STABS 27 ZHIVYH 0; LIVE_ORACLE_STABS 13 ZHIVYH 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/context.py | 0 | FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0 |
+
+Полный check_provodka не запускался: подключение guard в CI остаётся зоной orchestrator. Настоящая candidate live-приёмка и включение стенда не выполнялись и не объявляются доказанными этой синтетической сдачей.
