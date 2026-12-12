@@ -75,6 +75,11 @@ B = bash fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.s
 
 Правило done: bash scripts/check_provodka.sh . contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md → rc0 только после реальных role/charter-коммитов; черновик AGENTS_PROPOSAL.md этой двери не заменяет. CI-step check:bjudzhet-krugov-246-family-selftest вызывает B --repo ., --stabs, --catalog, --sintaksis и context.py, каждый rc0; gen_ci_steps --write/--check и замер — orchestrator. До реализации красный production в CI не подключается.
 
+ПОТРЕБИТЕЛЬ fixtures/check_check_contract_ready/: bash fixtures/check_check_contract_ready/doc_048/probe_zhivoy_vyzov_048.sh
+ПОТРЕБИТЕЛЬ fixtures/drill_contract_change/: bash scripts/verify_antiplacebo.sh --scope drill_contract_change
+ПОТРЕБИТЕЛЬ scripts/spawn_agent.sh: bash scripts/verify_antiplacebo.sh --scope spawn_agent
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
+
 ## Зоны
 
 ЗОНА architect: contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md fixtures/workshop_project/bjudzhet_krugov_246/
