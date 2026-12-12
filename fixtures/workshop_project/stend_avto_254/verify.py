@@ -15,9 +15,9 @@ COMMANDS = [
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
     ('installation', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 0),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
-    ('production-after-adversary-red', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    ('production-after', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 0),
     *[('production-cell-' + case,
-       ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 1)
+       ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 0)
       for case in (*[name for name in regressions.WRITE_FAILURES if name != 'checkpoint-failed'],
                    'candidate-slot-collision', 'station-ports-mismatch')],
     ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
