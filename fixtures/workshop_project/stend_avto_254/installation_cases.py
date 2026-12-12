@@ -12,13 +12,23 @@ import os
 from pathlib import Path
 import shlex
 import shutil
+import stat
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-CASES = ('installed-executables', 'installed-deploy-environment')
+CANONICAL_MODES = {'stend/adapter/stend_adapter.py': 0o755,
+                   'stend/config/deploy.json.example': 0o644}
+MODE_CASES = {
+    'installed-source-owner-only': CANONICAL_MODES | {'stend/adapter/stend_adapter.py': 0o744},
+    'installed-source-other-only': CANONICAL_MODES | {'stend/config/deploy.json.example': 0o645},
+    'installed-source-canonical': CANONICAL_MODES,
+}
+CASES = ('installed-executables', 'installed-deploy-environment') + tuple(MODE_CASES)
 MUTATIONS = {
     'installed-adapter-no-exec': ('installed-executables', 'installed-deploy-environment'),
     'installed-no-deploy-delivery': ('installed-deploy-environment', 'installed-executables'),
+    'installed-exec-predicate-other': ('installed-source-owner-only', 'installed-source-canonical'),
+    'installed-exec-predicate-other-nonexec': ('installed-source-other-only', 'installed-source-canonical'),
 }
 
 
@@ -69,18 +79,17 @@ def service_environment(unit, runtime, home):
     return environment
 
 
-def model_install(home, runtime, bins, units, mutation):
+def model_source(home, runtime, bins, mutation):
+    """Deliver trusted synthetic sources; installation remains a separate effect."""
     runtime.mkdir(parents=True)
     bins.mkdir(parents=True)
-    units.mkdir(parents=True)
     for source, target in (('reference.py', 'stend_avto.py'),
                            ('protocol.schema.json', 'protocol.schema.json'),
                            ('installed_adapter_model.py', 'adapter/stend_adapter.py')):
         destination = runtime / target
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(HERE / source, destination)
-    (runtime / 'adapter/stend_adapter.py').chmod(
-        0o644 if mutation == 'installed-adapter-no-exec' else 0o755)
+    (runtime / 'adapter/stend_adapter.py').chmod(0o755)
     entry = bins / 'stend-avto'
     entry.write_text('#!/usr/bin/env bash\nexport STEND_AVTO_CONFIG="$3"\nexec python3 -B "$HOME/.local/state/dev-harness/stend/stend_avto.py" "$@"\n')
     entry.chmod(0o755)
@@ -89,7 +98,7 @@ def model_install(home, runtime, bins, units, mutation):
     (config / 'stend.json.example').write_text(json.dumps({
         'version': 1, 'stateDir': str(home / 'state'),
         'back': str(home / 'back'), 'mob': str(home / 'mob'),
-        'adapter': str(runtime / 'adapter/stend_adapter.py'),
+        'adapter': str(home / '.local/state/dev-harness/stend/adapter/stend_adapter.py'),
         'previewUrl': 'https://preview.example.test', 'apiUrl': 'https://api.example.test',
         'email': 'fixture@example.test', 'credentialRef': 'private-fixture',
         'secretFile': str(home / 'secret')}))
@@ -101,7 +110,39 @@ def model_install(home, runtime, bins, units, mutation):
         unit += 'EnvironmentFile=%h/.config/dev-harness/stend.env\n'
     elif mutation != 'installed-no-deploy-delivery':
         unit += 'Environment="STEND_AVTO_DEPLOY=%h/.config/dev-harness/stend-deploy.json"\n'
-    (units / 'stend-avto.service').write_text(unit)
+    (runtime / 'stend-avto.service').write_text(unit)
+    shutil.copy2(HERE / 'stend-avto.timer', runtime / 'stend-avto.timer')
+    for path in runtime.rglob('*'):
+        if path.is_file():
+            path.chmod(0o755 if path.name in ('stend_avto.py', 'stend_adapter.py') else 0o644)
+
+
+def inventory(source, runtime, bins, units):
+    """Snapshot bytes and independent owner-bit oracle BEFORE the installer."""
+    entry = source / 'user/stend-avto'
+    expected = {bins / 'stend-avto': (entry, entry.read_bytes(), 0o755,
+                                     stat.S_IMODE(entry.stat().st_mode))}
+    for path in sorted((source / 'stend').rglob('*')):
+        if not path.is_file():
+            continue
+        source_mode = stat.S_IMODE(path.stat().st_mode)
+        mode = 0o755 if source_mode & stat.S_IXUSR else 0o644
+        expected[runtime / path.relative_to(source / 'stend')] = (path, path.read_bytes(), mode, source_mode)
+        if path.suffix in ('.service', '.timer'):
+            expected[units / path.name] = (path, path.read_bytes(), 0o644, source_mode)
+    return expected
+
+
+def install_model(expected, bins, units, mutation):
+    for destination, (source, data, mode, source_mode) in expected.items():
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+        if mutation in ('installed-exec-predicate-other', 'installed-exec-predicate-other-nonexec'):
+            if destination.parent != bins and destination.parent != units:
+                mode = 0o755 if source_mode & stat.S_IXOTH else 0o644
+        if mutation == 'installed-adapter-no-exec' and destination.name == 'stend_adapter.py':
+            mode = 0o644
+        destination.chmod(mode)
 
 
 def judge(command, name, base, mutation=None):
@@ -116,13 +157,46 @@ def judge(command, name, base, mutation=None):
         units = home / '.config/systemd/user'
         env = dict(world.env, OPS_SERVER_BIN_DST=str(bins),
                    OPS_SERVER_STEND_DST=str(runtime), OPS_SERVER_STEND_UNIT_DST=str(units))
-        if Path(command[-1]).name == 'stend-avto':
+        production = Path(command[-1]).name == 'stend-avto'
+        source = folder / 'source'
+        if production:
             repo = Path(command[-1]).parents[3]
+            shutil.copytree(repo / 'ops/server', source)
+        else:
+            model_source(home, source / 'stend', source / 'user', mutation)
+        for relative, mode in MODE_CASES.get(name, {}).items():
+            (source / relative).chmod(mode)
+        expected = inventory(source, runtime, bins, units)
+        env['OPS_SERVER_SRC'] = str(source)
+        if production:
             result = run(['bash', repo / 'ops/server/install.sh', 'stend-avto'], env=env, check=False)
             if result.returncode:
                 return ['INSTALLED_SETUP_FAILED']
         else:
-            model_install(home, runtime, bins, units, mutation)
+            install_model(expected, bins, units, mutation)
+        errors = []
+        if name in MODE_CASES:
+            # Judge every delivered file, not just the changed sample or a
+            # self-consistent verify result. Sources are no longer the oracle.
+            actual_files = {path for root in (runtime, bins, units)
+                            for path in root.rglob('*') if path.is_file()}
+            if actual_files != set(expected):
+                errors.append('INSTALLED_MODE_INVENTORY')
+            for destination, (original, data, mode, source_mode) in expected.items():
+                actual = stat.S_IMODE(destination.stat().st_mode) if destination.exists() else None
+                print('MODE', name, destination.relative_to(home),
+                      'SOURCE', oct(source_mode),
+                      'EXPECTED', oct(mode), 'ACTUAL', oct(actual) if actual is not None else 'MISSING')
+                if actual != mode:
+                    errors.append('INSTALLED_MODE_' + str(destination.relative_to(home)))
+                if not destination.is_file() or destination.read_bytes() != data:
+                    errors.append('INSTALLED_BYTES_' + str(destination.relative_to(home)))
+            if production:
+                verified = run(['bash', repo / 'ops/server/install.sh', 'verify-stend-avto'],
+                               env=env, check=False)
+                print('VERIFY', name, 'RC', verified.returncode, 'STDOUT', repr(verified.stdout))
+                if verified.returncode:
+                    errors.append('INSTALLED_VERIFY_FAILED')
         config = json.loads(relocate((runtime / 'config/stend.json.example').read_text(), home))
         # Operator-owned values are the same real independent Git world as old cells.
         config.update({key: world.config[key] for key in ('stateDir', 'back', 'mob', 'secretFile')})
@@ -141,7 +215,7 @@ def judge(command, name, base, mutation=None):
                 deployed[key] = world.config['back' if key == 'backCheckout' else 'mob']
         delivery = service_environment(units / 'stend-avto.service', runtime, home)
         env.update(delivery)
-        if name == 'installed-executables':
+        if name == 'installed-executables' or name in MODE_CASES:
             env['STEND_AVTO_DEPLOY'] = str(home / '.config/dev-harness/stend-deploy.json')
         # Also provision the documented conventional config-file locations so a
         # runtime/config based delivery need not use systemd Environment at all.
@@ -166,8 +240,10 @@ def judge(command, name, base, mutation=None):
                    folder / 'state/preview.json', folder / 'state/checkpoint.json')}
         result = run(['bash', bins / 'stend-avto', 'reconcile', '--config', config_path],
                      env=env, cwd=folder, check=False)
-        errors = []
-        if name == 'installed-executables':
+        if name in MODE_CASES:
+            print('SEAM', name, 'RC', result.returncode, 'STDOUT', repr(result.stdout),
+                  'BUILD_REACHED', (folder / 'build-entered').is_file())
+        if name == 'installed-executables' or name in MODE_CASES:
             # Files used via an interpreter (node/python/bash argv) need read,
             # not x. The adapter and service entry are directly executable.
             for executable in (adapter, bins / 'stend-avto'):

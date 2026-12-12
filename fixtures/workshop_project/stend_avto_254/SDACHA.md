@@ -1,13 +1,13 @@
-# СДАЧА 254 — красная пачка Б1 Reviewer254b
+# СДАЧА 254 — красная пачка Б2 Reviewer254c
 
-Только fixtures; frozen-контракт и production не меняются. Production OBJECT=7498c3e5ae44008e331c659dc99f6818ef83dc53: установленные adapter 0644 и отсутствие доставки STEND_AVTO_DEPLOY обязаны краснить новые клетки. Это ДО-состояние, не accept продукта. verify.py сохраняет сырой вывод в evidence.txt; check_sdacha — evidence-sdacha.txt. Историческая сдача после Adversary254b ниже сохранена и не является текущим счётом.
+Только fixtures; frozen-контракт и production не меняются. Production OBJECT=14810ec1b355debcb70af6dbf77df2a1a669a508: ошибочный other-x при source 0744/0645 обязан краснить только новые клетки 45/46; прежние 1–44 и канонический сосед 47 зелёные. Это ДО-состояние Б2, не accept продукта. verify.py сохраняет сырой вывод в evidence.txt, включая режим каждого адресата; check_sdacha — evidence-sdacha.txt. Разделы прежних сдач ниже исторические, не текущие счётчики.
 
 ## Двери
 
 - Model · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
-- Production-before-B1 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 1 · 1
-- Installation-before-B1 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation · 1 · 1
+- Production-before-B2 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 1 · 1
+- Installation-before-B2 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation · 1 · 1
 - Catalog · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live · 2 · 2
@@ -129,7 +129,7 @@ JSON Schema не доказывает транзакционный эффект,
 
 Рефлексия Architect254i для общего main-журнала, без А-номера/записи в wip: после ремонта production исторический rc1 в исполняемой двери и генераторе evidence стал ложным отказом сдачи. Цена — отдельный исправительный вызов. Класс — процедура актуализации свидетельств после red→green. Закрыто восстановлением post-fix rc0 в листе и генераторе при сохранении всех клеток/стабов; прежние красные результаты закреплены историческим commit, текущие evidence пересняты штатным verify.py. Общий журнал вне зоны не меняется.
 
-## Дельта Reviewer254b — текущая красная пачка
+## Дельта Reviewer254b — историческая красная пачка Б1
 
 Существующее: World даёт независимые main/origin и сохранённую пару; installation уже проверяет байты всех адресатов и порчу каждого отдельно. regressions.stage наблюдает команды настоящего adapter, но не предъявлял upstream опубликованной коллизии. Обещание frozen И6/И7 — поставленная дверь реально запускает доверенный executable с приватными параметрами; И3 — чужой опубликованный слот не занят до Compose up.
 
@@ -166,3 +166,24 @@ JSON Schema не доказывает транзакционный эффект,
 С1/С2 не добавлены: Б1 и production-мутант адресованы исполняемыми швами; семантику свободной README-прозы не подменяем самописным ключесловным оракулом, продуктовый mobile build вне этой красной пачки. Настоящая --live без среды остаётся rc2, включение и станционные юниты не выполнялись.
 
 Рефлексия Architect254k для общего main-журнала (без номера и правки журнала в wip): sha256-инвентарь установки принимал побайтно честный, но неисполняемый adapter; старый skip/fixture adapter не проходил через поставленный executable и среду службы. Цена — FAIL Reviewer254b и ремонт батареи после заморозки. Класс — конструкция приёмки (проверялись байты вместо runtime-доставки). Закрыто отдельными installed I7-клетками с ортогональными контролями x/ENV и мутантами. Дополнительно одна fact-команда с cwd=null была отклонена Н-85 до выполнения; маршрут абсолютного cwd уже предписан заданием, о срабатывании сообщено Main.
+
+## Дельта Reviewer254c — Б2
+
+Существующее: installed I7-клетки 43/44, независимые Git-миры World, перехват только build-checkout, opt-in адресаты и EnvironmentFile-сосед сохранены. Обещание И6/И7 — owner-x источника определяет 755/644, поставленный adapter действительно достигает build. Production и frozen-обязательства не меняются; доказательство поведенческое: stat каждого результата, байты и публичный reconcile, не поиск строки предиката.
+
+| № | клетка | источник → результат честной модели |
+|---:|---|---|
+| 45 | installed-source-owner-only | adapter 0744 → 0755, образец 0644 → 0644; build достигнут |
+| 46 | installed-source-other-only | adapter 0755 → 0755, образец 0645 → 0644; build достигнут |
+| 47 | installed-source-canonical | adapter 0755 → 0755, образец 0644 → 0644; build достигнут |
+
+Адресные стабы №43 installed-exec-predicate-other и №44 installed-exec-predicate-other-nonexec реализуют один дефект other-x и предъявлены отдельно клеткам 45/46; честный сосед — 47. Привязка живёт в installation_cases.MUTATIONS. Старые клетки/стабы не удалены и не ослаблены; EnvironmentFile проверяется также на новых входах.
+
+OPS_SERVER_SRC — собственная disposable копия, изменяются только source-modes. Оракул bytes/owner-bit/mode/inventory захвачен в память до install, не перечитывается из проверяемого дерева. Для каждого поставленного файла сравниваются байты и точный режим; service/timer дополнительно ставятся 0644 в unit-адресат, entry всегда 0755. Затем И7 в чистой служебной среде обязан дать RED: BUILD_FAILED rc1 с независимым build-свидетелем и прежними release/DB/preview/checkpoint. verify-stend-avto rc0 сам по себе не доказывает верный режим.
+
+Конформный контрпример: доверенный читаемый источник со свободными owner/group/other x, неизменными байтами и валидным И7. Значения путей/SHA/аккаунта не распознаются. Снятие или граница ослабили бы И6/И7; текстовый канон не доказывает файловый режим и исполнение, поэтому использованы клетки существующего install/reconcile-шва.
+
+Текущие счётчики catalog: CELLS 47 STABS 44; live-оракул по-прежнему отдельный. Полный текущий прогон и отдельные rc — evidence.txt. verify.py дополнительно сравнивает точное множество красных клеток --repo/--installation с {45,46}, а не только общий rc1. После production-исправления implementer должен вернуть этим дверям/генератору post-fix rc0; нынешняя ожидаемая краснота не считается зелёным продуктом.
+
+Рефлексия Architect254m для main-журнала, без А-номера и изменения общего журнала в wip: canonical mode-сосед не различал owner-x и other-x, хотя функция называлась owner_exec. Цена — отдельный FAIL Reviewer254c после закрытия Б1. Класс — конструкция приёмки. Закрыто ортогональными 0744/0645 входами, независимым mode-оракулом каждого файла и сохранённым 0755/0644 соседом. При переносе model delivery в отдельный source первый контроль поймал source-путь в adapter config; исправлен адрес установленного результата, красное не принято за дефект production.
+

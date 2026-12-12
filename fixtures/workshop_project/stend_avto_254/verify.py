@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import regressions
+import installation_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -13,16 +14,17 @@ COMMANDS = [
     ('stabs', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--stabs'], 0),
     ('catalog', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--catalog'], 0),
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
-    ('installation-before-B1', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 1),
+    ('installation-before-B2', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 1),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
-    ('production-before-B1', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    ('production-before-B2', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
     *[('production-cell-' + case,
        ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 0)
       for case in (*[name for name in regressions.WRITE_FAILURES if name != 'checkpoint-failed'],
-                   'candidate-slot-collision', 'station-ports-mismatch')],
+                   'candidate-slot-collision', 'station-ports-mismatch',
+                   'installed-executables', 'installed-deploy-environment', 'installed-source-canonical')],
     *[('production-cell-' + case,
        ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 1)
-      for case in ('installed-executables', 'installed-deploy-environment')],
+      for case in ('installed-source-owner-only', 'installed-source-other-only')],
     ('production-slot-mutant', [sys.executable, '-B', str(HERE / 'regressions.py'), str(ROOT)], 0),
     ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
@@ -54,6 +56,12 @@ def main():
             stream.flush()
             print(name, 'rc', r.returncode, 'expected', expected, flush=True)
             failures += r.returncode != expected
+            if name in ('production-before-B2', 'installation-before-B2'):
+                actual_red = {line.split()[1] for line in r.stdout.splitlines()
+                              if line.startswith('CELL ') and line.split()[2] == 'RED'}
+                expected_red = set(installation_cases.MODE_CASES) - {'installed-source-canonical'}
+                failures += actual_red != expected_red
+                print(name, 'EXACT_RED', sorted(actual_red), 'EXPECTED', sorted(expected_red), flush=True)
     print('AUTHOR_CHECK_FAILURES', failures)
     return int(bool(failures))
 
