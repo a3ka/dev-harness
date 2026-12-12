@@ -1,4 +1,4 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -54,12 +54,16 @@ CELL candidate-discard GREEN
 CELL candidate-slot-collision GREEN
 CELL station-ports-mismatch GREEN
 CELL station-ports-match GREEN
-CELLS 40 FAILURES 0
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables GREEN
+CELL installed-deploy-environment GREEN
+CELLS 44 FAILURES 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -115,7 +119,11 @@ CELL candidate-discard GREEN
 CELL candidate-slot-collision GREEN
 CELL station-ports-mismatch GREEN
 CELL station-ports-match GREEN
-CELLS 40 FAILURES 0
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables GREEN
+CELL installed-deploy-environment GREEN
+CELLS 44 FAILURES 0
 STAB always-build CASE skip NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
 STAB ignore-mob CASE mob NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHECKPOINT,PUBLICATION_BINDING,PUBLICATION_LINKS,PUBLISHED_BEFORE_MEASUREMENT,BACKLOG_JOURNAL,ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
 STAB each-merge-build CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
@@ -148,6 +156,7 @@ STAB no-restore-preview CASE post-promote-checkpoint-failed NAMED_RED True HONES
 STAB no-restore-checkpoint CASE post-promote-attempt-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_CHECKPOINT NEIGHBOR_ERRORS 
 STAB no-promote-compensation CASE post-promote-preview-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
 STAB direct-preview-write CASE preview-write-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS NONATOMIC_PREVIEW_WRITE NEIGHBOR_ERRORS 
+STAB adapter-no-slot-check CASE published-slot-collision NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_SLOT_COLLISION_ACCEPTED,COMPOSE_BEFORE_SLOT_REFUSAL NEIGHBOR_ERRORS 
 STAB reload-no-rollback CASE adapter-reload-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RELOAD_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
 STAB fixed-candidate CASE candidate-identity NAMED_RED True HONEST_NEIGHBOR True ERRORS SHARED_PROJECT,SHARED_NETWORK,SHARED_VOLUME,SHARED_API_PORT,SHARED_PREVIEW_PORT,SHARED_WEB_DIR NEIGHBOR_ERRORS 
 STAB discard-active CASE candidate-discard NAMED_RED True HONEST_NEIGHBOR True ERRORS DISCARD_ACTIVE_PROJECT,DISCARD_ACTIVE_PLAN NEIGHBOR_ERRORS 
@@ -155,12 +164,16 @@ STAB promote-no-publication CASE adapter-promote-success NAMED_RED True HONEST_N
 STAB promote-direct-write CASE adapter-promote-success NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_NOT_ATOMIC NEIGHBOR_ERRORS 
 STAB colliding-slots CASE candidate-slot-collision NAMED_RED True HONEST_NEIGHBOR True ERRORS COLLIDING_API_PORT,COLLIDING_PREVIEW_PORT NEIGHBOR_ERRORS 
 STAB ignore-default-url-ports CASE station-ports-mismatch NAMED_RED True HONEST_NEIGHBOR True ERRORS URL_PORT_MISMATCH_ACCEPTED NEIGHBOR_ERRORS 
-STABS 39 ZHIVYH 0
+STAB installed-adapter-no-exec CASE installed-executables NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_EXECUTABLES,INSTALLED_BUILD_NOT_REACHED NEIGHBOR_ERRORS 
+STAB installed-no-deploy-delivery CASE installed-deploy-environment NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_SEAM_INSTALLED_DEPLOY_ENVIRONMENT,INSTALLED_BUILD_NOT_REACHED NEIGHBOR_ERRORS 
+EQUIVALENT EnvironmentFile CASE installed-executables GREEN True ERRORS 
+EQUIVALENT EnvironmentFile CASE installed-deploy-environment GREEN True ERRORS 
+STABS 42 ZHIVYH 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
 STDOUT:
 CASE skip
 CASE back
@@ -202,6 +215,10 @@ CASE candidate-discard
 CASE candidate-slot-collision
 CASE station-ports-mismatch
 CASE station-ports-match
+CASE published-slot-collision
+CASE published-slot-repeat
+CASE installed-executables
+CASE installed-deploy-environment
 STAB always-build CASE skip NEIGHBOUR back
 STAB ignore-mob CASE mob NEIGHBOUR back
 STAB each-merge-build CASE backlog NEIGHBOUR back
@@ -234,6 +251,7 @@ STAB no-restore-preview CASE post-promote-checkpoint-failed NEIGHBOUR publicatio
 STAB no-restore-checkpoint CASE post-promote-attempt-failed NEIGHBOUR publication-success
 STAB no-promote-compensation CASE post-promote-preview-failed NEIGHBOUR publication-success
 STAB direct-preview-write CASE preview-write-failed NEIGHBOUR preview-write-success
+STAB adapter-no-slot-check CASE published-slot-collision NEIGHBOUR published-slot-repeat
 STAB reload-no-rollback CASE adapter-reload-failed NEIGHBOUR adapter-promote-success
 STAB fixed-candidate CASE candidate-identity NEIGHBOUR candidate-repeat
 STAB discard-active CASE candidate-discard NEIGHBOUR candidate-repeat
@@ -241,7 +259,9 @@ STAB promote-no-publication CASE adapter-promote-success NEIGHBOUR candidate-rep
 STAB promote-direct-write CASE adapter-promote-success NEIGHBOUR candidate-repeat
 STAB colliding-slots CASE candidate-slot-collision NEIGHBOUR candidate-repeat
 STAB ignore-default-url-ports CASE station-ports-mismatch NEIGHBOUR station-ports-match
-CELLS 40 STABS 39
+STAB installed-adapter-no-exec CASE installed-executables NEIGHBOUR installed-deploy-environment
+STAB installed-no-deploy-delivery CASE installed-deploy-environment NEIGHBOUR installed-executables
+CELLS 44 STABS 42
 LIVE_ORACLE_STAB no-reconcile REASON RECONCILE_NOT_MEASURED NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB no-count REASON MEASUREMENT_MISSING NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB zero-publications REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
@@ -259,21 +279,23 @@ LIVE_ORACLE_STAB wrong-pair REASON PUBLISHED_PAIR NEIGHBOUR honest-reordered
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
 STDOUT:
 SYNTAX 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
 STDOUT:
-INSTALL_FILES 15 FAILURES 0
+CELL installed-executables RED INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_EXECUTABLES,INSTALLED_BUILD_NOT_REACHED
+CELL installed-deploy-environment RED INSTALLED_SEAM_INSTALLED_DEPLOY_ENVIRONMENT,INSTALLED_BUILD_NOT_REACHED
+INSTALL_FILES 15 CELLS 2 FAILURES 2
 
 STDERR:
 
-RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/context.py
+RC: 1
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/context.py
 STDOUT:
 FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -294,7 +316,7 @@ DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac10
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -350,15 +372,21 @@ CELL candidate-discard GREEN
 CELL candidate-slot-collision GREEN
 CELL station-ports-mismatch GREEN
 CELL station-ports-match GREEN
-CELLS 40 FAILURES 0
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables RED INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_EXECUTABLES,INSTALLED_BUILD_NOT_REACHED
+CELL installed-deploy-environment RED INSTALLED_SEAM_INSTALLED_DEPLOY_ENVIRONMENT,INSTALLED_BUILD_NOT_REACHED
+CELLS 44 FAILURES 2
 
 STDERR:
 кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=36161 preview=56161
 кандидат identity=e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda project=synthetic254-e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda api=37305 preview=57305
 кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=36161 preview=56161
+порт-слот совпал с опубликованным контуром: 261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683
+кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
 
-RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case promote-preview-failed
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -380,7 +408,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -402,7 +430,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case post-promote-preview-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case post-promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -424,7 +452,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case post-promote-checkpoint-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case post-promote-checkpoint-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -446,7 +474,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case post-promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case post-promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -468,7 +496,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case candidate-slot-collision
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case candidate-slot-collision
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -490,7 +518,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m --case station-ports-mismatch
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case station-ports-mismatch
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -512,14 +540,68 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case installed-executables
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL installed-executables RED INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_EXECUTABLES,INSTALLED_BUILD_NOT_REACHED
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m --case installed-deploy-environment
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+CELL installed-deploy-environment RED INSTALLED_SEAM_INSTALLED_DEPLOY_ENVIRONMENT,INSTALLED_BUILD_NOT_REACHED
+CELLS 1 FAILURES 1
+
+STDERR:
+
+RC: 1
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/regressions.py /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m
+STDOUT:
+PRODUCTION_STAB adapter-no-slot-check CASE published-slot-collision HONEST_CONTROL True NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_SLOT_COLLISION_ACCEPTED,COMPOSE_BEFORE_SLOT_REFUSAL NEIGHBOR_ERRORS 
+
+STDERR:
+порт-слот совпал с опубликованным контуром: 261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683
+кандидат identity=4d5853cf683182167c4a922461e1897fde9e8b8e99450ed0423ba7b51d3b4bc5 project=synthetic254-4d5853cf683182167c4a922461e1897fde9e8b8e99450ed0423ba7b51d3b4bc5 api=34255 preview=54255
+кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
 STDOUT:
 UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT
 
 STDERR:
 
 RC: 2
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/scripts/check_ceilings.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/scripts/check_ceilings.sh
 STDOUT:
 
 STDERR:
@@ -529,7 +611,7 @@ STDERR:
 потолки в порядке
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -636,23 +718,23 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m contracts/254-stend-avto.md
 STDOUT:
 OK
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb0696f5f0/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf1f8d2326/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
-модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))
 
 RC: 0
