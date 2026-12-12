@@ -533,6 +533,17 @@ g log --reverse -M --format='@%H' --name-status -- "${_PROFILE_VERDICTS_DIR%/}/$
         *)   continue ;;
       esac
       _body="$(g cat-file -p "${_cur_commit}:${_path}" 2>/dev/null || true)"
+      # 246: удостоверенный повтор исправления доказанного дефекта в кап кругов
+      # не входит, а неконформная строка допуска — именованный отказ ДО решения
+      # о теге. Правка самого текста замораживаемого контракта исключение
+      # снимает (--freeze-contract). Установка без helper сохраняет прежний кап:
+      # исключение не выдаётся, событие считается.
+      _repair_object="$(printf '%s\n' "$_body" | sed -n 's/^OBJECT=//p')"
+      if [ -n "$_repair_object" ] && [ -r "$SELF_DIR/judges_repair.py" ]; then
+        _repair_kind="$(python3 -B "$SELF_DIR/judges_repair.py" --repo "$ROOT" --subject "$NNN" \
+          --role critic --object "$_repair_object" --freeze-contract "$TARGET")" || exit 1
+        [ "$_repair_kind" != repair ] || continue
+      fi
       _first="$(printf '%s\n' "$_body" | sed -n 1p | tr -d '\r')"
       _first="${_first#"${_first%%[![:space:]]*}"}"
       _first="${_first%"${_first##*[![:space:]]}"}"
@@ -607,7 +618,7 @@ if [ -n "$_state_root" ]; then
       '[.[] | select(.t=="START" and .repoId==$r and .subjectId==$n and .klass=="sudja" and .rol=="critic")] | last | .object // "-"' \
       "$_ledger" 2>/dev/null || printf '%s' '-')"
     [ -n "$_judge_object" ] || _judge_object='-'
-    _acct_out="$(python3 "$SELF_DIR/judges_policy.py" accounting \
+    _acct_out="$(python3 -B "$SELF_DIR/judges_policy.py" accounting \
       --repo "$ROOT" --ledger "$_ledger" --repo-id "$_repo_id" --subject "$NNN" \
       --role critic --object "$_judge_object" --phase freeze 2>&1 || true)"
     case "$_acct_out" in
