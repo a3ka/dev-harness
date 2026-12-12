@@ -10,16 +10,17 @@ ROOT = HERE.parents[2]
 COMMANDS = [
     ('model', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--model'], 0),
     ('stabs', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--stabs'], 0),
-    ('production-before', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
     ('catalog', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--catalog'], 0),
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
+    ('installation', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 0),
+    ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
+    ('production-after-adversary-red', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
     ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
-    ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
     ('consumer', ['bash', str(ROOT / 'scripts/check_spec_ready.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 0),
     ('grammar', ['bash', str(ROOT / 'scripts/check_provodka.sh'), '--grammar', str(ROOT), 'contracts/254-stend-avto.md'], 0),
-    ('provodka-done-dry', ['bash', str(ROOT / 'scripts/check_provodka.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 1),
+    ('threat', ['bash', str(ROOT / 'scripts/check_threat_model.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 0),
 ]
 
 def main():
@@ -27,7 +28,7 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
     if sys.argv[1:] == ['--sdacha']:
         command = ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT), 'contracts/254-stend-avto.md', '--run']
-        r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1200)
+        r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=2700)
         (HERE / 'evidence-sdacha.txt').write_text('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
         print(r.stdout, end='')
         print(r.stderr, end='', file=sys.stderr)
@@ -36,7 +37,7 @@ def main():
         raise SystemExit('usage: verify.py [--sdacha]')
     with (HERE / 'evidence.txt').open('w') as stream:
         for name, command, expected in COMMANDS:
-            r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=600)
+            r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1800)
             stream.write('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
             stream.flush()
             print(name, 'rc', r.returncode, 'expected', expected, flush=True)

@@ -76,6 +76,14 @@ def reconcile(config):
             for row in pending:
                 if row not in seen:
                     stream.write(json.dumps(row) + '\n')
+        # Reserve the checkpoint write before exposing any candidate effect.
+        # The production transaction is independently exercised by the CLI cell.
+        try:
+            save(state / 'checkpoint.preflight', target)
+            (state / 'checkpoint.preflight').unlink()
+        except OSError:
+            save(state / 'attempt.json', {'target': target, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'rc': 1, 'reason': 'PROMOTE_FAILED'})
+            return 1, 'PROMOTE_FAILED'
         candidate = None
         reason, rc = 'OK', 0
         for operation in ('build', 'stage', 'ready', 'login', 'home', 'promote'):
@@ -98,8 +106,12 @@ def reconcile(config):
                 subprocess.run([config['adapter']], input=json.dumps({'version': 1, 'operation': 'discard', 'target': target}), capture_output=True, text=True, timeout=30)
             return rc, reason
         publication = {'version': 1, **target, 'builtAt': now, 'previewUrl': config['previewUrl'], 'apiUrl': config['apiUrl'], 'login': {'email': config['email'], 'credentialRef': config['credentialRef']}}
-        save(state / 'preview.json', publication)
-        save(state / 'checkpoint.json', target)
+        try:
+            save(state / 'preview.json', publication)
+            save(state / 'checkpoint.json', target)
+        except OSError:
+            save(state / 'attempt.json', {'target': target, 'at': now, 'rc': 1, 'reason': 'PROMOTE_FAILED'})
+            return 1, 'PROMOTE_FAILED'
         return 0, 'BUILT'
 
 

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import regressions
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -24,7 +25,8 @@ SUBJECT = 'ops/server/user/stend-avto'
 CASES = ('skip', 'back', 'mob', 'backlog', 'repeat', 'feature', 'source-failed',
          'build-failed', 'stage-failed', 'ready-failed', 'login-failed', 'home-failed',
          'promote-failed', 'needs-env', 'format-changed', 'equivalent-json',
-         'duplicate-key', 'newline', 'busy', 'concurrent', 'retry', 'future-tags')
+         'duplicate-key', 'newline', 'busy', 'concurrent', 'retry', 'future-tags',
+         'side-parent') + regressions.CASES
 PHASES = ['build', 'stage', 'ready', 'login', 'home', 'promote']
 # One source for mutation, distinguishing input, and honest neighbour.
 MUTATIONS = {
@@ -36,7 +38,7 @@ MUTATIONS = {
     'pass-without-home': ('home-failed', 'skip', "'login', 'home', 'promote'", "'login', 'promote'"),
     'red-advances': ('home-failed', 'skip', '        if rc:\n', '        if False:\n'),
     'publish-before-probe': ('back', 'skip', '        candidate = None', "        save(state / 'preview.json', {'version': 1, **target})\n        candidate = None"),
-    'secret-publication': ('back', 'skip', "        save(state / 'preview.json', publication)", "        publication['password'] = Path(config['secretFile']).read_text()\n        save(state / 'preview.json', publication)"),
+    'secret-publication': ('back', 'skip', "            save(state / 'preview.json', publication)", "            publication['password'] = Path(config['secretFile']).read_text()\n            save(state / 'preview.json', publication)"),
     'no-lock': ('busy', 'back', '            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)', '            pass'),
     'second-parent': ('backlog', 'skip', "'rev-list', '--first-parent', '--reverse'", "'rev-list', '--reverse'"),
     'accept-format': ('format-changed', 'skip', "                reason, rc = 'FORMAT_CHANGED', 1", "                reason, rc = 'OK', 0"),
@@ -53,6 +55,13 @@ MUTATIONS = {
 for phase_case in ('build-failed', 'stage-failed', 'ready-failed', 'login-failed', 'promote-failed', 'format-changed'):
     MUTATIONS['no-attempt-' + phase_case] = (phase_case, 'skip',
         "        save(state / 'attempt.json', {'target': target, 'at': now, 'rc': rc, 'reason': reason})", '        pass')
+MUTATIONS.update({
+    'accept-side-parent': ('side-parent', 'back', 'if old[name] not in history:', 'if False:'),
+    'checkpoint-no-reservation': ('checkpoint-failed', 'back',
+        "            save(state / 'checkpoint.preflight', target)\n            (state / 'checkpoint.preflight').unlink()", '            pass'),
+    'direct-preview-write': ('preview-write-failed', 'preview-write-success',
+        "    os.replace(temp, path)", "    path.write_bytes(temp.read_bytes())\n    temp.unlink()"),
+})
 
 
 def run(argv, cwd=None, env=None, check=True, **kwargs):
@@ -181,6 +190,8 @@ class World:
 
 
 def judge(command, name, base):
+    if name in regressions.CASES:
+        return regressions.judge(command, name, base)
     with tempfile.TemporaryDirectory(prefix='stend254-', dir=base) as temp:
         world = World(Path(temp))
         p = world.path
@@ -201,8 +212,10 @@ def judge(command, name, base):
             git(repo, 'checkout', '-qb', 'unmerged')
             world.commit(repo, 'feature-only')
             git(repo, 'push', '-q', 'origin', 'unmerged')
-        if name == 'source-failed':
-            put(p / 'state/checkpoint.json', {**world.initial, 'back': '0' * 40})
+        source_failed = name in ('source-failed', 'side-parent')
+        if source_failed:
+            checkpoint = '0' * 40 if name == 'source-failed' else git(world.origins['back'], 'rev-parse', 'HEAD^2')
+            put(p / 'state/checkpoint.json', {**world.initial, 'back': checkpoint})
             code, message = 1, 'RED: SOURCE_FAILED\n'
         elif early_reject:
             if name == 'duplicate-key':
@@ -214,7 +227,7 @@ def judge(command, name, base):
         elif world.expected_journal:
             expected_ops = list(PHASES)
             message = 'BUILT\n'
-        if name.endswith('-failed') and name != 'source-failed':
+        if name.endswith('-failed') and not source_failed:
             phase = name.removesuffix('-failed')
             world.settings(failure=phase)
             expected_ops = PHASES[:PHASES.index(phase) + 1] + ([] if phase == 'build' else ['discard'])
@@ -287,7 +300,7 @@ def judge(command, name, base):
                 errors.append('BUILD_TIME')
             if not (p / 'before-home.json').is_file() or (p / 'before-home.json').read_bytes() != before_preview:
                 errors.append('PUBLISHED_BEFORE_MEASUREMENT')
-        elif name != 'source-failed':
+        elif not source_failed:
             errors.extend(world.stable(world.initial))
         if not successful and (p / 'state/preview.json').read_bytes() != before_preview:
             errors.append('FAILED_PREVIEW_BYTES')
@@ -297,18 +310,18 @@ def judge(command, name, base):
             errors.append('PROTECTED_UNIT_CHANGED')
         journal = p / 'state/journal.jsonl'
         recorded = [json.loads(row) for row in journal.read_text().splitlines()] if journal.exists() else []
-        if recorded != ([] if early_reject or name == 'source-failed' else expected_journal):
+        if recorded != ([] if early_reject or source_failed else expected_journal):
             errors.append('BACKLOG_JOURNAL')
         if (p / 'state/preview.json').stat().st_mode & 0o777 != 0o600:
             errors.append('PRIVATE_MODE')
         for artifact in (p / 'state').iterdir():
             if artifact.is_file() and world.secret.encode() in artifact.read_bytes():
                 errors.append('SECRET_IN_STATE')
-        if expected_ops or name == 'source-failed':
+        if expected_ops or source_failed:
             attempt = p / 'state/attempt.json'
             try:
                 record = read_json(attempt)
-                expected_reason = 'SOURCE_FAILED' if name == 'source-failed' else (message.split(': ')[-1].strip() if code else 'OK')
+                expected_reason = 'SOURCE_FAILED' if source_failed else (message.split(': ')[-1].strip() if code else 'OK')
                 if set(record) != {'target', 'at', 'rc', 'reason'} or record['rc'] != code or record['reason'] != expected_reason:
                     errors.append('ATTEMPT_BINDING')
                 at = datetime.datetime.fromisoformat(record['at'].replace('Z', '+00:00'))
@@ -324,7 +337,7 @@ def judge(command, name, base):
             errors.append('EXTERNAL_BOUNDARY_BYPASSED')
         if not expected_ops:
             # SOURCE_FAILED has exactly one permitted write: its required attempt.
-            after_state = {path.name: path.read_bytes() for path in (p / 'state').iterdir() if path.name != 'builder.lock' and not (name == 'source-failed' and path.name == 'attempt.json')}
+            after_state = {path.name: path.read_bytes() for path in (p / 'state').iterdir() if path.name != 'builder.lock' and not (source_failed and path.name == 'attempt.json')}
             if after_state != before_state:
                 errors.append('SIDE_EFFECT_WITHOUT_TARGET')
         if name in ('repeat', 'retry') and not errors:
@@ -429,7 +442,9 @@ def main():
             print('CASE', case)
         for name, (case, neighbour, _, _) in MUTATIONS.items():
             print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
-        print('CELLS', len(CASES), 'STABS', len(MUTATIONS))
+        for name, (case, neighbour, _, _) in regressions.ADAPTER_MUTATIONS.items():
+            print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
+        print('CELLS', len(CASES), 'STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS))
         catalog = run(['node', HERE / 'promotion_test.cjs', '--catalog'], check=False)
         print(catalog.stdout, end='')
         if catalog.returncode:
@@ -482,7 +497,18 @@ def main():
             caught = bool(red) and not green
             living += not caught
             print('STAB', name, 'CASE', case, 'NAMED_RED', bool(red), 'HONEST_NEIGHBOR', not green, 'ERRORS', ','.join(red), 'NEIGHBOR_ERRORS', ','.join(green))
-    print('STABS', len(MUTATIONS), 'ZHIVYH', living)
+        original_adapter = (HERE / 'adapter_model.py').read_text()
+        for name, (case, neighbour, before, after) in regressions.ADAPTER_MUTATIONS.items():
+            if original_adapter.count(before) != 1:
+                raise RuntimeError('MUTATION_ANCHOR ' + name)
+            path = folder / (name + '.py')
+            path.write_text(original_adapter.replace(before, after))
+            ast.parse(path.read_text())
+            red = regressions.judge(command, case, base, adapter_path=path)
+            green = regressions.judge(command, neighbour, base, adapter_path=path)
+            living += not (red and not green)
+            print('STAB', name, 'CASE', case, 'NAMED_RED', bool(red), 'HONEST_NEIGHBOR', not green, 'ERRORS', ','.join(red), 'NEIGHBOR_ERRORS', ','.join(green))
+    print('STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS), 'ZHIVYH', living)
     return int(bool(living))
 
 

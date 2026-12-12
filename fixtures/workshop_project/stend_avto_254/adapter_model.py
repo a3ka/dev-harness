@@ -1,0 +1,54 @@
+"""Synthetic honest adapter plan; never a Docker/browser implementation."""
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+
+
+class PhaseFailed(Exception):
+    def __init__(self, reason):
+        self.reason = reason
+
+
+def run(argv, reason, **kwargs):
+    raise RuntimeError('EXTERNAL_RUNNER_REQUIRED')
+
+
+def compose_values(deploy, target, image):
+    identity = hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
+    slot = int(identity[:8], 16) % 10000
+    project = deploy['project'] + '-' + identity
+    return {'PROJECT': project, 'NETWORK': project + '-net', 'VOLUME': project + '-pgdata',
+            'API_PORT': 20000 + slot, 'PREVIEW_PORT': 40000 + slot,
+            'WEB_DIR': str(Path(deploy['buildDir']) / identity / 'web'), 'IMAGE': image}
+
+
+def stage(deploy, target, image):
+    values = compose_values(deploy, target, image)
+    folder = Path(values['WEB_DIR']).parent
+    folder.mkdir(parents=True, exist_ok=True)
+    plan = folder / 'compose.candidate.yml'
+    plan.write_text('synthetic-plan')
+    run(['docker', 'compose', '--project-name', values['PROJECT'], '--file', str(plan),
+         'up', '--detach'], 'STAGE_FAILED')
+
+
+def promote(deploy, target):
+    upstream = Path(deploy['upstreamFile'])
+    before = upstream.read_bytes()
+    temp = upstream.with_suffix('.new')
+    temp.write_text(str(compose_values(deploy, target, deploy['image'])))
+    os.replace(temp, upstream)
+    try:
+        run(['reload'], 'PROMOTE_FAILED')
+    except PhaseFailed:
+        temp.write_bytes(before)
+        os.replace(temp, upstream)
+        raise
+
+
+def discard(deploy, target):
+    values = compose_values(deploy, target, deploy['image'])
+    subprocess.run(['docker', 'compose', '--project-name', values['PROJECT'], '--file',
+                    str(Path(values['WEB_DIR']).parent / 'compose.candidate.yml'),
+                    'down', '--volumes'], capture_output=True, text=True)
