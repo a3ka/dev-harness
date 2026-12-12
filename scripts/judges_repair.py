@@ -19,8 +19,9 @@ json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False), стро�
 
 Проверяется (всё — настоящим Git, не печатью APPROVED):
   * профиль существующим резолвером (repoId, workflowPaths.verdicts);
-  * адрес: repoId/subjectId/role строки допуска против профиля и аргументов;
-  * путь вердикта — внутри каталога вердиктов своей роли, *.md;
+  * адрес: repoId/subjectId строки допуска против профиля и аргументов; роль
+    строки допуска — класс судьи, чей вердикт она удостоверяет;
+  * путь вердикта — внутри каталога вердиктов этого класса, *.md;
   * verdictCommit — строгий предок нового OBJECT, автор коммита — буквальное
     имя класса роли, указанный путь есть именно в изменениях этого коммита;
   * первая строка вердикта — FAIL, ровно один OBJECT= (предок verdictCommit),
@@ -30,6 +31,13 @@ json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False), стро�
   * между verdictCommit и OBJECT нет более нового вердикта того же класса по
     этому предмету (STALE_VERDICT);
   * непустой diff verdictCommit..OBJECT целиком ограничен путями блока.
+
+Строка допуска адресована одному классу судьи (поле `role`) и удостоверяется
+по правилам СВОЕГО класса. Класс, которому строка не адресована, получает
+обычный режим (`ordinary`) — иначе удостоверенный ремонт одного класса запирал
+бы счётный круг другого на том же OBJECT (И2 контракта 246: порядок
+adversary→reviewer и обязательный accept обоих на одном OBJECT). Неконформная
+строка (ни для какого класса) — прежний именованный отказ.
 
 Семантическую адресность дельты и воспроизведение evidence оценивает тот же
 класс судьи, не парсер. `--freeze-contract` — текст замораживаемого контракта:
@@ -113,6 +121,12 @@ def fields(text):
 def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     """`repair` — удостоверенный повтор; `ordinary` — прежний режим.
 
+    Строка допуска адресована одному классу судьи (поле `role`) и
+    удостоверяется по правилам ЭТОГО класса: происхождение, автор, путь и
+    адрес вердикта сверяются с классом строки, а не с классом текущего
+    вызова. Класс, которому строка не адресована, получает обычный режим;
+    неконформная строка (ни для какого класса) — прежний именованный отказ.
+
     ValueError — явная неконформная строка допуска (отказ до любой записи).
     """
     if role not in JUDGE_ROLES or not isinstance(obj, str) or not SHA.fullmatch(obj):
@@ -138,15 +152,18 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     except (ValueError, KeyError, TypeError) as error:
         raise ValueError('PROFILE') from error
     if (row['repoId'] != actual_repo or (repo_id is not None and row['repoId'] != repo_id)
-            or row['role'] != role or (subject is not None and row['subjectId'] != subject)):
+            or (subject is not None and row['subjectId'] != subject)):
         raise ValueError('ADDRESS')
-    directory = VERDICT_DIRS[role]
+    # Роль строки допуска — класс судьи, чей вердикт она удостоверяет: все
+    # проверки происхождения идут по этому классу, а не по классу вызова.
+    proof_role = row['role']
+    directory = VERDICT_DIRS[proof_role]
     path = row['verdictPath']
     if not path.startswith(verdict_dir + '/' + directory + '/') or not path.endswith('.md'):
         raise ValueError('VERDICT_PATH')
     commit = row['verdictCommit']
     require_ancestor(repo, commit, obj)
-    if git(repo, 'show', '-s', '--format=%an', commit).strip() != role:
+    if git(repo, 'show', '-s', '--format=%an', commit).strip() != proof_role:
         raise ValueError('VERDICT_AUTHOR')
     changed = git(repo, 'diff-tree', '--no-commit-id', '--name-only', '-r', commit).splitlines()
     if path not in changed:
@@ -166,7 +183,7 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
         raise ValueError('COURT_ROW')
     address = fields(court[0][len(COURT_PREFIX):])
     if any(address.get(key) != value for key, value in
-           [('repo', row['repoId']), ('предмет', row['subjectId']), ('роль', role)]):
+           [('repo', row['repoId']), ('предмет', row['subjectId']), ('роль', proof_role)]):
         raise ValueError('COURT_ADDRESS')
     # Блок — самостоятельный раздел Markdown, а не цитата внутри строки.
     heading = '## БЛОК ' + row['blockId']
@@ -182,7 +199,7 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     history = git(repo, 'log', '--format=%H', commit + '..' + obj, '--',
                   verdict_dir + '/' + directory + '/').splitlines()
     for newer in history:
-        if git(repo, 'show', '-s', '--format=%an', newer).strip() != role:
+        if git(repo, 'show', '-s', '--format=%an', newer).strip() != proof_role:
             continue
         for name in git(repo, 'diff-tree', '--no-commit-id', '--name-only', '-r', newer,
                         '--', verdict_dir + '/' + directory + '/').splitlines():
@@ -193,6 +210,8 @@ def classify(repo, role, obj, subject=None, repo_id=None, freeze_contract=None):
     delta = set(filter(None, git(repo, 'diff', '--name-only', '-z', commit, obj).split('\0')))
     if not delta or not delta.issubset(set(defect['paths'])):
         raise ValueError('UNADDRESSED_DIFF')
+    if proof_role != role:
+        return 'ordinary'
     if freeze_contract in delta:
         return 'ordinary'
     return 'repair'
