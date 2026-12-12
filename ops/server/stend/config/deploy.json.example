@@ -17,6 +17,6 @@
   "pgDb": "stand",
   "pgPassword": "CHANGE-ME-private-file",
   "apiEnv": {
-    "CORS_ORIGIN": "http://127.0.0.1:18082"
+    "ALLOWED_ORIGINS": "http://127.0.0.1:18082"
   }
 }

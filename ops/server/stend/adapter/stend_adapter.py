@@ -16,12 +16,14 @@ deploy.schema.json), путь к нему в STEND_AVTO_DEPLOY; путь config'
 (нет файла параметров, нет браузера, нет Docker) — NEEDS_ENV: нечем мерить —
 это не успех и не пойманный дефект (И3/И4).
 """
+import hashlib
 import json
 import os
 import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -38,6 +40,11 @@ CADDY_SOURCE = RUNTIME / 'compose/Caddyfile.candidate'
 LOGIN_PROBE = RUNTIME / 'probe/login_home.cjs'
 READY_TIMEOUT = 180
 READY_STEP = 3
+# Слоты портов кандидата: слот выводится из пары SHA, диапазоны — свои,
+# порты станции (файл параметров оператора) в них не попадают.
+CANDIDATE_API_BASE = 20000
+CANDIDATE_PREVIEW_BASE = 40000
+CANDIDATE_SLOTS = 10000
 
 
 class NeedsEnv(Exception):
@@ -73,7 +80,26 @@ def load_deploy():
         jsonschema.Draft202012Validator(schema).validate(document)
     except jsonschema.ValidationError as error:
         raise NeedsEnv('файл параметров не по схеме') from error
+    check_station_ports(document)
+    for key, value in document.get('apiEnv', {}).items():
+        if '\n' in value or '\r' in value:
+            raise NeedsEnv('значение окружения с переводом строки: ' + key)
     return document
+
+
+def check_station_ports(document):
+    """Параметры станции должны быть согласованы: порт в URL — тот же, что
+    объявлен, и ни один порт станции не попадает в слоты кандидата (иначе
+    кандидат занял бы адрес станции) — развёртывание не измеряемо."""
+    for key, port_key in (('apiUrl', 'apiPort'), ('previewUrl', 'previewPort')):
+        parts = urllib.parse.urlsplit(document[key])
+        if parts.port is not None and parts.port != document[port_key]:
+            raise NeedsEnv('порт в URL станции не совпадает с объявленным портом')
+    for port in (document['apiPort'], document['previewPort']):
+        if CANDIDATE_API_BASE <= port < CANDIDATE_API_BASE + CANDIDATE_SLOTS:
+            raise NeedsEnv('порт станции попадает в диапазон слотов кандидата')
+        if CANDIDATE_PREVIEW_BASE <= port < CANDIDATE_PREVIEW_BASE + CANDIDATE_SLOTS:
+            raise NeedsEnv('порт станции попадает в диапазон слотов кандидата')
 
 
 def load_config():
@@ -122,64 +148,123 @@ def build(deploy, target):
     git_checkout(mob, target['mob'])
     image = deploy['image'] + ':' + target['back']
     run(['docker', 'build', '--tag', image, back], 'BUILD_FAILED', timeout=3600)
-    web = Path(deploy['buildDir']) / 'web'
+    values = compose_values(deploy, target, image)
+    web = Path(values['WEB_DIR'])
     environment = dict(os.environ)
     environment['EXPO_PUBLIC_API_MODE'] = 'http'
-    environment['EXPO_PUBLIC_API_URL'] = deploy['apiUrl']
+    # Адрес API кандидата (И3): web-export ходит в API своего кандидата.
+    environment['EXPO_PUBLIC_API_URL'] = candidate_url(values, 'apiUrl')
     run(['npx', '--yes', 'expo', 'export', '--platform', 'web',
          '--output-dir', str(web)], 'BUILD_FAILED', cwd=mob, env=environment, timeout=3600)
     # Версия кандидата видна по публичному адресу: exact-пара проверяется
     # браузером до входа (И4).
-    version = Path(deploy['buildDir']) / 'version.json'
+    version = web / '__stend' / 'version.json'
     version.parent.mkdir(parents=True, exist_ok=True)
     version.write_text(json.dumps({'back': target['back'], 'mob': target['mob']}) + '\n')
-    (web / '__stend').mkdir(parents=True, exist_ok=True)
-    (web / '__stend/version.json').write_text(version.read_text())
     return image
 
 
+def candidate_identity(target):
+    """Идентичность кандидата: пара SHA (back+mob) — уникальна на выпуск.
+
+    От пары зависят проект, сеть, том, порты и каталоги кандидата: выпуск
+    следующий не занимает ресурсы действующего контура (И3).
+    """
+    return hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
+
+
+def candidate_slot(identity):
+    """Порт-слот кандидата из идентичности (свой диапазон, не порты F0)."""
+    return int(identity[:8], 16) % CANDIDATE_SLOTS
+
+
 def compose_values(deploy, target, image):
-    """Значения подстановки шаблона compose — свои сеть/том/порт, не F0."""
+    """Значения подстановки шаблона compose — свои сеть/том/порт, не F0.
+
+    Идентичность пары SHA даёт кандидату собственные проект, сеть, том,
+    порты и каталоги: следующий выпуск не затирает действующий (И3).
+    """
+    identity = candidate_identity(target)
+    slot = candidate_slot(identity)
+    project = deploy['project'] + '-' + identity
+    folder = Path(deploy['buildDir']) / identity
     return {
-        'PROJECT': deploy['project'],
-        'NETWORK': deploy['project'] + '-net',
-        'VOLUME': deploy['project'] + '-pgdata',
+        'PROJECT': project,
+        'NETWORK': project + '-net',
+        'VOLUME': project + '-pgdata',
         'IMAGE': image,
-        'API_PORT': deploy['apiPort'],
-        'PREVIEW_PORT': deploy['previewPort'],
-        'CADDY_CONFIG': str(Path(deploy['buildDir']) / 'Caddyfile.candidate'),
-        'UPSTREAM_DIR': str(Path(deploy['upstreamFile']).parent),
-        'WEB_DIR': str(Path(deploy['buildDir']) / 'web'),
-        'API_ENV_FILE': str(Path(deploy['buildDir']) / 'api.env'),
+        'API_PORT': CANDIDATE_API_BASE + slot,
+        'PREVIEW_PORT': CANDIDATE_PREVIEW_BASE + slot,
+        'CADDY_CONFIG': str(folder / 'Caddyfile.candidate'),
+        'WEB_DIR': str(folder / 'web'),
+        'API_ENV_FILE': str(folder / 'api.env'),
         'PG_USER': deploy['pgUser'],
         'PG_DB': deploy['pgDb'],
         'PG_PASSWORD': deploy['pgPassword'],
+        'IDENTITY': identity,
+        'BACK_SHA': target['back'],
+        'MOB_SHA': target['mob'],
     }
 
 
+def candidate_url(values, key):
+    """URL кандидата: кандидат публикуется на loopback станции (compose
+    binds 127.0.0.1), порт — слот идентичности пары SHA."""
+    port = values['API_PORT'] if key == 'apiUrl' else values['PREVIEW_PORT']
+    return 'http://127.0.0.1:' + str(port)
+
+
+def candidate_environment(deploy, values):
+    """Окружение кандидатного backend: операторские значения плюс адрес
+    кандидата (BASE_URL) и его origin в списке разрешённых (И4).
+
+    Список разрешённых — перечень точных origin через запятую (грамматика
+    продукта); origin кандидата добавляется всегда: проба ходит с адреса
+    превью кандидата, а не со станции.
+    """
+    environment = dict(deploy.get('apiEnv', {}))
+    environment['BASE_URL'] = candidate_url(values, 'apiUrl')
+    origins = [item.strip() for item in environment.get('ALLOWED_ORIGINS', '').split(',')
+               if item.strip()]
+    preview = candidate_url(values, 'previewUrl')
+    if preview not in origins:
+        origins.append(preview)
+    environment['ALLOWED_ORIGINS'] = ','.join(origins)
+    return environment
+
+
 def stage(deploy, target, image):
-    """Кандидатный контур: свой проект, своя сеть, свой том, свой порт."""
+    """Кандидатный контур: свой проект, своя сеть, свой том, свои порты.
+
+    План, окружение и каталоги лежат в каталоге кандидата (идентичность
+    пары SHA) — выпуски не затирают друг друга (И3).
+    """
     values = compose_values(deploy, target, image)
-    build_dir = Path(deploy['buildDir'])
-    build_dir.mkdir(parents=True, exist_ok=True)
-    os.chmod(build_dir, 0o700)
-    # Окружение кандидатного backend задаёт оператор (CORS/и Origins) — файл
-    # приватный, в compose попадает через env_file.
-    env_file = build_dir / 'api.env'
+    folder = Path(values['WEB_DIR']).parent
+    folder.mkdir(parents=True, exist_ok=True)
+    os.chmod(folder, 0o700)
+    # Диагностика оператора: адреса кандидата (нужны станционному front).
+    note('кандидат identity=' + values['IDENTITY'] + ' project=' + values['PROJECT'] +
+         ' api=' + str(values['API_PORT']) + ' preview=' + str(values['PREVIEW_PORT']))
+    # Окружение кандидатного backend: операторские значения плюс адреса
+    # кандидата — файл приватный, в compose попадает через env_file.
+    env_file = Path(values['API_ENV_FILE'])
     env_file.write_text(''.join(
-        key + '=' + value + '\n' for key, value in sorted(deploy.get('apiEnv', {}).items())))
+        key + '=' + value + '\n'
+        for key, value in sorted(candidate_environment(deploy, values).items())))
     os.chmod(env_file, 0o600)
-    rendered = build_dir / 'compose.candidate.yml'
+    rendered = folder / 'compose.candidate.yml'
     rendered.write_text(render(COMPOSE_SOURCE.read_text(), values))
-    caddy = build_dir / 'Caddyfile.candidate'
+    caddy = Path(values['CADDY_CONFIG'])
     caddy.write_text(render(CADDY_SOURCE.read_text(), values))
-    run(['docker', 'compose', '--project-name', deploy['project'],
+    run(['docker', 'compose', '--project-name', values['PROJECT'],
          '--file', str(rendered), 'up', '--detach'], 'STAGE_FAILED', timeout=1800)
 
 
-def ready(deploy):
+def ready(deploy, target):
     """Кандидат поднят и отвечает /health/ready (И3)."""
-    url = deploy['apiUrl'].rstrip('/') + '/health/ready'
+    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
+    url = candidate_url(values, 'apiUrl').rstrip('/') + '/health/ready'
     deadline = time.monotonic() + READY_TIMEOUT
     while time.monotonic() < deadline:
         try:
@@ -198,10 +283,12 @@ def browser(deploy, config, mode, target):
     evidence = Path(deploy['evidenceDir'])
     evidence.mkdir(parents=True, exist_ok=True)
     os.chmod(evidence, 0o700)
+    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
     request = {
         'mode': mode,
-        'previewUrl': deploy['previewUrl'],
-        'apiUrl': deploy['apiUrl'],
+        # Проба идёт против кандидата: его порт и его API (И4).
+        'previewUrl': candidate_url(values, 'previewUrl'),
+        'apiUrl': candidate_url(values, 'apiUrl'),
         'back': target['back'],
         'mob': target['mob'],
         'email': config['email'],
@@ -224,28 +311,47 @@ def browser(deploy, config, mode, target):
 
 
 def promote(deploy, target):
-    """Публикация кандидата: атомарный rename итогового upstream-файла (И3)."""
+    """Публикация кандидата: атомарный rename итогового upstream-файла (И3).
+
+    Порядок закрыт: сначала кандидат перечитывает свою конфигурацию, и
+    ТОЛЬКО после успешного перечитывания итоговый upstream публикуется.
+    Отказ перечитывания не оставляет прежний upstream и прежний публичный
+    контур изменёнными (И3/И5).
+    """
     upstream = Path(deploy['upstreamFile'])
     upstream.parent.mkdir(parents=True, exist_ok=True)
     values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
     body = render((RUNTIME / 'compose/upstream.caddy').read_text(), values)
+    reload_candidate(values)
     temp = upstream.with_name(upstream.name + '.new')
-    temp.write_text(body)
-    os.replace(temp, upstream)
-    # Caddy перечитывает опубликованный файл: без reload он продолжит отдавать
-    # прежний апстрим.
-    run(['docker', 'compose', '--project-name', deploy['project'],
-         '--file', str(Path(deploy['buildDir']) / 'compose.candidate.yml'),
-         'exec', '-T', 'caddy', 'caddy', 'reload', '--config', '/etc/caddy/Caddyfile'],
-        'PROMOTE_FAILED', timeout=300)
+    try:
+        temp.write_text(body)
+        os.replace(temp, upstream)
+    except OSError as error:
+        # Rename не состоялся — прежний upstream и прежний контур целы.
+        raise PhaseFailed('PROMOTE_FAILED') from error
 
 
-def discard(deploy):
-    """Кандидат снимается адресно; прежние image/БД/конфиг остаются (И3)."""
-    rendered = Path(deploy['buildDir']) / 'compose.candidate.yml'
+def reload_candidate(values):
+    """Перечитывание конфигурации кандидата: непринятая конфигурация или
+    недоступный контур отказывают до публикации (И3)."""
+    plan = Path(values['WEB_DIR']).parent / 'compose.candidate.yml'
+    run(['docker', 'compose', '--project-name', values['PROJECT'],
+         '--file', str(plan), 'exec', '-T', 'caddy', 'caddy', 'reload',
+         '--config', '/etc/caddy/Caddyfile'], 'PROMOTE_FAILED', timeout=300)
+
+
+def discard(deploy, target):
+    """Кандидат снимается адресно: только его проект, сеть, том и web (И3).
+
+    Имя проекта и план выведены из той же пары SHA, что и у кандидата, —
+    ресурсы действующего выпуска не трогаются.
+    """
+    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
+    rendered = Path(values['WEB_DIR']).parent / 'compose.candidate.yml'
     if not rendered.is_file():
         return
-    result = subprocess.run(['docker', 'compose', '--project-name', deploy['project'],
+    result = subprocess.run(['docker', 'compose', '--project-name', values['PROJECT'],
                              '--file', str(rendered), 'down', '--volumes',
                              '--remove-orphans'], capture_output=True, text=True, timeout=900)
     if result.returncode:
@@ -271,7 +377,7 @@ def main():
             image = deploy['image'] + ':' + target['back']
             stage(deploy, target, image)
         elif operation == 'ready':
-            ready(deploy)
+            ready(deploy, target)
         elif operation == 'login':
             browser(deploy, config, 'refusal', target)
         elif operation == 'home':
@@ -279,7 +385,7 @@ def main():
         elif operation == 'promote':
             promote(deploy, target)
         elif operation == 'discard':
-            discard(deploy)
+            discard(deploy, target)
         else:
             note('неизвестная операция: ' + str(operation))
             print(json.dumps({'version': 1, 'ok': False, 'reason': 'FORMAT_CHANGED',

@@ -1,8 +1,28 @@
 {
-	admin off
+	admin localhost:2019
 	auto_https off
 }
 
-# Публикуемый итоговый upstream лежит в общем каталоге: подмена файла
-# атомарным rename видна Caddy после reload (контракт 254, И3).
-import /etc/caddy/upstream/*.caddy
+# Кандидат ${IDENTITY} (back=${BACK_SHA} mob=${MOB_SHA}): web-export выбранного
+# мобильного SHA и его собственный API. Итоговый upstream публикуется в
+# адресат оператора отдельным файлом (compose/upstream.caddy) — кандидат
+# работает сам, не заимствуя чужую публикацию.
+#
+# admin localhost:2019 — локальный admin-API: без него `caddy reload`
+# (перечитывание конфигурации кандидата) невозможен; наружу не выставлен.
+:80 {
+	root * /srv/web
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle /v1/* {
+		reverse_proxy api:3000
+	}
+	handle /health/* {
+		reverse_proxy api:3000
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

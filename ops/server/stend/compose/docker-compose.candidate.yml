@@ -67,7 +67,6 @@ services:
     restart: "no"
     volumes:
       - ${CADDY_CONFIG}:/etc/caddy/Caddyfile:ro
-      - ${UPSTREAM_DIR}:/etc/caddy/upstream:ro
       - ${WEB_DIR}:/srv/web:ro
     ports:
       - "127.0.0.1:${PREVIEW_PORT}:80"

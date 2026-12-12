@@ -725,20 +725,46 @@ sudo bash ops/server/install.sh verify-start   # rc 0
 превью. Живой F0 (`127.0.0.1:18080`, юнит `stand-f0-tunnel`) и `expo-qr-go`
 не трогаются: у кандидата свои Compose-проект, сеть, том и порт.
 
+Идентичность кандидата — пара SHA (`back`+`mob`): `sha256` от неё даёт имя
+Compose-проекта, сети, тома, порт-слоты и каталоги кандидата. Поэтому
+выпуск следующий не занимает ресурсы действующего контура: сборка не
+затирает web предыдущего, `down --volumes` снимает только объём своего
+кандидата, а порты не совпадают с портами действующего выпуска. Порты
+кандидата лежат в собственных диапазонах (API `20000–29999`, превью
+`40000–49999`), слот выводится из той же пары SHA; порты станции в эти
+диапазоны попадать не должны — иначе развёртывание останавливается с
+`NEEDS_ENV`.
+
 Файлы (единый источник — `ops/server/stend/`, точка входа — `ops/server/user/stend-avto`):
 
 | файл | назначение |
 |---|---|
 | `ops/server/user/stend-avto` | точка входа: `bash ops/server/user/stend-avto reconcile --config ABS_JSON`. Наружу — одна закрытая строка: `SKIP` / `BUSY` / `BUILT` / `RED: <причина>` / `UNMEASURABLE: NEEDS_ENV` |
-| `ops/server/stend/stend_avto.py` | рантайм реконсиляции: fetch origin main → сверка принятой пары → журнал → фазы build→stage→ready→login→home→promote → публикация `preview.json` → продвижение `checkpoint.json` |
+| `ops/server/stend/stend_avto.py` | рантайм реконсиляции: fetch origin main → сверка принятой пары → журнал → резервирование записи checkpoint → фазы build→stage→ready→login→home→promote → публикация `preview.json` → продвижение `checkpoint.json` |
 | `ops/server/stend/protocol.schema.json` | грамматика config/response (побайтная копия канона фикстуры 254; второй словарь не заводится) |
 | `ops/server/stend/adapter/stend_adapter.py` | production adapter: настоящий Compose/browser/proxy (фикстурный adapter доказывает только границу внешнего эффекта) |
 | `ops/server/stend/adapter/deploy.schema.json` | грамматика приватного файла параметров развёртывания оператора |
-| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свой порт; PG18 + bootstrap + role-bootstrap + api + Caddy |
-| `ops/server/stend/compose/Caddyfile.candidate`, `compose/upstream.caddy` | proxy и публикуемый итоговый upstream (публикация — атомарный rename файла) |
+| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свои порты; PG18 + bootstrap + role-bootstrap + api + Caddy |
+| `ops/server/stend/compose/Caddyfile.candidate` | конфигурация Caddy кандидата: свой web-export и свой API (`admin localhost:2019` — локальный admin-API, нужен для `caddy reload`; наружу не выставлен) |
+| `ops/server/stend/compose/upstream.caddy` | публикуемый итоговый upstream: адрес опубликованного кандидата для станционного reverse-proxy (публикация — атомарный rename файла) |
 | `ops/server/stend/probe/login_home.cjs` | браузерное доказательство A01→A02→A05: анонимный отказ, отказ неверному паролю, вход с видимым `f0-w01` |
 | `ops/server/stend/stend-avto.service`, `stend-avto.timer` | юниты: oneshot-реконсиляция раз в 60 с (`OnUnitInactiveSec=60s`), старт — через 30 с после boot |
 | `ops/server/stend/config/stend.json.example`, `config/deploy.json.example` | образцы config'а реконсиляции и параметров развёртывания (без секретов) |
+
+Файл параметров развёртывания (приватный, `STEND_AVTO_DEPLOY`) описывает
+станцию: `apiUrl`/`previewUrl` и `apiPort`/`previewPort` — вход и порты
+станционного reverse-proxy (порт в URL должен совпадать с объявленным, и ни
+один порт станции не должен попадать в диапазоны слотов кандидата — иначе
+развёртывание останавливается с `NEEDS_ENV`). Кандидат публикуется на
+loopback станции и слушает собственные порт-слоты, поэтому его адрес —
+`http://127.0.0.1:<слот>`; браузерная проба идёт против кандидата (его
+превью и его API), и web-export запекает адрес API кандидата. Опубликованный
+upstream указывает front на порт превью опубликованного кандидата.
+
+`apiEnv` — остальные переменные окружения кандидатного backend (грамматика
+продукта: `ALLOWED_ORIGINS` — перечень точных origin через запятую). Adapter
+дописывает к ним `BASE_URL` кандидата и его origin в `ALLOWED_ORIGINS`: проба
+ходит с адреса превью кандидата, а не со станции.
 
 Адресаты (установка ОПТ-IN, без enable/start):
 
@@ -773,6 +799,22 @@ bash <репо>/ops/server/install.sh verify-stend-avto
   получает `BUSY` (rc 0) и не пишет ничего; после падения владельца замок
   не остаётся.
 
+Публикация (порядок закрыт):
+
+1. Запись `checkpoint.json` резервируется ДО любого эффекта кандидата:
+   временный путь записи тот же, что у самой публикации, — отказ записи
+   виден заранее, прежние `preview.json`/`checkpoint.json` остаются
+   побайтно прежними, попытка записывается как `RED: PROMOTE_FAILED`.
+2. Фазы `build→stage→ready→login→home→promote` идут по порядку; отказ любой
+   фазы — `RED: <ФАЗА>_FAILED` (или `UNMEASURABLE: NEEDS_ENV`), публикация
+   не двигается, кандидат снимается адресно.
+3. В фазе `promote` кандидат сначала перечитывает свою конфигурацию
+   (`caddy reload`) и ТОЛЬКО после успешного перечитывания итоговый
+   upstream публикуется атомарным rename: отказ перечитывания оставляет
+   прежний upstream и прежний публичный контур нетронутыми.
+4. `preview.json` и `checkpoint.json` пишутся «всё или ничего»: отказ записи
+   `checkpoint.json` возвращает прежние байты `preview.json`.
+
 Включение и выключение (оператор, после приёмки и согласования с
 консультантом):
 
@@ -789,7 +831,9 @@ systemctl --user disable --now stend-avto.timer  # выключить опрос
 `checkpoint.json` (при RED они не двигаются); чтобы вернуть прежние файлы
 рантайма, ставится предыдущая ревизия репо тем же `install.sh stend-avto`
 (сверка — `verify-stend-avto`). Кандидат снимается адресно (`docker compose
-down --volumes` в его проекте): прежние образ, БД и конфиг остаются.
+down --volumes` в его проекте и по его плану — оба выведены из пары SHA
+кандидата): прежние образ, БД, конфиг, порты и опубликованный upstream
+остаются.
 
 ## Обслуживание .git/config (снятие/возврат +i)
 

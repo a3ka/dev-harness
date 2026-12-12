@@ -11,13 +11,14 @@
 FORMAT_CHANGED (грамматика нарушена), фаза <PHASE>_FAILED.
 
 Порядок (И1–И5): fetch origin main обоих репо → сверка принятой пары с
-first-parent историей → append-only журнал изменений → фазы build→stage→
-ready→login→home→promote через доверенный adapter → атомарная публикация
-preview.json → продвижение checkpoint.json. Один межпроцессный flock на
-stateDir покрывает весь проход (И2); занятый — BUSY без чужих записей.
-Публикация и checkpoint двигаются ТОЛЬКО после зелёного promote; при любом
-RED/NEEDS_ENV пишется приватный attempt.json, preview остаётся побайтно
-прежним (И5).
+first-parent историей → append-only журнал изменений → резервирование записи
+checkpoint → фазы build→stage→ready→login→home→promote через доверенный
+adapter → атомарная публикация preview.json → продвижение checkpoint.json.
+Один межпроцессный flock на stateDir покрывает весь проход (И2); занятый —
+BUSY без чужих записей. Запись checkpoint резервируется до любого эффекта
+кандидата, публикация пишется «всё или ничего»: при любом RED/NEEDS_ENV
+пишется приватный attempt.json, а preview, checkpoint и прежний контур
+остаются побайтно прежними (И3/И5).
 """
 import datetime
 import fcntl
@@ -108,6 +109,35 @@ def save(path, data):
         os.unlink(temp)
         raise
     os.replace(temp, path)
+
+
+def read_bytes(path):
+    """Прежние байты приватного файла (None — файла нет)."""
+    try:
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def restore_bytes(path, data):
+    """Возврат прежних байтов атомарным rename — откат публикации (И3/И5)."""
+    if data is None:
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        return
+    temp = path.with_name(path.name + '.rollback')
+    try:
+        fd = os.open(temp, os.O_CREAT | os.O_TRUNC | os.O_WRONLY, 0o600)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+        os.replace(temp, path)
+    except OSError:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
 
 
 def write_attempt(state, target, rc, reason):
@@ -241,6 +271,16 @@ def reconcile_locked(config, config_path, state):
         except SourceFailed:
             write_attempt(state, target, 1, 'SOURCE_FAILED')
             return 1, 'SOURCE_FAILED'
+        try:
+            # Резервирование записи checkpoint ДО любого эффекта кандидата:
+            # временный путь тот же, что у save(checkpoint.json), — отказ
+            # записи виден до публикации, прежнее состояние остаётся
+            # побайтно прежним (И3/И5).
+            save(state / 'checkpoint.preflight', target)
+            (state / 'checkpoint.preflight').unlink()
+        except OSError:
+            write_attempt(state, target, 1, 'PROMOTE_FAILED')
+            return 1, 'PROMOTE_FAILED'
         candidate = None
         reason, rc = 'OK', 0
         for operation in PHASES:
@@ -272,11 +312,15 @@ def reconcile_locked(config, config_path, state):
             'apiUrl': config['apiUrl'],
             'login': {'email': config['email'], 'credentialRef': config['credentialRef']},
         }
+        previous = read_bytes(state / 'preview.json')
         try:
             # Публикация — только после зелёного promote (И5); preview атомарный.
             save(state / 'preview.json', publication)
             save(state / 'checkpoint.json', target)
         except OSError:
+            # Всё или ничего: отказ записи checkpoint возвращает прежние байты
+            # preview — прежнее состояние остаётся согласованным (И3/И5).
+            restore_bytes(state / 'preview.json', previous)
             write_attempt(state, target, 1, 'PROMOTE_FAILED')
             return 1, 'PROMOTE_FAILED'
         write_attempt(state, target, 0, 'OK')

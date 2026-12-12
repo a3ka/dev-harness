@@ -1,13 +1,10 @@
-# Итоговый upstream кандидата: этот файл публикуется атомарным rename в
-# адресат оператора (контракт 254, И3). Статику отдаёт web-export мобильного
-# выбранного SHA, /api — кандидатный backend.
-:80 {
-	root * /srv/web
-	handle /api/* {
-		reverse_proxy api:3000
-	}
-	handle {
-		try_files {path} /index.html
-		file_server
-	}
-}
+# Итоговый upstream кандидата STEND-AVTO (контракт 254, И3/И5).
+# identity=${IDENTITY} back=${BACK_SHA} mob=${MOB_SHA}
+# порты кандидата: api=${API_PORT} preview=${PREVIEW_PORT}
+#
+# Этот файл публикуется атомарным rename в адресат оператора (upstreamFile
+# файла параметров) — станционный reverse-proxy импортирует его внутрь
+# своего сайта и отдаёт опубликованный выпуск. Публикация происходит
+# только после успешного перечитывания конфигурации кандидата: при отказе
+# прежний upstream остаётся побайтно прежним.
+reverse_proxy 127.0.0.1:${PREVIEW_PORT}
