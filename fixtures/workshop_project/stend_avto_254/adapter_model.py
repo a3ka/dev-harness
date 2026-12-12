@@ -31,13 +31,22 @@ def compose_values(deploy, target, image):
     identity = hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
     slot = int(identity[:8], 16) % 20000
     project = deploy['project'] + '-' + identity
-    return {'PROJECT': project, 'NETWORK': project + '-net', 'VOLUME': project + '-pgdata',
+    return {'IDENTITY': identity, 'PROJECT': project, 'NETWORK': project + '-net', 'VOLUME': project + '-pgdata',
             'API_PORT': 20000 + slot, 'PREVIEW_PORT': 40000 + slot,
             'WEB_DIR': str(Path(deploy['buildDir']) / identity / 'web'), 'IMAGE': image}
 
 
+def check_published_slot(deploy, values):
+    for line in Path(deploy['upstreamFile']).read_text().splitlines():
+        if line.startswith('# identity='):
+            published = line.removeprefix('# identity=').split(' ')[0]
+            if published != values['IDENTITY'] and int(published[:8], 16) % 20000 == int(values['IDENTITY'][:8], 16) % 20000:
+                raise PhaseFailed('STAGE_FAILED')
+
+
 def stage(deploy, target, image):
     values = compose_values(deploy, target, image)
+    check_published_slot(deploy, values)
     folder = Path(values['WEB_DIR']).parent
     folder.mkdir(parents=True, exist_ok=True)
     plan = folder / 'compose.candidate.yml'

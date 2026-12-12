@@ -1,8 +1,10 @@
+#!/usr/bin/env python3
 """254 adversary regressions at persistence and adapter external-command seams.
 
 All external commands are intercepted; no Docker, browser or network is invoked.
 Expectations and previous bytes are captured before invoking the subject.
 """
+import hashlib
 import importlib.util
 import inspect
 import json
@@ -24,9 +26,12 @@ CASES = tuple(WRITE_FAILURES) + (
     'publication-success', 'preview-write-failed', 'preview-write-success',
     'adapter-reload-failed', 'adapter-promote-success', 'candidate-identity',
     'candidate-repeat', 'candidate-discard', 'candidate-slot-collision',
-    'station-ports-mismatch', 'station-ports-match')
+    'station-ports-mismatch', 'station-ports-match',
+    'published-slot-collision', 'published-slot-repeat')
 # Mutation, distinguishing input, green neighbour, exact source edit.
 ADAPTER_MUTATIONS = {
+    'adapter-no-slot-check': ('published-slot-collision', 'published-slot-repeat',
+                              '    check_published_slot(deploy, values)', '    pass'),
     'reload-no-rollback': ('adapter-reload-failed', 'adapter-promote-success',
                          '        temp.write_bytes(before)\n        os.replace(temp, upstream)', '        pass'),
     'fixed-candidate': ('candidate-identity', 'candidate-repeat',
@@ -145,6 +150,46 @@ def judge(command, name, base, adapter_path=None):
                   'previewPort': 1235, 'buildDir': str(folder / 'build'),
                   'upstreamFile': str(upstream), 'pgUser': 'u', 'pgDb': 'd',
                   'pgPassword': 'synthetic-only', 'apiEnv': {}}
+        if name.startswith('published-slot-'):
+            # Independent standard SHA256 calculation finds two conforming pairs;
+            # never ask the subject to supply its own expected collision.
+            seen = {}
+            for index in range(1000):
+                target = {'back': format(index, '040x'), 'mob': 'b' * 40}
+                identity = hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
+                slot = int(identity[:8], 16) % 20000
+                if slot in seen:
+                    old_target, old_identity = seen[slot]
+                    break
+                seen[slot] = (target, identity)
+            else:
+                raise RuntimeError('FIXTURE_COLLISION_NOT_FOUND')
+            if name == 'published-slot-repeat':
+                target = old_target
+            previous = ('# identity=' + old_identity + ' project=synthetic-active\n'
+                        'reverse_proxy 127.0.0.1:10101\n').encode()
+            upstream.write_bytes(previous)
+            calls = []
+            def stage_runner(argv, *args, **kwargs):
+                calls.append(list(argv))
+                return subprocess.CompletedProcess(argv, 0, '', '')
+            refused = False
+            with patch.object(module, 'run', stage_runner):
+                try:
+                    module.stage(deploy, target, 'synthetic:slot')
+                except module.PhaseFailed as error:
+                    refused = error.reason == 'STAGE_FAILED'
+            errors = []
+            if name == 'published-slot-collision':
+                if not refused:
+                    errors.append('PUBLISHED_SLOT_COLLISION_ACCEPTED')
+                if calls:
+                    errors.append('COMPOSE_BEFORE_SLOT_REFUSAL')
+            elif refused or not any('up' in call for call in calls):
+                errors.append('PUBLISHED_SLOT_REPEAT_REJECTED')
+            if upstream.read_bytes() != previous:
+                errors.append('PUBLISHED_SLOT_UPSTREAM_CHANGED')
+            return errors
         if name.startswith('station-ports-'):
             errors = []
             for explicit in (False, True):
@@ -257,3 +302,41 @@ def judge(command, name, base, adapter_path=None):
         if upstream.read_bytes() != before:
             errors.append('DISCARD_CHANGED_UPSTREAM')
         return errors
+
+
+def slot_mutant_check(repo, base):
+    """Apply the reviewer's production mutation in memory, never edit ops/."""
+    command = ['bash', str(repo / 'ops/server/user/stend-avto')]
+    adapter = repo / 'ops/server/stend/adapter/stend_adapter.py'
+    case, neighbour, before, after = ADAPTER_MUTATIONS['adapter-no-slot-check']
+    original = adapter.read_text()
+    if original.count(before) != 1:
+        raise RuntimeError('PRODUCTION_SLOT_MUTATION_ANCHOR')
+    with tempfile.TemporaryDirectory(prefix='slotmutant254-', dir=base) as temp:
+        mutant = Path(temp) / 'adapter-no-slot-check.py'
+        mutant.write_text(original.replace(before, after))
+        # Preserve the adapter's real template location for stage().
+        template = load_module(adapter)
+        actual_load = load_module
+        def relocated_load(path):
+            module = actual_load(path)
+            if Path(path) == mutant:
+                for key in ('RUNTIME', 'COMPOSE_SOURCE', 'CADDY_SOURCE'):
+                    setattr(module, key, getattr(template, key))
+            return module
+        honest = judge(command, case, base)
+        with patch(__name__ + '.load_module', relocated_load):
+            red = judge(command, case, base, adapter_path=mutant)
+            green = judge(command, neighbour, base, adapter_path=mutant)
+        print('PRODUCTION_STAB adapter-no-slot-check CASE', case,
+              'HONEST_CONTROL', not honest, 'NAMED_RED', bool(red),
+              'HONEST_NEIGHBOR', not green, 'ERRORS', ','.join(red),
+              'NEIGHBOR_ERRORS', ','.join(green))
+        return int(bool(honest) or not red or bool(green))
+
+
+if __name__ == '__main__':
+    import os
+    import sys
+    raise SystemExit(slot_mutant_check(Path(sys.argv[1]).resolve(),
+                                      Path(os.environ['TMPDIR'])))
