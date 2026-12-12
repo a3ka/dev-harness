@@ -100,6 +100,9 @@ B = `bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh`. Н-39
 
 Свежесть done, имена/грамматика СУД новых вердиктов, фазовая модель, достаточность доказательств судей — прежние предметы (224/231/213); конечная батарея не доказывает все значения: валидный контрпример = конформный Git-мир/реестр с инвариантностью к значениям и наблюдаемым расхождением; сломанный мир/инструмент — не дефект продукта. Историческая истинность call-записи (что метка «узкий №4» действительно была вызовом 4) судится штатным review записи и reviewer, не расширенным regex СУД.
 
+ПОТРЕБИТЕЛЬ scripts/check_spec_ready.sh: bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md
+замер: `cat scripts/consumers.d/*.tsv | wc -l` = 6 census scripts/consumers.d/*.tsv
+
 ## Зоны и проводка
 
 ЗОНА architect: contracts/247-done-nechislovye-metki-vyzova.md fixtures/workshop_project/done_metki_247/
