@@ -9,14 +9,14 @@
 
 Каталог: 24 клетки, 9 стабов, 10 связей; генератор даёт NOSITELI 11 STABY 9 SVJAZI 10. Честный CONTROL один раз целиком перед циклом связей (24 клетки), не перед каждым предъявлением. Синтаксис: SINTAKSIS 12 SHELLCHECK 2. Счётчики проверяются --catalog, source.json и отдельным census каталогов.
 
-Production без механизма: красными ровно hit-review, hit-adversary, hotfix-kept-adversary; duplicate-key-registry зелёная (production уже отказывает нечисловой метке). Модель: все зелёные; стабы: живых нет. Сырые результаты — evidence.txt.
+До реализации (исторический результат): production без механизма — rc 1, красными ровно hit-review, hit-adversary, hotfix-kept-adversary; duplicate-key-registry зелёная (production уже отказывает нечисловой метке). Модель: все зелёные; стабы: живых нет. Сырые результаты — evidence.txt. После реализации дверь Repo-after-implementation ниже требует rc 0 без изменения клеток и стабов.
 
 ## Двери
 
 - Catalog · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --catalog · 0 · 0
 - Model · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs · 0 · 0
-- Repo · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --repo . · 1 · 1
+- Repo-after-implementation · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --repo . · 0 · 0
 - Sintaksis · bash fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --sintaksis · 0 · 0
 - Context · fixtures/workshop_project/done_metki_247/context.py --snapshot · 0 · 0
 - Consumer · bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md · 0 · 0
@@ -83,3 +83,5 @@ refs был включён в постоянную сдаточную дверь
 тегов относительно origin (`missing-remote` — отдельный отказ до листа).
 Отсутствие frozen-тегов проверяется напрямую командой Context; полный `pre_critic`
 проверяется в отдельном чистом клоне с полным реестром, без ослабления гейта.
+
+Наблюдение процесса для main-журнала (без номера): лист сохранял ожидаемый rc 1 production после реализации, и честный rc 0 блокировал сдачу. Источник — task-247-arch-sdacha.md и ряд Repo; класс — переход состояния приёмки. Закрыто явным Repo-after-implementation rc 0 с сохранением прежней красноты как истории, без ослабления клеток/стабов. Запись А-NNN — только в main, не в этой ветке.
