@@ -110,6 +110,63 @@ _json_one_object() {
   return 1
 }
 
+# ── 247: РЕЕСТР ИСТОРИЧЕСКИХ НЕЧИСЛОВЫХ МЕТОК ВЫЗОВА (m4510) ──────────────────
+# Источник — ОПУБЛИКОВАННЫЙ origin/main УСТАНОВКИ (корень git -C SELF_DIR):
+# НЕ рабочее дерево установки, НЕ индекс, НЕ HEAD/дерево/env проверяемого ROOT.
+# Запись реестра публикуется штатным review (232 И1) — автор проверяемого
+# вердикта её себе не выписывает. Реестр — СУЩЕСТВУЮЩИЙ
+# registry/karta-exceptions.json контракта 232, тот же формат записей; done
+# читает из записи ТОЛЬКО поля blob и call (map — груз карты 193, к done
+# отношения не имеет, поэтому запись 247 несёт map без карты).
+#
+# Любая неудача — нет origin/main, не читается, битый JSON, повтор ключа JSON,
+# дубль blob, не прошла схема — исключений нет ВООБЩЕ: fail-closed к прежнему
+# отказу done: VERDICT_ROUND_CONFLICT. Числовые метки реестр не читают вовсе.
+_registry_loaded=0
+_registry_rows=''
+_load_registry() {
+  [ "$_registry_loaded" -eq 0 ] || return 0
+  _registry_loaded=1
+  local __root='' __commit='' __file='' __schema='' __json='' __dups=''
+  __root="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || return 0
+  [ -n "$__root" ] || return 0
+  # Реестр и схема читаются из ОДНОГО опубликованного ref: origin/main
+  # разрешается в commit один раз — движущийся ref не разводит два файла.
+  __commit="$(git -C "$__root" rev-parse --verify 'origin/main^{commit}' 2>/dev/null)" || return 0
+  [ -n "$__commit" ] || return 0
+  _new_done_tmp || return 0
+  __file="$_DONE_TMP_LAST"
+  _new_done_tmp || return 0
+  __schema="$_DONE_TMP_LAST"
+  git -C "$__root" show "$__commit:registry/karta-exceptions.json" > "$__file" 2>/dev/null || return 0
+  git -C "$__root" show "$__commit:registry/karta-exceptions.schema.json" > "$__schema" 2>/dev/null || return 0
+  # ЦЕЛИКОМ до любого использования: ровно один JSON-документ-объект (канон
+  # jq -s двери), ни одного повтора JSON-ключа (json и jq повторов не видят —
+  # последний ключ молча побеждает), схема через validate_std json с пинами
+  # установки, дубль blob — реестр непригоден целиком.
+  _json_one_object __json "$__file" || return 0
+  python3 -B - "$__file" <<'PY_247_REGISTRY_KEYS' >/dev/null 2>&1 || return 0
+import json
+import sys
+
+
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate registry key")
+    return obj
+
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    json.load(stream, object_pairs_hook=unique)
+PY_247_REGISTRY_KEYS
+  VALIDATE_STD_PINS="$__root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$__schema" "$__file" >/dev/null 2>&1 || return 0
+  _registry_rows="$(jq -r '.exceptions[] | [.blob, .call] | @tsv' <<< "$__json" 2>/dev/null)" || { _registry_rows=''; return 0; }
+  __dups="$(printf '%s\n' "$_registry_rows" | awk -F'\t' 'seen[$1]++ {d=1} END {print d+0}')"
+  [ "$__dups" -eq 0 ] || _registry_rows=''
+  return 0
+}
+
 # ── 224: ВЫБОР СВЕЖЕГО ВЕРДИКТА ПО КРУГУ (числовой порядок) ───────────────────
 # Свежесть вердикта задаёт числовой ключ круга (поколение, вызов), а НЕ предок
 # коммита: параллельные носители одного круга несравнимы по ancestry, но
@@ -226,8 +283,34 @@ _select_round_verdict() {
             token="${token#SANKCIJA }"
             token="${token%% *}"
             [ -z "$call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
-            [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]] \
-              || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+            if ! [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]]; then
+              # 247: историческая нечисловая метка вызова получает номер ТОЛЬКО
+              # из записи опубликованного реестра 232 по ТОЧНОМУ полному
+              # Git-blob носителя на HEAD (путь в ключ не входит). Запись
+              # обязана назвать call, равный номеру вызова в имени носителя, —
+              # эту сверку делают прежние проверки ниже (legacy/explicit против
+              # declared), без ослабления. Формы, вызова в имени НЕ объявляющие
+              # (plain, numbered), исключением не покрываются (224/3 И4,
+              # 231/2 И4). Нет записи, битый/неполный реестр, нет origin/main,
+              # нет точного совпадения blob — прежний отказ.
+              if { [ "$explicit" -ne 1 ] && [ "$legacy" -ne 1 ]; } \
+                 || [ -z "$declared" ]; then
+                die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+              fi
+              _load_registry
+              _reg_call=''
+              if [ -n "$_registry_rows" ]; then
+                _reg_blob="$(git -C "$ROOT" rev-parse --verify --quiet "HEAD:$f" 2>/dev/null || true)"
+                if [ -n "$_reg_blob" ] \
+                   && [ "$(git -C "$ROOT" cat-file -t "$_reg_blob" 2>/dev/null)" = blob ]; then
+                  _reg_call="$(printf '%s\n' "$_registry_rows" | awk -F'\t' -v b="$_reg_blob" '$1 == b {print $2; exit}')"
+                fi
+              fi
+              [ -n "$_reg_call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+              token="$_reg_call"
+              [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]] \
+                || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+            fi
             call="${BASH_REMATCH[1]}" denominator="${BASH_REMATCH[3]}"
             [ "${#call}" -le 9 ] && [ "${#denominator}" -le 9 ] \
               || die "done: VERDICT_ROUND_CONFLICT: $role: $f"

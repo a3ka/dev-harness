@@ -27,6 +27,62 @@
       "author": "architect",
       "date": "2026-11-26",
       "owner_ref": "R-0168"
+    },
+    {
+      "blob": "fef5f95f278687003e320f01fe9e92940e140592",
+      "call": "3",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-3",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "d5a5b26d8760dc06abc4c97dcee80933bf462ed3",
+      "call": "4",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-4",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "57219b925e2667ad01416ee97a1480f3348a55e1",
+      "call": "5",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-5",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "03e467c0364502f3d26f131f77cde157a8f4bd11",
+      "call": "6",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-6",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "f58bdcdac335b715649ac3c2bc5ba155ebeeacc7",
+      "call": "7",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-7",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "76f930071b2b4882265abf103b3d34182b516c84",
+      "call": "8",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-8",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
+    },
+    {
+      "blob": "0e00d63969e06046fbdb4ea805204d0fcfde5a11",
+      "call": "9",
+      "reason": "Миграция stable/16 (R-0843) из config/done_call_blobs.tsv в реестр 232: Complior-back 231 adversary impl-9",
+      "author": "implementer",
+      "date": "2026-12-12",
+      "owner_ref": "R-0843"
     }
   ]
 }
