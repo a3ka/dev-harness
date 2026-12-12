@@ -1,0 +1,30 @@
+accept
+OBJECT=df44d45bf5bed391490b5d191a891e94a6b85549
+СУД: repo=dev-harness; предмет=248; фаза=реализация v2 (scoped); роль=adversary; вызов=2; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; сессия=Adversary248b; SHA=df44d45bf5bed391490b5d191a891e94a6b85549; предыдущий=Adv248a accept (6af267a1371d41ef4b115103fa1d54385a324a81)
+
+## Область и порядок
+
+Суд адресного переноса, не повтор полного исследования неизменённого production. Основание повтора — добавленные строки ПОТРЕБИТЕЛЬ/census и лист сдачи, новый OBJECT обязателен для пары судов. SourceCanon не объявлен; модель 188 не объявлена. По контракту 248 ни одна строка НЕ ЗАЩИЩАЕТ не назначает ловцом adversary. Блокирующих воспроизведённых нарушений в этой области не найдено. `judges.policy` станции: testFinding=residual. Автор изменённого предмета — architect/implementer, не этот судья. `bash scripts/pre_judge.sh setup --repo "$PWD" --object df44d45bf5bed391490b5d191a891e94a6b85549 --subject 248 --role adversary` → rc 0, HEAD/ветка совпали; `bash scripts/models_actual.sh --tsv --bind --session Adversary248b` → rc 0, два разрешённых следа adversary/openai-codex/gpt-6.1-terra на OBJECT.
+
+Прогоны последовательно; окружение env-i: PATH, HOME=$PWD/tmp/h, TMPDIR=$PWD/tmp/t, LANG=C.UTF-8, PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. B = `bash fixtures/workshop_project/done_perenos_248/red_done_perenos_248.sh`.
+
+## Проверки 1–4
+
+| Проверка и команда | rc и наблюдение |
+|---|---|
+| 1. `git diff 6af267a1371d41ef4b115103fa1d54385a324a81 df44d45bf5bed391490b5d191a891e94a6b85549 -- scripts/done_contract.sh config/done_object_transfer.json config/done_object_transfer.schema.json scripts/check_consumers.sh` | 0, пусто: production не менялся. По путям контракта/фикстуры diff — две служебные строки ПОТРЕБИТЕЛЬ и census в контракте и три замены в SDACHA: исторический до-ленда rc 1 отделён от ProductionAfter rc 0. Инварианты и красная грамматика не изменены. |
+| 1. `git diff --exit-code 'frozen/contracts/248/2^{commit}' df44d45bf5bed391490b5d191a891e94a6b85549 -- contracts/248-done-perenos-obekta-sudej.md` | 0, пусто: объект контракта равен замороженному тексту v2. |
+| 2. `B --repo .`; `B --model` | каждый rc 0, CELLS 43 FAILURES 0 RED_CELLS; честный hit — RAW_RC 0, точная строка переноса, annotated tag на исходном HEAD; same-object и same-object-broken-registry RAW_RC 0 без сообщения. |
+| 2. `B --stabs` | rc 0: STABS 17 LINKS 20 ZHIVYH 0. Полный честный CONTROL зелёный, каждая связь NAMED_RED True и HONEST_NEIGHBOR True. В частности from-ignored/wrong-from, to-ignored/wrong-to, worktree/installation-worktree, duplicate-allowed/duplicate-target и last-key-wins/duplicate-json-key красные с RC,TRANSFER_DIAGNOSIS,TAG_ON_REFUSAL, сосед same-object зелёный. Отсутствующий механизм absent/hit красный, а не фиктивный успех. |
+| 2. `B --catalog`; `B --sintaksis`; `python3 -B fixtures/workshop_project/done_perenos_248/context.py` | каждый rc 0: CELLS 43 STABS 17 LINKS 20; SINTAKSIS 18 SELF_APPLICATION_GREEN; FROZEN 223 SOURCES 135 INTERSECTIONS 331 MISSING 0 EXTRA 0. |
+| 2. `bash scripts/check_consumers.sh . contracts/248-done-perenos-obekta-sudej.md` | rc 0; предупреждение: живой origin/main недоступен, поэтому судится вся история после заморозки без вычета поставок, а не удостоверенное окно принятой истории. |
+| 2. `bash scripts/check_spec_ready.sh . contracts/248-done-perenos-obekta-sudej.md`; `bash scripts/check_provodka.sh --grammar . contracts/248-done-perenos-obekta-sudej.md`; `bash scripts/check_threat_model.sh . contracts/248-done-perenos-obekta-sudej.md` | каждый rc 0; соответственно OK, пустой вывод, валидная модель угроз 3/3 буллета. |
+| 2. `bash scripts/check_sdacha.sh . contracts/248-done-perenos-obekta-sudej.md --run` | rc 0, `СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)`. |
+| 3. `B --repo .` — адресные клетки реестра и источника | same-text-new-blob, wrong-from, wrong-to, duplicate-target, duplicate-json-key, installation-head, installation-worktree, no-record и absent-registry — каждая GREEN RAW_RC 1: проверены полная прежняя строка «требуется тот же объект», пустой stdout, отсутствие тега и неизменность HEAD; hit — GREEN RAW_RC 0. Это повтор опасных атак на текущем OBJECT, а не только проверка текста. |
+| 4. `git diff --name-only 6af267a1371d41ef4b115103fa1d54385a324a81 df44d45bf5bed391490b5d191a891e94a6b85549 -- scripts/done_contract.sh config/done_object_transfer.json config/done_object_transfer.schema.json scripts/check_consumers.sh fixtures/workshop_project/done_perenos_248 contracts/248-done-perenos-obekta-sudej.md registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml` | rc 0: contracts/248-done-perenos-obekta-sudej.md, fixtures/workshop_project/done_perenos_248/SDACHA.md, registry/ci-steps.tsv, registry/ci-zamery.tsv, .github/workflows/ci.yml — все в соответствующих зонах frozen/248/2; остальные изменения диапазона не объявляются предметом суда. |
+
+## Находки и границы
+
+БЛОК: нет. СОВЕТ/остаток architect из первого вызова сохранён: конструктор батареи создаёт только рисковый класс; там показана адресная зелёная клетка `hit` на мутации расширения риска до обычного класса, при ошибочном переносе в отдельном обычном мире. Это замечание к проверке при честном production, не новый доказанный дефект production; по testFinding=residual — остаток, ловец architect. Полной батареи против этой мутации первый судья не запускал; в текущем scoped вызове она заново не исполнялась.
+
+Не проверялись отдельно пустой owner_ref (проверены короткий и с newline), отсутствие инструмента на стадии переноса, индекс установки, отдельные старые регрессы 201/224/231, а также подлинность слова владельца и живой done 244. Не заявляется полное доказательство всех входов или содержимое других контрактов. Подмена PATH/установки — доверенная граница контракта. Локальный origin/main был недоступен потребительской проверке; её консервативное окно и rc приведены выше.
