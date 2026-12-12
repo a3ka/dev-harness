@@ -25,6 +25,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -854,13 +855,18 @@ MUTATIONS = {
     'stub_first_tier': ("name = roles.get('critic') if isinstance(roles, dict) else None",
                         "name = next(iter(registry.get('tiers', {}))) if isinstance(registry.get('tiers'), dict) else None",
                         'registry_terra'),
+    # Молчаливый fallback вместо именованного отказа: назначение неразрешимо →
+    # дверь продолжает с чужой моделью. Подстановка — ГЛМ, но НЕ та строка,
+    # которой в мире помечен факт суда: иначе мутант дошёл бы до гейта трассы
+    # и умер бы инфраструктурным rc 2, а различался бы только кодом возврата,
+    # а не предметным исходом (К-08).
     'stub_silent_glm_fallback': (
         "    critic_model = assigned_critic_model()\n"
         "    if critic_model is None:\n"
         "        return fail('CRITIC_MODEL_UNRESOLVED')",
         "    critic_model = assigned_critic_model()\n"
         "    if critic_model is None:\n"
-        "    critic_model = 'zai/glm-5.3'", 'registry_missing'),
+        "        critic_model = 'zai/glm-4.6'", 'registry_missing'),
     # стабы ослабления сравнения — каждый к входу, где его дефект наблюдаем
     # (Н-39): образец — мутации UM-1/UM-2/UM-3 вердикта Crit186V2
     'stub_fallback_tolerated': (
@@ -897,8 +903,8 @@ MUTATIONS = {
         'accept_fact_padded_tail_space'),
     'stub_nfkc': (
         "if fields['модель-факт'] != critic_model:",
-        "__import__('unicodedata').normalize('NFKC', fields['модель-факт']) != "
-        "__import__('unicodedata').normalize('NFKC', critic_model)",
+        "if __import__('unicodedata').normalize('NFKC', fields['модель-факт']) != "
+        "__import__('unicodedata').normalize('NFKC', critic_model):",
         'accept_fact_fullwidth'),
     'stub_bare_equiv': (
         "if fields['модель-факт'] != critic_model:",
@@ -1018,6 +1024,47 @@ def control_source():
     return text[:start] + CONTROL_ACTORS_252 + text[end:]
 
 
+def subject_outcome(result, merged):
+    """Предметный исход прогона: слияние (с его argv) либо именованный отказ.
+
+    Инфраструктурный сбой (rc 2) и необработанное исключение предметным
+    исходом НЕ являются: у них нет ни слияния, ни именованного отказа. Стаб,
+    пойманный только потому, что он упал с rc 1, — не пойман (К-08).
+    """
+    if merged is not None:
+        return ('MERGE', tuple(merged))
+    for line in result.stdout.splitlines():
+        token = line.strip()
+        if re.fullmatch(r'[A-Z][A-Z0-9_]*', token):
+            return ('REFUSE', token)
+    return None
+
+
+def run_once(source, case, text, door=False):
+    """Один прогон двери или контроля в свежем мире: (ok, result, merged)."""
+    with tempfile.TemporaryDirectory(prefix='arch-door-186-') as directory:
+        tmp = Path(directory)
+        project, env, extra = world(tmp, case, source)
+        if door:
+            control = write(tmp / 'harness' / 'scripts', 'merge_architecture_pr.sh', text)
+        else:
+            control = write(tmp / 'harness', 'control.py', text)
+        if case == 'symlink_foreign_registry':
+            # Н-2 (Adv186Impl): дверь зовётся по СИМЛИНКУ из чужого дерева —
+            # стаб читает реестр, соседний со ССЫЛКОЙ; честная дверь
+            # канонизирует путь скрипта и читает реестр своего дерева.
+            link_name = ('control.py' if control.suffix == '.py'
+                         else 'scripts/merge_architecture_pr.sh')
+            link = tmp / 'other' / link_name
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(control)
+            control = link
+        ok, result = check(project, env, control, case, extra)
+        log = Path(env['TOY_MERGE_LOG'])
+        merged = json.loads(log.read_text()) if log.exists() else None
+        return ok, result, merged
+
+
 def check(root, env, script, case, extra):
     prefix = ['python3', str(script)] if script.suffix == '.py' else ['bash', str(script)]
     result = call(prefix + [str(root), '42'] + list(extra), root, env)
@@ -1053,52 +1100,63 @@ def main():
     failed = False
     jobs = [(name, case, old, new) for name, (old, new, case) in MUTATIONS.items()] if args.stabs else [
         (case, case, None, None) for case in CASES]
+    honest = {}
     for name, case, old, new in jobs:
-        with tempfile.TemporaryDirectory(prefix='arch-door-186-') as directory:
-            tmp = Path(directory)
-            project, env, extra = world(tmp, case, source)
-            if args.model or args.stabs:
-                # v+1: контроль исполняется из изолированной install-копии
-                # tmp/harness/control.py, чтобы назначение critic читалось из
-                # toy-реестра tmp/harness/config/agent_models.json, а не из
-                # живого дерева харнесса.
-                original = control_source()
-                if args.stabs:
-                    if original.count(old) != 1:
-                        raise RuntimeError('non-unique mutant anchor: ' + name)
-                    original = original.replace(old, new)
-                    if name == 'skip_baseline':
-                        fallback = "if status['baselineStatus'] != 'PASS' or status['contractReadiness']['incompatibleContracts']:"
-                        if original.count(fallback) != 1:
-                            raise RuntimeError('missing baseline fallback mutant anchor')
-                        original = original.replace(fallback, 'if False:')
-                control = write(tmp / 'harness', 'control.py', original)
-            else:
-                door = source / 'scripts/merge_architecture_pr.sh'
-                if not door.is_file():
-                    print(f'186 door {name} KRASNO: merge door missing')
-                    failed = True
-                    continue
-                # Субъект тоже из изолированной install-копии tmp/harness/scripts/,
-                # реестр — тот же toy tmp/harness/config/agent_models.json.
-                control = write(tmp / 'harness' / 'scripts', 'merge_architecture_pr.sh',
-                                door.read_text(encoding='utf-8'))
-            if case == 'symlink_foreign_registry':
-                # Н-2 (Adv186Impl): дверь зовётся по СИМЛИНКУ из чужого
-                # дерева — стаб читает реестр, соседний со ССЫЛКОЙ; честная
-                # дверь канонизирует путь скрипта и читает реестр своего дерева
-                link_name = ('control.py' if control.suffix == '.py'
-                             else 'scripts/merge_architecture_pr.sh')
-                link = tmp / 'other' / link_name
-                link.parent.mkdir(parents=True, exist_ok=True)
-                link.symlink_to(control)
-                control = link
-            ok, result = check(project, env, control, case, extra)
-            if args.stabs:
-                ok = not ok and result.returncode != 2
-            label = ('caught' if ok else 'ZHIV') if args.stabs else ('ok' if ok else 'KRASNO')
-            print(f'186 door {name} {label}: rc={result.returncode} output={result.stdout.strip()} {result.stderr.strip()}')
-            failed |= not ok
+        if args.stabs:
+            # v+1: контроль исполняется из изолированной install-копии
+            # tmp/harness/control.py, чтобы назначение critic читалось из
+            # toy-реестра tmp/harness/config/agent_models.json, а не из
+            # живого дерева харнесса.
+            original = control_source()
+            if original.count(old) != 1:
+                raise RuntimeError('non-unique mutant anchor: ' + name)
+            original = original.replace(old, new)
+            if name == 'skip_baseline':
+                fallback = "if status['baselineStatus'] != 'PASS' or status['contractReadiness']['incompatibleContracts']:"
+                if original.count(fallback) != 1:
+                    raise RuntimeError('missing baseline fallback mutant anchor')
+                original = original.replace(fallback, 'if False:')
+            # Стаб обязан БЫТЬ исполняемым: синтаксическая поломка — не
+            # предметное различение, а сломанный стаб (К-08). Компиляция
+            # мутанта — ДО исполнения; упавший стаб честно помечается BROKEN
+            # и пойманным НЕ считается.
+            try:
+                compile(original, 'control.py', 'exec')
+            except SyntaxError as error:
+                print(f'186 door {name} BROKEN: мутант не компилируется: {error}')
+                failed = True
+                continue
+            ok, result, merged = run_once(source, case, original)
+            mutant = subject_outcome(result, merged)
+            if case not in honest:
+                _, honest_result, honest_merged = run_once(source, case, control_source())
+                honest[case] = subject_outcome(honest_result, honest_merged)
+            # Пойман — ПРЕДМЕТНОЕ различение: исход мутанта отличается от
+            # исхода честного контроля на той же клетке, и исход мутанта —
+            # слияние либо именованный отказ (не traceback и не rc 2).
+            caught = (not ok and result.returncode != 2 and mutant is not None
+                      and mutant != honest[case])
+            print(f'186 door {name} {"caught" if caught else "ZHIV"}: rc={result.returncode} '
+                  f'output={result.stdout.strip()} {result.stderr.strip()}')
+            failed |= not caught
+            continue
+        if args.model:
+            text = control_source()
+            door = False
+        else:
+            door_script = source / 'scripts/merge_architecture_pr.sh'
+            if not door_script.is_file():
+                print(f'186 door {name} KRASNO: merge door missing')
+                failed = True
+                continue
+            # Субъект тоже из изолированной install-копии tmp/harness/scripts/,
+            # реестр — тот же toy tmp/harness/config/agent_models.json.
+            text = door_script.read_text(encoding='utf-8')
+            door = True
+        ok, result, merged = run_once(source, case, text, door=door)
+        label = 'ok' if ok else 'KRASNO'
+        print(f'186 door {name} {label}: rc={result.returncode} output={result.stdout.strip()} {result.stderr.strip()}')
+        failed |= not ok
     return int(failed)
 
 

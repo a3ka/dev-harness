@@ -11,6 +11,11 @@
 #     --author-session <id> --critic-session <id> --merger-session <id>
 #
 # Порядок (каждый шаг — именованный отказ БЕЗ слияния):
+#   0. грамматика вызова (номер PR, флаги по одному и в указанном порядке,
+#      sha40, канонический путь вердикта, session-id) проверяется ДО любого
+#      обращения к GitHub: неконформный аргумент — EVIDENCE_ARGUMENT_INVALID
+#      (rc 1) независимо от живости gh и сети; отсутствие инструмента —
+#      инфраструктурный сбой (rc 2), а не предметный отказ;
 #   1. заголовок PR несёт РОВНО ОДИН COMPLIOR-<NNN>: грамматика регистрозависима,
 #      `complior-186` и `COMPLIOR-186a` идентификатором работы не являются;
 #   2. ТРИ РАЗНЫХ АКТОРА по реальной трассе: session-id автора ветки, session-id
@@ -28,6 +33,10 @@
 #      дерева и коммит в самом архитектурном PR источниками допуска НЕ являются.
 #      Шапка вердикта каноническая: `accept`, `OBJECT=<head>`, `REPOSITORY=…`,
 #      `PR=…`, `AUTHOR_SESSION=…`, строка `СУД: …` с закрытым набором полей.
+#      Блоб вердикта каноничен: UTF-8 без NUL и без BOM; неканоничные байты —
+#      CRITIC_VERDICT_INVALID (rc 1), а не traceback. Зарезервированная строка
+#      `СУД:` в пояснении не повторяется — форма записи после двоеточия
+#      (пробел или нет) на это правило не влияет.
 #      Ожидаемая модель — НАЗНАЧЕНИЕ роли critic в реестре харнесса двери
 #      (config/agent_models.json: roles.critic → тир → alias @семейство →
 #      models), а не семейство GLM и не env-override; сравнение с ПОЛНОЙ
@@ -141,7 +150,15 @@ def git_env():
 
 
 def call(argv, cwd):
-    result = subprocess.run(argv, cwd=cwd, text=True, capture_output=True)
+    try:
+        result = subprocess.run(argv, cwd=cwd, text=True, capture_output=True)
+    except OSError:
+        # Отсутствующий или неисполняемый инструмент — ИНФРАСТРУКТУРНЫЙ сбой
+        # (rc 2, «нечем проверить»), а не предметный отказ двери: красным по
+        # нему не зачитывается (вердикт Adv252Impl, БЛОК 3).
+        broken('executable unavailable: ' + argv[0])
+    except UnicodeDecodeError:
+        broken('вывод не разобран как UTF-8: ' + ' '.join(argv))
     if result.returncode != 0:
         broken(' '.join(argv) + ': ' + (result.stderr.strip() or result.stdout.strip()))
     return result.stdout
@@ -228,21 +245,11 @@ critic_model = assigned_critic_model()
 if critic_model is None:
     refuse('CRITIC_MODEL_UNRESOLVED')
 
-pr = gh_json(['pr', 'view', number, '-R', repo,
-              '--json', 'title,author,headRefOid,baseRefName'])
-if not isinstance(pr, dict):
-    broken('gh pr view: ответ не разобран как объект')
-title = pr.get('title') or ''
-sha = pr.get('headRefOid') or ''
-author = ((pr.get('author') or {}).get('login')) or ''
-if len(work_item_re.findall(title)) != 1:
-    refuse('NO_COMPLIOR_ID')
-if not sha_re.fullmatch(sha):
-    refuse('HEAD_SHA_INVALID')
-if not author:
-    broken('в PR нет автора — слияние невозможно судить')
-
 # ── Шаги 2–3 (контракт 252): три разных актора и закоммиченный critic accept ──
+# Грамматика вызова проверяется ДО любого обращения к GitHub: неконформный
+# аргумент — именованный отказ rc 1, а не инфраструктурный сбой чужого
+# инструмента (вердикт Adv252Impl, БЛОК 3). Проверка не зависит ни от живости
+# gh, ни от состояния сети.
 # Канонический вызов: флаги по одному, в указанном порядке. Повтор, пропуск,
 # лишний флаг и неконформное значение — именованный отказ без слияния.
 keys = ('--evidence-ref', '--verdict', '--author-session', '--critic-session', '--merger-session')
@@ -261,13 +268,33 @@ if any(not re.fullmatch(r'[A-Za-z0-9._-]+', s)
 # Корень харнесса — realpath файла двери, не cwd и не каталог симлинка.
 harness = Path(registry_path).resolve().parent.parent
 
+pr = gh_json(['pr', 'view', number, '-R', repo,
+              '--json', 'title,author,headRefOid,baseRefName'])
+if not isinstance(pr, dict):
+    broken('gh pr view: ответ не разобран как объект')
+title = pr.get('title') or ''
+sha = pr.get('headRefOid') or ''
+author = ((pr.get('author') or {}).get('login')) or ''
+if len(work_item_re.findall(title)) != 1:
+    refuse('NO_COMPLIOR_ID')
+if not sha_re.fullmatch(sha):
+    refuse('HEAD_SHA_INVALID')
+if not author:
+    broken('в PR нет автора — слияние невозможно судить')
+
 
 def git_evidence(*args):
     p = subprocess.run(['git', '-C', str(harness), *args],
-                       capture_output=True, text=True, env=git_env())
+                       capture_output=True, env=git_env())
     if p.returncode:
         refuse('NO_COMMITTED_CRITIC_VERDICT')
-    return p.stdout
+    # Канонический вердикт — UTF-8. Неразбираемые байты — именованный отказ
+    # CRITIC_VERDICT_INVALID (rc 1), а НЕ traceback (вердикт Adv252Impl,
+    # БЛОК 2): байты читаются как есть и разбираются строго.
+    try:
+        return p.stdout.decode('utf-8')
+    except UnicodeDecodeError:
+        refuse('CRITIC_VERDICT_INVALID')
 
 
 # Доверенный --evidence-ref: предок И HEAD харнесса, И его origin/main. Дверь не
@@ -283,6 +310,10 @@ raw = git_evidence('show', evidence_ref + ':' + verdict)
 entry = git_evidence('ls-tree', evidence_ref, '--', verdict).split()
 if not entry or entry[0] != '100644':
     refuse('NO_COMMITTED_CRITIC_VERDICT')
+# Канонический blob: без NUL внутри и без BOM в начале. BOM — валидный UTF-8,
+# поэтому его снимать нельзя: это иная запись, а не форма записи.
+if '\x00' in raw or raw.startswith('\ufeff'):
+    refuse('CRITIC_VERDICT_INVALID')
 lines = raw.split('\n')
 if len(lines) < 7 or lines[6] != '':
     refuse('CRITIC_VERDICT_INVALID')
@@ -297,7 +328,10 @@ if lines[2:5] != ['REPOSITORY=' + repo, 'PR=' + number, 'AUTHOR_SESSION=' + auth
     refuse('VERDICT_BINDING_MISMATCH')
 if verdict != 'verdicts/critic/architecture-' + number + '-' + sha + '.md':
     refuse('VERDICT_BINDING_MISMATCH')
-reserved = ('OBJECT=', 'REPOSITORY=', 'PR=', 'AUTHOR_SESSION=', 'СУД: ')
+# Зарезервированная строка `СУД:` повторяться в пояснении не может — ни с
+# пробелом, ни без: грамматика зарезервированной строки не зависит от формы
+# записи после двоеточия (вердикт Adv252Impl, БЛОК 1).
+reserved = ('OBJECT=', 'REPOSITORY=', 'PR=', 'AUTHOR_SESSION=', 'СУД:')
 if any(line.startswith(reserved) for line in lines[7:]):
     refuse('CRITIC_VERDICT_INVALID')
 if not lines[5].startswith('СУД: '):
