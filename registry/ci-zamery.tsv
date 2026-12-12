@@ -169,3 +169,4 @@ check:ci-required-checks-243-family-selftest	700	600	0
 check:shm1-start-244-family-selftest	90	1	0
 check:odin-klass-dyry-245-family-selftest	500	1	0
 check:karta-preduprezhdenija-251-family-selftest	300	209	0
+check:done-metki-247-family-selftest	320	222	0

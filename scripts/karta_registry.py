@@ -14,6 +14,10 @@
 # Совпадение буквальное: другой байт — другой blob — исключение не наследуется;
 # путь в ключ не входит (тот же blob по другому пути — законен).
 #
+# 247: поле map НЕобязательно. Запись без map — не исключение карты (карта —
+# груз 193, к done отношения не имеет): при выборе карты такая запись
+# пропускается, носитель разбирается прежним путём.
+#
 # ВЫЗОВ:
 #   python3 -B karta_registry.py <корень> <blob>         текст закоммиченного blob
 #   python3 -B karta_registry.py <корень> --file <путь>   текст рабочего файла
@@ -151,14 +155,19 @@ def main():
         if entry['blob'] in seen:
             fail('duplicate blob')
         seen.add(entry['blob'])
+        # 247: запись БЕЗ map — не исключение карты (map необязателен с 247:
+        # карта — груз 193, к done отношения не имеет). Такая запись в карте
+        # не участвует; пустой список элементов — не ошибка формата.
         # 232 (Б-1): элемент карты — ровно одна строка LF. Иной разделитель
         # строк внутри элемента (CR, CRLF, VT, FF, FS/GS/RS, NEL, U+2028,
         # U+2029) — отказ: иначе карта прячет классы в одной строке.
-        for element in entry['map']:
+        for element in entry.get('map', []):
             if not isinstance(element, str) or '\n' in element \
                     or any(ch in element for ch in RAZDELITELY):
                 fail('map element is not a single LF line')
-    entry = next((x for x in entries if x['blob'] == blob), None)
+    # 247: запись без map картой не является — при выборе карты она
+    # пропускается, и носитель разбирается прежним путём (текст как есть).
+    entry = next((x for x in entries if x['blob'] == blob and 'map' in x), None)
     if entry is None:
         print(body, end='')
         return 0
