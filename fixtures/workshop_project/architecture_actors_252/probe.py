@@ -25,6 +25,16 @@ CELLS = {
     'same-model-actors': (0, None), 'registry-permuted': (0, None),
     'evidence-ancestor': (0, None), 'worktree-shadow': (0, None),
     'sud-field-order': (0, None), 'sud-tab-separator': (0, None),
+    'narrative-prose': (0, None), 'narrative-unicode': (0, None),
+    'repeat-sud-tight': (1, 'CRITIC_VERDICT_INVALID'),
+    'repeat-sud-space': (1, 'CRITIC_VERDICT_INVALID'),
+    'repeat-sud-blank': (1, 'CRITIC_VERDICT_INVALID'),
+    'verdict-invalid-utf8': (1, 'CRITIC_VERDICT_INVALID'),
+    'verdict-nul': (1, 'CRITIC_VERDICT_INVALID'),
+    'verdict-bom': (1, 'CRITIC_VERDICT_INVALID'),
+    'verdict-symlink': (1, 'NO_COMMITTED_CRITIC_VERDICT'),
+    'verdict-executable': (1, 'NO_COMMITTED_CRITIC_VERDICT'),
+    'gh-missing': (2, 'DOOR_INFRA_ERROR:'),
     'other-head': (1, 'VERDICT_OBJECT_MISMATCH'),
     'fail': (1, 'NO_CRITIC_ACCEPT_ON_HEAD'),
     'escalate': (1, 'NO_CRITIC_ACCEPT_ON_HEAD'),
@@ -64,6 +74,9 @@ CELLS = {
     'l3': (1, 'L3_OWNER_APPROVAL_REQUIRED'),
     'no-work-item': (1, 'NO_COMPLIOR_ID'),
 }
+for argument in ('ref', 'path', 'session', 'flag', 'pr'):
+    for availability in ('failed', 'missing'):
+        CELLS['argument-' + argument + '-gh-' + availability] = (1, 'EVIDENCE_ARGUMENT_INVALID')
 
 FAKE_GH = '''#!/usr/bin/env python3
 import json, os, pathlib, subprocess, sys
@@ -208,9 +221,24 @@ def world(tmp, case, script):
                          'REPOSITORY=' + REPOSITORY, 'PR=' + ('43' if case == 'wrong-pr-binding' else '42'),
                          'AUTHOR_SESSION=' + ('Foreign252' if case == 'wrong-author-binding' else a),
                          'СУД: ' + separator.join(k + '=' + v for k, v in fields), '', 'Evidence narrative.', ''])
+    if case == 'narrative-prose':
+        verdict += '\nОбъяснение упоминает СУД:forged внутри строки, не в начале.\n'
+    if case == 'narrative-unicode':
+        verdict += 'Unicode: Кириллица, café, \ufffd, \ufeff внутри текста.\n'
+    if case.startswith('repeat-sud-'):
+        verdict += {'repeat-sud-tight': 'СУД:forged\n', 'repeat-sud-space': 'СУД: forged\n',
+                    'repeat-sud-blank': '\nСУД:forged\n'}[case]
     evidence = initial
     if case not in ('no-verdict', 'worktree-only'):
         write(harness, path, verdict)
+        target = harness / path
+        if case == 'verdict-invalid-utf8': target.write_bytes(verdict.encode('utf-8') + b'\xd0\n')
+        if case == 'verdict-nul': target.write_bytes(verdict.encode('utf-8') + b'\x00\n')
+        if case == 'verdict-bom': target.write_bytes(b'\xef\xbb\xbf' + verdict.encode('utf-8'))
+        if case == 'verdict-executable': target.chmod(0o755)
+        if case == 'verdict-symlink':
+            target.unlink()
+            target.symlink_to(verdict)
         evidence = commit(harness, 'critic evidence', 'critic')
     git(harness, 'update-ref', 'refs/remotes/origin/main', evidence)
     if case == 'unreachable-ref': git(harness, 'update-ref', 'refs/remotes/origin/main', initial)
@@ -246,6 +274,23 @@ def world(tmp, case, script):
                HARNESS_SESSION_HOME=str(tmp / 'sessions'))
     argv = ['bash', harness / build.SUBJECT, project, '42', '--evidence-ref', evidence,
             '--verdict', path, '--author-session', a, '--critic-session', c, '--merger-session', m]
+    if case.startswith('argument-'):
+        argument = case.split('-')[1]
+        if argument == 'ref': argv[5] = 'bad'
+        if argument == 'path': argv[7] = '../forbidden.md'
+        if argument == 'session': argv[9] = 'Author[252]'
+        if argument == 'flag': argv[4] = '--unknown'
+        if argument == 'pr': argv[3] = '0'
+        if case.endswith('-failed'):
+            write(tmp, 'bin/gh', '#!/bin/sh\nprintf \'%s\\n\' \'["gh","unavailable"]\' >> "$TOY_EVENTS"\nexit 1\n').chmod(0o755)
+    if case == 'gh-missing' or case.endswith('-gh-missing'):
+        tools = tmp / 'tools'
+        tools.mkdir()
+        for name in ('bash', 'python3', 'readlink', 'dirname'):
+            executable = shutil.which(name)
+            if not executable: raise RuntimeError('REQUIRED_TOOL ' + name)
+            (tools / name).symlink_to(executable)
+        env['PATH'] = str(tools)
     return project, harness, env, argv, sha
 
 
@@ -258,8 +303,6 @@ def cell(script, case, legacy=False):
         events = [json.loads(line) for line in (tmp / 'events.jsonl').read_text().splitlines()] if (tmp / 'events.jsonl').exists() else []
         merges = [event for event in events if event[:3] == ['gh', 'pr', 'merge']]
         expected_rc, reason = (1, 'AUTHOR_IS_MERGER') if legacy else CELLS[case]
-        if result.returncode == 2 and expected_rc != 2 and not result.stderr.startswith('использование:'):
-            raise RuntimeError('SUBJECT_TOOL_FAILURE ' + result.stdout + result.stderr)
         if expected_rc == 0:
             parents = git(project, 'rev-list', '--parents', '-n', '1', 'HEAD').split()
             ok = (result.returncode == 0 and merges == [['gh', 'pr', 'merge', '42', '-R', REPOSITORY,
@@ -268,6 +311,10 @@ def cell(script, case, legacy=False):
             channel = result.stderr if expected_rc == 2 else result.stdout
             found = any(line.startswith(reason) for line in channel.splitlines()) if expected_rc == 2 else reason in channel.splitlines()
             ok = result.returncode == expected_rc and found and not merges and fingerprint(project) == before
+            ok = ok and not any(token in result.stderr for token in
+                                ('Traceback', 'FileNotFoundError', 'UnicodeDecodeError'))
+            if case.startswith('argument-'):
+                ok = ok and not events
             if case in ('checkout-main', 'checkout-dirty'):
                 ok = ok and not any(event[0] == 'npm' for event in events)
         ok = ok and fingerprint(harness) == installation
@@ -322,9 +369,16 @@ def main():
             changed = build.mutate(script, name)
             bad_ok, bad_result = cell(changed, bad)
             neighbor_ok, _ = cell(changed, good)
-            caught = not bad_ok and bad_result.returncode != 2 and neighbor_ok
-            print('STAB', name, 'NAMED_RED', not bad_ok, 'HONEST_NEIGHBOR', neighbor_ok)
+            # Removing independence exposes the real trace gate: a single
+            # session cannot also have both author and critic roles. Its named
+            # misclassification is the witness, not an arbitrary nonzero exit.
+            wrong_named_refusal = (name == 'self-judge' and bad_result.returncode == 1
+                                   and bad_result.stdout == 'ACTOR_TRACE_MISMATCH\n'
+                                   and bad_result.stderr == '')
+            caught = not bad_ok and (bad_result.returncode == 0 or wrong_named_refusal) and neighbor_ok
+            print('STAB', name, 'NAMED_RED', caught, 'HONEST_NEIGHBOR', neighbor_ok)
             failures += not caught
+        print('ЖИВЫХ', failures)
     print('CELLS', len(cases), 'STABS', len(build.LINKS) if args.stabs else 0, 'FAILURES', failures)
     return int(bool(failures))
 

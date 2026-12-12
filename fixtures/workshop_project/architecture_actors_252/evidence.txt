@@ -2,16 +2,27 @@ COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh
 RC 0
 EXPECTED 0
 STDOUT
-CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 49b738c5ad3234ab63afe069b5b374d6d1fca6b5\n", "stderr": ""}
-CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a2af6fa4d97db8273c04982858684d1334bdbcab\n", "stderr": ""}
-CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head ef6bcfe5dd33e542b0e0a50de1e65f551d3a5282\n", "stderr": ""}
-CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c366fa0ee10288466fd3022dfaae1928c2024f8b\n", "stderr": ""}
-CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b296a8a288a68b796925260d7e6151fddc4e999f\n", "stderr": ""}
-CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e341d4aa9c3618774c0ae84cfc61fc14a1ac10b2\n", "stderr": ""}
-CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 36700292ff6a3929a67dfd86bd2f195a3a559262\n", "stderr": ""}
-CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 3e3664261aadd6b41ae2b0e3b7253a452c53e15f\n", "stderr": ""}
-CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2d0d5969b060a89d5772349b21b085c64c1a18b2\n", "stderr": ""}
-CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 98f9289232095e2da6d66843181ede77b4d030a6\n", "stderr": ""}
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 4beee22c1702555adc51b00c8d1b61c0b72923d0\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1acf31c41e589aa015dd3e83f31f4f64bd1c002d\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a89ca19f8ddc8419f357804077f1b44fb5c0bd1f\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 42677daabcd7512e9c972d8e723e8d3769ea1f5a\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c26415ded256ed2cbd72dbdcfe4cef5b34fe43b2\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a6791aed7c45dbf44051ecc4ce6a8b23d67d521b\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 7b05c4eda8b5b1d3d2c18e0f94e51eacb0eef385\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e3418005599571669ca731d2750f7323fc04744b\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a39d4880f84fe68b4328a9623120733ed3616adb\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head dd3c5bf062f1dd26c4548dd2e55452cd212db2e3\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head d2da1898a7775169cc291c29a4ea7b7bff8db7c2\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1d5f9671bb2a2fe938f79b7d1a0346faa67cf30a\n", "stderr": ""}
+CELL repeat-sud-tight OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-invalid-utf8 OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-nul OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-bom OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: executable unavailable\n"}
 CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
 CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
 CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
@@ -32,8 +43,8 @@ CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stde
 CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
 CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
 CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
-CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b0d8bda462b5fd0cf43e0125268196c112116d24\n", "stderr": ""}
-CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 5d1106c9a846fc2f642e4012269a759d8f691e00\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head cc87a8e2047b0071b3519a6310f86d7edacd43b6\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 4420e276d8f1b52858854a8e274378d12488c201\n", "stderr": ""}
 CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
 CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
 CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
@@ -51,7 +62,17 @@ CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
 CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
 CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
 CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
-CELLS 49 STABS 0 FAILURES 0
+CELL argument-ref-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-ref-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELLS 70 STABS 0 FAILURES 0
 
 STDERR
 
@@ -59,16 +80,27 @@ COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh
 RC 0
 EXPECTED 0
 STDOUT
-CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8e313376377487380b0a4d9e631a0ac8eb925391\n", "stderr": ""}
-CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 54fc2f1ca4f07f2c4c85b9be265cb6118f0c5dfa\n", "stderr": ""}
-CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1d75bde02c217442f4886bfb298a4e07292ded4b\n", "stderr": ""}
-CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 9ade52adfdc162d561d662100bee06170542edba\n", "stderr": ""}
-CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 958fc1212fcbb4792a9fd46e21526e5b72d9fd83\n", "stderr": ""}
-CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 6325b83d15942207f07bb5a7cca0863574e82248\n", "stderr": ""}
-CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 37b874cd8ea158a87f2b1d8306fa818fd9d5e417\n", "stderr": ""}
-CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head cce8369103445620c899b3d0b0a2fda3de3a31d1\n", "stderr": ""}
-CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head ed27fc903472dc0a03e216eb0fa403eab5de7d2e\n", "stderr": ""}
-CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 3ef79894f9f3573853ad00cd3b0e525b3856a03d\n", "stderr": ""}
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 924cea9e5ad666ab4b0cfaa0fa5c298ff396a56f\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b1badd6eb07456e88c4723ac871d184280e3cd80\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 65597589a7a7f787ee1369d5e7195f70ad4a7f20\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 0d9272dc4e1dca4d3f9b010c34533004e1258c18\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 5713e1ca101791004981d8aa9664d5cc682914ef\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head fe2bbbcf4f52126668917d8af44ccc9db8ec9424\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 68f73ea52b5c878fe0399aa39ed23315566d4ba3\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head fe31658561c600cf254c048a5c5988ca8f176dce\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 451711acf770461af948092a755f87db5e301c80\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head f1fd1a7ed9deaeac65e820f7ab6007ff0173dcf9\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c5c3121af54e029f281d72f23388e8e2555db1d7\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 3de32128c6737f96bcbc290cb531ad091d976a89\n", "stderr": ""}
+CELL repeat-sud-tight OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-invalid-utf8 OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-nul OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-bom OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: executable unavailable\n"}
 CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
 CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
 CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
@@ -89,8 +121,8 @@ CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stde
 CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
 CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
 CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
-CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 87e818e67a5836ba46a85d3c409cd66001628ea5\n", "stderr": ""}
-CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 3bd6a2fff541fb7f6af3b5270095eafeed4792d2\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 5a96c067e9cee1206f720f49ca7e0a82a7cfda35\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head f6ce5a5ff9205d340a3523083b418ed035e7055f\n", "stderr": ""}
 CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
 CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
 CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
@@ -108,6 +140,16 @@ CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
 CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
 CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
 CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
+CELL argument-ref-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-ref-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
 STAB foreign-head NAMED_RED True HONEST_NEIGHBOR True
 STAB fail-accepted NAMED_RED True HONEST_NEIGHBOR True
 STAB self-judge NAMED_RED True HONEST_NEIGHBOR True
@@ -116,15 +158,14 @@ STAB worktree-evidence NAMED_RED True HONEST_NEIGHBOR True
 STAB unreachable NAMED_RED True HONEST_NEIGHBOR True
 STAB skip-trace NAMED_RED True HONEST_NEIGHBOR True
 STAB unpinned-merge NAMED_RED True HONEST_NEIGHBOR True
-CELLS 49 STABS 8 FAILURES 0
-
-STDERR
-
-COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --legacy
-RC 0
-EXPECTED 0
-STDOUT
-LEGACY EXPECTED_REFUSAL rc=1 AUTHOR_IS_MERGER
+STAB blob-mode-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB executable-mode-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB repeat-sud-no-space NAMED_RED True HONEST_NEIGHBOR True
+STAB utf8-replacement NAMED_RED True HONEST_NEIGHBOR True
+STAB nul-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB bom-normalized NAMED_RED True HONEST_NEIGHBOR True
+ЖИВЫХ 0
+CELLS 70 STABS 14 FAILURES 0
 
 STDERR
 
@@ -142,6 +183,17 @@ CELL evidence-ancestor 0 None
 CELL worktree-shadow 0 None
 CELL sud-field-order 0 None
 CELL sud-tab-separator 0 None
+CELL narrative-prose 0 None
+CELL narrative-unicode 0 None
+CELL repeat-sud-tight 1 CRITIC_VERDICT_INVALID
+CELL repeat-sud-space 1 CRITIC_VERDICT_INVALID
+CELL repeat-sud-blank 1 CRITIC_VERDICT_INVALID
+CELL verdict-invalid-utf8 1 CRITIC_VERDICT_INVALID
+CELL verdict-nul 1 CRITIC_VERDICT_INVALID
+CELL verdict-bom 1 CRITIC_VERDICT_INVALID
+CELL verdict-symlink 1 NO_COMMITTED_CRITIC_VERDICT
+CELL verdict-executable 1 NO_COMMITTED_CRITIC_VERDICT
+CELL gh-missing 2 DOOR_INFRA_ERROR:
 CELL other-head 1 VERDICT_OBJECT_MISMATCH
 CELL fail 1 NO_CRITIC_ACCEPT_ON_HEAD
 CELL escalate 1 NO_CRITIC_ACCEPT_ON_HEAD
@@ -181,6 +233,16 @@ CELL baseline-fail 1 BASELINE_NOT_PASS
 CELL l2 1 L2_OWNER_APPROVAL_REQUIRED
 CELL l3 1 L3_OWNER_APPROVAL_REQUIRED
 CELL no-work-item 1 NO_COMPLIOR_ID
+CELL argument-ref-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-ref-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-path-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-path-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-session-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-session-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-flag-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-flag-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-pr-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-pr-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
 LINK foreign-head other-head one-account
 LINK fail-accepted fail one-account
 LINK self-judge critic-is-author one-account
@@ -189,7 +251,13 @@ LINK worktree-evidence worktree-repair one-account
 LINK unreachable unreachable-ref one-account
 LINK skip-trace trace-author-denied one-account
 LINK unpinned-merge one-account ci-red
-CELLS 49 STABS 8
+LINK blob-mode-unchecked verdict-symlink one-account
+LINK executable-mode-unchecked verdict-executable one-account
+LINK repeat-sud-no-space repeat-sud-tight narrative-prose
+LINK utf8-replacement verdict-invalid-utf8 narrative-unicode
+LINK nul-unchecked verdict-nul narrative-prose
+LINK bom-normalized verdict-bom narrative-unicode
+CELLS 70 STABS 14
 
 STDERR
 
@@ -201,60 +269,11 @@ SYNTAX 0
 
 STDERR
 
-COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo .
-RC 1
-EXPECTED 1
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --legacy
+RC 0
+EXPECTED 0
 STDOUT
-CELL one-account RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL detached RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL steward-author RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL renamed-sessions RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL same-model-actors RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL registry-permuted RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL evidence-ancestor RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL worktree-shadow RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL sud-field-order RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL sud-tab-separator RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL other-head RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL fail RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL escalate RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL critic-is-author RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL merger-is-author RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL merger-is-critic RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL model-foreign RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL model-bare RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL model-padding RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL model-delimiter RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL invalid-session RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL no-verdict RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL worktree-only RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL worktree-repair RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL unreachable-ref RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL not-in-head RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL verdict-after-ref RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL wrong-author-binding RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL wrong-pr-binding RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL trace-other-head RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL author-base-object RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL merger-unbound RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL trace-author-denied RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL trace-critic-wrong-role RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL trace-critic-foreign-model RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL trace-missing RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL duplicate-model-field RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL foreign-model-field RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL registry-unresolved RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL ci-red RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL ci-page-two-red RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL architecture-missing RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL architecture-foreign-app RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL checkout-main RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL checkout-dirty RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL baseline-fail RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL l2 RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL l3 RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELL no-work-item RED rc=2 {"stdout": "", "stderr": "использование: merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR>\n"}
-CELLS 49 STABS 0 FAILURES 49
+LEGACY EXPECTED_REFUSAL rc=1 AUTHOR_IS_MERGER
 
 STDERR
 
@@ -267,46 +286,81 @@ FROZEN186_DOOR_LINE 77
 
 STDERR
 
-COMMAND bash scripts/check_threat_model.sh . contracts/252-architecture-actors.md
-RC 0
-EXPECTED 0
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo .
+RC 1
+EXPECTED 1
 STDOUT
-
-STDERR
-модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
-
-COMMAND bash fixtures/parsing_hygiene_battery/run_battery.sh ../../workshop_project/architecture_actors_252/parsing_profile
-RC 0
-EXPECTED 0
-STDOUT
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c4a04a50ef1dc4bd84419db1bf1506f91ef750ce\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e1daebde92e5d8f497a426e77764b54f40a6cf6d\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c0b41bf51dd67a507160dca8b4302c527eef84b9\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 557010fc11fc859b0843a28fb70f8ca361bdc898\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head fc5413145d3c02ae683e65f1d6eb7c21e0de96f2\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8b96cae6a56a8718974aa938cbb9991449f61e50\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 81c3854d889f1e6ba7664a121303a278ac62fd3d\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 3b73d51e17f6553975be15d36b24bf400c1f1809\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8ced3bc84ef29fd41f30a919b80edcdde5227824\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 9a2840659907beee1e85c7cfbd10569728ae4b12\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head d7e2258ec4bb5074bde642ef0cdfde9d91b0454a\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e0103cee1fa52526ef2075a2aef8e369aa66b79b\n", "stderr": ""}
+CELL repeat-sud-tight RED rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 74c1e0ecc95f61db485160f474fb3884765e7eff\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank RED rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 84910c62485b0661c019c1907a7345cf9243824a\n", "stderr": ""}
+CELL verdict-invalid-utf8 RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 184, in <module>\n  File \"<stdin>\", line 169, in git_evidence\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2153, in _communicate\n    stdout = self._translate_newlines(stdout,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1086, in _translate_newlines\n    data = data.decode(encoding, errors)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xd0 in position 492: invalid continuation byte\n"}
+CELL verdict-nul RED rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 52184d68fed08931f87cb0d5926b5d111d3fb476\n", "stderr": ""}
+CELL verdict-bom RED rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 134, in <module>\n  File \"<stdin>\", line 54, in gh_json\n  File \"<stdin>\", line 47, in call\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n"}
+CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
+CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL critic-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-critic OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL model-foreign OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-bare OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-padding OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
 CELL model-delimiter OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
-CELLS 1 STABS 0 FAILURES 0
-БАТАРЕЯ ../../workshop_project/architecture_actors_252/parsing_profile: класс delimiter-collision      — закрыт (rc 0)
 CELL invalid-session OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
-CELLS 1 STABS 0 FAILURES 0
-БАТАРЕЯ ../../workshop_project/architecture_actors_252/parsing_profile: класс regex-injection          — закрыт (rc 0)
+CELL no-verdict OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-only OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-repair OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL unreachable-ref OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL not-in-head OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a306ec242a0137524e585c2f535cc3c6efbc3438\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2472a7d88cf619c2c487eaf2f7890fdd3f40f4b3\n", "stderr": ""}
+CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: models_actual unavailable\n"}
+CELL duplicate-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
 CELL foreign-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
-CELLS 1 STABS 0 FAILURES 0
-БАТАРЕЯ ../../workshop_project/architecture_actors_252/parsing_profile: класс silent-drop              — закрыт (rc 0)
-CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e25b0d421b562fa2a574701ec8d1172a19fa539c\n", "stderr": ""}
-CELLS 1 STABS 0 FAILURES 0
-БАТАРЕЯ ../../workshop_project/architecture_actors_252/parsing_profile: класс self-application-green   — закрыт (rc 0)
-БАТАРЕЯ ../../workshop_project/architecture_actors_252/parsing_profile: итог 4/4 классов закрыто
-
-STDERR
-
-COMMAND bash scripts/check_spec_ready.sh . contracts/252-architecture-actors.md
-RC 0
-EXPECTED 0
-STDOUT
-OK
-
-STDERR
-
-COMMAND bash scripts/check_provodka.sh --grammar . contracts/252-architecture-actors.md
-RC 0
-EXPECTED 0
-STDOUT
+CELL registry-unresolved OK rc=1 {"stdout": "CRITIC_MODEL_UNRESOLVED\n", "stderr": ""}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-missing OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-foreign-app OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
+CELL argument-ref-gh-failed RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: gh pr view 42 -R a3ka/CompliorOS-architecture --json title,author,headRefOid,baseRefName: \n"}
+CELL argument-ref-gh-missing RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 134, in <module>\n  File \"<stdin>\", line 54, in gh_json\n  File \"<stdin>\", line 47, in call\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n"}
+CELL argument-path-gh-failed RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: gh pr view 42 -R a3ka/CompliorOS-architecture --json title,author,headRefOid,baseRefName: \n"}
+CELL argument-path-gh-missing RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 134, in <module>\n  File \"<stdin>\", line 54, in gh_json\n  File \"<stdin>\", line 47, in call\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n"}
+CELL argument-session-gh-failed RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: gh pr view 42 -R a3ka/CompliorOS-architecture --json title,author,headRefOid,baseRefName: \n"}
+CELL argument-session-gh-missing RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 134, in <module>\n  File \"<stdin>\", line 54, in gh_json\n  File \"<stdin>\", line 47, in call\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n"}
+CELL argument-flag-gh-failed RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: gh pr view 42 -R a3ka/CompliorOS-architecture --json title,author,headRefOid,baseRefName: \n"}
+CELL argument-flag-gh-missing RED rc=1 {"stdout": "", "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 134, in <module>\n  File \"<stdin>\", line 54, in gh_json\n  File \"<stdin>\", line 47, in call\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'gh'\n"}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELLS 70 STABS 0 FAILURES 14
 
 STDERR
 
@@ -318,9 +372,18 @@ STDOUT
 
 STDERR
 
-COMMAND bash scripts/check_provodka.sh . contracts/252-architecture-actors.md
+COMMAND bash scripts/check_threat_model.sh . contracts/252-architecture-actors.md
 RC 0
 EXPECTED 0
 STDOUT
+
+STDERR
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+
+COMMAND bash scripts/check_spec_ready.sh . contracts/252-architecture-actors.md
+RC 0
+EXPECTED 0
+STDOUT
+OK
 
 STDERR

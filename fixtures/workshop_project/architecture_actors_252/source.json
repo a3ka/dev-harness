@@ -91,6 +91,50 @@
       0,
       null
     ],
+    "narrative-prose": [
+      0,
+      null
+    ],
+    "narrative-unicode": [
+      0,
+      null
+    ],
+    "repeat-sud-tight": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "repeat-sud-space": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "repeat-sud-blank": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "verdict-invalid-utf8": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "verdict-nul": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "verdict-bom": [
+      1,
+      "CRITIC_VERDICT_INVALID"
+    ],
+    "verdict-symlink": [
+      1,
+      "NO_COMMITTED_CRITIC_VERDICT"
+    ],
+    "verdict-executable": [
+      1,
+      "NO_COMMITTED_CRITIC_VERDICT"
+    ],
+    "gh-missing": [
+      2,
+      "DOOR_INFRA_ERROR:"
+    ],
     "other-head": [
       1,
       "VERDICT_OBJECT_MISMATCH"
@@ -246,6 +290,46 @@
     "no-work-item": [
       1,
       "NO_COMPLIOR_ID"
+    ],
+    "argument-ref-gh-failed": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-ref-gh-missing": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-path-gh-failed": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-path-gh-missing": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-session-gh-failed": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-session-gh-missing": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-flag-gh-failed": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-flag-gh-missing": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-pr-gh-failed": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
+    ],
+    "argument-pr-gh-missing": [
+      1,
+      "EVIDENCE_ARGUMENT_INVALID"
     ]
   },
   "links": {
@@ -280,6 +364,30 @@
     "unpinned-merge": [
       "one-account",
       "ci-red"
+    ],
+    "blob-mode-unchecked": [
+      "verdict-symlink",
+      "one-account"
+    ],
+    "executable-mode-unchecked": [
+      "verdict-executable",
+      "one-account"
+    ],
+    "repeat-sud-no-space": [
+      "repeat-sud-tight",
+      "narrative-prose"
+    ],
+    "utf8-replacement": [
+      "verdict-invalid-utf8",
+      "narrative-unicode"
+    ],
+    "nul-unchecked": [
+      "verdict-nul",
+      "narrative-prose"
+    ],
+    "bom-normalized": [
+      "verdict-bom",
+      "narrative-unicode"
     ]
   }
 }
