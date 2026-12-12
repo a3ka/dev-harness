@@ -119,6 +119,23 @@
 #           verify дополнительно сверяет drop-in'ы ПОБАЙТНО и каталоги ПО
 #           СВОЙСТВАМ; юнитов нет — «не применимо» (не расхождение).
 #
+#   stend-avto — предмет 254 (STEND-AVTO: main бэка/моба → проверенный стенд):
+#           ОПТ-IN установка файлов и юнитов, БЕЗ enable/start (включение и
+#           запуск — оператор после станционной приёмки, И6). Копии: точка
+#           входа <BIN_DST>/stend-avto (755), рантайм и юниты — из
+#           <SRC_ROOT>/stend/ в <STEND_DST> (дерево файлов, 644) и его
+#           .service/.timer — в <STEND_UNIT_DST> (644, плоско, по имени).
+#           Каждая копия атомарна (tmp + mv) и перечитывается sha256 против
+#           источника (расхождение — именованный отказ rc 1). Ничего не
+#           включается, не запускается и не удаляется: живой F0
+#           (stand-f0-tunnel), expo-qr-go и прочие юниты не ставятся, не
+#           редактируются и не останавливаются (И6). Состояние стенда
+#           (stateDir) оператор создаёт сам и кладёт туда принятую пару.
+#   verify-stend-avto — только читает: побайтно сверяет установленную точку
+#           входа, рантайм и юниты с источниками; все равны — rc 0 и
+#           «сверка stend-avto: N/N»; любое расхождение (правка, порча,
+#           недокачанный файл) — rc 1 с stderr «ОТКАЗ: расхождение <путь>».
+#
 # Швы (инвариант 6): OPS_SERVER_SRC (умолчание — каталог скрипта), адресаты
 # OPS_SERVER_BIN_DST / OPS_SERVER_SBIN_DST / OPS_SERVER_ETC_DST, и OPS_SERVER_MAIN
 # (081 — корень основного чекаута, по умолчанию /home/harness/dev-harness).
@@ -136,6 +153,10 @@
 # идентичность пользователя-агента; install.sh root провизионит их идемпотентно.
 # Шов OPS_SERVER_AGENT_ROOT (093, И-3 v2, Рв2-6) переопределяет корень
 # исполняемого кода агента (по умолчанию /opt/orch-agent).
+# Швы 254 (STEND-AVTO): OPS_SERVER_STEND_DST (корень рантайма стенда, по
+# умолчанию $HOME/.local/state/dev-harness/stend) и OPS_SERVER_STEND_UNIT_DST
+# (адресат юнитов стенда, по умолчанию $HOME/.config/systemd/user — юниты
+# пользовательские, системные права не нужны).
 #
 # Коды возврата:
 #   0 — успех (или сверка чиста);
@@ -212,6 +233,12 @@ MOBTMP_OWNER="${OPS_SERVER_MOB_TMP_OWNER-harness}"
 MOBTMP_SYSTEMCTL="${OPS_SERVER_SYSTEMCTL-systemctl}"
 MOBTMP_CONF1_SRC="$SRC_ROOT/root/gh-runner-complior-tmpdir.conf"
 MOBTMP_CONF2_SRC="$SRC_ROOT/root/gh-runner-complior-2-tmpdir.conf"
+# ── контракт 254: STEND-AVTO (станционный стенд main бэка/моба) ───────────────
+# Адресаты предметной установки: точка входа — в общий <BIN_DST>, рантайм и
+# юниты стенда — в отдельные корни (по умолчанию пользовательские; системные
+# права предмету не нужны). Всё ставится ОПТ-IN: enable/start не делаются.
+STEND_DST="${OPS_SERVER_STEND_DST-$HOME/.local/state/dev-harness/stend}"
+STEND_UNIT_DST="${OPS_SERVER_STEND_UNIT_DST-$HOME/.config/systemd/user}"
 
 # ── зависимости и источник (fail-closed rc 2) ────────────────────────────────
 command -v sha256sum >/dev/null 2>&1 \
@@ -221,7 +248,7 @@ command -v sha256sum >/dev/null 2>&1 \
 
 # ── помощники ────────────────────────────────────────────────────────────────
 usage() {
-  printf 'NOT_IMPLEMENTED: использование: ops/server/install.sh user|root|verify|verify-start|rollback|validators|artifacts|mob-tmpdir\n' >&2
+  printf 'NOT_IMPLEMENTED: использование: ops/server/install.sh user|root|verify|verify-start|rollback|validators|artifacts|mob-tmpdir|stend-avto|verify-stend-avto\n' >&2
   exit 2
 }
 die_write() {
@@ -726,6 +753,77 @@ verify_mob_tmpdir() {
   fi
   return "$rc"
 }
+# ── контракт 254: STEND-AVTO — установка и сверка ─────────────────────────────
+# Файлы источника рантайма: ops/server/stend/** — каждый файл копируется в
+# <STEND_DST> по тому же относительному пути; его .service/.timer — ещё и в
+# <STEND_UNIT_DST> (плоско, по имени файла). Точка входа — <BIN_DST>/stend-avto.
+stend_files() { # перечень файлов рантайма (исходник → построчно, стабильный порядок)
+  find "$SRC_ROOT/stend" -type f | LC_ALL=C sort
+}
+stend_units() { # перечень юнитов рантайма (.service/.timer)
+  find "$SRC_ROOT/stend" -type f \( -name '*.service' -o -name '*.timer' \) | LC_ALL=C sort
+}
+stend_rel() { # <путь файла в src> — путь относительно ops/server/stend
+  printf '%s' "${1#"$SRC_ROOT/stend/"}"
+}
+# Атомарная копия (tmp + mv): читающий процесс не видит файл наполовину.
+stend_copy() { # <источник> <адресат> <режим>
+  local src="$1" dst="$2" mode="$3" tmp
+  tmp="$(dirname "$dst")/.$(basename "$dst").new.$$"
+  rm -f -- "$tmp"
+  cp -- "$src" "$tmp" || { rm -f -- "$tmp"; die_write "$dst"; }
+  chmod "$mode" "$tmp" || { rm -f -- "$tmp"; die_write "$dst"; }
+  mv -f -- "$tmp" "$dst" || { rm -f -- "$tmp"; die_write "$dst"; }
+}
+install_stend_avto() {
+  local src rel dst
+  [ -f "$SRC_ROOT/user/stend-avto" ] \
+    || { printf 'ОТКАЗ: нет источника %s\n' "$SRC_ROOT/user/stend-avto" >&2; return 1; }
+  [ -d "$SRC_ROOT/stend" ] \
+    || { printf 'ОТКАЗ: нет источника %s\n' "$SRC_ROOT/stend" >&2; return 1; }
+  mkdir -p "$BIN_DST" || die_write "$BIN_DST"
+  mkdir -p "$STEND_DST" || die_write "$STEND_DST"
+  mkdir -p "$STEND_UNIT_DST" || die_write "$STEND_UNIT_DST"
+  stend_copy "$SRC_ROOT/user/stend-avto" "$BIN_DST/stend-avto" 755
+  while IFS= read -r src; do
+    rel="$(stend_rel "$src")"
+    dst="$STEND_DST/$rel"
+    mkdir -p "$(dirname "$dst")" || die_write "$dst"
+    stend_copy "$src" "$dst" 644
+  done < <(stend_files)
+  while IFS= read -r src; do
+    stend_copy "$src" "$STEND_UNIT_DST/$(basename "$src")" 644
+  done < <(stend_units)
+  # Перечитывание sha256 адресата против источника (И6).
+  check_one "$BIN_DST/stend-avto" "$SRC_ROOT/user/stend-avto" || return 1
+  while IFS= read -r src; do
+    rel="$(stend_rel "$src")"
+    check_one "$STEND_DST/$rel" "$src" || return 1
+  done < <(stend_files)
+  while IFS= read -r src; do
+    check_one "$STEND_UNIT_DST/$(basename "$src")" "$src" || return 1
+  done < <(stend_units)
+  printf 'установлено: %s/stend-avto + %s (юниты: %s; таймер НЕ включён)\n' \
+    "$BIN_DST" "$STEND_DST" "$STEND_UNIT_DST"
+}
+verify_stend_avto() {
+  local rc=0 n=0 src rel
+  [ -f "$SRC_ROOT/user/stend-avto" ] \
+    || { printf 'ОТКАЗ: нет источника %s\n' "$SRC_ROOT/user/stend-avto" >&2; return 1; }
+  n=$((n + 1))
+  check_one "$BIN_DST/stend-avto" "$SRC_ROOT/user/stend-avto" || rc=1
+  while IFS= read -r src; do
+    rel="$(stend_rel "$src")"
+    n=$((n + 1))
+    check_one "$STEND_DST/$rel" "$src" || rc=1
+  done < <(stend_files)
+  while IFS= read -r src; do
+    n=$((n + 1))
+    check_one "$STEND_UNIT_DST/$(basename "$src")" "$src" || rc=1
+  done < <(stend_units)
+  [ "$rc" -eq 0 ] && printf 'сверка stend-avto: %d/%d\n' "$n" "$n"
+  return "$rc"
+}
 # ── разбор подкоманды ────────────────────────────────────────────────────────
 [ $# -eq 1 ] || usage
 case "$1" in
@@ -978,6 +1076,17 @@ case "$1" in
     # root-подкоманда (как artifacts: свой гард и свой отказ, базовая
     # установка станции от неё не зависит).
     install_mob_tmpdir
+    exit $?
+    ;;
+  stend-avto)
+    # Контракт 254: файлы и юниты стенда — ОПТ-IN, без enable/start (включение
+    # и запуск — оператор после приёмки; живой F0 и expo-qr-go не трогаются).
+    install_stend_avto
+    exit $?
+    ;;
+  verify-stend-avto)
+    # Контракт 254: только читает — сверка установленного с источниками.
+    verify_stend_avto
     exit $?
     ;;
   validators)

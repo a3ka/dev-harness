@@ -1,12 +1,12 @@
-# СДАЧА 254 — исправление Crit254a/v1
+# СДАЧА 254 — после исправления регрессий Adversary254b
 
-Авторская пачка: только контракт и fixtures; production/установка/enable/сеть/F0 не затрагиваются. Основание: вердикт Crit254a/v1 на f387ba139bb43d90fa9ddd43f651f6c1822ba024, переданный в задании. Команды verify.py сохраняют полные stdout/stderr/rc в evidence.txt; check_sdacha — evidence-sdacha.txt. pre_critic запускает orchestrator на закоммиченном кандидате.
+Авторская пачка: только fixtures; frozen-контракт, production/установка/enable/сеть/F0 не меняются. Основание: FAIL Adversary254b на af5de61dd2cacd26ff259698286ff032163d725e, исправленный production — 217a0750f061fcdc9ea21bbd2257382ffa12d1fc. verify.py сохраняет stdout/stderr/rc в evidence.txt; check_sdacha — evidence-sdacha.txt. Красный production ниже отмечен как история до исправления, не текущая приёмка продукта.
 
 ## Двери
 
 - Model · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
-- ProductionBefore · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 1 · 1
+- Production-after · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live · 2 · 2
@@ -84,14 +84,45 @@ upstreamFile — окончательный файл upstream именно пр�
 
 ## Команды автора и граница результата
 
-`VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/stend_avto_254/verify.py` сохраняет evidence.txt. Та же ENV и `verify.py --sdacha` сохраняют evidence-sdacha.txt. До реализации --repo красен SUBJECT_MISSING, --live без среды rc2; installation и реальный Docker/browser не выдаются за выполненные. Полный done-provodka до CI остаётся ожидаемо rc1, --grammar требуется rc0. Незаполненные требования контракта сохранены.
+`VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck python3 -B fixtures/workshop_project/stend_avto_254/verify.py` сохраняет evidence.txt. `verify.py --red-cases` дописывает отдельные rc прежних красных production-клеток (после исправления ожидается rc0); `verify.py --sdacha` сохраняет evidence-sdacha.txt. Исторический production af5de61dd до исправления давал rc1; на 217a0750f ожидается rc0. --installation проверяет одноразовые адресаты, не живую установку. --live без среды остаётся rc2; реальный Docker/browser и включение не выдаются за выполненные. --grammar требуется rc0; полный done-гейт не заявлен этим листом.
 
 ## Рефлексия процесса
 
 Наблюдение для общего main-журнала без самовольной нумерации/правки в wip: локальная копия стартовала detached не на назначенном tip, хотя прежний tip был доступен объектом. Раздача явно дала недеструктивный switch -C и разрешила абсолютные пути в pwd. Цена: переключение локальной ветки, отказ относительной записи и отказы невидимых якорей. Класс: инструменты/изоляция. Закрыто явной веткой wip/254/architect-c, абсолютными путями своей копии и чтением точных диапазонов перед edit. WORKTREE доставки и другие деревья не менялись. Запись А-NNN — только через Main в main.
 
-## Измерено в исправительном круге
+## Дельта Adversary254b
 
-verify.py → rc0, `AUTHOR_CHECK_FAILURES 0`; полные трубы — evidence.txt. Модель: `CELLS 22 FAILURES 0`; предметные мутации: `STABS 27 ZHIVYH 0`; оценка live-свидетельств: `LIVE_ORACLE_STABS 13 ZHIVYH 0`. В evidence.txt честные source-failed и skip зелёные; source без attempt, source с записью checkpoint/preview и save attempt → pass на back/home-failed/needs-env (также остальных фазах отказа) красные, каждый честный сосед зелёный. --repo → rc1 `RED: SUBJECT_MISSING`; --live без среды → rc2 `UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT`. --catalog/--sintaksis/check_ceilings → rc0.
+Существующее: World/fixture adapter уже наблюдали active и отдельную БД; regressions.py исполнял save, production adapter и CLI. Прежняя checkpoint-failed создавала checkpoint.tmp ДО запуска и после preflight уже не измеряла откат после promote. Frozen И3/И5 сохраняются побайтно; обещание — прежние release-байты при отказе любой последующей записи, наблюдение — CLI rc/закрытая причина, active/preview/checkpoint/upstream в памяти до субъекта.
 
-check_sdacha --run → rc0: `СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=3)`; полные трубы/rc — evidence-sdacha.txt. Первый запуск отверг строку `node <файл>`: алфавит двери допускает `bash <файл>` либо executable `<файл>`. Строки дельты исправлены на исполняемый promotion_test.cjs; повтор измерил указанный rc0, без изменения обязательства. Настоящий candidate-контур здесь не предоставлен и не запускался; live-приёмка и production остаются незаполненными требованиями, не заявленным успехом.
+Точки записи production после promote: save(preview.json), save(checkpoint.json), write_attempt(attempt.json) при успехе; обработчики отказов также пишут attempt и могут восстанавливать preview. WRITE_FAILURES задаёт три места записи. Для каждого есть постоянный tmp-каталог до CLI и динамический tmp-каталог, создаваемый fixture adapter ТОЛЬКО после успешного promote; последнее обходит любой предварительный доступ к пути. Ошибка обязана вернуть rc1 PROMOTE_FAILED и сохранить все четыре свидетеля побайтно. Статический checkpoint-failed сохранён, а не переименован. Если заблокирована запись attempt, невозможный receipt не требуется; причины и release-неизменность по-прежнему проверяются. publication-success без отказа продвигает active/preview/checkpoint на выбранную пару и upstream.
+
+Референс — только синтетический контроль: preflight трёх временных путей, компенсационный promote принятой пары через тот же доверенный протокол, restore_bytes приватных файлов. Fixture adapter хранит старые байты при первом promote и восстанавливает их при promote старой пары; это свидетель эффекта, не implementation Docker/Caddy. Единственный способ production-компенсации не предписан. Удалён checkpoint-no-reservation: отсутствие preflight при работающей компенсации само по себе больше не дефект. Вместо него no-restore-preview красен именно на позднем checkpoint-отказе (PROMOTE_FAILED_CHANGED_PREVIEW), no-restore-checkpoint — на позднем attempt-отказе, no-promote-compensation — на позднем preview-отказе. Их общий честный сосед publication-success зелён.
+
+candidate-slot-collision предъявляет обе пары back=format(i,'040x'), mob='b'*40 при i=113/184: оба порта должны различаться, либо выдача явно отказывает с непустой именованной причиной. Молчаливое совпадение не принимается. colliding-slots адресован только этому входу; candidate-repeat остаётся зелёным. Это адресная проверка найденной коллизии, не доказательство инъективности конечного диапазона портов для всех SHA.
+
+station-ports-mismatch проверяет неявные 443/80 и явные эквивалентные URL с объявленными 1234/1235; station-ports-match принимает те же URL с объявленными 443/80. ignore-default-url-ports красен на первом и зелён на втором. Оракул ожидаемых портов — фиксированный HTTP/HTTPS канон, не повтор production-вычисления.
+
+JSON Schema не доказывает транзакционный эффект, коллизию вычисленных портов и согласование URL с отдельными полями; снятие/граница не закрывают названные обязательства. Поэтому ремонт сделан клетками существующих швов. Новых live-стабов нет. catalog и red_stend_avto_254.sh получают счёт непосредственно из CASES/MUTATIONS/ADAPTER_MUTATIONS; context.py не хранит числа клеток и повторно подтверждает прежний frozen census.
+
+Исторические результаты Architect254f (CELLS/STABS до расширения) остаются в 6fd850a:fixtures/workshop_project/stend_avto_254/SDACHA.md и evidence.txt; Architect254g — в af5de61dd тех же путей. До исправления: Architect254h на af5de61dd получил B --repo . rc1, CELLS 40 FAILURES 7; полные причины и отдельные rc сохранены в 8446d26d0:fixtures/workshop_project/stend_avto_254/evidence.txt. Ниже текущая батарея после исправления production 217a0750f.
+
+| Команда | rc | Наблюдение |
+|---|---:|---|
+| B --model | 0 | CELLS 40 FAILURES 0 |
+| B --stabs | 0 | STABS 39 ZHIVYH 0; каждый NAMED_RED/HONEST_NEIGHBOR true; LIVE_ORACLE_STABS 13 ZHIVYH 0 |
+| B --catalog | 0 | CELLS 40 STABS 39 |
+| B --sintaksis | 0 | SYNTAX 0 |
+| B --installation | 0 | INSTALL_FILES 15 FAILURES 0 |
+| context.py | 0 | FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0 |
+| B --repo . | 0 | CELLS 40 FAILURES 0 |
+| B --live | 2 | NEEDS_ENV: CANDIDATE_MEASUREMENT |
+| check_threat_model.sh . contracts/254-stend-avto.md | 0 | секция валидна |
+| check_spec_ready.sh . contracts/254-stend-avto.md | 0 | OK |
+
+До исправления красными были production-клетки: promote-preview-failed; promote-attempt-failed; post-promote-preview-failed; post-promote-checkpoint-failed; post-promote-attempt-failed; candidate-slot-collision; station-ports-mismatch. После исправления все они зелёные; текущие отдельные rc и честные соседи — evidence.txt. checkpoint-failed, publication-success, candidate-repeat, station-ports-match и остальные прежние клетки production также зелёные. Клетки и стабы сохранены без ослабления.
+
+Проверки исполняются последовательно, соло, в env -i: PATH станции, HOME=<pwd>/tmp/h, TMPDIR=<pwd>/tmp/t, LANG=C.UTF-8, pinned shellcheck 0.11.0, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Синтетика не разрешает включение и не доказывает живой Caddy/HTTP. Изменений вне зоны fixtures нет.
+
+Рефлексия для общего main-журнала, без А-номера/записи в wip: предполётная проверка одного tmp-пути сделала прежнюю клетку отката пусто-зелёной, и mutate «убрать restore» выжил. Цена — второй adversary FAIL и повторный ремонт батареи. Класс — конструкция проверки (ошибка внедрялась до эффекта вместо после него). Закрыто параметризацией всех найденных post-promote записей, динамическим отказом только после внешнего promote и отдельными мутациями локального/внешнего восстановления; поздние клетки требуют свидетель promote, поэтому preflight не маскирует проверку. Общий журнал вне зоны не меняется.
+
+Рефлексия Architect254i для общего main-журнала, без А-номера/записи в wip: после ремонта production исторический rc1 в исполняемой двери и генераторе evidence стал ложным отказом сдачи. Цена — отдельный исправительный вызов. Класс — процедура актуализации свидетельств после red→green. Закрыто восстановлением post-fix rc0 в листе и генераторе при сохранении всех клеток/стабов; прежние красные результаты закреплены историческим commit, текущие evidence пересняты штатным verify.py. Общий журнал вне зоны не меняется.
