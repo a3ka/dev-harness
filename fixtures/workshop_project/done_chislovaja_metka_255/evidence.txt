@@ -1,0 +1,75 @@
+255 acceptance evidence — 2026-12-12, BASE230fe1d33ca97be500be5edb95d88c6297a0cbe6
+Environment: TMPDIR=/tmp (outside checkout), PYTHONDONTWRITEBYTECODE=1,
+VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck.
+Commands ran sequentially, no full check_sdacha --run.
+
+python3 -B fixtures/workshop_project/done_chislovaja_metka_255/build.py
+rc0 NOSITELI16 STABY14 SVJAZI17
+Independent filesystem measures: 14 stab done_contract.sh files; stabs.tsv17 lines.
+
+B=bash fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh
+B --catalog
+rc0 KLETKI33 STABY14 SVJAZI17
+B --sintaksis
+rc0 SINTAKSIS16 SHELLCHECK2 SCHEMA_SELF_APPLICATION
+B --model
+rc0 KLETKI33 KRASNYH0; all33 GREEN
+B --stabs
+rc0 STABY14 SVJAZI17 ZHIVYH0; all33 CONTROL GREEN
+Every addressed mutation produced its own RED; acceptance-bypass mutations:
+RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC0, stderr b''.
+no-extension mutation on hit-review/hit-adversary/explicit-review:
+RC,PIPES,ANNOTATED_TAG RAW_RC1, exact VERDICT_ROUND_CONFLICT line.
+No mutation was credited for syntax/environment failure.
+
+B --repo . (unmodified actual production, own schema from installation)
+rc1 KLETKI33 KRASNYH9
+REPO hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+  done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md
+REPO hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+  done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md
+REPO explicit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+  done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v2-vyzov3.md
+REPO explicit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+  done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov3.md
+REPO explained-number RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+REPO sankcija-number RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+REPO fraction-number RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+REPO future-tags RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+REPO equivalent-json RED RC,PIPES,ANNOTATED_TAG RAW_RC1
+Last five share exact review impl-3 conflict line above. Other24 cases GREEN,
+including old-nonnumeric/matching-number/matching-broken-registry RAW_RC0.
+No live Complior-back done run was performed.
+
+B --tag-invariance
+rc0 FUTURE_TAG_INVARIANCE SAME_RC_PIPES_HEAD_ANNOTATED_TAG
+Same subject/input/HEAD twice; honest first run creates annotated done on expected HEAD.
+Test removes only own done tag, adds frozen/contracts/255/99 and
+frozen/contracts/888/99 in product and installation worlds, publishes tags to
+controlled origin; second run has same rc0/empty pipes/HEAD/annotated-tag target.
+
+python3 -B fixtures/workshop_project/done_chislovaja_metka_255/context.py --write
+rc0 FROZEN_SNAPSHOT231 OVERLAPS359 MISSING0
+python3 -B fixtures/workshop_project/done_chislovaja_metka_255/context.py
+rc0 FROZEN_SNAPSHOT231 OVERLAPS359 MISSING0
+Saved sources are commit-addressed context.json, not future live refs.
+
+bash scripts/check_spec_ready.sh . contracts/255-done-chislovaja-metka-protivorechit-imeni.md
+rc0 OK
+bash scripts/check_provodka.sh --grammar . contracts/255-done-chislovaja-metka-protivorechit-imeni.md
+rc0 (empty output)
+bash scripts/check_threat_model.sh . contracts/255-done-chislovaja-metka-protivorechit-imeni.md
+rc0 модель угроз: секция валидна (ЗАЩИЩАЕТ3, НЕ ЗАЩИЩАЕТ4)
+bash scripts/check_sdacha.sh . contracts/255-done-chislovaja-metka-protivorechit-imeni.md
+rc1 использование: check_sdacha.sh <корень> <контракт> --run
+Task explicitly forbids full --run; no form-only mode exists (script lines48/51).
+Reported to Main; full --run is main-agent pre_critic responsibility.
+
+Frozen authority: git show frozen/contracts/247/2^{commit}:contracts/247-done-nechislovye-metki-vyzova.md
+§Граница: «Числовые метки реестр не читают вовсе».
+И1: «числовая метка N либо N/M, с SANKCIJA-префиксом или без, проходит прежним путём БЕЗ чтения реестра».
+Read current frozen224/3 И4 and frozen231/2 И4: only nonnumeric exception247.
+Owner fork required: forks/255-done-chislovaja-metka.md; no permission fabricated.
+Open PR scope check: gh pr list -R a3ka/dev-harness --state open returned
+#1770(wip/int-254/v2/orchestrator) and #1528(wip/int-168/orchestrator), neither255.
+Consumer census: cat scripts/consumers.d/*.tsv | wc -l =>6.

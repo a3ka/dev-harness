@@ -1,0 +1,92 @@
+{
+  "base": "230fe1d33ca97be500be5edb95d88c6297a0cbe6",
+  "kletki": 33,
+  "nositeli": {
+    "model/done_contract.sh": "285dcb55b46f36ac24b69a26f376abfebdda768ad286317998ae6e7ce5027f20",
+    "model/karta-exceptions.schema.json": "fcecbfe49784deb83215ff205a942989c48bc87d2c07b07e2ebe77f5cc18ba9b",
+    "stabs/ignore-blob/done_contract.sh": "5ae5de1b83223a0d196bb02ad49b051dbd7ffae65e4c5b5fc79c8414bfff4955",
+    "stabs/path-instead-blob/done_contract.sh": "7d0ec4655b75a127c2edec6fdd705c025b3e07147569b66269214d606c400634",
+    "stabs/any-call/done_contract.sh": "00b8d09720fefae7215d57531797459ae9918e8871fe5391c926f151a14eab55",
+    "stabs/substitute-name-call/done_contract.sh": "00b8d09720fefae7215d57531797459ae9918e8871fe5391c926f151a14eab55",
+    "stabs/ignore-carrier/done_contract.sh": "fd242d0b08bdbeb1e2cf37667d2f330b2cb64f83c13b5858b07eae7031a72051",
+    "stabs/ignore-role/done_contract.sh": "7377acc2234dcf1e630ddef6afe23ca255af970af1e46ec5da78ae9a16ed4a19",
+    "stabs/all-numeric/done_contract.sh": "20fde7ce9fe597a2f3f2a29f1d3d8184e6c7a94d0d007033ca067670ee5928dc",
+    "stabs/legacy-entry-numeric/done_contract.sh": "4f5ed15d7067a632534bdb94ef44e13d214e86cf96d764c03ff154fb633b176f",
+    "stabs/skip-schema/done_contract.sh": "653800e6a3acd525d86aa696104ec134e0bbfbb90b698aec1854ae54f162b8b3",
+    "stabs/worktree-registry/done_contract.sh": "59f157ffe252f945d6b7b3ecc7b4038158ced541f66bebc2cb8d9062028b1a1e",
+    "stabs/subject-registry/done_contract.sh": "41927ab0f39dd2f2baa57ed6e50d4028fcdfe98ab43657c35c9dd83df252696b",
+    "stabs/no-extension/done_contract.sh": "2e319708324198cfdc0056b9dcdccaa77ad25e13c4dc00d76f8583662bfcd8b5",
+    "stabs/duplicate-blob/done_contract.sh": "383be44771da5ffdedafc6d00e31b4eb9f799f22e8eaba43eee5fd6717eac3ff",
+    "stabs/duplicate-json-key/done_contract.sh": "f47f5efab8f235074655096a73383e2149a3920a3d123e1c84d37f97e606f442"
+  },
+  "stab_vhod": [
+    {
+      "stab": "stabs/ignore-blob/done_contract.sh",
+      "case": "wrong-blob"
+    },
+    {
+      "stab": "stabs/path-instead-blob/done_contract.sh",
+      "case": "changed-byte"
+    },
+    {
+      "stab": "stabs/any-call/done_contract.sh",
+      "case": "wrong-call"
+    },
+    {
+      "stab": "stabs/substitute-name-call/done_contract.sh",
+      "case": "wrong-call"
+    },
+    {
+      "stab": "stabs/ignore-carrier/done_contract.sh",
+      "case": "wrong-path"
+    },
+    {
+      "stab": "stabs/ignore-role/done_contract.sh",
+      "case": "wrong-role"
+    },
+    {
+      "stab": "stabs/all-numeric/done_contract.sh",
+      "case": "no-record"
+    },
+    {
+      "stab": "stabs/legacy-entry-numeric/done_contract.sh",
+      "case": "legacy-entry"
+    },
+    {
+      "stab": "stabs/skip-schema/done_contract.sh",
+      "case": "missing-owner"
+    },
+    {
+      "stab": "stabs/skip-schema/done_contract.sh",
+      "case": "unknown-kind-field"
+    },
+    {
+      "stab": "stabs/worktree-registry/done_contract.sh",
+      "case": "worktree-record"
+    },
+    {
+      "stab": "stabs/subject-registry/done_contract.sh",
+      "case": "subject-record"
+    },
+    {
+      "stab": "stabs/no-extension/done_contract.sh",
+      "case": "hit-review"
+    },
+    {
+      "stab": "stabs/no-extension/done_contract.sh",
+      "case": "hit-adversary"
+    },
+    {
+      "stab": "stabs/no-extension/done_contract.sh",
+      "case": "explicit-review"
+    },
+    {
+      "stab": "stabs/duplicate-blob/done_contract.sh",
+      "case": "duplicate-blob"
+    },
+    {
+      "stab": "stabs/duplicate-json-key/done_contract.sh",
+      "case": "duplicate-key"
+    }
+  ]
+}
