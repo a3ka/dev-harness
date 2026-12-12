@@ -335,7 +335,7 @@ COMMAND=bash scripts/check_threat_model.sh . C
 RC=0
 SUMMARY=модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
 
-## Reviewer246a red strengthening — current acceptance (Architect246d)
+## Reviewer246a red strengthening — historical acceptance before production repair (Architect246d)
 
 All earlier sections are historical measurements of their named candidates.
 Their CELLS 48 / STABS 23 counts are preserved as observed, not current census.
@@ -445,3 +445,64 @@ K-class critic map at HEAD, not this implementation review's R246-* block format
 The existing critic pointer remains valid; the new review is cited with its
 immutable commit/path separately. No norm or gate was changed to force it through.
 No A-number was minted in this wip branch (shared journal is main-only).
+
+## Production after implementer repair — current acceptance (Architect246e)
+
+The Architect246d results above, including the two red cross-class cells, are
+historical measurements before the production repair, not current failures.
+CANDIDATE=e2a338a35e9ef8e434aef2133897a97bdca484e1
+PWD=/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t62ddc3473/m
+BRANCH=wip/246/architect-e
+ENV=env -i PATH inherited HOME=<PWD>/tmp/h TMPDIR=<PWD>/tmp/t LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700
+All commands ran sequentially, solo. Complete COMMAND/RC/STDOUT/STDERR and exact
+environment are recorded in evidence-sdacha.txt by the acceptance driver.
+B=bash fixtures/workshop_project/bjudzhet_krugov_246/red_bjudzhet_krugov_246.sh
+C=contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md
+
+COMMAND=bash scripts/check_sdacha.sh . C --run
+RC=0
+STDOUT: СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=4)
+COMMAND=bash scripts/check_spec_ready.sh . C
+RC=0
+STDOUT: OK
+COMMAND=bash scripts/check_provodka.sh --grammar . C
+RC=0
+STDOUT: empty
+COMMAND=bash scripts/check_threat_model.sh . C
+RC=0
+STDOUT: empty
+STDERR: модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+COMMAND=B --repo .
+RC=0
+SUMMARY=CELLS 53 FAILURES 0
+Both cross-reviewer-after-adversary and cross-adversary-after-reviewer printed ok;
+all other cells also printed ok. No cells or stabs were changed by this patch.
+COMMAND=B --model
+RC=0
+SUMMARY=CELLS 53 FAILURES 0
+COMMAND=B --stabs
+RC=0
+SUMMARY=STABS 25 ЖИВЫХ 0
+All mutant rows printed NAMED_RED True HONEST_NEIGHBOR True.
+COMMAND=B --catalog
+RC=0
+STDOUT: CELLS 53 STABS 25 PRODUCTION_RED 2
+COMMAND=B --sintaksis
+RC=0
+STDOUT: CELLS 53 STABS 25 PRODUCTION_RED 2; SYNTAX 0
+COMMAND=python3 -B fixtures/workshop_project/bjudzhet_krugov_246/context.py
+RC=0
+STDOUT: FROZEN 223 INTERSECTIONS 449 MISSING 0
+Except the named threat-model diagnostic, STDERR was empty for all commands.
+PRODUCTION_RED remains the historical red-candidate catalog, not a current
+failure count; the current --repo result is CELLS 53 FAILURES 0.
+
+R246-2: implementer commit e2a338a35e9ef8e434aef2133897a97bdca484e1 records
+node scripts/gen-harness.ts followed by npm run gen:harness -- --check rc0.
+That generator check was not rerun here and is not covered by a family cell:
+this family has no generation-layer seam.
+
+Process reflection: the stale delivery-sheet expectation was an acceptance
+record issue after production repair, not a new product or barrier defect.
+Historical red evidence is retained with its candidate; current raw evidence is
+separate. No new process defect observed; no shared A-number minted in wip.
