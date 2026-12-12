@@ -300,7 +300,9 @@ klass171() {
   local seam
   seam="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_klass_nahodki.py" || return 0
   [ -f "$seam" ] || return 0
-  python3 "$seam" --repo "$1" --sostojanie "$2" --role "$3" --object "${4:-}"
+  # -B: байткод рядом с модулями scripts/ не пишем (область-скан
+  # verify_antiplacebo считает .pyc неклассифицированным файлом).
+  python3 -B "$seam" --repo "$1" --sostojanie "$2" --role "$3" --object "${4:-}"
 }
 
 # ── группы предметов и лимиты слотов — ДАННЫЕ установки замка (234) ─────────
@@ -577,7 +579,7 @@ REPO_ID="${REPO_URL##*/}"; REPO_ID="${REPO_ID%.git}"
 # значение — fail-closed ДО любой записи в учёт; отсутствие эффективного
 # ключа — прежний режим (JUDGE_POLICY=null: кап и пороги не действуют).
 # Числа политики — данные (config/judges-policy.json), в коде двери не зашиты.
-JUDGE_POLICY="$(python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" resolve --repo "$REPO")" \
+JUDGE_POLICY="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" resolve --repo "$REPO")" \
   || otp BITYJ_VHOD 'judges.policy: POLICY_INVALID'
 
 ts_now() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
@@ -1575,7 +1577,7 @@ EOF
     # предупреждение с записью в тот же журнал (rc 0, spawn не отказывается);
     # диагностику «ПРЕДУПРЕЖДЕНИЕ: ARBITRATION_REQUIRED …» печатает помощник.
     if [ "$klass" = sudja ] && [ "$JUDGE_POLICY" != null ]; then
-      retry_status="$(python3 "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" accounting \
+      retry_status="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/judges_policy.py" accounting \
         --repo "$REPO" --ledger "$LEDGER" --repo-id "$REPO_ID" --subject "$sv" --role "$rol" --object "$obj")" || {
           mutexi_snyat_vse; otp BITYJ_VHOD 'judges.policy accounting unavailable'; }
       case "$retry_status" in

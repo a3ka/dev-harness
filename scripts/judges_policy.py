@@ -29,13 +29,22 @@ scripts/zamok_predmeta.sh. Здесь только источник чисел (
                 2 — NOT_IMPLEMENTED (нет jsonschema) либо БЛОК-СРЕДЫ (непустой
                     rc hooks.judgeSetup).
 """
+import sys
+
+# Байткод в scripts/__pycache__/ НЕ пишем: импорт соседнего модуля judges_repair
+# иначе оставляет .pyc, а область-скан verify_antiplacebo (scripts/ на любой
+# глубине) считает каждый такой файл неклассифицированным — он не объявляет
+# роль шапкой. Флаг действует на весь процесс, поэтому любой путь запуска
+# (zamok_predmeta.sh, freeze_contract.sh, pre_judge.sh, profile_resolver.sh,
+# make_task.sh) не оставляет байткода рядом с модулями.
+sys.dont_write_bytecode = True
+
 import argparse
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 try:
     from judges_repair import classify

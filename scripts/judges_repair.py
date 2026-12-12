@@ -46,13 +46,21 @@ adversary→reviewer и обязательный accept обоих на одно
 Коды возврата CLI: 0 — классификация на stdout; 1 — именованный отказ
 `ОТКАЗ: JUDGES_REPAIR_INVALID <причина>` на stderr, без записи в журнал.
 """
+import sys
+
+# Байткод в scripts/__pycache__/ НЕ пишем: модуль импортируется соседями
+# (scripts/judges_policy.py) и при записи .pyc область-скан verify_antiplacebo
+# (scripts/ на любой глубине) считает такой файл неклассифицированным — он не
+# объявляет роль шапкой. Флаг действует на весь процесс: и прямой запуск
+# модуля, и любой импорт из соседнего.
+sys.dont_write_bytecode = True
+
 import argparse
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 INSTALL = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = INSTALL / 'config/judges-repair.schema.json'
