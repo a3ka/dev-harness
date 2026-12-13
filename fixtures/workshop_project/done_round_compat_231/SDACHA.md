@@ -6,14 +6,14 @@
 
 Наблюдение: реальный CLI, rc/раздельные трубы/annotated done на исходном HEAD; отказ без тега, HEAD неизменен. Ожидания/ключи blob фиксирует 247 в памяти до субъекта; immutable snapshot независим от будущих frozen/refs, отсутствие объекта — rc2 NOT_IMPLEMENTED. Честный контроль precedes адресные стабы: исходный снимок numbered-allowed предъявляется отдельно numbered-marker-review и numbered-phase-marker-review; положительные соседи — legacy hit, explicit hit и числовые numbered. Литералы предметных ожиданий не вычисляются из результата субъекта.
 
-ProductionBefore: --repo . / --exception247-only rc1; красны EXCEPTION247 hit-review и explicit-marker-review (обе RAW_RC 1 при ожидании rc0/annotated done). Остальные EXCEPTION247, включая numbered-marker-review, numbered-phase-marker-review и legacy-phase-mismatch-review, зелёные; прежние клетки сохраняются. После реализации обе production-команды должны дать rc0; до реализации rc1 является красным предъявлением.
+Production / Exception247: до приземления 247 красны EXCEPTION247 hit-review и explicit-marker-review (RAW_RC 1 при ожидании rc0/annotated done). После done 247 зелёные — подтверждено прогоном `bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo .` и той же команды с `--exception247-only`, каждая rc 0 на базе 7498c3e5ae44008e331c659dc99f6818ef83dc53 (HEAD 64bcc45b349f4fa2f50dad651f154c0ca4fb0386). Историческая граница: 105f3fa40088166b1ab4250da87d9e6736bc0a37 — родитель реализации 247, коммита 2a83a2a4e4f083d78a1bae4b14397d28993ccfee; на историческом дереве в этой сдаче не воспроизводилось. Остальные клетки и их ожидания неизменны. Измерения каждой двери — [EVIDENCE.md](EVIDENCE.md).
 
-Среда: env -i, PATH=/usr/local/bin:/usr/bin:/bin, LANG=C.UTF-8, HOME=$PWD/tmp/h, TMPDIR=$PWD/tmp/t, GIT_CEILING_DIRECTORIES=$PWD/tmp, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700. Сырые результаты — tmp/correction-evidence/ в рабочей копии. check_sdacha --run и pre_critic запускаются последовательно отдельно; саморекурсии листа нет.
+Среда текущей сдачи: TMPDIR=/tmp/dev-harness-verify/arch231k/t (вне дерева), PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400. Каждая дверь отдельно исполнена с `timeout 1300`; полный check_sdacha --run — отдельно и последовательно. Саморекурсии листа нет.
 
 ## Двери
 
-- ProductionBefore · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo . · 1 · 1
-- ExceptionBefore · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo . --exception247-only · 1 · 1
+- Production · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo . · 0 · 0
+- Exception247 · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo . --exception247-only · 0 · 0
 - Model · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --catalog · 0 · 0
@@ -51,8 +51,8 @@ ProductionBefore: --repo . / --exception247-only rc1; красны EXCEPTION247 
 
 Б-1: numbered-marker-review (ATTACK-NUMBERED, impl-a3/call=3) и numbered-phase-marker-review (фаза v2/call=4) различают исходный snapshot-мутант и честный отказ; обе связи STAB_BIND исполняются отдельно. Двусторонность — hit-review impl-3/call=3, explicit-marker-review и числовые numbered-соседи; call≠номеру при поколении проверяет legacy-phase-mismatch-review. Причина новой клетки: готовый оракул переиспользован, но его каталог не содержал входов numbered/phase.
 
-Оба совета 224 применены адресно: переиспользованы все перечисленные готовые границы 247; ProductionBefore в листе/приёмке теперь перечисляет legacy и explicit hit. Других обязательств, дверей и исправлений по невыданному вердикту 231 нет.
+Оба совета 224 применены адресно: переиспользованы все перечисленные готовые границы 247; Production в листе/приёмке перечисляет legacy и explicit hit. Других обязательств, дверей и исправлений по невыданному вердикту 231 нет.
 
 ## Наблюдение процесса
 
-Новых процессных дефектов сверх отмеченного в листе 224 не обнаружено; общий журнал А-NN в wip не меняется. Слово владельца и freeze выполняет orchestrator, строка разрешения здесь не присваивается.
+Запрошенный формы-only вызов check_sdacha без --run отсутствует в CLI этой базы (usage, rc 1); факт сообщён orchestrator и записан в EVIDENCE.md, форма и все двери проверены полным --run с rc 0. Общий журнал А-NN в wip не меняется. Слово владельца и freeze выполняет orchestrator, строка разрешения здесь не присваивается.
