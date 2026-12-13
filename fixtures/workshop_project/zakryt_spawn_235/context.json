@@ -5455,17 +5455,17 @@
     ]
   },
   {
-    "tag": "frozen/contracts/224/3",
-    "commit": "55239cea8300f49985a4baf22e1aeb0009ff89c3",
+    "tag": "frozen/contracts/224/4",
+    "commit": "7b411ebda6b20bc3ee3196caa70e487f3a414841",
     "path": "contracts/224-svezhest-verdikta-done.md",
-    "sha256": "f63d3171a87ac6fffbfb7da080f443f3f7cfdb084f8934ad982fc6a6952e8207",
+    "sha256": "bf27d2f210f28019aa342d734a037954f91a68d25c83b92e87d44412fc9ee31d",
     "zones": [
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
     ],
     "clauses": [
       {
         "line": 50,
-        "text": "4. В каждой самостоятельной строке `СУД: ` проверяются ВСЕ объявления поддерживаемых полей независимо от порядка: `вызов=N` или `вызов=N/M`, обе записи поколения `фаза=` из инварианта 2, `дата=YYYY-MM-DD`. Левая граница — начало содержимого, пробел или `;`; вызов/дата заканчиваются пробелом, `;` или концом, фаза — своим терминатором. Повтор вызова/поколения/даты, даже равного, в одной или нескольких строках — rc 1 `done: VERDICT_ROUND_CONFLICT: <роль>: <файл>`, без тега. Неконформный вызов/дата, конфликт с применимым по конфигу номером, несовпадающий явный `-vyzovN`, поколение без вызова или противоречащее явной версии — CONFLICT. Единственное исключение для нечисловой метки: только форма explicit/legacy конфига 231, объявляющая вызов в имени, чей ПОЛНЫЙ blob точно зарегистрирован в опубликованном реестре 232 и call равен номеру вызова в имени (247), получает номер из реестра; numbered, plain и все иные нечисловые метки — CONFLICT без тега, также при объявленном поколении фазы. Прочие проверки сохраняются, 181/1 Д1 не меняется. Свободные пояснения/прочие поля и filename-only сохраняются."
+        "text": "4. В каждой самостоятельной строке `СУД: ` проверяются ВСЕ объявления поддерживаемых полей независимо от порядка: `вызов=N` или `вызов=N/M`, обе записи поколения `фаза=` из инварианта 2, `дата=YYYY-MM-DD`. Левая граница — начало содержимого, пробел или `;`; вызов/дата заканчиваются пробелом, `;` или концом, фаза — своим терминатором. Повтор вызова/поколения/даты, даже равного, в одной или нескольких строках — rc 1 `done: VERDICT_ROUND_CONFLICT: <роль>: <файл>`, без тега. Неконформный вызов/дата, конфликт с применимым по конфигу номером, несовпадающий явный `-vyzovN`, поколение без вызова или противоречащее явной версии — CONFLICT. Единственное исключение для нечисловой метки: только форма explicit/legacy конфига 231, объявляющая вызов в имени, чей ПОЛНЫЙ blob точно зарегистрирован в опубликованном реестре 232 и call равен номеру вызова в имени (247), получает номер из реестра; numbered, plain и все иные нечисловые метки — CONFLICT без тега, также при объявленном поколении фазы. Числовая метка, противоречащая имени, допускается только по записи реестра `kind=numeric-conflict` по 255 И1–И4 (полный blob, буквальные carrier/role, call=номеру explicit/legacy имени). Совпадающие числовые метки идут прежним путём без реестра. Прочие проверки сохраняются, 181/1 Д1 не меняется. Свободные пояснения/прочие поля и filename-only сохраняются."
       },
       {
         "line": 53,
@@ -6755,10 +6755,10 @@
     ]
   },
   {
-    "tag": "frozen/contracts/246/1",
-    "commit": "fcd1e192d981be1642ae8894c0850cc29cbf17ff",
+    "tag": "frozen/contracts/246/2",
+    "commit": "c285c84e8531f38b809347bd8f9830d856ddda4d",
     "path": "contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md",
-    "sha256": "f135d6dc241b7626c4072d46e64b0aaad32e3058b363083a8ed63d01ec93a05c",
+    "sha256": "9ade3582e50d95fbe9f00de70415d5e9043a1b1f67a7058d53a27523669d9920",
     "zones": [
       "ЗОНА implementer: scripts/judges_policy.py scripts/judges_repair.py scripts/zamok_predmeta.sh scripts/freeze_contract.sh config/judges-policy.json config/judges-repair.schema.json roles/critic.md roles/orchestrator.md roles/reviewer.md roles/adversary.md roles/arbiter.md roles/architect.md",
       "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
@@ -6781,60 +6781,143 @@
         "text": "Коммит нового OBJECT несёт одну самостоятельную каноническую строку `JUDGES_REPAIR <JSON>`: repoId, subjectId, role, verdictCommit, verdictPath, blockId. Формы определены repair.schema.json (потребитель — config/judges-repair.schema.json); канонизация json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=False), полная строка. Schema стандартным JSON Schema, не вторым самописным парсером JSON. Алфавиты закрыты схемой; компоненты . и .. запрещены; значения не склеиваются с разделителями shell/TSV; сравнения литеральные."
       },
       {
-        "line": 81,
+        "line": 86,
         "text": "ЗОНА implementer: scripts/judges_policy.py scripts/judges_repair.py scripts/zamok_predmeta.sh scripts/freeze_contract.sh config/judges-policy.json config/judges-repair.schema.json roles/critic.md roles/orchestrator.md roles/reviewer.md roles/adversary.md roles/arbiter.md roles/architect.md"
       },
       {
-        "line": 91,
+        "line": 96,
         "text": "ПРОВОДКА:"
       },
       {
-        "line": 97,
+        "line": 102,
         "text": "- role=roles/arbiter.md «Повторная проверка исправления доказанного дефекта не расходует и не ограничивается бюджетом кругов: тот же класс судьи проверяет новый OBJECT по закоммиченному блоку предыдущего вердикта, воспроизведению и адресной дельте. Это исключение из всех счётных остановок этой роли, включая санкции и предел арбитража; оно не открывает новый полный поиск. Новый поиск — по прежнему бюджету, спорное или недоказанное — арбитру; независимость, ODIN-KLASS и обязательный accept сохраняются. Исчерпание счёта само по себе не требует слова владельца и не разрешает оставить доказанный дефект.»"
       },
       {
-        "line": 109,
+        "line": 114,
         "text": "- cognitive-only: истинность «доказанности» и семантическая адресность diff не выводятся из JSON evidence/списка путей; ловцы — тот же класс судьи, arbiter при споре и reviewer. Ложное свидетельство не легализует дефект."
       },
       {
-        "line": 111,
+        "line": 116,
         "text": "- От инженерного запрета ODIN_KLASS, поломанной среды, отсутствующего обязательного accept или изменения frozen-обязательства без owner/v+1; ловцы — существующие двери и arbiter. Это не числовые остановки ремонта."
       },
       {
-        "line": 136,
+        "line": 141,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 002 только граница 246; прочее сохранено"
       },
       {
-        "line": 137,
+        "line": 142,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 005 только граница 246; прочее сохранено"
       },
       {
-        "line": 138,
+        "line": 143,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 008 только граница 246; прочее сохранено"
       },
       {
-        "line": 139,
+        "line": 144,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 011 только граница 246; прочее сохранено"
       },
       {
-        "line": 140,
+        "line": 145,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 015 только граница 246; прочее сохранено"
       },
       {
-        "line": 141,
+        "line": 146,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 166 только граница 246; прочее сохранено"
       },
       {
-        "line": 142,
+        "line": 147,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 188 только граница 246; прочее сохранено"
       },
       {
-        "line": 143,
+        "line": 148,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 192 только граница 246; прочее сохранено"
       },
       {
-        "line": 144,
+        "line": 149,
         "text": "ПЕРЕСЕЧЕНИЕ implementer: roles/arbiter.md — 222 только граница 246; прочее сохранено"
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/247/2",
+    "commit": "43ec934b8f08a7744ba34c441ea07dc6625a37ec",
+    "path": "contracts/247-done-nechislovye-metki-vyzova.md",
+    "sha256": "cd58c5daf44f05d81e41c8971f8bc683cd2997ec1d15f2503f9b84e99e8037eb",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 59,
+        "text": "2. Исключение применяет ТОЛЬКО носитель, чья форма имени объявляет номер вызова (режимы explicit/legacy конфига форм 231), и ТОЛЬКО при точном равенстве blob. Подставляется ТОЛЬКО числовое значение поля call записи в токен метки; все прочие проверки селектора — сверка с именем, поколение фазы, повтор поля, дубли ключей круга, дата/порядок, выбор свежего, первая строка accept/FAIL, F/CID/OBJECT, same-OBJECT — неизменны."
+      },
+      {
+        "line": 73,
+        "text": "- Дано: production без реализации; когда `B --repo .`; тогда rc 1, KRASNYH 3, красными РОВНО hit-review, hit-adversary и hotfix-kept-adversary (последняя — регресс миграции хотфикса: нечисловая метка без механизма; прочие клетки зелёные: прежний отказ/прежнее принятие чисел). После реализации та же команда — rc 0, KRASNYH 0."
+      },
+      {
+        "line": 121,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 038 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 122,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 094 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 123,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 168 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 124,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 181 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 125,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 184 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 126,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 187 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 127,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 201 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 128,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 223 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 129,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 224 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 130,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 226 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 131,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 231 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 132,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 236 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 133,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 134,
+        "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только реестр исторических нечисловых меток 247; прочие двери сохраняются"
+      },
+      {
+        "line": 449,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 452,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистый энфорсмент существующей нормы выбора свежего вердикта (поведенческие роли не меняются; новое поведение — адресный допуск по данным опубликованного реестра). Подключение guard в CI — orchestrator (gen_ci_steps.sh --write/--check rc 0); до подключения состояние черновика, зелёным done не объявляется."
       }
     ]
   },
@@ -12171,6 +12254,33 @@
       {
         "line": 497,
         "text": "ПРОВОДКА-ЭНФОРСМЕНТ: enforcement уже существующей независимости суда/мержера; красная батарея fixtures/workshop_project/architecture_actors_252/red_actors_252.sh, роли не получают нового общего обязательства. Обновление роли — миграция синтаксиса существующего вызова 186, не самостоятельная норма."
+      }
+    ]
+  },
+  {
+    "tag": "frozen/contracts/254/2",
+    "commit": "9e4c3705f4e53ea707299109becddc83dd04a454",
+    "path": "contracts/254-stend-avto.md",
+    "sha256": "9d3a6276a76400555eb5dabe99232a26811575b450613931fea406556e8d7388",
+    "zones": [
+      "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+    ],
+    "clauses": [
+      {
+        "line": 37,
+        "text": "И5. Единственное место выдачи владельцу — stateDir/preview.json (0600, stateDir0700): version=1, back,mob (SHA40), builtAt (UTC ISO8601), previewUrl,apiUrl,login={email,credentialRef}. credentialRef — ссылка на согласованный приватный ENV/хранилище, не пароль. Атомарное обновление ТОЛЬКО после проверок/promotion. При валидном config каждый RED/NEEDS_ENV, включая SOURCE_FAILED, обязательно отдельно записывает приватный attempt.json={target,at,rc,reason} с закрытой причиной; preview остаётся побайтно прежним. SOURCE_FAILED не меняет checkpoint, preview, deployment, БД, журнал и публикации: обязательный attempt — единственное исключение, не deployment-эффект. Неконформный config отвергается до доверия stateDir. Ни пароль, ни bearer, ни DB/Git secret не попадают в дерево/argv/вывод/status. Данные синтетические."
+      },
+      {
+        "line": 414,
+        "text": "ПРОВОДКА:"
+      },
+      {
+        "line": 416,
+        "text": "ПРОВОДКА-ЭНФОРСМЕНТ: enforcement main→измеренный candidate→publication; новых общих норм роли нет. Runtime consumer — opt-in timer. CI-ключ/замер подключает orchestrator после реализации."
+      },
+      {
+        "line": 436,
+        "text": "- Ложное утверждение о входе/утечка credentials: отдельное живое browser-доказательство и закрытый публичный вывод вместо scrub произвольных логов."
       }
     ]
   },
