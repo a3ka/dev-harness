@@ -1,0 +1,12 @@
+# Только то, что копирует Dockerfile; остальное в контекст сборки не идёт.
+*
+!package.json
+!package-lock.json
+!.node-version
+!structure-policy.json
+!server/**
+!app/**
+**/.env*
+**/*.test.js
+**/__tests__/**
+**/*.obrazec
