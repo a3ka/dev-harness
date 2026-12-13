@@ -33,7 +33,8 @@ def compose_values(deploy, target, image):
     project = deploy['project'] + '-' + identity
     return {'IDENTITY': identity, 'PROJECT': project, 'NETWORK': project + '-net', 'VOLUME': project + '-pgdata',
             'API_PORT': 20000 + slot, 'PREVIEW_PORT': 40000 + slot,
-            'WEB_DIR': str(Path(deploy['buildDir']) / identity / 'web'), 'IMAGE': image}
+            'WEB_DIR': str(Path(deploy['buildDir']) / identity / 'web'), 'IMAGE': image,
+            'BACK_CHECKOUT': deploy.get('backCheckout', '')}
 
 
 def check_published_slot(deploy, values):
