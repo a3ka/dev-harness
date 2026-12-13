@@ -1,55 +1,51 @@
-FAIL
-OBJECT=0dcccd0efc7c5cd0eef8faf4198841693a854a06
-СУД: repo=dev-harness; предмет=247; фаза=контракт v3; роль=critic; вызов=1 (узкий, v3); сессия=Crit247v3; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; SHA=0dcccd0efc7c5cd0eef8faf4198841693a854a06; предыдущий=нет
+accept
+OBJECT=89dd1b2a2fc390d0a82a1243ae3c71542b19cb86
+СУД: repo=dev-harness; предмет=247; фаза=контракт v3; роль=critic; вызов=2 (узкий, v3, после FAIL Crit247v3); сессия=Crit247x; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; SHA=89dd1b2a2fc390d0a82a1243ae3c71542b19cb86; предыдущий=verdicts/critic/contracts-247-v3.md (FAIL Crit247v3, К-03; ветка wip/247/critic-v3)
 
-## Блок
+## Решение
 
-БЛОКИРУЕТ contracts/247-done-nechislovye-metki-vyzova.md:55, contracts/247-done-nechislovye-metki-vyzova.md:66 — новая граница требует читать и буквально сверять `kind`, `carrier`, `role`, а неизменённый И5 запрещает двери читать какие-либо поля записи кроме `blob/call`.
-ОБЯЗАТЕЛЬСТВО: по заданию и R-0934 числовой конфликт допускается только по 255 И1–И4 и внутри 247 не должно быть противоречия после замены.
-СОСТОЯНИЕ: два опубликованных реестра содержат запись с одинаковыми blob/call, но разными carrier либо role; выбран конфликтующий explicit-носитель, соответствующий только одному из них.
-НАБЛЮДЕНИЕ: новая граница требует отличить результаты, тогда как И5 запрещает двери читать различающее поле. Обе нормы одновременно выполнить нельзя. Закрывающее свойство: согласовать область прежнего запрета чтения полей с адресным числовым режимом, сохранив прежний нечисловой режим и полномочную границу изменения frozen; при необходимости полномочие на затронутую строку решается установленным порядком.
-ПРОИСХОЖДЕНИЕ: дельта
-КЛАСС: К-03
+Предыдущий К-03 закрыт: contracts/247-done-nechislovye-metki-vyzova.md:55,64 разрешают читать kind/carrier/role для записей numeric-conflict и сохраняют запрет для нечисловых записей. Соседнее состояние: при одинаковых blob/call, но отличающихся carrier или role два реестра теперь могут различаться дверью; нечисловая запись по-прежнему не даёт такого расширения. Сверены также §Существующее, миграция, И6 и оба пересечения: ограничение по виду записи согласовано. Адресный числовой допуск ссылается на 255 И1–И4 и требует полный blob, буквальные carrier/role и call номера explicit/legacy имени; совпадающие числа идут без реестра. Дельта не изменяет оставшиеся инварианты и приёмку 247. Прочие встреченные ограничения относятся к прежнему нечисловому предмету либо к прочим проверкам, не к запрету адресного исключения 255.
+
+СОВЕТ contracts/247-done-nechislovye-metki-vyzova.md:55 — после freeze v3 дверь done 255 потребует v3 как последний frozen; суд и freeze 255 отдельны.
 
 ## Карта классов
 
-К-01: чисто — три двери в разделе «Проверено», rc 0.
-К-02: чисто — вход задания R-0934 и 255 И1–И4, кроме блока К-03.
-К-03: блок — противоречие И5 новой границе.
-К-04: чисто — diff frozen/2 и OBJECT: зоны не менялись.
-К-05: н/п — адресная текстовая замена без изменения команд.
-К-06: н/п — батарея вне узкого суда.
-К-07: н/п — батарея вне узкого суда.
-К-08: н/п — батарея вне узкого суда.
-К-09: н/п — батарея вне узкого суда.
-К-10: н/п — батарея вне узкого суда.
-К-11: н/п — батарея вне узкого суда.
-К-12: н/п — батарея вне узкого суда.
-К-13: н/п — секреты не затронуты.
-К-14: н/п — новые тестовые предикаты не предъявлены.
-К-15: чисто — diff frozen/2 и OBJECT: счётные утверждения не менялись.
-К-16: чисто — diff frozen/2 и OBJECT: риск неизменён, оговорка границы соответствует 255.
-К-17: н/п — станционная дверь, продуктовая архитектура не объявлена.
+К-01: чисто — три двери ниже rc 0.
+К-02: чисто — вход задания и 255 И1–И4.
+К-03: чисто — предыдущий блок и дельта frozen/2 → OBJECT, рассмотрены выше.
+К-04: чисто — две изменённые строки ПЕРЕСЕЧЕНИЕ по разрешению R-0959; остальные зоны без изменений.
+К-05: без изменений с вызова 1.
+К-06: без изменений с вызова 1.
+К-07: без изменений с вызова 1.
+К-08: без изменений с вызова 1.
+К-09: без изменений с вызова 1.
+К-10: без изменений с вызова 1.
+К-11: без изменений с вызова 1.
+К-12: без изменений с вызова 1.
+К-13: без изменений с вызова 1.
+К-14: без изменений с вызова 1.
+К-15: без изменений с вызова 1.
+К-16: чисто — diff модели угроз и И1: сохранён нечисловой режим, ограничен числовой.
+К-17: без изменений с вызова 1.
 
 ## Проверено
 
-- `git log --format='%h %an|%cn%n%B' origin/main..0dcccd0efc7c5cd0eef8faf4198841693a854a06` rc 0: один коммит `0dcccd0ef architect|architect`; его строка `РАЗРЕШИЛ-ВЛАДЕЛЕЦ:` в первой колонке называет путь 247 и v3, R-0934.
-- `git diff origin/main OBJECT --stat` rc 0: 42 файла, а не ожидаемый один. Причина: origin/main уже сдвинулся на `1e6b2597d3508300d24c095d94509e727d60bc51` после базы кандидата `7498c3e5ae44008e331c659dc99f6818ef83dc53`; `git diff OBJECT^ OBJECT --stat` rc 0: один файл 247. Это расхождение базы зафиксировано, не приписывается авторской дельте.
-- `git diff frozen/contracts/247/2^{commit} OBJECT -- contracts/247-done-nechislovye-metki-vyzova.md` rc 0: только версия, §Граница, И1, сопутствующая строка модели угроз. Вне дельты И5 оставляет блок выше.
-- `git show origin/wip/255/architect-a:contracts/255-done-chislovaja-metka-protivorechit-imeni.md` rc 0: сопоставлены И1–И4; совпадающие числа 247 не зависят от реестра; адресный конфликт ссылается на 255 и требует полный blob, буквальные kind/carrier/role/call и explicit/legacy.
+- `git log --format='%h %an|%cn' origin/main..HEAD` rc 0: 89dd1b2a2 architect|architect и перенесённый 80a317294 critic|critic. `git diff HEAD~1 HEAD --stat` rc 0: один файл контракта, 11 вставок и 9 удалений. `git show -s --format=full HEAD` rc 0: четыре строки РАЗРЕШИЛ-ВЛАДЕЛЕЦ первой колонкой называют путь контракта и v3, адресуют R-0934/R-0943, R-0953, R-0955 и R-0959.
+- `git diff 'frozen/contracts/247/2^{commit}' HEAD -- contracts/247-done-nechislovye-metki-vyzova.md` rc 0: версия, §Существующее, строка миграции, §Граница, И1, И5, И6, сопутствующая оговорка модели угроз и два адресных пересечения; изменений иных мест нет. Оговорка модели угроз вытекает из согласования с §Граница и И1.
+- `git show origin/wip/255/architect-a:contracts/255-done-chislovaja-metka-protivorechit-imeni.md` rc 0: сверены И1–И4. Поиск ограничений `единственн|ТОЛЬКО|только|вне blob/call` в контракте и чтение контекста выполнены; противоречия предыдущему блоку не найдено.
 - `bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md` rc 0; `bash scripts/check_provodka.sh --grammar . contracts/247-done-nechislovye-metki-vyzova.md` rc 0; `bash scripts/check_threat_model.sh . contracts/247-done-nechislovye-metki-vyzova.md` rc 0.
-- `python3 -B fixtures/workshop_project/done_metki_247/context.py` rc 1, MISSING 23; `python3 -B fixtures/workshop_project/done_metki_247/context.py --snapshot` rc 0, MISSING 0. Та же live-команда в отдельной копии на origin/main `1e6b2597d` rc 1, MISSING 23: не следствие адресной дельты.
-- `bash scripts/pre_judge.sh setup --repo "$PWD" --object 0dcccd0efc7c5cd0eef8faf4198841693a854a06 --subject 247 --role critic` rc 0. Первый `pre_judge.sh verdict` rc 1: не было раздела карты; раздел добавлен.
+- `python3 -B fixtures/workshop_project/done_metki_247/context.py --snapshot` rc 0, MISSING 0; `python3 -B fixtures/workshop_project/done_metki_247/context.py` rc 1, MISSING 23. В отдельном временном worktree внутри собственной копии на origin/main 70f5cea33 та же программа rc 1, MISSING 23; не результат дельты. Временный worktree удалён.
+- `bash scripts/pre_judge.sh setup --repo "$PWD" --object 89dd1b2a2fc390d0a82a1243ae3c71542b19cb86 --subject 247 --role critic` rc 0.
 
 ## Модельный след
 
-`bash scripts/models_actual.sh --tsv --bind --session Crit247v3` rc 0, полный вывод:
+`bash scripts/models_actual.sh --tsv --bind --session Crit247x` rc 0, полный вывод:
 
 ```text
-critic	openai-codex/gpt-6.1-terra	allowed	Crit247v3	0dcccd0efc7c5cd0eef8faf4198841693a854a06
-critic	openai-codex/gpt-6.1-terra	allowed	Crit247v3	0dcccd0efc7c5cd0eef8faf4198841693a854a06
+critic	openai-codex/gpt-6.1-terra	allowed	Crit247x	89dd1b2a2fc390d0a82a1243ae3c71542b19cb86
+critic	openai-codex/gpt-6.1-terra	allowed	Crit247x	89dd1b2a2fc390d0a82a1243ae3c71542b19cb86
 ```
 
 ## Граница суда и freeze
 
-Это узкий суд текстовой замены, не полный пересмотр реализации и не суд контракта 255. Тяжёлые батареи и `check_sdacha.sh --run` не запускались по заданию; производство и freeze не запускались. До freeze требуется устранение блока и обязательный accept на исправленный OBJECT; также применяются прочие существующие двери freeze. СОВЕТ contracts/247-done-nechislovye-metki-vyzova.md:55 — после freeze v3 дверь done 255 потребует v3 как последний frozen; суд и freeze 255 отдельны.
+Узкий повтор по предыдущему К-03 и последствиям адресной дельты; реализация, независимый суд 255 и тяжёлые батареи не проверялись. `check_sdacha.sh --run` по заданию не требовался; freeze не запускался. Для freeze остаются штатные двери и действия оркестратора; этот accept относится только к названному OBJECT.
