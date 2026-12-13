@@ -18,6 +18,7 @@ import sys
 import tempfile
 import time
 import regressions
+import installation_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -26,7 +27,7 @@ CASES = ('skip', 'back', 'mob', 'backlog', 'repeat', 'feature', 'source-failed',
          'build-failed', 'stage-failed', 'ready-failed', 'login-failed', 'home-failed',
          'promote-failed', 'needs-env', 'format-changed', 'equivalent-json',
          'duplicate-key', 'newline', 'busy', 'concurrent', 'retry', 'future-tags',
-         'side-parent') + regressions.CASES
+         'side-parent') + regressions.CASES + installation_cases.CASES
 PHASES = ['build', 'stage', 'ready', 'login', 'home', 'promote']
 # One source for mutation, distinguishing input, and honest neighbour.
 MUTATIONS = {
@@ -195,6 +196,8 @@ class World:
 
 
 def judge(command, name, base):
+    if name in installation_cases.CASES:
+        return installation_cases.judge(command, name, base)
     if name in regressions.CASES:
         return regressions.judge(command, name, base)
     with tempfile.TemporaryDirectory(prefix='stend254-', dir=base) as temp:
@@ -395,7 +398,9 @@ def installation(repo, base):
         return 1
     for name in ('stend-avto.service', 'stend-avto.timer', 'protocol.schema.json'):
         source = repo / 'ops/server/stend' / name
-        if not source.is_file() or source.read_bytes() != (HERE / name).read_bytes():
+        if not source.is_file() or (
+                installation_cases.service_shape(source.read_bytes()) != installation_cases.service_shape((HERE / name).read_bytes())
+                if name == 'stend-avto.service' else source.read_bytes() != (HERE / name).read_bytes()):
             print('RED: CANON_MISMATCH', name)
             return 1
     with tempfile.TemporaryDirectory(prefix='install254-', dir=base) as temp:
@@ -429,8 +434,13 @@ def installation(repo, base):
             if rc != 1:
                 print('RED: VERIFY_MUTATION', path.name)
                 return 1
-        print('INSTALL_FILES', len(files), 'FAILURES 0')
-        return 0
+        failures = 0
+        for case in installation_cases.CASES:
+            errors = judge(['bash', str(repo / SUBJECT)], case, base)
+            failures += bool(errors)
+            print('CELL', case, 'RED ' + ','.join(errors) if errors else 'GREEN')
+        print('INSTALL_FILES', len(files), 'CELLS', len(installation_cases.CASES), 'FAILURES', failures)
+        return int(bool(failures))
 
 
 def main():
@@ -449,7 +459,9 @@ def main():
             print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
         for name, (case, neighbour, _, _) in regressions.ADAPTER_MUTATIONS.items():
             print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
-        print('CELLS', len(CASES), 'STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS))
+        for name, (case, neighbour) in installation_cases.MUTATIONS.items():
+            print('STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
+        print('CELLS', len(CASES), 'STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS) + len(installation_cases.MUTATIONS))
         catalog = run(['node', HERE / 'promotion_test.cjs', '--catalog'], check=False)
         print(catalog.stdout, end='')
         if catalog.returncode:
@@ -513,7 +525,16 @@ def main():
             green = regressions.judge(command, neighbour, base, adapter_path=path)
             living += not (red and not green)
             print('STAB', name, 'CASE', case, 'NAMED_RED', bool(red), 'HONEST_NEIGHBOR', not green, 'ERRORS', ','.join(red), 'NEIGHBOR_ERRORS', ','.join(green))
-    print('STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS), 'ZHIVYH', living)
+        for name, (case, neighbour) in installation_cases.MUTATIONS.items():
+            red = installation_cases.judge(command, case, base, mutation=name)
+            green = installation_cases.judge(command, neighbour, base, mutation=name)
+            living += not (red and not green)
+            print('STAB', name, 'CASE', case, 'NAMED_RED', bool(red), 'HONEST_NEIGHBOR', not green, 'ERRORS', ','.join(red), 'NEIGHBOR_ERRORS', ','.join(green))
+        for case in installation_cases.CASES:
+            errors = installation_cases.judge(command, case, base, mutation='equivalent-env-file')
+            living += bool(errors)
+            print('EQUIVALENT EnvironmentFile CASE', case, 'GREEN', not errors, 'ERRORS', ','.join(errors))
+    print('STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS) + len(installation_cases.MUTATIONS), 'ZHIVYH', living)
     return int(bool(living))
 
 
