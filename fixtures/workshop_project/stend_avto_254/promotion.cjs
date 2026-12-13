@@ -157,6 +157,16 @@ async function measure(c) {
         await flush();
         redEvents = monitor.events.filter(e => e.file !== fence);
         if (!equal(before, redAfter) || result.rc !== 1 || result.out.toString() !== 'RED: ' + c.redReason + '\n' || redEvents.length) throw new Error('RED_EFFECT');
+      } else if (result.rc !== 0) {
+        const failedAfter = await snapshot(c, state);
+        await flush();
+        await monitor.stop();
+        const failedEvents = monitor.events.filter(e => e.file !== fence);
+        // Forward only the exact closed reconcile result, after independently
+        // proving preservation and zero publication events on the failed run.
+        if (result.rc === 1 && result.out.toString() === 'RED: HOME_FAILED\n' &&
+            equal(before, failedAfter) && failedEvents.length === 0) throw new Error('HOME_FAILED');
+        throw new Error('PROMOTION_MEASUREMENT');
       }
     }
     const publication = json(preview);
@@ -176,11 +186,17 @@ async function measure(c) {
     fs.rmSync(temp, {recursive:true, force:true});
   }
 }
-module.exports = {assess, adapter, measure};
-if (require.main === module) {
-  Promise.resolve().then(() => measure(json(process.argv[2]))).then(rc => {console.log('MEASURED: PROMOTION_LOGIN_HOME'); process.exitCode=rc;}).catch(error => {
+async function main(configFile) {
+  try {
+    const rc = await measure(json(configFile));
+    return {rc, out:'MEASURED: PROMOTION_LOGIN_HOME'};
+  } catch (error) {
     const missing = ['ENOENT', 'MODULE_NOT_FOUND'].includes(error.code) || error.message === 'NEEDS_ENV';
-    console.log(missing ? 'UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT' : 'RED: PROMOTION_MEASUREMENT_FAILED');
-    process.exitCode = missing ? 2 : 1;
-  });
+    return {rc:missing ? 2 : 1, out:missing ? 'UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT' :
+      error.message === 'HOME_FAILED' ? 'RED: HOME_FAILED' : 'RED: PROMOTION_MEASUREMENT_FAILED'};
+  }
+}
+module.exports = {assess, adapter, measure, main};
+if (require.main === module) {
+  main(process.argv[2]).then(result => {console.log(result.out); process.exitCode=result.rc;});
 }
