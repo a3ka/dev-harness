@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Исторический субъект + адресная дельта; production не изменяется."""
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = 'c0fdb4b2d6b9b837282af245bc41fd1188aefa57'
+SUBJECT = 'scripts/check_architecture_contract.sh'
+CALL = '  out="$(cd "$ARCH187_MODEL_DIR" && node tooling/checks/cli.js check --base "$ARCH187_SNAPSHOT" --base-digest "$digest" 2>"${errf:-/dev/null}")" || rc=$?'
+PREPARE = '''  local trust="" root pin
+  local -a trust_args=()
+  if [ -f "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" ]; then
+    root="${ARCHITECTURE_ROOT:-}"
+    [ -n "$root" ] || root="$(jq -r '.clone // empty' "$repo/architecture.lock.json")"
+    pin="$(arch187_pin "$repo")"
+    trust="$ARCH187_MODEL_DIR/.approval-trust.json"
+    # Частный Git-мир нужен и channel, и историческому anchor approvals.js.
+    # Единственный protectedRef — точный pin, не изменяемый origin/main донора.
+    if ! git init --bare -q "$ARCH187_MODEL_DIR/.git" ||
+       ! git -C "$ARCH187_MODEL_DIR" fetch -q --no-tags "$root" "$pin" ||
+       ! git -C "$ARCH187_MODEL_DIR" update-ref refs/remotes/origin/main "$pin" ||
+       ! node - "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" "$trust" "$ARCH187_MODEL_DIR" <<'NODE256'
+const { prepareApprovalTrust } = require(process.argv[2]);
+prepareApprovalTrust(process.argv[3], process.argv[4]);
+NODE256
+    then
+      ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
+      return 2
+    fi
+    trust_args=(--approval-trust "$trust")
+  fi
+'''
+TRUST_CALL = CALL.replace('"$digest" 2>', '"$digest" "${trust_args[@]}" 2>')
+# Н-39: различающий вход и честный сосед принадлежат исполняемому каталогу.
+LINKS = {
+    'omit-trust': ('pinned', 'legacy'),
+    'candidate-trust': ('candidate-channel', 'legacy'),
+    'donor-head': ('head-differs', 'legacy'),
+    'empty-trust': ('pinned', 'legacy'),
+    'ignore-channel-failure': ('source-hash', 'pinned'),
+    'self-digest': ('digest-mismatch', 'pinned'),
+    'skip-check': ('check-fail', 'pinned'),
+    'collapse-rc2': ('check-unavailable', 'pinned'),
+    'gate-ignored': ('gate-not-pass', 'pinned'),
+    'always-trust': ('legacy', 'pinned'),
+}
+
+
+def source():
+    p = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':' + SUBJECT],
+                       capture_output=True, text=True, check=True)
+    if p.stdout.count(CALL) != 1:
+        raise RuntimeError('PINNED_CALL_DRIFT')
+    return p.stdout
+
+
+def model(mutation=''):
+    text = source()
+    prepare, call = PREPARE, TRUST_CALL
+    if mutation == 'omit-trust':
+        call = CALL
+    elif mutation == 'candidate-trust':
+        prepare = prepare.replace('trust_args=(--approval-trust "$trust")',
+                                  'trust_args=(--approval-trust "$repo/approval-trust.json")')
+    elif mutation == 'donor-head':
+        prepare = prepare.replace('pin="$(arch187_pin "$repo")"',
+                                  'pin="$(git -C "$root" rev-parse HEAD)"')
+    elif mutation == 'empty-trust':
+        prepare = prepare.replace('    trust_args=(--approval-trust "$trust")',
+                                  '''    printf '%s\\n' '{"format":"complior.decision-journal/1","journal":[],"releases":[]}' > "$trust"
+    trust_args=(--approval-trust "$trust")''')
+    elif mutation == 'ignore-channel-failure':
+        prepare = prepare.replace('      return 2', '      return 0')
+    elif mutation == 'self-digest':
+        call = call.replace('"$digest"', '"$(cat "$ARCH187_MODEL_DIR/expected-digest")"')
+    elif mutation == 'skip-check':
+        call += '\n  if [ "$rc" = 1 ]; then return 0; fi'
+    elif mutation == 'collapse-rc2':
+        call += '\n  if [ "$rc" = 2 ]; then rc=1; fi'
+    elif mutation == 'gate-ignored':
+        text = text.replace('[ -n "$gate" ] && [ "$gate" != "PASS" ]', '[ "$gate" = "IMPOSSIBLE" ]')
+    elif mutation == 'always-trust':
+        prepare += '  trust_args=(--approval-trust "${trust:-$repo/approval-trust.json}")\n'
+    elif mutation:
+        raise ValueError(mutation)
+    return text.replace(CALL, prepare + call)
+
+
+def write_installation(destination, mutation=''):
+    scripts = destination / 'scripts'
+    scripts.mkdir(parents=True)
+    (scripts / 'check_architecture_contract.sh').write_text(model(mutation))
+    # Настоящий resolver и его зависимости — из того же исторического снимка.
+    for name in ('profile_resolver.sh', 'lib_profile_json.sh'):
+        p = subprocess.run(['git', '-C', str(ROOT), 'show', BASE + ':scripts/' + name],
+                           capture_output=True, check=False)
+        if p.returncode == 0:
+            (scripts / name).write_bytes(p.stdout)
+    return destination

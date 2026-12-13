@@ -1,0 +1,193 @@
+[
+  {
+    "name": "context",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb252bb2b8/m/fixtures/workshop_project/approval_trust_256/context.py"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "FROZEN 231 SOURCES 142 INTERSECTIONS 338 MISSING 0 EXTRA 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "catalog",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--catalog"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CELLS 16 STABS 10\n",
+    "stderr": ""
+  },
+  {
+    "name": "sintaksis",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--sintaksis"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": " ",
+    "stderr": ""
+  },
+  {
+    "name": "model",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--model"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CELL pinned GREEN  SUBJECT_RC 0\nCELL renamed-values GREEN  SUBJECT_RC 0\nCELL candidate-channel GREEN  SUBJECT_RC 0\nCELL head-differs GREEN  SUBJECT_RC 0\nCELL future-refs GREEN  SUBJECT_RC 0\nCELL clone-lock GREEN  SUBJECT_RC 0\nCELL legacy GREEN  SUBJECT_RC 0\nCELL empty-channel GREEN  SUBJECT_RC 1\nCELL source-hash GREEN  SUBJECT_RC 2\nCELL source-unmerged GREEN  SUBJECT_RC 2\nCELL source-malformed GREEN  SUBJECT_RC 2\nCELL digest-mismatch GREEN  SUBJECT_RC 1\nCELL check-fail GREEN  SUBJECT_RC 1\nCELL check-unavailable GREEN  SUBJECT_RC 2\nCELL gate-not-pass GREEN  SUBJECT_RC 2\nCELL tool-input GREEN  SUBJECT_RC 2\nCELLS 16 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "stabs",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--stabs"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CELL pinned GREEN  SUBJECT_RC 0\nCELL renamed-values GREEN  SUBJECT_RC 0\nCELL candidate-channel GREEN  SUBJECT_RC 0\nCELL head-differs GREEN  SUBJECT_RC 0\nCELL future-refs GREEN  SUBJECT_RC 0\nCELL clone-lock GREEN  SUBJECT_RC 0\nCELL legacy GREEN  SUBJECT_RC 0\nCELL empty-channel GREEN  SUBJECT_RC 1\nCELL source-hash GREEN  SUBJECT_RC 2\nCELL source-unmerged GREEN  SUBJECT_RC 2\nCELL source-malformed GREEN  SUBJECT_RC 2\nCELL digest-mismatch GREEN  SUBJECT_RC 1\nCELL check-fail GREEN  SUBJECT_RC 1\nCELL check-unavailable GREEN  SUBJECT_RC 2\nCELL gate-not-pass GREEN  SUBJECT_RC 2\nCELL tool-input GREEN  SUBJECT_RC 2\nCELLS 16 FAILURES 0\nSTAB omit-trust CASE pinned NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB candidate-trust CASE candidate-channel NAMED_RED True HONEST_NEIGHBOR True ERRORS CANDIDATE_OR_DONOR_TRUST,TEMP_NOT_CLEANED SUBJECT_RC 0\nSTAB donor-head CASE head-differs NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB empty-trust CASE pinned NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB ignore-channel-failure CASE source-hash NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB self-digest CASE digest-mismatch NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN,BASE_ARGV SUBJECT_RC 0\nSTAB skip-check CASE check-fail NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB collapse-rc2 CASE check-unavailable NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON SUBJECT_RC 1\nSTAB gate-ignored CASE gate-not-pass NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB always-trust CASE legacy NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,LEGACY_ARGV SUBJECT_RC 2\nSTABS 10 ZHIVYH 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "repo-before",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 1,
+    "rc": 1,
+    "stdout": "CELL pinned RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL renamed-values RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL candidate-channel RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL head-differs RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL future-refs RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL clone-lock RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL legacy GREEN  SUBJECT_RC 0\nCELL empty-channel RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL source-hash RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL source-unmerged RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL source-malformed RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL digest-mismatch RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL check-fail RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL check-unavailable RED RC,REASON,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL gate-not-pass RED RC,REASON,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)\nCELL tool-input RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 2\nSUBJECT_STDERR ARCH_NOT_EVALUATED: check --base отверг вход инструмента (rc=2)\nCELLS 16 FAILURES 15\n",
+    "stderr": ""
+  },
+  {
+    "name": "spec",
+    "command": [
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "grammar",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "threat",
+    "command": [
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "name": "precision",
+    "command": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "provodka-done",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "ceilings",
+    "command": [
+      "bash",
+      "scripts/check_ceilings.sh",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": "  ok   персоны: 13 файл(ов), потолок 90112 байт\n  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 31744)\n  ok   раздел требований: 237 черновик(ов) судится, замороженные — по тегам\nпотолки в порядке\n"
+  },
+  {
+    "name": "chk235-local",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb252bb2b8/m/fixtures/workshop_project/approval_trust_256/verify.py",
+      "--check-235"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CHK235 OK []\n",
+    "stderr": ""
+  },
+  {
+    "name": "real-pin",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--pinned",
+      "/tmp/dev-harness-verify/kit24-git"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "  ok   check --base: rc 0, requiredModelGate PASS; вне вердикта модели (unresolved): latency.command-acceptance, latency.first-agent-event, latency.agent-completion\nARCH_187A_OK: архитектура сходится с закреплённой моделью\n REAL_PIN 0609cecf3417a7b66cdc3d4597e5ab56271a40ca RC 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "sdacha",
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md",
+      "--run"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=0)\n",
+    "stderr": ""
+  }
+]
