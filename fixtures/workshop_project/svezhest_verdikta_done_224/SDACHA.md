@@ -8,14 +8,14 @@
 
 STAB_BIND задан только кодом exception247.py: полный честный контроль предшествует адресным предъявлениям. Исходные no-registry-lookup и prefix-match сохраняются; исходная модель 247 — numbered-allowed. --stabs --exception247-only rc0: обе numbered-клетки у мутанта RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0, честная модель на них GREEN RAW_RC 1. Hit-review (impl-3, call=3), explicit-marker-review и числовые numbered-соседи честной модели GREEN RAW_RC 0 с annotated done; legacy-phase-mismatch-review GREEN RAW_RC 1 без тега. --catalog дополняет прежний каталог, не изменяя его идентификаторы.
 
-ProductionBefore: --repo . / --exception247-only rc1; красны EXCEPTION247 hit-review и explicit-marker-review (обе RAW_RC 1, ожидание rc0/annotated done). Остальные EXCEPTION247, включая numbered-marker-review, numbered-phase-marker-review и legacy-phase-mismatch-review, зелёные; прежние клетки сохраняются. После реализации обе production-команды должны дать rc0; до реализации rc1 — свидетельство красноты, не зелёная production.
+Production: до приземления 247 в листе были красны EXCEPTION247 hit-review и explicit-marker-review (обе RAW_RC 1 при ожидании rc0/annotated done). После done 247 зелёные — подтверждено отдельными прогонами `bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo .` rc 0 и `bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . --exception247-only` rc 0 на 90db940e966b019bd40aa1174e852c84d0b8581e (база 7498c3e5ae44008e331c659dc99f6818ef83dc53). Остальные клетки также зелёные. Исторический снимок до реализации: 105f3fa40088166b1ab4250da87d9e6736bc0a37 — родитель implementer-коммита 247 2a83a2a4e4f083d78a1bae4b14397d28993ccfee; предыдущее изменение scripts/done_contract.sh — 8f3bc774436f8198155d99a470c4659f2cc4a1cd. Историческая краснота в этом вызове не воспроизводилась; прежняя запись не выдаётся за новый прогон.
 
-Среда: env -i, PATH=/usr/local/bin:/usr/bin:/bin, LANG=C.UTF-8, HOME=$PWD/tmp/h, TMPDIR=$PWD/tmp/t, GIT_CEILING_DIRECTORIES=$PWD/tmp, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700. Сырые результаты — tmp/correction-evidence/ в рабочей копии. Проверки листа и pre_critic выполняются последовательно отдельно; они не вызывают себя из листа.
+Среда текущих прогонов: TMPDIR=/tmp/dev-harness-verify/arch224k/t (вне дерева), PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1200 SDACHA_BUDZHET_SEK=2400. Каждая дверь, включая обе команды дельты, прогнана отдельно и последовательно с timeout 1300. Итоги — SDACHA-EVIDENCE.md рядом с листом. Проверки листа выполняются отдельно и не вызывают себя из листа.
 
 ## Двери
 
-- ProductionBefore · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . · 1 · 1
-- ExceptionBefore · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . --exception247-only · 1 · 1
+- Production · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . · 0 · 0
+- Exception247 · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . --exception247-only · 0 · 0
 - Model · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --catalog · 0 · 0
@@ -60,8 +60,8 @@ ProductionBefore: --repo . / --exception247-only rc1; красны EXCEPTION247 
 
 Совет о переиспользовании: добавлены все названные готовые call-mismatch-review, plain-marker-review, no-origin-review, worktree-registry-review, subject-registry-review, duplicate-key-registry, numeric-review.
 
-Совет о ProductionBefore: список синхронизирован выше и в приёмке, новый explicit-marker-review красен RAW_RC 1.
+Исторический совет о ProductionBefore: до реализации 247 explicit-marker-review был записан красным RAW_RC 1; текущие Production/Exception247 подтверждены зелёными отдельными прогонами выше, без изменения клеток и стабов.
 
 ## Наблюдение процесса
 
-Новых процессных дефектов сверх уже измеренного Б-1 не обнаружено. В изолированной копии origin remote не настроен, но объект базы и origin/wip refs доступны; использованы существующие immutable объекты, без смены маршрута обмена и без push. Журнал А-NN в wip не меняется: его запись допускается только коммитом main.
+Текущий исправительный вызов выявил рассогласование задания с CLI: check_sdacha.sh без --run возвращает rc 1 с использованием; отдельного режима проверки только формы у этой базы нет (scripts/check_sdacha.sh:48–51). Это не замаскировано изменением production: форма проверяется в начале полного --run. Origin настроен разрешённой командой, main и wip/224/architect-g получены fetch; push не выполнялся. Новая запись А-NN в wip не создаётся: журнал допускает запись только коммитом main; наблюдение передаётся orchestrator через этот лист.
