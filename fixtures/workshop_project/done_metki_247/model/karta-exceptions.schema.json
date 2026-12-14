@@ -65,8 +65,61 @@
             "minLength": 6,
             "maxLength": 6,
             "pattern": "^R-[0-9]{4}$"
+          },
+          "kind": {
+            "const": "numeric-conflict"
+          },
+          "carrier": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_./-]+$",
+            "not": {
+              "pattern": "(^/|(^|/)\\.\\.?(/|$)|[^A-Za-z0-9_./-])"
+            }
+          },
+          "role": {
+            "enum": [
+              "review",
+              "adversary"
+            ]
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "carrier",
+                "role"
+              ],
+              "not": {
+                "required": [
+                  "map"
+                ]
+              }
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "carrier"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "role"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
       }
     }
   }

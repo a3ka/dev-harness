@@ -1,9 +1,9 @@
 {
   "base": "0217bfc6a1c922a98ae27b4216284aa7677f2f63",
-  "kletki": 24,
+  "kletki": 28,
   "nositeli": {
     "model/done_contract.sh": "d739a58cbfeffebed346b531d5ba78d1fba73e69702ef158d655c8ac0cc73b7a",
-    "model/karta-exceptions.schema.json": "8321bb3af8d5a6272705f45455cb2343717e1c326d22ace0d55505f8eaf163ab",
+    "model/karta-exceptions.schema.json": "fcecbfe49784deb83215ff205a942989c48bc87d2c07b07e2ebe77f5cc18ba9b",
     "stabs/no-registry-lookup/done_contract.sh": "b1906f72d8d29cdf67009301355d8aa18b60f64625f797267403876295c7d886",
     "stabs/prefix-match/done_contract.sh": "68eee397eb34103c5975ed8169240f9843d5b2a819c38380f257904a597373be",
     "stabs/case-insensitive/done_contract.sh": "7633dcaa313bc78016bf188264673baac2993092cee5508a174e0e4bbc58140b",
@@ -12,7 +12,8 @@
     "stabs/call-mismatch-allowed/done_contract.sh": "16621722d118e594812e87101eac0fc9226858975d059933ac029e68858d9152",
     "stabs/plain-covered/done_contract.sh": "251a3b9f776abe1efbc944b1a32aff2f1c87eeb5f904de484a54a0244b1085f0",
     "stabs/duplicate-allowed/done_contract.sh": "d5a8cf0dd6b1b748955b15ad68f897a580822c24af05c1656db56a9ad1ef63fd",
-    "stabs/duplicate-key-allowed/done_contract.sh": "49d9687b1b2cc6845d776933fce5a7d678ab95922886c62f7b3ee6ed0c56bc7c"
+    "stabs/duplicate-key-allowed/done_contract.sh": "49d9687b1b2cc6845d776933fce5a7d678ab95922886c62f7b3ee6ed0c56bc7c",
+    "stabs/skip-numeric-schema/done_contract.sh": "26335e882c4f0d3750749f6fa1481f38a8bf581e1a21fa7a9f8c3572e4742e5b"
   },
   "stab_vhod": [
     {
@@ -54,6 +55,18 @@
     {
       "stab": "stabs/duplicate-key-allowed/done_contract.sh",
       "case": "duplicate-key-registry"
+    },
+    {
+      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "case": "numeric-extra-field-review"
+    },
+    {
+      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "case": "numeric-no-carrier-review"
+    },
+    {
+      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "case": "numeric-map-review"
     }
   ]
 }
