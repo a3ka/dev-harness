@@ -54,6 +54,46 @@
       "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
       "path": "scripts/check_contract_frozen.sh",
       "sha256": "9bcedec3819a92dea88fd68e97a246d2722221e5c56ed63ef98300c36dc95fd9"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/make_task.sh",
+      "sha256": "a189716a3f9b20503b9815e2889aab8c865f83035c05bc5f1f327f0b4bd43e00"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/spawn_agent.sh",
+      "sha256": "d3853322d26a8273de15910274b9dfa4819cc4d43461e00d158c10eb574400c7"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/zamok_predmeta.sh",
+      "sha256": "a3892b117ba8c10a97b097123da4a5883d7f4e39b70815f7a4d6ca848667d3c2"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/lib_agent_state.sh",
+      "sha256": "e199bf74c65de939f98eda5bced41a7ad1be2fda9d1bea69f66220612fef73b3"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/project_workflow.sh",
+      "sha256": "c5ea9e466b43748ece317d835c47c9f761a47b1eb98a07af0b46b59fa212bdaa"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/lib_closed_subject.sh",
+      "sha256": "3f015a8d2e96b1d7f8a793369a109aae65b4af3ad2f716d7b4360230947b6517"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": ".omp/extensions/spawn-guard.ts",
+      "sha256": "dbc800f3105630b5b77ad52c68f91ee44b2e704b74decbb66dbdf3d6894ff108"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "config/subject-groups.json",
+      "sha256": "ef4842a92090279a2d089c8dc32312ad44c86735e6f6d1a077a2462a626b7f35"
     }
   ],
   "cells": {
@@ -380,6 +420,158 @@
     "norms": [
       0,
       ""
+    ],
+    "make-fast": [
+      0,
+      ""
+    ],
+    "make-card-15": [
+      0,
+      ""
+    ],
+    "make-card-30": [
+      0,
+      ""
+    ],
+    "make-crlf": [
+      0,
+      ""
+    ],
+    "make-brief": [
+      1,
+      "брифинг только оркестратору"
+    ],
+    "make-no-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-prose": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fenced": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-quoted": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-protected": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-scope-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-semantic-risk": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-short": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-long": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-dirty-card": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-duplicate-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast": [
+      0,
+      ""
+    ],
+    "spawn-no-manifest": [
+      1,
+      "нет манифеста make_task"
+    ],
+    "spawn-stale-sha": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-fast": [
+      0,
+      ""
+    ],
+    "lock-limit": [
+      0,
+      "LIMIT_GRUPPY"
+    ],
+    "lock-below-limit": [
+      0,
+      ""
+    ],
+    "lock-reviewer": [
+      0,
+      ""
+    ],
+    "lock-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-not-isolated": [
+      1,
+      "NE_IZOLIROVAN"
+    ],
+    "lock-duplicate": [
+      1,
+      "RABOCHIJ_ZHIV"
+    ],
+    "lock-release": [
+      0,
+      ""
+    ],
+    "lock-wrong-holder": [
+      1,
+      "DERZHATEL_RASHODITSJA"
+    ],
+    "lock-live-release": [
+      1,
+      "ZAMOK_ZHIV"
+    ],
+    "flow-fast": [
+      0,
+      ""
     ]
   },
   "links": {
@@ -418,6 +610,46 @@
     "free-text-class": [
       "done-quoted-class",
       "done-green"
+    ],
+    "make-any-card": [
+      "make-no-class",
+      "make-fast"
+    ],
+    "make-prose": [
+      "make-prose",
+      "make-fast"
+    ],
+    "make-fence": [
+      "make-fenced",
+      "make-fast"
+    ],
+    "make-quote": [
+      "make-quoted",
+      "make-fast"
+    ],
+    "make-ignore-scope": [
+      "make-protected",
+      "make-fast"
+    ],
+    "spawn-no-manifest": [
+      "spawn-no-manifest",
+      "spawn-fast"
+    ],
+    "lock-ignore-fast": [
+      "lock-limit",
+      "lock-below-limit"
+    ],
+    "legacy-unfrozen": [
+      "make-risky",
+      "make-fast"
+    ],
+    "legacy-spawn": [
+      "spawn-risky",
+      "spawn-fast"
+    ],
+    "legacy-lock": [
+      "lock-risky",
+      "lock-fast"
     ]
   }
 }

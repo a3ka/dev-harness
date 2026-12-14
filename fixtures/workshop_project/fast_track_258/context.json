@@ -792,6 +792,16 @@
       ]
     },
     {
+      "tag": "frozen/contracts/019/2",
+      "commit": "209ba25f9dc8b07981461875959e215e357e8589",
+      "path": "contracts/019-ustav-draft-klyuchi.md",
+      "sha256": "608ef0e8f5c74f80a03818b15368f7addae679bcbd0876153916a07af56e8761",
+      "zones": [
+        "ЗОНА implementer: scripts/check_staged.sh scripts/check_charter.sh scripts/next_id.sh scripts/lib_zones.sh scripts/spawn_agent.sh"
+      ],
+      "clauses": []
+    },
+    {
       "tag": "frozen/contracts/020/2",
       "commit": "c7ca4156230d81770a4f9aa0eda36e7bade454df",
       "path": "contracts/020-shardirovanie-ci-antiplatsebo.md",
@@ -834,6 +844,249 @@
         {
           "line": 282,
           "text": "  слабых реализаций; окно red_regress — ровно до конверсии (закрытие — пачка И-1…И-5),"
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/023/1",
+      "commit": "854d15163f84c297dda1a544ca5005f48e331b79",
+      "path": "contracts/023-rezervacija-nomera-dver-po-tegu.md",
+      "sha256": "5165cf5ed38b73eedb69fb923f2b69ec814a925496fd8ad7b75fdc0424de7d63",
+      "zones": [
+        "ЗОНА implementer: scripts/next_id.sh scripts/spawn_agent.sh scripts/check_staged.sh scripts/check_zones.sh"
+      ],
+      "clauses": [
+        {
+          "line": 23,
+          "text": "дверь и гейт проверяют ОБА якоря — (3а) тег достижим на origin ∧ (3б) манифест"
+        },
+        {
+          "line": 26,
+          "text": "оркестратора (ни в одной агентской зоне; ловец: агентская строка манифеста на wip"
+        },
+        {
+          "line": 28,
+          "text": "tagger/время/сообщение — новый минт = новый объект, подделка до бита с манифестом"
+        },
+        {
+          "line": 30,
+          "text": "строку манифеста под identity оркестратора) — тот же cognitive-only класс, что у"
+        },
+        {
+          "line": 31,
+          "text": "всей системы (правило 11: суд по user.name); механическое закрытие —"
+        },
+        {
+          "line": 32,
+          "text": "GPG-подписанные теги — ОТДЕЛЬНЫЙ hardening-предмет, НЕ 023; контракт «закрыто"
+        },
+        {
+          "line": 45,
+          "text": "| Б4 | признание draft в ЧУЖОМ окне кодом не держится: check_zones.sh:329 судит тег номера ОКНА (`id/CONTRACT/$nnn`), не номера пути; остаточный текст 021 «draft-файл 021 закрыт признанием по тегу» в окне 020 кодом не подтверждён — зелёность держалась посадкой в пост-done зазор | А-89; живая проба (сырьё frontier, в дереве не живёт) — красная за 3 минуты; red-предъявление — ветвь в1 fixtures/check_zones/red_priznanie_po_nomery_puti.sh |"
+        },
+        {
+          "line": 47,
+          "text": "| Б6 | существование тега ≠ провенанс — ДВЕ грани одного класса: self-mint (`next_id --issue` из worktree агента) создаёт неотличимый локальный тег; И агентский ПУШ: refs общие, но пушить в origin агент не запрещён — ls-remote непуст, достижимость не различает авторитета | слово владельца 2026-09-08 на драфте 023 (квалификация «ГЕЙМИНГ гейта»); А-90 — двойной обход peek-двери живой пачкой 023; вердикт 57c8141 блокер 1 — ОБХОД ИЗМЕРЕН: «тот же процесс создаёт тег и пушит его в настроенный origin»; закрытие — dual-control (манифест), не одна достижимость |"
+        },
+        {
+          "line": 55,
+          "text": "dual-control — манифест registry/contracts.tsv (исключительная зона"
+        },
+        {
+          "line": 72,
+          "text": "текущем tip main; (2) дописать строку «<NNN> → <tag-object-sha>» в манифест"
+        },
+        {
+          "line": 79,
+          "text": "ПАРА «тег на origin ∧ строка манифеста на origin/main» (dual-control)."
+        },
+        {
+          "line": 81,
+          "text": "refs — тег сразу виден везде. **Норма-ЗАПРОС этого контракта (закрытие блокера 4"
+        },
+        {
+          "line": 83,
+          "text": "«резерв issue-режимом до спавна; --nnn одним актором; тег и строка манифеста на"
+        },
+        {
+          "line": 94,
+          "text": "церемония mint_rezerv (тег+манифест+оба пуша) — зелёные пути в1 red_dver и в3"
+        },
+        {
+          "line": 100,
+          "text": "origin непуст ∧ (3б) манифест registry/contracts.tsv по ЖИВОЙ шапке refs/heads/main"
+        },
+        {
+          "line": 102,
+          "text": "агентский origin-push без манифеста открывают спавну любую дверь не хуже, чем"
+        },
+        {
+          "line": 105,
+          "text": "строки манифеста нет, ИЛИ sha разошёлся), «авторитет недоступен» (origin не"
+        },
+        {
+          "line": 122,
+          "text": "   имени `refs/tags/id/CONTRACT/<NNN>` непуст, даёт <sha-origin>; (3б) манифест"
+        },
+        {
+          "line": 123,
+          "text": "   `registry/contracts.tsv` несёт строку «<NNN> → <sha-манифеста>» — файл читается"
+        },
+        {
+          "line": 126,
+          "text": "   ими агент владеет, локальная правка манифеста двери невидима; (3в) sha-origin"
+        },
+        {
+          "line": 127,
+          "text": "   == sha-манифеста. Авторитет = то, чего у коммиттящего агента нет: тег на origin"
+        },
+        {
+          "line": 128,
+          "text": "   И строку манифеста на origin/main пишет оркестратор/владелец церемонией (i)"
+        },
+        {
+          "line": 131,
+          "text": "   связки worktree и СВОЮ рабочую копию манифеста агент контролирует сам;"
+        },
+        {
+          "line": 138,
+          "text": "манифеста на origin/main» (dual-control).** Отвергнутые альтернативы, названы"
+        },
+        {
+          "line": 156,
+          "text": "Дверь МНОГОРАЗОВА до приземления (Б2 закрыт: правки собственного драфта легальны все"
+        },
+        {
+          "line": 157,
+          "text": "круги критика) и не зависит от источников max+1 (Б3 закрыт: никакая ветка не может"
+        },
+        {
+          "line": 160,
+          "text": "строки манифеста на origin/main нет; повторный минт поверх чужого тега — 3в, sha"
+        },
+        {
+          "line": 189,
+          "text": "исключается ТОЛЬКО путь `contracts/<M>-*`; прочие пути того же коммита судятся обычным"
+        },
+        {
+          "line": 205,
+          "text": "  строки манифеста → rc 1 «тег N не выдан авторитетом» (3б); строка манифеста только"
+        },
+        {
+          "line": 210,
+          "text": "  (тег НА origin ∧ строка манифеста на origin/main ∧ sha совпали) → rc 0,"
+        },
+        {
+          "line": 216,
+          "text": "  авторитетом»; агентский origin-push тега без строки манифеста — отказ «тег <NNN> не"
+        },
+        {
+          "line": 217,
+          "text": "  выдан авторитетом»; строка манифеста только на локальном main — отказ «тег <NNN> не"
+        },
+        {
+          "line": 231,
+          "text": "- **И-5 ретро-инвариант (миграция 001..021).** Суд закрытой истории и реестр"
+        },
+        {
+          "line": 242,
+          "text": "- **И-7 граница манифеста (dual-control, грань (б)).** registry/contracts.tsv —"
+        },
+        {
+          "line": 244,
+          "text": "  контракта: агентская строка манифеста, принесённая land'ом wip-ветки, КРАСНИТ"
+        },
+        {
+          "line": 246,
+          "text": "  и ПОСЛЕ реализации; слабая форма, объявившая манифест в агентской зоне либо"
+        },
+        {
+          "line": 259,
+          "text": "касается). Грамматика манифеста (единый источник — ЭТОТ абзац, потребители несут"
+        },
+        {
+          "line": 279,
+          "text": "фикстур — Н-39 закрыт у источника)."
+        },
+        {
+          "line": 284,
+          "text": "`--nnn` при полном резерве mint_rezerv (тег И строка манифеста на origin) — rc 0,"
+        },
+        {
+          "line": 288,
+          "text": "агентская строка манифеста на wip-ветке — check_zones краснит land именем пути"
+        },
+        {
+          "line": 328,
+          "text": "- **Single-uid identity-forgery (назван честно, НЕ «закрыто полностью»):** все"
+        },
+        {
+          "line": 330,
+          "text": "  манифеста НАСТОЯЩЕЙ церемонией под identity оркестратора (прямой пуш пары в"
+        },
+        {
+          "line": 334,
+          "text": "  манифестом — владелец видит); механическое закрытие — GPG-подписанные"
+        },
+        {
+          "line": 339,
+          "text": "  bare обманывает и тег, И манифест согласованно. Ловится downstream: артефакт"
+        },
+        {
+          "line": 343,
+          "text": "- **Окно минт→пуш:** церемония (i) ставит тег локально и пишет строку манифеста;"
+        },
+        {
+          "line": 344,
+          "text": "  до пушей main и тега дверь/гейт закрыты «тег не выдан авторитетом» ровно до"
+        },
+        {
+          "line": 355,
+          "text": "РАБОТА НЕ РАЗДАЁТСЯ: scripts/check_ids.sh (ловец слияний дубль-слага — только канарейки И-5) scripts/check_ceilings.sh (Н-77(в) — вне пары) scripts/freeze_contract.sh scripts/land_agent.sh .githooks/ (зона 022: pre-push-энфорсмент устава) scripts/verify_antiplacebo.sh (раннер не правится) registry/contracts.tsv (ИСКЛЮЧИТЕЛЬНАЯ зона оркестратора — dual-control: строка «<NNN> → <tag-object-sha>» пишется только оркестратором/владельцем; ни в одной агентской зоне; ловец — И-7: агентская строка на wip краснит check_zones на land) roles/ (норма-канал владельца: «резерв issue-режимом до спавна; --nnn одним актором; тег и строка манифеста на origin до спавна»; норма-ЗАПРОС этого контракта, приземление — условие done 023) .github/workflows/ci.yml package.json (023 не несёт CI-проводки)"
+        },
+        {
+          "line": 360,
+          "text": "по построению (совет 3 вердикта 57c8141 закрыт): каталоги fixtures/* целиком в зоне"
+        },
+        {
+          "line": 391,
+          "text": "  origin-push тега БЕЗ строки манифеста (в8 red_dver, в7 red_gejt — вердикт 57c8141"
+        },
+        {
+          "line": 395,
+          "text": "  классом); строка манифеста только на локальном main (в9 red_dver, в8 red_gejt) и"
+        },
+        {
+          "line": 397,
+          "text": "  арбитраж 94f2c15 п. 3: входы А/Б, убивающие слабые формы «манифест с локального"
+        },
+        {
+          "line": 399,
+          "text": "  строка манифеста на wip краснит land"
+        },
+        {
+          "line": 411,
+          "text": "  (совет 1 вердикта 57c8141 закрыт)."
+        },
+        {
+          "line": 416,
+          "text": "  пройдены на новом коде, включая self-mint, агентский origin-push без манифеста и"
+        },
+        {
+          "line": 426,
+          "text": "  агентский origin-push без строки манифеста, недоступный origin (fail-closed, не"
+        },
+        {
+          "line": 428,
+          "text": "  агентская строка манифеста на wip (краснит land, И-7);"
+        },
+        {
+          "line": 429,
+          "text": "- манифест жив: registry/contracts.tsv существует на main, строки выдачи — в"
+        },
+        {
+          "line": 434,
+          "text": "  → rc 0 (совет 2 вердикта 57c8141 закрыт — rc-команда названа с аргументом SHA)."
         }
       ]
     },
@@ -2647,6 +2900,29 @@
       ]
     },
     {
+      "tag": "frozen/contracts/086/1",
+      "commit": "377d80998563962b312ad395d6bd418cc48b2223",
+      "path": "contracts/086-gejty-svedenija-integracii.md",
+      "sha256": "7678dd5e7e6fad4b9f2283a0ed3e329ceff3b688de4fbf3c369fa0ff3fa004d2",
+      "zones": [
+        "ЗОНА implementer: scripts/gejt_svedenija.sh scripts/accept_task_commit.sh scripts/land_agent.sh scripts/spawn_agent.sh scripts/check_zones.sh scripts/check_charter.sh .githooks/pre-merge-commit"
+      ],
+      "clauses": [
+        {
+          "line": 259,
+          "text": "## ПРОВОДКА"
+        },
+        {
+          "line": 261,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 263,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: предмет — механизм точек сведения (accept, land, хук, спавн) и его батарея; норм-строк ролей нет. CI-шаг батареи — в зоне живой заморозки 083 (коллизия носителей, прецедент 082/085, А-316); до подключения потребитель guard-строки — строки приёмки А1-А9 (прогон критиком при freeze и судьями на приёмке)."
+        }
+      ]
+    },
+    {
       "tag": "frozen/contracts/087/2",
       "commit": "7c35e8b9ac2e9fb772d05a54fb07cbf06d6fd632",
       "path": "contracts/087-ci-b-klassy-izmenenij-hesh-koda.md",
@@ -3850,11 +4126,51 @@
       ]
     },
     {
+      "tag": "frozen/contracts/136/2",
+      "commit": "522f21ce9d6d34f6722adb5437497b6feeb74589",
+      "path": "contracts/136-dovodka-sessij-proektov.md",
+      "sha256": "6bace816533cb5ce4fd92bde0c43cf051510d9cd29efcbe5ee1fd9d368961ec5",
+      "zones": [
+        "ЗОНА implementer: scripts/connect_project.sh scripts/make_task.sh scripts/verify_ci_parity.sh"
+      ],
+      "clauses": [
+        {
+          "line": 5,
+          "text": "КЛАСС РИСКА: рисковый — основание по закрытому списку: безопасность/авторизация записи — дверь автоматически выдаёт пин, с которым разрешаются write/bash в worktree проекта и `agent://` (И-1…И-3, В-3), граница Н-85/А-122; после реализации — адверсарий ДО ревьюера."
+        },
+        {
+          "line": 47,
+          "text": "3. **И-3 субагентный пин и доставка (П11).** `$PSTATE/bin/subagent-pin.sh <NNN> <автор>` → linked worktree той же грамматики + пара в stdout; повторный вызов — существующий worktree. Канал доставки — git: tip `wip/<NNN>/<автор>` и содержимое коммита видны из чекаута проекта тем же object store."
+        },
+        {
+          "line": 49,
+          "text": "5. **И-5 повтор (И-7 125 дословно).** Повторный вход досоздаёт только отсутствующее; существующие `.harness/**` — байт в байт; второй worktree того же имени не создаётся."
+        },
+        {
+          "line": 80,
+          "text": "## ПРОВОДКА"
+        },
+        {
+          "line": 82,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 86,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: guard — чистый энфорсмент И-1…И-8 (красная батарея, `--model` самодостаточен: миры в /tmp/dev-harness-verify и фейковых домах, двойник workshop, настоящие страж и конфиг копируются в миры из дерева, без сети), подключается step-строкой реестра интеграционным коммитом оркестратора; поведенческая норма — role-каналом выше."
+        },
+        {
+          "line": 118,
+          "text": "- нет: все требования предмета заполнены (клетки приёмки закрыты); NOT_RUN ниже — границы договора, не незаполненность."
+        }
+      ]
+    },
+    {
       "tag": "frozen/contracts/140/8",
       "commit": "c1235af79345d0536b8b029e2554914d433dbdf1",
       "path": "contracts/140-odin-agent-na-predmet.md",
       "sha256": "0de20f7126b9adaf33abc581f32ac38898f2cf74a061c5f5fdec9a1cf65496b0",
       "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh .omp/extensions/spawn-guard.ts fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml registry/dostavki/"
       ],
       "clauses": [
@@ -4493,6 +4809,7 @@
       "path": "contracts/154-schet-vyzovov-kritika.md",
       "sha256": "2e34d1a0d8991db269177135d1f2e4320286d0ebcf36e1714ea42a42d8e03ce8",
       "zones": [
+        "ЗОНА implementer: scripts/freeze_contract.sh scripts/zamok_predmeta.sh fixtures/freeze_contract/ scripts/drill_contract_change.sh fixtures/plan_084/ fixtures/check_check_contract_ready/_doc027.py fixtures/workshop_project/red_samodostatochnost_repo_060.sh fixtures/workshop_project/rezhim_996/probe.py fixtures/workshop_project/rezhim_996/model.py",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -4604,6 +4921,65 @@
       ]
     },
     {
+      "tag": "frozen/contracts/161/1",
+      "commit": "6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0",
+      "path": "contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md",
+      "sha256": "c89e4e7b42a7b288f5ecaf1ca154d81f197144a465c5f6e2f248eabb092d07cf",
+      "zones": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/spawn_agent.sh"
+      ],
+      "clauses": [
+        {
+          "line": 5,
+          "text": "КОНТЕКСТ: Н-412/Н-413: при запуске из мобильного проекта пакет и манифест требовали временного черновика в main; контекст и замок оказывались привязаны к корню станции. Цель — один воспроизводимый запуск уже подключённого проекта, без временного коммита в main."
+        },
+        {
+          "line": 9,
+          "text": "- `scripts/make_task.sh` уже собирает MAP/RULES/REUSE/ZONES и MANIFEST из `contextPack.rows`; `profile_resolver.sh` и `project_paths_resolve` (`scripts/next_id.sh`) уже задают единый профиль и `workflowPaths` проекта. Сегодня `make_task.sh:402-428` ищет незамороженный черновик в переданном worktree, `:340-343` пропускает отсутствующий optional contextPack-файл, а `:555-557` пишет манифест в `$REPO/.omp/context/`."
+        },
+        {
+          "line": 10,
+          "text": "- `scripts/spawn_agent.sh:104-125,155-159` требует манифест ДО проверки тега и создания worktree; сейчас ищет его в `$ROOT/.omp/context/`. Dual-control тега и origin-реестра уже действует и сохраняется. `scripts/zamok_predmeta.sh:150-201` читает `.harness/registry/pauzy.tsv` и `.harness/contracts/` для проектного риска; реальный замок судится имеющейся батареей 140, не переписывается ради 161a."
+        },
+        {
+          "line": 16,
+          "text": "2. Пакет и его манифест доступны spawn_agent ДО создания worktree; источник черновика — только отдельный проектный worktree, а не временный коммит черновика в main. Живой main и его индекс остаются неизменными после подготовки пакета, манифест живёт во внешнем state (вне основного checkout и его `.git`); spawn_agent из main находит именно манифест этого проекта/номера и отказывает `MANIFEST_MISSING` без создания worktree при его отсутствии. Dual-control существующего mint-тега и реестра не ослабляется. Создание worktree возможно после настоящего mint без нового чернового коммита в main."
+        },
+        {
+          "line": 24,
+          "text": "- Дано: мобильный main без черновика и черновик только в отдельном worktree на ветке с другим номером, не занятой spawn; когда `W` запускает настоящий `make_task.sh` из worktree; тогда после реализации rc 0, строки MAP/RULES/REUSE/ZONES и манифест относятся к мобильному проекту, main HEAD/индекс/статус не изменились, манифест существует вне main ДО spawn. До реализации: rc 1 `DRAFT_MAIN_REQUIRED` или `MANIFEST_MAIN_ONLY` на соответствующей независимой клетке. Негативная пара: пропущен объявленный optional файл; когда `W` вызывает make_task; тогда rc 1 `PROFILE_PATH_MISSING` с путём и без частичного пакета."
+        },
+        {
+          "line": 25,
+          "text": "- Дано: подготовлен внешний манифест и санкционированный тег номера на bare-origin; когда `W` запускает настоящий `spawn_agent.sh` из корня project-main на свободной ветке; тогда после реализации rc 0, создан project-worktree; когда другой номер без манифеста вызван ДО проверки тега, тогда rc 1 `MANIFEST_MISSING` и worktree/ветка не созданы. До реализации: rc 1 `MANIFEST_MAIN_ONLY` на положительном входе. Проверка отсутствия манифеста независима от отказов dual-control."
+        },
+        {
+          "line": 26,
+          "text": "- Дано: два валидных проекта с совпадающим относительным именем профиля и разными rows, конфликтный `HARNESS_PROJECT_LAYER_ROOT`; когда `W` отдельно зовёт make_task и spawn_agent; тогда каждый либо отказывает rc 1 `LAYER_FOREIGN` до побочного эффекта, либо rc 0 только со своими байтами контекста/манифеста и без записи в чужой проект; подмена чужим профилем даёт rc 1 `CONTEXT_FOREIGN`. Дано контракт рисковый и проектная пауза; когда `W` вызывает `zamok_predmeta.sh --sudit` на проекте; тогда rc 1 `PAUZA_VLADELTSA` до выдачи замка, а без паузы проверяет риск из проекта. Негативная пара: чужой проектный профиль/контракт не разрешает работу над целевым проектом."
+        },
+        {
+          "line": 27,
+          "text": "- Правило: `W --model` запускает настоящие двери и даёт rc 0, если независимый контроль подтвердил одно из двух честных состояний: до реализации bare `W` rc 1 ровно `MANIFEST_MAIN_ONLY` (манифест отсутствует вне checkout) и `PROFILE_PATH_MISSING` (отсутствующий optional-файл принят), либо после реализации bare `W` rc 0 с внешним манифестом и отказом на отсутствующий optional-файл. `W --stabs` сначала устанавливает тот же честный контроль, затем даёт rc 0 только если каждая исполняемая подмена поймана на собственном различающем входе поверх базовых отказов; он не подменяет bare результат. Без флага `W` до реализации rc 1 с именованными стенками, после реализации rc 0. Неизвестный исход реальной двери даёт rc 1 `CONTROL_INVALID`, недоступная предпосылка/субъект — rc 2 `NOT_IMPLEMENTED`. Манипуляция манифестом в main не является честным контролем."
+        },
+        {
+          "line": 31,
+          "text": "Сначала внешнее размещение манифеста и выдача пакета из project-worktree, затем чтение того же манифеста spawn_agent до worktree; существующие resolver, lock и dual-control сохраняются. После реализации — красный/модель/стабы и существующие батареи затронутых frozen-обязательств."
+        },
+        {
+          "line": 42,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 44,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: проверка внешнего манифеста и запрета создания worktree без него механическая."
+        },
+        {
+          "line": 49,
+          "text": "- От выпуска агента с чужим контекстом либо без подготовленного манифеста: независимые вызовы обоих субъектов, сравнение памяти и отсутствие branch/worktree при отказе."
+        }
+      ]
+    },
+    {
       "tag": "frozen/contracts/163/1",
       "commit": "81e8ff6333a4bca1767d0fe4057d0307d360d5bf",
       "path": "contracts/163-revizija-ci-mob.md",
@@ -4638,6 +5014,7 @@
       "zones": [
         "ЗОНА implementer: AGENTS.md",
         "ЗОНА implementer: roles/critic.md roles/critic-sol.md roles/reviewer.md roles/adversary.md roles/arbiter.md roles/orchestrator.md roles/consultant.md",
+        "ЗОНА implementer: scripts/make_task.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -4737,6 +5114,7 @@
       "path": "contracts/170-arch-component-brief-vhod-zadanija.md",
       "sha256": "4c62e2c647f79d16503ae2e3cbb7035bec61356167e9e7007b8ff8e7e2b52ca5",
       "zones": [
+        "ЗОНА implementer: scripts/make_task.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -4966,6 +5344,37 @@
         {
           "line": 177,
           "text": "ПРОВОДКА-ЭНФОРСМЕНТ: чистая починка существующего check_consumers; общая поведенческая норма не меняется. Роль закрытия и freeze уже вызывают дверь. Батарею подключает orchestrator в существующий CI через свои registry-строки; чужие consumers.d и роли read-only."
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/180/1",
+      "commit": "ac7bedcfd8bfe66c7cd670ffab53b8c7fb7df2e5",
+      "path": "contracts/180-verdict-sessii-profil.md",
+      "sha256": "43e8854fa99d08bd66837517722c88a64a305501ce5fe25cf8b095eee874155f",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh"
+      ],
+      "clauses": [
+        {
+          "line": 8,
+          "text": "КОНТЕКСТ: обещание — расположение доказанного вердикта определяется профилем владельца --repo, а не станционной константой. Наблюдение — настоящий --osvobodit, rc/stdout/stderr, append-only RELEASE и последующий --sudit того же OBJECT. Поведенческое доказательство; статический поиск сам по себе не доказывает классификацию или расход круга. Frozen 167/233/229, D9/D11/208 и прочие защиты сохраняются."
+        },
+        {
+          "line": 60,
+          "text": "- Дано закреплённый честный контроль; когда W --model; тогда rc 0, KRASNYE=0: accept/FAIL, БЛОК-СРЕДЫ и его неполные пары, оба семейства имён/-vyzov/critic-sol/прочие роли, отсутствие профиля, defaults и иной разрешённый каталог, недоступные профили, отдельные соседние пути и дальнейший повтор И5."
+        },
+        {
+          "line": 90,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 235 закрытые предметы и допуск spawn не меняются"
+        },
+        {
+          "line": 106,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: ремонт исполнения существующей нормы 167/229 на профильном пути, новой поведенческой нормы нет. Приёмочные команды потребляются orchestrator до reviewer/done; guard — настоящая дверь, не новая роль."
+        },
+        {
+          "line": 107,
+          "text": "ПРОВОДКА:"
         }
       ]
     },
@@ -5817,6 +6226,7 @@
       "path": "contracts/203-dver-brifa-arhitektury.md",
       "sha256": "bfcf6b5e5817a8c33e6c8b9a300882771fb1c3cb989019247c037c504362c75b",
       "zones": [
+        "ЗОНА implementer: scripts/check_architecture_contract.sh scripts/make_task.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -5973,6 +6383,7 @@
       "path": "contracts/208-zamok-object-predok.md",
       "sha256": "5748be12ee06a6f1d9bd5c9b854fae3b3c88c046c632644955f62aa6c1fb6b68",
       "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -6074,6 +6485,7 @@
       "path": "contracts/211-d52-bootstrap-sudej.md",
       "sha256": "5a0cb8b30aaf2ea0296db3a6f85f9eca459140a8e18d2bf79c4fcd0ae27c7fed",
       "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -6800,6 +7212,7 @@
       "path": "contracts/233-zamok-verdikt-impl-v.md",
       "sha256": "0b7aec56d6ab9c572eaaed0876c0cf3802345e9d571eabd5767e3f157a4475ea",
       "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -6827,6 +7240,7 @@
       "path": "contracts/234-vynos-zashityh-znachenij.md",
       "sha256": "55a36431321da2edadc1f8c52ec7abef3d34d74eb4f3d9e361602998b5e84a22",
       "zones": [
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/profile_resolver.sh harness.project.json ops/server/user/orch-tablo config/subject-groups.json scripts/zamok_predmeta.sh scripts/lib_agent_state.sh scripts/spawn_agent.sh scripts/make_task.sh scripts/orch_restart.sh ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md fixtures/workshop_project/proektnaja_raskladka_161/ fixtures/fix_090_orch_peak_home/ fixtures/ops_server/orch_loop_997/ fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/dver_bugfiks_080/ fixtures/ops_granica/ fixtures/ops_server/red_server_obvjazka_074.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/dver_pered_kritikom/predverie_172/red_predverie_172.py fixtures/workshop_project/pre_judge_leak_185/probe.py",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -6854,6 +7268,7 @@
       "path": "contracts/235-zakryt-spawn.md",
       "sha256": "43d70f87610224ef08599892326d175ef96b27357f86200fe45d7f6640595da6",
       "zones": [
+        "ЗОНА implementer: scripts/check_closed_subject.sh scripts/lib_closed_subject.sh scripts/zamok_predmeta.sh scripts/make_task.sh scripts/spawn_agent.sh scripts/pre_judge.sh scripts/connect_project.sh .omp/extensions/spawn-guard.ts",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -7559,6 +7974,7 @@
       "path": "contracts/239-kesh-karty-sudit.md",
       "sha256": "9190a32277821ae24617133dd6c2f9af606eee2371c1ca0f99178d8c4685c673",
       "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/lib_klass_nahodki.py scripts/lib_karta_sdachi.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],
       "clauses": [
@@ -15058,6 +15474,47 @@
     "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 255 только 258; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только 258; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 095 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 103 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 136 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 161 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 166 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 168 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 169 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 170 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 184 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 187 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 203 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 226 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 229 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 234 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 235 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 996 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 016 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 019 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 023 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 086 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 095 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 103 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 161 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 184 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 199 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 234 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 235 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 154 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 171 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 180 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 199 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 211 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 229 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 233 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 234 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 235 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 239 только 258; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 246 только 258; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только 258; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только 258; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только 258; остальное неизменно",

@@ -17,11 +17,11 @@ RUNNER = 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh'
 
 def definitions():
     result = {}
-    for file, name in [('probe.py', 'CELLS'), ('stabs.py', 'LINKS')]:
+    for file, name in [('probe.py', 'CELLS'), ('lifecycle.py', 'CELLS'), ('stabs.py', 'LINKS')]:
         tree = ast.parse((HERE / file).read_text())
         node = next(x.value for x in tree.body if isinstance(x, ast.Assign)
                     and any(isinstance(t, ast.Name) and t.id == name for t in x.targets))
-        result[name] = ast.literal_eval(node)
+        result.setdefault(name, {}).update(ast.literal_eval(node))
     return result
 
 
@@ -91,6 +91,15 @@ def main():
             green, red = cell_sets(row['stdout'])
             d = definitions()
             expected_green = set(d['CELLS']) if args.after else {'done-quoted-class', 'done-fenced-class', 'done-prose-class', 'done-ordinary', 'done-risky', 'done-no-class', 'done-dirty-card'}
+            if not args.after:
+                expected_green |= {
+                    'make-brief', 'make-no-class', 'make-ordinary', 'make-risky', 'make-prose',
+                    'make-fenced', 'make-quoted', 'make-protected', 'make-scope-unknown',
+                    'make-semantic-risk', 'make-short', 'make-long', 'make-foreign-branch',
+                    'make-dirty-card', 'make-duplicate-class', 'spawn-fast', 'spawn-no-manifest',
+                    'lock-fast', 'lock-limit', 'lock-below-limit', 'lock-not-isolated',
+                    'lock-duplicate', 'lock-release', 'lock-wrong-holder', 'lock-live-release',
+                }
             expected_red = set(d['CELLS']) - expected_green
             row['observed_red'] = sorted(red)
             row['expected_red'] = sorted(expected_red)

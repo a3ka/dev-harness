@@ -15,7 +15,9 @@
 - contracts/, scripts/, fixtures/, registry/plan.tsv и wip/PR просмотрены: fast-track/protectedPaths не реализованы; строка 258 уже зарезервирована, новая plan-строка запрашивается ниже. Открытые PR #1786 (254) и #1528 (168) не дают быстрый маршрут. Переиспользуются семьи 254/256, validate_std, канон census 235 и CI 087/243, не второй механизм суда.
 - Прочитаны harness.project.json трёх продуктов: schemaVersion=1, projectLayer.version/profilePath, workflowPaths=.harness/{contracts,verdicts,registry,fixtures,state}, commands, git.canonicalRemote, ci.workflow, sourceCanon; protectedPaths отсутствует во всех. Бэк и агент language=javascript, моб typescript; build/typecheck у агента отсутствуют. Конкретные пути внешней политики ниже подтверждены деревьями продуктов (только чтение).
 - Живой read-only GitHub commits/f59d29f3362ec23a56d54998494fabfa3defb1dc/pulls (#1791) подтвердил: list несёт merged_at, но НЕ merged; boolean merged берётся только из detail. Модель/клетки используют эту настоящую форму, не выдуманный API.
-- Дополнительный читатель класса — zamok_predmeta.sh:klass_riska (:816): frozen-текст/legacy, только обычный/рисковый. check_trek_ekrana.sh также распознаёт рисковый. Это двери полного frozen-протокола; быстрый accept здесь выбран нативным GitHub PR-review, а не новым режимом zamok. judge_gate без флагов — только CI; --verdict-row вызывает check_sud_model для файлового судейского журнала. Эти полные пути не отключаются глобально и их проверки моделей не ослабляются.
+- make_task.sh:185–215 различает --kind task|brief, --contract/--task-file и семейную роль; :923–946 выбирает frozen либо draft, :938 отказывает implementer без frozen. TASKFILE — текст задания, не источник класса; MAN_BODY (:1297) и запись TSV (:1310–1342) уже обеспечивают штатный пак/манифест. lib_agent_state.sh и project_workflow.sh оставляются общими читателями, второй state/профиль не заводится.
+- spawn_agent.sh:i15_gate (:436–462) требует непустой манифест до mint/dual-control (:507–600); :679 задаёт wip/<NNN>/<автор>, :692–780 создаёт внешний worktree транзакцией. Сегодня i15_gate проверяет наличие, но не происхождение карточки. Номер по-прежнему должен быть выдан авторитетом; карточка не обходит mint, закрытие, изоляцию или занятость ветки.
+- zamok_predmeta.sh:782–842 klass_riska принимает только обычный/рисковый; :1469 возвращает rc2 NOT_IMPLEMENTED при отсутствующем пине. spawn-guard.ts:104–108, :494–522 превращает rc2/поломку двери в fail-closed ZAMOK_BROKEN. :1753–1790 frozen нужен классификации reviewer, неизвестный класс считается рисковым, reviewer без adversary отказан. Важная граница факта: рабочая ветка замка (:1471–1487) сама frozen НЕ требует; это не уже существующий отказ «контракт не заморожен». И9 закрывает вход карточки в целом, не выдаёт эту дыру за сохранённый гард. Лимит — config/subject-groups.json (3/3/3), учёт — внешний SOST/uchet.jsonl и SOST/zamki, не новый registry-файл; :1808–1811 превышение даёт предупреждение LIMIT_GRUPPY с записью, НЕ жёсткий отказ. :1947–2027 освобождает держателя штатно. .omp/extensions/spawn-guard.ts и данные лимитов менять не требуется.
 
 Обещание: лёгкая поставка закрывается по scope + CI + reviewer одного PR/HEAD без frozen; защищённая или неопределённая область не открывает shortcut. Наблюдение: rc/именованная причина, реальные Git-дельты и тег, API-запросы/ответы; происхождение — committed B/H и reviews PR, не слова карточки. Frozen-обязательства полного пути не меняются; пересечения фиксируются до субъекта.
 
@@ -37,6 +39,12 @@
 
 И8. Scope не пишет репозиторий, index/refs/рабочее дерево или внешние файлы; scratch только TMPDIR. Наружу только whitelist исхода/относительное JSON-имя: никакого stderr Git/curl, абсолютных приватных путей или токенов. Done пишет только штатный тег после всех фактов; никаких промежуточных вердиктов/реестров. Проверка не sandbox для злонамеренного исполняемого субъекта.
 
+И9. Быстрый предмет можно НАЧАТЬ без frozen-контракта через все три штатные двери, по committed карточке формата И1/И4 в своей ветке и профиле предмета; номер, происхождение Git и прежние внешние предпосылки сохраняются.
+
+- (а) `bash scripts/make_task.sh --repo R --role implementer --kind task --contract NNN` → rc0, пак и штатный TSV-манифест вместо отказа при отсутствии frozen. Авторитет — regular committed blob карточки на HEAD данной ветки, не --task-file, ENV, незакоммиченный текст или чужая ветка. Проверяются самостоятельная декларация и форма И1/И4, scope(base,head) rc0 (base=origin/main, head=однократно фиксированный HEAD, оба commit, base≤head), обязательная рисковая область И6 исключает быстрый. Манифест несёт путь и точный Git blob SHA карточки, B/H и исходную ветку; строка TSV `card<TAB><путь><TAB>mandatory<TAB>fast-track:<blob>:<B>:<H>:<ветка>` использует существующий четырёхколоночный носитель. Путь — относительный POSIX в workflowPaths.contracts, basename NNN-*.md; ветка — main либо wip/NNN/<роль>, роль из прежнего алфавита; SHA — полный hex Git object id; TAB/CR/LF внутри поля запрещены, двоеточие — только разделитель provenance, не байт значения. Не-быстрый, отсутствие декларации, слово в прозе/fence/цитате, конфликт, scope rc≠0, заведомо рисковый смысл, чужой или изменённый blob → rc1 «контракт не заморожен», без пака/манифеста. `--kind brief` остаётся обзором только orchestrator, не разрешением запуска. Команда клетки: `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --case make-fast` → rc0; `--case make-risky` → rc0 проверенной негативной клетки.
+- (б) `bash scripts/spawn_agent.sh --root R --author implementer --nnn NNN` по этому манифесту → rc0 и реальный внешний WORKTREE/BRANCH=wip/NNN/implementer того же Git-проекта, закреплённый на H карточки, в том числе когда make_task шёл из авторского worktree, а spawn — из main. Манифест обязателен: отсутствие → rc1 «нет манифеста make_task»; путь/sha/B/H/ветка повторно сверяются с committed tip исходной ветки, подмена/устаревший sha/не-быстрый без frozen → rc1 «контракт не заморожен», без ветки/worktree/пина. Старые frozen-манифесты остаются совместимы; наличие любого старого TSV само не открывает fast. Команды: `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --case spawn-fast`, `--case spawn-no-manifest` и `--case flow-fast` → каждая rc0; последняя проводит одну карточку через make → spawn → --sudit → --osvobodit.
+- (в) `bash scripts/zamok_predmeta.sh --sudit --repo R --sostojanie D --zhurnaly J EVENT` → rc0 для честного быстрого пина, START до раздачи; быстрый известен klass_riska и не превращается в «нет frozen/неизвестный рисковый». Слот участвует в общем 3/3/3 учёте и прежнем LIMIT_GRUPPY-предупреждении; `--osvobodit --repo R --sostojanie D --zhurnaly J NNN HOLDER` → rc0 RELEASE только своего сданного/брошенного держателя, живой/чужой держатель отказан как прежде. Страж расширения получает нормальный rc0/именованный rc1, не сломанный rc2. Не-быстрый без frozen не получает карточного допуска ни в одной из трёх дверей (rc1 «контракт не заморожен»); неизвестный класс остаётся рисковым полного пути, не четвёртым shortcut. Отказ карточного допуска рабочего замка без frozen вводится этой ногой явно (см. Существующее), а не объявляется историческим. Команды: `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --case lock-limit`, `--case lock-reviewer`, `--case lock-release`, `--case lock-ordinary` и `--case lock-risky` → каждая rc0. Подлинность намерения и скрытая рисковая семантика вне политики — содержательная проверка reviewer, не обещание парсера.
+
 ## ТЕКСТ НОРМ
 
 Адрес правок — orchestrator после freeze, отдельным уставным коммитом по R-1012; architect не пишет строку разрешения и сами роли. Следующие три абзаца — дословный текст, единый источник fixtures/workshop_project/fast_track_258/norms.json.
@@ -48,7 +56,7 @@
 
 ### roles/orchestrator.md §Порядок судей и класс риска
 
-FAST-TRACK R-1012: явный класс быстрый закрывается по scope, CI и независимому reviewer одного PR/HEAD; полный путь обычный/рисковый сохраняется. Класс берётся из самостоятельной декларации committed карточки, не прозы; обязательные рисковые области перечислены в AGENTS.md §5. Карточка 15–30 строк содержит ЦЕЛЬ, КОД, ТЕСТ integration|e2e и SCOPE. check_fast_track_scope.sh --repo R --base B --head H сверяет protectedPaths; rc1 запрещает быстрый, rc2 NOT_DETERMINED останавливает закрытие с названным местом. После зелёного CI и APPROVED независимого reviewer на HEAD того же PR merge/done допускается только установленным FAST-TRACK из harness-stable; отдельный PR вердикта не нужен. При отсутствии явного быстрого класса действует прежний порядок, отсутствие legacy-записи означает рисковый.
+FAST-TRACK R-1012: явный класс быстрый закрывается по scope, CI и независимому reviewer одного PR/HEAD; полный путь обычный/рисковый сохраняется. Класс берётся из самостоятельной декларации committed карточки, не прозы; обязательные рисковые области перечислены в AGENTS.md §5. Карточка 15–30 строк содержит ЦЕЛЬ, КОД, ТЕСТ integration|e2e и SCOPE. Для быстрого предмета make_task строит манифест с путём и sha committed карточки вместо frozen-контракта, spawn_agent строит по нему пин-worktree, zamok_predmeta учитывает предмет и сохраняет штатные лимиты, --sudit и --osvobodit. check_fast_track_scope.sh --repo R --base B --head H сверяет protectedPaths; rc1 запрещает быстрый, rc2 NOT_DETERMINED останавливает закрытие с названным местом. После зелёного CI и APPROVED независимого reviewer на HEAD того же PR merge/done допускается только установленным FAST-TRACK из harness-stable; отдельный PR вердикта не нужен. При отсутствии явного быстрого класса действует прежний порядок, отсутствие legacy-записи означает рисковый.
 
 ### roles/reviewer.md §Предмет-сверка
 
@@ -90,17 +98,18 @@ B = `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh`. Ко�
 - От неполноты product protectedPaths и новой рискованной семантики в ранее безопасном файле: список сопровождают продуктовые сессии, содержательное занижение ловит reviewer.
 - От скомпрометированных Git/PATH/харнесса/GitHub/учётной записи reviewer и same-uid TOCTOU: доверенная среда и независимый reviewer, не песочница конечных фикстур.
 - От отсутствия релиза harness-stable и реального интеграционного/E2E окружения продукта: consultant выпускает релиз, продуктовый reviewer проверяет настоящий эффект теста.
+- От подлинности карточки как намерения владельца и скрытого рискового смысла за безопасными словами/путями: Git доказывает версию и принадлежность, намерение и смысл проверяет независимый reviewer; явное рисковое содержание карточки не даёт fast-допуска.
 
 ## Зоны и исполнение
 
 ЗОНА architect: contracts/258-fast-track.md fixtures/workshop_project/fast_track_258/
-ЗОНА implementer: scripts/check_fast_track_scope.sh scripts/lib_fast_track.py scripts/fast_track.schema.json scripts/done_contract.sh
+ЗОНА implementer: scripts/check_fast_track_scope.sh scripts/lib_fast_track.py scripts/fast_track.schema.json scripts/done_contract.sh scripts/make_task.sh scripts/spawn_agent.sh scripts/zamok_predmeta.sh
 ЗОНА orchestrator: AGENTS.md roles/orchestrator.md roles/reviewer.md registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
 ЗОНА critic: verdicts/critic/
 ЗОНА adversary: verdicts/adversary/
 ЗОНА reviewer: verdicts/review/
 
-Порядок самого 258: architect → один critic → freeze → implementer → нормы/CI orchestrator → adversary (действующий рисковый маршрут) → reviewer → main/done → consultant harness-stable. Продуктовые файлы, ROADMAP, registry/plan.tsv, чужие frozen/fixtures не правятся. lib/schema прямо обслуживают только scope/card/PR-проверку, новых общих API/реестров нет.
+Порядок самого 258: architect → один critic → freeze → implementer → нормы/CI orchestrator → adversary (действующий рисковый маршрут) → reviewer → main/done → consultant harness-stable. Продуктовые файлы, ROADMAP, registry/plan.tsv, чужие frozen/fixtures не правятся. lib/schema прямо обслуживают только scope/card/PR и карточный допуск трёх дверей; общие lib_agent_state/project_workflow/lib_closed_subject и config/subject-groups.json переиспользуются без правок, новых общих API/реестров нет.
 
 <!-- BEGIN FROZEN CENSUS -->
 ПЕРЕСЕЧЕНИЕ architect: contracts/258-fast-track.md — 993 только 258; остальное неизменно
@@ -124,6 +133,47 @@ B = `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh`. Ко�
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 255 только 258; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 992 только 258; остальное неизменно
 ПЕРЕСЕЧЕНИЕ implementer: scripts/done_contract.sh — 996 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 095 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 103 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 136 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 161 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 166 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 168 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 169 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 170 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 184 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 187 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 203 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 226 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 229 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 234 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 235 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/make_task.sh — 996 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 016 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 019 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 023 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 086 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 095 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 103 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 161 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 184 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 199 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 234 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/spawn_agent.sh — 235 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 140 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 154 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 167 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 171 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 180 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 199 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 208 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 211 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 229 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 233 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 234 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 235 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 239 только 258; остальное неизменно
+ПЕРЕСЕЧЕНИЕ implementer: scripts/zamok_predmeta.sh — 246 только 258; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только 258; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только 258; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только 258; остальное неизменно
@@ -533,6 +583,9 @@ B = `bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh`. Ко�
 ПРОВОДКА:
 - guard=scripts/check_fast_track_scope.sh
 - guard=scripts/done_contract.sh
+- guard=scripts/make_task.sh
+- guard=scripts/spawn_agent.sh
+- guard=scripts/zamok_predmeta.sh
 - role=roles/orchestrator.md «FAST-TRACK R-1012: явный класс быстрый закрывается по scope, CI и независимому reviewer одного PR/HEAD; полный путь обычный/рисковый сохраняется.»
 - role=roles/reviewer.md «FAST-TRACK R-1012: при занижении класса отказываю FAIL: КЛАСС-ЗАНИЖЕН; accept даю на точный HEAD того же PR после реального integration/E2E.»
 

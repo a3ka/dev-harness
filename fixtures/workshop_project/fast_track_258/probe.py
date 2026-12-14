@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 from stabs import LINKS
+import lifecycle
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -61,6 +62,7 @@ CELLS = {
     'done-dirty-card': (1, ''), 'done-existing-tag': (1, 'FAST_TRACK_TAG_EXISTS'),
     'done-empty-policy': (2, 'NOT_DETERMINED'), 'norms': (0, '')
 }
+CELLS.update(lifecycle.CELLS)
 
 
 def call(argv, cwd=None, env=None):
@@ -262,6 +264,8 @@ def snapshot(root, all_git=False):
 
 
 def evaluate(case, repo=None, mutation=''):
+    if case in lifecycle.CELLS:
+        return lifecycle.evaluate(case, repo, mutation)
     if case == 'norms':
         norms = json.loads((HERE / 'norms.json').read_text())
         tree = repo or ROOT
@@ -368,6 +372,7 @@ def main():
     group.add_argument('--sintaksis', action='store_true')
     parser.add_argument('--compat', action='store_true')
     parser.add_argument('--case', choices=CELLS)
+    parser.add_argument('--i9', action='store_true', help='Select the launch-door delta only')
     args = parser.parse_args()
     if args.catalog:
         print(json.dumps({'cells': CELLS, 'stabs': LINKS}, ensure_ascii=False, indent=2))
@@ -382,7 +387,8 @@ def main():
             honest_neighbor = evaluate(neighbor)[0]
             caught, why, result = evaluate(red, mutation=name)
             mutated_neighbor = evaluate(neighbor, mutation=name)[0]
-            named = (not caught and result is not None and 'TOOL_FAILURE' not in why and result['rc'] != CELLS[red][0])
+            named = (not caught and result is not None and 'TOOL_FAILURE' not in why
+                     and (result['rc'] != CELLS[red][0] or why in ('REASON', 'LEDGER_EFFECT')))
             ok = honest_red and honest_neighbor and mutated_neighbor and named
             print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
                   'CONTROL', honest_red, 'REASON', why)
@@ -390,13 +396,14 @@ def main():
         print('ZHIVYH', failures)
         return int(bool(failures))
     failed = 0
-    for name in ([args.case] if args.case else CELLS):
+    selected = [args.case] if args.case else (lifecycle.CELLS if args.i9 else CELLS)
+    for name in selected:
         ok, why, result = evaluate(name, args.repo.resolve() if args.repo else None)
         print('CELL', name, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'] if result else '-')
         if not ok and result:
             print(result['stdout'] + result['stderr'])
         failed += not ok
-    print('CELLS', 1 if args.case else len(CELLS), 'FAILURES', failed)
+    print('CELLS', len(selected), 'FAILURES', failed)
     return int(bool(failed))
 
 

@@ -46,12 +46,42 @@ def source():
     inputs = ('scripts/done_contract.sh', 'scripts/check_ci_gate.sh', 'scripts/profile_resolver.sh',
               'scripts/check_charter.sh', 'config/done_forms.json', 'scripts/judge_gate.sh',
               'scripts/check_sud_model.sh', 'scripts/pre_critic.sh', 'scripts/freeze_contract.sh',
-              'scripts/check_zones.sh', 'scripts/check_contract_frozen.sh')
+              'scripts/check_zones.sh', 'scripts/check_contract_frozen.sh',
+              'scripts/make_task.sh', 'scripts/spawn_agent.sh', 'scripts/zamok_predmeta.sh',
+              'scripts/lib_agent_state.sh', 'scripts/project_workflow.sh', 'scripts/lib_closed_subject.sh',
+              '.omp/extensions/spawn-guard.ts', 'config/subject-groups.json')
     records = []
     for path in inputs:
         raw = subprocess.check_output(['git', '-C', ROOT, 'show', probe.BASE + ':' + path])
         records.append({'commit': probe.BASE, 'path': path, 'sha256': hashlib.sha256(raw).hexdigest()})
     return {'inputs': records, 'cells': probe.CELLS, 'links': LINKS}
+
+
+def submission():
+    path = HERE / 'SDACHA.md'
+    text = path.read_text().split('<!-- BEGIN I9 SUBMISSION -->', 1)[0].rstrip()
+    text += '\n\n<!-- BEGIN I9 SUBMISSION -->\n## Дельта И9\n\n'
+    text += ('Швы: make_task --kind task --contract, spawn_agent --author --nnn, '
+             'zamok_predmeta --sudit/--osvobodit. Собственный Git/origin и mint — World161, '
+             'без сетевого origin установки; профиль/trace/contextPack настоящие. '
+             'Манифест: существующий TSV с card/path/blob/B/H, контроль Git до запуска. '
+             'Намерение карточки и скрытый смысл проверяет reviewer, не парсер. '
+             'Риск в ЦЕЛЬ предъявляется отдельно от protectedPaths. '
+             'Замок превышение лимита предупреждает и пишет START как на базе, не отказывает.\\n\\n')
+    text += 'Новые клетки: ' + str(len(probe.lifecycle.CELLS)) + '; новые стабы: ' + str(len(LINKS) - 9) + '.\\n\\n'
+    text += ('Проверены все три двери: явный fast, подмена декларации/версии/ветки, '
+             'не-быстрый без frozen, настоящий внешний пин, START/RELEASE, '
+             'живой/чужой держатель, classifier reviewer, лимит и честный сосед ниже лимита. '
+             'К-03/К-07/К-09/К-10/К-14 применяются к этим же публичным дверям; '
+             'стабы связаны только stabs.LINKS, не текстом контракта. '
+             'Полный --model/--repo включает дельту; --i9 лишь адресный диагностический селектор.\\n\\n')
+    text += ('Процессное наблюдение без номера А для main: рабочая ветка zamok на базе '
+             'не требует frozen; лимит — предупреждение, а не отказ. '
+             'Цена — предотвращено ложное обещание обратной совместимости в И9; '
+             'источник scripts/zamok_predmeta.sh:1471–1487,1808–1811; '
+             'класс конструкции — проверять фактическую полярность двери до канона. '
+             'Закрыто явной границей §Существующее/И9; журнал в wip не правится.\\n')
+    return text + '<!-- END I9 SUBMISSION -->\\n'
 
 
 def main():
@@ -60,7 +90,8 @@ def main():
     args = parser.parse_args()
     module = load235()
     if args.capture:
-        tags = module.frozen_tags()
+        # Preserve the accepted historical sample; only recalculate its expanded zones.
+        tags = json.loads((HERE / 'context.json').read_text())['tags']
         if not tags: raise RuntimeError('EMPTY_FROZEN_SAMPLE')
         records, rows = module.census(tags)
         rows = [x.replace('только 235', 'только 258') for x in rows]
@@ -71,6 +102,7 @@ def main():
         text = replace(text, '<!-- BEGIN NORMS -->', '<!-- END NORMS -->', n)
         text = replace(text, '<!-- BEGIN PRODUCT PATHS -->', '<!-- END PRODUCT PATHS -->', p)
         CONTRACT.write_text(text)
+        (HERE / 'SDACHA.md').write_text(submission())
     saved = json.loads((HERE / 'source.json').read_text())
     current = json.loads(json.dumps(source()))
     if saved != current: raise RuntimeError('SOURCE_CATALOG_DRIFT')

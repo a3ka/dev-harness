@@ -8,5 +8,15 @@ LINKS = {
     'empty-policy': ('scope-empty-policy', 'scope-safe'),
     'no-review': ('done-no-review', 'done-green'),
     'stale-review': ('done-stale-review', 'done-green'),
-    'free-text-class': ('done-quoted-class', 'done-green')
+    'free-text-class': ('done-quoted-class', 'done-green'),
+    'make-any-card': ('make-no-class', 'make-fast'),
+    'make-prose': ('make-prose', 'make-fast'),
+    'make-fence': ('make-fenced', 'make-fast'),
+    'make-quote': ('make-quoted', 'make-fast'),
+    'make-ignore-scope': ('make-protected', 'make-fast'),
+    'spawn-no-manifest': ('spawn-no-manifest', 'spawn-fast'),
+    'lock-ignore-fast': ('lock-limit', 'lock-below-limit'),
+    'legacy-unfrozen': ('make-risky', 'make-fast'),
+    'legacy-spawn': ('spawn-risky', 'spawn-fast'),
+    'legacy-lock': ('lock-risky', 'lock-fast'),
 }

@@ -1,6 +1,6 @@
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m/fixtures/workshop_project/fast_track_258/context.py
-FROZEN 444 INTERSECTIONS 423 CELLS 81 STABS 9
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t784728395/m/fixtures/workshop_project/fast_track_258/context.py
+FROZEN 444 INTERSECTIONS 464 CELLS 119 STABS 19
 
 RC=0 EXPECTED=0
 
@@ -330,6 +330,158 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "norms": [
       0,
       ""
+    ],
+    "make-fast": [
+      0,
+      ""
+    ],
+    "make-card-15": [
+      0,
+      ""
+    ],
+    "make-card-30": [
+      0,
+      ""
+    ],
+    "make-crlf": [
+      0,
+      ""
+    ],
+    "make-brief": [
+      1,
+      "брифинг только оркестратору"
+    ],
+    "make-no-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-prose": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fenced": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-quoted": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-protected": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-scope-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-semantic-risk": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-short": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-long": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-dirty-card": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-duplicate-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast": [
+      0,
+      ""
+    ],
+    "spawn-no-manifest": [
+      1,
+      "нет манифеста make_task"
+    ],
+    "spawn-stale-sha": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-fast": [
+      0,
+      ""
+    ],
+    "lock-limit": [
+      0,
+      "LIMIT_GRUPPY"
+    ],
+    "lock-below-limit": [
+      0,
+      ""
+    ],
+    "lock-reviewer": [
+      0,
+      ""
+    ],
+    "lock-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-not-isolated": [
+      1,
+      "NE_IZOLIROVAN"
+    ],
+    "lock-duplicate": [
+      1,
+      "RABOCHIJ_ZHIV"
+    ],
+    "lock-release": [
+      0,
+      ""
+    ],
+    "lock-wrong-holder": [
+      1,
+      "DERZHATEL_RASHODITSJA"
+    ],
+    "lock-live-release": [
+      1,
+      "ZAMOK_ZHIV"
+    ],
+    "flow-fast": [
+      0,
+      ""
     ]
   },
   "stabs": {
@@ -368,10 +520,50 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "free-text-class": [
       "done-quoted-class",
       "done-green"
+    ],
+    "make-any-card": [
+      "make-no-class",
+      "make-fast"
+    ],
+    "make-prose": [
+      "make-prose",
+      "make-fast"
+    ],
+    "make-fence": [
+      "make-fenced",
+      "make-fast"
+    ],
+    "make-quote": [
+      "make-quoted",
+      "make-fast"
+    ],
+    "make-ignore-scope": [
+      "make-protected",
+      "make-fast"
+    ],
+    "spawn-no-manifest": [
+      "spawn-no-manifest",
+      "spawn-fast"
+    ],
+    "lock-ignore-fast": [
+      "lock-limit",
+      "lock-below-limit"
+    ],
+    "legacy-unfrozen": [
+      "make-risky",
+      "make-fast"
+    ],
+    "legacy-spawn": [
+      "spawn-risky",
+      "spawn-fast"
+    ],
+    "legacy-lock": [
+      "lock-risky",
+      "lock-fast"
     ]
   }
 }
-CELLS 81 STABS 9
+CELLS 119 STABS 19
 
 RC=0 EXPECTED=0
 
@@ -461,7 +653,45 @@ CELL done-dirty-card GREEN  SUBJECT_RC 1
 CELL done-existing-tag GREEN  SUBJECT_RC 1
 CELL done-empty-policy GREEN  SUBJECT_RC 2
 CELL norms GREEN  SUBJECT_RC 0
-CELLS 81 FAILURES 0
+CELL make-fast GREEN  SUBJECT_RC 0
+CELL make-card-15 GREEN  SUBJECT_RC 0
+CELL make-card-30 GREEN  SUBJECT_RC 0
+CELL make-crlf GREEN  SUBJECT_RC 0
+CELL make-brief GREEN  SUBJECT_RC 1
+CELL make-no-class GREEN  SUBJECT_RC 1
+CELL make-ordinary GREEN  SUBJECT_RC 1
+CELL make-risky GREEN  SUBJECT_RC 1
+CELL make-prose GREEN  SUBJECT_RC 1
+CELL make-fenced GREEN  SUBJECT_RC 1
+CELL make-quoted GREEN  SUBJECT_RC 1
+CELL make-protected GREEN  SUBJECT_RC 1
+CELL make-scope-unknown GREEN  SUBJECT_RC 1
+CELL make-semantic-risk GREEN  SUBJECT_RC 1
+CELL make-short GREEN  SUBJECT_RC 1
+CELL make-long GREEN  SUBJECT_RC 1
+CELL make-foreign-branch GREEN  SUBJECT_RC 1
+CELL make-dirty-card GREEN  SUBJECT_RC 1
+CELL make-duplicate-class GREEN  SUBJECT_RC 1
+CELL spawn-fast GREEN  SUBJECT_RC 0
+CELL spawn-no-manifest GREEN  SUBJECT_RC 1
+CELL spawn-stale-sha GREEN  SUBJECT_RC 1
+CELL spawn-foreign-branch GREEN  SUBJECT_RC 1
+CELL spawn-ordinary GREEN  SUBJECT_RC 1
+CELL spawn-risky GREEN  SUBJECT_RC 1
+CELL lock-fast GREEN  SUBJECT_RC 0
+CELL lock-limit GREEN  SUBJECT_RC 0
+CELL lock-below-limit GREEN  SUBJECT_RC 0
+CELL lock-reviewer GREEN  SUBJECT_RC 0
+CELL lock-ordinary GREEN  SUBJECT_RC 1
+CELL lock-risky GREEN  SUBJECT_RC 1
+CELL lock-unknown GREEN  SUBJECT_RC 1
+CELL lock-not-isolated GREEN  SUBJECT_RC 1
+CELL lock-duplicate GREEN  SUBJECT_RC 1
+CELL lock-release GREEN  SUBJECT_RC 0
+CELL lock-wrong-holder GREEN  SUBJECT_RC 1
+CELL lock-live-release GREEN  SUBJECT_RC 1
+CELL flow-fast GREEN  SUBJECT_RC 0
+CELLS 119 FAILURES 0
 
 RC=0 EXPECTED=0
 
@@ -475,6 +705,16 @@ STAB empty-policy NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REA
 STAB no-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
 STAB stale-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
 STAB free-text-class NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB make-any-card NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB make-prose NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB make-fence NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB make-quote NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB make-ignore-scope NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB spawn-no-manifest NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB lock-ignore-fast NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB legacy-unfrozen NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB legacy-spawn NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB legacy-lock NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
 ZHIVYH 0
 
 RC=0 EXPECTED=0
@@ -630,11 +870,80 @@ done: вердикт ревьюера не найден: .harness/verdicts/revie
 
 CELL norms RED NORMS_MISSING SUBJECT_RC 1
 
-CELLS 81 FAILURES 74
+CELL make-fast RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-card-15 RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-card-30 RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-crlf RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-brief GREEN  SUBJECT_RC 1
+CELL make-no-class GREEN  SUBJECT_RC 1
+CELL make-ordinary GREEN  SUBJECT_RC 1
+CELL make-risky GREEN  SUBJECT_RC 1
+CELL make-prose GREEN  SUBJECT_RC 1
+CELL make-fenced GREEN  SUBJECT_RC 1
+CELL make-quoted GREEN  SUBJECT_RC 1
+CELL make-protected GREEN  SUBJECT_RC 1
+CELL make-scope-unknown GREEN  SUBJECT_RC 1
+CELL make-semantic-risk GREEN  SUBJECT_RC 1
+CELL make-short GREEN  SUBJECT_RC 1
+CELL make-long GREEN  SUBJECT_RC 1
+CELL make-foreign-branch GREEN  SUBJECT_RC 1
+CELL make-dirty-card GREEN  SUBJECT_RC 1
+CELL make-duplicate-class GREEN  SUBJECT_RC 1
+CELL spawn-fast GREEN  SUBJECT_RC 0
+CELL spawn-no-manifest GREEN  SUBJECT_RC 1
+CELL spawn-stale-sha RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+WORKTREE=/tmp/verify258-9liif3a8/launch258-eehk1pla/agent-state/dev-harness-worktrees/3e9437f7/wip-761-implementer
+BRANCH=wip/761/implementer
+
+CELL spawn-foreign-branch RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+WORKTREE=/tmp/verify258-9liif3a8/launch258-p_01ia0q/agent-state/dev-harness-worktrees/c0dd9160/wip-761-implementer
+BRANCH=wip/761/implementer
+
+CELL spawn-ordinary RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+WORKTREE=/tmp/verify258-9liif3a8/launch258-ax4_p8nk/agent-state/dev-harness-worktrees/5a2ccb43/wip-761-implementer
+BRANCH=wip/761/implementer
+
+CELL spawn-risky RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+WORKTREE=/tmp/verify258-9liif3a8/launch258-lh9ctqvg/agent-state/dev-harness-worktrees/a4827186/wip-761-implementer
+BRANCH=wip/761/implementer
+
+CELL lock-fast GREEN  SUBJECT_RC 0
+CELL lock-limit GREEN  SUBJECT_RC 0
+CELL lock-below-limit GREEN  SUBJECT_RC 0
+CELL lock-reviewer RED RC,LEDGER_EFFECT SUBJECT_RC 1
+ПРЕДУПРЕЖДЕНИЕ: KLASS_RISKA_NET: предмет 761: закреплённый frozen недоступен — класс не определён, предмет считается рисковым
+ОТКАЗ: ADVERSARIJ_DO_REVJUERA: предмет 761 рисковый, завершённого адверсария в учёте нет — ревьюер раньше адверсария запрещён
+
+CELL lock-ordinary RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+PUSCHEM Worker258 Complior-mob/761 (rabochij/implementer)
+
+CELL lock-risky RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+PUSCHEM Worker258 Complior-mob/761 (rabochij/implementer)
+
+CELL lock-unknown RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+PUSCHEM Worker258 Complior-mob/761 (rabochij/implementer)
+
+CELL lock-not-isolated GREEN  SUBJECT_RC 1
+CELL lock-duplicate GREEN  SUBJECT_RC 1
+CELL lock-release GREEN  SUBJECT_RC 0
+CELL lock-wrong-holder GREEN  SUBJECT_RC 1
+CELL lock-live-release GREEN  SUBJECT_RC 1
+CELL flow-fast RED FLOW_MAKE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELLS 119 FAILURES 87
 
 RC=1 EXPECTED=1
 
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m/fixtures/workshop_project/fast_track_258/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t784728395/m/fixtures/workshop_project/fast_track_258/hygiene.sh
 CELL scope-space GREEN  SUBJECT_RC 1
 CELLS 1 FAILURES 0
 БАТАРЕЯ fast_track_258: класс delimiter-collision      — закрыт (rc 0)
@@ -661,11 +970,11 @@ $ bash scripts/check_provodka.sh --grammar . contracts/258-fast-track.md
 RC=0 EXPECTED=0
 
 $ bash scripts/check_threat_model.sh . contracts/258-fast-track.md
-модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))
 
 RC=0 EXPECTED=0
 
-$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m contracts/258-fast-track.md
+$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t784728395/m contracts/258-fast-track.md
 OK
 
 RC=0 EXPECTED=0
