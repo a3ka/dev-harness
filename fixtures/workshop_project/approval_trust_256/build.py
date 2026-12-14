@@ -48,6 +48,10 @@ LINKS = {
     'always-trust': ('legacy', 'pinned'),
     'trust-fetch-relative-root': ('relative-root', 'pinned'),
     'trust-root-without-option-end': ('dash-root', 'relative-root'),
+    'deps-cmp-without-option-end': ('dash-root-deps', 'deps-absolute'),
+    'deps-cmp-without-option-end-lock': ('dash-lock-clone-deps', 'deps-absolute'),
+    'deps-node-modules-without-option-end': ('dash-root-deps', 'deps-absolute'),
+    'repo-without-option-end': ('dash-product', 'deps-absolute'),
 }
 
 
@@ -61,6 +65,11 @@ def source():
 
 def model(mutation=''):
     text = source()
+    # Канон пути: исторический субъект предшествует ремонту `cd --` 3ccfdcf24.
+    # Дефис безопасен и в package-lock, и в node_modules, и в --repo.
+    text = text.replace('cmp -s "$tmp/package-lock.json"', 'cmp -s -- "$tmp/package-lock.json"')
+    text = text.replace('cd "$root/node_modules"', 'cd -- "$root/node_modules"')
+    text = text.replace('repo="$(cd "$repo"', 'repo="$(cd -- "$repo"')
     prepare, call = PREPARE, TRUST_CALL
     if mutation == 'omit-trust':
         call = CALL
@@ -90,6 +99,12 @@ def model(mutation=''):
         prepare = prepare.replace('    root="$(cd -- "$root" && pwd -P)" || return 2\n', '')
     elif mutation == 'trust-root-without-option-end':
         prepare = prepare.replace('cd -- "$root"', 'cd "$root"')
+    elif mutation in {'deps-cmp-without-option-end', 'deps-cmp-without-option-end-lock'}:
+        text = text.replace('cmp -s -- "$tmp/package-lock.json"', 'cmp -s "$tmp/package-lock.json"')
+    elif mutation == 'deps-node-modules-without-option-end':
+        text = text.replace('cd -- "$root/node_modules"', 'cd "$root/node_modules"')
+    elif mutation == 'repo-without-option-end':
+        text = text.replace('repo="$(cd -- "$repo"', 'repo="$(cd "$repo"')
     elif mutation:
         raise ValueError(mutation)
     return text.replace(CALL, prepare + call)

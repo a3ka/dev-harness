@@ -77,6 +77,82 @@
       0,
       ""
     ],
+    "deps-absolute": [
+      0,
+      ""
+    ],
+    "dash-root-deps": [
+      0,
+      ""
+    ],
+    "dash-lock-clone-deps": [
+      0,
+      ""
+    ],
+    "deps-mismatch-absolute": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-root-deps-mismatch": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-lock-clone-deps-mismatch": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-root-deps-lock-missing": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-lock-clone-deps-lock-missing": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-root-deps-no-modules": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-lock-clone-deps-no-modules": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-root-runtime-no-lock": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-lock-clone-runtime-no-lock": [
+      2,
+      "ARCH_BRIEF_DEPS"
+    ],
+    "dash-root-runtime-empty": [
+      0,
+      ""
+    ],
+    "dash-lock-clone-runtime-empty": [
+      0,
+      ""
+    ],
+    "dash-product": [
+      0,
+      ""
+    ],
+    "legacy-dash-root": [
+      0,
+      ""
+    ],
+    "legacy-dash-lock-clone": [
+      0,
+      ""
+    ],
+    "legacy-dash-root-deps": [
+      0,
+      ""
+    ],
+    "legacy-dash-lock-clone-deps": [
+      0,
+      ""
+    ],
     "legacy-relative-root": [
       0,
       ""
@@ -170,6 +246,22 @@
     "trust-root-without-option-end": [
       "dash-root",
       "relative-root"
+    ],
+    "deps-cmp-without-option-end": [
+      "dash-root-deps",
+      "deps-absolute"
+    ],
+    "deps-cmp-without-option-end-lock": [
+      "dash-lock-clone-deps",
+      "deps-absolute"
+    ],
+    "deps-node-modules-without-option-end": [
+      "dash-root-deps",
+      "deps-absolute"
+    ],
+    "repo-without-option-end": [
+      "dash-product",
+      "deps-absolute"
     ]
   },
   "pin": [

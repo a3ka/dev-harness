@@ -28,7 +28,7 @@
 - К-06 · чисто · вход: tool-input/check-unavailable и source-* требуют rc2 ARCH_NOT_EVALUATED; GIT_WORLD/синтаксический сбой не поимка стаба; нет источника BASE → NOT_IMPLEMENTED · - · -
 - К-07 · чисто · вход: полный --model на реальной двери/реальном channel, --pinned на реальном CLI №24, не подставная выдача PASS родителем · - · -
 - К-08 · чисто · вход: build.LINKS, --stabs NAMED_RED/HONEST_NEIGHBOR; все пары выполняются раздельно, повтор честного контроля обязателен · - · -
-- К-09 · чисто · вход: источник pin/HEAD/dirty worktree/ENV/clone-lock, legacy/channel-present, невалидные manifest/hash/ancestry и пустой канал; relative-root/relative-lock-clone, dash-root/dash-lock-clone и оба legacy-соседа сравниваются с абсолютным root в том же Git-мире при TMPDIR иной глубины · - · -
+- К-09 · чисто · вход: pin/HEAD/dirty worktree/ENV/clone-lock, legacy/channel-present и отказы manifest/hash/ancestry; абсолютная, ./-donor и -donor формы сравниваются в одном Git-мире для веток package-lock/node_modules/runtime manifest; --repo -product проверяется из родительского cwd · - · -
 - К-10 · чисто · вход: rc/первая именованная причина, реальный check argv/cwd/trust, отсутствие check после channel failure, полные before-снимки и исчезновение наблюдаемых временных путей; непокрытая потеря cleanup до check на source-hash явно сохранена в §Остатки с ловцами · - · -
 - К-11 · чисто · вход: world строит expected trust/digest и fingerprint в памяти до субъекта; события — только результат, не перечитанный expected-файл субъекта · - · -
 - К-12 · чисто · вход: настоящий побайтный approval-channel.js, git plumbing, JSON сравнение структурно; нового station-парсера trust нет; parsing_hygiene новый guard н/п · - · -
@@ -40,7 +40,7 @@
 
 ## Воспроизведение
 
-`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Целевое состояние ПОСЛЕ исправления Б1 adversary вызов 2: production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку `CELLS 22 FAILURES 0` (размер probe.CELLS). Цифры таблицы — ожидаемые rc, источником фактического результата является evidence. Окружение: env -i, реальный PATH, отдельные HOME/TMPDIR от системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700.
+`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Целевое состояние ПОСЛЕ исправления Б1 adversary вызов 3: production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку `CELLS 41 FAILURES 0` (размер probe.CELLS). Сейчас production b75da96c3 даёт rc1, `CELLS 41 FAILURES 10`: красны только новые dependency-клетки, см. §Дельта. Таблица дверей задаёт состояние после implementer; это не утверждение текущей зелени production. evidence.json/evidence.txt сохранены без изменений с предыдущего этапа и не свидетельствуют о новых клетках; полный verify.py и verify.py --counts запускаются после реализации. Окружение: env -i, реальный PATH, отдельные HOME/TMPDIR от системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700.
 
 До исправления Б1 на cd386e377 измерены `B --repo . --case relative-root` и `B --repo . --case relative-lock-clone`: каждый rc1, SUBJECT_RC 2, ARCH_NOT_EVALUATED, RELATIVE_PATH_EQUIVALENCE/RC/RESULT/CHECK_NOT_CALLED_ONCE. Полный `B --repo .`: rc1, `CELLS 20 FAILURES 2`, остальные клетки зелёные; оба legacy-соседа имеют SUBJECT_RC 0. Для воспроизведения новой фикстурой: создать системный scratch через `mktemp -d`, затем `git clone --no-hardlinks <абсолютный pwd текущей копии> <scratch>/before`, `git -C <scratch>/before checkout --detach cd386e377` и `bash <абсолютный pwd текущей копии>/fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo <scratch>/before --case relative-root` (ожидается rc1); соседняя команда отличается только `--case relative-lock-clone` (ожидается rc1). Новая фикстура берётся из текущей копии, production — из исторического clone; окружение — как выше. Полный verify.py и check_sdacha --run до исправления не запускались: ожидаемо красны из-за этой двери, целевой rc0 НЕ меняется. Относительный clone конформен: И1 сохраняет прежний смысл clone, прежний arch187_model_prepare передаёт его в git -C из cwd двери без требования абсолютного пути.
 
@@ -54,18 +54,56 @@
 
 ## Дельта
 
-- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root · 0 · 0
-- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone · 0 · 0
-- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model --case dash-root · 0 · 0
-- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model --case dash-lock-clone · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-deps · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-deps · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-deps-mismatch · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-deps-mismatch · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-deps-lock-missing · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-deps-lock-missing · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-deps-no-modules · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-deps-no-modules · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case legacy-dash-root-deps · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case legacy-dash-lock-clone-deps · 1 · 1
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case deps-absolute · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case deps-mismatch-absolute · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-runtime-no-lock · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-runtime-no-lock · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-root-runtime-empty · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-lock-clone-runtime-empty · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case dash-product · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case legacy-dash-root · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . --case legacy-dash-lock-clone · 0 · 0
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model · 0 · 0
 - К-08 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --stabs · 0 · 0
 
-Б1 adversary вызов 2: способ — клетка; production 3ccfdcf24 закрывает отказ имени корня донора с ведущим дефисом терминатором опций `cd -- "$root"` в arch187_trust_prepare (также cd -- в arch187_model_prepare и разборе --repo). Существующий public seam с настоящим Git/channel; канон формата не доказывает разрешение такого имени каталога. С3 reviewer закрыт этой правкой.
+Б1 adversary вызов 3: способ — клетка; production и frozen-контракт не меняются. Строки дельты фиксируют RED-этап b75da96c3; после implementer у первых dependency-строк оба ожидаемых rc меняются с 1 на 0, а evidence перегенерируется штатно. Это код батареи, не frozen-перечень примеров. Каталог: `CELLS 41 STABS 16`; честная модель: `CELLS 41 FAILURES 0`; стабы: `STABS 16 ZHIVYH 0`. До ремонта полный production: `CELLS 41 FAILURES 10`, все прежние клетки GREEN.
 
-dash-root задаёт ARCHITECTURE_ROOT=-donor, dash-lock-clone — clone=-donor без ENV. Донор находится внутри cwd продукта; абсолютная форма проверяется на том же мире. Обе требуют rc0, ровно один check с правильным trust, неизменность источников и пустой TMPDIR (TMP_LEFT []). Предикаты RC/RESULT/CHECK_NOT_CALLED_ONCE/RELATIVE_PATH_EQUIVALENCE прежние; TEMP_NOT_CLEANED для новых клеток дополнительно проверяет всё содержимое TMPDIR, в том числе при отсутствии check.
+### Существующее и карта аргументов production b75da96c3
 
-Стаб trust-root-without-option-end возвращает cd "$root" вместо cd -- "$root"; привязка build.LINKS: dash-root красен, relative-root — честный зелёный сосед. Соседняя мутация trust-fetch-relative-root по-прежнему убирает абсолютизацию и красит relative-root при зелёном pinned; соседний вход нового стаба — dash-lock-clone. Ожидания rc/trust/digest и fingerprint сняты до субъекта. Предикаты и привязки в этой пачке не меняются; обновляются лист и штатно сгенерированные evidence.
+Строки ниже относятся к scripts/check_architecture_contract.sh, не к сгенерированной модели. Поиск `$root`, `$repo`, ARCHITECTURE_ROOT и передаваемых производных сверён с телами функций. Все достижимые места, принимающие исходную форму пути, перечислены; cp/find/ls в production отсутствуют.
 
+| Место | Путь и потребитель | Клетка / абсолютный сосед |
+| --- | --- | --- |
+| 288–300, 309 | ENV либо lock clone; `[ -d "$root" ]`, `git -C "$root" cat-file`, `git -C "$root" archive`; tar получает только абсолютный `$tmp` | dash-root/dash-lock-clone; новые dependency/runtime и legacy-пары; каждая сравнивает абсолютную форму, ./-donor, -donor |
+| 334–339 | pin package-lock существует: `cmp -s "$tmp/package-lock.json" "$root/package-lock.json"` | dash-root-deps / dash-lock-clone-deps; deps-absolute; при mismatch обе *-deps-mismatch + deps-mismatch-absolute; при отсутствии donor lock обе *-deps-lock-missing |
+| 340–344 | `[ -d "$root/node_modules" ]`, отказ до CLI | обе *-deps-no-modules, абсолютная форма в той же клетке |
+| 345–349 | `cd -- "$root/node_modules"`, `pwd -P`, `ln -s ABS "$tmp/node_modules"` | обе *-deps и legacy-dash-*-deps, абсолютная форма в той же клетке |
+| 350–354 | без pin lock: `[ -f "$tmp/package.json" ]`, `jq` runtime dependencies | обе *-runtime-no-lock (rc2 ARCH_BRIEF_DEPS), обе *-runtime-empty (rc0); без package.json — dash-root/dash-lock-clone |
+| 713–735 | `[ -f "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" ]`; root вновь из ENV/clone; `cd -- "$root"` до fetch | modern dash-root/dash-lock-clone и *-deps; канал отсутствует — legacy-dash-root/legacy-dash-lock-clone и их *-deps |
+| 742–753, 806–810 | .git/init/update-ref, node approval-channel, trust/source и cli/check/cat stderr — производные абсолютного mktemp; fetch получает абсолютный donor после cd | все modern dash-клетки; private Git/channel проверяются настоящим canonical channel; source-* сохраняют собственные отказы; cat не получает donor/product-путь |
+| 1534–1551 | `--repo` берёт следующее значение, даже `-product`; `cd -- "$repo"` → абсолютный repo | dash-product: из cwd=base передаётся буквально --repo -product; абсолютный вызов в том же мире |
+| 159–179, 194–197, 233–234, 262–263, 289–290, 717–720, 1555–1585 | профиль/resolver/profile_get/jq lock; `[ -f/-d ]`, contract_file, arch187_code_subject → grep | dash-product; после 1548 весь repo и его файлы уже абсолютные, иное сырое значение до этих команд недостижимо публичной дверью |
+| 1285–1288, 1320, 1341, 1422, 1476 | L3: профиль, `[ -d ]`, git -C repo cat-file/rev-parse/log | тот же нормализованный repo после 1548; ветка L3 не вызывается seam --model-only, но новых сырых путей не вводит; семантика owner вне предмета 256 |
+| 1503–1509, 1594, 1602–1607 | библиотечные prepare/check_text/zones/trust/check получают repo; зоны читают contract_file и repo-пути | публичный repo уже абсолютен; шов --model-only не судит brief/locate/L3 и не объявляет их проверенными этой семьёй |
+| 364–386, 432–441, 646–653, 879, 957, 941, 1129, 1232–1236, 1328–1348 | rm/cat/jq/git/sha256sum/redirections для временных выгрузок; grep/sed для contract_file; cd/node brief/snapshot/locate внутри ARCH187_MODEL_DIR | все tmp-производные абсолютны и не наследуют ведущий дефис donor/product; contract_file уже абсолютен; cleanup modern проверяется TMP_LEFT; brief/snapshot/locate/L3 остаются за 187, а не новым обещанием этой семьи |
+
+### Ожидания и обманные стабы
+
+В world каждый deps-вход коммитит совпадающий package-lock до pin; mismatch и удаление donor lock делаются после pin. node_modules создаётся до субъекта и отсутствует только у *-deps-no-modules. Исходные trust/digest заданы до запуска. observe фиксирует fingerprint, ожидаемые rc/причину/argv/trust до КАЖДОЙ формы и проверяет каждый запуск отдельно: абсолютный и dotted-соседи не засчитываются по успеху последнего. Все новые формы проверяют весь TMPDIR (`TMP_LEFT []`), отсутствие check после dependency-отказа и неизменность источников. При эквивалентности нормализуется только точное значение root в stderr; весь остальной stderr, stdout и rc должны совпасть. Поэтому mismatch/нет lock/нет modules не могут стать GREEN по одному общему ARCH_BRIEF_DEPS при `cmp: invalid option`.
+
+build.LINKS привязывает `deps-cmp-without-option-end` к dash-root-deps, `deps-cmp-without-option-end-lock` к dash-lock-clone-deps; честный сосед обоих — deps-absolute. Это один наблюдаемый дефект cmp текущего production в двух источниках пути, не две новые реализации. `deps-node-modules-without-option-end` снимает -- только у cd node_modules: dash-root-deps красен, deps-absolute зелён. `repo-without-option-end` снимает -- только у нормализации repo: dash-product красен, deps-absolute зелён. Все четыре дают NAMED_RED True HONEST_NEIGHBOR True, SUBJECT_RC 2, не SyntaxError. Старый trust-root-without-option-end сохраняет привязку dash-root/relative-root.
+
+Честная эквивалентная запись каждому запрету: абсолютная и ./-donor формы того же donor, а для --repo — абсолютная форма того же -product. Reference model использует cmp -s -- и cd -- для donor/node_modules/repo; мутанты снимают только адресную защиту. Нового формата/оракула канала и новых обязательств контракту не добавлено.
 
 ## Остатки с ловцами
 
@@ -86,3 +124,5 @@ dash-root задаёт ARCHITECTURE_ROOT=-donor, dash-lock-clone — clone=-dono
 Кандидат в общий main-журнал без А-номера: все пути донора были абсолютными, а TMPDIR=base совпадал по глубине с cwd продукта; относительная проба при таком размещении могла случайно пройти неправильный git -C fetch. Цена — один блок Б1 reviewer после зелёной семьи. Источник — verdicts/review/contracts-256-impl-v1-vyzov1.md и probe.evaluate. Класс конструкции — проверка инвариантности пути без различающего размещения. Закрыто TMPDIR=base/door-tmp/deep, одним Git-миром для абсолютного/относительного запусков и адресным стабом; запись в общий main-журнал остаётся за orchestrator.
 
 Кандидат в общий main-журнал без А-номера: относительный путь с ведущим дефисом не был представлен после ремонта абсолютизации; cd без терминатора опций отказывает на конформном имени. Цена — блок Б1 adversary вызов 2, источник задания — verdicts/adversary/contracts-256-impl-v1-vyzov2.md. Класс конструкции — проверка инвариантности пути без различающего лексического значения. Закрыто парой ENV/lock-клеток и адресным стабом с честным относительным соседом; production исправлен 3ccfdcf24, evidence перегенерируется штатным полным verify.py. Общий main-журнал в wip не меняется.
+
+Кандидат в общий main-журнал без А-номера: две адресные починки path-инвариантности оставляли неисполненную ветку зависимостей — лексическое значение `-donor` не пересекалось с package-lock/node_modules. Цена — повторный Б1 adversary вызов 3 после зелёной семьи. Источник — verdicts/adversary/contracts-256-impl-v1-vyzov3.md; класс конструкции — проверка одного потребителя пути вместо его потока по командам. Закрыто картой всех аргументов production, dependency/runtime/legacy ENV+clone матрицей, отдельной --repo -product клеткой и адресными cmp/cd стаба́ми. Общий main-журнал в wip не меняется.

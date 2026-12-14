@@ -28,6 +28,25 @@ CELLS = {
     'relative-lock-clone': (0, ''),
     'dash-root': (0, ''),
     'dash-lock-clone': (0, ''),
+    'deps-absolute': (0, ''),
+    'dash-root-deps': (0, ''),
+    'dash-lock-clone-deps': (0, ''),
+    'deps-mismatch-absolute': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-mismatch': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-mismatch': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-lock-missing': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-lock-missing': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-no-modules': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-no-modules': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-runtime-no-lock': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-runtime-no-lock': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-runtime-empty': (0, ''),
+    'dash-lock-clone-runtime-empty': (0, ''),
+    'dash-product': (0, ''),
+    'legacy-dash-root': (0, ''),
+    'legacy-dash-lock-clone': (0, ''),
+    'legacy-dash-root-deps': (0, ''),
+    'legacy-dash-lock-clone-deps': (0, ''),
     'legacy-relative-root': (0, ''),
     'legacy-relative-lock-clone': (0, ''),
     'empty-channel': (1, 'ARCH_CHECK'),
@@ -41,12 +60,14 @@ CELLS = {
     'tool-input': (2, 'ARCH_NOT_EVALUATED'),
 }
 CHANNEL_FAILURES = {'source-hash', 'source-unmerged', 'source-malformed'}
-LEGACY_CELLS = {'legacy', 'legacy-relative-root', 'legacy-relative-lock-clone'}
-DASH_CELLS = {'dash-root', 'dash-lock-clone'}
-RELATIVE_CELLS = {'relative-root', 'relative-lock-clone', *DASH_CELLS,
-                  'legacy-relative-root', 'legacy-relative-lock-clone'}
-LOCK_CELLS = {'clone-lock', 'relative-lock-clone', 'legacy-relative-lock-clone',
-              'dash-lock-clone'}
+LEGACY_CELLS = {name for name in CELLS if name.startswith('legacy')}
+DASH_CELLS = {name for name in CELLS if 'dash' in name}
+RELATIVE_CELLS = {'relative-root', 'relative-lock-clone',
+                  'legacy-relative-root', 'legacy-relative-lock-clone',
+                  *(DASH_CELLS - {'dash-product'})}
+LOCK_CELLS = {'clone-lock', *(name for name in CELLS if 'lock-clone' in name)}
+DEPS_CELLS = {name for name in CELLS if 'deps' in name} | {'dash-product'}
+DEPS_FAILURES = {name for name, (_, reason) in CELLS.items() if reason == 'ARCH_BRIEF_DEPS'}
 CLI = r'''"use strict";
 const fs = require('node:fs');
 const path = require('node:path');
@@ -165,6 +186,8 @@ def world(base, name):
     init(donor)
     init(product)
     if name in DASH_CELLS:
+        product = product.rename(base / '-product')
+    if name in DASH_CELLS:
         donor = donor.rename(product / '-donor')
     token = 'другая редакция' if name == 'renamed-values' else 'approved-A'
     digest = hashlib.sha256(token.encode()).hexdigest()
@@ -207,6 +230,13 @@ def world(base, name):
     put(donor, 'tooling/checks/approvals.js', LOADER)
     if name not in LEGACY_CELLS:
         put(donor, 'tooling/checks/approval-channel.js', (HERE / 'approval-channel.js').read_text())
+    if name in DEPS_CELLS:
+        put(donor, 'package-lock.json', '{"lockfileVersion":3}\n')
+        if not name.endswith('no-modules'):
+            (donor / 'node_modules').mkdir()
+    if 'runtime-' in name:
+        put(donor, 'package.json', {
+            'dependencies': {'fixture': '1.0.0'} if name.endswith('no-lock') else {}})
     pin = commit(donor, 'pinned model A')
     git(donor, 'update-ref', 'refs/remotes/origin/main', pin)
     if name in {'head-differs', 'future-refs'}:
@@ -223,6 +253,10 @@ def world(base, name):
             git(donor, 'tag', 'frozen/contracts/256/9')
             git(donor, 'tag', 'frozen/contracts/999/99')
     # Незакоммиченный источник донора не является истиной.
+    if name.endswith('deps-mismatch') or name == 'deps-mismatch-absolute':
+        put(donor, 'package-lock.json', '{"lockfileVersion":2}\n')
+    if name.endswith('deps-lock-missing'):
+        (donor / 'package-lock.json').unlink()
     put(donor, SOURCE, '{"format":"forged-worktree"}\n')
     lock = {'format': 'complioros-architecture-pin/1', 'commit': pin,
             'snapshotDigest': 'f' * 64 if name == 'digest-mismatch' else digest}
@@ -237,83 +271,106 @@ def world(base, name):
     return donor, product, trust, digest
 
 
+def observe(installation, name, donor, product, trust, digest, env, cwd, repo_arg):
+    """Один запуск: все ожидания и before фиксируются до субъекта."""
+    trace = Path(env['TRACE256'])
+    if trace.exists():
+        trace.unlink()
+    before = (fingerprint(donor), fingerprint(product))
+    expected_rc, reason = CELLS[name]
+    p = run('bash', installation / build.SUBJECT, '--repo', repo_arg,
+            '--model-only', CONTRACT, cwd=cwd, env=env)
+    events = [json.loads(line) for line in trace.read_text().splitlines()] if trace.exists() else []
+    errors = []
+    if p.returncode != expected_rc:
+        errors.append('RC')
+    if reason and not any(line.startswith(reason + ':') for line in p.stderr.splitlines()):
+        errors.append('REASON')
+    if expected_rc == 0 and not p.stdout.rstrip().endswith('ARCH_187A_OK: архитектура сходится с закреплённой моделью'):
+        errors.append('RESULT')
+    if expected_rc and 'ARCH_187A_OK:' in p.stdout:
+        errors.append('FALSE_GREEN')
+    if before != (fingerprint(donor), fingerprint(product)):
+        errors.append('SOURCE_CHANGED')
+    if name in CHANNEL_FAILURES or name in DEPS_FAILURES:
+        if events:
+            errors.append('CHECK_AFTER_PREPARATION_FAILURE')
+    elif len(events) != 1:
+        errors.append('CHECK_NOT_CALLED_ONCE')
+    else:
+        event = events[0]
+        args = event['args']
+        expected_digest = 'f' * 64 if name == 'digest-mismatch' else digest
+        if args[:5] != ['check', '--base', SNAPSHOT, '--base-digest', expected_digest]:
+            errors.append('BASE_ARGV')
+        if name in LEGACY_CELLS:
+            if args != ['check', '--base', SNAPSHOT, '--base-digest', digest]:
+                errors.append('LEGACY_ARGV')
+        else:
+            if len(args) != 7 or args[5] != '--approval-trust':
+                errors.append('TRUST_ARGV')
+            if event['trust'] != (dict(trust, journal=[], releases=[]) if name == 'empty-channel' else trust):
+                errors.append('PINNED_TRUST_BYTES')
+            if event['trustPath']:
+                path = Path(event['trustPath'])
+                if path.is_relative_to(product) or path.is_relative_to(donor):
+                    errors.append('CANDIDATE_OR_DONOR_TRUST')
+                if Path(event['cwd']).exists() or path.exists():
+                    errors.append('TEMP_NOT_CLEANED')
+    if name in DASH_CELLS or name in DEPS_CELLS:
+        leftovers = sorted(path.name for path in Path(env['TMPDIR']).iterdir())
+        print('TMP_LEFT', leftovers, flush=True)
+        if leftovers:
+            errors.append('TEMP_NOT_CLEANED')
+    infrastructure = any(mark in p.stderr for mark in ('SyntaxError', 'syntax error', 'Traceback', 'command not found'))
+    # JSON источника нарочно битый; его SyntaxError — предметный rc2, не сбой теста.
+    if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:
+        infrastructure = False
+    return errors, p, infrastructure
+
+
 def evaluate(installation, name):
     with tempfile.TemporaryDirectory(prefix='approval-256-') as scratch:
         base = Path(scratch)
         donor, product, trust, digest = world(base, name)
-        trace = base / 'trace.jsonl'
-        # Иная глубина обязательна: при TMPDIR=base относительный root
-        # случайно разрешается одинаково из cwd продукта и временного git -C.
+        # Иная глубина обязательна для различения относительного git -C fetch.
         door_tmp = base / 'door-tmp' / 'deep'
         door_tmp.mkdir(parents=True)
         env = {'PATH': os.environ['PATH'], 'HOME': str(base), 'TMPDIR': str(door_tmp),
-               'LANG': 'C.UTF-8', 'TRACE256': str(trace), 'ARCHITECTURE_ROOT': str(donor),
+               'LANG': 'C.UTF-8', 'TRACE256': str(base / 'trace.jsonl'),
+               'ARCHITECTURE_ROOT': str(donor),
                'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_SYSTEM': '/dev/null',
                'COMPLIOR_APPROVAL_TRUST': str(product / 'approval-trust.json')}
-        before = (fingerprint(donor), fingerprint(product))
-        expected_rc, reason = CELLS[name]
-        absolute = None
+        errors, infrastructure = [], False
+        results = []
+        forms = [str(donor)]
         if name in RELATIVE_CELLS:
-            # Тот же donor/pin/lock и cwd; абсолютный ENV перекрывает clone.
-            absolute = run('bash', installation / build.SUBJECT, '--repo', product,
-                           '--model-only', CONTRACT, cwd=product, env=env)
-            if trace.exists():
-                trace.unlink()
-            env['ARCHITECTURE_ROOT'] = os.path.relpath(donor, product)
-        if name in LOCK_CELLS:
-            env.pop('ARCHITECTURE_ROOT')
-        p = run('bash', installation / build.SUBJECT, '--repo', product, '--model-only', CONTRACT,
-                cwd=product, env=env)
-        events = [json.loads(line) for line in trace.read_text().splitlines()] if trace.exists() else []
-        errors = []
-        if absolute is not None:
-            if (p.returncode, p.stdout, p.stderr) != (absolute.returncode, absolute.stdout, absolute.stderr):
-                errors.append('RELATIVE_PATH_EQUIVALENCE')
-        if p.returncode != expected_rc:
-            errors.append('RC')
-        if reason and not any(line.startswith(reason + ':') for line in p.stderr.splitlines()):
-            errors.append('REASON')
-        if expected_rc == 0 and not p.stdout.rstrip().endswith('ARCH_187A_OK: архитектура сходится с закреплённой моделью'):
-            errors.append('RESULT')
-        if expected_rc and 'ARCH_187A_OK:' in p.stdout:
-            errors.append('FALSE_GREEN')
-        if before != (fingerprint(donor), fingerprint(product)):
-            errors.append('SOURCE_CHANGED')
-        if name in CHANNEL_FAILURES:
-            if events:
-                errors.append('CHECK_AFTER_CHANNEL_FAILURE')
-        elif len(events) != 1:
-            errors.append('CHECK_NOT_CALLED_ONCE')
-        else:
-            event = events[0]
-            args = event['args']
-            expected_digest = 'f' * 64 if name == 'digest-mismatch' else digest
-            if args[:5] != ['check', '--base', SNAPSHOT, '--base-digest', expected_digest]:
-                errors.append('BASE_ARGV')
-            if name in LEGACY_CELLS:
-                if args != ['check', '--base', SNAPSHOT, '--base-digest', digest]:
-                    errors.append('LEGACY_ARGV')
+            relative = os.path.relpath(donor, product)
+            forms.extend(['./' + relative, relative])
+        for root in forms:
+            if name in LOCK_CELLS:
+                # Тот же источник clone, а не ENV, включая абсолютного соседа.
+                lock = json.loads((product / 'architecture.lock.json').read_text())
+                lock['clone'] = root
+                put(product, 'architecture.lock.json', lock)
+                env.pop('ARCHITECTURE_ROOT', None)
             else:
-                if len(args) != 7 or args[5] != '--approval-trust':
-                    errors.append('TRUST_ARGV')
-                if event['trust'] != (dict(trust, journal=[], releases=[]) if name == 'empty-channel' else trust):
-                    errors.append('PINNED_TRUST_BYTES')
-                if event['trustPath']:
-                    path = Path(event['trustPath'])
-                    if path.is_relative_to(product) or path.is_relative_to(donor):
-                        errors.append('CANDIDATE_OR_DONOR_TRUST')
-                    if Path(event['cwd']).exists() or path.exists():
-                        errors.append('TEMP_NOT_CLEANED')
-        if name in DASH_CELLS:
-            leftovers = sorted(path.name for path in door_tmp.iterdir())
-            print('TMP_LEFT', leftovers, flush=True)
-            if leftovers:
-                errors.append('TEMP_NOT_CLEANED')
-        infrastructure = any(mark in p.stderr for mark in ('SyntaxError', 'syntax error', 'Traceback', 'command not found'))
-        # JSON источника нарочно битый; его SyntaxError — предметный rc2, не сбой теста.
-        if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:
-            infrastructure = False
-        return errors, p, infrastructure
+                env['ARCHITECTURE_ROOT'] = root
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, product, product)
+            errors.extend(found)
+            infrastructure |= infra
+            # Именованный отказ содержит путь; сравниваем всё, кроме его формы.
+            results.append((p.returncode, p.stdout, p.stderr.replace(root, '<ROOT>')))
+        if name == 'dash-product':
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, base, '-product')
+            errors.extend(found)
+            infrastructure |= infra
+            results.append((p.returncode, p.stdout, p.stderr.replace(str(donor), '<ROOT>')))
+        if any(result != results[0] for result in results[1:]):
+            errors.append('RELATIVE_PATH_EQUIVALENCE')
+        return list(dict.fromkeys(errors)), p, infrastructure
 
 
 def suite(installation, names):
