@@ -1,0 +1,4 @@
+Script started on 2026-12-14 03:36:08+00:00 [COMMAND="bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t84f79ee69/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t84f79ee69/m contracts/255-done-chislovaja-metka-protivorechit-imeni.md" <not executed on terminal>]
+использование: check_sdacha.sh <корень> <контракт> --run
+
+Script done on 2026-12-14 03:36:08+00:00 [COMMAND_EXIT_CODE="1"]
