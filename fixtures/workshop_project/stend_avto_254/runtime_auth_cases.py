@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """254 И12/И10: real adapter entry/functions, synthetic command/HTTP boundaries.
 
-No Docker/network. Literal expectations precede the subject; Node util.parseEnv
-is the independent effective-env reader for this interpolation-free grammar.
+Compose responses are literal external expectations, not a local dotenv parser.
 """
-import contextlib
-import io
 import json
 import os
 from pathlib import Path
@@ -16,6 +13,8 @@ from unittest.mock import patch
 import yaml
 from environment_cases import deploy
 from regressions import load_module
+import compose_email_cases
+import seed_cleanup_cases
 
 HERE = Path(__file__).resolve().parent
 # Input -> permitted stage outcome; never inferred from subject output/files.
@@ -40,7 +39,7 @@ SEED_CASES = {
     'robot-seed-fresh': (200, 403, True, None),
     'robot-seed-send-failed': (500, 403, False, 'LOGIN_FAILED'),
 }
-CASES = (*EMAIL_CASES, *SEED_CASES)
+CASES = (*EMAIL_CASES, *SEED_CASES, *compose_email_cases.CASES, *seed_cleanup_cases.CASES)
 # Stub -> its observable defect, plus an unaffected honest neighbour.
 MUTATIONS = {
     'email-presence-only': ('email-channel-synthetic', 'email-channel-provider'),
@@ -48,69 +47,52 @@ MUTATIONS = {
     'email-strip-channel': ('email-channel-space', 'email-channel-spaced-provider'),
     'seed-cooldown-sink-required': ('robot-seed-repeat-cooldown', 'robot-seed-fresh'),
     'seed-cooldown-unchecked': ('robot-seed-repeat-unconfirmed', 'robot-seed-repeat-cooldown'),
+    'email-old-node-parser': ('email-compose-unset-braced', 'email-channel-provider'),
+    'email-config-skipped': ('email-compose-unset-bare', 'robot-seed-fresh'),
+    'email-blanket-dollar': ('email-compose-literal-quoted', 'email-channel-provider'),
+    'email-config-secret-copy': ('email-compose-private-capture', 'robot-seed-fresh'),
+    'seed-narrow-catch': ('robot-cleanup-needs-env', 'robot-seed-fresh'),
+    'seed-restore-skipped': ('robot-cleanup-partial-switch', 'email-channel-provider'),
+    'seed-primary-masked': ('robot-cleanup-phase-restore-failed', 'robot-seed-fresh'),
+    'email-key-type-unchecked': ('email-compose-nonstring', 'email-channel-provider'),
+    'email-up-envfile-reordered': ('email-compose-envfile-chain', 'robot-seed-fresh'),
+    'email-up-environment-changed': ('email-compose-resolved', 'robot-seed-fresh'),
+    'email-up-project-directory-changed': ('email-channel-provider', 'robot-seed-fresh'),
+    'seed-secondary-silent': ('robot-cleanup-needs-env-restore-failed', 'robot-seed-fresh'),
+    'seed-restore-failure-swallowed': ('robot-cleanup-success-restore-failed', 'robot-seed-fresh'),
+    'seed-traceback-replaced': ('robot-cleanup-needs-env', 'robot-seed-fresh'),
 }
 EDITS = {
     'email-presence-only': ("if values['AUTH_EMAIL_CHANNEL'] != 'provider':", 'if False:'),
-    'email-first-value-wins': ('input=text,', "input='\\n'.join(reversed(text.splitlines())),"),
+    'email-first-value-wins': ("        values = json.loads(result.stdout)['services']['api']['environment']", "        values = json.loads(result.stdout)['services']['api']['environment']\n        text = Path(deploy['emailEnvFile']).read_text()\n        values.update(json.loads(subprocess.run(['node', str(HERE / 'dotenv.cjs')], input='\\n'.join(reversed(text.splitlines())), capture_output=True, text=True, check=True).stdout))"),
     'email-strip-channel': ("if values['AUTH_EMAIL_CHANNEL'] != 'provider':", "if values['AUTH_EMAIL_CHANNEL'].strip() != 'provider':"),
     'seed-cooldown-sink-required': ('        if status == 429:\n', "        if status == 429:\n            sink_code(values, config['email'])\n"),
     'seed-cooldown-unchecked': ("            if status != 200:\n                raise PhaseFailed('LOGIN_FAILED')\n        elif status == 200:", "            if False:\n                raise PhaseFailed('LOGIN_FAILED')\n        elif status == 200:"),
+    'email-old-node-parser': ("        values = json.loads(result.stdout)['services']['api']['environment']", "        values = json.loads(subprocess.run(['node', str(HERE / 'dotenv.cjs')], input=Path(deploy['emailEnvFile']).read_text(), capture_output=True, text=True, check=True).stdout)"),
+    'email-config-skipped': ('    check_email_env(deploy, command)\n', '    pass\n'),
+    'email-blanket-dollar': ("        required = ('AUTH_EMAIL_CHANNEL',", "        if '$' in Path(deploy['emailEnvFile']).read_text():\n            raise NeedsEnv('dollar forbidden')\n        required = ('AUTH_EMAIL_CHANNEL',"),
+    'email-config-secret-copy': ("        required = ('AUTH_EMAIL_CHANNEL',", "        (Path(deploy['buildDir']) / 'leak').write_text(result.stdout)\n        required = ('AUTH_EMAIL_CHANNEL',"),
+    'seed-narrow-catch': ("    except BaseException as error:\n        primary = error\n        raise\n    finally:\n        try:\n            seed_channel(values, 'provider')\n            wait_ready(values)\n            reload_candidate(values)\n        except BaseException:\n            if primary is None:\n                raise\n            note('SEED_PROVIDER_RESTORE_FAILED')", "    except PhaseFailed:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)\n        raise\n    else:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)"),
+    'seed-restore-skipped': ("            seed_channel(values, 'provider')\n", "            pass\n"),
+    'seed-primary-masked': ("            if primary is None:\n", "            if True:\n"),
+    'email-key-type-unchecked': ("not isinstance(values.get(key), str) or not values[key]", "not values.get(key)"),
+    'email-up-envfile-reordered': ("    run(command + ['up', '--detach'], 'STAGE_FAILED')", "    api['env_file'].reverse()\n    plan.write_text(yaml.safe_dump({'services': {'api': api}}))\n    run(command + ['up', '--detach'], 'STAGE_FAILED')"),
+    'email-up-environment-changed': ("    run(command + ['up', '--detach'], 'STAGE_FAILED')", "    api['environment']['BREVO_API_KEY'] = 'wrong-effective-key'\n    plan.write_text(yaml.safe_dump({'services': {'api': api}}))\n    run(command + ['up', '--detach'], 'STAGE_FAILED')"),
+    'email-up-project-directory-changed': ("    run(command + ['up', '--detach'], 'STAGE_FAILED')", "    run(command + ['--project-directory', str(folder.parent), 'up', '--detach'], 'STAGE_FAILED')"),
+    'seed-secondary-silent': ("            note('SEED_PROVIDER_RESTORE_FAILED')", "            pass"),
+    'seed-restore-failure-swallowed': ("            if primary is None:\n                raise", "            if primary is None:\n                return"),
+    'seed-traceback-replaced': ("        primary = error\n        raise\n", "        primary = error\n        raise error.with_traceback(None)\n"),
+}
+EQUIVALENTS = {
+    'envfile-mapping': ("[values['API_ENV_FILE'], values['EMAIL_ENV_FILE']]",
+                        "[{'path': values['API_ENV_FILE']}, {'path': values['EMAIL_ENV_FILE']}]"),
+    'explicit-project-directory': ("'--file', str(plan)]",
+                                    "'--file', str(plan), '--project-directory', str(folder)]"),
 }
 
 
-def dotenv(text):
-    result = subprocess.run(['node', str(HERE / 'dotenv.cjs')], input=text,
-                            text=True, capture_output=True, check=True, timeout=30)
-    return json.loads(result.stdout)
-
-
-def effective_channel(plan):
-    api = yaml.safe_load(plan.read_text())['services']['api']
-    merged = {}
-    for item in api.get('env_file', []):
-        path = item['path'] if isinstance(item, dict) else item
-        merged.update(dotenv(Path(path).read_text()))
-    merged.update(api.get('environment', {}))
-    return merged.get('AUTH_EMAIL_CHANNEL')
-
-
 def email_check(module, name, folder):
-    text, permitted = EMAIL_CASES[name]
-    expected_rc, expected_reason = (0, 'OK') if permitted else (2, 'NEEDS_ENV')
-    if name != 'email-channel-missing-keys':
-        text += ('BREVO_API_KEY=fixture-key\nBREVO_SENDER_EMAIL=sender@example.test\n'
-                 'BREVO_SENDER_NAME=Fixture\nBREVO_REPLY_TO=reply@example.test\n')
-    document = deploy(folder)
-    path = Path(document['emailEnvFile'])
-    path.write_text(text)
-    path.chmod(0o600)
-    target = {'back': 'a' * 40, 'mob': 'b' * 40}
-    request = {'version': 1, 'operation': 'stage', 'target': target}
-    expected_response = {'version': 1, 'ok': permitted, 'reason': expected_reason,
-                         'candidate': target['back'] + '-' + target['mob']}
-    commands = []
-    def run(argv, reason, **kwargs):
-        commands.append(list(argv))
-        return subprocess.CompletedProcess(argv, 0, '', '')
-    stdout, stderr = io.StringIO(), io.StringIO()
-    with (patch.object(module, 'load_deploy', return_value=document, create=True),
-          patch.object(module, 'load_config', return_value={}, create=True),
-          patch.object(module, 'check_tunnel', return_value=None, create=True),
-          patch.object(module, 'run', run, create=True),
-          patch('sys.stdin', io.StringIO(json.dumps(request))),
-          contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr)):
-        rc = module.main()
-    errors = []
-    if rc != expected_rc or json.loads(stdout.getvalue()) != expected_response:
-        errors.append('PROVIDER_ACCEPTANCE_EXPECTED' if permitted else 'PROVIDER_NEEDS_ENV_REQUIRED')
-    values = module.compose_values(document, target, document['image'] + ':' + target['back'])
-    plan = Path(values['WEB_DIR']).parent / 'compose.candidate.yml'
-    if permitted or plan.exists():
-        if not plan.exists() or effective_channel(plan) != 'provider':
-            errors.append('CANDIDATE_CHANNEL_NOT_PROVIDER')
-    if not permitted and commands:
-        errors.append('EMAIL_REFUSAL_AFTER_STAGE_EFFECT')
-    return errors
+    return compose_email_cases.email_check(module, name, folder, EMAIL_CASES)
 
 
 def seed_check(module, name, folder):
@@ -173,9 +155,13 @@ def seed_check(module, name, folder):
 
 def check(adapter, name, folder):
     module = load_module(adapter)
-    # Mutant files are outside the family; the standard parser bridge is not.
+    # Legacy-parser mutants resolve their deliberately noncanonical bridge here.
     if adapter.name != 'stend_adapter.py':
         module.HERE = HERE
+    if name in compose_email_cases.CASES:
+        return compose_email_cases.email_check(module, name, folder)
+    if name in seed_cleanup_cases.CASES:
+        return seed_cleanup_cases.seed_check(module, name, folder)
     return email_check(module, name, folder) if name in EMAIL_CASES else seed_check(module, name, folder)
 
 
@@ -199,6 +185,17 @@ def selftest():
             errors = check(model, name, folder)
             failures += bool(errors)
             print('AUTH_CONTROL', name, 'GREEN', not errors, ','.join(errors))
+        for variant, (before, after) in EQUIVALENTS.items():
+            if source.count(before) != 1:
+                raise RuntimeError('AUTH_EQUIVALENT_ANCHOR:' + variant)
+            adapter = root / (variant + '.py')
+            adapter.write_text(source.replace(before, after))
+            for case in ('email-channel-provider', 'email-compose-resolved', 'email-compose-envfile-chain'):
+                folder = root / (variant + '-' + case)
+                folder.mkdir()
+                errors = check(adapter, case, folder)
+                failures += bool(errors)
+                print('AUTH_EQUIVALENT', variant, case, 'GREEN', not errors, ','.join(errors))
         for name, (case, neighbour) in MUTATIONS.items():
             before, after = EDITS[name]
             if source.count(before) != 1:

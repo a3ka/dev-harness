@@ -1,0 +1,879 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL skip GREEN
+CELL back GREEN
+CELL mob GREEN
+CELL backlog GREEN
+CELL repeat GREEN
+CELL feature GREEN
+CELL source-failed GREEN
+CELL build-failed GREEN
+CELL stage-failed GREEN
+CELL ready-failed GREEN
+CELL login-failed GREEN
+CELL home-failed GREEN
+CELL promote-failed GREEN
+CELL needs-env GREEN
+CELL format-changed GREEN
+CELL equivalent-json GREEN
+CELL duplicate-key GREEN
+CELL newline GREEN
+CELL busy GREEN
+CELL concurrent GREEN
+CELL retry GREEN
+CELL future-tags GREEN
+CELL side-parent GREEN
+CELL checkpoint-failed GREEN
+CELL promote-preview-failed GREEN
+CELL promote-attempt-failed GREEN
+CELL post-promote-preview-failed GREEN
+CELL post-promote-checkpoint-failed GREEN
+CELL post-promote-attempt-failed GREEN
+CELL publication-success GREEN
+CELL preview-write-failed GREEN
+CELL preview-write-success GREEN
+CELL adapter-reload-failed GREEN
+CELL adapter-promote-success GREEN
+CELL candidate-identity GREEN
+CELL candidate-repeat GREEN
+CELL candidate-discard GREEN
+CELL candidate-slot-collision GREEN
+CELL station-ports-mismatch GREEN
+CELL station-ports-match GREEN
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables GREEN
+CELL installed-deploy-environment GREEN
+MODE installed-source-owner-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o744 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-owner-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-owner-only GREEN
+MODE installed-source-other-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o645 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-other-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-other-only GREEN
+MODE installed-source-canonical bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-canonical GREEN
+CELL image-closure GREEN
+CELL image-copied-neighbour GREEN
+CELL image-back-checkout GREEN
+CELL env-migrations GREEN
+CELL env-bootstrap GREEN
+CELL env-pg18 GREEN
+CELL env-api-role GREEN
+CELL env-export GREEN
+CELL env-checkout GREEN
+CELL env-trusted-proxy GREEN
+CELL robot-seed-structure GREEN
+CELL same-origin-build GREEN
+CELL external-origin GREEN
+CELL provider-email GREEN
+CELL probe-origins GREEN
+CELL email-channel-provider GREEN
+CELL email-channel-synthetic GREEN
+CELL email-channel-empty GREEN
+CELL email-channel-case GREEN
+CELL email-channel-space GREEN
+CELL email-channel-duplicate GREEN
+CELL email-channel-comment GREEN
+CELL email-channel-quoted-synthetic GREEN
+CELL email-channel-quoted-provider GREEN
+CELL email-channel-spaced-provider GREEN
+CELL email-channel-last-provider GREEN
+CELL email-channel-missing-keys GREEN
+CELL robot-seed-repeat-cooldown GREEN
+CELL robot-seed-repeat-unconfirmed GREEN
+CELL robot-seed-fresh GREEN
+CELL robot-seed-send-failed GREEN
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELLS 111 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL skip GREEN
+CELL back GREEN
+CELL mob GREEN
+CELL backlog GREEN
+CELL repeat GREEN
+CELL feature GREEN
+CELL source-failed GREEN
+CELL build-failed GREEN
+CELL stage-failed GREEN
+CELL ready-failed GREEN
+CELL login-failed GREEN
+CELL home-failed GREEN
+CELL promote-failed GREEN
+CELL needs-env GREEN
+CELL format-changed GREEN
+CELL equivalent-json GREEN
+CELL duplicate-key GREEN
+CELL newline GREEN
+CELL busy GREEN
+CELL concurrent GREEN
+CELL retry GREEN
+CELL future-tags GREEN
+CELL side-parent GREEN
+CELL checkpoint-failed GREEN
+CELL promote-preview-failed GREEN
+CELL promote-attempt-failed GREEN
+CELL post-promote-preview-failed GREEN
+CELL post-promote-checkpoint-failed GREEN
+CELL post-promote-attempt-failed GREEN
+CELL publication-success GREEN
+CELL preview-write-failed GREEN
+CELL preview-write-success GREEN
+CELL adapter-reload-failed GREEN
+CELL adapter-promote-success GREEN
+CELL candidate-identity GREEN
+CELL candidate-repeat GREEN
+CELL candidate-discard GREEN
+CELL candidate-slot-collision GREEN
+CELL station-ports-mismatch GREEN
+CELL station-ports-match GREEN
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables GREEN
+CELL installed-deploy-environment GREEN
+MODE installed-source-owner-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o744 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-owner-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-owner-only GREEN
+MODE installed-source-other-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o645 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-other-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-other-only GREEN
+MODE installed-source-canonical bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-canonical GREEN
+CELL image-closure GREEN
+CELL image-copied-neighbour GREEN
+CELL image-back-checkout GREEN
+CELL env-migrations GREEN
+CELL env-bootstrap GREEN
+CELL env-pg18 GREEN
+CELL env-api-role GREEN
+CELL env-export GREEN
+CELL env-checkout GREEN
+CELL env-trusted-proxy GREEN
+CELL robot-seed-structure GREEN
+CELL same-origin-build GREEN
+CELL external-origin GREEN
+CELL provider-email GREEN
+CELL probe-origins GREEN
+CELL email-channel-provider GREEN
+CELL email-channel-synthetic GREEN
+CELL email-channel-empty GREEN
+CELL email-channel-case GREEN
+CELL email-channel-space GREEN
+CELL email-channel-duplicate GREEN
+CELL email-channel-comment GREEN
+CELL email-channel-quoted-synthetic GREEN
+CELL email-channel-quoted-provider GREEN
+CELL email-channel-spaced-provider GREEN
+CELL email-channel-last-provider GREEN
+CELL email-channel-missing-keys GREEN
+CELL robot-seed-repeat-cooldown GREEN
+CELL robot-seed-repeat-unconfirmed GREEN
+CELL robot-seed-fresh GREEN
+CELL robot-seed-send-failed GREEN
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELLS 111 FAILURES 0
+STAB always-build CASE skip NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB ignore-mob CASE mob NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHECKPOINT,PUBLICATION_BINDING,PUBLICATION_LINKS,PUBLISHED_BEFORE_MEASUREMENT,BACKLOG_JOURNAL,ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB each-merge-build CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
+STAB journal-missing CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS BACKLOG_JOURNAL NEIGHBOR_ERRORS 
+STAB pass-without-login CASE login-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
+STAB pass-without-home CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
+STAB red-advances CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
+STAB publish-before-probe CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_BEFORE_MEASUREMENT NEIGHBOR_ERRORS 
+STAB secret-publication CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLICATION_BINDING,SECRET_IN_STATE NEIGHBOR_ERRORS 
+STAB no-lock CASE busy NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH NEIGHBOR_ERRORS 
+STAB second-parent CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS BACKLOG_JOURNAL NEIGHBOR_ERRORS 
+STAB accept-format CASE format-changed NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
+STAB accept-duplicate CASE duplicate-key NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHANGED,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,BACKLOG_JOURNAL,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB need-env-success CASE needs-env NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,CHECKPOINT_CHANGED,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,ATTEMPT_BINDING NEIGHBOR_ERRORS 
+STAB protected-unit-write CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS PROTECTED_UNIT_CHANGED NEIGHBOR_ERRORS 
+STAB source-no-attempt CASE source-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB source-checkpoint-write CASE source-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB source-preview-write CASE source-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB no-attempt-back CASE back NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-home CASE home-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-env CASE needs-env NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-build-failed CASE build-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-stage-failed CASE stage-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-ready-failed CASE ready-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-login-failed CASE login-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-promote-failed CASE promote-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB no-attempt-format-changed CASE format-changed NAMED_RED True HONEST_NEIGHBOR True ERRORS ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
+STAB accept-side-parent CASE side-parent NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,FAILED_PREVIEW_BYTES,BACKLOG_JOURNAL,ATTEMPT_BINDING,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
+STAB no-restore-preview CASE post-promote-checkpoint-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_PREVIEW NEIGHBOR_ERRORS 
+STAB no-restore-checkpoint CASE post-promote-attempt-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_CHECKPOINT NEIGHBOR_ERRORS 
+STAB no-promote-compensation CASE post-promote-preview-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_FAILED_CHANGED_ACTIVE,PROMOTE_FAILED_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
+STAB direct-preview-write CASE preview-write-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS NONATOMIC_PREVIEW_WRITE NEIGHBOR_ERRORS 
+STAB adapter-no-slot-check CASE published-slot-collision NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_SLOT_COLLISION_ACCEPTED,COMPOSE_BEFORE_SLOT_REFUSAL NEIGHBOR_ERRORS 
+STAB reload-no-rollback CASE adapter-reload-failed NAMED_RED True HONEST_NEIGHBOR True ERRORS RELOAD_CHANGED_UPSTREAM NEIGHBOR_ERRORS 
+STAB fixed-candidate CASE candidate-identity NAMED_RED True HONEST_NEIGHBOR True ERRORS SHARED_PROJECT,SHARED_NETWORK,SHARED_VOLUME,SHARED_API_PORT,SHARED_PREVIEW_PORT,SHARED_WEB_DIR NEIGHBOR_ERRORS 
+STAB discard-active CASE candidate-discard NAMED_RED True HONEST_NEIGHBOR True ERRORS DISCARD_ACTIVE_PROJECT,DISCARD_ACTIVE_PLAN NEIGHBOR_ERRORS 
+STAB promote-no-publication CASE adapter-promote-success NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_SUCCESS_PUBLICATION,PROMOTE_NOT_ATOMIC NEIGHBOR_ERRORS 
+STAB promote-direct-write CASE adapter-promote-success NAMED_RED True HONEST_NEIGHBOR True ERRORS PROMOTE_NOT_ATOMIC NEIGHBOR_ERRORS 
+STAB colliding-slots CASE candidate-slot-collision NAMED_RED True HONEST_NEIGHBOR True ERRORS COLLIDING_API_PORT,COLLIDING_PREVIEW_PORT NEIGHBOR_ERRORS 
+STAB ignore-default-url-ports CASE station-ports-mismatch NAMED_RED True HONEST_NEIGHBOR True ERRORS URL_PORT_MISMATCH_ACCEPTED NEIGHBOR_ERRORS 
+STAB installed-adapter-no-exec CASE installed-executables NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_EXECUTABLES,INSTALLED_BUILD_NOT_REACHED NEIGHBOR_ERRORS 
+STAB installed-no-deploy-delivery CASE installed-deploy-environment NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_SEAM_INSTALLED_DEPLOY_ENVIRONMENT,INSTALLED_BUILD_NOT_REACHED NEIGHBOR_ERRORS 
+MODE installed-source-owner-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o744 EXPECTED 0o755 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-owner-only RC 1 STDOUT '' BUILD_REACHED False
+MODE installed-source-canonical bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+STAB installed-exec-predicate-other CASE installed-source-owner-only NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_MODE_.local/state/dev-harness/stend/adapter/stend_adapter.py,INSTALLED_NOT_EXECUTABLE_stend_adapter.py,INSTALLED_SEAM_INSTALLED_SOURCE_OWNER_ONLY,INSTALLED_BUILD_NOT_REACHED NEIGHBOR_ERRORS 
+MODE installed-source-other-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o645 EXPECTED 0o644 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-other-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+MODE installed-source-canonical bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+STAB installed-exec-predicate-other-nonexec CASE installed-source-other-only NAMED_RED True HONEST_NEIGHBOR True ERRORS INSTALLED_MODE_.local/state/dev-harness/stend/config/deploy.json.example NEIGHBOR_ERRORS 
+EQUIVALENT EnvironmentFile CASE installed-executables GREEN True ERRORS 
+EQUIVALENT EnvironmentFile CASE installed-deploy-environment GREEN True ERRORS 
+MODE installed-source-owner-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o744 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.env.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-owner-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+EQUIVALENT EnvironmentFile CASE installed-source-owner-only GREEN True ERRORS 
+MODE installed-source-other-only bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o645 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.env.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-other-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+EQUIVALENT EnvironmentFile CASE installed-source-other-only GREEN True ERRORS 
+MODE installed-source-canonical bin/stend-avto SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.env.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+EQUIVALENT EnvironmentFile CASE installed-source-canonical GREEN True ERRORS 
+STABS 44 ZHIVYH 0
+IMAGE_CELL mounted GREEN 
+IMAGE_CELL copied-neighbour GREEN 
+IMAGE_CELL missing GREEN entry:IMAGE_PATH_MISSING
+IMAGE_CELL equivalent-long-absolute GREEN 
+IMAGE_STAB wrong-source NAMED_RED True HONEST_NEIGHBOR True ERRORS entry:MOUNT_SOURCE_MISMATCH
+IMAGE_STAB writable NAMED_RED True HONEST_NEIGHBOR True ERRORS entry:MOUNT_NOT_READ_ONLY
+IMAGE_CLOSURE_FAILURES 0
+ENV_CONTROL env-migrations GREEN True 
+ENV_CONTROL env-bootstrap GREEN True 
+ENV_CONTROL env-pg18 GREEN True 
+ENV_CONTROL env-api-role GREEN True 
+ENV_CONTROL env-export GREEN True 
+ENV_CONTROL env-checkout GREEN True 
+ENV_CONTROL env-trusted-proxy GREEN True 
+ENV_CONTROL robot-seed-structure GREEN True 
+ENV_CONTROL same-origin-build GREEN True 
+ENV_CONTROL external-origin GREEN True 
+ENV_CONTROL provider-email GREEN True 
+ENV_CONTROL probe-origins GREEN True 
+ENV_STAB missing-migrations CASE env-migrations NAMED_RED True HONEST_NEIGHBOR True MIGRATIONS_NOT_CHECKOUT_RO
+ENV_STAB missing-migration-url CASE env-bootstrap NAMED_RED True HONEST_NEIGHBOR True role-bootstrap:BOOTSTRAP_ENV
+ENV_STAB pg17-mount CASE env-pg18 NAMED_RED True HONEST_NEIGHBOR True PG18_VOLUME_ROOT
+ENV_STAB superuser-api CASE env-api-role NAMED_RED True HONEST_NEIGHBOR True API_NOT_NARROW_ROLE
+ENV_STAB repo-root-export CASE env-export NAMED_RED True HONEST_NEIGHBOR True EXPORT_NOT_MOBILE_ROOT
+ENV_STAB shared-metro-cache CASE env-export NAMED_RED True HONEST_NEIGHBOR True METRO_CACHE_NOT_PRIVATE
+ENV_STAB operator-checkout CASE env-checkout NAMED_RED True HONEST_NEIGHBOR True WRITABLE_STEND_CLONE_REQUIRED
+ENV_STAB untrusted-proxy CASE env-trusted-proxy NAMED_RED True HONEST_NEIGHBOR True CADDY_NOT_TRUSTED
+ENV_STAB unreachable-seed CASE robot-seed-structure NAMED_RED True HONEST_NEIGHBOR True PUBLIC_SEED_BEFORE_BROWSER_MISSING
+ENV_STAB seed-after-browser CASE robot-seed-structure NAMED_RED True HONEST_NEIGHBOR True PUBLIC_SEED_BEFORE_BROWSER_MISSING
+ENV_STAB cross-origin-build CASE same-origin-build NAMED_RED True HONEST_NEIGHBOR True BUILD_API_NOT_SAME_ORIGIN
+ENV_STAB missing-external-origin CASE external-origin NAMED_RED True HONEST_NEIGHBOR True EXTERNAL_ORIGIN_NOT_ALLOWED
+ENV_STAB missing-provider-file CASE provider-email NAMED_RED True HONEST_NEIGHBOR True PROVIDER_PRIVATE_ENV_NOT_WIRED
+ENV_STAB api-only-probe CASE probe-origins NAMED_RED True HONEST_NEIGHBOR True PREVIEW_ORIGIN_NOT_OBSERVED
+ENV_EQUIVALENT env-migrations GREEN True 
+ENV_EQUIVALENT env-bootstrap GREEN True 
+ENV_EQUIVALENT env-pg18 GREEN True 
+ENV_EQUIVALENT env-api-role GREEN True 
+ENV_EQUIVALENT env-export GREEN True 
+ENV_EQUIVALENT env-checkout GREEN True 
+ENV_EQUIVALENT env-trusted-proxy GREEN True 
+ENV_EQUIVALENT robot-seed-structure GREEN True 
+ENV_EQUIVALENT same-origin-build GREEN True 
+ENV_EQUIVALENT external-origin GREEN True 
+ENV_EQUIVALENT provider-email GREEN True 
+ENV_EQUIVALENT probe-origins GREEN True 
+ENVIRONMENT_FAILURES 0
+AUTH_CONTROL email-channel-provider GREEN True 
+AUTH_CONTROL email-channel-synthetic GREEN True 
+AUTH_CONTROL email-channel-empty GREEN True 
+AUTH_CONTROL email-channel-case GREEN True 
+AUTH_CONTROL email-channel-space GREEN True 
+AUTH_CONTROL email-channel-duplicate GREEN True 
+AUTH_CONTROL email-channel-comment GREEN True 
+AUTH_CONTROL email-channel-quoted-synthetic GREEN True 
+AUTH_CONTROL email-channel-quoted-provider GREEN True 
+AUTH_CONTROL email-channel-spaced-provider GREEN True 
+AUTH_CONTROL email-channel-last-provider GREEN True 
+AUTH_CONTROL email-channel-missing-keys GREEN True 
+AUTH_CONTROL robot-seed-repeat-cooldown GREEN True 
+AUTH_CONTROL robot-seed-repeat-unconfirmed GREEN True 
+AUTH_CONTROL robot-seed-fresh GREEN True 
+AUTH_CONTROL robot-seed-send-failed GREEN True 
+AUTH_CONTROL email-compose-unset-braced GREEN True 
+AUTH_CONTROL email-compose-unset-bare GREEN True 
+AUTH_CONTROL email-compose-cli-missing GREEN True 
+AUTH_CONTROL email-compose-cli-failed GREEN True 
+AUTH_CONTROL email-compose-invalid-json GREEN True 
+AUTH_CONTROL email-compose-invalid-shape GREEN True 
+AUTH_CONTROL email-compose-nonstring GREEN True 
+AUTH_CONTROL email-compose-missing-key GREEN True 
+AUTH_CONTROL email-compose-resolved GREEN True 
+AUTH_CONTROL email-compose-envfile-chain GREEN True 
+AUTH_CONTROL email-compose-literal-quoted GREEN True 
+AUTH_CONTROL email-compose-literal-escaped GREEN True 
+AUTH_CONTROL email-compose-literal-dollar GREEN True 
+AUTH_CONTROL email-compose-sender-dollar GREEN True 
+AUTH_CONTROL email-compose-bom GREEN True 
+AUTH_CONTROL email-compose-private-capture GREEN True 
+AUTH_CONTROL email-compose-auth-email-channel-empty GREEN True 
+AUTH_CONTROL email-compose-auth-email-channel-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-api-key-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-api-key-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-email-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-email-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-name-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-name-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-reply-to-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-reply-to-nonstring GREEN True 
+AUTH_CONTROL robot-cleanup-needs-env GREEN True 
+AUTH_CONTROL robot-cleanup-phase-failed GREEN True 
+AUTH_CONTROL robot-cleanup-unexpected GREEN True 
+AUTH_CONTROL robot-cleanup-success-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-needs-env-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-phase-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-partial-switch GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-channel-provider GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-compose-resolved GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-compose-envfile-chain GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-channel-provider GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-compose-resolved GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-compose-envfile-chain GREEN True 
+AUTH_STAB email-presence-only CASE email-channel-synthetic NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-first-value-wins CASE email-channel-duplicate NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-strip-channel CASE email-channel-space NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB seed-cooldown-sink-required CASE robot-seed-repeat-cooldown NAMED_RED True HONEST_NEIGHBOR True SEED_CONFIRMED_REPEAT_FAILED,SEED_REPEAT_SIGNIN_NOT_REACHED
+AUTH_STAB seed-cooldown-unchecked CASE robot-seed-repeat-unconfirmed NAMED_RED True HONEST_NEIGHBOR True SEED_UNCONFIRMED_ACCEPTED
+AUTH_STAB email-old-node-parser CASE email-compose-unset-braced NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-config-skipped CASE email-compose-unset-bare NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH,PROVIDER_NEEDS_ENV_REQUIRED,COMPOSE_CONFIG_NOT_OBSERVED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-blanket-dollar CASE email-compose-literal-quoted NAMED_RED True HONEST_NEIGHBOR True PROVIDER_ACCEPTANCE_EXPECTED,PROVIDER_STAGE_NOT_REACHED
+AUTH_STAB email-config-secret-copy CASE email-compose-private-capture NAMED_RED True HONEST_NEIGHBOR True EMAIL_CONFIG_SECRET_DISCLOSED
+AUTH_STAB seed-narrow-catch CASE robot-cleanup-needs-env NAMED_RED True HONEST_NEIGHBOR True SEED_CLEANUP_NOT_ATTEMPTED,SEED_CLEANUP_NOT_READY_RELOADED
+AUTH_STAB seed-restore-skipped CASE robot-cleanup-partial-switch NAMED_RED True HONEST_NEIGHBOR True SEED_CLEANUP_NOT_ATTEMPTED,SEED_CLEANUP_NOT_READY_RELOADED
+AUTH_STAB seed-primary-masked CASE robot-cleanup-phase-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_PRIMARY_EXCEPTION_REPLACED,SEED_PRIMARY_RC_REASON_REPLACED,SEED_SECONDARY_DIAGNOSTIC_MISSING
+AUTH_STAB email-key-type-unchecked CASE email-compose-nonstring NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-up-envfile-reordered CASE email-compose-envfile-chain NAMED_RED True HONEST_NEIGHBOR True COMPOSE_ENVFILE_ORDER,COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB email-up-environment-changed CASE email-compose-resolved NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB email-up-project-directory-changed CASE email-channel-provider NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB seed-secondary-silent CASE robot-cleanup-needs-env-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_SECONDARY_DIAGNOSTIC_MISSING
+AUTH_STAB seed-restore-failure-swallowed CASE robot-cleanup-success-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_BROWSER_AFTER_FAILURE,SEED_PRIMARY_EXCEPTION_REPLACED,SEED_PRIMARY_RC_REASON_REPLACED
+AUTH_STAB seed-traceback-replaced CASE robot-cleanup-needs-env NAMED_RED True HONEST_NEIGHBOR True SEED_PRIMARY_TRACEBACK_LOST
+AUTH_STABS 19 ZHIVYH 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+STDOUT:
+CASE skip
+CASE back
+CASE mob
+CASE backlog
+CASE repeat
+CASE feature
+CASE source-failed
+CASE build-failed
+CASE stage-failed
+CASE ready-failed
+CASE login-failed
+CASE home-failed
+CASE promote-failed
+CASE needs-env
+CASE format-changed
+CASE equivalent-json
+CASE duplicate-key
+CASE newline
+CASE busy
+CASE concurrent
+CASE retry
+CASE future-tags
+CASE side-parent
+CASE checkpoint-failed
+CASE promote-preview-failed
+CASE promote-attempt-failed
+CASE post-promote-preview-failed
+CASE post-promote-checkpoint-failed
+CASE post-promote-attempt-failed
+CASE publication-success
+CASE preview-write-failed
+CASE preview-write-success
+CASE adapter-reload-failed
+CASE adapter-promote-success
+CASE candidate-identity
+CASE candidate-repeat
+CASE candidate-discard
+CASE candidate-slot-collision
+CASE station-ports-mismatch
+CASE station-ports-match
+CASE published-slot-collision
+CASE published-slot-repeat
+CASE installed-executables
+CASE installed-deploy-environment
+CASE installed-source-owner-only
+CASE installed-source-other-only
+CASE installed-source-canonical
+CASE image-closure
+CASE image-copied-neighbour
+CASE image-back-checkout
+CASE env-migrations
+CASE env-bootstrap
+CASE env-pg18
+CASE env-api-role
+CASE env-export
+CASE env-checkout
+CASE env-trusted-proxy
+CASE robot-seed-structure
+CASE same-origin-build
+CASE external-origin
+CASE provider-email
+CASE probe-origins
+CASE email-channel-provider
+CASE email-channel-synthetic
+CASE email-channel-empty
+CASE email-channel-case
+CASE email-channel-space
+CASE email-channel-duplicate
+CASE email-channel-comment
+CASE email-channel-quoted-synthetic
+CASE email-channel-quoted-provider
+CASE email-channel-spaced-provider
+CASE email-channel-last-provider
+CASE email-channel-missing-keys
+CASE robot-seed-repeat-cooldown
+CASE robot-seed-repeat-unconfirmed
+CASE robot-seed-fresh
+CASE robot-seed-send-failed
+CASE email-compose-unset-braced
+CASE email-compose-unset-bare
+CASE email-compose-cli-missing
+CASE email-compose-cli-failed
+CASE email-compose-invalid-json
+CASE email-compose-invalid-shape
+CASE email-compose-nonstring
+CASE email-compose-missing-key
+CASE email-compose-resolved
+CASE email-compose-envfile-chain
+CASE email-compose-literal-quoted
+CASE email-compose-literal-escaped
+CASE email-compose-literal-dollar
+CASE email-compose-sender-dollar
+CASE email-compose-bom
+CASE email-compose-private-capture
+CASE email-compose-auth-email-channel-empty
+CASE email-compose-auth-email-channel-nonstring
+CASE email-compose-brevo-api-key-empty
+CASE email-compose-brevo-api-key-nonstring
+CASE email-compose-brevo-sender-email-empty
+CASE email-compose-brevo-sender-email-nonstring
+CASE email-compose-brevo-sender-name-empty
+CASE email-compose-brevo-sender-name-nonstring
+CASE email-compose-brevo-reply-to-empty
+CASE email-compose-brevo-reply-to-nonstring
+CASE robot-cleanup-needs-env
+CASE robot-cleanup-phase-failed
+CASE robot-cleanup-unexpected
+CASE robot-cleanup-success-restore-failed
+CASE robot-cleanup-needs-env-restore-failed
+CASE robot-cleanup-phase-restore-failed
+CASE robot-cleanup-partial-switch
+STAB always-build CASE skip NEIGHBOUR back
+STAB ignore-mob CASE mob NEIGHBOUR back
+STAB each-merge-build CASE backlog NEIGHBOUR back
+STAB journal-missing CASE backlog NEIGHBOUR skip
+STAB pass-without-login CASE login-failed NEIGHBOUR skip
+STAB pass-without-home CASE home-failed NEIGHBOUR skip
+STAB red-advances CASE home-failed NEIGHBOUR skip
+STAB publish-before-probe CASE back NEIGHBOUR skip
+STAB secret-publication CASE back NEIGHBOUR skip
+STAB no-lock CASE busy NEIGHBOUR back
+STAB second-parent CASE backlog NEIGHBOUR skip
+STAB accept-format CASE format-changed NEIGHBOUR skip
+STAB accept-duplicate CASE duplicate-key NEIGHBOUR back
+STAB need-env-success CASE needs-env NEIGHBOUR back
+STAB protected-unit-write CASE back NEIGHBOUR skip
+STAB source-no-attempt CASE source-failed NEIGHBOUR skip
+STAB source-checkpoint-write CASE source-failed NEIGHBOUR skip
+STAB source-preview-write CASE source-failed NEIGHBOUR skip
+STAB no-attempt-back CASE back NEIGHBOUR skip
+STAB no-attempt-home CASE home-failed NEIGHBOUR skip
+STAB no-attempt-env CASE needs-env NEIGHBOUR skip
+STAB no-attempt-build-failed CASE build-failed NEIGHBOUR skip
+STAB no-attempt-stage-failed CASE stage-failed NEIGHBOUR skip
+STAB no-attempt-ready-failed CASE ready-failed NEIGHBOUR skip
+STAB no-attempt-login-failed CASE login-failed NEIGHBOUR skip
+STAB no-attempt-promote-failed CASE promote-failed NEIGHBOUR skip
+STAB no-attempt-format-changed CASE format-changed NEIGHBOUR skip
+STAB accept-side-parent CASE side-parent NEIGHBOUR back
+STAB no-restore-preview CASE post-promote-checkpoint-failed NEIGHBOUR publication-success
+STAB no-restore-checkpoint CASE post-promote-attempt-failed NEIGHBOUR publication-success
+STAB no-promote-compensation CASE post-promote-preview-failed NEIGHBOUR publication-success
+STAB direct-preview-write CASE preview-write-failed NEIGHBOUR preview-write-success
+STAB adapter-no-slot-check CASE published-slot-collision NEIGHBOUR published-slot-repeat
+STAB reload-no-rollback CASE adapter-reload-failed NEIGHBOUR adapter-promote-success
+STAB fixed-candidate CASE candidate-identity NEIGHBOUR candidate-repeat
+STAB discard-active CASE candidate-discard NEIGHBOUR candidate-repeat
+STAB promote-no-publication CASE adapter-promote-success NEIGHBOUR candidate-repeat
+STAB promote-direct-write CASE adapter-promote-success NEIGHBOUR candidate-repeat
+STAB colliding-slots CASE candidate-slot-collision NEIGHBOUR candidate-repeat
+STAB ignore-default-url-ports CASE station-ports-mismatch NEIGHBOUR station-ports-match
+STAB installed-adapter-no-exec CASE installed-executables NEIGHBOUR installed-deploy-environment
+STAB installed-no-deploy-delivery CASE installed-deploy-environment NEIGHBOUR installed-executables
+STAB installed-exec-predicate-other CASE installed-source-owner-only NEIGHBOUR installed-source-canonical
+STAB installed-exec-predicate-other-nonexec CASE installed-source-other-only NEIGHBOUR installed-source-canonical
+CELLS 111 STABS 44
+IMAGE_STABS 2
+ENV_STAB missing-migrations CASE env-migrations NEIGHBOUR env-pg18
+ENV_STAB missing-migration-url CASE env-bootstrap NEIGHBOUR env-pg18
+ENV_STAB pg17-mount CASE env-pg18 NEIGHBOUR env-migrations
+ENV_STAB superuser-api CASE env-api-role NEIGHBOUR env-pg18
+ENV_STAB repo-root-export CASE env-export NEIGHBOUR same-origin-build
+ENV_STAB shared-metro-cache CASE env-export NEIGHBOUR same-origin-build
+ENV_STAB operator-checkout CASE env-checkout NEIGHBOUR env-pg18
+ENV_STAB untrusted-proxy CASE env-trusted-proxy NEIGHBOUR external-origin
+ENV_STAB unreachable-seed CASE robot-seed-structure NEIGHBOUR provider-email
+ENV_STAB seed-after-browser CASE robot-seed-structure NEIGHBOUR provider-email
+ENV_STAB cross-origin-build CASE same-origin-build NEIGHBOUR env-export
+ENV_STAB missing-external-origin CASE external-origin NEIGHBOUR env-trusted-proxy
+ENV_STAB missing-provider-file CASE provider-email NEIGHBOUR env-pg18
+ENV_STAB api-only-probe CASE probe-origins NEIGHBOUR env-pg18
+ENVIRONMENT_STABS 14
+AUTH_STAB email-presence-only CASE email-channel-synthetic NEIGHBOUR email-channel-provider
+AUTH_STAB email-first-value-wins CASE email-channel-duplicate NEIGHBOUR email-channel-provider
+AUTH_STAB email-strip-channel CASE email-channel-space NEIGHBOUR email-channel-spaced-provider
+AUTH_STAB seed-cooldown-sink-required CASE robot-seed-repeat-cooldown NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-cooldown-unchecked CASE robot-seed-repeat-unconfirmed NEIGHBOUR robot-seed-repeat-cooldown
+AUTH_STAB email-old-node-parser CASE email-compose-unset-braced NEIGHBOUR email-channel-provider
+AUTH_STAB email-config-skipped CASE email-compose-unset-bare NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-blanket-dollar CASE email-compose-literal-quoted NEIGHBOUR email-channel-provider
+AUTH_STAB email-config-secret-copy CASE email-compose-private-capture NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-narrow-catch CASE robot-cleanup-needs-env NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-restore-skipped CASE robot-cleanup-partial-switch NEIGHBOUR email-channel-provider
+AUTH_STAB seed-primary-masked CASE robot-cleanup-phase-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-key-type-unchecked CASE email-compose-nonstring NEIGHBOUR email-channel-provider
+AUTH_STAB email-up-envfile-reordered CASE email-compose-envfile-chain NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-up-environment-changed CASE email-compose-resolved NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-up-project-directory-changed CASE email-channel-provider NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-secondary-silent CASE robot-cleanup-needs-env-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-restore-failure-swallowed CASE robot-cleanup-success-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-traceback-replaced CASE robot-cleanup-needs-env NEIGHBOUR robot-seed-fresh
+AUTH_STABS 19
+LIVE_ORACLE_STAB no-reconcile REASON RECONCILE_NOT_MEASURED NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB no-count REASON MEASUREMENT_MISSING NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB zero-publications REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB double-publication REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB double-preview REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB non-atomic-publication REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB red-db-changed REASON RED_CHANGED_PREVIOUS NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB red-deployment-changed REASON RED_CHANGED_PREVIOUS NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB red-preview-changed REASON RED_CHANGED_PREVIOUS NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB red-published REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB db-unobserved REASON DB_DEPLOYMENT_NOT_MEASURED NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB publication-before-home REASON PUBLICATION_BEFORE_LOGIN NEIGHBOUR honest-reordered
+LIVE_ORACLE_STAB wrong-pair REASON PUBLISHED_PAIR NEIGHBOUR honest-reordered
+PROMOTION_RESULT_CELL green-home-failed
+PROMOTION_RESULT_CELL home-with-other-red-control
+PROMOTION_RESULT_CELL success
+PROMOTION_RESULT_CELL needs-env
+PROMOTION_RESULT_CELL home-published-upstream
+PROMOTION_RESULT_CELL home-published-preview
+PROMOTION_RESULT_CELL home-changed-db
+PROMOTION_RESULT_CELL home-changed-preview
+PROMOTION_RESULT_CELL other-phase
+PROMOTION_RESULT_CELL home-text-in-noise
+PROMOTION_RESULT_CELL home-extra-line
+PROMOTION_RESULT_CELL home-wrong-rc
+PROMOTION_RESULT_CELL home-wrong-failure-rc
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NEIGHBOUR success
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NEIGHBOUR green-home-failed
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NEIGHBOUR green-home-failed
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NEIGHBOUR green-home-failed
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NEIGHBOUR green-home-failed
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NEIGHBOUR green-home-failed
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+STDOUT:
+SYNTAX 0
+
+STDERR:
+
+RC: 0
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/context.py
+STDOUT:
+FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
+DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
+DONE_OWNER frozen/contracts/094/2 implementer e29e426050b67308e6a874dcf33cff23ad468ee6 40e8d7909746183b2333645903decade3708fa9c
+DONE_OWNER frozen/contracts/168/1 implementer 0c8abd952d27931e61cc4fcd2d22407b74df7f99 76993d34734ce08cffc5ba87109b4dd76cb8e793
+DONE_OWNER frozen/contracts/181/1 implementer ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7 24b326f46b6e641716f87392e21057e6a2ff51a1
+DONE_OWNER frozen/contracts/184/1 implementer c3812a6e1534d2755635a9823cfc4584a6945202 ae4ad828af6adbca6aee94aa905c64d3c001f764
+DONE_OWNER frozen/contracts/187/4 implementer 07456acd92cccdb6f4e0b48105d10672d293cac4 d621dc77bde98917f58bde19663161ac06d2fd93
+DONE_OWNER frozen/contracts/201/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 ba628aff3e4649e90e6b686bdedc899b5adb546d
+DONE_OWNER frozen/contracts/223/1 implementer 59719f4043d2eb6a11d9151bb65b98251669acc4 cf60b14b6cc3a1dd9e977e8899411be013e05518
+DONE_OWNER frozen/contracts/224/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 e754107ca55968628a36098b96a6149cf9dadf20
+DONE_OWNER frozen/contracts/226/2 implementer c3a4c81fd00025c25462145dfc53791bc5f4cab6 d26e196ad0ed0fddeda62fc0e6b118577f62a758
+DONE_OWNER frozen/contracts/231/1 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 03bdd662c64a0b5b76afad405b80f597c5c2394a
+DONE_OWNER frozen/contracts/236/1 implementer db33fc6393b1fc4d46f14b156f8418dd562188a6 44799bc69840dea4e4db70c991256b3493b9128c
+DONE_OWNER frozen/contracts/996/2 implementer d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8 2ab60be618a56d07c1599a3dc8bca94dda2966af
+DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac108de0cd 96e478ac9a8ee0ecde2a762904af2d59291d2770
+
+STDERR:
+
+RC: 0
