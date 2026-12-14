@@ -26,6 +26,8 @@ CELLS = {
     'legacy': (0, ''),
     'relative-root': (0, ''),
     'relative-lock-clone': (0, ''),
+    'dash-root': (0, ''),
+    'dash-lock-clone': (0, ''),
     'legacy-relative-root': (0, ''),
     'legacy-relative-lock-clone': (0, ''),
     'empty-channel': (1, 'ARCH_CHECK'),
@@ -40,9 +42,11 @@ CELLS = {
 }
 CHANNEL_FAILURES = {'source-hash', 'source-unmerged', 'source-malformed'}
 LEGACY_CELLS = {'legacy', 'legacy-relative-root', 'legacy-relative-lock-clone'}
-RELATIVE_CELLS = {'relative-root', 'relative-lock-clone',
+DASH_CELLS = {'dash-root', 'dash-lock-clone'}
+RELATIVE_CELLS = {'relative-root', 'relative-lock-clone', *DASH_CELLS,
                   'legacy-relative-root', 'legacy-relative-lock-clone'}
-LOCK_CELLS = {'clone-lock', 'relative-lock-clone', 'legacy-relative-lock-clone'}
+LOCK_CELLS = {'clone-lock', 'relative-lock-clone', 'legacy-relative-lock-clone',
+              'dash-lock-clone'}
 CLI = r'''"use strict";
 const fs = require('node:fs');
 const path = require('node:path');
@@ -160,6 +164,8 @@ def world(base, name):
     donor, product = base / 'donor model', base / 'candidate project'
     init(donor)
     init(product)
+    if name in DASH_CELLS:
+        donor = donor.rename(product / '-donor')
     token = 'другая редакция' if name == 'renamed-values' else 'approved-A'
     digest = hashlib.sha256(token.encode()).hexdigest()
     document = put(donor, 'governance/decisions/ACCEPT.md', '# ' + token + '\n')
@@ -298,6 +304,11 @@ def evaluate(installation, name):
                         errors.append('CANDIDATE_OR_DONOR_TRUST')
                     if Path(event['cwd']).exists() or path.exists():
                         errors.append('TEMP_NOT_CLEANED')
+        if name in DASH_CELLS:
+            leftovers = sorted(path.name for path in door_tmp.iterdir())
+            print('TMP_LEFT', leftovers, flush=True)
+            if leftovers:
+                errors.append('TEMP_NOT_CLEANED')
         infrastructure = any(mark in p.stderr for mark in ('SyntaxError', 'syntax error', 'Traceback', 'command not found'))
         # JSON источника нарочно битый; его SyntaxError — предметный rc2, не сбой теста.
         if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:

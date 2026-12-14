@@ -69,6 +69,14 @@
       0,
       ""
     ],
+    "dash-root": [
+      0,
+      ""
+    ],
+    "dash-lock-clone": [
+      0,
+      ""
+    ],
     "legacy-relative-root": [
       0,
       ""
@@ -158,6 +166,10 @@
     "trust-fetch-relative-root": [
       "relative-root",
       "pinned"
+    ],
+    "trust-root-without-option-end": [
+      "dash-root",
+      "relative-root"
     ]
   },
   "pin": [

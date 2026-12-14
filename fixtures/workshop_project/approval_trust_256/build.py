@@ -15,7 +15,7 @@ PREPARE = '''  local trust="" root pin
     [ -n "$root" ] || root="$(jq -r '.clone // empty' "$repo/architecture.lock.json")"
     pin="$(arch187_pin "$repo")"
     # root сохраняет смысл относительно cwd двери, не каталога git -C fetch.
-    root="$(cd "$root" && pwd -P)" || return 2
+    root="$(cd -- "$root" && pwd -P)" || return 2
     trust="$ARCH187_MODEL_DIR/.approval-trust.json"
     # Частный Git-мир нужен и channel, и историческому anchor approvals.js.
     # Единственный protectedRef — точный pin, не изменяемый origin/main донора.
@@ -47,6 +47,7 @@ LINKS = {
     'gate-ignored': ('gate-not-pass', 'pinned'),
     'always-trust': ('legacy', 'pinned'),
     'trust-fetch-relative-root': ('relative-root', 'pinned'),
+    'trust-root-without-option-end': ('dash-root', 'relative-root'),
 }
 
 
@@ -86,7 +87,9 @@ def model(mutation=''):
     elif mutation == 'always-trust':
         prepare += '  trust_args=(--approval-trust "${trust:-$repo/approval-trust.json}")\n'
     elif mutation == 'trust-fetch-relative-root':
-        prepare = prepare.replace('    root="$(cd "$root" && pwd -P)" || return 2\n', '')
+        prepare = prepare.replace('    root="$(cd -- "$root" && pwd -P)" || return 2\n', '')
+    elif mutation == 'trust-root-without-option-end':
+        prepare = prepare.replace('cd -- "$root"', 'cd "$root"')
     elif mutation:
         raise ValueError(mutation)
     return text.replace(CALL, prepare + call)
