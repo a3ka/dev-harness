@@ -50,18 +50,40 @@ def main():
         return r.returncode
     red_only = sys.argv[1:] == ['--red-cases']
     image_red = sys.argv[1:] == ['--image-red']
-    if sys.argv[1:] and not (red_only or image_red):
-        raise SystemExit('usage: verify.py [--sdacha | --red-cases | --image-red]')
+    independent = sys.argv[1:] == ['--independent']
+    arbitration_red = sys.argv[1:] == ['--arbitration-red']
+    compose_canon = sys.argv[1:] == ['--compose-canon']
+    if sys.argv[1:] and not (red_only or image_red or independent or arbitration_red or compose_canon):
+        raise SystemExit('usage: verify.py [--sdacha | --red-cases | --image-red | --independent | --arbitration-red | --compose-canon]')
     commands = [(name, command, expected) for name, command, expected in COMMANDS
                 if (not red_only or name.startswith('production-cell-'))
-                and (not image_red or name == 'production-after-implementation')]
-    with (HERE / 'evidence.txt').open('a' if red_only or image_red else 'w') as stream:
+                and (not image_red or name == 'production-after-implementation')
+                and (not independent or name in ('model', 'stabs', 'catalog', 'syntax', 'context'))]
+    evidence = 'evidence-independent.txt' if independent else 'evidence.txt'
+    if arbitration_red:
+        cases = (*runtime_auth_cases.compose_email_cases.CASES, *runtime_auth_cases.seed_cleanup_cases.CASES)
+        commands = [('arbitration-red-' + case,
+                     ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 1)
+                    for case in cases]
+        commands += [('honest-neighbor-' + case,
+                      ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 0)
+                     for case in ('robot-seed-fresh', 'robot-seed-repeat-cooldown')]
+        evidence = 'evidence-arbitration-red.txt'
+    if compose_canon:
+        commands = [('compose-canonical', [sys.executable, '-B', str(HERE / 'compose_email_cases.py')], 0)]
+        evidence = 'evidence-compose-canon.txt'
+    with (HERE / evidence).open('a' if red_only or image_red else 'w') as stream:
         for name, command, expected in commands:
             r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1800)
             stream.write('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
             stream.flush()
             print(name, 'rc', r.returncode, 'expected', expected, flush=True)
             failures += r.returncode != expected
+            if arbitration_red:
+                cells = [line for line in r.stdout.splitlines() if line.startswith('CELL ')]
+                polarity = 'RED' if expected else 'GREEN'
+                failures += len(cells) != 1 or len(cells[0].split()) < 3 or cells[0].split()[2] != polarity
+                print('\n'.join(cells), flush=True)
             if name == 'live-without-env':
                 failures += r.stdout != 'UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT\n' or bool(r.stderr)
             if name == 'production-after-implementation':

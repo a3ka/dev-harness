@@ -18,17 +18,27 @@ class PhaseFailed(Exception):
         self.reason = reason
 
 
-def check_email_env(deploy):
-    text = Path(deploy['emailEnvFile']).read_text()
-    result = subprocess.run(['node', str(HERE / 'dotenv.cjs')], input=text,
-                            capture_output=True, text=True, check=True)
-    values = json.loads(result.stdout)
-    required = ('AUTH_EMAIL_CHANNEL', 'BREVO_API_KEY', 'BREVO_SENDER_EMAIL',
-                'BREVO_SENDER_NAME', 'BREVO_REPLY_TO')
-    if any(not values.get(key) for key in required):
-        raise NeedsEnv('missing provider keys')
-    if values['AUTH_EMAIL_CHANNEL'] != 'provider':
-        raise NeedsEnv('provider required')
+def note(message):
+    print(message, file=sys.stderr)
+
+def run(argv, reason, **kwargs):
+    return subprocess.run(argv, capture_output=True, text=True, check=True, **kwargs)
+
+
+
+def check_email_env(deploy, command):
+    try:
+        result = subprocess.run(command + ['config', '--format', 'json'],
+                                capture_output=True, text=True, check=True)
+        values = json.loads(result.stdout)['services']['api']['environment']
+        required = ('AUTH_EMAIL_CHANNEL', 'BREVO_API_KEY', 'BREVO_SENDER_EMAIL',
+                    'BREVO_SENDER_NAME', 'BREVO_REPLY_TO')
+        if any(not isinstance(values.get(key), str) or not values[key] for key in required):
+            raise NeedsEnv('missing provider keys')
+        if values['AUTH_EMAIL_CHANNEL'] != 'provider':
+            raise NeedsEnv('provider required')
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as error:
+        raise NeedsEnv('compose email configuration unavailable') from error
 
 
 def compose_values(deploy, target, image):
@@ -45,10 +55,13 @@ def stage(deploy, target, image):
     values = compose_values(deploy, target, image)
     folder = Path(values['WEB_DIR']).parent
     folder.mkdir(parents=True, exist_ok=True)
-    Path(values['API_ENV_FILE']).write_text('AUTH_EMAIL_CHANNEL=provider\n')
+    Path(values['API_ENV_FILE']).write_text(''.join(key + '=' + value + '\n' for key, value in deploy['apiEnv'].items()))
     api = {'env_file': [values['API_ENV_FILE'], values['EMAIL_ENV_FILE']], 'environment': {}}
-    (folder / 'compose.candidate.yml').write_text(yaml.safe_dump({'services': {'api': api}}))
-    run(['docker', 'compose', 'up', '--detach'], 'STAGE_FAILED')
+    plan = folder / 'compose.candidate.yml'
+    plan.write_text(yaml.safe_dump({'services': {'api': api}}))
+    command = ['docker', 'compose', '--project-name', values['PROJECT'], '--file', str(plan)]
+    check_email_env(deploy, command)
+    run(command + ['up', '--detach'], 'STAGE_FAILED')
 
 
 def read_secret(path):
@@ -66,6 +79,10 @@ def seed_channel(values, channel):
     run(command + ['up', '--detach', '--no-deps', '--force-recreate', 'api'], 'LOGIN_FAILED')
 
 
+def reload_candidate(values, reason='LOGIN_FAILED'):
+    run(['docker', 'compose', 'exec', 'caddy', 'reload'], reason)
+
+
 def sink_code(values, email):
     result = run(['docker', 'compose', 'exec', '-T', 'api', 'cat', '/tmp/stend-seed-sink.jsonl'], 'LOGIN_FAILED')
     return json.loads(result.stdout)['code']
@@ -75,8 +92,11 @@ def seed_robot(deploy, config, target):
     values = compose_values(deploy, target, deploy['image'])
     origin = candidate_url(values, 'apiUrl')
     payload = {'email': config['email'], 'password': read_secret(config['secretFile'])}
+    primary = None
     try:
         seed_channel(values, 'synthetic')
+        wait_ready(values)
+        reload_candidate(values)
         status, _ = public_auth(origin, '/api/auth/sign-up/email', payload)
         if status != 200:
             raise PhaseFailed('LOGIN_FAILED')
@@ -92,8 +112,18 @@ def seed_robot(deploy, config, target):
                 raise PhaseFailed('LOGIN_FAILED')
         else:
             raise PhaseFailed('LOGIN_FAILED')
+    except BaseException as error:
+        primary = error
+        raise
     finally:
-        seed_channel(values, 'provider')
+        try:
+            seed_channel(values, 'provider')
+            wait_ready(values)
+            reload_candidate(values)
+        except BaseException:
+            if primary is None:
+                raise
+            note('SEED_PROVIDER_RESTORE_FAILED')
 
 
 def main():
@@ -102,10 +132,16 @@ def main():
     candidate = target['back'] + '-' + target['mob']
     try:
         deploy = load_deploy()
-        check_email_env(deploy)
-        stage(deploy, target, deploy['image'])
+        if request['operation'] == 'login':
+            seed_robot(deploy, load_config(), target)
+            browser(deploy, {}, 'refusal', target)
+        else:
+            stage(deploy, target, deploy['image'])
     except NeedsEnv:
         print(json.dumps({'version': 1, 'ok': False, 'reason': 'NEEDS_ENV', 'candidate': candidate}))
         return 2
+    except PhaseFailed as error:
+        print(json.dumps({'version': 1, 'ok': False, 'reason': error.reason, 'candidate': candidate}))
+        return 1
     print(json.dumps({'version': 1, 'ok': True, 'reason': 'OK', 'candidate': candidate}))
     return 0

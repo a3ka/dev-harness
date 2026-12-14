@@ -1,0 +1,37 @@
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/compose_email_cases.py
+STDOUT:
+COMPOSE_CANON email-compose-unset-braced PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-unset-braced PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-unset-bare PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-unset-bare PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-resolved PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-resolved PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-envfile-chain PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-envfile-chain PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-literal-quoted PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-literal-quoted PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-literal-escaped PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-literal-escaped PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-literal-dollar PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-literal-dollar PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-sender-dollar PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-sender-dollar PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-bom PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-bom PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-compose-private-capture PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-compose-private-capture PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-channel-provider PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-channel-provider PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-channel-quoted-provider PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-channel-quoted-provider PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-channel-spaced-provider PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-channel-spaced-provider PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON email-channel-last-provider PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON email-channel-last-provider PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON environment-priority PROJECT_DIRECTORY False GREEN True
+COMPOSE_CANON environment-priority PROJECT_DIRECTORY True GREEN True
+COMPOSE_CANON_CELLS 30 FAILURES 0
+
+STDERR:
+
+RC: 0
