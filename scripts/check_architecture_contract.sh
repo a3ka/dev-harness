@@ -110,11 +110,16 @@
 #     доверие приходит из пина, а не из головы клона. ТОТ ЖЕ приватный
 #     контекст нужен и самому check — исторический anchor approvals.js читается
 #     `git show` относительно корня модели, а вызов channel на живом donor
-#     выбрал бы более позднюю публикацию. ОТНОСИТЕЛЬНЫЙ корень донора
-#     (ARCHITECTURE_ROOT либо clone из lock) разрешается от cwd ДВЕРИ — тем же
-#     приёмом, что в arch187_model_prepare: `git -C` меняет каталог ДО разбора
+#     выбрал бы более позднюю публикацию. КОРЕНЬ ДОНОРА (ARCHITECTURE_ROOT
+#     либо clone из lock) и КОРЕНЬ ПРОДУКТА (--repo) нормализуются ОДИН РАЗ и
+#     рано — в точке, где корень становится известен, — в АБСОЛЮТНЫЙ
+#     канонический путь (`cd -- … && pwd -P`, CDPATH очищен): относительный
+#     корень разрешается от cwd ДВЕРИ (`git -C` меняет каталог ДО разбора
 #     пути донора, и без этого относительная форма указывала бы на другой
-#     клон, а не на тот же. Ошибка подготовки (неразрешимый
+#     клон, а не на тот же), а абсолютное значение не начинается с дефиса —
+#     класс «путь с ведущим дефисом разобран как опция» закрыт для ВСЕХ
+#     потребителей корня (git -C, cmp, ln, cd), а не для одного из них.
+#     Ошибка подготовки (неразрешимый
 #     pin, пустой/повреждённый канал, сломанный модуль) — ARCH_NOT_EVALUATED
 #     (rc 2): check НЕ зовётся, зелёный свет не выдаётся. Старый pin без
 #     channel-модуля сохраняет ПРЕЖНИЙ вызов check — неизвестная опция старым
@@ -263,10 +268,42 @@ arch187_snapshot_digest() {
   jq -r '.snapshotDigest // empty' "${1}/architecture.lock.json" 2>/dev/null || true
 }
 
+# arch187_root <repo> — корень донора: ENV ARCHITECTURE_ROOT либо clone из
+# architecture.lock.json продукта. ENV приоритетнее lock'а (прежний порядок
+# сохранён); пусто — корень не задан.
+arch187_root() {
+  local repo="${1:-}" root
+  root="${ARCHITECTURE_ROOT:-}"
+  if [ -z "$root" ] && [ -f "$repo/architecture.lock.json" ]; then
+    root="$(jq -r '.clone // empty' "$repo/architecture.lock.json" 2>/dev/null || true)"
+  fi
+  printf '%s' "$root"
+}
+
+# arch187_abs_dir <dir> — АБСОЛЮТНЫЙ канонический путь каталога.
+#
+# Корень донора (ARCHITECTURE_ROOT либо clone из lock) и корень продукта
+# (--repo) задаются входом пользователя или lock'ом: обе формы эквивалентны
+# (И1/И5 256) и обе могут быть ОТНОСИТЕЛЬНЫМИ, включая значение с ведущим
+# дефисом (`-donor`). Относительный каталог разрешается от cwd ДВЕРИ, а
+# приведение к абсолютному каноническому виду закрывает класс «путь с ведущим
+# дефисом разобран как опция» для ВСЕХ потребителей корня (git -C, cmp, ln,
+# cd), а не только для одного из них: абсолютный путь дефисом не начинается.
+#
+# `cd --` — конец опций; CDPATH очищен, иначе `cd` напечатал бы найденный
+# путь в stdout и испортил бы значение корня. `pwd -P` — физический путь
+# (симлинки развёрнуты): один и тот же каталог, названный по-разному.
+# Пустой каталог — отказ (rc≠0), как прежде.
+arch187_abs_dir() {
+  local dir="${1:-}"
+  [ -n "$dir" ] || return 1
+  (CDPATH="" cd -- "$dir" 2>/dev/null && pwd -P)
+}
+
 # arch187_model_prepare <repo> — развернуть дерево закреплённого коммита.
 # ARCH187_MODEL_DIR — каталог дерева; возврат 1 с ARCH187_REFUSAL.
 arch187_model_prepare() {
-  local repo="${1:-}" root pin tmp
+  local repo="${1:-}" root root_abs pin tmp
   ARCH187_MODEL_DIR=""
   # Прежнее развёрнутое дерево — в мусор: повторный вызов (суд зон, затем
   # бриф) не должен оставлять в /tmp копию модели.
@@ -285,10 +322,7 @@ arch187_model_prepare() {
     ARCH187_REFUSAL="ARCH_PIN: закреплённый pin не полный 40-hex SHA: $pin"
     return 1
   fi
-  root="${ARCHITECTURE_ROOT:-}"
-  if [ -z "$root" ] && [ -f "$repo/architecture.lock.json" ]; then
-    root="$(jq -r '.clone // empty' "$repo/architecture.lock.json" 2>/dev/null || true)"
-  fi
+  root="$(arch187_root "$repo")"
   if [ -z "$root" ]; then
     ARCH187_REFUSAL="ARCH_PIN: закреплённый клон модели не задан (ARCHITECTURE_ROOT)"
     return 1
@@ -297,7 +331,23 @@ arch187_model_prepare() {
     ARCH187_REFUSAL="ARCH_PIN: клон модели не найден: $root"
     return 1
   fi
-  if ! git -C "$root" cat-file -e "${pin}^{commit}" 2>/dev/null; then
+  # Канонический корень донора — АБСОЛЮТНЫЙ путь (arch187_abs_dir): его
+  # получают ВСЕ потребители корня (git -C, cmp, ln, cd), а не только те,
+  # кому хватило адресного `--`. Относительная форма корня (ENV либо clone
+  # из lock) разрешается от cwd ДВЕРИ, и после приведения к абсолютному виду
+  # путь с ведущим дефисом (`-donor`) уже не может быть разобран как опция.
+  # ТЕКСТ отказа печатает корень КАК ЗАДАН (root), а не канонический: формы
+  # одного клона должны давать один и тот же текст отказа — значит, в тексте
+  # стоит ровно то значение, которым корень задан (проверка эквивалентности
+  # форм подставляет вместо корня плейсхолдер и сравнивает остальной текст).
+  root_abs="$(arch187_abs_dir "$root")" || root_abs=""
+  if [ -z "$root_abs" ]; then
+    # Каталог есть, но привести его к абсолютному пути не вышло (например, нет
+    # прав на проход) — дальше прежний отказ git: тот же текст и тот же rc.
+    ARCH187_REFUSAL="ARCH_PIN: коммит $pin не разрешается в клоне модели: $root"
+    return 1
+  fi
+  if ! git -C "$root_abs" cat-file -e "${pin}^{commit}" 2>/dev/null; then
     ARCH187_REFUSAL="ARCH_PIN: коммит $pin не разрешается в клоне модели: $root"
     return 1
   fi
@@ -306,7 +356,7 @@ arch187_model_prepare() {
     ARCH187_REFUSAL="ARCH_PIN: временный каталог для дерева модели не создать"
     return 1
   fi
-  if ! git -C "$root" archive "$pin" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null; then
+  if ! git -C "$root_abs" archive "$pin" 2>/dev/null | tar -x -C "$tmp" 2>/dev/null; then
     rm -rf "$tmp"
     ARCH187_REFUSAL="ARCH_PIN: дерево закреплённого коммита $pin не развернуть"
     return 1
@@ -332,17 +382,19 @@ arch187_model_prepare() {
   # закреплённом пине`; сеть дверь не трогает. Отказ ДО первого вызова CLI:
   # выгрузка удаляется, донор не тронут (симлинк снимается вместе с выгрузкой).
   if [ -f "$tmp/package-lock.json" ]; then
-    if ! cmp -s "$tmp/package-lock.json" "$root/package-lock.json"; then
+    # Пути обеих сторон — АБСОЛЮТНЫЕ (root_abs), а `--` — конец опций:
+    # defense in depth для потребителей пути из входа пользователя/lock.
+    if ! cmp -s -- "$tmp/package-lock.json" "$root_abs/package-lock.json"; then
       rm -rf "$tmp"
       ARCH187_REFUSAL="ARCH_BRIEF_DEPS: package-lock.json закреплённого пина не совпадает с установленным клоном модели: $root; npm ci на закреплённом пине"
       return 1
     fi
-    if [ ! -d "$root/node_modules" ]; then
+    if [ ! -d "$root_abs/node_modules" ]; then
       rm -rf "$tmp"
       ARCH187_REFUSAL="ARCH_BRIEF_DEPS: в установленном клоне модели нет node_modules: $root; npm ci на закреплённом пине"
       return 1
     fi
-    if ! ln -s "$(cd -- "$root/node_modules" && pwd -P)" "$tmp/node_modules" 2>/dev/null; then
+    if ! ln -s -- "$(cd -- "$root_abs/node_modules" && pwd -P)" "$tmp/node_modules" 2>/dev/null; then
       rm -rf "$tmp"
       ARCH187_REFUSAL="ARCH_BRIEF_DEPS: node_modules выгрузки не подключить: $root; npm ci на закреплённом пине"
       return 1
@@ -707,16 +759,13 @@ arch187_brief() (
 # 2 — канал не подготовлен (ARCH187_REFUSAL — ARCH_NOT_EVALUATED: оценивать
 #     нечего, check не зовётся).
 arch187_trust_prepare() {
-  local repo="${1:-}" root pin
+  local repo="${1:-}" root root_abs pin
   ARCH187_TRUST=""
   [ -n "${ARCH187_MODEL_DIR:-}" ] || return 2
   if [ ! -f "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" ]; then
     return 1
   fi
-  root="${ARCHITECTURE_ROOT:-}"
-  if [ -z "$root" ] && [ -f "$repo/architecture.lock.json" ]; then
-    root="$(jq -r '.clone // empty' "$repo/architecture.lock.json" 2>/dev/null || true)"
-  fi
+  root="$(arch187_root "$repo")"
   pin="$(arch187_pin "$repo")"
   # ОТНОСИТЕЛЬНЫЙ корень донора (ARCHITECTURE_ROOT либо clone из lock)
   # разрешается от cwd ДВЕРИ, а не от каталога `git -C … fetch`: -C меняет
@@ -725,22 +774,22 @@ arch187_trust_prepare() {
   # пути». Тот же приём, что в arch187_model_prepare (`cd … && pwd -P`;
   # там корень донора берётся `git -C` — тоже от cwd двери): один смысл
   # пути у обеих форм донора, абсолютной и относительной.
-  # CDPATH очищен: иначе `cd` напечатал бы найденный путь в stdout и
-  # испортил бы значение корня.
-  # `--` — конец опций: корень донора задаётся входом пользователя
-  # (ARCHITECTURE_ROOT) или lock'ом, и относительное значение с ведущим
-  # дефисом (`-donor`) `cd` иначе разобрал бы как опцию — отказ с rc 2
-  # вместо эквивалентного относительному корню. И1/И5 256: относительный и
+  # Канонический корень — АБСОЛЮТНЫЙ путь (arch187_abs_dir): `cd --` — конец
+  # опций (корень задаётся входом пользователя или lock'ом, и относительное
+  # значение с ведущим дефисом (`-donor`) `cd` иначе разобрал бы как опцию —
+  # отказ с rc 2 вместо эквивалентного относительному корню), CDPATH очищен
+  # (иначе `cd` напечатал бы найденный путь в stdout и испортил бы значение
+  # корня), `pwd -P` — физический путь. И1/И5 256: относительный и
   # абсолютный корень эквивалентны, без специальных значений пути.
-  root="$(CDPATH="" cd -- "$root" 2>/dev/null && pwd -P)" || {
+  if ! root_abs="$(arch187_abs_dir "$root")" || [ -z "$root_abs" ]; then
     ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
     return 2
-  }
+  fi
   # Приватный Git-мир: ровно pin из lock и его предки; refs/remotes/origin/main
   # — РОВНО pin. Живой origin/main донора не читается и не передвигается.
   # Временный мир и файл канала удаляет СУЩЕСТВУЮЩИЙ cleanup (arch187_cleanup).
   if ! git init --bare -q "$ARCH187_MODEL_DIR/.git" 2>/dev/null ||
-     ! git -C "$ARCH187_MODEL_DIR" fetch -q --no-tags "$root" "$pin" 2>/dev/null ||
+     ! git -C "$ARCH187_MODEL_DIR" fetch -q --no-tags "$root_abs" "$pin" 2>/dev/null ||
      ! git -C "$ARCH187_MODEL_DIR" update-ref refs/remotes/origin/main "$pin" 2>/dev/null; then
     ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
     return 2
@@ -1545,7 +1594,12 @@ if [ -z "$repo" ]; then
   printf 'NOT_IMPLEMENTED: не задан --repo\n' >&2
   exit 2
 fi
-repo="$(cd -- "$repo" 2>/dev/null && pwd -P)" || {
+# Корень продукта — АБСОЛЮТНЫЙ канонический путь (arch187_abs_dir): значение
+# задаёт пользователь, и относительная форма с ведущим дефисом (`-product`)
+# разбиралась бы как опция. `cd --` — конец опций, CDPATH очищен, `pwd -P` —
+# физический путь. Дальше корень продукта абсолютен, и все его потребители
+# (профиль, lock, контракт, зоны, git -C) получают одно и то же значение.
+repo="$(arch187_abs_dir "$repo")" || {
   printf 'NOT_IMPLEMENTED: корень проекта не найден: %s\n' "$repo" >&2
   exit 2
 }
