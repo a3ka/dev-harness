@@ -47,14 +47,12 @@ SEED_OVERRIDE = 'compose.seed.yml'
 # И12: ключи приватного файла почты оператора (рабочий канал provider).
 EMAIL_ENV_KEYS = ('AUTH_EMAIL_CHANNEL', 'BREVO_API_KEY', 'BREVO_SENDER_EMAIL',
                   'BREVO_SENDER_NAME', 'BREVO_REPLY_TO')
-# И12: разбор приватного файла почты — стандартным парсером Node
-# (util.parseEnv), тем же, что читает compose env_file: последнее значение
-# ключа побеждает, кавычки и комментарии сохраняют семантику значения.
-# Файл приходит в stdin — значения в argv/вывод не попадают.
-DOTENV_READER = ("const {parseEnv} = require('node:util');"
-                 "const {readFileSync} = require('node:fs');"
-                 "process.stdout.write("
-                 "JSON.stringify(parseEnv(readFileSync(0, 'utf8'))));")
+# И12: канон разрешения конфигурации — тот же Compose, что поднимает
+# кандидат: `docker compose ... config --format json` отдаёт эффективные
+# значения сервиса api (оба env_file кандидата, приоритет environment).
+# Второй разбор dotenv (util.parseEnv) НЕ используется: его семантика
+# интерполяции отличается от семантики Compose, и он принимает непустым
+# значение, которое Compose увидит пустым.
 # Слоты портов кандидата: слот выводится из пары SHA, диапазоны — свои,
 # порты станции (файл параметров оператора) в них не попадают. Пространство
 # слотов — 20000 на диапазон: разные пары SHA МОГУТ делить один слот. Захват
@@ -350,8 +348,12 @@ def stage(deploy, target, image):
     rendered.write_text(render(COMPOSE_SOURCE.read_text(), values))
     caddy = Path(values['CADDY_CONFIG'])
     caddy.write_text(render(CADDY_SOURCE.read_text(), values))
-    run(['docker', 'compose', '--project-name', values['PROJECT'],
-         '--file', str(rendered), 'up', '--detach'], 'STAGE_FAILED', timeout=1800)
+    command = ['docker', 'compose', '--project-name', values['PROJECT'],
+               '--file', str(rendered)]
+    # И12: рабочий канал provider проверяется тем же Compose и в том же
+    # контексте, что и подъём контура, — до первого внешнего up.
+    check_email_env(deploy, command)
+    run(command + ['up', '--detach'], 'STAGE_FAILED', timeout=1800)
 
 
 def check_prerequisites(deploy):
@@ -360,43 +362,16 @@ def check_prerequisites(deploy):
     (И11). Без них нет ни рабочей почты, ни постоянной внешней ссылки —
     NEEDS_ENV, а не «выполненное обязательство».
     """
-    check_email_env(deploy)
+    check_email_file(deploy)
     check_tunnel(deploy)
 
 
-def read_dotenv(data):
-    """Эффективные значения dotenv — стандартным парсером Node (util.parseEnv).
-
-    Последнее значение ключа побеждает (как у compose env_file), кавычки и
-    комментарии сохраняют семантику значения: `provider` и ` provider` — разные
-    значения, `"provider"` — provider. Файл приходит байтами в stdin, разбор —
-    в UTF-8 без зависимости от локали станции. Разбор не удался — NEEDS_ENV:
-    эффективное значение канала неизвестно, а «выполненное обязательство» не
-    выдаётся.
-    """
-    try:
-        result = subprocess.run(['node', '-e', DOTENV_READER], input=data,
-                                capture_output=True, timeout=30)
-    except (OSError, subprocess.SubprocessError) as error:
-        raise NeedsEnv('нет стандартного разбора dotenv (node)') from error
-    if result.returncode:
-        raise NeedsEnv('файл почты не разбирается')
-    try:
-        values = json.loads(result.stdout.decode('utf-8'))
-    except (ValueError, UnicodeDecodeError) as error:
-        raise NeedsEnv('файл почты не разбирается') from error
-    return values if isinstance(values, dict) else {}
-
-
-def check_email_env(deploy):
+def check_email_file(deploy):
     """И12: приватный файл почты оператора — второй env_file кандидата.
 
-    Файл обязан быть приватным (0600) и содержать ключи рабочего канала
-    provider; значения в дерево/argv/вывод не попадают — compose получает
-    только путь. Проверяются ПОСЛЕДНИЕ эффективные значения файла (как их
-    понимает стандартный разбор dotenv): все пять ключей непустые и канал
-    ровно `provider`. Отсутствие файла, ключей или иное значение канала —
-    NEEDS_ENV: измерять нечем, а «выполненное обязательство» не выдаётся.
+    Файл обязан существовать и быть приватным (0600): Compose получает только
+    путь, значения в дерево/argv/вывод не попадают. Файла нет или он доступен
+    не только владельцу — NEEDS_ENV: рабочего канала provider нет.
     """
     path = deploy.get('emailEnvFile', '')
     if not path:
@@ -407,13 +382,48 @@ def check_email_env(deploy):
         raise NeedsEnv('нет приватного файла почты') from error
     if mode & 0o077:
         raise NeedsEnv('файл почты доступен не только владельцу')
+
+
+def check_email_env(deploy, command):
+    """И12: рабочий канал provider — эффективные значения того же Compose,
+    что поднимает кандидат.
+
+    Значения разрешает сам Compose: `docker compose ... config --format json`
+    отдаёт эффективное окружение сервиса api — оба env_file кандидата
+    (второй — приватный файл оператора), приоритет `environment` и та же
+    интерполяция, что при `up`. Контекст тот же: тот же план, то же окружение
+    процесса, тот же project-directory, тот же порядок env_file. Второй разбор
+    dotenv не нужен и неверен: он принимает непустым значение, которое Compose
+    увидит пустым.
+
+    Требование: `AUTH_EMAIL_CHANNEL` РОВНО `provider`, остальные четыре ключа
+    канала — непустые строки. Отказ CLI, неразбираемый или неверный ответ,
+    пустое или нестроковое значение — NEEDS_ENV (rc 2) ДО первого внешнего
+    stage/up: «выполненное обязательство» не выдаётся. Вывод CLI остаётся в
+    памяти и наружу не выводится; значения файла в дерево/argv/журнал не
+    попадают — Compose получает только путь.
+
+    Станция, не объявившая приватный файл почты, рабочего канала provider не
+    имеет: грамматика файла параметров требует `emailEnvFile`, а предпосылки
+    оператора (check_email_file) отвергают такой станции ДО stage — здесь
+    канал проверять нечего.
+    """
+    if not deploy.get('emailEnvFile', ''):
+        return
     try:
-        data = Path(path).read_bytes()
-    except OSError as error:
-        raise NeedsEnv('файл почты не читается') from error
-    values = read_dotenv(data)
-    missing = [name for name in EMAIL_ENV_KEYS if not values.get(name)]
-    if missing:
+        result = subprocess.run(command + ['config', '--format', 'json'],
+                                capture_output=True, text=True, check=True,
+                                timeout=120)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise NeedsEnv('Compose не разрешил конфигурацию кандидата') from error
+    try:
+        values = json.loads(result.stdout)['services']['api']['environment']
+    except (ValueError, KeyError, TypeError) as error:
+        raise NeedsEnv('Compose не вернул конфигурацию кандидата') from error
+    if not isinstance(values, dict):
+        raise NeedsEnv('Compose не вернул конфигурацию кандидата')
+    if any(not isinstance(values.get(key), str) or not values[key]
+           for key in EMAIL_ENV_KEYS):
         raise NeedsEnv('в файле почты нет ключей канала provider')
     if values['AUTH_EMAIL_CHANNEL'] != 'provider':
         raise NeedsEnv('в файле почты канал почты не provider')
@@ -574,12 +584,25 @@ def seed_robot(deploy, config, target):
     стёрт пересозданием — подтверждение доказывает публичный вход. Пароль —
     только из secretFile (0600). Никаких вставок sessions, никакой mocked auth
     и никакой новой auth-ветви: только публичные маршруты продукта.
+
+    И10 (область восстановления): зона, где synthetic мог стать активен,
+    охватывает всю посевную часть — включая частично удавшийся переключатель
+    и исключение сразу после него. Возврат provider (канал → готовность →
+    перечитывание) обязателен при ЛЮБОМ исключении этой части, один раз, без
+    повторов. После любого отказа browser и публикация не идут.
+
+    Приоритет результата: успех посева и успех восстановления — успех; отказ
+    посева при успешном восстановлении — тот же отказ (тип, причина и
+    traceback сохраняются); успех посева при отказе восстановления — отказ
+    восстановления; отказ посева и отказ восстановления — ИСХОДНЫЙ отказ
+    первично (тип/rc/причина сохраняются), вторичный отказ отмечается
+    закрытой диагностикой operator'а и первичный отказ не подменяет.
     """
     values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
     email = config['email']
     password = read_secret(config['secretFile'])
     origin = candidate_url(values, 'apiUrl')
-    failure = None
+    primary = None
     try:
         seed_channel(values, 'synthetic')
         wait_ready(values)
@@ -608,17 +631,23 @@ def seed_robot(deploy, config, target):
                 raise PhaseFailed('LOGIN_FAILED')
         else:
             raise PhaseFailed('LOGIN_FAILED')
-    except PhaseFailed as error:
-        failure = error.reason
-    # Рабочий provider-канал возвращается и при отказе посева.
-    try:
-        seed_channel(values, 'provider')
-        wait_ready(values)
-        reload_candidate(values, 'LOGIN_FAILED')
-    except PhaseFailed as error:
-        failure = failure or error.reason
-    if failure:
-        raise PhaseFailed(failure)
+    except BaseException as error:
+        # Первичная причина сохраняется целиком (тип/причина/traceback):
+        # NeedsEnv остаётся NeedsEnv, PhaseFailed('LOGIN_FAILED') — им же.
+        primary = error
+        raise
+    finally:
+        # Рабочий provider-канал возвращается при любом отказе посева.
+        try:
+            seed_channel(values, 'provider')
+            wait_ready(values)
+            reload_candidate(values, 'LOGIN_FAILED')
+        except BaseException:
+            if primary is None:
+                # Посев удался, восстановление — нет: отказ восстановления.
+                raise
+            # Первичный отказ первичен; вторичный отмечается закрыто.
+            note('SEED_PROVIDER_RESTORE_FAILED')
 
 
 def browser(deploy, config, mode, target):
