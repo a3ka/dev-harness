@@ -127,7 +127,7 @@ _select_round_verdict() {
   local version number declared call denominator phase_version explicit legacy plain
   local _fpat _fvg _fng _fdef _fmode _freject _rpat
   local day name_day field kind token rest
-  local count=0 best=0 seen=' ' dated='' prior_key prior_day
+  local count=0 best=0 seen=' ' dated='' prior_key prior_day _cb_over _cb_blob _cb_b _cb_c _cb_rest
 
   _rv_file='' _rv_cid='' _rv_first=''
 
@@ -187,6 +187,20 @@ _select_round_verdict() {
       || die "done: VERDICT_ROUND_READ: $role: $f"
     text="${text//$'\r'/}"
     call='' denominator='' day='' phase_version='' name_day=''
+    # ХОТФИКС stable/30 (R-0843, Complior-back 235 adversary impl-6): запись
+    # реестра config/done_call_blobs.tsv по ТОЧНОМУ blob носителя на HEAD задаёт
+    # номер вызова и перекрывает ВСЕ объявления «вызов=» его СУД-строк (судья
+    # написал два: «общий вызов=06, вызов=1»). Контент-адрес: правка текста
+    # меняет blob, запись перестаёт совпадать. Нет записи — прежний разбор.
+    _cb_over=''
+    if [ -n "$_call_blobs" ]; then
+      _cb_blob="$(git -C "$ROOT" rev-parse "HEAD:$f" 2>/dev/null)" || _cb_blob=''
+      if [ -n "$_cb_blob" ]; then
+        while IFS=$'\t' read -r _cb_b _cb_c _cb_rest; do
+          [ "$_cb_b" = "$_cb_blob" ] && { _cb_over="$_cb_c"; break; }
+        done <<< "$_call_blobs"
+      fi
+    fi
     if [[ "$name" =~ -([0-9]{4}-[0-9]{2}-[0-9]{2})(-|\.md$) ]]; then
       name_day="${BASH_REMATCH[1]}"
     fi
@@ -225,6 +239,10 @@ _select_round_verdict() {
             # повтор поля, дубли и выбор свежего судят прежние проверки ниже.
             token="${token#SANKCIJA }"
             token="${token%% *}"
+            if [ -n "$_cb_over" ]; then
+              call="$_cb_over" denominator=''
+              continue
+            fi
             [ -z "$call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
             # ХОТФИКС stable/16 (R-0843): историческая нечисловая метка вызова
             # снимается ТОЛЬКО записью реестра config/done_call_blobs.tsv по
