@@ -1,4 +1,4 @@
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2654458a6/m/fixtures/workshop_project/stend_avto_254/compose_email_cases.py
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/compose_email_cases.py
 STDOUT:
 COMPOSE_CANON email-compose-unset-braced PROJECT_DIRECTORY False GREEN True
 COMPOSE_CANON email-compose-unset-braced PROJECT_DIRECTORY True GREEN True

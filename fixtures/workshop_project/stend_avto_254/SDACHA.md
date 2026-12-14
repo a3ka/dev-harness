@@ -1,6 +1,6 @@
-# СДАЧА 254 v3 — целевая приёмка после ремонта по Arbiter254c
+# СДАЧА 254 v3 — измерение после ремонта по Arbiter254c
 
-Контракт frozen/contracts/254/3 (4dcfaeaf1) и production не меняются. Основание — Adversary254y/2 на OBJECT 99bb3dacb87362f148b6b279e7dd627c952611da и решение Arbiter254c: И12 — канонический Compose config; И10 — cleanup с сохранением первичного исключения. Машинные двери ниже описывают состояние ПОСЛЕ production-ремонта, не нынешний accept. Предремонтные измерения находятся в evidence-independent.txt, evidence-arbitration-red.txt и evidence-compose-canon.txt; прежние evidence.txt/evidence-sdacha.txt остаются историческими и требуют регенерации после реализации. Live с config, enable и новое принятие риска не выполняются.
+Контракт frozen/contracts/254/3 (4dcfaeaf1) не меняется. Production-ремонт implementer на 1db31c7668e45ab44ed38233d0ea196e3ae49886 закрывает И12 каноническим Compose config и И10 cleanup с сохранением первичного исключения. Эта пачка меняет только лист и штатно сгенерированные evidence семьи; полное измерение после ремонта — evidence.txt/evidence-sdacha.txt, независимый канон — evidence-compose-canon.txt. Историческая краснота до ремонта сохранена в evidence-arbitration-red.txt; evidence-independent.txt сохраняет прежний независимый контроль. Это не accept/done: live с config, enable и новое принятие риска не выполняются.
 
 ## Двери
 
@@ -65,7 +65,9 @@
 
 `verify.py --compose-canon` → rc0 генератора, настоящий Docker Compose v2.39.1: `COMPOSE_CANON_CELLS 30 FAILURES 0`; evidence-compose-canon.txt содержит отдельный результат каждой канонической записи, включая env_file chain и environment-priority. Синтетический --model/--stabs не требует Docker. Реальные up, Docker daemon, PG, Chromium, Brevo и --live с config не запускались.
 
-Целевое состояние ПОСЛЕ implementer: `B --repo .` → rc0 `CELLS 111 FAILURES 0`, каждая production-клетка GREEN; штатный `verify.py` → rc0 `AUTHOR_CHECK_FAILURES 0`; затем `verify.py --sdacha` → rc0 и свежий evidence-sdacha.txt. Обязательные LiveWithoutEnv rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT и остальные scoped-двери сохранены. Эти полные команды сейчас ожидаемо красны из-за И12/И10 и не выдаются за пройденные. evidence.txt/evidence-sdacha.txt прежней пачки с 78 клетками — исторические, не доказательство текущей или будущей реализации; их перегенерирует отдельный production-after шаг.
+На production 1db31c766 `B --repo .` → rc0 `CELLS 111 FAILURES 0`; полный `verify.py` → rc0 `AUTHOR_CHECK_FAILURES 0`, `EXACT_RED [] EXPECTED []`, `MISSING_GREEN []`. Сырые stdout/stderr/rc каждой двери перегенерированы в evidence.txt, а `verify.py --sdacha` штатно генерирует evidence-sdacha.txt. Обязательная LiveWithoutEnv внутри полного прогона сохраняет rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT. Отдельно выполнены B --installation/--model/--stabs/--catalog/--sintaksis, context.py и environment_cases.py --repo . — каждый rc0; числа 111/44/19 согласованы с каталогом и исполнением.
+
+Полный verify.py проверяет нынешний ROOT и перезаписывает evidence.txt; историческое «до» он автоматически не воспроизводит. evidence-arbitration-red.txt оставлен побайтно прежним. Для воспроизведения новых красных клеток на прежнем production: выгрузить `git archive 99bb3dacb87362f148b6b279e7dd627c952611da | tar -x -C "$BEFORE"` в отдельный пустой системный mktemp-каталог, затем из нынешней копии выполнить `bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo "$BEFORE" --case email-compose-unset-braced` (аналогично email-compose-unset-bare и robot-cleanup-needs-env) → ожидается rc1/CELL … RED; robot-seed-fresh и robot-seed-repeat-cooldown на том же снимке → ожидается rc0/CELL … GREEN. Это рецепт повтора сохранённого доремонтного evidence, не новый прогон этой пачки; текущее зелёное измерение его не заменяет. Исходный BASE=c73fb069 без механизма по-прежнему воспроизводится тем же --repo на его git archive → ожидается rc1 RED: SUBJECT_MISSING.
 
 ## Живой шов
 
@@ -111,7 +113,7 @@ promotion_failure_test.cjs выполняет настоящий measure/main п
 
 Эти строки учитывают границы проверки, не создают новых исключений frozen. Принятая граница И3 не расширяется на И10.
 
-НЕ ЗАЩИЩАЕТ: нынешний Node-предполёт закрыто отказывает UTF-8 BOM, который Compose принимает; ловец=reviewer, architect/CI. BOM-клетка уже добавлена: реальный Compose и модель зелены, нынешний production красен; после production-ремонта и зелени клетки этот устаревший остаток совместимости снимается.
+UTF-8 BOM: устаревший остаток Node-предполёта снят после перехода production на Compose; email-compose-bom GREEN в полном --repo измерении и каноническом Compose-контроле.
 
 НЕ ЗАЩИЩАЕТ: прежняя статическая robot-seed-structure не различает удаление mode-проверки secretFile; И5/И10 о приватности сохраняются. К-08; ловец=reviewer, architect/CI — адресное усиление отдельной клетки.
 
@@ -131,7 +133,7 @@ promotion_failure_test.cjs выполняет настоящий measure/main п
 
 ## Рефлексия процесса
 
-Для общего NABLIUDENIA_ARCHITECT.md на main (без А-номера/коммита журнала в wip): стандартный парсер не является каноном чужой семантики — Node util.parseEnv дал ложную зелень для Compose ${VAR}/$VAR; finally без проверки приоритета исключений способен заменить первичную причину. Источник=Adversary254y/2 и Arbiter254c на 99bb3dacb, цена=исправительная пачка 254, класс=конструкция приёмки. Закрыто в барьере внешними литеральными ожиданиями плюс адресным сравнением с настоящим Compose и наблюдением identity/traceback/rc primary при cleanup; production-ремонт и независимый repair-суд остаются обязанностью orchestrator/implementer.
+Для общего NABLIUDENIA_ARCHITECT.md на main (без А-номера/коммита журнала в wip): стандартный парсер не является каноном чужой семантики — Node util.parseEnv дал ложную зелень для Compose ${VAR}/$VAR; finally без проверки приоритета исключений способен заменить первичную причину. Источник=Adversary254y/2 и Arbiter254c на 99bb3dacb, цена=исправительная пачка 254, класс=конструкция приёмки. Закрыто внешними литеральными ожиданиями, адресным сравнением с настоящим Compose и наблюдением identity/traceback/rc primary при cleanup; production-ремонт измерен на 1db31c766. Независимый repair-суд остаётся обязанностью orchestrator.
 
-Системный TMPDIR вне /home/harness сохраняет изоляцию installation-прогонов. Полные production-after evidence не перезаписываются искусственной зеленью модели; для независимых/доремонтных/реальных config-проб генератор пишет отдельные файлы с сырыми rc. Общий журнал здесь не меняется: его запись возможна только на main.
+Системный TMPDIR вне /home/harness сохраняет изоляцию installation-прогонов. Production-after evidence получен полным прогоном настоящего production, не искусственной зеленью модели; доремонтный evidence хранится отдельно и не перезаписывается зелёным запуском --arbitration-red. Остаток процесса: генератор полного evidence не снимает историческое «до» автоматически — повтор привязан к commit-снимку выше. Общий журнал здесь не меняется: его запись возможна только на main.
 
