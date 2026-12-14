@@ -42,4 +42,9 @@ if (process.argv[2] === '--catalog') {
   }
   console.log('LIVE_ORACLE_STABS', Object.keys(cases).length, 'ZHIVYH', failures);
 }
+const controls = require('node:child_process').spawnSync(process.execPath,
+  [require('node:path').join(__dirname, 'promotion_failure_test.cjs'), ...process.argv.slice(2)], {encoding:'utf8'});
+process.stdout.write(controls.stdout || '');
+process.stderr.write(controls.stderr || '');
+failures += controls.status !== 0;
 process.exitCode = failures ? 1 : 0;

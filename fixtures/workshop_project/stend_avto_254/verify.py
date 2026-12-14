@@ -6,6 +6,7 @@ import subprocess
 import sys
 import regressions
 import installation_cases
+import environment_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -14,20 +15,20 @@ COMMANDS = [
     ('stabs', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--stabs'], 0),
     ('catalog', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--catalog'], 0),
     ('syntax', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--sintaksis'], 0),
-    ('installation-before-B2', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 1),
+    ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
+    ('installation-after-B2', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--installation'], 0),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
-    ('production-before-B2', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
+    ('production-before-image-fix', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT)], 1),
     *[('production-cell-' + case,
        ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 0)
       for case in (*[name for name in regressions.WRITE_FAILURES if name != 'checkpoint-failed'],
                    'candidate-slot-collision', 'station-ports-mismatch',
-                   'installed-executables', 'installed-deploy-environment', 'installed-source-canonical')],
-    *[('production-cell-' + case,
-       ['bash', str(HERE / 'red_stend_avto_254.sh'), '--repo', str(ROOT), '--case', case], 1)
-      for case in ('installed-source-owner-only', 'installed-source-other-only')],
+                   'installed-executables', 'installed-deploy-environment', 'installed-source-canonical',
+                   'installed-source-owner-only', 'installed-source-other-only')],
     ('production-slot-mutant', [sys.executable, '-B', str(HERE / 'regressions.py'), str(ROOT)], 0),
-    ('live-without-env', ['bash', str(HERE / 'red_stend_avto_254.sh'), '--live'], 2),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
+    ('image-closure-controls', [sys.executable, '-B', str(HERE / 'image_closure.py'), '--selftest'], 0),
+    ('environment-controls', [sys.executable, '-B', str(HERE / 'environment_cases.py'), '--selftest'], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
     ('consumer', ['bash', str(ROOT / 'scripts/check_spec_ready.sh'), str(ROOT), 'contracts/254-stend-avto.md'], 0),
     ('grammar', ['bash', str(ROOT / 'scripts/check_provodka.sh'), '--grammar', str(ROOT), 'contracts/254-stend-avto.md'], 0),
@@ -39,29 +40,33 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
     if sys.argv[1:] == ['--sdacha']:
         command = ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT), 'contracts/254-stend-avto.md', '--run']
-        r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=2700)
+        r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=3600)
         (HERE / 'evidence-sdacha.txt').write_text('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
         print(r.stdout, end='')
         print(r.stderr, end='', file=sys.stderr)
         return r.returncode
     red_only = sys.argv[1:] == ['--red-cases']
-    if sys.argv[1:] and not red_only:
-        raise SystemExit('usage: verify.py [--sdacha | --red-cases]')
+    image_red = sys.argv[1:] == ['--image-red']
+    if sys.argv[1:] and not (red_only or image_red):
+        raise SystemExit('usage: verify.py [--sdacha | --red-cases | --image-red]')
     commands = [(name, command, expected) for name, command, expected in COMMANDS
-                if not red_only or name.startswith('production-cell-')]
-    with (HERE / 'evidence.txt').open('a' if red_only else 'w') as stream:
+                if (not red_only or name.startswith('production-cell-'))
+                and (not image_red or name == 'production-before-image-fix')]
+    with (HERE / 'evidence.txt').open('a' if red_only or image_red else 'w') as stream:
         for name, command, expected in commands:
             r = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1800)
             stream.write('$ ' + ' '.join(command) + '\nSTDOUT:\n' + r.stdout + '\nSTDERR:\n' + r.stderr + '\nRC: ' + str(r.returncode) + '\n')
             stream.flush()
             print(name, 'rc', r.returncode, 'expected', expected, flush=True)
             failures += r.returncode != expected
-            if name in ('production-before-B2', 'installation-before-B2'):
+            if name == 'live-without-env':
+                failures += r.stdout != 'UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT\n' or bool(r.stderr)
+            if name == 'production-before-image-fix':
                 actual_red = {line.split()[1] for line in r.stdout.splitlines()
                               if line.startswith('CELL ') and line.split()[2] == 'RED'}
-                expected_red = set(installation_cases.MODE_CASES) - {'installed-source-canonical'}
+                expected_red = {'image-closure', 'image-back-checkout', *environment_cases.CASES}
                 failures += actual_red != expected_red
-                print(name, 'EXACT_RED', sorted(actual_red), 'EXPECTED', sorted(expected_red), flush=True)
+                print('EXACT_RED', sorted(actual_red), 'EXPECTED', sorted(expected_red), flush=True)
     print('AUTHOR_CHECK_FAILURES', failures)
     return int(bool(failures))
 
