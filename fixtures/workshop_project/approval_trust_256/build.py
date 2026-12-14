@@ -14,6 +14,8 @@ PREPARE = '''  local trust="" root pin
     root="${ARCHITECTURE_ROOT:-}"
     [ -n "$root" ] || root="$(jq -r '.clone // empty' "$repo/architecture.lock.json")"
     pin="$(arch187_pin "$repo")"
+    # root сохраняет смысл относительно cwd двери, не каталога git -C fetch.
+    root="$(cd "$root" && pwd -P)" || return 2
     trust="$ARCH187_MODEL_DIR/.approval-trust.json"
     # Частный Git-мир нужен и channel, и историческому anchor approvals.js.
     # Единственный protectedRef — точный pin, не изменяемый origin/main донора.
@@ -44,6 +46,7 @@ LINKS = {
     'collapse-rc2': ('check-unavailable', 'pinned'),
     'gate-ignored': ('gate-not-pass', 'pinned'),
     'always-trust': ('legacy', 'pinned'),
+    'trust-fetch-relative-root': ('relative-root', 'pinned'),
 }
 
 
@@ -82,6 +85,8 @@ def model(mutation=''):
         text = text.replace('[ -n "$gate" ] && [ "$gate" != "PASS" ]', '[ "$gate" = "IMPOSSIBLE" ]')
     elif mutation == 'always-trust':
         prepare += '  trust_args=(--approval-trust "${trust:-$repo/approval-trust.json}")\n'
+    elif mutation == 'trust-fetch-relative-root':
+        prepare = prepare.replace('    root="$(cd "$root" && pwd -P)" || return 2\n', '')
     elif mutation:
         raise ValueError(mutation)
     return text.replace(CALL, prepare + call)

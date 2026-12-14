@@ -60,6 +60,8 @@ def main():
     parser.add_argument('--check-235', action='store_true')
     parser.add_argument('--counts', action='store_true')
     parser.add_argument('--pinned', type=Path)
+    parser.add_argument('--independent', action='store_true',
+                        help='Regenerate only production-independent evidence before its repair')
     args = parser.parse_args()
     if args.check_235:
         return overlap235()
@@ -72,7 +74,7 @@ def main():
                'TMPDIR': os.environ.get('TMPDIR') or '/tmp/dev-harness-verify/arch256/t',
                'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1',
                'VALIDATE_STD_SHELLCHECK': os.environ['VALIDATE_STD_SHELLCHECK'],
-               'SDACHA_TIMEOUT_SEK': '1500', 'SDACHA_BUDZHET_SEK': '3000'}
+               'SDACHA_TIMEOUT_SEK': '1800', 'SDACHA_BUDZHET_SEK': '2700'}
         commands = [('context', ['python3', '-B', str(HERE / 'context.py')], 0),
                     *[(mode, ['bash', RUNNER, '--' + mode], 0)
                       for mode in ('catalog', 'sintaksis', 'model', 'stabs')],
@@ -87,6 +89,9 @@ def main():
         if args.pinned:
             commands.append(('real-pin', ['bash', RUNNER, '--pinned', str(args.pinned.resolve())], 0))
         commands.append(('sdacha', ['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0))
+        if args.independent:
+            commands = [row for row in commands
+                        if row[0] in {'context', 'catalog', 'sintaksis', 'model', 'stabs'}]
         evidence, failed = [], []
         for name, command, expected in commands:
             try:
