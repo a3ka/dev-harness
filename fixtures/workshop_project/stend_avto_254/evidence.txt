@@ -1,4 +1,4 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -145,12 +145,45 @@ CELL robot-seed-repeat-cooldown GREEN
 CELL robot-seed-repeat-unconfirmed GREEN
 CELL robot-seed-fresh GREEN
 CELL robot-seed-send-failed GREEN
-CELLS 78 FAILURES 0
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELLS 111 FAILURES 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -297,7 +330,40 @@ CELL robot-seed-repeat-cooldown GREEN
 CELL robot-seed-repeat-unconfirmed GREEN
 CELL robot-seed-fresh GREEN
 CELL robot-seed-send-failed GREEN
-CELLS 78 FAILURES 0
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELLS 111 FAILURES 0
 STAB always-build CASE skip NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,PREVIEW_CHANGED,FAILED_PREVIEW_BYTES,SIDE_EFFECT_WITHOUT_TARGET NEIGHBOR_ERRORS 
 STAB ignore-mob CASE mob NAMED_RED True HONEST_NEIGHBOR True ERRORS RESULT_MISMATCH,PHASE_ORDER_OR_COUNT,ACTIVE_CHECKPOINT,PUBLICATION_BINDING,PUBLICATION_LINKS,PUBLISHED_BEFORE_MEASUREMENT,BACKLOG_JOURNAL,ATTEMPT_MISSING_OR_FORMAT NEIGHBOR_ERRORS 
 STAB each-merge-build CASE backlog NAMED_RED True HONEST_NEIGHBOR True ERRORS PHASE_ORDER_OR_COUNT NEIGHBOR_ERRORS 
@@ -490,17 +556,70 @@ AUTH_CONTROL robot-seed-repeat-cooldown GREEN True
 AUTH_CONTROL robot-seed-repeat-unconfirmed GREEN True 
 AUTH_CONTROL robot-seed-fresh GREEN True 
 AUTH_CONTROL robot-seed-send-failed GREEN True 
-AUTH_STAB email-presence-only CASE email-channel-synthetic NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
-AUTH_STAB email-first-value-wins CASE email-channel-duplicate NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
-AUTH_STAB email-strip-channel CASE email-channel-space NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_CONTROL email-compose-unset-braced GREEN True 
+AUTH_CONTROL email-compose-unset-bare GREEN True 
+AUTH_CONTROL email-compose-cli-missing GREEN True 
+AUTH_CONTROL email-compose-cli-failed GREEN True 
+AUTH_CONTROL email-compose-invalid-json GREEN True 
+AUTH_CONTROL email-compose-invalid-shape GREEN True 
+AUTH_CONTROL email-compose-nonstring GREEN True 
+AUTH_CONTROL email-compose-missing-key GREEN True 
+AUTH_CONTROL email-compose-resolved GREEN True 
+AUTH_CONTROL email-compose-envfile-chain GREEN True 
+AUTH_CONTROL email-compose-literal-quoted GREEN True 
+AUTH_CONTROL email-compose-literal-escaped GREEN True 
+AUTH_CONTROL email-compose-literal-dollar GREEN True 
+AUTH_CONTROL email-compose-sender-dollar GREEN True 
+AUTH_CONTROL email-compose-bom GREEN True 
+AUTH_CONTROL email-compose-private-capture GREEN True 
+AUTH_CONTROL email-compose-auth-email-channel-empty GREEN True 
+AUTH_CONTROL email-compose-auth-email-channel-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-api-key-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-api-key-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-email-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-email-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-name-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-sender-name-nonstring GREEN True 
+AUTH_CONTROL email-compose-brevo-reply-to-empty GREEN True 
+AUTH_CONTROL email-compose-brevo-reply-to-nonstring GREEN True 
+AUTH_CONTROL robot-cleanup-needs-env GREEN True 
+AUTH_CONTROL robot-cleanup-phase-failed GREEN True 
+AUTH_CONTROL robot-cleanup-unexpected GREEN True 
+AUTH_CONTROL robot-cleanup-success-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-needs-env-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-phase-restore-failed GREEN True 
+AUTH_CONTROL robot-cleanup-partial-switch GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-channel-provider GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-compose-resolved GREEN True 
+AUTH_EQUIVALENT envfile-mapping email-compose-envfile-chain GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-channel-provider GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-compose-resolved GREEN True 
+AUTH_EQUIVALENT explicit-project-directory email-compose-envfile-chain GREEN True 
+AUTH_STAB email-presence-only CASE email-channel-synthetic NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-first-value-wins CASE email-channel-duplicate NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-strip-channel CASE email-channel-space NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
 AUTH_STAB seed-cooldown-sink-required CASE robot-seed-repeat-cooldown NAMED_RED True HONEST_NEIGHBOR True SEED_CONFIRMED_REPEAT_FAILED,SEED_REPEAT_SIGNIN_NOT_REACHED
 AUTH_STAB seed-cooldown-unchecked CASE robot-seed-repeat-unconfirmed NAMED_RED True HONEST_NEIGHBOR True SEED_UNCONFIRMED_ACCEPTED
-AUTH_STABS 5 ZHIVYH 0
+AUTH_STAB email-old-node-parser CASE email-compose-unset-braced NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-config-skipped CASE email-compose-unset-bare NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH,PROVIDER_NEEDS_ENV_REQUIRED,COMPOSE_CONFIG_NOT_OBSERVED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-blanket-dollar CASE email-compose-literal-quoted NAMED_RED True HONEST_NEIGHBOR True PROVIDER_ACCEPTANCE_EXPECTED,PROVIDER_STAGE_NOT_REACHED
+AUTH_STAB email-config-secret-copy CASE email-compose-private-capture NAMED_RED True HONEST_NEIGHBOR True EMAIL_CONFIG_SECRET_DISCLOSED
+AUTH_STAB seed-narrow-catch CASE robot-cleanup-needs-env NAMED_RED True HONEST_NEIGHBOR True SEED_CLEANUP_NOT_ATTEMPTED,SEED_CLEANUP_NOT_READY_RELOADED
+AUTH_STAB seed-restore-skipped CASE robot-cleanup-partial-switch NAMED_RED True HONEST_NEIGHBOR True SEED_CLEANUP_NOT_ATTEMPTED,SEED_CLEANUP_NOT_READY_RELOADED
+AUTH_STAB seed-primary-masked CASE robot-cleanup-phase-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_PRIMARY_EXCEPTION_REPLACED,SEED_PRIMARY_RC_REASON_REPLACED,SEED_SECONDARY_DIAGNOSTIC_MISSING
+AUTH_STAB email-key-type-unchecked CASE email-compose-nonstring NAMED_RED True HONEST_NEIGHBOR True PROVIDER_NEEDS_ENV_REQUIRED,EMAIL_REFUSAL_AFTER_STAGE_EFFECT
+AUTH_STAB email-up-envfile-reordered CASE email-compose-envfile-chain NAMED_RED True HONEST_NEIGHBOR True COMPOSE_ENVFILE_ORDER,COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB email-up-environment-changed CASE email-compose-resolved NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB email-up-project-directory-changed CASE email-channel-provider NAMED_RED True HONEST_NEIGHBOR True COMPOSE_CONFIG_UP_CONTEXT_MISMATCH
+AUTH_STAB seed-secondary-silent CASE robot-cleanup-needs-env-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_SECONDARY_DIAGNOSTIC_MISSING
+AUTH_STAB seed-restore-failure-swallowed CASE robot-cleanup-success-restore-failed NAMED_RED True HONEST_NEIGHBOR True SEED_BROWSER_AFTER_FAILURE,SEED_PRIMARY_EXCEPTION_REPLACED,SEED_PRIMARY_RC_REASON_REPLACED
+AUTH_STAB seed-traceback-replaced CASE robot-cleanup-needs-env NAMED_RED True HONEST_NEIGHBOR True SEED_PRIMARY_TRACEBACK_LOST
+AUTH_STABS 19 ZHIVYH 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
 STDOUT:
 CASE skip
 CASE back
@@ -580,6 +699,39 @@ CASE robot-seed-repeat-cooldown
 CASE robot-seed-repeat-unconfirmed
 CASE robot-seed-fresh
 CASE robot-seed-send-failed
+CASE email-compose-unset-braced
+CASE email-compose-unset-bare
+CASE email-compose-cli-missing
+CASE email-compose-cli-failed
+CASE email-compose-invalid-json
+CASE email-compose-invalid-shape
+CASE email-compose-nonstring
+CASE email-compose-missing-key
+CASE email-compose-resolved
+CASE email-compose-envfile-chain
+CASE email-compose-literal-quoted
+CASE email-compose-literal-escaped
+CASE email-compose-literal-dollar
+CASE email-compose-sender-dollar
+CASE email-compose-bom
+CASE email-compose-private-capture
+CASE email-compose-auth-email-channel-empty
+CASE email-compose-auth-email-channel-nonstring
+CASE email-compose-brevo-api-key-empty
+CASE email-compose-brevo-api-key-nonstring
+CASE email-compose-brevo-sender-email-empty
+CASE email-compose-brevo-sender-email-nonstring
+CASE email-compose-brevo-sender-name-empty
+CASE email-compose-brevo-sender-name-nonstring
+CASE email-compose-brevo-reply-to-empty
+CASE email-compose-brevo-reply-to-nonstring
+CASE robot-cleanup-needs-env
+CASE robot-cleanup-phase-failed
+CASE robot-cleanup-unexpected
+CASE robot-cleanup-success-restore-failed
+CASE robot-cleanup-needs-env-restore-failed
+CASE robot-cleanup-phase-restore-failed
+CASE robot-cleanup-partial-switch
 STAB always-build CASE skip NEIGHBOUR back
 STAB ignore-mob CASE mob NEIGHBOUR back
 STAB each-merge-build CASE backlog NEIGHBOUR back
@@ -624,7 +776,7 @@ STAB installed-adapter-no-exec CASE installed-executables NEIGHBOUR installed-de
 STAB installed-no-deploy-delivery CASE installed-deploy-environment NEIGHBOUR installed-executables
 STAB installed-exec-predicate-other CASE installed-source-owner-only NEIGHBOUR installed-source-canonical
 STAB installed-exec-predicate-other-nonexec CASE installed-source-other-only NEIGHBOUR installed-source-canonical
-CELLS 78 STABS 44
+CELLS 111 STABS 44
 IMAGE_STABS 2
 ENV_STAB missing-migrations CASE env-migrations NEIGHBOUR env-pg18
 ENV_STAB missing-migration-url CASE env-bootstrap NEIGHBOUR env-pg18
@@ -646,7 +798,21 @@ AUTH_STAB email-first-value-wins CASE email-channel-duplicate NEIGHBOUR email-ch
 AUTH_STAB email-strip-channel CASE email-channel-space NEIGHBOUR email-channel-spaced-provider
 AUTH_STAB seed-cooldown-sink-required CASE robot-seed-repeat-cooldown NEIGHBOUR robot-seed-fresh
 AUTH_STAB seed-cooldown-unchecked CASE robot-seed-repeat-unconfirmed NEIGHBOUR robot-seed-repeat-cooldown
-AUTH_STABS 5
+AUTH_STAB email-old-node-parser CASE email-compose-unset-braced NEIGHBOUR email-channel-provider
+AUTH_STAB email-config-skipped CASE email-compose-unset-bare NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-blanket-dollar CASE email-compose-literal-quoted NEIGHBOUR email-channel-provider
+AUTH_STAB email-config-secret-copy CASE email-compose-private-capture NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-narrow-catch CASE robot-cleanup-needs-env NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-restore-skipped CASE robot-cleanup-partial-switch NEIGHBOUR email-channel-provider
+AUTH_STAB seed-primary-masked CASE robot-cleanup-phase-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-key-type-unchecked CASE email-compose-nonstring NEIGHBOUR email-channel-provider
+AUTH_STAB email-up-envfile-reordered CASE email-compose-envfile-chain NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-up-environment-changed CASE email-compose-resolved NEIGHBOUR robot-seed-fresh
+AUTH_STAB email-up-project-directory-changed CASE email-channel-provider NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-secondary-silent CASE robot-cleanup-needs-env-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-restore-failure-swallowed CASE robot-cleanup-success-restore-failed NEIGHBOUR robot-seed-fresh
+AUTH_STAB seed-traceback-replaced CASE robot-cleanup-needs-env NEIGHBOUR robot-seed-fresh
+AUTH_STABS 19
 LIVE_ORACLE_STAB no-reconcile REASON RECONCILE_NOT_MEASURED NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB no-count REASON MEASUREMENT_MISSING NEIGHBOUR honest-reordered
 LIVE_ORACLE_STAB zero-publications REASON PUBLICATION_COUNT NEIGHBOUR honest-reordered
@@ -683,21 +849,21 @@ PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NEIGHBOUR 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
 STDOUT:
 SYNTAX 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
 STDOUT:
 UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT
 
 STDERR:
 
 RC: 2
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
 STDOUT:
 CELL installed-executables GREEN
 CELL installed-deploy-environment GREEN
@@ -769,7 +935,7 @@ INSTALL_FILES 18 CELLS 5 FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/context.py
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/context.py
 STDOUT:
 FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -790,7 +956,7 @@ DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac10
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -964,7 +1130,40 @@ CELL robot-seed-repeat-cooldown GREEN
 CELL robot-seed-repeat-unconfirmed GREEN
 CELL robot-seed-fresh GREEN
 CELL robot-seed-send-failed GREEN
-CELLS 78 FAILURES 0
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELLS 111 FAILURES 0
 
 STDERR:
 кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=36161 preview=56161
@@ -974,7 +1173,7 @@ STDERR:
 кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case promote-preview-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1016,7 +1215,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1058,7 +1257,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case post-promote-preview-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1100,7 +1299,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case post-promote-checkpoint-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-checkpoint-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1142,7 +1341,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case post-promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1184,7 +1383,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case candidate-slot-collision
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case candidate-slot-collision
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1226,7 +1425,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case station-ports-mismatch
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case station-ports-mismatch
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1268,7 +1467,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case installed-executables
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-executables
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1310,7 +1509,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case installed-deploy-environment
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-deploy-environment
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1352,7 +1551,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case installed-source-canonical
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-canonical
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1414,7 +1613,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case installed-source-owner-only
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-owner-only
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1476,7 +1675,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case installed-source-other-only
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-other-only
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1538,7 +1737,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1580,7 +1779,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-synthetic
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-synthetic
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1622,7 +1821,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1664,7 +1863,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-case
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-case
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1706,7 +1905,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-space
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-space
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1748,7 +1947,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-duplicate
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-duplicate
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1790,7 +1989,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-comment
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-comment
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1832,7 +2031,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-quoted-synthetic
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-quoted-synthetic
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1874,7 +2073,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-quoted-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-quoted-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1916,7 +2115,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-spaced-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-spaced-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1958,7 +2157,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-last-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-last-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2000,7 +2199,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case email-channel-missing-keys
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-missing-keys
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2042,7 +2241,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case robot-seed-repeat-cooldown
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-repeat-cooldown
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2084,7 +2283,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case robot-seed-repeat-unconfirmed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-repeat-unconfirmed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2126,7 +2325,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case robot-seed-fresh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-fresh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2168,7 +2367,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m --case robot-seed-send-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-send-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2210,7 +2409,1393 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/regressions.py /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-unset-braced
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-unset-braced GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-unset-bare
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-unset-bare GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-cli-missing
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-cli-missing GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-cli-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-cli-failed GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-invalid-json
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-invalid-json GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-invalid-shape
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-invalid-shape GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-missing-key
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-missing-key GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-resolved
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-resolved GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-envfile-chain
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-envfile-chain GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-quoted
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-literal-quoted GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-escaped
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-literal-escaped GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-dollar
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-literal-dollar GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-sender-dollar
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-sender-dollar GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-bom
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-bom GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-private-capture
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-private-capture GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-auth-email-channel-empty
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-auth-email-channel-empty GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-auth-email-channel-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-api-key-empty
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-api-key-empty GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-api-key-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-email-empty
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-sender-email-empty GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-email-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-name-empty
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-sender-name-empty GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-name-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-reply-to-empty
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-reply-to-empty GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-reply-to-nonstring
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-needs-env
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-needs-env GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-phase-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-phase-failed GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-unexpected
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-unexpected GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-success-restore-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-success-restore-failed GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-needs-env-restore-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-phase-restore-failed
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-phase-restore-failed GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-partial-switch
+STDOUT:
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL robot-cleanup-partial-switch GREEN
+CELLS 1 FAILURES 0
+
+STDERR:
+
+RC: 0
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/regressions.py /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m
 STDOUT:
 PRODUCTION_STAB adapter-no-slot-check CASE published-slot-collision HONEST_CONTROL True NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_SLOT_COLLISION_ACCEPTED,COMPOSE_BEFORE_SLOT_REFUSAL NEIGHBOR_ERRORS 
 
@@ -2220,7 +3805,7 @@ STDERR:
 кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_ceilings.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_ceilings.sh
 STDOUT:
 
 STDERR:
@@ -2230,7 +3815,7 @@ STDERR:
 потолки в порядке
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/image_closure.py --selftest
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/image_closure.py --selftest
 STDOUT:
 IMAGE_CELL mounted GREEN 
 IMAGE_CELL copied-neighbour GREEN 
@@ -2243,7 +3828,7 @@ IMAGE_CLOSURE_FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest
 STDOUT:
 ENV_CONTROL env-migrations GREEN True 
 ENV_CONTROL env-bootstrap GREEN True 
@@ -2288,7 +3873,7 @@ ENVIRONMENT_FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2515,20 +4100,20 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
 STDOUT:
 OK
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:

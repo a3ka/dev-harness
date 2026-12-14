@@ -1,6 +1,6 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m contracts/254-stend-avto.md --run
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md --run
 STDOUT:
-СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=6)
+СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=8)
 
 STDERR:
 
