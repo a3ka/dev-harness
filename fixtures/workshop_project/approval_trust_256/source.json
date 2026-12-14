@@ -61,6 +61,22 @@
       0,
       ""
     ],
+    "relative-root": [
+      0,
+      ""
+    ],
+    "relative-lock-clone": [
+      0,
+      ""
+    ],
+    "legacy-relative-root": [
+      0,
+      ""
+    ],
+    "legacy-relative-lock-clone": [
+      0,
+      ""
+    ],
     "empty-channel": [
       1,
       "ARCH_CHECK"
@@ -137,6 +153,10 @@
     ],
     "always-trust": [
       "legacy",
+      "pinned"
+    ],
+    "trust-fetch-relative-root": [
+      "relative-root",
       "pinned"
     ]
   },

@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --sintaksis · 0 · 0
 - Census · fixtures/workshop_project/approval_trust_256/context.py · 0 · 0
@@ -24,11 +24,11 @@
 - К-02 · чисто · вход: task-256-architect.md, R-0990; §Существующее и pin source.json; настоящая станционная проба --pinned записывается evidence real-pin · - · -
 - К-03 · чисто · вход: frozen 187/4 и 226 сохраняют смысл; 252 не меняется. Старый pin без channel остаётся с прежним ABI; новый с ошибкой channel не откатывается к нему · - · -
 - К-04 · чисто · вход: context.json/py — закреплённый census зон, production только implementer, CI только orchestrator; chk235-local использует канон 235 на нашем дереве · - · -
-- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py; временное Repo-before=1 явно ограничено до реализации · - · -
+- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py; Repo-after=0 соответствует этапу после реализации, историческая краснота приведена в §Воспроизведение · - · -
 - К-06 · чисто · вход: tool-input/check-unavailable и source-* требуют rc2 ARCH_NOT_EVALUATED; GIT_WORLD/синтаксический сбой не поимка стаба; нет источника BASE → NOT_IMPLEMENTED · - · -
 - К-07 · чисто · вход: полный --model на реальной двери/реальном channel, --pinned на реальном CLI №24, не подставная выдача PASS родителем · - · -
 - К-08 · чисто · вход: build.LINKS, --stabs NAMED_RED/HONEST_NEIGHBOR; все пары выполняются раздельно, повтор честного контроля обязателен · - · -
-- К-09 · чисто · вход: источник pin/HEAD/dirty worktree/ENV/clone-lock, legacy/channel-present, невалидные manifest/hash/ancestry и пустой канал; значения переименованы без смены отношений · - · -
+- К-09 · чисто · вход: источник pin/HEAD/dirty worktree/ENV/clone-lock, legacy/channel-present, невалидные manifest/hash/ancestry и пустой канал; relative-root/relative-lock-clone и оба legacy-соседа сравниваются с абсолютным root в том же Git-мире при TMPDIR иной глубины · - · -
 - К-10 · чисто · вход: rc/первая именованная причина, реальный check argv/cwd/trust, отсутствие check после channel failure, полные before-снимки и исчезновение временных путей · - · -
 - К-11 · чисто · вход: world строит expected trust/digest и fingerprint в памяти до субъекта; события — только результат, не перечитанный expected-файл субъекта · - · -
 - К-12 · чисто · вход: настоящий побайтный approval-channel.js, git plumbing, JSON сравнение структурно; нового station-парсера trust нет; parsing_hygiene новый guard н/п · - · -
@@ -40,10 +40,36 @@
 
 ## Воспроизведение
 
-`python3 -B fixtures/workshop_project/approval_trust_256/verify.py --pinned /tmp/dev-harness-verify/kit24-git` в заданном окружении TMPDIR=/tmp/dev-harness-verify/arch256/t, PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck последовательно исполняет все двери, реальный pin и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Цифры таблицы — ожидаемые и заявленные rc; источником фактического результата является evidence, не сама таблица. SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000. До реализации точный RED-set Repo-before — каталог CELLS минус legacy; неверная более ранняя ошибка не принимается.
+`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Целевое состояние ПОСЛЕ исправления Б1: production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку `CELLS 20 FAILURES 0` (размер probe.CELLS). Цифры таблицы — ожидаемые rc, источником фактического результата является evidence. Окружение: env -i, реальный PATH, отдельные HOME/TMPDIR от системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700.
 
-Проверка внешнего `/tmp/dev-harness-verify/orch/chk235.py` жёстко читает Git основного /home/harness/dev-harness. В изолированной копии выполнен тот же канон zone_rows/overlaps 235 через --check-235; точная внешняя команда с HEAD::contracts/256-door-187a-approval-trust.md запускается orchestrator ПОСЛЕ доставки коммита, не посредством записи в основной checkout.
+До исправления Б1 на cd386e377 измерены `B --repo . --case relative-root` и `B --repo . --case relative-lock-clone`: каждый rc1, SUBJECT_RC 2, ARCH_NOT_EVALUATED, RELATIVE_PATH_EQUIVALENCE/RC/RESULT/CHECK_NOT_CALLED_ONCE. Полный `B --repo .`: rc1, `CELLS 20 FAILURES 2`, остальные клетки зелёные; оба legacy-соседа имеют SUBJECT_RC 0. Для воспроизведения новой фикстурой: создать системный scratch через `mktemp -d`, затем `git clone --no-hardlinks <абсолютный pwd текущей копии> <scratch>/before`, `git -C <scratch>/before checkout --detach cd386e377` и `bash <абсолютный pwd текущей копии>/fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo <scratch>/before --case relative-root` (ожидается rc1); соседняя команда отличается только `--case relative-lock-clone` (ожидается rc1). Новая фикстура берётся из текущей копии, production — из исторического clone; окружение — как выше. Полный verify.py и check_sdacha --run до исправления не запускались: ожидаемо красны из-за этой двери, целевой rc0 НЕ меняется. Относительный clone конформен: И1 сохраняет прежний смысл clone, прежний arch187_model_prepare передаёт его в git -C из cwd двери без требования абсолютного пути.
+
+`python3 -B fixtures/workshop_project/approval_trust_256/context.py --refresh-catalog` обновляет только клетки/связи source.json из исполняемого каталога, не frozen-census, pin-карту или контракт. До исправления production штатный `verify.py --independent` перегенерирует evidence.json/evidence.txt ТОЛЬКО для context/catalog/sintaksis/model/stabs, удаляя прежние устаревшие ряды production. После implementer полный `verify.py` обязан перегенерировать именно evidence.json и evidence.txt, включая production-after-implementation и sdacha.
+
+Исторический результат до первоначальной реализации: `B --repo .` на BASE e3dcd163d — rc1 CELLS 16 FAILURES 15, pinned без trust красен; verdicts/critic/contracts-256-v1.md, OBJECT b8c798398d5df504ac16b81e0d06a0005b3e6a66. Это не ожидание текущего дерева. Историческая настоящая проба --pinned №24 сохранена на том OBJECT; повтор — `verify.py --pinned <клон модели>` при наличии модели и зависимостей, обычный прогон внешнего checkout не требует.
+
+Проверка внешнего `/tmp/dev-harness-verify/orch/chk235.py` жёстко читает Git основного /home/harness/dev-harness. В изолированной копии тот же канон zone_rows/overlaps 235 — через --check-235; точную внешнюю команду с HEAD::contracts/256-door-187a-approval-trust.md запускает orchestrator ПОСЛЕ доставки коммита.
+
+## Дельта
+
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 0 · 0
+
+Б1: способ — клетка. Существующий public seam — production-дверь на синтетическом Git-мире; валидатор формата или текстовый канон не доказывают смысл относительного пути при git -C.
+
+Мутация trust-fetch-relative-root убирает абсолютизацию только перед fetch и различима на relative-root; честный сосед pinned (абсолютный путь) остаётся зелёным. Соседний вход того же класса — relative-lock-clone без ENV; обе клетки предъявляются текущей production отдельно.
+
+Новый предикат RELATIVE_PATH_EQUIVALENCE сравнивает rc/stdout/stderr двух запусков в одном мире; мутация красит его на relative-root и relative-lock-clone, честные относительные формы и legacy-соседи зелены. Прежние RC/RESULT/CHECK_NOT_CALLED_ONCE независимо требуют rc0 и вызов check. Ожидания rc/trust/digest и fingerprint сняты до субъекта.
+
+## Остатки с ловцами
+
+С1 reviewer: отсутствие файла после no-op prepareApprovalTrust в изменённом коде pin — вне модели угроз доверенного pin; ловцы reviewer/consultant. Новых клеток нет.
+
+С2 reviewer: наследование GIT_DIR первыми git init/update-ref; достижимость входа не установлена, ловцы reviewer/consultant. Новых клеток нет.
 
 ## Наблюдение процесса
 
 Кандидат в общий main-журнал без А-номера: задание правильно требует источник по pin, но штатный approval-channel читает protected origin/main, а approvals.js исторический anchor делает git show относительно архивного корня. Прямая команда channel в git archive не имеет Git-контекста, а вызов на donor выбирает более позднюю публикацию. Класс конструкции — смешение pinned-кода с mutable ref его данных. Закрыто одним приватным Git-контекстом для channel И check; красная клетка head-differs и реальная --pinned. Общий NABLIUDENIA_ARCHITECT.md в wip не меняется по правилу журнала, запись на main — за ведущей сессией.
+
+Кандидат в общий main-журнал без А-номера: лист и генератор evidence сохраняли ожидание Repo-before=1 после реализации, хотя контракт уже задавал переход той же команды к rc0. Класс процедуры — ожидание этапа «до» осталось действующей дверью этапа «после». Закрыто Repo-after=0 и проверкой полного GREEN-набора/пустого RED-набора/итога в production-after-implementation; историческая краснота остаётся отдельным измеренным свидетельством, не ложным ожиданием текущего дерева.
+
+Кандидат в общий main-журнал без А-номера: все пути донора были абсолютными, а TMPDIR=base совпадал по глубине с cwd продукта; относительная проба при таком размещении могла случайно пройти неправильный git -C fetch. Цена — один блок Б1 reviewer после зелёной семьи. Источник — verdicts/review/contracts-256-impl-v1-vyzov1.md и probe.evaluate. Класс конструкции — проверка инвариантности пути без различающего размещения. Закрыто TMPDIR=base/door-tmp/deep, одним Git-миром для абсолютного/относительного запусков и адресным стабом; запись в общий main-журнал остаётся за orchestrator.
