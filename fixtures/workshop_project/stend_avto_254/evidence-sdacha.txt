@@ -1,7 +1,7 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4c5a2c1f2/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4c5a2c1f2/m contracts/254-stend-avto.md --run
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5e0ba6283/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5e0ba6283/m contracts/254-stend-avto.md --run
 STDOUT:
-СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=6)
 
 STDERR:
+ОТКАЗ: строка 7: фактический rc=1 ≠ заявленного 0: fixtures/workshop_project/stend_avto_254/verify.py
 
-RC: 0
+RC: 1
