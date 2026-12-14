@@ -1,0 +1,1500 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+REPO review-back181 GREEN  RAW_RC 0 
+REPO review-back179 GREEN  RAW_RC 0 
+REPO review-mobile218 GREEN  RAW_RC 0 
+REPO review-krug GREEN  RAW_RC 0 
+REPO review-bare GREEN  RAW_RC 0 
+REPO review-bare-fail GREEN  RAW_RC 1 
+REPO review-bare-duplicate GREEN  RAW_RC 1 
+REPO review-old-call-equal GREEN  RAW_RC 0 
+REPO review-old-conflict-low GREEN  RAW_RC 1 
+REPO review-old-conflict-high GREEN  RAW_RC 1 
+REPO review-old-no-call GREEN  RAW_RC 0 
+REPO review-v-no-call GREEN  RAW_RC 0 
+REPO review-numeric-fail GREEN  RAW_RC 1 
+REPO review-numeric-accept GREEN  RAW_RC 0 
+REPO review-three-digits GREEN  RAW_RC 0 
+REPO review-nine-digits GREEN  RAW_RC 0 
+REPO review-ten-digits GREEN  RAW_RC 1 
+REPO review-old-zero GREEN  RAW_RC 1 
+REPO review-old-leading-zero GREEN  RAW_RC 1 
+REPO review-old-empty GREEN  RAW_RC 1 
+REPO review-v-zero GREEN  RAW_RC 1 
+REPO review-krug-zero GREEN  RAW_RC 1 
+REPO review-krug-leading-zero GREEN  RAW_RC 1 
+REPO review-unknown GREEN  RAW_RC 1 
+REPO review-plain-call-high GREEN  RAW_RC 0 
+REPO review-plain-call-low GREEN  RAW_RC 0 
+REPO review-plain-v GREEN  RAW_RC 0 
+REPO review-plain-order GREEN  RAW_RC 1 
+REPO review-same-call GREEN  RAW_RC 1 
+REPO review-explicit-conflict GREEN  RAW_RC 1 
+REPO review-explicit-equal GREEN  RAW_RC 0 
+REPO review-gen-explicit-conflict GREEN  RAW_RC 1 
+REPO review-numbered-conflict GREEN  RAW_RC 1 
+REPO review-repeat-call GREEN  RAW_RC 1 
+REPO review-invalid-call GREEN  RAW_RC 1 
+REPO review-live227 GREEN  RAW_RC 0 
+REPO review-r-mixed GREEN  RAW_RC 0 
+REPO review-r-only GREEN  RAW_RC 0 
+REPO review-r-single GREEN  RAW_RC 0 
+REPO review-r-new-fail GREEN  RAW_RC 1 
+REPO review-r-v2 GREEN  RAW_RC 0 
+REPO review-r-v1 GREEN  RAW_RC 0 
+REPO review-r-zero GREEN  RAW_RC 1 
+REPO review-r-nonnumeric GREEN  RAW_RC 1 
+REPO review-r-tail GREEN  RAW_RC 1 
+REPO review-config-name-added GREEN  RAW_RC 0 
+REPO review-config-name-removed GREEN  RAW_RC 1 
+REPO review-config-call-disabled GREEN  RAW_RC 1 
+REPO adversary-back181 GREEN  RAW_RC 0 
+REPO adversary-back179 GREEN  RAW_RC 0 
+REPO adversary-mobile218 GREEN  RAW_RC 0 
+REPO adversary-krug GREEN  RAW_RC 0 
+REPO adversary-bare GREEN  RAW_RC 0 
+REPO adversary-bare-fail GREEN  RAW_RC 1 
+REPO adversary-bare-duplicate GREEN  RAW_RC 1 
+REPO adversary-old-call-equal GREEN  RAW_RC 0 
+REPO adversary-old-conflict-low GREEN  RAW_RC 1 
+REPO adversary-old-conflict-high GREEN  RAW_RC 1 
+REPO adversary-old-no-call GREEN  RAW_RC 0 
+REPO adversary-v-no-call GREEN  RAW_RC 0 
+REPO adversary-numeric-fail GREEN  RAW_RC 1 
+REPO adversary-numeric-accept GREEN  RAW_RC 0 
+REPO adversary-three-digits GREEN  RAW_RC 0 
+REPO adversary-nine-digits GREEN  RAW_RC 0 
+REPO adversary-ten-digits GREEN  RAW_RC 1 
+REPO adversary-old-zero GREEN  RAW_RC 1 
+REPO adversary-old-leading-zero GREEN  RAW_RC 1 
+REPO adversary-old-empty GREEN  RAW_RC 1 
+REPO adversary-v-zero GREEN  RAW_RC 1 
+REPO adversary-krug-zero GREEN  RAW_RC 1 
+REPO adversary-krug-leading-zero GREEN  RAW_RC 1 
+REPO adversary-unknown GREEN  RAW_RC 1 
+REPO adversary-plain-call-high GREEN  RAW_RC 0 
+REPO adversary-plain-call-low GREEN  RAW_RC 0 
+REPO adversary-plain-v GREEN  RAW_RC 0 
+REPO adversary-plain-order GREEN  RAW_RC 1 
+REPO adversary-same-call GREEN  RAW_RC 1 
+REPO adversary-explicit-conflict GREEN  RAW_RC 1 
+REPO adversary-explicit-equal GREEN  RAW_RC 0 
+REPO adversary-repeat-call GREEN  RAW_RC 1 
+REPO adversary-invalid-call GREEN  RAW_RC 1 
+REPO adversary-live227 GREEN  RAW_RC 0 
+REPO adversary-r-mixed GREEN  RAW_RC 0 
+REPO adversary-r-only GREEN  RAW_RC 0 
+REPO adversary-r-single GREEN  RAW_RC 0 
+REPO adversary-r-new-fail GREEN  RAW_RC 1 
+REPO adversary-r-v2 GREEN  RAW_RC 0 
+REPO adversary-r-v1 GREEN  RAW_RC 0 
+REPO adversary-r-zero GREEN  RAW_RC 1 
+REPO adversary-r-nonnumeric GREEN  RAW_RC 1 
+REPO adversary-r-tail GREEN  RAW_RC 1 
+REPO adversary-config-name-added GREEN  RAW_RC 0 
+REPO adversary-config-name-removed GREEN  RAW_RC 1 
+REPO adversary-config-call-disabled GREEN  RAW_RC 1 
+REPO product-station GREEN  RAW_RC 0 
+REPO product-live215 GREEN  RAW_RC 0 
+REPO product-double-dot GREEN  RAW_RC 1 
+REPO product-dot-x GREEN  RAW_RC 1 
+REPO product-tail GREEN  RAW_RC 1 
+REPO product-space GREEN  RAW_RC 1 
+REPO product-leading-space GREEN  RAW_RC 1 
+REPO product-case GREEN  RAW_RC 1 
+REPO product-owner GREEN  RAW_RC 1 
+REPO product-owner-dot GREEN  RAW_RC 1 
+REPO product-config-added GREEN  RAW_RC 0 
+REPO product-config-removed GREEN  RAW_RC 1 
+REPO config-broken GREEN  RAW_RC 1 
+REPO config-empty GREEN  RAW_RC 1 
+REPO config-missing GREEN  RAW_RC 1 
+REPO config-schema GREEN  RAW_RC 1 
+REPO config-worktree GREEN  RAW_RC 0 
+REPO config-index GREEN  RAW_RC 0 
+REPO config-author GREEN  RAW_RC 0 
+REPO config-environment GREEN  RAW_RC 0 
+REPO config-equivalent GREEN  RAW_RC 0 
+REPO config-duplicate-key GREEN  RAW_RC 1 
+REPO config-version GREEN  RAW_RC 1 
+REPO config-control GREEN  RAW_RC 1 
+REPO review-unicode-digit-second GREEN  RAW_RC 1 
+REPO review-cr-name GREEN  RAW_RC 1 
+REPO review-lf-name GREEN  RAW_RC 1 
+REPO review-lf-ascii-name GREEN  RAW_RC 1 
+REPO review-nonutf8-name GREEN  RAW_RC 1 
+REPO adversary-lf-name GREEN  RAW_RC 1 
+REPO adversary-lf-ascii-name GREEN  RAW_RC 1 
+REPO adversary-nonutf8-name GREEN  RAW_RC 1 
+REPO adversary-cr-name GREEN  RAW_RC 1 
+REPO adversary-parallel-accept GREEN  RAW_RC 0 
+KLETKI 130 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --model
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+MODEL review-back181 GREEN  RAW_RC 0 
+MODEL review-back179 GREEN  RAW_RC 0 
+MODEL review-mobile218 GREEN  RAW_RC 0 
+MODEL review-krug GREEN  RAW_RC 0 
+MODEL review-bare GREEN  RAW_RC 0 
+MODEL review-bare-fail GREEN  RAW_RC 1 
+MODEL review-bare-duplicate GREEN  RAW_RC 1 
+MODEL review-old-call-equal GREEN  RAW_RC 0 
+MODEL review-old-conflict-low GREEN  RAW_RC 1 
+MODEL review-old-conflict-high GREEN  RAW_RC 1 
+MODEL review-old-no-call GREEN  RAW_RC 0 
+MODEL review-v-no-call GREEN  RAW_RC 0 
+MODEL review-numeric-fail GREEN  RAW_RC 1 
+MODEL review-numeric-accept GREEN  RAW_RC 0 
+MODEL review-three-digits GREEN  RAW_RC 0 
+MODEL review-nine-digits GREEN  RAW_RC 0 
+MODEL review-ten-digits GREEN  RAW_RC 1 
+MODEL review-old-zero GREEN  RAW_RC 1 
+MODEL review-old-leading-zero GREEN  RAW_RC 1 
+MODEL review-old-empty GREEN  RAW_RC 1 
+MODEL review-v-zero GREEN  RAW_RC 1 
+MODEL review-krug-zero GREEN  RAW_RC 1 
+MODEL review-krug-leading-zero GREEN  RAW_RC 1 
+MODEL review-unknown GREEN  RAW_RC 1 
+MODEL review-plain-call-high GREEN  RAW_RC 0 
+MODEL review-plain-call-low GREEN  RAW_RC 0 
+MODEL review-plain-v GREEN  RAW_RC 0 
+MODEL review-plain-order GREEN  RAW_RC 1 
+MODEL review-same-call GREEN  RAW_RC 1 
+MODEL review-explicit-conflict GREEN  RAW_RC 1 
+MODEL review-explicit-equal GREEN  RAW_RC 0 
+MODEL review-gen-explicit-conflict GREEN  RAW_RC 1 
+MODEL review-numbered-conflict GREEN  RAW_RC 1 
+MODEL review-repeat-call GREEN  RAW_RC 1 
+MODEL review-invalid-call GREEN  RAW_RC 1 
+MODEL review-live227 GREEN  RAW_RC 0 
+MODEL review-r-mixed GREEN  RAW_RC 0 
+MODEL review-r-only GREEN  RAW_RC 0 
+MODEL review-r-single GREEN  RAW_RC 0 
+MODEL review-r-new-fail GREEN  RAW_RC 1 
+MODEL review-r-v2 GREEN  RAW_RC 0 
+MODEL review-r-v1 GREEN  RAW_RC 0 
+MODEL review-r-zero GREEN  RAW_RC 1 
+MODEL review-r-nonnumeric GREEN  RAW_RC 1 
+MODEL review-r-tail GREEN  RAW_RC 1 
+MODEL review-config-name-added GREEN  RAW_RC 0 
+MODEL review-config-name-removed GREEN  RAW_RC 1 
+MODEL review-config-call-disabled GREEN  RAW_RC 1 
+MODEL adversary-back181 GREEN  RAW_RC 0 
+MODEL adversary-back179 GREEN  RAW_RC 0 
+MODEL adversary-mobile218 GREEN  RAW_RC 0 
+MODEL adversary-krug GREEN  RAW_RC 0 
+MODEL adversary-bare GREEN  RAW_RC 0 
+MODEL adversary-bare-fail GREEN  RAW_RC 1 
+MODEL adversary-bare-duplicate GREEN  RAW_RC 1 
+MODEL adversary-old-call-equal GREEN  RAW_RC 0 
+MODEL adversary-old-conflict-low GREEN  RAW_RC 1 
+MODEL adversary-old-conflict-high GREEN  RAW_RC 1 
+MODEL adversary-old-no-call GREEN  RAW_RC 0 
+MODEL adversary-v-no-call GREEN  RAW_RC 0 
+MODEL adversary-numeric-fail GREEN  RAW_RC 1 
+MODEL adversary-numeric-accept GREEN  RAW_RC 0 
+MODEL adversary-three-digits GREEN  RAW_RC 0 
+MODEL adversary-nine-digits GREEN  RAW_RC 0 
+MODEL adversary-ten-digits GREEN  RAW_RC 1 
+MODEL adversary-old-zero GREEN  RAW_RC 1 
+MODEL adversary-old-leading-zero GREEN  RAW_RC 1 
+MODEL adversary-old-empty GREEN  RAW_RC 1 
+MODEL adversary-v-zero GREEN  RAW_RC 1 
+MODEL adversary-krug-zero GREEN  RAW_RC 1 
+MODEL adversary-krug-leading-zero GREEN  RAW_RC 1 
+MODEL adversary-unknown GREEN  RAW_RC 1 
+MODEL adversary-plain-call-high GREEN  RAW_RC 0 
+MODEL adversary-plain-call-low GREEN  RAW_RC 0 
+MODEL adversary-plain-v GREEN  RAW_RC 0 
+MODEL adversary-plain-order GREEN  RAW_RC 1 
+MODEL adversary-same-call GREEN  RAW_RC 1 
+MODEL adversary-explicit-conflict GREEN  RAW_RC 1 
+MODEL adversary-explicit-equal GREEN  RAW_RC 0 
+MODEL adversary-repeat-call GREEN  RAW_RC 1 
+MODEL adversary-invalid-call GREEN  RAW_RC 1 
+MODEL adversary-live227 GREEN  RAW_RC 0 
+MODEL adversary-r-mixed GREEN  RAW_RC 0 
+MODEL adversary-r-only GREEN  RAW_RC 0 
+MODEL adversary-r-single GREEN  RAW_RC 0 
+MODEL adversary-r-new-fail GREEN  RAW_RC 1 
+MODEL adversary-r-v2 GREEN  RAW_RC 0 
+MODEL adversary-r-v1 GREEN  RAW_RC 0 
+MODEL adversary-r-zero GREEN  RAW_RC 1 
+MODEL adversary-r-nonnumeric GREEN  RAW_RC 1 
+MODEL adversary-r-tail GREEN  RAW_RC 1 
+MODEL adversary-config-name-added GREEN  RAW_RC 0 
+MODEL adversary-config-name-removed GREEN  RAW_RC 1 
+MODEL adversary-config-call-disabled GREEN  RAW_RC 1 
+MODEL product-station GREEN  RAW_RC 0 
+MODEL product-live215 GREEN  RAW_RC 0 
+MODEL product-double-dot GREEN  RAW_RC 1 
+MODEL product-dot-x GREEN  RAW_RC 1 
+MODEL product-tail GREEN  RAW_RC 1 
+MODEL product-space GREEN  RAW_RC 1 
+MODEL product-leading-space GREEN  RAW_RC 1 
+MODEL product-case GREEN  RAW_RC 1 
+MODEL product-owner GREEN  RAW_RC 1 
+MODEL product-owner-dot GREEN  RAW_RC 1 
+MODEL product-config-added GREEN  RAW_RC 0 
+MODEL product-config-removed GREEN  RAW_RC 1 
+MODEL config-broken GREEN  RAW_RC 1 
+MODEL config-empty GREEN  RAW_RC 1 
+MODEL config-missing GREEN  RAW_RC 1 
+MODEL config-schema GREEN  RAW_RC 1 
+MODEL config-worktree GREEN  RAW_RC 0 
+MODEL config-index GREEN  RAW_RC 0 
+MODEL config-author GREEN  RAW_RC 0 
+MODEL config-environment GREEN  RAW_RC 0 
+MODEL config-equivalent GREEN  RAW_RC 0 
+MODEL config-duplicate-key GREEN  RAW_RC 1 
+MODEL config-version GREEN  RAW_RC 1 
+MODEL config-control GREEN  RAW_RC 1 
+MODEL review-unicode-digit-second GREEN  RAW_RC 1 
+MODEL review-cr-name GREEN  RAW_RC 1 
+MODEL review-lf-name GREEN  RAW_RC 1 
+MODEL review-lf-ascii-name GREEN  RAW_RC 1 
+MODEL review-nonutf8-name GREEN  RAW_RC 1 
+MODEL adversary-lf-name GREEN  RAW_RC 1 
+MODEL adversary-lf-ascii-name GREEN  RAW_RC 1 
+MODEL adversary-nonutf8-name GREEN  RAW_RC 1 
+MODEL adversary-cr-name GREEN  RAW_RC 1 
+MODEL adversary-parallel-accept GREEN  RAW_RC 0 
+KLETKI 130 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --stabs
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+STAB_BIND no-registry-lookup hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+STAB_BIND prefix-match prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-phase-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-extra-field-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-no-carrier-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-map-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+EXCEPTION247_ZHIVYH 0
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+CONTROL review-back181 GREEN  RAW_RC 0 
+CONTROL review-back179 GREEN  RAW_RC 0 
+CONTROL review-mobile218 GREEN  RAW_RC 0 
+CONTROL review-krug GREEN  RAW_RC 0 
+CONTROL review-bare GREEN  RAW_RC 0 
+CONTROL review-bare-fail GREEN  RAW_RC 1 
+CONTROL review-bare-duplicate GREEN  RAW_RC 1 
+CONTROL review-old-call-equal GREEN  RAW_RC 0 
+CONTROL review-old-conflict-low GREEN  RAW_RC 1 
+CONTROL review-old-conflict-high GREEN  RAW_RC 1 
+CONTROL review-old-no-call GREEN  RAW_RC 0 
+CONTROL review-v-no-call GREEN  RAW_RC 0 
+CONTROL review-numeric-fail GREEN  RAW_RC 1 
+CONTROL review-numeric-accept GREEN  RAW_RC 0 
+CONTROL review-three-digits GREEN  RAW_RC 0 
+CONTROL review-nine-digits GREEN  RAW_RC 0 
+CONTROL review-ten-digits GREEN  RAW_RC 1 
+CONTROL review-old-zero GREEN  RAW_RC 1 
+CONTROL review-old-leading-zero GREEN  RAW_RC 1 
+CONTROL review-old-empty GREEN  RAW_RC 1 
+CONTROL review-v-zero GREEN  RAW_RC 1 
+CONTROL review-krug-zero GREEN  RAW_RC 1 
+CONTROL review-krug-leading-zero GREEN  RAW_RC 1 
+CONTROL review-unknown GREEN  RAW_RC 1 
+CONTROL review-plain-call-high GREEN  RAW_RC 0 
+CONTROL review-plain-call-low GREEN  RAW_RC 0 
+CONTROL review-plain-v GREEN  RAW_RC 0 
+CONTROL review-plain-order GREEN  RAW_RC 1 
+CONTROL review-same-call GREEN  RAW_RC 1 
+CONTROL review-explicit-conflict GREEN  RAW_RC 1 
+CONTROL review-explicit-equal GREEN  RAW_RC 0 
+CONTROL review-gen-explicit-conflict GREEN  RAW_RC 1 
+CONTROL review-numbered-conflict GREEN  RAW_RC 1 
+CONTROL review-repeat-call GREEN  RAW_RC 1 
+CONTROL review-invalid-call GREEN  RAW_RC 1 
+CONTROL review-live227 GREEN  RAW_RC 0 
+CONTROL review-r-mixed GREEN  RAW_RC 0 
+CONTROL review-r-only GREEN  RAW_RC 0 
+CONTROL review-r-single GREEN  RAW_RC 0 
+CONTROL review-r-new-fail GREEN  RAW_RC 1 
+CONTROL review-r-v2 GREEN  RAW_RC 0 
+CONTROL review-r-v1 GREEN  RAW_RC 0 
+CONTROL review-r-zero GREEN  RAW_RC 1 
+CONTROL review-r-nonnumeric GREEN  RAW_RC 1 
+CONTROL review-r-tail GREEN  RAW_RC 1 
+CONTROL review-config-name-added GREEN  RAW_RC 0 
+CONTROL review-config-name-removed GREEN  RAW_RC 1 
+CONTROL review-config-call-disabled GREEN  RAW_RC 1 
+CONTROL adversary-back181 GREEN  RAW_RC 0 
+CONTROL adversary-back179 GREEN  RAW_RC 0 
+CONTROL adversary-mobile218 GREEN  RAW_RC 0 
+CONTROL adversary-krug GREEN  RAW_RC 0 
+CONTROL adversary-bare GREEN  RAW_RC 0 
+CONTROL adversary-bare-fail GREEN  RAW_RC 1 
+CONTROL adversary-bare-duplicate GREEN  RAW_RC 1 
+CONTROL adversary-old-call-equal GREEN  RAW_RC 0 
+CONTROL adversary-old-conflict-low GREEN  RAW_RC 1 
+CONTROL adversary-old-conflict-high GREEN  RAW_RC 1 
+CONTROL adversary-old-no-call GREEN  RAW_RC 0 
+CONTROL adversary-v-no-call GREEN  RAW_RC 0 
+CONTROL adversary-numeric-fail GREEN  RAW_RC 1 
+CONTROL adversary-numeric-accept GREEN  RAW_RC 0 
+CONTROL adversary-three-digits GREEN  RAW_RC 0 
+CONTROL adversary-nine-digits GREEN  RAW_RC 0 
+CONTROL adversary-ten-digits GREEN  RAW_RC 1 
+CONTROL adversary-old-zero GREEN  RAW_RC 1 
+CONTROL adversary-old-leading-zero GREEN  RAW_RC 1 
+CONTROL adversary-old-empty GREEN  RAW_RC 1 
+CONTROL adversary-v-zero GREEN  RAW_RC 1 
+CONTROL adversary-krug-zero GREEN  RAW_RC 1 
+CONTROL adversary-krug-leading-zero GREEN  RAW_RC 1 
+CONTROL adversary-unknown GREEN  RAW_RC 1 
+CONTROL adversary-plain-call-high GREEN  RAW_RC 0 
+CONTROL adversary-plain-call-low GREEN  RAW_RC 0 
+CONTROL adversary-plain-v GREEN  RAW_RC 0 
+CONTROL adversary-plain-order GREEN  RAW_RC 1 
+CONTROL adversary-same-call GREEN  RAW_RC 1 
+CONTROL adversary-explicit-conflict GREEN  RAW_RC 1 
+CONTROL adversary-explicit-equal GREEN  RAW_RC 0 
+CONTROL adversary-repeat-call GREEN  RAW_RC 1 
+CONTROL adversary-invalid-call GREEN  RAW_RC 1 
+CONTROL adversary-live227 GREEN  RAW_RC 0 
+CONTROL adversary-r-mixed GREEN  RAW_RC 0 
+CONTROL adversary-r-only GREEN  RAW_RC 0 
+CONTROL adversary-r-single GREEN  RAW_RC 0 
+CONTROL adversary-r-new-fail GREEN  RAW_RC 1 
+CONTROL adversary-r-v2 GREEN  RAW_RC 0 
+CONTROL adversary-r-v1 GREEN  RAW_RC 0 
+CONTROL adversary-r-zero GREEN  RAW_RC 1 
+CONTROL adversary-r-nonnumeric GREEN  RAW_RC 1 
+CONTROL adversary-r-tail GREEN  RAW_RC 1 
+CONTROL adversary-config-name-added GREEN  RAW_RC 0 
+CONTROL adversary-config-name-removed GREEN  RAW_RC 1 
+CONTROL adversary-config-call-disabled GREEN  RAW_RC 1 
+CONTROL product-station GREEN  RAW_RC 0 
+CONTROL product-live215 GREEN  RAW_RC 0 
+CONTROL product-double-dot GREEN  RAW_RC 1 
+CONTROL product-dot-x GREEN  RAW_RC 1 
+CONTROL product-tail GREEN  RAW_RC 1 
+CONTROL product-space GREEN  RAW_RC 1 
+CONTROL product-leading-space GREEN  RAW_RC 1 
+CONTROL product-case GREEN  RAW_RC 1 
+CONTROL product-owner GREEN  RAW_RC 1 
+CONTROL product-owner-dot GREEN  RAW_RC 1 
+CONTROL product-config-added GREEN  RAW_RC 0 
+CONTROL product-config-removed GREEN  RAW_RC 1 
+CONTROL config-broken GREEN  RAW_RC 1 
+CONTROL config-empty GREEN  RAW_RC 1 
+CONTROL config-missing GREEN  RAW_RC 1 
+CONTROL config-schema GREEN  RAW_RC 1 
+CONTROL config-worktree GREEN  RAW_RC 0 
+CONTROL config-index GREEN  RAW_RC 0 
+CONTROL config-author GREEN  RAW_RC 0 
+CONTROL config-environment GREEN  RAW_RC 0 
+CONTROL config-equivalent GREEN  RAW_RC 0 
+CONTROL config-duplicate-key GREEN  RAW_RC 1 
+CONTROL config-version GREEN  RAW_RC 1 
+CONTROL config-control GREEN  RAW_RC 1 
+CONTROL review-unicode-digit-second GREEN  RAW_RC 1 
+CONTROL review-cr-name GREEN  RAW_RC 1 
+CONTROL review-lf-name GREEN  RAW_RC 1 
+CONTROL review-lf-ascii-name GREEN  RAW_RC 1 
+CONTROL review-nonutf8-name GREEN  RAW_RC 1 
+CONTROL adversary-lf-name GREEN  RAW_RC 1 
+CONTROL adversary-lf-ascii-name GREEN  RAW_RC 1 
+CONTROL adversary-nonutf8-name GREEN  RAW_RC 1 
+CONTROL adversary-cr-name GREEN  RAW_RC 1 
+CONTROL adversary-parallel-accept GREEN  RAW_RC 0 
+stabs/lexical/done_contract.sh review-numeric-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/lexical/done_contract.sh adversary-numeric-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/lexical/done_contract.sh review-numeric-accept RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-2.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/lexical/done_contract.sh adversary-numeric-accept RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-2.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/bare-zero/done_contract.sh review-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/bare-zero/done_contract.sh adversary-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/bare-skipped/done_contract.sh review-bare-fail RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \n'
+stabs/bare-skipped/done_contract.sh adversary-bare-fail RED DIAGNOSIS RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f  \xd0\xbd\xd0\xb5 accept\n'
+stabs/krug-rejected/done_contract.sh review-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-krug2.md\n'
+stabs/krug-rejected/done_contract.sh adversary-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-krug2.md\n'
+stabs/unchecked-call/done_contract.sh review-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh adversary-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh review-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh adversary-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/always-conflict/done_contract.sh review-old-call-equal RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-2.md\n'
+stabs/always-conflict/done_contract.sh adversary-old-call-equal RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-2.md\n'
+stabs/old-rejected/done_contract.sh review-back181 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: .harness/verdicts/review/contracts-181-impl-1.md\n'
+stabs/old-rejected/done_contract.sh adversary-back181 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: .harness/verdicts/adversary/contracts-181-impl-1.md\n'
+stabs/old-rejected/done_contract.sh review-back179 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: .harness/verdicts/review/contracts-179-impl-1.md\n'
+stabs/old-rejected/done_contract.sh adversary-back179 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: .harness/verdicts/adversary/contracts-179-impl-1.md\n'
+stabs/old-rejected/done_contract.sh review-mobile218 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: .harness/verdicts/review/contracts-218-impl.md\n'
+stabs/old-rejected/done_contract.sh adversary-mobile218 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: .harness/verdicts/adversary/contracts-218-impl.md\n'
+stabs/old-rejected/done_contract.sh review-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-krug2.md\n'
+stabs/old-rejected/done_contract.sh adversary-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-krug2.md\n'
+stabs/call-instead-name/done_contract.sh review-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh adversary-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh review-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh adversary-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/v-call-required/done_contract.sh review-live227 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-227-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh adversary-live227 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-227-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh review-plain-call-high RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh adversary-plain-call-high RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh review-plain-call-low RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v5.md\n'
+stabs/v-call-required/done_contract.sh adversary-plain-call-low RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v5.md\n'
+stabs/explicit-unchecked/done_contract.sh review-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/explicit-unchecked/done_contract.sh adversary-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh review-same-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh adversary-same-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh review-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh adversary-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/dot-rejected/done_contract.sh product-live215 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xba\xd0\xb0 \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd1\x81\xd1\x82\xd0\xb0\xd0\xbd\xd1\x86\xd0\xb8\xd1\x8f.\n'
+stabs/dot-tail-allowed/done_contract.sh product-double-dot RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/dot-tail-allowed/done_contract.sh product-dot-x RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/zero-allowed/done_contract.sh review-old-zero RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \n'
+stabs/zero-allowed/done_contract.sh adversary-old-zero RED DIAGNOSIS RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f  \xd0\xbd\xd0\xb5 accept\n'
+stabs/zero-allowed/done_contract.sh review-old-leading-zero RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/zero-allowed/done_contract.sh adversary-old-leading-zero RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/hardcoded-names/done_contract.sh review-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: verdicts/review/contracts-777-impl-z2.md\n'
+stabs/hardcoded-names/done_contract.sh adversary-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-z2.md\n'
+stabs/hardcoded-products/done_contract.sh product-config-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xba\xd0\xb0 \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xbc\xd0\xb0\xd1\x81\xd1\x82\xd0\xb5\xd1\x80\xd1\x81\xd0\xba\xd0\xb0\xd1\x8f\n'
+stabs/hardcoded-call-rule/done_contract.sh review-config-call-disabled RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/hardcoded-call-rule/done_contract.sh adversary-config-call-disabled RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-ignored/done_contract.sh review-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: verdicts/review/contracts-777-impl-z2.md\n'
+stabs/config-ignored/done_contract.sh adversary-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-z2.md\n'
+stabs/config-ignored/done_contract.sh review-config-name-removed RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-ignored/done_contract.sh adversary-config-name-removed RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-worktree/done_contract.sh config-index RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-author-tree/done_contract.sh config-author RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-environment/done_contract.sh config-environment RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-dirty-install/done_contract.sh config-worktree RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-fail-open/done_contract.sh config-broken RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-empty RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-missing RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-schema RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-version RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-control RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-schema-ignored/done_contract.sh config-version RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-schema-ignored/done_contract.sh config-control RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+install224-independent historic186 RAW 1 b'' b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic129 RAW 1 b'' b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic129 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: DONE_FORMS_CONFIG\n'
+install224-independent RED 2
+stabs/quoted-carriers/done_contract.sh review-unicode-digit-second RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/quoted-carriers/done_contract.sh review-cr-name RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd0\xb9\xd0\xb4\xd0\xb5\xd0\xbd: verdicts/review/contracts-777-*.md\n'
+stabs/config-duplicate-accepted/done_contract.sh config-duplicate-key RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-cr-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/mP/done_contract.sh review-gen-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/mN/done_contract.sh review-numbered-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/r-high/done_contract.sh review-r-mixed RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-r4.md \xd0\xbd\xd0\xb5 accept\n'
+mutations/r-high/done_contract.sh adversary-r-mixed RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-r4.md \xd0\xbd\xd0\xb5 accept\n'
+STABY 33 SVJAZI 86 ZHIVYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --catalog
+KLETKI 130 STABY 33 SVJAZI 86
+EXCEPTION247_SNAPSHOT c924d2aeb1dd88b985cafada3f1398344f4bdbf1 KLETKI 21 STABY 4 SVJAZI 7
+EXCEPTION247_CASE hit-review
+EXCEPTION247_CASE miss-other-blob-review
+EXCEPTION247_CASE no-record-review
+EXCEPTION247_CASE prefix-blob-review
+EXCEPTION247_CASE call-mismatch-review
+EXCEPTION247_CASE plain-marker-review
+EXCEPTION247_CASE no-origin-review
+EXCEPTION247_CASE worktree-registry-review
+EXCEPTION247_CASE subject-registry-review
+EXCEPTION247_CASE duplicate-key-registry
+EXCEPTION247_CASE numeric-review
+EXCEPTION247_CASE numeric-schema-review
+EXCEPTION247_CASE numeric-extra-field-review
+EXCEPTION247_CASE numeric-no-carrier-review
+EXCEPTION247_CASE numeric-map-review
+EXCEPTION247_CASE numbered-marker-review
+EXCEPTION247_CASE numbered-phase-marker-review
+EXCEPTION247_CASE explicit-marker-review
+EXCEPTION247_CASE legacy-phase-mismatch-review
+EXCEPTION247_CASE numbered-numeric-review
+EXCEPTION247_CASE numbered-phase-numeric-review
+STAB_BIND no-registry-lookup -> hit-review
+STAB_BIND prefix-match -> prefix-blob-review
+STAB_BIND numbered-allowed -> numbered-marker-review
+STAB_BIND numbered-allowed -> numbered-phase-marker-review
+STAB_BIND skip-numeric-schema -> numeric-extra-field-review
+STAB_BIND skip-numeric-schema -> numeric-no-carrier-review
+STAB_BIND skip-numeric-schema -> numeric-map-review
+review-back181
+review-back179
+review-mobile218
+review-krug
+review-bare
+review-bare-fail
+review-bare-duplicate
+review-old-call-equal
+review-old-conflict-low
+review-old-conflict-high
+review-old-no-call
+review-v-no-call
+review-numeric-fail
+review-numeric-accept
+review-three-digits
+review-nine-digits
+review-ten-digits
+review-old-zero
+review-old-leading-zero
+review-old-empty
+review-v-zero
+review-krug-zero
+review-krug-leading-zero
+review-unknown
+review-plain-call-high
+review-plain-call-low
+review-plain-v
+review-plain-order
+review-same-call
+review-explicit-conflict
+review-explicit-equal
+review-gen-explicit-conflict
+review-numbered-conflict
+review-repeat-call
+review-invalid-call
+review-live227
+review-r-mixed
+review-r-only
+review-r-single
+review-r-new-fail
+review-r-v2
+review-r-v1
+review-r-zero
+review-r-nonnumeric
+review-r-tail
+review-config-name-added
+review-config-name-removed
+review-config-call-disabled
+adversary-back181
+adversary-back179
+adversary-mobile218
+adversary-krug
+adversary-bare
+adversary-bare-fail
+adversary-bare-duplicate
+adversary-old-call-equal
+adversary-old-conflict-low
+adversary-old-conflict-high
+adversary-old-no-call
+adversary-v-no-call
+adversary-numeric-fail
+adversary-numeric-accept
+adversary-three-digits
+adversary-nine-digits
+adversary-ten-digits
+adversary-old-zero
+adversary-old-leading-zero
+adversary-old-empty
+adversary-v-zero
+adversary-krug-zero
+adversary-krug-leading-zero
+adversary-unknown
+adversary-plain-call-high
+adversary-plain-call-low
+adversary-plain-v
+adversary-plain-order
+adversary-same-call
+adversary-explicit-conflict
+adversary-explicit-equal
+adversary-repeat-call
+adversary-invalid-call
+adversary-live227
+adversary-r-mixed
+adversary-r-only
+adversary-r-single
+adversary-r-new-fail
+adversary-r-v2
+adversary-r-v1
+adversary-r-zero
+adversary-r-nonnumeric
+adversary-r-tail
+adversary-config-name-added
+adversary-config-name-removed
+adversary-config-call-disabled
+product-station
+product-live215
+product-double-dot
+product-dot-x
+product-tail
+product-space
+product-leading-space
+product-case
+product-owner
+product-owner-dot
+product-config-added
+product-config-removed
+config-broken
+config-empty
+config-missing
+config-schema
+config-worktree
+config-index
+config-author
+config-environment
+config-equivalent
+config-duplicate-key
+config-version
+config-control
+install224-checkout
+install224-independent
+review-unicode-digit-second
+review-cr-name
+review-lf-name
+review-lf-ascii-name
+review-nonutf8-name
+adversary-lf-name
+adversary-lf-ascii-name
+adversary-nonutf8-name
+adversary-cr-name
+adversary-parallel-accept
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --sintaksis
+SINTAKSIS 35 SHELLCHECK 2
+
+RC 0
+$ bash -c 'bash scripts/gen_ci_steps.sh --check && T=$(mktemp -d) && TMPDIR=$T bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --catalog && CI231_SHELLCHECK="/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck" && CI231_PYTHON="$(command -v python3)" && VALIDATE_STD_SHELLCHECK="$CI231_SHELLCHECK" VALIDATE_STD_PYTHON="$CI231_PYTHON" TMPDIR=$T bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --repo . && VALIDATE_STD_SHELLCHECK="$CI231_SHELLCHECK" VALIDATE_STD_PYTHON="$CI231_PYTHON" TMPDIR=$T bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --model && VALIDATE_STD_SHELLCHECK="$CI231_SHELLCHECK" VALIDATE_STD_PYTHON="$CI231_PYTHON" TMPDIR=$T bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --stabs && VALIDATE_STD_SHELLCHECK="$CI231_SHELLCHECK" VALIDATE_STD_PYTHON="$CI231_PYTHON" TMPDIR=$T bash fixtures/workshop_project/done_round_compat_231/red_done_round_compat_231.sh --sintaksis'
+KLETKI 130 STABY 33 SVJAZI 86
+EXCEPTION247_SNAPSHOT c924d2aeb1dd88b985cafada3f1398344f4bdbf1 KLETKI 21 STABY 4 SVJAZI 7
+EXCEPTION247_CASE hit-review
+EXCEPTION247_CASE miss-other-blob-review
+EXCEPTION247_CASE no-record-review
+EXCEPTION247_CASE prefix-blob-review
+EXCEPTION247_CASE call-mismatch-review
+EXCEPTION247_CASE plain-marker-review
+EXCEPTION247_CASE no-origin-review
+EXCEPTION247_CASE worktree-registry-review
+EXCEPTION247_CASE subject-registry-review
+EXCEPTION247_CASE duplicate-key-registry
+EXCEPTION247_CASE numeric-review
+EXCEPTION247_CASE numeric-schema-review
+EXCEPTION247_CASE numeric-extra-field-review
+EXCEPTION247_CASE numeric-no-carrier-review
+EXCEPTION247_CASE numeric-map-review
+EXCEPTION247_CASE numbered-marker-review
+EXCEPTION247_CASE numbered-phase-marker-review
+EXCEPTION247_CASE explicit-marker-review
+EXCEPTION247_CASE legacy-phase-mismatch-review
+EXCEPTION247_CASE numbered-numeric-review
+EXCEPTION247_CASE numbered-phase-numeric-review
+STAB_BIND no-registry-lookup -> hit-review
+STAB_BIND prefix-match -> prefix-blob-review
+STAB_BIND numbered-allowed -> numbered-marker-review
+STAB_BIND numbered-allowed -> numbered-phase-marker-review
+STAB_BIND skip-numeric-schema -> numeric-extra-field-review
+STAB_BIND skip-numeric-schema -> numeric-no-carrier-review
+STAB_BIND skip-numeric-schema -> numeric-map-review
+review-back181
+review-back179
+review-mobile218
+review-krug
+review-bare
+review-bare-fail
+review-bare-duplicate
+review-old-call-equal
+review-old-conflict-low
+review-old-conflict-high
+review-old-no-call
+review-v-no-call
+review-numeric-fail
+review-numeric-accept
+review-three-digits
+review-nine-digits
+review-ten-digits
+review-old-zero
+review-old-leading-zero
+review-old-empty
+review-v-zero
+review-krug-zero
+review-krug-leading-zero
+review-unknown
+review-plain-call-high
+review-plain-call-low
+review-plain-v
+review-plain-order
+review-same-call
+review-explicit-conflict
+review-explicit-equal
+review-gen-explicit-conflict
+review-numbered-conflict
+review-repeat-call
+review-invalid-call
+review-live227
+review-r-mixed
+review-r-only
+review-r-single
+review-r-new-fail
+review-r-v2
+review-r-v1
+review-r-zero
+review-r-nonnumeric
+review-r-tail
+review-config-name-added
+review-config-name-removed
+review-config-call-disabled
+adversary-back181
+adversary-back179
+adversary-mobile218
+adversary-krug
+adversary-bare
+adversary-bare-fail
+adversary-bare-duplicate
+adversary-old-call-equal
+adversary-old-conflict-low
+adversary-old-conflict-high
+adversary-old-no-call
+adversary-v-no-call
+adversary-numeric-fail
+adversary-numeric-accept
+adversary-three-digits
+adversary-nine-digits
+adversary-ten-digits
+adversary-old-zero
+adversary-old-leading-zero
+adversary-old-empty
+adversary-v-zero
+adversary-krug-zero
+adversary-krug-leading-zero
+adversary-unknown
+adversary-plain-call-high
+adversary-plain-call-low
+adversary-plain-v
+adversary-plain-order
+adversary-same-call
+adversary-explicit-conflict
+adversary-explicit-equal
+adversary-repeat-call
+adversary-invalid-call
+adversary-live227
+adversary-r-mixed
+adversary-r-only
+adversary-r-single
+adversary-r-new-fail
+adversary-r-v2
+adversary-r-v1
+adversary-r-zero
+adversary-r-nonnumeric
+adversary-r-tail
+adversary-config-name-added
+adversary-config-name-removed
+adversary-config-call-disabled
+product-station
+product-live215
+product-double-dot
+product-dot-x
+product-tail
+product-space
+product-leading-space
+product-case
+product-owner
+product-owner-dot
+product-config-added
+product-config-removed
+config-broken
+config-empty
+config-missing
+config-schema
+config-worktree
+config-index
+config-author
+config-environment
+config-equivalent
+config-duplicate-key
+config-version
+config-control
+install224-checkout
+install224-independent
+review-unicode-digit-second
+review-cr-name
+review-lf-name
+review-lf-ascii-name
+review-nonutf8-name
+adversary-lf-name
+adversary-lf-ascii-name
+adversary-nonutf8-name
+adversary-cr-name
+adversary-parallel-accept
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+REPO review-back181 GREEN  RAW_RC 0 
+REPO review-back179 GREEN  RAW_RC 0 
+REPO review-mobile218 GREEN  RAW_RC 0 
+REPO review-krug GREEN  RAW_RC 0 
+REPO review-bare GREEN  RAW_RC 0 
+REPO review-bare-fail GREEN  RAW_RC 1 
+REPO review-bare-duplicate GREEN  RAW_RC 1 
+REPO review-old-call-equal GREEN  RAW_RC 0 
+REPO review-old-conflict-low GREEN  RAW_RC 1 
+REPO review-old-conflict-high GREEN  RAW_RC 1 
+REPO review-old-no-call GREEN  RAW_RC 0 
+REPO review-v-no-call GREEN  RAW_RC 0 
+REPO review-numeric-fail GREEN  RAW_RC 1 
+REPO review-numeric-accept GREEN  RAW_RC 0 
+REPO review-three-digits GREEN  RAW_RC 0 
+REPO review-nine-digits GREEN  RAW_RC 0 
+REPO review-ten-digits GREEN  RAW_RC 1 
+REPO review-old-zero GREEN  RAW_RC 1 
+REPO review-old-leading-zero GREEN  RAW_RC 1 
+REPO review-old-empty GREEN  RAW_RC 1 
+REPO review-v-zero GREEN  RAW_RC 1 
+REPO review-krug-zero GREEN  RAW_RC 1 
+REPO review-krug-leading-zero GREEN  RAW_RC 1 
+REPO review-unknown GREEN  RAW_RC 1 
+REPO review-plain-call-high GREEN  RAW_RC 0 
+REPO review-plain-call-low GREEN  RAW_RC 0 
+REPO review-plain-v GREEN  RAW_RC 0 
+REPO review-plain-order GREEN  RAW_RC 1 
+REPO review-same-call GREEN  RAW_RC 1 
+REPO review-explicit-conflict GREEN  RAW_RC 1 
+REPO review-explicit-equal GREEN  RAW_RC 0 
+REPO review-gen-explicit-conflict GREEN  RAW_RC 1 
+REPO review-numbered-conflict GREEN  RAW_RC 1 
+REPO review-repeat-call GREEN  RAW_RC 1 
+REPO review-invalid-call GREEN  RAW_RC 1 
+REPO review-live227 GREEN  RAW_RC 0 
+REPO review-r-mixed GREEN  RAW_RC 0 
+REPO review-r-only GREEN  RAW_RC 0 
+REPO review-r-single GREEN  RAW_RC 0 
+REPO review-r-new-fail GREEN  RAW_RC 1 
+REPO review-r-v2 GREEN  RAW_RC 0 
+REPO review-r-v1 GREEN  RAW_RC 0 
+REPO review-r-zero GREEN  RAW_RC 1 
+REPO review-r-nonnumeric GREEN  RAW_RC 1 
+REPO review-r-tail GREEN  RAW_RC 1 
+REPO review-config-name-added GREEN  RAW_RC 0 
+REPO review-config-name-removed GREEN  RAW_RC 1 
+REPO review-config-call-disabled GREEN  RAW_RC 1 
+REPO adversary-back181 GREEN  RAW_RC 0 
+REPO adversary-back179 GREEN  RAW_RC 0 
+REPO adversary-mobile218 GREEN  RAW_RC 0 
+REPO adversary-krug GREEN  RAW_RC 0 
+REPO adversary-bare GREEN  RAW_RC 0 
+REPO adversary-bare-fail GREEN  RAW_RC 1 
+REPO adversary-bare-duplicate GREEN  RAW_RC 1 
+REPO adversary-old-call-equal GREEN  RAW_RC 0 
+REPO adversary-old-conflict-low GREEN  RAW_RC 1 
+REPO adversary-old-conflict-high GREEN  RAW_RC 1 
+REPO adversary-old-no-call GREEN  RAW_RC 0 
+REPO adversary-v-no-call GREEN  RAW_RC 0 
+REPO adversary-numeric-fail GREEN  RAW_RC 1 
+REPO adversary-numeric-accept GREEN  RAW_RC 0 
+REPO adversary-three-digits GREEN  RAW_RC 0 
+REPO adversary-nine-digits GREEN  RAW_RC 0 
+REPO adversary-ten-digits GREEN  RAW_RC 1 
+REPO adversary-old-zero GREEN  RAW_RC 1 
+REPO adversary-old-leading-zero GREEN  RAW_RC 1 
+REPO adversary-old-empty GREEN  RAW_RC 1 
+REPO adversary-v-zero GREEN  RAW_RC 1 
+REPO adversary-krug-zero GREEN  RAW_RC 1 
+REPO adversary-krug-leading-zero GREEN  RAW_RC 1 
+REPO adversary-unknown GREEN  RAW_RC 1 
+REPO adversary-plain-call-high GREEN  RAW_RC 0 
+REPO adversary-plain-call-low GREEN  RAW_RC 0 
+REPO adversary-plain-v GREEN  RAW_RC 0 
+REPO adversary-plain-order GREEN  RAW_RC 1 
+REPO adversary-same-call GREEN  RAW_RC 1 
+REPO adversary-explicit-conflict GREEN  RAW_RC 1 
+REPO adversary-explicit-equal GREEN  RAW_RC 0 
+REPO adversary-repeat-call GREEN  RAW_RC 1 
+REPO adversary-invalid-call GREEN  RAW_RC 1 
+REPO adversary-live227 GREEN  RAW_RC 0 
+REPO adversary-r-mixed GREEN  RAW_RC 0 
+REPO adversary-r-only GREEN  RAW_RC 0 
+REPO adversary-r-single GREEN  RAW_RC 0 
+REPO adversary-r-new-fail GREEN  RAW_RC 1 
+REPO adversary-r-v2 GREEN  RAW_RC 0 
+REPO adversary-r-v1 GREEN  RAW_RC 0 
+REPO adversary-r-zero GREEN  RAW_RC 1 
+REPO adversary-r-nonnumeric GREEN  RAW_RC 1 
+REPO adversary-r-tail GREEN  RAW_RC 1 
+REPO adversary-config-name-added GREEN  RAW_RC 0 
+REPO adversary-config-name-removed GREEN  RAW_RC 1 
+REPO adversary-config-call-disabled GREEN  RAW_RC 1 
+REPO product-station GREEN  RAW_RC 0 
+REPO product-live215 GREEN  RAW_RC 0 
+REPO product-double-dot GREEN  RAW_RC 1 
+REPO product-dot-x GREEN  RAW_RC 1 
+REPO product-tail GREEN  RAW_RC 1 
+REPO product-space GREEN  RAW_RC 1 
+REPO product-leading-space GREEN  RAW_RC 1 
+REPO product-case GREEN  RAW_RC 1 
+REPO product-owner GREEN  RAW_RC 1 
+REPO product-owner-dot GREEN  RAW_RC 1 
+REPO product-config-added GREEN  RAW_RC 0 
+REPO product-config-removed GREEN  RAW_RC 1 
+REPO config-broken GREEN  RAW_RC 1 
+REPO config-empty GREEN  RAW_RC 1 
+REPO config-missing GREEN  RAW_RC 1 
+REPO config-schema GREEN  RAW_RC 1 
+REPO config-worktree GREEN  RAW_RC 0 
+REPO config-index GREEN  RAW_RC 0 
+REPO config-author GREEN  RAW_RC 0 
+REPO config-environment GREEN  RAW_RC 0 
+REPO config-equivalent GREEN  RAW_RC 0 
+REPO config-duplicate-key GREEN  RAW_RC 1 
+REPO config-version GREEN  RAW_RC 1 
+REPO config-control GREEN  RAW_RC 1 
+REPO review-unicode-digit-second GREEN  RAW_RC 1 
+REPO review-cr-name GREEN  RAW_RC 1 
+REPO review-lf-name GREEN  RAW_RC 1 
+REPO review-lf-ascii-name GREEN  RAW_RC 1 
+REPO review-nonutf8-name GREEN  RAW_RC 1 
+REPO adversary-lf-name GREEN  RAW_RC 1 
+REPO adversary-lf-ascii-name GREEN  RAW_RC 1 
+REPO adversary-nonutf8-name GREEN  RAW_RC 1 
+REPO adversary-cr-name GREEN  RAW_RC 1 
+REPO adversary-parallel-accept GREEN  RAW_RC 0 
+KLETKI 130 KRASNYH 0
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+MODEL review-back181 GREEN  RAW_RC 0 
+MODEL review-back179 GREEN  RAW_RC 0 
+MODEL review-mobile218 GREEN  RAW_RC 0 
+MODEL review-krug GREEN  RAW_RC 0 
+MODEL review-bare GREEN  RAW_RC 0 
+MODEL review-bare-fail GREEN  RAW_RC 1 
+MODEL review-bare-duplicate GREEN  RAW_RC 1 
+MODEL review-old-call-equal GREEN  RAW_RC 0 
+MODEL review-old-conflict-low GREEN  RAW_RC 1 
+MODEL review-old-conflict-high GREEN  RAW_RC 1 
+MODEL review-old-no-call GREEN  RAW_RC 0 
+MODEL review-v-no-call GREEN  RAW_RC 0 
+MODEL review-numeric-fail GREEN  RAW_RC 1 
+MODEL review-numeric-accept GREEN  RAW_RC 0 
+MODEL review-three-digits GREEN  RAW_RC 0 
+MODEL review-nine-digits GREEN  RAW_RC 0 
+MODEL review-ten-digits GREEN  RAW_RC 1 
+MODEL review-old-zero GREEN  RAW_RC 1 
+MODEL review-old-leading-zero GREEN  RAW_RC 1 
+MODEL review-old-empty GREEN  RAW_RC 1 
+MODEL review-v-zero GREEN  RAW_RC 1 
+MODEL review-krug-zero GREEN  RAW_RC 1 
+MODEL review-krug-leading-zero GREEN  RAW_RC 1 
+MODEL review-unknown GREEN  RAW_RC 1 
+MODEL review-plain-call-high GREEN  RAW_RC 0 
+MODEL review-plain-call-low GREEN  RAW_RC 0 
+MODEL review-plain-v GREEN  RAW_RC 0 
+MODEL review-plain-order GREEN  RAW_RC 1 
+MODEL review-same-call GREEN  RAW_RC 1 
+MODEL review-explicit-conflict GREEN  RAW_RC 1 
+MODEL review-explicit-equal GREEN  RAW_RC 0 
+MODEL review-gen-explicit-conflict GREEN  RAW_RC 1 
+MODEL review-numbered-conflict GREEN  RAW_RC 1 
+MODEL review-repeat-call GREEN  RAW_RC 1 
+MODEL review-invalid-call GREEN  RAW_RC 1 
+MODEL review-live227 GREEN  RAW_RC 0 
+MODEL review-r-mixed GREEN  RAW_RC 0 
+MODEL review-r-only GREEN  RAW_RC 0 
+MODEL review-r-single GREEN  RAW_RC 0 
+MODEL review-r-new-fail GREEN  RAW_RC 1 
+MODEL review-r-v2 GREEN  RAW_RC 0 
+MODEL review-r-v1 GREEN  RAW_RC 0 
+MODEL review-r-zero GREEN  RAW_RC 1 
+MODEL review-r-nonnumeric GREEN  RAW_RC 1 
+MODEL review-r-tail GREEN  RAW_RC 1 
+MODEL review-config-name-added GREEN  RAW_RC 0 
+MODEL review-config-name-removed GREEN  RAW_RC 1 
+MODEL review-config-call-disabled GREEN  RAW_RC 1 
+MODEL adversary-back181 GREEN  RAW_RC 0 
+MODEL adversary-back179 GREEN  RAW_RC 0 
+MODEL adversary-mobile218 GREEN  RAW_RC 0 
+MODEL adversary-krug GREEN  RAW_RC 0 
+MODEL adversary-bare GREEN  RAW_RC 0 
+MODEL adversary-bare-fail GREEN  RAW_RC 1 
+MODEL adversary-bare-duplicate GREEN  RAW_RC 1 
+MODEL adversary-old-call-equal GREEN  RAW_RC 0 
+MODEL adversary-old-conflict-low GREEN  RAW_RC 1 
+MODEL adversary-old-conflict-high GREEN  RAW_RC 1 
+MODEL adversary-old-no-call GREEN  RAW_RC 0 
+MODEL adversary-v-no-call GREEN  RAW_RC 0 
+MODEL adversary-numeric-fail GREEN  RAW_RC 1 
+MODEL adversary-numeric-accept GREEN  RAW_RC 0 
+MODEL adversary-three-digits GREEN  RAW_RC 0 
+MODEL adversary-nine-digits GREEN  RAW_RC 0 
+MODEL adversary-ten-digits GREEN  RAW_RC 1 
+MODEL adversary-old-zero GREEN  RAW_RC 1 
+MODEL adversary-old-leading-zero GREEN  RAW_RC 1 
+MODEL adversary-old-empty GREEN  RAW_RC 1 
+MODEL adversary-v-zero GREEN  RAW_RC 1 
+MODEL adversary-krug-zero GREEN  RAW_RC 1 
+MODEL adversary-krug-leading-zero GREEN  RAW_RC 1 
+MODEL adversary-unknown GREEN  RAW_RC 1 
+MODEL adversary-plain-call-high GREEN  RAW_RC 0 
+MODEL adversary-plain-call-low GREEN  RAW_RC 0 
+MODEL adversary-plain-v GREEN  RAW_RC 0 
+MODEL adversary-plain-order GREEN  RAW_RC 1 
+MODEL adversary-same-call GREEN  RAW_RC 1 
+MODEL adversary-explicit-conflict GREEN  RAW_RC 1 
+MODEL adversary-explicit-equal GREEN  RAW_RC 0 
+MODEL adversary-repeat-call GREEN  RAW_RC 1 
+MODEL adversary-invalid-call GREEN  RAW_RC 1 
+MODEL adversary-live227 GREEN  RAW_RC 0 
+MODEL adversary-r-mixed GREEN  RAW_RC 0 
+MODEL adversary-r-only GREEN  RAW_RC 0 
+MODEL adversary-r-single GREEN  RAW_RC 0 
+MODEL adversary-r-new-fail GREEN  RAW_RC 1 
+MODEL adversary-r-v2 GREEN  RAW_RC 0 
+MODEL adversary-r-v1 GREEN  RAW_RC 0 
+MODEL adversary-r-zero GREEN  RAW_RC 1 
+MODEL adversary-r-nonnumeric GREEN  RAW_RC 1 
+MODEL adversary-r-tail GREEN  RAW_RC 1 
+MODEL adversary-config-name-added GREEN  RAW_RC 0 
+MODEL adversary-config-name-removed GREEN  RAW_RC 1 
+MODEL adversary-config-call-disabled GREEN  RAW_RC 1 
+MODEL product-station GREEN  RAW_RC 0 
+MODEL product-live215 GREEN  RAW_RC 0 
+MODEL product-double-dot GREEN  RAW_RC 1 
+MODEL product-dot-x GREEN  RAW_RC 1 
+MODEL product-tail GREEN  RAW_RC 1 
+MODEL product-space GREEN  RAW_RC 1 
+MODEL product-leading-space GREEN  RAW_RC 1 
+MODEL product-case GREEN  RAW_RC 1 
+MODEL product-owner GREEN  RAW_RC 1 
+MODEL product-owner-dot GREEN  RAW_RC 1 
+MODEL product-config-added GREEN  RAW_RC 0 
+MODEL product-config-removed GREEN  RAW_RC 1 
+MODEL config-broken GREEN  RAW_RC 1 
+MODEL config-empty GREEN  RAW_RC 1 
+MODEL config-missing GREEN  RAW_RC 1 
+MODEL config-schema GREEN  RAW_RC 1 
+MODEL config-worktree GREEN  RAW_RC 0 
+MODEL config-index GREEN  RAW_RC 0 
+MODEL config-author GREEN  RAW_RC 0 
+MODEL config-environment GREEN  RAW_RC 0 
+MODEL config-equivalent GREEN  RAW_RC 0 
+MODEL config-duplicate-key GREEN  RAW_RC 1 
+MODEL config-version GREEN  RAW_RC 1 
+MODEL config-control GREEN  RAW_RC 1 
+MODEL review-unicode-digit-second GREEN  RAW_RC 1 
+MODEL review-cr-name GREEN  RAW_RC 1 
+MODEL review-lf-name GREEN  RAW_RC 1 
+MODEL review-lf-ascii-name GREEN  RAW_RC 1 
+MODEL review-nonutf8-name GREEN  RAW_RC 1 
+MODEL adversary-lf-name GREEN  RAW_RC 1 
+MODEL adversary-lf-ascii-name GREEN  RAW_RC 1 
+MODEL adversary-nonutf8-name GREEN  RAW_RC 1 
+MODEL adversary-cr-name GREEN  RAW_RC 1 
+MODEL adversary-parallel-accept GREEN  RAW_RC 0 
+KLETKI 130 KRASNYH 0
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+STAB_BIND no-registry-lookup hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+STAB_BIND prefix-match prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-phase-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-extra-field-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-no-carrier-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-map-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+EXCEPTION247_ZHIVYH 0
+install224-checkout historic186 RAW 0 b'' b''
+install224-checkout historic186 GREEN 
+install224-checkout historic129 RAW 0 b'' b''
+install224-checkout historic129 GREEN 
+install224-checkout RED 0
+install224-independent historic186 RAW 0 b'' b''
+install224-independent historic186 GREEN 
+install224-independent historic129 RAW 0 b'' b''
+install224-independent historic129 GREEN 
+install224-independent RED 0
+CONTROL review-back181 GREEN  RAW_RC 0 
+CONTROL review-back179 GREEN  RAW_RC 0 
+CONTROL review-mobile218 GREEN  RAW_RC 0 
+CONTROL review-krug GREEN  RAW_RC 0 
+CONTROL review-bare GREEN  RAW_RC 0 
+CONTROL review-bare-fail GREEN  RAW_RC 1 
+CONTROL review-bare-duplicate GREEN  RAW_RC 1 
+CONTROL review-old-call-equal GREEN  RAW_RC 0 
+CONTROL review-old-conflict-low GREEN  RAW_RC 1 
+CONTROL review-old-conflict-high GREEN  RAW_RC 1 
+CONTROL review-old-no-call GREEN  RAW_RC 0 
+CONTROL review-v-no-call GREEN  RAW_RC 0 
+CONTROL review-numeric-fail GREEN  RAW_RC 1 
+CONTROL review-numeric-accept GREEN  RAW_RC 0 
+CONTROL review-three-digits GREEN  RAW_RC 0 
+CONTROL review-nine-digits GREEN  RAW_RC 0 
+CONTROL review-ten-digits GREEN  RAW_RC 1 
+CONTROL review-old-zero GREEN  RAW_RC 1 
+CONTROL review-old-leading-zero GREEN  RAW_RC 1 
+CONTROL review-old-empty GREEN  RAW_RC 1 
+CONTROL review-v-zero GREEN  RAW_RC 1 
+CONTROL review-krug-zero GREEN  RAW_RC 1 
+CONTROL review-krug-leading-zero GREEN  RAW_RC 1 
+CONTROL review-unknown GREEN  RAW_RC 1 
+CONTROL review-plain-call-high GREEN  RAW_RC 0 
+CONTROL review-plain-call-low GREEN  RAW_RC 0 
+CONTROL review-plain-v GREEN  RAW_RC 0 
+CONTROL review-plain-order GREEN  RAW_RC 1 
+CONTROL review-same-call GREEN  RAW_RC 1 
+CONTROL review-explicit-conflict GREEN  RAW_RC 1 
+CONTROL review-explicit-equal GREEN  RAW_RC 0 
+CONTROL review-gen-explicit-conflict GREEN  RAW_RC 1 
+CONTROL review-numbered-conflict GREEN  RAW_RC 1 
+CONTROL review-repeat-call GREEN  RAW_RC 1 
+CONTROL review-invalid-call GREEN  RAW_RC 1 
+CONTROL review-live227 GREEN  RAW_RC 0 
+CONTROL review-r-mixed GREEN  RAW_RC 0 
+CONTROL review-r-only GREEN  RAW_RC 0 
+CONTROL review-r-single GREEN  RAW_RC 0 
+CONTROL review-r-new-fail GREEN  RAW_RC 1 
+CONTROL review-r-v2 GREEN  RAW_RC 0 
+CONTROL review-r-v1 GREEN  RAW_RC 0 
+CONTROL review-r-zero GREEN  RAW_RC 1 
+CONTROL review-r-nonnumeric GREEN  RAW_RC 1 
+CONTROL review-r-tail GREEN  RAW_RC 1 
+CONTROL review-config-name-added GREEN  RAW_RC 0 
+CONTROL review-config-name-removed GREEN  RAW_RC 1 
+CONTROL review-config-call-disabled GREEN  RAW_RC 1 
+CONTROL adversary-back181 GREEN  RAW_RC 0 
+CONTROL adversary-back179 GREEN  RAW_RC 0 
+CONTROL adversary-mobile218 GREEN  RAW_RC 0 
+CONTROL adversary-krug GREEN  RAW_RC 0 
+CONTROL adversary-bare GREEN  RAW_RC 0 
+CONTROL adversary-bare-fail GREEN  RAW_RC 1 
+CONTROL adversary-bare-duplicate GREEN  RAW_RC 1 
+CONTROL adversary-old-call-equal GREEN  RAW_RC 0 
+CONTROL adversary-old-conflict-low GREEN  RAW_RC 1 
+CONTROL adversary-old-conflict-high GREEN  RAW_RC 1 
+CONTROL adversary-old-no-call GREEN  RAW_RC 0 
+CONTROL adversary-v-no-call GREEN  RAW_RC 0 
+CONTROL adversary-numeric-fail GREEN  RAW_RC 1 
+CONTROL adversary-numeric-accept GREEN  RAW_RC 0 
+CONTROL adversary-three-digits GREEN  RAW_RC 0 
+CONTROL adversary-nine-digits GREEN  RAW_RC 0 
+CONTROL adversary-ten-digits GREEN  RAW_RC 1 
+CONTROL adversary-old-zero GREEN  RAW_RC 1 
+CONTROL adversary-old-leading-zero GREEN  RAW_RC 1 
+CONTROL adversary-old-empty GREEN  RAW_RC 1 
+CONTROL adversary-v-zero GREEN  RAW_RC 1 
+CONTROL adversary-krug-zero GREEN  RAW_RC 1 
+CONTROL adversary-krug-leading-zero GREEN  RAW_RC 1 
+CONTROL adversary-unknown GREEN  RAW_RC 1 
+CONTROL adversary-plain-call-high GREEN  RAW_RC 0 
+CONTROL adversary-plain-call-low GREEN  RAW_RC 0 
+CONTROL adversary-plain-v GREEN  RAW_RC 0 
+CONTROL adversary-plain-order GREEN  RAW_RC 1 
+CONTROL adversary-same-call GREEN  RAW_RC 1 
+CONTROL adversary-explicit-conflict GREEN  RAW_RC 1 
+CONTROL adversary-explicit-equal GREEN  RAW_RC 0 
+CONTROL adversary-repeat-call GREEN  RAW_RC 1 
+CONTROL adversary-invalid-call GREEN  RAW_RC 1 
+CONTROL adversary-live227 GREEN  RAW_RC 0 
+CONTROL adversary-r-mixed GREEN  RAW_RC 0 
+CONTROL adversary-r-only GREEN  RAW_RC 0 
+CONTROL adversary-r-single GREEN  RAW_RC 0 
+CONTROL adversary-r-new-fail GREEN  RAW_RC 1 
+CONTROL adversary-r-v2 GREEN  RAW_RC 0 
+CONTROL adversary-r-v1 GREEN  RAW_RC 0 
+CONTROL adversary-r-zero GREEN  RAW_RC 1 
+CONTROL adversary-r-nonnumeric GREEN  RAW_RC 1 
+CONTROL adversary-r-tail GREEN  RAW_RC 1 
+CONTROL adversary-config-name-added GREEN  RAW_RC 0 
+CONTROL adversary-config-name-removed GREEN  RAW_RC 1 
+CONTROL adversary-config-call-disabled GREEN  RAW_RC 1 
+CONTROL product-station GREEN  RAW_RC 0 
+CONTROL product-live215 GREEN  RAW_RC 0 
+CONTROL product-double-dot GREEN  RAW_RC 1 
+CONTROL product-dot-x GREEN  RAW_RC 1 
+CONTROL product-tail GREEN  RAW_RC 1 
+CONTROL product-space GREEN  RAW_RC 1 
+CONTROL product-leading-space GREEN  RAW_RC 1 
+CONTROL product-case GREEN  RAW_RC 1 
+CONTROL product-owner GREEN  RAW_RC 1 
+CONTROL product-owner-dot GREEN  RAW_RC 1 
+CONTROL product-config-added GREEN  RAW_RC 0 
+CONTROL product-config-removed GREEN  RAW_RC 1 
+CONTROL config-broken GREEN  RAW_RC 1 
+CONTROL config-empty GREEN  RAW_RC 1 
+CONTROL config-missing GREEN  RAW_RC 1 
+CONTROL config-schema GREEN  RAW_RC 1 
+CONTROL config-worktree GREEN  RAW_RC 0 
+CONTROL config-index GREEN  RAW_RC 0 
+CONTROL config-author GREEN  RAW_RC 0 
+CONTROL config-environment GREEN  RAW_RC 0 
+CONTROL config-equivalent GREEN  RAW_RC 0 
+CONTROL config-duplicate-key GREEN  RAW_RC 1 
+CONTROL config-version GREEN  RAW_RC 1 
+CONTROL config-control GREEN  RAW_RC 1 
+CONTROL review-unicode-digit-second GREEN  RAW_RC 1 
+CONTROL review-cr-name GREEN  RAW_RC 1 
+CONTROL review-lf-name GREEN  RAW_RC 1 
+CONTROL review-lf-ascii-name GREEN  RAW_RC 1 
+CONTROL review-nonutf8-name GREEN  RAW_RC 1 
+CONTROL adversary-lf-name GREEN  RAW_RC 1 
+CONTROL adversary-lf-ascii-name GREEN  RAW_RC 1 
+CONTROL adversary-nonutf8-name GREEN  RAW_RC 1 
+CONTROL adversary-cr-name GREEN  RAW_RC 1 
+CONTROL adversary-parallel-accept GREEN  RAW_RC 0 
+stabs/lexical/done_contract.sh review-numeric-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/lexical/done_contract.sh adversary-numeric-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/lexical/done_contract.sh review-numeric-accept RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-2.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/lexical/done_contract.sh adversary-numeric-accept RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-2.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/bare-zero/done_contract.sh review-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/bare-zero/done_contract.sh adversary-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/bare-skipped/done_contract.sh review-bare-fail RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \n'
+stabs/bare-skipped/done_contract.sh adversary-bare-fail RED DIAGNOSIS RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f  \xd0\xbd\xd0\xb5 accept\n'
+stabs/krug-rejected/done_contract.sh review-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-krug2.md\n'
+stabs/krug-rejected/done_contract.sh adversary-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-krug2.md\n'
+stabs/unchecked-call/done_contract.sh review-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh adversary-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh review-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/unchecked-call/done_contract.sh adversary-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/always-conflict/done_contract.sh review-old-call-equal RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-2.md\n'
+stabs/always-conflict/done_contract.sh adversary-old-call-equal RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-2.md\n'
+stabs/old-rejected/done_contract.sh review-back181 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: .harness/verdicts/review/contracts-181-impl-1.md\n'
+stabs/old-rejected/done_contract.sh adversary-back181 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: .harness/verdicts/adversary/contracts-181-impl-1.md\n'
+stabs/old-rejected/done_contract.sh review-back179 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: .harness/verdicts/review/contracts-179-impl-1.md\n'
+stabs/old-rejected/done_contract.sh adversary-back179 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: .harness/verdicts/adversary/contracts-179-impl-1.md\n'
+stabs/old-rejected/done_contract.sh review-mobile218 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: .harness/verdicts/review/contracts-218-impl.md\n'
+stabs/old-rejected/done_contract.sh adversary-mobile218 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: .harness/verdicts/adversary/contracts-218-impl.md\n'
+stabs/old-rejected/done_contract.sh review-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-krug2.md\n'
+stabs/old-rejected/done_contract.sh adversary-krug RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-krug2.md\n'
+stabs/call-instead-name/done_contract.sh review-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh adversary-old-conflict-low RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh review-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-instead-name/done_contract.sh adversary-old-conflict-high RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/v-call-required/done_contract.sh review-live227 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-227-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh adversary-live227 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-227-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh review-plain-call-high RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh adversary-plain-call-high RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v1.md\n'
+stabs/v-call-required/done_contract.sh review-plain-call-low RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v5.md\n'
+stabs/v-call-required/done_contract.sh adversary-plain-call-low RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v5.md\n'
+stabs/explicit-unchecked/done_contract.sh review-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/explicit-unchecked/done_contract.sh adversary-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh review-same-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh adversary-same-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh review-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicates-allowed/done_contract.sh adversary-bare-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/dot-rejected/done_contract.sh product-live215 RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xba\xd0\xb0 \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd1\x81\xd1\x82\xd0\xb0\xd0\xbd\xd1\x86\xd0\xb8\xd1\x8f.\n'
+stabs/dot-tail-allowed/done_contract.sh product-double-dot RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/dot-tail-allowed/done_contract.sh product-dot-x RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/zero-allowed/done_contract.sh review-old-zero RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \n'
+stabs/zero-allowed/done_contract.sh adversary-old-zero RED DIAGNOSIS RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f  \xd0\xbd\xd0\xb5 accept\n'
+stabs/zero-allowed/done_contract.sh review-old-leading-zero RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/zero-allowed/done_contract.sh adversary-old-leading-zero RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/hardcoded-names/done_contract.sh review-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: verdicts/review/contracts-777-impl-z2.md\n'
+stabs/hardcoded-names/done_contract.sh adversary-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-z2.md\n'
+stabs/hardcoded-products/done_contract.sh product-config-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xba\xd0\xb0 \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xb2\xd0\xbd\xd0\xb5 \xd0\xb3\xd1\x80\xd0\xb0\xd0\xbc\xd0\xbc\xd0\xb0\xd1\x82\xd0\xb8\xd0\xba\xd0\xb8: \xd0\x9f\xd0\xa0\xd0\x9e\xd0\x94\xd0\xa3\xd0\x9a\xd0\xa2: \xd0\xbc\xd0\xb0\xd1\x81\xd1\x82\xd0\xb5\xd1\x80\xd1\x81\xd0\xba\xd0\xb0\xd1\x8f\n'
+stabs/hardcoded-call-rule/done_contract.sh review-config-call-disabled RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/hardcoded-call-rule/done_contract.sh adversary-config-call-disabled RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-ignored/done_contract.sh review-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: review: verdicts/review/contracts-777-impl-z2.md\n'
+stabs/config-ignored/done_contract.sh adversary-config-name-added RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-z2.md\n'
+stabs/config-ignored/done_contract.sh review-config-name-removed RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-ignored/done_contract.sh adversary-config-name-removed RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-worktree/done_contract.sh config-index RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-author-tree/done_contract.sh config-author RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-environment/done_contract.sh config-environment RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-dirty-install/done_contract.sh config-worktree RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: DONE_FORMS_CONFIG\n'
+stabs/config-fail-open/done_contract.sh config-broken RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-empty RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-missing RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-schema RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-version RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-fail-open/done_contract.sh config-control RED RC,DIAGNOSIS RAW_RC 0 b''
+stabs/config-schema-ignored/done_contract.sh config-version RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/config-schema-ignored/done_contract.sh config-control RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+install224-independent historic186 RAW 1 b'' b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic129 RAW 1 b'' b'done: DONE_FORMS_CONFIG\n'
+install224-independent historic129 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: DONE_FORMS_CONFIG\n'
+install224-independent RED 2
+stabs/quoted-carriers/done_contract.sh review-unicode-digit-second RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/quoted-carriers/done_contract.sh review-cr-name RED DIAGNOSIS RAW_RC 1 b'done: \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd1\x80\xd0\xb5\xd0\xb2\xd1\x8c\xd1\x8e\xd0\xb5\xd1\x80\xd0\xb0 \xd0\xbd\xd0\xb5 \xd0\xbd\xd0\xb0\xd0\xb9\xd0\xb4\xd0\xb5\xd0\xbd: verdicts/review/contracts-777-*.md\n'
+stabs/config-duplicate-accepted/done_contract.sh config-duplicate-key RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/line-carriers/done_contract.sh review-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-review-only/done_contract.sh adversary-cr-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-lf-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-lf-ascii-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/names-adversary-only/done_contract.sh review-nonutf8-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/mP/done_contract.sh review-gen-explicit-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/mN/done_contract.sh review-numbered-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+mutations/r-high/done_contract.sh review-r-mixed RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-r4.md \xd0\xbd\xd0\xb5 accept\n'
+mutations/r-high/done_contract.sh adversary-r-mixed RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-r4.md \xd0\xbd\xd0\xb5 accept\n'
+STABY 33 SVJAZI 86 ZHIVYH 0
+SINTAKSIS 35 SHELLCHECK 2
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/231-sovmestimost-doski-224.md --run
+NOT_IMPLEMENTED: контракт не найден: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m//home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/231-sovmestimost-doski-224.md
+
+RC 2

@@ -83,6 +83,50 @@
       "author": "implementer",
       "date": "2026-12-12",
       "owner_ref": "R-0843"
+    },
+    {
+      "blob": "b1708313e8f3ff35baa22ef36344b558444c4797",
+      "call": "3",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/adversary/contracts-263-impl-3.md",
+      "role": "adversary",
+      "reason": "Числовой конфликт имени и метки вызова Complior-back 263 (adversary impl-3): адресное исключение по слову владельца R-0934",
+      "author": "implementer",
+      "date": "2026-12-14",
+      "owner_ref": "R-0934"
+    },
+    {
+      "blob": "7879c3718e6a8f63394b57f77a1da4481fed0572",
+      "call": "4",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/adversary/contracts-263-impl-4.md",
+      "role": "adversary",
+      "reason": "Числовой конфликт имени и метки вызова Complior-back 263 (adversary impl-4): адресное исключение по слову владельца R-0934",
+      "author": "implementer",
+      "date": "2026-12-14",
+      "owner_ref": "R-0934"
+    },
+    {
+      "blob": "3fbea5486c7c23b77bdc453c372fbfd7195977ee",
+      "call": "5",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/adversary/contracts-263-impl-5.md",
+      "role": "adversary",
+      "reason": "Числовой конфликт имени и метки вызова Complior-back 263 (adversary impl-5): адресное исключение по слову владельца R-0934",
+      "author": "implementer",
+      "date": "2026-12-14",
+      "owner_ref": "R-0934"
+    },
+    {
+      "blob": "f1d8f8fb96e2be6cfea8a96a9bdc51ef119a12e8",
+      "call": "6",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/adversary/contracts-263-impl-6.md",
+      "role": "adversary",
+      "reason": "Числовой конфликт имени и метки вызова Complior-back 263 (adversary impl-6): адресное исключение по слову владельца R-0934",
+      "author": "implementer",
+      "date": "2026-12-14",
+      "owner_ref": "R-0934"
     }
   ]
 }

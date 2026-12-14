@@ -1,0 +1,5 @@
+PRESERVATION CASES 24/24 LINKS 10/10 EFFECT_ORACLE_UNCHANGED OLD_CARRIERS_UNCHANGED
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m contracts/247-done-nechislovye-metki-vyzova.md --run
+ОТКАЗ: строка 22: фактический rc=1 ≠ заявленного 0: bash scripts/check_spec_ready.sh . contracts/247-done-nechislovye-metki-vyzova.md
+
+RC 1
