@@ -9,13 +9,15 @@ import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SNAPSHOT = 'e85b8e4ad87f7e3fba0978fd9d47555604a60522'
+SNAPSHOT = 'c924d2aeb1dd88b985cafada3f1398344f4bdbf1'
 FAMILY = 'fixtures/workshop_project/done_metki_247/'
 PINNED_CASES = (
     'hit-review', 'miss-other-blob-review', 'no-record-review', 'prefix-blob-review',
     'call-mismatch-review', 'plain-marker-review', 'no-origin-review',
     'worktree-registry-review', 'subject-registry-review',
     'duplicate-key-registry', 'numeric-review',
+    'numeric-schema-review', 'numeric-extra-field-review',
+    'numeric-no-carrier-review', 'numeric-map-review',
 )
 # Extend the pinned world's inputs, not its effect/diagnosis oracle.
 BOUNDARY_CASES = {
@@ -33,6 +35,8 @@ STAB_BIND = {
     'no-registry-lookup': ('hit-review',),
     'prefix-match': ('prefix-blob-review',),
     'numbered-allowed': ('numbered-marker-review', 'numbered-phase-marker-review'),
+    'skip-numeric-schema': ('numeric-extra-field-review', 'numeric-no-carrier-review',
+                            'numeric-map-review'),
 }
 
 

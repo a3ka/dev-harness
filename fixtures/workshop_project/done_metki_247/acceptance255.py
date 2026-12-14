@@ -79,7 +79,7 @@ def commands(step1):
             yield number, 'ci-run', ['bash', '-c', command]
         if not step1:
             yield number, 'sdacha', ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT),
-                                     str(ROOT / 'contracts' / contract), '--run']
+                                     'contracts/' + contract, '--run']
     if not step1:
         yield '255', 'context', ['python3', '-B', str(ROOT / 'fixtures/workshop_project/done_chislovaja_metka_255/context.py')]
         for folder, launcher in (('karta_krome_232', 'red_karta_krome_232.sh'), ('karta_utf8_249', 'red_karta_utf8_249.sh')):
@@ -89,9 +89,14 @@ def commands(step1):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--step1', action='store_true')
+    parser.add_argument('--sdacha-only', action='store_true')
+    parser.add_argument('--family', choices=tuple(FAMILIES))
     args = parser.parse_args()
     evidence = {'247': bytearray(preservation().encode())}
     rows = []
+    suffix = '-step1' if args.step1 else '-sdacha' if args.sdacha_only else ''
+    if args.family:
+        suffix += '-' + args.family
     with tempfile.TemporaryDirectory(prefix='acceptance255-', dir='/tmp') as scratch:
         home = Path(scratch) / 'home'
         home.mkdir()
@@ -101,6 +106,10 @@ def main():
                    PYTHONDONTWRITEBYTECODE='1', LANG='C.UTF-8', VALIDATE_STD_SHELLCHECK=VALIDATOR,
                    SDACHA_TIMEOUT_SEK='1800', SDACHA_BUDZHET_SEK='2700')
         for number, name, command in commands(args.step1):
+            if args.sdacha_only and name != 'sdacha':
+                continue
+            if args.family and number != args.family:
+                continue
             try:
                 process = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=3600)
                 rc, stdout, stderr = process.returncode, process.stdout, process.stderr
@@ -111,8 +120,8 @@ def main():
             heading = ('$ ' + shlex.join(command) + '\n').encode()
             evidence.setdefault(number, bytearray()).extend(heading + stdout + stderr + f'\nRC {rc}\n'.encode())
             family = ROOT / 'fixtures/workshop_project' / FAMILIES[number][0]
-            (family / ('evidence-post255-step1.txt' if args.step1 else 'evidence-post255.txt')).write_bytes(evidence[number])
-            (Path(__file__).parent / ('results-post255-step1.json' if args.step1 else 'results-post255.json')).write_text(json.dumps(rows, indent=2) + '\n')
+            (family / ('evidence-post255' + suffix + '.txt')).write_bytes(evidence[number])
+            (Path(__file__).parent / ('results-post255' + suffix + '.json')).write_text(json.dumps(rows, indent=2) + '\n')
             print(number, name, 'RC', rc, flush=True)
             for line in (stdout + stderr).decode(errors='replace').splitlines():
                 if ' RED ' in line or line.startswith(('KLETKI ', 'STABY ', 'SINTAKSIS ', 'NOT_IMPLEMENTED', 'СДАЧА:', 'ОТКАЗ')):

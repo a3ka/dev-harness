@@ -8,6 +8,6 @@ stabs/call-mismatch-allowed/done_contract.sh	call-mismatch-review
 stabs/plain-covered/done_contract.sh	plain-marker-review
 stabs/duplicate-allowed/done_contract.sh	duplicate-blob-review
 stabs/duplicate-key-allowed/done_contract.sh	duplicate-key-registry
-stabs/skip-numeric-schema/done_contract.sh	numeric-extra-field-review
-stabs/skip-numeric-schema/done_contract.sh	numeric-no-carrier-review
-stabs/skip-numeric-schema/done_contract.sh	numeric-map-review
+stabs/case-insensitive/numeric-schema.sh	numeric-extra-field-review
+stabs/case-insensitive/numeric-schema.sh	numeric-no-carrier-review
+stabs/case-insensitive/numeric-schema.sh	numeric-map-review

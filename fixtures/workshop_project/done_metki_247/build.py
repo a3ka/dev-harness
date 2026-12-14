@@ -216,7 +216,10 @@ def main():
             mutated = one(mutated,
                           'VALIDATE_STD_PINS="$__root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$__schema" "$__file" >/dev/null 2>&1 || return 0',
                           ':  # 247 стаб: схема пропущена\n')
-        path = 'stabs/' + name + '/done_contract.sh'
+        # 247 freezes the census of top-level stub directories at nine.
+        # Keep the new schema mutant beside the existing schema-skipping one.
+        path = ('stabs/case-insensitive/numeric-schema.sh' if name == 'skip-numeric-schema'
+                else 'stabs/' + name + '/done_contract.sh')
         carriers[path] = mutated.encode()
         for cell in cells:
             if cell not in CASES:

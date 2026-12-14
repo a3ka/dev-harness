@@ -1,0 +1,1173 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+REPO review-parallel GREEN 
+REPO review-late-fail GREEN 
+REPO review-duplicate GREEN 
+REPO review-missing GREEN 
+REPO review-conflict GREEN 
+REPO review-date-order GREEN 
+REPO review-linear GREEN 
+REPO review-equivalent GREEN 
+REPO review-no-metadata GREEN 
+REPO review-name-date-conflict GREEN 
+REPO review-second-conflict GREEN 
+REPO review-repeat-call GREEN 
+REPO review-call-explanation GREEN 
+REPO review-second-invalid GREEN 
+REPO review-singleton-unnumbered GREEN 
+REPO review-nine-ten-late-fail GREEN 
+REPO review-nine-ten-accept GREEN 
+REPO review-nine-digit GREEN 
+REPO review-ten-digit GREEN 
+REPO adversary-parallel GREEN 
+REPO adversary-late-fail GREEN 
+REPO adversary-duplicate GREEN 
+REPO adversary-missing GREEN 
+REPO adversary-conflict GREEN 
+REPO adversary-date-order GREEN 
+REPO adversary-linear GREEN 
+REPO adversary-equivalent GREEN 
+REPO adversary-no-metadata GREEN 
+REPO adversary-name-date-conflict GREEN 
+REPO adversary-second-conflict GREEN 
+REPO adversary-repeat-call GREEN 
+REPO adversary-call-explanation GREEN 
+REPO adversary-second-invalid GREEN 
+REPO adversary-singleton-unnumbered GREEN 
+REPO adversary-nine-ten-late-fail GREEN 
+REPO adversary-nine-ten-accept GREEN 
+REPO adversary-nine-digit GREEN 
+REPO adversary-ten-digit GREEN 
+REPO review-old-object GREEN 
+REPO adversary-other-object GREEN 
+REPO regression-new-freeze GREEN 
+REPO regression-no-object GREEN 
+REPO regression-single-fail GREEN 
+REPO regression-escalate GREEN 
+REPO regression-bad-first GREEN 
+REPO regression-no-freeze GREEN 
+REPO regression-empty-reason GREEN 
+REPO regression-uncommitted GREEN 
+REPO regression-product GREEN 
+REPO regression-product-not-merged GREEN 
+REPO frozen201-risk-same-object RAW 0 b'' b''
+REPO frozen201-risk-same-object GREEN 
+REPO frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+REPO frozen201-late-fail GREEN 
+REPO historic186 RAW 0 b'' b''
+REPO historic186 GREEN 
+REPO historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic186-late-fail GREEN 
+REPO historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+REPO historic186-phase-conflict GREEN 
+REPO historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+REPO historic186-phase-no-call GREEN 
+REPO historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic186-review-late-fail GREEN 
+REPO historic129 RAW 0 b'' b''
+REPO historic129 GREEN 
+REPO historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic129-late-fail GREEN 
+REPO historic190 RAW 0 b'' b''
+REPO historic190 GREEN 
+REPO historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic190-late-fail GREEN 
+REPO historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+REPO historic186-bad-call-name GREEN 
+REPO record-review-phase-v-second-conflict GREEN 
+REPO record-review-phase-cycle-second-conflict GREEN 
+REPO record-review-phase-v-repeat GREEN 
+REPO record-review-phase-cycle-repeat GREEN 
+REPO record-review-phase-mixed GREEN 
+REPO record-review-phase-reverse-mixed GREEN 
+REPO record-review-phase-three GREEN 
+REPO record-review-call-before-phase GREEN 
+REPO record-review-phase-v-single GREEN 
+REPO record-review-phase-cycle-single GREEN 
+REPO record-review-date-second-conflict GREEN 
+REPO record-review-date-repeat GREEN 
+REPO record-review-date-single GREEN 
+REPO record-review-date-three GREEN 
+REPO record-review-explanation GREEN 
+REPO record-review-phase-spaces GREEN 
+REPO record-review-phase-multiline GREEN 
+REPO record-review-call-three GREEN 
+REPO record-review-date-spaces GREEN 
+REPO record-adversary-phase-v-second-conflict GREEN 
+REPO record-adversary-phase-cycle-second-conflict GREEN 
+REPO record-adversary-phase-v-repeat GREEN 
+REPO record-adversary-phase-cycle-repeat GREEN 
+REPO record-adversary-phase-mixed GREEN 
+REPO record-adversary-phase-reverse-mixed GREEN 
+REPO record-adversary-phase-three GREEN 
+REPO record-adversary-call-before-phase GREEN 
+REPO record-adversary-phase-v-single GREEN 
+REPO record-adversary-phase-cycle-single GREEN 
+REPO record-adversary-date-second-conflict GREEN 
+REPO record-adversary-date-repeat GREEN 
+REPO record-adversary-date-single GREEN 
+REPO record-adversary-date-three GREEN 
+REPO record-adversary-explanation GREEN 
+REPO record-adversary-phase-spaces GREEN 
+REPO record-adversary-phase-multiline GREEN 
+REPO record-adversary-call-three GREEN 
+REPO record-adversary-date-spaces GREEN 
+KLETKI 100 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --model
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+MODEL review-parallel GREEN 
+MODEL review-late-fail GREEN 
+MODEL review-duplicate GREEN 
+MODEL review-missing GREEN 
+MODEL review-conflict GREEN 
+MODEL review-date-order GREEN 
+MODEL review-linear GREEN 
+MODEL review-equivalent GREEN 
+MODEL review-no-metadata GREEN 
+MODEL review-name-date-conflict GREEN 
+MODEL review-second-conflict GREEN 
+MODEL review-repeat-call GREEN 
+MODEL review-call-explanation GREEN 
+MODEL review-second-invalid GREEN 
+MODEL review-singleton-unnumbered GREEN 
+MODEL review-nine-ten-late-fail GREEN 
+MODEL review-nine-ten-accept GREEN 
+MODEL review-nine-digit GREEN 
+MODEL review-ten-digit GREEN 
+MODEL adversary-parallel GREEN 
+MODEL adversary-late-fail GREEN 
+MODEL adversary-duplicate GREEN 
+MODEL adversary-missing GREEN 
+MODEL adversary-conflict GREEN 
+MODEL adversary-date-order GREEN 
+MODEL adversary-linear GREEN 
+MODEL adversary-equivalent GREEN 
+MODEL adversary-no-metadata GREEN 
+MODEL adversary-name-date-conflict GREEN 
+MODEL adversary-second-conflict GREEN 
+MODEL adversary-repeat-call GREEN 
+MODEL adversary-call-explanation GREEN 
+MODEL adversary-second-invalid GREEN 
+MODEL adversary-singleton-unnumbered GREEN 
+MODEL adversary-nine-ten-late-fail GREEN 
+MODEL adversary-nine-ten-accept GREEN 
+MODEL adversary-nine-digit GREEN 
+MODEL adversary-ten-digit GREEN 
+MODEL review-old-object GREEN 
+MODEL adversary-other-object GREEN 
+MODEL regression-new-freeze GREEN 
+MODEL regression-no-object GREEN 
+MODEL regression-single-fail GREEN 
+MODEL regression-escalate GREEN 
+MODEL regression-bad-first GREEN 
+MODEL regression-no-freeze GREEN 
+MODEL regression-empty-reason GREEN 
+MODEL regression-uncommitted GREEN 
+MODEL regression-product GREEN 
+MODEL regression-product-not-merged GREEN 
+MODEL frozen201-risk-same-object RAW 0 b'' b''
+MODEL frozen201-risk-same-object GREEN 
+MODEL frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL frozen201-late-fail GREEN 
+MODEL historic186 RAW 0 b'' b''
+MODEL historic186 GREEN 
+MODEL historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic186-late-fail GREEN 
+MODEL historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+MODEL historic186-phase-conflict GREEN 
+MODEL historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+MODEL historic186-phase-no-call GREEN 
+MODEL historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic186-review-late-fail GREEN 
+MODEL historic129 RAW 0 b'' b''
+MODEL historic129 GREEN 
+MODEL historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic129-late-fail GREEN 
+MODEL historic190 RAW 0 b'' b''
+MODEL historic190 GREEN 
+MODEL historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic190-late-fail GREEN 
+MODEL historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+MODEL historic186-bad-call-name GREEN 
+MODEL record-review-phase-v-second-conflict GREEN 
+MODEL record-review-phase-cycle-second-conflict GREEN 
+MODEL record-review-phase-v-repeat GREEN 
+MODEL record-review-phase-cycle-repeat GREEN 
+MODEL record-review-phase-mixed GREEN 
+MODEL record-review-phase-reverse-mixed GREEN 
+MODEL record-review-phase-three GREEN 
+MODEL record-review-call-before-phase GREEN 
+MODEL record-review-phase-v-single GREEN 
+MODEL record-review-phase-cycle-single GREEN 
+MODEL record-review-date-second-conflict GREEN 
+MODEL record-review-date-repeat GREEN 
+MODEL record-review-date-single GREEN 
+MODEL record-review-date-three GREEN 
+MODEL record-review-explanation GREEN 
+MODEL record-review-phase-spaces GREEN 
+MODEL record-review-phase-multiline GREEN 
+MODEL record-review-call-three GREEN 
+MODEL record-review-date-spaces GREEN 
+MODEL record-adversary-phase-v-second-conflict GREEN 
+MODEL record-adversary-phase-cycle-second-conflict GREEN 
+MODEL record-adversary-phase-v-repeat GREEN 
+MODEL record-adversary-phase-cycle-repeat GREEN 
+MODEL record-adversary-phase-mixed GREEN 
+MODEL record-adversary-phase-reverse-mixed GREEN 
+MODEL record-adversary-phase-three GREEN 
+MODEL record-adversary-call-before-phase GREEN 
+MODEL record-adversary-phase-v-single GREEN 
+MODEL record-adversary-phase-cycle-single GREEN 
+MODEL record-adversary-date-second-conflict GREEN 
+MODEL record-adversary-date-repeat GREEN 
+MODEL record-adversary-date-single GREEN 
+MODEL record-adversary-date-three GREEN 
+MODEL record-adversary-explanation GREEN 
+MODEL record-adversary-phase-spaces GREEN 
+MODEL record-adversary-phase-multiline GREEN 
+MODEL record-adversary-call-three GREEN 
+MODEL record-adversary-date-spaces GREEN 
+KLETKI 100 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --stabs
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+STAB_BIND no-registry-lookup hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+STAB_BIND prefix-match prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-phase-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-extra-field-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-no-carrier-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-map-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+EXCEPTION247_ZHIVYH 0
+CONTROL review-parallel GREEN 
+CONTROL review-late-fail GREEN 
+CONTROL review-duplicate GREEN 
+CONTROL review-missing GREEN 
+CONTROL review-conflict GREEN 
+CONTROL review-date-order GREEN 
+CONTROL review-linear GREEN 
+CONTROL review-equivalent GREEN 
+CONTROL review-no-metadata GREEN 
+CONTROL review-name-date-conflict GREEN 
+CONTROL review-second-conflict GREEN 
+CONTROL review-repeat-call GREEN 
+CONTROL review-call-explanation GREEN 
+CONTROL review-second-invalid GREEN 
+CONTROL review-singleton-unnumbered GREEN 
+CONTROL review-nine-ten-late-fail GREEN 
+CONTROL review-nine-ten-accept GREEN 
+CONTROL review-nine-digit GREEN 
+CONTROL review-ten-digit GREEN 
+CONTROL adversary-parallel GREEN 
+CONTROL adversary-late-fail GREEN 
+CONTROL adversary-duplicate GREEN 
+CONTROL adversary-missing GREEN 
+CONTROL adversary-conflict GREEN 
+CONTROL adversary-date-order GREEN 
+CONTROL adversary-linear GREEN 
+CONTROL adversary-equivalent GREEN 
+CONTROL adversary-no-metadata GREEN 
+CONTROL adversary-name-date-conflict GREEN 
+CONTROL adversary-second-conflict GREEN 
+CONTROL adversary-repeat-call GREEN 
+CONTROL adversary-call-explanation GREEN 
+CONTROL adversary-second-invalid GREEN 
+CONTROL adversary-singleton-unnumbered GREEN 
+CONTROL adversary-nine-ten-late-fail GREEN 
+CONTROL adversary-nine-ten-accept GREEN 
+CONTROL adversary-nine-digit GREEN 
+CONTROL adversary-ten-digit GREEN 
+CONTROL review-old-object GREEN 
+CONTROL adversary-other-object GREEN 
+CONTROL regression-new-freeze GREEN 
+CONTROL regression-no-object GREEN 
+CONTROL regression-single-fail GREEN 
+CONTROL regression-escalate GREEN 
+CONTROL regression-bad-first GREEN 
+CONTROL regression-no-freeze GREEN 
+CONTROL regression-empty-reason GREEN 
+CONTROL regression-uncommitted GREEN 
+CONTROL regression-product GREEN 
+CONTROL regression-product-not-merged GREEN 
+CONTROL frozen201-risk-same-object RAW 0 b'' b''
+CONTROL frozen201-risk-same-object GREEN 
+CONTROL frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL frozen201-late-fail GREEN 
+CONTROL historic186 RAW 0 b'' b''
+CONTROL historic186 GREEN 
+CONTROL historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic186-late-fail GREEN 
+CONTROL historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+CONTROL historic186-phase-conflict GREEN 
+CONTROL historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+CONTROL historic186-phase-no-call GREEN 
+CONTROL historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic186-review-late-fail GREEN 
+CONTROL historic129 RAW 0 b'' b''
+CONTROL historic129 GREEN 
+CONTROL historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic129-late-fail GREEN 
+CONTROL historic190 RAW 0 b'' b''
+CONTROL historic190 GREEN 
+CONTROL historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic190-late-fail GREEN 
+CONTROL historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+CONTROL historic186-bad-call-name GREEN 
+CONTROL record-review-phase-v-second-conflict GREEN 
+CONTROL record-review-phase-cycle-second-conflict GREEN 
+CONTROL record-review-phase-v-repeat GREEN 
+CONTROL record-review-phase-cycle-repeat GREEN 
+CONTROL record-review-phase-mixed GREEN 
+CONTROL record-review-phase-reverse-mixed GREEN 
+CONTROL record-review-phase-three GREEN 
+CONTROL record-review-call-before-phase GREEN 
+CONTROL record-review-phase-v-single GREEN 
+CONTROL record-review-phase-cycle-single GREEN 
+CONTROL record-review-date-second-conflict GREEN 
+CONTROL record-review-date-repeat GREEN 
+CONTROL record-review-date-single GREEN 
+CONTROL record-review-date-three GREEN 
+CONTROL record-review-explanation GREEN 
+CONTROL record-review-phase-spaces GREEN 
+CONTROL record-review-phase-multiline GREEN 
+CONTROL record-review-call-three GREEN 
+CONTROL record-review-date-spaces GREEN 
+CONTROL record-adversary-phase-v-second-conflict GREEN 
+CONTROL record-adversary-phase-cycle-second-conflict GREEN 
+CONTROL record-adversary-phase-v-repeat GREEN 
+CONTROL record-adversary-phase-cycle-repeat GREEN 
+CONTROL record-adversary-phase-mixed GREEN 
+CONTROL record-adversary-phase-reverse-mixed GREEN 
+CONTROL record-adversary-phase-three GREEN 
+CONTROL record-adversary-call-before-phase GREEN 
+CONTROL record-adversary-phase-v-single GREEN 
+CONTROL record-adversary-phase-cycle-single GREEN 
+CONTROL record-adversary-date-second-conflict GREEN 
+CONTROL record-adversary-date-repeat GREEN 
+CONTROL record-adversary-date-single GREEN 
+CONTROL record-adversary-date-three GREEN 
+CONTROL record-adversary-explanation GREEN 
+CONTROL record-adversary-phase-spaces GREEN 
+CONTROL record-adversary-phase-multiline GREEN 
+CONTROL record-adversary-call-three GREEN 
+CONTROL record-adversary-date-spaces GREEN 
+stabs/st01-ancestry/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st01-ancestry/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st02-mtime/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_ORDER: review: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st02-mtime/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_ORDER: adversary: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st03-first-file/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: review: 1: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st03-first-file/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: adversary: 1: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st04-duplicate-allowed/done_contract.sh review-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st04-duplicate-allowed/done_contract.sh adversary-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st05-missing-default/done_contract.sh review-missing RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st05-missing-default/done_contract.sh adversary-missing RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st06-metadata-ignored/done_contract.sh review-conflict RED DIAGNOSIS rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st06-metadata-ignored/done_contract.sh adversary-conflict RED DIAGNOSIS rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st07-date-ignored/done_contract.sh review-date-order RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st07-date-ignored/done_contract.sh adversary-date-order RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st08-object-bind-removed/done_contract.sh review-old-object RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st09-adverse-object-removed/done_contract.sh adversary-other-object RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st10-old-round/done_contract.sh review-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st10-old-round/done_contract.sh adversary-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st11-no-frozen-bind/done_contract.sh regression-new-freeze RED RC,DIAGNOSIS,TAG_ON_REFUSAL,BASELINE_BYTES rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh review-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh adversary-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh review-repeat-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh adversary-repeat-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st13-legacy-a-missing/done_contract.sh frozen201-risk-same-object RAW 1 b'' b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-a1.md\n'
+stabs/st13-legacy-a-missing/done_contract.sh frozen201-risk-same-object RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-a1.md\n'
+stabs/st14-version-is-call/done_contract.sh historic186 RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov1.md\n'
+stabs/st14-version-is-call/done_contract.sh historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov1.md\n'
+stabs/st15-ignore-phase/done_contract.sh historic186 RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st15-ignore-phase/done_contract.sh historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st16-ignore-phase-conflict/done_contract.sh historic186-phase-conflict RAW 0 b'' b''
+stabs/st16-ignore-phase-conflict/done_contract.sh historic186-phase-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st17-phase-without-call/done_contract.sh historic186-phase-no-call RAW 0 b'' b''
+stabs/st17-phase-without-call/done_contract.sh historic186-phase-no-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st18-ignore-cycle/done_contract.sh historic129 RAW 1 b'' b'done: VERDICT_ROUND_DUPLICATE: review: 1000000000: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st18-ignore-cycle/done_contract.sh historic129 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: review: 1000000000: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st19-malformed-suffix/done_contract.sh historic186-bad-call-name RAW 0 b'' b''
+stabs/st19-malformed-suffix/done_contract.sh historic186-bad-call-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-v-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-cycle-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-v-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-cycle-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-reverse-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-call-before-phase RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-v-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-cycle-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-v-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-cycle-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-reverse-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-call-before-phase RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh review-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh review-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v9.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v9.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st23-eight-digit-limit/done_contract.sh review-nine-digit RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-v999999999.md\n'
+stabs/st23-eight-digit-limit/done_contract.sh adversary-nine-digit RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v999999999.md\n'
+STABY 23 SVJAZI 62 ZHIVYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --catalog
+KLETKI 100 STABY 23 SVJAZI 62
+EXCEPTION247_SNAPSHOT c924d2aeb1dd88b985cafada3f1398344f4bdbf1 KLETKI 21 STABY 4 SVJAZI 7
+EXCEPTION247_CASE hit-review
+EXCEPTION247_CASE miss-other-blob-review
+EXCEPTION247_CASE no-record-review
+EXCEPTION247_CASE prefix-blob-review
+EXCEPTION247_CASE call-mismatch-review
+EXCEPTION247_CASE plain-marker-review
+EXCEPTION247_CASE no-origin-review
+EXCEPTION247_CASE worktree-registry-review
+EXCEPTION247_CASE subject-registry-review
+EXCEPTION247_CASE duplicate-key-registry
+EXCEPTION247_CASE numeric-review
+EXCEPTION247_CASE numeric-schema-review
+EXCEPTION247_CASE numeric-extra-field-review
+EXCEPTION247_CASE numeric-no-carrier-review
+EXCEPTION247_CASE numeric-map-review
+EXCEPTION247_CASE numbered-marker-review
+EXCEPTION247_CASE numbered-phase-marker-review
+EXCEPTION247_CASE explicit-marker-review
+EXCEPTION247_CASE legacy-phase-mismatch-review
+EXCEPTION247_CASE numbered-numeric-review
+EXCEPTION247_CASE numbered-phase-numeric-review
+STAB_BIND no-registry-lookup -> hit-review
+STAB_BIND prefix-match -> prefix-blob-review
+STAB_BIND numbered-allowed -> numbered-marker-review
+STAB_BIND numbered-allowed -> numbered-phase-marker-review
+STAB_BIND skip-numeric-schema -> numeric-extra-field-review
+STAB_BIND skip-numeric-schema -> numeric-no-carrier-review
+STAB_BIND skip-numeric-schema -> numeric-map-review
+review-parallel
+review-late-fail
+review-duplicate
+review-missing
+review-conflict
+review-date-order
+review-linear
+review-equivalent
+review-no-metadata
+review-name-date-conflict
+review-second-conflict
+review-repeat-call
+review-call-explanation
+review-second-invalid
+review-singleton-unnumbered
+review-nine-ten-late-fail
+review-nine-ten-accept
+review-nine-digit
+review-ten-digit
+adversary-parallel
+adversary-late-fail
+adversary-duplicate
+adversary-missing
+adversary-conflict
+adversary-date-order
+adversary-linear
+adversary-equivalent
+adversary-no-metadata
+adversary-name-date-conflict
+adversary-second-conflict
+adversary-repeat-call
+adversary-call-explanation
+adversary-second-invalid
+adversary-singleton-unnumbered
+adversary-nine-ten-late-fail
+adversary-nine-ten-accept
+adversary-nine-digit
+adversary-ten-digit
+review-old-object
+adversary-other-object
+regression-new-freeze
+regression-no-object
+regression-single-fail
+regression-escalate
+regression-bad-first
+regression-no-freeze
+regression-empty-reason
+regression-uncommitted
+regression-product
+regression-product-not-merged
+frozen201-risk-same-object
+frozen201-late-fail
+historic186
+historic186-late-fail
+historic186-phase-conflict
+historic186-phase-no-call
+historic186-review-late-fail
+historic129
+historic129-late-fail
+historic190
+historic190-late-fail
+historic186-bad-call-name
+record-review-phase-v-second-conflict
+record-review-phase-cycle-second-conflict
+record-review-phase-v-repeat
+record-review-phase-cycle-repeat
+record-review-phase-mixed
+record-review-phase-reverse-mixed
+record-review-phase-three
+record-review-call-before-phase
+record-review-phase-v-single
+record-review-phase-cycle-single
+record-review-date-second-conflict
+record-review-date-repeat
+record-review-date-single
+record-review-date-three
+record-review-explanation
+record-review-phase-spaces
+record-review-phase-multiline
+record-review-call-three
+record-review-date-spaces
+record-adversary-phase-v-second-conflict
+record-adversary-phase-cycle-second-conflict
+record-adversary-phase-v-repeat
+record-adversary-phase-cycle-repeat
+record-adversary-phase-mixed
+record-adversary-phase-reverse-mixed
+record-adversary-phase-three
+record-adversary-call-before-phase
+record-adversary-phase-v-single
+record-adversary-phase-cycle-single
+record-adversary-date-second-conflict
+record-adversary-date-repeat
+record-adversary-date-single
+record-adversary-date-three
+record-adversary-explanation
+record-adversary-phase-spaces
+record-adversary-phase-multiline
+record-adversary-call-three
+record-adversary-date-spaces
+stabs/st01-ancestry/done_contract.sh -> review-parallel
+stabs/st01-ancestry/done_contract.sh -> adversary-parallel
+stabs/st02-mtime/done_contract.sh -> review-parallel
+stabs/st02-mtime/done_contract.sh -> adversary-parallel
+stabs/st03-first-file/done_contract.sh -> review-parallel
+stabs/st03-first-file/done_contract.sh -> adversary-parallel
+stabs/st04-duplicate-allowed/done_contract.sh -> review-duplicate
+stabs/st04-duplicate-allowed/done_contract.sh -> adversary-duplicate
+stabs/st05-missing-default/done_contract.sh -> review-missing
+stabs/st05-missing-default/done_contract.sh -> adversary-missing
+stabs/st06-metadata-ignored/done_contract.sh -> review-conflict
+stabs/st06-metadata-ignored/done_contract.sh -> adversary-conflict
+stabs/st07-date-ignored/done_contract.sh -> review-date-order
+stabs/st07-date-ignored/done_contract.sh -> adversary-date-order
+stabs/st08-object-bind-removed/done_contract.sh -> review-old-object
+stabs/st09-adverse-object-removed/done_contract.sh -> adversary-other-object
+stabs/st10-old-round/done_contract.sh -> review-late-fail
+stabs/st10-old-round/done_contract.sh -> adversary-late-fail
+stabs/st11-no-frozen-bind/done_contract.sh -> regression-new-freeze
+stabs/st12-first-call-only/done_contract.sh -> review-second-conflict
+stabs/st12-first-call-only/done_contract.sh -> adversary-second-conflict
+stabs/st12-first-call-only/done_contract.sh -> review-repeat-call
+stabs/st12-first-call-only/done_contract.sh -> adversary-repeat-call
+stabs/st13-legacy-a-missing/done_contract.sh -> frozen201-risk-same-object
+stabs/st14-version-is-call/done_contract.sh -> historic186
+stabs/st15-ignore-phase/done_contract.sh -> historic186
+stabs/st16-ignore-phase-conflict/done_contract.sh -> historic186-phase-conflict
+stabs/st17-phase-without-call/done_contract.sh -> historic186-phase-no-call
+stabs/st18-ignore-cycle/done_contract.sh -> historic129
+stabs/st19-malformed-suffix/done_contract.sh -> historic186-bad-call-name
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-v-second-conflict
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-cycle-second-conflict
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-v-repeat
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-cycle-repeat
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-mixed
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-reverse-mixed
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-three
+stabs/st20-first-phase-only/done_contract.sh -> record-review-call-before-phase
+stabs/st20-first-phase-only/done_contract.sh -> record-review-phase-spaces
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-v-second-conflict
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-cycle-second-conflict
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-v-repeat
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-cycle-repeat
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-mixed
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-reverse-mixed
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-three
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-call-before-phase
+stabs/st20-first-phase-only/done_contract.sh -> record-adversary-phase-spaces
+stabs/st21-first-date-only/done_contract.sh -> record-review-date-second-conflict
+stabs/st21-first-date-only/done_contract.sh -> record-review-date-repeat
+stabs/st21-first-date-only/done_contract.sh -> record-review-date-three
+stabs/st21-first-date-only/done_contract.sh -> record-review-date-spaces
+stabs/st21-first-date-only/done_contract.sh -> record-adversary-date-second-conflict
+stabs/st21-first-date-only/done_contract.sh -> record-adversary-date-repeat
+stabs/st21-first-date-only/done_contract.sh -> record-adversary-date-three
+stabs/st21-first-date-only/done_contract.sh -> record-adversary-date-spaces
+stabs/st22-lexical-order/done_contract.sh -> review-nine-ten-late-fail
+stabs/st22-lexical-order/done_contract.sh -> review-nine-ten-accept
+stabs/st22-lexical-order/done_contract.sh -> adversary-nine-ten-late-fail
+stabs/st22-lexical-order/done_contract.sh -> adversary-nine-ten-accept
+stabs/st23-eight-digit-limit/done_contract.sh -> review-nine-digit
+stabs/st23-eight-digit-limit/done_contract.sh -> adversary-nine-digit
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --sintaksis
+SINTAKSIS 26 SHELLCHECK 2
+
+RC 0
+$ bash -c 'bash scripts/gen_ci_steps.sh --check && T=$(mktemp -d) && TMPDIR=$T bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --repo . && TMPDIR=$T bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --model && TMPDIR=$T bash fixtures/workshop_project/svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh --stabs'
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+REPO review-parallel GREEN 
+REPO review-late-fail GREEN 
+REPO review-duplicate GREEN 
+REPO review-missing GREEN 
+REPO review-conflict GREEN 
+REPO review-date-order GREEN 
+REPO review-linear GREEN 
+REPO review-equivalent GREEN 
+REPO review-no-metadata GREEN 
+REPO review-name-date-conflict GREEN 
+REPO review-second-conflict GREEN 
+REPO review-repeat-call GREEN 
+REPO review-call-explanation GREEN 
+REPO review-second-invalid GREEN 
+REPO review-singleton-unnumbered GREEN 
+REPO review-nine-ten-late-fail GREEN 
+REPO review-nine-ten-accept GREEN 
+REPO review-nine-digit GREEN 
+REPO review-ten-digit GREEN 
+REPO adversary-parallel GREEN 
+REPO adversary-late-fail GREEN 
+REPO adversary-duplicate GREEN 
+REPO adversary-missing GREEN 
+REPO adversary-conflict GREEN 
+REPO adversary-date-order GREEN 
+REPO adversary-linear GREEN 
+REPO adversary-equivalent GREEN 
+REPO adversary-no-metadata GREEN 
+REPO adversary-name-date-conflict GREEN 
+REPO adversary-second-conflict GREEN 
+REPO adversary-repeat-call GREEN 
+REPO adversary-call-explanation GREEN 
+REPO adversary-second-invalid GREEN 
+REPO adversary-singleton-unnumbered GREEN 
+REPO adversary-nine-ten-late-fail GREEN 
+REPO adversary-nine-ten-accept GREEN 
+REPO adversary-nine-digit GREEN 
+REPO adversary-ten-digit GREEN 
+REPO review-old-object GREEN 
+REPO adversary-other-object GREEN 
+REPO regression-new-freeze GREEN 
+REPO regression-no-object GREEN 
+REPO regression-single-fail GREEN 
+REPO regression-escalate GREEN 
+REPO regression-bad-first GREEN 
+REPO regression-no-freeze GREEN 
+REPO regression-empty-reason GREEN 
+REPO regression-uncommitted GREEN 
+REPO regression-product GREEN 
+REPO regression-product-not-merged GREEN 
+REPO frozen201-risk-same-object RAW 0 b'' b''
+REPO frozen201-risk-same-object GREEN 
+REPO frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+REPO frozen201-late-fail GREEN 
+REPO historic186 RAW 0 b'' b''
+REPO historic186 GREEN 
+REPO historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic186-late-fail GREEN 
+REPO historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+REPO historic186-phase-conflict GREEN 
+REPO historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+REPO historic186-phase-no-call GREEN 
+REPO historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic186-review-late-fail GREEN 
+REPO historic129 RAW 0 b'' b''
+REPO historic129 GREEN 
+REPO historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic129-late-fail GREEN 
+REPO historic190 RAW 0 b'' b''
+REPO historic190 GREEN 
+REPO historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+REPO historic190-late-fail GREEN 
+REPO historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+REPO historic186-bad-call-name GREEN 
+REPO record-review-phase-v-second-conflict GREEN 
+REPO record-review-phase-cycle-second-conflict GREEN 
+REPO record-review-phase-v-repeat GREEN 
+REPO record-review-phase-cycle-repeat GREEN 
+REPO record-review-phase-mixed GREEN 
+REPO record-review-phase-reverse-mixed GREEN 
+REPO record-review-phase-three GREEN 
+REPO record-review-call-before-phase GREEN 
+REPO record-review-phase-v-single GREEN 
+REPO record-review-phase-cycle-single GREEN 
+REPO record-review-date-second-conflict GREEN 
+REPO record-review-date-repeat GREEN 
+REPO record-review-date-single GREEN 
+REPO record-review-date-three GREEN 
+REPO record-review-explanation GREEN 
+REPO record-review-phase-spaces GREEN 
+REPO record-review-phase-multiline GREEN 
+REPO record-review-call-three GREEN 
+REPO record-review-date-spaces GREEN 
+REPO record-adversary-phase-v-second-conflict GREEN 
+REPO record-adversary-phase-cycle-second-conflict GREEN 
+REPO record-adversary-phase-v-repeat GREEN 
+REPO record-adversary-phase-cycle-repeat GREEN 
+REPO record-adversary-phase-mixed GREEN 
+REPO record-adversary-phase-reverse-mixed GREEN 
+REPO record-adversary-phase-three GREEN 
+REPO record-adversary-call-before-phase GREEN 
+REPO record-adversary-phase-v-single GREEN 
+REPO record-adversary-phase-cycle-single GREEN 
+REPO record-adversary-date-second-conflict GREEN 
+REPO record-adversary-date-repeat GREEN 
+REPO record-adversary-date-single GREEN 
+REPO record-adversary-date-three GREEN 
+REPO record-adversary-explanation GREEN 
+REPO record-adversary-phase-spaces GREEN 
+REPO record-adversary-phase-multiline GREEN 
+REPO record-adversary-call-three GREEN 
+REPO record-adversary-date-spaces GREEN 
+KLETKI 100 KRASNYH 0
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+MODEL review-parallel GREEN 
+MODEL review-late-fail GREEN 
+MODEL review-duplicate GREEN 
+MODEL review-missing GREEN 
+MODEL review-conflict GREEN 
+MODEL review-date-order GREEN 
+MODEL review-linear GREEN 
+MODEL review-equivalent GREEN 
+MODEL review-no-metadata GREEN 
+MODEL review-name-date-conflict GREEN 
+MODEL review-second-conflict GREEN 
+MODEL review-repeat-call GREEN 
+MODEL review-call-explanation GREEN 
+MODEL review-second-invalid GREEN 
+MODEL review-singleton-unnumbered GREEN 
+MODEL review-nine-ten-late-fail GREEN 
+MODEL review-nine-ten-accept GREEN 
+MODEL review-nine-digit GREEN 
+MODEL review-ten-digit GREEN 
+MODEL adversary-parallel GREEN 
+MODEL adversary-late-fail GREEN 
+MODEL adversary-duplicate GREEN 
+MODEL adversary-missing GREEN 
+MODEL adversary-conflict GREEN 
+MODEL adversary-date-order GREEN 
+MODEL adversary-linear GREEN 
+MODEL adversary-equivalent GREEN 
+MODEL adversary-no-metadata GREEN 
+MODEL adversary-name-date-conflict GREEN 
+MODEL adversary-second-conflict GREEN 
+MODEL adversary-repeat-call GREEN 
+MODEL adversary-call-explanation GREEN 
+MODEL adversary-second-invalid GREEN 
+MODEL adversary-singleton-unnumbered GREEN 
+MODEL adversary-nine-ten-late-fail GREEN 
+MODEL adversary-nine-ten-accept GREEN 
+MODEL adversary-nine-digit GREEN 
+MODEL adversary-ten-digit GREEN 
+MODEL review-old-object GREEN 
+MODEL adversary-other-object GREEN 
+MODEL regression-new-freeze GREEN 
+MODEL regression-no-object GREEN 
+MODEL regression-single-fail GREEN 
+MODEL regression-escalate GREEN 
+MODEL regression-bad-first GREEN 
+MODEL regression-no-freeze GREEN 
+MODEL regression-empty-reason GREEN 
+MODEL regression-uncommitted GREEN 
+MODEL regression-product GREEN 
+MODEL regression-product-not-merged GREEN 
+MODEL frozen201-risk-same-object RAW 0 b'' b''
+MODEL frozen201-risk-same-object GREEN 
+MODEL frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL frozen201-late-fail GREEN 
+MODEL historic186 RAW 0 b'' b''
+MODEL historic186 GREEN 
+MODEL historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic186-late-fail GREEN 
+MODEL historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+MODEL historic186-phase-conflict GREEN 
+MODEL historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+MODEL historic186-phase-no-call GREEN 
+MODEL historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic186-review-late-fail GREEN 
+MODEL historic129 RAW 0 b'' b''
+MODEL historic129 GREEN 
+MODEL historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic129-late-fail GREEN 
+MODEL historic190 RAW 0 b'' b''
+MODEL historic190 GREEN 
+MODEL historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+MODEL historic190-late-fail GREEN 
+MODEL historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+MODEL historic186-bad-call-name GREEN 
+MODEL record-review-phase-v-second-conflict GREEN 
+MODEL record-review-phase-cycle-second-conflict GREEN 
+MODEL record-review-phase-v-repeat GREEN 
+MODEL record-review-phase-cycle-repeat GREEN 
+MODEL record-review-phase-mixed GREEN 
+MODEL record-review-phase-reverse-mixed GREEN 
+MODEL record-review-phase-three GREEN 
+MODEL record-review-call-before-phase GREEN 
+MODEL record-review-phase-v-single GREEN 
+MODEL record-review-phase-cycle-single GREEN 
+MODEL record-review-date-second-conflict GREEN 
+MODEL record-review-date-repeat GREEN 
+MODEL record-review-date-single GREEN 
+MODEL record-review-date-three GREEN 
+MODEL record-review-explanation GREEN 
+MODEL record-review-phase-spaces GREEN 
+MODEL record-review-phase-multiline GREEN 
+MODEL record-review-call-three GREEN 
+MODEL record-review-date-spaces GREEN 
+MODEL record-adversary-phase-v-second-conflict GREEN 
+MODEL record-adversary-phase-cycle-second-conflict GREEN 
+MODEL record-adversary-phase-v-repeat GREEN 
+MODEL record-adversary-phase-cycle-repeat GREEN 
+MODEL record-adversary-phase-mixed GREEN 
+MODEL record-adversary-phase-reverse-mixed GREEN 
+MODEL record-adversary-phase-three GREEN 
+MODEL record-adversary-call-before-phase GREEN 
+MODEL record-adversary-phase-v-single GREEN 
+MODEL record-adversary-phase-cycle-single GREEN 
+MODEL record-adversary-date-second-conflict GREEN 
+MODEL record-adversary-date-repeat GREEN 
+MODEL record-adversary-date-single GREEN 
+MODEL record-adversary-date-three GREEN 
+MODEL record-adversary-explanation GREEN 
+MODEL record-adversary-phase-spaces GREEN 
+MODEL record-adversary-phase-multiline GREEN 
+MODEL record-adversary-call-three GREEN 
+MODEL record-adversary-date-spaces GREEN 
+KLETKI 100 KRASNYH 0
+EXCEPTION247 hit-review GREEN  RAW_RC 0 
+EXCEPTION247 miss-other-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 no-record-review GREEN  RAW_RC 1 
+EXCEPTION247 prefix-blob-review GREEN  RAW_RC 1 
+EXCEPTION247 call-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 plain-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 no-origin-review GREEN  RAW_RC 1 
+EXCEPTION247 worktree-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 subject-registry-review GREEN  RAW_RC 1 
+EXCEPTION247 duplicate-key-registry GREEN  RAW_RC 1 
+EXCEPTION247 numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-schema-review GREEN  RAW_RC 0 
+EXCEPTION247 numeric-extra-field-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-no-carrier-review GREEN  RAW_RC 1 
+EXCEPTION247 numeric-map-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-phase-marker-review GREEN  RAW_RC 1 
+EXCEPTION247 explicit-marker-review GREEN  RAW_RC 0 
+EXCEPTION247 legacy-phase-mismatch-review GREEN  RAW_RC 1 
+EXCEPTION247 numbered-numeric-review GREEN  RAW_RC 0 
+EXCEPTION247 numbered-phase-numeric-review GREEN  RAW_RC 0 
+STAB_BIND no-registry-lookup hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+STAB_BIND prefix-match prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND numbered-allowed numbered-phase-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-extra-field-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-no-carrier-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STAB_BIND skip-numeric-schema numeric-map-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+EXCEPTION247_ZHIVYH 0
+CONTROL review-parallel GREEN 
+CONTROL review-late-fail GREEN 
+CONTROL review-duplicate GREEN 
+CONTROL review-missing GREEN 
+CONTROL review-conflict GREEN 
+CONTROL review-date-order GREEN 
+CONTROL review-linear GREEN 
+CONTROL review-equivalent GREEN 
+CONTROL review-no-metadata GREEN 
+CONTROL review-name-date-conflict GREEN 
+CONTROL review-second-conflict GREEN 
+CONTROL review-repeat-call GREEN 
+CONTROL review-call-explanation GREEN 
+CONTROL review-second-invalid GREEN 
+CONTROL review-singleton-unnumbered GREEN 
+CONTROL review-nine-ten-late-fail GREEN 
+CONTROL review-nine-ten-accept GREEN 
+CONTROL review-nine-digit GREEN 
+CONTROL review-ten-digit GREEN 
+CONTROL adversary-parallel GREEN 
+CONTROL adversary-late-fail GREEN 
+CONTROL adversary-duplicate GREEN 
+CONTROL adversary-missing GREEN 
+CONTROL adversary-conflict GREEN 
+CONTROL adversary-date-order GREEN 
+CONTROL adversary-linear GREEN 
+CONTROL adversary-equivalent GREEN 
+CONTROL adversary-no-metadata GREEN 
+CONTROL adversary-name-date-conflict GREEN 
+CONTROL adversary-second-conflict GREEN 
+CONTROL adversary-repeat-call GREEN 
+CONTROL adversary-call-explanation GREEN 
+CONTROL adversary-second-invalid GREEN 
+CONTROL adversary-singleton-unnumbered GREEN 
+CONTROL adversary-nine-ten-late-fail GREEN 
+CONTROL adversary-nine-ten-accept GREEN 
+CONTROL adversary-nine-digit GREEN 
+CONTROL adversary-ten-digit GREEN 
+CONTROL review-old-object GREEN 
+CONTROL adversary-other-object GREEN 
+CONTROL regression-new-freeze GREEN 
+CONTROL regression-no-object GREEN 
+CONTROL regression-single-fail GREEN 
+CONTROL regression-escalate GREEN 
+CONTROL regression-bad-first GREEN 
+CONTROL regression-no-freeze GREEN 
+CONTROL regression-empty-reason GREEN 
+CONTROL regression-uncommitted GREEN 
+CONTROL regression-product GREEN 
+CONTROL regression-product-not-merged GREEN 
+CONTROL frozen201-risk-same-object RAW 0 b'' b''
+CONTROL frozen201-risk-same-object GREEN 
+CONTROL frozen201-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-a2.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL frozen201-late-fail GREEN 
+CONTROL historic186 RAW 0 b'' b''
+CONTROL historic186 GREEN 
+CONTROL historic186-late-fail RAW 1 b'' b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v2-vyzov2.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic186-late-fail GREEN 
+CONTROL historic186-phase-conflict RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+CONTROL historic186-phase-conflict GREEN 
+CONTROL historic186-phase-no-call RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov2.md\n'
+CONTROL historic186-phase-no-call GREEN 
+CONTROL historic186-review-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic186-review-late-fail GREEN 
+CONTROL historic129 RAW 0 b'' b''
+CONTROL historic129 GREEN 
+CONTROL historic129-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic129-late-fail GREEN 
+CONTROL historic190 RAW 0 b'' b''
+CONTROL historic190 GREEN 
+CONTROL historic190-late-fail RAW 1 b'' b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v4.md \xd0\xbd\xd0\xb5 accept\n'
+CONTROL historic190-late-fail GREEN 
+CONTROL historic186-bad-call-name RAW 1 b'' b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov02.md\n'
+CONTROL historic186-bad-call-name GREEN 
+CONTROL record-review-phase-v-second-conflict GREEN 
+CONTROL record-review-phase-cycle-second-conflict GREEN 
+CONTROL record-review-phase-v-repeat GREEN 
+CONTROL record-review-phase-cycle-repeat GREEN 
+CONTROL record-review-phase-mixed GREEN 
+CONTROL record-review-phase-reverse-mixed GREEN 
+CONTROL record-review-phase-three GREEN 
+CONTROL record-review-call-before-phase GREEN 
+CONTROL record-review-phase-v-single GREEN 
+CONTROL record-review-phase-cycle-single GREEN 
+CONTROL record-review-date-second-conflict GREEN 
+CONTROL record-review-date-repeat GREEN 
+CONTROL record-review-date-single GREEN 
+CONTROL record-review-date-three GREEN 
+CONTROL record-review-explanation GREEN 
+CONTROL record-review-phase-spaces GREEN 
+CONTROL record-review-phase-multiline GREEN 
+CONTROL record-review-call-three GREEN 
+CONTROL record-review-date-spaces GREEN 
+CONTROL record-adversary-phase-v-second-conflict GREEN 
+CONTROL record-adversary-phase-cycle-second-conflict GREEN 
+CONTROL record-adversary-phase-v-repeat GREEN 
+CONTROL record-adversary-phase-cycle-repeat GREEN 
+CONTROL record-adversary-phase-mixed GREEN 
+CONTROL record-adversary-phase-reverse-mixed GREEN 
+CONTROL record-adversary-phase-three GREEN 
+CONTROL record-adversary-call-before-phase GREEN 
+CONTROL record-adversary-phase-v-single GREEN 
+CONTROL record-adversary-phase-cycle-single GREEN 
+CONTROL record-adversary-date-second-conflict GREEN 
+CONTROL record-adversary-date-repeat GREEN 
+CONTROL record-adversary-date-single GREEN 
+CONTROL record-adversary-date-three GREEN 
+CONTROL record-adversary-explanation GREEN 
+CONTROL record-adversary-phase-spaces GREEN 
+CONTROL record-adversary-phase-multiline GREEN 
+CONTROL record-adversary-call-three GREEN 
+CONTROL record-adversary-date-spaces GREEN 
+stabs/st01-ancestry/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st01-ancestry/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v3.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st02-mtime/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_ORDER: review: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st02-mtime/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_ORDER: adversary: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st03-first-file/done_contract.sh review-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: review: 1: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st03-first-file/done_contract.sh adversary-parallel RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: adversary: 1: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st04-duplicate-allowed/done_contract.sh review-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st04-duplicate-allowed/done_contract.sh adversary-duplicate RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st05-missing-default/done_contract.sh review-missing RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st05-missing-default/done_contract.sh adversary-missing RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st06-metadata-ignored/done_contract.sh review-conflict RED DIAGNOSIS rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v4.md\n'
+stabs/st06-metadata-ignored/done_contract.sh adversary-conflict RED DIAGNOSIS rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v4.md\n'
+stabs/st07-date-ignored/done_contract.sh review-date-order RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st07-date-ignored/done_contract.sh adversary-date-order RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st08-object-bind-removed/done_contract.sh review-old-object RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st09-adverse-object-removed/done_contract.sh adversary-other-object RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st10-old-round/done_contract.sh review-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st10-old-round/done_contract.sh adversary-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st11-no-frozen-bind/done_contract.sh regression-new-freeze RED RC,DIAGNOSIS,TAG_ON_REFUSAL,BASELINE_BYTES rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh review-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh adversary-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh review-repeat-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st12-first-call-only/done_contract.sh adversary-repeat-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st13-legacy-a-missing/done_contract.sh frozen201-risk-same-object RAW 1 b'' b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-a1.md\n'
+stabs/st13-legacy-a-missing/done_contract.sh frozen201-risk-same-object RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_MISSING: adversary: verdicts/adversary/contracts-777-impl-a1.md\n'
+stabs/st14-version-is-call/done_contract.sh historic186 RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov1.md\n'
+stabs/st14-version-is-call/done_contract.sh historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-v2-vyzov1.md\n'
+stabs/st15-ignore-phase/done_contract.sh historic186 RAW 1 b'' b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st15-ignore-phase/done_contract.sh historic186 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st16-ignore-phase-conflict/done_contract.sh historic186-phase-conflict RAW 0 b'' b''
+stabs/st16-ignore-phase-conflict/done_contract.sh historic186-phase-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st17-phase-without-call/done_contract.sh historic186-phase-no-call RAW 0 b'' b''
+stabs/st17-phase-without-call/done_contract.sh historic186-phase-no-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st18-ignore-cycle/done_contract.sh historic129 RAW 1 b'' b'done: VERDICT_ROUND_DUPLICATE: review: 1000000000: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st18-ignore-cycle/done_contract.sh historic129 RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_DUPLICATE: review: 1000000000: verdicts/review/contracts-777-impl-v3.md\n'
+stabs/st19-malformed-suffix/done_contract.sh historic186-bad-call-name RAW 0 b'' b''
+stabs/st19-malformed-suffix/done_contract.sh historic186-bad-call-name RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-v-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-cycle-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-v-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-cycle-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-reverse-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-call-before-phase RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-review-phase-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-v-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-cycle-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-v-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-cycle-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-reverse-mixed RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-call-before-phase RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st20-first-phase-only/done_contract.sh record-adversary-phase-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-review-date-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-second-conflict RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-repeat RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-three RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st21-first-date-only/done_contract.sh record-adversary-date-spaces RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh review-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh review-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd0\xbd\xd0\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xbb\xd1\x8c\xd0\xba\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82\xd0\xbe\xd0\xb2, \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 contracts-777-impl-v9.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-late-fail RED RC,DIAGNOSIS,TAG_ON_REFUSAL rc=0 stderr=b''
+stabs/st22-lexical-order/done_contract.sh adversary-nine-ten-accept RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: \xd1\x81\xd0\xb2\xd0\xb5\xd0\xb6\xd0\xb8\xd0\xb9 \xd0\xb2\xd0\xb5\xd1\x80\xd0\xb4\xd0\xb8\xd0\xba\xd1\x82 \xd0\xb0\xd0\xb4\xd0\xb2\xd0\xb5\xd1\x80\xd1\x81\xd0\xb0\xd1\x80\xd0\xb8\xd1\x8f verdicts/adversary/contracts-777-impl-v9.md \xd0\xbd\xd0\xb5 accept\n'
+stabs/st23-eight-digit-limit/done_contract.sh review-nine-digit RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_INVALID: review: verdicts/review/contracts-777-impl-v999999999.md\n'
+stabs/st23-eight-digit-limit/done_contract.sh adversary-nine-digit RED RC,TAG_TARGET,STDERR rc=1 stderr=b'done: VERDICT_ROUND_INVALID: adversary: verdicts/adversary/contracts-777-impl-v999999999.md\n'
+STABY 23 SVJAZI 62 ZHIVYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/224-svezhest-verdikta-done.md --run
+NOT_IMPLEMENTED: контракт не найден: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m//home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/224-svezhest-verdikta-done.md
+
+RC 2

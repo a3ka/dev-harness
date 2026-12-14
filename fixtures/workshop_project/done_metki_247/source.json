@@ -13,7 +13,7 @@
     "stabs/plain-covered/done_contract.sh": "251a3b9f776abe1efbc944b1a32aff2f1c87eeb5f904de484a54a0244b1085f0",
     "stabs/duplicate-allowed/done_contract.sh": "d5a8cf0dd6b1b748955b15ad68f897a580822c24af05c1656db56a9ad1ef63fd",
     "stabs/duplicate-key-allowed/done_contract.sh": "49d9687b1b2cc6845d776933fce5a7d678ab95922886c62f7b3ee6ed0c56bc7c",
-    "stabs/skip-numeric-schema/done_contract.sh": "26335e882c4f0d3750749f6fa1481f38a8bf581e1a21fa7a9f8c3572e4742e5b"
+    "stabs/case-insensitive/numeric-schema.sh": "26335e882c4f0d3750749f6fa1481f38a8bf581e1a21fa7a9f8c3572e4742e5b"
   },
   "stab_vhod": [
     {
@@ -57,15 +57,15 @@
       "case": "duplicate-key-registry"
     },
     {
-      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "stab": "stabs/case-insensitive/numeric-schema.sh",
       "case": "numeric-extra-field-review"
     },
     {
-      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "stab": "stabs/case-insensitive/numeric-schema.sh",
       "case": "numeric-no-carrier-review"
     },
     {
-      "stab": "stabs/skip-numeric-schema/done_contract.sh",
+      "stab": "stabs/case-insensitive/numeric-schema.sh",
       "case": "numeric-map-review"
     }
   ]

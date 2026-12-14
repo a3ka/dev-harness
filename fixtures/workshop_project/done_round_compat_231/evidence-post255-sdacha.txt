@@ -1,0 +1,4 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m contracts/231-sovmestimost-doski-224.md --run
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=2)
+
+RC 0
