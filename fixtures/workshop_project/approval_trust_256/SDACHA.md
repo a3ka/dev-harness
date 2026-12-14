@@ -42,24 +42,29 @@
 
 `python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Целевое состояние ПОСЛЕ исправления Б1: production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку `CELLS 20 FAILURES 0` (размер probe.CELLS). Цифры таблицы — ожидаемые rc, источником фактического результата является evidence. Окружение: env -i, реальный PATH, отдельные HOME/TMPDIR от системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700.
 
-До исправления Б1 на cd386e377 измерены `B --repo . --case relative-root` и `B --repo . --case relative-lock-clone`: каждый rc1, SUBJECT_RC 2, ARCH_NOT_EVALUATED, RELATIVE_PATH_EQUIVALENCE/RC/RESULT/CHECK_NOT_CALLED_ONCE. Полный `B --repo .`: rc1, `CELLS 20 FAILURES 2`, остальные клетки зелёные; оба legacy-соседа имеют SUBJECT_RC 0. Полный verify.py и check_sdacha --run до исправления не запускались: ожидаемо красны из-за этой двери, целевой rc0 НЕ меняется. Относительный clone конформен: И1 сохраняет прежний смысл clone, прежний arch187_model_prepare передаёт его в git -C из cwd двери без требования абсолютного пути.
+До исправления Б1 на cd386e377 измерены `B --repo . --case relative-root` и `B --repo . --case relative-lock-clone`: каждый rc1, SUBJECT_RC 2, ARCH_NOT_EVALUATED, RELATIVE_PATH_EQUIVALENCE/RC/RESULT/CHECK_NOT_CALLED_ONCE. Полный `B --repo .`: rc1, `CELLS 20 FAILURES 2`, остальные клетки зелёные; оба legacy-соседа имеют SUBJECT_RC 0. Для воспроизведения новой фикстурой: создать системный scratch через `mktemp -d`, затем `git clone --no-hardlinks <абсолютный pwd текущей копии> <scratch>/before`, `git -C <scratch>/before checkout --detach cd386e377` и `bash <абсолютный pwd текущей копии>/fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo <scratch>/before --case relative-root` (ожидается rc1); соседняя команда отличается только `--case relative-lock-clone` (ожидается rc1). Новая фикстура берётся из текущей копии, production — из исторического clone; окружение — как выше. Полный verify.py и check_sdacha --run до исправления не запускались: ожидаемо красны из-за этой двери, целевой rc0 НЕ меняется. Относительный clone конформен: И1 сохраняет прежний смысл clone, прежний arch187_model_prepare передаёт его в git -C из cwd двери без требования абсолютного пути.
 
 `python3 -B fixtures/workshop_project/approval_trust_256/context.py --refresh-catalog` обновляет только клетки/связи source.json из исполняемого каталога, не frozen-census, pin-карту или контракт. До исправления production штатный `verify.py --independent` перегенерирует evidence.json/evidence.txt ТОЛЬКО для context/catalog/sintaksis/model/stabs, удаляя прежние устаревшие ряды production. После implementer полный `verify.py` обязан перегенерировать именно evidence.json и evidence.txt, включая production-after-implementation и sdacha.
 
-Исторический результат до первоначальной реализации: `B --repo .` rc1 CELLS 16 FAILURES 15, pinned без trust красен; verdicts/critic/contracts-256-v1.md, OBJECT b8c798398d5df504ac16b81e0d06a0005b3e6a66. Это не ожидание текущего дерева. Историческая настоящая проба --pinned №24 сохранена на том OBJECT; повтор — `verify.py --pinned <клон модели>` при наличии модели и зависимостей, обычный прогон внешнего checkout не требует.
+Исторический результат до первоначальной реализации: `B --repo .` на BASE e3dcd163d — rc1 CELLS 16 FAILURES 15, pinned без trust красен; verdicts/critic/contracts-256-v1.md, OBJECT b8c798398d5df504ac16b81e0d06a0005b3e6a66. Это не ожидание текущего дерева. Историческая настоящая проба --pinned №24 сохранена на том OBJECT; повтор — `verify.py --pinned <клон модели>` при наличии модели и зависимостей, обычный прогон внешнего checkout не требует.
 
 Проверка внешнего `/tmp/dev-harness-verify/orch/chk235.py` жёстко читает Git основного /home/harness/dev-harness. В изолированной копии тот же канон zone_rows/overlaps 235 — через --check-235; точную внешнюю команду с HEAD::contracts/256-door-187a-approval-trust.md запускает orchestrator ПОСЛЕ доставки коммита.
 
-## Дельта Б1
+## Дельта
 
-- Способ: клетка. Существующий public seam — production-дверь на синтетическом Git-мире; валидатор формата или текстовый канон не доказывают смысл относительного пути при git -C.
-- Мутация trust-fetch-relative-root убирает абсолютизацию только перед fetch и различима на relative-root; честный сосед pinned (абсолютный путь) остаётся зелёным. Соседний вход того же класса — relative-lock-clone без ENV; обе клетки предъявляются текущей production отдельно.
-- Новый предикат RELATIVE_PATH_EQUIVALENCE сравнивает rc/stdout/stderr двух запусков в одном мире; мутация красит его на relative-root и relative-lock-clone, честные относительные формы и legacy-соседи зелены. Прежние RC/RESULT/CHECK_NOT_CALLED_ONCE независимо требуют rc0 и вызов check. Ожидания rc/trust/digest и fingerprint сняты до субъекта.
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 0 · 0
+
+Б1: способ — клетка. Существующий public seam — production-дверь на синтетическом Git-мире; валидатор формата или текстовый канон не доказывают смысл относительного пути при git -C.
+
+Мутация trust-fetch-relative-root убирает абсолютизацию только перед fetch и различима на relative-root; честный сосед pinned (абсолютный путь) остаётся зелёным. Соседний вход того же класса — relative-lock-clone без ENV; обе клетки предъявляются текущей production отдельно.
+
+Новый предикат RELATIVE_PATH_EQUIVALENCE сравнивает rc/stdout/stderr двух запусков в одном мире; мутация красит его на relative-root и relative-lock-clone, честные относительные формы и legacy-соседи зелены. Прежние RC/RESULT/CHECK_NOT_CALLED_ONCE независимо требуют rc0 и вызов check. Ожидания rc/trust/digest и fingerprint сняты до субъекта.
 
 ## Остатки с ловцами
 
-- С1 reviewer: отсутствие файла после no-op prepareApprovalTrust в изменённом коде pin — вне модели угроз доверенного pin; ловцы reviewer/consultant. Новых клеток нет.
-- С2 reviewer: наследование GIT_DIR первыми git init/update-ref; достижимость входа не установлена, ловцы reviewer/consultant. Новых клеток нет.
+С1 reviewer: отсутствие файла после no-op prepareApprovalTrust в изменённом коде pin — вне модели угроз доверенного pin; ловцы reviewer/consultant. Новых клеток нет.
+
+С2 reviewer: наследование GIT_DIR первыми git init/update-ref; достижимость входа не установлена, ловцы reviewer/consultant. Новых клеток нет.
 
 ## Наблюдение процесса
 

@@ -1,5 +1,5 @@
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb715301ed/m/fixtures/workshop_project/approval_trust_256/context.py
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te17939495/m/fixtures/workshop_project/approval_trust_256/context.py
 FROZEN 231 SOURCES 142 INTERSECTIONS 338 MISSING 0 EXTRA 0
 
 RC=0 EXPECTED=0
@@ -72,5 +72,71 @@ STAB gate-ignored CASE gate-not-pass NAMED_RED True HONEST_NEIGHBOR True ERRORS 
 STAB always-trust CASE legacy NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,LEGACY_ARGV SUBJECT_RC 2
 STAB trust-fetch-relative-root CASE relative-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RELATIVE_PATH_EQUIVALENCE,RC,RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 2
 STABS 11 ZHIVYH 0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo .
+CELL pinned GREEN  SUBJECT_RC 0
+CELL renamed-values GREEN  SUBJECT_RC 0
+CELL candidate-channel GREEN  SUBJECT_RC 0
+CELL head-differs GREEN  SUBJECT_RC 0
+CELL future-refs GREEN  SUBJECT_RC 0
+CELL clone-lock GREEN  SUBJECT_RC 0
+CELL legacy GREEN  SUBJECT_RC 0
+CELL relative-root GREEN  SUBJECT_RC 0
+CELL relative-lock-clone GREEN  SUBJECT_RC 0
+CELL legacy-relative-root GREEN  SUBJECT_RC 0
+CELL legacy-relative-lock-clone GREEN  SUBJECT_RC 0
+CELL empty-channel GREEN  SUBJECT_RC 1
+CELL source-hash GREEN  SUBJECT_RC 2
+CELL source-unmerged GREEN  SUBJECT_RC 2
+CELL source-malformed GREEN  SUBJECT_RC 2
+CELL digest-mismatch GREEN  SUBJECT_RC 1
+CELL check-fail GREEN  SUBJECT_RC 1
+CELL check-unavailable GREEN  SUBJECT_RC 2
+CELL gate-not-pass GREEN  SUBJECT_RC 2
+CELL tool-input GREEN  SUBJECT_RC 2
+CELLS 20 FAILURES 0
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_spec_ready.sh . contracts/256-door-187a-approval-trust.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh --grammar . contracts/256-door-187a-approval-trust.md
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_threat_model.sh . contracts/256-door-187a-approval-trust.md
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_precision_gate.sh . contracts/256-door-187a-approval-trust.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh . contracts/256-door-187a-approval-trust.md
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_ceilings.sh .
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 31744)
+  ok   раздел требований: 237 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+RC=0 EXPECTED=0
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te17939495/m/fixtures/workshop_project/approval_trust_256/verify.py --check-235
+CHK235 OK []
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_sdacha.sh . contracts/256-door-187a-approval-trust.md --run
+СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=1)
 
 RC=0 EXPECTED=0

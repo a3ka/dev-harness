@@ -4,7 +4,7 @@
     "command": [
       "python3",
       "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb715301ed/m/fixtures/workshop_project/approval_trust_256/context.py"
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te17939495/m/fixtures/workshop_project/approval_trust_256/context.py"
     ],
     "expected": 0,
     "rc": 0,
@@ -57,6 +57,124 @@
     "expected": 0,
     "rc": 0,
     "stdout": "CELL pinned GREEN  SUBJECT_RC 0\nCELL renamed-values GREEN  SUBJECT_RC 0\nCELL candidate-channel GREEN  SUBJECT_RC 0\nCELL head-differs GREEN  SUBJECT_RC 0\nCELL future-refs GREEN  SUBJECT_RC 0\nCELL clone-lock GREEN  SUBJECT_RC 0\nCELL legacy GREEN  SUBJECT_RC 0\nCELL relative-root GREEN  SUBJECT_RC 0\nCELL relative-lock-clone GREEN  SUBJECT_RC 0\nCELL legacy-relative-root GREEN  SUBJECT_RC 0\nCELL legacy-relative-lock-clone GREEN  SUBJECT_RC 0\nCELL empty-channel GREEN  SUBJECT_RC 1\nCELL source-hash GREEN  SUBJECT_RC 2\nCELL source-unmerged GREEN  SUBJECT_RC 2\nCELL source-malformed GREEN  SUBJECT_RC 2\nCELL digest-mismatch GREEN  SUBJECT_RC 1\nCELL check-fail GREEN  SUBJECT_RC 1\nCELL check-unavailable GREEN  SUBJECT_RC 2\nCELL gate-not-pass GREEN  SUBJECT_RC 2\nCELL tool-input GREEN  SUBJECT_RC 2\nCELLS 20 FAILURES 0\nSTAB omit-trust CASE pinned NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB candidate-trust CASE candidate-channel NAMED_RED True HONEST_NEIGHBOR True ERRORS CANDIDATE_OR_DONOR_TRUST,TEMP_NOT_CLEANED SUBJECT_RC 0\nSTAB donor-head CASE head-differs NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB empty-trust CASE pinned NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,PINNED_TRUST_BYTES SUBJECT_RC 1\nSTAB ignore-channel-failure CASE source-hash NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB self-digest CASE digest-mismatch NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN,BASE_ARGV SUBJECT_RC 0\nSTAB skip-check CASE check-fail NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB collapse-rc2 CASE check-unavailable NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON SUBJECT_RC 1\nSTAB gate-ignored CASE gate-not-pass NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,REASON,FALSE_GREEN SUBJECT_RC 0\nSTAB always-trust CASE legacy NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,LEGACY_ARGV SUBJECT_RC 2\nSTAB trust-fetch-relative-root CASE relative-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RELATIVE_PATH_EQUIVALENCE,RC,RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 2\nSTABS 11 ZHIVYH 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "production-after-implementation",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh",
+      "--repo",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CELL pinned GREEN  SUBJECT_RC 0\nCELL renamed-values GREEN  SUBJECT_RC 0\nCELL candidate-channel GREEN  SUBJECT_RC 0\nCELL head-differs GREEN  SUBJECT_RC 0\nCELL future-refs GREEN  SUBJECT_RC 0\nCELL clone-lock GREEN  SUBJECT_RC 0\nCELL legacy GREEN  SUBJECT_RC 0\nCELL relative-root GREEN  SUBJECT_RC 0\nCELL relative-lock-clone GREEN  SUBJECT_RC 0\nCELL legacy-relative-root GREEN  SUBJECT_RC 0\nCELL legacy-relative-lock-clone GREEN  SUBJECT_RC 0\nCELL empty-channel GREEN  SUBJECT_RC 1\nCELL source-hash GREEN  SUBJECT_RC 2\nCELL source-unmerged GREEN  SUBJECT_RC 2\nCELL source-malformed GREEN  SUBJECT_RC 2\nCELL digest-mismatch GREEN  SUBJECT_RC 1\nCELL check-fail GREEN  SUBJECT_RC 1\nCELL check-unavailable GREEN  SUBJECT_RC 2\nCELL gate-not-pass GREEN  SUBJECT_RC 2\nCELL tool-input GREEN  SUBJECT_RC 2\nCELLS 20 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "name": "spec",
+    "command": [
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "grammar",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "threat",
+    "command": [
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "name": "precision",
+    "command": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "name": "provodka-done",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "ceilings",
+    "command": [
+      "bash",
+      "scripts/check_ceilings.sh",
+      "."
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "",
+    "stderr": "  ok   персоны: 13 файл(ов), потолок 90112 байт\n  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 31744)\n  ok   раздел требований: 237 черновик(ов) судится, замороженные — по тегам\nпотолки в порядке\n"
+  },
+  {
+    "name": "chk235-local",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te17939495/m/fixtures/workshop_project/approval_trust_256/verify.py",
+      "--check-235"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "CHK235 OK []\n",
+    "stderr": ""
+  },
+  {
+    "name": "sdacha",
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/256-door-187a-approval-trust.md",
+      "--run"
+    ],
+    "expected": 0,
+    "rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=1)\n",
     "stderr": ""
   }
 ]
