@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --sintaksis · 0 · 0
 - Census · fixtures/workshop_project/approval_trust_256/context.py · 0 · 0
@@ -24,7 +24,7 @@
 - К-02 · чисто · вход: task-256-architect.md, R-0990; §Существующее и pin source.json; настоящая станционная проба --pinned записывается evidence real-pin · - · -
 - К-03 · чисто · вход: frozen 187/4 и 226 сохраняют смысл; 252 не меняется. Старый pin без channel остаётся с прежним ABI; новый с ошибкой channel не откатывается к нему · - · -
 - К-04 · чисто · вход: context.json/py — закреплённый census зон, production только implementer, CI только orchestrator; chk235-local использует канон 235 на нашем дереве · - · -
-- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py; временное Repo-before=1 явно ограничено до реализации · - · -
+- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py; Repo-after=0 соответствует этапу после реализации, историческая краснота приведена в §Воспроизведение · - · -
 - К-06 · чисто · вход: tool-input/check-unavailable и source-* требуют rc2 ARCH_NOT_EVALUATED; GIT_WORLD/синтаксический сбой не поимка стаба; нет источника BASE → NOT_IMPLEMENTED · - · -
 - К-07 · чисто · вход: полный --model на реальной двери/реальном channel, --pinned на реальном CLI №24, не подставная выдача PASS родителем · - · -
 - К-08 · чисто · вход: build.LINKS, --stabs NAMED_RED/HONEST_NEIGHBOR; все пары выполняются раздельно, повтор честного контроля обязателен · - · -
@@ -40,10 +40,14 @@
 
 ## Воспроизведение
 
-`python3 -B fixtures/workshop_project/approval_trust_256/verify.py --pinned /tmp/dev-harness-verify/kit24-git` в заданном окружении TMPDIR=/tmp/dev-harness-verify/arch256/t, PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck последовательно исполняет все двери, реальный pin и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Цифры таблицы — ожидаемые и заявленные rc; источником фактического результата является evidence, не сама таблица. SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000. До реализации точный RED-set Repo-before — каталог CELLS минус legacy; неверная более ранняя ошибка не принимается.
+`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` в заданном окружении TMPDIR=/tmp/dev-harness-verify/arch256post/t, PYTHONDONTWRITEBYTECODE=1, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Ряд production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку CELLS 16 FAILURES 0. Цифры таблицы — ожидаемые и заявленные rc; источником фактического результата является evidence, не сама таблица. SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000.
+
+До реализации implementer измерил ту же команду B --repo .: rc1 CELLS 16 FAILURES 15; это исторический факт из задания task-256-architect-post.md, не ожидаемый результат текущего дерева. Красный набор — каталог CELLS минус legacy; pinned красен из-за отсутствия trust. Независимая запись этого состояния: verdicts/critic/contracts-256-v1.md, §Проверено (OBJECT b8c798398d5df504ac16b81e0d06a0005b3e6a66). Исторические авторские evidence, включая настоящую пробу --pinned №24, сохранены в Git на этом OBJECT. Для повторного измерения настоящего pin к генератору добавляется --pinned /tmp/dev-harness-verify/kit24-git при наличии модели и зависимостей; обычный постреализационный прогон внешнего checkout не требует.
 
 Проверка внешнего `/tmp/dev-harness-verify/orch/chk235.py` жёстко читает Git основного /home/harness/dev-harness. В изолированной копии выполнен тот же канон zone_rows/overlaps 235 через --check-235; точная внешняя команда с HEAD::contracts/256-door-187a-approval-trust.md запускается orchestrator ПОСЛЕ доставки коммита, не посредством записи в основной checkout.
 
 ## Наблюдение процесса
 
 Кандидат в общий main-журнал без А-номера: задание правильно требует источник по pin, но штатный approval-channel читает protected origin/main, а approvals.js исторический anchor делает git show относительно архивного корня. Прямая команда channel в git archive не имеет Git-контекста, а вызов на donor выбирает более позднюю публикацию. Класс конструкции — смешение pinned-кода с mutable ref его данных. Закрыто одним приватным Git-контекстом для channel И check; красная клетка head-differs и реальная --pinned. Общий NABLIUDENIA_ARCHITECT.md в wip не меняется по правилу журнала, запись на main — за ведущей сессией.
+
+Кандидат в общий main-журнал без А-номера: лист и генератор evidence сохраняли ожидание Repo-before=1 после реализации, хотя контракт уже задавал переход той же команды к rc0. Класс процедуры — ожидание этапа «до» осталось действующей дверью этапа «после». Закрыто Repo-after=0 и проверкой полного GREEN-набора/пустого RED-набора/итога в production-after-implementation; историческая краснота остаётся отдельным измеренным свидетельством, не ложным ожиданием текущего дерева.

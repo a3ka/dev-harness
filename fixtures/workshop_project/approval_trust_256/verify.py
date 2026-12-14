@@ -76,7 +76,7 @@ def main():
         commands = [('context', ['python3', '-B', str(HERE / 'context.py')], 0),
                     *[(mode, ['bash', RUNNER, '--' + mode], 0)
                       for mode in ('catalog', 'sintaksis', 'model', 'stabs')],
-                    ('repo-before', ['bash', RUNNER, '--repo', '.'], 1),
+                    ('production-after-implementation', ['bash', RUNNER, '--repo', '.'], 0),
                     ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
                     ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),
                     ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
@@ -105,13 +105,17 @@ def main():
             print(name, 'RC', row['rc'], 'EXPECTED', expected, flush=True)
             if row['rc'] != expected:
                 failed.append(name)
-            if name == 'repo-before':
-                reds = {line.split()[1] for line in row['stdout'].splitlines()
+            if name == 'production-after-implementation':
+                lines = row['stdout'].splitlines()
+                reds = {line.split()[1] for line in lines
                         if line.startswith('CELL ') and ' RED ' in line}
-                # Exact set from the literal catalog; no failure at an earlier unrelated gate.
+                greens = {line.split()[1] for line in lines
+                          if line.startswith('CELL ') and ' GREEN ' in line}
+                # Every catalog cell must turn green, not just the command's rc.
                 import probe
-                if reds != set(probe.CELLS) - {'legacy'}:
-                    failed.append('exact-before-red-set')
+                summary = f'CELLS {len(probe.CELLS)} FAILURES 0'
+                if reds or greens != set(probe.CELLS) or summary not in lines:
+                    failed.append('exact-after-green-set')
         print('AUTHOR_FAILURES', failed)
         return int(bool(failed))
 
