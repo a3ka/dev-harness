@@ -573,6 +573,20 @@ def confirmed_by_signin(origin, email, password):
     return status == 200
 
 
+def restore_provider(values):
+    """И10: единственный путь возврата рабочего provider-канала — канал →
+    готовность → перечитывание кандидата. Один вызов, без повторов.
+
+    Вызывается из области посева, поэтому охватывает и частично удавшийся
+    переключатель: возврат обязателен при ЛЮБОМ исключении посевной части.
+    Отказ самого восстановления — отдельный исход (И10, граница R-1000):
+    успех посева его не отменяет, первичный отказ он не подменяет.
+    """
+    seed_channel(values, 'provider')
+    wait_ready(values)
+    reload_candidate(values, 'LOGIN_FAILED')
+
+
 def seed_robot(deploy, config, target):
     """И10: посев робота — одна и та же подтверждённая учётка из config.email
     на каждой свежей кандидатной БД, публичным auth-путём:
@@ -639,15 +653,16 @@ def seed_robot(deploy, config, target):
     finally:
         # Рабочий provider-канал возвращается при любом отказе посева.
         try:
-            seed_channel(values, 'provider')
-            wait_ready(values)
-            reload_candidate(values, 'LOGIN_FAILED')
+            restore_provider(values)
         except BaseException:
+            # Отказ восстановления отмечен закрытой диагностикой в обоих
+            # исходах: вторичен (первичный отказ сохранён) или сам стал
+            # исходом (посев удался) — успех кандидата тогда не выдаётся.
+            note('SEED_PROVIDER_RESTORE_FAILED')
             if primary is None:
                 # Посев удался, восстановление — нет: отказ восстановления.
                 raise
-            # Первичный отказ первичен; вторичный отмечается закрыто.
-            note('SEED_PROVIDER_RESTORE_FAILED')
+            # Первичный отказ первичен и не подменяется вторичным.
 
 
 def browser(deploy, config, mode, target):
