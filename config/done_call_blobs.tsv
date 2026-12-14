@@ -9,3 +9,7 @@ f58bdcdac335b715649ac3c2bc5ba155ebeeacc7	7	Complior-back 231 adversary impl-7
 0e00d63969e06046fbdb4ea805204d0fcfde5a11	9	Complior-back 231 adversary impl-9
 36cc6a46254198ef9bdc8ada9a94b4c4af1b9159	3	Complior-back 240 adversary impl-3 (СУД «вызов=3, исключение …»; номер = имя файла)
 1ecd559e65ba7e45e3353d8baad693e35f2c9539	6	Complior-back 235 adversary impl-6 (СУД «санкционированный общий вызов=06, вызов=1»; номер = имя файла; refs/judges/235/adversary-6 2f2c02d8; R-0843)
+b1708313e8f3ff35baa22ef36344b558444c4797	3	Complior-back 263 adversary impl-3 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
+7879c3718e6a8f63394b57f77a1da4481fed0572	4	Complior-back 263 adversary impl-4 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
+3fbea5486c7c23b77bdc453c372fbfd7195977ee	5	Complior-back 263 adversary impl-5 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
+f1d8f8fb96e2be6cfea8a96a9bdc51ef119a12e8	6	Complior-back 263 adversary impl-6 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
