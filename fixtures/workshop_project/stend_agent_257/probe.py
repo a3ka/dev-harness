@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""257 CLI: all behavior is red when the new production subject is absent."""
+import argparse
+import ast
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+import jsonschema
+
+from cases import CASES, check, load
+import installation
+import live
+import bridge
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+SUBJECT = 'ops/server/stend/agent/stend_agent.py'
+ALL_CASES = (*CASES, *bridge.CASES, 'schema-canon')
+# defect -> distinguishing conformant input, unaffected honest neighbour,
+# required diagnosis of the *checker*, not the subject's red text.
+STABS = {
+    'public-port': ('prepare', 'probe', 'PUBLIC_AGENT_PORT'),
+    'no-health': ('prepare', 'probe', 'AGENT_HEALTH_MISSING'),
+    'writable': ('prepare', 'probe', 'PROFILE_NOT_READ_ONLY'),
+    'raw-api': ('prepare', 'probe', 'RAW_SERVICE_SECRET_IN_API'),
+    'root-role': ('prepare', 'probe', 'ENGINE_ROLE_NOT_ISOLATED'),
+    'mode': ('prepare', 'probe', 'PUBLIC_PRIVATE_FILE'),
+    'rotate': ('repeat', 'probe', 'CREDENTIALS_ROTATED_ON_REPEAT'),
+    'grants': ('engine-privileged', 'probe', 'RC_OR_CLOSED_OUTPUT'),
+    'missing-key-green': ('missing-key', 'probe', 'RC_OR_CLOSED_OUTPUT'),
+    'skip-health': ('health-refused', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'skip-check': ('service-refused', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'receipt-green': ('pending-receipt', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'empty-answer': ('llm-empty', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'foreign-turn': ('foreign-turn', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'replace-primary': ('privacy-cleanup-oserror', 'prepare', 'RC_OR_CLOSED_OUTPUT'),
+    'duplicate': ('duplicate-key', 'equivalent-json', 'RC_OR_CLOSED_OUTPUT'),
+}
+for stage in ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanup'):
+    for defect, fault in (('stderr', 'status'), ('stdout', 'status'), ('argv', 'status'),
+                          ('repr', 'timeout'), ('exception', 'timeout')):
+        STABS[stage + '-' + defect] = ('privacy-' + stage + '-' + fault, 'prepare', 'PRIVATE_DIAGNOSTIC_DISCLOSED')
+
+
+def run_cells(path, chosen=None):
+    failures = 0
+    for name in chosen or ALL_CASES:
+        if not path.is_file():
+            errors = ['SUBJECT_MISSING']
+        else:
+            folder = Path(tempfile.mkdtemp(prefix='agent257-cell-'))
+            try:
+                if name in bridge.CASES:
+                    adapter = HERE / 'bridge_reference.py' if path.parent == HERE else path.parents[1] / 'adapter/stend_adapter.py'
+                    errors = bridge.check(adapter, name, folder)
+                elif name == 'schema-canon':
+                    schema = HERE / 'profile.schema.json' if path.parent == HERE else path.parent / 'profile.schema.json'
+                    errors = [] if schema.read_bytes() == (HERE / 'profile.schema.json').read_bytes() else ['SCHEMA_CANON_CHANGED']
+                else:
+                    errors = check(load(path), name, folder)
+            except Exception:
+                errors = ['SUBJECT_LOAD_FAILED']
+        print('CELL', name, 'RED' if errors else 'GREEN', ','.join(errors))
+        failures += bool(errors)
+    print('CELLS', len(chosen or ALL_CASES), 'FAILURES', failures)
+    return int(bool(failures))
+
+
+def stabs():
+    # A full honest control is mandatory before mutant attribution.
+    if run_cells(HERE / 'reference.py'):
+        print('RED: HONEST_CONTROL_FAILED')
+        return 1
+    survivors = 0
+    for name, (case, neighbor, diagnosis) in STABS.items():
+        module = load(HERE / 'reference.py')
+        stages = ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanup')
+        targeted = name.startswith(tuple(stage + '-' for stage in stages))
+        module.DEFECT = name.split('-', 1)[1] if targeted else name
+        module.DEFECT_AT = name.split('-', 1)[0] if targeted else None
+        red = check(module, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
+        green = check(module, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        named = diagnosis in red
+        honest = not green
+        print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest)
+        survivors += not (named and honest)
+    print('STABS', len(STABS), 'ZHIVYH', survivors)
+    return int(bool(survivors))
+
+
+def syntax():
+    for path in HERE.glob('*.py'):
+        ast.parse(path.read_text(), filename=str(path))
+    schema = json.loads((HERE / 'profile.schema.json').read_text())
+    jsonschema.Draft202012Validator.check_schema(schema)
+    failures = 0
+    for path in HERE.glob('*.sh'):
+        result = subprocess.run(['bash', str(ROOT / 'scripts/validate_std.sh'), 'bash', str(path)],
+                                capture_output=True, text=True, timeout=60)
+        if result.returncode:
+            print(result.stdout, end='')
+            print(result.stderr, end='')
+        failures += bool(result.returncode)
+    print('SYNTAX', failures)
+    return int(bool(failures))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--repo', type=Path)
+    group.add_argument('--model', action='store_true')
+    group.add_argument('--stabs', action='store_true')
+    group.add_argument('--catalog', action='store_true')
+    group.add_argument('--sintaksis', action='store_true')
+    group.add_argument('--installation', action='store_true')
+    group.add_argument('--live', action='store_true')
+    parser.add_argument('--config', type=Path)
+    parser.add_argument('--case', choices=ALL_CASES)
+    args = parser.parse_args()
+    os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+    if args.catalog:
+        print('CELLS', len(ALL_CASES), 'STABS', len(STABS))
+        for name, data in CASES.items():
+            print('CASE', name, 'OPERATION', data[0], 'RC', data[2], 'OUT', data[3])
+        for name, (case, neighbor, diagnosis) in STABS.items():
+            print('BINDING', name, 'CASE', case, 'NEIGHBOR', neighbor, 'DIAGNOSIS', diagnosis)
+        for name in bridge.CASES:
+            print('CASE', name, 'BOUNDARY', 'stage/ready')
+        print('CASE schema-canon BOUNDARY JSON-Schema-byte-canon')
+        return 0
+    if args.sintaksis:
+        return syntax()
+    if args.stabs:
+        return stabs()
+    if args.installation:
+        return installation.check(ROOT)
+    if args.live:
+        return live.run(ROOT, args.config)
+    return run_cells(HERE / 'reference.py' if args.model else args.repo.resolve() / SUBJECT,
+                     [args.case] if args.case else None)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

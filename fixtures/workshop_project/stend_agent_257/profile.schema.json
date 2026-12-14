@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {"type":"string","minLength":1,"pattern":"^[^\\r\\n\\u0000]+$"},
+    "path": {"allOf":[{"$ref":"#/$defs/text"},{"pattern":"^/"}]},
+    "command": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}}
+  },
+  "type":"object","additionalProperties":false,
+  "required":["version","candidateDir","composeFile","project","backendUrl","llmEnvFile","migrationEnvFile","passwordFile","email","scopeId","noticeExposureIds","host","profileFile","keyNotBeforeMs","keyExpiresAtMs","timeoutSeconds","model","providerEndpoint"],
+  "properties": {
+    "version":{"const":1},
+    "candidateDir":{"$ref":"#/$defs/path"},"composeFile":{"$ref":"#/$defs/path"},
+    "project":{"type":"string","pattern":"^stend-[a-z0-9][a-z0-9_-]*$"},
+    "backendUrl":{"type":"string","pattern":"^https?://[^\\r\\n]+$"},
+    "llmEnvFile":{"$ref":"#/$defs/path"},"passwordFile":{"$ref":"#/$defs/path"},
+    "profileFile":{"$ref":"#/$defs/path"},"email":{"$ref":"#/$defs/text"},
+    "scopeId":{"type":"string","format":"uuid"},
+    "noticeExposureIds":{"type":"array","minItems":2,"uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "migrationEnvFile":{"$ref":"#/$defs/path"},
+    "keyNotBeforeMs":{"type":"integer","minimum":0},"keyExpiresAtMs":{"type":"integer","minimum":1},
+    "timeoutSeconds":{"type":"integer","minimum":1,"maximum":120},
+    "model":{"$ref":"#/$defs/text","default":"mistralai/mistral-small-2603"},
+    "providerEndpoint":{"const":"https://eu.openrouter.ai/api/v1/chat/completions"},
+    "host":{
+      "type":"object","additionalProperties":false,
+      "required":["image","command","port","healthCommand","checkCommand","bootstrapCommand","engineSchema","engineRole","engineEnvName","serviceEnvName","routeMode","modelEndpoint"],
+      "properties":{
+        "image":{"type":"string","pattern":"^[^\\s]+@sha256:[a-f0-9]{64}$"},
+        "command":{"$ref":"#/$defs/command"},"port":{"type":"integer","minimum":1,"maximum":65535},
+        "healthCommand":{"$ref":"#/$defs/command"},"checkCommand":{"$ref":"#/$defs/command"},
+        "bootstrapCommand":{"$ref":"#/$defs/command"},
+        "engineSchema":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},
+        "engineRole":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},
+        "engineEnvName":{"type":"string","pattern":"^[A-Z][A-Z0-9_]*$"},
+        "serviceEnvName":{"type":"string","pattern":"^[A-Z][A-Z0-9_]*$"},
+        "routeMode":{"enum":["native-prefix","root-adapter"]},
+        "modelEndpoint":{"type":"string","pattern":"^https://[^\\r\\n]+$"}
+      }
+    }
+  }
+}

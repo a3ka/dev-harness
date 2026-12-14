@@ -1,0 +1,495 @@
+DOOR model
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model
+STDOUT
+CELL prepare GREEN 
+CELL repeat GREEN 
+CELL probe GREEN 
+CELL live-answer GREEN 
+CELL missing-key GREEN 
+CELL missing-env GREEN 
+CELL public-env GREEN 
+CELL symlink-env GREEN 
+CELL unknown-field GREEN 
+CELL invalid-window GREEN 
+CELL route-unresolved GREEN 
+CELL engine-privileged GREEN 
+CELL health-refused GREEN 
+CELL service-refused GREEN 
+CELL anonymous-accepted GREEN 
+CELL password-refused GREEN 
+CELL llm-refused GREEN 
+CELL llm-empty GREEN 
+CELL foreign-turn GREEN 
+CELL pending-receipt GREEN 
+CELL network-failed GREEN 
+CELL http-malformed GREEN 
+CELL duplicate-key GREEN 
+CELL trailing-json GREEN 
+CELL newline GREEN 
+CELL role-metachar GREEN 
+CELL equivalent-json GREEN 
+CELL privacy-config-status GREEN 
+CELL privacy-config-timeout GREEN 
+CELL privacy-config-oserror GREEN 
+CELL privacy-config-exception GREEN 
+CELL privacy-bootstrap-status GREEN 
+CELL privacy-bootstrap-timeout GREEN 
+CELL privacy-bootstrap-oserror GREEN 
+CELL privacy-bootstrap-exception GREEN 
+CELL privacy-audit-status GREEN 
+CELL privacy-audit-timeout GREEN 
+CELL privacy-audit-oserror GREEN 
+CELL privacy-audit-exception GREEN 
+CELL privacy-up-status GREEN 
+CELL privacy-up-timeout GREEN 
+CELL privacy-up-oserror GREEN 
+CELL privacy-up-exception GREEN 
+CELL privacy-health-status GREEN 
+CELL privacy-health-timeout GREEN 
+CELL privacy-health-oserror GREEN 
+CELL privacy-health-exception GREEN 
+CELL privacy-service-status GREEN 
+CELL privacy-service-timeout GREEN 
+CELL privacy-service-oserror GREEN 
+CELL privacy-service-exception GREEN 
+CELL privacy-cleanup-status GREEN 
+CELL privacy-cleanup-timeout GREEN 
+CELL privacy-cleanup-oserror GREEN 
+CELL privacy-cleanup-exception GREEN 
+CELL bridge-enabled GREEN 
+CELL bridge-disabled GREEN 
+CELL bridge-needs-env GREEN 
+CELL bridge-failed GREEN 
+CELL schema-canon GREEN 
+CELLS 60 FAILURES 0
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR stabs
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs
+STDOUT
+CELL prepare GREEN 
+CELL repeat GREEN 
+CELL probe GREEN 
+CELL live-answer GREEN 
+CELL missing-key GREEN 
+CELL missing-env GREEN 
+CELL public-env GREEN 
+CELL symlink-env GREEN 
+CELL unknown-field GREEN 
+CELL invalid-window GREEN 
+CELL route-unresolved GREEN 
+CELL engine-privileged GREEN 
+CELL health-refused GREEN 
+CELL service-refused GREEN 
+CELL anonymous-accepted GREEN 
+CELL password-refused GREEN 
+CELL llm-refused GREEN 
+CELL llm-empty GREEN 
+CELL foreign-turn GREEN 
+CELL pending-receipt GREEN 
+CELL network-failed GREEN 
+CELL http-malformed GREEN 
+CELL duplicate-key GREEN 
+CELL trailing-json GREEN 
+CELL newline GREEN 
+CELL role-metachar GREEN 
+CELL equivalent-json GREEN 
+CELL privacy-config-status GREEN 
+CELL privacy-config-timeout GREEN 
+CELL privacy-config-oserror GREEN 
+CELL privacy-config-exception GREEN 
+CELL privacy-bootstrap-status GREEN 
+CELL privacy-bootstrap-timeout GREEN 
+CELL privacy-bootstrap-oserror GREEN 
+CELL privacy-bootstrap-exception GREEN 
+CELL privacy-audit-status GREEN 
+CELL privacy-audit-timeout GREEN 
+CELL privacy-audit-oserror GREEN 
+CELL privacy-audit-exception GREEN 
+CELL privacy-up-status GREEN 
+CELL privacy-up-timeout GREEN 
+CELL privacy-up-oserror GREEN 
+CELL privacy-up-exception GREEN 
+CELL privacy-health-status GREEN 
+CELL privacy-health-timeout GREEN 
+CELL privacy-health-oserror GREEN 
+CELL privacy-health-exception GREEN 
+CELL privacy-service-status GREEN 
+CELL privacy-service-timeout GREEN 
+CELL privacy-service-oserror GREEN 
+CELL privacy-service-exception GREEN 
+CELL privacy-cleanup-status GREEN 
+CELL privacy-cleanup-timeout GREEN 
+CELL privacy-cleanup-oserror GREEN 
+CELL privacy-cleanup-exception GREEN 
+CELL bridge-enabled GREEN 
+CELL bridge-disabled GREEN 
+CELL bridge-needs-env GREEN 
+CELL bridge-failed GREEN 
+CELL schema-canon GREEN 
+CELLS 60 FAILURES 0
+STAB public-port NAMED_RED True HONEST_NEIGHBOR True
+STAB no-health NAMED_RED True HONEST_NEIGHBOR True
+STAB writable NAMED_RED True HONEST_NEIGHBOR True
+STAB raw-api NAMED_RED True HONEST_NEIGHBOR True
+STAB root-role NAMED_RED True HONEST_NEIGHBOR True
+STAB mode NAMED_RED True HONEST_NEIGHBOR True
+STAB rotate NAMED_RED True HONEST_NEIGHBOR True
+STAB grants NAMED_RED True HONEST_NEIGHBOR True
+STAB missing-key-green NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-health NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-check NAMED_RED True HONEST_NEIGHBOR True
+STAB receipt-green NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-answer NAMED_RED True HONEST_NEIGHBOR True
+STAB foreign-turn NAMED_RED True HONEST_NEIGHBOR True
+STAB replace-primary NAMED_RED True HONEST_NEIGHBOR True
+STAB duplicate NAMED_RED True HONEST_NEIGHBOR True
+STAB config-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB config-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB config-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB config-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB config-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB bootstrap-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB bootstrap-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB bootstrap-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB bootstrap-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB bootstrap-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB audit-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB audit-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB audit-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB audit-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB audit-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB up-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB up-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB up-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB up-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB up-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB health-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB health-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB health-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB health-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB health-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB service-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB service-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB service-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB service-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB service-exception NAMED_RED True HONEST_NEIGHBOR True
+STAB cleanup-stderr NAMED_RED True HONEST_NEIGHBOR True
+STAB cleanup-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB cleanup-argv NAMED_RED True HONEST_NEIGHBOR True
+STAB cleanup-repr NAMED_RED True HONEST_NEIGHBOR True
+STAB cleanup-exception NAMED_RED True HONEST_NEIGHBOR True
+STABS 51 ZHIVYH 0
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR catalog
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --catalog
+STDOUT
+CELLS 60 STABS 51
+CASE prepare OPERATION prepare RC 0 OUT AGENT: PREPARED
+CASE repeat OPERATION prepare RC 0 OUT AGENT: PREPARED
+CASE probe OPERATION probe RC 0 OUT AGENT: READY
+CASE live-answer OPERATION live RC 0 OUT MEASURED: AI_REPLY
+CASE missing-key OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE missing-env OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE public-env OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE symlink-env OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE unknown-field OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE invalid-window OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE route-unresolved OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE engine-privileged OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE health-refused OPERATION probe RC 1 OUT RED: HEALTH_FAILED
+CASE service-refused OPERATION probe RC 1 OUT RED: AUTH_FAILED
+CASE anonymous-accepted OPERATION probe RC 1 OUT RED: AUTH_FAILED
+CASE password-refused OPERATION live RC 1 OUT RED: CHAT_FAILED
+CASE llm-refused OPERATION live RC 1 OUT RED: LLM_FAILED
+CASE llm-empty OPERATION live RC 1 OUT RED: LLM_FAILED
+CASE foreign-turn OPERATION live RC 1 OUT RED: LLM_FAILED
+CASE pending-receipt OPERATION live RC 1 OUT RED: LLM_FAILED
+CASE network-failed OPERATION live RC 1 OUT RED: CHAT_FAILED
+CASE http-malformed OPERATION live RC 1 OUT RED: CHAT_FAILED
+CASE duplicate-key OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE trailing-json OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE newline OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE role-metachar OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE equivalent-json OPERATION prepare RC 0 OUT AGENT: PREPARED
+CASE privacy-config-status OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-config-timeout OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-config-oserror OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-config-exception OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-bootstrap-status OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-bootstrap-timeout OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-bootstrap-oserror OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-bootstrap-exception OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-audit-status OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-audit-timeout OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-audit-oserror OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-audit-exception OPERATION prepare RC 1 OUT RED: ENGINE_FAILED
+CASE privacy-up-status OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-up-timeout OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-up-oserror OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-up-exception OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-health-status OPERATION probe RC 1 OUT RED: HEALTH_FAILED
+CASE privacy-health-timeout OPERATION probe RC 1 OUT RED: HEALTH_FAILED
+CASE privacy-health-oserror OPERATION probe RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-health-exception OPERATION probe RC 1 OUT RED: HEALTH_FAILED
+CASE privacy-service-status OPERATION probe RC 1 OUT RED: AUTH_FAILED
+CASE privacy-service-timeout OPERATION probe RC 1 OUT RED: AUTH_FAILED
+CASE privacy-service-oserror OPERATION probe RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE privacy-service-exception OPERATION probe RC 1 OUT RED: AUTH_FAILED
+CASE privacy-cleanup-status OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-cleanup-timeout OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-cleanup-oserror OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+CASE privacy-cleanup-exception OPERATION prepare RC 1 OUT RED: AGENT_FAILED
+BINDING public-port CASE prepare NEIGHBOR probe DIAGNOSIS PUBLIC_AGENT_PORT
+BINDING no-health CASE prepare NEIGHBOR probe DIAGNOSIS AGENT_HEALTH_MISSING
+BINDING writable CASE prepare NEIGHBOR probe DIAGNOSIS PROFILE_NOT_READ_ONLY
+BINDING raw-api CASE prepare NEIGHBOR probe DIAGNOSIS RAW_SERVICE_SECRET_IN_API
+BINDING root-role CASE prepare NEIGHBOR probe DIAGNOSIS ENGINE_ROLE_NOT_ISOLATED
+BINDING mode CASE prepare NEIGHBOR probe DIAGNOSIS PUBLIC_PRIVATE_FILE
+BINDING rotate CASE repeat NEIGHBOR probe DIAGNOSIS CREDENTIALS_ROTATED_ON_REPEAT
+BINDING grants CASE engine-privileged NEIGHBOR probe DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING missing-key-green CASE missing-key NEIGHBOR probe DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING skip-health CASE health-refused NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING skip-check CASE service-refused NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING receipt-green CASE pending-receipt NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING empty-answer CASE llm-empty NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING foreign-turn CASE foreign-turn NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING replace-primary CASE privacy-cleanup-oserror NEIGHBOR prepare DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING duplicate CASE duplicate-key NEIGHBOR equivalent-json DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING config-stderr CASE privacy-config-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING config-stdout CASE privacy-config-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING config-argv CASE privacy-config-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING config-repr CASE privacy-config-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING config-exception CASE privacy-config-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING bootstrap-stderr CASE privacy-bootstrap-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING bootstrap-stdout CASE privacy-bootstrap-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING bootstrap-argv CASE privacy-bootstrap-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING bootstrap-repr CASE privacy-bootstrap-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING bootstrap-exception CASE privacy-bootstrap-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING audit-stderr CASE privacy-audit-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING audit-stdout CASE privacy-audit-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING audit-argv CASE privacy-audit-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING audit-repr CASE privacy-audit-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING audit-exception CASE privacy-audit-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING up-stderr CASE privacy-up-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING up-stdout CASE privacy-up-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING up-argv CASE privacy-up-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING up-repr CASE privacy-up-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING up-exception CASE privacy-up-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING health-stderr CASE privacy-health-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING health-stdout CASE privacy-health-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING health-argv CASE privacy-health-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING health-repr CASE privacy-health-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING health-exception CASE privacy-health-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING service-stderr CASE privacy-service-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING service-stdout CASE privacy-service-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING service-argv CASE privacy-service-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING service-repr CASE privacy-service-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING service-exception CASE privacy-service-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING cleanup-stderr CASE privacy-cleanup-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING cleanup-stdout CASE privacy-cleanup-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING cleanup-argv CASE privacy-cleanup-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING cleanup-repr CASE privacy-cleanup-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING cleanup-exception CASE privacy-cleanup-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+CASE bridge-enabled BOUNDARY stage/ready
+CASE bridge-disabled BOUNDARY stage/ready
+CASE bridge-needs-env BOUNDARY stage/ready
+CASE bridge-failed BOUNDARY stage/ready
+CASE schema-canon BOUNDARY JSON-Schema-byte-canon
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR syntax
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --sintaksis
+STDOUT
+SYNTAX 0
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR repo-red
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m
+STDOUT
+CELL prepare RED SUBJECT_MISSING
+CELL repeat RED SUBJECT_MISSING
+CELL probe RED SUBJECT_MISSING
+CELL live-answer RED SUBJECT_MISSING
+CELL missing-key RED SUBJECT_MISSING
+CELL missing-env RED SUBJECT_MISSING
+CELL public-env RED SUBJECT_MISSING
+CELL symlink-env RED SUBJECT_MISSING
+CELL unknown-field RED SUBJECT_MISSING
+CELL invalid-window RED SUBJECT_MISSING
+CELL route-unresolved RED SUBJECT_MISSING
+CELL engine-privileged RED SUBJECT_MISSING
+CELL health-refused RED SUBJECT_MISSING
+CELL service-refused RED SUBJECT_MISSING
+CELL anonymous-accepted RED SUBJECT_MISSING
+CELL password-refused RED SUBJECT_MISSING
+CELL llm-refused RED SUBJECT_MISSING
+CELL llm-empty RED SUBJECT_MISSING
+CELL foreign-turn RED SUBJECT_MISSING
+CELL pending-receipt RED SUBJECT_MISSING
+CELL network-failed RED SUBJECT_MISSING
+CELL http-malformed RED SUBJECT_MISSING
+CELL duplicate-key RED SUBJECT_MISSING
+CELL trailing-json RED SUBJECT_MISSING
+CELL newline RED SUBJECT_MISSING
+CELL role-metachar RED SUBJECT_MISSING
+CELL equivalent-json RED SUBJECT_MISSING
+CELL privacy-config-status RED SUBJECT_MISSING
+CELL privacy-config-timeout RED SUBJECT_MISSING
+CELL privacy-config-oserror RED SUBJECT_MISSING
+CELL privacy-config-exception RED SUBJECT_MISSING
+CELL privacy-bootstrap-status RED SUBJECT_MISSING
+CELL privacy-bootstrap-timeout RED SUBJECT_MISSING
+CELL privacy-bootstrap-oserror RED SUBJECT_MISSING
+CELL privacy-bootstrap-exception RED SUBJECT_MISSING
+CELL privacy-audit-status RED SUBJECT_MISSING
+CELL privacy-audit-timeout RED SUBJECT_MISSING
+CELL privacy-audit-oserror RED SUBJECT_MISSING
+CELL privacy-audit-exception RED SUBJECT_MISSING
+CELL privacy-up-status RED SUBJECT_MISSING
+CELL privacy-up-timeout RED SUBJECT_MISSING
+CELL privacy-up-oserror RED SUBJECT_MISSING
+CELL privacy-up-exception RED SUBJECT_MISSING
+CELL privacy-health-status RED SUBJECT_MISSING
+CELL privacy-health-timeout RED SUBJECT_MISSING
+CELL privacy-health-oserror RED SUBJECT_MISSING
+CELL privacy-health-exception RED SUBJECT_MISSING
+CELL privacy-service-status RED SUBJECT_MISSING
+CELL privacy-service-timeout RED SUBJECT_MISSING
+CELL privacy-service-oserror RED SUBJECT_MISSING
+CELL privacy-service-exception RED SUBJECT_MISSING
+CELL privacy-cleanup-status RED SUBJECT_MISSING
+CELL privacy-cleanup-timeout RED SUBJECT_MISSING
+CELL privacy-cleanup-oserror RED SUBJECT_MISSING
+CELL privacy-cleanup-exception RED SUBJECT_MISSING
+CELL bridge-enabled RED SUBJECT_MISSING
+CELL bridge-disabled RED SUBJECT_MISSING
+CELL bridge-needs-env RED SUBJECT_MISSING
+CELL bridge-failed RED SUBJECT_MISSING
+CELL schema-canon RED SUBJECT_MISSING
+CELLS 60 FAILURES 60
+
+STDERR
+
+RC 1 EXPECTED 1
+
+EXACT_RED ['anonymous-accepted', 'bridge-disabled', 'bridge-enabled', 'bridge-failed', 'bridge-needs-env', 'duplicate-key', 'engine-privileged', 'equivalent-json', 'foreign-turn', 'health-refused', 'http-malformed', 'invalid-window', 'live-answer', 'llm-empty', 'llm-refused', 'missing-env', 'missing-key', 'network-failed', 'newline', 'password-refused', 'pending-receipt', 'prepare', 'privacy-audit-exception', 'privacy-audit-oserror', 'privacy-audit-status', 'privacy-audit-timeout', 'privacy-bootstrap-exception', 'privacy-bootstrap-oserror', 'privacy-bootstrap-status', 'privacy-bootstrap-timeout', 'privacy-cleanup-exception', 'privacy-cleanup-oserror', 'privacy-cleanup-status', 'privacy-cleanup-timeout', 'privacy-config-exception', 'privacy-config-oserror', 'privacy-config-status', 'privacy-config-timeout', 'privacy-health-exception', 'privacy-health-oserror', 'privacy-health-status', 'privacy-health-timeout', 'privacy-service-exception', 'privacy-service-oserror', 'privacy-service-status', 'privacy-service-timeout', 'privacy-up-exception', 'privacy-up-oserror', 'privacy-up-status', 'privacy-up-timeout', 'probe', 'public-env', 'repeat', 'role-metachar', 'route-unresolved', 'schema-canon', 'service-refused', 'symlink-env', 'trailing-json', 'unknown-field']
+DOOR installation-before
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --installation
+STDOUT
+RED: AGENT_INSTALL_SOURCE_MISSING
+
+STDERR
+
+RC 1 EXPECTED 1
+
+DOOR live-without-env
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --live
+STDOUT
+NOT_RUN: NEEDS_ENV: AGENT_ENV
+
+STDERR
+
+RC 2 EXPECTED 2
+
+DOOR context
+COMMAND /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/context.py
+STDOUT
+FROZEN 233 SOURCES 147 INTERSECTIONS 367 MISSING 0 EXTRA 0
+DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
+DONE_OWNER frozen/contracts/094/2 implementer e29e426050b67308e6a874dcf33cff23ad468ee6 40e8d7909746183b2333645903decade3708fa9c
+DONE_OWNER frozen/contracts/168/1 implementer 0c8abd952d27931e61cc4fcd2d22407b74df7f99 76993d34734ce08cffc5ba87109b4dd76cb8e793
+DONE_OWNER frozen/contracts/181/1 implementer ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7 24b326f46b6e641716f87392e21057e6a2ff51a1
+DONE_OWNER frozen/contracts/184/1 implementer c3812a6e1534d2755635a9823cfc4584a6945202 ae4ad828af6adbca6aee94aa905c64d3c001f764
+DONE_OWNER frozen/contracts/187/4 implementer 07456acd92cccdb6f4e0b48105d10672d293cac4 d621dc77bde98917f58bde19663161ac06d2fd93
+DONE_OWNER frozen/contracts/201/2 implementer 6081ed201c732a15bbe61f5a59f6c36aa8c23e28 ba628aff3e4649e90e6b686bdedc899b5adb546d
+DONE_OWNER frozen/contracts/223/1 implementer 59719f4043d2eb6a11d9151bb65b98251669acc4 cf60b14b6cc3a1dd9e977e8899411be013e05518
+DONE_OWNER frozen/contracts/224/4 implementer 7b411ebda6b20bc3ee3196caa70e487f3a414841 5fabe39d80a781b0e5e4c8368291f07201290d4e
+DONE_OWNER frozen/contracts/226/2 implementer c3a4c81fd00025c25462145dfc53791bc5f4cab6 d26e196ad0ed0fddeda62fc0e6b118577f62a758
+DONE_OWNER frozen/contracts/231/3 implementer 08da4dd47fec7c98d4daff1c34467188903d4275 54af70f548bed1c95fbe0a4c28275a39c24a510b
+DONE_OWNER frozen/contracts/236/1 implementer db33fc6393b1fc4d46f14b156f8418dd562188a6 44799bc69840dea4e4db70c991256b3493b9128c
+DONE_OWNER frozen/contracts/247/3 implementer 70c3162dd5956145579f9c5bf6639dd91ec476e9 0893ad2a958cf540a51257e5fac61e6a0c2d64fb
+DONE_OWNER frozen/contracts/255/1 implementer 654043bef0b769a31ef80a50741e83f7b1c0e5d6 0f8ba11b9b1deac80f7f5c8e40dae1d500d5fe73
+DONE_OWNER frozen/contracts/996/2 implementer d815f64c6c4ed1ff0673b8f07a17dcfda4e4e7e8 2ab60be618a56d07c1599a3dc8bca94dda2966af
+DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac108de0cd 96e478ac9a8ee0ecde2a762904af2d59291d2770
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR hygiene
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/hygiene.sh
+STDOUT
+CELL newline GREEN 
+CELLS 1 FAILURES 0
+CELL equivalent-json GREEN 
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_agent_257: класс delimiter-collision      — закрыт (rc 0)
+CELL role-metachar GREEN 
+CELLS 1 FAILURES 0
+CELL equivalent-json GREEN 
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_agent_257: класс regex-injection          — закрыт (rc 0)
+CELL duplicate-key GREEN 
+CELLS 1 FAILURES 0
+CELL trailing-json GREEN 
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_agent_257: класс silent-drop              — закрыт (rc 0)
+CELL prepare GREEN 
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend_agent_257: класс self-application-green   — закрыт (rc 0)
+БАТАРЕЯ stend_agent_257: итог 4/4 классов закрыто
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR spec
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+STDOUT
+OK
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR grammar
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+STDOUT
+
+STDERR
+
+RC 0 EXPECTED 0
+
+DOOR threat
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+STDOUT
+
+STDERR
+модель угроз: секция валидна (ЗАЩИЩАЕТ 4 буллет(ов), НЕ ЗАЩИЩАЕТ 5 буллет(ов))
+
+RC 0 EXPECTED 0
+
+DOOR precision
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+STDOUT
+OK
+
+STDERR
+
+RC 0 EXPECTED 0
+
+AUTHOR_CHECK_FAILURES 0
