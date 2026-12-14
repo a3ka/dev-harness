@@ -119,9 +119,17 @@ _json_one_object() {
 # читает из записи ТОЛЬКО поля blob и call (map — груз карты 193, к done
 # отношения не имеет, поэтому запись 247 несёт map без карты).
 #
+# 255: вид записи и адресные поля носителя. Запись БЕЗ kind — прежняя запись
+# 247/232: нечисловая метка вызова, call по полному blob носителя на HEAD.
+# Запись kind=numeric-conflict — адресное исключение ЧИСЛОВОГО конфликта имени
+# и метки вызова (255 И1–И4): полный blob носителя, буквальные carrier/role и
+# call, равный номеру explicit/legacy имени. Новый вид не подменяет нечисловую
+# метку и карты 193 не несёт (map при kind запрещён каноном).
+#
 # Любая неудача — нет origin/main, не читается, битый JSON, повтор ключа JSON,
 # дубль blob, не прошла схема — исключений нет ВООБЩЕ: fail-closed к прежнему
-# отказу done: VERDICT_ROUND_CONFLICT. Числовые метки реестр не читают вовсе.
+# отказу done: VERDICT_ROUND_CONFLICT. Числовая метка, совпадающая с номером
+# имени, реестр не читает вовсе.
 _registry_loaded=0
 _registry_rows=''
 _load_registry() {
@@ -161,7 +169,9 @@ with open(sys.argv[1], encoding="utf-8") as stream:
     json.load(stream, object_pairs_hook=unique)
 PY_247_REGISTRY_KEYS
   VALIDATE_STD_PINS="$__root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$__schema" "$__file" >/dev/null 2>&1 || return 0
-  _registry_rows="$(jq -r '.exceptions[] | [.blob, .call] | @tsv' <<< "$__json" 2>/dev/null)" || { _registry_rows=''; return 0; }
+  # 255: строка реестра несёт вид записи (kind) и адресные поля носителя
+  # (carrier/role); у записи без kind — прежние значения по умолчанию.
+  _registry_rows="$(jq -r '.exceptions[] | [.blob, .call, (.kind // "legacy"), (.carrier // "-"), (.role // "-")] | @tsv' <<< "$__json" 2>/dev/null)" || { _registry_rows=''; return 0; }
   __dups="$(printf '%s\n' "$_registry_rows" | awk -F'\t' 'seen[$1]++ {d=1} END {print d+0}')"
   [ "$__dups" -eq 0 ] || _registry_rows=''
   return 0
@@ -182,6 +192,7 @@ _select_round_verdict() {
   local carriers="$1" role="$2"
   local f name text cid cid_rc anc_rc key
   local version number declared call denominator phase_version explicit legacy plain
+  local _numeric_call _numeric_den _numeric_blob _numeric_override
   local _fpat _fvg _fng _fdef _fmode _freject _rpat
   local day name_day field kind token rest
   local count=0 best=0 seen=' ' dated='' prior_key prior_day
@@ -283,6 +294,30 @@ _select_round_verdict() {
             token="${token#SANKCIJA }"
             token="${token%% *}"
             [ -z "$call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+            # 255 (И1–И4): числовой конфликт имени и метки вызова допускается
+            # ТОЛЬКО опубликованной адресной записью реестра: полный blob
+            # носителя на HEAD, kind=numeric-conflict, буквальные carrier (путь
+            # носителя) и role (роль селектора), call — номер имени. Прежняя
+            # грамматика N или N/M при N = номеру имени идёт прежним путём
+            # БЕЗ реестра; иной числовой конфликт — прежний отказ. Подмена
+            # меняет ТОЛЬКО call конфликтного токена: обозначатель, поколение
+            # фазы, дата, повтор поля, дубли кругов и прочие проверки ниже
+            # остаются прежними.
+            if [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]] \
+               && { [ "$explicit" -eq 1 ] || [ "$legacy" -eq 1 ]; } \
+               && [ "${BASH_REMATCH[1]}" != "$declared" ]; then
+              _numeric_call="${BASH_REMATCH[1]}"
+              _numeric_den="${BASH_REMATCH[3]}"
+              [ "${#_numeric_call}" -le 9 ] && [ "${#_numeric_den}" -le 9 ] \
+                || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+              _load_registry
+              _numeric_blob="$(git -C "$ROOT" rev-parse --verify --quiet "HEAD:$f" 2>/dev/null || true)"
+              _numeric_override="$(printf '%s\n' "$_registry_rows" | awk -F'\t' \
+                -v b="$_numeric_blob" -v p="$f" -v r="$role" -v c="$declared" \
+                '$1 == b && $2 == c && $3 == "numeric-conflict" && $4 == p && $5 == r {print $2; exit}')"
+              [ -n "$_numeric_override" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+              token="$_numeric_override${_numeric_den:+/$_numeric_den}"
+            fi
             if ! [[ "$token" =~ ^([1-9][0-9]*)(/([1-9][0-9]*))?$ ]]; then
               # 247: историческая нечисловая метка вызова получает номер ТОЛЬКО
               # из записи опубликованного реестра 232 по ТОЧНОМУ полному
@@ -290,8 +325,10 @@ _select_round_verdict() {
               # обязана назвать call, равный номеру вызова в имени носителя, —
               # эту сверку делают прежние проверки ниже (legacy/explicit против
               # declared), без ослабления. Формы, вызова в имени НЕ объявляющие
-              # (plain, numbered), исключением не покрываются (224/3 И4,
-              # 231/2 И4). Нет записи, битый/неполный реестр, нет origin/main,
+              # (plain, numbered), исключением не покрываются (224/4 И4,
+              # 231/3 И4). Запись kind=numeric-conflict (255) нечисловую метку
+              # НЕ подменяет: нечисловую даёт только запись прежнего вида.
+              # Нет записи, битый/неполный реестр, нет origin/main,
               # нет точного совпадения blob — прежний отказ.
               if { [ "$explicit" -ne 1 ] && [ "$legacy" -ne 1 ]; } \
                  || [ -z "$declared" ]; then
@@ -303,7 +340,7 @@ _select_round_verdict() {
                 _reg_blob="$(git -C "$ROOT" rev-parse --verify --quiet "HEAD:$f" 2>/dev/null || true)"
                 if [ -n "$_reg_blob" ] \
                    && [ "$(git -C "$ROOT" cat-file -t "$_reg_blob" 2>/dev/null)" = blob ]; then
-                  _reg_call="$(printf '%s\n' "$_registry_rows" | awk -F'\t' -v b="$_reg_blob" '$1 == b {print $2; exit}')"
+                  _reg_call="$(printf '%s\n' "$_registry_rows" | awk -F'\t' -v b="$_reg_blob" '$1 == b && $3 == "legacy" {print $2; exit}')"
                 fi
               fi
               [ -n "$_reg_call" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
