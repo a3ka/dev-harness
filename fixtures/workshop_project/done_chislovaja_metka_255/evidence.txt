@@ -1,0 +1,60 @@
+255 correction evidence — 2026-12-14
+Working copy: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t748311799/m
+Branch: wip/255/architect-r2
+Actual starting HEAD: 62c254eefc5bdcffe609986b84761895373eb5b4.
+Unlike the task's stated baseline, contract/family255 and the renamed fork were absent.
+Scoped baseline restored from wip/255/architect-a (3eb406a7bfee49912392b08e85ace63f9036f438), contract/family only; no forks file written.
+
+Authority and scope correction:
+- forks/land-255-done-chislovaja-metka.md / land-255-done-chislovaja-metka;
+  task packet reports ОТВЕЧЕНО: да, owner decision R-0934. The fork itself is
+  absent in both the actual isolated copy and the delivery checkout; reported to Main.
+- Class evidence read: verdicts/consultant/land-255-done-chislovaja-metka-klass-v1.md.
+- Frozen contract bodies read via git show tag^{commit}:path:
+  frozen/contracts/247/3 -> 70c3162dd5956145579f9c5bf6639dd91ec476e9
+  frozen/contracts/224/4 -> 7b411ebda6b20bc3ee3196caa70e487f3a414841
+  frozen/contracts/231/3 -> 08da4dd47fec7c98d4daff1c34467188903d4275
+- Removed obsolete claims that the owner answer / these v+1 are still pending.
+  They permit only the same addressed numeric-conflict exception as 255 И1–И4.
+  No semantic mismatch in И1–И4 found; executable model and case expectations unchanged.
+- owner_ref for the four records is R-0934, not the sixth-call sanction R-0922.
+- Fork ownership moved from architect to orchestrator; census regenerated from
+  current highest frozen contracts. Model/stab normative comments follow 224/4,
+  231/3; executable baseline remains pinned to BASE230fe1d33ca97be500be5edb95d88c6297a0cbe6.
+
+Generation:
+python3 -B fixtures/workshop_project/done_chislovaja_metka_255/build.py
+rc0 NOSITELI 16 STABY 14 SVJAZI 17
+python3 -B fixtures/workshop_project/done_chislovaja_metka_255/context.py --write
+rc0 FROZEN_SNAPSHOT 231 OVERLAPS 359 MISSING 0
+
+Required full submission run (sequential, 258.10 seconds):
+env -i PATH="$PATH" HOME=/tmp/dev-harness-verify/arch255r2/h TMPDIR=/tmp/dev-harness-verify/arch255r2/t LANG=C.UTF-8 VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000 bash scripts/check_sdacha.sh . contracts/255-done-chislovaja-metka-protivorechit-imeni.md --run
+rc0 СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+All nine declared commands actually returned their expected rc0:
+  B --catalog; B --model; B --stabs; B --sintaksis; B --tag-invariance;
+  context.py; check_spec_ready.sh; check_provodka.sh --grammar; check_threat_model.sh.
+B=bash fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh
+
+235 forward check (unmodified inherited family):
+python3 -B fixtures/workshop_project/zakryt_spawn_235/context.py
+rc1 AssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/001/1
+The family has no --check option; its default mode is the forward check.
+This inherited snapshot-identity failure occurs before candidate intersection
+validation and was reported to Main; family235 is outside this assignment.
+Its ZONES were compared with scope255: the overlapping paths are exactly
+.github/workflows/ci.yml, registry/ci-steps.tsv, registry/ci-zamery.tsv.
+All carry ПЕРЕСЕЧЕНИЕ orchestrator: <path> — 235 in contract255 and the
+regenerated context check returned MISSING 0. No frozen255 tag was created.
+
+Historical red evidence (2026-12-12, original architect-a, not rerun here):
+B --repo . on BASE returned rc1 KLETKI33 KRASNYH9.
+Red cases: hit-review, hit-adversary, explicit-review, explicit-adversary,
+explained-number, sankcija-number, fraction-number, future-tags, equivalent-json.
+They failed the real CLI with VERDICT_ROUND_CONFLICT for their selected role/path,
+without annotated done. The other cases, including old-nonnumeric and matching
+numbers, were green. After implementation B --repo . must return rc0.
+
+Not performed: pre_critic, freeze, push, production changes, four-record migration,
+CI wiring, independent adjudication, live Complior-back done263, prior-family
+production regressions (247/231/224). These remain their assigned later stages.

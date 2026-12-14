@@ -1,0 +1,17 @@
+stabs/ignore-blob/done_contract.sh	wrong-blob
+stabs/path-instead-blob/done_contract.sh	changed-byte
+stabs/any-call/done_contract.sh	wrong-call
+stabs/substitute-name-call/done_contract.sh	wrong-call
+stabs/ignore-carrier/done_contract.sh	wrong-path
+stabs/ignore-role/done_contract.sh	wrong-role
+stabs/all-numeric/done_contract.sh	no-record
+stabs/legacy-entry-numeric/done_contract.sh	legacy-entry
+stabs/skip-schema/done_contract.sh	missing-owner
+stabs/skip-schema/done_contract.sh	unknown-kind-field
+stabs/worktree-registry/done_contract.sh	worktree-record
+stabs/subject-registry/done_contract.sh	subject-record
+stabs/no-extension/done_contract.sh	hit-review
+stabs/no-extension/done_contract.sh	hit-adversary
+stabs/no-extension/done_contract.sh	explicit-review
+stabs/duplicate-blob/done_contract.sh	duplicate-blob
+stabs/duplicate-json-key/done_contract.sh	duplicate-key
