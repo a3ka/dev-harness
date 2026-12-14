@@ -1,0 +1,676 @@
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m/fixtures/workshop_project/fast_track_258/context.py
+FROZEN 444 INTERSECTIONS 423 CELLS 81 STABS 9
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
+{
+  "cells": {
+    "scope-safe": [
+      0,
+      ""
+    ],
+    "scope-protected": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-space": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-dash": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-delete": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-out": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-in": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-deep": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-zero": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-case-sensitive": [
+      0,
+      ""
+    ],
+    "scope-crlf": [
+      0,
+      ""
+    ],
+    "scope-empty-diff": [
+      0,
+      ""
+    ],
+    "scope-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-missing-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-key": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-two-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-wrong-type": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-profile-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-head-policy-bad": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-no-profile": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-negation": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-dotdot-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-cr-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-question-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-invalid-glob": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-base": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-head": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-nonancestor": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-protected-link": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-link": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-gitlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-newline-path": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-ref": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-worktree-policy": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-policy-change": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-charter": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "done-green": [
+      0,
+      ""
+    ],
+    "done-crlf-card": [
+      0,
+      ""
+    ],
+    "done-card-15": [
+      0,
+      ""
+    ],
+    "done-card-30": [
+      0,
+      ""
+    ],
+    "done-future-tags": [
+      0,
+      ""
+    ],
+    "done-protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-no-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-stale-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-self-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-changes-requested": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-dismissed": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-other-pr-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-duplicate-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "done-wrong-pr-head": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-wrong-pr-base": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-foreign-repo": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ambiguous-pr": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-failure": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-malformed": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-missing": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-foreign-head": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-not-on-main": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-card-short": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-card-long": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-missing-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-unit-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-field": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-conflicting-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-quoted-class": [
+      1,
+      ""
+    ],
+    "done-fenced-class": [
+      1,
+      ""
+    ],
+    "done-prose-class": [
+      1,
+      ""
+    ],
+    "done-ordinary": [
+      1,
+      ""
+    ],
+    "done-risky": [
+      1,
+      ""
+    ],
+    "done-no-class": [
+      1,
+      ""
+    ],
+    "done-dirty-card": [
+      1,
+      ""
+    ],
+    "done-existing-tag": [
+      1,
+      "FAST_TRACK_TAG_EXISTS"
+    ],
+    "done-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "norms": [
+      0,
+      ""
+    ]
+  },
+  "stabs": {
+    "always-green": [
+      "scope-protected",
+      "scope-safe"
+    ],
+    "ignore-space": [
+      "scope-space",
+      "scope-safe"
+    ],
+    "ignore-leading-dash": [
+      "scope-dash",
+      "scope-safe"
+    ],
+    "ignore-deletion": [
+      "scope-delete",
+      "scope-safe"
+    ],
+    "ignore-rename-source": [
+      "scope-rename-out",
+      "scope-rename-in"
+    ],
+    "empty-policy": [
+      "scope-empty-policy",
+      "scope-safe"
+    ],
+    "no-review": [
+      "done-no-review",
+      "done-green"
+    ],
+    "stale-review": [
+      "done-stale-review",
+      "done-green"
+    ],
+    "free-text-class": [
+      "done-quoted-class",
+      "done-green"
+    ]
+  }
+}
+CELLS 81 STABS 9
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --sintaksis
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model
+CELL scope-safe GREEN  SUBJECT_RC 0
+CELL scope-protected GREEN  SUBJECT_RC 1
+CELL scope-space GREEN  SUBJECT_RC 1
+CELL scope-dash GREEN  SUBJECT_RC 1
+CELL scope-delete GREEN  SUBJECT_RC 1
+CELL scope-rename-out GREEN  SUBJECT_RC 1
+CELL scope-rename-in GREEN  SUBJECT_RC 1
+CELL scope-glob-deep GREEN  SUBJECT_RC 1
+CELL scope-glob-zero GREEN  SUBJECT_RC 1
+CELL scope-case-sensitive GREEN  SUBJECT_RC 0
+CELL scope-crlf GREEN  SUBJECT_RC 0
+CELL scope-empty-diff GREEN  SUBJECT_RC 0
+CELL scope-empty-policy GREEN  SUBJECT_RC 2
+CELL scope-missing-policy GREEN  SUBJECT_RC 2
+CELL scope-bad-json GREEN  SUBJECT_RC 2
+CELL scope-duplicate-key GREEN  SUBJECT_RC 2
+CELL scope-two-json GREEN  SUBJECT_RC 2
+CELL scope-wrong-type GREEN  SUBJECT_RC 2
+CELL scope-profile-symlink GREEN  SUBJECT_RC 2
+CELL scope-head-policy-bad GREEN  SUBJECT_RC 2
+CELL scope-no-profile GREEN  SUBJECT_RC 2
+CELL scope-negation GREEN  SUBJECT_RC 2
+CELL scope-absolute-pattern GREEN  SUBJECT_RC 2
+CELL scope-dotdot-pattern GREEN  SUBJECT_RC 2
+CELL scope-cr-pattern GREEN  SUBJECT_RC 2
+CELL scope-question-pattern GREEN  SUBJECT_RC 2
+CELL scope-invalid-glob GREEN  SUBJECT_RC 2
+CELL scope-duplicate-pattern GREEN  SUBJECT_RC 2
+CELL scope-bad-base GREEN  SUBJECT_RC 2
+CELL scope-bad-head GREEN  SUBJECT_RC 2
+CELL scope-nonancestor GREEN  SUBJECT_RC 2
+CELL scope-protected-link GREEN  SUBJECT_RC 1
+CELL scope-safe-link GREEN  SUBJECT_RC 2
+CELL scope-gitlink GREEN  SUBJECT_RC 2
+CELL scope-newline-path GREEN  SUBJECT_RC 2
+CELL scope-absolute-ref GREEN  SUBJECT_RC 2
+CELL scope-worktree-policy GREEN  SUBJECT_RC 1
+CELL scope-policy-change GREEN  SUBJECT_RC 1
+CELL scope-charter GREEN  SUBJECT_RC 1
+CELL done-green GREEN  SUBJECT_RC 0
+CELL done-crlf-card GREEN  SUBJECT_RC 0
+CELL done-card-15 GREEN  SUBJECT_RC 0
+CELL done-card-30 GREEN  SUBJECT_RC 0
+CELL done-future-tags GREEN  SUBJECT_RC 0
+CELL done-protected GREEN  SUBJECT_RC 1
+CELL done-no-review GREEN  SUBJECT_RC 1
+CELL done-stale-review GREEN  SUBJECT_RC 1
+CELL done-self-review GREEN  SUBJECT_RC 1
+CELL done-changes-requested GREEN  SUBJECT_RC 1
+CELL done-dismissed GREEN  SUBJECT_RC 1
+CELL done-other-pr-review GREEN  SUBJECT_RC 1
+CELL done-duplicate-review GREEN  SUBJECT_RC 1
+CELL done-reviews-truncated GREEN  SUBJECT_RC 2
+CELL done-wrong-pr-head GREEN  SUBJECT_RC 1
+CELL done-wrong-pr-base GREEN  SUBJECT_RC 1
+CELL done-foreign-repo GREEN  SUBJECT_RC 1
+CELL done-unmerged GREEN  SUBJECT_RC 1
+CELL done-ambiguous-pr GREEN  SUBJECT_RC 1
+CELL done-api-failure GREEN  SUBJECT_RC 1
+CELL done-api-malformed GREEN  SUBJECT_RC 1
+CELL done-ci-red GREEN  SUBJECT_RC 1
+CELL done-ci-missing GREEN  SUBJECT_RC 1
+CELL done-ci-foreign-head GREEN  SUBJECT_RC 1
+CELL done-not-on-main GREEN  SUBJECT_RC 1
+CELL done-card-short GREEN  SUBJECT_RC 1
+CELL done-card-long GREEN  SUBJECT_RC 1
+CELL done-missing-test GREEN  SUBJECT_RC 1
+CELL done-unit-test GREEN  SUBJECT_RC 1
+CELL done-duplicate-field GREEN  SUBJECT_RC 1
+CELL done-duplicate-class GREEN  SUBJECT_RC 1
+CELL done-conflicting-class GREEN  SUBJECT_RC 1
+CELL done-quoted-class GREEN  SUBJECT_RC 1
+CELL done-fenced-class GREEN  SUBJECT_RC 1
+CELL done-prose-class GREEN  SUBJECT_RC 1
+CELL done-ordinary GREEN  SUBJECT_RC 1
+CELL done-risky GREEN  SUBJECT_RC 1
+CELL done-no-class GREEN  SUBJECT_RC 1
+CELL done-dirty-card GREEN  SUBJECT_RC 1
+CELL done-existing-tag GREEN  SUBJECT_RC 1
+CELL done-empty-policy GREEN  SUBJECT_RC 2
+CELL norms GREEN  SUBJECT_RC 0
+CELLS 81 FAILURES 0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --stabs
+STAB always-green NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB ignore-space NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB ignore-leading-dash NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB ignore-deletion NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB ignore-rename-source NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB empty-policy NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON
+STAB no-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB stale-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB free-text-class NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+ZHIVYH 0
+
+RC=0 EXPECTED=0
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo .
+CELL scope-safe RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-protected RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-space RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-dash RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-delete RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-rename-out RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-rename-in RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-glob-deep RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-glob-zero RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-case-sensitive RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-crlf RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-empty-diff RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-empty-policy RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-missing-policy RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-bad-json RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-duplicate-key RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-two-json RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-wrong-type RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-profile-symlink RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-head-policy-bad RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-no-profile RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-negation RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-absolute-pattern RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-dotdot-pattern RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-cr-pattern RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-question-pattern RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-invalid-glob RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-duplicate-pattern RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-bad-base RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-bad-head RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-nonancestor RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-protected-link RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-safe-link RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-gitlink RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-newline-path RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-absolute-ref RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-worktree-policy RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-policy-change RED SUBJECT_MISSING SUBJECT_RC -
+CELL scope-charter RED SUBJECT_MISSING SUBJECT_RC -
+CELL done-green RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-crlf-card RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-card-15 RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-card-30 RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-future-tags RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-protected RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-no-review RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-stale-review RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-self-review RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-changes-requested RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-dismissed RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-other-pr-review RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-duplicate-review RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-reviews-truncated RED RC,REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-wrong-pr-head RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-wrong-pr-base RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-foreign-repo RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-unmerged RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-ambiguous-pr RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-api-failure RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-api-malformed RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-ci-red RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-ci-missing RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-ci-foreign-head RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-not-on-main RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-card-short RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-card-long RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-missing-test RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-unit-test RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-duplicate-field RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-duplicate-class RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-conflicting-class RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-quoted-class GREEN  SUBJECT_RC 1
+CELL done-fenced-class GREEN  SUBJECT_RC 1
+CELL done-prose-class GREEN  SUBJECT_RC 1
+CELL done-ordinary GREEN  SUBJECT_RC 1
+CELL done-risky GREEN  SUBJECT_RC 1
+CELL done-no-class GREEN  SUBJECT_RC 1
+CELL done-dirty-card GREEN  SUBJECT_RC 1
+CELL done-existing-tag RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-empty-policy RED RC,REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL norms RED NORMS_MISSING SUBJECT_RC 1
+
+CELLS 81 FAILURES 74
+
+RC=1 EXPECTED=1
+
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m/fixtures/workshop_project/fast_track_258/hygiene.sh
+CELL scope-space GREEN  SUBJECT_RC 1
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_track_258: класс delimiter-collision      — закрыт (rc 0)
+CELL scope-negation GREEN  SUBJECT_RC 2
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_track_258: класс regex-injection          — закрыт (rc 0)
+CELL scope-newline-path GREEN  SUBJECT_RC 2
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_track_258: класс silent-drop              — закрыт (rc 0)
+CELL scope-safe GREEN  SUBJECT_RC 0
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_track_258: класс self-application-green   — закрыт (rc 0)
+БАТАРЕЯ fast_track_258: итог 4/4 классов закрыто
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_spec_ready.sh . contracts/258-fast-track.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_provodka.sh --grammar . contracts/258-fast-track.md
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_threat_model.sh . contracts/258-fast-track.md
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t3d5f5758b/m contracts/258-fast-track.md
+OK
+
+RC=0 EXPECTED=0
+
+$ bash scripts/check_sdacha.sh . contracts/258-fast-track.md --run
+СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)
+
+RC=0 EXPECTED=0

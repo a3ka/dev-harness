@@ -1,0 +1,423 @@
+{
+  "inputs": [
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/done_contract.sh",
+      "sha256": "3fbfce4ec98aaf0968bb97f19d270cdd854d41bb1eade957e0fd3a2a2bd1af5f"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/check_ci_gate.sh",
+      "sha256": "531e82628de916c2eca742cbc41685c595d82cc6b4e6e94a73092d1c3812d220"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/profile_resolver.sh",
+      "sha256": "8c33891e004181e8c4c0bc307de96dc84b25a0faa99187bb0278d7c6913cb93d"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/check_charter.sh",
+      "sha256": "e5ba32ee26af72fa957886a06770e949e19a6bfdb499171a860d81a731f88b17"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "config/done_forms.json",
+      "sha256": "d6a9e6c94007566e19d66fd81bc897af7fea85808f7d9caa5e31dbe81f8c7546"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/judge_gate.sh",
+      "sha256": "43f20abd44cc5e1b67b12ec140c473a193ef269193ff04f3e0736d0c09df0a05"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/check_sud_model.sh",
+      "sha256": "af08626caf08240eda08ff295e8aede8f40765f5cf0ccf3cc56de802f7cfd183"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/pre_critic.sh",
+      "sha256": "2b8b2e4a0bf92ba674548abe6d12cf51f8144b4eeb8757398350cd3ca5cfee93"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/freeze_contract.sh",
+      "sha256": "481a991aa2cd7679a04cb5b04d8d9a7af30d446051b7defb90508e11852c1950"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/check_zones.sh",
+      "sha256": "ab9db9c7864a808f57dd49509f1cd9fad78b92fea8c773c020f79c34ab92f56e"
+    },
+    {
+      "commit": "e81b6b4dae200c523fa4c60571b9b7cb324a8b20",
+      "path": "scripts/check_contract_frozen.sh",
+      "sha256": "9bcedec3819a92dea88fd68e97a246d2722221e5c56ed63ef98300c36dc95fd9"
+    }
+  ],
+  "cells": {
+    "scope-safe": [
+      0,
+      ""
+    ],
+    "scope-protected": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-space": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-dash": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-delete": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-out": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-in": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-deep": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-zero": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-case-sensitive": [
+      0,
+      ""
+    ],
+    "scope-crlf": [
+      0,
+      ""
+    ],
+    "scope-empty-diff": [
+      0,
+      ""
+    ],
+    "scope-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-missing-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-key": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-two-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-wrong-type": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-profile-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-head-policy-bad": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-no-profile": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-negation": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-dotdot-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-cr-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-question-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-invalid-glob": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-base": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-head": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-nonancestor": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-protected-link": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-link": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-gitlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-newline-path": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-ref": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-worktree-policy": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-policy-change": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-charter": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "done-green": [
+      0,
+      ""
+    ],
+    "done-crlf-card": [
+      0,
+      ""
+    ],
+    "done-card-15": [
+      0,
+      ""
+    ],
+    "done-card-30": [
+      0,
+      ""
+    ],
+    "done-future-tags": [
+      0,
+      ""
+    ],
+    "done-protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-no-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-stale-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-self-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-changes-requested": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-dismissed": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-other-pr-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-duplicate-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "done-wrong-pr-head": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-wrong-pr-base": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-foreign-repo": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ambiguous-pr": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-failure": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-malformed": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-missing": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-foreign-head": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-not-on-main": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-card-short": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-card-long": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-missing-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-unit-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-field": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-conflicting-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-quoted-class": [
+      1,
+      ""
+    ],
+    "done-fenced-class": [
+      1,
+      ""
+    ],
+    "done-prose-class": [
+      1,
+      ""
+    ],
+    "done-ordinary": [
+      1,
+      ""
+    ],
+    "done-risky": [
+      1,
+      ""
+    ],
+    "done-no-class": [
+      1,
+      ""
+    ],
+    "done-dirty-card": [
+      1,
+      ""
+    ],
+    "done-existing-tag": [
+      1,
+      "FAST_TRACK_TAG_EXISTS"
+    ],
+    "done-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "norms": [
+      0,
+      ""
+    ]
+  },
+  "links": {
+    "always-green": [
+      "scope-protected",
+      "scope-safe"
+    ],
+    "ignore-space": [
+      "scope-space",
+      "scope-safe"
+    ],
+    "ignore-leading-dash": [
+      "scope-dash",
+      "scope-safe"
+    ],
+    "ignore-deletion": [
+      "scope-delete",
+      "scope-safe"
+    ],
+    "ignore-rename-source": [
+      "scope-rename-out",
+      "scope-rename-in"
+    ],
+    "empty-policy": [
+      "scope-empty-policy",
+      "scope-safe"
+    ],
+    "no-review": [
+      "done-no-review",
+      "done-green"
+    ],
+    "stale-review": [
+      "done-stale-review",
+      "done-green"
+    ],
+    "free-text-class": [
+      "done-quoted-class",
+      "done-green"
+    ]
+  }
+}

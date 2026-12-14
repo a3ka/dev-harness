@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""Offline Git worlds; literal expectations captured before invoking real CLIs."""
+import argparse
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from stabs import LINKS
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = 'e81b6b4dae200c523fa4c60571b9b7cb324a8b20'
+CARD = '.harness/contracts/777-card.md'
+TAG = 'done/contracts/777/1'
+# Literal oracles, independent of subject implementation and disk after execution.
+CELLS = {
+    'scope-safe': (0, ''), 'scope-protected': (1, 'PROTECTED_PATH'),
+    'scope-space': (1, 'PROTECTED_PATH'), 'scope-dash': (1, 'PROTECTED_PATH'),
+    'scope-delete': (1, 'PROTECTED_PATH'), 'scope-rename-out': (1, 'PROTECTED_PATH'),
+    'scope-rename-in': (1, 'PROTECTED_PATH'), 'scope-glob-deep': (1, 'PROTECTED_PATH'),
+    'scope-glob-zero': (1, 'PROTECTED_PATH'), 'scope-case-sensitive': (0, ''),
+    'scope-crlf': (0, ''), 'scope-empty-diff': (0, ''),
+    'scope-empty-policy': (2, 'NOT_DETERMINED'), 'scope-missing-policy': (2, 'NOT_DETERMINED'),
+    'scope-bad-json': (2, 'NOT_DETERMINED'), 'scope-duplicate-key': (2, 'NOT_DETERMINED'),
+    'scope-two-json': (2, 'NOT_DETERMINED'), 'scope-wrong-type': (2, 'NOT_DETERMINED'),
+    'scope-profile-symlink': (2, 'NOT_DETERMINED'),
+    'scope-head-policy-bad': (2, 'NOT_DETERMINED'), 'scope-no-profile': (2, 'NOT_DETERMINED'),
+    'scope-negation': (2, 'NOT_DETERMINED'), 'scope-absolute-pattern': (2, 'NOT_DETERMINED'),
+    'scope-dotdot-pattern': (2, 'NOT_DETERMINED'), 'scope-cr-pattern': (2, 'NOT_DETERMINED'),
+    'scope-question-pattern': (2, 'NOT_DETERMINED'), 'scope-invalid-glob': (2, 'NOT_DETERMINED'),
+    'scope-duplicate-pattern': (2, 'NOT_DETERMINED'),
+    'scope-bad-base': (2, 'NOT_DETERMINED'), 'scope-bad-head': (2, 'NOT_DETERMINED'),
+    'scope-nonancestor': (2, 'NOT_DETERMINED'),
+    'scope-protected-link': (1, 'PROTECTED_PATH'), 'scope-safe-link': (2, 'NOT_DETERMINED'),
+    'scope-gitlink': (2, 'NOT_DETERMINED'),
+    'scope-newline-path': (2, 'NOT_DETERMINED'), 'scope-absolute-ref': (2, 'NOT_DETERMINED'),
+    'scope-worktree-policy': (1, 'PROTECTED_PATH'),
+    'scope-policy-change': (1, 'PROTECTED_PATH'), 'scope-charter': (1, 'PROTECTED_PATH'),
+    'done-green': (0, ''), 'done-crlf-card': (0, ''), 'done-card-15': (0, ''),
+    'done-card-30': (0, ''), 'done-future-tags': (0, ''),
+    'done-protected': (1, 'FAST_TRACK_SCOPE'), 'done-no-review': (1, 'FAST_TRACK_REVIEW'),
+    'done-stale-review': (1, 'FAST_TRACK_REVIEW'), 'done-self-review': (1, 'FAST_TRACK_REVIEW'),
+    'done-changes-requested': (1, 'FAST_TRACK_REVIEW'), 'done-dismissed': (1, 'FAST_TRACK_REVIEW'),
+    'done-other-pr-review': (1, 'FAST_TRACK_REVIEW'), 'done-duplicate-review': (1, 'FAST_TRACK_REVIEW'),
+    'done-reviews-truncated': (2, 'NOT_DETERMINED'), 'done-wrong-pr-head': (1, 'FAST_TRACK_PR'),
+    'done-wrong-pr-base': (1, 'FAST_TRACK_PR'), 'done-foreign-repo': (1, 'FAST_TRACK_PR'),
+    'done-unmerged': (1, 'FAST_TRACK_PR'), 'done-ambiguous-pr': (1, 'FAST_TRACK_PR'),
+    'done-api-failure': (1, 'FAST_TRACK_PR'), 'done-api-malformed': (1, 'FAST_TRACK_PR'),
+    'done-ci-red': (1, 'FAST_TRACK_CI'), 'done-ci-missing': (1, 'FAST_TRACK_CI'),
+    'done-ci-foreign-head': (1, 'FAST_TRACK_CI'), 'done-not-on-main': (1, 'FAST_TRACK_PR'),
+    'done-card-short': (1, 'FAST_TRACK_CARD'), 'done-card-long': (1, 'FAST_TRACK_CARD'),
+    'done-missing-test': (1, 'FAST_TRACK_CARD'), 'done-unit-test': (1, 'FAST_TRACK_CARD'),
+    'done-duplicate-field': (1, 'FAST_TRACK_CARD'), 'done-duplicate-class': (1, 'FAST_TRACK_CLASS'),
+    'done-conflicting-class': (1, 'FAST_TRACK_CLASS'),
+    'done-quoted-class': (1, ''), 'done-fenced-class': (1, ''), 'done-prose-class': (1, ''),
+    'done-ordinary': (1, ''), 'done-risky': (1, ''), 'done-no-class': (1, ''),
+    'done-dirty-card': (1, ''), 'done-existing-tag': (1, 'FAST_TRACK_TAG_EXISTS'),
+    'done-empty-policy': (2, 'NOT_DETERMINED'), 'norms': (0, '')
+}
+
+
+def call(argv, cwd=None, env=None):
+    return subprocess.run(list(map(str, argv)), cwd=cwd, env=env, capture_output=True)
+
+
+def git(root, *args):
+    p = call(['git', '-C', root, *args])
+    if p.returncode:
+        raise RuntimeError('GIT_WORLD: ' + p.stderr.decode(errors='replace'))
+    return p.stdout.decode().strip()
+
+
+def put(root, path, text):
+    file = root / path
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(text)
+    return file
+
+
+def commit(root, message):
+    git(root, 'add', '-A')
+    git(root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local', 'commit', '-qm', message)
+    return git(root, 'rev-parse', 'HEAD')
+
+
+def card(case):
+    lines = ['# Fast 777', 'КЛАСС РИСКА: быстрый', 'ЦЕЛЬ: visible integration result',
+             'КОД: app/ui.js', 'ТЕСТ: integration node test/integration.cjs',
+             'SCOPE: pending recheck', '', '## Предмет', 'Change a visible screen.',
+             '## Проверка', 'Use real transport.', 'No fake response.',
+             '## Наблюдение', 'Real outcome in CI.', 'Reviewer checks the same HEAD.',
+             'No frozen evidence.', 'One PR.', 'One closure.']
+    if case == 'done-quoted-class': lines[1] = '> ' + lines[1]
+    if case == 'done-fenced-class': lines[1:2] = ['```text', lines[1], '```']
+    if case == 'done-prose-class': lines[1] = 'Example: ' + lines[1]
+    if case == 'done-no-class': lines[1] = 'No risk declaration.'
+    if case == 'done-ordinary': lines[1] = 'КЛАСС РИСКА: обычный'
+    if case == 'done-risky': lines[1] = 'КЛАСС РИСКА: рисковый'
+    if case == 'done-duplicate-class': lines.insert(2, lines[1])
+    if case == 'done-conflicting-class': lines.insert(2, 'КЛАСС РИСКА: рисковый')
+    if case == 'done-missing-test': lines[4] = 'No test field.'
+    if case == 'done-unit-test': lines[4] = 'ТЕСТ: unit node test/unit.cjs'
+    if case == 'done-duplicate-field': lines.insert(5, lines[4])
+    if case == 'done-card-short': lines = lines[:14]
+    if case == 'done-card-15': lines = lines[:15]
+    if case in ('done-card-long', 'done-card-30'):
+        lines += ['Additional observable detail.'] * ((31 if case.endswith('long') else 30) - len(lines))
+    return ('\r\n' if case == 'done-crlf-card' else '\n').join(lines) + '\n'
+
+
+def world(case):
+    outer = Path(tempfile.mkdtemp(prefix='fast258-', dir=os.environ.get('TMPDIR') or '/tmp'))
+    root = outer / 'repo'
+    root.mkdir()
+    git(root, 'init', '-q', '-b', 'main')
+    git(root, 'config', 'commit.gpgsign', 'false')
+    git(root, 'remote', 'add', 'origin', 'https://github.com/fixture/fast258.git')
+    profile = {'schemaVersion': 1, 'repoId': 'Complior-mob', 'language': 'typescript',
+               'projectLayer': {'version': '1', 'profilePath': '.harness/project-layer.json'},
+               'workflowPaths': {x: '.harness/' + x for x in ('contracts', 'verdicts', 'registry', 'fixtures')},
+               'commands': dict.fromkeys(('test', 'build', 'typecheck', 'lint'), 'true'),
+               'git': {'canonicalRemote': 'https://github.com/fixture/fast258.git'},
+               'ci': {'workflow': '.github/workflows/test.yml'},
+               'protectedPaths': ['secure/**', 'private space/**', '-guard/**', '**/auth.js']}
+    policies = {'scope-negation': ['!secure/**'], 'scope-absolute-pattern': ['/secure/**'],
+                'scope-dotdot-pattern': ['secure/../app/**'], 'scope-cr-pattern': ['secure\r/**'],
+                'scope-question-pattern': ['secure/?'], 'scope-invalid-glob': ['sec**ure/**'],
+                'scope-duplicate-pattern': ['secure/**', 'secure/**'],
+                'scope-empty-policy': [], 'done-empty-policy': [], 'scope-wrong-type': 'secure/**'}
+    if case in policies: profile['protectedPaths'] = policies[case]
+    if case == 'scope-missing-policy': profile.pop('protectedPaths')
+    raw = json.dumps(profile)
+    if case == 'scope-bad-json': raw += '{broken'
+    if case == 'scope-two-json': raw += '{}'
+    if case == 'scope-duplicate-key': raw = raw[:-1] + ',"protectedPaths":["app/**"]}'
+    if case == 'scope-crlf': raw = json.dumps(profile, indent=2).replace('\n', '\r\n')
+    put(root, 'harness.project.json', raw)
+    if case == 'scope-profile-symlink':
+        (root / 'harness.project.json').unlink()
+        put(root, 'policy.json', raw)
+        (root / 'harness.project.json').symlink_to('policy.json')
+    put(root, '.harness/project-layer.json', json.dumps({'schemaVersion': 1, 'version': '1', 'projectId': 'toy', 'workspaceId': 'toy', 'defaults': {}}))
+    put(root, 'STRUCTURE.md', '# Test structure\n')
+    put(root, '.github/workflows/test.yml', 'name: test\non: push\njobs:\n  integration:\n    runs-on: ubuntu-latest\n    steps:\n      - run: node test/integration.cjs\n')
+    put(root, CARD, card(case))
+    for name in ('app/ui.js', 'secure/auth.js', 'private space/key.js', '-guard/key.js'):
+        put(root, name, 'old\n')
+    b = commit(root, 'base')
+    if case == 'scope-head-policy-bad': put(root, 'harness.project.json', '{broken')
+    if case == 'scope-no-profile': (root / 'harness.project.json').unlink()
+    changed = 'app/ui.js'
+    if case in ('scope-protected', 'scope-worktree-policy', 'done-protected'): changed = 'secure/auth.js'
+    if case == 'scope-space': changed = 'private space/key.js'
+    if case == 'scope-dash': changed = '-guard/key.js'
+    if case == 'scope-case-sensitive': changed = 'Secure/key.js'
+    if case == 'scope-glob-deep': changed = 'app/deep/auth.js'
+    if case == 'scope-glob-zero': changed = 'auth.js'
+    if case == 'scope-charter': changed = 'AGENTS.md'
+    if case == 'scope-newline-path': changed = 'app/new\nline.js'
+    if case == 'scope-delete':
+        (root / 'secure/auth.js').unlink()
+    elif case == 'scope-rename-out':
+        (root / 'secure/auth.js').rename(root / 'app/moved.js')
+    elif case == 'scope-rename-in':
+        (root / 'app/ui.js').rename(root / 'secure/new.js')
+    elif case in ('scope-protected-link', 'scope-safe-link'):
+        changed = 'secure/link' if case == 'scope-protected-link' else 'app/link'
+        (root / changed).symlink_to(outer / 'PRIVATE_SECRET_PATH')
+    elif case == 'scope-policy-change':
+        profile['protectedPaths'] = ['app/new/**']
+        put(root, 'harness.project.json', json.dumps(profile))
+    else:
+        put(root, changed, 'new\n')
+    h = commit(root, 'candidate')
+    if case == 'scope-gitlink':
+        git(root, 'update-index', '--add', '--cacheinfo', '160000,' + b + ',app/submodule')
+        git(root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local', 'commit', '-qm', 'gitlink')
+        h = git(root, 'rev-parse', 'HEAD')
+    git(root, 'update-ref', 'refs/remotes/origin/main', b if case == 'done-not-on-main' else h)
+    if case == 'scope-empty-diff': b = h
+    if case == 'scope-bad-base': b = 'no-such-base'
+    if case == 'scope-bad-head': h = 'no-such-head'
+    if case == 'scope-absolute-ref': b = '/PRIVATE_SECRET_PATH/unavailable'
+    if case == 'scope-nonancestor': b, h = h, b
+    if case == 'scope-worktree-policy': put(root, 'harness.project.json', '{"protectedPaths":["none/**"]}')
+    if case == 'done-dirty-card': put(root, CARD, card(case) + 'uncommitted\n')
+    if case == 'done-existing-tag':
+        git(root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local', 'tag', '-a', TAG, '-m', 'prior')
+    if case == 'done-future-tags':
+        git(root, 'tag', 'frozen/contracts/777/99')
+        git(root, 'tag', 'frozen/contracts/999/99')
+    pr = {'number': 42, 'merged': True, 'merged_at': '2026-12-14T01:00:00Z', 'user': {'login': 'author'},
+          'head': {'sha': h, 'repo': {'full_name': 'fixture/fast258'}},
+          'base': {'sha': b, 'ref': 'main', 'repo': {'full_name': 'fixture/fast258'}}}
+    detail = json.loads(json.dumps(pr))
+    pr.pop('merged')  # Real commits/H/pulls omits this detail-only field.
+    if case == 'done-wrong-pr-head': detail['head']['sha'] = b
+    if case == 'done-wrong-pr-base': detail['base']['sha'] = h
+    if case == 'done-foreign-repo': detail['base']['repo']['full_name'] = 'other/repository'
+    if case == 'done-unmerged': pr['merged_at'] = None
+    pulls = [pr, dict(pr, number=43)] if case == 'done-ambiguous-pr' else [pr]
+    reviews = [{'id': 5, 'state': 'APPROVED', 'commit_id': h, 'user': {'login': 'reviewer'}}]
+    if case in ('done-no-review', 'done-other-pr-review'): reviews = []
+    if case == 'done-stale-review': reviews[0]['commit_id'] = b
+    if case == 'done-self-review': reviews[0]['user']['login'] = 'author'
+    if case in ('done-changes-requested', 'done-dismissed'):
+        reviews.append(dict(reviews[0], id=6, state='CHANGES_REQUESTED' if case.endswith('requested') else 'DISMISSED'))
+    if case == 'done-duplicate-review': reviews += reviews
+    if case == 'done-reviews-truncated': reviews = [dict(reviews[0], id=i) for i in range(100)]
+    checks = {'total_count': 1, 'check_runs': [{'id': 7, 'name': 'integration', 'status': 'completed', 'conclusion': 'success', 'head_sha': h}]}
+    if case == 'done-ci-red': checks['check_runs'][0]['conclusion'] = 'failure'
+    if case == 'done-ci-foreign-head': checks['check_runs'][0]['head_sha'] = b
+    if case == 'done-ci-missing': checks = {'total_count': 0, 'check_runs': []}
+    api_dir = outer / 'api'
+    api_dir.mkdir()
+    for file, data in [('pulls.json', pulls), ('pr.json', detail), ('reviews.json', reviews), ('checks.json', checks)]:
+        put(api_dir, file, json.dumps(data))
+    if case == 'done-api-malformed': put(api_dir, 'pulls.json', json.dumps(pulls) + '{}')
+    # curl transport lives OUTSIDE the subject repository; no expected rc stored here.
+    shim = outer / 'bin'
+    shim.mkdir()
+    curl = put(shim, 'curl', '''#!/usr/bin/env python3
+import json, os, pathlib, sys
+args = sys.argv[1:]
+url = next((x for x in args if x.startswith('https://api.github.com/')), '')
+base = pathlib.Path(os.environ['FAST258_API'])
+with (base / 'calls.jsonl').open('a') as f: f.write(json.dumps(url) + '\\n')
+if os.environ.get('FAST258_API_FAILURE') == '1': sys.exit(22)
+if '/check-runs' in url: file = 'checks.json'
+elif '/reviews' in url: file = 'reviews.json' if '/pulls/42/' in url else 'other.json'
+elif '/commits/' in url and '/pulls' in url: file = 'pulls.json'
+elif '/pulls/42' in url: file = 'pr.json'
+else: sys.exit(22)
+raw = (base / file).read_bytes() if (base / file).exists() else b'[]'
+if '-o' in args: pathlib.Path(args[args.index('-o') + 1]).write_bytes(raw)
+else: sys.stdout.buffer.write(raw)
+''')
+    curl.chmod(0o755)
+    put(api_dir, 'other.json', json.dumps([{'id': 9, 'state': 'APPROVED', 'commit_id': h, 'user': {'login': 'reviewer'}}]))
+    env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_', 'FAST258_'))}
+    env.update(PATH=str(shim) + ':' + os.environ['PATH'], HOME=str(outer / 'home'),
+               TMPDIR=str(outer / 'scratch'), FAST258_API=str(api_dir), PYTHONDONTWRITEBYTECODE='1',
+               GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null', GIT_OPTIONAL_LOCKS='0')
+    (outer / 'home').mkdir()
+    (outer / 'scratch').mkdir()
+    if case == 'done-api-failure': env['FAST258_API_FAILURE'] = '1'
+    protected = changed if CELLS[case][1] == 'PROTECTED_PATH' else None
+    if case in ('scope-delete', 'scope-rename-out'): protected = 'secure/auth.js'
+    if case == 'scope-rename-in': protected = 'secure/new.js'
+    if case == 'scope-policy-change': protected = 'harness.project.json'
+    return dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
+
+
+def snapshot(root, all_git=False):
+    return {str(p.relative_to(root)): ('link', os.readlink(p)) if p.is_symlink() else ('file', hashlib.sha256(p.read_bytes()).hexdigest())
+            for p in root.rglob('*') if (p.is_symlink() or p.is_file())
+            and (all_git or '.git' not in p.relative_to(root).parts)}
+
+
+def evaluate(case, repo=None, mutation=''):
+    if case == 'norms':
+        norms = json.loads((HERE / 'norms.json').read_text())
+        tree = repo or ROOT
+        missing = [key for key, value in norms.items()
+                   if value not in (tree / key.split(' §', 1)[0]).read_text()]
+        if repo is None:
+            missing = [key for key, value in norms.items()
+                       if value not in (ROOT / 'contracts/258-fast-track.md').read_text()]
+        return not missing, 'NORMS_MISSING' if missing else '', {'rc': int(bool(missing)), 'stdout': '', 'stderr': ''}
+    w = world(case)
+    root, env = w['root'], w['env']
+    expected_rc, reason = CELLS[case]
+    scope_case = case.startswith('scope-')
+    before = snapshot(root, all_git=scope_case)
+    index = (root / '.git/index').read_bytes()
+    refs_before = git(root, 'show-ref')
+    expected_path = w['protected']
+    if mutation: env['FAST258_MUTATION'] = mutation
+    if repo is None:
+        command = ['python3', '-B', HERE / 'model.py', 'scope' if scope_case else 'done', '--repo', root]
+        command += ['--base', w['base'], '--head', w['head']] if scope_case else ['--card', CARD]
+    elif scope_case:
+        subject = repo / 'scripts/check_fast_track_scope.sh'
+        if not subject.is_file():
+            return False, 'SUBJECT_MISSING', None
+        command = ['bash', subject, '--repo', root, '--base', w['base'], '--head', w['head']]
+    else:
+        command = ['bash', repo / 'scripts/done_contract.sh', CARD, 'fixture closure', root]
+    p = call(command, cwd=root, env=env)
+    output = (p.stdout + p.stderr).decode(errors='replace')
+    failures = []
+    if p.returncode != expected_rc: failures.append('RC')
+    if reason and reason not in output: failures.append('REASON')
+    if any(x in output for x in ('Traceback (most recent call last)', 'SyntaxError', 'command not found')):
+        failures.append('TOOL_FAILURE')
+    if expected_path and not any(line == 'PROTECTED_PATH: ' + json.dumps(expected_path, ensure_ascii=False) for line in output.splitlines()):
+        failures.append('NAMED_PATH')
+    if str(w['outer']) in output or 'PRIVATE_SECRET_PATH' in output:
+        failures.append('PRIVATE_OUTPUT')
+    if snapshot(root, all_git=scope_case) != before: failures.append('SIDE_EFFECT')
+    if (root / '.git/index').read_bytes() != index: failures.append('INDEX')
+    if not scope_case:
+        tag = call(['git', '-C', root, 'rev-parse', '--verify', 'refs/tags/' + TAG])
+        if expected_rc == 0:
+            if tag.returncode or git(root, 'rev-parse', TAG + '^{commit}') != w['head'] or git(root, 'cat-file', '-t', 'refs/tags/' + TAG) != 'tag':
+                failures.append('TAG_EFFECT')
+            calls = [json.loads(x) for x in (w['api'] / 'calls.jsonl').read_text().splitlines()] if (w['api'] / 'calls.jsonl').exists() else []
+            if not any('/pulls/42/reviews' in x for x in calls): failures.append('REVIEW_NOT_QUERIED')
+            if not any('/commits/' + w['head'] + '/check-runs' in x for x in calls): failures.append('CI_NOT_QUERIED')
+        elif case != 'done-existing-tag' and tag.returncode == 0:
+            failures.append('TAG_BEFORE_DENIAL')
+        if git(root, 'rev-parse', 'HEAD') != w['head']: failures.append('HEAD_CHANGED')
+        refs_after = git(root, 'show-ref')
+        if expected_rc != 0 and refs_after != refs_before: failures.append('REFS_CHANGED')
+    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace')}
+
+
+def syntax():
+    for path in HERE.glob('*.py'):
+        ast.parse(path.read_text(), filename=str(path))
+    import jsonschema
+    schema = json.loads((HERE / 'fast_track.schema.json').read_text())
+    jsonschema.Draft202012Validator.check_schema(schema)
+    for path in sorted(HERE.glob('*.sh')):
+        p = call(['bash', ROOT / 'scripts/validate_std.sh', 'bash', path])
+        sys.stdout.buffer.write(p.stdout)
+        sys.stderr.buffer.write(p.stderr)
+        if p.returncode:
+            return p.returncode
+    return 0
+
+
+def compatibility(repo):
+    # Compare immutable fixtures, not a reconstruction of historical done facts.
+    family_ids = {str(n) for n in range(250, 257)}
+    # Name discovery is based on the historical tree, avoiding guessed family paths.
+    names = git(repo, 'ls-tree', '-r', '--name-only', BASE, '--', 'fixtures').splitlines()
+    selected = [n for n in names if len(n.split('/')) > 3 and n.split('/')[1] == 'workshop_project'
+                and n.split('/')[2].rsplit('_', 1)[-1] in family_ids]
+    covered = {n.split('/')[2].rsplit('_', 1)[-1] for n in selected}
+    if covered != {'250', '251', '252', '254', '255', '256'}:
+        raise RuntimeError('EMPTY_COMPAT_SAMPLE ' + repr(covered))
+    for name in selected:
+        expected = call(['git', '-C', repo, 'show', BASE + ':' + name]).stdout
+        if not (repo / name).is_file() or (repo / name).read_bytes() != expected:
+            print('COMPAT_CHANGED', name)
+            return 1
+    print('COMPAT_FILES', len(selected))
+    for scope in ('done_contract', 'check_charter', 'check_contract_frozen', 'check_zones'):
+        p = call(['bash', repo / 'scripts/verify_antiplacebo.sh', '--scope', scope], cwd=repo)
+        sys.stdout.buffer.write(p.stdout)
+        sys.stderr.buffer.write(p.stderr)
+        if p.returncode: return p.returncode
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--repo', type=Path)
+    group.add_argument('--model', action='store_true')
+    group.add_argument('--stabs', action='store_true')
+    group.add_argument('--catalog', action='store_true')
+    group.add_argument('--sintaksis', action='store_true')
+    parser.add_argument('--compat', action='store_true')
+    parser.add_argument('--case', choices=CELLS)
+    args = parser.parse_args()
+    if args.catalog:
+        print(json.dumps({'cells': CELLS, 'stabs': LINKS}, ensure_ascii=False, indent=2))
+        print('CELLS', len(CELLS), 'STABS', len(LINKS))
+        return 0 if CELLS and LINKS else 1
+    if args.sintaksis: return syntax()
+    if args.compat: return compatibility(args.repo.resolve())
+    if args.stabs:
+        failures = 0
+        for name, (red, neighbor) in LINKS.items():
+            honest_red = evaluate(red)[0]
+            honest_neighbor = evaluate(neighbor)[0]
+            caught, why, result = evaluate(red, mutation=name)
+            mutated_neighbor = evaluate(neighbor, mutation=name)[0]
+            named = (not caught and result is not None and 'TOOL_FAILURE' not in why and result['rc'] != CELLS[red][0])
+            ok = honest_red and honest_neighbor and mutated_neighbor and named
+            print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
+                  'CONTROL', honest_red, 'REASON', why)
+            failures += not ok
+        print('ZHIVYH', failures)
+        return int(bool(failures))
+    failed = 0
+    for name in ([args.case] if args.case else CELLS):
+        ok, why, result = evaluate(name, args.repo.resolve() if args.repo else None)
+        print('CELL', name, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'] if result else '-')
+        if not ok and result:
+            print(result['stdout'] + result['stderr'])
+        failed += not ok
+    print('CELLS', 1 if args.case else len(CELLS), 'FAILURES', failed)
+    return int(bool(failed))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError) as error:
+        print('NOT_IMPLEMENTED:', error, file=sys.stderr)
+        sys.exit(2)
