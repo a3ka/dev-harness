@@ -100,39 +100,10 @@ BRANCH_NEW = '''            token="${token#SANKCIJA }"
             fi
 '''
 
-# ── канон схемы реестра 247: ЕДИНСТВЕННАЯ дельта к production-схеме — map
-# необязателен (запись без map — исключение только для done; запись 178 с
-# map остаётся валидной). Всё прочее — побайтово смысл production-схемы 232.
-SCHEMA_247 = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object", "additionalProperties": False,
-    "required": ["version", "exceptions"],
-    "properties": {
-        "version": {"const": 1},
-        "exceptions": {
-            "type": "array",
-            "items": {
-                "type": "object", "additionalProperties": False,
-                "required": ["blob", "call", "reason", "author", "date", "owner_ref"],
-                "properties": {
-                    "blob": {"type": "string", "minLength": 40, "maxLength": 40,
-                             "pattern": "^[0-9a-f]{40}$"},
-                    "call": {"type": "string", "pattern": "^[1-9][0-9]*$",
-                             "not": {"pattern": "[^0-9]"}},
-                    "map": {"type": "array", "minItems": 17, "maxItems": 17,
-                            "items": {"type": "string",
-                                      "pattern": "^К-(0[1-9]|1[0-7]): [^\\r\\n]+$"}},
-                    "reason": {"type": "string", "minLength": 1},
-                    "author": {"type": "string", "minLength": 1},
-                    "date": {"type": "string", "minLength": 10, "maxLength": 10,
-                             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-                    "owner_ref": {"type": "string", "minLength": 6, "maxLength": 6,
-                                  "pattern": "^R-[0-9]{4}$"}
-                }
-            }
-        }
-    }
-}
+# Canon 255/1 includes the authorized delta to 247/3 И6. Copy its bytes from
+# an immutable commit: no live production/ref dependency or second schema.
+SCHEMA_PIN = '654043bef0b769a31ef80a50741e83f7b1c0e5d6'
+SCHEMA_PATH = 'fixtures/workshop_project/done_chislovaja_metka_255/model/karta-exceptions.schema.json'
 LOOKUP_BLOCK = '''              if [ "$plain" -eq 1 ] || [ -z "$declared" ]; then
                 die "done: VERDICT_ROUND_CONFLICT: $role: $f"
               fi
@@ -198,6 +169,10 @@ MUTATIONS = {
         '  python3 - "$__file" <<\'PY_247_REGISTRY_KEYS\' >/dev/null 2>&1 || return 0\n',
         '  : <<\'PY_247_REGISTRY_KEYS\'\n',
         ['duplicate-key-registry']),
+    'skip-numeric-schema': (
+        'VALIDATE_STD_PINS="$__root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$__schema" "$__file" >/dev/null 2>&1 || return 0',
+        ':  # defective: numeric-conflict schema restrictions ignored',
+        ['numeric-extra-field-review', 'numeric-no-carrier-review', 'numeric-map-review']),
 }
 
 
@@ -230,7 +205,7 @@ def main():
     model = reference()
     carriers = {'model/done_contract.sh': model.encode(),
                 'model/karta-exceptions.schema.json':
-                    (json.dumps(SCHEMA_247, ensure_ascii=False, indent=2) + '\n').encode()}
+                    blob(SCHEMA_PIN, SCHEMA_PATH)}
     links = []
     for name, (old, new, cells) in MUTATIONS.items():
         mutated = one(model, old, new)
@@ -241,7 +216,10 @@ def main():
             mutated = one(mutated,
                           'VALIDATE_STD_PINS="$__root/ops/server/validators.tsv" bash "$SELF_DIR/validate_std.sh" json "$__schema" "$__file" >/dev/null 2>&1 || return 0',
                           ':  # 247 стаб: схема пропущена\n')
-        path = 'stabs/' + name + '/done_contract.sh'
+        # 247 freezes the census of top-level stub directories at nine.
+        # Keep the new schema mutant beside the existing schema-skipping one.
+        path = ('stabs/case-insensitive/numeric-schema.sh' if name == 'skip-numeric-schema'
+                else 'stabs/' + name + '/done_contract.sh')
         carriers[path] = mutated.encode()
         for cell in cells:
             if cell not in CASES:

@@ -1,0 +1,202 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+REPO hit-review GREEN  RAW_RC 0 
+REPO hit-adversary GREEN  RAW_RC 0 
+REPO explicit-review GREEN  RAW_RC 0 
+REPO explicit-adversary GREEN  RAW_RC 0 
+REPO explained-number GREEN  RAW_RC 0 
+REPO sankcija-number GREEN  RAW_RC 0 
+REPO fraction-number GREEN  RAW_RC 0 
+REPO future-tags GREEN  RAW_RC 0 
+REPO wrong-blob GREEN  RAW_RC 1 
+REPO changed-byte GREEN  RAW_RC 1 
+REPO wrong-call GREEN  RAW_RC 1 
+REPO wrong-path GREEN  RAW_RC 1 
+REPO wrong-role GREEN  RAW_RC 1 
+REPO no-record GREEN  RAW_RC 1 
+REPO legacy-entry GREEN  RAW_RC 1 
+REPO missing-owner GREEN  RAW_RC 1 
+REPO unknown-kind-field GREEN  RAW_RC 1 
+REPO unknown-kind GREEN  RAW_RC 1 
+REPO duplicate-blob GREEN  RAW_RC 1 
+REPO duplicate-key GREEN  RAW_RC 1 
+REPO worktree-record GREEN  RAW_RC 1 
+REPO subject-record GREEN  RAW_RC 1 
+REPO no-origin GREEN  RAW_RC 1 
+REPO broken-registry GREEN  RAW_RC 1 
+REPO new-kind-nonnumeric GREEN  RAW_RC 1 
+REPO leading-zero GREEN  RAW_RC 1 
+REPO long-denominator GREEN  RAW_RC 1 
+REPO repeat-call GREEN  RAW_RC 1 
+REPO phase-conflict GREEN  RAW_RC 1 
+REPO old-nonnumeric GREEN  RAW_RC 0 
+REPO matching-number GREEN  RAW_RC 0 
+REPO matching-broken-registry GREEN  RAW_RC 0 
+REPO equivalent-json GREEN  RAW_RC 0 
+KLETKI 33 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh --model
+MODEL hit-review GREEN  RAW_RC 0 
+MODEL hit-adversary GREEN  RAW_RC 0 
+MODEL explicit-review GREEN  RAW_RC 0 
+MODEL explicit-adversary GREEN  RAW_RC 0 
+MODEL explained-number GREEN  RAW_RC 0 
+MODEL sankcija-number GREEN  RAW_RC 0 
+MODEL fraction-number GREEN  RAW_RC 0 
+MODEL future-tags GREEN  RAW_RC 0 
+MODEL wrong-blob GREEN  RAW_RC 1 
+MODEL changed-byte GREEN  RAW_RC 1 
+MODEL wrong-call GREEN  RAW_RC 1 
+MODEL wrong-path GREEN  RAW_RC 1 
+MODEL wrong-role GREEN  RAW_RC 1 
+MODEL no-record GREEN  RAW_RC 1 
+MODEL legacy-entry GREEN  RAW_RC 1 
+MODEL missing-owner GREEN  RAW_RC 1 
+MODEL unknown-kind-field GREEN  RAW_RC 1 
+MODEL unknown-kind GREEN  RAW_RC 1 
+MODEL duplicate-blob GREEN  RAW_RC 1 
+MODEL duplicate-key GREEN  RAW_RC 1 
+MODEL worktree-record GREEN  RAW_RC 1 
+MODEL subject-record GREEN  RAW_RC 1 
+MODEL no-origin GREEN  RAW_RC 1 
+MODEL broken-registry GREEN  RAW_RC 1 
+MODEL new-kind-nonnumeric GREEN  RAW_RC 1 
+MODEL leading-zero GREEN  RAW_RC 1 
+MODEL long-denominator GREEN  RAW_RC 1 
+MODEL repeat-call GREEN  RAW_RC 1 
+MODEL phase-conflict GREEN  RAW_RC 1 
+MODEL old-nonnumeric GREEN  RAW_RC 0 
+MODEL matching-number GREEN  RAW_RC 0 
+MODEL matching-broken-registry GREEN  RAW_RC 0 
+MODEL equivalent-json GREEN  RAW_RC 0 
+KLETKI 33 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh --stabs
+CONTROL hit-review GREEN  RAW_RC 0 
+CONTROL hit-adversary GREEN  RAW_RC 0 
+CONTROL explicit-review GREEN  RAW_RC 0 
+CONTROL explicit-adversary GREEN  RAW_RC 0 
+CONTROL explained-number GREEN  RAW_RC 0 
+CONTROL sankcija-number GREEN  RAW_RC 0 
+CONTROL fraction-number GREEN  RAW_RC 0 
+CONTROL future-tags GREEN  RAW_RC 0 
+CONTROL wrong-blob GREEN  RAW_RC 1 
+CONTROL changed-byte GREEN  RAW_RC 1 
+CONTROL wrong-call GREEN  RAW_RC 1 
+CONTROL wrong-path GREEN  RAW_RC 1 
+CONTROL wrong-role GREEN  RAW_RC 1 
+CONTROL no-record GREEN  RAW_RC 1 
+CONTROL legacy-entry GREEN  RAW_RC 1 
+CONTROL missing-owner GREEN  RAW_RC 1 
+CONTROL unknown-kind-field GREEN  RAW_RC 1 
+CONTROL unknown-kind GREEN  RAW_RC 1 
+CONTROL duplicate-blob GREEN  RAW_RC 1 
+CONTROL duplicate-key GREEN  RAW_RC 1 
+CONTROL worktree-record GREEN  RAW_RC 1 
+CONTROL subject-record GREEN  RAW_RC 1 
+CONTROL no-origin GREEN  RAW_RC 1 
+CONTROL broken-registry GREEN  RAW_RC 1 
+CONTROL new-kind-nonnumeric GREEN  RAW_RC 1 
+CONTROL leading-zero GREEN  RAW_RC 1 
+CONTROL long-denominator GREEN  RAW_RC 1 
+CONTROL repeat-call GREEN  RAW_RC 1 
+CONTROL phase-conflict GREEN  RAW_RC 1 
+CONTROL old-nonnumeric GREEN  RAW_RC 0 
+CONTROL matching-number GREEN  RAW_RC 0 
+CONTROL matching-broken-registry GREEN  RAW_RC 0 
+CONTROL equivalent-json GREEN  RAW_RC 0 
+stabs/ignore-blob/done_contract.sh wrong-blob RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/path-instead-blob/done_contract.sh changed-byte RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/any-call/done_contract.sh wrong-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/substitute-name-call/done_contract.sh wrong-call RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/ignore-carrier/done_contract.sh wrong-path RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/ignore-role/done_contract.sh wrong-role RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/all-numeric/done_contract.sh no-record RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/legacy-entry-numeric/done_contract.sh legacy-entry RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/skip-schema/done_contract.sh missing-owner RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/skip-schema/done_contract.sh unknown-kind-field RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/worktree-registry/done_contract.sh worktree-record RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/subject-registry/done_contract.sh subject-record RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/no-extension/done_contract.sh hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+stabs/no-extension/done_contract.sh hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md\n'
+stabs/no-extension/done_contract.sh explicit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-v2-vyzov3.md\n'
+stabs/duplicate-blob/done_contract.sh duplicate-blob RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicate-json-key/done_contract.sh duplicate-key RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STABY 14 SVJAZI 17 ZHIVYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh --catalog
+KLETKI 33 STABY 14 SVJAZI 17
+hit-review
+hit-adversary
+explicit-review
+explicit-adversary
+explained-number
+sankcija-number
+fraction-number
+future-tags
+wrong-blob
+changed-byte
+wrong-call
+wrong-path
+wrong-role
+no-record
+legacy-entry
+missing-owner
+unknown-kind-field
+unknown-kind
+duplicate-blob
+duplicate-key
+worktree-record
+subject-record
+no-origin
+broken-registry
+new-kind-nonnumeric
+leading-zero
+long-denominator
+repeat-call
+phase-conflict
+old-nonnumeric
+matching-number
+matching-broken-registry
+equivalent-json
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/red_done_chislovaja_metka_255.sh --sintaksis
+SINTAKSIS 16 SHELLCHECK 2 SCHEMA_SELF_APPLICATION
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/255-done-chislovaja-metka-protivorechit-imeni.md --run
+NOT_IMPLEMENTED: контракт не найден: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m//home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/contracts/255-done-chislovaja-metka-protivorechit-imeni.md
+
+RC 2
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_chislovaja_metka_255/context.py
+FROZEN_SNAPSHOT 231 OVERLAPS 359 MISSING 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/karta_krome_232/red_karta_krome_232.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+KLETKI 136 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/karta_utf8_249/red_karta_utf8_249.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+OK clean-direct rc= 0 reason= accepted
+OK clean-reference rc= 0 reason= accepted
+OK history-8191 rc= 0 reason= accepted
+OK history-8192 rc= 0 reason= accepted
+OK history-file rc= 0 reason= accepted
+OK current-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-file rc= 1 reason= KARTA_REGISTRY_INVALID
+OK current-map rc= 1 reason= KARTA_REGISTRY_INVALID
+OK historical-still-head rc= 1 reason= KARTA_REGISTRY_INVALID
+OK missing-reference rc= 1 reason= отсутствует вызов 1
+OK changed-reference rc= 1 reason= отсутствует вызов 99
+OK registry-invalid rc= 1 reason= normalization differs
+OK phase-isolation rc= 1 reason= отсутствует вызов 1
+OK future-tags rc= 0 reason= accepted
+OK moved-to-other-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK moved-to-sibling-subdir rc= 1 reason= KARTA_REGISTRY_INVALID
+OK history-subdir-absent rc= 0 reason= accepted
+CELLS 17 FAILURES 0 RED_CELLS 
+
+RC 0

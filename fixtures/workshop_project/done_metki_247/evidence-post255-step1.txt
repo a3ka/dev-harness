@@ -1,0 +1,145 @@
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m
+REPO hit-review GREEN  RAW_RC 0 
+REPO hit-adversary GREEN  RAW_RC 0 
+REPO miss-other-blob-review GREEN  RAW_RC 1 
+REPO no-record-review GREEN  RAW_RC 1 
+REPO empty-registry-review GREEN  RAW_RC 1 
+REPO broken-registry-review GREEN  RAW_RC 1 
+REPO incomplete-record-review GREEN  RAW_RC 1 
+REPO call-space-review GREEN  RAW_RC 1 
+REPO call-zero-review GREEN  RAW_RC 1 
+REPO call-negative-review GREEN  RAW_RC 1 
+REPO uppercase-blob-review GREEN  RAW_RC 1 
+REPO duplicate-blob-review GREEN  RAW_RC 1 
+REPO worktree-registry-review GREEN  RAW_RC 1 
+REPO subject-registry-review GREEN  RAW_RC 1 
+REPO duplicate-key-registry GREEN  RAW_RC 1 
+REPO prefix-blob-review GREEN  RAW_RC 1 
+REPO call-mismatch-review GREEN  RAW_RC 1 
+REPO plain-marker-review GREEN  RAW_RC 1 
+REPO other-path-record-review GREEN  RAW_RC 1 
+REPO other-subject-record-review GREEN  RAW_RC 1 
+REPO no-origin-review GREEN  RAW_RC 1 
+REPO numeric-review GREEN  RAW_RC 0 
+REPO numeric-adversary GREEN  RAW_RC 0 
+REPO hotfix-kept-adversary GREEN  RAW_RC 0 
+REPO numeric-schema-review GREEN  RAW_RC 0 
+REPO numeric-extra-field-review GREEN  RAW_RC 1 
+REPO numeric-no-carrier-review GREEN  RAW_RC 1 
+REPO numeric-map-review GREEN  RAW_RC 1 
+KLETKI 28 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --model
+MODEL hit-review GREEN  RAW_RC 0 
+MODEL hit-adversary GREEN  RAW_RC 0 
+MODEL miss-other-blob-review GREEN  RAW_RC 1 
+MODEL no-record-review GREEN  RAW_RC 1 
+MODEL empty-registry-review GREEN  RAW_RC 1 
+MODEL broken-registry-review GREEN  RAW_RC 1 
+MODEL incomplete-record-review GREEN  RAW_RC 1 
+MODEL call-space-review GREEN  RAW_RC 1 
+MODEL call-zero-review GREEN  RAW_RC 1 
+MODEL call-negative-review GREEN  RAW_RC 1 
+MODEL uppercase-blob-review GREEN  RAW_RC 1 
+MODEL duplicate-blob-review GREEN  RAW_RC 1 
+MODEL worktree-registry-review GREEN  RAW_RC 1 
+MODEL subject-registry-review GREEN  RAW_RC 1 
+MODEL duplicate-key-registry GREEN  RAW_RC 1 
+MODEL prefix-blob-review GREEN  RAW_RC 1 
+MODEL call-mismatch-review GREEN  RAW_RC 1 
+MODEL plain-marker-review GREEN  RAW_RC 1 
+MODEL other-path-record-review GREEN  RAW_RC 1 
+MODEL other-subject-record-review GREEN  RAW_RC 1 
+MODEL no-origin-review GREEN  RAW_RC 1 
+MODEL numeric-review GREEN  RAW_RC 0 
+MODEL numeric-adversary GREEN  RAW_RC 0 
+MODEL hotfix-kept-adversary GREEN  RAW_RC 0 
+MODEL numeric-schema-review GREEN  RAW_RC 0 
+MODEL numeric-extra-field-review GREEN  RAW_RC 1 
+MODEL numeric-no-carrier-review GREEN  RAW_RC 1 
+MODEL numeric-map-review GREEN  RAW_RC 1 
+KLETKI 28 KRASNYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --stabs
+CONTROL hit-review GREEN  RAW_RC 0 
+CONTROL hit-adversary GREEN  RAW_RC 0 
+CONTROL miss-other-blob-review GREEN  RAW_RC 1 
+CONTROL no-record-review GREEN  RAW_RC 1 
+CONTROL empty-registry-review GREEN  RAW_RC 1 
+CONTROL broken-registry-review GREEN  RAW_RC 1 
+CONTROL incomplete-record-review GREEN  RAW_RC 1 
+CONTROL call-space-review GREEN  RAW_RC 1 
+CONTROL call-zero-review GREEN  RAW_RC 1 
+CONTROL call-negative-review GREEN  RAW_RC 1 
+CONTROL uppercase-blob-review GREEN  RAW_RC 1 
+CONTROL duplicate-blob-review GREEN  RAW_RC 1 
+CONTROL worktree-registry-review GREEN  RAW_RC 1 
+CONTROL subject-registry-review GREEN  RAW_RC 1 
+CONTROL duplicate-key-registry GREEN  RAW_RC 1 
+CONTROL prefix-blob-review GREEN  RAW_RC 1 
+CONTROL call-mismatch-review GREEN  RAW_RC 1 
+CONTROL plain-marker-review GREEN  RAW_RC 1 
+CONTROL other-path-record-review GREEN  RAW_RC 1 
+CONTROL other-subject-record-review GREEN  RAW_RC 1 
+CONTROL no-origin-review GREEN  RAW_RC 1 
+CONTROL numeric-review GREEN  RAW_RC 0 
+CONTROL numeric-adversary GREEN  RAW_RC 0 
+CONTROL hotfix-kept-adversary GREEN  RAW_RC 0 
+CONTROL numeric-schema-review GREEN  RAW_RC 0 
+CONTROL numeric-extra-field-review GREEN  RAW_RC 1 
+CONTROL numeric-no-carrier-review GREEN  RAW_RC 1 
+CONTROL numeric-map-review GREEN  RAW_RC 1 
+stabs/no-registry-lookup/done_contract.sh hit-review RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: review: verdicts/review/contracts-777-impl-3.md\n'
+stabs/no-registry-lookup/done_contract.sh hit-adversary RED RC,PIPES,ANNOTATED_TAG RAW_RC 1 b'done: VERDICT_ROUND_CONFLICT: adversary: verdicts/adversary/contracts-777-impl-3.md\n'
+stabs/prefix-match/done_contract.sh prefix-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/case-insensitive/done_contract.sh uppercase-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/worktree-registry/done_contract.sh worktree-registry-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/subject-registry/done_contract.sh subject-registry-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/call-mismatch-allowed/done_contract.sh call-mismatch-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/plain-covered/done_contract.sh plain-marker-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicate-allowed/done_contract.sh duplicate-blob-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/duplicate-key-allowed/done_contract.sh duplicate-key-registry RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/skip-numeric-schema/done_contract.sh numeric-extra-field-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/skip-numeric-schema/done_contract.sh numeric-no-carrier-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+stabs/skip-numeric-schema/done_contract.sh numeric-map-review RED RC,DIAGNOSIS,TAG_ON_REFUSAL RAW_RC 0 b''
+STABY 10 SVJAZI 13 ZHIVYH 0
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --catalog
+KLETKI 28 STABY 10 SVJAZI 13
+hit-review
+hit-adversary
+miss-other-blob-review
+no-record-review
+empty-registry-review
+broken-registry-review
+incomplete-record-review
+call-space-review
+call-zero-review
+call-negative-review
+uppercase-blob-review
+duplicate-blob-review
+worktree-registry-review
+subject-registry-review
+duplicate-key-registry
+prefix-blob-review
+call-mismatch-review
+plain-marker-review
+other-path-record-review
+other-subject-record-review
+no-origin-review
+numeric-review
+numeric-adversary
+hotfix-kept-adversary
+numeric-schema-review
+numeric-extra-field-review
+numeric-no-carrier-review
+numeric-map-review
+
+RC 0
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh --sintaksis
+SINTAKSIS 13 SHELLCHECK 2
+
+RC 0

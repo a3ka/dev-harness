@@ -11,6 +11,7 @@ check:contract-ready	0	9	39523880871
 check:decisions	0	9	39523880871
 check:declared-path-family-selftest	11	9	39523880871
 check:document	35	9	39523880871
+check:done-chislovaja-metka-255-family-selftest	100	150	0
 check:done-volny-110-family-selftest	9	9	39523880871
 check:door-bugfix-family-selftest	19	9	39523880871
 check:fix-085-orch-peak-home-090-family-selftest	31	9	39523880871
