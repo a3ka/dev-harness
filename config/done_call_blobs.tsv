@@ -13,3 +13,5 @@ b1708313e8f3ff35baa22ef36344b558444c4797	3	Complior-back 263 adversary impl-3 (�
 7879c3718e6a8f63394b57f77a1da4481fed0572	4	Complior-back 263 adversary impl-4 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
 3fbea5486c7c23b77bdc453c372fbfd7195977ee	5	Complior-back 263 adversary impl-5 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
 f1d8f8fb96e2be6cfea8a96a9bdc51ef119a12e8	6	Complior-back 263 adversary impl-6 (СУД «вызов=1 (…по учёту)», номер раунда = имя файла; inbox-back-1345-done263-call-blobs; R-0843)
+8a035342075f9473c8fef64ab16e2c14c1d1f546	3	Complior-agent 179 review impl-3 (СУД «вызов=сверх 2/2 (scoped, 1 из 1 по R-0970)», номер раунда = имя файла; inbox-agent-1947-179-done-call-blobs; R-0843)
+4aa53fa7c7db1f38dce1a266c695ea120ba9e62f	3	Complior-agent 179 adversary impl-3 (СУД «вызов=сверх 2/2 (scoped, 1 из 1 по R-0970)», номер раунда = имя файла; inbox-agent-1947-179-done-call-blobs; R-0843)
