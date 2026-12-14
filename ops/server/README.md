@@ -747,12 +747,14 @@ identity (той же пары SHA) принимается.
 | `ops/server/stend/stend_avto.py` | рантайм реконсиляции: fetch origin main → сверка принятой пары → журнал → резервирование всех записей публикации → фазы build→stage→ready→login→home→promote → публикация `preview.json` → продвижение `checkpoint.json` → попытка (`attempt.json`) |
 | `ops/server/stend/protocol.schema.json` | грамматика config/response (побайтная копия канона фикстуры 254; второй словарь не заводится) |
 | `ops/server/stend/adapter/stend_adapter.py` | production adapter: настоящий Compose/browser/proxy (фикстурный adapter доказывает только границу внешнего эффекта) |
-| `ops/server/stend/adapter/deploy.schema.json` | грамматика приватного файла параметров развёртывания оператора |
-| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свои порты; PG18 + bootstrap + role-bootstrap + api + Caddy |
+| `ops/server/stend/adapter/deploy.schema.json` | грамматика приватного файла параметров развёртывания оператора (узкая роль API, приватный файл почты, именованный tunnel) |
+| `ops/server/stend/compose/docker-compose.candidate.yml` | кандидатный контур: свой проект, своя сеть, свой том, свои порты; PG18 + bootstrap + role-bootstrap + api + Caddy; внеобразные `migrations/` и `tests/tools` — read-only bind из `${BACK_CHECKOUT}`, у api второй `env_file` (приватный файл почты) |
 | `ops/server/stend/compose/Caddyfile.candidate` | конфигурация Caddy кандидата: свой web-export и свой API (`admin localhost:2019` — локальный admin-API, нужен для `caddy reload`; наружу не выставлен) |
 | `ops/server/stend/compose/upstream.caddy` | публикуемый итоговый upstream: адрес опубликованного кандидата для станционного reverse-proxy (публикация — атомарный rename файла) |
-| `ops/server/stend/probe/login_home.cjs` | браузерное доказательство A01→A02→A05: анонимный отказ, отказ неверному паролю, вход с видимым `f0-w01` |
+| `ops/server/stend/probe/login_home.cjs` | браузерное доказательство A01→A02→A05: анонимный отказ, отказ неверному паролю, вход с видимым `f0-w01`; ответы кандидата наблюдаются и на origin порта API, и на origin превью (чужой origin — нет) |
 | `ops/server/stend/stend-avto.service`, `stend-avto.timer` | юниты: oneshot-реконсиляция раз в 60 с (`OnUnitInactiveSec=60s`), старт — через 30 с после boot |
+| `ops/server/stend/tunnel/stend-avto-tunnel` | запуск СВОЕГО именованного Cloudflare tunnel стенда: имя туннеля и путь к приватному файлу токена — из файла параметров развёртывания, значение токена в дерево/argv/вывод не попадает (`cloudflared --token-file`) |
+| `ops/server/stend/stend-avto-tunnel.service` | юнит tunnel'а стенда (отдельно от `stand-f0-tunnel`): включается оператором после приёмки, автоматически — нет |
 | `ops/server/stend/config/stend.json.example`, `config/deploy.json.example` | образцы config'а реконсиляции и параметров развёртывания (без секретов) |
 
 Файл параметров развёртывания (приватный, `STEND_AVTO_DEPLOY`) описывает
@@ -763,13 +765,132 @@ identity (той же пары SHA) принимается.
 развёртывание останавливается с `NEEDS_ENV`). Кандидат публикуется на
 loopback станции и слушает собственные порт-слоты, поэтому его адрес —
 `http://127.0.0.1:<слот>`; браузерная проба идёт против кандидата (его
-превью и его API), и web-export запекает адрес API кандидата. Опубликованный
+превью и его API), и web-export запекает origin превью кандидата. Опубликованный
 upstream указывает front на порт превью опубликованного кандидата.
+
+Там же — параметры кандидата: `apiRoleName`/`apiRolePassword` (узкая роль API,
+не superuser), `emailEnvFile` (приватный файл почты оператора, 0600),
+`tunnelId` и `tunnelTokenFile` (свой именованный tunnel и его приватный
+токен). `backCheckout`/`mobCheckout`/`mobileRoot` — отдельные ПИСАЕМЫЕ клоны
+стенда `/home/harness/stend-src/…`: сборка меняет checkout, поэтому рабочие
+деревья оператора и продуктовые репозитории в этих полях недопустимы. Без
+приватного файла почты и именованного tunnel'а кандидатный контур не
+поднимается: `NEEDS_ENV` (rc 2).
 
 `apiEnv` — остальные переменные окружения кандидатного backend (грамматика
 продукта: `ALLOWED_ORIGINS` — перечень точных origin через запятую). Adapter
-дописывает к ним `BASE_URL` кандидата и его origin в `ALLOWED_ORIGINS`: проба
-ходит с адреса превью кандидата, а не со станции.
+дописывает к ним `BASE_URL` кандидата, его origin в `ALLOWED_ORIGINS`, рабочий
+канал почты `AUTH_EMAIL_CHANNEL=provider` и `TRUSTED_PROXIES` (API доверяет
+своему Caddy): проба ходит с адреса превью кандидата, а не со станции.
+
+### Замыкание образа и окружения кандидата (И8/И9)
+
+Dockerfile бэка копирует в образ только `package/config/server/app` — каталогов
+`tests/tools` и `migrations/` в образе нет. Внеобразные входы приходят
+read-only bind-монтированием из `${BACK_CHECKOUT}` (выбранный checkout бэка,
+который adapter доставляет через `compose_values`/`render`):
+
+| сервис | внеобразный вход | как приходит |
+|---|---|---|
+| `bootstrap` | `migrations/` | `${BACK_CHECKOUT}/migrations:/app/migrations:ro` |
+| `role-bootstrap` | `tests/tools/` | `${BACK_CHECKOUT}/tests/tools:/app/tests/tools:ro` |
+
+`bootstrap` и `role-bootstrap` получают `MIGRATION_DATABASE_URL`, `ROLE_NAME` и
+`ROLE_PASSWORD` (их читает продуктовый `tests/tools/role-bootstrap.js`); `api`
+работает на СОЗДАННОЙ узкой роли (`apiRoleName`/`apiRolePassword`, не
+superuser) и с `NODE_ENV=development` (loopback/http). Том PG18 — `/var/lib/postgresql`.
+Web-export собирается в `mobileRoot` (корень приложения выбранного моба), Metro
+cache — частный на выпуск (свой `TMPDIR` в каталоге кандидата), не общий между
+кандидатами. Checkout'ы стенда — отдельные ПИСАЕМЫЕ клоны
+`/home/harness/stend-src/…` (сборка меняет checkout), не рабочие деревья
+оператора и не продуктовые репозитории.
+
+### Посев робота (И10)
+
+После `stage`/`ready` и до первого входа adapter засевает ОДНУ И ТУ ЖЕ
+подтверждённую учётку из `config.email` на каждой свежей кандидатной БД —
+публичным auth-путём продукта: `sign-up` → `send-verification-email` →
+`verify-email`. Код подтверждения берётся из синтетического sink ВНУТРИ
+контейнера `api` и только на время посева (канал кандидата на это время —
+`synthetic`); рабочий `provider` восстанавливается и при отказе. Повтор на той
+же БД идемпотентен: уже подтверждённая учётка показывает настоящий вход.
+
+Область восстановления — вся посевная часть, где синтетический канал мог
+стать активным (включая частично удавшийся переключатель и исключение сразу
+после него): возврат `provider` (канал → готовность → перечитывание)
+обязателен при ЛЮБОМ исключении этой части, один раз, без повторов; после
+любого отказа browser и публикация не идут. Приоритет результата: успех
+посева и успех восстановления — успех; отказ посева при успешном
+восстановлении — тот же отказ (тип, причина и traceback сохраняются); успех
+посева при отказе восстановления — отказ восстановления; отказ посева и отказ
+восстановления — ИСХОДНЫЙ отказ первично (тип/rc/причина сохраняются),
+вторичный отказ отмечается закрытой диагностикой оператора
+(`SEED_PROVIDER_RESTORE_FAILED`) и первичный отказ не подменяет.
+
+Граница R-1000 (отдельная конечная граница И10, риск К-16 seed): если после
+отказа посева исполняемая попытка возврата `provider` отказала, успешность
+автоматического возврата рабочего канала при отказавшем внешнем механизме НЕ
+гарантируется — это отдельная граница, а не расширение исключения И3. Итог
+двойного отказа: первичный отказ посева сохраняется (тип/rc/причина/
+traceback), отказ восстановления отмечен закрытой диагностикой оператора
+(`SEED_PROVIDER_RESTORE_FAILED`) в stderr adapter'а, browser и публикация не
+выполняются, отказавший кандидат снимается адресно. До повторного допуска
+кандидата рабочий `provider` восстанавливает оператор сам (приватный файл
+почты, учётные данные и канал оператора) — автоматический возврат канала после
+неудавшейся попытки восстановления не обещан. Закрытая отметка живёт в stderr
+adapter'а: stderr adapter'а в stdout реконсиляции не попадает никогда (там
+может быть мусор и секреты).
+Повтор с `cooldown` выдачи кода (код уже выдан, а sink прежнего контейнера
+стёрт пересозданием `api`) посев не отменяет: подтверждение доказывает
+публичный вход — подтверждённая учётка входит, неподтверждённая даёт
+`LOGIN_FAILED`.
+Пароль читается только из приватного `secretFile` (0600) и не попадает в
+дерево, argv, вывод и журнал; `preview.json` содержит только
+`login={email, credentialRef}`. Никаких вставок `sessions`, никакой mocked auth
+и никакой новой auth-ветви: вход затем настоящий, через браузер.
+
+### Same-origin, внешняя ссылка и канал почты (И11/И12)
+
+Export печёт origin ПРЕВЬЮ кандидата: браузер ходит в API своего кандидата
+через его Caddy (в продукте нет CORS), а не междоменным вызовом порта API.
+Проба наблюдает ответы кандидата и на origin порта API, и на origin превью, но
+не на чужом origin. `ALLOWED_ORIGINS` сохраняет операторские origin и включает
+origin кандидата и ВНЕШНИЙ origin согласованного `previewUrl` (владелец
+открывает стенд снаружи). Свой tunnel стенда — отдельный юнит
+`stend-avto-tunnel` (не `stand-f0-tunnel` и не F0:18080): локально управляемый,
+с именем (`tunnelId` в файле параметров) и приватным файлом токена
+(`tunnelTokenFile`, 0600), который читает сам `cloudflared` (`--token-file`);
+ingress — в приватном конфиге `cloudflared`, тоже вне дерева. Quick tunnel со
+случайным адресом постоянством не считается: без именованного tunnel'а и
+приватного файла токена стенд отвечает `NEEDS_ENV` (rc 2), а не «выполненным
+обязательством`.
+
+Рабочий кандидат использует `AUTH_EMAIL_CHANNEL=provider`: владелец
+регистрируется своим email и получает код через настроенный Brevo. Файл
+параметров развёртывания ОБЯЗАН содержать `emailEnvFile` — абсолютный путь к
+приватному файлу оператора (0600) с ключами `AUTH_EMAIL_CHANNEL`,
+`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`, `BREVO_REPLY_TO`.
+Compose получает этот файл ВТОРЫМ `env_file` (после приватного окружения
+кандидата); adapter передаёт только путь — значения в дерево, argv, вывод и
+журнал не попадают. Отсутствие файла или ключей — `NEEDS_ENV` (rc 2).
+
+Эффективные значения канала спрашивает ТОТ ЖЕ Compose, который потом
+поднимает контур: `docker compose --project-name <проект> --file <план>
+config --format json` — тот же план, то же окружение процесса, тот же
+project-directory, тот же порядок двух `env_file` и приоритет `environment`.
+Требуется `AUTH_EMAIL_CHANNEL` РОВНО `provider`, остальные четыре ключа —
+непустые строки; иначе `NEEDS_ENV` (rc 2) ДО первого внешнего `up`. Отказ
+CLI, отсутствие CLI, неразбираемый или неверный ответ, пустое или нестроковое
+значение — тоже `NEEDS_ENV`; вывод CLI остаётся в памяти и наружу не
+выводится. Второго разбора dotenv в adapter'е нет: семантика `util.parseEnv`
+отличается от семантики Compose (интерполяция `${ПЕРЕМЕННАЯ}`), и такой
+разбор принимал бы непустым значение, которое Compose увидит пустым. Файл с
+каналом `synthetic` (тестовый) кандидат не принимает: `env_file` идёт после
+приватного окружения кандидата, и итоговый канал контура был бы не `provider`.
+
+Предпосылка станции — наличие `docker compose` CLI: проверка канала идёт
+через `docker compose config` (без daemon'а, без сети и без контейнеров), но
+Docker/Compose и так обязательны для подъёма кандидата.
 
 Адресаты (установка ОПТ-IN, без enable/start):
 
@@ -865,11 +986,32 @@ install -m 600 ~/.local/state/dev-harness/stend/config/deploy.json.example \
 (`~/.config/systemd/user/stend-avto.service.d/*.conf`): `Environment=` либо
 `EnvironmentFile=` в нём перекрывает значение из юнита.
 
+**Приватный файл почты оператора** (`emailEnvFile` в файле параметров) —
+второй `env_file` кандидата: рабочий канал `provider` с ключами Brevo. Файл
+готовит оператор (0600, вне репозитория):
+
+```sh
+install -m 600 /dev/null ~/.config/dev-harness/stend-email.env
+# → AUTH_EMAIL_CHANNEL=provider, BREVO_API_KEY=…, BREVO_SENDER_EMAIL=…,
+#   BREVO_SENDER_NAME=…, BREVO_REPLY_TO=…  (значения — только здесь).
+```
+
+**Приватный файл токена tunnel'а** (`tunnelTokenFile`) — 0600, вне
+репозитория; читает его сам `cloudflared` (`--token-file`), значение токена в
+дерево/argv/вывод не попадает. Имя туннеля (`tunnelId`) и DNS-имя — тоже
+предпосылка оператора.
+
 ```sh
 systemctl --user daemon-reload
 systemctl --user enable --now stend-avto.timer   # опрашивает оба main раз в 60 с
 systemctl --user disable --now stend-avto.timer  # выключить опрос
+systemctl --user enable --now stend-avto-tunnel.service  # СВОЙ tunnel стенда
+systemctl --user disable --now stend-avto-tunnel.service # выключить tunnel
 ```
+
+Юнит `stend-avto-tunnel` смотрит на СВОЙ preview стенда (станционный
+front-Caddy) и не трогает `stand-f0-tunnel` и живой F0:18080; включается
+оператором после приёмки — установка сама ничего не включает.
 
 Ручной прогон того же пути (таймер и человек ходят одной дверью):
 `bash ~/bin/stend-avto reconcile --config ~/.config/dev-harness/stend.json`.
