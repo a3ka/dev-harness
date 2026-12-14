@@ -97,7 +97,26 @@
 #     requiredModelGate PASS — зелено и при общем status NOT_EVALUATED из-за
 #     непустого unresolved latency.* (сообщение печатается, отказом не
 #     становится); requiredModelGate != PASS в теле (даже при rc 0) —
-#     ARCH_NOT_EVALUATED: rc одному не доверяют.
+#     ARCH_NOT_EVALUATED: rc одному не доверяют;
+#   * КАНАЛ ДОВЕРИЯ к свидетельствам утверждения архитектурного решения
+#     (контракт 256) — доставляется в `check --base` РОВНО ОДНОЙ парой
+#     `--approval-trust FILE`. ИСТОЧНИК — закреплённый pin: полный commit из
+#     architecture.lock.json (167) и публикации Git ЭТОГО пина; канал строит
+#     ШТАТНЫЙ модуль закреплённой модели tooling/checks/approval-channel.js
+#     (prepareApprovalTrust) в ПРИВАТНОМ Git-контексте, где
+#     refs/remotes/origin/main — РОВНО pin из lock, а объекты — pin и его
+#     предки. Ни кандидат (approval-trust.json, COMPLIOR_APPROVAL_TRUST), ни
+#     рабочее дерево донора, ни живой HEAD/ref донора источником НЕ являются:
+#     доверие приходит из пина, а не из головы клона. ТОТ ЖЕ приватный
+#     контекст нужен и самому check — исторический anchor approvals.js читается
+#     `git show` относительно корня модели, а вызов channel на живом donor
+#     выбрал бы более позднюю публикацию. Ошибка подготовки (неразрешимый
+#     pin, пустой/повреждённый канал, сломанный модуль) — ARCH_NOT_EVALUATED
+#     (rc 2): check НЕ зовётся, зелёный свет не выдаётся. Старый pin без
+#     channel-модуля сохраняет ПРЕЖНИЙ вызов check — неизвестная опция старым
+#     CLI не принимается. Временный Git-мир и файл канала удаляет СУЩЕСТВУЮЩИЙ
+#     cleanup (arch187_cleanup) — своей уборки дверь не заводит; refs/индекс/
+#     файлы донора и продукт не меняются.
 #
 # ВОЗВРАТЫ ДВЕРИ: 0 — зелено (или «187а не применима»); 1 — именованный
 # отказ (маркер в stderr, первая строка); 2 — нечем проверить (нет клона, пина
@@ -660,6 +679,64 @@ arch187_brief() (
   return 0
 )
 
+# arch187_trust_prepare <repo> — канал доверия к свидетельствам утверждения
+# архитектурного решения от ЗАКРЕПЛЁННОЙ модели (контракт 256).
+#
+# ИСТОЧНИК — только закреплённый pin: полный commit из architecture.lock.json
+# (167) и публикации Git ЭТОГО пина. Канал строит ШТАТНЫЙ модуль закреплённой
+# модели tooling/checks/approval-channel.js (prepareApprovalTrust) — не
+# кандидат, не рабочее дерево донора, не живой HEAD/ref донора.
+#
+# Канал и check читают ОДИН приватный Git-контекст: refs/remotes/origin/main в
+# нём — РОВНО pin из lock, а объекты — pin и его предки. Исторический anchor
+# approvals.js читается `git show` относительно корня модели; без этого
+# контекста доверие было бы неполным, а вызов channel на живом donor выбрал бы
+# БОЛЕЕ ПОЗДНЮЮ публикацию. Контекст донора не меняется: refs/индекс/файлы
+# донора и продукт остаются прежними.
+#
+# ПРИЗНАК КАНАЛА — наличие tooling/checks/approval-channel.js у закреплённого
+# пина. Старый pin без модуля сохраняет ПРЕЖНИЙ вызов check (без
+# --approval-trust): неизвестная опция старым CLI не принимается.
+#
+# 0 — канал готов (ARCH187_TRUST — путь файла канала);
+# 1 — канала нет (старый ABI: прежний вызов check);
+# 2 — канал не подготовлен (ARCH187_REFUSAL — ARCH_NOT_EVALUATED: оценивать
+#     нечего, check не зовётся).
+arch187_trust_prepare() {
+  local repo="${1:-}" root pin
+  ARCH187_TRUST=""
+  [ -n "${ARCH187_MODEL_DIR:-}" ] || return 2
+  if [ ! -f "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" ]; then
+    return 1
+  fi
+  root="${ARCHITECTURE_ROOT:-}"
+  if [ -z "$root" ] && [ -f "$repo/architecture.lock.json" ]; then
+    root="$(jq -r '.clone // empty' "$repo/architecture.lock.json" 2>/dev/null || true)"
+  fi
+  pin="$(arch187_pin "$repo")"
+  # Приватный Git-мир: ровно pin из lock и его предки; refs/remotes/origin/main
+  # — РОВНО pin. Живой origin/main донора не читается и не передвигается.
+  # Временный мир и файл канала удаляет СУЩЕСТВУЮЩИЙ cleanup (arch187_cleanup).
+  if ! git init --bare -q "$ARCH187_MODEL_DIR/.git" 2>/dev/null ||
+     ! git -C "$ARCH187_MODEL_DIR" fetch -q --no-tags "$root" "$pin" 2>/dev/null ||
+     ! git -C "$ARCH187_MODEL_DIR" update-ref refs/remotes/origin/main "$pin" 2>/dev/null; then
+    ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
+    return 2
+  fi
+  if ! node - "$ARCH187_MODEL_DIR/tooling/checks/approval-channel.js" \
+    "$ARCH187_MODEL_DIR/.approval-trust.json" "$ARCH187_MODEL_DIR" \
+    >/dev/null 2>&1 <<'NODE256'
+const { prepareApprovalTrust } = require(process.argv[2]);
+prepareApprovalTrust(process.argv[3], process.argv[4]);
+NODE256
+  then
+    ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
+    return 2
+  fi
+  ARCH187_TRUST="$ARCH187_MODEL_DIR/.approval-trust.json"
+  return 0
+}
+
 # arch187_model_check <repo> — `check --base` закреплённой модели против
 # УТВЕРЖДЁННОГО снимка.
 #
@@ -681,16 +758,30 @@ arch187_brief() (
 # это НЕ красная модель: такой отказ не выдаётся за ARCH_CHECK, иначе дверь
 # объявила бы «модель нашла проблемы» там, где модель просто не поняла вызов.
 arch187_model_check() {
-  local repo="${1:-}" digest out err errf rc=0 gate unresolved
+  local repo="${1:-}" digest out err errf rc=0 gate unresolved trust_rc
+  local -a trust_args=()
   [ -n "${ARCH187_MODEL_DIR:-}" ] || { ARCH187_REFUSAL="ARCH_PIN: дерево модели не развёрнуто"; return 2; }
   digest="$(arch187_snapshot_digest "$repo")"
   if [ -z "$digest" ]; then
     ARCH187_REFUSAL="ARCH_NOT_EVALUATED: в architecture.lock.json нет snapshotDigest утверждённого снимка"
     return 2
   fi
+  # КАНАЛ ДОВЕРИЯ к свидетельствам утверждения архитектурного решения (256):
+  # источник — закреплённый pin (архитектурный lock 167), не кандидат и не
+  # голова клона модели. Ошибка подготовки — оценивать нечего: rc 2
+  # ARCH_NOT_EVALUATED, check НЕ зовётся. Старый pin без channel-модуля —
+  # прежний вызов (неизвестная опция старым CLI не принимается).
+  trust_rc=0
+  arch187_trust_prepare "$repo" || trust_rc=$?
+  if [ "$trust_rc" -eq 2 ]; then
+    return 2
+  fi
+  if [ "$trust_rc" -eq 0 ]; then
+    trust_args=(--approval-trust "$ARCH187_TRUST")
+  fi
   errf="$(mktemp 2>/dev/null || true)"
   if [ -z "$errf" ] || [ ! -f "$errf" ]; then errf=""; fi
-  out="$(cd "$ARCH187_MODEL_DIR" && node tooling/checks/cli.js check --base "$ARCH187_SNAPSHOT" --base-digest "$digest" 2>"${errf:-/dev/null}")" || rc=$?
+  out="$(cd "$ARCH187_MODEL_DIR" && node tooling/checks/cli.js check --base "$ARCH187_SNAPSHOT" --base-digest "$digest" ${trust_args[@]+"${trust_args[@]}"} 2>"${errf:-/dev/null}")" || rc=$?
   err=""
   if [ -n "$errf" ]; then
     err="$(cat "$errf" 2>/dev/null || true)"
