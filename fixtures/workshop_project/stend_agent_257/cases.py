@@ -48,6 +48,41 @@ CASES = {
     'role-metachar': ('prepare', 'role-metachar', 1, 'RED: FORMAT_CHANGED'),
     'equivalent-json': ('prepare', 'equivalent-json', 0, 'AGENT: PREPARED'),
 }
+
+# Each malformed policy is exercised at all three public operations before IO.
+BUDGET_VARIANTS = {
+    'missing-policy': None,
+    'input-excess': ('inputTokens', 8193),
+    'output-excess': ('outputTokens', 513),
+    'attempt-excess': ('attemptUsd', 0.010001),
+    'daily-excess': ('dailyUsd', 2.000001),
+    'input-string': ('inputTokens', '8192'),
+    'output-string': ('outputTokens', '512'),
+    'attempt-string': ('attemptUsd', '0.01'),
+    'attempt-nonfinite': ('attemptUsd', float('nan')),
+    'daily-string': ('dailyUsd', '2'),
+    'input-zero': ('inputTokens', 0),
+    'output-negative': ('outputTokens', -1),
+    'attempt-zero': ('attemptUsd', 0),
+    'daily-negative': ('dailyUsd', -1),
+    'input-fractional': ('inputTokens', 8191.5),
+    'output-boolean': ('outputTokens', True),
+    'real-data': ('syntheticOnly', False),
+    'synthetic-string': ('syntheticOnly', 'true'),
+    'wrong-version': ('version', 2),
+    'wrong-scope': ('scope', 'OTHER'),
+}
+for field in ('version', 'scope', 'inputTokens', 'outputTokens', 'attemptUsd', 'dailyUsd', 'syntheticOnly'):
+    BUDGET_VARIANTS['missing-' + field] = (field,)
+for operation in ('prepare', 'probe', 'live'):
+    for label in BUDGET_VARIANTS:
+        name = 'budget-' + operation + '-' + label
+        CASES[name] = (operation, label, 1, 'RED: FORMAT_CHANGED')
+    for label in ('host-policy-missing', 'host-policy-mismatch'):
+        CASES['budget-' + operation + '-' + label] = (operation, label, 2, 'NEEDS_ENV: AGENT_ENV')
+    CASES['budget-' + operation + '-lower'] = (
+        operation, 'budget-lower', 0,
+        {'prepare': 'AGENT: PREPARED', 'probe': 'AGENT: READY', 'live': 'MEASURED: AI_REPLY'}[operation])
 # Every process/error channel, including secondary cleanup, has its own input.
 for stage, reason in [('config', 'AGENT_FAILED'), ('bootstrap', 'ENGINE_FAILED'),
                       ('audit', 'ENGINE_FAILED'), ('up', 'AGENT_FAILED'),
@@ -96,6 +131,8 @@ class World:
             'keyNotBeforeMs': 1000000000, 'keyExpiresAtMs': 2000000000, 'timeoutSeconds': 1,
             'model': 'mistralai/mistral-small-2603',
             'providerEndpoint': 'https://eu.openrouter.ai/api/v1/chat/completions',
+            'llmPolicy': {'version': 1, 'scope': 'STEND-CHAT', 'inputTokens': 8192,
+                          'outputTokens': 512, 'attemptUsd': 0.01, 'dailyUsd': 2, 'syntheticOnly': True},
             'host': {'image': 'synthetic-agent@sha256:' + uuid.uuid4().hex * 2,
                      'command': ['node', 'host.js'], 'port': 19000,
                      'healthCommand': ['node', 'health-' + uuid.uuid4().hex + '.js'],
@@ -134,6 +171,24 @@ class World:
             self.config['email'] = 'synthetic\n@example.test'
         elif variant == 'role-metachar':
             self.config['host']['engineRole'] = 'engine.*'
+        if variant in BUDGET_VARIANTS:
+            change = BUDGET_VARIANTS[variant]
+            if change is None:
+                self.config.pop('llmPolicy')
+            elif len(change) == 1:
+                self.config['llmPolicy'].pop(change[0])
+            else:
+                self.config['llmPolicy'][change[0]] = change[1]
+        if variant == 'budget-lower':
+            self.config['llmPolicy'].update(inputTokens=4096, outputTokens=256, attemptUsd=0.005, dailyUsd=1)
+        host_profile = {'revision': 'synthetic', 'values': {}}
+        if 'llmPolicy' in self.config and variant != 'host-policy-missing':
+            host_profile['standLlmPolicy'] = copy.deepcopy(self.config['llmPolicy'])
+        if variant == 'host-policy-mismatch':
+            host_profile['standLlmPolicy']['outputTokens'] = 256
+        (folder / 'host-profile.json').write_text(json.dumps(host_profile))
+        self.original_profile = (folder / 'host-profile.json').read_bytes()
+        self.expected_policy = copy.deepcopy(self.config.get('llmPolicy'))
         self.path = folder / 'input.json'
         raw = json.dumps(self.config, indent=2, sort_keys=True) if variant == 'equivalent-json' else json.dumps(self.config)
         if variant == 'duplicate-key':
@@ -277,6 +332,9 @@ def inspect_prepare(world):
         env_files = agent.get('env_file', [])
         if world.config['llmEnvFile'] not in env_files:
             errors.append('PROVIDER_ENV_NOT_WIRED')
+        delivered = json.loads(agent.get('environment', {}).get('AGENT_STAND_LLM_POLICY_JSON', 'null'))
+        if delivered != world.expected_policy:
+            errors.append('BUDGET_POLICY_NOT_WIRED')
         token_text = (folder / 'service.env').read_text()
         token = token_text.split('=', 1)[1].strip()
         if not re.fullmatch(r'[A-Za-z0-9_-]{43}', token):
@@ -344,6 +402,11 @@ def check(module, name, folder):
         errors.append('FROZEN_OR_F0_MUTATED')
     if world.path.read_bytes() != world.original_input:
         errors.append('OPERATOR_INPUT_MUTATED')
+    if (folder / 'host-profile.json').read_bytes() != world.original_profile:
+        errors.append('OPERATOR_PROFILE_MUTATED')
+    budget_refusal = (variant in BUDGET_VARIANTS or variant in ('host-policy-missing', 'host-policy-mismatch'))
+    if budget_refusal and (world.calls or world.http_calls):
+        errors.append('IO_BEFORE_BUDGET_ADMISSION')
     if repeated is False:
         errors.append('CREDENTIALS_ROTATED_ON_REPEAT')
     if operation == 'prepare' and expected_rc == 0:
@@ -358,7 +421,7 @@ def check(module, name, folder):
         required = [variant[0]] if variant[0] != 'cleanup' else ['up', 'cleanup']
         if world.injected != required:
             errors.append('FAULT_NOT_REACHED')
-    if operation in ('probe', 'live') and variant not in ('health-refused',) and not (isinstance(variant, tuple) and variant[0] == 'health'):
+    if operation in ('probe', 'live') and not budget_refusal and variant not in ('health-refused',) and not (isinstance(variant, tuple) and variant[0] == 'health'):
         if not any(argv[-len(world.config['host']['checkCommand']):] == world.config['host']['checkCommand'] for argv, _ in world.calls):
             errors.append('SERVICE_CHECK_NOT_OBSERVED')
     if operation == 'probe' and expected_rc == 0:
@@ -374,6 +437,12 @@ def check(module, name, folder):
             errors.append('CONVERSATION_CREATION_MISSING')
         if not world.submitted or world.submitted.get('generation') != 7 or world.submitted.get('channel') != 'TEXT':
             errors.append('CHAT_SUBMISSION_MISSING')
+        submissions = [body for method, path, body, _ in world.http_calls
+                       if method == 'POST' and path.endswith('/turns')]
+        if len(submissions) != 1:
+            errors.append('LIVE_ATTEMPT_COUNT')
+        if not world.submitted or not re.fullmatch(r'Synthetic stand check [a-f0-9-]{36}', world.submitted.get('text', '')):
+            errors.append('LIVE_NOT_SYNTHETIC')
         if not any(method == 'GET' and path.endswith('/turns') for method, path, _, _ in world.http_calls):
             errors.append('ANSWER_NOT_OBSERVED')
     return sorted(set(errors))

@@ -6,7 +6,7 @@
     "command": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}}
   },
   "type":"object","additionalProperties":false,
-  "required":["version","candidateDir","composeFile","project","backendUrl","llmEnvFile","migrationEnvFile","passwordFile","email","scopeId","noticeExposureIds","host","profileFile","keyNotBeforeMs","keyExpiresAtMs","timeoutSeconds","model","providerEndpoint"],
+  "required":["version","candidateDir","composeFile","project","backendUrl","llmEnvFile","migrationEnvFile","passwordFile","email","scopeId","noticeExposureIds","host","profileFile","keyNotBeforeMs","keyExpiresAtMs","timeoutSeconds","model","providerEndpoint","llmPolicy"],
   "properties": {
     "version":{"const":1},
     "candidateDir":{"$ref":"#/$defs/path"},"composeFile":{"$ref":"#/$defs/path"},
@@ -21,6 +21,18 @@
     "timeoutSeconds":{"type":"integer","minimum":1,"maximum":120},
     "model":{"$ref":"#/$defs/text","default":"mistralai/mistral-small-2603"},
     "providerEndpoint":{"const":"https://eu.openrouter.ai/api/v1/chat/completions"},
+    "llmPolicy":{
+      "type":"object","additionalProperties":false,
+      "required":["version","scope","inputTokens","outputTokens","attemptUsd","dailyUsd","syntheticOnly"],
+      "properties":{
+        "version":{"const":1},"scope":{"const":"STEND-CHAT"},
+        "inputTokens":{"type":"integer","minimum":1,"maximum":8192},
+        "outputTokens":{"type":"integer","minimum":1,"maximum":512},
+        "attemptUsd":{"type":"number","exclusiveMinimum":0,"maximum":0.01},
+        "dailyUsd":{"type":"number","exclusiveMinimum":0,"maximum":2},
+        "syntheticOnly":{"const":true}
+      }
+    },
     "host":{
       "type":"object","additionalProperties":false,
       "required":["image","command","port","healthCommand","checkCommand","bootstrapCommand","engineSchema","engineRole","engineEnvName","serviceEnvName","routeMode","modelEndpoint"],

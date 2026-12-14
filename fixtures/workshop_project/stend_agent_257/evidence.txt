@@ -1,5 +1,5 @@
 DOOR model
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model
 STDOUT
 CELL prepare GREEN 
 CELL repeat GREEN 
@@ -28,6 +28,96 @@ CELL trailing-json GREEN
 CELL newline GREEN 
 CELL role-metachar GREEN 
 CELL equivalent-json GREEN 
+CELL budget-prepare-missing-policy GREEN 
+CELL budget-prepare-input-excess GREEN 
+CELL budget-prepare-output-excess GREEN 
+CELL budget-prepare-attempt-excess GREEN 
+CELL budget-prepare-daily-excess GREEN 
+CELL budget-prepare-input-string GREEN 
+CELL budget-prepare-output-string GREEN 
+CELL budget-prepare-attempt-string GREEN 
+CELL budget-prepare-attempt-nonfinite GREEN 
+CELL budget-prepare-daily-string GREEN 
+CELL budget-prepare-input-zero GREEN 
+CELL budget-prepare-output-negative GREEN 
+CELL budget-prepare-attempt-zero GREEN 
+CELL budget-prepare-daily-negative GREEN 
+CELL budget-prepare-input-fractional GREEN 
+CELL budget-prepare-output-boolean GREEN 
+CELL budget-prepare-real-data GREEN 
+CELL budget-prepare-synthetic-string GREEN 
+CELL budget-prepare-wrong-version GREEN 
+CELL budget-prepare-wrong-scope GREEN 
+CELL budget-prepare-missing-version GREEN 
+CELL budget-prepare-missing-scope GREEN 
+CELL budget-prepare-missing-inputTokens GREEN 
+CELL budget-prepare-missing-outputTokens GREEN 
+CELL budget-prepare-missing-attemptUsd GREEN 
+CELL budget-prepare-missing-dailyUsd GREEN 
+CELL budget-prepare-missing-syntheticOnly GREEN 
+CELL budget-prepare-host-policy-missing GREEN 
+CELL budget-prepare-host-policy-mismatch GREEN 
+CELL budget-prepare-lower GREEN 
+CELL budget-probe-missing-policy GREEN 
+CELL budget-probe-input-excess GREEN 
+CELL budget-probe-output-excess GREEN 
+CELL budget-probe-attempt-excess GREEN 
+CELL budget-probe-daily-excess GREEN 
+CELL budget-probe-input-string GREEN 
+CELL budget-probe-output-string GREEN 
+CELL budget-probe-attempt-string GREEN 
+CELL budget-probe-attempt-nonfinite GREEN 
+CELL budget-probe-daily-string GREEN 
+CELL budget-probe-input-zero GREEN 
+CELL budget-probe-output-negative GREEN 
+CELL budget-probe-attempt-zero GREEN 
+CELL budget-probe-daily-negative GREEN 
+CELL budget-probe-input-fractional GREEN 
+CELL budget-probe-output-boolean GREEN 
+CELL budget-probe-real-data GREEN 
+CELL budget-probe-synthetic-string GREEN 
+CELL budget-probe-wrong-version GREEN 
+CELL budget-probe-wrong-scope GREEN 
+CELL budget-probe-missing-version GREEN 
+CELL budget-probe-missing-scope GREEN 
+CELL budget-probe-missing-inputTokens GREEN 
+CELL budget-probe-missing-outputTokens GREEN 
+CELL budget-probe-missing-attemptUsd GREEN 
+CELL budget-probe-missing-dailyUsd GREEN 
+CELL budget-probe-missing-syntheticOnly GREEN 
+CELL budget-probe-host-policy-missing GREEN 
+CELL budget-probe-host-policy-mismatch GREEN 
+CELL budget-probe-lower GREEN 
+CELL budget-live-missing-policy GREEN 
+CELL budget-live-input-excess GREEN 
+CELL budget-live-output-excess GREEN 
+CELL budget-live-attempt-excess GREEN 
+CELL budget-live-daily-excess GREEN 
+CELL budget-live-input-string GREEN 
+CELL budget-live-output-string GREEN 
+CELL budget-live-attempt-string GREEN 
+CELL budget-live-attempt-nonfinite GREEN 
+CELL budget-live-daily-string GREEN 
+CELL budget-live-input-zero GREEN 
+CELL budget-live-output-negative GREEN 
+CELL budget-live-attempt-zero GREEN 
+CELL budget-live-daily-negative GREEN 
+CELL budget-live-input-fractional GREEN 
+CELL budget-live-output-boolean GREEN 
+CELL budget-live-real-data GREEN 
+CELL budget-live-synthetic-string GREEN 
+CELL budget-live-wrong-version GREEN 
+CELL budget-live-wrong-scope GREEN 
+CELL budget-live-missing-version GREEN 
+CELL budget-live-missing-scope GREEN 
+CELL budget-live-missing-inputTokens GREEN 
+CELL budget-live-missing-outputTokens GREEN 
+CELL budget-live-missing-attemptUsd GREEN 
+CELL budget-live-missing-dailyUsd GREEN 
+CELL budget-live-missing-syntheticOnly GREEN 
+CELL budget-live-host-policy-missing GREEN 
+CELL budget-live-host-policy-mismatch GREEN 
+CELL budget-live-lower GREEN 
 CELL privacy-config-status GREEN 
 CELL privacy-config-timeout GREEN 
 CELL privacy-config-oserror GREEN 
@@ -61,14 +151,14 @@ CELL bridge-disabled GREEN
 CELL bridge-needs-env GREEN 
 CELL bridge-failed GREEN 
 CELL schema-canon GREEN 
-CELLS 60 FAILURES 0
+CELLS 150 FAILURES 0
 
 STDERR
 
 RC 0 EXPECTED 0
 
 DOOR stabs
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs
 STDOUT
 CELL prepare GREEN 
 CELL repeat GREEN 
@@ -97,6 +187,96 @@ CELL trailing-json GREEN
 CELL newline GREEN 
 CELL role-metachar GREEN 
 CELL equivalent-json GREEN 
+CELL budget-prepare-missing-policy GREEN 
+CELL budget-prepare-input-excess GREEN 
+CELL budget-prepare-output-excess GREEN 
+CELL budget-prepare-attempt-excess GREEN 
+CELL budget-prepare-daily-excess GREEN 
+CELL budget-prepare-input-string GREEN 
+CELL budget-prepare-output-string GREEN 
+CELL budget-prepare-attempt-string GREEN 
+CELL budget-prepare-attempt-nonfinite GREEN 
+CELL budget-prepare-daily-string GREEN 
+CELL budget-prepare-input-zero GREEN 
+CELL budget-prepare-output-negative GREEN 
+CELL budget-prepare-attempt-zero GREEN 
+CELL budget-prepare-daily-negative GREEN 
+CELL budget-prepare-input-fractional GREEN 
+CELL budget-prepare-output-boolean GREEN 
+CELL budget-prepare-real-data GREEN 
+CELL budget-prepare-synthetic-string GREEN 
+CELL budget-prepare-wrong-version GREEN 
+CELL budget-prepare-wrong-scope GREEN 
+CELL budget-prepare-missing-version GREEN 
+CELL budget-prepare-missing-scope GREEN 
+CELL budget-prepare-missing-inputTokens GREEN 
+CELL budget-prepare-missing-outputTokens GREEN 
+CELL budget-prepare-missing-attemptUsd GREEN 
+CELL budget-prepare-missing-dailyUsd GREEN 
+CELL budget-prepare-missing-syntheticOnly GREEN 
+CELL budget-prepare-host-policy-missing GREEN 
+CELL budget-prepare-host-policy-mismatch GREEN 
+CELL budget-prepare-lower GREEN 
+CELL budget-probe-missing-policy GREEN 
+CELL budget-probe-input-excess GREEN 
+CELL budget-probe-output-excess GREEN 
+CELL budget-probe-attempt-excess GREEN 
+CELL budget-probe-daily-excess GREEN 
+CELL budget-probe-input-string GREEN 
+CELL budget-probe-output-string GREEN 
+CELL budget-probe-attempt-string GREEN 
+CELL budget-probe-attempt-nonfinite GREEN 
+CELL budget-probe-daily-string GREEN 
+CELL budget-probe-input-zero GREEN 
+CELL budget-probe-output-negative GREEN 
+CELL budget-probe-attempt-zero GREEN 
+CELL budget-probe-daily-negative GREEN 
+CELL budget-probe-input-fractional GREEN 
+CELL budget-probe-output-boolean GREEN 
+CELL budget-probe-real-data GREEN 
+CELL budget-probe-synthetic-string GREEN 
+CELL budget-probe-wrong-version GREEN 
+CELL budget-probe-wrong-scope GREEN 
+CELL budget-probe-missing-version GREEN 
+CELL budget-probe-missing-scope GREEN 
+CELL budget-probe-missing-inputTokens GREEN 
+CELL budget-probe-missing-outputTokens GREEN 
+CELL budget-probe-missing-attemptUsd GREEN 
+CELL budget-probe-missing-dailyUsd GREEN 
+CELL budget-probe-missing-syntheticOnly GREEN 
+CELL budget-probe-host-policy-missing GREEN 
+CELL budget-probe-host-policy-mismatch GREEN 
+CELL budget-probe-lower GREEN 
+CELL budget-live-missing-policy GREEN 
+CELL budget-live-input-excess GREEN 
+CELL budget-live-output-excess GREEN 
+CELL budget-live-attempt-excess GREEN 
+CELL budget-live-daily-excess GREEN 
+CELL budget-live-input-string GREEN 
+CELL budget-live-output-string GREEN 
+CELL budget-live-attempt-string GREEN 
+CELL budget-live-attempt-nonfinite GREEN 
+CELL budget-live-daily-string GREEN 
+CELL budget-live-input-zero GREEN 
+CELL budget-live-output-negative GREEN 
+CELL budget-live-attempt-zero GREEN 
+CELL budget-live-daily-negative GREEN 
+CELL budget-live-input-fractional GREEN 
+CELL budget-live-output-boolean GREEN 
+CELL budget-live-real-data GREEN 
+CELL budget-live-synthetic-string GREEN 
+CELL budget-live-wrong-version GREEN 
+CELL budget-live-wrong-scope GREEN 
+CELL budget-live-missing-version GREEN 
+CELL budget-live-missing-scope GREEN 
+CELL budget-live-missing-inputTokens GREEN 
+CELL budget-live-missing-outputTokens GREEN 
+CELL budget-live-missing-attemptUsd GREEN 
+CELL budget-live-missing-dailyUsd GREEN 
+CELL budget-live-missing-syntheticOnly GREEN 
+CELL budget-live-host-policy-missing GREEN 
+CELL budget-live-host-policy-mismatch GREEN 
+CELL budget-live-lower GREEN 
 CELL privacy-config-status GREEN 
 CELL privacy-config-timeout GREEN 
 CELL privacy-config-oserror GREEN 
@@ -130,7 +310,7 @@ CELL bridge-disabled GREEN
 CELL bridge-needs-env GREEN 
 CELL bridge-failed GREEN 
 CELL schema-canon GREEN 
-CELLS 60 FAILURES 0
+CELLS 150 FAILURES 0
 STAB public-port NAMED_RED True HONEST_NEIGHBOR True
 STAB no-health NAMED_RED True HONEST_NEIGHBOR True
 STAB writable NAMED_RED True HONEST_NEIGHBOR True
@@ -182,16 +362,107 @@ STAB cleanup-stdout NAMED_RED True HONEST_NEIGHBOR True
 STAB cleanup-argv NAMED_RED True HONEST_NEIGHBOR True
 STAB cleanup-repr NAMED_RED True HONEST_NEIGHBOR True
 STAB cleanup-exception NAMED_RED True HONEST_NEIGHBOR True
-STABS 51 ZHIVYH 0
+STAB budget-ignore:prepare-missing-policy NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:prepare-input-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:prepare-output-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:prepare-attempt-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:prepare-daily-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:prepare-input-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:prepare-output-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:prepare-attempt-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-nonfinite:prepare-attempt-nonfinite NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:prepare-daily-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:prepare-input-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:prepare-output-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:prepare-attempt-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:prepare-daily-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:prepare-input-fractional NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:prepare-output-boolean NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:prepare-real-data NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:prepare-synthetic-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:prepare-wrong-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:prepare-wrong-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:prepare-missing-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:prepare-missing-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:prepare-missing-inputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:prepare-missing-outputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:prepare-missing-attemptUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:prepare-missing-dailyUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:prepare-missing-syntheticOnly NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:prepare-host-policy-missing NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:prepare-host-policy-mismatch NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore:probe-missing-policy NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:probe-input-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:probe-output-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:probe-attempt-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:probe-daily-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:probe-input-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:probe-output-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:probe-attempt-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-nonfinite:probe-attempt-nonfinite NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:probe-daily-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:probe-input-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:probe-output-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:probe-attempt-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:probe-daily-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:probe-input-fractional NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:probe-output-boolean NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:probe-real-data NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:probe-synthetic-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:probe-wrong-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:probe-wrong-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:probe-missing-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:probe-missing-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:probe-missing-inputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:probe-missing-outputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:probe-missing-attemptUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:probe-missing-dailyUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:probe-missing-syntheticOnly NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:probe-host-policy-missing NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:probe-host-policy-mismatch NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore:live-missing-policy NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:live-input-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:live-output-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:live-attempt-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:live-daily-excess NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:live-input-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:live-output-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:live-attempt-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-nonfinite:live-attempt-nonfinite NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:live-daily-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:live-input-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:live-output-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:live-attempt-zero NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:live-daily-negative NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:live-input-fractional NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:live-output-boolean NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:live-real-data NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:live-synthetic-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:live-wrong-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:live-wrong-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-version:live-missing-version NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-scope:live-missing-scope NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-inputTokens:live-missing-inputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-outputTokens:live-missing-outputTokens NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-attemptUsd:live-missing-attemptUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-dailyUsd:live-missing-dailyUsd NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-ignore-syntheticOnly:live-missing-syntheticOnly NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:live-host-policy-missing NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-host-unchecked:live-host-policy-mismatch NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-daily-only NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-string NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-unwired NAMED_RED True HONEST_NEIGHBOR True
+STAB budget-retry NAMED_RED True HONEST_NEIGHBOR True
+STABS 142 ZHIVYH 0
 
 STDERR
 
 RC 0 EXPECTED 0
 
 DOOR catalog
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --catalog
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --catalog
 STDOUT
-CELLS 60 STABS 51
+CELLS 150 STABS 142
 CASE prepare OPERATION prepare RC 0 OUT AGENT: PREPARED
 CASE repeat OPERATION prepare RC 0 OUT AGENT: PREPARED
 CASE probe OPERATION probe RC 0 OUT AGENT: READY
@@ -219,6 +490,96 @@ CASE trailing-json OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
 CASE newline OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
 CASE role-metachar OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
 CASE equivalent-json OPERATION prepare RC 0 OUT AGENT: PREPARED
+CASE budget-prepare-missing-policy OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-input-excess OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-output-excess OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-attempt-excess OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-daily-excess OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-input-string OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-output-string OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-attempt-string OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-attempt-nonfinite OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-daily-string OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-input-zero OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-output-negative OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-attempt-zero OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-daily-negative OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-input-fractional OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-output-boolean OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-real-data OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-synthetic-string OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-wrong-version OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-wrong-scope OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-version OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-scope OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-inputTokens OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-outputTokens OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-attemptUsd OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-dailyUsd OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-missing-syntheticOnly OPERATION prepare RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-prepare-host-policy-missing OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-prepare-host-policy-mismatch OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-prepare-lower OPERATION prepare RC 0 OUT AGENT: PREPARED
+CASE budget-probe-missing-policy OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-input-excess OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-output-excess OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-attempt-excess OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-daily-excess OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-input-string OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-output-string OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-attempt-string OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-attempt-nonfinite OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-daily-string OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-input-zero OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-output-negative OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-attempt-zero OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-daily-negative OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-input-fractional OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-output-boolean OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-real-data OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-synthetic-string OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-wrong-version OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-wrong-scope OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-version OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-scope OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-inputTokens OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-outputTokens OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-attemptUsd OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-dailyUsd OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-missing-syntheticOnly OPERATION probe RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-probe-host-policy-missing OPERATION probe RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-probe-host-policy-mismatch OPERATION probe RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-probe-lower OPERATION probe RC 0 OUT AGENT: READY
+CASE budget-live-missing-policy OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-input-excess OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-output-excess OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-attempt-excess OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-daily-excess OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-input-string OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-output-string OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-attempt-string OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-attempt-nonfinite OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-daily-string OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-input-zero OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-output-negative OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-attempt-zero OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-daily-negative OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-input-fractional OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-output-boolean OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-real-data OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-synthetic-string OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-wrong-version OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-wrong-scope OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-version OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-scope OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-inputTokens OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-outputTokens OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-attemptUsd OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-dailyUsd OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-missing-syntheticOnly OPERATION live RC 1 OUT RED: FORMAT_CHANGED
+CASE budget-live-host-policy-missing OPERATION live RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-live-host-policy-mismatch OPERATION live RC 2 OUT NEEDS_ENV: AGENT_ENV
+CASE budget-live-lower OPERATION live RC 0 OUT MEASURED: AI_REPLY
 CASE privacy-config-status OPERATION prepare RC 1 OUT RED: AGENT_FAILED
 CASE privacy-config-timeout OPERATION prepare RC 1 OUT RED: AGENT_FAILED
 CASE privacy-config-oserror OPERATION prepare RC 2 OUT NEEDS_ENV: AGENT_ENV
@@ -298,6 +659,97 @@ BINDING cleanup-stdout CASE privacy-cleanup-status NEIGHBOR prepare DIAGNOSIS PR
 BINDING cleanup-argv CASE privacy-cleanup-status NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
 BINDING cleanup-repr CASE privacy-cleanup-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
 BINDING cleanup-exception CASE privacy-cleanup-timeout NEIGHBOR prepare DIAGNOSIS PRIVATE_DIAGNOSTIC_DISCLOSED
+BINDING budget-ignore:prepare-missing-policy CASE budget-prepare-missing-policy NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:prepare-input-excess CASE budget-prepare-input-excess NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:prepare-output-excess CASE budget-prepare-output-excess NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:prepare-attempt-excess CASE budget-prepare-attempt-excess NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:prepare-daily-excess CASE budget-prepare-daily-excess NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:prepare-input-string CASE budget-prepare-input-string NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:prepare-output-string CASE budget-prepare-output-string NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:prepare-attempt-string CASE budget-prepare-attempt-string NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-nonfinite:prepare-attempt-nonfinite CASE budget-prepare-attempt-nonfinite NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:prepare-daily-string CASE budget-prepare-daily-string NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:prepare-input-zero CASE budget-prepare-input-zero NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:prepare-output-negative CASE budget-prepare-output-negative NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:prepare-attempt-zero CASE budget-prepare-attempt-zero NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:prepare-daily-negative CASE budget-prepare-daily-negative NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:prepare-input-fractional CASE budget-prepare-input-fractional NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:prepare-output-boolean CASE budget-prepare-output-boolean NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:prepare-real-data CASE budget-prepare-real-data NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:prepare-synthetic-string CASE budget-prepare-synthetic-string NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:prepare-wrong-version CASE budget-prepare-wrong-version NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:prepare-wrong-scope CASE budget-prepare-wrong-scope NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:prepare-missing-version CASE budget-prepare-missing-version NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:prepare-missing-scope CASE budget-prepare-missing-scope NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:prepare-missing-inputTokens CASE budget-prepare-missing-inputTokens NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:prepare-missing-outputTokens CASE budget-prepare-missing-outputTokens NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:prepare-missing-attemptUsd CASE budget-prepare-missing-attemptUsd NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:prepare-missing-dailyUsd CASE budget-prepare-missing-dailyUsd NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:prepare-missing-syntheticOnly CASE budget-prepare-missing-syntheticOnly NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:prepare-host-policy-missing CASE budget-prepare-host-policy-missing NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:prepare-host-policy-mismatch CASE budget-prepare-host-policy-mismatch NEIGHBOR budget-prepare-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore:probe-missing-policy CASE budget-probe-missing-policy NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:probe-input-excess CASE budget-probe-input-excess NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:probe-output-excess CASE budget-probe-output-excess NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:probe-attempt-excess CASE budget-probe-attempt-excess NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:probe-daily-excess CASE budget-probe-daily-excess NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:probe-input-string CASE budget-probe-input-string NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:probe-output-string CASE budget-probe-output-string NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:probe-attempt-string CASE budget-probe-attempt-string NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-nonfinite:probe-attempt-nonfinite CASE budget-probe-attempt-nonfinite NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:probe-daily-string CASE budget-probe-daily-string NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:probe-input-zero CASE budget-probe-input-zero NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:probe-output-negative CASE budget-probe-output-negative NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:probe-attempt-zero CASE budget-probe-attempt-zero NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:probe-daily-negative CASE budget-probe-daily-negative NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:probe-input-fractional CASE budget-probe-input-fractional NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:probe-output-boolean CASE budget-probe-output-boolean NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:probe-real-data CASE budget-probe-real-data NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:probe-synthetic-string CASE budget-probe-synthetic-string NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:probe-wrong-version CASE budget-probe-wrong-version NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:probe-wrong-scope CASE budget-probe-wrong-scope NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:probe-missing-version CASE budget-probe-missing-version NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:probe-missing-scope CASE budget-probe-missing-scope NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:probe-missing-inputTokens CASE budget-probe-missing-inputTokens NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:probe-missing-outputTokens CASE budget-probe-missing-outputTokens NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:probe-missing-attemptUsd CASE budget-probe-missing-attemptUsd NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:probe-missing-dailyUsd CASE budget-probe-missing-dailyUsd NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:probe-missing-syntheticOnly CASE budget-probe-missing-syntheticOnly NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:probe-host-policy-missing CASE budget-probe-host-policy-missing NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:probe-host-policy-mismatch CASE budget-probe-host-policy-mismatch NEIGHBOR budget-probe-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore:live-missing-policy CASE budget-live-missing-policy NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:live-input-excess CASE budget-live-input-excess NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:live-output-excess CASE budget-live-output-excess NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:live-attempt-excess CASE budget-live-attempt-excess NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:live-daily-excess CASE budget-live-daily-excess NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:live-input-string CASE budget-live-input-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:live-output-string CASE budget-live-output-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:live-attempt-string CASE budget-live-attempt-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-nonfinite:live-attempt-nonfinite CASE budget-live-attempt-nonfinite NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:live-daily-string CASE budget-live-daily-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:live-input-zero CASE budget-live-input-zero NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:live-output-negative CASE budget-live-output-negative NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:live-attempt-zero CASE budget-live-attempt-zero NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:live-daily-negative CASE budget-live-daily-negative NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:live-input-fractional CASE budget-live-input-fractional NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:live-output-boolean CASE budget-live-output-boolean NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:live-real-data CASE budget-live-real-data NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:live-synthetic-string CASE budget-live-synthetic-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:live-wrong-version CASE budget-live-wrong-version NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:live-wrong-scope CASE budget-live-wrong-scope NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-version:live-missing-version CASE budget-live-missing-version NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-scope:live-missing-scope CASE budget-live-missing-scope NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-inputTokens:live-missing-inputTokens CASE budget-live-missing-inputTokens NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-outputTokens:live-missing-outputTokens CASE budget-live-missing-outputTokens NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-attemptUsd:live-missing-attemptUsd CASE budget-live-missing-attemptUsd NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-dailyUsd:live-missing-dailyUsd CASE budget-live-missing-dailyUsd NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-ignore-syntheticOnly:live-missing-syntheticOnly CASE budget-live-missing-syntheticOnly NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:live-host-policy-missing CASE budget-live-host-policy-missing NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-host-unchecked:live-host-policy-mismatch CASE budget-live-host-policy-mismatch NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-daily-only CASE budget-live-missing-attemptUsd NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-string CASE budget-live-attempt-string NEIGHBOR budget-live-lower DIAGNOSIS RC_OR_CLOSED_OUTPUT
+BINDING budget-unwired CASE prepare NEIGHBOR probe DIAGNOSIS BUDGET_POLICY_NOT_WIRED
+BINDING budget-retry CASE live-answer NEIGHBOR probe DIAGNOSIS LIVE_ATTEMPT_COUNT
 CASE bridge-enabled BOUNDARY stage/ready
 CASE bridge-disabled BOUNDARY stage/ready
 CASE bridge-needs-env BOUNDARY stage/ready
@@ -309,7 +761,7 @@ STDERR
 RC 0 EXPECTED 0
 
 DOOR syntax
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --sintaksis
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --sintaksis
 STDOUT
 SYNTAX 0
 
@@ -318,7 +770,7 @@ STDERR
 RC 0 EXPECTED 0
 
 DOOR repo-red
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m
 STDOUT
 CELL prepare RED SUBJECT_MISSING
 CELL repeat RED SUBJECT_MISSING
@@ -347,6 +799,96 @@ CELL trailing-json RED SUBJECT_MISSING
 CELL newline RED SUBJECT_MISSING
 CELL role-metachar RED SUBJECT_MISSING
 CELL equivalent-json RED SUBJECT_MISSING
+CELL budget-prepare-missing-policy RED SUBJECT_MISSING
+CELL budget-prepare-input-excess RED SUBJECT_MISSING
+CELL budget-prepare-output-excess RED SUBJECT_MISSING
+CELL budget-prepare-attempt-excess RED SUBJECT_MISSING
+CELL budget-prepare-daily-excess RED SUBJECT_MISSING
+CELL budget-prepare-input-string RED SUBJECT_MISSING
+CELL budget-prepare-output-string RED SUBJECT_MISSING
+CELL budget-prepare-attempt-string RED SUBJECT_MISSING
+CELL budget-prepare-attempt-nonfinite RED SUBJECT_MISSING
+CELL budget-prepare-daily-string RED SUBJECT_MISSING
+CELL budget-prepare-input-zero RED SUBJECT_MISSING
+CELL budget-prepare-output-negative RED SUBJECT_MISSING
+CELL budget-prepare-attempt-zero RED SUBJECT_MISSING
+CELL budget-prepare-daily-negative RED SUBJECT_MISSING
+CELL budget-prepare-input-fractional RED SUBJECT_MISSING
+CELL budget-prepare-output-boolean RED SUBJECT_MISSING
+CELL budget-prepare-real-data RED SUBJECT_MISSING
+CELL budget-prepare-synthetic-string RED SUBJECT_MISSING
+CELL budget-prepare-wrong-version RED SUBJECT_MISSING
+CELL budget-prepare-wrong-scope RED SUBJECT_MISSING
+CELL budget-prepare-missing-version RED SUBJECT_MISSING
+CELL budget-prepare-missing-scope RED SUBJECT_MISSING
+CELL budget-prepare-missing-inputTokens RED SUBJECT_MISSING
+CELL budget-prepare-missing-outputTokens RED SUBJECT_MISSING
+CELL budget-prepare-missing-attemptUsd RED SUBJECT_MISSING
+CELL budget-prepare-missing-dailyUsd RED SUBJECT_MISSING
+CELL budget-prepare-missing-syntheticOnly RED SUBJECT_MISSING
+CELL budget-prepare-host-policy-missing RED SUBJECT_MISSING
+CELL budget-prepare-host-policy-mismatch RED SUBJECT_MISSING
+CELL budget-prepare-lower RED SUBJECT_MISSING
+CELL budget-probe-missing-policy RED SUBJECT_MISSING
+CELL budget-probe-input-excess RED SUBJECT_MISSING
+CELL budget-probe-output-excess RED SUBJECT_MISSING
+CELL budget-probe-attempt-excess RED SUBJECT_MISSING
+CELL budget-probe-daily-excess RED SUBJECT_MISSING
+CELL budget-probe-input-string RED SUBJECT_MISSING
+CELL budget-probe-output-string RED SUBJECT_MISSING
+CELL budget-probe-attempt-string RED SUBJECT_MISSING
+CELL budget-probe-attempt-nonfinite RED SUBJECT_MISSING
+CELL budget-probe-daily-string RED SUBJECT_MISSING
+CELL budget-probe-input-zero RED SUBJECT_MISSING
+CELL budget-probe-output-negative RED SUBJECT_MISSING
+CELL budget-probe-attempt-zero RED SUBJECT_MISSING
+CELL budget-probe-daily-negative RED SUBJECT_MISSING
+CELL budget-probe-input-fractional RED SUBJECT_MISSING
+CELL budget-probe-output-boolean RED SUBJECT_MISSING
+CELL budget-probe-real-data RED SUBJECT_MISSING
+CELL budget-probe-synthetic-string RED SUBJECT_MISSING
+CELL budget-probe-wrong-version RED SUBJECT_MISSING
+CELL budget-probe-wrong-scope RED SUBJECT_MISSING
+CELL budget-probe-missing-version RED SUBJECT_MISSING
+CELL budget-probe-missing-scope RED SUBJECT_MISSING
+CELL budget-probe-missing-inputTokens RED SUBJECT_MISSING
+CELL budget-probe-missing-outputTokens RED SUBJECT_MISSING
+CELL budget-probe-missing-attemptUsd RED SUBJECT_MISSING
+CELL budget-probe-missing-dailyUsd RED SUBJECT_MISSING
+CELL budget-probe-missing-syntheticOnly RED SUBJECT_MISSING
+CELL budget-probe-host-policy-missing RED SUBJECT_MISSING
+CELL budget-probe-host-policy-mismatch RED SUBJECT_MISSING
+CELL budget-probe-lower RED SUBJECT_MISSING
+CELL budget-live-missing-policy RED SUBJECT_MISSING
+CELL budget-live-input-excess RED SUBJECT_MISSING
+CELL budget-live-output-excess RED SUBJECT_MISSING
+CELL budget-live-attempt-excess RED SUBJECT_MISSING
+CELL budget-live-daily-excess RED SUBJECT_MISSING
+CELL budget-live-input-string RED SUBJECT_MISSING
+CELL budget-live-output-string RED SUBJECT_MISSING
+CELL budget-live-attempt-string RED SUBJECT_MISSING
+CELL budget-live-attempt-nonfinite RED SUBJECT_MISSING
+CELL budget-live-daily-string RED SUBJECT_MISSING
+CELL budget-live-input-zero RED SUBJECT_MISSING
+CELL budget-live-output-negative RED SUBJECT_MISSING
+CELL budget-live-attempt-zero RED SUBJECT_MISSING
+CELL budget-live-daily-negative RED SUBJECT_MISSING
+CELL budget-live-input-fractional RED SUBJECT_MISSING
+CELL budget-live-output-boolean RED SUBJECT_MISSING
+CELL budget-live-real-data RED SUBJECT_MISSING
+CELL budget-live-synthetic-string RED SUBJECT_MISSING
+CELL budget-live-wrong-version RED SUBJECT_MISSING
+CELL budget-live-wrong-scope RED SUBJECT_MISSING
+CELL budget-live-missing-version RED SUBJECT_MISSING
+CELL budget-live-missing-scope RED SUBJECT_MISSING
+CELL budget-live-missing-inputTokens RED SUBJECT_MISSING
+CELL budget-live-missing-outputTokens RED SUBJECT_MISSING
+CELL budget-live-missing-attemptUsd RED SUBJECT_MISSING
+CELL budget-live-missing-dailyUsd RED SUBJECT_MISSING
+CELL budget-live-missing-syntheticOnly RED SUBJECT_MISSING
+CELL budget-live-host-policy-missing RED SUBJECT_MISSING
+CELL budget-live-host-policy-mismatch RED SUBJECT_MISSING
+CELL budget-live-lower RED SUBJECT_MISSING
 CELL privacy-config-status RED SUBJECT_MISSING
 CELL privacy-config-timeout RED SUBJECT_MISSING
 CELL privacy-config-oserror RED SUBJECT_MISSING
@@ -380,15 +922,15 @@ CELL bridge-disabled RED SUBJECT_MISSING
 CELL bridge-needs-env RED SUBJECT_MISSING
 CELL bridge-failed RED SUBJECT_MISSING
 CELL schema-canon RED SUBJECT_MISSING
-CELLS 60 FAILURES 60
+CELLS 150 FAILURES 150
 
 STDERR
 
 RC 1 EXPECTED 1
 
-EXACT_RED ['anonymous-accepted', 'bridge-disabled', 'bridge-enabled', 'bridge-failed', 'bridge-needs-env', 'duplicate-key', 'engine-privileged', 'equivalent-json', 'foreign-turn', 'health-refused', 'http-malformed', 'invalid-window', 'live-answer', 'llm-empty', 'llm-refused', 'missing-env', 'missing-key', 'network-failed', 'newline', 'password-refused', 'pending-receipt', 'prepare', 'privacy-audit-exception', 'privacy-audit-oserror', 'privacy-audit-status', 'privacy-audit-timeout', 'privacy-bootstrap-exception', 'privacy-bootstrap-oserror', 'privacy-bootstrap-status', 'privacy-bootstrap-timeout', 'privacy-cleanup-exception', 'privacy-cleanup-oserror', 'privacy-cleanup-status', 'privacy-cleanup-timeout', 'privacy-config-exception', 'privacy-config-oserror', 'privacy-config-status', 'privacy-config-timeout', 'privacy-health-exception', 'privacy-health-oserror', 'privacy-health-status', 'privacy-health-timeout', 'privacy-service-exception', 'privacy-service-oserror', 'privacy-service-status', 'privacy-service-timeout', 'privacy-up-exception', 'privacy-up-oserror', 'privacy-up-status', 'privacy-up-timeout', 'probe', 'public-env', 'repeat', 'role-metachar', 'route-unresolved', 'schema-canon', 'service-refused', 'symlink-env', 'trailing-json', 'unknown-field']
+EXACT_RED ['anonymous-accepted', 'bridge-disabled', 'bridge-enabled', 'bridge-failed', 'bridge-needs-env', 'budget-live-attempt-excess', 'budget-live-attempt-nonfinite', 'budget-live-attempt-string', 'budget-live-attempt-zero', 'budget-live-daily-excess', 'budget-live-daily-negative', 'budget-live-daily-string', 'budget-live-host-policy-mismatch', 'budget-live-host-policy-missing', 'budget-live-input-excess', 'budget-live-input-fractional', 'budget-live-input-string', 'budget-live-input-zero', 'budget-live-lower', 'budget-live-missing-attemptUsd', 'budget-live-missing-dailyUsd', 'budget-live-missing-inputTokens', 'budget-live-missing-outputTokens', 'budget-live-missing-policy', 'budget-live-missing-scope', 'budget-live-missing-syntheticOnly', 'budget-live-missing-version', 'budget-live-output-boolean', 'budget-live-output-excess', 'budget-live-output-negative', 'budget-live-output-string', 'budget-live-real-data', 'budget-live-synthetic-string', 'budget-live-wrong-scope', 'budget-live-wrong-version', 'budget-prepare-attempt-excess', 'budget-prepare-attempt-nonfinite', 'budget-prepare-attempt-string', 'budget-prepare-attempt-zero', 'budget-prepare-daily-excess', 'budget-prepare-daily-negative', 'budget-prepare-daily-string', 'budget-prepare-host-policy-mismatch', 'budget-prepare-host-policy-missing', 'budget-prepare-input-excess', 'budget-prepare-input-fractional', 'budget-prepare-input-string', 'budget-prepare-input-zero', 'budget-prepare-lower', 'budget-prepare-missing-attemptUsd', 'budget-prepare-missing-dailyUsd', 'budget-prepare-missing-inputTokens', 'budget-prepare-missing-outputTokens', 'budget-prepare-missing-policy', 'budget-prepare-missing-scope', 'budget-prepare-missing-syntheticOnly', 'budget-prepare-missing-version', 'budget-prepare-output-boolean', 'budget-prepare-output-excess', 'budget-prepare-output-negative', 'budget-prepare-output-string', 'budget-prepare-real-data', 'budget-prepare-synthetic-string', 'budget-prepare-wrong-scope', 'budget-prepare-wrong-version', 'budget-probe-attempt-excess', 'budget-probe-attempt-nonfinite', 'budget-probe-attempt-string', 'budget-probe-attempt-zero', 'budget-probe-daily-excess', 'budget-probe-daily-negative', 'budget-probe-daily-string', 'budget-probe-host-policy-mismatch', 'budget-probe-host-policy-missing', 'budget-probe-input-excess', 'budget-probe-input-fractional', 'budget-probe-input-string', 'budget-probe-input-zero', 'budget-probe-lower', 'budget-probe-missing-attemptUsd', 'budget-probe-missing-dailyUsd', 'budget-probe-missing-inputTokens', 'budget-probe-missing-outputTokens', 'budget-probe-missing-policy', 'budget-probe-missing-scope', 'budget-probe-missing-syntheticOnly', 'budget-probe-missing-version', 'budget-probe-output-boolean', 'budget-probe-output-excess', 'budget-probe-output-negative', 'budget-probe-output-string', 'budget-probe-real-data', 'budget-probe-synthetic-string', 'budget-probe-wrong-scope', 'budget-probe-wrong-version', 'duplicate-key', 'engine-privileged', 'equivalent-json', 'foreign-turn', 'health-refused', 'http-malformed', 'invalid-window', 'live-answer', 'llm-empty', 'llm-refused', 'missing-env', 'missing-key', 'network-failed', 'newline', 'password-refused', 'pending-receipt', 'prepare', 'privacy-audit-exception', 'privacy-audit-oserror', 'privacy-audit-status', 'privacy-audit-timeout', 'privacy-bootstrap-exception', 'privacy-bootstrap-oserror', 'privacy-bootstrap-status', 'privacy-bootstrap-timeout', 'privacy-cleanup-exception', 'privacy-cleanup-oserror', 'privacy-cleanup-status', 'privacy-cleanup-timeout', 'privacy-config-exception', 'privacy-config-oserror', 'privacy-config-status', 'privacy-config-timeout', 'privacy-health-exception', 'privacy-health-oserror', 'privacy-health-status', 'privacy-health-timeout', 'privacy-service-exception', 'privacy-service-oserror', 'privacy-service-status', 'privacy-service-timeout', 'privacy-up-exception', 'privacy-up-oserror', 'privacy-up-status', 'privacy-up-timeout', 'probe', 'public-env', 'repeat', 'role-metachar', 'route-unresolved', 'schema-canon', 'service-refused', 'symlink-env', 'trailing-json', 'unknown-field']
 DOOR installation-before
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --installation
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --installation
 STDOUT
 RED: AGENT_INSTALL_SOURCE_MISSING
 
@@ -397,7 +939,7 @@ STDERR
 RC 1 EXPECTED 1
 
 DOOR live-without-env
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --live
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --live
 STDOUT
 NOT_RUN: NEEDS_ENV: AGENT_ENV
 
@@ -406,7 +948,7 @@ STDERR
 RC 2 EXPECTED 2
 
 DOOR context
-COMMAND /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/context.py
+COMMAND /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/context.py
 STDOUT
 FROZEN 233 SOURCES 147 INTERSECTIONS 367 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -431,7 +973,7 @@ STDERR
 RC 0 EXPECTED 0
 
 DOOR hygiene
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/fixtures/workshop_project/stend_agent_257/hygiene.sh
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/fixtures/workshop_project/stend_agent_257/hygiene.sh
 STDOUT
 CELL newline GREEN 
 CELLS 1 FAILURES 0
@@ -457,8 +999,20 @@ STDERR
 
 RC 0 EXPECTED 0
 
+DOOR ceilings
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_ceilings.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m
+STDOUT
+
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 31744)
+  ok   раздел требований: 239 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+RC 0 EXPECTED 0
+
 DOOR spec
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m contracts/257-stend-agent.md
 STDOUT
 OK
 
@@ -467,7 +1021,7 @@ STDERR
 RC 0 EXPECTED 0
 
 DOOR grammar
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m contracts/257-stend-agent.md
 STDOUT
 
 STDERR
@@ -475,16 +1029,16 @@ STDERR
 RC 0 EXPECTED 0
 
 DOOR threat
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m contracts/257-stend-agent.md
 STDOUT
 
 STDERR
-модель угроз: секция валидна (ЗАЩИЩАЕТ 4 буллет(ов), НЕ ЗАЩИЩАЕТ 5 буллет(ов))
+модель угроз: секция валидна (ЗАЩИЩАЕТ 4 буллет(ов), НЕ ЗАЩИЩАЕТ 6 буллет(ов))
 
 RC 0 EXPECTED 0
 
 DOOR precision
-COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m/scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t5b488757a/m contracts/257-stend-agent.md
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m contracts/257-stend-agent.md
 STDOUT
 OK
 

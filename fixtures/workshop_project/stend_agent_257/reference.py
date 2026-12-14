@@ -22,6 +22,10 @@ HERE = Path(__file__).resolve().parent
 DEFECT = None
 DEFECT_AT = None
 
+def reject_constant(_):
+    raise ValueError('JSON_CONSTANT')
+
+
 
 class Refusal(Exception):
     def __init__(self, reason, rc=1):
@@ -99,7 +103,8 @@ def prepare(c):
     env_files = [str(token_path), str(engine), c['llmEnvFile']]
     overlay = {'services': {
         'agent': {'image': h['image'], 'command': h['command'], 'restart': 'no',
-                  'env_file': env_files, 'environment': {'AGENT_CONFIG_FILE': '/run/agent/profile.json'},
+                  'env_file': env_files, 'environment': {'AGENT_CONFIG_FILE': '/run/agent/profile.json',
+                      'AGENT_STAND_LLM_POLICY_JSON': json.dumps(c.get('llmPolicy', {}))},
                   'volumes': [c['profileFile'] + ':/run/agent/profile.json:ro'],
                   'healthcheck': {'test': ['CMD', *h['healthCommand']], 'interval': '5s', 'timeout': '5s', 'retries': 12},
                   'depends_on': {'api': {'condition': 'service_healthy'},
@@ -115,6 +120,8 @@ def prepare(c):
         overlay['services']['agent'].pop('healthcheck')
     if DEFECT == 'writable':
         overlay['services']['agent']['volumes'] = [c['profileFile'] + ':/run/agent/profile.json']
+    if DEFECT == 'budget-unwired':
+        overlay['services']['agent']['environment'].pop('AGENT_STAND_LLM_POLICY_JSON')
     if DEFECT == 'root-role':
         private(engine, h['engineEnvName'] + '=postgres://postgres:private@pg:5432/stand\n')
     private(folder / 'compose.agent.yml', yaml.safe_dump(overlay))
@@ -194,6 +201,10 @@ def live(c):
     receipt, _ = http(c, '/v1/harness/conversations/' + cid + '/turns',
         {'channel': 'TEXT', 'client_turn_id': client, 'generation': conversation['generation'], 'text': message},
         {**auth, 'If-Match': response_headers['ETag'], 'X-Command-Id': turn_command, 'Idempotency-Key': turn_command})
+    if DEFECT == 'budget-retry':
+        http(c, '/v1/harness/conversations/' + cid + '/turns',
+             {'channel': 'TEXT', 'client_turn_id': client, 'generation': conversation['generation'], 'text': message},
+             {**auth, 'If-Match': response_headers['ETag'], 'X-Command-Id': turn_command, 'Idempotency-Key': turn_command})
     if DEFECT == 'receipt-green':
         return
     deadline = time.monotonic() + c['timeoutSeconds']
@@ -220,8 +231,25 @@ def main(argv=None):
     parser.add_argument('--config', required=True)
     args = parser.parse_args(argv)
     try:
-        c = json.loads(Path(args.config).read_text(), object_pairs_hook=strict_pairs)
+        c = json.loads(Path(args.config).read_text(), object_pairs_hook=strict_pairs,
+                       parse_constant=None if DEFECT == 'budget-nonfinite' else reject_constant)
         schema = json.loads((HERE / 'profile.schema.json').read_text())
+        policy_schema = schema['properties']['llmPolicy']
+        if DEFECT == 'budget-ignore':
+            schema['required'].remove('llmPolicy')
+            schema['properties']['llmPolicy'] = {}
+        elif DEFECT == 'budget-daily-only':
+            policy_schema['required'] = ['dailyUsd']
+            for field in policy_schema['properties']:
+                if field != 'dailyUsd':
+                    policy_schema['properties'][field] = {}
+        elif DEFECT == 'budget-string':
+            for field in ('attemptUsd', 'dailyUsd'):
+                policy_schema['properties'][field]['type'] = ['number', 'string']
+        elif DEFECT and DEFECT.startswith('budget-ignore-'):
+            field = DEFECT.removeprefix('budget-ignore-')
+            policy_schema['properties'][field] = {}
+            policy_schema['required'].remove(field)
         jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(c)
         for key in ('llmEnvFile', 'migrationEnvFile', 'passwordFile', 'profileFile'):
             path = Path(c[key])
@@ -230,6 +258,9 @@ def main(argv=None):
         if c['project'].startswith('stand-f0') or c['keyExpiresAtMs'] <= c['keyNotBeforeMs']:
             raise Refusal('FORMAT_CHANGED')
         if c['host']['routeMode'] == 'native-prefix' and c['host']['modelEndpoint'] != c['providerEndpoint']:
+            raise Refusal('NEEDS_ENV', 2)
+        host_profile = json.loads(Path(c['profileFile']).read_text(), object_pairs_hook=strict_pairs)
+        if DEFECT != 'budget-host-unchecked' and host_profile.get('standLlmPolicy', {}) != c.get('llmPolicy', {}):
             raise Refusal('NEEDS_ENV', 2)
         {'prepare': prepare, 'probe': probe, 'live': live}[args.operation](c)
         print({'prepare': 'AGENT: PREPARED', 'probe': 'AGENT: READY', 'live': 'MEASURED: AI_REPLY'}[args.operation])

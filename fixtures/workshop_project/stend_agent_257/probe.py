@@ -10,7 +10,7 @@ import tempfile
 
 import jsonschema
 
-from cases import CASES, check, load
+from cases import BUDGET_VARIANTS, CASES, check, load
 import installation
 import live
 import bridge
@@ -43,6 +43,23 @@ for stage in ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanu
     for defect, fault in (('stderr', 'status'), ('stdout', 'status'), ('argv', 'status'),
                           ('repr', 'timeout'), ('exception', 'timeout')):
         STABS[stage + '-' + defect] = ('privacy-' + stage + '-' + fault, 'prepare', 'PRIVATE_DIAGNOSTIC_DISCLOSED')
+for operation in ('prepare', 'probe', 'live'):
+    neighbor = 'budget-' + operation + '-lower'
+    for label, change in BUDGET_VARIANTS.items():
+        defect = 'budget-ignore' if change is None else 'budget-ignore-' + change[0]
+        if label == 'attempt-nonfinite':
+            defect = 'budget-nonfinite'
+        STABS[defect + ':' + operation + '-' + label] = (
+            'budget-' + operation + '-' + label, neighbor, 'RC_OR_CLOSED_OUTPUT')
+    for label in ('host-policy-missing', 'host-policy-mismatch'):
+        STABS['budget-host-unchecked:' + operation + '-' + label] = (
+            'budget-' + operation + '-' + label, neighbor, 'RC_OR_CLOSED_OUTPUT')
+STABS.update({
+    'budget-daily-only': ('budget-live-missing-attemptUsd', 'budget-live-lower', 'RC_OR_CLOSED_OUTPUT'),
+    'budget-string': ('budget-live-attempt-string', 'budget-live-lower', 'RC_OR_CLOSED_OUTPUT'),
+    'budget-unwired': ('prepare', 'probe', 'BUDGET_POLICY_NOT_WIRED'),
+    'budget-retry': ('live-answer', 'probe', 'LIVE_ATTEMPT_COUNT'),
+})
 
 
 def run_cells(path, chosen=None):
@@ -79,7 +96,7 @@ def stabs():
         module = load(HERE / 'reference.py')
         stages = ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanup')
         targeted = name.startswith(tuple(stage + '-' for stage in stages))
-        module.DEFECT = name.split('-', 1)[1] if targeted else name
+        module.DEFECT = name.split('-', 1)[1] if targeted else name.split(':', 1)[0]
         module.DEFECT_AT = name.split('-', 1)[0] if targeted else None
         red = check(module, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
         green = check(module, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))

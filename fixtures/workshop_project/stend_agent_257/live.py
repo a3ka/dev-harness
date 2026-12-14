@@ -9,6 +9,7 @@ import urllib.request
 from urllib.parse import urlparse
 from unittest.mock import patch
 
+import jsonschema
 from cases import Response, load
 
 
@@ -19,13 +20,18 @@ def run(repo, config):
     entry = Path(repo) / 'ops/server/stend/agent/stend_agent.py'
     try:
         c = json.loads(Path(config).read_text())
+        schema = json.loads((Path(__file__).parent / 'profile.schema.json').read_text())
+        jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(c)
+        host_profile = json.loads(Path(c['profileFile']).read_text())
+        if host_profile.get('standLlmPolicy') != c['llmPolicy']:
+            raise ValueError()
         if not entry.is_file() or not c.get('project', '').startswith('stend-'):
             raise ValueError()
         for field in ('llmEnvFile', 'passwordFile', 'profileFile', 'migrationEnvFile'):
             p = Path(c[field])
             if not p.is_file() or p.is_symlink() or p.stat().st_mode & 0o777 != 0o600:
                 raise ValueError()
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, jsonschema.ValidationError):
         print('NOT_RUN: NEEDS_ENV: AGENT_ENV')
         return 2
     original_http, original_process = urllib.request.urlopen, subprocess.run
@@ -72,6 +78,9 @@ def run(repo, config):
                if method == 'POST' and urlparse(url).path.endswith('/turns')]
     valid &= len(creates) == 1 and len(submits) == 1
     matched = False
+    if submits:
+        text = submits[0][1].get('text', '')
+        valid &= isinstance(text, str) and text.startswith('Synthetic stand check ')
     if valid:
         _, conversation = creates[0]
         _, submitted, receipt = submits[0]

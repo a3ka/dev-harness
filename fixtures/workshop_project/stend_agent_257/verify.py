@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 from probe import ALL_CASES, STABS
+from cases import BUDGET_VARIANTS, CASES
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -22,14 +23,45 @@ COMMANDS = [
     ('live-without-env', [*B, '--live'], 2),
     ('context', [sys.executable, '-B', str(HERE / 'context.py')], 0),
     ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
+    ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh'), str(ROOT)], 0),
     ('spec', ['bash', str(ROOT / 'scripts/check_spec_ready.sh'), str(ROOT), CONTRACT], 0),
     ('grammar', ['bash', str(ROOT / 'scripts/check_provodka.sh'), '--grammar', str(ROOT), CONTRACT], 0),
     ('threat', ['bash', str(ROOT / 'scripts/check_threat_model.sh'), str(ROOT), CONTRACT], 0),
     ('precision', ['bash', str(ROOT / 'scripts/check_precision_gate.sh'), str(ROOT), CONTRACT], 0),
 ]
+def sheet():
+    """Keep the accepted class map; regenerate the delta from the executable catalog."""
+    path = HERE / 'SDACHA.md'
+    base = path.read_text().split('\n## Дельта R-1017\n', 1)[0].rstrip()
+    budget_cells = [name for name in CASES if name.startswith('budget-')]
+    budget_stabs = [name for name in STABS if name.startswith('budget-')]
+    path.write_text(base + '\n\n## Дельта R-1017\n\n'
+        'Сгенерировано verify.py --sheet из cases.py/probe.py, не ручной перечень.\n\n'
+        f'Всего клеток: {len(ALL_CASES)}; стабов: {len(STABS)}. '
+        f'Добавлено бюджетных клеток: {len(budget_cells)}; стабов: {len(budget_stabs)}. '
+        f'Неконформных вариантов политики: {len(BUDGET_VARIANTS)}, каждый на prepare/probe/live. '
+        'Полные имена, rc и адресные привязки — --catalog и evidence.txt.\n\n'
+        'Поля llmPolicy: version, scope, inputTokens, outputTokens, attemptUsd, dailyUsd, syntheticOnly. '
+        'Честный верхний сосед 8192/512/0.01/2 и нижний 4096/256/0.005/1; '
+        'standLlmPolicy профиля и AGENT_STAND_LLM_POLICY_JSON Compose совпадают с входом. '
+        'Отказы до любого процесса/HTTP; live наблюдает одну отправку синтетического turn, не ledger OpenRouter. '
+        'Внешний host резервирует не более $0.01 на попытку; оператор/консультант подтверждает '
+        'жёсткий суточный лимит $2 scope STEND-CHAT/version 1 и по возможности лимит ключа. '
+        'Без этих предпосылок live/enable запрещён. Приватность прежних клеток не ослаблена.\n\n'
+        'Дверь потолков включена в verify.py. Раздел незаполненных требований имеет только строки списка, '
+        'без пустой строки после заголовка; раздел последний, следующего заголовка нет.\n\n'
+        'Рефлексия дельты для main без номера журнала: принятая авторская пачка не включала '
+        'check_ceilings в scoped evidence; грамматика последнего раздела оказалась непроверенной. '
+        'Закрыто добавлением штатной двери в verify.py, не изменением её грамматики.\n')
+    print('SHEET_CELLS', len(ALL_CASES), 'BUDGET_CELLS', len(budget_cells),
+          'STABS', len(STABS), 'BUDGET_STABS', len(budget_stabs))
+    return 0
+
 
 
 def main():
+    if sys.argv[1:] == ['--sheet']:
+        return sheet()
     sdacha = sys.argv[1:] == ['--sdacha']
     if sys.argv[1:] and not sdacha:
         raise SystemExit('usage: verify.py [--sdacha]')
