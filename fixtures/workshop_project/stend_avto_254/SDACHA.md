@@ -1,6 +1,6 @@
 # СДАЧА 254 v3 — целевая приёмка после исправления И12/И10
 
-Контракт frozen/contracts/254/3 и production не меняются. Адресная дельта — adversary bb111b9439a4dee1a6a25164f6646282572e19e3 на OBJECT 15267fbaff45acc55757e3420490723488849240: проверка значения канала и повтор посева после cooldown/recreate. Дверь verify.py требует целевую зелень после реализации; ожидаемый красный текущего production не выдаётся за accept. Live с config и enable этой пачкой не исполняются.
+Контракт frozen/contracts/254/3 и production этой пачкой не меняются. Адресная дельта — adversary bb111b9439a4dee1a6a25164f6646282572e19e3 на OBJECT 15267fbaff45acc55757e3420490723488849240: проверка значения канала и повтор посева после cooldown/recreate. Production исправлен implementer в c0f30cd81e3e649f3d73f2043d67f107c63be464; evidence*.txt перегенерированы штатными командами на этом состоянии. Дверь verify.py требует все production-клетки зелёными. Live с config и enable этой пачкой не исполняются.
 
 ## Двери
 
@@ -8,7 +8,7 @@
 
 ## Карта классов
 
-- К-01 · чисто · вход: verify.py проверяет rc scoped-команд, LiveWithoutEnv rc2 с точным stdout и точное множество красных production-клеток; evidence.txt содержит сырой stdout/stderr/rc · - · -
+- К-01 · чисто · вход: verify.py проверяет rc scoped-команд, LiveWithoutEnv rc2 с точным stdout и пустое множество красных production-клеток; evidence.txt содержит сырой stdout/stderr/rc · - · -
 - К-02 · чисто · вход: только R-0973/И8 и R-0979/И9–И12; слова владельца/freeze не вставляются; F01 и именованный tunnel — внешние предпосылки · - · -
 - К-03 · чисто · вход: контракт §Существующее, 109/235/254, прежние runner/adapter/installation и COPY-канон; сохранена обязательная дверь LiveWithoutEnv v2 · - · -
 - К-04 · чисто · вход: зоны прежние; три CI-пересечения с 235 сохранены; context.py судит контекст · - · -
@@ -55,13 +55,13 @@
 
 Штатный генератор сырого evidence.txt: `python3 -B fixtures/workshop_project/stend_avto_254/verify.py`; gate/evidence-sdacha.txt: та же команда с `--sdacha`. Оба требуют целевое состояние ПОСЛЕ production-исправления: B --repo . rc0, все клетки GREEN, FAILURES 0; --stabs ZHIVYH 0; --model/--catalog/--sintaksis/context.py и остальные scoped-двери rc0; LiveWithoutEnv rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT. verify.py проверяет точный итог и пустое множество RED.
 
-ДО исправления на 15267fbaf ожидаемо красны --repo ., отдельные дефект-различающие runtime-клетки, verify.py и check_sdacha --run; их ожидания НЕ заменяются на успех. Честные соседи и уже работающие негативные контроли (empty/missing keys, неподтверждённая учётка) должны оставаться зелёными. Фактические stdout/stderr/rc — в регенерированных evidence*.txt; отсутствие настоящего --live с config не означает измеренный успех.
+Текущая приёмка на c0f30cd81: --repo . rc0 `CELLS 78 FAILURES 0`; --model/--stabs/--catalog/--sintaksis/--installation/context.py, verify.py и check_sdacha --run — rc0. Все email-channel-* и robot-seed-repeat-* GREEN, включая честных соседей и negative-контроли. Фактические stdout/stderr/rc — в регенерированных evidence*.txt; отсутствие настоящего --live с config не означает измеренный успех.
 
-Измерено на неизменённом production 15267fbaf: --model rc0 `CELLS 78 FAILURES 0`; --stabs rc0 `STABS 44 ZHIVYH 0`, `AUTH_STABS 5 ZHIVYH 0`; --catalog/--sintaksis/context.py rc0. Общий --repo rc1 `CELLS 78 FAILURES 7`. Адресные --case с rc1: email-channel-synthetic, email-channel-case, email-channel-space, email-channel-duplicate, email-channel-comment, email-channel-quoted-synthetic, robot-seed-repeat-cooldown. Остальные новые клетки rc0, включая честных соседей и negative-контроли.
+Историческое свидетельство различимости ДО исправления, а не текущий результат: на production 15267fbaff45acc55757e3420490723488849240 прежний доклад architect (пачка 5f1b415e8) фиксирует --model rc0 `CELLS 78 FAILURES 0`; --stabs rc0 `STABS 44 ZHIVYH 0`, `AUTH_STABS 5 ZHIVYH 0`; --catalog/--sintaksis/context.py rc0. Общий --repo . rc1 `CELLS 78 FAILURES 7`. Адресные --repo . --case с rc1: email-channel-synthetic, email-channel-case, email-channel-space, email-channel-duplicate, email-channel-comment, email-channel-quoted-synthetic, robot-seed-repeat-cooldown. Остальные новые клетки rc0, включая честных соседей и negative-контроли. Исходный вердикт: `refs/remotes/origin/wip/254/adversary:verdicts/adversary/contracts-254-impl-v3-vyzov1.md`; прежний лист с измерениями: `5f1b415e8:fixtures/workshop_project/stend_avto_254/SDACHA.md`.
 
-Две формы RED: для перечисленных email-клеток `PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT`; для повтора `SEED_CONFIRMED_REPEAT_FAILED,SEED_REPEAT_SIGNIN_NOT_REACHED`. verify.py rc1 (`AUTHOR_CHECK_FAILURES 11`: общий rc/множество/сводка/нехватка GREEN плюс адресные rc); check_sdacha --run rc1 именно по verify.py, не по формату листа. evidence*.txt получены штатным генератором, не отредактированы вручную.
+Исторические формы RED на 15267fbaf: для перечисленных email-клеток `PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT`; для повтора `SEED_CONFIRMED_REPEAT_FAILED,SEED_REPEAT_SIGNIN_NOT_REACHED`. Тогда verify.py rc1 (`AUTHOR_CHECK_FAILURES 11`: общий rc/множество/сводка/нехватка GREEN плюс адресные rc); check_sdacha --run rc1 именно по verify.py, не по формату листа. Нынешние evidence*.txt заменяют те дореализационные свидетельства результатом после исправления и получены штатным генератором, не отредактированы вручную.
 
-Implementer: check_email_env проверяет последние эффективные значения dotenv, непустоту всех пяти ключей и точное значение канала provider; отсутствующее/пустое/иное значение — NeedsEnv, через main rc2 NEEDS_ENV до stage. Кавычки/комментарии и внешние пробелы разбираются без изменения внутренних пробелов/регистра; env_file затем environment должны давать provider, а повтор подтверждённой учётки с send429 без sink должен достигать публичного sign-in и восстанавливать provider; неподтверждённая учётка остаётся LOGIN_FAILED.
+Исправление implementer c0f30cd81: check_email_env проверяет последние эффективные значения dotenv, непустоту всех пяти ключей и точное значение канала provider; отсутствующее/пустое/иное значение — NeedsEnv, через main rc2 NEEDS_ENV до stage. Кавычки/комментарии и внешние пробелы разбираются без изменения внутренних пробелов/регистра; env_file затем environment дают provider, а повтор подтверждённой учётки с send429 без sink достигает публичного sign-in и восстанавливает provider; неподтверждённая учётка остаётся LOGIN_FAILED.
 
 ## Живой шов
 
