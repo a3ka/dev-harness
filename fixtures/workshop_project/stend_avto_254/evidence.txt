@@ -1,4 +1,4 @@
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -183,7 +183,7 @@ CELLS 111 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -619,7 +619,7 @@ AUTH_STABS 19 ZHIVYH 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --catalog
 STDOUT:
 CASE skip
 CASE back
@@ -849,21 +849,21 @@ PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NEIGHBOUR 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --sintaksis
 STDOUT:
 SYNTAX 0
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --live
 STDOUT:
 UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT
 
 STDERR:
 
 RC: 2
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --installation
 STDOUT:
 CELL installed-executables GREEN
 CELL installed-deploy-environment GREEN
@@ -935,7 +935,7 @@ INSTALL_FILES 18 CELLS 5 FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/context.py
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/context.py
 STDOUT:
 FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0
 DONE_OWNER frozen/contracts/038/2 implementer 7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3 9b1507ac800fab9c63d9c796601540f122d5cb09
@@ -956,7 +956,7 @@ DONE_OWNER frozen/contracts/248/2 implementer 03b6e3ef792b2e1c517ea6156e5525ac10
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1173,7 +1173,7 @@ STDERR:
 кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case promote-preview-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1215,7 +1215,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1257,7 +1257,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-preview-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case post-promote-preview-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1299,7 +1299,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-checkpoint-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case post-promote-checkpoint-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1341,7 +1341,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case post-promote-attempt-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case post-promote-attempt-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1383,7 +1383,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case candidate-slot-collision
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case candidate-slot-collision
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1425,7 +1425,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case station-ports-mismatch
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case station-ports-mismatch
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1467,7 +1467,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-executables
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case installed-executables
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1509,7 +1509,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-deploy-environment
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case installed-deploy-environment
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1551,7 +1551,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-canonical
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case installed-source-canonical
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1613,7 +1613,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-owner-only
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case installed-source-owner-only
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1675,7 +1675,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case installed-source-other-only
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case installed-source-other-only
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1737,7 +1737,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1779,7 +1779,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-synthetic
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-synthetic
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1821,7 +1821,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1863,7 +1863,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-case
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-case
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1905,7 +1905,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-space
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-space
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1947,7 +1947,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-duplicate
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-duplicate
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -1989,7 +1989,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-comment
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-comment
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2031,7 +2031,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-quoted-synthetic
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-quoted-synthetic
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2073,7 +2073,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-quoted-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-quoted-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2115,7 +2115,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-spaced-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-spaced-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2157,7 +2157,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-last-provider
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-last-provider
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2199,7 +2199,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-channel-missing-keys
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-channel-missing-keys
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2241,7 +2241,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-repeat-cooldown
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-seed-repeat-cooldown
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2283,7 +2283,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-repeat-unconfirmed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-seed-repeat-unconfirmed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2325,7 +2325,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-fresh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-seed-fresh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2367,7 +2367,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-seed-send-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-seed-send-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2409,7 +2409,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-unset-braced
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-unset-braced
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2451,7 +2451,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-unset-bare
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-unset-bare
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2493,7 +2493,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-cli-missing
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-cli-missing
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2535,7 +2535,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-cli-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-cli-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2577,7 +2577,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-invalid-json
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-invalid-json
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2619,7 +2619,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-invalid-shape
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-invalid-shape
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2661,7 +2661,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2703,7 +2703,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-missing-key
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-missing-key
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2745,7 +2745,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-resolved
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-resolved
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2787,7 +2787,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-envfile-chain
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-envfile-chain
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2829,7 +2829,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-quoted
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-literal-quoted
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2871,7 +2871,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-escaped
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-literal-escaped
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2913,7 +2913,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-literal-dollar
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-literal-dollar
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2955,7 +2955,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-sender-dollar
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-sender-dollar
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -2997,7 +2997,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-bom
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-bom
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3039,7 +3039,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-private-capture
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-private-capture
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3081,7 +3081,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-auth-email-channel-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-auth-email-channel-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3123,7 +3123,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-auth-email-channel-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-auth-email-channel-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3165,7 +3165,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-api-key-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-api-key-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3207,7 +3207,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-api-key-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-api-key-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3249,7 +3249,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-email-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-sender-email-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3291,7 +3291,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-email-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-sender-email-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3333,7 +3333,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-name-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-sender-name-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3375,7 +3375,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-sender-name-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-sender-name-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3417,7 +3417,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-reply-to-empty
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-reply-to-empty
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3459,7 +3459,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case email-compose-brevo-reply-to-nonstring
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case email-compose-brevo-reply-to-nonstring
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3501,7 +3501,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-needs-env
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-needs-env
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3543,7 +3543,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-phase-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-phase-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3585,7 +3585,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-unexpected
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-unexpected
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3627,7 +3627,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-success-restore-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-success-restore-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3669,7 +3669,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-needs-env-restore-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-needs-env-restore-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3711,7 +3711,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-phase-restore-failed
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-phase-restore-failed
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3753,7 +3753,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m --case robot-cleanup-partial-switch
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m --case robot-cleanup-partial-switch
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -3795,7 +3795,7 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/regressions.py /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/regressions.py /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m
 STDOUT:
 PRODUCTION_STAB adapter-no-slot-check CASE published-slot-collision HONEST_CONTROL True NAMED_RED True HONEST_NEIGHBOR True ERRORS PUBLISHED_SLOT_COLLISION_ACCEPTED,COMPOSE_BEFORE_SLOT_REFUSAL NEIGHBOR_ERRORS 
 
@@ -3805,7 +3805,7 @@ STDERR:
 кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_ceilings.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/scripts/check_ceilings.sh
 STDOUT:
 
 STDERR:
@@ -3815,7 +3815,7 @@ STDERR:
 потолки в порядке
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/image_closure.py --selftest
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/image_closure.py --selftest
 STDOUT:
 IMAGE_CELL mounted GREEN 
 IMAGE_CELL copied-neighbour GREEN 
@@ -3828,7 +3828,7 @@ IMAGE_CLOSURE_FAILURES 0
 STDERR:
 
 RC: 0
-$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest
+$ /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest
 STDOUT:
 ENV_CONTROL env-migrations GREEN True 
 ENV_CONTROL env-bootstrap GREEN True 
@@ -3873,7 +3873,7 @@ ENVIRONMENT_FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/fixtures/workshop_project/stend_avto_254/hygiene.sh
 STDOUT:
 LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
 LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
@@ -4100,23 +4100,23 @@ CELLS 1 FAILURES 0
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m contracts/254-stend-avto.md
 STDOUT:
 OK
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
 
 RC: 0
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tee9da6b15/m contracts/254-stend-avto.md
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m/scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t56dc5564f/m contracts/254-stend-avto.md
 STDOUT:
 
 STDERR:
-модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 5 буллет(ов))
 
 RC: 0

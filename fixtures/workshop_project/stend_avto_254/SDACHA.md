@@ -1,15 +1,22 @@
-# СДАЧА 254 v3 — измерение после ремонта по Arbiter254c
+# СДАЧА 254 v4 — отдельная конечная граница И10 (R-1000)
 
-Контракт frozen/contracts/254/3 (4dcfaeaf1) не меняется. Production-ремонт implementer на 1db31c7668e45ab44ed38233d0ea196e3ae49886 закрывает И12 каноническим Compose config и И10 cleanup с сохранением первичного исключения. Эта пачка меняет только лист и штатно сгенерированные evidence семьи; полное измерение после ремонта — evidence.txt/evidence-sdacha.txt, независимый канон — evidence-compose-canon.txt. Историческая краснота до ремонта сохранена в evidence-arbitration-red.txt; evidence-independent.txt сохраняет прежний независимый контроль. Это не accept/done: live с config, enable и новое принятие риска не выполняются.
+v4 согласует И10, приёмку и отдельный остаток К-16 seed со словом владельца R-1000; прежняя граница И3 не расширяется. Переиспользуются production-ремонт implementer на 1db31c7668e45ab44ed38233d0ea196e3ae49886 и существующие клетки/стабы, новых нет. Полное измерение кандидата — штатные evidence.txt/evidence-sdacha.txt; независимый канон — evidence-compose-canon.txt. Историческая краснота до ремонта сохранена в evidence-arbitration-red.txt; evidence-independent.txt сохраняет прежний независимый контроль. Это не accept/done/freeze/enable; live с config не выполняется.
 
 ## Двери
 
 - Author-scoped-doors · fixtures/workshop_project/stend_avto_254/verify.py · 0 · 0
+- И10 primary NeedsEnv и возврат provider · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-needs-env · 0 · 0
+- И10 primary PhaseFailed и возврат provider · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-phase-failed · 0 · 0
+- И10 произвольное исключение и cleanup · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-unexpected · 0 · 0
+- И10 частично успешное переключение · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-partial-switch · 0 · 0
+- И10 отказ restore после успешного seed без browser · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-success-restore-failed · 0 · 0
+- И10 primary NeedsEnv и закрытый secondary · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-needs-env-restore-failed · 0 · 0
+- И10 primary PhaseFailed и закрытый secondary · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-phase-restore-failed · 0 · 0
 
 ## Карта классов
 
 - К-01 · чисто · вход: verify.py проверяет rc scoped-команд, LiveWithoutEnv rc2 с точным stdout и пустое множество красных production-клеток; evidence.txt содержит сырой stdout/stderr/rc · - · -
-- К-02 · чисто · вход: только R-0973/И8 и R-0979/И9–И12; слова владельца/freeze не вставляются; F01 и именованный tunnel — внешние предпосылки · - · -
+- К-02 · чисто · вход: R-0973/И8, R-0979/И9–И12 и R-1000/отдельная конечная граница И10; F01 и именованный tunnel — внешние предпосылки; v4 требует нового суда/freeze, не наследует accept · - · -
 - К-03 · чисто · вход: контракт §Существующее, 109/235/254, прежние runner/adapter/installation и COPY-канон; сохранена обязательная дверь LiveWithoutEnv v2 · - · -
 - К-04 · чисто · вход: зоны прежние; три CI-пересечения с 235 сохранены; context.py судит контекст · - · -
 - К-05 · чисто · вход: promotion_failure_test.cjs исполняет настоящий measure/main с синтетическим IO и различает HOME_FAILED/MEASURED/NEEDS_ENV; внешние эффекты только live с config · - · -
@@ -23,7 +30,7 @@
 - К-13 · чисто · вход: email-compose-private-capture проверяет отсутствие config-секрета в файлах кандидата/argv/выводе; ошибки CLI и восстановления не раскрывают закрытую диагностику; argv живого браузера остаётся границей доказательства · - · -
 - К-14 · чисто · вход: quoted/commented/spaced/last provider и литеральный доллар; env_file mapping и явный эквивалентный project-directory зелены; реальный Compose отдельно проверяет cwd, цепочку env_file и приоритет environment · - · -
 - К-15 · чисто · вход: --catalog считает клетки/мутации из кода; IMAGE_STABS/ENVIRONMENT_STABS отдельно, как live-оракул · - · -
-- К-16 · чисто · вход: finally-область начинается до возможного synthetic-эффекта; первичная причина/тип/traceback сохраняются при двойном отказе; граница отказа самого provider restore НЕ принята, ожидает решения владельца · - · -
+- К-16 · чисто · вход: finally-область начинается до возможного synthetic-эффекта; первичная причина/тип/rc/traceback сохраняются при двойном отказе; отдельная граница К-16 seed принята R-1000, обязательны попытка возврата, закрытая вторичная диагностика, запрет browser/promote и операторское восстановление до повторного допуска · - · -
 - К-17 · н/п · вход: host compose вне продуктовой модели; код бэка/моба не меняется · - · -
 
 ## Дельта
@@ -35,7 +42,7 @@
 - К-07 · клетка · fixtures/workshop_project/stend_avto_254/promotion_test.cjs · 0 · 0
 - К-08 · клетка · fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest · 0 · 0
 - К-10 · канон/инструмент · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
-- К-16 · снятие · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
+- К-16 · граница · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
 
 ## Демаркация и измерение
 
@@ -53,7 +60,7 @@
 
 Прежняя статическая демаркация сохранена: YAML mapping environment, short/long read-only mount и env_file mapping; build/compose_values/candidate_environment на командном шве, seed AST показывает только достижимые литералы/лексический порядок, probe под Node vm не настоящий браузер. И8 сверяет Dockerfile/.dockerignore побайтно с image_context снимка Complior-back f7bd0cc8f17da8575f76fd929dc9cda433986d02; неизвестный COPY/Compose-формат даёт NOT_IMPLEMENTED rc2. TRUSTED_PROXIES — наличие, не принадлежность адресу Caddy; checkout ACL, живой seed/браузер/письмо/туннель требуют live.
 
-Способы закрытия: И12 — канон/инструмент вместо второго dotenv-интерпретатора; И10 — снятие узкого catch и маскировки primary через cleanup. Адресные клетки проверяют эти обязанности, не вводят новый auth-путь и не ослабляют frozen.
+Способы закрытия: И12 — канон/инструмент вместо второго dotenv-интерпретатора; И10 — снятие узкого catch и маскировки primary через cleanup, отдельная конечная граница отказа самого restore — R-1000/v4. Карта «обязательство → клетка → rc» задана исполняемыми строками И10 в разделе «Двери»: попытка возврата после каждого исключения/частичного эффекта, первичный тип/rc/traceback, закрытый secondary и отсутствие browser. Запрет promote после отказа также сохраняется в прежних фазовых клетках полной --repo батареи. Клетки не доказывают операторское восстановление: его свидетельство до повторного допуска требует reviewer/оператор live.
 
 ## Команды автора
 
@@ -111,7 +118,7 @@ promotion_failure_test.cjs выполняет настоящий measure/main п
 
 ## Остатки доказательства — Arbiter254c §3
 
-Эти строки учитывают границы проверки, не создают новых исключений frozen. Принятая граница И3 не расширяется на И10.
+Эти строки учитывают границы проверки; исключение И3 остаётся прежним. Отдельная конечная граница И10 принята R-1000 и отражена в v4, а не выведена из прежнего К-16 публикации.
 
 UTF-8 BOM: устаревший остаток Node-предполёта снят после перехода production на Compose; email-compose-bom GREEN в полном --repo измерении и каноническом Compose-контроле.
 
@@ -129,11 +136,13 @@ UTF-8 BOM: устаревший остаток Node-предполёта сня�
 
 НЕ ЗАЩИЩАЕТ: К-12 приватных deploy URL в прежней границе арбитража, не новый обход публичного И7; ловец=reviewer/live; здесь не переиспытывался.
 
-НЕ ЗАЩИЩАЕТ (ожидает решения владельца; НЕ ПРИНЯТО): автоматический возврат рабочего provider, если после состоявшегося/частичного synthetic отказал seed и затем действительно исполненная попытка provider restore тоже отказала. К-16 seed не покрыт прежней границей И3; ловец=reviewer/оператор live, решение — владелец через orchestrator. Клетки всё равно требуют попытку cleanup, первичную причину, закрытую вторичную диагностику и отсутствие browser/promote. Frozen И10 этой записью не сужается.
+НЕ ЗАЩИЩАЕТ: автоматический возврат рабочего provider-канала после отказа seed, если исполняемая попытка восстановления сама отказала; кандидат не допускается к browser/promote, сохраняется первичный отказ и закрыто отмечается отказ восстановления, требуется операторское восстановление до повторного допуска; К-16 (seed); ловец=reviewer и оператор обязательной live-приёмки.
 
 ## Рефлексия процесса
 
 Для общего NABLIUDENIA_ARCHITECT.md на main (без А-номера/коммита журнала в wip): стандартный парсер не является каноном чужой семантики — Node util.parseEnv дал ложную зелень для Compose ${VAR}/$VAR; finally без проверки приоритета исключений способен заменить первичную причину. Источник=Adversary254y/2 и Arbiter254c на 99bb3dacb, цена=исправительная пачка 254, класс=конструкция приёмки. Закрыто внешними литеральными ожиданиями, адресным сравнением с настоящим Compose и наблюдением identity/traceback/rc primary при cleanup; production-ремонт измерен на 1db31c766. Независимый repair-суд остаётся обязанностью orchestrator.
 
 Системный TMPDIR вне /home/harness сохраняет изоляцию installation-прогонов. Production-after evidence получен полным прогоном настоящего production, не искусственной зеленью модели; доремонтный evidence хранится отдельно и не перезаписывается зелёным запуском --arbitration-red. Остаток процесса: генератор полного evidence не снимает историческое «до» автоматически — повтор привязан к commit-снимку выше. Общий журнал здесь не меняется: его запись возможна только на main.
+
+Рефлексия v4 для переноса orchestrator в общий журнал main: новая граница отказа внешней компенсации должна быть согласована одновременно в инварианте, rc-критерии и остатке; одной пометки листа недостаточно. Источник=Arbiter254c §2/§5 и R-1000, класс=конструкция контракта, цена=отдельная v4. Закрыто узкой согласованной правкой И10 с переиспользованием существующих клеток; журнал main из wip не менялся.
 
