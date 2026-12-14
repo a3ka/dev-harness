@@ -47,6 +47,14 @@ SEED_OVERRIDE = 'compose.seed.yml'
 # И12: ключи приватного файла почты оператора (рабочий канал provider).
 EMAIL_ENV_KEYS = ('AUTH_EMAIL_CHANNEL', 'BREVO_API_KEY', 'BREVO_SENDER_EMAIL',
                   'BREVO_SENDER_NAME', 'BREVO_REPLY_TO')
+# И12: разбор приватного файла почты — стандартным парсером Node
+# (util.parseEnv), тем же, что читает compose env_file: последнее значение
+# ключа побеждает, кавычки и комментарии сохраняют семантику значения.
+# Файл приходит в stdin — значения в argv/вывод не попадают.
+DOTENV_READER = ("const {parseEnv} = require('node:util');"
+                 "const {readFileSync} = require('node:fs');"
+                 "process.stdout.write("
+                 "JSON.stringify(parseEnv(readFileSync(0, 'utf8'))));")
 # Слоты портов кандидата: слот выводится из пары SHA, диапазоны — свои,
 # порты станции (файл параметров оператора) в них не попадают. Пространство
 # слотов — 20000 на диапазон: разные пары SHA МОГУТ делить один слот. Захват
@@ -356,12 +364,39 @@ def check_prerequisites(deploy):
     check_tunnel(deploy)
 
 
+def read_dotenv(data):
+    """Эффективные значения dotenv — стандартным парсером Node (util.parseEnv).
+
+    Последнее значение ключа побеждает (как у compose env_file), кавычки и
+    комментарии сохраняют семантику значения: `provider` и ` provider` — разные
+    значения, `"provider"` — provider. Файл приходит байтами в stdin, разбор —
+    в UTF-8 без зависимости от локали станции. Разбор не удался — NEEDS_ENV:
+    эффективное значение канала неизвестно, а «выполненное обязательство» не
+    выдаётся.
+    """
+    try:
+        result = subprocess.run(['node', '-e', DOTENV_READER], input=data,
+                                capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise NeedsEnv('нет стандартного разбора dotenv (node)') from error
+    if result.returncode:
+        raise NeedsEnv('файл почты не разбирается')
+    try:
+        values = json.loads(result.stdout.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError) as error:
+        raise NeedsEnv('файл почты не разбирается') from error
+    return values if isinstance(values, dict) else {}
+
+
 def check_email_env(deploy):
     """И12: приватный файл почты оператора — второй env_file кандидата.
 
     Файл обязан быть приватным (0600) и содержать ключи рабочего канала
     provider; значения в дерево/argv/вывод не попадают — compose получает
-    только путь. Отсутствие файла или ключей — NEEDS_ENV: измерять нечем.
+    только путь. Проверяются ПОСЛЕДНИЕ эффективные значения файла (как их
+    понимает стандартный разбор dotenv): все пять ключей непустые и канал
+    ровно `provider`. Отсутствие файла, ключей или иное значение канала —
+    NEEDS_ENV: измерять нечем, а «выполненное обязательство» не выдаётся.
     """
     path = deploy.get('emailEnvFile', '')
     if not path:
@@ -373,20 +408,15 @@ def check_email_env(deploy):
     if mode & 0o077:
         raise NeedsEnv('файл почты доступен не только владельцу')
     try:
-        lines = Path(path).read_text().splitlines()
+        data = Path(path).read_bytes()
     except OSError as error:
         raise NeedsEnv('файл почты не читается') from error
-    keys = set()
-    for line in lines:
-        text = line.strip()
-        if not text or text.startswith('#') or '=' not in text:
-            continue
-        name, value = text.split('=', 1)
-        if value.strip():
-            keys.add(name.strip())
-    missing = [name for name in EMAIL_ENV_KEYS if name not in keys]
+    values = read_dotenv(data)
+    missing = [name for name in EMAIL_ENV_KEYS if not values.get(name)]
     if missing:
         raise NeedsEnv('в файле почты нет ключей канала provider')
+    if values['AUTH_EMAIL_CHANNEL'] != 'provider':
+        raise NeedsEnv('в файле почты канал почты не provider')
 
 
 def check_tunnel(deploy):
@@ -539,7 +569,9 @@ def seed_robot(deploy, config, target):
     sign-up → send-verification-email → verify-email.
 
     Код берётся из синтетического sink ВНУТРИ контейнера и только на время
-    посева; рабочий provider-канал восстанавливается и при отказе. Пароль —
+    посева; рабочий provider-канал восстанавливается и при отказе. Повтор на
+    той же БД: код уже выдан (cooldown выдачи), а sink прежнего контейнера
+    стёрт пересозданием — подтверждение доказывает публичный вход. Пароль —
     только из secretFile (0600). Никаких вставок sessions, никакой mocked auth
     и никакой новой auth-ветви: только публичные маршруты продукта.
     """
@@ -557,17 +589,24 @@ def seed_robot(deploy, config, target):
         if status != 200:
             raise PhaseFailed('LOGIN_FAILED')
         # Повтор на той же БД упирается в cooldown выдачи кода: код уже выдан,
-        # он лежит в sink — это не отказ посева.
+        # он лежал в sink СТАРОГО контейнера, который пересоздание api стёрло —
+        # читать его нельзя, и это не отказ посева. Доказывает подтверждение
+        # публичный вход: уже подтверждённая учётка входит (И10: повтор на
+        # той же БД идемпотентен), неподтверждённая — отказ.
         status, _ = public_auth(origin, '/api/auth/send-verification-email',
                                  {'email': email})
-        if status not in (200, 429):
-            raise PhaseFailed('LOGIN_FAILED')
-        code = sink_code(values, email)
-        if not code:
-            raise PhaseFailed('LOGIN_FAILED')
-        status, _ = public_auth(origin, '/api/auth/verify-email',
-                                 {'email': email, 'code': code})
-        if status != 200 and not confirmed_by_signin(origin, email, password):
+        if status == 429:
+            if not confirmed_by_signin(origin, email, password):
+                raise PhaseFailed('LOGIN_FAILED')
+        elif status == 200:
+            code = sink_code(values, email)
+            if not code:
+                raise PhaseFailed('LOGIN_FAILED')
+            status, _ = public_auth(origin, '/api/auth/verify-email',
+                                     {'email': email, 'code': code})
+            if status != 200 and not confirmed_by_signin(origin, email, password):
+                raise PhaseFailed('LOGIN_FAILED')
+        else:
             raise PhaseFailed('LOGIN_FAILED')
     except PhaseFailed as error:
         failure = error.reason
