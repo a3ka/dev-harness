@@ -1,0 +1,181 @@
+{
+  "base": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+  "inputs": [
+    {
+      "commit": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+      "path": "scripts/check_architecture_contract.sh",
+      "blob": "80ec902bc61e0bfd5d47fb472351f42e9e52f8c8",
+      "sha256": "fa5415f956de06d2e8d3bf010c57e6ad4ab46f1a304a5c96c4a6889f179c9cea"
+    },
+    {
+      "commit": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+      "path": "scripts/profile_resolver.sh",
+      "blob": "ab94c9ba304d86a75dff7c2a21e887fdc2521548",
+      "sha256": "8c33891e004181e8c4c0bc307de96dc84b25a0faa99187bb0278d7c6913cb93d"
+    },
+    {
+      "commit": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+      "path": "contracts/187-arhitektura-v-processe.md",
+      "blob": "d621dc77bde98917f58bde19663161ac06d2fd93",
+      "sha256": "82b08d6db0540ea2bb61020e30910849ac398fb0f160222964b13c449e4ccd77"
+    },
+    {
+      "commit": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+      "path": "contracts/226-arch-door-profile-key.md",
+      "blob": "d26e196ad0ed0fddeda62fc0e6b118577f62a758",
+      "sha256": "a9a7a4eeebcda863fe8f8a862174c48ed10729085ea42735d7cb738a73232191"
+    },
+    {
+      "commit": "c0fdb4b2d6b9b837282af245bc41fd1188aefa57",
+      "path": "contracts/252-architecture-actors.md",
+      "blob": "86e21c4c93896203444346f3abb439a46ce14470",
+      "sha256": "1edf5c56b7a8b082dcdf58434eab180c0e4f420c50bae841c8412db8933f9c34"
+    }
+  ],
+  "cells": {
+    "pinned": [
+      0,
+      ""
+    ],
+    "renamed-values": [
+      0,
+      ""
+    ],
+    "candidate-channel": [
+      0,
+      ""
+    ],
+    "head-differs": [
+      0,
+      ""
+    ],
+    "future-refs": [
+      0,
+      ""
+    ],
+    "clone-lock": [
+      0,
+      ""
+    ],
+    "legacy": [
+      0,
+      ""
+    ],
+    "empty-channel": [
+      1,
+      "ARCH_CHECK"
+    ],
+    "source-hash": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ],
+    "source-unmerged": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ],
+    "source-malformed": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ],
+    "digest-mismatch": [
+      1,
+      "ARCH_CHECK"
+    ],
+    "check-fail": [
+      1,
+      "ARCH_CHECK"
+    ],
+    "check-unavailable": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ],
+    "gate-not-pass": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ],
+    "tool-input": [
+      2,
+      "ARCH_NOT_EVALUATED"
+    ]
+  },
+  "links": {
+    "omit-trust": [
+      "pinned",
+      "legacy"
+    ],
+    "candidate-trust": [
+      "candidate-channel",
+      "legacy"
+    ],
+    "donor-head": [
+      "head-differs",
+      "legacy"
+    ],
+    "empty-trust": [
+      "pinned",
+      "legacy"
+    ],
+    "ignore-channel-failure": [
+      "source-hash",
+      "pinned"
+    ],
+    "self-digest": [
+      "digest-mismatch",
+      "pinned"
+    ],
+    "skip-check": [
+      "check-fail",
+      "pinned"
+    ],
+    "collapse-rc2": [
+      "check-unavailable",
+      "pinned"
+    ],
+    "gate-ignored": [
+      "gate-not-pass",
+      "pinned"
+    ],
+    "always-trust": [
+      "legacy",
+      "pinned"
+    ]
+  },
+  "pin": [
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "tooling/checks/cli.js",
+      "blob": "76daf9e2fffbea33fec118a4fbbf233322b30acf",
+      "sha256": "d8a285224e6b9a4f90624f35323f054ee3bbcfa8047dbf2cde9213f61fa650d0"
+    },
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "tooling/checks/approval-channel.js",
+      "blob": "76bc9a722bcd1e0c303d857b95e2f786168252ec",
+      "sha256": "ff2d895d7edd65a731a2b9fc1a07e4eda5a7ed3a9fd0ed48365236418ea32ced"
+    },
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "tooling/checks/approvals.js",
+      "blob": "de203da9fb15f8712d69cf747e8d9c8610c78450",
+      "sha256": "1583214b6fb4e13f472e5a7998734c4a1a182992631df1be4f1e95434c7ee42e"
+    },
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "tooling/checks/test/approval-channel.test.js",
+      "blob": "41d74d45ceb6232f9acfb49ed513d2fb8e4df186",
+      "sha256": "d0cedf32e22a5e76269fa39b9c3cce8fde1dae68fa83782f6db8599fe605f016"
+    },
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "governance/decisions/approval-trust-source.json",
+      "blob": "20d0888d5cac08948fcd16170ea90ff7a77bf2a0",
+      "sha256": "84790e783882d841b5bb044b9e70bf04106937aeb8f57eac2e7f7c8758450776"
+    },
+    {
+      "commit": "0609cecf3417a7b66cdc3d4597e5ab56271a40ca",
+      "path": "package.json",
+      "blob": "896f2aa0ed619a1c720068f2993bd467775fc9d7",
+      "sha256": "c2408e51237dbf4cefdb0d32afb60c4b1fcd04f703aed24f5782955cf8c0d0af"
+    }
+  ]
+}
