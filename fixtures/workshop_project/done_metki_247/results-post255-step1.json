@@ -1,0 +1,53 @@
+[
+  {
+    "family": "247",
+    "name": "repo",
+    "command": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m"
+    ],
+    "rc": 0
+  },
+  {
+    "family": "247",
+    "name": "model",
+    "command": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh",
+      "--model"
+    ],
+    "rc": 0
+  },
+  {
+    "family": "247",
+    "name": "stabs",
+    "command": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh",
+      "--stabs"
+    ],
+    "rc": 0
+  },
+  {
+    "family": "247",
+    "name": "catalog",
+    "command": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh",
+      "--catalog"
+    ],
+    "rc": 0
+  },
+  {
+    "family": "247",
+    "name": "sintaksis",
+    "command": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/fixtures/workshop_project/done_metki_247/red_done_metki_247.sh",
+      "--sintaksis"
+    ],
+    "rc": 0
+  }
+]

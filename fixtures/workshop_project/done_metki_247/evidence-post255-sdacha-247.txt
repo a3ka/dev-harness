@@ -1,0 +1,5 @@
+PRESERVATION CASES 24/24 LINKS 10/10 EFFECT_ORACLE_UNCHANGED OLD_CARRIERS_UNCHANGED
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta988206fe/m contracts/247-done-nechislovye-metki-vyzova.md --run
+СДАЧА: лист зелёный (двери=8 карта=17/17 дельта=2)
+
+RC 0

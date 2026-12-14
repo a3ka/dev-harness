@@ -46,6 +46,8 @@ CASES = (
     'prefix-blob-review', 'call-mismatch-review', 'plain-marker-review',
     'other-path-record-review', 'other-subject-record-review', 'no-origin-review',
     'numeric-review', 'numeric-adversary', 'hotfix-kept-adversary',
+    'numeric-schema-review', 'numeric-extra-field-review',
+    'numeric-no-carrier-review', 'numeric-map-review',
 )
 
 
@@ -189,6 +191,21 @@ def make_world(work, case):
         registry, worktree_record = plain_registry(), registry_with([record(review_blob, '3')])
     elif case == 'subject-registry-review':
         subject_record = True
+    elif case in ('numeric-schema-review', 'numeric-extra-field-review',
+                  'numeric-no-carrier-review', 'numeric-map-review'):
+        # A disjoint numeric record must not poison a valid nonnumeric hit.
+        # Malformed neighbors must invalidate the entire published registry.
+        numeric = record('a' * 40, '3')
+        numeric.update(kind='numeric-conflict',
+                       carrier='verdicts/adversary/contracts-778-impl-3.md',
+                       role='adversary')
+        if case == 'numeric-extra-field-review':
+            numeric['extra'] = 'forbidden'
+        elif case == 'numeric-no-carrier-review':
+            del numeric['carrier']
+        elif case == 'numeric-map-review':
+            numeric['map'] = [f'К-{n:02d}: чисто' for n in range(1, 18)]
+        registry = registry_with([hit_record, numeric])
     elif case == 'no-origin-review':
         registry, no_origin = registry_with([record(review_blob, '3')]), True
 
@@ -198,7 +215,8 @@ def make_world(work, case):
 
     head = g(root, 'rev-parse', 'HEAD')
     expected = 0 if case in ('hit-review', 'hit-adversary', 'numeric-review',
-                             'numeric-adversary', 'hotfix-kept-adversary') else 1
+                             'numeric-adversary', 'hotfix-kept-adversary',
+                             'numeric-schema-review') else 1
     refusing = review_path
     marker_line = '' if expected == 0 else f'done: VERDICT_ROUND_CONFLICT: review: {refusing}\n'
     return {'root': root, 'target': target, 'expected': expected, 'marker': marker_line,
@@ -328,8 +346,7 @@ def main():
             checked(['bash', ROOT / 'scripts/validate_std.sh', 'bash', HERE / path])
         for path in HERE.glob('*.py'):
             compile(path.read_bytes(), str(path), 'exec')
-        # Самоприменение канона: production-реестр 232 проходит схему 247
-        # (map остаётся допустимым; дельта — только необязательность map).
+        # Self-application includes old map/mapless and numeric-conflict 255.
         checked(['bash', ROOT / 'scripts/validate_std.sh', 'json',
                  HERE / 'model/karta-exceptions.schema.json', ROOT / 'registry/karta-exceptions.json'])
         print('SINTAKSIS', len(saved) + 1, 'SHELLCHECK', 2)

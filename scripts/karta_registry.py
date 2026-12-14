@@ -18,6 +18,12 @@
 # груз 193, к done отношения не имеет): при выборе карты такая запись
 # пропускается, носитель разбирается прежним путём.
 #
+# 255 (И2/И5): запись kind=numeric-conflict — адресное исключение ЧИСЛОВОГО
+# конфликта имени и метки вызова (полный blob + буквальные carrier/role +
+# call). Она карты 193 НЕ несёт (map при kind запрещён каноном) и этот
+# читатель её не выбирает: числовой конфликт разрешает done-дверь
+# (scripts/done_contract.sh) по опубликованному origin/main установки.
+#
 # ВЫЗОВ:
 #   python3 -B karta_registry.py <корень> <blob>         текст закоммиченного blob
 #   python3 -B karta_registry.py <корень> --file <путь>   текст рабочего файла
@@ -167,7 +173,10 @@ def main():
                 fail('map element is not a single LF line')
     # 247: запись без map картой не является — при выборе карты она
     # пропускается, и носитель разбирается прежним путём (текст как есть).
-    entry = next((x for x in entries if x['blob'] == blob and 'map' in x), None)
+    # 255: запись kind=numeric-conflict — тоже не карта (map при kind запрещён
+    # каноном): числовой конфликт разрешает done-дверь, карта — нет.
+    entry = next((x for x in entries if x['blob'] == blob and 'map' in x
+                  and 'kind' not in x), None)
     if entry is None:
         print(body, end='')
         return 0
