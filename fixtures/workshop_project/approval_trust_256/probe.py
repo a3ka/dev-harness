@@ -24,6 +24,10 @@ CELLS = {
     'future-refs': (0, ''),
     'clone-lock': (0, ''),
     'legacy': (0, ''),
+    'relative-root': (0, ''),
+    'relative-lock-clone': (0, ''),
+    'legacy-relative-root': (0, ''),
+    'legacy-relative-lock-clone': (0, ''),
     'empty-channel': (1, 'ARCH_CHECK'),
     'source-hash': (2, 'ARCH_NOT_EVALUATED'),
     'source-unmerged': (2, 'ARCH_NOT_EVALUATED'),
@@ -35,6 +39,10 @@ CELLS = {
     'tool-input': (2, 'ARCH_NOT_EVALUATED'),
 }
 CHANNEL_FAILURES = {'source-hash', 'source-unmerged', 'source-malformed'}
+LEGACY_CELLS = {'legacy', 'legacy-relative-root', 'legacy-relative-lock-clone'}
+RELATIVE_CELLS = {'relative-root', 'relative-lock-clone',
+                  'legacy-relative-root', 'legacy-relative-lock-clone'}
+LOCK_CELLS = {'clone-lock', 'relative-lock-clone', 'legacy-relative-lock-clone'}
 CLI = r'''"use strict";
 const fs = require('node:fs');
 const path = require('node:path');
@@ -185,13 +193,13 @@ def world(base, name):
     put(donor, SNAPSHOT, {'digest': digest})
     put(donor, 'expected-digest', digest + '\n')
     config = {'token': token, 'digest': digest, 'expected': trust,
-              'legacy': name == 'legacy', 'behavior': {
+              'legacy': name in LEGACY_CELLS, 'behavior': {
                   'check-fail': 'fail', 'check-unavailable': 'unavailable',
                   'gate-not-pass': 'gate', 'tool-input': 'input'}.get(name, '')}
     put(donor, 'fixture.json', config)
     put(donor, 'tooling/checks/cli.js', CLI)
     put(donor, 'tooling/checks/approvals.js', LOADER)
-    if name != 'legacy':
+    if name not in LEGACY_CELLS:
         put(donor, 'tooling/checks/approval-channel.js', (HERE / 'approval-channel.js').read_text())
     pin = commit(donor, 'pinned model A')
     git(donor, 'update-ref', 'refs/remotes/origin/main', pin)
@@ -212,8 +220,8 @@ def world(base, name):
     put(donor, SOURCE, '{"format":"forged-worktree"}\n')
     lock = {'format': 'complioros-architecture-pin/1', 'commit': pin,
             'snapshotDigest': 'f' * 64 if name == 'digest-mismatch' else digest}
-    if name == 'clone-lock':
-        lock['clone'] = str(donor)
+    if name in LOCK_CELLS:
+        lock['clone'] = os.path.relpath(donor, product) if name in RELATIVE_CELLS else str(donor)
     put(product, 'architecture.lock.json', lock)
     put(product, CONTRACT, '# Work\nКЛАСС ЗАДАЧИ: кодовый.\n')
     profile(product)
@@ -228,18 +236,33 @@ def evaluate(installation, name):
         base = Path(scratch)
         donor, product, trust, digest = world(base, name)
         trace = base / 'trace.jsonl'
-        env = {'PATH': os.environ['PATH'], 'HOME': str(base), 'TMPDIR': str(base),
+        # Иная глубина обязательна: при TMPDIR=base относительный root
+        # случайно разрешается одинаково из cwd продукта и временного git -C.
+        door_tmp = base / 'door-tmp' / 'deep'
+        door_tmp.mkdir(parents=True)
+        env = {'PATH': os.environ['PATH'], 'HOME': str(base), 'TMPDIR': str(door_tmp),
                'LANG': 'C.UTF-8', 'TRACE256': str(trace), 'ARCHITECTURE_ROOT': str(donor),
                'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_SYSTEM': '/dev/null',
                'COMPLIOR_APPROVAL_TRUST': str(product / 'approval-trust.json')}
-        if name == 'clone-lock':
-            env.pop('ARCHITECTURE_ROOT')
         before = (fingerprint(donor), fingerprint(product))
         expected_rc, reason = CELLS[name]
+        absolute = None
+        if name in RELATIVE_CELLS:
+            # Тот же donor/pin/lock и cwd; абсолютный ENV перекрывает clone.
+            absolute = run('bash', installation / build.SUBJECT, '--repo', product,
+                           '--model-only', CONTRACT, cwd=product, env=env)
+            if trace.exists():
+                trace.unlink()
+            env['ARCHITECTURE_ROOT'] = os.path.relpath(donor, product)
+        if name in LOCK_CELLS:
+            env.pop('ARCHITECTURE_ROOT')
         p = run('bash', installation / build.SUBJECT, '--repo', product, '--model-only', CONTRACT,
                 cwd=product, env=env)
         events = [json.loads(line) for line in trace.read_text().splitlines()] if trace.exists() else []
         errors = []
+        if absolute is not None:
+            if (p.returncode, p.stdout, p.stderr) != (absolute.returncode, absolute.stdout, absolute.stderr):
+                errors.append('RELATIVE_PATH_EQUIVALENCE')
         if p.returncode != expected_rc:
             errors.append('RC')
         if reason and not any(line.startswith(reason + ':') for line in p.stderr.splitlines()):
@@ -261,7 +284,7 @@ def evaluate(installation, name):
             expected_digest = 'f' * 64 if name == 'digest-mismatch' else digest
             if args[:5] != ['check', '--base', SNAPSHOT, '--base-digest', expected_digest]:
                 errors.append('BASE_ARGV')
-            if name == 'legacy':
+            if name in LEGACY_CELLS:
                 if args != ['check', '--base', SNAPSHOT, '--base-digest', digest]:
                     errors.append('LEGACY_ARGV')
             else:

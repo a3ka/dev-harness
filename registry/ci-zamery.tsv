@@ -1,5 +1,6 @@
 # registry/ci-zamery.tsv — замеры весов CI (контракт 114)
 check:approval	0	9	39523880871
+check:approval-trust-256-family-selftest	100	150	0
 check:ceilings	0	9	39523880871
 check:charter	21	20	39523880871
 check:ci-proekta-122-family-selftest	0	0	39523880871

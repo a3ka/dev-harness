@@ -61,6 +61,8 @@ def rows(records, text):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', type=Path, help='Installed immutable model source, only for initial capture')
+    parser.add_argument('--refresh-catalog', action='store_true',
+                        help='Refresh only cells/links; keep captured pin and frozen census')
     args = parser.parse_args()
     contract = ROOT / CONTRACT
     text = contract.read_text()
@@ -95,6 +97,10 @@ def main():
         (HERE / 'context.json').write_text(json.dumps(context, ensure_ascii=False, indent=2) + '\n')
         before, after = text.split(BEGIN)[0], text.split(END)[1]
         contract.write_text(before + BEGIN + '\n' + '\n'.join(sorted(rows(records, text))) + '\n' + END + after)
+    if args.refresh_catalog:
+        saved = json.loads((HERE / 'source.json').read_text())
+        saved.update(cells=source['cells'], links=source['links'])
+        (HERE / 'source.json').write_text(json.dumps(saved, ensure_ascii=False, indent=2) + '\n')
     saved = json.loads((HERE / 'source.json').read_text())
     if {key: value for key, value in saved.items() if key != 'pin'} != {key: value for key, value in source.items() if key != 'pin'}:
         raise RuntimeError('SOURCE_CATALOG_DRIFT')
