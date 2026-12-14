@@ -1,5 +1,5 @@
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb252bb2b8/m/fixtures/workshop_project/approval_trust_256/context.py
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t67f474806/m/fixtures/workshop_project/approval_trust_256/context.py
 FROZEN 231 SOURCES 142 INTERSECTIONS 338 MISSING 0 EXTRA 0
 
 RC=0 EXPECTED=0
@@ -67,40 +67,25 @@ STABS 10 ZHIVYH 0
 RC=0 EXPECTED=0
 
 $ bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo .
-CELL pinned RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL renamed-values RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL candidate-channel RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL head-differs RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL future-refs RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL clone-lock RED RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
+CELL pinned GREEN  SUBJECT_RC 0
+CELL renamed-values GREEN  SUBJECT_RC 0
+CELL candidate-channel GREEN  SUBJECT_RC 0
+CELL head-differs GREEN  SUBJECT_RC 0
+CELL future-refs GREEN  SUBJECT_RC 0
+CELL clone-lock GREEN  SUBJECT_RC 0
 CELL legacy GREEN  SUBJECT_RC 0
-CELL empty-channel RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL source-hash RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL source-unmerged RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL source-malformed RED RC,REASON,CHECK_AFTER_CHANNEL_FAILURE SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL digest-mismatch RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL check-fail RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL check-unavailable RED RC,REASON,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL gate-not-pass RED RC,REASON,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
-SUBJECT_STDERR ARCH_CHECK: check --base модели красный (rc=1)
-CELL tool-input RED TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 2
-SUBJECT_STDERR ARCH_NOT_EVALUATED: check --base отверг вход инструмента (rc=2)
-CELLS 16 FAILURES 15
+CELL empty-channel GREEN  SUBJECT_RC 1
+CELL source-hash GREEN  SUBJECT_RC 2
+CELL source-unmerged GREEN  SUBJECT_RC 2
+CELL source-malformed GREEN  SUBJECT_RC 2
+CELL digest-mismatch GREEN  SUBJECT_RC 1
+CELL check-fail GREEN  SUBJECT_RC 1
+CELL check-unavailable GREEN  SUBJECT_RC 2
+CELL gate-not-pass GREEN  SUBJECT_RC 2
+CELL tool-input GREEN  SUBJECT_RC 2
+CELLS 16 FAILURES 0
 
-RC=1 EXPECTED=1
+RC=0 EXPECTED=0
 
 $ bash scripts/check_spec_ready.sh . contracts/256-door-187a-approval-trust.md
 OK
@@ -133,15 +118,8 @@ $ bash scripts/check_ceilings.sh .
 
 RC=0 EXPECTED=0
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb252bb2b8/m/fixtures/workshop_project/approval_trust_256/verify.py --check-235
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t67f474806/m/fixtures/workshop_project/approval_trust_256/verify.py --check-235
 CHK235 OK []
-
-RC=0 EXPECTED=0
-
-$ bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --pinned /tmp/dev-harness-verify/kit24-git
-  ok   check --base: rc 0, requiredModelGate PASS; вне вердикта модели (unresolved): latency.command-acceptance, latency.first-agent-event, latency.agent-completion
-ARCH_187A_OK: архитектура сходится с закреплённой моделью
- REAL_PIN 0609cecf3417a7b66cdc3d4597e5ab56271a40ca RC 0
 
 RC=0 EXPECTED=0
 
