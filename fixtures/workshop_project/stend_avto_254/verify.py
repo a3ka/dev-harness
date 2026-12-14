@@ -7,6 +7,8 @@ import sys
 import regressions
 import installation_cases
 import environment_cases
+import runtime_auth_cases
+import probe
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -24,7 +26,8 @@ COMMANDS = [
       for case in (*[name for name in regressions.WRITE_FAILURES if name != 'checkpoint-failed'],
                    'candidate-slot-collision', 'station-ports-mismatch',
                    'installed-executables', 'installed-deploy-environment', 'installed-source-canonical',
-                   'installed-source-owner-only', 'installed-source-other-only')],
+                   'installed-source-owner-only', 'installed-source-other-only',
+                   *runtime_auth_cases.CASES)],
     ('production-slot-mutant', [sys.executable, '-B', str(HERE / 'regressions.py'), str(ROOT)], 0),
     ('ceilings', ['bash', str(ROOT / 'scripts/check_ceilings.sh')], 0),
     ('image-closure-controls', [sys.executable, '-B', str(HERE / 'image_closure.py'), '--selftest'], 0),
@@ -68,11 +71,11 @@ def main():
                 expected_red = set()
                 failures += actual_red != expected_red
                 print('EXACT_RED', sorted(actual_red), 'EXPECTED', sorted(expected_red), flush=True)
-                expected_summary = 'CELLS 62 FAILURES 0'
+                expected_summary = f'CELLS {len(probe.CASES)} FAILURES 0'
                 actual_summaries = [line for line in lines if line.startswith('CELLS ')]
                 failures += actual_summaries != [expected_summary]
                 print('EXACT_SUMMARY', actual_summaries, 'EXPECTED', expected_summary, flush=True)
-                expected_green = {'image-closure', 'image-back-checkout', *environment_cases.CASES}
+                expected_green = {'image-closure', 'image-back-checkout', *environment_cases.CASES, *runtime_auth_cases.CASES}
                 missing_green = {case for case in expected_green if f'CELL {case} GREEN' not in lines}
                 failures += bool(missing_green)
                 print('MISSING_GREEN', sorted(missing_green), flush=True)
