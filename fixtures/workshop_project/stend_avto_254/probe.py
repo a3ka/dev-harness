@@ -21,6 +21,7 @@ import regressions
 import installation_cases
 import image_closure
 import environment_cases
+import runtime_auth_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -29,7 +30,7 @@ CASES = ('skip', 'back', 'mob', 'backlog', 'repeat', 'feature', 'source-failed',
          'build-failed', 'stage-failed', 'ready-failed', 'login-failed', 'home-failed',
          'promote-failed', 'needs-env', 'format-changed', 'equivalent-json',
          'duplicate-key', 'newline', 'busy', 'concurrent', 'retry', 'future-tags',
-         'side-parent') + regressions.CASES + installation_cases.CASES + image_closure.CASES + environment_cases.CASES
+         'side-parent') + regressions.CASES + installation_cases.CASES + image_closure.CASES + environment_cases.CASES + runtime_auth_cases.CASES
 PHASES = ['build', 'stage', 'ready', 'login', 'home', 'promote']
 # One source for mutation, distinguishing input, and honest neighbour.
 MUTATIONS = {
@@ -198,6 +199,8 @@ class World:
 
 
 def judge(command, name, base):
+    if name in runtime_auth_cases.CASES:
+        return runtime_auth_cases.judge(command, name, base)
     if name in environment_cases.CASES:
         return environment_cases.judge(command, name, base)
     if name in image_closure.CASES:
@@ -472,6 +475,9 @@ def main():
         for name, (case, neighbour) in environment_cases.MUTATIONS.items():
             print('ENV_STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
         print('ENVIRONMENT_STABS', len(environment_cases.MUTATIONS))
+        for name, (case, neighbour) in runtime_auth_cases.MUTATIONS.items():
+            print('AUTH_STAB', name, 'CASE', case, 'NEIGHBOUR', neighbour)
+        print('AUTH_STABS', len(runtime_auth_cases.MUTATIONS))
         catalog = run(['node', HERE / 'promotion_test.cjs', '--catalog'], check=False)
         print(catalog.stdout, end='')
         if catalog.returncode:
@@ -547,6 +553,7 @@ def main():
     print('STABS', len(MUTATIONS) + len(regressions.ADAPTER_MUTATIONS) + len(installation_cases.MUTATIONS), 'ZHIVYH', living)
     living += image_closure.selftest()
     living += environment_cases.selftest()
+    living += runtime_auth_cases.selftest()
     return int(bool(living))
 
 

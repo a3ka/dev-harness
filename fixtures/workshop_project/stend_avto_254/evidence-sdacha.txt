@@ -1,13 +1,4 @@
-ENVIRONMENT (author v3e):
-TMPDIR=/tmp/dev-harness-verify/arch254v3e/t
-PYTHONDONTWRITEBYTECODE=1
-VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
-SDACHA_TIMEOUT_SEK=1500
-SDACHA_BUDZHET_SEK=3000
-HOME was not overridden.
-SUBJECT_BASE=0f7f81d800009f35b2680958fc40aebaa17d1a25
-
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6e789d22c/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6e789d22c/m contracts/254-stend-avto.md --run
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta3ffa03b7/m contracts/254-stend-avto.md --run
 STDOUT:
 СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=6)
 

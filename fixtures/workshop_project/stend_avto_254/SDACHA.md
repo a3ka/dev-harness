@@ -1,6 +1,6 @@
-# СДАЧА 254 v3 — образ и окружение кандидата, до реализации
+# СДАЧА 254 v3 — целевая приёмка после исправления И12/И10
 
-И8 сохранён; добавлены И9–И12 по REPORT.md живого spike и R-0979. Production/README/юниты architect не меняет. Строки владельца, freeze, pre_critic, live с config и enable не исполняются этой пачкой. Б2 исправлен; прежние клетки, включая LiveWithoutEnv, обязаны оставаться зелёными. История Б1/Б2 — b6da59daf:fixtures/workshop_project/stend_avto_254/SDACHA.md. --live с config остаётся единственным доказательством внешнего эффекта, не разрешением включения.
+Контракт frozen/contracts/254/3 и production этой пачкой не меняются. Адресная дельта — adversary bb111b9439a4dee1a6a25164f6646282572e19e3 на OBJECT 15267fbaff45acc55757e3420490723488849240: проверка значения канала и повтор посева после cooldown/recreate. Production исправлен implementer в c0f30cd81e3e649f3d73f2043d67f107c63be464; evidence*.txt перегенерированы штатными командами на этом состоянии. Дверь verify.py требует все production-клетки зелёными. Live с config и enable этой пачкой не исполняются.
 
 ## Двери
 
@@ -8,22 +8,22 @@
 
 ## Карта классов
 
-- К-01 · чисто · вход: verify.py проверяет rc scoped-команд, LiveWithoutEnv rc2 с точным stdout и точное множество красных production-клеток; evidence.txt содержит сырой stdout/stderr/rc · - · -
+- К-01 · чисто · вход: verify.py проверяет rc scoped-команд, LiveWithoutEnv rc2 с точным stdout и пустое множество красных production-клеток; evidence.txt содержит сырой stdout/stderr/rc · - · -
 - К-02 · чисто · вход: только R-0973/И8 и R-0979/И9–И12; слова владельца/freeze не вставляются; F01 и именованный tunnel — внешние предпосылки · - · -
 - К-03 · чисто · вход: контракт §Существующее, 109/235/254, прежние runner/adapter/installation и COPY-канон; сохранена обязательная дверь LiveWithoutEnv v2 · - · -
 - К-04 · чисто · вход: зоны прежние; три CI-пересечения с 235 сохранены; context.py судит контекст · - · -
 - К-05 · чисто · вход: promotion_failure_test.cjs исполняет настоящий measure/main с синтетическим IO и различает HOME_FAILED/MEASURED/NEEDS_ENV; внешние эффекты только live с config · - · -
 - К-06 · чисто · вход: LiveWithoutEnv без config немедленно даёт rc2 NEEDS_ENV:CANDIDATE_MEASUREMENT; смена build-канона даёт rc2; недоступный Node callback harness не считается красным origin · - · -
 - К-07 · чисто · вход: HOME_FAILED передаётся только из точного rc1/stdout reconcile после сверки прежнего состояния и нуля событий; schema И7 и прежние state/attempt/release проверки сохранены · - · -
-- К-08 · чисто · вход: environment_cases.MUTATIONS/selftest: адресный мутант, свой вход и unaffected честный сосед; image_closure.MUTATIONS сохранены · - · -
+- К-08 · чисто · вход: environment_cases.MUTATIONS и runtime_auth_cases.MUTATIONS/selftest: адресный мутант, свой вход и unaffected честный сосед; image_closure.MUTATIONS сохранены; принятые остатки перечислены ниже · - · -
 - К-09 · чисто · вход: прежние Git-миры, свободные SHA/аккаунты; build-пути с пробелами и две пары; статика не утверждает инвариантность всех грамматик · - · -
-- К-10 · чисто · вход: PyYAML, jsonschema, ast и Node vm исполняют реальные части adapter/probe; build внешние команды перехватываются до исполнения · - · -
+- К-10 · чисто · вход: PyYAML/jsonschema/ast/Node vm и util.parseEnv; runtime-клетки вызывают настоящий adapter main/stage/seed_robot, перехватывая только внешние команды/HTTP и операторскую загрузку · - · -
 - К-11 · чисто · вход: ожидания rc/origin/монтирований держатся в памяти до субъекта; production не переписывается · - · -
 - К-12 · чисто · вход: формат YAML/JSON/Python/JS судят стандартные инструменты; никаких самописных парсеров JSON/YAML/JS · - · -
-- К-13 · чисто · вход: только fixture credentials; живые секреты не читаются; прежние secret-канарейки сохранены · - · -
-- К-14 · чисто · вход: long ro mount, env_file mapping, другое имя seed helper и двойные кавычки остаются зелёными · - · -
+- К-13 · чисто · вход: только fixture credentials, живые секреты не читаются; argv браузера — принятый остаток с live-ловцом ниже · - · -
+- К-14 · чисто · вход: long ro mount, env_file mapping, другое имя seed helper и двойные кавычки; quoted/commented provider, внешние пробелы и последний provider остаются зелёными · - · -
 - К-15 · чисто · вход: --catalog считает клетки/мутации из кода; IMAGE_STABS/ENVIRONMENT_STABS отдельно, как live-оракул · - · -
-- К-16 · чисто · вход: F01 честно HOME_FAILED; Brevo/tunnel/idempotency/seed restoration не объявлены доказанными; старый F0/enable не исполняются · - · -
+- К-16 · чисто · вход: F01 честно HOME_FAILED; синтетический повтор seed не доказывает live-идемпотентность, доставку Brevo или туннель; двойной отказ — принятый остаток ниже · - · -
 - К-17 · н/п · вход: host compose вне продуктовой модели; код бэка/моба не меняется · - · -
 
 ## Дельта
@@ -37,37 +37,31 @@
 
 ## Демаркация и измерение
 
-Runner подключает image_closure.CASES и environment_cases.CASES без дублирования старых клеток. Конфигурационные наблюдения И9–И12: migrations read-only из checkout; migration/role env; PG18 root; узкая роль/API NODE_ENV и поля схемы; mobileRoot/частный TMPDIR двух кандидатных сборок; пример отдельных stend-src клонов; наличие TRUSTED_PROXIES; достижимые публичные seed route literals и лексический порядок вызова; same-origin build; внешний origin; provider/env_file/schema/delivery path; response callback настоящей probe на preview/API/foreign origin.
+Существующие probe.py/environment_cases.py/image_closure.py/verify.py переиспользуются; build.py в семье отсутствует. Единственный исполняемый каталог — probe.CASES и словари MUTATIONS модулей, связи стаб→вход→честный сосед живут в коде. --catalog выводит реальные количества; verify.py берёт итоговое количество клеток из того же каталога.
 
-Связи stub→case→непоражённый neighbour — только environment_cases.MUTATIONS, выводу --catalog можно доверять вместо ручного счёта. Мутанты меняют YAML/исходник субъекта/пример/Node-предикат, не оракул или его наблюдения. environment_model.py — синтетический контроль командной границы; seed-часть только AST specimen, не исполняемая реализация провижининга. probe_origins.cjs исполняет полный настоящий login_home.cjs под Node с управляемыми page events, не изображает настоящий Chromium/HTTP. Ожидания origin и rc заданы до вызова. Исходники/файлы production не правятся.
+И12: runtime_auth_cases вызывает настоящий adapter.main для stage, подставляя синтетический deploy/config и успешный tunnel-check; check_email_env, stage, запись env/Compose исполняются настоящими. Docker-команды только регистрируются. Приватный emailEnvFile0600 несёт пять непустых ключей, кроме отдельных негативных контролей пустого канала/отсутствующих ключей. Неподходящий эффективный канал обязан дать rc2, JSON reason=NEEDS_ENV и отсутствие stage-эффектов. При допуске стандартный Node util.parseEnv читает env_file в порядке Compose, затем применяется environment; результат обязан быть ровно provider. Ожидания rc/JSON/provider заданы в памяти до субъекта.
 
-Конформная статика: compose env как mapping, short либо long bind mount, env_file строкой либо mapping с path; абсолютные deploy paths; существующие функции adapter build/compose_values/candidate_environment на общем прежнем шве. Seed — Python функции, достижимые прямыми именованными вызовами из ветвей main operation=stage/ready/login; проверяются строки публичных маршрутов, secretFile, synthetic/provider/SINK и лексический вызов helper до browser. Клетка не делает control-flow/dataflow доказательства, не обещает исполнение этих строк, finally/идемпотентность/0600. Не описанный здесь рефакторинг требует адаптации клетки без ослабления И10, а не угадывания auth-эффекта по тексту.
+Конформный dotenv-срез: ASCII-имена ключей, LF, литеральные значения без интерполяции/escape, одиночные/двойные кавычки, комментарии с пробелом, повтор ключа с последним побеждающим значением. `Provider` и значение `" provider"` не равны provider; некавыченные внешние пробелы в `= provider ` не часть значения и остаются честным эквивалентом. Quoted/commented provider и synthetic→provider допустимы; provider→synthetic отказывает. Самописного парсера dotenv нет; dotenv.cjs — мост к стандартному util.parseEnv. Остальная грамматика Compose — вне этого среза, ловец live/reviewer.
 
-И8: Dockerfile/.dockerignore должны побайтно совпасть с image_context/ — снимком Complior-back f7bd0cc8f17da8575f76fd929dc9cda433986d02. COPY/WORKDIR/CMD извлекаются после сравнения. Конформный compose: Node exec/строковая команда с entry-файлом без shell/Node flags/entrypoint override, short/long bind. Неизвестная грамматика/смена канона — NOT_IMPLEMENTED rc2. И8 не доказывает транзитивные зависимости; И9 добавляет известный внешний migrations input.
+И10 прямо требует: «Повтор на той же БД идемпотентен». Поэтому добавлены runtime-клетки повтора: signup200/send429, sink исчез после --force-recreate, публичный signin200 подтверждённой учётки → успех и восстановленный provider; signin403 → LOGIN_FAILED и восстановленный provider. Честный сосед fresh signup/send/verify200 остаётся зелёным, send500 отказывает. Настоящие seed_robot/seed_channel/sink_code/read_secret исполняются с синтетическими HTTP-ответами и командной границей; старый sink стирается именно при recreate. Проверка не требует чтения отсутствующего sink, но требует достижения публичной проверки входа. Модель runtime_auth_model.py — только честный синтетический контроль этих входов, не production-fallback.
 
-Снятие/граница ослабили бы И9–И12. Канон/инструмент закрывает формат (PyYAML/jsonschema/ast/Node), но не отношения mount/env/build/origin; поэтому нужны адресные клетки. Их честные эквивалентные формы остаются зелёными. Наличие TRUSTED_PROXIES не доказывает, что доверенный адрес принадлежит Caddy. Писаемость/обособленность реальных checkout — предпосылка оператора; статическая клетка судит пример, не ACL станции.
+Прежняя статическая демаркация сохранена: YAML mapping environment, short/long read-only mount и env_file mapping; build/compose_values/candidate_environment на командном шве, seed AST показывает только достижимые литералы/лексический порядок, probe под Node vm не настоящий браузер. И8 сверяет Dockerfile/.dockerignore побайтно с image_context снимка Complior-back f7bd0cc8f17da8575f76fd929dc9cda433986d02; неизвестный COPY/Compose-формат даёт NOT_IMPLEMENTED rc2. TRUSTED_PROXIES — наличие, не принадлежность адресу Caddy; checkout ACL, живой seed/браузер/письмо/туннель требуют live.
+
+Снятие/граница ослабили бы И12 и явную идемпотентность И10; канон/инструмент решает формат env/YAML, не достижение sign-in при потере sink. Поэтому адресная клетка дополняет прежнюю статику, не меняет frozen-обязательства и не расширяет live-обещание.
 
 ## Команды автора
 
-Штатный прогон v3e поверх `0f7f81d800009f35b2680958fc40aebaa17d1a25`, без изменения логики:
+Из корня копии с пустым окружением: PATH системных инструментов, HOME и TMPDIR из системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Прогоны последовательные.
 
-```bash
-export TMPDIR=/tmp/dev-harness-verify/arch254v3e/t
-export PYTHONDONTWRITEBYTECODE=1
-export VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck
-export SDACHA_TIMEOUT_SEK=1500 SDACHA_BUDZHET_SEK=3000
-python3 -B "$PWD/fixtures/workshop_project/stend_avto_254/verify.py"
-python3 -B "$PWD/fixtures/workshop_project/stend_avto_254/verify.py" --sdacha
-python3 -B "$PWD/fixtures/workshop_project/stend_avto_254/verify.py" --red-cases
-```
+Штатный генератор сырого evidence.txt: `python3 -B fixtures/workshop_project/stend_avto_254/verify.py`; gate/evidence-sdacha.txt: та же команда с `--sdacha`. Оба требуют целевое состояние ПОСЛЕ production-исправления: B --repo . rc0, все клетки GREEN, FAILURES 0; --stabs ZHIVYH 0; --model/--catalog/--sintaksis/context.py и остальные scoped-двери rc0; LiveWithoutEnv rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT. verify.py проверяет точный итог и пустое множество RED.
 
-Факт: все три команды rc0; scoped-прогон и адресный повтор — `AUTHOR_CHECK_FAILURES 0`; `check_sdacha --run` — `СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=6)`. HOME не переопределялся. `--sdacha` вызывает настоящий check_sdacha --run, который последовательно исполняет scoped verify.py; stdout/stderr/rc дверей сохранены в evidence.txt, сводка gate — evidence-sdacha.txt. Внешний timeout --sdacha — 3600 секунд.
+Текущая приёмка на c0f30cd81: --repo . rc0 `CELLS 78 FAILURES 0`; --model/--stabs/--catalog/--sintaksis/--installation/context.py, verify.py и check_sdacha --run — rc0. Все email-channel-* и robot-seed-repeat-* GREEN, включая честных соседей и negative-контроли. Фактические stdout/stderr/rc — в регенерированных evidence*.txt; отсутствие настоящего --live с config не означает измеренный успех.
 
-Факт scoped-дверей: --model — `CELLS 62 FAILURES 0`; --stabs — `STABS 44 ZHIVYH 0`; --catalog — `CELLS 62 STABS 44`, `IMAGE_STABS 2`, `ENVIRONMENT_STABS 14`; --installation — `INSTALL_FILES 15 CELLS 5 FAILURES 0`; LiveWithoutEnv — rc2 и точный `UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT`. Общий production --repo — ожидаемый rc1, `CELLS 62 FAILURES 14`; verify.py подтвердил равенство фактического и ожидаемого множества красных.
+Историческое свидетельство различимости ДО исправления, а не текущий результат: на production 15267fbaff45acc55757e3420490723488849240 прежний доклад architect (пачка 5f1b415e8) фиксирует --model rc0 `CELLS 78 FAILURES 0`; --stabs rc0 `STABS 44 ZHIVYH 0`, `AUTH_STABS 5 ZHIVYH 0`; --catalog/--sintaksis/context.py rc0. Общий --repo . rc1 `CELLS 78 FAILURES 7`. Адресные --repo . --case с rc1: email-channel-synthetic, email-channel-case, email-channel-space, email-channel-duplicate, email-channel-comment, email-channel-quoted-synthetic, robot-seed-repeat-cooldown. Остальные новые клетки rc0, включая честных соседей и negative-контроли. Исходный вердикт: `refs/remotes/origin/wip/254/adversary:verdicts/adversary/contracts-254-impl-v3-vyzov1.md`; прежний лист с измерениями: `5f1b415e8:fixtures/workshop_project/stend_avto_254/SDACHA.md`.
 
-check_spec_ready, check_provodka --grammar, check_threat_model и check_precision_gate — rc0; последний печатает `OK`. Запрошенный `python3 -B /tmp/dev-harness-verify/orch/chk235.py "v3=HEAD::contracts/254-stend-avto.md"` — rc0, `v3 OK []` (сам скрипт читает HEAD установки /home/harness/dev-harness; контекст этой копии отдельно проверен context.py: `FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0`). Дополнительные сырые результаты сохранены в evidence.txt. Docker и --live с config не запускались.
+Исторические формы RED на 15267fbaf: для перечисленных email-клеток `PROVIDER_NEEDS_ENV_REQUIRED,CANDIDATE_CHANNEL_NOT_PROVIDER,EMAIL_REFUSAL_AFTER_STAGE_EFFECT`; для повтора `SEED_CONFIRMED_REPEAT_FAILED,SEED_REPEAT_SIGNIN_NOT_REACHED`. Тогда verify.py rc1 (`AUTHOR_CHECK_FAILURES 11`: общий rc/множество/сводка/нехватка GREEN плюс адресные rc); check_sdacha --run rc1 именно по verify.py, не по формату листа. Нынешние evidence*.txt заменяют те дореализационные свидетельства результатом после исправления и получены штатным генератором, не отредактированы вручную.
 
-До исправления общий --repo обязан дать rc1 с ТОЧНЫМ множеством красных {image-closure, image-back-checkout} ∪ environment_cases.CASES; все прежние клетки и COPY-сосед зелёные. После реализации implementer меняет ожидание production-door на rc0 и множество красных на пустое, а не выдаёт ожидаемую красноту за accept продукта. Структурный seed-контроль не доказывает публичный посев. Получение письма, подтверждение email, повтор на той же БД, восстановление provider и secretFile0600 требуют настоящего контура и операторского свидетельства.
+Исправление implementer c0f30cd81: check_email_env проверяет последние эффективные значения dotenv, непустоту всех пяти ключей и точное значение канала provider; отсутствующее/пустое/иное значение — NeedsEnv, через main rc2 NEEDS_ENV до stage. Кавычки/комментарии и внешние пробелы разбираются без изменения внутренних пробелов/регистра; env_file затем environment дают provider, а повтор подтверждённой учётки с send429 без sink достигает публичного sign-in и восстанавливает provider; неподтверждённая учётка остаётся LOGIN_FAILED.
 
 ## Живой шов
 
@@ -109,10 +103,23 @@ upstreamFile — окончательный upstream проверяемого di
 
 promotion_failure_test.cjs выполняет настоящий measure/main под Node vm, подменяя только IO (exec/snapshot/watch/fs); Docker, браузер и живые адреса не вызываются. Ожидания rc/строк фиксируются до субъекта. Адресные мутации кода включают прежнее схлопывание причины и соседние дефекты угадывания причины/пропуска сверки/публикаций/substring. Связи мутант→вход→честный сосед живут только в коде и --catalog. Это регресс измерителя, не свидетельство реального отсутствия публикаций: живой inotify-счёт 0 остаётся обязательной операторской приёмкой.
 
+## Принятые остатки adversary
+
+Триаж задания: мутация не доказывает дефект честного OBJECT; эти классы не добавлены в адресную дельту.
+
+ОСТАТОК: 254; К-08; architect отдельного предмета/live-оператор — read_secret mode0600 не различается старой статикой.
+
+ОСТАТОК: 254; К-13; architect/live до enable — пароль в argv настоящего браузера не наблюдается текущим барьером.
+
+ОСТАТОК: 254; К-08; architect отдельного предмета — не-opt-in install не различается двумя адресными installation-клетками.
+
+ОСТАТОК: 254; К-08; architect отдельного предмета/reviewer — image_closure следует host-symlink для COPY и не доказывает наличие target внутри image.
+
+ОСТАТОК: 254; К-16; live/консультант — двойной отказ publication+компенсация исключён frozen v3, требуется ручное восстановление.
+
 ## Рефлексия процесса
 
-Для общего main-журнала, без А-номера/записи в wip: первая image-closure статическая зелень закрыла Node entry, но не известные внешние inputs и окружение (migrations/PG18/миграционный URL/Metro origin). Источник — таблица 01–13 REPORT.md spike, итоговый browser HOME_FAILED остаётся продуктовым F01. Цена — повторный v3 до freeze. Класс — конструкция приёмки. Закрыто отдельными конфигурационными клетками и явно ограниченным типом доказательства; реальные seed/provider/tunnel и продуктовый storage остаются live/оператору, не подменяются статикой. Запись в общий NABLIUDENIA_ARCHITECT.md на main передаётся orchestrator: wip не имеет права нумеровать общий журнал.
+Для общего NABLIUDENIA_ARCHITECT.md на main (без А-номера/записи журнала в wip): прежняя зелёная статика provider/env_file проверяла наличие проводки, но не эффективное значение последнего env_file; AST seed не различал потерю sink при recreate/cooldown. Источник — adversary bb111b9439a4dee1a6a25164f6646282572e19e3, цена — исправительный круг 254. Класс — конструкция приёмки. Закрыто адресным исполнением настоящих main/stage/seed_robot с литеральными ожиданиями и стандартным dotenv-каноном; внешний эффект остаётся live-обязательством.
 
-Процессный инцидент предыдущей пачки: запрет настоящего --live с config был ошибочно распространён на безопасную no-config ветвь, и обязательная дверь v2 удалена. По Crit254y LiveWithoutEnv возвращена в verify.py с rc2 и точным stdout NEEDS_ENV:CANDIDATE_MEASUREMENT; no-config вызов не достигает promotion.cjs и не запускает контур. Класс — регресс конструкции сдачи; цена — блок критика и исправительный круг; закрытие — исполняемая дверь и сохранённый сырой вывод evidence*.txt.
+Среда: TMPDIR внутри /home/harness по входному пакету ломает relocate installation_cases из-за повторной подстановки /home/harness. Эта пачка использует системный mktemp вне дерева; исходный дефект — отдельный предмет Main. Унаследованная ветка отличалась от базы c254i: сохранена переименованием, новая ветка создана от точной базы без destructive reset.
 
-Процессный инцидент среды предыдущей пачки (по входному дельта-пакету): TMPDIR внутри /home/harness ломает relocate из-за повторной глобальной подстановки /home/harness — дефект fixture installation_cases, вне 254. Цена — нештатная краснота INSTALLED_SAMPLE_ADAPTER_MISSING и повтор сдачи. В этой пачке TMPDIR задан вне /home/harness, scoped verify и check_sdacha --run дали rc0 без правки логики. Класс — средозависимость конструкции фикстуры; сам дефект ОТКРЫТ, отдельный предмет/запись общего журнала — Main, без А-номера в wip.

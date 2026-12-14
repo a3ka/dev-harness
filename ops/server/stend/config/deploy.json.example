@@ -1,14 +1,14 @@
 {
   "version": 1,
   "project": "stend-avto-candidate",
-  "apiUrl": "http://127.0.0.1:18081",
-  "previewUrl": "http://127.0.0.1:18082",
-  "apiPort": 18081,
-  "previewPort": 18082,
+  "apiUrl": "http://127.0.0.1:18082",
+  "previewUrl": "https://stend.complior.dev",
+  "apiPort": 18082,
+  "previewPort": 443,
   "upstreamFile": "/home/harness/.local/state/dev-harness/stend/caddy/upstream.caddy",
-  "backCheckout": "/home/harness/src/complior-back",
-  "mobCheckout": "/home/harness/src/complior-mob",
-  "mobileRoot": "/home/harness/src/complior-mob",
+  "backCheckout": "/home/harness/stend-src/Complior-back",
+  "mobCheckout": "/home/harness/stend-src/Complior-mob",
+  "mobileRoot": "/home/harness/stend-src/Complior-mob/mobile",
   "chromium": "/usr/bin/chromium",
   "evidenceDir": "/home/harness/.local/state/dev-harness/stend/evidence",
   "buildDir": "/home/harness/.local/state/dev-harness/stend/build",
@@ -16,7 +16,13 @@
   "pgUser": "stand",
   "pgDb": "stand",
   "pgPassword": "CHANGE-ME-private-file",
+  "apiRoleName": "stend_api",
+  "apiRolePassword": "CHANGE-ME-private-file",
+  "emailEnvFile": "/home/harness/.config/dev-harness/stend-email.env",
   "apiEnv": {
-    "ALLOWED_ORIGINS": "http://127.0.0.1:18082"
-  }
+    "ALLOWED_ORIGINS": "https://stend.complior.dev",
+    "AUTH_EMAIL_CHANNEL": "provider"
+  },
+  "tunnelId": "CHANGE-ME-named-tunnel",
+  "tunnelTokenFile": "/home/harness/.config/dev-harness/stend-avto-tunnel.token"
 }
