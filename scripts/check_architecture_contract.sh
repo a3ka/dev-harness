@@ -342,7 +342,7 @@ arch187_model_prepare() {
       ARCH187_REFUSAL="ARCH_BRIEF_DEPS: в установленном клоне модели нет node_modules: $root; npm ci на закреплённом пине"
       return 1
     fi
-    if ! ln -s "$(cd "$root/node_modules" && pwd -P)" "$tmp/node_modules" 2>/dev/null; then
+    if ! ln -s "$(cd -- "$root/node_modules" && pwd -P)" "$tmp/node_modules" 2>/dev/null; then
       rm -rf "$tmp"
       ARCH187_REFUSAL="ARCH_BRIEF_DEPS: node_modules выгрузки не подключить: $root; npm ci на закреплённом пине"
       return 1
@@ -727,7 +727,12 @@ arch187_trust_prepare() {
   # пути у обеих форм донора, абсолютной и относительной.
   # CDPATH очищен: иначе `cd` напечатал бы найденный путь в stdout и
   # испортил бы значение корня.
-  root="$(CDPATH="" cd "$root" 2>/dev/null && pwd -P)" || {
+  # `--` — конец опций: корень донора задаётся входом пользователя
+  # (ARCHITECTURE_ROOT) или lock'ом, и относительное значение с ведущим
+  # дефисом (`-donor`) `cd` иначе разобрал бы как опцию — отказ с rc 2
+  # вместо эквивалентного относительному корню. И1/И5 256: относительный и
+  # абсолютный корень эквивалентны, без специальных значений пути.
+  root="$(CDPATH="" cd -- "$root" 2>/dev/null && pwd -P)" || {
     ARCH187_REFUSAL="ARCH_NOT_EVALUATED: канал доверия закреплённой модели не подготовлен"
     return 2
   }
@@ -1540,7 +1545,7 @@ if [ -z "$repo" ]; then
   printf 'NOT_IMPLEMENTED: не задан --repo\n' >&2
   exit 2
 fi
-repo="$(cd "$repo" 2>/dev/null && pwd -P)" || {
+repo="$(cd -- "$repo" 2>/dev/null && pwd -P)" || {
   printf 'NOT_IMPLEMENTED: корень проекта не найден: %s\n' "$repo" >&2
   exit 2
 }
