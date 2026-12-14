@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# ops/server/stend/tunnel/stend-avto-tunnel — именованный Cloudflare tunnel
+# стенда STEND-AVTO (контракт 254, И11).
+#
+# Свой tunnel стенда: ОТДЕЛЬНЫЙ от stand-f0-tunnel/живого F0 (127.0.0.1:18080)
+# и отдельный от expo-qr-go. Он смотрит на СВОЙ preview стенда (станционный
+# front-Caddy) и не трогает ничего чужого.
+#
+# Локально управляемый, с ИМЕНЕМ: идентификатор туннеля объявлен в файле
+# параметров развёртывания оператора (tunnelId) — тот же файл, что у рантайма
+# (STEND_AVTO_DEPLOY). Значение токена лежит в приватном файле оператора
+# (tunnelTokenFile, 0600) и в дерево/argv/вывод НЕ попадает: cloudflared
+# читает токен сам (--token-file). Ingress — в приватном конфиге cloudflared
+# (~/.cloudflared/config.yml), тоже вне дерева. Quick tunnel со случайным
+# адресом не постоянство: имя и DNS — предпосылка оператора.
+#
+# Наружу — только журнал cloudflared; значения токена и ключей Brevo здесь нет.
+set -uo pipefail
+
+die() {
+  printf 'ОТКАЗ: %s\n' "$*" >&2
+  exit 2
+}
+
+deploy="${STEND_AVTO_DEPLOY:-}"
+[ -n "$deploy" ] && [ -f "$deploy" ] \
+  || die 'нет файла параметров развёртывания (STEND_AVTO_DEPLOY)'
+
+field() { # <ключ> — строковое поле файла параметров оператора
+  python3 -c 'import json,sys;d=json.load(open(sys.argv[1],encoding="utf-8"));v=d.get(sys.argv[2],"");print(v if isinstance(v,str) else "")' \
+    "$deploy" "$1" 2>/dev/null
+}
+
+tunnel_id="$(field tunnelId)"
+token_file="$(field tunnelTokenFile)"
+[ -n "$tunnel_id" ] || die 'не объявлен именованный tunnel (tunnelId)'
+[ -n "$token_file" ] || die 'не объявлен приватный файл токена (tunnelTokenFile)'
+[ -f "$token_file" ] || die 'нет приватного файла токена tunnel'
+
+mode="$(stat -c %a -- "$token_file" 2>/dev/null || printf '')"
+case "$mode" in
+  '' | *[!0-7]*) die 'не читается режим приватного файла токена tunnel' ;;
+esac
+case "$mode" in
+  *[1-7][0-7]) die 'файл токена tunnel доступен не только владельцу' ;;
+esac
+
+command -v cloudflared >/dev/null 2>&1 || die 'нет cloudflared на станции'
+
+exec cloudflared tunnel --no-autoupdate --token-file "$token_file" run "$tunnel_id"
