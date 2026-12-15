@@ -226,12 +226,19 @@ def world(case):
     if case == 'done-duplicate-review': reviews += reviews
     if case == 'done-reviews-truncated': reviews = [dict(reviews[0], id=i) for i in range(100)]
     checks = {'total_count': 1, 'check_runs': [{'id': 7, 'name': 'integration', 'status': 'completed', 'conclusion': 'success', 'head_sha': h}]}
-    if case == 'done-ci-red': checks['check_runs'][0]['conclusion'] = 'failure'
-    if case == 'done-ci-foreign-head': checks['check_runs'][0]['head_sha'] = b
+    execution = test_requirement.ci_evidence(case, h, b, checks)
+    if case == 'done-ci-red':
+        checks['check_runs'].append(dict(checks['check_runs'][0], id=8, name='other', conclusion='failure'))
+        checks['total_count'] += 1
+    if case == 'done-ci-foreign-head':
+        checks['check_runs'].append(dict(checks['check_runs'][0], id=8, name='other', head_sha=b))
+        checks['total_count'] += 1
     if case == 'done-ci-missing': checks = {'total_count': 0, 'check_runs': []}
     api_dir = outer / 'api'
     api_dir.mkdir()
     for file, data in [('pulls.json', pulls), ('pr.json', detail), ('reviews.json', reviews), ('checks.json', checks)]:
+        put(api_dir, file, json.dumps(data))
+    for file, data in execution.items():
         put(api_dir, file, json.dumps(data))
     if case == 'done-api-malformed': put(api_dir, 'pulls.json', json.dumps(pulls) + '{}')
     # curl transport lives OUTSIDE the subject repository; no expected rc stored here.
@@ -245,6 +252,8 @@ base = pathlib.Path(os.environ['FAST258_API'])
 with (base / 'calls.jsonl').open('a') as f: f.write(json.dumps(url) + '\\n')
 if os.environ.get('FAST258_API_FAILURE') == '1': sys.exit(22)
 if '/check-runs' in url: file = 'checks.json'
+elif '/actions/runs/19/jobs' in url: file = 'jobs.json'
+elif '/actions/runs?' in url: file = 'runs.json'
 elif '/reviews' in url: file = 'reviews.json' if '/pulls/42/' in url else 'other.json'
 elif '/commits/' in url and '/pulls' in url: file = 'pulls.json'
 elif '/pulls/42' in url: file = 'pr.json'

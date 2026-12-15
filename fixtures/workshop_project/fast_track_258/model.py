@@ -190,7 +190,10 @@ def done(repo, target, reason):
         raise Refusal(1, 'FAST_TRACK_SCOPE ' + error.reason)
     if run(['git', '-C', repo, 'merge-base', '--is-ancestor', h, 'refs/remotes/origin/main']).returncode:
         raise Refusal(1, 'FAST_TRACK_PR')
-    required_test(repo, b, h, text, p, git, Refusal, MUTATION)
+    checks = api(prefix + '/commits/' + h + '/check-runs?per_page=100')
+    if not isinstance(checks, dict) or not checks.get('check_runs'):
+        raise Refusal(1, 'FAST_TRACK_CI')
+    required_test(repo, b, h, text, p, git, Refusal, MUTATION, api, prefix, checks)
     ci = run(['bash', ROOT / 'scripts/check_ci_gate.sh', repo, h])
     if ci.returncode:
         raise Refusal(1, 'FAST_TRACK_CI')

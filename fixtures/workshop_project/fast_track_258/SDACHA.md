@@ -60,9 +60,18 @@ python3 -B fixtures/workshop_project/fast_track_258/verify.py последова
 
 Швы: done_contract.sh CARD REASON R, текст норм в именованных секциях ролей. Git diff(B,H) и committed ci.workflow; прямой run сверяется по argv, registry step без вызова workflow не свидетельство. Удаление/R100, код без теста, комментарий/name/echo/if:false и грязный workflow/тест предъявлены отдельно. Кавычки и изменённый rename — честные соседи. Пустой тест/нет утверждений намеренно проходят только механическую ногу; реальность сценария и FAIL: FAST_TRACK_TEST закреплены нормой reviewer.
 
-Новые клетки: 27; новые стабы: 9.
+Новые клетки: 45; новые стабы: 16.
 
 К-03/К-07/К-09/К-10/К-12/К-14: старые клетки сохранены, положительные done-миры дополнены независимой предпосылкой теста; каноническая таблица сравнивается целым блоком внутри нормы/секции, шестой шаг, architect и проза вне нормы — адресные мутации. К-16: качество теста судит reviewer, динамический запуск не угадывается. Команды и rc — ## Двери и evidence.json, источник — verify.py.
 
-Процессное наблюдение для main без номера А: наличие команды в registry не доказывает запуск CI; нужен активный run committed workflow. Цена — предотвращён ложный зелёный до суда; источник — И10/registry-only и comment/if:false миры; класс конструкции — происхождение исполнения; закрыто прямым свидетельством и отказом при неопределённости. Журнал вне своей зоны не правится.
+Процессное наблюдение для main без номера А: активный run в committed workflow не доказывает запуск этого workflow на H; успешный чужой check-run маскировал пробел. Цена — блок Crit258b К-10; источник — workflow_dispatch-only и unrelated check на H. Класс конструкции — положительное происхождение исполнения; закрыто связкой Actions workflow/run/job/check-run/step на H. Журнал вне своей зоны не правится.
 <!-- END I10 SUBMISSION -->
+
+## Дельта
+
+- К-07 · клетка · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --case done-test-dispatch-unrelated · 0 · 0
+- К-10 · клетка · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --case done-test-dispatch-unrelated · 0 · 0
+
+Блок Crit258b на 513363b5ad5887e526794463839b42c831cf23da закрыт способом клетка: снятие/граница ослабили бы И10(б), статический канон/YAML-валидатор не доказывает исполнение; штатный Actions API даёт положительное свидетельство. Контрпример dispatch-unrelated и сосед dispatch-only различают текст и запуск; прямой pull_request/push, список/карта триггеров и именованный job остаются зелёными. Адресные мутации и честные соседи новых предикатов — stabs.LINKS; полный результат --stabs и независимый AST-счёт — evidence.json. ЗОНЫ не расширены; census перегенерирован; check_ci_gate переиспользован без правок. Пятишаговая таблица и запрос строки плана неизменны.
+
+Самопроверка до коммита: временное allowed=triggers вместо фильтра PR/push сделало done-test-dispatch-only красной (runner rc1, SUBJECT_RC 0, TAG_BEFORE_DENIAL/REFS_CHANGED), done-test-ci-push остался зелёным rc0. Дополнительная временная замена предиката выбора чужого check на True сделала done-test-dispatch-unrelated красной с теми же rc/эффектами, done-test-ci-pull-request остался зелёным rc0. Обе правки восстановлены до штатного verify.py; воспроизводимые адресные аналоги — test-accept-dispatch и test-accept-other-check в --stabs. История правок и замеры не внесены в контракт.

@@ -28,4 +28,11 @@ LINKS = {
     'route-with-architect': ('route-five-steps', 'reviewer-real-test'),
     'route-outside-norm': ('route-five-steps', 'reviewer-real-test'),
     'reviewer-no-scenario': ('reviewer-real-test', 'route-five-steps'),
+    'test-accept-other-check': ('done-test-dispatch-unrelated', 'done-test-ci-pull-request'),
+    'test-accept-dispatch': ('done-test-dispatch-only', 'done-test-ci-push'),
+    'test-accept-stale-check': ('done-test-check-stale-head', 'done-test-ci-pull-request'),
+    'test-accept-pending': ('done-test-check-pending', 'done-test-ci-pull-request'),
+    'test-accept-skipped': ('done-test-check-skipped', 'done-test-ci-pull-request'),
+    'test-accept-step-skipped': ('done-test-step-skipped', 'done-test-ci-pull-request'),
+    'test-accept-other-workflow': ('done-test-check-other-workflow', 'done-test-ci-pull-request'),
 }

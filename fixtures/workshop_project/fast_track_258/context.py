@@ -97,13 +97,32 @@ def submission():
              'шестой шаг, architect и проза вне нормы — адресные мутации. '
              'К-16: качество теста судит reviewer, динамический запуск не угадывается. '
              'Команды и rc — ## Двери и evidence.json, источник — verify.py.\n\n')
-    text += ('Процессное наблюдение для main без номера А: наличие команды в registry '
-             'не доказывает запуск CI; нужен активный run committed workflow. '
-             'Цена — предотвращён ложный зелёный до суда; источник — И10/registry-only '
-             'и comment/if:false миры; класс конструкции — происхождение исполнения; '
-             'закрыто прямым свидетельством и отказом при неопределённости. '
-             'Журнал вне своей зоны не правится.\n')
-    return text + '<!-- END I10 SUBMISSION -->\n'
+    text += ('Процессное наблюдение для main без номера А: активный run в committed workflow '
+             'не доказывает запуск этого workflow на H; успешный чужой check-run маскировал пробел. '
+             'Цена — блок Crit258b К-10; источник — workflow_dispatch-only и unrelated check на H. '
+             'Класс конструкции — положительное происхождение исполнения; закрыто связкой '
+             'Actions workflow/run/job/check-run/step на H. Журнал вне своей зоны не правится.\n')
+    text += '<!-- END I10 SUBMISSION -->\n\n## Дельта\n\n'
+    for klass in ('К-07', 'К-10'):
+        text += ('- ' + klass + ' · клетка · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh'
+                 ' --model --case done-test-dispatch-unrelated · 0 · 0\n')
+    text += ('\nБлок Crit258b на 513363b5ad5887e526794463839b42c831cf23da закрыт способом клетка: '
+             'снятие/граница ослабили бы И10(б), статический канон/YAML-валидатор не доказывает '
+             'исполнение; штатный Actions API даёт положительное свидетельство. '
+             'Контрпример dispatch-unrelated и сосед dispatch-only различают текст и запуск; '
+             'прямой pull_request/push, список/карта триггеров и именованный job остаются зелёными. '
+             'Адресные мутации и честные соседи новых предикатов — stabs.LINKS; полный результат --stabs '
+             'и независимый AST-счёт — evidence.json. ЗОНЫ не расширены; census перегенерирован; '
+             'check_ci_gate переиспользован без правок. Пятишаговая таблица и запрос строки плана неизменны.\n')
+    text += ('\nСамопроверка до коммита: временное allowed=triggers вместо фильтра PR/push '
+             'сделало done-test-dispatch-only красной (runner rc1, SUBJECT_RC 0, '
+             'TAG_BEFORE_DENIAL/REFS_CHANGED), done-test-ci-push остался зелёным rc0. '
+             'Дополнительная временная замена предиката выбора чужого check на True '
+             'сделала done-test-dispatch-unrelated красной с теми же rc/эффектами, '
+             'done-test-ci-pull-request остался зелёным rc0. Обе правки восстановлены '
+             'до штатного verify.py; воспроизводимые адресные аналоги — test-accept-dispatch '
+             'и test-accept-other-check в --stabs. История правок и замеры не внесены в контракт.\n')
+    return text
 
 
 def main():

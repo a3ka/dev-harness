@@ -34,6 +34,24 @@ CELLS = {
     'done-test-dirty-ci': (1, 'FAST_TRACK_TEST_CI'),
     'done-test-dirty-file': (1, 'FAST_TRACK_TEST_DIFF'),
     'done-test-ordinary': (1, 'вердикт ревьюера не найден'), 'done-test-risky': (1, 'вердикт ревьюера не найден'),
+    'done-test-dispatch-unrelated': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-dispatch-only': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-schedule-only': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-missing': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-pending': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-failure': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-neutral': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-skipped': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-stale-head': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-other-job': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-check-other-workflow': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-run-missing': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-step-skipped': (1, 'FAST_TRACK_TEST_CI'),
+    'done-test-ci-pull-request': (0, ''),
+    'done-test-ci-push': (0, ''),
+    'done-test-ci-named-job': (0, ''),
+    'done-test-ci-trigger-list': (0, ''),
+    'done-test-ci-trigger-map': (0, ''),
 }
 
 
@@ -49,6 +67,13 @@ def base_files(root, case, put):
     if not case.startswith('done-test-'):
         return
     workflow = 'name: test\non: push\njobs:\n  integration:\n    runs-on: ubuntu-latest\n'
+    trigger = ('workflow_dispatch' if case == 'done-test-dispatch-only' else
+               '\n  schedule:\n    - cron: "0 0 * * *"' if case == 'done-test-schedule-only' else
+               'pull_request' if case.startswith('done-test-check-') or case in ('done-test-ci-pull-request', 'done-test-step-skipped', 'done-test-run-missing') else
+               '[push, pull_request]' if case == 'done-test-ci-trigger-list' else
+               '{push: {}, pull_request: {}}' if case == 'done-test-ci-trigger-map' else 'push')
+    workflow = workflow.replace('on: push', 'on: ' + trigger)
+    if case == 'done-test-ci-named-job': workflow += '    name: Scenario job\n'
     command = REGISTRY_COMMAND if case.startswith('done-test-registry') else COMMAND
     job = '    steps:\n      - run: ' + command + '\n'
     if case in ('done-test-not-ci', 'done-test-dirty-ci', 'done-test-registry-only', 'done-test-registry-comment'):
@@ -74,6 +99,8 @@ def head_files(root, case, put):
     if not case.startswith('done-'):
         return
     put(root, 'app/ui.js', 'module.exports = () => "new";\n')
+    if case == 'done-test-dispatch-unrelated':
+        put(root, '.github/workflows/test.yml', 'name: test\non: workflow_dispatch\njobs:\n  integration:\n    runs-on: ubuntu-latest\n    steps:\n      - run: node test/integration.cjs\n')
     if case == 'done-test-deleted':
         (root / TEST).unlink()
     elif case.startswith('done-test-renamed'):
@@ -90,8 +117,8 @@ def head_files(root, case, put):
             put(root, REGISTRY_TEST, "node -e \"require('node:assert/strict').equal(require('./app/ui.js')(), 'new')\"\n")
 
 
-def required_test(repo, base, head, text, profile, git, refusal, mutation):
-    """Reference proof: changed regular blob plus direct active workflow command.
+def required_test(repo, base, head, text, profile, git, refusal, mutation, api, prefix, checks):
+    """Reference proof: changed blob, committed command and positive Actions evidence.
 
     This is deliberately not a test-quality oracle or a shell interpreter.
     Wrapper/dynamic invocation has no direct witness and is refused, not guessed.
@@ -121,8 +148,13 @@ def required_test(repo, base, head, text, profile, git, refusal, mutation):
             raise refusal(1, 'FAST_TRACK_TEST_DIFF')
     try:
         workflow = yaml.safe_load(git(repo, 'show', head + ':' + profile['ci']['workflow']))
-        active = False
-        for job in workflow['jobs'].values():
+        triggers = workflow.get('on', workflow.get(True))  # PyYAML YAML-1.1 'on'.
+        triggers = {triggers} if isinstance(triggers, str) else set(triggers)
+        allowed = triggers & {'pull_request', 'push'}
+        if mutation in ('test-accept-dispatch', 'test-accept-other-check'): allowed = triggers
+        if not allowed: raise refusal(1, 'FAST_TRACK_TEST_CI')
+        active = []
+        for key, job in workflow['jobs'].items():
             if job.get('if', True) not in (True, '${{ true }}'): continue
             defaults = {**workflow.get('defaults', {}).get('run', {}),
                         **job.get('defaults', {}).get('run', {})}
@@ -135,11 +167,98 @@ def required_test(repo, base, head, text, profile, git, refusal, mutation):
                 # control flow/echo/comments cannot impersonate invocation.
                 run = step.get('run', '').strip()
                 if '\n' not in run and shlex.split(run, comments=True) == argv:
-                    active = True
-        if mutation == 'test-accept-unbound-ci': active = True
+                    active.append((job.get('name', key), step.get('name', 'Run ' + run)))
+        if mutation == 'test-accept-unbound-ci':
+            active = [('integration', 'Run ' + ' '.join(argv))]
         if not active: raise refusal(1, 'FAST_TRACK_TEST_CI')
+        try:
+            witness = execution_witness(profile['ci']['workflow'], workflow['name'], active,
+                                        allowed, head, api, prefix, checks, mutation)
+        except refusal:
+            raise refusal(1, 'FAST_TRACK_TEST_CI')
+        if not witness: raise refusal(1, 'FAST_TRACK_TEST_CI')
     except (KeyError, TypeError, ValueError, yaml.YAMLError):
         raise refusal(1, 'FAST_TRACK_TEST_CI')
+
+
+def execution_witness(path, name, active, allowed, head, api, prefix, checks, mutation):
+    """Join real API shapes: workflow run -> job.check_run_url -> check -> step."""
+    def complete(row):
+        return row.get('status') == 'completed' and row.get('conclusion') == 'success'
+
+    def same_head(row):
+        return row.get('head_sha') == head or mutation == 'test-accept-stale-check'
+
+    def accepted(row):
+        if mutation == 'test-accept-pending' and row.get('status') == 'in_progress': return True
+        if mutation == 'test-accept-skipped' and row.get('conclusion') == 'skipped': return True
+        return complete(row)
+
+    def full(data, field):
+        rows = data[field]
+        if type(data['total_count']) is not int or data['total_count'] != len(rows) or len(rows) >= 100:
+            raise ValueError('incomplete evidence')
+        return rows
+
+    if mutation == 'test-accept-other-check':
+        return any(complete(c) and same_head(c) for c in checks['check_runs'])
+    runs = full(api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100'), 'workflow_runs')
+    for run in runs:
+        if mutation != 'test-accept-other-workflow' and (run.get('path') != path or run.get('name') != name): continue
+        if not same_head(run) or run.get('event') not in allowed or not complete(run): continue
+        if type(run.get('id')) is not int: continue
+        jobs = full(api(prefix + '/actions/runs/' + str(run['id']) + '/jobs?per_page=100'), 'jobs')
+        for job in jobs:
+            if not same_head(job) or not accepted(job): continue
+            for job_name, step_name in active:
+                if job.get('name') != job_name: continue
+                check_url = job.get('check_run_url')
+                check = next((c for c in checks['check_runs']
+                              if type(c.get('id')) is int
+                              and check_url == prefix + '/check-runs/' + str(c['id'])
+                              and c.get('name') == job_name and same_head(c) and accepted(c)), None)
+                steps = [s for s in job.get('steps', []) if s.get('name') == step_name]
+                if check and steps and all(complete(s) or mutation == 'test-accept-step-skipped'
+                                           for s in steps):
+                    return True
+    return False
+
+
+def ci_evidence(case, head, base, checks):
+    """Independent literal API observations, captured before the subject executes."""
+    job_name = 'Scenario job' if case == 'done-test-ci-named-job' else 'integration'
+    command = REGISTRY_COMMAND if case.startswith('done-test-registry') else COMMAND
+    if case == 'done-test-quoted-ci': command = 'node "' + TEST + '"'
+    event = ('workflow_dispatch' if case.startswith('done-test-dispatch') else
+             'schedule' if case == 'done-test-schedule-only' else
+             'pull_request' if case.startswith('done-test-check-') or case in ('done-test-ci-pull-request', 'done-test-step-skipped', 'done-test-run-missing') else 'push')
+    run = dict(id=19, name='test', path='.github/workflows/test.yml', head_sha=head,
+               event=event, status='completed', conclusion='success')
+    job = dict(id=20, run_id=19, name=job_name, head_sha=head, status='completed', conclusion='success',
+               check_run_url='https://api.github.com/repos/fixture/fast258/check-runs/7',
+               steps=[dict(name='Run ' + command, number=1, status='completed', conclusion='success')])
+    check = checks['check_runs'][0]
+    check['name'] = job_name
+    unrelated = dict(id=8, name='unrelated', head_sha=head, status='completed', conclusion='success')
+    if case.startswith('done-test-'): checks['check_runs'].append(unrelated)
+    if case in ('done-test-dispatch-unrelated', 'done-test-check-missing'):
+        checks['check_runs'] = [unrelated]
+    if case == 'done-test-check-other-job': check['name'] = 'another-job'
+    if case == 'done-test-check-other-workflow':
+        run.update(name='other workflow', path='.github/workflows/other.yml')
+    if case == 'done-test-check-stale-head': check['head_sha'] = base
+    if case == 'done-test-check-pending':
+        check.update(status='in_progress', conclusion=None)
+        job.update(status='in_progress', conclusion=None)
+    for state in ('failure', 'neutral', 'skipped'):
+        if case == 'done-test-check-' + state:
+            check['conclusion'] = state
+            job['conclusion'] = state
+    if case == 'done-test-step-skipped': job['steps'][0]['conclusion'] = 'skipped'
+    checks['total_count'] = len(checks['check_runs'])
+    runs = [] if case in ('done-test-run-missing', 'done-test-dispatch-unrelated') else [run]
+    return {'runs.json': dict(total_count=len(runs), workflow_runs=runs),
+            'jobs.json': dict(total_count=1, jobs=[job])}
 
 
 def section(text, title):

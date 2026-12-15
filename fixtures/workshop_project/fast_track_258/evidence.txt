@@ -7,8 +7,8 @@ $ bash scripts/check_ceilings.sh .
 
 RC=0 EXPECTED=0
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t0c4ea6e58/m/fixtures/workshop_project/fast_track_258/context.py
-FROZEN 444 INTERSECTIONS 464 CELLS 146 STABS 28
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta213c18e8/m/fixtures/workshop_project/fast_track_258/context.py
+FROZEN 444 INTERSECTIONS 464 CELLS 164 STABS 35
 
 RC=0 EXPECTED=0
 
@@ -598,6 +598,78 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "done-test-risky": [
       1,
       "вердикт ревьюера не найден"
+    ],
+    "done-test-dispatch-unrelated": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-dispatch-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-schedule-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-failure": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-neutral": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-stale-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-workflow": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-run-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-step-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-pull-request": [
+      0,
+      ""
+    ],
+    "done-test-ci-push": [
+      0,
+      ""
+    ],
+    "done-test-ci-named-job": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-list": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-map": [
+      0,
+      ""
     ]
   },
   "stabs": {
@@ -712,10 +784,38 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "reviewer-no-scenario": [
       "reviewer-real-test",
       "route-five-steps"
+    ],
+    "test-accept-other-check": [
+      "done-test-dispatch-unrelated",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-dispatch": [
+      "done-test-dispatch-only",
+      "done-test-ci-push"
+    ],
+    "test-accept-stale-check": [
+      "done-test-check-stale-head",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-pending": [
+      "done-test-check-pending",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-skipped": [
+      "done-test-check-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-step-skipped": [
+      "done-test-step-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-other-workflow": [
+      "done-test-check-other-workflow",
+      "done-test-ci-pull-request"
     ]
   }
 }
-CELLS 146 STABS 28
+CELLS 164 STABS 35
 
 RC=0 EXPECTED=0
 
@@ -870,7 +970,25 @@ CELL done-test-dirty-ci GREEN  SUBJECT_RC 1
 CELL done-test-dirty-file GREEN  SUBJECT_RC 1
 CELL done-test-ordinary GREEN  SUBJECT_RC 1
 CELL done-test-risky GREEN  SUBJECT_RC 1
-CELLS 146 FAILURES 0
+CELL done-test-dispatch-unrelated GREEN  SUBJECT_RC 1
+CELL done-test-dispatch-only GREEN  SUBJECT_RC 1
+CELL done-test-schedule-only GREEN  SUBJECT_RC 1
+CELL done-test-check-missing GREEN  SUBJECT_RC 1
+CELL done-test-check-pending GREEN  SUBJECT_RC 1
+CELL done-test-check-failure GREEN  SUBJECT_RC 1
+CELL done-test-check-neutral GREEN  SUBJECT_RC 1
+CELL done-test-check-skipped GREEN  SUBJECT_RC 1
+CELL done-test-check-stale-head GREEN  SUBJECT_RC 1
+CELL done-test-check-other-job GREEN  SUBJECT_RC 1
+CELL done-test-check-other-workflow GREEN  SUBJECT_RC 1
+CELL done-test-run-missing GREEN  SUBJECT_RC 1
+CELL done-test-step-skipped GREEN  SUBJECT_RC 1
+CELL done-test-ci-pull-request GREEN  SUBJECT_RC 0
+CELL done-test-ci-push GREEN  SUBJECT_RC 0
+CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
+CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
+CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
+CELLS 164 FAILURES 0
 
 RC=0 EXPECTED=0
 
@@ -903,6 +1021,13 @@ STAB route-six-steps NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NOR
 STAB route-with-architect NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
 STAB route-outside-norm NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
 STAB reviewer-no-scenario NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
+STAB test-accept-other-check NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-dispatch NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-stale-check NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB test-accept-pending NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB test-accept-skipped NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-step-skipped NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-other-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
 ZHIVYH 0
 
 RC=0 EXPECTED=0
@@ -1088,19 +1213,19 @@ CELL make-duplicate-class GREEN  SUBJECT_RC 1
 CELL spawn-fast GREEN  SUBJECT_RC 0
 CELL spawn-no-manifest GREEN  SUBJECT_RC 1
 CELL spawn-stale-sha RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
-WORKTREE=/tmp/verify258-6i8aenev/launch258-wznzj8zt/agent-state/dev-harness-worktrees/6533567f/wip-761-implementer
+WORKTREE=/tmp/verify258-h7yh3w7u/launch258-0dw7kpn1/agent-state/dev-harness-worktrees/ae9ea283/wip-761-implementer
 BRANCH=wip/761/implementer
 
 CELL spawn-foreign-branch RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
-WORKTREE=/tmp/verify258-6i8aenev/launch258-fez2j3vh/agent-state/dev-harness-worktrees/62c6c83e/wip-761-implementer
+WORKTREE=/tmp/verify258-h7yh3w7u/launch258-2sf3vf_s/agent-state/dev-harness-worktrees/9dee7663/wip-761-implementer
 BRANCH=wip/761/implementer
 
 CELL spawn-ordinary RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
-WORKTREE=/tmp/verify258-6i8aenev/launch258-jafwmw0_/agent-state/dev-harness-worktrees/36ba0230/wip-761-implementer
+WORKTREE=/tmp/verify258-h7yh3w7u/launch258-ik6sz_md/agent-state/dev-harness-worktrees/51bab065/wip-761-implementer
 BRANCH=wip/761/implementer
 
 CELL spawn-risky RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
-WORKTREE=/tmp/verify258-6i8aenev/launch258-_xws6qct/agent-state/dev-harness-worktrees/ffe12cb0/wip-761-implementer
+WORKTREE=/tmp/verify258-h7yh3w7u/launch258-_7kdcern/agent-state/dev-harness-worktrees/6dfc0003/wip-761-implementer
 BRANCH=wip/761/implementer
 
 CELL lock-fast GREEN  SUBJECT_RC 0
@@ -1202,11 +1327,65 @@ done: вердикт ревьюера не найден: .harness/verdicts/revie
 
 CELL done-test-ordinary GREEN  SUBJECT_RC 1
 CELL done-test-risky GREEN  SUBJECT_RC 1
-CELLS 146 FAILURES 112
+CELL done-test-dispatch-unrelated RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-dispatch-only RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-schedule-only RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-missing RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-pending RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-failure RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-neutral RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-skipped RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-stale-head RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-other-job RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-check-other-workflow RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-run-missing RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-step-skipped RED REASON SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-ci-pull-request RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-ci-push RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-ci-named-job RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-ci-trigger-list RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL done-test-ci-trigger-map RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELLS 164 FAILURES 130
 
 RC=1 EXPECTED=1
 
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t0c4ea6e58/m/fixtures/workshop_project/fast_track_258/hygiene.sh
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta213c18e8/m/fixtures/workshop_project/fast_track_258/hygiene.sh
 CELL scope-space GREEN  SUBJECT_RC 1
 CELLS 1 FAILURES 0
 БАТАРЕЯ fast_track_258: класс delimiter-collision      — закрыт (rc 0)
@@ -1237,12 +1416,12 @@ $ bash scripts/check_threat_model.sh . contracts/258-fast-track.md
 
 RC=0 EXPECTED=0
 
-$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t0c4ea6e58/m contracts/258-fast-track.md
+$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/ta213c18e8/m contracts/258-fast-track.md
 OK
 
 RC=0 EXPECTED=0
 
 $ bash scripts/check_sdacha.sh . contracts/258-fast-track.md --run
-СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)
+СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=2)
 
 RC=0 EXPECTED=0

@@ -680,6 +680,78 @@
     "done-test-risky": [
       1,
       "вердикт ревьюера не найден"
+    ],
+    "done-test-dispatch-unrelated": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-dispatch-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-schedule-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-failure": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-neutral": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-stale-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-workflow": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-run-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-step-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-pull-request": [
+      0,
+      ""
+    ],
+    "done-test-ci-push": [
+      0,
+      ""
+    ],
+    "done-test-ci-named-job": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-list": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-map": [
+      0,
+      ""
     ]
   },
   "links": {
@@ -794,6 +866,34 @@
     "reviewer-no-scenario": [
       "reviewer-real-test",
       "route-five-steps"
+    ],
+    "test-accept-other-check": [
+      "done-test-dispatch-unrelated",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-dispatch": [
+      "done-test-dispatch-only",
+      "done-test-ci-push"
+    ],
+    "test-accept-stale-check": [
+      "done-test-check-stale-head",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-pending": [
+      "done-test-check-pending",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-skipped": [
+      "done-test-check-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-step-skipped": [
+      "done-test-step-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-other-workflow": [
+      "done-test-check-other-workflow",
+      "done-test-ci-pull-request"
     ]
   }
 }
