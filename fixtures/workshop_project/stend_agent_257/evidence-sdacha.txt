@@ -1,0 +1,10 @@
+DOOR sdacha
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m/scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2c5dfaaae/m contracts/257-stend-agent.md --run
+STDOUT
+СДАЧА: лист зелёный (двери=2 карта=17/17 дельта=0)
+
+STDERR
+
+RC 0 EXPECTED 0
+
+AUTHOR_CHECK_FAILURES 0
