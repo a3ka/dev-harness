@@ -58,6 +58,16 @@ CELLS = {
     'check-unavailable': (2, 'ARCH_NOT_EVALUATED'),
     'gate-not-pass': (2, 'ARCH_NOT_EVALUATED'),
     'tool-input': (2, 'ARCH_NOT_EVALUATED'),
+    'minus-root': (0, ''),
+    'minus-root-dotted': (0, ''),
+    'minus-lock-clone': (0, ''),
+    'minus-lock-clone-dotted': (0, ''),
+    'legacy-minus-root': (0, ''),
+    'legacy-minus-root-dotted': (0, ''),
+    'legacy-minus-lock-clone': (0, ''),
+    'legacy-minus-lock-clone-dotted': (0, ''),
+    'minus-product': (0, ''),
+    'minus-product-dotted': (0, ''),
 }
 CHANNEL_FAILURES = {'source-hash', 'source-unmerged', 'source-malformed'}
 LEGACY_CELLS = {name for name in CELLS if name.startswith('legacy')}
@@ -68,6 +78,8 @@ RELATIVE_CELLS = {'relative-root', 'relative-lock-clone',
 LOCK_CELLS = {'clone-lock', *(name for name in CELLS if 'lock-clone' in name)}
 DEPS_CELLS = {name for name in CELLS if 'deps' in name} | {'dash-product'}
 DEPS_FAILURES = {name for name, (_, reason) in CELLS.items() if reason == 'ARCH_BRIEF_DEPS'}
+MINUS_CELLS = {name for name in CELLS if 'minus' in name}
+MINUS_PRODUCTS = {'minus-product', 'minus-product-dotted'}
 CLI = r'''"use strict";
 const fs = require('node:fs');
 const path = require('node:path');
@@ -189,6 +201,10 @@ def world(base, name):
         product = product.rename(base / '-product')
     if name in DASH_CELLS:
         donor = donor.rename(product / '-donor')
+    if name in MINUS_PRODUCTS:
+        product = product.rename(base / '-')
+    elif name in MINUS_CELLS:
+        donor = donor.rename(product / '-')
     token = 'другая редакция' if name == 'renamed-values' else 'approved-A'
     digest = hashlib.sha256(token.encode()).hexdigest()
     document = put(donor, 'governance/decisions/ACCEPT.md', '# ' + token + '\n')
@@ -317,7 +333,7 @@ def observe(installation, name, donor, product, trust, digest, env, cwd, repo_ar
                     errors.append('CANDIDATE_OR_DONOR_TRUST')
                 if Path(event['cwd']).exists() or path.exists():
                     errors.append('TEMP_NOT_CLEANED')
-    if name in DASH_CELLS or name in DEPS_CELLS:
+    if name in DASH_CELLS or name in DEPS_CELLS or name in MINUS_CELLS:
         leftovers = sorted(path.name for path in Path(env['TMPDIR']).iterdir())
         print('TMP_LEFT', leftovers, flush=True)
         if leftovers:
@@ -327,6 +343,59 @@ def observe(installation, name, donor, product, trust, digest, env, cwd, repo_ar
     if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:
         infrastructure = False
     return errors, p, infrastructure
+
+
+def evaluate_minus(installation, name, base, donor, product, trust, digest, env):
+    """Литеральный '-' и его соседи в одном мире, с OLDPWD и без него."""
+    decoy = base / 'oldpwd-decoy'
+    decoy.mkdir()
+    errors, infrastructure, results = [], False, []
+    product_operand = name in MINUS_PRODUCTS
+    absolute = str(product if product_operand else donor)
+    forms = [absolute, './-']
+    if not name.endswith('-dotted'):
+        forms.append('-')
+    # Ожидание decoy закреплено до первого вызова субъекта.
+    skip = (0, 'ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)\n', '')
+    for oldpwd in (None, str(decoy)):
+        if oldpwd is None:
+            env.pop('OLDPWD', None)
+        else:
+            env['OLDPWD'] = oldpwd
+        for operand in forms:
+            cwd, repo_arg = product, product
+            if product_operand:
+                cwd, repo_arg = base, operand
+            elif name in LOCK_CELLS:
+                lock = json.loads((product / 'architecture.lock.json').read_text())
+                lock['clone'] = operand
+                put(product, 'architecture.lock.json', lock)
+                env.pop('ARCHITECTURE_ROOT', None)
+            else:
+                env['ARCHITECTURE_ROOT'] = operand
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, cwd, repo_arg)
+            print('MINUS_FORM', name, repr(operand), 'OLDPWD',
+                  'unset' if oldpwd is None else 'decoy', 'ERRORS', ','.join(found),
+                  'SUBJECT_RC', p.returncode, flush=True)
+            errors.extend(found)
+            infrastructure |= infra
+            results.append((p.returncode, p.stdout, p.stderr))
+        if product_operand:
+            trace = Path(env['TRACE256'])
+            if trace.exists():
+                trace.unlink()
+            before = (fingerprint(donor), fingerprint(product))
+            q = run('bash', installation / build.SUBJECT, '--repo', decoy,
+                    '--model-only', CONTRACT, cwd=base, env=env)
+            if ((q.returncode, q.stdout, q.stderr) != skip
+                    or (trace.exists() and trace.read_text())
+                    or before != (fingerprint(donor), fingerprint(product))
+                    or any(decoy.iterdir())):
+                errors.append('OLDPWD_CONTROL')
+    if any(result != results[0] for result in results[1:]):
+        errors.append('RELATIVE_PATH_EQUIVALENCE')
+    return list(dict.fromkeys(errors)), p, infrastructure
 
 
 def evaluate(installation, name):
@@ -341,6 +410,8 @@ def evaluate(installation, name):
                'ARCHITECTURE_ROOT': str(donor),
                'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_SYSTEM': '/dev/null',
                'COMPLIOR_APPROVAL_TRUST': str(product / 'approval-trust.json')}
+        if name in MINUS_CELLS:
+            return evaluate_minus(installation, name, base, donor, product, trust, digest, env)
         errors, infrastructure = [], False
         results = []
         forms = [str(donor)]

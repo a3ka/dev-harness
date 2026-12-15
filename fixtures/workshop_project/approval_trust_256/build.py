@@ -52,6 +52,9 @@ LINKS = {
     'deps-cmp-without-option-end-lock': ('dash-lock-clone-deps', 'deps-absolute'),
     'deps-node-modules-without-option-end': ('dash-root-deps', 'deps-absolute'),
     'repo-without-option-end': ('dash-product', 'deps-absolute'),
+    'minus-donor-oldpwd': ('minus-root', 'minus-root-dotted'),
+    'minus-legacy-oldpwd': ('legacy-minus-root', 'legacy-minus-root-dotted'),
+    'minus-repo-oldpwd': ('minus-product', 'minus-product-dotted'),
 }
 
 
@@ -105,8 +108,26 @@ def model(mutation=''):
         text = text.replace('cd -- "$root/node_modules"', 'cd "$root/node_modules"')
     elif mutation == 'repo-without-option-end':
         text = text.replace('repo="$(cd -- "$repo"', 'repo="$(cd "$repo"')
-    elif mutation:
+    elif mutation and mutation not in {
+            'minus-donor-oldpwd', 'minus-legacy-oldpwd', 'minus-repo-oldpwd'}:
         raise ValueError(mutation)
+    # Суффикс /. сохраняет любой каталог, но исключает специальный операнд cd '-'.
+    # Применяется после прежних мутаций: снятие -- всё ещё различимо на -donor.
+    prepare = prepare.replace('"$root" && pwd -P', '"$root/." && pwd -P')
+    text = text.replace('repo="$(cd -- "$repo"', 'repo="$(cd -- "$repo/."')
+    text = text.replace('repo="$(cd "$repo"', 'repo="$(cd "$repo/."')
+    if mutation == 'minus-donor-oldpwd':
+        prepare = prepare.replace('"$root/." && pwd -P', '"$root" && pwd -P')
+    elif mutation == 'minus-legacy-oldpwd':
+        # Исторический prepare не вызывает cd на root; вносим именно ошибочную
+        # канонизацию, условие — наличие ABI, не имя клетки или значение пути.
+        anchor = '  if ! git -C "$root" cat-file'
+        text = text.replace(anchor,
+                            '  if [ ! -f "$root/tooling/checks/approval-channel.js" ]; then\n'
+                            '    root="$(cd -- "$root" && pwd -P)" || return 1\n'
+                            '  fi\n' + anchor)
+    elif mutation == 'minus-repo-oldpwd':
+        text = text.replace('repo="$(cd -- "$repo/."', 'repo="$(cd -- "$repo"')
     return text.replace(CALL, prepare + call)
 
 

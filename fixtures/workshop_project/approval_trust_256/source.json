@@ -196,6 +196,46 @@
     "tool-input": [
       2,
       "ARCH_NOT_EVALUATED"
+    ],
+    "minus-root": [
+      0,
+      ""
+    ],
+    "minus-root-dotted": [
+      0,
+      ""
+    ],
+    "minus-lock-clone": [
+      0,
+      ""
+    ],
+    "minus-lock-clone-dotted": [
+      0,
+      ""
+    ],
+    "legacy-minus-root": [
+      0,
+      ""
+    ],
+    "legacy-minus-root-dotted": [
+      0,
+      ""
+    ],
+    "legacy-minus-lock-clone": [
+      0,
+      ""
+    ],
+    "legacy-minus-lock-clone-dotted": [
+      0,
+      ""
+    ],
+    "minus-product": [
+      0,
+      ""
+    ],
+    "minus-product-dotted": [
+      0,
+      ""
     ]
   },
   "links": {
@@ -262,6 +302,18 @@
     "repo-without-option-end": [
       "dash-product",
       "deps-absolute"
+    ],
+    "minus-donor-oldpwd": [
+      "minus-root",
+      "minus-root-dotted"
+    ],
+    "minus-legacy-oldpwd": [
+      "legacy-minus-root",
+      "legacy-minus-root-dotted"
+    ],
+    "minus-repo-oldpwd": [
+      "minus-product",
+      "minus-product-dotted"
     ]
   },
   "pin": [

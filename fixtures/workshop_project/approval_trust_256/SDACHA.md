@@ -40,7 +40,7 @@
 
 ## Воспроизведение
 
-`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Состояние ПОСЛЕ корневого исправления Б1 adversary вызов 3 (production b4eab663f): production-after-implementation требует rc0, пустое множество RED, GREEN для каждой клетки каталога и точную итоговую строку `CELLS 41 FAILURES 0` (размер probe.CELLS). Полный verify.py штатно перегенерирует evidence.json/evidence.txt, затем verify.py --counts независимо сверяет 41 клетку и 16 стабов по AST и сохранённым результатам. Окружение: env -i, реальный PATH, отдельные HOME/TMPDIR от системного mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800 SDACHA_BUDZHET_SEK=2700.
+`python3 -B fixtures/workshop_project/approval_trust_256/verify.py` последовательно исполняет все двери и check_sdacha --run, сохраняет полные stdout/stderr/rc в evidence.json/evidence.txt. Сохранённые evidence относятся к предыдущей пачке: production b4eab663f, `CELLS 41 FAILURES 0`, `STABS 16 ZHIVYH 0`. На текущем шаге красных клеток Б1 reviewer вызов 3 evidence НЕ перегенерируются: они пересобираются после production-исправления следующим architect-шагом. Полный verify.py после implementer обязан требовать rc0, пустое множество RED, GREEN каждой клетки probe.CELLS и итог `CELLS 51 FAILURES 0`; verify.py --counts сверяет текущий каталог с новым evidence. До этого сохранённое evidence не свидетельствует о новых клетках, а Repo-after в §Двери остаётся требованием этапа ПОСЛЕ, не заявленным результатом текущего шага.
 
 До исправления Б1 на cd386e377 измерены `B --repo . --case relative-root` и `B --repo . --case relative-lock-clone`: каждый rc1, SUBJECT_RC 2, ARCH_NOT_EVALUATED, RELATIVE_PATH_EQUIVALENCE/RC/RESULT/CHECK_NOT_CALLED_ONCE. Полный `B --repo .`: rc1, `CELLS 20 FAILURES 2`, остальные клетки зелёные; оба legacy-соседа имеют SUBJECT_RC 0. Для воспроизведения новой фикстурой: создать системный scratch через `mktemp -d`, затем `git clone --no-hardlinks <абсолютный pwd текущей копии> <scratch>/before`, `git -C <scratch>/before checkout --detach cd386e377` и `bash <абсолютный pwd текущей копии>/fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo <scratch>/before --case relative-root` (ожидается rc1); соседняя команда отличается только `--case relative-lock-clone` (ожидается rc1). Новая фикстура берётся из текущей копии, production — из исторического clone; окружение — как выше. Полный verify.py и check_sdacha --run до исправления не запускались: ожидаемо красны из-за этой двери, целевой rc0 НЕ меняется. Относительный clone конформен: И1 сохраняет прежний смысл clone, прежний arch187_model_prepare передаёт его в git -C из cwd двери без требования абсолютного пути.
 
@@ -78,16 +78,16 @@
 - К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --model · 0 · 0
 - К-08 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --stabs · 0 · 0
 
-Б1 adversary вызов 3: способ — клетка; класс «значение пути с ведущим `-`» закрыт корневой нормализацией и терминаторами `--` в production b4eab663f. Эта пачка меняет только лист и штатно сгенерированное evidence; production и frozen-контракт не меняются. Машинные строки дельты требуют rc0 на текущем дереве, историческая краснота вынесена в §Воспроизведение. Каталог: `CELLS 41 STABS 16`; честная модель: `CELLS 41 FAILURES 0`; стабы: `STABS 16 ZHIVYH 0`.
+Б1 adversary вызов 3: способ — клетка; прежняя пачка измерила `CELLS 41 STABS 16`, модель `CELLS 41 FAILURES 0`, стабы `STABS 16 ZHIVYH 0`. Утверждение той пачки о закрытии всего класса ведущего дефиса было неверным: значение ровно `-` не предъявлялось и в production b4eab663f трактуется как OLDPWD. Новые клетки ниже фиксируют этот остаток И1 и регрессию И2; production и frozen-контракт на шаге красных клеток не меняются.
 
 ### Существующее и карта аргументов production b4eab663f
 
-Карта относится к scripts/check_architecture_contract.sh. Канонизация корня закрывает поток пути к потребителям, а не только отдельный вызов `cd`; исходное значение остаётся лишь в диагностике.
+Карта относится к прежнему production b4eab663f и описывает поток пути к потребителям, а не доказательство корректности всех значений: исключение ровно `-` предъявлено новыми клетками ниже. Исходное значение остаётся в диагностике.
 
 | Место | Путь и потребитель | Клетка / абсолютный сосед |
 | --- | --- | --- |
 | arch187_root | ENV ARCHITECTURE_ROOT либо clone из lock с прежним приоритетом; исходная строка не становится опцией команды | dash-root/dash-lock-clone, dependency/runtime/legacy-пары |
-| arch187_abs_dir | `(CDPATH="" cd -- "$dir" && pwd -P)` с подавлением stderr: абсолютный физический путь для любого потребителя | абсолютная, ./-donor, -donor формы в одном мире; dash-product |
+| arch187_abs_dir | `(CDPATH="" cd -- "$dir" && pwd -P)` с подавлением stderr: для операнда ровно `-` ошибочно выбирает OLDPWD, даже после `--` | прежние абсолютная, ./-donor, -donor формы; новый exact-minus каталог ниже |
 | arch187_model_prepare | исходный root проверяется `[ -d ]`; root_abs получается до git cat-file/archive и ветки зависимостей | dash-root/dash-lock-clone и legacy-пары; каждая сравнивается с абсолютной формой |
 | arch187_model_prepare, package-lock | `cmp -s --` получает абсолютные пути выгрузки и root_abs; диагностика сохраняет исходный root | обе *-deps, *-deps-mismatch, *-deps-lock-missing; deps-absolute/deps-mismatch-absolute |
 | arch187_model_prepare, node_modules | `[ -d "$root_abs/node_modules" ]`, `cd --` абсолютного каталога, `ln -s --` абсолютных путей | обе *-deps-no-modules, *-deps и legacy-dash-*-deps; абсолютные соседи в тех же клетках |
@@ -101,9 +101,39 @@
 
 В world каждый deps-вход коммитит совпадающий package-lock до pin; mismatch и удаление donor lock делаются после pin. node_modules создаётся до субъекта и отсутствует только у *-deps-no-modules. Исходные trust/digest заданы до запуска. observe фиксирует fingerprint, ожидаемые rc/причину/argv/trust до КАЖДОЙ формы и проверяет каждый запуск отдельно: абсолютный и dotted-соседи не засчитываются по успеху последнего. Все новые формы проверяют весь TMPDIR (`TMP_LEFT []`), отсутствие check после dependency-отказа и неизменность источников. При эквивалентности нормализуется только точное значение root в stderr; весь остальной stderr, stdout и rc должны совпасть. Поэтому mismatch/нет lock/нет modules не могут стать GREEN по одному общему ARCH_BRIEF_DEPS при `cmp: invalid option`.
 
-build.LINKS привязывает `deps-cmp-without-option-end` к dash-root-deps, `deps-cmp-without-option-end-lock` к dash-lock-clone-deps; честный сосед обоих — deps-absolute. `deps-node-modules-without-option-end` снимает -- у cd node_modules в исторической reference model: dash-root-deps красен, deps-absolute зелён. `repo-without-option-end` снимает -- у нормализации repo в той же model: dash-product красен, deps-absolute зелён. Это адресные мутации reference model, а не снятие одного избыточного `--` с нового production, где потребители уже получают абсолютные пути. Старый trust-root-without-option-end сохраняет привязку dash-root/relative-root. Привязка всех 16 стабов — только build.LINKS.
+Прежние связи build.LINKS сохраняются без изменения: `deps-cmp-without-option-end` → dash-root-deps, `deps-cmp-without-option-end-lock` → dash-lock-clone-deps; сосед обоих — deps-absolute. `deps-node-modules-without-option-end` → dash-root-deps/deps-absolute, `repo-without-option-end` → dash-product/deps-absolute, `trust-root-without-option-end` → dash-root/relative-root. Это адресные мутации reference model, а не снятие избыточной защиты production, где потребители получают абсолютные пути.
 
-Честная эквивалентная запись каждому запрету: абсолютная и ./-donor формы того же donor, а для --repo — абсолютная форма того же -product. Reference model использует cmp -s -- и cd -- для donor/node_modules/repo; мутанты снимают только адресную защиту. Нового формата/оракула канала и новых обязательств контракту не добавлено.
+Честная эквивалентная запись каждому прежнему запрету: абсолютная и ./-donor формы того же donor, а для --repo — абсолютная форма того же -product. Reference model сохраняет cmp -s -- и cd --; для канонизации donor/repo добавлен суффикс `/.`, исключающий специальный операнд cd без специальной ветки по значению пути. Суффикс применяется после прежних мутаций, поэтому снятие -- по-прежнему различимо на -donor/-product. Нового формата/оракула канала и новых обязательств контракту не добавлено.
+
+### Б1 reviewer вызов 3 — красные клетки значения ровно `-`
+
+Существующее: CELLS/world/observe/evaluate задают ожидания и before в памяти до субъекта; build.model строит субъект из неизменного исторического BASE; build.LINKS — единственная привязка адресных мутаций. Повторно используются тот же публичный --model-only, настоящий Git и канонический approval-channel, без проверки текста production.
+
+Каталог добавляет пары (различающий вход / самостоятельный зелёный сосед):
+
+| Вход | Зелёный сосед | Шов |
+| --- | --- | --- |
+| `minus-root` | `minus-root-dotted` | современный pin, ENV ARCHITECTURE_ROOT |
+| `minus-lock-clone` | `minus-lock-clone-dotted` | современный pin, lock.clone, ENV удалён |
+| `legacy-minus-root` | `legacy-minus-root-dotted` | прежний ABI без channel, ENV |
+| `legacy-minus-lock-clone` | `legacy-minus-lock-clone-dotted` | прежний ABI без channel, lock.clone |
+| `minus-product` | `minus-product-dotted` | --repo из родительского cwd настоящего продукта с именем `-` |
+
+Каждая exact-клетка в одном Git-мире предъявляет абсолютный путь, `./-` и ЛИТЕРАЛЬНЫЙ `-`, сосед — только первые две эквивалентные формы. Каждый набор повторяется с отсутствующим OLDPWD и с OLDPWD на отдельный пустой oldpwd-decoy. Ожидание всех форм — rc0, ARCH_187A_OK, ровно один check с прежним/современным argv соответственно, неизменность источников и пустой TMPDIR. Ни одна форма не засчитывается по зелени соседней: observe судит каждый запуск отдельно и затем сравнивается полный rc/stdout/stderr без нормализации дефиса.
+
+Для --repo отдельно вызывается абсолютный oldpwd-decoy: ожидается rc0 ARCH_187A_SKIP без check и без изменения источников/decoy. Это отрицательный контроль, отличающий обработку настоящего продукта от перехода по OLDPWD; ожидание SKIP фиксируется в памяти до первого вызова.
+
+- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 1 · 1
+
+Измерено на неизменном production OBJECT ef56bf2d5: `CELLS 51 FAILURES 5`, rc1. RED только `minus-root`, `minus-lock-clone`, `legacy-minus-root`, `legacy-minus-lock-clone`, `minus-product`. Все прежние 41 клетки и все пять новых dotted-соседей GREEN. Четыре donor/legacy-клетки: literal `-` → SUBJECT_RC 2, ARCH_PIN, check не вызван; абсолютная/`./-` → rc0 и check. Для --repo literal `-`: без OLDPWD SUBJECT_RC 2, с decoy SUBJECT_RC 0, но RESULT/CHECK_NOT_CALLED_ONCE; абсолютная/`./-` остаются rc0 ARCH_187A_OK. Таким образом rc0 SKIP не засчитывается как успех.
+
+Измерено: `B --model` → rc0 `CELLS 51 FAILURES 0`; `B --stabs` → rc0 `STABS 19 ZHIVYH 0`, у каждого NAMED_RED True и HONEST_NEIGHBOR True; `B --catalog` → rc0 `CELLS 51 STABS 19`; `B --sintaksis` → rc0; `context.py` → rc0 `FROZEN 231 SOURCES 142 INTERSECTIONS 338 MISSING 0 EXTRA 0`. Старые CELLS и связи LINKS сохранены; source.json штатно обновлён только --refresh-catalog.
+
+Мутационная самопроверка проведена штатным --stabs: возврат cd/OLDPWD-семантики для donor, legacy и repo красит соответствующую exact-клетку, её dotted-сосед зелён. Мутант работает только в отдельной временной installation, честная модель на диске не меняется и отката tracked-файла не требует. Дополнительные связи исполняются из build.LINKS, не из текста контракта.
+
+Не запускались на этом шаге: полный verify.py, check_sdacha --run, регрессии 187/226 и --pinned; production-исправление и новое полное evidence — последующие шаги, зелень production после них здесь не заявляется.
+
+Попытка вызвать check_sdacha без --run дала rc1 с сообщением использования: отдельного CLI проверки только формы у скрипта нет. Полный --run намеренно не запускался по границе этого шага; его rc0 здесь не заявляется. Машинная грамматика листа сохранена (каталог пар оформлен таблицей, не строками `- ` машинной секции).
 
 ## Остатки с ловцами
 
@@ -111,11 +141,15 @@ build.LINKS привязывает `deps-cmp-without-option-end` к dash-root-de
 
 С2 reviewer: наследование GIT_DIR первыми git init/update-ref; достижимость входа не установлена, ловцы reviewer/consultant. Новых клеток нет.
 
-К-10 adversary: мутация потери cleanup `ARCH187_MODEL_TMP=""` перед отказом channel переживает source-hash, поскольку до check временный путь не наблюдается этой клеткой. Усиление TMPDIR-проверки dash-клеток этот остаток source-hash не закрывает; ловец architect. Новых предикатов в этой пачке нет.
+К-10 adversary: мутация потери cleanup `ARCH187_MODEL_TMP=""` перед отказом channel переживает source-hash, поскольку до check временный путь не наблюдается этой клеткой. Усиление TMPDIR-проверки dash/exact-minus клеток этот остаток source-hash не закрывает; ловец architect.
 
-С4 reviewer: батарея не закрепляет `CDPATH=""` отдельной клеткой, кроме cdpath-decoy; ловец reviewer. С3 reviewer (ведущий дефис корня) закрыт `cd --` и парой dash-root/dash-lock-clone, см. §Дельта.
+С4 reviewer: CDPATH отдельной клеткой этой семьи не закреплён; ловец reviewer. С3 reviewer: прежние dash-root/dash-lock-clone покрывают -donor, но НЕ значение ровно `-`; оно теперь предъявлено exact-minus клетками §Дельта, production-ремонт на этом шаге ещё не выполнен.
 
 С5 reviewer: сообщения dependency-отказа сохраняют root «как задан», не канонический. Клетки *-deps-mismatch, *-deps-lock-missing и *-deps-no-modules сравнивают полный stderr абсолютной/./-donor/-donor форм после замены именно заданного root на `<ROOT>` (probe.evaluate); это закрепляет эквивалентность текста с нормализацией значения пути. Отдельного предиката «диагностика содержит именно исходную форму» нет: пустой/унифицированный без пути текст может остаться зелёным при сохранении ARCH_BRIEF_DEPS. Остаток — точное представление пути в диагностике; ловец reviewer.
+
+С6 reviewer: при отказе нормализации --repo присваивание до `||` теряет исходный аргумент, поэтому текст `корень проекта не найден:` может печатать пустое значение. Старое поведение, совет из verdicts/review/contracts-256-impl-v1-vyzov3.md; этим шагом не исправляется, ловец reviewer.
+
+В5/С5 reviewer: отдельного предиката «stderr содержит исходный root» по-прежнему нет. Требование собственного rc/именованной причины сохранено, диагностика честного production проверялась reviewer; остаток точного представления пути не объявляется закрытым, ловец reviewer. Новые exact-minus клетки этого свойства не обещают.
 
 ## Наблюдение процесса
 
@@ -128,3 +162,5 @@ build.LINKS привязывает `deps-cmp-without-option-end` к dash-root-de
 Кандидат в общий main-журнал без А-номера: относительный путь с ведущим дефисом не был представлен после ремонта абсолютизации; cd без терминатора опций отказывает на конформном имени. Цена — блок Б1 adversary вызов 2, источник задания — verdicts/adversary/contracts-256-impl-v1-vyzov2.md. Класс конструкции — проверка инвариантности пути без различающего лексического значения. Закрыто парой ENV/lock-клеток и адресным стабом с честным относительным соседом; production исправлен 3ccfdcf24, evidence перегенерируется штатным полным verify.py. Общий main-журнал в wip не меняется.
 
 Кандидат в общий main-журнал без А-номера: две адресные починки path-инвариантности оставляли неисполненную ветку зависимостей — лексическое значение `-donor` не пересекалось с package-lock/node_modules. Цена — повторный Б1 adversary вызов 3 после зелёной семьи. Источник — verdicts/adversary/contracts-256-impl-v1-vyzov3.md; класс конструкции — проверка одного потребителя пути вместо его потока по командам. Закрыто картой всех аргументов production, dependency/runtime/legacy ENV+clone матрицей, отдельной --repo -product клеткой и адресными cmp/cd стаба́ми. Общий main-журнал в wip не меняется.
+
+Кандидат в общий main-журнал без А-номера: батарея принимала терминатор опций `--` за защиту от специального операнда builtin `cd -`. Цена — Б1 reviewer вызов 3 после зелёной семьи, источник — verdicts/review/contracts-256-impl-v1-vyzov3.md. Класс конструкции — смешение разбора опций и семантики операнда, а также отсутствие exact-значения в проверке эквивалентности. Закрыто на уровне предъявления отдельными modern/legacy ENV/lock и --repo клетками с OLDPWD-decoy/без OLDPWD и зелёными dotted-соседями; production исправляет implementer. Общий main-журнал в wip не меняется.
