@@ -344,8 +344,17 @@ resolve_contract_ref() {
   local n="$1" p
   # Прямой id/CONTRACT/N — источник истины для замёрзших контрактов.
   p="$(printf 'id/CONTRACT/%03d' "$n")"
-  if git -C "$HERE" for-each-ref --format='%(refname:short)' "refs/tags/id/CONTRACT/" 2>/dev/null \
-       | grep -qx "$p"; then
+  # Выдача for-each-ref снимается ЦЕЛИКОМ в переменную: конвейер `for-each-ref | grep -q`
+  # убивал for-each-ref по SIGPIPE (rc 141), как только grep находил строку и закрывал
+  # pipe — под pipefail это давало ложное «контракт-ссылка N не разрешается» (выдача
+  # больше 4096 байт). Здесь grep читает уже готовый текст, раннего выхода нет.
+  # Отказ самого for-each-ref (rc≠0) сохраняет прежнюю семантику «по тегу не нашли»:
+  # дальше проверяется contracts/<N>-*.md.
+  local tags
+  local tags_rc=0
+  tags="$(git -C "$HERE" for-each-ref --format='%(refname:short)' "refs/tags/id/CONTRACT/" 2>/dev/null)" \
+    || tags_rc=$?
+  if [ "$tags_rc" -eq 0 ] && grep -qx "$p" <<<"$tags"; then
     return 0
   fi
   # Черновик или замёрзший файл контракта с тем же номером. -maxdepth 1 — канон
