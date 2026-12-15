@@ -1,11 +1,11 @@
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te1e7bde3e/m/fixtures/workshop_project/approval_trust_256/context.py
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t20faa51e2/m/fixtures/workshop_project/approval_trust_256/context.py
 FROZEN 231 SOURCES 142 INTERSECTIONS 338 MISSING 0 EXTRA 0
 
 RC=0 EXPECTED=0
 
 $ bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --catalog
-CELLS 41 STABS 16
+CELLS 51 STABS 19
 
 RC=0 EXPECTED=0
 
@@ -113,7 +113,117 @@ CELL check-fail GREEN  SUBJECT_RC 1
 CELL check-unavailable GREEN  SUBJECT_RC 2
 CELL gate-not-pass GREEN  SUBJECT_RC 2
 CELL tool-input GREEN  SUBJECT_RC 2
-CELLS 41 FAILURES 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-2eafp6ux/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-2eafp6ux/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-9plfx0j6/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-9plfx0j6/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-e0d260tw/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-e0d260tw/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-713oq7yl/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-713oq7yl/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-zxxn088y/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-zxxn088y/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-x1f5gwyw/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-x1f5gwyw/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-gse8lsb9/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-gse8lsb9/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-k2eogcl7/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-k2eogcl7/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-7l6usnn4/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-7l6usnn4/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-u7poite3/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-u7poite3/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product-dotted GREEN  SUBJECT_RC 0
+CELLS 51 FAILURES 0
 
 RC=0 EXPECTED=0
 
@@ -217,7 +327,117 @@ CELL check-fail GREEN  SUBJECT_RC 1
 CELL check-unavailable GREEN  SUBJECT_RC 2
 CELL gate-not-pass GREEN  SUBJECT_RC 2
 CELL tool-input GREEN  SUBJECT_RC 2
-CELLS 41 FAILURES 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-3rx4_dit/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-3rx4_dit/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-42hwde_7/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-42hwde_7/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-4noc6v50/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-4noc6v50/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-mvs0gayd/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-mvs0gayd/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-1784qqzq/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-1784qqzq/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-dbbbgrhb/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-dbbbgrhb/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-475lqrga/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-475lqrga/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-mgzer0gr/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-mgzer0gr/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-xrimxhzo/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-xrimxhzo/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-96bkdq4d/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-96bkdq4d/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product-dotted GREEN  SUBJECT_RC 0
+CELLS 51 FAILURES 0
 STAB omit-trust CASE pinned NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,TRUST_ARGV,PINNED_TRUST_BYTES SUBJECT_RC 1
 STAB candidate-trust CASE candidate-channel NAMED_RED True HONEST_NEIGHBOR True ERRORS CANDIDATE_OR_DONOR_TRUST,TEMP_NOT_CLEANED SUBJECT_RC 0
 STAB donor-head CASE head-differs NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,PINNED_TRUST_BYTES SUBJECT_RC 1
@@ -231,7 +451,7 @@ STAB always-trust CASE legacy NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESU
 STAB trust-fetch-relative-root CASE relative-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 2
 TMP_LEFT []
 TMP_LEFT []
-TMP_LEFT ['tmp.1VZfEpkozm']
+TMP_LEFT ['tmp.9eA5tEntWc']
 STAB trust-root-without-option-end CASE dash-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,TEMP_NOT_CLEANED,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 2
 TMP_LEFT []
 TMP_LEFT []
@@ -252,7 +472,70 @@ TMP_LEFT []
 TMP_LEFT []
 TMP_LEFT []
 STAB repo-without-option-end CASE dash-product NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 2
-STABS 16 ZHIVYH 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-6nuf6j9e/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT ['tmp.zVshhkRVn6']
+MINUS_FORM minus-root '-' OLDPWD unset ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,TEMP_NOT_CLEANED SUBJECT_RC 2
+TMP_LEFT ['tmp.zVshhkRVn6']
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-6nuf6j9e/candidate project/-' OLDPWD decoy ERRORS TEMP_NOT_CLEANED SUBJECT_RC 0
+TMP_LEFT ['tmp.zVshhkRVn6']
+MINUS_FORM minus-root './-' OLDPWD decoy ERRORS TEMP_NOT_CLEANED SUBJECT_RC 0
+TMP_LEFT ['tmp.f3EwTbVYaC', 'tmp.zVshhkRVn6']
+MINUS_FORM minus-root '-' OLDPWD decoy ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,TEMP_NOT_CLEANED SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-9qwp5add/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-9qwp5add/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+STAB minus-donor-oldpwd CASE minus-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,TEMP_NOT_CLEANED,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-4amjv598/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD unset ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-4amjv598/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD decoy ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-bdv53cqj/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-bdv53cqj/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+STAB minus-legacy-oldpwd CASE legacy-minus-root NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-gvwza1c9/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD unset ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 2
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-gvwza1c9/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD decoy ERRORS RESULT,CHECK_NOT_CALLED_ONCE SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-uq1th6qp/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-uq1th6qp/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+STAB minus-repo-oldpwd CASE minus-product NAMED_RED True HONEST_NEIGHBOR True ERRORS RC,RESULT,CHECK_NOT_CALLED_ONCE,RELATIVE_PATH_EQUIVALENCE SUBJECT_RC 0
+STABS 19 ZHIVYH 0
 
 RC=0 EXPECTED=0
 
@@ -356,7 +639,117 @@ CELL check-fail GREEN  SUBJECT_RC 1
 CELL check-unavailable GREEN  SUBJECT_RC 2
 CELL gate-not-pass GREEN  SUBJECT_RC 2
 CELL tool-input GREEN  SUBJECT_RC 2
-CELLS 41 FAILURES 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-ygs85b6p/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '/tmp/tmp.Tnsac636P3/approval-256-ygs85b6p/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-5ksknowh/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-5ksknowh/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-cq6ohzs3/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-cq6ohzs3/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-9vnro10i/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-9vnro10i/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-q3nrxw9b/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '/tmp/tmp.Tnsac636P3/approval-256-q3nrxw9b/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-6vel2ea_/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted '/tmp/tmp.Tnsac636P3/approval-256-6vel2ea_/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-root-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-root-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-8kzlgtma/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '/tmp/tmp.Tnsac636P3/approval-256-8kzlgtma/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-szdpbvgt/candidate project/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted '/tmp/tmp.Tnsac636P3/approval-256-szdpbvgt/candidate project/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM legacy-minus-lock-clone-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL legacy-minus-lock-clone-dotted GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-2775581b/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '/tmp/tmp.Tnsac636P3/approval-256-2775581b/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product '-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product GREEN  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-qyg0annw/-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD unset ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted '/tmp/tmp.Tnsac636P3/approval-256-qyg0annw/-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+TMP_LEFT []
+MINUS_FORM minus-product-dotted './-' OLDPWD decoy ERRORS  SUBJECT_RC 0
+CELL minus-product-dotted GREEN  SUBJECT_RC 0
+CELLS 51 FAILURES 0
 
 RC=0 EXPECTED=0
 
@@ -391,7 +784,7 @@ $ bash scripts/check_ceilings.sh .
 
 RC=0 EXPECTED=0
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/te1e7bde3e/m/fixtures/workshop_project/approval_trust_256/verify.py --check-235
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t20faa51e2/m/fixtures/workshop_project/approval_trust_256/verify.py --check-235
 CHK235 OK []
 
 RC=0 EXPECTED=0
