@@ -16,6 +16,8 @@ import test_requirement
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = 'e81b6b4dae200c523fa4c60571b9b7cb324a8b20'
+# Unlike source BASE=e81b6b4d, this snapshot includes the lawful 254/256 fixture moves.
+COMPAT_BASE = 'aa7bfee13d520981bc42c6aa0b65049c1c36b262'
 CARD = '.harness/contracts/777-card.md'
 TAG = 'done/contracts/777/1'
 # Literal oracles, independent of subject implementation and disk after execution.
@@ -365,14 +367,14 @@ def compatibility(repo):
     # Compare immutable fixtures, not a reconstruction of historical done facts.
     family_ids = {str(n) for n in range(250, 257)}
     # Name discovery is based on the historical tree, avoiding guessed family paths.
-    names = git(repo, 'ls-tree', '-r', '--name-only', BASE, '--', 'fixtures').splitlines()
+    names = git(repo, 'ls-tree', '-r', '--name-only', COMPAT_BASE, '--', 'fixtures').splitlines()
     selected = [n for n in names if len(n.split('/')) > 3 and n.split('/')[1] == 'workshop_project'
                 and n.split('/')[2].rsplit('_', 1)[-1] in family_ids]
     covered = {n.split('/')[2].rsplit('_', 1)[-1] for n in selected}
     if covered != {'250', '251', '252', '254', '255', '256'}:
         raise RuntimeError('EMPTY_COMPAT_SAMPLE ' + repr(covered))
     for name in selected:
-        expected = call(['git', '-C', repo, 'show', BASE + ':' + name]).stdout
+        expected = call(['git', '-C', repo, 'show', COMPAT_BASE + ':' + name]).stdout
         if not (repo / name).is_file() or (repo / name).read_bytes() != expected:
             print('COMPAT_CHANGED', name)
             return 1
