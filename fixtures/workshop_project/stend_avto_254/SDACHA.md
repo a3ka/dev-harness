@@ -1,6 +1,6 @@
-# СДАЧА 254 v4 — отдельная конечная граница И10 (R-1000)
+# СДАЧА 254 v4 — production после Б1: приватный токен туннеля
 
-v4 согласует И10, приёмку и отдельный остаток К-16 seed со словом владельца R-1000; прежняя граница И3 не расширяется. Переиспользуются production-ремонт implementer на 1db31c7668e45ab44ed38233d0ea196e3ae49886 и существующие клетки/стабы, новых нет. Полное измерение кандидата — штатные evidence.txt/evidence-sdacha.txt; независимый канон — evidence-compose-canon.txt. Историческая краснота до ремонта сохранена в evidence-arbitration-red.txt; evidence-independent.txt сохраняет прежний независимый контроль. Это не accept/done/freeze/enable; live с config не выполняется.
+Пачка после production-ремонта Б1 30a8121d6 обновляет свидетельства маски 0077 для токена туннеля; прежний ремонт 32015b6c3 закрытой диагностики Adversary254z/1 сохраняется. Frozen 254/4 и production не меняются. evidence.txt и evidence-sdacha.txt генерируются штатным verify.py на нынешнем production; исторические красные измерения отделены ниже. Это не accept/done/enable; live с config не выполняется.
 
 ## Двери
 
@@ -43,6 +43,93 @@ v4 согласует И10, приёмку и отдельный остаток 
 - К-08 · клетка · fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest · 0 · 0
 - К-10 · канон/инструмент · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
 - К-16 · граница · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
+- К-16 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --model · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --stabs · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-restore-stderr-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-restore-argv-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-restore-timeout-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-restore-oserror-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-restore-exception-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-reload-stderr-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-reload-timeout-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-reload-oserror-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-reload-exception-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case robot-cleanup-ready-exception-closed · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case tunnel-token-other-read · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case tunnel-token-other-write · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case tunnel-token-mode-matrix · 0 · 0
+- К-13 · клетка · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . --case tunnel-token-mode-parity · 0 · 0
+
+## Закрытая диагностика восстановления — Adversary254z/1
+
+Существующее: restore_provider вызывает provider-ветку seed_channel → wait_ready → reload_candidate; seed_robot содержит единственный finally и main переводит NeedsEnv/PhaseFailed в rc2/rc1. Прежние seed_cleanup_cases заменяли весь run и потому не наблюдали его note(argv + stderr). Новая restore_privacy_cases сохраняет настоящие main/seed_robot/restore_provider/seed_channel/reload_candidate/run; заменены только subprocess.run, wait_ready, HTTP/browser и операторские load_deploy/load_config/stdin. Модель отдельно задаёт закрытый результат внешнего вызова, не печатает вторичный stdout/stderr/argv и подавляет приватную цепочку причин на выходе.
+
+| Исполняемый канал раскрытия | Адресные клетки (префикс robot-cleanup-) |
+|---|---|
+| provider up → run → note(stderr), произвольный stdout внешней команды | restore-stderr-closed; stdout-стаб различим на том же входе |
+| provider up → run → note(argv), приватный compose-план/project | restore-argv-closed (stderr пуст) |
+| provider up → TimeoutExpired, argv в cause/traceback | restore-timeout-closed |
+| provider up → OSError / FileNotFoundError с argv и приватным текстом | restore-oserror-closed / restore-exception-closed |
+| provider reload → run → stderr/argv или исключение/cause/traceback | reload-stderr-closed / reload-timeout-closed / reload-oserror-closed / reload-exception-closed |
+| provider wait_ready → исключение с приватной диагностикой; main может вывести str(error) | ready-exception-closed |
+
+Каждая клетка пересекает primary NeedsEnv, PhaseFailed LOGIN_FAILED, ValueError и успешный seed с отказом/успехом restore, напрямую и через main. Ожидания заданы до субъекта: один synthetic и один provider; после отказа browser отсутствует; primary сохраняет объект/traceback либо rc/reason; отметка SEED_PROVIDER_RESTORE_FAILED — ровно одна самостоятельная строка в stderr только при отказе restore. На успехе restore отметки нет, ready/reload достигнуты, browser допускается только при отсутствии primary. Перехвачены stdout/stderr и формат escaping exception с cause/context: случайный маркер и приватный world/project не разрешены. Все фактические argv-элементы снимаются до эффекта subprocess и литерально, через re.escape и границы токена, сверяются с выводом/сообщением escaping exception; исходные строки кода traceback не считаются выводом argv. Значения не публикуются, наружу идут только закрытые диагнозы. Внешний процесс всегда capture_output; stdout также нагружен приватным маркером.
+
+Демаркация: валидные синтетические deploy/config/target, произвольные приватные пути/project и значения вывода; fault — ненулевой процессный rc, TimeoutExpired, OSError, FileNotFoundError либо NeedsEnv на разрешённом ready-шве. Это политика внешних эффектов/приоритета исключений, не успешное восстановление Docker и не проверка внутренней HTTP-петли wait_ready. Вызовы настоящего reload не подменены. Текст исключения от вторичного процесса не становится разрешённым из-за наличия закрытой отметки; cause/context тоже наружная диагностика. Стабы и различающие входы — только кодовый MUTATIONS/EDITS, включая repr и traceback отдельно.
+
+Историческое «до» на d027c6438: полный --repo давал CELLS 121 FAILURES 10, прежние клетки GREEN; новые RED только RESTORE_*_DISCLOSED. Нынешний полный verify.py проверяет ROOT и перезаписывает evidence.txt зелёным результатом, а не воспроизводит эту красноту. Рецепт повтора: `BEFORE=$(mktemp -d)` вне /home/harness; `git archive d027c643851fead5c0f021d94215a95753eec83d | tar -x -C "$BEFORE"`; из нынешней копии `bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo "$BEFORE"` → ожидается rc1/CELLS 121 FAILURES 10. Для каждого CASE из RESTORE CATALOG тот же вызов с `--case NAME` → ожидается rc1/CELL NAME RED по RESTORE_*_DISCLOSED; честный сосед `--case robot-seed-fresh` → ожидается rc0/CELL robot-seed-fresh GREEN. Это рецепт повтора прежнего измерения, не новый исторический evidence; --arbitration-red относится к более раннему Compose/cleanup-ремонту и не является генератором этой исторической проверки.
+
+Последовательные соло-прогоны: перед каждым тяжёлым запуском отдельный системный TMPDIR=$(mktemp -d), PYTHONDONTWRITEBYTECODE=1; для синтаксиса VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck. B — red_stend_avto_254.sh этой семьи.
+
+| Команда | Наблюдавшийся rc / итог |
+|---|---|
+| B --repo . | 0; CELLS 125 FAILURES 0 |
+| B --repo . --case NAME для каждой новой клетки каталога | 0 каждая; CELL NAME GREEN, также внутри полного verify.py и дельты листа |
+| B --model | 0; CELLS 125 FAILURES 0 |
+| B --stabs | 0; STABS 44 ZHIVYH 0; AUTH_STABS 25 ZHIVYH 0; TUNNEL_STABS 4 ZHIVYH 0 |
+| B --catalog | 0; CELLS 125 STABS 44; AUTH_STABS 25; TUNNEL_STABS 4 |
+| B --installation | 0; INSTALL_FILES 18 CELLS 5 FAILURES 0 |
+| B --sintaksis | 0; SYNTAX 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/context.py | 0; MISSING 0 EXTRA 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/environment_cases.py --repo . | 0; прежние клетки GREEN |
+| python3 -B fixtures/workshop_project/stend_avto_254/environment_cases.py --selftest | 0; ENVIRONMENT_FAILURES 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/verify.py | 0; AUTHOR_CHECK_FAILURES 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/verify.py --independent | 0; AUTHOR_CHECK_FAILURES 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/verify.py --compose-canon | 0; COMPOSE_CANON_CELLS 30 FAILURES 0 |
+| python3 -B fixtures/workshop_project/stend_avto_254/verify.py --sdacha | 0; evidence-sdacha.txt из штатной двери |
+| bash scripts/check_sdacha.sh . contracts/254-stend-avto.md --run | 0; каждая строка дельты исполняется на production |
+| bash scripts/gen_ci_steps.sh --check | 0 |
+
+NOT_RUN: live с config, реальные Docker up/PG/Chromium/Brevo/tunnel, установка или enable на станции. Закрыто синтетическое предъявление production-ремонта; независимый repair-суд и обязательная live-приёмка остаются у orchestrator/оператора.
+
+
+Исторический RESTORE-каталог ниже генерируется context.py --refresh-catalog из кода; context.py отвергает устаревшую копию. Его CELLS 121 — сохранённый срез до отдельной tunnel-семьи, не нынешний итог CELLS 125; текущую семью целиком перечисляет B --catalog.
+
+<!-- BEGIN RESTORE CATALOG -->
+```
+CELLS 121 STABS 44
+AUTH_STABS 25
+RESTORE_PRIVACY_CELLS 10 STABS 6
+CASE robot-cleanup-restore-stderr-closed
+CASE robot-cleanup-restore-argv-closed
+CASE robot-cleanup-restore-timeout-closed
+CASE robot-cleanup-restore-oserror-closed
+CASE robot-cleanup-restore-exception-closed
+CASE robot-cleanup-reload-stderr-closed
+CASE robot-cleanup-reload-timeout-closed
+CASE robot-cleanup-reload-oserror-closed
+CASE robot-cleanup-reload-exception-closed
+CASE robot-cleanup-ready-exception-closed
+AUTH_STAB restore-common-run-diagnostic CASE robot-cleanup-restore-stderr-closed NEIGHBOUR robot-seed-fresh
+AUTH_STAB restore-stderr-despite-marker CASE robot-cleanup-restore-stderr-closed NEIGHBOUR robot-seed-fresh
+AUTH_STAB restore-argv-despite-marker CASE robot-cleanup-restore-argv-closed NEIGHBOUR robot-seed-fresh
+AUTH_STAB restore-exception-repr CASE robot-cleanup-restore-timeout-closed NEIGHBOUR robot-seed-fresh
+AUTH_STAB restore-exception-traceback CASE robot-cleanup-restore-timeout-closed NEIGHBOUR robot-seed-fresh
+AUTH_STAB restore-stdout-despite-marker CASE robot-cleanup-restore-stderr-closed NEIGHBOUR robot-seed-fresh
+```
+<!-- END RESTORE CATALOG -->
+
 
 ## Демаркация и измерение
 
@@ -66,15 +153,22 @@ v4 согласует И10, приёмку и отдельный остаток 
 
 Из корня копии с пустым окружением: PATH=/usr/local/bin:/usr/bin:/bin, HOME и TMPDIR — отдельные системные mktemp -d вне /home/harness, PYTHONDONTWRITEBYTECODE=1, LANG=C.UTF-8, VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck, SDACHA_TIMEOUT_SEK=1800, SDACHA_BUDZHET_SEK=2700. Прогоны последовательные.
 
-Штатный генератор `python3 -B fixtures/workshop_project/stend_avto_254/verify.py --independent` → rc0: --model `CELLS 111 FAILURES 0`; --stabs `STABS 44 ZHIVYH 0`, `AUTH_STABS 19 ZHIVYH 0`; --catalog `CELLS 111 STABS 44`, `AUTH_STABS 19`; --sintaksis `SYNTAX 0`; context.py `FROZEN 227 SOURCES 141 INTERSECTIONS 344 MISSING 0 EXTRA 0`. Сырые stdout/stderr/rc — evidence-independent.txt. Каждый AUTH_STAB имеет NAMED_RED True и HONEST_NEIGHBOR True; env_file mapping и эквивалентный project-directory — AUTH_EQUIVALENT GREEN True.
+Штатный генератор `python3 -B fixtures/workshop_project/stend_avto_254/verify.py --independent` → rc0: --model `CELLS 125 FAILURES 0`; --stabs `STABS 44 ZHIVYH 0`, `AUTH_STABS 25 ZHIVYH 0`, `TUNNEL_STABS 4 ZHIVYH 0`; --catalog `CELLS 125 STABS 44`, `AUTH_STABS 25`, `TUNNEL_STABS 4`; --sintaksis `SYNTAX 0`; context.py `MISSING 0 EXTRA 0`. Сырые stdout/stderr/rc — evidence-independent.txt. Каждый AUTH_STAB имеет NAMED_RED True и HONEST_NEIGHBOR True; env_file mapping и эквивалентный project-directory — AUTH_EQUIVALENT GREEN True.
 
 На неизменном production 99bb3dacb `verify.py --arbitration-red` → rc0 генератора: все новые --repo . --case дают именно rc1/CELL … RED; honest-neighbor robot-seed-fresh и robot-seed-repeat-cooldown — rc0/CELL … GREEN. Для unset обоих видов: PROVIDER_NEEDS_ENV_REQUIRED/COMPOSE_CONFIG_NOT_OBSERVED/EMAIL_REFUSAL_AFTER_STAGE_EFFECT. Для NeedsEnv и partial-switch: SEED_CLEANUP_NOT_ATTEMPTED; для переобёрнутого PhaseFailed и маскировки primary: SEED_PRIMARY_EXCEPTION_REPLACED; двойной отказ также требует SEED_SECONDARY_DIAGNOSTIC_MISSING. Точные имена, rc и RED каждого входа — evidence-arbitration-red.txt, без ручного редактирования. Положительные Compose-входы до ремонта тоже RED по отсутствию канонического config, а BOM — ещё и по отказу Node; это не объявление их запрещёнными.
 
 `verify.py --compose-canon` → rc0 генератора, настоящий Docker Compose v2.39.1: `COMPOSE_CANON_CELLS 30 FAILURES 0`; evidence-compose-canon.txt содержит отдельный результат каждой канонической записи, включая env_file chain и environment-priority. Синтетический --model/--stabs не требует Docker. Реальные up, Docker daemon, PG, Chromium, Brevo и --live с config не запускались.
 
-На production 1db31c766 `B --repo .` → rc0 `CELLS 111 FAILURES 0`; полный `verify.py` → rc0 `AUTHOR_CHECK_FAILURES 0`, `EXACT_RED [] EXPECTED []`, `MISSING_GREEN []`. Сырые stdout/stderr/rc каждой двери перегенерированы в evidence.txt, а `verify.py --sdacha` штатно генерирует evidence-sdacha.txt. Обязательная LiveWithoutEnv внутри полного прогона сохраняет rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT. Отдельно выполнены B --installation/--model/--stabs/--catalog/--sintaksis, context.py и environment_cases.py --repo . — каждый rc0; числа 111/44/19 согласованы с каталогом и исполнением.
+На production 30a8121d6 `B --repo .` → rc0 `CELLS 125 FAILURES 0`; полный `verify.py` → rc0 `AUTHOR_CHECK_FAILURES 0`, `EXACT_RED [] EXPECTED []`, `MISSING_GREEN []`. Сырые stdout/stderr/rc каждой двери перегенерированы в evidence.txt, а `verify.py --sdacha` штатно генерирует evidence-sdacha.txt. Обязательная LiveWithoutEnv внутри полного прогона сохраняет rc2 с точным NEEDS_ENV:CANDIDATE_MEASUREMENT. Отдельно выполнены B --installation/--model/--stabs/--catalog/--sintaksis, context.py и environment_cases.py --repo . — каждый rc0; числа CELLS 125 / STABS 44 / AUTH_STABS 25 / TUNNEL_STABS 4 согласованы с каталогом и исполнением.
 
 Полный verify.py проверяет нынешний ROOT и перезаписывает evidence.txt; историческое «до» он автоматически не воспроизводит. evidence-arbitration-red.txt оставлен побайтно прежним. Для воспроизведения новых красных клеток на прежнем production: выгрузить `git archive 99bb3dacb87362f148b6b279e7dd627c952611da | tar -x -C "$BEFORE"` в отдельный пустой системный mktemp-каталог, затем из нынешней копии выполнить `bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo "$BEFORE" --case email-compose-unset-braced` (аналогично email-compose-unset-bare и robot-cleanup-needs-env) → ожидается rc1/CELL … RED; robot-seed-fresh и robot-seed-repeat-cooldown на том же снимке → ожидается rc0/CELL … GREEN. Это рецепт повтора сохранённого доремонтного evidence, не новый прогон этой пачки; текущее зелёное измерение его не заменяет. Исходный BASE=c73fb069 без механизма по-прежнему воспроизводится тем же --repo на его git archive → ожидается rc1 RED: SUBJECT_MISSING.
+
+## Б1 — режим приватного токена туннеля
+
+Существующие tunnel_mode_cases.py и четыре стаба из b2dd7032d сохранены без изменения. Клетки tunnel-token-other-read, tunnel-token-other-write, tunnel-token-mode-matrix и tunnel-token-mode-parity на production 30a8121d6 GREEN: запускается настоящий tunnel entrypoint с подменой только cloudflared; паритет сверяется с настоящим adapter.check_tunnel. Маска 0077 запрещает любой group/other-бит; приватные 0400/0600/0700 остаются честным зелёным соседом. Это не запуск Cloudflare/DNS и не доказательство внешней доступности.
+
+Историческое «до» Б1 привязано к 3e6772bcf, не к нынешнему ROOT. Рецепт повтора: `BEFORE=$(mktemp -d)` вне /home/harness; `git archive 3e6772bcf | tar -x -C "$BEFORE"`; из нынешней копии `bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo "$BEFORE" --case NAME` для каждого из четырёх tunnel-token-* выше → ожидается rc1/CELL NAME RED. На исправленном ROOT те же адресные строки дельты → rc0/CELL NAME GREEN. Полный verify.py штатно перезаписывает evidence.txt текущим зелёным результатом; историческую красноту он не воспроизводит и не сохраняет автоматически. Рецепт — не утверждение о новом историческом прогоне этой пачки; сохранённые evidence-arbitration-red.txt и RESTORE-каталог относятся к прежнему предмету восстановления provider.
+
 
 ## Живой шов
 
@@ -145,4 +239,8 @@ UTF-8 BOM: устаревший остаток Node-предполёта сня�
 Системный TMPDIR вне /home/harness сохраняет изоляцию installation-прогонов. Production-after evidence получен полным прогоном настоящего production, не искусственной зеленью модели; доремонтный evidence хранится отдельно и не перезаписывается зелёным запуском --arbitration-red. Остаток процесса: генератор полного evidence не снимает историческое «до» автоматически — повтор привязан к commit-снимку выше. Общий журнал здесь не меняется: его запись возможна только на main.
 
 Рефлексия v4 для переноса orchestrator в общий журнал main: новая граница отказа внешней компенсации должна быть согласована одновременно в инварианте, rc-критерии и остатке; одной пометки листа недостаточно. Источник=Arbiter254c §2/§5 и R-1000, класс=конструкция контракта, цена=отдельная v4. Закрыто узкой согласованной правкой И10 с переиспользованием существующих клеток; журнал main из wip не менялся.
+Рефлексия исправительного вызова для общего журнала main: замена целого run дала ложное свидетельство приватности — закрытая отметка в finally не отменяет уже напечатанный stderr внутри настоящей обёртки. Источник=Adversary254z/1, цена=отдельный красный канон перед production-ремонтом, класс=конструкция процессного шва. Закрыто перехватом только subprocess.run, проверкой stdout/stderr и escaping exception с cause/context; реальная среда остаётся у live. Общий журнал в wip не менялся.
+Рефлексия post4 для orchestrator/main: после отдельного production-ремонта лист обязан сменить rc красного полного --repo и адресных клеток, иначе check_sdacha честно красен при исправленном продукте; исторический evidence и нынешняя зелень не взаимозаменяемы. Источник=разделение красного канона f39a947e2 и ремонта 32015b6c3; класс=процедура сдачи. Закрыто штатной перегенерацией evidence и исполнением адресной дельты, без изменения frozen-обязательств и production; общий журнал из wip не менялся.
+Рефлексия post5 для orchestrator/main: исторический RESTORE-каталог намеренно фиксирует прежний срез, а текущие итоги должны браться из полного --catalog; механическая замена всех CELLS 121 сломала бы context.py. Источник=context.py и отдельная tunnel-семья b2dd7032d, класс=процедура свидетельств. Закрыто явным разделением исторического каталога и текущих чисел, штатной перегенерацией evidence; общий журнал из wip не менялся.
+
 

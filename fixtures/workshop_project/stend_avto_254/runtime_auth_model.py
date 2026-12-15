@@ -22,7 +22,15 @@ def note(message):
     print(message, file=sys.stderr)
 
 def run(argv, reason, **kwargs):
-    return subprocess.run(argv, capture_output=True, text=True, check=True, **kwargs)
+    try:
+        result = subprocess.run(argv, capture_output=True, text=True, **kwargs)
+    except subprocess.TimeoutExpired:
+        raise PhaseFailed(reason) from None
+    except OSError:
+        raise NeedsEnv('external command unavailable') from None
+    if result.returncode:
+        raise PhaseFailed(reason)
+    return result
 
 
 
@@ -70,7 +78,8 @@ def read_secret(path):
 
 def seed_channel(values, channel):
     folder = Path(values['WEB_DIR']).parent
-    command = ['docker', 'compose']
+    command = ['docker', 'compose', '--project-name', values['PROJECT'],
+               '--file', str(folder / 'compose.candidate.yml')]
     if channel == 'synthetic':
         override = folder / 'compose.seed.yml'
         override.write_text(yaml.safe_dump({'services': {'api': {'environment': {
@@ -120,10 +129,12 @@ def seed_robot(deploy, config, target):
             seed_channel(values, 'provider')
             wait_ready(values)
             reload_candidate(values)
-        except BaseException:
-            if primary is None:
-                raise
+        except BaseException as error:
             note('SEED_PROVIDER_RESTORE_FAILED')
+            if primary is None:
+                if isinstance(error, NeedsEnv):
+                    raise NeedsEnv('provider restoration unavailable') from None
+                raise
 
 
 def main():

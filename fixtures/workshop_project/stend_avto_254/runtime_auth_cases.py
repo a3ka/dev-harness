@@ -15,6 +15,7 @@ from environment_cases import deploy
 from regressions import load_module
 import compose_email_cases
 import seed_cleanup_cases
+import restore_privacy_cases
 
 HERE = Path(__file__).resolve().parent
 # Input -> permitted stage outcome; never inferred from subject output/files.
@@ -39,7 +40,8 @@ SEED_CASES = {
     'robot-seed-fresh': (200, 403, True, None),
     'robot-seed-send-failed': (500, 403, False, 'LOGIN_FAILED'),
 }
-CASES = (*EMAIL_CASES, *SEED_CASES, *compose_email_cases.CASES, *seed_cleanup_cases.CASES)
+CASES = (*EMAIL_CASES, *SEED_CASES, *compose_email_cases.CASES, *seed_cleanup_cases.CASES,
+         *restore_privacy_cases.CASES)
 # Stub -> its observable defect, plus an unaffected honest neighbour.
 MUTATIONS = {
     'email-presence-only': ('email-channel-synthetic', 'email-channel-provider'),
@@ -62,6 +64,7 @@ MUTATIONS = {
     'seed-restore-failure-swallowed': ('robot-cleanup-success-restore-failed', 'robot-seed-fresh'),
     'seed-traceback-replaced': ('robot-cleanup-needs-env', 'robot-seed-fresh'),
 }
+MUTATIONS.update(restore_privacy_cases.MUTATIONS)
 EDITS = {
     'email-presence-only': ("if values['AUTH_EMAIL_CHANNEL'] != 'provider':", 'if False:'),
     'email-first-value-wins': ("        values = json.loads(result.stdout)['services']['api']['environment']", "        values = json.loads(result.stdout)['services']['api']['environment']\n        text = Path(deploy['emailEnvFile']).read_text()\n        values.update(json.loads(subprocess.run(['node', str(HERE / 'dotenv.cjs')], input='\\n'.join(reversed(text.splitlines())), capture_output=True, text=True, check=True).stdout))"),
@@ -72,7 +75,7 @@ EDITS = {
     'email-config-skipped': ('    check_email_env(deploy, command)\n', '    pass\n'),
     'email-blanket-dollar': ("        required = ('AUTH_EMAIL_CHANNEL',", "        if '$' in Path(deploy['emailEnvFile']).read_text():\n            raise NeedsEnv('dollar forbidden')\n        required = ('AUTH_EMAIL_CHANNEL',"),
     'email-config-secret-copy': ("        required = ('AUTH_EMAIL_CHANNEL',", "        (Path(deploy['buildDir']) / 'leak').write_text(result.stdout)\n        required = ('AUTH_EMAIL_CHANNEL',"),
-    'seed-narrow-catch': ("    except BaseException as error:\n        primary = error\n        raise\n    finally:\n        try:\n            seed_channel(values, 'provider')\n            wait_ready(values)\n            reload_candidate(values)\n        except BaseException:\n            if primary is None:\n                raise\n            note('SEED_PROVIDER_RESTORE_FAILED')", "    except PhaseFailed:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)\n        raise\n    else:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)"),
+    'seed-narrow-catch': ("    except BaseException as error:\n        primary = error\n        raise\n    finally:\n        try:\n            seed_channel(values, 'provider')\n            wait_ready(values)\n            reload_candidate(values)\n        except BaseException as error:\n            note('SEED_PROVIDER_RESTORE_FAILED')\n            if primary is None:\n                if isinstance(error, NeedsEnv):\n                    raise NeedsEnv('provider restoration unavailable') from None\n                raise", "    except PhaseFailed:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)\n        raise\n    else:\n        seed_channel(values, 'provider')\n        wait_ready(values)\n        reload_candidate(values)"),
     'seed-restore-skipped': ("            seed_channel(values, 'provider')\n", "            pass\n"),
     'seed-primary-masked': ("            if primary is None:\n", "            if True:\n"),
     'email-key-type-unchecked': ("not isinstance(values.get(key), str) or not values[key]", "not values.get(key)"),
@@ -80,9 +83,10 @@ EDITS = {
     'email-up-environment-changed': ("    run(command + ['up', '--detach'], 'STAGE_FAILED')", "    api['environment']['BREVO_API_KEY'] = 'wrong-effective-key'\n    plan.write_text(yaml.safe_dump({'services': {'api': api}}))\n    run(command + ['up', '--detach'], 'STAGE_FAILED')"),
     'email-up-project-directory-changed': ("    run(command + ['up', '--detach'], 'STAGE_FAILED')", "    run(command + ['--project-directory', str(folder.parent), 'up', '--detach'], 'STAGE_FAILED')"),
     'seed-secondary-silent': ("            note('SEED_PROVIDER_RESTORE_FAILED')", "            pass"),
-    'seed-restore-failure-swallowed': ("            if primary is None:\n                raise", "            if primary is None:\n                return"),
+    'seed-restore-failure-swallowed': ("            if primary is None:\n", "            if primary is None:\n                return\n"),
     'seed-traceback-replaced': ("        primary = error\n        raise\n", "        primary = error\n        raise error.with_traceback(None)\n"),
 }
+EDITS.update(restore_privacy_cases.EDITS)
 EQUIVALENTS = {
     'envfile-mapping': ("[values['API_ENV_FILE'], values['EMAIL_ENV_FILE']]",
                         "[{'path': values['API_ENV_FILE']}, {'path': values['EMAIL_ENV_FILE']}]"),
@@ -162,6 +166,8 @@ def check(adapter, name, folder):
         return compose_email_cases.email_check(module, name, folder)
     if name in seed_cleanup_cases.CASES:
         return seed_cleanup_cases.seed_check(module, name, folder)
+    if name in restore_privacy_cases.CASES:
+        return restore_privacy_cases.seed_check(module, name, folder)
     return email_check(module, name, folder) if name in EMAIL_CASES else seed_check(module, name, folder)
 
 
