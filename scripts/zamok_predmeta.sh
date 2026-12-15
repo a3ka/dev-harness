@@ -1574,7 +1574,7 @@ EOF
       [ -n "$_ft_head" ] || _ft_head="$(git -C "$_ft_repo" rev-parse --verify --end-of-options 'HEAD^{commit}' 2>/dev/null || true)"
       _ft_base="$(git -C "$REPO" rev-parse --verify --end-of-options 'origin/main^{commit}' 2>/dev/null || true)"
     fi
-    if [ -n "$_ft_repo" ] && [ -n "$_ft_head" ] && [ -n "$_ft_base" ]; then
+    if [ -n "$_ft_repo" ] && [ -n "$_ft_head" ]; then
       _ft_out="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/lib_fast_track.py" subject-admit \
                    --repo "$_ft_repo" --base "$_ft_base" --head "$_ft_head" --number "$sv" 2>&1)" || _ft_rc=$?
       if [ "$_ft_rc" -ne 0 ]; then

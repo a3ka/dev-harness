@@ -746,7 +746,10 @@ def fast_done(repo, card_rel, reason):
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
 def usage():
-    emit(sys.stderr, 'NOT_IMPLEMENTED: lib_fast_track.py scope|classify|admit|done ...\n')
+    emit(sys.stderr,
+         'NOT_IMPLEMENTED: lib_fast_track.py <scope|classify|card-path|subject-admit|'
+         'spawn-admit|admit|done> --repo R [--base B] [--head H] [--card P] '
+         '[--number NNN] [--manifest F] [--reason S]\n')
     return 2
 
 
