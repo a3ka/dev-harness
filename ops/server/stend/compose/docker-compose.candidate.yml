@@ -2,6 +2,19 @@
 # СВОЙ том и СВОЙ порт. Живой F0 (проект stand-f0, порт 18080, общий том
 # pgdata) не затрагивается: здесь отдельные backend, отдельная PG18 и
 # отдельный proxy. Шаблон подставляет рантайм (ops/server/stend/adapter).
+#
+# И8/И9 — замыкание образа и окружения кандидата:
+#   * Dockerfile бэка (image_context) копирует только package/config/server/app —
+#     tests/tools и корневой migrations/ в образе НЕТ. Внеобразные входы
+#     приходят read-only bind-монтированием из ${BACK_CHECKOUT} выбранного
+#     SHA бэка: tests/tools → role-bootstrap (И8), migrations/ → bootstrap (И9).
+#   * bootstrap и role-bootstrap получают MIGRATION_DATABASE_URL, ROLE_NAME и
+#     ROLE_PASSWORD (их читает продуктовый tests/tools/role-bootstrap.js).
+#   * api — на созданной узкой роли (не PG-superuser) и с NODE_ENV=development
+#     (loopback/http), свой DATABASE_URL собран из API_ROLE_NAME/API_ROLE_PASSWORD.
+#   * том PG18 — /var/lib/postgresql (канон postgres:18).
+#   * второй env_file api — приватный файл оператора с каналом почты
+#     (${EMAIL_ENV_FILE}); значения в дерево/argv/вывод не попадают.
 name: ${PROJECT}
 
 services:
@@ -13,7 +26,7 @@ services:
       POSTGRES_PASSWORD: ${PG_PASSWORD}
       POSTGRES_DB: ${PG_DB}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
       interval: 5s
@@ -27,7 +40,11 @@ services:
     command: ["node", "server/infrastructure/deployment/bootstrap.js"]
     restart: "no"
     environment:
-      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      MIGRATION_DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      ROLE_NAME: ${API_ROLE_NAME}
+      ROLE_PASSWORD: ${API_ROLE_PASSWORD}
+    volumes:
+      - ${BACK_CHECKOUT}/migrations:/app/migrations:ro
     depends_on:
       pg:
         condition: service_healthy
@@ -39,7 +56,11 @@ services:
     command: ["node", "tests/tools/role-bootstrap.js"]
     restart: "no"
     environment:
-      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      MIGRATION_DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      ROLE_NAME: ${API_ROLE_NAME}
+      ROLE_PASSWORD: ${API_ROLE_PASSWORD}
+    volumes:
+      - ${BACK_CHECKOUT}/tests/tools:/app/tests/tools:ro
     depends_on:
       bootstrap:
         condition: service_completed_successfully
@@ -51,8 +72,10 @@ services:
     restart: "no"
     env_file:
       - ${API_ENV_FILE}
+      - ${EMAIL_ENV_FILE}
     environment:
-      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@pg:5432/${PG_DB}
+      DATABASE_URL: postgres://${API_ROLE_NAME}:${API_ROLE_PASSWORD}@pg:5432/${PG_DB}
+      NODE_ENV: development
       PORT: "3000"
     ports:
       - "127.0.0.1:${API_PORT}:3000"

@@ -57,6 +57,10 @@ async function main() {
     if (!['http:', 'https:'].includes(preview.protocol) || !['http:', 'https:'].includes(api.protocol)) {
       return needsEnv('не http(s)-адреса');
     }
+    // И11: кандидат наблюдается на origin порта API и на origin превью
+    // (API публикуется через Caddy кандидата — same-origin); чужой origin
+    // ответом кандидата не считается.
+    const origins = new Set([api.origin, preview.origin]);
     browser = await puppeteer.launch({
       executablePath: descriptor.chromium,
       headless: true,
@@ -89,7 +93,7 @@ async function main() {
         let session = false;
         page.on('response', response => {
           const url = new URL(response.url());
-          if (url.origin !== api.origin) return;
+          if (!origins.has(url.origin)) return;
           if (url.pathname === '/api/auth/sign-in/email'
               && response.request().method() === 'POST' && response.status() === 200) login = true;
           if (url.pathname === '/v1/session' && response.status() === 200) session = true;

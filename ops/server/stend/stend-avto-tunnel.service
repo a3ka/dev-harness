@@ -1,0 +1,16 @@
+[Unit]
+Description=STEND-AVTO 254 — именованный tunnel стенда (свой preview)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env bash %h/.local/state/dev-harness/stend/tunnel/stend-avto-tunnel
+Environment="STEND_AVTO_DEPLOY=%h/.config/dev-harness/stend-deploy.json"
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

@@ -40,6 +40,19 @@ CADDY_SOURCE = RUNTIME / 'compose/Caddyfile.candidate'
 LOGIN_PROBE = RUNTIME / 'probe/login_home.cjs'
 READY_TIMEOUT = 180
 READY_STEP = 3
+# И10: синтетический sink — ВНУТРИ контейнера api и только на время посева;
+# override-файл compose с каналом synthetic — в приватном каталоге кандидата.
+SEED_SINK = '/tmp/stend-seed-sink.jsonl'
+SEED_OVERRIDE = 'compose.seed.yml'
+# И12: ключи приватного файла почты оператора (рабочий канал provider).
+EMAIL_ENV_KEYS = ('AUTH_EMAIL_CHANNEL', 'BREVO_API_KEY', 'BREVO_SENDER_EMAIL',
+                  'BREVO_SENDER_NAME', 'BREVO_REPLY_TO')
+# И12: канон разрешения конфигурации — тот же Compose, что поднимает
+# кандидат: `docker compose ... config --format json` отдаёт эффективные
+# значения сервиса api (оба env_file кандидата, приоритет environment).
+# Второй разбор dotenv (util.parseEnv) НЕ используется: его семантика
+# интерполяции отличается от семантики Compose, и он принимает непустым
+# значение, которое Compose увидит пустым.
 # Слоты портов кандидата: слот выводится из пары SHA, диапазоны — свои,
 # порты станции (файл параметров оператора) в них не попадают. Пространство
 # слотов — 20000 на диапазон: разные пары SHA МОГУТ делить один слот. Захват
@@ -129,16 +142,30 @@ def load_config():
         raise NeedsEnv('config не читается') from error
 
 
-def run(argv, reason, cwd=None, env=None, timeout=1800):
-    """Внешний вызов: ненулевой rc — именованный отказ фазы."""
+def run(argv, reason, cwd=None, env=None, timeout=1800, closed=False):
+    """Внешний вызов: ненулевой rc — именованный отказ фазы.
+
+    Закрытый режим (closed=True) — вторичный путь возврата рабочего канала
+    (И10, граница R-1000): наружу не выходят ни argv внешней команды, ни её
+    stdout/stderr, ни текст исключения, ни цепочка __cause__/__context__ —
+    остаются только тип отказа и имя причины. Первичные (операторские) пути
+    не меняются: их диагностика оператора (argv и stderr внешней команды) в
+    stderr остаётся — она принадлежит первичному отказу, а не вторичному.
+    """
     try:
         result = subprocess.run(argv, cwd=cwd, env=env, text=True,
                                 capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired as error:
+        if closed:
+            raise PhaseFailed(reason) from None
         raise PhaseFailed(reason) from error
     except OSError as error:
+        if closed:
+            raise NeedsEnv('внешняя команда недоступна') from None
         raise NeedsEnv('нет внешней команды: ' + argv[0]) from error
     if result.returncode:
+        if closed:
+            raise PhaseFailed(reason) from None
         note(' '.join(argv) + ' → rc=' + str(result.returncode) + '\n' + result.stderr[-2000:])
         raise PhaseFailed(reason)
     return result
@@ -158,7 +185,14 @@ def render(text, values):
 
 def build(deploy, target):
     """Сборка выбранной пары: backend-образ из Dockerfile выбранного SHA и
-    web-export мобильного выбранного SHA (EXPO_PUBLIC_API_MODE=http)."""
+    web-export мобильного выбранного SHA (EXPO_PUBLIC_API_MODE=http).
+
+    И9: export исполняется в mobileRoot (корень приложения выбранного моба),
+    Metro cache — частный для этой сборки (свой каталог на выпуск, не общий
+    между кандидатами).
+    И11: export печёт origin ПРЕВЬЮ кандидата: браузер ходит в API своего
+    кандидата через его Caddy, междоменного вызова порта API нет.
+    """
     back, mob = deploy['backCheckout'], deploy['mobCheckout']
     git_checkout(back, target['back'])
     git_checkout(mob, target['mob'])
@@ -166,12 +200,17 @@ def build(deploy, target):
     run(['docker', 'build', '--tag', image, back], 'BUILD_FAILED', timeout=3600)
     values = compose_values(deploy, target, image)
     web = Path(values['WEB_DIR'])
+    folder = web.parent
+    (folder / 'tmp').mkdir(parents=True, exist_ok=True)
     environment = dict(os.environ)
-    environment['EXPO_PUBLIC_API_MODE'] = 'http'
-    # Адрес API кандидата (И3): web-export ходит в API своего кандидата.
-    environment['EXPO_PUBLIC_API_URL'] = candidate_url(values, 'apiUrl')
+    environment.update({
+        'EXPO_PUBLIC_API_MODE': 'http',
+        'EXPO_PUBLIC_API_URL': candidate_url(values, 'previewUrl'),
+        'TMPDIR': str(folder / 'tmp'),
+    })
     run(['npx', '--yes', 'expo', 'export', '--platform', 'web',
-         '--output-dir', str(web)], 'BUILD_FAILED', cwd=mob, env=environment, timeout=3600)
+         '--output-dir', str(web)], 'BUILD_FAILED', cwd=deploy['mobileRoot'],
+        env=environment, timeout=3600)
     # Версия кандидата видна по публичному адресу: exact-пара проверяется
     # браузером до входа (И4).
     version = web / '__stend' / 'version.json'
@@ -246,6 +285,13 @@ def compose_values(deploy, target, image):
         'CADDY_CONFIG': str(folder / 'Caddyfile.candidate'),
         'WEB_DIR': str(folder / 'web'),
         'API_ENV_FILE': str(folder / 'api.env'),
+        # И8/И9: внеобразные входы приходят read-only bind-монтированием из
+        # выбранного checkout'а бэка — adapter доставляет сам путь.
+        'BACK_CHECKOUT': deploy.get('backCheckout', ''),
+        # И9/И12: узкая роль API и приватный файл почты оператора (только путь).
+        'API_ROLE_NAME': deploy.get('apiRoleName', ''),
+        'API_ROLE_PASSWORD': deploy.get('apiRolePassword', ''),
+        'EMAIL_ENV_FILE': deploy.get('emailEnvFile', ''),
         'PG_USER': deploy['pgUser'],
         'PG_DB': deploy['pgDb'],
         'PG_PASSWORD': deploy['pgPassword'],
@@ -269,15 +315,25 @@ def candidate_environment(deploy, values):
     Список разрешённых — перечень точных origin через запятую (грамматика
     продукта); origin кандидата добавляется всегда: проба ходит с адреса
     превью кандидата, а не со станции.
+
+    И11: к операторским origin добавляются origin кандидата и ВНЕШНИЙ origin
+    согласованного previewUrl — владелец открывает стенд снаружи, через
+    именованный tunnel, и этот origin обязан быть разрешён.
+    И11/И9: BASE_URL кандидата — origin его превью: API публикуется через
+    Caddy кандидата (same-origin), а не отдельным портом API.
+    И12: рабочий канал почты — provider; значения Brevo приходят вторым
+    env_file (в дерево попадает только путь к приватному файлу).
+    И9: API доверяет своему Caddy — явный TRUSTED_PROXIES.
     """
     environment = dict(deploy.get('apiEnv', {}))
-    environment['BASE_URL'] = candidate_url(values, 'apiUrl')
     origins = [item.strip() for item in environment.get('ALLOWED_ORIGINS', '').split(',')
                if item.strip()]
-    preview = candidate_url(values, 'previewUrl')
-    if preview not in origins:
-        origins.append(preview)
-    environment['ALLOWED_ORIGINS'] = ','.join(origins)
+    url = urllib.parse.urlsplit(deploy.get('previewUrl') or candidate_url(values, 'previewUrl'))
+    origins += [candidate_url(values, 'previewUrl'), url.scheme + '://' + url.netloc]
+    environment['ALLOWED_ORIGINS'] = ','.join(dict.fromkeys(origins))
+    environment['BASE_URL'] = candidate_url(values, 'previewUrl')
+    environment['AUTH_EMAIL_CHANNEL'] = 'provider'
+    environment['TRUSTED_PROXIES'] = '172.16.0.0/12,127.0.0.1'
     return environment
 
 
@@ -306,15 +362,109 @@ def stage(deploy, target, image):
     rendered.write_text(render(COMPOSE_SOURCE.read_text(), values))
     caddy = Path(values['CADDY_CONFIG'])
     caddy.write_text(render(CADDY_SOURCE.read_text(), values))
-    run(['docker', 'compose', '--project-name', values['PROJECT'],
-         '--file', str(rendered), 'up', '--detach'], 'STAGE_FAILED', timeout=1800)
+    command = ['docker', 'compose', '--project-name', values['PROJECT'],
+               '--file', str(rendered)]
+    # И12: рабочий канал provider проверяется тем же Compose и в том же
+    # контексте, что и подъём контура, — до первого внешнего up.
+    check_email_env(deploy, command)
+    run(command + ['up', '--detach'], 'STAGE_FAILED', timeout=1800)
 
 
-def ready(deploy, target):
-    """Кандидат поднят и отвечает /health/ready (И3)."""
-    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
+def check_prerequisites(deploy):
+    """Предпосылки оператора для кандидатного контура: приватный файл почты
+    (рабочий канал provider, И12) и именованный tunnel с приватным токеном
+    (И11). Без них нет ни рабочей почты, ни постоянной внешней ссылки —
+    NEEDS_ENV, а не «выполненное обязательство».
+    """
+    check_email_file(deploy)
+    check_tunnel(deploy)
+
+
+def check_email_file(deploy):
+    """И12: приватный файл почты оператора — второй env_file кандидата.
+
+    Файл обязан существовать и быть приватным (0600): Compose получает только
+    путь, значения в дерево/argv/вывод не попадают. Файла нет или он доступен
+    не только владельцу — NEEDS_ENV: рабочего канала provider нет.
+    """
+    path = deploy.get('emailEnvFile', '')
+    if not path:
+        raise NeedsEnv('нет приватного файла почты (emailEnvFile)')
+    try:
+        mode = os.stat(path).st_mode & 0o777
+    except OSError as error:
+        raise NeedsEnv('нет приватного файла почты') from error
+    if mode & 0o077:
+        raise NeedsEnv('файл почты доступен не только владельцу')
+
+
+def check_email_env(deploy, command):
+    """И12: рабочий канал provider — эффективные значения того же Compose,
+    что поднимает кандидат.
+
+    Значения разрешает сам Compose: `docker compose ... config --format json`
+    отдаёт эффективное окружение сервиса api — оба env_file кандидата
+    (второй — приватный файл оператора), приоритет `environment` и та же
+    интерполяция, что при `up`. Контекст тот же: тот же план, то же окружение
+    процесса, тот же project-directory, тот же порядок env_file. Второй разбор
+    dotenv не нужен и неверен: он принимает непустым значение, которое Compose
+    увидит пустым.
+
+    Требование: `AUTH_EMAIL_CHANNEL` РОВНО `provider`, остальные четыре ключа
+    канала — непустые строки. Отказ CLI, неразбираемый или неверный ответ,
+    пустое или нестроковое значение — NEEDS_ENV (rc 2) ДО первого внешнего
+    stage/up: «выполненное обязательство» не выдаётся. Вывод CLI остаётся в
+    памяти и наружу не выводится; значения файла в дерево/argv/журнал не
+    попадают — Compose получает только путь.
+
+    Станция, не объявившая приватный файл почты, рабочего канала provider не
+    имеет: грамматика файла параметров требует `emailEnvFile`, а предпосылки
+    оператора (check_email_file) отвергают такой станции ДО stage — здесь
+    канал проверять нечего.
+    """
+    if not deploy.get('emailEnvFile', ''):
+        return
+    try:
+        result = subprocess.run(command + ['config', '--format', 'json'],
+                                capture_output=True, text=True, check=True,
+                                timeout=120)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise NeedsEnv('Compose не разрешил конфигурацию кандидата') from error
+    try:
+        values = json.loads(result.stdout)['services']['api']['environment']
+    except (ValueError, KeyError, TypeError) as error:
+        raise NeedsEnv('Compose не вернул конфигурацию кандидата') from error
+    if not isinstance(values, dict):
+        raise NeedsEnv('Compose не вернул конфигурацию кандидата')
+    if any(not isinstance(values.get(key), str) or not values[key]
+           for key in EMAIL_ENV_KEYS):
+        raise NeedsEnv('в файле почты нет ключей канала provider')
+    if values['AUTH_EMAIL_CHANNEL'] != 'provider':
+        raise NeedsEnv('в файле почты канал почты не provider')
+
+
+def check_tunnel(deploy):
+    """И11: именованный tunnel стенда и его приватный токен — предпосылка
+    оператора; без них постоянной внешней ссылки нет (NEEDS_ENV, а не
+    «выполненное обязательство»). Значение токена не читается и не выводится.
+    """
+    if not deploy.get('tunnelId', ''):
+        raise NeedsEnv('не объявлен именованный tunnel стенда (tunnelId)')
+    token = deploy.get('tunnelTokenFile', '')
+    if not token:
+        raise NeedsEnv('не объявлен приватный файл токена tunnel (tunnelTokenFile)')
+    try:
+        mode = os.stat(token).st_mode & 0o777
+    except OSError as error:
+        raise NeedsEnv('нет приватного файла токена tunnel') from error
+    if mode & 0o077:
+        raise NeedsEnv('файл токена tunnel доступен не только владельцу')
+
+
+def wait_ready(values, timeout=READY_TIMEOUT):
+    """Кандидат отвечает /health/ready (И3)."""
     url = candidate_url(values, 'apiUrl').rstrip('/') + '/health/ready'
-    deadline = time.monotonic() + READY_TIMEOUT
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
             with urllib.request.urlopen(url, timeout=5) as response:
@@ -324,6 +474,235 @@ def ready(deploy, target):
             pass
         time.sleep(READY_STEP)
     raise PhaseFailed('READY_FAILED')
+
+
+def ready(deploy, target):
+    """Кандидат поднят и отвечает /health/ready (И3)."""
+    wait_ready(compose_values(deploy, target, deploy['image'] + ':' + target['back']))
+
+
+def read_secret(path):
+    """Пароль учётки — только из приватного secretFile оператора (0600).
+
+    Значение не попадает ни в argv, ни в дерево кандидата, ни в вывод: в
+    тело публичного auth-запроса оно уходит по сети (И10).
+    """
+    try:
+        mode = os.stat(path).st_mode & 0o777
+    except OSError as error:
+        raise NeedsEnv('нет файла секрета') from error
+    if mode & 0o077:
+        raise NeedsEnv('файл секрета доступен не только владельцу')
+    try:
+        secret = Path(path).read_text().strip()
+    except OSError as error:
+        raise NeedsEnv('файл секрета не читается') from error
+    if not secret:
+        raise NeedsEnv('файл секрета пуст')
+    return secret
+
+
+def parse_json(text):
+    """Тело ответа — объект; битое тело — пустой объект (не исключение)."""
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def public_auth(origin, route, payload):
+    """Публичный auth-путь кандидата (И10): тело — JSON, секрет — в теле
+    запроса, не в argv. Возвращает (статус, тело ответа)."""
+    request = urllib.request.Request(
+        origin + route, data=json.dumps(payload).encode('utf-8'),
+        headers={'content-type': 'application/json'}, method='POST')
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, parse_json(response.read().decode('utf-8', 'replace'))
+    except urllib.error.HTTPError as error:
+        return error.code, parse_json(error.read().decode('utf-8', 'replace'))
+    except (urllib.error.URLError, OSError, ValueError) as error:
+        raise PhaseFailed('LOGIN_FAILED') from error
+
+
+def compose_plan(values):
+    """Команда compose для кандидата: свой проект и свой план (файл плана
+    кандидата — единственный источник адресов его контура)."""
+    plan = str(Path(values['WEB_DIR']).parent / 'compose.candidate.yml')
+    return ['docker', 'compose', '--project-name', values['PROJECT'],
+            '--file', plan]
+
+
+def seed_channel(values, channel, closed=False):
+    """И10: канал почты кандидата на время посева — синтетический, приёмник
+    (sink) ВНУТРИ контейнера api; рабочий provider восстанавливается.
+
+    Канал читается продуктом при старте процесса, поэтому переключение —
+    пересоздание ТОЛЬКО контейнера api с override-планом (--no-deps); остальной
+    контур кандидата не трогается. Значения override — только имя канала и
+    путь sink внутри контейнера.
+
+    closed=True — переключение на рабочий канал (путь восстановления): внешний
+    вызов не оставляет следов (см. run).
+    """
+    folder = Path(values['WEB_DIR']).parent
+    command = compose_plan(values)
+    if channel == 'synthetic':
+        environment = {'AUTH_EMAIL_CHANNEL': channel, 'AUTH_EMAIL_SINK': SEED_SINK}
+        override = folder / SEED_OVERRIDE
+        override.write_text(
+            'services:\n  api:\n    environment:\n'
+            + ''.join('      ' + name + ': ' + value + '\n'
+                      for name, value in environment.items()))
+        os.chmod(override, 0o600)
+        command += ['--file', str(override)]
+    command += ['up', '--detach', '--no-deps', '--force-recreate', 'api']
+    run(command, 'LOGIN_FAILED', timeout=900, closed=closed)
+
+
+def sink_code(values, email):
+    """И10: код подтверждения — из синтетического sink ВНУТРИ контейнера api.
+
+    Приёмник продукта — jsonl (одно сообщение на строку). Наружу отдаётся
+    только код для нашего адреса; сам sink наружу не выводится.
+    """
+    result = run(compose_plan(values) + ['exec', '-T', 'api', 'cat', SEED_SINK],
+                  'LOGIN_FAILED', timeout=300)
+    code = ''
+    for line in result.stdout.splitlines():
+        message = parse_json(line.strip())
+        if not message:
+            continue
+        if str(message.get('to', '')).lower() != email.lower():
+            continue
+        if message.get('kind') not in (None, 'verify'):
+            continue
+        code = str(message.get('code', ''))
+    return code
+
+
+def confirmed_by_signin(origin, email, password):
+    """И10: повтор посева на той же БД идемпотентен — уже подтверждённая
+    учётка показывает настоящий вход (неподтверждённая — отказ)."""
+    status, _ = public_auth(origin, '/api/auth/sign-in/email',
+                             {'email': email, 'password': password})
+    return status == 200
+
+
+def restore_provider(values):
+    """И10: единственный путь возврата рабочего provider-канала — канал →
+    готовность → перечитывание кандидата. Один вызов, без повторов.
+
+    Вызывается из области посева, поэтому охватывает и частично удавшийся
+    переключатель: возврат обязателен при ЛЮБОМ исключении посевной части.
+    Отказ самого восстановления — отдельный исход (И10, граница R-1000):
+    успех посева его не отменяет, первичный отказ он не подменяет.
+
+    Отказ восстановления закрыт (R-1000): все внешние вызовы пути идут в
+    закрытом режиме, поэтому ни argv, ни stdout/stderr внешней команды, ни
+    текст исключения, ни цепочка __cause__/__context__ наружу не выходят —
+    наружу уходит только закрытая отметка вызывающего.
+    """
+    seed_channel(values, 'provider', closed=True)
+    wait_ready_closed(values)
+    reload_candidate(values, 'LOGIN_FAILED', closed=True)
+
+
+def wait_ready_closed(values):
+    """Готовность кандидата на закрытом пути восстановления.
+
+    Отказ готовности — единственный отказ восстановления, который приходит не
+    из закрытого внешнего вызова, поэтому приводится к закрытому виду здесь:
+    наружу выходят только тип отказа и имя причины, но не текст исключения и
+    не его цепочка.
+    """
+    try:
+        wait_ready(values)
+    except NeedsEnv:
+        raise NeedsEnv('рабочий канал не восстановлен') from None
+    except PhaseFailed as error:
+        raise PhaseFailed(error.reason) from None
+    except Exception:
+        raise PhaseFailed('READY_FAILED') from None
+
+
+def seed_robot(deploy, config, target):
+    """И10: посев робота — одна и та же подтверждённая учётка из config.email
+    на каждой свежей кандидатной БД, публичным auth-путём:
+    sign-up → send-verification-email → verify-email.
+
+    Код берётся из синтетического sink ВНУТРИ контейнера и только на время
+    посева; рабочий provider-канал восстанавливается и при отказе. Повтор на
+    той же БД: код уже выдан (cooldown выдачи), а sink прежнего контейнера
+    стёрт пересозданием — подтверждение доказывает публичный вход. Пароль —
+    только из secretFile (0600). Никаких вставок sessions, никакой mocked auth
+    и никакой новой auth-ветви: только публичные маршруты продукта.
+
+    И10 (область восстановления): зона, где synthetic мог стать активен,
+    охватывает всю посевную часть — включая частично удавшийся переключатель
+    и исключение сразу после него. Возврат provider (канал → готовность →
+    перечитывание) обязателен при ЛЮБОМ исключении этой части, один раз, без
+    повторов. После любого отказа browser и публикация не идут.
+
+    Приоритет результата: успех посева и успех восстановления — успех; отказ
+    посева при успешном восстановлении — тот же отказ (тип, причина и
+    traceback сохраняются); успех посева при отказе восстановления — отказ
+    восстановления; отказ посева и отказ восстановления — ИСХОДНЫЙ отказ
+    первично (тип/rc/причина сохраняются), вторичный отказ отмечается
+    закрытой диагностикой operator'а и первичный отказ не подменяет.
+    """
+    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
+    email = config['email']
+    password = read_secret(config['secretFile'])
+    origin = candidate_url(values, 'apiUrl')
+    primary = None
+    try:
+        seed_channel(values, 'synthetic')
+        wait_ready(values)
+        reload_candidate(values, 'LOGIN_FAILED')
+        status, _ = public_auth(origin, '/api/auth/sign-up/email',
+                                 {'email': email, 'password': password})
+        if status != 200:
+            raise PhaseFailed('LOGIN_FAILED')
+        # Повтор на той же БД упирается в cooldown выдачи кода: код уже выдан,
+        # он лежал в sink СТАРОГО контейнера, который пересоздание api стёрло —
+        # читать его нельзя, и это не отказ посева. Доказывает подтверждение
+        # публичный вход: уже подтверждённая учётка входит (И10: повтор на
+        # той же БД идемпотентен), неподтверждённая — отказ.
+        status, _ = public_auth(origin, '/api/auth/send-verification-email',
+                                 {'email': email})
+        if status == 429:
+            if not confirmed_by_signin(origin, email, password):
+                raise PhaseFailed('LOGIN_FAILED')
+        elif status == 200:
+            code = sink_code(values, email)
+            if not code:
+                raise PhaseFailed('LOGIN_FAILED')
+            status, _ = public_auth(origin, '/api/auth/verify-email',
+                                     {'email': email, 'code': code})
+            if status != 200 and not confirmed_by_signin(origin, email, password):
+                raise PhaseFailed('LOGIN_FAILED')
+        else:
+            raise PhaseFailed('LOGIN_FAILED')
+    except BaseException as error:
+        # Первичная причина сохраняется целиком (тип/причина/traceback):
+        # NeedsEnv остаётся NeedsEnv, PhaseFailed('LOGIN_FAILED') — им же.
+        primary = error
+        raise
+    finally:
+        # Рабочий provider-канал возвращается при любом отказе посева.
+        try:
+            restore_provider(values)
+        except BaseException:
+            # Отказ восстановления отмечен закрытой диагностикой в обоих
+            # исходах: вторичен (первичный отказ сохранён) или сам стал
+            # исходом (посев удался) — успех кандидата тогда не выдаётся.
+            note('SEED_PROVIDER_RESTORE_FAILED')
+            if primary is None:
+                # Посев удался, восстановление — нет: отказ восстановления.
+                raise
+            # Первичный отказ первичен и не подменяется вторичным.
 
 
 def browser(deploy, config, mode, target):
@@ -381,13 +760,21 @@ def promote(deploy, target):
         raise PhaseFailed('PROMOTE_FAILED') from error
 
 
-def reload_candidate(values):
+def reload_candidate(values, reason='PROMOTE_FAILED', closed=False):
     """Перечитывание конфигурации кандидата: непринятая конфигурация или
-    недоступный контур отказывают до публикации (И3)."""
+    недоступный контур отказывают до публикации (И3).
+
+    После пересоздания контейнера api перечитывание нужно и Caddy: его
+    адрес api в сети контура меняется, и без перечитывания превью кандидата
+    некоторое время смотрит на прежний адрес (И10/И11).
+
+    closed=True — перечитывание на пути восстановления: внешний вызов не
+    оставляет следов (см. run).
+    """
     plan = Path(values['WEB_DIR']).parent / 'compose.candidate.yml'
     run(['docker', 'compose', '--project-name', values['PROJECT'],
          '--file', str(plan), 'exec', '-T', 'caddy', 'caddy', 'reload',
-         '--config', '/etc/caddy/Caddyfile'], 'PROMOTE_FAILED', timeout=300)
+         '--config', '/etc/caddy/Caddyfile'], reason, timeout=300, closed=closed)
 
 
 def discard(deploy, target):
@@ -423,11 +810,17 @@ def main():
         if operation == 'build':
             build(deploy, target)
         elif operation == 'stage':
+            # Предпосылки оператора проверяются на публичном шве: без
+            # приватного файла почты и именованного tunnel кандидатный контур
+            # не поднимается (NEEDS_ENV).
+            check_prerequisites(deploy)
             image = deploy['image'] + ':' + target['back']
             stage(deploy, target, image)
         elif operation == 'ready':
             ready(deploy, target)
         elif operation == 'login':
+            # И10: посев робота — после stage/ready, до первого входа.
+            seed_robot(deploy, config, target)
             browser(deploy, config, 'refusal', target)
         elif operation == 'home':
             browser(deploy, config, 'login', target)
