@@ -19,4 +19,13 @@ LINKS = {
     'legacy-unfrozen': ('make-risky', 'make-fast'),
     'legacy-spawn': ('spawn-risky', 'spawn-fast'),
     'legacy-lock': ('lock-risky', 'lock-fast'),
+    'test-accept-code-only': ('done-test-code-only', 'done-test-added'),
+    'test-accept-unbound-ci': ('done-test-not-ci', 'done-test-added'),
+    'test-accept-deleted': ('done-test-deleted', 'done-test-added'),
+    'test-accept-rename': ('done-test-renamed-only', 'done-test-added'),
+    'test-ignore-ci-defaults': ('done-test-ci-defaults-shell', 'done-test-ci-defaults-explicit'),
+    'route-six-steps': ('route-five-steps', 'reviewer-real-test'),
+    'route-with-architect': ('route-five-steps', 'reviewer-real-test'),
+    'route-outside-norm': ('route-five-steps', 'reviewer-real-test'),
+    'reviewer-no-scenario': ('reviewer-real-test', 'route-five-steps'),
 }

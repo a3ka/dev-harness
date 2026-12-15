@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import jsonschema
+from test_requirement import required_test
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -189,6 +190,7 @@ def done(repo, target, reason):
         raise Refusal(1, 'FAST_TRACK_SCOPE ' + error.reason)
     if run(['git', '-C', repo, 'merge-base', '--is-ancestor', h, 'refs/remotes/origin/main']).returncode:
         raise Refusal(1, 'FAST_TRACK_PR')
+    required_test(repo, b, h, text, p, git, Refusal, MUTATION)
     ci = run(['bash', ROOT / 'scripts/check_ci_gate.sh', repo, h])
     if ci.returncode:
         raise Refusal(1, 'FAST_TRACK_CI')

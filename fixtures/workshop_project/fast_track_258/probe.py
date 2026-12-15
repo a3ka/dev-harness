@@ -11,6 +11,7 @@ import sys
 import tempfile
 from stabs import LINKS
 import lifecycle
+import test_requirement
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -63,6 +64,7 @@ CELLS = {
     'done-empty-policy': (2, 'NOT_DETERMINED'), 'norms': (0, '')
 }
 CELLS.update(lifecycle.CELLS)
+CELLS.update(test_requirement.CELLS)
 
 
 def call(argv, cwd=None, env=None):
@@ -106,6 +108,10 @@ def card(case):
     if case == 'done-conflicting-class': lines.insert(2, 'КЛАСС РИСКА: рисковый')
     if case == 'done-missing-test': lines[4] = 'No test field.'
     if case == 'done-unit-test': lines[4] = 'ТЕСТ: unit node test/unit.cjs'
+    if case == 'done-test-ordinary': lines[1] = 'КЛАСС РИСКА: обычный'
+    if case == 'done-test-risky': lines[1] = 'КЛАСС РИСКА: рисковый'
+    if case.startswith('done-test-registry'):
+        lines[4] = 'ТЕСТ: integration ' + test_requirement.REGISTRY_COMMAND
     if case == 'done-duplicate-field': lines.insert(5, lines[4])
     if case == 'done-card-short': lines = lines[:14]
     if case == 'done-card-15': lines = lines[:15]
@@ -151,6 +157,7 @@ def world(case):
     put(root, CARD, card(case))
     for name in ('app/ui.js', 'secure/auth.js', 'private space/key.js', '-guard/key.js'):
         put(root, name, 'old\n')
+    test_requirement.base_files(root, case, put)
     b = commit(root, 'base')
     if case == 'scope-head-policy-bad': put(root, 'harness.project.json', '{broken')
     if case == 'scope-no-profile': (root / 'harness.project.json').unlink()
@@ -177,6 +184,7 @@ def world(case):
         put(root, 'harness.project.json', json.dumps(profile))
     else:
         put(root, changed, 'new\n')
+    test_requirement.head_files(root, case, put)
     h = commit(root, 'candidate')
     if case == 'scope-gitlink':
         git(root, 'update-index', '--add', '--cacheinfo', '160000,' + b + ',app/submodule')
@@ -188,6 +196,10 @@ def world(case):
     if case == 'scope-bad-head': h = 'no-such-head'
     if case == 'scope-absolute-ref': b = '/PRIVATE_SECRET_PATH/unavailable'
     if case == 'scope-nonancestor': b, h = h, b
+    if case == 'done-test-dirty-ci':
+        put(root, '.github/workflows/test.yml', 'jobs:\n  integration:\n    steps:\n      - run: node test/integration.cjs\n')
+    if case == 'done-test-dirty-file':
+        put(root, test_requirement.TEST, 'uncommitted test change\n')
     if case == 'scope-worktree-policy': put(root, 'harness.project.json', '{"protectedPaths":["none/**"]}')
     if case == 'done-dirty-card': put(root, CARD, card(case) + 'uncommitted\n')
     if case == 'done-existing-tag':
@@ -266,6 +278,8 @@ def snapshot(root, all_git=False):
 def evaluate(case, repo=None, mutation=''):
     if case in lifecycle.CELLS:
         return lifecycle.evaluate(case, repo, mutation)
+    if case in ('route-five-steps', 'reviewer-real-test'):
+        return test_requirement.norm_case(case, repo, mutation, ROOT)
     if case == 'norms':
         norms = json.loads((HERE / 'norms.json').read_text())
         tree = repo or ROOT

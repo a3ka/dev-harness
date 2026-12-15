@@ -17,7 +17,7 @@ RUNNER = 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh'
 
 def definitions():
     result = {}
-    for file, name in [('probe.py', 'CELLS'), ('lifecycle.py', 'CELLS'), ('stabs.py', 'LINKS')]:
+    for file, name in [('probe.py', 'CELLS'), ('lifecycle.py', 'CELLS'), ('test_requirement.py', 'CELLS'), ('stabs.py', 'LINKS')]:
         tree = ast.parse((HERE / file).read_text())
         node = next(x.value for x in tree.body if isinstance(x, ast.Assign)
                     and any(isinstance(t, ast.Name) and t.id == name for t in x.targets))
@@ -54,7 +54,8 @@ def main():
     args = parser.parse_args()
     if args.counts:
         return int(not counts(json.loads((HERE / 'evidence.json').read_text())))
-    commands = [('context', ['python3', '-B', str(HERE / 'context.py')], 0),
+    commands = [('ceilings', ['bash', 'scripts/check_ceilings.sh', '.'], 0),
+                ('context', ['python3', '-B', str(HERE / 'context.py')], 0),
                 *[(mode, ['bash', RUNNER, '--' + mode], 0) for mode in ('catalog', 'sintaksis', 'model', 'stabs')],
                 ('production-after' if args.after else 'production-before', ['bash', RUNNER, '--repo', '.'], 0 if args.after else 1),
                 ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
@@ -99,6 +100,7 @@ def main():
                     'make-dirty-card', 'make-duplicate-class', 'spawn-fast', 'spawn-no-manifest',
                     'lock-fast', 'lock-limit', 'lock-below-limit', 'lock-not-isolated',
                     'lock-duplicate', 'lock-release', 'lock-wrong-holder', 'lock-live-release',
+                    'done-test-ordinary', 'done-test-risky',
                 }
             expected_red = set(d['CELLS']) - expected_green
             row['observed_red'] = sorted(red)

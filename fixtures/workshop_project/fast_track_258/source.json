@@ -572,6 +572,114 @@
     "flow-fast": [
       0,
       ""
+    ],
+    "route-five-steps": [
+      0,
+      ""
+    ],
+    "reviewer-real-test": [
+      0,
+      ""
+    ],
+    "done-test-added": [
+      0,
+      ""
+    ],
+    "done-test-modified": [
+      0,
+      ""
+    ],
+    "done-test-code-only": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-deleted": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-renamed-only": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-renamed-modified": [
+      0,
+      ""
+    ],
+    "done-test-not-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-comment-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-disabled-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-disabled-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-echo-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-name-only-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-registry-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-registry-active": [
+      0,
+      ""
+    ],
+    "done-test-registry-comment": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-quoted-ci": [
+      0,
+      ""
+    ],
+    "done-test-ci-defaults-shell": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-defaults-dir": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-defaults-explicit": [
+      0,
+      ""
+    ],
+    "done-test-empty-file": [
+      0,
+      ""
+    ],
+    "done-test-no-assertions": [
+      0,
+      ""
+    ],
+    "done-test-dirty-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-dirty-file": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-ordinary": [
+      1,
+      "вердикт ревьюера не найден"
+    ],
+    "done-test-risky": [
+      1,
+      "вердикт ревьюера не найден"
     ]
   },
   "links": {
@@ -650,6 +758,42 @@
     "legacy-lock": [
       "lock-risky",
       "lock-fast"
+    ],
+    "test-accept-code-only": [
+      "done-test-code-only",
+      "done-test-added"
+    ],
+    "test-accept-unbound-ci": [
+      "done-test-not-ci",
+      "done-test-added"
+    ],
+    "test-accept-deleted": [
+      "done-test-deleted",
+      "done-test-added"
+    ],
+    "test-accept-rename": [
+      "done-test-renamed-only",
+      "done-test-added"
+    ],
+    "test-ignore-ci-defaults": [
+      "done-test-ci-defaults-shell",
+      "done-test-ci-defaults-explicit"
+    ],
+    "route-six-steps": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "route-with-architect": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "route-outside-norm": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "reviewer-no-scenario": [
+      "reviewer-real-test",
+      "route-five-steps"
     ]
   }
 }
