@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# НЕ БАРЬЕР: общий модуль FAST-TRACK 258 (контракт 258, И1–И5, И9, И10) — соседний
+# модуль scripts/check_fast_track_scope.sh (пин по расположению, НЕ PATH) и общий
+# код трёх штатных дверей (done_contract.sh, make_task.sh, spawn_agent.sh,
+# zamok_predmeta.sh); дверью CI не является и персональной фикстуры не требует —
+# приёмка предмета красная батарея fixtures/workshop_project/fast_track_258/
+# (red_fast_track_258.sh: --repo/--model/--stabs/--catalog/--sintaksis), а сам
+# модуль — их общий субъект; коды возврата перечислены в докстринге ниже.
 """FAST-TRACK 258 — общая библиотека быстрого маршрута.
 
 Один рабочий код на три двери и карточку:
@@ -15,8 +22,12 @@
     ТЕСТ и положительное свидетельство исполнения CI-шага на том же HEAD.
 
 Модель из fixtures в production НЕ переносится: здесь единственный рабочий
-код. Грамматика protectedPaths — scripts/fast_track.schema.json (машиночитаемое
-правило), проверяется тем же файлом, а не копией в коде.
+код. Грамматика protectedPaths — правило И3, выраженное одной машиночитаемой
+структурой PROTECTED_PATHS_SCHEMA (JSON Schema, подмножество Draft 2020-12);
+проверяет профиль по НЕЙ ЖЕ структуре, второй копии правила в коде нет.
+
+Коды возврата CLI: 0 — факт подтверждён; 1 — именованный отказ (FAST_TRACK_*);
+2 — неопределённость (NOT_DETERMINED: <место>) — проверять нечем.
 """
 import json
 import os
@@ -27,7 +38,34 @@ import sys
 from pathlib import Path
 
 SELF_DIR = Path(__file__).resolve().parent
-SCHEMA_PATH = SELF_DIR / 'fast_track.schema.json'
+
+# Грамматика protectedPaths (контракт 258, И3) — единственный источник правила:
+# top-level ключ массива строк; путь относительный POSIX, case-sensitive, без
+# ведущего '/', без пустых/./.. сегментов, без завершающего '/', без
+# control-байтов, backslash, '!', '?', '[', ']', ':'; литеральные сегменты —
+# Unicode буквы/цифры, ASCII пробел и '._@+-'; glob-операторы только '*'
+# внутри сегмента и отдельный сегмент '**' (Git ':(top,glob)' wildmatch, '**/'
+# совпадает и с нулём каталогов). Отрицание '!' не поддержано: такой шаблон —
+# неопределённость, а не исключение из защиты.
+PROTECTED_PATHS_SCHEMA = {
+    'type': 'object',
+    'required': ['protectedPaths'],
+    'properties': {
+        'protectedPaths': {
+            'type': 'array',
+            'minItems': 1,
+            'uniqueItems': True,
+            'items': {
+                'type': 'string',
+                'minLength': 1,
+                'not': {'pattern': '[\\u0000-\\u001f\\u007f]'},
+                'pattern': (r'^(?!/)(?!.*(?:^|/)(?:\.{1,2})(?:/|$))'
+                            r'(?!.*\*\*\*)(?!.*[^*/]\*\*)(?!.*\*\*[^*/])'
+                            r'(?:[\w .@+*-]+/)*[\w .@+*-]+$'),
+            },
+        },
+    },
+}
 
 # Уставные путь: защищены независимо от продукта (И3).
 BUILTIN_PROTECTED = ('AGENTS.md', 'ROADMAP.md', 'roles/**', 'harness.project.json')
@@ -142,14 +180,8 @@ def schema_error(value, schema, where='$'):
 
 
 def load_schema():
-    try:
-        raw = SCHEMA_PATH.read_bytes()
-    except OSError:
-        raise Refusal(2, 'NOT_DETERMINED: schema')
-    try:
-        return document(raw)
-    except ValueError:
-        raise Refusal(2, 'NOT_DETERMINED: schema')
+    """Правило И3 (см. PROTECTED_PATHS_SCHEMA) — второй копии грамматики нет."""
+    return PROTECTED_PATHS_SCHEMA
 
 
 def check_profile(profile, where):

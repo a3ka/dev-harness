@@ -677,7 +677,7 @@ if [ -r "$SELF_DIR/lib_fast_track.py" ]; then
   esac
   if [ "$_ft_class" = "fast" ]; then
     _ft_done_rc=0
-    _ft_out="$(python3 -B "$SELF_DIR/lib_fast_track.py" done --repo "$ROOT" --card "$TARGET_REL" --reason "$REASON" 2>&1)" || _ft_done_rc=$?
+    _ft_out="$(python3 -B "$SELF_DIR/lib_fast_track.py" "done" --repo "$ROOT" --card "$TARGET_REL" --reason "$REASON" 2>&1)" || _ft_done_rc=$?
     case "$_ft_done_rc" in
       0) printf '%s\n' "$_ft_out"; exit 0 ;;
       1) die "done: $_ft_out" ;;
