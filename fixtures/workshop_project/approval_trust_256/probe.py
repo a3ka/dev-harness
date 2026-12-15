@@ -26,6 +26,27 @@ CELLS = {
     'legacy': (0, ''),
     'relative-root': (0, ''),
     'relative-lock-clone': (0, ''),
+    'dash-root': (0, ''),
+    'dash-lock-clone': (0, ''),
+    'deps-absolute': (0, ''),
+    'dash-root-deps': (0, ''),
+    'dash-lock-clone-deps': (0, ''),
+    'deps-mismatch-absolute': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-mismatch': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-mismatch': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-lock-missing': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-lock-missing': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-deps-no-modules': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-deps-no-modules': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-runtime-no-lock': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-lock-clone-runtime-no-lock': (2, 'ARCH_BRIEF_DEPS'),
+    'dash-root-runtime-empty': (0, ''),
+    'dash-lock-clone-runtime-empty': (0, ''),
+    'dash-product': (0, ''),
+    'legacy-dash-root': (0, ''),
+    'legacy-dash-lock-clone': (0, ''),
+    'legacy-dash-root-deps': (0, ''),
+    'legacy-dash-lock-clone-deps': (0, ''),
     'legacy-relative-root': (0, ''),
     'legacy-relative-lock-clone': (0, ''),
     'empty-channel': (1, 'ARCH_CHECK'),
@@ -37,12 +58,28 @@ CELLS = {
     'check-unavailable': (2, 'ARCH_NOT_EVALUATED'),
     'gate-not-pass': (2, 'ARCH_NOT_EVALUATED'),
     'tool-input': (2, 'ARCH_NOT_EVALUATED'),
+    'minus-root': (0, ''),
+    'minus-root-dotted': (0, ''),
+    'minus-lock-clone': (0, ''),
+    'minus-lock-clone-dotted': (0, ''),
+    'legacy-minus-root': (0, ''),
+    'legacy-minus-root-dotted': (0, ''),
+    'legacy-minus-lock-clone': (0, ''),
+    'legacy-minus-lock-clone-dotted': (0, ''),
+    'minus-product': (0, ''),
+    'minus-product-dotted': (0, ''),
 }
 CHANNEL_FAILURES = {'source-hash', 'source-unmerged', 'source-malformed'}
-LEGACY_CELLS = {'legacy', 'legacy-relative-root', 'legacy-relative-lock-clone'}
+LEGACY_CELLS = {name for name in CELLS if name.startswith('legacy')}
+DASH_CELLS = {name for name in CELLS if 'dash' in name}
 RELATIVE_CELLS = {'relative-root', 'relative-lock-clone',
-                  'legacy-relative-root', 'legacy-relative-lock-clone'}
-LOCK_CELLS = {'clone-lock', 'relative-lock-clone', 'legacy-relative-lock-clone'}
+                  'legacy-relative-root', 'legacy-relative-lock-clone',
+                  *(DASH_CELLS - {'dash-product'})}
+LOCK_CELLS = {'clone-lock', *(name for name in CELLS if 'lock-clone' in name)}
+DEPS_CELLS = {name for name in CELLS if 'deps' in name} | {'dash-product'}
+DEPS_FAILURES = {name for name, (_, reason) in CELLS.items() if reason == 'ARCH_BRIEF_DEPS'}
+MINUS_CELLS = {name for name in CELLS if 'minus' in name}
+MINUS_PRODUCTS = {'minus-product', 'minus-product-dotted'}
 CLI = r'''"use strict";
 const fs = require('node:fs');
 const path = require('node:path');
@@ -160,6 +197,14 @@ def world(base, name):
     donor, product = base / 'donor model', base / 'candidate project'
     init(donor)
     init(product)
+    if name in DASH_CELLS:
+        product = product.rename(base / '-product')
+    if name in DASH_CELLS:
+        donor = donor.rename(product / '-donor')
+    if name in MINUS_PRODUCTS:
+        product = product.rename(base / '-')
+    elif name in MINUS_CELLS:
+        donor = donor.rename(product / '-')
     token = 'другая редакция' if name == 'renamed-values' else 'approved-A'
     digest = hashlib.sha256(token.encode()).hexdigest()
     document = put(donor, 'governance/decisions/ACCEPT.md', '# ' + token + '\n')
@@ -201,6 +246,13 @@ def world(base, name):
     put(donor, 'tooling/checks/approvals.js', LOADER)
     if name not in LEGACY_CELLS:
         put(donor, 'tooling/checks/approval-channel.js', (HERE / 'approval-channel.js').read_text())
+    if name in DEPS_CELLS:
+        put(donor, 'package-lock.json', '{"lockfileVersion":3}\n')
+        if not name.endswith('no-modules'):
+            (donor / 'node_modules').mkdir()
+    if 'runtime-' in name:
+        put(donor, 'package.json', {
+            'dependencies': {'fixture': '1.0.0'} if name.endswith('no-lock') else {}})
     pin = commit(donor, 'pinned model A')
     git(donor, 'update-ref', 'refs/remotes/origin/main', pin)
     if name in {'head-differs', 'future-refs'}:
@@ -217,6 +269,10 @@ def world(base, name):
             git(donor, 'tag', 'frozen/contracts/256/9')
             git(donor, 'tag', 'frozen/contracts/999/99')
     # Незакоммиченный источник донора не является истиной.
+    if name.endswith('deps-mismatch') or name == 'deps-mismatch-absolute':
+        put(donor, 'package-lock.json', '{"lockfileVersion":2}\n')
+    if name.endswith('deps-lock-missing'):
+        (donor / 'package-lock.json').unlink()
     put(donor, SOURCE, '{"format":"forged-worktree"}\n')
     lock = {'format': 'complioros-architecture-pin/1', 'commit': pin,
             'snapshotDigest': 'f' * 64 if name == 'digest-mismatch' else digest}
@@ -231,78 +287,161 @@ def world(base, name):
     return donor, product, trust, digest
 
 
+def observe(installation, name, donor, product, trust, digest, env, cwd, repo_arg):
+    """Один запуск: все ожидания и before фиксируются до субъекта."""
+    trace = Path(env['TRACE256'])
+    if trace.exists():
+        trace.unlink()
+    before = (fingerprint(donor), fingerprint(product))
+    expected_rc, reason = CELLS[name]
+    p = run('bash', installation / build.SUBJECT, '--repo', repo_arg,
+            '--model-only', CONTRACT, cwd=cwd, env=env)
+    events = [json.loads(line) for line in trace.read_text().splitlines()] if trace.exists() else []
+    errors = []
+    if p.returncode != expected_rc:
+        errors.append('RC')
+    if reason and not any(line.startswith(reason + ':') for line in p.stderr.splitlines()):
+        errors.append('REASON')
+    if expected_rc == 0 and not p.stdout.rstrip().endswith('ARCH_187A_OK: архитектура сходится с закреплённой моделью'):
+        errors.append('RESULT')
+    if expected_rc and 'ARCH_187A_OK:' in p.stdout:
+        errors.append('FALSE_GREEN')
+    if before != (fingerprint(donor), fingerprint(product)):
+        errors.append('SOURCE_CHANGED')
+    if name in CHANNEL_FAILURES or name in DEPS_FAILURES:
+        if events:
+            errors.append('CHECK_AFTER_PREPARATION_FAILURE')
+    elif len(events) != 1:
+        errors.append('CHECK_NOT_CALLED_ONCE')
+    else:
+        event = events[0]
+        args = event['args']
+        expected_digest = 'f' * 64 if name == 'digest-mismatch' else digest
+        if args[:5] != ['check', '--base', SNAPSHOT, '--base-digest', expected_digest]:
+            errors.append('BASE_ARGV')
+        if name in LEGACY_CELLS:
+            if args != ['check', '--base', SNAPSHOT, '--base-digest', digest]:
+                errors.append('LEGACY_ARGV')
+        else:
+            if len(args) != 7 or args[5] != '--approval-trust':
+                errors.append('TRUST_ARGV')
+            if event['trust'] != (dict(trust, journal=[], releases=[]) if name == 'empty-channel' else trust):
+                errors.append('PINNED_TRUST_BYTES')
+            if event['trustPath']:
+                path = Path(event['trustPath'])
+                if path.is_relative_to(product) or path.is_relative_to(donor):
+                    errors.append('CANDIDATE_OR_DONOR_TRUST')
+                if Path(event['cwd']).exists() or path.exists():
+                    errors.append('TEMP_NOT_CLEANED')
+    if name in DASH_CELLS or name in DEPS_CELLS or name in MINUS_CELLS:
+        leftovers = sorted(path.name for path in Path(env['TMPDIR']).iterdir())
+        print('TMP_LEFT', leftovers, flush=True)
+        if leftovers:
+            errors.append('TEMP_NOT_CLEANED')
+    infrastructure = any(mark in p.stderr for mark in ('SyntaxError', 'syntax error', 'Traceback', 'command not found'))
+    # JSON источника нарочно битый; его SyntaxError — предметный rc2, не сбой теста.
+    if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:
+        infrastructure = False
+    return errors, p, infrastructure
+
+
+def evaluate_minus(installation, name, base, donor, product, trust, digest, env):
+    """Литеральный '-' и его соседи в одном мире, с OLDPWD и без него."""
+    decoy = base / 'oldpwd-decoy'
+    decoy.mkdir()
+    errors, infrastructure, results = [], False, []
+    product_operand = name in MINUS_PRODUCTS
+    absolute = str(product if product_operand else donor)
+    forms = [absolute, './-']
+    if not name.endswith('-dotted'):
+        forms.append('-')
+    # Ожидание decoy закреплено до первого вызова субъекта.
+    skip = (0, 'ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)\n', '')
+    for oldpwd in (None, str(decoy)):
+        if oldpwd is None:
+            env.pop('OLDPWD', None)
+        else:
+            env['OLDPWD'] = oldpwd
+        for operand in forms:
+            cwd, repo_arg = product, product
+            if product_operand:
+                cwd, repo_arg = base, operand
+            elif name in LOCK_CELLS:
+                lock = json.loads((product / 'architecture.lock.json').read_text())
+                lock['clone'] = operand
+                put(product, 'architecture.lock.json', lock)
+                env.pop('ARCHITECTURE_ROOT', None)
+            else:
+                env['ARCHITECTURE_ROOT'] = operand
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, cwd, repo_arg)
+            print('MINUS_FORM', name, repr(operand), 'OLDPWD',
+                  'unset' if oldpwd is None else 'decoy', 'ERRORS', ','.join(found),
+                  'SUBJECT_RC', p.returncode, flush=True)
+            errors.extend(found)
+            infrastructure |= infra
+            results.append((p.returncode, p.stdout, p.stderr))
+        if product_operand:
+            trace = Path(env['TRACE256'])
+            if trace.exists():
+                trace.unlink()
+            before = (fingerprint(donor), fingerprint(product))
+            q = run('bash', installation / build.SUBJECT, '--repo', decoy,
+                    '--model-only', CONTRACT, cwd=base, env=env)
+            if ((q.returncode, q.stdout, q.stderr) != skip
+                    or (trace.exists() and trace.read_text())
+                    or before != (fingerprint(donor), fingerprint(product))
+                    or any(decoy.iterdir())):
+                errors.append('OLDPWD_CONTROL')
+    if any(result != results[0] for result in results[1:]):
+        errors.append('RELATIVE_PATH_EQUIVALENCE')
+    return list(dict.fromkeys(errors)), p, infrastructure
+
+
 def evaluate(installation, name):
     with tempfile.TemporaryDirectory(prefix='approval-256-') as scratch:
         base = Path(scratch)
         donor, product, trust, digest = world(base, name)
-        trace = base / 'trace.jsonl'
-        # Иная глубина обязательна: при TMPDIR=base относительный root
-        # случайно разрешается одинаково из cwd продукта и временного git -C.
+        # Иная глубина обязательна для различения относительного git -C fetch.
         door_tmp = base / 'door-tmp' / 'deep'
         door_tmp.mkdir(parents=True)
         env = {'PATH': os.environ['PATH'], 'HOME': str(base), 'TMPDIR': str(door_tmp),
-               'LANG': 'C.UTF-8', 'TRACE256': str(trace), 'ARCHITECTURE_ROOT': str(donor),
+               'LANG': 'C.UTF-8', 'TRACE256': str(base / 'trace.jsonl'),
+               'ARCHITECTURE_ROOT': str(donor),
                'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_SYSTEM': '/dev/null',
                'COMPLIOR_APPROVAL_TRUST': str(product / 'approval-trust.json')}
-        before = (fingerprint(donor), fingerprint(product))
-        expected_rc, reason = CELLS[name]
-        absolute = None
+        if name in MINUS_CELLS:
+            return evaluate_minus(installation, name, base, donor, product, trust, digest, env)
+        errors, infrastructure = [], False
+        results = []
+        forms = [str(donor)]
         if name in RELATIVE_CELLS:
-            # Тот же donor/pin/lock и cwd; абсолютный ENV перекрывает clone.
-            absolute = run('bash', installation / build.SUBJECT, '--repo', product,
-                           '--model-only', CONTRACT, cwd=product, env=env)
-            if trace.exists():
-                trace.unlink()
-            env['ARCHITECTURE_ROOT'] = os.path.relpath(donor, product)
-        if name in LOCK_CELLS:
-            env.pop('ARCHITECTURE_ROOT')
-        p = run('bash', installation / build.SUBJECT, '--repo', product, '--model-only', CONTRACT,
-                cwd=product, env=env)
-        events = [json.loads(line) for line in trace.read_text().splitlines()] if trace.exists() else []
-        errors = []
-        if absolute is not None:
-            if (p.returncode, p.stdout, p.stderr) != (absolute.returncode, absolute.stdout, absolute.stderr):
-                errors.append('RELATIVE_PATH_EQUIVALENCE')
-        if p.returncode != expected_rc:
-            errors.append('RC')
-        if reason and not any(line.startswith(reason + ':') for line in p.stderr.splitlines()):
-            errors.append('REASON')
-        if expected_rc == 0 and not p.stdout.rstrip().endswith('ARCH_187A_OK: архитектура сходится с закреплённой моделью'):
-            errors.append('RESULT')
-        if expected_rc and 'ARCH_187A_OK:' in p.stdout:
-            errors.append('FALSE_GREEN')
-        if before != (fingerprint(donor), fingerprint(product)):
-            errors.append('SOURCE_CHANGED')
-        if name in CHANNEL_FAILURES:
-            if events:
-                errors.append('CHECK_AFTER_CHANNEL_FAILURE')
-        elif len(events) != 1:
-            errors.append('CHECK_NOT_CALLED_ONCE')
-        else:
-            event = events[0]
-            args = event['args']
-            expected_digest = 'f' * 64 if name == 'digest-mismatch' else digest
-            if args[:5] != ['check', '--base', SNAPSHOT, '--base-digest', expected_digest]:
-                errors.append('BASE_ARGV')
-            if name in LEGACY_CELLS:
-                if args != ['check', '--base', SNAPSHOT, '--base-digest', digest]:
-                    errors.append('LEGACY_ARGV')
+            relative = os.path.relpath(donor, product)
+            forms.extend(['./' + relative, relative])
+        for root in forms:
+            if name in LOCK_CELLS:
+                # Тот же источник clone, а не ENV, включая абсолютного соседа.
+                lock = json.loads((product / 'architecture.lock.json').read_text())
+                lock['clone'] = root
+                put(product, 'architecture.lock.json', lock)
+                env.pop('ARCHITECTURE_ROOT', None)
             else:
-                if len(args) != 7 or args[5] != '--approval-trust':
-                    errors.append('TRUST_ARGV')
-                if event['trust'] != (dict(trust, journal=[], releases=[]) if name == 'empty-channel' else trust):
-                    errors.append('PINNED_TRUST_BYTES')
-                if event['trustPath']:
-                    path = Path(event['trustPath'])
-                    if path.is_relative_to(product) or path.is_relative_to(donor):
-                        errors.append('CANDIDATE_OR_DONOR_TRUST')
-                    if Path(event['cwd']).exists() or path.exists():
-                        errors.append('TEMP_NOT_CLEANED')
-        infrastructure = any(mark in p.stderr for mark in ('SyntaxError', 'syntax error', 'Traceback', 'command not found'))
-        # JSON источника нарочно битый; его SyntaxError — предметный rc2, не сбой теста.
-        if name == 'source-malformed' and p.returncode == 2 and 'ARCH_NOT_EVALUATED:' in p.stderr:
-            infrastructure = False
-        return errors, p, infrastructure
+                env['ARCHITECTURE_ROOT'] = root
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, product, product)
+            errors.extend(found)
+            infrastructure |= infra
+            # Именованный отказ содержит путь; сравниваем всё, кроме его формы.
+            results.append((p.returncode, p.stdout, p.stderr.replace(root, '<ROOT>')))
+        if name == 'dash-product':
+            found, p, infra = observe(installation, name, donor, product, trust, digest,
+                                      env, base, '-product')
+            errors.extend(found)
+            infrastructure |= infra
+            results.append((p.returncode, p.stdout, p.stderr.replace(str(donor), '<ROOT>')))
+        if any(result != results[0] for result in results[1:]):
+            errors.append('RELATIVE_PATH_EQUIVALENCE')
+        return list(dict.fromkeys(errors)), p, infrastructure
 
 
 def suite(installation, names):
