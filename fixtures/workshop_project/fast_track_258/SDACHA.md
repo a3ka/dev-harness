@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo . · 1 · 1
+- Repo-after · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --sintaksis · 0 · 0
 - Census · fixtures/workshop_project/fast_track_258/context.py · 0 · 0
@@ -22,7 +22,7 @@
 - К-02 · чисто · вход: R-1012, §Существующее, GitHub #1791 list response с merged_at вместо выдуманного merged; source.json закрепляет исходную дверь · - · -
 - К-03 · чисто · вход: обычный/рисковый/legacy без explicit fast остаются на старом пути; --compat после реализации судит неизменённые семьи 250–256 и старые scoped барьеры · - · -
 - К-04 · чисто · вход: context.py переиспользует census 235 на закреплённых tags; ЗОНА architect не содержит production или внешних продуктовых профилей · - · -
-- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py; Repo-before=1 только до реализации, implementer меняет лист на Repo-after=0 вместе с повторным evidence · - · -
+- К-05 · чисто · вход: rc-команды контракта, этот лист и verify.py --after; Repo-after=0 после реализации, повторный evidence требует GREEN всего production-каталога · - · -
 - К-06 · чисто · вход: scope rc2 NOT_DETERMINED для неизвестных refs/профиля/грамматики; код запуска/Traceback не считается поимкой стабов · - · -
 - К-07 · чисто · вход: production --repo исполняет реальные двери, Git и CI gate; synthetic GitHub transport не выдаётся за настоящий integration/E2E продукта · - · -
 - К-08 · чисто · вход: stabs.LINKS исполняет мутанта на различающей клетке, полный честный контроль и честного соседа; NAMED_RED/HONEST_NEIGHBOR раздельны · - · -
@@ -38,9 +38,9 @@
 
 ## Воспроизведение
 
-python3 -B fixtures/workshop_project/fast_track_258/verify.py последовательно выполняет авторские двери и --repo/--model/--stabs/--catalog/--sintaksis; затем check_sdacha --run. Перед КАЖДОЙ командой создаёт новый TMPDIR системным mkdtemp вне /home/harness, PYTHONDONTWRITEBYTECODE=1. evidence.json/evidence.txt создаются только этим исполнением. --counts сопоставляет AST каталога с фактическими множествами; не принимает один rc без полных клеток. До реализации точное множество красных production-клеток и их причины сохраняется в evidence; --model требует GREEN всего каталога, --stabs требует каждую адресную поимку и соседа.
+python3 -B fixtures/workshop_project/fast_track_258/verify.py --after последовательно выполняет авторские двери и --repo/--model/--stabs/--catalog/--sintaksis; затем check_sdacha --run. Перед КАЖДОЙ командой создаёт новый TMPDIR системным mkdtemp вне /home/harness, PYTHONDONTWRITEBYTECODE=1. evidence.json/evidence.txt создаются только этим исполнением. --counts сопоставляет AST каталога с фактическими множествами; не принимает один rc без полных клеток. После реализации --after требует точное множество GREEN всего production-каталога без красных клеток; --model требует GREEN всего каталога, --stabs требует каждую адресную поимку и соседа.
 
-После реализации implementer меняет Repo-before на Repo-after с 0/0, запускает verify.py --after и B --compat --repo .; нормы orchestrator к этому моменту внесены со штатной строкой владельца. Полный check_provodka/pre_critic запускает orchestrator после норм и CI-проводки, не подменяется grammar-only. Последующая own/foreign frozen версия проверяется клеткой done-future-tags; context.py использует только однажды закреплённый census, не переопределяет прошлый оракул будущим main.
+После реализации лист содержит Repo-after с 0/0; воспроизведение — verify.py --after и B --compat --repo .; нормы orchestrator к этому моменту внесены со штатной строкой владельца. Полный check_provodka/pre_critic запускает orchestrator после норм и CI-проводки, не подменяется grammar-only. Последующая own/foreign frozen версия проверяется клеткой done-future-tags; context.py использует только однажды закреплённый census, не переопределяет прошлый оракул будущим main.
 
 ## Остатки с ловцами
 
