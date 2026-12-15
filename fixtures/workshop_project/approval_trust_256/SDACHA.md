@@ -123,7 +123,7 @@
 
 Для --repo отдельно вызывается абсолютный oldpwd-decoy: ожидается rc0 ARCH_187A_SKIP без check и без изменения источников/decoy. Это отрицательный контроль, отличающий обработку настоящего продукта от перехода по OLDPWD; ожидание SKIP фиксируется в памяти до первого вызова.
 
-- К-09 · клетка · bash fixtures/workshop_project/approval_trust_256/red_approval_trust_256.sh --repo . · 1 · 1
+Машинные команды §Двери и прежней дельты не ослабляются: конечное требование Repo-after остаётся rc0, а краснота текущего шага записана ниже только как воспроизведение на названном OBJECT, не как новая постоянная дверь с ожидаемым rc1.
 
 Измерено на неизменном production OBJECT ef56bf2d5: `CELLS 51 FAILURES 5`, rc1. RED только `minus-root`, `minus-lock-clone`, `legacy-minus-root`, `legacy-minus-lock-clone`, `minus-product`. Все прежние 41 клетки и все пять новых dotted-соседей GREEN. Четыре donor/legacy-клетки: literal `-` → SUBJECT_RC 2, ARCH_PIN, check не вызван; абсолютная/`./-` → rc0 и check. Для --repo literal `-`: без OLDPWD SUBJECT_RC 2, с decoy SUBJECT_RC 0, но RESULT/CHECK_NOT_CALLED_ONCE; абсолютная/`./-` остаются rc0 ARCH_187A_OK. Таким образом rc0 SKIP не засчитывается как успех.
 
