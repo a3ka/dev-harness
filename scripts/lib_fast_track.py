@@ -414,6 +414,23 @@ def find_card(repo, head, number):
     return found[0]
 
 
+def fast_cards(repo, head, number):
+    """Карточки предметы ВИДА быстрого (поле ТЕСТ — команда integration|e2e).
+
+    Полный контракт предмета (несколько файлов <NNN>-*.md, симлинк, каталог)
+    карточкой быстрого маршрута НЕ является: полный путь остаётся прежним.
+    """
+    shaped = []
+    for card in find_cards(repo, head, number):
+        try:
+            text = read_card(repo, head, card)
+        except Refusal:
+            continue
+        if fast_shape(text):
+            shaped.append(card)
+    return shaped
+
+
 def admit(repo, card_rel, base, head):
     """Карточный допуск: 'FAST' | 'NOT_FAST'; отказ — Refusal.
 
@@ -800,7 +817,7 @@ def main(argv):
             return 0
         if command == 'subject-admit':
             head = args.get('head') or resolve(repo, 'HEAD', 'head')
-            cards = find_cards(repo, head, args.get('number'))
+            cards = fast_cards(repo, head, args.get('number'))
             if not cards:
                 emit(sys.stdout, 'NOT_FAST\n')
                 return 0
