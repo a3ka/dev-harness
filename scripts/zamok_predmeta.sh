@@ -1545,6 +1545,45 @@ EOF
   # [D26 paket-otkat] суд под мьютексами; записи — только после решения по ВСЕМУ пакету
   while IFS='|' read -r idx agent name sv obj wt br klass rol; do
     [ -n "$sv" ] || continue
+    # 258 FAST-TRACK (И9(в)): КАРТОЧНЫЙ ДОПУСК предмета. Предмет, у которого
+    # нет frozen-контракта, начинается по committed карточке формата И1/И4 в
+    # ветке автора: карточка обязана объявлять единственную самостоятельную
+    # строку «КЛАСС РИСКА: быстрый», иметь форму И4 и область B..H, безопасную
+    # по protectedPaths. Карточка небыстрого класса (обычный/рисковый/
+    # неизвестный), рисковая по смыслу или область неопределённая — отказ
+    # «контракт не заморожен»; полный путь с frozen-контрактом не меняется.
+    # Класс быстрого предмета ИЗВЕСТЕН: предмет не рисковый полного пути, и
+    # адверсарий ему не требуется (ниже kr=bystryj).
+    _ft_fast=0
+    _ft_repo=''; _ft_head=''; _ft_base=''; _ft_rab=''; _ft_rc=0; _ft_out=''
+    if [ "$klass" = 'rabochij' ]; then
+      _ft_repo="$wt"
+    else
+      _ft_rab="$(poslednij_rabochij "$sv")"
+      if [ -n "$_ft_rab" ]; then
+        _ft_repo="$(printf '%s' "$_ft_rab" | cut -f3)"
+        _ft_branch="$(printf '%s' "$_ft_rab" | cut -f4)"
+        if [ -n "$_ft_branch" ] && git -C "$_ft_repo" rev-parse --verify --quiet "$_ft_branch^{commit}" >/dev/null 2>&1; then
+          _ft_head="$(git -C "$_ft_repo" rev-parse --verify --end-of-options "$_ft_branch^{commit}" 2>/dev/null || true)"
+        fi
+      else
+        _ft_repo="$REPO"
+      fi
+    fi
+    if [ -n "$_ft_repo" ]; then
+      [ -n "$_ft_head" ] || _ft_head="$(git -C "$_ft_repo" rev-parse --verify --end-of-options 'HEAD^{commit}' 2>/dev/null || true)"
+      _ft_base="$(git -C "$REPO" rev-parse --verify --end-of-options 'origin/main^{commit}' 2>/dev/null || true)"
+    fi
+    if [ -n "$_ft_repo" ] && [ -n "$_ft_head" ] && [ -n "$_ft_base" ]; then
+      _ft_out="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/lib_fast_track.py" subject-admit \
+                   --repo "$_ft_repo" --base "$_ft_base" --head "$_ft_head" --number "$sv" 2>&1)" || _ft_rc=$?
+      if [ "$_ft_rc" -ne 0 ]; then
+        mutexi_snyat_vse
+        otp FAST_TRACK_CARD "предмет $sv: карточка быстрого маршрута не проходит допуск — контракт не заморожен: $sv"
+      fi
+      [ "$_ft_out" = "FAST" ] && _ft_fast=1
+    fi
+    unset _ft_repo _ft_head _ft_base _ft_rab _ft_rc _ft_out _ft_branch
     # Фактический OBJECT этого item (то, что попадёт в START): для рабочего —
     # прочерк, для судьи — канонический OBJECT либо tip автора (см. ниже).
     obj_fakt='-'
@@ -1772,8 +1811,12 @@ EOF
           kr='net_stroki'
         fi
       fi
+      # 258 FAST-TRACK: класс быстрого предмета ИЗВЕСТЕН (карточный допуск
+      # выше прошёл) — предмет не рисковый полного пути: адверсарий ему не
+      # требуется, и «нет frozen/неизвестный рисковый» в риск не превращается.
+      if [ "$_ft_fast" = "1" ]; then kr='bystryj'; kr_det=''; fi
       case "$kr" in
-        risikovyj|obychnyj) : ;;
+        risikovyj|obychnyj|bystryj) : ;;
         *)
           # Класс не определён — предмет считается РИСКОВЫМ (норма «нет записи —
           # рисковый»), предупреждение с записью (слово владельца 21.11 12:06):

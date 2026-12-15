@@ -355,8 +355,8 @@ def read_card(repo, head, card_rel):
         raise Refusal(1, 'FAST_TRACK_CARD')
 
 
-def find_card(repo, head, number):
-    """Путь committed карточки предмета в workflowPaths.contracts (None — нет/не одна)."""
+def find_cards(repo, head, number):
+    """Все committed карточки предмета в workflowPaths.contracts."""
     try:
         profile = read_profile(repo, head, 'head')
     except Refusal:
@@ -371,6 +371,12 @@ def find_card(repo, head, number):
         base = name.rsplit('/', 1)[-1]
         if base.startswith(number + '-') and base.endswith('.md'):
             found.append(name)
+    return found
+
+
+def find_card(repo, head, number):
+    """Путь committed карточки предмета (None — нет или не одна)."""
+    found = find_cards(repo, head, number)
     if len(found) != 1:
         return None
     return found[0]
@@ -394,6 +400,47 @@ def admit(repo, card_rel, base, head):
         raise Refusal(1, 'FAST_TRACK_CARD')
     scope(repo, base, head)
     return 'FAST'
+
+
+def spawn_admit(repo, manifest_path, number):
+    """Проверка происхождения карточки по манифесту make_task (И9(б)).
+
+    Возвращает 'NO_FAST' — в манифесте нет строки карточки (прежний
+    frozen-манифест: полный путь не тронут); иначе sha исходного HEAD, на
+    котором закрепляется ветка. Любой промах — Refusal: контракт не заморожен.
+    """
+    try:
+        raw = Path(manifest_path).read_bytes()
+    except OSError:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    try:
+        text = raw.decode('utf-8')
+    except UnicodeDecodeError:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    rows = [line.split('\t') for line in text.splitlines() if line.startswith('card\t')]
+    if not rows:
+        return 'NO_FAST'
+    if len(rows) != 1 or len(rows[0]) != 4:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    path, provenance = rows[0][1], rows[0][3]
+    parts = provenance.split(':')
+    if len(parts) != 5 or parts[0] != 'fast-track':
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    _, sha, base, head, source_branch = parts
+    if not re.fullmatch(r'[0-9a-f]{40}', sha) or not re.fullmatch(r'[0-9a-f]{40}', base) \
+            or not re.fullmatch(r'[0-9a-f]{40}', head):
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    if number and not Path(path).name.startswith(number + '-'):
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    current = resolve(repo, 'refs/heads/' + source_branch, 'head')
+    if current != head:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    blob = git_out(repo, 'rev-parse', '--verify', '--quiet', head + ':' + path)
+    if blob.decode('utf-8', 'replace').strip() != sha:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    if admit(repo, path, base, head) != 'FAST':
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    return head
 
 
 # ── API GitHub: внешний transport, ответы разбираются целиком (И5) ───────────
@@ -708,6 +755,26 @@ def main(argv):
             if class_conflict(text) and class_is_fast(text):
                 raise Refusal(1, 'FAST_TRACK_CLASS')
             emit(sys.stdout, 'fast\n' if class_is_fast(text) else 'not-fast\n')
+            return 0
+        if command == 'card-path':
+            head = args.get('head') or resolve(repo, 'HEAD', 'head')
+            card = find_card(repo, head, args.get('number'))
+            if not card:
+                raise Refusal(1, 'FAST_TRACK_CARD')
+            emit(sys.stdout, card + '\n')
+            return 0
+        if command == 'subject-admit':
+            head = args.get('head') or resolve(repo, 'HEAD', 'head')
+            cards = find_cards(repo, head, args.get('number'))
+            if not cards:
+                emit(sys.stdout, 'NOT_FAST\n')
+                return 0
+            if len(cards) > 1:
+                raise Refusal(1, 'FAST_TRACK_CARD')
+            emit(sys.stdout, admit(repo, cards[0], args.get('base'), head) + '\n')
+            return 0
+        if command == 'spawn-admit':
+            emit(sys.stdout, spawn_admit(repo, args.get('manifest'), args.get('number')) + '\n')
             return 0
         if command == 'admit':
             head = args.get('head') or resolve(repo, 'HEAD', 'head')

@@ -916,6 +916,7 @@ _brief_subject() {  # <файл контракта> → предмет (≤480 �
     }' "$1" | jq -Rr 'if length > 480 then .[0:479] + "…" else . end'
 }
 
+FAST_MAN=""
 if [ "$SKIP_TASK" = "0" ]; then
   [ -n "$CONTRACT" ] || die "контракт не указан"
   case "$CONTRACT" in ''|*[!0-9]*) die "номер контракта вне алфавита: $CONTRACT" ;; esac
@@ -930,16 +931,62 @@ if [ "$SKIP_TASK" = "0" ]; then
     CBYTES="$("$GIT_BIN" -C "$REPO" show "$TAG:$CPATH" 2>&1)"
     ORIGIN="frozen"
   else
-    # И-20: исполнительская стадия судится по ЛОГИЧЕСКОЙ (семейной) роли:
-    # специализация исполнительской роли работает по заморозке так же, как
-    # семейная (до заморозки — именованный отказ). До заморозки черновик
-    # собирают architect/critic/ARBITER — arbiter наравне с ними (095-дельта
-    # 1113), остальные роли отказаны.
-    case "$LOGICAL_ROLE" in architect|critic|arbiter) ;; *) die "контракт не заморожен: $CONTRACT" ;; esac
-    # (д) черновик: только <contracts>/<NNN>-*.md профиля (Frontier И-1а/И-1б).
-    CPATH="$(cd "$REPO" && ls "$WP_C_REL"/${CONTRACT}-*.md 2>/dev/null | head -n 1)"
-    [ -n "$CPATH" ] || die "черновик контракта не найден: $CONTRACT"
-    CBYTES="$(cat "$REPO/$CPATH")"
+    # 258 FAST-TRACK (И9(а)): предмет БЕЗ frozen-контракта начинается по
+    # committed карточке формата И1/И4 в своей ветке. Авторитет — regular
+    # committed blob карточки на HEAD этой ветки: не --task-file, не ENV, не
+    # незакоммиченный текст, не чужая ветка. Проверяются самостоятельная
+    # декларация класса, форма карточки и область (base=origin/main,
+    # head=однократно зафиксированный HEAD; оба — коммиты, base ≤ head).
+    # Обязательная рисковая область (AGENTS.md §5) быстрый класс исключает.
+    # Любой промах — прежний отказ «контракт не заморожен», без пака и без
+    # манифеста; полный путь (architect/critic/arbiter — черновик) не меняется.
+    if [ "$LOGICAL_ROLE" = implementer ]; then
+      _ft_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/lib_fast_track.py"
+      _ft_py=""
+      for _ft_dir in /usr/bin /bin /usr/local/bin; do
+        if [ -f "$_ft_dir/python3" ] && [ -x "$_ft_dir/python3" ]; then _ft_py="$_ft_dir/python3"; break; fi
+      done
+      [ -r "$_ft_lib" ] && [ -n "$_ft_py" ] || die "контракт не заморожен: $CONTRACT"
+      _ft_head="$("$GIT_BIN" -C "$REPO" rev-parse --verify --end-of-options 'HEAD^{commit}' 2>/dev/null || true)"
+      _ft_branch="$("$GIT_BIN" -C "$REPO" symbolic-ref --short HEAD 2>/dev/null || true)"
+      [ -n "$_ft_head" ] && [ -n "$_ft_branch" ] || die "контракт не заморожен: $CONTRACT"
+      case "$_ft_branch" in
+        main) : ;;
+        "wip/$CONTRACT/"*)
+          case "${_ft_branch#"wip/$CONTRACT/"}" in
+            orchestrator|architect|critic|implementer|adversary|reviewer|arbiter|implementer-glm) : ;;
+            *) die "контракт не заморожен: $CONTRACT" ;;
+          esac ;;
+        *) die "контракт не заморожен: $CONTRACT" ;;
+      esac
+      _ft_base="$("$GIT_BIN" -C "$REPO" rev-parse --verify --end-of-options 'origin/main^{commit}' 2>/dev/null || true)"
+      [ -n "$_ft_base" ] || die "контракт не заморожен: $CONTRACT"
+      _ft_card="$("$_ft_py" -B "$_ft_lib" card-path --repo "$REPO" --head "$_ft_head" --number "$CONTRACT" 2>/dev/null || true)"
+      [ -n "$_ft_card" ] || die "контракт не заморожен: $CONTRACT"
+      _ft_rc=0
+      _ft_verdict="$("$_ft_py" -B "$_ft_lib" admit --repo "$REPO" --card "$_ft_card" --base "$_ft_base" --head "$_ft_head" 2>&1)" || _ft_rc=$?
+      [ "$_ft_rc" -eq 0 ] && [ "$_ft_verdict" = "FAST" ] || die "контракт не заморожен: $CONTRACT"
+      _ft_blob="$("$GIT_BIN" -C "$REPO" rev-parse --verify --quiet "$_ft_head:$_ft_card" || true)"
+      _ft_work="$("$GIT_BIN" -C "$REPO" hash-object -- "$_ft_card")"
+      [ -n "$_ft_blob" ] && [ "$_ft_blob" = "$_ft_work" ] || die "контракт не заморожен: $CONTRACT"
+      CPATH="$_ft_card"
+      CBYTES="$("$GIT_BIN" -C "$REPO" show "$_ft_head:$_ft_card")"
+      ORIGIN="fast-track"
+      FAST_MAN="card${TAB}${CPATH}${TAB}mandatory${TAB}fast-track:${_ft_blob}:${_ft_base}:${_ft_head}:${_ft_branch}
+"
+      unset _ft_head _ft_branch _ft_base _ft_card _ft_rc _ft_verdict _ft_blob _ft_work _ft_lib _ft_py _ft_dir
+    else
+      # И-20: исполнительская стадия судится по ЛОГИЧЕСКОЙ (семейной) роли:
+      # специализация исполнительской роли работает по заморозке так же, как
+      # семейная (до заморозки — именованный отказ). До заморозки черновик
+      # собирают architect/critic/ARBITER — arbiter наравне с ними (095-дельта
+      # 1113), остальные роли отказаны.
+      case "$LOGICAL_ROLE" in architect|critic|arbiter) ;; *) die "контракт не заморожен: $CONTRACT" ;; esac
+      # (д) черновик: только <contracts>/<NNN>-*.md профиля (Frontier И-1а/И-1б).
+      CPATH="$(cd "$REPO" && ls "$WP_C_REL"/${CONTRACT}-*.md 2>/dev/null | head -n 1)"
+      [ -n "$CPATH" ] || die "черновик контракта не найден: $CONTRACT"
+      CBYTES="$(cat "$REPO/$CPATH")"
+    fi
   fi
   unset _fz_esc
   ZONES_SEC="$(printf '%s\n' "$CBYTES" | grep '^ЗОНА ' || true)"
@@ -1293,7 +1340,7 @@ fi
 VK="$(pack_body | wc -c | tr -d ' ')"
 [ "$VK" -le "$MAX" ] || die "режь задачу: $VK > $MAX"
 MAN_BODY="=== MANIFEST ===
-${MAP_MAN}${CTX_MAN}${ADR_MAN}${LESSONS_MAN}${TASK_MAN}${TRACE_MAN}"
+${FAST_MAN}${MAP_MAN}${CTX_MAN}${ADR_MAN}${LESSONS_MAN}${TASK_MAN}${TRACE_MAN}"
 # КОНТРАКТ 161a: манифест пака живёт во ВНЕШНЕМ state проекта — вне чекаута
 # и его .git (живой main и его индекс не меняются). Тот же каталог читает
 # spawn_agent ДО создания worktree. Запись идёт ДО печати пака: пак на
