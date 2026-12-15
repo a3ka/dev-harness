@@ -726,7 +726,7 @@ def fast_done(repo, card_rel, reason):
                 raise ValueError('invalid review')
             if row['state'] not in ('COMMENTED', 'PENDING'):
                 latest[row['user']['login']] = row
-        author = pull.get('user', {}).get('login')
+        author = pull['user']['login']
         approved = any(x['state'] == 'APPROVED' and x['commit_id'] == head and user != author
                         for user, x in latest.items())
         blocked = any(x['state'] == 'CHANGES_REQUESTED' for x in latest.values())
@@ -833,6 +833,11 @@ def main(argv):
         emit(sys.stderr, 'NOT_DETERMINED: input\n')
         return 2
     except OSError:
+        emit(sys.stderr, 'NOT_DETERMINED: input\n')
+        return 2
+    except Exception:
+        # Непредвиденный сбой — fail-closed И БЕЗ трассировки: трассировка
+        # напечатала бы абсолютные пути (И8 — наружу только whitelist исхода).
         emit(sys.stderr, 'NOT_DETERMINED: input\n')
         return 2
     return usage()
