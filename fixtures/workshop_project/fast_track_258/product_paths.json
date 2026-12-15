@@ -1,0 +1,5 @@
+{
+  "Complior-back": ["migrations/**", "server/infrastructure/migrations/**", "server/infrastructure/deployment/**", "server/src/auth/**", "app/api/account-sessions/**", "app/api/session/**", "app/application/session/**", "server/infrastructure/billing/**", "app/api/data-rights/**", "app/application/data-rights/**", "app/application/profile/**", "app/application/disclosures/**", "app/api/profile/**", "app/api/disclosures/**", "app/application/post/**", "server/infrastructure/providers/**", "server/src/handlers/submit-deadline-intent.js"],
+  "Complior-mob": ["mobile/src/auth/**", "mobile/src/features/auth/**", "mobile/src/features/recovery/**", "mobile/src/features/onboarding/**", "mobile/src/features/profile/f0-personal-data-screen.tsx", "mobile/src/features/profile/f0-bank-connections-screen.tsx"],
+  "Complior-agent": ["worker/app-ports/client/http-transport.js", "worker/run-context/factory.js"]
+}
