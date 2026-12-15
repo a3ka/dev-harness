@@ -29,8 +29,8 @@ command -v wc >/dev/null 2>&1 || skip "нет wc — размеры нечем �
 
 PERSONA_LIMIT=90112
 RULE_LIMIT=30720
-# AGENTS.md (устав) — свой потолок: 30720→31744, слово владельца 2026-12-10 V-0434 (R-0870), правило 246.
-AGENTS_LIMIT=31744
+# AGENTS.md (устав) — свой потолок: 30720→31744 (V-0434, R-0870, правило 246) → 33280 (V-0548, нормы FAST-TRACK 258 по R-1029).
+AGENTS_LIMIT=33280
 
 shopt -s dotglob nullglob
 
