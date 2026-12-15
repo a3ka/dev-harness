@@ -50,6 +50,13 @@ command -v python3 >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет python3\n' >&2; exit 2; }
 [ -r "$SELF_DIR/lib_fast_track.py" ] \
   || { printf 'NOT_IMPLEMENTED: нет lib_fast_track.py\n' >&2; exit 2; }
+# python3 — из закрытого списка доверенных системных каталогов: подмена
+# интерпретатора из PATH выдала бы зелёную область при незащищённом пути.
+_ft_py=""
+for _ft_dir in /usr/bin /bin /usr/local/bin; do
+  if [ -f "$_ft_dir/python3" ] && [ -x "$_ft_dir/python3" ]; then _ft_py="$_ft_dir/python3"; break; fi
+done
+[ -n "$_ft_py" ] || { printf 'NOT_IMPLEMENTED: нет python3 в доверенных каталогах\n' >&2; exit 2; }
 
-python3 -B "$SELF_DIR/lib_fast_track.py" scope --repo "$REPO" --base "$BASE" --head "$HEAD_REF"
+"$_ft_py" -B "$SELF_DIR/lib_fast_track.py" scope --repo "$REPO" --base "$BASE" --head "$HEAD_REF"
 exit $?
