@@ -468,13 +468,19 @@ i15_gate() {
 # создаются.
 _ft_spawn_head=""
 _ft_spawn_admit() {  # <NNN> <файл манифеста>
-  local number="$1" manifest="$2" rc=0 out=""
+  local number="$1" manifest="$2" rc=0 out="" py=""
   if [ ! -r "$SELF_DIR/lib_fast_track.py" ]; then
     printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2
     exit 1
   fi
-  out="$(python3 -B "$SELF_DIR/lib_fast_track.py" spawn-admit --repo "$ROOT" \
-           --manifest "$manifest" --number "$number" 2>&1)" || rc=$?
+  # python3 — из закрытого списка доверенных системных каталогов: подмена
+  # интерпретатора из PATH подделала бы происхождение карточки.
+  for py in /usr/bin /bin /usr/local/bin; do
+    if [ -f "$py/python3" ] && [ -x "$py/python3" ]; then py="$py/python3"; break; fi
+  done
+  case "$py" in /*) : ;; *) printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2; exit 1 ;; esac
+  out="$("$py" -B "$SELF_DIR/lib_fast_track.py" spawn-admit --repo "$ROOT" \
+         --manifest "$manifest" --number "$number" 2>&1)" || rc=$?
   if [ "$rc" -ne 0 ]; then
     printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2
     exit 1
