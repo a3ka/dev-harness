@@ -40,13 +40,17 @@ def invoke(deploy, target, operation):
     result = subprocess.run(['python3', '/synthetic/ops/server/stend/agent/stend_agent.py', operation,
                              '--config', str(path)], capture_output=True, text=True, timeout=120)
     if result.returncode == 2:
+        if DEFECT == 'swallow-needs-env':
+            return
         raise NeedsEnv()
     if result.returncode:
+        if DEFECT == 'swallow-failed':
+            return
         raise PhaseFailed()
 
 
 def stage(deploy, target, image):
-    if deploy.get('agentConfigFile'):
+    if deploy.get('agentConfigFile') or DEFECT == 'force-enabled':
         invoke(deploy, target, 'prepare')
 
 
