@@ -17,6 +17,12 @@ def check(path, name, folder):
         return ['ADAPTER_MISSING']
     adapter = load(path)
     world = World(folder, None)
+    email_env = {'AUTH_EMAIL_CHANNEL': 'provider', 'BREVO_API_KEY': world.marker + '_MAIL',
+                 'BREVO_SENDER_EMAIL': world.config['email'], 'BREVO_SENDER_NAME': 'Synthetic stand',
+                 'BREVO_REPLY_TO': world.config['email']}
+    email_file = folder / 'email.env'
+    email_file.write_text(''.join(key + '=' + value + '\n' for key, value in email_env.items()))
+    email_file.chmod(0o600)
     document = {'version': 1, 'project': 'stend-bridge', 'apiUrl': 'http://127.0.0.1:18083',
                 'previewUrl': 'https://candidate.example.test/preview', 'apiPort': 18083, 'previewPort': 18084,
                 'upstreamFile': str(folder / 'upstream'), 'backCheckout': str(folder / 'back'),
@@ -24,7 +30,7 @@ def check(path, name, folder):
                 'chromium': '/synthetic/chromium', 'evidenceDir': str(folder / 'evidence'),
                 'buildDir': str(folder / 'build'), 'image': 'synthetic-back', 'pgUser': 'stand',
                 'pgDb': 'stand', 'pgPassword': 'fixture-private', 'apiRoleName': 'narrow_api',
-                'apiRolePassword': 'fixture-api-private', 'emailEnvFile': world.config['llmEnvFile'],
+                'apiRolePassword': 'fixture-api-private', 'emailEnvFile': str(email_file),
                 'apiEnv': {'ALLOWED_ORIGINS': 'http://127.0.0.1:18084'}, 'agentConfigFile': str(world.path)}
     if name == 'bridge-disabled':
         del document['agentConfigFile']
@@ -54,9 +60,8 @@ def check(path, name, folder):
                 errors.append('BRIDGE_CONFIG_MISSING')
             return subprocess.CompletedProcess(args, injected_rc, world.marker, world.marker)
         if args[:2] == ['docker', 'compose'] and 'config' in args:
-            return subprocess.CompletedProcess(args, 0, json.dumps({'services': {'api': {'environment': {
-                'AUTH_EMAIL_PROVIDER': 'brevo', 'AUTH_EMAIL_FROM': 'synthetic@example.test',
-                'AUTH_EMAIL_PROVIDER_API_KEY': 'synthetic-provider'}}}}), '')
+            return subprocess.CompletedProcess(args, 0, json.dumps({'services': {'api': {
+                'environment': email_env}}}), '')
         return subprocess.CompletedProcess(args, 0, '', '')
 
     caught = None
