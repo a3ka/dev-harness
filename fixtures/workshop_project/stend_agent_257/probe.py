@@ -60,6 +60,12 @@ STABS.update({
     'budget-unwired': ('prepare', 'probe', 'BUDGET_POLICY_NOT_WIRED'),
     'budget-retry': ('live-answer', 'probe', 'LIVE_ATTEMPT_COUNT'),
 })
+STABS.update({
+    'bridge-skip': ('bridge-enabled', 'bridge-disabled', 'AGENT_BRIDGE_MISSING'),
+    'bridge-force-enabled': ('bridge-disabled', 'bridge-enabled', 'LEGACY_254_CHANGED'),
+    'bridge-swallow-needs-env': ('bridge-needs-env', 'bridge-failed', 'BRIDGE_REFUSAL_NOT_PROPAGATED'),
+    'bridge-swallow-failed': ('bridge-failed', 'bridge-needs-env', 'BRIDGE_REFUSAL_NOT_PROPAGATED'),
+})
 
 
 def run_cells(path, chosen=None):
@@ -93,13 +99,20 @@ def stabs():
         return 1
     survivors = 0
     for name, (case, neighbor, diagnosis) in STABS.items():
-        module = load(HERE / 'reference.py')
-        stages = ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanup')
-        targeted = name.startswith(tuple(stage + '-' for stage in stages))
-        module.DEFECT = name.split('-', 1)[1] if targeted else name.split(':', 1)[0]
-        module.DEFECT_AT = name.split('-', 1)[0] if targeted else None
-        red = check(module, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
-        green = check(module, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        if case in bridge.CASES:
+            mutant = Path(tempfile.mkdtemp(prefix='agent257-bridge-mutant-')) / 'adapter.py'
+            mutant.write_text((HERE / 'bridge_reference.py').read_text().replace(
+                'DEFECT = None', 'DEFECT = ' + repr(name.removeprefix('bridge-'))))
+            red = bridge.check(mutant, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
+            green = bridge.check(mutant, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        else:
+            module = load(HERE / 'reference.py')
+            stages = ('config', 'bootstrap', 'audit', 'up', 'health', 'service', 'cleanup')
+            targeted = name.startswith(tuple(stage + '-' for stage in stages))
+            module.DEFECT = name.split('-', 1)[1] if targeted else name.split(':', 1)[0]
+            module.DEFECT_AT = name.split('-', 1)[0] if targeted else None
+            red = check(module, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
+            green = check(module, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
         named = diagnosis in red
         honest = not green
         print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest)
