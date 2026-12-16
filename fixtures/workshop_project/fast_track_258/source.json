@@ -413,6 +413,54 @@
       1,
       "FAST_TRACK_TAG_EXISTS"
     ],
+    "done-fence-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-short-close": [
+      1,
+      ""
+    ],
+    "done-fence-text-close": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-mixed-crlf": [
+      1,
+      ""
+    ],
+    "done-fence-unclosed-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-closed": [
+      0,
+      ""
+    ],
+    "done-fence-longer-close": [
+      0,
+      ""
+    ],
+    "done-fence-indented-close": [
+      0,
+      ""
+    ],
+    "done-fence-single-unclosed": [
+      1,
+      ""
+    ],
+    "done-fence-same-inside": [
+      1,
+      ""
+    ],
+    "done-fence-heading-boundary": [
+      1,
+      ""
+    ],
     "done-empty-policy": [
       2,
       "NOT_DETERMINED"
@@ -494,6 +542,54 @@
       "контракт не заморожен"
     ],
     "make-duplicate-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-short-close": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-text-close": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-mixed-crlf": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-unclosed-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-closed": [
+      0,
+      ""
+    ],
+    "make-fence-longer-close": [
+      0,
+      ""
+    ],
+    "make-fence-indented-close": [
+      0,
+      ""
+    ],
+    "make-fence-single-unclosed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-same-inside": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-heading-boundary": [
       1,
       "контракт не заморожен"
     ],
@@ -894,6 +990,58 @@
     "test-accept-other-workflow": [
       "done-test-check-other-workflow",
       "done-test-ci-pull-request"
+    ],
+    "fence-boolean-done-mixed": [
+      "done-fence-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-short": [
+      "done-fence-short-close",
+      "done-fence-longer-close"
+    ],
+    "fence-boolean-done-text": [
+      "done-fence-text-close",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-tilde": [
+      "done-fence-tilde-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-crlf": [
+      "done-fence-mixed-crlf",
+      "done-crlf-card"
+    ],
+    "fence-boolean-done-unclosed": [
+      "done-fence-unclosed-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-make-mixed": [
+      "make-fence-mixed",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-short": [
+      "make-fence-short-close",
+      "make-fence-longer-close"
+    ],
+    "fence-boolean-make-text": [
+      "make-fence-text-close",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-tilde": [
+      "make-fence-tilde-mixed",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-crlf": [
+      "make-fence-mixed-crlf",
+      "make-crlf"
+    ],
+    "fence-boolean-make-unclosed": [
+      "make-fence-unclosed-mixed",
+      "make-fence-closed"
+    ],
+    "scope-stderr": [
+      "scope-absolute-ref",
+      "scope-safe"
     ]
   }
 }

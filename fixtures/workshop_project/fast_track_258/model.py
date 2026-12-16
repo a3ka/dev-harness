@@ -111,15 +111,18 @@ def api(url):
 def card_class(text):
     lines = text.splitlines()
     declarations = [x for x in lines if x.startswith('КЛАСС РИСКА:')]
-    preamble, fenced = [], False
+    preamble, opening = [], None
     for line in lines:
         if line.startswith('## '):
             break
-        if line.startswith('```') or line.startswith('~~~'):
-            fenced = not fenced
-            continue
-        if not fenced:
-            preamble.append(line)
+        if opening is None:
+            marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+            if marker:
+                opening = marker[1]
+            else:
+                preamble.append(line)
+        elif re.fullmatch(r' {0,3}' + re.escape(opening[0]) + '{' + str(len(opening)) + r',}[ \t]*', line):
+            opening = None
     if MUTATION == 'free-text-class' and 'КЛАСС РИСКА: быстрый' in text:
         return True
     if 'КЛАСС РИСКА: быстрый' not in preamble:

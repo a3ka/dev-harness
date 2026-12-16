@@ -58,6 +58,7 @@ def main():
                 ('context', ['python3', '-B', str(HERE / 'context.py')], 0),
                 *[(mode, ['bash', RUNNER, '--' + mode], 0) for mode in ('catalog', 'sintaksis', 'model', 'stabs')],
                 ('production-after' if args.after else 'production-before', ['bash', RUNNER, '--repo', '.'], 0 if args.after else 1),
+                ('fences-before', ['python3', '-B', str(HERE / 'before_fences.py')], 0),
                 ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
                 ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
                 ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),

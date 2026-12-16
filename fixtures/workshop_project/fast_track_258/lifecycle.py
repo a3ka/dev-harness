@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import fences
+import model
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -23,6 +25,17 @@ CELLS = {
     'make-short': (1, 'контракт не заморожен'), 'make-long': (1, 'контракт не заморожен'),
     'make-foreign-branch': (1, 'контракт не заморожен'), 'make-dirty-card': (1, 'контракт не заморожен'),
     'make-duplicate-class': (1, 'контракт не заморожен'),
+    'make-fence-mixed': (1, 'контракт не заморожен'),
+    'make-fence-short-close': (1, 'контракт не заморожен'),
+    'make-fence-text-close': (1, 'контракт не заморожен'),
+    'make-fence-tilde-mixed': (1, 'контракт не заморожен'),
+    'make-fence-mixed-crlf': (1, 'контракт не заморожен'),
+    'make-fence-unclosed-mixed': (1, 'контракт не заморожен'),
+    'make-fence-closed': (0, ''), 'make-fence-longer-close': (0, ''),
+    'make-fence-indented-close': (0, ''),
+    'make-fence-single-unclosed': (1, 'контракт не заморожен'),
+    'make-fence-same-inside': (1, 'контракт не заморожен'),
+    'make-fence-heading-boundary': (1, 'контракт не заморожен'),
     'spawn-fast': (0, ''), 'spawn-no-manifest': (1, 'нет манифеста make_task'),
     'spawn-stale-sha': (1, 'контракт не заморожен'),
     'spawn-foreign-branch': (1, 'контракт не заморожен'),
@@ -90,7 +103,11 @@ def setup(case):
         required(w.git('branch', 'foreign-fast'))
         required(w.git('switch', '-q', 'foreign-fast'))
     if case == 'flow-fast': required(w.git('switch', '-q', '-c', 'wip/761/architect'))
-    w.put(CARD, ('\r\n' if suffix == 'crlf' else '\n').join(lines) + '\n')
+    fences.apply(lines, case)
+    text = ('\r\n' if suffix == 'crlf' or suffix.endswith('-mixed-crlf') else '\n').join(lines) + '\n'
+    if '-fence-' in case and (0 if model.card_class(text) else 1) != CELLS[case][0]:
+        raise RuntimeError('FENCE_ORACLE: ' + case)
+    w.put(CARD, text)
     w.put('secure/auth.js' if suffix == 'protected' else 'mobile/src/index.ts', 'candidate\n')
     if suffix == 'scope-unknown':
         profile.pop('protectedPaths'); w.put('harness.project.json', json.dumps(profile))

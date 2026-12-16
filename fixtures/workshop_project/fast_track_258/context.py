@@ -122,14 +122,43 @@ def submission():
              'done-test-ci-pull-request остался зелёным rc0. Обе правки восстановлены '
              'до штатного verify.py; воспроизводимые адресные аналоги — test-accept-dispatch '
              'и test-accept-other-check в --stabs. История правок и замеры не внесены в контракт.\n')
+    text += ('\n## Дельта adversary — И1/И8\n\n'
+             'Способ: клетка. Снятие/граница ослабили бы И1/И8; формат fence задаёт '
+             'независимая модель, но реальный выбор ветки и утечку stderr доказывают CLI. '
+             'Смешанные символы, короткий/текстовый закрывающий, CRLF и незакрытый '
+             'смешанный fence предъявлены раздельно done/make. Честные эквиваленты: '
+             'класс после закрытия, более длинный закрывающий, отступ/таб; '
+             'одинаковые символы с классом внутри, одиночный незакрытый fence и '
+             'граница первого ## сохраняют полный путь. Старые клетки не менялись.\n\n')
+    text += ('Каталог: ' + str(len(probe.CELLS)) + ' клеток; '
+             + str(len(LINKS)) + ' стабов. Добавлено 24 клетки и 13 стабов; '
+             'production-мутанты восстанавливают boolean fence и stderr Git из resolve. '
+             'Каждая различающая ветвь привязана кодом LINKS к честному соседу. '
+             'Scope принимает только целую строку из закрытого алфавита, '
+             'ожидания и снимки вычислены до субъекта. '
+             'Полное доказательство до исправления: before_fences.py (OBJECT '
+             '135798746ca5461dbdf4c52fe668be2bcbf6b39b); сырой вывод и rc в evidence, '
+             'включая честные контроли, которым не предписана краснота.\n\n')
+    text += ('Наблюдение процесса для main без номера А: старая модель повторяла boolean '
+             'production и маскировала смешанные fence; цена — блок adversary и '
+             'повтор evidence; класс — общая ошибка оракула/субъекта. Закрыто независимой '
+             'моделью разделителя и адресным production-мутантом. '
+             'scripts/zamer_svyazki.py lines_outside_fences имеет аналогичную boolean-схему; '
+             'ОТКРЫТО, вне предмета/зоны 258, требуется отдельный предмет. '
+             'Общий журнал правится только на main.\n')
     return text
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--refresh-fixtures', action='store_true',
+                        help='Refresh catalog/submission without touching the frozen contract')
     args = parser.parse_args()
     module = load235()
+    if args.refresh_fixtures:
+        (HERE / 'source.json').write_text(json.dumps(source(), ensure_ascii=False, indent=2) + '\n')
+        (HERE / 'SDACHA.md').write_text(submission())
     if args.capture:
         # Preserve the accepted historical sample; only recalculate its expanded zones.
         tags = json.loads((HERE / 'context.json').read_text())['tags']

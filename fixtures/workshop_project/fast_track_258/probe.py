@@ -12,6 +12,8 @@ import tempfile
 from stabs import LINKS
 import lifecycle
 import test_requirement
+import fences
+import model
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -63,6 +65,12 @@ CELLS = {
     'done-quoted-class': (1, ''), 'done-fenced-class': (1, ''), 'done-prose-class': (1, ''),
     'done-ordinary': (1, ''), 'done-risky': (1, ''), 'done-no-class': (1, ''),
     'done-dirty-card': (1, ''), 'done-existing-tag': (1, 'FAST_TRACK_TAG_EXISTS'),
+    'done-fence-mixed': (1, ''), 'done-fence-short-close': (1, ''),
+    'done-fence-text-close': (1, ''), 'done-fence-tilde-mixed': (1, ''),
+    'done-fence-mixed-crlf': (1, ''), 'done-fence-unclosed-mixed': (1, ''),
+    'done-fence-closed': (0, ''), 'done-fence-longer-close': (0, ''),
+    'done-fence-indented-close': (0, ''), 'done-fence-single-unclosed': (1, ''),
+    'done-fence-same-inside': (1, ''), 'done-fence-heading-boundary': (1, ''),
     'done-empty-policy': (2, 'NOT_DETERMINED'), 'norms': (0, '')
 }
 CELLS.update(lifecycle.CELLS)
@@ -119,7 +127,8 @@ def card(case):
     if case == 'done-card-15': lines = lines[:15]
     if case in ('done-card-long', 'done-card-30'):
         lines += ['Additional observable detail.'] * ((31 if case.endswith('long') else 30) - len(lines))
-    return ('\r\n' if case == 'done-crlf-card' else '\n').join(lines) + '\n'
+    fences.apply(lines, case)
+    return ('\r\n' if case == 'done-crlf-card' or case.endswith('-mixed-crlf') else '\n').join(lines) + '\n'
 
 
 def world(case):
@@ -287,6 +296,9 @@ def snapshot(root, all_git=False):
 
 
 def evaluate(case, repo=None, mutation=''):
+    if mutation.startswith('fence-boolean-') or mutation == 'scope-stderr':
+        repo = fences.mutant(ROOT, 'stderr' if mutation == 'scope-stderr' else 'boolean')
+        mutation = ''
     if case in lifecycle.CELLS:
         return lifecycle.evaluate(case, repo, mutation)
     if case in ('route-five-steps', 'reviewer-real-test'):
@@ -308,6 +320,18 @@ def evaluate(case, repo=None, mutation=''):
     index = (root / '.git/index').read_bytes()
     refs_before = git(root, 'show-ref')
     expected_path = w['protected']
+    if '-fence-' in case:
+        # Independent fixture model consumes the input before the subject runs.
+        modeled_rc = 0 if model.card_class(card(case)) else 1
+        if modeled_rc != expected_rc:
+            raise RuntimeError('FENCE_ORACLE: ' + case)
+    # A closed output alphabet, fixed before execution: not a blacklist of leaks.
+    scope_output = {0: {'FAST_TRACK_SCOPE 0\n'},
+                    1: {'PROTECTED_PATH: ' + json.dumps(expected_path, ensure_ascii=False) + '\n'},
+                    2: {'NOT_DETERMINED: ' + place + '\n' for place in (
+                        'refs.base', 'refs.head', 'profile.base', 'profile.head',
+                        'protectedPaths', 'diff', 'git',
+                        json.dumps('app/link'), json.dumps('app/submodule'))}}
     if mutation: env['FAST258_MUTATION'] = mutation
     if repo is None:
         command = ['python3', '-B', HERE / 'model.py', 'scope' if scope_case else 'done', '--repo', root]
@@ -324,6 +348,8 @@ def evaluate(case, repo=None, mutation=''):
     failures = []
     if p.returncode != expected_rc: failures.append('RC')
     if reason and reason not in output: failures.append('REASON')
+    if scope_case and output not in scope_output[expected_rc]:
+        failures.append('SCOPE_OUTPUT')
     if any(x in output for x in ('Traceback (most recent call last)', 'SyntaxError', 'command not found')):
         failures.append('TOOL_FAILURE')
     if expected_path and not any(line == 'PROTECTED_PATH: ' + json.dumps(expected_path, ensure_ascii=False) for line in output.splitlines()):
@@ -413,7 +439,7 @@ def main():
             caught, why, result = evaluate(red, mutation=name)
             mutated_neighbor = evaluate(neighbor, mutation=name)[0]
             named = (not caught and result is not None and 'TOOL_FAILURE' not in why
-                     and (result['rc'] != CELLS[red][0] or why in ('REASON', 'LEDGER_EFFECT')))
+                     and (result['rc'] != CELLS[red][0] or why in ('REASON', 'LEDGER_EFFECT', 'SCOPE_OUTPUT')))
             ok = honest_red and honest_neighbor and mutated_neighbor and named
             print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
                   'CONTROL', honest_red, 'REASON', why)
