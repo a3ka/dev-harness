@@ -4,7 +4,7 @@
 
 ## Двери
 
-- Author-scoped-doors · fixtures/workshop_project/stend_agent_257/verify.py · 0 · 0
+- Author-scoped-doors · fixtures/workshop_project/stend_agent_257/verify.py --b4 · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --live · 2 · 2
 
 ## Карта классов
@@ -61,10 +61,113 @@ evidence.txt и evidence-sdacha.txt сохраняют историческую 
 
 Сгенерировано verify.py --sheet из cases.py/probe.py, не ручной перечень.
 
-Всего клеток: 150; стабов: 146. Добавлено бюджетных клеток: 90; стабов: 91. Неконформных вариантов политики: 27, каждый на prepare/probe/live. Полные имена, rc и адресные привязки — --catalog и evidence.txt.
+Всего клеток: 208; стабов: 216. Добавлено бюджетных клеток: 90; стабов: 91. Неконформных вариантов политики: 27, каждый на prepare/probe/live. Полные имена, rc и адресные привязки — --catalog и evidence-b4.txt (прежнее evidence.txt историческое).
 
 Поля llmPolicy: version, scope, inputTokens, outputTokens, attemptUsd, dailyUsd, syntheticOnly. Честный верхний сосед 8192/512/0.01/2 и нижний 4096/256/0.005/1; standLlmPolicy профиля и AGENT_STAND_LLM_POLICY_JSON Compose совпадают с входом. Отказы до любого процесса/HTTP; live наблюдает одну отправку синтетического turn, не ledger OpenRouter. Внешний host резервирует не более $0.01 на попытку; оператор/консультант подтверждает жёсткий суточный лимит $2 scope STEND-CHAT/version 1 и по возможности лимит ключа. Без этих предпосылок live/enable запрещён. Приватность прежних клеток не ослаблена.
 
 Дверь потолков включена в verify.py. Раздел незаполненных требований имеет только строки списка, без пустой строки после заголовка; раздел последний, следующего заголовка нет.
 
 Рефлексия дельты для main без номера журнала: принятая авторская пачка не включала check_ceilings в scoped evidence; грамматика последнего раздела оказалась непроверенной. Закрыто добавлением штатной двери в verify.py, не изменением её грамматики.
+
+## Дельта B4 — интерфейс для implementer257
+
+Основа: 3cc28c71baa374e1a9277c75e756736d5a29bea8; контракт и production не изменены.
+Дверь этой дельты: `python3 -B fixtures/workshop_project/stend_agent_257/verify.py --b4`.
+Сырой вывод, команды, окружение и rc — evidence-b4.txt. Прежние evidence остаются историческими;
+обычный verify.py без флагов по-прежнему проверяет отсутствие всей production-поверхности.
+
+Токены двери B4: `CELLS 208 NEW 58 STABS 216`; `B4_AUTHOR_CHECK_FAILURES 0`.
+Основа: 150 прежних клеток зелёные; все 58 новых красные (отсутствие proxy/проверок/проводки).
+Эталон: `CELLS 208 FAILURES 0`; мутации: `STABS 216 ZHIVYH 0`,
+каждая с `NAMED_RED True HONEST_NEIGHBOR True`.
+
+### Существующее и четыре ловушки
+
+1. `stend_agent.py:394–415` проверяет schema/private files/standLlmPolicy, но не литералы
+   AGENT_CONFIG_FILE/AGENT_HOST_FILE; второй файл вообще не подаётся. Прежний cases.World
+   содержит пустые синтетические values. Новые host-env-assignment/prompt/model/backend
+   различают каждую неразворачиваемую заглушку, host-root-literals/secrets — честную поставку.
+2. Schema разрешает http в backendUrl; main агента allowLoopback не предоставляет.
+   Прежние клетки этого не проверяли. Новые host-backend-http/model-http требуют отказа
+   операторской поставке до subprocess/HTTP, host-root-literals — HTTPS сосед.
+3. routeMode уже имеет `root-adapter`: расширять алфавит схемы НЕ требуется.
+   Production проверяет только native-prefix equality; root-adapter сейчас пропускает
+   `/api/v1` и query в modelEndpoint. host-root-path/query/userinfo краснят это отдельно;
+   proxy-* проверяют отсутствующий компонент реальными loopback HTTP/process.
+4. Прежние budget-* уже проверяют llmPolicy.dailyUsd≤2/attemptUsd≤0.01 и доставку политики,
+   не суточный ledger. README не обещает явно агентский daily enforcement, но и не называет
+   его отсутствие. host-daily-documentation требует канонический отдельный раздел
+   `### Суточный лимит AGENT-HOST` из host_cases.DAILY_TEXT; host-daily-claim различает
+   ложное обещание. Канон генерируется из одного источника; других формулировок не угадываем.
+
+### Компонент root-path
+
+Файл: `ops/server/stend/agent/model_proxy.py`, только Python stdlib.
+
+```
+python3 model_proxy.py --listen 127.0.0.1:PORT --upstream-origin https://eu.openrouter.ai [--timeout-sec 30]
+python3 model_proxy.py --upstream-origin https://eu.openrouter.ai --describe
+```
+
+`--listen` — только loopback IPv4; PORT=0 выбирает порт ОС. После bind stdout:
+`MODEL_PROXY: READY <actual-port>` с flush. `--describe` не слушает и возвращает JSON
+`{"timeoutSec":30}` из значения аргумента, используемого HTTP-клиентом; default≥30.
+`--timeout-sec` положительный конечный float; явное .05 используется клеткой timeout→504.
+Это декларативная проверка default плюс поведенческая проверка явного timeout, не 30-секундный замер.
+
+Боевой upstream — https-origin без userinfo, пути кроме пустого/`/`, query и fragment.
+При неконформном origin старт завершается rc≠0; stdout пуст, stderr ровно
+`MODEL_PROXY: UPSTREAM_ORIGIN_INVALID`. Клетки вызывают настоящий старт, не только describe.
+Только явный `--test-http-upstream` разрешает HTTP upstream с hostname `127.0.0.1`;
+никакого внешнего сетевого запроса в клетках нет. Бой этот флаг не использует.
+
+Единственный маршрут: POST `/chat/completions` → POST `/api/v1/chat/completions`.
+Query, иной path (включая trailing slash) →404; иной метод на точном path →405.
+Эти отказы не вызывают upstream. Тела и Authorization/Content-Type сохраняются;
+не-UTF8, >1MiB, пустое и whitespace тела имеют собственные клетки.
+Hop-by-hop и названные Connection поля не пересылаются в обоих направлениях;
+Host/Content-Length формирует HTTP-клиент/сервер. Upstream 2xx/4xx/5xx и байты ответа
+сохраняются; 301/302/303/307/308 →502 без запроса Location. Timeout →504.
+Логи не содержат request/response body, Authorization или ключа, в том числе при отказе старта.
+Имена и адресные привязки всех клеток/мутантов исполняются из --catalog, не заморожены в контракте.
+
+### Операторская поставка двух файлов
+
+В уже существующем приватном `profileFile` оператор рядом с revision/values/standLlmPolicy
+передаёт `standHost` — объект манифеста AGENT_HOST_FILE из интерфейса агента:
+assignmentRef, workflowId, historyPageLimit, prompt, promptFile, workerRole, roleRoutes, model.
+Это метаданные операторской поставки, не новое поле верхнего profile.schema.json.
+Для root-adapter отсутствие standHost → rc2 `NEEDS_ENV: AGENT_ENV` до внешних эффектов.
+Стенд материализует standHost в candidateDir/host.json0600 и монтирует read-only в
+`/run/agent/host.json`, environment.AGENT_HOST_FILE содержит этот путь.
+Исходный операторский profileFile не изменяется и остаётся AGENT_CONFIG_FILE.
+
+Литералы обязательны для assignmentRef, абсолютного promptFile, model.endpoint и
+values.ports.backendEndpoint. Backend и model — корневые HTTPS origins;
+model.endpoint совпадает с host.modelEndpoint. Никаких env:AGENT_* вместо этих данных.
+Только runtime.engineConnectionRef, ports.serviceCredentialRef и model.credentialRef
+остаются secret locators env:NAME; NAME=[A-Z_][A-Z0-9_]*. Эти три значения не раскрываются.
+HOST_LITERAL_REQUIRED/HOST_TLS_REQUIRED/HOST_ENDPOINT_INVALID — диагнозы измерителя,
+не расширение замороженного stdout CLI: отказ оператора остаётся rc2 NEEDS_ENV.
+Прежний native-prefix контроль и все прежние клетки сохраняются; этот режим НЕ
+является свидетельством совместимости текущего main агента с /api/v1.
+
+### Граница доказательства B4
+
+TLS завершается СНАРУЖИ компонента станционным reverse-proxy: valid cert, которому доверяет
+Node24; modelEndpoint в манифесте — литерал HTTPS origin этого входа. PORT, DNS, cert/CA,
+включение reverse-proxy и доступ от контейнера — поставка оператора. Компонент слушает loopback,
+не выпускает сертификаты и не меняет доверие Node. Боевой urllib/http.client обязан использовать
+обычную верификацию TLS upstream, не unverified SSL context.
+
+НЕ ДОКАЗАНО: реальная Node TLS/CA-цепочка, доступ из Docker, сборка/health/bootstrap AGENT-HOST,
+PG grants, подлинная сеть OpenRouter, суточный ledger, оплаченный ответ и production-переходник.
+Только loopback upstream и настоящий локальный subprocess; host-клетки используют прежний
+контролируемый Docker-шов. Ловец остатков — implementer, reviewer и обязательный operator --live.
+Канонический раздел README проверяет только названную секцию, не смысл произвольной прозы всего файла.
+
+Рефлексия для общего журнала на main без номера: проверка origin через describe могла бы доказать
+только диагностическую ветвь, а не отказ настоящего старта. Закрыто отдельным запуском server CLI
+на неконформных origins с конечным timeout; обманные принимающие origins стабы привязаны к нему.
+При пакетной правке нового эталона были неверно выбраны номера вставок; синтаксическая диагностика
+инструмента обнаружила ошибку до сдачи, блок восстановлен по свежему чтению. Общий журнал вне зоны.
