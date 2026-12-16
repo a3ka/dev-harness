@@ -12,6 +12,9 @@
 
   * классификация класса (И1): единственная самостоятельная строка
     «КЛАСС РИСКА: быстрый» в преамбуле committed карточки, вне fence и цитат;
+    fence-разделители разбираются по CommonMark — символ и длина закрывающего
+    разделителя обязаны соответствовать открывающему (смешанные «```»/«~~~»
+    не закрывают друг друга, незакрытый fence действует до конца преамбулы);
   * форма карточки (И4): 15–30 физических строк, поля ЦЕЛЬ/КОД/ТЕСТ/SCOPE
     ровно по одному, ТЕСТ — команда реального integration|e2e-теста;
   * область (И2, И3): protectedPaths committed-профиля на ОБОИХ коммитах
@@ -304,17 +307,55 @@ def scope(repo, base, head):
 
 
 # ── Карточка: класс (И1), форма (И4) ────────────────────────────────────────
+# Разделители fenced-блока (CommonMark): открывающий — до трёх ведущих пробелов
+# и ≥3 одинаковых символов «`» или «~» (информационная строка после разделителя
+# допустима); закрывающий — только строка из ТОГО ЖЕ символа длиной ≥ открывающей
+# и без содержимого кроме пробелов. Иной символ, более короткая линия и текст
+# после разделителя закрывающим не являются.
+FENCE_OPEN = re.compile(r'^ {0,3}(`{3,}|~{3,})')
+FENCE_CLOSE = re.compile(r'^ {0,3}(`{3,}|~{3,})[ \t]*$')
+
+
+def fence_marker(line):
+    """(символ, длина) открывающего fence-разделителя; None — не разделитель."""
+    match = FENCE_OPEN.match(line)
+    if not match:
+        return None
+    marker = match.group(1)
+    return marker[0], len(marker)
+
+
+def fence_closes(line, char, length):
+    """Закрывает ли строка fence с символом char и длиной length."""
+    match = FENCE_CLOSE.match(line)
+    if not match:
+        return False
+    marker = match.group(1)
+    return marker[0] == char and len(marker) >= length
+
+
 def preamble(text):
-    """Строки преамбулы: до первого '## ', вне fence-блоков."""
-    result, fenced = [], False
+    """Строки преамбулы: до первого '## ', вне fence-блоков.
+
+    Fence-состояние ведётся по CommonMark: открывающий разделитель задаёт
+    символ и длину, закрывает — только тот же символ не меньшей длины и без
+    текста после разделителя. Смешанные разделители («```»/«~~~») друг друга не
+    закрывают; незакрытый fence действует до конца преамбулы, поэтому класс
+    внутри fence не считается объявлением.
+    """
+    result = []
+    fence = None
     for line in text.splitlines():
         if line.startswith('## '):
             break
-        if line.startswith('```') or line.startswith('~~~'):
-            fenced = not fenced
-            continue
-        if not fenced:
+        if fence is None:
+            marker = fence_marker(line)
+            if marker is not None:
+                fence = marker
+                continue
             result.append(line)
+        elif fence_closes(line, fence[0], fence[1]):
+            fence = None
     return result
 
 
