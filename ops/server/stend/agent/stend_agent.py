@@ -171,7 +171,6 @@ def engine_credentials(c, folder):
     if not path.exists():
         private(path, host['engineEnvName'] + '=postgres://' + host['engineRole'] + ':' +
                 uuid.uuid4().hex + '@pg:5432/stand\n')
-    return path
 
 
 def api_agent_env(c, folder, token):
@@ -256,8 +255,12 @@ def overlay_document(c, folder, policy):
     if policy is not None:
         # Точка входа стенда вне репо бэка: политика допуска хода — параметр
         # start(), а не ENV (R-1036); обёртка и политика — файлы кандидата.
+        try:
+            entry = STAND_ENTRY.read_text()
+        except OSError:
+            raise Refusal('NEEDS_ENV', 2) from None
         private(folder / STAND_POLICY_NAME, json.dumps(policy) + '\n')
-        private(folder / STAND_ENTRY_NAME, STAND_ENTRY.read_text())
+        private(folder / STAND_ENTRY_NAME, entry)
         overlay['services']['api']['command'] = ['node', STAND_MOUNT + '/' + STAND_ENTRY_NAME]
         overlay['services']['api']['environment'] = {'STAND_POLICY_FILE': STAND_MOUNT + '/policy.json'}
         overlay['services']['api']['volumes'] = [
