@@ -17,6 +17,7 @@ import uuid
 
 import jsonschema
 import yaml
+import host_control
 
 HERE = Path(__file__).resolve().parent
 DEFECT = None
@@ -124,6 +125,8 @@ def prepare(c):
         overlay['services']['agent']['environment'].pop('AGENT_STAND_LLM_POLICY_JSON')
     if DEFECT == 'root-role':
         private(engine, h['engineEnvName'] + '=postgres://postgres:private@pg:5432/stand\n')
+    if DEFECT != 'host-unwired':
+        host_control.materialize(c, overlay, private)
     private(folder / 'compose.agent.yml', yaml.safe_dump(overlay))
     if DEFECT == 'mode':
         token_path.chmod(0o644)
@@ -262,6 +265,7 @@ def main(argv=None):
         host_profile = json.loads(Path(c['profileFile']).read_text(), object_pairs_hook=strict_pairs)
         if DEFECT != 'budget-host-unchecked' and host_profile.get('standLlmPolicy', {}) != c.get('llmPolicy', {}):
             raise Refusal('NEEDS_ENV', 2)
+        host_control.validate(c, host_profile, Refusal, DEFECT)
         {'prepare': prepare, 'probe': probe, 'live': live}[args.operation](c)
         print({'prepare': 'AGENT: PREPARED', 'probe': 'AGENT: READY', 'live': 'MEASURED: AI_REPLY'}[args.operation])
         return 0

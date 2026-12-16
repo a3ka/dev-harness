@@ -32,7 +32,10 @@ COMMANDS = [
 def sheet():
     """Keep the accepted class map; regenerate the delta from the executable catalog."""
     path = HERE / 'SDACHA.md'
-    base = path.read_text().split('\n## Дельта R-1017\n', 1)[0].rstrip()
+    document = path.read_text()
+    base = document.split('\n## Дельта R-1017\n', 1)[0].rstrip()
+    b4 = '\n## Дельта B4 — интерфейс для implementer257\n'
+    appendix = b4 + document.split(b4, 1)[1] if b4 in document else ''
     budget_cells = [name for name in CASES if name.startswith('budget-')]
     budget_stabs = [name for name in STABS if name.startswith('budget-')]
     path.write_text(base + '\n\n## Дельта R-1017\n\n'
@@ -40,7 +43,7 @@ def sheet():
         f'Всего клеток: {len(ALL_CASES)}; стабов: {len(STABS)}. '
         f'Добавлено бюджетных клеток: {len(budget_cells)}; стабов: {len(budget_stabs)}. '
         f'Неконформных вариантов политики: {len(BUDGET_VARIANTS)}, каждый на prepare/probe/live. '
-        'Полные имена, rc и адресные привязки — --catalog и evidence.txt.\n\n'
+        'Полные имена, rc и адресные привязки — --catalog и evidence-b4.txt (прежнее evidence.txt историческое).\n\n'
         'Поля llmPolicy: version, scope, inputTokens, outputTokens, attemptUsd, dailyUsd, syntheticOnly. '
         'Честный верхний сосед 8192/512/0.01/2 и нижний 4096/256/0.005/1; '
         'standLlmPolicy профиля и AGENT_STAND_LLM_POLICY_JSON Compose совпадают с входом. '
@@ -52,7 +55,7 @@ def sheet():
         'без пустой строки после заголовка; раздел последний, следующего заголовка нет.\n\n'
         'Рефлексия дельты для main без номера журнала: принятая авторская пачка не включала '
         'check_ceilings в scoped evidence; грамматика последнего раздела оказалась непроверенной. '
-        'Закрыто добавлением штатной двери в verify.py, не изменением её грамматики.\n')
+        'Закрыто добавлением штатной двери в verify.py, не изменением её грамматики.\n' + appendix)
     print('SHEET_CELLS', len(ALL_CASES), 'BUDGET_CELLS', len(budget_cells),
           'STABS', len(STABS), 'BUDGET_STABS', len(budget_stabs))
     return 0
@@ -60,11 +63,14 @@ def sheet():
 
 
 def main():
+    if sys.argv[1:] == ['--b4']:
+        from verify_b4 import main as b4_main
+        return b4_main()
     if sys.argv[1:] == ['--sheet']:
         return sheet()
     sdacha = sys.argv[1:] == ['--sdacha']
     if sys.argv[1:] and not sdacha:
-        raise SystemExit('usage: verify.py [--sdacha]')
+        raise SystemExit('usage: verify.py [--sdacha|--b4]')
     commands = [('sdacha', ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT), CONTRACT, '--run'], 0)] if sdacha else COMMANDS
     evidence = HERE / ('evidence-sdacha.txt' if sdacha else 'evidence.txt')
     failures = 0
