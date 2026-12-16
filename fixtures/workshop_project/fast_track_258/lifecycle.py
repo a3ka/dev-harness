@@ -36,6 +36,25 @@ CELLS = {
     'make-fence-single-unclosed': (1, 'контракт не заморожен'),
     'make-fence-same-inside': (1, 'контракт не заморожен'),
     'make-fence-heading-boundary': (1, 'контракт не заморожен'),
+    'make-fence-bt-info': (1, 'контракт не заморожен'),
+    'make-fence-u2028': (1, 'контракт не заморожен'),
+    'make-fence-fs': (1, 'контракт не заморожен'),
+    'make-fence-lazy-quote': (1, 'контракт не заморожен'),
+    'make-fence-lazy-quote-crlf': (1, 'контракт не заморожен'),
+    'make-fence-tilde-bt-info-inside': (1, 'контракт не заморожен'),
+    'make-fence-tilde-bt-info-closed': (0, ''),
+    'make-fence-quote-blank': (0, ''), 'make-fence-quote-blank-crlf': (0, ''),
+    'make-fence-single': (0, ''), 'make-fence-u2028-lf': (0, ''),
+    'make-fence-close-four': (1, 'контракт не заморожен'),
+    'make-fence-close-three': (0, ''),
+    'make-protected-env-literal': (1, 'контракт не заморожен'), 'make-fast-env-literal': (0, ''),
+    'spawn-protected-env-literal': (1, 'контракт не заморожен'), 'spawn-fast-env-literal': (0, ''),
+    'make-protected-env-glob': (1, 'контракт не заморожен'), 'make-fast-env-glob': (0, ''),
+    'spawn-protected-env-glob': (1, 'контракт не заморожен'), 'spawn-fast-env-glob': (0, ''),
+    'make-protected-env-noglob': (1, 'контракт не заморожен'), 'make-fast-env-noglob': (0, ''),
+    'spawn-protected-env-noglob': (1, 'контракт не заморожен'), 'spawn-fast-env-noglob': (0, ''),
+    'make-protected-env-icase': (1, 'контракт не заморожен'), 'make-fast-env-icase': (0, ''),
+    'spawn-protected-env-icase': (1, 'контракт не заморожен'), 'spawn-fast-env-icase': (0, ''),
     'spawn-fast': (0, ''), 'spawn-no-manifest': (1, 'нет манифеста make_task'),
     'spawn-stale-sha': (1, 'контракт не заморожен'),
     'spawn-foreign-branch': (1, 'контракт не заморожен'),
@@ -65,9 +84,16 @@ def fingerprint(root):
 
 
 def setup(case):
+    case = case.split('-env-', 1)[0]
     spec = importlib.util.spec_from_file_location('world161', ROOT / 'fixtures/workshop_project/proektnaja_raskladka_161/probe.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    raw_run = module.run
+    def clean_run(*args, cwd=None, env=None):
+        clean = {k: v for k, v in (os.environ if env is None else env).items() if not k.startswith('GIT_')}
+        clean.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null')
+        return raw_run(*args, cwd=cwd, env=clean)
+    module.run = clean_run
     outer = Path(tempfile.mkdtemp(prefix='launch258-', dir=os.environ.get('TMPDIR', '/tmp')))
     w = module.World(outer, 'Complior-mob')
     w.env = {k: v for k, v in w.env.items() if not k.startswith(('GIT_', 'HARNESS_', 'FAST258_', 'XDG_'))}
@@ -104,7 +130,7 @@ def setup(case):
         required(w.git('switch', '-q', 'foreign-fast'))
     if case == 'flow-fast': required(w.git('switch', '-q', '-c', 'wip/761/architect'))
     fences.apply(lines, case)
-    text = ('\r\n' if suffix == 'crlf' or suffix.endswith('-mixed-crlf') else '\n').join(lines) + '\n'
+    text = ('\r\n' if suffix == 'crlf' or suffix.endswith('-crlf') else '\n').join(lines) + '\n'
     if '-fence-' in case and (0 if model.card_class(text) else 1) != CELLS[case][0]:
         raise RuntimeError('FENCE_ORACLE: ' + case)
     w.put(CARD, text)
@@ -196,6 +222,7 @@ def evaluate(case, repo=None, mutation=''):
             argv = command(w, door, repo, state, sessions, operation='release',
                            holder='Other258' if case == 'lock-wrong-holder' else 'Worker258')
     expected_rc, reason = CELLS[case]
+    env.update(fences.subject_env(case))
     before = fingerprint(w.main), fingerprint(state), fingerprint(Path(env['HARNESS_AGENT_STATE_HOME']))
     p = run(argv, w.main, env)
     output = (p.stdout + p.stderr).decode(errors='replace')

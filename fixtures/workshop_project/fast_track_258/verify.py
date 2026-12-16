@@ -59,11 +59,13 @@ def main():
                 *[(mode, ['bash', RUNNER, '--' + mode], 0) for mode in ('catalog', 'sintaksis', 'model', 'stabs')],
                 ('production-after' if args.after else 'production-before', ['bash', RUNNER, '--repo', '.'], 0 if args.after else 1),
                 ('fences-before', ['python3', '-B', str(HERE / 'before_fences.py')], 0),
+                ('review-before', ['python3', '-B', str(HERE / 'before_review.py')], 0),
                 ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
                 ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
                 ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),
                 ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
                 ('precision', ['bash', 'scripts/check_precision_gate.sh', str(ROOT), CONTRACT], 0),
+                ('compatibility', ['bash', RUNNER, '--compat', '--repo', '.'], 0),
                 ('sdacha', ['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0)]
     evidence, failures = [], []
     if args.sdacha_only:

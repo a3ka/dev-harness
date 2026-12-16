@@ -22,7 +22,9 @@ class Refusal(Exception):
 
 
 def run(argv, cwd=None):
-    return subprocess.run(list(map(str, argv)), cwd=cwd, capture_output=True)
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null')
+    return subprocess.run(list(map(str, argv)), cwd=cwd, env=env, capture_output=True)
 
 
 def git(repo, *args):
@@ -108,21 +110,37 @@ def api(url):
         raise Refusal(1, 'FAST_TRACK_PR')
 
 
+def physical_lines(text):
+    """И1: только LF/CRLF, остальные Unicode/control символы — данные."""
+    return text.replace('\r\n', '\n').removesuffix('\n').split('\n') if text else []
+
+
 def card_class(text):
-    lines = text.splitlines()
+    lines = physical_lines(text)
     declarations = [x for x in lines if x.startswith('КЛАСС РИСКА:')]
-    preamble, opening = [], None
+    preamble, opening, quoted = [], None, False
     for line in lines:
         if line.startswith('## '):
             break
-        if opening is None:
-            marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
-            if marker:
-                opening = marker[1]
+        if opening is not None:
+            if re.fullmatch(r' {0,3}' + re.escape(opening[0]) + '{' + str(len(opening)) + r',}[ \t]*', line):
+                opening = None
+            continue
+        if re.match(r'^ {0,3}>', line):
+            quoted = True
+            continue
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if marker and marker[1][0] == '`' and '`' in marker[2]:
+            marker = None  # CommonMark §4.5: это абзац, не fence.
+        if quoted:
+            if not line.strip() or marker or re.match(r'^ {0,3}#{1,6}(?:[ \t]|$)', line):
+                quoted = False
             else:
-                preamble.append(line)
-        elif re.fullmatch(r' {0,3}' + re.escape(opening[0]) + '{' + str(len(opening)) + r',}[ \t]*', line):
-            opening = None
+                continue  # CommonMark §5.1: lazy continuation цитаты.
+        if marker:
+            opening = marker[1]
+        else:
+            preamble.append(line)
     if MUTATION == 'free-text-class' and 'КЛАСС РИСКА: быстрый' in text:
         return True
     if 'КЛАСС РИСКА: быстрый' not in preamble:
@@ -146,8 +164,8 @@ def done(repo, target, reason):
         sys.stdout.buffer.write(p.stdout)
         sys.stderr.buffer.write(p.stderr)
         raise Refusal(p.returncode, '')
-    lines = text.splitlines()
-    meta = text.split('\n## ', 1)[0].splitlines()
+    lines = physical_lines(text)
+    meta = physical_lines(text.split('\n## ', 1)[0])
     if not 15 <= len(lines) <= 30 or not reason.strip():
         raise Refusal(1, 'FAST_TRACK_CARD')
     for field in ('ЦЕЛЬ', 'КОД', 'ТЕСТ', 'SCOPE'):

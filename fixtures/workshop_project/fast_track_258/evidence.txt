@@ -7,8 +7,8 @@ $ bash scripts/check_ceilings.sh .
 
 RC=0 EXPECTED=0
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb04c8ceba/m/fixtures/workshop_project/fast_track_258/context.py
-FROZEN 444 INTERSECTIONS 464 CELLS 188 STABS 48
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/context.py
+FROZEN 444 INTERSECTIONS 464 CELLS 246 STABS 90
 
 RC=0 EXPECTED=0
 
@@ -379,6 +379,122 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
       1,
       ""
     ],
+    "done-fence-bt-info": [
+      1,
+      ""
+    ],
+    "done-fence-u2028": [
+      1,
+      ""
+    ],
+    "done-fence-fs": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote-crlf": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-inside": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "done-fence-single": [
+      0,
+      ""
+    ],
+    "done-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "done-fence-close-four": [
+      1,
+      ""
+    ],
+    "done-fence-close-three": [
+      0,
+      ""
+    ],
+    "scope-protected-env-literal": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-literal": [
+      0,
+      ""
+    ],
+    "done-protected-env-literal": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-literal": [
+      0,
+      ""
+    ],
+    "scope-protected-env-glob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-glob": [
+      0,
+      ""
+    ],
+    "done-protected-env-glob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-glob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-noglob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-noglob": [
+      0,
+      ""
+    ],
+    "done-protected-env-noglob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-noglob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-icase": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-icase": [
+      0,
+      ""
+    ],
+    "done-protected-env-icase": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-icase": [
+      0,
+      ""
+    ],
     "done-empty-policy": [
       2,
       "NOT_DETERMINED"
@@ -510,6 +626,122 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "make-fence-heading-boundary": [
       1,
       "контракт не заморожен"
+    ],
+    "make-fence-bt-info": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-u2028": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-fs": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote-crlf": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-inside": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "make-fence-single": [
+      0,
+      ""
+    ],
+    "make-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "make-fence-close-four": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-close-three": [
+      0,
+      ""
+    ],
+    "make-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-literal": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-literal": [
+      0,
+      ""
+    ],
+    "make-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-glob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-glob": [
+      0,
+      ""
+    ],
+    "make-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "make-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-icase": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-icase": [
+      0,
+      ""
     ],
     "spawn-fast": [
       0,
@@ -960,10 +1192,178 @@ $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --catalog
     "scope-stderr": [
       "scope-absolute-ref",
       "scope-safe"
+    ],
+    "review-bt-info/done": [
+      "done-fence-bt-info",
+      "done-fence-closed"
+    ],
+    "review-bt-info/make": [
+      "make-fence-bt-info",
+      "make-fence-closed"
+    ],
+    "review-splitlines/done-u2028": [
+      "done-fence-u2028",
+      "done-fence-u2028-lf"
+    ],
+    "review-splitlines/make-u2028": [
+      "make-fence-u2028",
+      "make-fence-u2028-lf"
+    ],
+    "review-splitlines/done-fs": [
+      "done-fence-fs",
+      "done-fence-single"
+    ],
+    "review-splitlines/make-fs": [
+      "make-fence-fs",
+      "make-fence-single"
+    ],
+    "review-lazy/done": [
+      "done-fence-lazy-quote",
+      "done-fence-quote-blank"
+    ],
+    "review-lazy/make": [
+      "make-fence-lazy-quote",
+      "make-fence-quote-blank"
+    ],
+    "review-lazy/done-crlf": [
+      "done-fence-lazy-quote-crlf",
+      "done-fence-quote-blank-crlf"
+    ],
+    "review-lazy/make-crlf": [
+      "make-fence-lazy-quote-crlf",
+      "make-fence-quote-blank-crlf"
+    ],
+    "review-tilde-info/done": [
+      "done-fence-tilde-bt-info-inside",
+      "done-fence-closed"
+    ],
+    "review-tilde-info/make": [
+      "make-fence-tilde-bt-info-inside",
+      "make-fence-closed"
+    ],
+    "review-indent/done": [
+      "done-fence-close-four",
+      "done-fence-close-three"
+    ],
+    "review-indent/make": [
+      "make-fence-close-four",
+      "make-fence-close-three"
+    ],
+    "review-pathspec/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-pathspec/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-pathspec/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-pathspec/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-pathspec/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe"
+    ],
+    "review-pathspec/done-glob": [
+      "done-protected-env-glob",
+      "done-green"
+    ],
+    "review-pathspec/make-glob": [
+      "make-fast-env-glob",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-glob": [
+      "spawn-fast-env-glob",
+      "spawn-fast"
+    ],
+    "review-pathspec/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe"
+    ],
+    "review-pathspec/done-icase": [
+      "done-protected-env-icase",
+      "done-green"
+    ],
+    "review-pathspec/make-icase": [
+      "make-fast-env-icase",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-icase": [
+      "spawn-fast-env-icase",
+      "spawn-fast"
+    ],
+    "review-omit-scope/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-omit-scope/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-omit-scope/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-omit-scope/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-omit-scope/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe-env-glob"
+    ],
+    "review-omit-scope/done-glob": [
+      "done-protected-env-glob",
+      "done-green-env-glob"
+    ],
+    "review-omit-scope/make-glob": [
+      "make-protected-env-glob",
+      "make-fast-env-glob"
+    ],
+    "review-omit-scope/spawn-glob": [
+      "spawn-protected-env-glob",
+      "spawn-fast-env-glob"
+    ],
+    "review-omit-scope/scope-noglob": [
+      "scope-protected-env-noglob",
+      "scope-safe-env-noglob"
+    ],
+    "review-omit-scope/done-noglob": [
+      "done-protected-env-noglob",
+      "done-green-env-noglob"
+    ],
+    "review-omit-scope/make-noglob": [
+      "make-protected-env-noglob",
+      "make-fast-env-noglob"
+    ],
+    "review-omit-scope/spawn-noglob": [
+      "spawn-protected-env-noglob",
+      "spawn-fast-env-noglob"
+    ],
+    "review-omit-scope/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe-env-icase"
+    ],
+    "review-omit-scope/done-icase": [
+      "done-protected-env-icase",
+      "done-green-env-icase"
+    ],
+    "review-omit-scope/make-icase": [
+      "make-protected-env-icase",
+      "make-fast-env-icase"
+    ],
+    "review-omit-scope/spawn-icase": [
+      "spawn-protected-env-icase",
+      "spawn-fast-env-icase"
     ]
   }
 }
-CELLS 188 STABS 48
+CELLS 246 STABS 90
 
 RC=0 EXPECTED=0
 
@@ -1063,6 +1463,35 @@ CELL done-fence-indented-close GREEN  SUBJECT_RC 0
 CELL done-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL done-fence-same-inside GREEN  SUBJECT_RC 1
 CELL done-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL done-fence-bt-info GREEN  SUBJECT_RC 1
+CELL done-fence-u2028 GREEN  SUBJECT_RC 1
+CELL done-fence-fs GREEN  SUBJECT_RC 1
+CELL done-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL done-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL done-fence-single GREEN  SUBJECT_RC 0
+CELL done-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL done-fence-close-four GREEN  SUBJECT_RC 1
+CELL done-fence-close-three GREEN  SUBJECT_RC 0
+CELL scope-protected-env-literal GREEN  SUBJECT_RC 1
+CELL scope-safe-env-literal GREEN  SUBJECT_RC 0
+CELL done-protected-env-literal GREEN  SUBJECT_RC 1
+CELL done-green-env-literal GREEN  SUBJECT_RC 0
+CELL scope-protected-env-glob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-glob GREEN  SUBJECT_RC 0
+CELL done-protected-env-glob GREEN  SUBJECT_RC 1
+CELL done-green-env-glob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-noglob GREEN  SUBJECT_RC 0
+CELL done-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL done-green-env-noglob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-icase GREEN  SUBJECT_RC 1
+CELL scope-safe-env-icase GREEN  SUBJECT_RC 0
+CELL done-protected-env-icase GREEN  SUBJECT_RC 1
+CELL done-green-env-icase GREEN  SUBJECT_RC 0
 CELL done-empty-policy GREEN  SUBJECT_RC 2
 CELL norms GREEN  SUBJECT_RC 0
 CELL make-fast GREEN  SUBJECT_RC 0
@@ -1096,6 +1525,35 @@ CELL make-fence-indented-close GREEN  SUBJECT_RC 0
 CELL make-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL make-fence-same-inside GREEN  SUBJECT_RC 1
 CELL make-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL make-fence-bt-info GREEN  SUBJECT_RC 1
+CELL make-fence-u2028 GREEN  SUBJECT_RC 1
+CELL make-fence-fs GREEN  SUBJECT_RC 1
+CELL make-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL make-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL make-fence-single GREEN  SUBJECT_RC 0
+CELL make-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL make-fence-close-four GREEN  SUBJECT_RC 1
+CELL make-fence-close-three GREEN  SUBJECT_RC 0
+CELL make-protected-env-literal GREEN  SUBJECT_RC 1
+CELL make-fast-env-literal GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-literal GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-literal GREEN  SUBJECT_RC 0
+CELL make-protected-env-glob GREEN  SUBJECT_RC 1
+CELL make-fast-env-glob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-glob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-glob GREEN  SUBJECT_RC 0
+CELL make-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL make-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL make-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-fast-env-icase GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-icase GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-icase GREEN  SUBJECT_RC 0
 CELL spawn-fast GREEN  SUBJECT_RC 0
 CELL spawn-no-manifest GREEN  SUBJECT_RC 1
 CELL spawn-stale-sha GREEN  SUBJECT_RC 1
@@ -1160,7 +1618,7 @@ CELL done-test-ci-push GREEN  SUBJECT_RC 0
 CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
-CELLS 188 FAILURES 0
+CELLS 246 FAILURES 0
 
 RC=0 EXPECTED=0
 
@@ -1213,6 +1671,48 @@ STAB fence-boolean-make-tilde NAMED_RED True HONEST_NEIGHBOR True CONTROL True R
 STAB fence-boolean-make-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
 STAB fence-boolean-make-unclosed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
 STAB scope-stderr NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SCOPE_OUTPUT
+STAB review-bt-info/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-bt-info/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-splitlines/done-u2028 NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-splitlines/make-u2028 NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-splitlines/done-fs NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-splitlines/make-fs NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-lazy/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-lazy/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-lazy/done-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-lazy/make-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-tilde-info/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-tilde-info/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-indent/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-indent/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/scope-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-pathspec/done-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-pathspec/make-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/spawn-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/scope-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-pathspec/done-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB review-pathspec/make-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,CARD_PROVENANCE
+STAB review-pathspec/spawn-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,PIN_EFFECT
+STAB review-pathspec/scope-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-pathspec/done-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB review-pathspec/make-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,CARD_PROVENANCE
+STAB review-pathspec/spawn-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,PIN_EFFECT
+STAB review-omit-scope/scope-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/done-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/spawn-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/done-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/spawn-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/done-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/spawn-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/done-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/spawn-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
 ZHIVYH 0
 
 RC=0 EXPECTED=0
@@ -1309,6 +1809,35 @@ CELL done-fence-indented-close GREEN  SUBJECT_RC 0
 CELL done-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL done-fence-same-inside GREEN  SUBJECT_RC 1
 CELL done-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL done-fence-bt-info GREEN  SUBJECT_RC 1
+CELL done-fence-u2028 GREEN  SUBJECT_RC 1
+CELL done-fence-fs GREEN  SUBJECT_RC 1
+CELL done-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL done-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL done-fence-single GREEN  SUBJECT_RC 0
+CELL done-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL done-fence-close-four GREEN  SUBJECT_RC 1
+CELL done-fence-close-three GREEN  SUBJECT_RC 0
+CELL scope-protected-env-literal GREEN  SUBJECT_RC 1
+CELL scope-safe-env-literal GREEN  SUBJECT_RC 0
+CELL done-protected-env-literal GREEN  SUBJECT_RC 1
+CELL done-green-env-literal GREEN  SUBJECT_RC 0
+CELL scope-protected-env-glob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-glob GREEN  SUBJECT_RC 0
+CELL done-protected-env-glob GREEN  SUBJECT_RC 1
+CELL done-green-env-glob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-noglob GREEN  SUBJECT_RC 0
+CELL done-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL done-green-env-noglob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-icase GREEN  SUBJECT_RC 1
+CELL scope-safe-env-icase GREEN  SUBJECT_RC 0
+CELL done-protected-env-icase GREEN  SUBJECT_RC 1
+CELL done-green-env-icase GREEN  SUBJECT_RC 0
 CELL done-empty-policy GREEN  SUBJECT_RC 2
 CELL norms GREEN  SUBJECT_RC 0
 CELL make-fast GREEN  SUBJECT_RC 0
@@ -1342,6 +1871,35 @@ CELL make-fence-indented-close GREEN  SUBJECT_RC 0
 CELL make-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL make-fence-same-inside GREEN  SUBJECT_RC 1
 CELL make-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL make-fence-bt-info GREEN  SUBJECT_RC 1
+CELL make-fence-u2028 GREEN  SUBJECT_RC 1
+CELL make-fence-fs GREEN  SUBJECT_RC 1
+CELL make-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL make-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL make-fence-single GREEN  SUBJECT_RC 0
+CELL make-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL make-fence-close-four GREEN  SUBJECT_RC 1
+CELL make-fence-close-three GREEN  SUBJECT_RC 0
+CELL make-protected-env-literal GREEN  SUBJECT_RC 1
+CELL make-fast-env-literal GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-literal GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-literal GREEN  SUBJECT_RC 0
+CELL make-protected-env-glob GREEN  SUBJECT_RC 1
+CELL make-fast-env-glob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-glob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-glob GREEN  SUBJECT_RC 0
+CELL make-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL make-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL make-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-fast-env-icase GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-icase GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-icase GREEN  SUBJECT_RC 0
 CELL spawn-fast GREEN  SUBJECT_RC 0
 CELL spawn-no-manifest GREEN  SUBJECT_RC 1
 CELL spawn-stale-sha GREEN  SUBJECT_RC 1
@@ -1406,12 +1964,12 @@ CELL done-test-ci-push GREEN  SUBJECT_RC 0
 CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
-CELLS 188 FAILURES 0
+CELLS 246 FAILURES 0
 
 RC=0 EXPECTED=0
 
-$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb04c8ceba/m/fixtures/workshop_project/fast_track_258/before_fences.py
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb04c8ceba/m/fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo /tmp/verify258-2jco8wkl/before258-9a455fwa
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/before_fences.py
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo /tmp/verify258-26v0a7zq/before258-egkp6vtc
 CELL scope-safe GREEN  SUBJECT_RC 0
 CELL scope-protected GREEN  SUBJECT_RC 1
 CELL scope-space GREEN  SUBJECT_RC 1
@@ -1515,6 +2073,47 @@ CELL done-fence-indented-close GREEN  SUBJECT_RC 0
 CELL done-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL done-fence-same-inside GREEN  SUBJECT_RC 1
 CELL done-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL done-fence-bt-info RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-u2028 RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-fs RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-lazy-quote RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-lazy-quote-crlf RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL done-fence-single GREEN  SUBJECT_RC 0
+CELL done-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL done-fence-close-four GREEN  SUBJECT_RC 1
+CELL done-fence-close-three RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 1
+done: вердикт ревьюера не найден: .harness/verdicts/review/contracts-777-*.md
+
+CELL scope-protected-env-literal GREEN  SUBJECT_RC 1
+CELL scope-safe-env-literal GREEN  SUBJECT_RC 0
+CELL done-protected-env-literal GREEN  SUBJECT_RC 1
+CELL done-green-env-literal GREEN  SUBJECT_RC 0
+CELL scope-protected-env-glob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-glob GREEN  SUBJECT_RC 0
+CELL done-protected-env-glob GREEN  SUBJECT_RC 1
+CELL done-green-env-glob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-noglob GREEN  SUBJECT_RC 0
+CELL done-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL done-green-env-noglob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-icase GREEN  SUBJECT_RC 1
+CELL scope-safe-env-icase GREEN  SUBJECT_RC 0
+CELL done-protected-env-icase GREEN  SUBJECT_RC 1
+CELL done-green-env-icase GREEN  SUBJECT_RC 0
 CELL done-empty-policy GREEN  SUBJECT_RC 2
 CELL norms GREEN  SUBJECT_RC 0
 CELL make-fast GREEN  SUBJECT_RC 0
@@ -1551,12 +2150,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1564,13 +2163,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:4899c44610cf10116c1b056d680da0eb0ee2b2ee:a1257562fe4be27818e5f2fcd550fa3f0ec53fad:aea35b6162ef378189b54c1f0e819206a4b2e0c6:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:4899c44610cf10116c1b056d680da0eb0ee2b2ee:29eb68e8e05fa654c5d416618aa5dd61265c49c3:a511a8d5dda77e4459989fc18f084a7a090547b7:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-97j5c4bc/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-ff8tmatf/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1590,12 +2189,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1603,13 +2202,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:74c7244d39ca038f04a5895f2f0e151347611f6b:341149d6b50e76a9ab7004de7630d2f696865df3:fcabc5698c03aa6ea62a69cb8b0ad70c1733240b:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:74c7244d39ca038f04a5895f2f0e151347611f6b:8143bc3ec46fb0731c0ad5ea70082ac5416722e2:463e7e3dd7864899f5410b141e8f89561413cfde:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-m76_223i/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-p9qnx1a2/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1629,12 +2228,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1642,13 +2241,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:a46767cff557a4ba3bfc4e0aff5af19920d3fe65:83c6c325fa551ef3332df95ca4d0e1c66a7c5fc0:8d4296f1c9cdc5fb073f7b1dc85807680561ee11:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:a46767cff557a4ba3bfc4e0aff5af19920d3fe65:0f8886b0525f89c698d0f35aac8994eadfeaef47:5d4dcb8dcab9083530ae1a902b9e5ac707c8986a:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-a_wbztc3/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-idusjyjf/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1668,12 +2267,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1681,13 +2280,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:5ce10b9b88213679870a418f5785ac70d41d0c49:a5c4a075b11a2f1478012854d0b93e7576aeba2a:2b01cede0edd499b704e65da72273d0fbcd004b9:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:5ce10b9b88213679870a418f5785ac70d41d0c49:4f6a5c20daad399d5a49c1480ddd34c8a0434d85:3dcf6f157d976020c4ecb2e73ae159fee3a24f5d:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-qrhk6y7v/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-qmv4oug6/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1707,12 +2306,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1720,13 +2319,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:3c1b39121841260125410f45edb8a0f9b09545f9:81d3a807d5690b438943aafc43fa296cf39fd7bf:4303cdf9b085cbe879ba41d6db13895ce968c8d4:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:3c1b39121841260125410f45edb8a0f9b09545f9:3043cc8a8c3227d32c446c4bb549c60065cf9f1c:6ea0643b4f7d66cdaaf211bb7a5d47660f693309:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-b1ssuvyc/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-eelwdlch/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1746,12 +2345,12 @@ SKILL: tdd
 SKILL: diagnosing-bugs
 === PROJECT ===
 sourceCanon: null
-verdicts: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/verdicts
+verdicts: /tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/verdicts
 verdict: 
-contracts: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/contracts
-registry: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/registry
-fixtures: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/fixtures
-handoff: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/HANDOFF.md
+contracts: /tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/HANDOFF.md
 === END PROJECT ===
 === CONTEXT ===
 
@@ -1759,13 +2358,13 @@ handoff: /tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/HANDOF
 === ZONES ===
 
 === MANIFEST ===
-card	.harness/contracts/761-launch.md	mandatory	fast-track:71fc290cc22de307035548d8877931d7f178268f:c31636538bbd781175026ff78cd503161a113a30:551335c4f34cc44b90f148cc9ca90cf7e5a3e5bb:main
+card	.harness/contracts/761-launch.md	mandatory	fast-track:71fc290cc22de307035548d8877931d7f178268f:2759cc8adb8f22896d79e00e208ca8bf1b7c6fdd:72e0bc420af87089b7e8752bbf06056507221fcf:main
 map	docs/map.md	mandatory	profile
 rules	docs/rules.md	mandatory	profile
 reuse	docs/reuse.md	optional	profile
 context	.harness/contracts/761-launch.md	mandatory	fast-track
 zones	.harness/contracts/761-launch.md	mandatory	fast-track
-trace	/tmp/verify258-2jco8wkl/launch258-bm5fh64l/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+trace	/tmp/verify258-26v0a7zq/launch258-2z968ofr/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
 === BUDGET ===
 BUDGET: vklejka=832/40000
 профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
@@ -1776,6 +2375,227 @@ CELL make-fence-indented-close GREEN  SUBJECT_RC 0
 CELL make-fence-single-unclosed GREEN  SUBJECT_RC 1
 CELL make-fence-same-inside GREEN  SUBJECT_RC 1
 CELL make-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL make-fence-bt-info RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:6f4370b6c17c8b838a446fdc1a60e1137afdafce:898d9e9e78483247ddfedd243ac28f6a89453231:e0b13dfced32066066e027daad941ddc9d5ca497:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-26v0a7zq/launch258-omsqx39t/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-u2028 RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:b99ca03697d1cfbd597fb41cdba42db803601520:15e2c781666c80e8e01710b2d8d533bc6702749b:80e2984500c8729eef6ea4b1803d3ae323215297:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-26v0a7zq/launch258-y180wxd9/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-fs RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:ec262ed2b0b22f57952f21e45389a90683ab67ab:871f8fde92a936a92f978de1a6bc3ac3ce95f2a0:0d33c82f28c0dec0a3e0a0680764191e3783d949:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-26v0a7zq/launch258-tmyr5v8v/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-lazy-quote RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:4a76ca317d8ec63a7c994180f9d75e70fc7e5500:307196f08399b1eb353affb746524bad5098223b:7dc4ce94e9e0bc903f89692b36b5087e544d73b3:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-26v0a7zq/launch258-t7re53ie/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-lazy-quote-crlf RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/contracts
+registry: /tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:b44d76b685746564699cfae4d6d0218e2d06afe1:df1f459edf45c67fe952f0531740bf93a0ca1e1a:b53d1dc4371c58f5137b47bd97acbdef05417735:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-26v0a7zq/launch258-3nzopmz2/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL make-fence-single GREEN  SUBJECT_RC 0
+CELL make-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL make-fence-close-four GREEN  SUBJECT_RC 1
+CELL make-fence-close-three RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-protected-env-literal GREEN  SUBJECT_RC 1
+CELL make-fast-env-literal GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-literal GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-literal GREEN  SUBJECT_RC 0
+CELL make-protected-env-glob GREEN  SUBJECT_RC 1
+CELL make-fast-env-glob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-glob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-glob GREEN  SUBJECT_RC 0
+CELL make-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL make-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL make-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-fast-env-icase GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-icase GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-icase GREEN  SUBJECT_RC 0
 CELL spawn-fast GREEN  SUBJECT_RC 0
 CELL spawn-no-manifest GREEN  SUBJECT_RC 1
 CELL spawn-stale-sha GREEN  SUBJECT_RC 1
@@ -1840,14 +2660,590 @@ CELL done-test-ci-push GREEN  SUBJECT_RC 0
 CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
 CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
-CELLS 188 FAILURES 12
+CELLS 246 FAILURES 24
 BEFORE_SUBJECT_RC 1
-EXPECTED_RED done-fence-mixed done-fence-mixed-crlf done-fence-short-close done-fence-text-close done-fence-tilde-mixed done-fence-unclosed-mixed make-fence-mixed make-fence-mixed-crlf make-fence-short-close make-fence-text-close make-fence-tilde-mixed make-fence-unclosed-mixed
-BEFORE_RED 12 BEFORE_GREEN 176
+EXPECTED_RED done-fence-bt-info done-fence-close-three done-fence-fs done-fence-lazy-quote done-fence-lazy-quote-crlf done-fence-mixed done-fence-mixed-crlf done-fence-short-close done-fence-text-close done-fence-tilde-mixed done-fence-u2028 done-fence-unclosed-mixed make-fence-bt-info make-fence-close-three make-fence-fs make-fence-lazy-quote make-fence-lazy-quote-crlf make-fence-mixed make-fence-mixed-crlf make-fence-short-close make-fence-text-close make-fence-tilde-mixed make-fence-u2028 make-fence-unclosed-mixed
+BEFORE_RED 24 BEFORE_GREEN 222
 
 RC=0 EXPECTED=0
 
-$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb04c8ceba/m/fixtures/workshop_project/fast_track_258/hygiene.sh
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/before_review.py
+MODEL_BEFORE done-fence-bt-info RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-close-four GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-close-three GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-closed GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-fs RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-heading-boundary GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-indented-close GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-lazy-quote RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-lazy-quote-crlf RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-longer-close GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-mixed-crlf GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-quote-blank GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-quote-blank-crlf GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-same-inside GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-short-close GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-single GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-single-unclosed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-text-close GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-tilde-bt-info-closed GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-tilde-bt-info-inside GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-tilde-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-u2028 RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE done-fence-u2028-lf GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE done-fence-unclosed-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-bt-info RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-close-four GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-close-three GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-closed GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-fs RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-heading-boundary GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-indented-close GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-lazy-quote RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-lazy-quote-crlf RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-longer-close GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-mixed-crlf GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-quote-blank GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-quote-blank-crlf GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-same-inside GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-short-close GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-single GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-single-unclosed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-text-close GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-tilde-bt-info-closed GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-tilde-bt-info-inside GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-tilde-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-u2028 RED OLD_FAST True EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE make-fence-u2028-lf GREEN OLD_FAST True EXPECTED_FAST True AFTER_FAST True
+MODEL_BEFORE make-fence-unclosed-mixed GREEN OLD_FAST False EXPECTED_FAST False AFTER_FAST False
+MODEL_BEFORE_RED 10 EXPECTED 10
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --repo /tmp/verify258-nxgaz_8g/review-before258-eq0x9g80
+CELL scope-safe GREEN  SUBJECT_RC 0
+CELL scope-protected GREEN  SUBJECT_RC 1
+CELL scope-space GREEN  SUBJECT_RC 1
+CELL scope-dash GREEN  SUBJECT_RC 1
+CELL scope-delete GREEN  SUBJECT_RC 1
+CELL scope-rename-out GREEN  SUBJECT_RC 1
+CELL scope-rename-in GREEN  SUBJECT_RC 1
+CELL scope-glob-deep GREEN  SUBJECT_RC 1
+CELL scope-glob-zero GREEN  SUBJECT_RC 1
+CELL scope-case-sensitive GREEN  SUBJECT_RC 0
+CELL scope-crlf GREEN  SUBJECT_RC 0
+CELL scope-empty-diff GREEN  SUBJECT_RC 0
+CELL scope-empty-policy GREEN  SUBJECT_RC 2
+CELL scope-missing-policy GREEN  SUBJECT_RC 2
+CELL scope-bad-json GREEN  SUBJECT_RC 2
+CELL scope-duplicate-key GREEN  SUBJECT_RC 2
+CELL scope-two-json GREEN  SUBJECT_RC 2
+CELL scope-wrong-type GREEN  SUBJECT_RC 2
+CELL scope-profile-symlink GREEN  SUBJECT_RC 2
+CELL scope-head-policy-bad GREEN  SUBJECT_RC 2
+CELL scope-no-profile GREEN  SUBJECT_RC 2
+CELL scope-negation GREEN  SUBJECT_RC 2
+CELL scope-absolute-pattern GREEN  SUBJECT_RC 2
+CELL scope-dotdot-pattern GREEN  SUBJECT_RC 2
+CELL scope-cr-pattern GREEN  SUBJECT_RC 2
+CELL scope-question-pattern GREEN  SUBJECT_RC 2
+CELL scope-invalid-glob GREEN  SUBJECT_RC 2
+CELL scope-duplicate-pattern GREEN  SUBJECT_RC 2
+CELL scope-bad-base GREEN  SUBJECT_RC 2
+CELL scope-bad-head GREEN  SUBJECT_RC 2
+CELL scope-nonancestor GREEN  SUBJECT_RC 2
+CELL scope-protected-link GREEN  SUBJECT_RC 1
+CELL scope-safe-link GREEN  SUBJECT_RC 2
+CELL scope-gitlink GREEN  SUBJECT_RC 2
+CELL scope-newline-path GREEN  SUBJECT_RC 2
+CELL scope-absolute-ref GREEN  SUBJECT_RC 2
+CELL scope-worktree-policy GREEN  SUBJECT_RC 1
+CELL scope-policy-change GREEN  SUBJECT_RC 1
+CELL scope-charter GREEN  SUBJECT_RC 1
+CELL done-green GREEN  SUBJECT_RC 0
+CELL done-crlf-card GREEN  SUBJECT_RC 0
+CELL done-card-15 GREEN  SUBJECT_RC 0
+CELL done-card-30 GREEN  SUBJECT_RC 0
+CELL done-future-tags GREEN  SUBJECT_RC 0
+CELL done-protected GREEN  SUBJECT_RC 1
+CELL done-no-review GREEN  SUBJECT_RC 1
+CELL done-stale-review GREEN  SUBJECT_RC 1
+CELL done-self-review GREEN  SUBJECT_RC 1
+CELL done-changes-requested GREEN  SUBJECT_RC 1
+CELL done-dismissed GREEN  SUBJECT_RC 1
+CELL done-other-pr-review GREEN  SUBJECT_RC 1
+CELL done-duplicate-review GREEN  SUBJECT_RC 1
+CELL done-reviews-truncated GREEN  SUBJECT_RC 2
+CELL done-wrong-pr-head GREEN  SUBJECT_RC 1
+CELL done-wrong-pr-base GREEN  SUBJECT_RC 1
+CELL done-foreign-repo GREEN  SUBJECT_RC 1
+CELL done-unmerged GREEN  SUBJECT_RC 1
+CELL done-ambiguous-pr GREEN  SUBJECT_RC 1
+CELL done-api-failure GREEN  SUBJECT_RC 1
+CELL done-api-malformed GREEN  SUBJECT_RC 1
+CELL done-ci-red GREEN  SUBJECT_RC 1
+CELL done-ci-missing GREEN  SUBJECT_RC 1
+CELL done-ci-foreign-head GREEN  SUBJECT_RC 1
+CELL done-not-on-main GREEN  SUBJECT_RC 1
+CELL done-card-short GREEN  SUBJECT_RC 1
+CELL done-card-long GREEN  SUBJECT_RC 1
+CELL done-missing-test GREEN  SUBJECT_RC 1
+CELL done-unit-test GREEN  SUBJECT_RC 1
+CELL done-duplicate-field GREEN  SUBJECT_RC 1
+CELL done-duplicate-class GREEN  SUBJECT_RC 1
+CELL done-conflicting-class GREEN  SUBJECT_RC 1
+CELL done-quoted-class GREEN  SUBJECT_RC 1
+CELL done-fenced-class GREEN  SUBJECT_RC 1
+CELL done-prose-class GREEN  SUBJECT_RC 1
+CELL done-ordinary GREEN  SUBJECT_RC 1
+CELL done-risky GREEN  SUBJECT_RC 1
+CELL done-no-class GREEN  SUBJECT_RC 1
+CELL done-dirty-card GREEN  SUBJECT_RC 1
+CELL done-existing-tag GREEN  SUBJECT_RC 1
+CELL done-fence-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-short-close GREEN  SUBJECT_RC 1
+CELL done-fence-text-close GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-mixed-crlf GREEN  SUBJECT_RC 1
+CELL done-fence-unclosed-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-closed GREEN  SUBJECT_RC 0
+CELL done-fence-longer-close GREEN  SUBJECT_RC 0
+CELL done-fence-indented-close GREEN  SUBJECT_RC 0
+CELL done-fence-single-unclosed GREEN  SUBJECT_RC 1
+CELL done-fence-same-inside GREEN  SUBJECT_RC 1
+CELL done-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL done-fence-bt-info RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-u2028 RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-fs RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-lazy-quote RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-lazy-quote-crlf RED RC,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL done-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL done-fence-single GREEN  SUBJECT_RC 0
+CELL done-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL done-fence-close-four GREEN  SUBJECT_RC 1
+CELL done-fence-close-three GREEN  SUBJECT_RC 0
+CELL scope-protected-env-literal RED RC,REASON,SCOPE_OUTPUT,NAMED_PATH SUBJECT_RC 0
+FAST_TRACK_SCOPE 0
+
+CELL scope-safe-env-literal GREEN  SUBJECT_RC 0
+CELL done-protected-env-literal RED RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED SUBJECT_RC 0
+v1
+
+CELL done-green-env-literal GREEN  SUBJECT_RC 0
+CELL scope-protected-env-glob RED RC,REASON,SCOPE_OUTPUT,NAMED_PATH SUBJECT_RC 2
+NOT_DETERMINED: git
+
+CELL scope-safe-env-glob RED RC,SCOPE_OUTPUT SUBJECT_RC 2
+NOT_DETERMINED: git
+
+CELL done-protected-env-glob RED RC,REASON,NAMED_PATH SUBJECT_RC 2
+NOT_IMPLEMENTED: done: NOT_DETERMINED: git
+
+CELL done-green-env-glob RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 2
+NOT_IMPLEMENTED: done: NOT_DETERMINED: git
+
+CELL scope-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL scope-safe-env-noglob GREEN  SUBJECT_RC 0
+CELL done-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL done-green-env-noglob GREEN  SUBJECT_RC 0
+CELL scope-protected-env-icase RED RC,REASON,SCOPE_OUTPUT,NAMED_PATH SUBJECT_RC 2
+NOT_DETERMINED: git
+
+CELL scope-safe-env-icase RED RC,SCOPE_OUTPUT SUBJECT_RC 2
+NOT_DETERMINED: git
+
+CELL done-protected-env-icase RED RC,REASON,NAMED_PATH SUBJECT_RC 2
+NOT_IMPLEMENTED: done: NOT_DETERMINED: git
+
+CELL done-green-env-icase RED RC,TAG_EFFECT,REVIEW_NOT_QUERIED,CI_NOT_QUERIED SUBJECT_RC 2
+NOT_IMPLEMENTED: done: NOT_DETERMINED: git
+
+CELL done-empty-policy GREEN  SUBJECT_RC 2
+CELL norms GREEN  SUBJECT_RC 0
+CELL make-fast GREEN  SUBJECT_RC 0
+CELL make-card-15 GREEN  SUBJECT_RC 0
+CELL make-card-30 GREEN  SUBJECT_RC 0
+CELL make-crlf GREEN  SUBJECT_RC 0
+CELL make-brief GREEN  SUBJECT_RC 1
+CELL make-no-class GREEN  SUBJECT_RC 1
+CELL make-ordinary GREEN  SUBJECT_RC 1
+CELL make-risky GREEN  SUBJECT_RC 1
+CELL make-prose GREEN  SUBJECT_RC 1
+CELL make-fenced GREEN  SUBJECT_RC 1
+CELL make-quoted GREEN  SUBJECT_RC 1
+CELL make-protected GREEN  SUBJECT_RC 1
+CELL make-scope-unknown GREEN  SUBJECT_RC 1
+CELL make-semantic-risk GREEN  SUBJECT_RC 1
+CELL make-short GREEN  SUBJECT_RC 1
+CELL make-long GREEN  SUBJECT_RC 1
+CELL make-foreign-branch GREEN  SUBJECT_RC 1
+CELL make-dirty-card GREEN  SUBJECT_RC 1
+CELL make-duplicate-class GREEN  SUBJECT_RC 1
+CELL make-fence-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-short-close GREEN  SUBJECT_RC 1
+CELL make-fence-text-close GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-mixed-crlf GREEN  SUBJECT_RC 1
+CELL make-fence-unclosed-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-closed GREEN  SUBJECT_RC 0
+CELL make-fence-longer-close GREEN  SUBJECT_RC 0
+CELL make-fence-indented-close GREEN  SUBJECT_RC 0
+CELL make-fence-single-unclosed GREEN  SUBJECT_RC 1
+CELL make-fence-same-inside GREEN  SUBJECT_RC 1
+CELL make-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL make-fence-bt-info RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:6f4370b6c17c8b838a446fdc1a60e1137afdafce:319abcda00ece34852277ba021fd90fefda7b9d0:f14b2b6ecbbe8718ec29d24383a8e2ccc64e88cd:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-958pcf5m/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-u2028 RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:b99ca03697d1cfbd597fb41cdba42db803601520:a47c6859a904e561acfcf42ddedc9e872a7cd505:1abd583246b1fd356b7e01d896e05ee2a4ed2889:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-1s8srrvs/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-fs RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:ec262ed2b0b22f57952f21e45389a90683ab67ab:b1ce3777e3fed775332382a82d05f0006f218776:829f016c99d3555779e6a8452da351753354c567:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-t_lgf021/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-lazy-quote RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:4a76ca317d8ec63a7c994180f9d75e70fc7e5500:194aba2d546eab796b5f20014a9c259d9af0803d:6275e07dee05d438c5482e8a8442dd3fb0ffbe87:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-wtpee5wv/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-lazy-quote-crlf RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:b44d76b685746564699cfae4d6d0218e2d06afe1:d7e69d2e498ba4605ee9487d9309b37f7946af6f:bfcde2b289710ec89bac736bc749787833cffea4:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-4qwqt4ow/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL make-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL make-fence-single GREEN  SUBJECT_RC 0
+CELL make-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL make-fence-close-four GREEN  SUBJECT_RC 1
+CELL make-fence-close-three GREEN  SUBJECT_RC 0
+CELL make-protected-env-literal RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+=== make_task contract=761 role=implementer kind=task ===
+=== TRACE ===
+TRACE: role=implementer model=openai-codex/gpt-6-sol fallback=denied
+=== MAP ===
+MAP: docs/map.md :: Complior-mob-source
+=== RULES ===
+RULES: docs/rules.md
+=== REUSE ===
+REUSE: docs/reuse.md
+=== SKILLS ===
+SKILL: tdd
+SKILL: diagnosing-bugs
+=== PROJECT ===
+sourceCanon: null
+verdicts: /tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/verdicts
+verdict: 
+contracts: /tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/contracts
+registry: /tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/registry
+fixtures: /tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/fixtures
+handoff: /tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/HANDOFF.md
+=== END PROJECT ===
+=== CONTEXT ===
+
+
+=== ZONES ===
+
+=== MANIFEST ===
+card	.harness/contracts/761-launch.md	mandatory	fast-track:7ec0094241aaa4743bc80a72bcc19f8dacd7902a:2bb28276fbcbf75767250bc2539094d15c95c2f0:c7a3528bb365f166d5959aebbb15d6b67dfbad5b:main
+map	docs/map.md	mandatory	profile
+rules	docs/rules.md	mandatory	profile
+reuse	docs/reuse.md	optional	profile
+context	.harness/contracts/761-launch.md	mandatory	fast-track
+zones	.harness/contracts/761-launch.md	mandatory	fast-track
+trace	/tmp/verify258-nxgaz_8g/launch258-uody3_57/Complior-mob/.harness/registry/trace.tsv	mandatory	trace
+=== BUDGET ===
+BUDGET: vklejka=832/40000
+профиль ПРЕДУПРЕЖДЕНИЕ: неизвестный ключ репо-слой: protectedPaths
+
+CELL make-fast-env-literal GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-literal RED RC,REASON,DENIAL_EFFECT SUBJECT_RC 0
+WORKTREE=/tmp/verify258-nxgaz_8g/launch258-7tuwkq4b/agent-state/dev-harness-worktrees/5d6e3238/wip-761-implementer
+BRANCH=wip/761/implementer
+
+CELL spawn-fast-env-literal GREEN  SUBJECT_RC 0
+CELL make-protected-env-glob GREEN  SUBJECT_RC 1
+CELL make-fast-env-glob RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL spawn-protected-env-glob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-glob RED RC,PIN_EFFECT SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL make-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL make-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL make-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-fast-env-icase RED RC,CARD_PROVENANCE SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL spawn-protected-env-icase GREEN  SUBJECT_RC 1
+CELL spawn-fast-env-icase RED RC,PIN_EFFECT SUBJECT_RC 1
+ОТКАЗ: контракт не заморожен: 761
+
+CELL spawn-fast GREEN  SUBJECT_RC 0
+CELL spawn-no-manifest GREEN  SUBJECT_RC 1
+CELL spawn-stale-sha GREEN  SUBJECT_RC 1
+CELL spawn-foreign-branch GREEN  SUBJECT_RC 1
+CELL spawn-ordinary GREEN  SUBJECT_RC 1
+CELL spawn-risky GREEN  SUBJECT_RC 1
+CELL lock-fast GREEN  SUBJECT_RC 0
+CELL lock-limit GREEN  SUBJECT_RC 0
+CELL lock-below-limit GREEN  SUBJECT_RC 0
+CELL lock-reviewer GREEN  SUBJECT_RC 0
+CELL lock-ordinary GREEN  SUBJECT_RC 1
+CELL lock-risky GREEN  SUBJECT_RC 1
+CELL lock-unknown GREEN  SUBJECT_RC 1
+CELL lock-not-isolated GREEN  SUBJECT_RC 1
+CELL lock-duplicate GREEN  SUBJECT_RC 1
+CELL lock-release GREEN  SUBJECT_RC 0
+CELL lock-wrong-holder GREEN  SUBJECT_RC 1
+CELL lock-live-release GREEN  SUBJECT_RC 1
+CELL flow-fast GREEN  SUBJECT_RC 0
+CELL route-five-steps GREEN  SUBJECT_RC 0
+CELL reviewer-real-test GREEN  SUBJECT_RC 0
+CELL done-test-added GREEN  SUBJECT_RC 0
+CELL done-test-modified GREEN  SUBJECT_RC 0
+CELL done-test-code-only GREEN  SUBJECT_RC 1
+CELL done-test-deleted GREEN  SUBJECT_RC 1
+CELL done-test-renamed-only GREEN  SUBJECT_RC 1
+CELL done-test-renamed-modified GREEN  SUBJECT_RC 0
+CELL done-test-not-ci GREEN  SUBJECT_RC 1
+CELL done-test-comment-ci GREEN  SUBJECT_RC 1
+CELL done-test-disabled-ci GREEN  SUBJECT_RC 1
+CELL done-test-disabled-job GREEN  SUBJECT_RC 1
+CELL done-test-echo-ci GREEN  SUBJECT_RC 1
+CELL done-test-name-only-ci GREEN  SUBJECT_RC 1
+CELL done-test-registry-only GREEN  SUBJECT_RC 1
+CELL done-test-registry-active GREEN  SUBJECT_RC 0
+CELL done-test-registry-comment GREEN  SUBJECT_RC 1
+CELL done-test-quoted-ci GREEN  SUBJECT_RC 0
+CELL done-test-ci-defaults-shell GREEN  SUBJECT_RC 1
+CELL done-test-ci-defaults-dir GREEN  SUBJECT_RC 1
+CELL done-test-ci-defaults-explicit GREEN  SUBJECT_RC 0
+CELL done-test-empty-file GREEN  SUBJECT_RC 0
+CELL done-test-no-assertions GREEN  SUBJECT_RC 0
+CELL done-test-dirty-ci GREEN  SUBJECT_RC 1
+CELL done-test-dirty-file GREEN  SUBJECT_RC 1
+CELL done-test-ordinary GREEN  SUBJECT_RC 1
+CELL done-test-risky GREEN  SUBJECT_RC 1
+CELL done-test-dispatch-unrelated GREEN  SUBJECT_RC 1
+CELL done-test-dispatch-only GREEN  SUBJECT_RC 1
+CELL done-test-schedule-only GREEN  SUBJECT_RC 1
+CELL done-test-check-missing GREEN  SUBJECT_RC 1
+CELL done-test-check-pending GREEN  SUBJECT_RC 1
+CELL done-test-check-failure GREEN  SUBJECT_RC 1
+CELL done-test-check-neutral GREEN  SUBJECT_RC 1
+CELL done-test-check-skipped GREEN  SUBJECT_RC 1
+CELL done-test-check-stale-head GREEN  SUBJECT_RC 1
+CELL done-test-check-other-job GREEN  SUBJECT_RC 1
+CELL done-test-check-other-workflow GREEN  SUBJECT_RC 1
+CELL done-test-run-missing GREEN  SUBJECT_RC 1
+CELL done-test-step-skipped GREEN  SUBJECT_RC 1
+CELL done-test-ci-pull-request GREEN  SUBJECT_RC 0
+CELL done-test-ci-push GREEN  SUBJECT_RC 0
+CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
+CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
+CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
+CELLS 246 FAILURES 26
+REVIEW_BEFORE_SUBJECT_RC 1
+REVIEW_BEFORE_RED 26 GREEN 220 OLD_CONTROLS 188
+REQUIRED_RED done-fence-bt-info done-fence-fs done-fence-lazy-quote done-fence-lazy-quote-crlf done-fence-u2028 done-green-env-glob done-green-env-icase done-protected-env-glob done-protected-env-icase done-protected-env-literal make-fast-env-glob make-fast-env-icase make-fence-bt-info make-fence-fs make-fence-lazy-quote make-fence-lazy-quote-crlf make-fence-u2028 make-protected-env-literal scope-protected-env-glob scope-protected-env-icase scope-protected-env-literal scope-safe-env-glob scope-safe-env-icase spawn-fast-env-glob spawn-fast-env-icase spawn-protected-env-literal
+OBSERVED_RED done-fence-bt-info done-fence-fs done-fence-lazy-quote done-fence-lazy-quote-crlf done-fence-u2028 done-green-env-glob done-green-env-icase done-protected-env-glob done-protected-env-icase done-protected-env-literal make-fast-env-glob make-fast-env-icase make-fence-bt-info make-fence-fs make-fence-lazy-quote make-fence-lazy-quote-crlf make-fence-u2028 make-protected-env-literal scope-protected-env-glob scope-protected-env-icase scope-protected-env-literal scope-safe-env-glob scope-safe-env-icase spawn-fast-env-glob spawn-fast-env-icase spawn-protected-env-literal
+
+RC=0 EXPECTED=0
+
+$ bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m/fixtures/workshop_project/fast_track_258/hygiene.sh
 CELL scope-space GREEN  SUBJECT_RC 1
 CELLS 1 FAILURES 0
 БАТАРЕЯ fast_track_258: класс delimiter-collision      — закрыт (rc 0)
@@ -1878,12 +3274,95 @@ $ bash scripts/check_threat_model.sh . contracts/258-fast-track.md
 
 RC=0 EXPECTED=0
 
-$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb04c8ceba/m contracts/258-fast-track.md
+$ bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tfe6583a9b/m contracts/258-fast-track.md
 OK
 
 RC=0 EXPECTED=0
 
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --compat --repo .
+COMPAT_FILES 125
+SCOPED: барьеров 1 из выборки — не для приёмки
+  ok   done_contract/case_verdikt_fail.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «вердикт ревьюера FAIL»
+
+барьеров: 1 · фикстур: 1 · предъявлено красным повторным прогоном: 1
+SCOPED: барьеров 1 из выборки — не для приёмки
+  ok   check_charter/case_agents_bez_razreshenija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_dve_raznye_stroki_odnogo_markera.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_land_sankcija_ne_perenesena_v_merge.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_merge_delta_bez_razreshenija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_razreshenie_bez_prichiny.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «без причины»
+  ok   check_charter/case_razreshenie_bez_puti.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «не назвала путь»
+  ok   check_charter/case_razreshenie_kavychka_bez_razdelitelja.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «вне грамматики»
+  ok   check_charter/case_razreshenie_v_drugom_kommite.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_reestr_nedostupen.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «реестр устава»
+  ok   check_charter/case_sankcija_s_konechnym_probelom.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_sankcija_v_pervom_kommite_diapazona.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_zamorozhennyj_plan_izmenjon.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+  ok   check_charter/case_zloj_lend_bez_stroki_krasnyj.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без разрешения владельца»
+
+барьеров: 1 · фикстур: 13 · предъявлено красным повторным прогоном: 13
+SCOPED: барьеров 1 из выборки — не для приёмки
+  ok   check_contract_frozen/case_imja_vne_grammatiki.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «объявление вне грамматики»
+  ok   check_contract_frozen/case_izmenjon_bez_zamorozki.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «изменён без новой заморозки»
+  ok   check_contract_frozen/case_legkij_teg_rukoj.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «лёгкий (объект»
+  ok   check_contract_frozen/case_predstojaschee_bez_accept_verdikta.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «новый вердикт критика v2»
+  ok   check_contract_frozen/case_predstojaschee_bez_razreshenija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «РАЗРЕШИЛ-ВЛАДЕЛЕЦ: в изменяющем коммите»
+  ok   check_contract_frozen/case_predstojaschee_chuzhoj_kontrakt_v_delte.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «судится только по своему контракту и его вердиктам»
+  ok   check_contract_frozen/case_predstojaschee_v_udercaniii.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «не совпадает с локальным удержанием»
+  ok   check_contract_frozen/case_reestr_nedostupen.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «реестр заморозок»
+  ok   check_contract_frozen/case_teg_rukoj_bez_verdikta.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «без вердикта критика»
+  ok   check_contract_frozen/case_verdikt_ne_accept.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «поверх вердикта, который её не разрешил»
+
+барьеров: 1 · фикстур: 10 · предъявлено красным повторным прогоном: 10
+SCOPED: барьеров 1 из выборки — не для приёмки
+  ok   check_zones/case_avtor_s_tabuljaciej.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «табуляцию»
+  ok   check_zones/case_batch_avtorov_obrezka.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_batch_avtorov_otkaz.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_batch_putej_hex40.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «plans/za-zonoj-hex40.md»
+  ok   check_zones/case_batch_putej_obrezka.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_batch_putej_povtor_starogo_sha.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «plans/za-zonoj-povtor-sha.md»
+  ok   check_zones/case_batch_putej_utf8.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «plans/za-zonoj.md»
+  ok   check_zones/case_chuzhoe_okno_ne_suditsja.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_done_diapazony_neizmenny.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_draft_priznanie.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_dver_minta_priznanie.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «FAIL коммит вне зоны: orchestrator»
+  ok   check_zones/case_dver_minta_staraja_stroka_proizvolnaja.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «registry/contracts.tsv — дверь минта 031:»
+  ok   check_zones/case_dver_minta_udalenie_stroki.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «registry/contracts.tsv — дверь минта 031:»
+  ok   check_zones/case_dver_minta_zamena_na_frozen.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «registry/contracts.tsv — дверь минта 031:»
+  ok   check_zones/case_dver_minta_zamena_na_proizvolnyj.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «registry/contracts.tsv — дверь минта 031:»
+  ok   check_zones/case_dver_minta_zamena_ne_maksimalnaja_versija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «registry/contracts.tsv — дверь минта 031:»
+  ok   check_zones/case_grammatika_bez_suffiksa.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «contracts/123 — зона автора»
+  ok   check_zones/case_grammatika_bukva_posle_nomera.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «contracts/123not-a-draft.md — зона автора»
+  ok   check_zones/case_grammatika_podcherkivanie_posle_nomera.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «contracts/123_not_a_draft.md — зона автора»
+  ok   check_zones/case_grammatika_unicode_gomoglif.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «contracts/123‐homoglyph.md — зона автора»
+  ok   check_zones/case_kommit_vne_zony.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «FAIL коммит вне зоны»
+  ok   check_zones/case_konec_diapazona_done.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_ni_zon_ni_otkaza.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «ни зон, ни отказа от раздачи»
+  ok   check_zones/case_otkaz_bez_prichiny.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «причина пуста»
+  ok   check_zones/case_predstojaschee_bez_accept_verdikta.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «вне объявленной грамматики»
+  ok   check_zones/case_predstojaschee_bez_razreshenija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «не назван ни один путь»
+  ok   check_zones/case_predstojaschee_grammatika_rabochego_fajla.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «ПОЛОМАННАЯ-СТРОКА-V2»
+  ok   check_zones/case_predstojaschee_zeljonyj_kontrolj.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «не объявил ни зон, ни отказа»
+  ok   check_zones/case_prjamoj_kommit_objavlennogo_avtora.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_protsessnye_vne_suda.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_put_s_kavychkami.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «кавычку»
+  ok   check_zones/case_reestr_nedostupen.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «реестр заморозок»
+  ok   check_zones/case_regress_posledovatel_naja_istorija.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_spaseno_ne_nazvannyj_hash.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_spaseno_vne_grammatiki.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «СПАСЕНО вне объявленной грамматики»
+  ok   check_zones/case_svoja_merge_delta_suditsja.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_ten_funkcii_git.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_ten_funkcii_unset.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_union_zon_vseh_zamorozok.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_zona_vne_grammatiki.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «вне объявленной грамматики»
+  ok   check_zones/case_zones_critic_v_others.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+  ok   check_zones/case_zony_drugogo_kontrakta.sh: зелёный контроль есть, повторный прогон красный кодом 1 — «коммит вне зоны»
+
+барьеров: 1 · фикстур: 42 · предъявлено красным повторным прогоном: 42
+
+RC=0 EXPECTED=0
+
 $ bash scripts/check_sdacha.sh . contracts/258-fast-track.md --run
-СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=2)
+СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=2)
 
 RC=0 EXPECTED=0

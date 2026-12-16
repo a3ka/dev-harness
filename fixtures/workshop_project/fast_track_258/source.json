@@ -461,6 +461,122 @@
       1,
       ""
     ],
+    "done-fence-bt-info": [
+      1,
+      ""
+    ],
+    "done-fence-u2028": [
+      1,
+      ""
+    ],
+    "done-fence-fs": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote-crlf": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-inside": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "done-fence-single": [
+      0,
+      ""
+    ],
+    "done-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "done-fence-close-four": [
+      1,
+      ""
+    ],
+    "done-fence-close-three": [
+      0,
+      ""
+    ],
+    "scope-protected-env-literal": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-literal": [
+      0,
+      ""
+    ],
+    "done-protected-env-literal": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-literal": [
+      0,
+      ""
+    ],
+    "scope-protected-env-glob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-glob": [
+      0,
+      ""
+    ],
+    "done-protected-env-glob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-glob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-noglob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-noglob": [
+      0,
+      ""
+    ],
+    "done-protected-env-noglob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-noglob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-icase": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-icase": [
+      0,
+      ""
+    ],
+    "done-protected-env-icase": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-icase": [
+      0,
+      ""
+    ],
     "done-empty-policy": [
       2,
       "NOT_DETERMINED"
@@ -592,6 +708,122 @@
     "make-fence-heading-boundary": [
       1,
       "контракт не заморожен"
+    ],
+    "make-fence-bt-info": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-u2028": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-fs": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote-crlf": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-inside": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "make-fence-single": [
+      0,
+      ""
+    ],
+    "make-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "make-fence-close-four": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-close-three": [
+      0,
+      ""
+    ],
+    "make-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-literal": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-literal": [
+      0,
+      ""
+    ],
+    "make-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-glob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-glob": [
+      0,
+      ""
+    ],
+    "make-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "make-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-icase": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-icase": [
+      0,
+      ""
     ],
     "spawn-fast": [
       0,
@@ -1042,6 +1274,174 @@
     "scope-stderr": [
       "scope-absolute-ref",
       "scope-safe"
+    ],
+    "review-bt-info/done": [
+      "done-fence-bt-info",
+      "done-fence-closed"
+    ],
+    "review-bt-info/make": [
+      "make-fence-bt-info",
+      "make-fence-closed"
+    ],
+    "review-splitlines/done-u2028": [
+      "done-fence-u2028",
+      "done-fence-u2028-lf"
+    ],
+    "review-splitlines/make-u2028": [
+      "make-fence-u2028",
+      "make-fence-u2028-lf"
+    ],
+    "review-splitlines/done-fs": [
+      "done-fence-fs",
+      "done-fence-single"
+    ],
+    "review-splitlines/make-fs": [
+      "make-fence-fs",
+      "make-fence-single"
+    ],
+    "review-lazy/done": [
+      "done-fence-lazy-quote",
+      "done-fence-quote-blank"
+    ],
+    "review-lazy/make": [
+      "make-fence-lazy-quote",
+      "make-fence-quote-blank"
+    ],
+    "review-lazy/done-crlf": [
+      "done-fence-lazy-quote-crlf",
+      "done-fence-quote-blank-crlf"
+    ],
+    "review-lazy/make-crlf": [
+      "make-fence-lazy-quote-crlf",
+      "make-fence-quote-blank-crlf"
+    ],
+    "review-tilde-info/done": [
+      "done-fence-tilde-bt-info-inside",
+      "done-fence-closed"
+    ],
+    "review-tilde-info/make": [
+      "make-fence-tilde-bt-info-inside",
+      "make-fence-closed"
+    ],
+    "review-indent/done": [
+      "done-fence-close-four",
+      "done-fence-close-three"
+    ],
+    "review-indent/make": [
+      "make-fence-close-four",
+      "make-fence-close-three"
+    ],
+    "review-pathspec/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-pathspec/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-pathspec/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-pathspec/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-pathspec/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe"
+    ],
+    "review-pathspec/done-glob": [
+      "done-protected-env-glob",
+      "done-green"
+    ],
+    "review-pathspec/make-glob": [
+      "make-fast-env-glob",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-glob": [
+      "spawn-fast-env-glob",
+      "spawn-fast"
+    ],
+    "review-pathspec/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe"
+    ],
+    "review-pathspec/done-icase": [
+      "done-protected-env-icase",
+      "done-green"
+    ],
+    "review-pathspec/make-icase": [
+      "make-fast-env-icase",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-icase": [
+      "spawn-fast-env-icase",
+      "spawn-fast"
+    ],
+    "review-omit-scope/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-omit-scope/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-omit-scope/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-omit-scope/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-omit-scope/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe-env-glob"
+    ],
+    "review-omit-scope/done-glob": [
+      "done-protected-env-glob",
+      "done-green-env-glob"
+    ],
+    "review-omit-scope/make-glob": [
+      "make-protected-env-glob",
+      "make-fast-env-glob"
+    ],
+    "review-omit-scope/spawn-glob": [
+      "spawn-protected-env-glob",
+      "spawn-fast-env-glob"
+    ],
+    "review-omit-scope/scope-noglob": [
+      "scope-protected-env-noglob",
+      "scope-safe-env-noglob"
+    ],
+    "review-omit-scope/done-noglob": [
+      "done-protected-env-noglob",
+      "done-green-env-noglob"
+    ],
+    "review-omit-scope/make-noglob": [
+      "make-protected-env-noglob",
+      "make-fast-env-noglob"
+    ],
+    "review-omit-scope/spawn-noglob": [
+      "spawn-protected-env-noglob",
+      "spawn-fast-env-noglob"
+    ],
+    "review-omit-scope/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe-env-icase"
+    ],
+    "review-omit-scope/done-icase": [
+      "done-protected-env-icase",
+      "done-green-env-icase"
+    ],
+    "review-omit-scope/make-icase": [
+      "make-protected-env-icase",
+      "make-fast-env-icase"
+    ],
+    "review-omit-scope/spawn-icase": [
+      "spawn-protected-env-icase",
+      "spawn-fast-env-icase"
     ]
   }
 }

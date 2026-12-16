@@ -71,6 +71,21 @@ CELLS = {
     'done-fence-closed': (0, ''), 'done-fence-longer-close': (0, ''),
     'done-fence-indented-close': (0, ''), 'done-fence-single-unclosed': (1, ''),
     'done-fence-same-inside': (1, ''), 'done-fence-heading-boundary': (1, ''),
+    'done-fence-bt-info': (1, ''), 'done-fence-u2028': (1, ''),
+    'done-fence-fs': (1, ''), 'done-fence-lazy-quote': (1, ''),
+    'done-fence-lazy-quote-crlf': (1, ''), 'done-fence-tilde-bt-info-inside': (1, ''),
+    'done-fence-tilde-bt-info-closed': (0, ''), 'done-fence-quote-blank': (0, ''),
+    'done-fence-quote-blank-crlf': (0, ''), 'done-fence-single': (0, ''),
+    'done-fence-u2028-lf': (0, ''), 'done-fence-close-four': (1, ''),
+    'done-fence-close-three': (0, ''),
+    'scope-protected-env-literal': (1, 'PROTECTED_PATH'), 'scope-safe-env-literal': (0, ''),
+    'done-protected-env-literal': (1, 'FAST_TRACK_SCOPE'), 'done-green-env-literal': (0, ''),
+    'scope-protected-env-glob': (1, 'PROTECTED_PATH'), 'scope-safe-env-glob': (0, ''),
+    'done-protected-env-glob': (1, 'FAST_TRACK_SCOPE'), 'done-green-env-glob': (0, ''),
+    'scope-protected-env-noglob': (1, 'PROTECTED_PATH'), 'scope-safe-env-noglob': (0, ''),
+    'done-protected-env-noglob': (1, 'FAST_TRACK_SCOPE'), 'done-green-env-noglob': (0, ''),
+    'scope-protected-env-icase': (1, 'PROTECTED_PATH'), 'scope-safe-env-icase': (0, ''),
+    'done-protected-env-icase': (1, 'FAST_TRACK_SCOPE'), 'done-green-env-icase': (0, ''),
     'done-empty-policy': (2, 'NOT_DETERMINED'), 'norms': (0, '')
 }
 CELLS.update(lifecycle.CELLS)
@@ -82,7 +97,10 @@ def call(argv, cwd=None, env=None):
 
 
 def git(root, *args):
-    p = call(['git', '-C', root, *args])
+    # Мир и оракул не наследуют ENV субъекта, включая --compat.
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null')
+    p = call(['git', '-C', root, *args], env=env)
     if p.returncode:
         raise RuntimeError('GIT_WORLD: ' + p.stderr.decode(errors='replace'))
     return p.stdout.decode().strip()
@@ -128,10 +146,11 @@ def card(case):
     if case in ('done-card-long', 'done-card-30'):
         lines += ['Additional observable detail.'] * ((31 if case.endswith('long') else 30) - len(lines))
     fences.apply(lines, case)
-    return ('\r\n' if case == 'done-crlf-card' or case.endswith('-mixed-crlf') else '\n').join(lines) + '\n'
+    return ('\r\n' if case == 'done-crlf-card' or case.endswith('-crlf') else '\n').join(lines) + '\n'
 
 
 def world(case):
+    case = case.split('-env-', 1)[0]
     outer = Path(tempfile.mkdtemp(prefix='fast258-', dir=os.environ.get('TMPDIR') or '/tmp'))
     root = outer / 'repo'
     root.mkdir()
@@ -296,6 +315,9 @@ def snapshot(root, all_git=False):
 
 
 def evaluate(case, repo=None, mutation=''):
+    if mutation.startswith('review-'):
+        repo = fences.mutant(ROOT, mutation.split('/', 1)[0].removeprefix('review-'))
+        mutation = ''
     if mutation.startswith('fence-boolean-') or mutation == 'scope-stderr':
         repo = fences.mutant(ROOT, 'stderr' if mutation == 'scope-stderr' else 'boolean')
         mutation = ''
@@ -316,10 +338,11 @@ def evaluate(case, repo=None, mutation=''):
     root, env = w['root'], w['env']
     expected_rc, reason = CELLS[case]
     scope_case = case.startswith('scope-')
+    env.update(fences.subject_env(case))
     before = snapshot(root, all_git=scope_case)
     index = (root / '.git/index').read_bytes()
     refs_before = git(root, 'show-ref')
-    expected_path = w['protected']
+    expected_path = 'secure/auth.js' if case.startswith('done-protected-env-') else w['protected']
     if '-fence-' in case:
         # Independent fixture model consumes the input before the subject runs.
         modeled_rc = 0 if model.card_class(card(case)) else 1
@@ -352,8 +375,10 @@ def evaluate(case, repo=None, mutation=''):
         failures.append('SCOPE_OUTPUT')
     if any(x in output for x in ('Traceback (most recent call last)', 'SyntaxError', 'command not found')):
         failures.append('TOOL_FAILURE')
-    if expected_path and not any(line == 'PROTECTED_PATH: ' + json.dumps(expected_path, ensure_ascii=False) for line in output.splitlines()):
-        failures.append('NAMED_PATH')
+    if expected_path:
+        path_line = 'PROTECTED_PATH: ' + json.dumps(expected_path, ensure_ascii=False)
+        if not any(line in (path_line, 'FAST_TRACK_SCOPE ' + path_line, 'done: FAST_TRACK_SCOPE ' + path_line) for line in output.splitlines()):
+            failures.append('NAMED_PATH')
     if str(w['outer']) in output or 'PRIVATE_SECRET_PATH' in output:
         failures.append('PRIVATE_OUTPUT')
     if snapshot(root, all_git=scope_case) != before: failures.append('SIDE_EFFECT')

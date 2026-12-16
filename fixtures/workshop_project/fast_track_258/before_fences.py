@@ -16,6 +16,10 @@ def main():
     red = {door + '-fence-' + suffix for door in ('done', 'make') for suffix in (
         'mixed', 'short-close', 'text-close', 'tilde-mixed', 'mixed-crlf',
         'unclosed-mixed')}
+    # Новые клетки не меняют прежние предъявления: исторический boolean-парсер
+    # также ошибается на Б1 и на корректном закрывающем с тремя пробелами.
+    red |= {door + '-fence-' + suffix for door in ('done', 'make') for suffix in (
+        'bt-info', 'u2028', 'fs', 'lazy-quote', 'lazy-quote-crlf', 'close-three')}
     snapshot = subprocess.run(['git', '-C', str(probe.ROOT), 'show', OBJECT + ':scripts/lib_fast_track.py'], capture_output=True)
     if snapshot.returncode:
         print('NOT_IMPLEMENTED: pinned production snapshot', file=sys.stderr)
