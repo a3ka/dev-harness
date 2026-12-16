@@ -19,6 +19,7 @@
   "apiRoleName": "stend_api",
   "apiRolePassword": "CHANGE-ME-private-file",
   "emailEnvFile": "/home/harness/.config/dev-harness/stend-email.env",
+  "agentConfigFile": "/home/harness/.config/dev-harness/stend-agent.json",
   "apiEnv": {
     "ALLOWED_ORIGINS": "https://stend.complior.dev",
     "AUTH_EMAIL_CHANNEL": "provider"
