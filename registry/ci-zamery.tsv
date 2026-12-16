@@ -174,4 +174,5 @@ check:odin-klass-dyry-245-family-selftest	500	1	0
 check:karta-preduprezhdenija-251-family-selftest	300	209	0
 check:done-metki-247-family-selftest	320	222	0
 check:stend-avto-254-family-selftest	100	79	0
+check:stend-agent-257-family-selftest	100	79	0
 check:bjudzhet-krugov-246-family-selftest	330	229	0
