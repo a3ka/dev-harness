@@ -19,6 +19,7 @@ deploy.schema.json), путь к нему в STEND_AVTO_DEPLOY; путь config'
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -40,6 +41,18 @@ CADDY_SOURCE = RUNTIME / 'compose/Caddyfile.candidate'
 LOGIN_PROBE = RUNTIME / 'probe/login_home.cjs'
 READY_TIMEOUT = 180
 READY_STEP = 3
+# 257 (STEND-AGENT): слой агента — отдельный opt-in контур поверх кандидата
+# 254. CLI агента лежит рядом с adapter'ом (agent/stend_agent.py); он
+# материализует профиль выбранного кандидата и поднимает/проверяет агента.
+# Без поля agentConfigFile в файле параметров прежняя ветвь 254 неизменна.
+AGENT_CLI = RUNTIME / 'agent/stend_agent.py'
+AGENT_TIMEOUT = 1800
+# R-1036: Dockerfile бэка копирует только server/ app/, а .dockerignore режет
+# docs/ — без слоя семейство /v1/harness/* в образе кандидата не опубликовано.
+# Слой собирается отдельным контекстом: каталог chat-m1 выбранного SHA бэка
+# плюс FROM образа кандидата.
+CHAT_CONTRACT = 'docs/contracts/chat-m1'
+CHAT_TARGET = '/app/docs/contracts/chat-m1'
 # И10: синтетический sink — ВНУТРИ контейнера api и только на время посева;
 # override-файл compose с каналом synthetic — в приватном каталоге кандидата.
 SEED_SINK = '/tmp/stend-seed-sink.jsonl'
@@ -202,6 +215,10 @@ def build(deploy, target):
     web = Path(values['WEB_DIR'])
     folder = web.parent
     (folder / 'tmp').mkdir(parents=True, exist_ok=True)
+    if deploy.get('agentConfigFile'):
+        # R-1036: слой описания чата публикует семейство /v1/harness/* в
+        # образе кандидата — без него принятый ход закрыт продуктом.
+        build_chat_layer(deploy, target, image, folder)
     environment = dict(os.environ)
     environment.update({
         'EXPO_PUBLIC_API_MODE': 'http',
@@ -226,6 +243,37 @@ def candidate_identity(target):
     следующий не занимает ресурсы действующего контура (И3).
     """
     return hashlib.sha256((target['back'] + target['mob']).encode()).hexdigest()
+
+
+def candidate_image(deploy, target):
+    """Образ кандидата: базовый или со слоем описания чата (R-1036).
+
+    Слой описания чата нужен только слою агента (257): ветвь 254 собирает и
+    поднимает прежний образ побайтно.
+    """
+    image = deploy['image'] + ':' + target['back']
+    return image + '-chatm1' if deploy.get('agentConfigFile') else image
+
+
+def build_chat_layer(deploy, target, image, folder):
+    """Слой описания чата: отдельный контекст сборки поверх образа кандидата.
+
+    Dockerfile бэка копирует только server/ app/, а .dockerignore режет docs/ —
+    описание чата (docs/contracts/chat-m1) в образе отсутствует, и семейство
+    /v1/harness/* не опубликовано. Контекст слоя — копия этого каталога
+    выбранного SHA бэка; Dockerfile слоя: FROM <образ кандидата> + COPY
+    chat-m1 /app/docs/contracts/chat-m1. Источника нет — именованный отказ
+    фазы: кандидат без опубликованного описания чата не поднимается.
+    """
+    source = Path(deploy['backCheckout']) / CHAT_CONTRACT
+    if not source.is_dir():
+        raise PhaseFailed('BUILD_FAILED')
+    context = folder / 'chat-layer'
+    shutil.copytree(source, context / 'chat-m1', dirs_exist_ok=True)
+    (context / 'Dockerfile').write_text(
+        'FROM ' + image + '\nCOPY chat-m1 ' + CHAT_TARGET + '\n')
+    run(['docker', 'build', '--tag', image + '-chatm1', str(context)],
+        'BUILD_FAILED', timeout=3600)
 
 
 def candidate_slot(identity):
@@ -337,6 +385,48 @@ def candidate_environment(deploy, values):
     return environment
 
 
+def agent_profile(deploy, values):
+    """Профиль агента оператора + идентичность выбранного кандидата.
+
+    Профиль — доверенный приватный ввод оператора (не команда пользователя):
+    CLI агента сам проверяет его по своему profile.schema.json и материализует
+    файлы кандидата. Идентичность кандидата (каталог, план, проект, адрес
+    API) подставляется из ВЫБРАННОЙ пары SHA, а не из прежнего active.
+    """
+    profile = json.loads(Path(deploy['agentConfigFile']).read_text())
+    folder = Path(values['WEB_DIR']).parent
+    profile.update(candidateDir=str(folder),
+                   composeFile=str(folder / 'compose.candidate.yml'),
+                   project=values['PROJECT'],
+                   backendUrl=candidate_url(values, 'apiUrl'))
+    return profile
+
+
+def invoke_agent(deploy, values, operation):
+    """Вызов CLI агента: rc2 — NeedsEnv, иной отказ — PhaseFailed.
+
+    Вызов закрытый: stdout/stderr дочернего процесса в stderr adapter'а не
+    копируются (в них могут быть приватные значения оператора), наружу
+    уходит только имя причины. Конфиг кандидата — приватный файл 0600.
+    """
+    reason = 'STAGE_FAILED' if operation == 'prepare' else 'READY_FAILED'
+    folder = Path(values['WEB_DIR']).parent
+    path = folder / 'agent-config.json'
+    path.write_text(json.dumps(agent_profile(deploy, values)))
+    os.chmod(path, 0o600)
+    try:
+        result = subprocess.run(['python3', str(AGENT_CLI), operation, '--config', str(path)],
+                                capture_output=True, text=True, timeout=AGENT_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise PhaseFailed(reason) from None
+    except OSError:
+        raise NeedsEnv('нет CLI агента стенда') from None
+    if result.returncode == 2:
+        raise NeedsEnv('агент стенда: нет среды')
+    if result.returncode:
+        raise PhaseFailed(reason)
+
+
 def stage(deploy, target, image):
     """Кандидатный контур: свой проект, своя сеть, свой том, свои порты.
 
@@ -368,6 +458,12 @@ def stage(deploy, target, image):
     # контексте, что и подъём контура, — до первого внешнего up.
     check_email_env(deploy, command)
     run(command + ['up', '--detach'], 'STAGE_FAILED', timeout=1800)
+    # 257: слой агента — отдельный opt-in контур поверх принятого кандидата.
+    # CLI агента материализует файлы кандидата (compose.agent.yml и приватные
+    # env-файлы), поднимает bootstrap технической схемы и самого агента; его
+    # отказ — именованный отказ фазы, кандидат 254 при этом не трогается.
+    if deploy.get('agentConfigFile'):
+        invoke_agent(deploy, values, 'prepare')
 
 
 def check_prerequisites(deploy):
@@ -477,8 +573,15 @@ def wait_ready(values, timeout=READY_TIMEOUT):
 
 
 def ready(deploy, target):
-    """Кандидат поднят и отвечает /health/ready (И3)."""
-    wait_ready(compose_values(deploy, target, deploy['image'] + ':' + target['back']))
+    """Кандидат поднят и отвечает /health/ready (И3); слой агента — проба.
+
+    257: проба агента (health + служебный контроль) идёт до входа/публикации:
+    неготовый агент не допускается к кандидату.
+    """
+    values = compose_values(deploy, target, deploy['image'] + ':' + target['back'])
+    wait_ready(values)
+    if deploy.get('agentConfigFile'):
+        invoke_agent(deploy, values, 'probe')
 
 
 def read_secret(path):
@@ -814,7 +917,7 @@ def main():
             # приватного файла почты и именованного tunnel кандидатный контур
             # не поднимается (NEEDS_ENV).
             check_prerequisites(deploy)
-            image = deploy['image'] + ':' + target['back']
+            image = candidate_image(deploy, target)
             stage(deploy, target, image)
         elif operation == 'ready':
             ready(deploy, target)
