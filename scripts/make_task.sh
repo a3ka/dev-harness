@@ -84,7 +84,8 @@ ni()  { printf 'NOT_IMPLEMENTED: %s\n' "$*" >&2; exit 2; }
 # state считался бы по чужому пути). Прецедент — spawn_agent.sh.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES \
-      GIT_COMMON_DIR
+      GIT_COMMON_DIR \
+      GIT_LITERAL_PATHSPECS GIT_GLOB_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_ICASE_PATHSPECS
 command -v git >/dev/null 2>&1 || ni "нет git"
 command -v jq >/dev/null 2>&1 || ni "нет jq"
 command -v awk >/dev/null 2>&1 || ni "нет awk"

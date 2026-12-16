@@ -195,8 +195,27 @@ def check_profile(profile, where):
 
 
 # ── Git: только чтение, stderr наружу не выпускается (И8) ────────────────────
+def git_env():
+    """Окружение git-вызовов библиотеки: переменные GIT_* оператора НЕ политика.
+
+    И2/И5: «рабочая копия/ENV не политика». Штатная переменная Git меняла
+    смысл pathspec: GIT_LITERAL_PATHSPECS=1 отключала glob-pathspec
+    protectedPaths (защищённый путь проходил как незащищённый), а
+    GIT_GLOB_PATHSPECS/GIT_ICASE_PATHSPECS ломали ls-tree («pathspec magic not
+    supported by this command»). Поэтому окружение собирается заново: все
+    GIT_* снимаются, конфигурация Git (глобальная и системная) отключается, а
+    необязательные блокировки выключаются — библиотека только читает (И8).
+    """
+    env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
+    env['GIT_CONFIG_GLOBAL'] = '/dev/null'
+    env['GIT_CONFIG_SYSTEM'] = '/dev/null'
+    env['GIT_OPTIONAL_LOCKS'] = '0'
+    return env
+
+
 def git_out(repo, *args):
-    process = subprocess.run(['git', *args], cwd=str(repo), capture_output=True)
+    process = subprocess.run(['git', *args], cwd=str(repo), env=git_env(),
+                             capture_output=True)
     if process.returncode:
         raise Refusal(2, 'NOT_DETERMINED: git')
     return process.stdout
@@ -204,14 +223,15 @@ def git_out(repo, *args):
 
 def git_ok(repo, *args):
     """True — команда прошла; False — отказ (для --is-ancestor и подобных)."""
-    process = subprocess.run(['git', *args], cwd=str(repo), capture_output=True)
+    process = subprocess.run(['git', *args], cwd=str(repo), env=git_env(),
+                             capture_output=True)
     return process.returncode == 0
 
 
 def resolve(repo, ref, place):
     process = subprocess.run(
         ['git', 'rev-parse', '--verify', '--end-of-options', str(ref) + '^{commit}'],
-        cwd=str(repo), capture_output=True)
+        cwd=str(repo), env=git_env(), capture_output=True)
     if process.returncode:
         raise Refusal(2, 'NOT_DETERMINED: refs.' + place)
     return process.stdout.decode('utf-8', 'replace').strip()
@@ -307,13 +327,38 @@ def scope(repo, base, head):
 
 
 # ── Карточка: класс (И1), форма (И4) ────────────────────────────────────────
-# Разделители fenced-блока (CommonMark): открывающий — до трёх ведущих пробелов
-# и ≥3 одинаковых символов «`» или «~» (информационная строка после разделителя
-# допустима); закрывающий — только строка из ТОГО ЖЕ символа длиной ≥ открывающей
-# и без содержимого кроме пробелов. Иной символ, более короткая линия и текст
-# после разделителя закрывающим не являются.
+# Разделители fenced-блока (CommonMark §4.5): открывающий — до трёх ведущих
+# пробелов и ≥3 одинаковых символов «`» или «~» (информационная строка после
+# разделителя допустима); закрывающий — только строка из ТОГО ЖЕ символа
+# длиной ≥ открывающей и без содержимого кроме пробелов. Иной символ, более
+# короткая линия и текст после разделителя закрывающим не являются.
+# Информационная строка backtick-fence не может содержать backtick: такая
+# строка разделителем НЕ является (это абзац) — иначе объявление класса под
+# ней оказалось бы спрятано в fence, которого нет.
 FENCE_OPEN = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 FENCE_CLOSE = re.compile(r'^ {0,3}(`{3,}|~{3,})[ \t]*$')
+# Строка цитаты (CommonMark §5.1): «>» после ≤3 ведущих пробелов.
+QUOTE_OPEN = re.compile(r'^ {0,3}>')
+# ATX-заголовок (CommonMark §4.6): «#»… после ≤3 ведущих пробелов.
+ATX_OPEN = re.compile(r'^ {0,3}#{1,6}(?:[ \t]|$)')
+
+
+def split_lines(text):
+    """Физические строки текста: граница — ТОЛЬКО LF или CRLF (контракт И1).
+
+    str.splitlines режет ещё по \\v \\f \\x1c-\\x1e \\x85 \\u2028 \\u2029 — по
+    контракту это НЕ границы строк. Одиночный CR и разделители Unicode
+    остаются символами строки: объявление класса, спрятанное за ними, не
+    является самостоятельной строкой и быстрый класс не открывает.
+    """
+    if not text:
+        return []
+    parts = text.split('\n')
+    tail = parts.pop()
+    result = [part[:-1] if part.endswith('\r') else part for part in parts]
+    if tail:
+        result.append(tail)
+    return result
 
 
 def fence_marker(line):
@@ -322,6 +367,10 @@ def fence_marker(line):
     if not match:
         return None
     marker = match.group(1)
+    if marker[0] == '`' and '`' in line[match.end():]:
+        # Информационная строка backtick-fence не содержит backtick — строка
+        # НЕ открывает fence (CommonMark §4.5), это абзац.
+        return None
     return marker[0], len(marker)
 
 
@@ -334,33 +383,77 @@ def fence_closes(line, char, length):
     return marker[0] == char and len(marker) >= length
 
 
+def preamble_region(text):
+    """Строки преамбулы БЕЗ разбора fence/цитат: до первого '## '.
+
+    Область рискового смысла (И9(а)) — весь текст карточки до первого '## ':
+    объявление в fence или цитате не прячет рисковый смысл от проверки.
+    """
+    result = []
+    for line in split_lines(text):
+        if line.startswith('## '):
+            break
+        result.append(line)
+    return result
+
+
 def preamble(text):
-    """Строки преамбулы: до первого '## ', вне fence-блоков.
+    """Строки преамбулы: до первого '## ', вне fence-блоков и вне цитат.
 
     Fence-состояние ведётся по CommonMark: открывающий разделитель задаёт
     символ и длину, закрывает — только тот же символ не меньшей длины и без
     текста после разделителя. Смешанные разделители («```»/«~~~») друг друга не
     закрывают; незакрытый fence действует до конца преамбулы, поэтому класс
     внутри fence не считается объявлением.
+
+    Цитата (CommonMark §5.1): строка «>» после ≤3 ведущих пробелов открывает
+    блок; непустая строка сразу за ней — ленивое продолжение абзаца цитаты, и
+    объявлением класса она НЕ является, пока не встретится пустая строка.
+    Прерывают абзац цитаты открывающий fence, ATX-заголовок и новая строка
+    цитаты («>»). При сомнении строка остаётся в цитате (fail-closed): цена
+    ошибки — старый полный путь, а не открытый shortcut.
     """
     result = []
     fence = None
-    for line in text.splitlines():
+    quote = False
+    for line in split_lines(text):
         if line.startswith('## '):
             break
-        if fence is None:
+        if fence is not None:
+            if fence_closes(line, fence[0], fence[1]):
+                fence = None
+            continue
+        if QUOTE_OPEN.match(line):
+            quote = True
+            continue
+        if quote:
+            if not line.strip():
+                # Пустая строка закрывает абзац цитаты — дальше текст снова
+                # на верхнем уровне.
+                quote = False
+                result.append(line)
+                continue
+            if ATX_OPEN.match(line):
+                quote = False
+                result.append(line)
+                continue
             marker = fence_marker(line)
             if marker is not None:
+                # Открывающий fence прерывает абзац цитаты и сам уже не цитата.
+                quote = False
                 fence = marker
                 continue
-            result.append(line)
-        elif fence_closes(line, fence[0], fence[1]):
-            fence = None
+            continue
+        marker = fence_marker(line)
+        if marker is not None:
+            fence = marker
+            continue
+        result.append(line)
     return result
 
 
 def class_declarations(text):
-    return [line for line in text.splitlines() if line.startswith('КЛАСС РИСКА:')]
+    return [line for line in split_lines(text) if line.startswith('КЛАСС РИСКА:')]
 
 
 def class_is_fast(text):
@@ -374,7 +467,7 @@ def class_conflict(text):
 
 
 def card_fields(text):
-    meta = text.split('\n## ', 1)[0].splitlines()
+    meta = split_lines(text.split('\n## ', 1)[0])
     values = {}
     for field in FAST_FIELDS:
         found = [line[len(field) + 2:] for line in meta if line.startswith(field + ': ')]
@@ -386,7 +479,7 @@ def card_fields(text):
 
 def card_form(text):
     """Форма И4: 15–30 строк и четыре поля преамбулы по одному."""
-    lines = text.splitlines()
+    lines = split_lines(text)
     if not 15 <= len(lines) <= 30:
         raise Refusal(1, 'FAST_TRACK_CARD')
     values = card_fields(text)
@@ -405,8 +498,13 @@ def fast_shape(text):
 
 
 def risky_semantics(text):
-    """Явный рисковый смысл карточки (обязательные области AGENTS.md §5)."""
-    body = '\n'.join(preamble(text)).lower()
+    """Явный рисковый смысл карточки (обязательные области AGENTS.md §5).
+
+    Область поиска — весь текст до первого '## ' (включая fence и цитату):
+    объявление риска, спрятанное в fence или цитате, рисковым смыслом карточки
+    остаётся и быстрый класс не открывает.
+    """
+    body = '\n'.join(preamble_region(text)).lower()
     for marker in RISK_MARKERS:
         if marker in RISK_SHORT:
             if re.search(r'(?<![0-9a-zа-яё])' + marker + r'(?![0-9a-zа-яё])', body):
@@ -567,7 +665,7 @@ def api(url):
 # ── Нога R-1018 (И10б): изменённый тест и исполненный CI-шаг ────────────────
 def required_test(repo, base, head, text, profile, checks, prefix):
     """Механическая нога: блоб теста изменён и его шаг исполнен на HEAD."""
-    value = next(x[6:] for x in text.splitlines() if x.startswith('ТЕСТ: '))
+    value = next(x[6:] for x in split_lines(text) if x.startswith('ТЕСТ: '))
     try:
         argv = shlex.split(value)[1:]
     except ValueError:
@@ -763,7 +861,7 @@ def fast_done(repo, card_rel, reason):
         raise Refusal(1, 'FAST_TRACK_CI')
     required_test(repo, base, head, text, profile, checks, prefix)
     gate = subprocess.run(['bash', str(SELF_DIR / 'check_ci_gate.sh'), str(repo), head],
-                          capture_output=True)
+                          env=git_env(), capture_output=True)
     if gate.returncode:
         raise Refusal(1, 'FAST_TRACK_CI')
     checks = api(prefix + '/commits/' + head + '/check-runs?per_page=100')
@@ -796,7 +894,8 @@ def fast_done(repo, card_rel, reason):
         raise Refusal(1, 'FAST_TRACK_REVIEW')
     created = subprocess.run(
         ['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
-         'tag', '-a', tag, '-m', reason, head], cwd=str(repo), capture_output=True)
+         'tag', '-a', tag, '-m', reason, head], cwd=str(repo), env=git_env(),
+        capture_output=True)
     if created.returncode:
         raise Refusal(1, 'FAST_TRACK_TAG')
     return 'v1'
