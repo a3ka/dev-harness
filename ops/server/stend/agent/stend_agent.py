@@ -16,9 +16,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 import urllib.request
+from urllib.parse import urlsplit
 import uuid
 
 import jsonschema
@@ -46,6 +48,15 @@ PRIVATE_FILES = ('llmEnvFile', 'migrationEnvFile', 'passwordFile', 'profileFile'
 # Признаки актора стенда и party субъекта — данные стенда (ВНЕ 257/1: продукт
 # не правится; поля актора принадлежат схеме бэка).
 STAND_MODES = ('STAND_CORPUS', 'STAND_TEAM')
+# Манифест AGENT-HOST: операторская поставка рядом с профилем хоста (тот же
+# приватный profileFile). Это метаданные поставки, а не новое поле верхнего
+# profile.schema.json: канон грамматики профиля не расширяется.
+HOST_FILE_NAME = 'host.json'
+HOST_MOUNT = '/run/agent/host.json'
+# Локатор секрета: env:NAME — единственная допустимая форма для ТРЁХ полей
+# (engine-подключение, service credential, ключ провайдера модели). Всё
+# остальное в манифесте — литерал, который не раскрывается.
+HOST_SECRET_LOCATOR = re.compile(r'env:[A-Z_][A-Z0-9_]*')
 
 
 class Refusal(Exception):
@@ -185,6 +196,61 @@ def api_agent_env(c, folder, token):
     private(folder / 'api-agent.env', ''.join(key + '=' + value + '\n' for key, value in values.items()))
 
 
+def root_https(value):
+    """Корневой HTTPS-origin: без пути, query, fragment и userinfo.
+
+    Именно такой адрес принимает штатный транспорт AGENT-HOST: корень
+    origin'а, дальше сам дописывает /chat/completions.
+    """
+    try:
+        url = urlsplit(value)
+        url.port
+    except (ValueError, TypeError):
+        return False
+    return (url.scheme == 'https' and bool(url.hostname) and url.path in ('', '/')
+            and not (url.username or url.password or url.query or url.fragment))
+
+
+def host_manifest(config, host_profile):
+    """Манифест AGENT-HOST оператора: проверка ДО любого внешнего эффекта.
+
+    В режиме root-adapter транспорт агента берёт корень origin'а, поэтому
+    адрес модели и адрес бэка обязаны быть корневыми HTTPS-origin'ами, а
+    файлы и идентификаторы поставки — литералами. Локаторами секретов
+    остаются ровно три поля (engine-подключение, service credential, ключ
+    провайдера); их значения не раскрываются и не подменяются литералом.
+
+    Отказ оператора — rc2 NEEDS_ENV: закрытый алфавит stdout CLI не
+    расширяется диагностикой поставки.
+    """
+    if config['host']['routeMode'] != 'root-adapter':
+        return None
+    manifest = host_profile.get('standHost')
+    if not isinstance(manifest, dict):
+        raise Refusal('NEEDS_ENV', 2)
+    values = host_profile.get('values')
+    values = values if isinstance(values, dict) else {}
+    model = manifest.get('model')
+    model = model if isinstance(model, dict) else {}
+    literals = (manifest.get('assignmentRef'), manifest.get('promptFile'), model.get('endpoint'),
+                values.get('ports.backendEndpoint'))
+    if any(not isinstance(value, str) or not value or value.startswith('env:') for value in literals):
+        raise Refusal('NEEDS_ENV', 2)
+    if not root_https(values.get('ports.backendEndpoint')):
+        raise Refusal('NEEDS_ENV', 2)
+    if (not root_https(config['host']['modelEndpoint']) or not root_https(model.get('endpoint'))
+            or model.get('endpoint') != config['host']['modelEndpoint']):
+        raise Refusal('NEEDS_ENV', 2)
+    locators = (values.get('runtime.engineConnectionRef'), values.get('ports.serviceCredentialRef'),
+                model.get('credentialRef'))
+    if any(not isinstance(value, str) or not HOST_SECRET_LOCATOR.fullmatch(value)
+           for value in locators):
+        raise Refusal('NEEDS_ENV', 2)
+    if not Path(manifest['promptFile']).is_absolute():
+        raise Refusal('NEEDS_ENV', 2)
+    return manifest
+
+
 def stand_policy(host_profile):
     """Политика допуска хода стенда из профиля хоста (оператора).
 
@@ -232,7 +298,7 @@ def stand_policy(host_profile):
     return policy
 
 
-def overlay_document(c, folder, policy):
+def overlay_document(c, folder, policy, manifest=None):
     """Слой кандидата: сервис агента, его bootstrap и вход агента в api.
 
     Агент — без ports и host network, только сеть кандидата; профиль хоста
@@ -269,10 +335,18 @@ def overlay_document(c, folder, policy):
         overlay['services']['api']['volumes'] = [
             str(folder / STAND_ENTRY_NAME) + ':' + STAND_MOUNT + '/' + STAND_ENTRY_NAME + ':ro',
             str(folder / STAND_POLICY_NAME) + ':' + STAND_MOUNT + '/policy.json:ro']
+    if manifest is not None:
+        # Манифест AGENT-HOST: приватный файл каталога кандидата (0600),
+        # подключается в контейнер агента read-only. Исходный операторский
+        # profileFile при этом не меняется и остаётся AGENT_CONFIG_FILE.
+        path = folder / HOST_FILE_NAME
+        private(path, json.dumps(manifest) + '\n')
+        overlay['services']['agent']['environment']['AGENT_HOST_FILE'] = HOST_MOUNT
+        overlay['services']['agent']['volumes'].append(str(path) + ':' + HOST_MOUNT + ':ro')
     return overlay
 
 
-def prepare(c, host_profile):
+def prepare(c, host_profile, manifest=None):
     """Материализация кандидата с агентом: файлы, слой, bootstrap, аудит, up.
 
     Файлы кандидата: compose.agent.yml, service.env, engine.env, api-agent.env
@@ -287,7 +361,7 @@ def prepare(c, host_profile):
     token = service_credential(c, folder)
     engine_credentials(c, folder)
     api_agent_env(c, folder, token)
-    private(folder / 'compose.agent.yml', yaml.safe_dump(overlay_document(c, folder, policy)))
+    private(folder / 'compose.agent.yml', yaml.safe_dump(overlay_document(c, folder, policy, manifest)))
     try:
         effective = json.loads(compose(c, 'config', '--format', 'json'))
     except ValueError:
@@ -423,8 +497,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         document, host_profile = load_profile(Path(args.config))
+        # Поставка AGENT-HOST проверяется ДО любого внешнего эффекта: отказ
+        # оператора не оставляет ни файлов кандидата, ни процессов.
+        manifest = host_manifest(document, host_profile)
         if args.operation == 'prepare':
-            prepare(document, host_profile)
+            prepare(document, host_profile, manifest)
         elif args.operation == 'probe':
             probe(document)
         else:
