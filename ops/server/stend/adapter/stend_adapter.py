@@ -218,7 +218,7 @@ def build(deploy, target):
     if deploy.get('agentConfigFile'):
         # R-1036: слой описания чата публикует семейство /v1/harness/* в
         # образе кандидата — без него принятый ход закрыт продуктом.
-        build_chat_layer(deploy, target, image, folder)
+        build_chat_layer(deploy, image, folder)
     environment = dict(os.environ)
     environment.update({
         'EXPO_PUBLIC_API_MODE': 'http',
@@ -255,7 +255,7 @@ def candidate_image(deploy, target):
     return image + '-chatm1' if deploy.get('agentConfigFile') else image
 
 
-def build_chat_layer(deploy, target, image, folder):
+def build_chat_layer(deploy, image, folder):
     """Слой описания чата: отдельный контекст сборки поверх образа кандидата.
 
     Dockerfile бэка копирует только server/ app/, а .dockerignore режет docs/ —
