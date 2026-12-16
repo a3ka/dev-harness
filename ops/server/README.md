@@ -1053,6 +1053,7 @@ Compose-проект и та же сеть кандидата, свой серв
 | `ops/server/stend/agent/stend_agent.py` | CLI слоя агента: `python3 ops/server/stend/agent/stend_agent.py prepare\|probe\|live --config ABS_JSON`; импортируемый `main(argv)` — тот же путь исполнения. Наружу — ровно одна строка закрытого алфавита: `AGENT: PREPARED` / `AGENT: READY` / `MEASURED: AI_REPLY` / `NEEDS_ENV: AGENT_ENV` / `RED: <причина>`; stderr пуст |
 | `ops/server/stend/agent/profile.schema.json` | канон грамматики профиля (побайтно канон семьи; второй словарь не заводится) |
 | `ops/server/stend/agent/stand-entry.js` | точка входа стенда для сервиса `api`: повторяет `run()` бэка, но передаёт `start()` политику допуска хода (`conversationAdmissionPolicy`/`runLifecyclePolicy`) из файла стенда — она вне репо бэка и монтируется в контейнер read-only |
+| `ops/server/stend/agent/model_proxy.py` | переходник корневого пути для штатного транспорта AGENT-HOST: `python3 ops/server/stend/agent/model_proxy.py --listen 127.0.0.1:PORT --upstream-origin https://eu.openrouter.ai [--timeout-sec 30]`; `--describe` печатает `{"timeoutSec":30}` и сеть не трогает; слушает только loopback IPv4, наружу не выставляется |
 
 Профиль (приватный, `agentConfigFile` в файле параметров развёртывания) —
 доверенный ввод оператора, не команда пользователя: его грамматику проверяет
@@ -1063,6 +1064,47 @@ active. Профиль хоста (`profileFile` — `AGENT_CONFIG_FILE` пос�
 AGENT-HOST) содержит `standLlmPolicy` — он обязан совпадать с `llmPolicy`
 профиля агента, иначе `NEEDS_ENV`; в него же оператор кладёт политику допуска
 хода стенда (`standChatPolicy`), если она нужна кандидату.
+
+Режим `root-adapter` (штатный транспорт AGENT-HOST берёт только корень
+origin'а, а EU OpenRouter живёт под `/api/v1`): оператор кладёт в тот же
+приватный `profileFile` рядом с `revision`/`values`/`standLlmPolicy` объект
+`standHost` — манифест `AGENT_HOST_FILE` поставленного AGENT-HOST
+(`assignmentRef`, `workflowId`, `historyPageLimit`, `prompt`, `promptFile`,
+`workerRole`, `roleRoutes`, `model`). Это метаданные операторской поставки,
+а не новое поле верхнего `profile.schema.json`: грамматика профиля не
+расширяется. Проверки ставки — ДО любого внешнего эффекта, отказ оператора
+даёт `NEEDS_ENV: AGENT_ENV` и не оставляет ни файлов кандидата, ни процессов:
+
+- `assignmentRef`, `promptFile`, `model.endpoint` и `values.ports.backendEndpoint` —
+  ЛИТЕРАЛЫ (никаких `env:`-заглушек); `promptFile` — абсолютный путь;
+- `values.ports.backendEndpoint`, `host.modelEndpoint` и `model.endpoint` —
+  корневые HTTPS-origin'ы (без пути, query, fragment и userinfo), причём
+  `model.endpoint` обязан совпадать с `host.modelEndpoint` профиля агента;
+- локаторами секретов остаются ровно ТРИ поля — `values.runtime.engineConnectionRef`,
+  `values.ports.serviceCredentialRef` и `model.credentialRef` (`env:NAME`,
+  `NAME=[A-Z_][A-Z0-9_]*`); их значения не раскрываются.
+
+Манифест материализуется стендом в `candidateDir/host.json` (0600) и
+подключается в контейнер агента read-only как `/run/agent/host.json`
+(`AGENT_HOST_FILE`); исходный операторский `profileFile` при этом не
+меняется и остаётся `AGENT_CONFIG_FILE`.
+
+Переходник корневого пути (`model_proxy.py`) — единственный сетевой шов
+этого режима: он слушает loopback IPv4, принимает ровно `POST
+/chat/completions` и отправляет `POST /api/v1/chat/completions` с тем же
+телом байт-в-байт и теми же `Authorization`/`Content-Type`; hop-by-hop
+заголовки (и названные в `Connection`) не пересылаются, `Host` и
+`Content-Length` формирует HTTP-клиент/сервер. Иной путь, query или иной
+метод отклоняются (404/405) БЕЗ обращения к upstream; 3xx upstream — 502 без
+следования `Location`, таймаут — 504, статусы и тела 2xx/4xx/5xx сохраняются.
+Боевой upstream — HTTPS-origin без userinfo, пути, query и fragment;
+неконформный origin завершает старт ненулевым rc с единственной строкой
+`MODEL_PROXY: UPSTREAM_ORIGIN_INVALID` в stderr и пустым stdout. TLS
+завершается СНАРУЖИ компонента (сертификат, которому доверяет Node24, —
+поставка оператора): сам переходник сертификатов не выпускает и доверие Node
+не меняет; HTTP-upstream допускается только явным `--test-http-upstream` и
+только на `127.0.0.1`. Журнал переходника не содержит тел запроса/ответа,
+`Authorization` и ключей.
 
 Источники секретов (в Git, argv, журнал и сводку значения не попадают):
 
@@ -1108,6 +1150,13 @@ sha256 и режим каждой установленной копии (вкл�
 Откат: откат слоя агента — повторная opt-in установка принятого прежнего
 снимка (`install.sh stend-avto` + `verify-stend-avto`); прежние файлы
 кандидата, образ, БД и upstream остаются, как и при откате 254.
+
+### Суточный лимит AGENT-HOST
+
+AGENT-HOST не исполняет суточный лимит $2. Его limits.maxCostMinor=1
+ограничивает только одну попытку суммой $0.01; llmPolicy.dailyUsd=2
+не является агентским суточным счётчиком. Жёсткий суточный лимит scope
+STEND-CHAT подтверждает оператор/консультант до live и enable.
 
 ## Обслуживание .git/config (снятие/возврат +i)
 
