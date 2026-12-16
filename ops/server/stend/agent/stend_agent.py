@@ -138,8 +138,11 @@ def engine_audit(c):
              "has_schema_privilege(r.oid,'control','USAGE')) "
              "FROM pg_roles r JOIN pg_namespace n ON n.nspowner=r.oid "
              "WHERE r.rolname='" + host['engineRole'] + "' AND n.nspname='" + host['engineSchema'] + "'")
-    facts = json.loads(compose(c, 'exec', '-T', 'pg', 'psql', '--tuples-only', '--no-align',
-                               '--command', query, reason='ENGINE_FAILED'))
+    try:
+        facts = json.loads(compose(c, 'exec', '-T', 'pg', 'psql', '--tuples-only', '--no-align',
+                                   '--command', query, reason='ENGINE_FAILED'))
+    except ValueError:
+        raise Refusal('ENGINE_FAILED') from None
     if (facts.get('role') != host['engineRole'] or facts.get('schema') != host['engineSchema'] or
             any(facts.get(key) is not False for key in
                 ('rolsuper', 'rolcreatedb', 'rolcreaterole', 'rolbypassrls', 'foreignAccess'))):
@@ -285,7 +288,10 @@ def prepare(c, host_profile):
     engine_credentials(c, folder)
     api_agent_env(c, folder, token)
     private(folder / 'compose.agent.yml', yaml.safe_dump(overlay_document(c, folder, policy)))
-    effective = json.loads(compose(c, 'config', '--format', 'json'))
+    try:
+        effective = json.loads(compose(c, 'config', '--format', 'json'))
+    except ValueError:
+        raise Refusal('AGENT_FAILED') from None
     key = effective.get('services', {}).get('agent', {}).get('environment', {}).get('OPENROUTER_API_KEY')
     if not key:
         raise Refusal('NEEDS_ENV', 2)
