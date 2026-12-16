@@ -14,11 +14,14 @@ from cases import BUDGET_VARIANTS, CASES, check, load
 import installation
 import live
 import bridge
+import proxy_cases
+import host_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SUBJECT = 'ops/server/stend/agent/stend_agent.py'
-ALL_CASES = (*CASES, *bridge.CASES, 'schema-canon')
+ALL_CASES = (*CASES, *bridge.CASES, 'schema-canon', *proxy_cases.CASES,
+             *host_cases.CASES, host_cases.DOC_CASE)
 # defect -> distinguishing conformant input, unaffected honest neighbour,
 # required diagnosis of the *checker*, not the subject's red text.
 STABS = {
@@ -66,6 +69,8 @@ STABS.update({
     'bridge-swallow-needs-env': ('bridge-needs-env', 'bridge-failed', 'BRIDGE_REFUSAL_NOT_PROPAGATED'),
     'bridge-swallow-failed': ('bridge-failed', 'bridge-needs-env', 'BRIDGE_REFUSAL_NOT_PROPAGATED'),
 })
+STABS.update(proxy_cases.STABS)
+STABS.update(host_cases.STABS)
 
 
 def run_cells(path, chosen=None):
@@ -76,7 +81,16 @@ def run_cells(path, chosen=None):
         else:
             folder = Path(tempfile.mkdtemp(prefix='agent257-cell-'))
             try:
-                if name in bridge.CASES:
+                if name in proxy_cases.CASES:
+                    proxy = HERE / 'proxy_reference.py' if path.parent == HERE else path.parent / 'model_proxy.py'
+                    errors = proxy_cases.check(proxy, name, folder)
+                elif name in host_cases.CASES:
+                    errors = host_cases.check(load(path), name, folder)
+                elif name == host_cases.DOC_CASE:
+                    documentation = (host_cases.DAILY_HEADING + host_cases.DAILY_TEXT if path.parent == HERE
+                                     else (path.parents[2] / 'README.md').read_text())
+                    errors = host_cases.check_document(documentation)
+                elif name in bridge.CASES:
                     adapter = HERE / 'bridge_reference.py' if path.parent == HERE else path.parents[1] / 'adapter/stend_adapter.py'
                     errors = bridge.check(adapter, name, folder)
                 elif name == 'schema-canon':
@@ -99,7 +113,21 @@ def stabs():
         return 1
     survivors = 0
     for name, (case, neighbor, diagnosis) in STABS.items():
-        if case in bridge.CASES:
+        if case in proxy_cases.CASES:
+            mutant = Path(tempfile.mkdtemp(prefix='agent257-proxy-mutant-')) / 'model_proxy.py'
+            mutant.write_text((HERE / 'proxy_reference.py').read_text().replace(
+                'DEFECT = None', 'DEFECT = ' + repr(name.removeprefix('proxy-').split(':', 1)[0])))
+            red = proxy_cases.check(mutant, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
+            green = proxy_cases.check(mutant, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        elif case == host_cases.DOC_CASE:
+            red = host_cases.check_document(host_cases.DAILY_HEADING + 'AGENT-HOST исполняет лимит $2 в сутки.\n')
+            green = host_cases.check(load(HERE / 'reference.py'), neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        elif case in host_cases.CASES:
+            module = load(HERE / 'reference.py')
+            module.DEFECT = name.split(':', 1)[0]
+            red = host_cases.check(module, case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')))
+            green = host_cases.check(module, neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')))
+        elif case in bridge.CASES:
             mutant = Path(tempfile.mkdtemp(prefix='agent257-bridge-mutant-')) / 'adapter.py'
             mutant.write_text((HERE / 'bridge_reference.py').read_text().replace(
                 'DEFECT = None', 'DEFECT = ' + repr(name.removeprefix('bridge-'))))
@@ -161,6 +189,11 @@ def main():
         for name in bridge.CASES:
             print('CASE', name, 'BOUNDARY', 'stage/ready')
         print('CASE schema-canon BOUNDARY JSON-Schema-byte-canon')
+        for name in proxy_cases.CASES:
+            print('CASE', name, 'BOUNDARY', 'model-proxy-CLI/HTTP')
+        for name in host_cases.CASES:
+            print('CASE', name, 'BOUNDARY', 'operator-host-prepare')
+        print('CASE', host_cases.DOC_CASE, 'BOUNDARY', 'daily-limit-documentation-canon')
         return 0
     if args.sintaksis:
         return syntax()
