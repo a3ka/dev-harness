@@ -63,14 +63,14 @@ def sheet():
 
 
 def main():
-    if sys.argv[1:] == ['--b4']:
+    if sys.argv[1:2] == ['--b4']:
         from verify_b4 import main as b4_main
-        return b4_main()
+        return b4_main(sys.argv[2:])
     if sys.argv[1:] == ['--sheet']:
         return sheet()
     sdacha = sys.argv[1:] == ['--sdacha']
     if sys.argv[1:] and not sdacha:
-        raise SystemExit('usage: verify.py [--sdacha|--b4]')
+        raise SystemExit('usage: verify.py [--sdacha|--b4 [--before-implementation]]')
     commands = [('sdacha', ['bash', str(ROOT / 'scripts/check_sdacha.sh'), str(ROOT), CONTRACT, '--run'], 0)] if sdacha else COMMANDS
     evidence = HERE / ('evidence-sdacha.txt' if sdacha else 'evidence.txt')
     failures = 0

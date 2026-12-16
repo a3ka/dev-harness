@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Адресная сдача B4 на реализованной базе: старые зелёные, новые красные."""
+"""Приёмка реализованного B4; историческая красная дверь включается явно."""
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -15,7 +16,7 @@ ROOT = HERE.parents[2]
 B = ['bash', str(HERE / 'red_stend_agent_257.sh')]
 NEW = {*proxy_cases.CASES, *host_cases.CASES, host_cases.DOC_CASE}
 COMMANDS = [
-    ('repo-b4-red', [*B, '--repo', '.'], 1),
+    ('repo', [*B, '--repo', '.'], 0),
     ('model', [*B, '--model'], 0),
     ('catalog', [*B, '--catalog'], 0),
     ('syntax', [*B, '--sintaksis'], 0),
@@ -28,22 +29,30 @@ COMMANDS = [
 ]
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--before-implementation', action='store_true',
+                        help='историческая авторская сдача: только новые клетки красные')
+    args = parser.parse_args(argv)
+    commands = list(COMMANDS)
+    if args.before_implementation:
+        commands[0] = ('repo-b4-red', commands[0][1], 1)
     failures = 0
-    evidence = HERE / 'evidence-b4.txt'
+    evidence = HERE / ('evidence-b4.txt' if args.before_implementation else 'evidence-b4-after.txt')
     with evidence.open('w') as stream:
-        for name, command, expected in COMMANDS:
+        for name, command, expected in commands:
             env = dict(os.environ, TMPDIR=tempfile.mkdtemp(prefix='agent257-b4-', dir='/tmp'),
                        PYTHONDONTWRITEBYTECODE='1', VALIDATE_STD_SHELLCHECK=os.environ.get(
                            'VALIDATE_STD_SHELLCHECK', '/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck'))
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1800)
             valid = result.returncode == expected
             rows = [line.split() for line in result.stdout.splitlines()]
-            if name in ('repo-b4-red', 'model'):
+            if name in ('repo', 'repo-b4-red', 'model'):
                 cells = [row for row in rows if row[:1] == ['CELL']]
                 reds = {row[1] for row in cells if row[2] == 'RED'}
                 valid &= len(cells) == len(ALL_CASES) and {row[1] for row in cells} == set(ALL_CASES)
                 valid &= reds == (NEW if name == 'repo-b4-red' else set())
+                valid &= all(row[2] == ('RED' if row[1] in reds else 'GREEN') for row in cells)
                 if name == 'repo-b4-red':
                     valid &= all(row[3:] == ['PROXY_COMPONENT_MISSING'] for row in cells if row[1] in proxy_cases.CASES)
                     valid &= all(row[3:] != ['SUBJECT_LOAD_FAILED'] for row in cells)
