@@ -125,6 +125,9 @@ class ProxyHandler(BaseHTTPRequestHandler):
     server_version = 'STEND-MODEL-PROXY'
     sys_version = ''
     protocol_version = 'HTTP/1.0'
+    # Конечная граница чтения запроса: оборванная передача не оставляет
+    # соединение висеть в потоке переходника.
+    timeout = 120
 
     def version_string(self):
         return self.server_version
