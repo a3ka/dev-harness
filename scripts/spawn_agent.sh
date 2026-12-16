@@ -49,7 +49,8 @@ set -euo pipefail
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES \
-      GIT_COMMON_DIR
+      GIT_COMMON_DIR \
+      GIT_LITERAL_PATHSPECS GIT_GLOB_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_ICASE_PATHSPECS
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -425,7 +426,43 @@ i15_gate() {
         exit 1
       fi
     fi
+    # 258 FAST-TRACK (И9(б)): ПРОИСХОЖДЕНИЕ карточки. Манифест make_task
+    # несёт строку card<путь><mandatory><fast-track:<blob>:<B>:<H>:<ветка>>;
+    # путь, blob, B, H и ветка повторно сверяются с committed tip исходной
+    # ветки, а карточка сама обязана быть быстрой и пройти область. Прежние
+    # frozen-манифесты (без строки card) остаются совместимы: наличие любого
+    # старого TSV само по себе быстрый маршрут НЕ открывает.
+    _ft_spawn_admit "$p" "$mf"
   fi
+}
+
+# Проверка происхождения карточки по манифесту (И9(б)). Пусто в _ft_spawn_head —
+# быстрый маршрут не заявлен (прежний путь); sha — commit, на котором
+# закрепляется ветка спавна. Промах — именованный отказ, ветка и worktree не
+# создаются.
+_ft_spawn_head=""
+_ft_spawn_admit() {  # <NNN> <файл манифеста>
+  local number="$1" manifest="$2" rc=0 out="" py=""
+  if [ ! -r "$SELF_DIR/lib_fast_track.py" ]; then
+    printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2
+    exit 1
+  fi
+  # python3 — из закрытого списка доверенных системных каталогов: подмена
+  # интерпретатора из PATH подделала бы происхождение карточки.
+  for py in /usr/bin /bin /usr/local/bin; do
+    if [ -f "$py/python3" ] && [ -x "$py/python3" ]; then py="$py/python3"; break; fi
+  done
+  case "$py" in /*) : ;; *) printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2; exit 1 ;; esac
+  out="$("$py" -B "$SELF_DIR/lib_fast_track.py" spawn-admit --repo "$ROOT" \
+         --manifest "$manifest" --number "$number" 2>&1)" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    printf 'ОТКАЗ: контракт не заморожен: %s\n' "$number" >&2
+    exit 1
+  fi
+  case "$out" in
+    NO_FAST) _ft_spawn_head="" ;;
+    *) _ft_spawn_head="$out" ;;
+  esac
 }
 
 # Номер артефакта. CLI-вызов next_id — он не экспортирует функцию как библиотеку (только
@@ -684,7 +721,13 @@ fi
 # ветка удаляется (rollback). Если сразу — никаких побочных эффектов. `g` определена выше —
 # до нумерации, чтобы for-each-ref видел существующие ветки wip/* и нумерация шла дальше 001.
 
-if ! g branch "$branch" main >/dev/null 2>&1; then
+# 258 FAST-TRACK: ветка спавна закрепляется на commit карточки (H из
+# манифеста make_task), а не на tip main: карточка и код предмета живут в
+# ветке автора. Прежний путь (frozen-манифест) закрепляется на main, как было.
+_ft_branch_base="main"
+[ -n "$_ft_spawn_head" ] && _ft_branch_base="$_ft_spawn_head"
+
+if ! g branch "$branch" "$_ft_branch_base" >/dev/null 2>&1; then
   printf 'ОТКАЗ: git branch %s отказал\n' "$branch" >&2
   exit 1
 fi

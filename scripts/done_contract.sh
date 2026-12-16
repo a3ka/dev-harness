@@ -22,7 +22,8 @@
 set -uo pipefail
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
-      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES
+      GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES \
+      GIT_LITERAL_PATHSPECS GIT_GLOB_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_ICASE_PATHSPECS
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -570,6 +571,38 @@ head_blob="$(cd "$ROOT" && git rev-parse --verify --quiet "HEAD:$TARGET_REL" || 
 [ -n "$head_blob" ] || die "done: контракт не закоммичен на HEAD: $TARGET_REL на HEAD отсутствует"
 work_blob="$(cd "$ROOT" && git hash-object -- "$TARGET_REL")"
 [ "$work_blob" = "$head_blob" ] || die "done: контракт не закоммичен на HEAD: $TARGET_REL в рабочем дереве отличается от HEAD (блобы $work_blob и $head_blob)"
+
+# ── 258 FAST-TRACK: РАННЯЯ ВЕТКА БЫСТРОГО МАРШРУТА ───────────────────────────
+# Ветка стоит ПОСЛЕ проверки committed/блоба и ДО файлового review: полный путь
+# (обычный/рисковый/legacy) не меняется ни на строчку — он просто не начинается,
+# когда карточка сама объявляет единственную самостоятельную строку
+# «КЛАСС РИСКА: быстрый» в преамбуле committed карточки (И1). Класс берётся из
+# карточки, а не из прозы; слово в цитате/fence/прозе — старый полный путь.
+#
+# Факты быстрого закрытия (И5, И10б) проверяет scripts/lib_fast_track.py:
+# область B..H, один merged PR этого canonicalRemote с тем же HEAD, зелёный
+# штатный check_ci_gate на точном HEAD, независимый APPROVED того же PR/HEAD,
+# изменённый блоб теста и положительное свидетельство исполнения его CI-шага.
+# Тег ставится ПОСЛЕ всех фактов и ровно один: done/contracts/<NNN>/1.
+if [ -r "$SELF_DIR/lib_fast_track.py" ]; then
+  _ft_rc=0
+  _ft_class="$(python3 -B "$SELF_DIR/lib_fast_track.py" classify --repo "$ROOT" --card "$TARGET_REL" 2>&1)" || _ft_rc=$?
+  case "$_ft_rc" in
+    0) : ;;
+    1) die "done: $_ft_class" ;;
+    *) skip "done: $_ft_class" ;;
+  esac
+  if [ "$_ft_class" = "fast" ]; then
+    _ft_done_rc=0
+    _ft_out="$(python3 -B "$SELF_DIR/lib_fast_track.py" "done" --repo "$ROOT" --card "$TARGET_REL" --reason "$REASON" 2>&1)" || _ft_done_rc=$?
+    case "$_ft_done_rc" in
+      0) printf '%s\n' "$_ft_out"; exit 0 ;;
+      1) die "done: $_ft_out" ;;
+      *) skip "done: $_ft_out" ;;
+    esac
+  fi
+  unset _ft_rc _ft_class _ft_done_rc _ft_out
+fi
 # Файлы verdicts/review/contracts-<NNN>-*.md на HEAD; если несколько —
 # свежий по номеру круга (224). Первая строка → trim + case-fold → равенство
 # `accept` (НЕ префикс; «Acceptance criteria met», «accepted» → вне грамматики).
