@@ -8,12 +8,11 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import time
 
 from cases import CELLS, BEFORE_CELLS
 from stabs import LINKS
-from adapter import select_shard, worker_shards
+from adapter import select_shard, worker_shards, temporary_directory, waited_run
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -122,6 +121,34 @@ def partition_regression():
     return 0
 
 
+def run_door(name, command, expected):
+    with temporary_directory('verify259-') as scratch:
+        home = scratch / 'home'
+        home.mkdir()
+        env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
+        env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1', LANG='C.UTF-8',
+                   VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
+        wanted_cells, wanted_stabs = None, None
+        if '--shard' in command:
+            catalog = {'cells': CELLS, 'stabs': LINKS}
+            if name.startswith('suite-258-'):
+                p = waited_run(['bash', RUNNER258, '--catalog'], cwd=ROOT, env=env, text=True)
+                p.check_returncode()
+                catalog, _ = json.JSONDecoder().raw_decode(p.stdout)
+            wanted_cells = set(select_shard(catalog['cells'], command[command.index('--shard') + 1]))
+            if '--with-stabs' in command:
+                wanted_stabs = {n for n, (red, _) in catalog['stabs'].items() if red in wanted_cells}
+        started, load_before = time.monotonic(), os.getloadavg()
+        try:
+            p = waited_run(command, cwd=ROOT, env=env, text=True, timeout=3600)
+            row = dict(name=name, command=command, expected=expected, rc=p.returncode, stdout=p.stdout, stderr=p.stderr)
+        except subprocess.TimeoutExpired as error:
+            row = dict(name=name, command=command, expected=expected, rc=124,
+                       stdout=(error.stdout or b'').decode(errors='replace'), stderr=(error.stderr or b'').decode(errors='replace'))
+        row.update(secs=round(time.monotonic() - started, 3), load_before=load_before, load_after=os.getloadavg())
+        return row, wanted_cells, wanted_stabs
+
+
 def save(rows):
     (HERE / 'evidence.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2) + '\n')
     (HERE / 'evidence.txt').write_text(''.join('\n$ ' + ' '.join(r['command']) + '\n' + r['stdout'] + r['stderr']
@@ -191,29 +218,7 @@ def main():
         commands = [r for r in commands if r[0] in args.door]
     failed = []
     for name, command, expected in commands:
-        scratch = Path(tempfile.mkdtemp(prefix='verify259-', dir='/tmp'))
-        home = scratch / 'home'
-        home.mkdir()
-        env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
-        env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1', LANG='C.UTF-8',
-                   VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
-        wanted_cells, wanted_stabs = None, None
-        if '--shard' in command:
-            catalog = {'cells': CELLS, 'stabs': LINKS}
-            if name.startswith('suite-258-'):
-                p = subprocess.run(['bash', RUNNER258, '--catalog'], cwd=ROOT, env=env, capture_output=True, text=True, check=True)
-                catalog, _ = json.JSONDecoder().raw_decode(p.stdout)
-            wanted_cells = set(select_shard(catalog['cells'], command[command.index('--shard') + 1]))
-            if '--with-stabs' in command:
-                wanted_stabs = {n for n, (red, _) in catalog['stabs'].items() if red in wanted_cells}
-        started, load_before = time.monotonic(), os.getloadavg()
-        try:
-            p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=3600)
-            row = dict(name=name, command=command, expected=expected, rc=p.returncode, stdout=p.stdout, stderr=p.stderr)
-        except subprocess.TimeoutExpired as error:
-            row = dict(name=name, command=command, expected=expected, rc=124,
-                       stdout=(error.stdout or b'').decode(errors='replace'), stderr=(error.stderr or b'').decode(errors='replace'))
-        row.update(secs=round(time.monotonic() - started, 3), load_before=load_before, load_after=os.getloadavg())
+        row, wanted_cells, wanted_stabs = run_door(name, command, expected)
         if name.startswith('repo-'):
             green, red = cell_sets(row['stdout'])
             selected = set(CELLS)

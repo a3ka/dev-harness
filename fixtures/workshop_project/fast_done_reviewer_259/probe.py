@@ -8,13 +8,12 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS
 from stabs import LINKS
 import world
-from adapter import reference, select_shard, run_workers
+from adapter import reference, select_shard, run_workers, waited_run
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -22,7 +21,7 @@ BASE = '884dc49f00527c15e74b4eddf28ef9f6485a4ffa'
 
 
 def call(command, **kw):
-    return subprocess.run(list(map(str, command)), capture_output=True, **kw)
+    return waited_run(list(map(str, command)), **kw)
 
 
 def snapshot(root):
@@ -51,8 +50,12 @@ def full_guard(repo):
 def evaluate(cell, repo=None, mutation=''):
     if cell == 'full-path-unchanged':
         return full_guard(repo)
+    with world.world(cell.split('/')[1]) as w:
+        return evaluate_world(cell, w, repo, mutation)
+
+
+def evaluate_world(cell, w, repo, mutation):
     door, case = cell.split('/')
-    w = world.world(case)
     root, env = w['root'], w['env']
     expected, reason = CELLS[cell]
     if door == 'shell' and case in ('ordinary', 'risky'):

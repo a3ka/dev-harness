@@ -9,17 +9,22 @@ sys.path.insert(0, str(HERE.parent / 'fast_track_258'))
 spec = importlib.util.spec_from_file_location('probe258', HERE.parent / 'fast_track_258/probe.py')
 prior = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prior)
-from adapter import commit_verdict, rehead, text
+from adapter import commit_verdict, rehead, text, contextmanager
 
 CARD = prior.CARD
 TAG = prior.TAG
 VERDICT = '.harness/verdicts/review/contracts-777-impl-v1-vyzov1.md'
 
 
+@contextmanager
 def world(case):
     aliases = {'unmerged': 'done-unmerged', 'ci-red': 'done-ci-red', 'protected': 'done-protected',
                'test-missing': 'done-test-code-only'}
-    w = prior.world(aliases.get(case, 'done-green'), attach_review=False)
+    with prior.world(aliases.get(case, 'done-green'), attach_review=False) as w:
+        yield configure_world(case, w)
+
+
+def configure_world(case, w):
     w['git'] = prior.git
     root, g = w['root'], prior.git
     old = obj = w['head']

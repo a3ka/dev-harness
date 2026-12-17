@@ -3,14 +3,13 @@
 import json
 from pathlib import Path
 import subprocess
-import tempfile
+from adapter import temporary_directory
 
 import context
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix='census259-') as scratch:
-        root = Path(scratch)
+    with temporary_directory('census259-') as root:
 
         def git(*args):
             return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()

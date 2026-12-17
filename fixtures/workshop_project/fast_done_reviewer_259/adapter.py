@@ -1,4 +1,13 @@
 """Единственный переходный адаптер канона 258 → замещаемая нога 259."""
+from contextlib import contextmanager
+import os
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import threading
 import importlib.util
 import json
 from pathlib import Path
@@ -7,6 +16,66 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('reference_review259', HERE / 'review.py')
 reference = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reference)
+
+
+@contextmanager
+def cleanup_on_termination():
+    """SIGTERM разворачивает finally; в потоках обработчик принадлежит main."""
+    enabled = threading.current_thread() is threading.main_thread()
+    def terminate(signum, frame):
+        raise SystemExit(128 + signum)
+    if enabled:
+        previous = signal.signal(signal.SIGTERM, terminate)
+    try:
+        yield
+    finally:
+        if enabled:
+            signal.signal(signal.SIGTERM, previous)
+
+
+def remove_directory(path):
+    """Удаляем только свой каталог; отказ уборки не подменяет исход клетки."""
+    def writable_retry(function, name, error):
+        target = Path(name)
+        target.parent.chmod(target.parent.stat().st_mode | stat.S_IWUSR | stat.S_IXUSR)
+        if not target.is_symlink():
+            target.chmod(target.stat().st_mode | stat.S_IWUSR)
+        function(name)
+    try:
+        shutil.rmtree(path, onerror=writable_retry)
+    except OSError as error:
+        print('WARNING temporary directory cleanup:', path, error, file=sys.stderr)
+
+
+@contextmanager
+def temporary_directory(prefix):
+    with cleanup_on_termination():
+        path = Path(tempfile.mkdtemp(prefix=prefix, dir=os.environ.get('TMPDIR') or '/tmp'))
+        try:
+            yield path
+        finally:
+            remove_directory(path)
+
+
+def waited_run(command, *, timeout=None, **kwargs):
+    """При прерывании дождаться дерева детей до удаления их TMPDIR."""
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          start_new_session=True, **kwargs) as child:
+        try:
+            stdout, stderr = child.communicate(timeout=timeout)
+        except BaseException:
+            if child.poll() is None:
+                try:
+                    os.killpg(child.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                try:
+                    child.communicate(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    child.communicate()
+            raise
+        return subprocess.CompletedProcess(command, child.returncode, stdout, stderr)
 
 
 def select_shard(items, coordinate):
@@ -30,25 +99,22 @@ def worker_shards(coordinate):
 def run_workers(script, arguments):
     """Два процесса с раздельными HOME/TMPDIR; вывод в порядке координат."""
     from concurrent.futures import ThreadPoolExecutor
-    import os
-    import subprocess
-    import sys
-    import tempfile
+    # Обработчик main сохраняется до завершения обоих потоков/детей.
     args = list(arguments)
     jobs = args.index('--jobs')
     args[jobs + 1] = '1'
     shard = args.index('--shard')
     coordinates = worker_shards(args[shard + 1])
     def run(coordinate):
-        scratch = Path(tempfile.mkdtemp(prefix='worker259-', dir='/tmp'))
-        home = scratch / 'home'
-        home.mkdir()
-        env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
-        env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1')
-        child = list(args)
-        child[shard + 1] = coordinate
-        return subprocess.run([sys.executable, '-B', str(script), *child], env=env, capture_output=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
+        with temporary_directory('worker259-') as scratch:
+            home = scratch / 'home'
+            home.mkdir()
+            env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
+            env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1')
+            child = list(args)
+            child[shard + 1] = coordinate
+            return waited_run([sys.executable, '-B', str(script), *child], env=env)
+    with cleanup_on_termination(), ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(run, coordinates))
     for result in results:
         sys.stdout.buffer.write(result.stdout)

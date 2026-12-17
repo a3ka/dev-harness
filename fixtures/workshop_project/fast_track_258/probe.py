@@ -8,7 +8,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 from stabs import LINKS
 import lifecycle
 import test_requirement
@@ -94,7 +93,7 @@ CELLS.update(test_requirement.CELLS)
 
 
 def call(argv, cwd=None, env=None):
-    return subprocess.run(list(map(str, argv)), cwd=cwd, env=env, capture_output=True)
+    return reviewer_259.adapter.waited_run(list(map(str, argv)), cwd=cwd, env=env)
 
 
 def git(root, *args):
@@ -150,9 +149,14 @@ def card(case):
     return ('\r\n' if case == 'done-crlf-card' or case.endswith('-crlf') else '\n').join(lines) + '\n'
 
 
+@reviewer_259.adapter.contextmanager
 def world(case, attach_review=True):
+    with reviewer_259.adapter.temporary_directory('fast258-') as outer:
+        yield build_world(case, attach_review, outer)
+
+
+def build_world(case, attach_review, outer):
     case = case.split('-env-', 1)[0]
-    outer = Path(tempfile.mkdtemp(prefix='fast258-', dir=os.environ.get('TMPDIR') or '/tmp'))
     root = outer / 'repo'
     root.mkdir()
     git(root, 'init', '-q', '-b', 'main')
@@ -345,7 +349,11 @@ def evaluate(case, repo=None, mutation=''):
             missing = [key for key, value in norms.items()
                        if value not in (ROOT / 'contracts/258-fast-track.md').read_text()]
         return not missing, 'NORMS_MISSING' if missing else '', {'rc': int(bool(missing)), 'stdout': '', 'stderr': ''}
-    w = world(case)
+    with world(case) as w:
+        return evaluate_world(case, w, repo, mutation)
+
+
+def evaluate_world(case, w, repo, mutation):
     root, env = w['root'], w['env']
     expected_rc, reason = CELLS[case]
     scope_case = case.startswith('scope-')
