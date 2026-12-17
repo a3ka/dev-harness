@@ -53,7 +53,21 @@ def check(repo, base, head, number, git, refusal, mutation=''):
                 deny('round')
         if not mode and any(re.search(p, name) for p in forms['reserved']):
             deny('round')
-        declared = re.findall(r'(?:^СУД: |; )вызов=([^;\n]+)', text, re.M)
+        # Обязательные поля берутся только из единственной строки СУД, не из прозы.
+        records = re.findall(r'^СУД: ([^\n]*)$', text, re.M)
+        if len(records) != 1:
+            deny('carrier')
+        fields = {}
+        for field in records[0].split(';'):
+            key, separator, value = field.strip().partition('=')
+            if separator:
+                fields.setdefault(key, []).append(value)
+        required = ('роль', 'фаза', 'вызов', 'модель-факт')
+        if any(len(fields.get(key, ())) != 1 or not fields[key][0].strip() for key in required):
+            deny('carrier')
+        if mutation != 'foreign-record-role' and fields['роль'][0] != 'reviewer':
+            deny('carrier')
+        declared = fields['вызов']
         if len(declared) > 1:
             deny('round')
         if declared:
@@ -68,7 +82,7 @@ def check(repo, base, head, number, git, refusal, mutation=''):
                 deny('round')
             if mode == 'plain' and forms['plain_call_from_record']:
                 version = record_call
-        phase = re.findall(r'(?:^СУД: |; )фаза=реализация v([1-9][0-9]*)(?:;| |$)', text, re.M)
+        phase = re.findall(r'^реализация v([1-9][0-9]*)(?: |$)', fields['фаза'][0])
         if len(phase) > 1:
             deny('round')
         if phase:

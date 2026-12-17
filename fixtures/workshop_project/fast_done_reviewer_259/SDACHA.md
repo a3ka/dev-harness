@@ -28,7 +28,7 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 
 ## Каталог и измеренный исход
 
-CELLS 113 STABS 11. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 113 STABS 11`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 113 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 113 FAILURES 72`, ровно 72 новых красных и 41 зелёный контроль. Авторская команда verify.py --b4 --before-implementation вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат.
+CELLS 153 STABS 12. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 153 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 153 FAILURES 102`, ровно 102 новых красных и 51 зелёный контроль. Авторская команда verify.py --b4 вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат. Ниже замеры fix2 сохранены как история прежнего каталога 113/11, не текущие токены.
 
 Перечень всех имён клеток, ожидаемых rc/причин и связей стабов печатает B --catalog; нормативный источник — cases.CASES, раздельные shell/lib клетки и full-path-unchanged. Модель не устанавливается в scripts и не исполняется вместо production в --repo. Независимый счёт — verify.py --counts: AST литерального каталога/связей против фактических множеств GREEN/RED и пойманных стабов.
 
@@ -49,7 +49,7 @@ CELLS 113 STABS 11. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 113 STABS 11`; s
 - К-07 · чисто · вход: публичные done CLI в настоящем Git; модель повторно использует только неизменённые ноги 258, synthetic API не живое свидетельство · - · -
 - К-08 · чисто · вход: stabs.LINKS даёт поимку своего дефекта и честного соседа; запись intermediate registry красит SIDE_EFFECT, не посторонний rc · - · -
 - К-09 · чисто · вход: каждый хвост code/test/card/other/prefix/rename, тип носителя, грамматика решения, round 2/10 и формы r/plain/legacy предъявлены отдельно · - · -
-- К-10 · чисто · вход: before-снимок в памяти, полный контроль файлов/index/HEAD/refs и annotated tag на H, точное множество 72 новых красных на BASE · - · -
+- К-10 · чисто · вход: before-снимок в памяти, полный контроль файлов/index/HEAD/refs и annotated tag на H, точное множество 102 новых красных на BASE · - · -
 - К-11 · чисто · вход: cases.py — литеральные ожидания до субъекта; фактический диск/вывод не определяет ожидаемый результат · - · -
 - К-12 · чисто · вход: Git NUL/plumbing, config/done_forms.json, канонические нормативные замены генерируются, bash validate_std/shellcheck и hygiene 041 · - · -
 - К-13 · чисто · вход: замкнутый whitelist наружного исхода ревью-ноги; только синтетические значения, Git/curl stderr не принимается · - · -
@@ -83,6 +83,8 @@ probe.py: добавлен адаптер committed review после исход
 ## Дельта
 
 - К-01 · канон/инструмент · fixtures/workshop_project/fast_done_reviewer_259/verify.py --partition-regression · 0 · 0
+- К-08 · канон/инструмент · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --case shell/record-role-critic · 0 · 0
+- К-02 · канон/инструмент · bash scripts/check_provodka.sh --grammar . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
 
 ## Замеры fix2 — история до окончательного кандидата
 
@@ -129,3 +131,13 @@ probe.py: добавлен адаптер committed review после исход
 Финальный `bash scripts/pre_critic.sh contracts/259-fast-done-reviewer-verdikt.md`: rc0, secs=423.775, stdout `КРИТИК: дверь зелёная`, AUTHOR_FAILURES []; load average 6.308/7.645/6.685 → 17.660/10.491/7.926. Пройдены precision, spec-ready, Н-39, форма контекста/Существующее, предпосылки, трек, модель угроз, потолки, грамматика проводки, весь сдаточный лист. Предпосылки вывели `PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=3`; проектные source/architecture-ноги не вооружены в станционном вызове. Других красных причин в этой полной цепочке не осталось. Сырые команды и исходы дописаны в evidence, прежние красные не переписаны. Последний коммит после этих проверок содержит только накопленный evidence и это резюме; кодовые файлы не менялись.
 
 Не доказано сверх прежних границ: приёмка реализованного production 259 (он намеренно ещё красен ровно своим BEFORE_CELLS), живой GitHub/CI, смысл независимого reviewer accept, выпуск stable и верхняя граница времени при произвольно большей нагрузке. Production, уставные роли/AGENTS, CI/registry и текст контракта 258 этой правкой не изменялись.
+
+## Исправление по первому вердикту критика — fix3
+
+База исправления e1173ecd96eb35b5e483edb09639ec3628786ceb, ветка wip/259/fix3. Блок К-08 закрыт проверкой обязательных полей непосредственно в единственной committed строке СУД, а не каталогом review или текстом вне записи. Новые негативы отдельно предъявляют critic/adversary в поле роли, отсутствие, пустоту и повтор каждого обязательного поля, отсутствие всей записи. Их честные соседи: штатный reviewer и разрешённые записи N/M, SANKCIJA N, пояснение после вызова, перестановка полей, пояснение модель-факта. Прежние LF/CRLF и формы имён остаются в полном каталоге. Адресный foreign-record-role различим именно на committed чужой роли; его связь и положительный сосед находятся только в stabs.LINKS. Фабрика adapter.text общая для обеих семей и всех положительных миров, поля не исправляются точечно только для empty-reviews.
+
+Блок К-02 закрыт прямым guard=scripts/lib_fast_track.py: действующий --grammar принимает Python-цель (ограничение — один токен, не расширение .sh). Обоснование и ловец названы в ПРОВОДКА-ЭНФОРСМЕНТ; публичный done_contract.sh неизменен. Нормативные role-каналы сохранены. Прямое подключение цели в реестре CI перед done остаётся зоной orchestrator, не скрывается транзитивным вызовом публичной двери.
+
+До правки на этой базе воспроизведено: honest rc0 tag_rc0; foreign_role rc0 tag_rc0; missing_role rc0 tag_rc0. Новая клетка shell/record-role-critic до правки эталона: rc1 проверки, RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0. После правки тот же адресный приём: honest rc0, v1, tag_rc0; foreign_role и missing_role rc1, FAST_TRACK_REVIEW carrier, tag_rc128 (тега нет). Сырой после-исход добавлен в evidence; прежние записи не переписываются.
+
+Процессное наблюдение для main-журнала, без номера А: канальная --grammar проверяет форму одного токена и не доказывает прямое подключение Python-проверки; транзитивный вызов из shell-обвязки не эквивалентен видимому для check_provodka guard. Источник — действующий check_provodka.sh и блок К-02; закрыто прямым полем и явной обязанностью CI-подключения orchestrator до done. Общий журнал main в wip не редактируется.

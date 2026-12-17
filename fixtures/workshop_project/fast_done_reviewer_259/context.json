@@ -14538,6 +14538,86 @@
         0,
         ""
       ],
+      "shell/record-role-critic": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-role-adversary": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-no-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-no-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-no-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-no-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-empty-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-empty-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-empty-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-empty-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-duplicate-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-duplicate-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-duplicate-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-duplicate-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-absent": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/record-ratio": [
+        0,
+        ""
+      ],
+      "shell/record-sanction": [
+        0,
+        ""
+      ],
+      "shell/record-note": [
+        0,
+        ""
+      ],
+      "shell/record-reordered": [
+        0,
+        ""
+      ],
+      "shell/record-model-note": [
+        0,
+        ""
+      ],
       "shell/approved-no-verdict": [
         1,
         "FAST_TRACK_REVIEW"
@@ -14759,6 +14839,86 @@
         ""
       ],
       "lib/crlf": [
+        0,
+        ""
+      ],
+      "lib/record-role-critic": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-role-adversary": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-no-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-no-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-no-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-no-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-empty-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-empty-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-empty-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-empty-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-duplicate-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-duplicate-phase": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-duplicate-call": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-duplicate-model": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-absent": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/record-ratio": [
+        0,
+        ""
+      ],
+      "lib/record-sanction": [
+        0,
+        ""
+      ],
+      "lib/record-note": [
+        0,
+        ""
+      ],
+      "lib/record-reordered": [
+        0,
+        ""
+      ],
+      "lib/record-model-note": [
         0,
         ""
       ],
@@ -15000,6 +15160,10 @@
         "shell/role-adversary",
         "shell/verdict-descendant"
       ],
+      "foreign-record-role": [
+        "shell/record-role-critic",
+        "shell/empty-reviews"
+      ],
       "untracked": [
         "shell/untracked",
         "shell/verdict-descendant"
@@ -15040,6 +15204,21 @@
       "lib/nonancestor",
       "lib/other-number",
       "lib/prose",
+      "lib/record-absent",
+      "lib/record-duplicate-call",
+      "lib/record-duplicate-model",
+      "lib/record-duplicate-phase",
+      "lib/record-duplicate-role",
+      "lib/record-empty-call",
+      "lib/record-empty-model",
+      "lib/record-empty-phase",
+      "lib/record-empty-role",
+      "lib/record-no-call",
+      "lib/record-no-model",
+      "lib/record-no-phase",
+      "lib/record-no-role",
+      "lib/record-role-adversary",
+      "lib/record-role-critic",
       "lib/reviews-5xx",
       "lib/reviews-duplicate",
       "lib/reviews-malformed",
@@ -15076,6 +15255,21 @@
       "shell/nonancestor",
       "shell/other-number",
       "shell/prose",
+      "shell/record-absent",
+      "shell/record-duplicate-call",
+      "shell/record-duplicate-model",
+      "shell/record-duplicate-phase",
+      "shell/record-duplicate-role",
+      "shell/record-empty-call",
+      "shell/record-empty-model",
+      "shell/record-empty-phase",
+      "shell/record-empty-role",
+      "shell/record-no-call",
+      "shell/record-no-model",
+      "shell/record-no-phase",
+      "shell/record-no-role",
+      "shell/record-role-adversary",
+      "shell/record-role-critic",
       "shell/reviews-5xx",
       "shell/reviews-duplicate",
       "shell/reviews-malformed",

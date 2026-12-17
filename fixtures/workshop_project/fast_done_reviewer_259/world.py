@@ -74,6 +74,31 @@ def world(case):
     content = text(obj, 'FAIL' if case in ('fail', 'late-accept') else 'accept')
     if case == 'form-r':
         content = content.replace('фаза=реализация v1;', 'фаза=реализация fast;')
+    # Меняется committed строка в review/, а не имя каталога или Git author.
+    fields = {'role': ('роль', 'reviewer'), 'phase': ('фаза', 'реализация v1'),
+              'call': ('вызов', '1'), 'model': ('модель-факт', 'fixture')}
+    for suffix, (key, value) in fields.items():
+        field = key + '=' + value
+        if case == 'record-no-' + suffix:
+            content = content.replace(field + ('\n' if suffix == 'model' else '; '),
+                                      '\n' if suffix == 'model' else '')
+        if case == 'record-empty-' + suffix:
+            content = content.replace(field, key + '=')
+        if case == 'record-duplicate-' + suffix:
+            content = content.replace(field, field + '; ' + field)
+    if case in ('record-role-critic', 'record-role-adversary'):
+        content = content.replace('роль=reviewer', 'роль=' + case.removeprefix('record-role-'))
+    if case == 'record-absent':
+        content = content.split('СУД: ', 1)[0]
+    call_forms = {'record-ratio': '1/2', 'record-sanction': 'SANKCIJA 1',
+                  'record-note': '1 (перепривязка к потомку заморозки, норма 246)'}
+    if case in call_forms:
+        content = content.replace('вызов=1;', 'вызов=' + call_forms[case] + ';')
+    if case == 'record-model-note':
+        content = content.replace('модель-факт=fixture', 'модель-факт=fixture (models_actual --bind, allowed)')
+    if case == 'record-reordered':
+        lead, record = content.split('СУД: ', 1)
+        content = lead + 'СУД: ' + '; '.join(reversed(record.rstrip('\n').split('; '))) + '\n'
     changes = {'second-line': 'report\naccept', 'prose': 'Review: accept', 'bom': '\ufeffaccept',
                'cr-junk': 'ac\rcept', 'spaces': ' accept ', 'accept-with': 'accept-with-notes'}
     if case in changes:

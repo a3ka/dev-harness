@@ -6,6 +6,7 @@ LINKS = {
     'any-tail': ('shell/tail-code', 'shell/verdict-descendant'),
     'first-accept': ('shell/late-fail', 'shell/verdict-descendant'),
     'any-role': ('shell/role-adversary', 'shell/verdict-descendant'),
+    'foreign-record-role': ('shell/record-role-critic', 'shell/empty-reviews'),
     'untracked': ('shell/untracked', 'shell/verdict-descendant'),
     'self-author': ('shell/self-author', 'shell/verdict-descendant'),
     'require-approved': ('shell/empty-reviews', 'shell/verdict-descendant'),
