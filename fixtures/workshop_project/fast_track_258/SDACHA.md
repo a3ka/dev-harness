@@ -59,6 +59,15 @@ python3 -B fixtures/workshop_project/fast_track_258/verify.py --after после
 `model.py` заменяет только блок approved/blocked общим эталоном 259, `reviewer_259.py` — его тонкий адаптер. Связи `stabs.py` не меняются: `no-review` и `stale-review` мутируют новую committed ногу. `test_requirement.py`/`probe.py` применяют к нормативной сверке только две дословные замены устаревших APPROVED-фраз из adapter259; frozen контракт и norms.json не редактируются, остальные нормы/таблица R-1018 сохраняются. Historical before_review.py/before_fences.py и их Git-снимки не переписываются. source.json пересчитан существующим source(). Результаты модельного/адресного прогона после конверсии — evidence семьи 259, не переписанная история evidence 258.
 
 Мера и остатки новой ноги: ../fast_done_reviewer_259/SDACHA.md. Операционные предпосылки здесь заменены только R-1060 п.1; никакого права изменять остальные frozen-обязательства 258 эта конверсия не даёт.
+
+### fix4 — скрытый класс сохраняет независимую review-предпосылку
+
+На production 259 (база 45f8855850fe3efb2309af56cb516e716439771b) `world()` прикрепляет штатный committed reviewer accept также к `done-fence-*`. Честная скрытая декларация по-прежнему ведёт на полный путь и rc1; мутант, ошибочно открывающий fast, теперь получает rc0 и тег вместо маскирующего rc1 missing review. Обычные/рисковые карточки, включая test-ordinary/test-risky, остаются без review. Ожидания CELLS, связи LINKS и причины отказов не менялись.
+
+Кандидат 983220bf98938d4dc532cc2d8862bce5485afd47: полный `--stabs` rc0, ZHIVYH 0, все строки NAMED_RED True HONEST_NEIGHBOR True CONTROL True; `--model` rc0 CELLS 246 FAILURES 0; `--catalog` rc0 CELLS 246 STABS 90; `--sintaksis` rc0. Независимая production-мутация `class_is_fast → False` в одноразовом клоне красит done-green и done-fence-closed, но сохраняет обычные/рисковые соседи. Сырые команды, rc, stdout/stderr и времена добавлены в evidence семьи 259 с префиксом fix4; прежний evidence 258 не менялся.
+
+source.json не требует обновления: его inputs берутся из закреплённого probe.BASE, а CELLS/LINKS не менялись. Контекст 259 также хеширует исторический BASE, не рабочий probe.py; context.py rc0. Разделённые двери Suite-258-1…4 прошли каждая меньше 300 с; полный неразбитый --stabs занял 341.606 с и не является дверью листа 259.
+
 <!-- BEGIN I9 SUBMISSION -->
 ## Дельта И9
 

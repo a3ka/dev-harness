@@ -177,3 +177,42 @@ check_precision_gate, check_spec_ready, check_threat_model, check_ceilings, chec
 После удаления одноразовых attack/measurement-скриптов на committed кандидате 988a9ac6042b075176dd8cf7cbdacb0fb432f446 исполнен `bash scripts/pre_critic.sh contracts/259-fast-done-reviewer-verdikt.md`: rc0, secs=394.533, stdout `КРИТИК: дверь зелёная`, AUTHOR_FAILURES []; /usr/bin/time real 394.59, load average 0.914/1.684/1.922 → 3.290/2.837/2.359. Полный сдаточный лист прошёл повторно внутри штатного pre_critic, бюджеты не повышались. Последующий коммит несёт только добавленный evidence и это резюме, не меняет кодовый кандидат.
 
 В этой зоне не доказаны и не выдаются за выполненные: будущая production-реализация (сейчас её точный before-каталог красен), прямой CI/registry-вызов нового guard (orchestrator) и две уставные замены owner-канала до done, живой GitHub/CI, подлинность/содержание reviewer, время при нагрузке 4–7. Текущие registry/ci-steps.tsv/hooks/workflows не содержат lib_fast_track.py прямым токеном; запрос подключения передан Main, чужая зона не редактировалась. Блок К-02 исправляет цель поля и явно называет эту необходимую проводку, а не утверждает её выполненной формальной зеленью --grammar.
+
+## fix4 — восстановление различимости скрытого класса 258 на production 259
+
+База 45f8855850fe3efb2309af56cb516e716439771b, ветка wip/259/fix4, кодовый кандидат 983220bf98938d4dc532cc2d8862bce5485afd47. Точный базовый commit уже находился в object DB изолированной копии: выполнен checkout по SHA без fetch/смены origin. Адрес доставки не редактировался. Единственная кодовая правка — review-предпосылка миров `done-fence-*` в probe.py 258; ordinary/risky по-прежнему без review. Контракты, production, CELLS/LINKS, ожидания и причины отказов не менялись.
+
+Диагноз подтверждён кодом: прежний фильтр `model.card_class(...) or done-quoted-class` исключал скрытые fence-декларации; production-мутанты открывали fast, но упирались в отсутствующий committed review и сохраняли ожидаемый клеткой rc1. Теперь используется тот же attach258, который создаёт настоящий reviewer-коммит с verdict-only хвостом и обновляет H API до субъекта. Все ранее неразличимые мутации дают RC/TAG_BEFORE_DENIAL/REFS_CHANGED, а их честные соседи и контроли остаются зелёными.
+
+Перед каждой командой создавался свежий системный TMPDIR, PYTHONDONTWRITEBYTECODE=1; shellcheck задан по pinned пути из задания. Полные сырые команды/rc/stdout/stderr — добавленные записи fix4:* в evidence.json/evidence.txt.
+
+| Команда | rc | с | Наблюдение |
+|---|---:|---:|---|
+| 258 --stabs | 0 | 341.606 | ZHIVYH 0; каждая строка NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| 258 --model | 0 | 126.675 | CELLS 246 FAILURES 0 |
+| 258 --catalog | 0 | 0.122 | CELLS 246 STABS 90 |
+| 258 --sintaksis | 0 | 0.201 | без ошибок |
+| 259 --repo . | 0 | 183.913 | CELLS 153 FAILURES 0 |
+| 259 --model | 0 | 155.716 | CELLS 153 FAILURES 0 |
+| 259 --stabs | 0 | 34.387 | ZHIVYH 0; каждая строка NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| 259 --catalog | 0 | 0.119 | CELLS 153 STABS 12 |
+| 259 --installation | 0 | 0.111 | HISTORICAL_BASE RC 0 |
+| 259 --sintaksis | 0 | 0.193 | без ошибок |
+| context.py | 0 | 2.857 | FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12 |
+| hygiene.sh | 0 | 4.420 | 4/4 классов |
+| production-мутация класса в одноразовой копии | 0 | 10.839 | позитивы красны, обычные/рисковые соседи зелены |
+| verify.py --door suite-258-1 | 0 | 63.697 | AUTHOR_FAILURES [] |
+| verify.py --door suite-258-2 | 0 | 54.214 | AUTHOR_FAILURES [] |
+| verify.py --door suite-258-3 | 0 | 91.673 | AUTHOR_FAILURES [] |
+| verify.py --door suite-258-4 | 0 | 62.248 | AUTHOR_FAILURES [] |
+| verify.py --partitions | 0 | 0.152 | сохранены 246/90 и 153/12 |
+
+Анти-подгонка: в одноразовом настоящем Git-клоне production-функция class_is_fast заменена на return False. На исходном production done-green и done-fence-closed дают честный rc0; на мутанте обе клетки краснеют с RC/TAG_EFFECT/REVIEW_NOT_QUERIED/CI_NOT_QUERIED и SUBJECT_RC 1. done-ordinary/done-risky/done-test-ordinary/done-test-risky остаются зелёными; отдельный ls-tree их миров подтверждает отсутствие reviewer. Одноразовый скрипт удалён до сдачи.
+
+Проверяемые источники не меняют хешей: source.json 258 содержит inputs из probe.BASE и неизменённые CELLS/LINKS; context.py 259 берёт probe.py из закреплённого исторического BASE. Обновлять historical census под рабочую правку не требуется. Штатные четыре затронутые двери уложились в 300 с без повышения ENV; максимум внешнего recorder 91.673 с. Полный --stabs 258 дольше 300 с, но в листе 259 он уже разбит на четыре двери; сам лист целиком в fix4 не запускался.
+
+Ошибка одноразового измерителя не скрыта: первый запуск verify.py --door suite-258-1 вернул rc1 после успешного тела батареи из-за отсутствующих load_before/load_after в новых записях fix4. Добавлены только эти поля со значением null там, где нагрузка не снималась; прежние записи/исходы не переписаны. После исправления измерителя штатные двери прошли rc0. Этот rc1 остаётся в evidence; он не является отказом production или основанием менять батарею.
+
+Процессное наблюдение для main-журнала, без номера А: конверсия общей ревью-ноги, прикрепляющая accept только к честно распознанному fast-классу, уничтожает различимость мутаций самого распознавания. Источник — фильтр world() и production-мутации; цена — потеря адресной поимки скрытого класса. Класс конструкции; закрыто независимой committed review-предпосылкой скрытых fence-миров и живыми соседями без изменения оракула. Общий журнал main в wip не редактируется.
+
+Не доказано в fix4: полный check_sdacha/pre_critic/check_provodka на финальном кандидате, реальный GitHub/CI, подлинность/содержание независимого суда, бюджет полного листа при произвольной нагрузке. Финальную общую проводку и суды выполняет orchestrator. Предмет этой правки не расширен.
