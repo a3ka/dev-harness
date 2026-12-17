@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# НЕ БАРЬЕР: общий модуль FAST-TRACK 258 (контракт 258, И1–И5, И9, И10) — соседний
+# НЕ БАРЬЕР: общий модуль FAST-TRACK 258 (контракт 258, И1–И5, И9, И10;
+# ревью-нога И5 замещена контрактом 259, И1–И8) — соседний
 # модуль scripts/check_fast_track_scope.sh (пин по расположению, НЕ PATH) и общий
 # код трёх штатных дверей (done_contract.sh, make_task.sh, spawn_agent.sh,
 # zamok_predmeta.sh); дверью CI не является и персональной фикстуры не требует —
@@ -24,7 +25,9 @@
     плюс уставные пути; NUL-разбор `git diff -z`, rename как delete+add;
     git-вызовы идут без переменных GIT_* окружения — ENV не политика;
   * факты закрытия (И5): один merged PR этого canonicalRemote, зелёный CI
-    на точном HEAD, независимый APPROVED того же PR/HEAD, аннотированный тег;
+    на точном HEAD, закоммиченный accept независимого reviewer на том же
+    HEAD (259), аннотированный тег; GitHub reviews — только отрицательный
+    сигнал, APPROVED сам по себе быстрый маршрут не открывает;
   * нога R-1018 (И10б): добавленный/изменённый блоб теста из committed поля
     ТЕСТ и положительное свидетельство исполнения CI-шага на том же HEAD.
 
@@ -807,6 +810,265 @@ def execution_witness(workflow_path, workflow_name, active, allowed, head, prefi
     return False
 
 
+# ── Ревью-нога 259 (И2–И6): закоммиченный accept независимого reviewer ──────
+# Факт закрытия — не GitHub APPROVED, а ЗАКОММИЧЕННЫЙ вердикт независимого
+# reviewer: regular blob на фиксированном H в workflowPaths.verdicts/review,
+# байты которого равны рабочему файлу. GitHub reviews остаются только
+# отрицательным сигналом: APPROVED сам по себе быстрый маршрут не открывает,
+# актуальный CHANGES_REQUESTED — закрывает (И6).
+REVIEW_FIELDS = ('роль', 'фаза', 'вызов', 'модель-факт')
+REVIEW_ROLE = 'reviewer'
+REVIEW_STATES = ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED', 'COMMENTED', 'PENDING')
+REVIEW_DECISION = 'accept'
+
+
+def profile_verdicts_dir(profile):
+    """Относительный каталог workflowPaths.verdicts committed-профиля.
+
+    Ключа нет — дефолт 'verdicts'; явное значение, которое не строка, —
+    неопределённость, а не молчаливый дефолт.
+    """
+    paths = profile.get('workflowPaths')
+    if not isinstance(paths, dict) or 'verdicts' not in paths:
+        return 'verdicts'
+    value = paths['verdicts']
+    if isinstance(value, dict):
+        value = value.get('value')
+    if not isinstance(value, str):
+        return ''
+    return value.rstrip('/')
+
+
+def verdicts_directory(profile):
+    """Каталог носителей вердиктов: относительный, без '.'/'..' (И2)."""
+    directory = profile_verdicts_dir(profile)
+    if (not directory or directory.startswith('/')
+            or any(part in ('', '.', '..') for part in directory.split('/'))):
+        raise Refusal(2, 'NOT_DETERMINED: verdicts')
+    return directory
+
+
+def forms_config():
+    """Грамматика имён носителей: committed config/done_forms.json установки.
+
+    Источник — репозиторий УСТАНОВКИ (корень scripts/), а не корень проверяемого
+    продукта: новая форма имени носителя — изменение конфига, не правка кода.
+    """
+    process = subprocess.run(['git', '-C', str(SELF_DIR), 'rev-parse', '--show-toplevel'],
+                              env=git_env(), capture_output=True)
+    if process.returncode:
+        raise Refusal(2, 'NOT_DETERMINED: verdicts')
+    top = process.stdout.decode('utf-8', 'replace').strip()
+    try:
+        data = document(git_out(top, 'show', 'HEAD:config/done_forms.json'))
+    except (Refusal, ValueError, UnicodeDecodeError):
+        raise Refusal(2, 'NOT_DETERMINED: verdicts')
+    if not isinstance(data, dict) or not isinstance(data.get('verdicts'), list):
+        raise Refusal(2, 'NOT_DETERMINED: verdicts')
+    for form in data['verdicts']:
+        if (not isinstance(form, dict) or not isinstance(form.get('pattern'), str)
+                or not isinstance(form.get('mode'), str)):
+            raise Refusal(2, 'NOT_DETERMINED: verdicts')
+    return data
+
+
+def record_fields(text):
+    """Поля единственной строки СУД: по одному непустому обязательному полю.
+
+    Обязательные поля берутся из самой записи, а не из каталога носителей и не
+    из прозы вне неё; роль строго 'reviewer' — подмена роли именем каталога
+    недопустима (И3).
+    """
+    records = re.findall(r'^СУД: ([^\n]*)$', text, re.M)
+    if len(records) != 1:
+        raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+    fields = {}
+    for field in records[0].split(';'):
+        key, separator, value = field.strip().partition('=')
+        if separator:
+            fields.setdefault(key, []).append(value)
+    for key in REVIEW_FIELDS:
+        values = fields.get(key, ())
+        if len(values) != 1 or not values[0].strip():
+            raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+    if fields['роль'][0] != REVIEW_ROLE:
+        raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+    return fields
+
+
+def carrier_coordinate(path, text, forms):
+    """Координата круга носителя: имя (config/done_forms.json) плюс строка СУД.
+
+    Числовая пара (поколение, вызов) — единственный порядок носителей (И2):
+    ни mtime, ни лексикографический порядок, ни ancestry не решают, кто свежее.
+    """
+    name = Path(path).name
+    version, call, mode = 1, 0, ''
+    for form in forms['verdicts']:
+        match = re.search(form['pattern'], name)
+        if match:
+            version_group = form.get('version_group', 0)
+            number_group = form.get('number_group', 0)
+            try:
+                version = int(match.group(version_group)) if version_group else int(form.get('default_version', 1))
+                call = int(match.group(number_group)) if number_group else 0
+            except (IndexError, ValueError):
+                raise Refusal(1, 'FAST_TRACK_REVIEW round')
+            mode = form['mode']
+            break
+        if form.get('reject_on_miss') and re.search(form['reject_on_miss'], name):
+            raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    if not mode and any(re.search(pattern, name) for pattern in forms.get('reserved', ())):
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    fields = record_fields(text)
+    declared = fields['вызов']
+    if len(declared) > 1:
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    record_call = 0
+    if declared:
+        token = declared[0].removeprefix('SANKCIJA ').split(' ')[0]
+        match = re.fullmatch(r'([1-9][0-9]*)(?:/[1-9][0-9]*)?', token)
+        if not match:
+            raise Refusal(1, 'FAST_TRACK_REVIEW round')
+        record_call = int(match[1])
+        if mode == 'explicit' and call != record_call:
+            raise Refusal(1, 'FAST_TRACK_REVIEW round')
+        if mode == 'legacy' and version != record_call:
+            raise Refusal(1, 'FAST_TRACK_REVIEW round')
+        if mode == 'plain' and forms.get('plain_call_from_record'):
+            version = record_call
+    phase = re.findall(r'^реализация v([1-9][0-9]*)(?: |$)', fields['фаза'][0])
+    if len(phase) > 1:
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    if phase:
+        if not declared or (mode == 'explicit' and version != int(phase[0])):
+            raise Refusal(1, 'FAST_TRACK_REVIEW round')
+        version, call = int(phase[0]), record_call
+    return (version, call), mode
+
+
+def verdict_carriers(repo, head, number, directory, forms):
+    """Носители вердикта предмета на H: (координата, путь, текст, режим формы).
+
+    Только regular blob, только прямо в review/ и только имя своего предмета;
+    рабочий файл обязан быть тем же байтом, что committed blob (И2).
+    """
+    prefix = directory + '/review/contracts-' + number + '-'
+    # Полный список дерева, а не pathspec: magic ':(...)' зависит от
+    # GIT_LITERAL_PATHSPECS/GIT_GLOB_PATHSPECS, а ENV не политика (И3) — отбор
+    # носителя делает префикс, а не режим разбора pathspec.
+    listing = git_out(repo, 'ls-tree', '-r', '-z', head)
+    carriers = []
+    for entry in listing.split(b'\0'):
+        if not entry or b'\t' not in entry:
+            continue
+        meta, raw_path = entry.split(b'\t', 1)
+        path = raw_path.decode('utf-8', 'replace')
+        if not path.startswith(prefix) or '/' in path[len(prefix):] or not path.endswith('.md'):
+            continue
+        if meta.split()[:2] not in ([b'100644', b'blob'], [b'100755', b'blob']):
+            raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+        blob = git_out(repo, 'show', head + ':' + path)
+        work = Path(repo) / path
+        if work.is_symlink() or not work.is_file():
+            raise Refusal(1, 'FAST_TRACK_REVIEW dirty')
+        try:
+            same = work.read_bytes() == blob
+        except OSError:
+            raise Refusal(2, 'NOT_DETERMINED: verdict')
+        if not same:
+            raise Refusal(1, 'FAST_TRACK_REVIEW dirty')
+        text = blob.decode('utf-8', 'replace').replace('\r\n', '\n')
+        coordinate, mode = carrier_coordinate(path, text, forms)
+        carriers.append((coordinate, path, text, mode))
+    return carriers
+
+
+def reviewer_accept(repo, base, head, number, directory, forms):
+    """Committed accept независимого reviewer, связанный с тем же H (И2–И5).
+
+    OBJECT разрешается в локальный commit не старше H; итоговая дельта OBJECT..H
+    обязана лежать целиком в workflowPaths.verdicts (граница каталога — '/',
+    не сходный префикс): оба конца rename/delete участвуют.
+    """
+    carriers = verdict_carriers(repo, head, number, directory, forms)
+    if not carriers:
+        raise Refusal(1, 'FAST_TRACK_REVIEW missing')
+    coordinates = [carrier[0] for carrier in carriers]
+    if len(set(coordinates)) != len(coordinates):
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    if len(carriers) > 1 and any(not carrier[3] for carrier in carriers):
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    _, path, text, _ = sorted(carriers, reverse=True)[0]
+    if text.split('\n')[0] != REVIEW_DECISION:
+        raise Refusal(1, 'FAST_TRACK_REVIEW decision')
+    objects = re.findall(r'^OBJECT=([0-9a-f]{40})$', text, re.M)
+    if len(objects) != 1:
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    obj = objects[0]
+    # Нечитаемый объект — неопределённость; не-предок H — определённый отказ.
+    git_out(repo, 'cat-file', '-e', obj + '^{commit}')
+    if obj not in git_out(repo, 'rev-list', head).decode('utf-8', 'replace').splitlines():
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
+                      '--name-only', '-z', obj, head).split(b'\0')
+    if any(not raw.decode('utf-8', 'replace').startswith(directory + '/') for raw in changed if raw):
+        raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+    commit = git_out(repo, 'log', '-1', '--format=%H', head, '--', path).decode('utf-8', 'replace').strip()
+    if not commit:
+        raise Refusal(2, 'NOT_DETERMINED: verdict')
+    if git_out(repo, 'show', '-s', '--format=%an', commit).decode('utf-8', 'replace').strip() != REVIEW_ROLE:
+        raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+    # Автор кода не может быть автором засчитываемого вердикта (И5).
+    for item in git_out(repo, 'rev-list', base + '..' + head).decode('utf-8', 'replace').splitlines():
+        touched = git_out(repo, 'diff-tree', '--root', '-m', '--no-commit-id', '--no-renames',
+                          '--name-only', '-r', '-z', item).split(b'\0')
+        if any(not raw.decode('utf-8', 'replace').startswith(directory + '/') for raw in touched if raw):
+            if git_out(repo, 'show', '-s', '--format=%an', item).decode('utf-8', 'replace').strip() == REVIEW_ROLE:
+                raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+
+
+def github_reviews_signal(prefix, number):
+    """GitHub reviews — только отрицательный сигнал (И6).
+
+    Недоступный endpoint и пустой список accept не запрещают; неполный или
+    невалидный ответ — неопределённость (rc2), а не разрешение. Решающее
+    состояние — последнее решающее состояние каждого login по уникальному
+    целочисленному id; COMMENTED/PENDING решающее состояние не меняют,
+    DISMISSED снимает прежнее.
+    """
+    argv = ['curl', '-fsS', '--max-time', '20', '-H', 'Accept: application/vnd.github+json']
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    if token:
+        argv += ['-H', 'Authorization: Bearer ' + token]
+    argv.append(prefix + '/pulls/' + str(number) + '/reviews?per_page=100')
+    process = subprocess.run(argv, capture_output=True)
+    if process.returncode:
+        return
+    try:
+        rows = document(process.stdout)
+    except (ValueError, UnicodeDecodeError):
+        raise Refusal(2, 'NOT_DETERMINED: reviews')
+    if not isinstance(rows, list) or len(rows) >= 100:
+        raise Refusal(2, 'NOT_DETERMINED: reviews')
+    latest, ids = {}, set()
+    try:
+        for row in sorted(rows, key=lambda item: item['id']):
+            if (type(row['id']) is not int or row['id'] in ids
+                    or row['state'] not in REVIEW_STATES):
+                raise ValueError()
+            ids.add(row['id'])
+            user = row['user']['login']
+            if not isinstance(user, str) or not user:
+                raise ValueError()
+            if row['state'] not in ('COMMENTED', 'PENDING'):
+                latest[user] = row['state']
+    except (KeyError, TypeError, ValueError):
+        raise Refusal(2, 'NOT_DETERMINED: reviews')
+    if 'CHANGES_REQUESTED' in latest.values():
+        raise Refusal(1, 'FAST_TRACK_REVIEW changes')
+
+
 # ── Закрытие по быстрому маршруту (И5) ──────────────────────────────────────
 def fast_done(repo, card_rel, reason):
     """Полный быстрый done: факты ДО единственного тега."""
@@ -879,30 +1141,9 @@ def fast_done(repo, card_rel, reason):
     if (not isinstance(checks, dict) or not checks.get('check_runs')
             or any(row.get('head_sha') != head for row in checks['check_runs'])):
         raise Refusal(1, 'FAST_TRACK_CI')
-    reviews = api(prefix + '/pulls/' + str(pull['number']) + '/reviews?per_page=100')
-    try:
-        if not isinstance(reviews, list) or len(reviews) >= 100:
-            raise Refusal(2, 'NOT_DETERMINED: reviews')
-        if len({x['id'] for x in reviews}) != len(reviews):
-            raise ValueError('duplicate review')
-        latest = {}
-        for row in sorted(reviews, key=lambda x: x['id']):
-            if (type(row['id']) is not int
-                    or row['state'] not in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED',
-                                            'COMMENTED', 'PENDING')):
-                raise ValueError('invalid review')
-            if row['state'] not in ('COMMENTED', 'PENDING'):
-                latest[row['user']['login']] = row
-        author = pull['user']['login']
-        approved = any(x['state'] == 'APPROVED' and x['commit_id'] == head and user != author
-                        for user, x in latest.items())
-        blocked = any(x['state'] == 'CHANGES_REQUESTED' for x in latest.values())
-        if not approved or blocked:
-            raise Refusal(1, 'FAST_TRACK_REVIEW')
-    except Refusal:
-        raise
-    except (KeyError, TypeError, ValueError):
-        raise Refusal(1, 'FAST_TRACK_REVIEW')
+    reviewer_accept(repo, base, head, number.group(1),
+                    verdicts_directory(profile), forms_config())
+    github_reviews_signal(prefix, pull['number'])
     created = subprocess.run(
         ['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
          'tag', '-a', tag, '-m', reason, head], cwd=str(repo), env=git_env(),
