@@ -30677,3 +30677,2105 @@ OWNED_BEFORE 0 OWNED_AFTER 0 NEW 0
 GLOBAL_BEFORE 15 GLOBAL_AFTER 15 NEW 0
 
 RC=0 EXPECTED=0 secs=0.028
+
+$ repro
+duplicate-malformed-object shell rc= 0 stdout= 'v1\n' stderr= '' tag= 'tag'
+duplicate-malformed-object lib rc= 0 stdout= 'v1\n' stderr= '' tag= 'tag'
+
+RC=0 EXPECTED=0 secs=2.703 load_before=(4.79248046875, 6.59423828125, 8.00634765625) load_after=(4.9697265625, 6.60107421875, 8.00048828125)
+
+$ proof
+DISPOSABLE_HONEST lib/crlf True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_HONEST lib/duplicate-object True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-crlf True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-empty True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-invalid True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-other True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-prose True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-space True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/empty-reviews True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_HONEST shell/crlf False RC,OUTPUT,TAG_EFFECT,REFS_CHANGED {'rc': 1, 'stdout': '', 'stderr': 'done: DONE_FORMS_CONFIG\n'}
+
+RC=1 EXPECTED=0 secs=10.758 load_before=(5.13232421875, 6.60791015625, 7.99462890625) load_after=(6.49609375, 6.85205078125, 8.0595703125)
+
+$ proof
+DISPOSABLE_HONEST lib/crlf True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_HONEST lib/duplicate-object True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-crlf True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-empty True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-invalid True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-other True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-prose True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/duplicate-object-space True  {'rc': 1, 'stdout': '', 'stderr': 'FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST lib/empty-reviews True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_HONEST shell/crlf True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_HONEST shell/duplicate-object True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-crlf True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-empty True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-invalid True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-other True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-prose True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/duplicate-object-space True  {'rc': 1, 'stdout': '', 'stderr': 'done: FAST_TRACK_REVIEW object\n'}
+DISPOSABLE_HONEST shell/empty-reviews True  {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_ROLLBACK shell/duplicate-object-invalid NAMED_RED True HONEST_NEIGHBOR True CONTROL True SUBJECT {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+DISPOSABLE_ROLLBACK lib/duplicate-object-invalid NAMED_RED True HONEST_NEIGHBOR True CONTROL True SUBJECT {'rc': 0, 'stdout': 'v1\n', 'stderr': ''}
+
+RC=0 EXPECTED=0 secs=35.244 load_before=(8.06396484375, 7.2548828125, 8.1298828125) load_after=(8.90625, 7.5712890625, 8.20361328125)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --stabs
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+STAB regex-object-count NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+
+RC=0 EXPECTED=0 secs=43.024 load_before=(9.13818359375, 8.12451171875, 8.35009765625) load_after=(8.19677734375, 8.0, 8.29736328125)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 165 FAILURES 0
+
+RC=0 EXPECTED=0 secs=144.291 load_before=(7.4013671875, 7.83544921875, 8.23828125) load_after=(4.54150390625, 6.638671875, 7.74169921875)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --catalog
+{
+  "cells": {
+    "shell/empty-reviews": [
+      0,
+      ""
+    ],
+    "shell/verdict-descendant": [
+      0,
+      ""
+    ],
+    "shell/verdict-tail-two": [
+      0,
+      ""
+    ],
+    "shell/crlf": [
+      0,
+      ""
+    ],
+    "shell/record-role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-absent": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-ratio": [
+      0,
+      ""
+    ],
+    "shell/record-sanction": [
+      0,
+      ""
+    ],
+    "shell/record-note": [
+      0,
+      ""
+    ],
+    "shell/record-reordered": [
+      0,
+      ""
+    ],
+    "shell/record-model-note": [
+      0,
+      ""
+    ],
+    "shell/approved-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/late-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/late-accept": [
+      0,
+      ""
+    ],
+    "shell/round-ten-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/conflict-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/other-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/nonancestor": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/unknown-object": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/no-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-invalid": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-empty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-space": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-crlf": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-code": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-test": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-card": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-prefix": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-rename": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/dirty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/untracked": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/work-symlink": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/blob-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/second-line": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/bom": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/cr-junk": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/spaces": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/accept-with": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/self-author": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/dismissed": [
+      0,
+      ""
+    ],
+    "shell/comment-after-changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/reviews-5xx": [
+      0,
+      ""
+    ],
+    "shell/reviews-malformed": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/reviews-duplicate": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "shell/ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "shell/protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "shell/test-missing": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "shell/future-tags": [
+      0,
+      ""
+    ],
+    "shell/root-layout": [
+      0,
+      ""
+    ],
+    "shell/form-r": [
+      0,
+      ""
+    ],
+    "shell/form-plain": [
+      0,
+      ""
+    ],
+    "shell/form-numbered": [
+      0,
+      ""
+    ],
+    "shell/form-legacy": [
+      0,
+      ""
+    ],
+    "shell/form-single": [
+      0,
+      ""
+    ],
+    "shell/ordinary": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "shell/risky": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "lib/empty-reviews": [
+      0,
+      ""
+    ],
+    "lib/verdict-descendant": [
+      0,
+      ""
+    ],
+    "lib/verdict-tail-two": [
+      0,
+      ""
+    ],
+    "lib/crlf": [
+      0,
+      ""
+    ],
+    "lib/record-role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-absent": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-ratio": [
+      0,
+      ""
+    ],
+    "lib/record-sanction": [
+      0,
+      ""
+    ],
+    "lib/record-note": [
+      0,
+      ""
+    ],
+    "lib/record-reordered": [
+      0,
+      ""
+    ],
+    "lib/record-model-note": [
+      0,
+      ""
+    ],
+    "lib/approved-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/late-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/late-accept": [
+      0,
+      ""
+    ],
+    "lib/round-ten-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/conflict-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/other-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/nonancestor": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/unknown-object": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/no-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-invalid": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-empty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-space": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-crlf": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-code": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-test": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-card": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-prefix": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-rename": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/dirty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/untracked": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/work-symlink": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/blob-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/second-line": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/bom": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/cr-junk": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/spaces": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/accept-with": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/self-author": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/dismissed": [
+      0,
+      ""
+    ],
+    "lib/comment-after-changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/reviews-5xx": [
+      0,
+      ""
+    ],
+    "lib/reviews-malformed": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/reviews-duplicate": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "lib/ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "lib/protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "lib/test-missing": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "lib/future-tags": [
+      0,
+      ""
+    ],
+    "lib/root-layout": [
+      0,
+      ""
+    ],
+    "lib/form-r": [
+      0,
+      ""
+    ],
+    "lib/form-plain": [
+      0,
+      ""
+    ],
+    "lib/form-numbered": [
+      0,
+      ""
+    ],
+    "lib/form-legacy": [
+      0,
+      ""
+    ],
+    "lib/form-single": [
+      0,
+      ""
+    ],
+    "lib/ordinary": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "lib/risky": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "full-path-unchanged": [
+      0,
+      ""
+    ]
+  },
+  "stabs": {
+    "exists-only": [
+      "shell/fail",
+      "shell/verdict-descendant"
+    ],
+    "no-object": [
+      "shell/nonancestor",
+      "shell/verdict-descendant"
+    ],
+    "equal-only": [
+      "shell/verdict-descendant",
+      "shell/approved-no-verdict"
+    ],
+    "any-tail": [
+      "shell/tail-code",
+      "shell/verdict-descendant"
+    ],
+    "first-accept": [
+      "shell/late-fail",
+      "shell/verdict-descendant"
+    ],
+    "any-role": [
+      "shell/role-adversary",
+      "shell/verdict-descendant"
+    ],
+    "foreign-record-role": [
+      "shell/record-role-critic",
+      "shell/empty-reviews"
+    ],
+    "untracked": [
+      "shell/untracked",
+      "shell/verdict-descendant"
+    ],
+    "self-author": [
+      "shell/self-author",
+      "shell/verdict-descendant"
+    ],
+    "require-approved": [
+      "shell/empty-reviews",
+      "shell/verdict-descendant"
+    ],
+    "swallow-unknown": [
+      "shell/unknown-object",
+      "shell/verdict-descendant"
+    ],
+    "writes-register": [
+      "shell/verdict-descendant",
+      "shell/fail"
+    ],
+    "regex-object-count": [
+      "shell/duplicate-object-invalid",
+      "shell/empty-reviews"
+    ]
+  },
+  "before_red": [
+    "lib/duplicate-object-empty",
+    "lib/duplicate-object-invalid",
+    "lib/duplicate-object-prose",
+    "lib/duplicate-object-space",
+    "shell/duplicate-object-empty",
+    "shell/duplicate-object-invalid",
+    "shell/duplicate-object-prose",
+    "shell/duplicate-object-space"
+  ],
+  "honest_neighbors": {
+    "shell/duplicate-object": "shell/empty-reviews",
+    "shell/duplicate-object-invalid": "shell/empty-reviews",
+    "shell/duplicate-object-other": "shell/empty-reviews",
+    "shell/duplicate-object-empty": "shell/empty-reviews",
+    "shell/duplicate-object-prose": "shell/empty-reviews",
+    "shell/duplicate-object-space": "shell/empty-reviews",
+    "shell/duplicate-object-crlf": "shell/crlf",
+    "lib/duplicate-object": "lib/empty-reviews",
+    "lib/duplicate-object-invalid": "lib/empty-reviews",
+    "lib/duplicate-object-other": "lib/empty-reviews",
+    "lib/duplicate-object-empty": "lib/empty-reviews",
+    "lib/duplicate-object-prose": "lib/empty-reviews",
+    "lib/duplicate-object-space": "lib/empty-reviews",
+    "lib/duplicate-object-crlf": "lib/crlf"
+  }
+}
+CELLS 165 STABS 13
+
+RC=0 EXPECTED=0 secs=0.157 load_before=(5.76708984375, 6.34619140625, 7.5244140625) load_after=(5.76708984375, 6.34619140625, 7.5244140625)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --sintaksis
+
+RC=0 EXPECTED=0 secs=0.297 load_before=(5.76708984375, 6.34619140625, 7.5244140625) load_after=(5.76708984375, 6.34619140625, 7.5244140625)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --installation
+HISTORICAL_BASE 884dc49f00527c15e74b4eddf28ef9f6485a4ffa RC 0
+
+RC=0 EXPECTED=0 secs=0.168 load_before=(5.76708984375, 6.34619140625, 7.5244140625) load_after=(5.76708984375, 6.34619140625, 7.5244140625)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo .
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 165 FAILURES 8
+
+RC=1 EXPECTED=1 secs=194.328 load_before=(4.40869140625, 6.42822265625, 7.64111328125) load_after=(7.4033203125, 6.6025390625, 7.45849609375)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/hygiene.sh
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_done_reviewer_259: класс delimiter-collision      — закрыт (rc 0)
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_done_reviewer_259: класс regex-injection          — закрыт (rc 0)
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_done_reviewer_259: класс silent-drop              — закрыт (rc 0)
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELLS 1 FAILURES 0
+БАТАРЕЯ fast_done_reviewer_259: класс self-application-green   — закрыт (rc 0)
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELLS 1 FAILURES 0
+HYGIENE_DIRS BEFORE 0 AFTER 0 NEW 0
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELLS 2 FAILURES 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELLS 1 FAILURES 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+HYGIENE_DIRS BEFORE 0 AFTER 0 NEW 0
+HYGIENE_DIRS BEFORE 0 AFTER 0 NEW 0
+БАТАРЕЯ fast_done_reviewer_259: класс temporary-cleanup        — закрыт (rc 0)
+БАТАРЕЯ fast_done_reviewer_259: итог 5/5 классов закрыто
+
+RC=0 EXPECTED=0 secs=7.9 load_before=(7.1572265625, 6.5966796875, 7.43798828125) load_after=(6.98583984375, 6.5771484375, 7.42236328125)
+
+$ python3 -B fixtures/workshop_project/fast_done_reviewer_259/verify.py --partitions
+PARTITIONS model=165/2 repo=165/2 suite-258=246/4 STABS_259 13 STABS_258 90
+
+RC=0 EXPECTED=0 secs=0.176 load_before=(6.98583984375, 6.5771484375, 7.42236328125) load_after=(6.98583984375, 6.5771484375, 7.42236328125)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 1/2 --jobs 2
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 42 FAILURES 3
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 3
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=1 EXPECTED=1 secs=49.536 load_before=(6.98583984375, 6.5771484375, 7.42236328125) load_after=(6.6689453125, 6.537109375, 7.3623046875)
+
+$ --before-implementation --door repo-1
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 1/2 --jobs 2 
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 42 FAILURES 3
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 3
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+ RC=1 EXPECTED=1 secs=49.536 load_average=(6.98583984375, 6.5771484375, 7.42236328125) -> (6.6689453125, 6.537109375, 7.3623046875)
+AUTHOR_FAILURES []
+
+RC=0 EXPECTED=0 secs=49.581 load_before=(6.98583984375, 6.5771484375, 7.42236328125) load_after=(6.6689453125, 6.537109375, 7.3623046875)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 2/2 --jobs 2
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 41 FAILURES 1
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 1
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=1 EXPECTED=1 secs=53.955 load_before=(6.375, 6.47802734375, 7.3388671875) load_after=(7.49365234375, 6.83984375, 7.41650390625)
+
+$ --before-implementation --door repo-2
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 2/2 --jobs 2 
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 41 FAILURES 1
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 1
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+ RC=1 EXPECTED=1 secs=53.955 load_average=(6.375, 6.47802734375, 7.3388671875) -> (7.49365234375, 6.83984375, 7.41650390625)
+AUTHOR_FAILURES []
+
+RC=0 EXPECTED=0 secs=54.001 load_before=(6.375, 6.47802734375, 7.3388671875) load_after=(7.49365234375, 6.83984375, 7.41650390625)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 1/2 --jobs 2
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 42 FAILURES 0
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 0
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB regex-object-count NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=55.953 load_before=(8.33544921875, 7.025390625, 7.4736328125) load_after=(9.33447265625, 7.46728515625, 7.59423828125)
+
+$ --door model-1
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 1/2 --jobs 2 
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 42 FAILURES 0
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 0
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB regex-object-count NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+ RC=0 EXPECTED=0 secs=55.953 load_average=(8.33544921875, 7.025390625, 7.4736328125) -> (9.33447265625, 7.46728515625, 7.59423828125)
+AUTHOR_FAILURES []
+
+RC=0 EXPECTED=0 secs=56.08 load_before=(8.33544921875, 7.025390625, 7.4736328125) load_after=(9.33447265625, 7.46728515625, 7.59423828125)
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 2/2 --jobs 2
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 41 FAILURES 0
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+ZHIVYH 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 0
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=51.649 load_before=(9.0673828125, 7.44287109375, 7.58544921875) load_after=(8.4423828125, 7.59765625, 7.6328125)
+
+$ --door model-2
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 2/2 --jobs 2 
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 41 FAILURES 0
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+ZHIVYH 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 41 FAILURES 0
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+ RC=0 EXPECTED=0 secs=51.649 load_average=(9.0673828125, 7.44287109375, 7.58544921875) -> (8.4423828125, 7.59765625, 7.6328125)
+AUTHOR_FAILURES []
+
+RC=0 EXPECTED=0 secs=51.697 load_before=(9.0673828125, 7.44287109375, 7.58544921875) load_after=(8.4423828125, 7.59765625, 7.6328125)
+
+$ --counts
+PARTITIONS model=165/2 repo=165/2 suite-258=246/4 STABS_259 13 STABS_258 90
+AST_CELLS 165 RUN_GREEN 165 AST_STABS 13 RUN_CAUGHT 13
+
+RC=0 EXPECTED=0 secs=0.16 load_before=(8.24658203125, 7.57080078125, 7.6240234375) load_after=(8.24658203125, 7.57080078125, 7.6240234375)
+
+$ history
+HISTORY JSON_RECORDS 334 PRESERVED 334 NEW 20
+HISTORY PREFIX_PRESERVED evidence.txt
+HISTORY SDACHA FIX_SECTIONS_PRESERVED; living counts updated (см. diff)
+
+RC=0 EXPECTED=0 secs=0.06 load_before=(7.62646484375, 7.478515625, 7.5908203125) load_after=(7.62646484375, 7.478515625, 7.5908203125)

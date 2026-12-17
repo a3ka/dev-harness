@@ -28,7 +28,7 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 
 ## Каталог и измеренный исход
 
-CELLS 153 STABS 12. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 153 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 153 FAILURES 102`, ровно 102 новых красных и 51 зелёный контроль. Авторская команда verify.py --b4 вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат. Ниже замеры fix2 сохранены как история прежнего каталога 113/11, не текущие токены.
+CELLS 165 STABS 13. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 165 STABS 13`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 165 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. Исторически на BASE 884dc49f было `CELLS 153 FAILURES 102` (102 новых красных, 51 зелёный контроль); после fix6 (носитель реализации v1 9a6b34dc6) ровно 8 новых красных — BEFORE_CELLS = повтор строки OBJECT с неконформным значением на обеих дверях, исторические BASE-красные не возвращаются. Авторская команда verify.py --b4 вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат. Ниже замеры fix2 сохранены как история прежнего каталога 113/11, не текущие токены.
 
 Перечень всех имён клеток, ожидаемых rc/причин и связей стабов печатает B --catalog; нормативный источник — cases.CASES, раздельные shell/lib клетки и full-path-unchanged. Модель не устанавливается в scripts и не исполняется вместо production в --repo. Независимый счёт — verify.py --counts: AST литерального каталога/связей против фактических множеств GREEN/RED и пойманных стабов.
 
@@ -36,7 +36,7 @@ CELLS 153 STABS 12. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12`; s
 
 Команды листа запускаются по одной. Внутри тяжёлой части --jobs 2 делит координату ещё пополам через worker_shards: ровно два дочерних процесса, у каждого отдельные mkdtemp TMPDIR и HOME, без унаследованных GIT_*/GitHub credentials. Каждый процесс строит свои Git-миры и собственный cache мутантов; writable Git/TMPDIR между ними нет. stdout/stderr собираются родителем и печатаются в порядке координат, evidence пишет только родитель. --partitions проверяет также объединение внутренних частей, recorder сверяет фактические клетки и успешные предъявления с полными ожидаемыми множествами ДО субъекта. Потеря/дубль внутреннего worker проверяется --partition-regression.
 
-Предъявления: пустые reviews и verdict-only потомок, две verdict-only записи, LF/CRLF, APPROVED без вердикта, FAIL/поздний FAIL/поздний accept/круг 10/дубли/конфликты, critic/adversary/чужой предмет, nonancestor/неизвестный/пустой/двойной OBJECT, отдельные код/тест/карточка/иной путь/похожий префикс/rename в хвосте, dirty/untracked/work-symlink/Git-symlink, первая строка/проза/BOM/CR/пробелы/accept-with, два направления identity-конфликта, CHANGES_REQUESTED/COMMENTED/DISMISSED, API 5xx/невалидный JSON/неполнота/дубликаты, прежние PR/CI/scope/test/class-ноги, own/foreign будущие теги, корневая и проектная раскладки, исторические формы config/done_forms. Связи обманок — только stabs.LINKS.
+Предъявления: пустые reviews и verdict-only потомок, две verdict-only записи, LF/CRLF, APPROVED без вердикта, FAIL/поздний FAIL/поздний accept/круг 10/дубли/конфликты, critic/adversary/чужой предмет, nonancestor/неизвестный/пустой/двойной OBJECT, повтор OBJECT с неконформным значением (invalid/пусто/проза/хвостовой пробел) и второй валидной строкой/CRLF-дублем, отдельные код/тест/карточка/иной путь/похожий префикс/rename в хвосте, dirty/untracked/work-symlink/Git-symlink, первая строка/проза/BOM/CR/пробелы/accept-with, два направления identity-конфликта, CHANGES_REQUESTED/COMMENTED/DISMISSED, API 5xx/невалидный JSON/неполнота/дубликаты, прежние PR/CI/scope/test/class-ноги, own/foreign будущие теги, корневая и проектная раскладки, исторические формы config/done_forms. Связи обманок — только stabs.LINKS.
 
 ## Карта классов
 
@@ -261,3 +261,35 @@ check_precision_gate, check_spec_ready, check_threat_model, check_ceilings, chec
 fix5: дополнительная адресная проба read-only дерева и отказа callback — rc0, 0.028 с, `READONLY_TREE REMOVED True`, `CLEANUP_FAILURE WARNING True SUBJECT_RC 7`; OWNED 0→0, GLOBAL 15→15. Уборка восстанавливает обход недоступного каталога после chmod, а не теряет его содержимое после повторного scandir/open. Ошибка самой уборки любого обычного exception-класса остаётся предупреждением и не подменяет исход субъекта.
 
 fix5: сверка исторических байтов — rc0: `HISTORY JSON_RECORDS 313 PRESERVED 313`, `HISTORY JSON_PREFIX_BYTES_PRESERVED TEXT_PREFIX_PRESERVED SDACHA_PREFIX_PRESERVED`; новые записи имеют только префикс fix5:. В JSON меняется необходимый разделитель перед новыми элементами массива, старые записи и их сериализованный префикс сохраняются; evidence.txt и SDACHA.md сохраняют исходные файлы побайтными префиксами. Одноразовые измерители/пробы не включаются в коммиты.
+
+## fix6 — красные клетки повтора строки OBJECT (блок adversary, вызов 1)
+
+База 9a6b34dc6da2f824a1e4fae901b9b6b3174b62ec, ветка wip/259/fix6c. Только красный канон по блоку «повтор самостоятельной строки OBJECT пропускается»; production не тронут. Шесть новых случаев duplicate-object-{invalid,other,empty,prose,space,crlf} на обеих дверях: 153→165 клеток. Эталон review.py считает СТРОКИ ПОЛЯ (любая строка с префиксом OBJECT=), затем грамматику значения — модель не повторяет дефектный regex-счёт. BEFORE_RED замещён носителем реализации v1: ровно invalid/empty/prose/space × 2 двери = 8 красных; another-valid и CRLF-дубль отвергаются уже текущим production и остаются честными негативными контролями, исторические 102 BASE-красных не возвращаются. Каждой object-клетке назначен честный сосед одной строкой OBJECT (empty-reviews, для crlf-дубля — crlf) словарём cases.OBJECT_NEIGHBORS; сосед проверяется в основном цикле --model/--repo и печатается в каталоге (honest_neighbors).
+
+Живой стаб regex-object-count (12→13): одноразовая установка — копия scripts+config+ops+registry с committed грамматикой, AST-замена только OBJECT-блока reviewer_accept на regex-счёт совпадений. Краснеет именованной клеткой shell/duplicate-object-invalid (rc0 v1 + тег на мутанте), сосед shell/empty-reviews зелёный; на честной реализации остаётся пойманным (ZHIVYH 0). Воспроизведение атаки (fix6:repro): добавление OBJECT=invalid в committed verdict-reviewer мира empty-reviews — обе публичные двери rc0 v1, аннотированный тег. Одноразовое доказательство (fix6:proof): честная запись-строками-поля в той же одноразовой копии зелёна на всех 16 object-клетках обеих дверей; откат на regex — NAMED_RED True на обеих дверях, сосед зелёный. Первый запуск измерителя (fix6:proof rc1) упёрся в done: DONE_FORMS_CONFIG — поверхность одноразовой установки не содержала schema/ops/registry; расширение поверхности есть правка измерителя, исход сохранён в evidence.
+
+### fix6: последовательная проверка
+
+Каждая команда: свежий системный mkdtemp TMPDIR, PYTHONDONTWRITEBYTECODE=1, load1<10 перед запуском, тяжёлые по одной; после каждой OWNED_REMAINING [] и GLOBAL_NEW [] (своих worker259-/verify259-/fast258-/mutant259-/fix6-259- следов нет). Полные транскрипты — записи fix6:* в evidence.json/evidence.txt.
+
+| Команда | rc | с | Наблюдение |
+|---|---:|---:|---|
+| 259 --model | 0 | 144.291 | CELLS 165 FAILURES 0 |
+| 259 --repo . | 1 | 194.328 | CELLS 165 FAILURES 8 — ровно BEFORE_CELLS |
+| 259 --stabs | 0 | 43.024 | ZHIVYH 0, 13/13 NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| 259 --catalog | 0 | 0.157 | CELLS 165 STABS 13, before_red 8, honest_neighbors 14 |
+| 259 --sintaksis | 0 | 0.297 | синтаксис и pinned shellcheck |
+| 259 --installation | 0 | 0.168 | HISTORICAL_BASE RC 0 |
+| context.py | 0 | 2.7 | FROZEN 447 INTERSECTIONS 372 CELLS 165 STABS 13 |
+| hygiene.sh | 0 | 7.900 | 5/5 классов |
+| verify.py --partitions | 0 | 0.176 | model=165/2 repo=165/2 suite-258=246/4, STABS 13/90 |
+| verify.py --counts | 0 | 0.160 | AST_CELLS 165 RUN_GREEN 165 AST_STABS 13 RUN_CAUGHT 13 |
+| verify.py --door repo-1 (before) | 0 | 49.536 | AUTHOR_FAILURES []; 6 красных своей половины |
+| verify.py --door repo-2 (before) | 0 | 53.955 | AUTHOR_FAILURES []; 2 красных своей половины |
+| verify.py --door model-1 | 0 | 55.953 | AUTHOR_FAILURES []; ZHIVYH 0, regex-object-count пойман в части |
+| verify.py --door model-2 | 0 | 51.649 | AUTHOR_FAILURES []; ZHIVYH 0 |
+| fix6:repro / fix6:proof / fix6:history | 0 | 2.703 / 35.244 / — | атака rc0+тег до правки; честная запись зелёна, откат красен; история сохранена |
+
+census-каталог context.json обновлён флагом --refresh-catalog (только поле catalog; frozen-теги, source@sha256 и пересечения не перегенерировались). verify.py --counts читает записи fix6:* по базовному имени. Живые числа секции «Каталог и измеренный исход» обновлены (153→165, 12→13, предложение о 102 дополнено состоянием fix6); исторические секции fix2–fix5 сохранены побайтно (проверка fix6:history). Сопутствующее наблюдение adversary (словарь фаз, К-09) клеткой не покрыто — вне блока, ловец architect/reviewer по вердикту.
+
+Не доказано в fix6: зелёный production после правки implementer (предмет следующей пачки; ожидание — те же 8 клеток зелёные, стабы ZHIVYH 0), полный check_sdacha/pre_critic/check_provodka на финальном кандидате, живой GitHub/CI. Одноразовый измеритель .fix6.py в коммиты не входит.
