@@ -1,0 +1,41 @@
+COMMAND /usr/bin/python3 -B tmp/repro_i7.py
+STDOUT
+CASE turns-top-array rc=1 stdout='' stderr_lines=14 stderr_last=["AttributeError: 'list' object has no attribute 'get'"]
+CASE turns-null-item rc=1 stdout='' stderr_lines=14 stderr_last=["AttributeError: 'NoneType' object has no attribute 'get'"]
+CASE turns-string-items rc=1 stdout='' stderr_lines=14 stderr_last=["AttributeError: 'str' object has no attribute 'get'"]
+CASE turns-null-body rc=1 stdout='' stderr_lines=14 stderr_last=["AttributeError: 'NoneType' object has no attribute 'get'"]
+CASE signin-null-body rc=1 stdout='RED: FORMAT_CHANGED\n' stderr_lines=0 stderr_last=[]
+CASE honest rc=0 stdout='MEASURED: AI_REPLY\n' stderr_lines=0 stderr_last=[]
+CASE service-env-honest rc=0 stdout='AGENT: PREPARED\n' stderr_lines=0 stderr_last=[]
+CASE service-env-empty rc=1 stdout='' stderr_lines=17 stderr_last=['IndexError: list index out of range']
+
+STDERR
+
+RC 0
+COMMAND /usr/bin/python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t520f4a993/m/fixtures/workshop_project/stend_agent_257/test_verify_b4.py
+STDOUT
+
+STDERR
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
+
+RC 0
+INDEPENDENT_EVIDENCE_CENSUS
+OLD {'GREEN': 208}
+NEW {'RED': 8, 'GREEN': 15}
+CATALOG 231 MODEL_GREEN 231
+STABS_NAMED_RED_HONEST 226
+DOCUMENT_CELLS 23
+ASSERTIONS [True, True, True, True, True, True]
+SHA256 dc11675e6fe7d02951de3853cad879c73a53ae24d2d3e63b9ff2c5debbbc8810 cli_cases.py
+SHA256 e307e39d74f0712ee408758641a85ee6b949546bf035f81b08a5ca137167f543 cli_runner.py
+SHA256 fcfee363e377e19d70772d167009da335230e1254385f2920c48e5a1c8540a84 probe.py
+SHA256 25025ee1c0319426f24717abf29b7712c774b0963c54c51096c3978716272c96 reference.py
+SHA256 2d58ae5ecf37296cf378fae9abb56ab6688850c146ba111a6e46e70c9f4691f2 verify_b4.py
+SHA256 b96e3977db3a1c4165186b63d16d84c1ab544bcdb188fe4c19bb1d9bdc36ddf4 test_verify_b4.py
+SHA256 d6a6d380c9a39950ec02d5eff86fc293d6f0c6c0ad70f09b9c4ce0d58a609583 SDACHA.md
+SHA256 e88c47fbc669dd33de0a3bb16961c328a9e7ff6a1d1992b54a5b4ce871acd107 evidence-i7.txt
+CHECK_FAILURES 0

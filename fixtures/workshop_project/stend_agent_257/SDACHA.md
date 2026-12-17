@@ -4,7 +4,7 @@
 
 ## Двери
 
-- Author-scoped-doors · fixtures/workshop_project/stend_agent_257/verify.py --b4 · 0 · 0
+- Author-scoped-doors · fixtures/workshop_project/stend_agent_257/verify.py --b4 --before-i7 · 0 · 0
 - LiveWithoutEnv · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --live · 2 · 2
 
 ## Карта классов
@@ -61,7 +61,7 @@ evidence.txt и evidence-sdacha.txt сохраняют историческую 
 
 Сгенерировано verify.py --sheet из cases.py/probe.py, не ручной перечень.
 
-Всего клеток: 208; стабов: 216. Добавлено бюджетных клеток: 90; стабов: 91. Неконформных вариантов политики: 27, каждый на prepare/probe/live. Полные имена, rc и адресные привязки — --catalog и evidence-b4.txt (прежнее evidence.txt историческое).
+Всего клеток после И7: 231; стабов: 226. Добавлено бюджетных клеток: 90; стабов: 91. Неконформных вариантов политики: 27, каждый на prepare/probe/live. Полные имена, rc и адресные привязки — --catalog и evidence-i7.txt (прежние evidence.txt/evidence-b4.txt исторические).
 
 Поля llmPolicy: version, scope, inputTokens, outputTokens, attemptUsd, dailyUsd, syntheticOnly. Честный верхний сосед 8192/512/0.01/2 и нижний 4096/256/0.005/1; standLlmPolicy профиля и AGENT_STAND_LLM_POLICY_JSON Compose совпадают с входом. Отказы до любого процесса/HTTP; live наблюдает одну отправку синтетического turn, не ledger OpenRouter. Внешний host резервирует не более $0.01 на попытку; оператор/консультант подтверждает жёсткий суточный лимит $2 scope STEND-CHAT/version 1 и по возможности лимит ключа. Без этих предпосылок live/enable запрещён. Приватность прежних клеток не ослаблена.
 
@@ -73,7 +73,7 @@ evidence.txt и evidence-sdacha.txt сохраняют историческую 
 
 Основа: 3cc28c71baa374e1a9277c75e756736d5a29bea8; контракт и production не изменены.
 Дверь после реализации: `python3 -B fixtures/workshop_project/stend_agent_257/verify.py --b4`;
-она требует repo rc0 и все 208 клеток GREEN, сохраняет evidence-b4-after.txt.
+она требует repo rc0 и все текущие клетки GREEN, сохраняет evidence-b4-after.txt.
 Историческая авторская дверь: та же команда с `--before-implementation`; только она требует
 repo rc1, ровно 58 новых RED и PROXY_COMPONENT_MISSING для proxy, сохраняет evidence-b4.txt.
 Режим выбирается аргументом, не наличием компонента. Прежние evidence остаются историческими;
@@ -181,3 +181,79 @@ PG grants, подлинная сеть OpenRouter, суточный ledger, оп
 `python3 -B fixtures/workshop_project/stend_agent_257/test_verify_b4.py` — два состояния
 предмета × два явных режима, плюс неполный/дублированный каталог и неизвестный цвет.
 Это unit-проверка измерителя с canned stdout, не доказательство production.
+
+## Дельта Ф-1 / И7 — передача implementer
+
+Основа: 4d61e0b06784706f6a8dce8db8cbc8bac9fa351e, frozen 257/1 неизменён.
+Существующее: `cases.World` задаёт внешний Docker/HTTP-мир; `probe.py` подключает клетки и
+привязки; `reference.py` — только честный контроль, не production-решение.
+Новый `cli_runner.py` запускает настоящий `runpy.run_path(..., run_name='__main__')`
+в отдельном Python-процессе. Ожидаемые байты stdout/rc находятся в памяти родителя
+`cli_cases.py` до запуска; stderr проверяется как байты, без перехвата adapter/измерителя live.
+Наблюдатель подтверждает достижение HTTP/сигнального шва; честные prepare проверяют
+файлы кандидата, честный live — отправку и чтение хода. Обычные исключения не перехватываются
+оболочкой: traceback действительно виден в stderr процесса.
+
+### Обязательство implementer (без предписания способа исправления)
+
+Все перечисленные отказы формы HTTP и собственного service.env дают **ровно**
+`RED: FORMAT_CHANGED\n`, rc1, stderr **0 байт**; никаких дополнительных строк.
+Это уже существующий алфавит и generic-отказ main; signin/create/submit и пустое значение
+service.env на основе уже дают именно эту строку. Новый CHAT_FAILED здесь не требуется.
+Честные prepare/live сохраняют свои stdout/rc0. CLI и импортируемый main остаются одним
+публичным путём. Production и контракт авторской пачкой не менялись.
+
+| Клетки (полные имена с префиксом) | Вход шва | stdout / rc | На основе |
+|---|---|---|---|
+| i7-turns-array, i7-turns-null | listTurns: `[]`, `null` | RED: FORMAT_CHANGED / 1 | RED AttributeError |
+| i7-turns-null-item, i7-turns-string-items | listTurns: `{"items":[null]}`, `{"items":"x"}` | RED: FORMAT_CHANGED / 1 | RED AttributeError |
+| i7-turns-int-item, i7-turns-array-item | listTurns: `{"items":[1]}`, `{"items":[[]]}` | RED: FORMAT_CHANGED / 1 | RED AttributeError |
+| i7-signin-null, i7-signin-array, i7-signin-string | sign-in: `null`, `[]`, `"x"` | RED: FORMAT_CHANGED / 1 | GREEN, уже закрыты |
+| i7-create-null, i7-create-array | create-conversation: `null`, `[]` | RED: FORMAT_CHANGED / 1 | GREEN, уже закрыты |
+| i7-submit-null, i7-submit-array | submit-turn: `null`, `[]` | RED: FORMAT_CHANGED / 1 | GREEN, уже закрыты |
+| i7-service-empty, i7-service-no-equals | prepare: service.env пуст / `BROKEN` | RED: FORMAT_CHANGED / 1 | RED IndexError |
+| i7-service-empty-value | prepare: service.env `KEY=\n` | RED: FORMAT_CHANGED / 1 | GREEN, уже закрыта |
+| i7-live-honest | обычный live | MEASURED: AI_REPLY / 0 | GREEN |
+| i7-prepare-honest, i7-service-honest | новый prepare / сохранённый честный credential | AGENT: PREPARED / 0 | GREEN |
+| i7-live-systemexit, i7-prepare-systemexit | внешний процесс бросает SystemExit(73) | пусто / 73 | GREEN |
+| i7-live-keyboardinterrupt, i7-prepare-keyboardinterrupt | внешний процесс бросает KeyboardInterrupt | пусто / 130 | GREEN |
+
+У всех строковых результатов обязательный один LF и пустой stderr.
+Четыре сигнальных контроля — **не фазовый отказ** и не расширение алфавита И7:
+они доказывают, что внешний BaseException не проглочен. Только внешняя оболочка измерителя
+отмечает вышедший KeyboardInterrupt и переводит его в rc130 без собственного traceback;
+SystemExit(73) остаётся настоящим кодом процесса. Успешный/закрытый ответ вместо сигнала красен.
+`engine.env` повторный prepare не разбирает, `api-agent.env` безусловно перезаписывает
+(service_credential/engine_credentials/api_agent_env основы); клетки нечитавшегося
+файлового шва в Ф-1 не добавлены. Валидация всех сохранённых env — отдельный предмет.
+
+### Полярность двери и свидетельство
+
+Добавлено 23 клетки, из них **8** красных на основе Ф-1; 15 уже закрытых/честных/сигнальных
+контролей зелёные. Требовать красноты всех новых клеток означало бы ложный диагноз Н-39.
+208 прежних клеток не изменены и зелёные. Точное множество восьми и типы исключений
+заданы `cli_cases.BEFORE_RED`; `--before-i7` проверяет каталог целиком, а не только rc1.
+
+- Авторская форма: `python3 -B fixtures/workshop_project/stend_agent_257/verify.py --b4 --before-i7`
+  → rc0, `CELLS 231 NEW 23 STABS 226`, `I7_EXPECTED_RED 8`, `B4_AUTHOR_CHECK_FAILURES 0`.
+  Сырой вывод всех десяти дверей: `evidence-i7.txt`.
+- После исправления: та же команда **без** `--before-i7` → ожидается rc0, repo `CELLS 231 FAILURES 0`.
+  Этот режим по-прежнему требует зелёную production-поверхность, а не её отсутствия.
+  На неисправленной основе он обязан отказать; проверка режимов — `test_verify_b4.py`.
+- Модель: `CELLS 231 FAILURES 0`; мутации: `STABS 226 ZHIVYH 0`;
+  все прежние и новые `NAMED_RED True HONEST_NEIGHBOR True`.
+  Новые привязки в `cli_cases.STABS`: AttributeError-only ↔ service-empty;
+  LookupError-only ↔ turns-array; repr ↔ turns-array; traceback ↔ service-empty;
+  пустой stdout ↔ turns-array; rc0 ↔ service-empty; live-only ↔ service-empty;
+  prepare-only ↔ turns-array; bare-except ↔ live-systemexit и prepare-keyboardinterrupt.
+  Каждый сосед записан в коде/каталоге и прогнан тем же мутантом.
+
+НЕ ДОКАЗАНО: исправленный production (будущий implementer), настоящий backend wire,
+Docker/PG/AGENT-HOST/OpenRouter/секреты станции, оплаченный ответ и live. Канон
+`RED: FORMAT_CHANGED` покрыт прежними соседями и не требует расширения алфавита/арбитража.
+
+Рефлексия для общего журнала на main без номера: main(argv) под внешним capture не
+доказывал отсутствие traceback на публичном __main__; валидный JSON неверной формы
+отличается от не-JSON. Цена — пропуск восьми наблюдаемых Ф-1 входов при зелёных прежних
+208 клетках. Закрыто отдельным процессом и адресными BaseException-контролями.
+Общий журнал находится вне зоны wip и этой пачкой не изменён.
