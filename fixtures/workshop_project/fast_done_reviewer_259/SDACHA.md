@@ -141,3 +141,33 @@ probe.py: добавлен адаптер committed review после исход
 До правки на этой базе воспроизведено: honest rc0 tag_rc0; foreign_role rc0 tag_rc0; missing_role rc0 tag_rc0. Новая клетка shell/record-role-critic до правки эталона: rc1 проверки, RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0. После правки тот же адресный приём: honest rc0, v1, tag_rc0; foreign_role и missing_role rc1, FAST_TRACK_REVIEW carrier, tag_rc128 (тега нет). Сырой после-исход добавлен в evidence; прежние записи не переписываются.
 
 Процессное наблюдение для main-журнала, без номера А: канальная --grammar проверяет форму одного токена и не доказывает прямое подключение Python-проверки; транзитивный вызов из shell-обвязки не эквивалентен видимому для check_provodka guard. Источник — действующий check_provodka.sh и блок К-02; закрыто прямым полем и явной обязанностью CI-подключения orchestrator до done. Общий журнал main в wip не редактируется.
+
+### Замер fix3 на кодовом кандидате
+
+Кандидат 4c73d90d1ce24ef6a8b1d77672ac655569c11777. Все строки ниже исполнены последовательно через /usr/bin/time -p, с новым системным mkdtemp TMPDIR, PYTHONDONTWRITEBYTECODE=1, заданным pinned shellcheck, без GIT_* и без повышения бюджетов. Сырые stdout/stderr/rc/secs/load_average сохранены добавлением строк fix3:* в evidence.json/evidence.txt.
+
+| Дверь | rc | secs |
+|---|---:|---:|
+| Model-1 | 0 | 36.377 |
+| Model-2 | 0 | 35.991 |
+| Repo-1 | 0 | 38.878 |
+| Repo-2 | 0 | 38.097 |
+| Catalog | 0 | 0.094 |
+| Syntax | 0 | 0.173 |
+| Installation | 0 | 0.095 |
+| Census | 0 | 2.580 |
+| Census-regression | 0 | 0.178 |
+| Hygiene | 0 | 3.627 |
+| Spec | 0 | 0.075 |
+| Grammar | 0 | 0.092 |
+| Suite-258-1 | 0 | 47.895 |
+| Suite-258-2 | 0 | 43.545 |
+| Suite-258-3 | 0 | 75.557 |
+| Suite-258-4 | 0 | 48.769 |
+| Partitions | 0 | 0.133 |
+
+Максимум двери 75.557 с. Отдельный живой check_sdacha --run: rc0, 374.611 с, `СДАЧА: лист зелёный (двери=17 карта=17/17 дельта=3)`; load average 2.682/2.390/1.921 → 2.528/2.564/2.164. Лимиты 300/900 не повышались. Нагрузка замера оказалась ниже 4–7; верхняя граница времени при большей нагрузке не доказана этим прогоном.
+
+Полный verify.py --b4: rc0, 301.717 с; отдельно его model rc0 (116.675 с, CELLS 153 FAILURES 0), stabs rc0 (29.447 с, ZHIVYH 0), production-before rc1 (155.421 с, CELLS 153 FAILURES 102), AUTHOR_FAILURES []. Независимый --counts: rc0, `AST_CELLS 153 RUN_GREEN 153 AST_STABS 12 RUN_CAUGHT 12`; --partitions и --partition-regression rc0. Бюджет листа относится к разбитым Repo-1/Repo-2, не к полному внешнему b4.
+
+check_precision_gate, check_spec_ready, check_threat_model, check_ceilings, check_provodka --grammar, catalog, sintaksis, installation, context, hygiene и census_regression — каждый rc0. Прежняя семья 258 целиком: --model rc0, CELLS 246 FAILURES 0 (90.690 с); --stabs rc0, ZHIVYH 0 (278.157 с). Набор 246/90 и исторические предъявления не сокращались. Пересчёт context: FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12.
