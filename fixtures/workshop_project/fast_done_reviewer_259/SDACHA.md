@@ -16,8 +16,8 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 - Hygiene · bash fixtures/workshop_project/fast_done_reviewer_259/hygiene.sh · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
-- Model-258 · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model · 0 · 0
-- Stabs-258 · bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --stabs · 0 · 0
+- Model-258 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door model-258 · 0 · 0
+- Stabs-258 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door stabs-258 · 0 · 0
 
 Лист авторской формы ДО production: Repo-before ожидает rc1, но verify.py --b4 (как и явный --b4 --before-implementation) требует ровно cases.BEFORE_CELLS, не произвольное падение. После реализации orchestrator переводит эту строку в Repo-after с 0/0 и запускает verify.py --b4 --after-implementation. Обычный verify.py без --b4/--before-implementation требует полного зелёного production и не определяет автоматически, что считать красным.
 
@@ -64,3 +64,9 @@ probe.py: добавлен адаптер committed review после исход
 Без номера А: условие «committed OBJECT=H» и одновременно HEAD включает этот вердикт создаёт криптографическую самоссылку; слепая имитация через фальшивый Git дала бы ложный честный контроль. Цена — предотвращённый фиктивный позитив; источник — правило Git commit→tree→blob и фактический порядок reviewer commit после OBJECT. Класс конструкции; закрыто отношением O≤H/verdict-only и явной границей, согласование передано orchestrator. Общий NABLIUDENIA_ARCHITECT.md в wip не правится.
 
 Первый модельный прогон выявил ошибки самой проверки: whitelist не включал прежний scope-отказ с относительным symlink-путём; r1 носитель объявлял конфликтующее поколение v1 при default_version=0; эталон direct-lib ошибочно делегировал обычный класс полному CLI. Исправлены причина и честные контроли, обязательства не ослаблялись; повторный --b4 подтвердил весь модельный каталог и адресные мутации. Цена/источник — первый model rc1, его сырой транскрипт сохранён в evidence.
+
+Итоговая сдача: `verify.py --b4` rc0; `check_provodka.sh . contracts/259-fast-done-reviewer-verdikt.md` rc0; `check_sdacha.sh . contracts/259-fast-done-reviewer-verdikt.md --run` rc0, сырой итог `СДАЧА: лист зелёный (двери=12 карта=17/17 дельта=0)`. Прогоны 258 внутри сдаточного листа вызываются через существующий recorder verify.py, поэтому их полный stdout/stderr/rc остаётся в evidence, а перед каждым создаётся свежий TMPDIR. После реализации обязательна замена Repo-before на Repo-after и отдельный --after-implementation; до неё 72 красных не выдаются за зелёный production.
+
+При конверсии 258 сначала выяснилось, что добавление accept к не-быстрым test-ordinary/test-risky меняло прежнюю именованную причину отказа, а отсутствие независимой ревью-предпосылки у quoted-class маскировало старую мутацию free-text-class новым отказом ревью-ноги. Исправлен мир: обычные/рисковые карточки сохраняют отсутствие review, quoted-class получает независимую предпосылку, чтобы дефект классификации оставался наблюдаем. Полярности клеток и связи stabs.py не менялись. Финальные сырые итоги: `CELLS 246 FAILURES 0`, `ZHIVYH 0`, оба rc0. Конверсионный раздел SDACHA 258 размещён до BEGIN I9 SUBMISSION, чтобы его сохранял существующий генератор submission().
+
+Полный check_zones.sh не запускался; выполнена только сверка ЗОНА-строк. CI/уставные замены и pre_critic на итоговом кандидате проводит orchestrator. Источник проверки счёта: `AST_CELLS 113 RUN_GREEN 113 AST_STABS 11 RUN_CAUGHT 11`, rc0. Процессный журнал main в этой ветке не менялся.

@@ -66,6 +66,8 @@ def main():
                  ('hygiene', ['bash', str(HERE / 'hygiene.sh')], 0),
                  ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT], 0),
                  ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT], 0),
+                 ('provodka', ['bash', 'scripts/check_provodka.sh', '.', CONTRACT], 0),
+                 ('sdacha', ['bash', 'scripts/check_sdacha.sh', '.', CONTRACT, '--run'], 0),
                  ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
                  ('model-258', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--model'], 0),
                  ('stabs-258', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--stabs'], 0)]
@@ -86,7 +88,8 @@ def main():
         home.mkdir()
         env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
         env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1', LANG='C.UTF-8',
-                   VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
+                   VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
+                   SDACHA_TIMEOUT_SEK='1800', SDACHA_BUDZHET_SEK='3500')
         try:
             p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=3600)
             row = dict(name=name, command=command, expected=expected, rc=p.returncode, stdout=p.stdout, stderr=p.stderr)
@@ -101,6 +104,9 @@ def main():
                 failed.append('exact-production-cell-set')
         if row['rc'] != expected:
             failed.append(name)
+        # Сдаточный лист зовёт этот же recorder для тяжёлых регрессий 258.
+        # Сохраняем их сырые исходы, не затирая вложенную сдачу старым списком.
+        rows = json.loads((HERE / 'evidence.json').read_text()) if (HERE / 'evidence.json').exists() else []
         rows.append(row)
         save(rows)
         print('$', ' '.join(command), '\n' + row['stdout'] + row['stderr'], 'RC=' + str(row['rc']) + ' EXPECTED=' + str(expected), flush=True)

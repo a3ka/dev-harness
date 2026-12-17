@@ -52,6 +52,13 @@ python3 -B fixtures/workshop_project/fast_track_258/verify.py --after после
 
 Без номера А: GitHub commits/H/pulls НЕ несёт boolean merged, хотя detail pulls/N его несёт. Цена — предотвращённая неработоспособная модель до сдачи; источник — живой read-only API #1791. Класс конструкции: фикстура API не должна изобретать поле из другого endpoint. Закрыто реальным наблюдением, list merged_at/detail merged и соответствующим миром. Общий NABLIUDENIA_ARCHITECT.md в wip не правится: запись/нумерация только main по арбитражу.
 
+## Конверсия ревью-ноги 259 — R-1060 п.1
+
+Приоритет этого раздела — только замещаемая нога И5. `probe.py` добавляет committed reviewer-коммит в прежние положительные done-миры и обновляет API H до субъекта. `done-no-review`/`done-other-pr-review` теперь предъявляют отсутствие своего committed reviewer; `done-stale-review` — OBJECT с кодовой дельтой; `done-self-review` — коммит автора кода; `done-dismissed` — файловый FAIL. `done-duplicate-review` меняет определённый отказ rc1 на неопределённость rc2; `done-reviews-truncated` сохраняет rc2. Эквивалентные строгие негативы не удалены. API CHANGES_REQUESTED остаётся отрицательным сигналом, DISMISSED без файлового FAIL сам done больше не блокирует.
+
+`model.py` заменяет только блок approved/blocked общим эталоном 259, `reviewer_259.py` — его тонкий адаптер. Связи `stabs.py` не меняются: `no-review` и `stale-review` мутируют новую committed ногу. `test_requirement.py`/`probe.py` применяют к нормативной сверке только две дословные замены устаревших APPROVED-фраз из adapter259; frozen контракт и norms.json не редактируются, остальные нормы/таблица R-1018 сохраняются. Historical before_review.py/before_fences.py и их Git-снимки не переписываются. source.json пересчитан существующим source(). Результаты модельного/адресного прогона после конверсии — evidence семьи 259, не переписанная история evidence 258.
+
+Мера и остатки новой ноги: ../fast_done_reviewer_259/SDACHA.md. Операционные предпосылки здесь заменены только R-1060 п.1; никакого права изменять остальные frozen-обязательства 258 эта конверсия не даёт.
 <!-- BEGIN I9 SUBMISSION -->
 ## Дельта И9
 
@@ -100,10 +107,3 @@ before_review.py загружает шесть scripts-файлов OBJECT 2b130
 
 Первый полный verify дошёл до sdacha и отказал форме команды python3 -B в листе (допустим bash <файл> либо <файл>); строка исправлена на исполняемый before_review.py, дверь и её ожидания сохранены. Источник/цена: один полный повтор; класс — грамматика сдаточного листа.
 
-## Конверсия ревью-ноги 259 — R-1060 п.1
-
-Приоритет этого раздела — только замещаемая нога И5. `probe.py` добавляет committed reviewer-коммит в прежние положительные done-миры и обновляет API H до субъекта. `done-no-review`/`done-other-pr-review` теперь предъявляют отсутствие своего committed reviewer; `done-stale-review` — OBJECT с кодовой дельтой; `done-self-review` — коммит автора кода; `done-dismissed` — файловый FAIL. `done-duplicate-review` меняет определённый отказ rc1 на неопределённость rc2; `done-reviews-truncated` сохраняет rc2. Эквивалентные строгие негативы не удалены. API CHANGES_REQUESTED остаётся отрицательным сигналом, DISMISSED без файлового FAIL сам done больше не блокирует.
-
-`model.py` заменяет только блок approved/blocked общим эталоном 259, `reviewer_259.py` — его тонкий адаптер. Связи `stabs.py` не меняются: `no-review` и `stale-review` мутируют новую committed ногу. `test_requirement.py`/`probe.py` применяют к нормативной сверке только две дословные замены устаревших APPROVED-фраз из adapter259; frozen контракт и norms.json не редактируются, остальные нормы/таблица R-1018 сохраняются. Historical before_review.py/before_fences.py и их Git-снимки не переписываются. source.json пересчитан существующим source(). Результаты модельного/адресного прогона после конверсии — evidence семьи 259, не переписанная история evidence 258.
-
-Мера и остатки новой ноги: ../fast_done_reviewer_259/SDACHA.md. Операционные предпосылки здесь заменены только R-1060 п.1; никакого права изменять остальные frozen-обязательства 258 эта конверсия не даёт.
