@@ -1002,8 +1002,10 @@ def reviewer_accept(repo, base, head, number, directory, forms):
     _, path, text, _ = sorted(carriers, reverse=True)[0]
     if text.split('\n')[0] != REVIEW_DECISION:
         raise Refusal(1, 'FAST_TRACK_REVIEW decision')
-    objects = re.findall(r'^OBJECT=([0-9a-f]{40})$', text, re.M)
-    if len(objects) != 1:
+    # Считаются строки поля, а не совпадения грамматики их значений: повтор
+    # OBJECT= с любым значением, пустое значение и хвостовая проза — отказ (И3).
+    objects = re.findall(r'^OBJECT=(.*)$', text, re.M)
+    if len(objects) != 1 or not re.fullmatch(r'[0-9a-f]{40}', objects[0]):
         raise Refusal(1, 'FAST_TRACK_REVIEW object')
     obj = objects[0]
     # Нечитаемый объект — неопределённость; не-предок H — определённый отказ.
