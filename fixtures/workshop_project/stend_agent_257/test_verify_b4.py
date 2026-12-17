@@ -52,5 +52,44 @@ class AcceptanceModeTests(unittest.TestCase):
                 self.assertEqual(self.run_door(False, True, mutation), 1)
 
 
+class I7ModeTests(unittest.TestCase):
+    def run_i7(self, mutation=None, before=True):
+        rows = []
+        for name in verify_b4.ALL_CASES:
+            if name in verify_b4.cli_cases.BEFORE_RED:
+                kind = 'INDEXERROR' if name.startswith('i7-service-') else 'ATTRIBUTEERROR'
+                rows.append('CELL ' + name + ' RED CLI_STDERR_NOT_EMPTY,CLI_' + kind)
+            else:
+                rows.append('CELL ' + name + ' GREEN')
+        if mutation == 'fixed':
+            rows = ['CELL ' + name + ' GREEN' for name in verify_b4.ALL_CASES]
+        elif mutation == 'extra':
+            rows[0] = rows[0].replace('GREEN', 'RED UNRELATED')
+        elif mutation == 'missing':
+            rows.pop()
+        elif mutation == 'duplicate':
+            rows[-1] = rows[0]
+        elif mutation == 'wrong-diagnosis':
+            rows = [row.replace('CLI_STDERR_NOT_EMPTY', 'SUBJECT_LOAD_FAILED') for row in rows]
+        result = subprocess.CompletedProcess(['battery'], 0 if mutation == 'fixed' else 1,
+                                             '\n'.join(rows) + '\n', '')
+        with tempfile.TemporaryDirectory(prefix='agent257-i7-door-unit-') as folder:
+            with (patch.object(verify_b4, 'HERE', Path(folder)),
+                  patch.object(verify_b4, 'COMMANDS', [('repo', ['battery'], 0)]),
+                  patch.object(verify_b4.subprocess, 'run', return_value=result),
+                  contextlib.redirect_stdout(io.StringIO())):
+                return verify_b4.main(['--before-i7'] if before else [])
+
+    def test_explicit_before_i7_accepts_only_observed_defect_set(self):
+        self.assertEqual(self.run_i7(), 0)
+        for mutation in ('fixed', 'extra', 'missing', 'duplicate', 'wrong-diagnosis'):
+            with self.subTest(mutation=mutation):
+                self.assertEqual(self.run_i7(mutation), 1)
+
+    def test_default_still_requires_fixed_product(self):
+        self.assertEqual(self.run_i7(before=False), 1)
+        self.assertEqual(self.run_i7('fixed', before=False), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

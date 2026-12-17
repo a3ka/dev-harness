@@ -9,6 +9,7 @@ import tempfile
 
 import host_cases
 import proxy_cases
+import cli_cases
 from probe import ALL_CASES, STABS
 
 HERE = Path(__file__).resolve().parent
@@ -31,14 +32,20 @@ COMMANDS = [
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--before-implementation', action='store_true',
-                        help='историческая авторская сдача: только новые клетки красные')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--before-implementation', action='store_true',
+                       help='историческая авторская сдача B4: только клетки B4 красные')
+    modes.add_argument('--before-i7', action='store_true',
+                       help='до исправления Ф-1: ровно восемь дефектных CLI-входов красные')
     args = parser.parse_args(argv)
     commands = list(COMMANDS)
     if args.before_implementation:
         commands[0] = ('repo-b4-red', commands[0][1], 1)
+    elif args.before_i7:
+        commands[0] = ('repo-i7-red', commands[0][1], 1)
     failures = 0
-    evidence = HERE / ('evidence-b4.txt' if args.before_implementation else 'evidence-b4-after.txt')
+    evidence = HERE / ('evidence-b4.txt' if args.before_implementation else
+                       'evidence-i7.txt' if args.before_i7 else 'evidence-b4-after.txt')
     with evidence.open('w') as stream:
         for name, command, expected in commands:
             env = dict(os.environ, TMPDIR=tempfile.mkdtemp(prefix='agent257-b4-', dir='/tmp'),
@@ -47,15 +54,23 @@ def main(argv=None):
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1800)
             valid = result.returncode == expected
             rows = [line.split() for line in result.stdout.splitlines()]
-            if name in ('repo', 'repo-b4-red', 'model'):
+            if name in ('repo', 'repo-b4-red', 'repo-i7-red', 'model'):
                 cells = [row for row in rows if row[:1] == ['CELL']]
                 reds = {row[1] for row in cells if row[2] == 'RED'}
                 valid &= len(cells) == len(ALL_CASES) and {row[1] for row in cells} == set(ALL_CASES)
-                valid &= reds == (NEW if name == 'repo-b4-red' else set())
+                expected_red = (NEW if name == 'repo-b4-red' else
+                                cli_cases.BEFORE_RED if name == 'repo-i7-red' else set())
+                valid &= reds == expected_red
                 valid &= all(row[2] == ('RED' if row[1] in reds else 'GREEN') for row in cells)
                 if name == 'repo-b4-red':
                     valid &= all(row[3:] == ['PROXY_COMPONENT_MISSING'] for row in cells if row[1] in proxy_cases.CASES)
                     valid &= all(row[3:] != ['SUBJECT_LOAD_FAILED'] for row in cells)
+                if name == 'repo-i7-red':
+                    for row in cells:
+                        if row[1] in cli_cases.BEFORE_RED:
+                            kind = 'INDEXERROR' if row[1].startswith('i7-service-') else 'ATTRIBUTEERROR'
+                            valid &= (len(row) == 4 and
+                                      {'CLI_STDERR_NOT_EMPTY', 'CLI_' + kind} <= set(row[3].split(',')))
             if name == 'stabs':
                 stabs = [row for row in rows if row[:1] == ['STAB']]
                 valid &= (len(stabs) == len(STABS) and {row[1] for row in stabs} == set(STABS) and
@@ -67,9 +82,15 @@ def main(argv=None):
             stream.flush()
             failures += not valid
             print('DOOR', name, 'RC', result.returncode, 'EXPECTED', expected, 'MATCH', bool(valid), flush=True)
-        stream.write('CELLS ' + str(len(ALL_CASES)) + ' NEW ' + str(len(NEW)) + ' STABS ' + str(len(STABS)) + '\n')
+        stream.write('CELLS ' + str(len(ALL_CASES)) + ' NEW ' +
+                     str(len(cli_cases.CASES) if args.before_i7 else len(NEW)) +
+                     ' STABS ' + str(len(STABS)) + '\n')
+        if args.before_i7:
+            stream.write('I7_EXPECTED_RED ' + str(len(cli_cases.BEFORE_RED)) + '\n')
         stream.write('B4_AUTHOR_CHECK_FAILURES ' + str(failures) + '\n')
-    print('CELLS', len(ALL_CASES), 'NEW', len(NEW), 'STABS', len(STABS))
+    print('CELLS', len(ALL_CASES), 'NEW', len(cli_cases.CASES) if args.before_i7 else len(NEW), 'STABS', len(STABS))
+    if args.before_i7:
+        print('I7_EXPECTED_RED', len(cli_cases.BEFORE_RED))
     print('B4_AUTHOR_CHECK_FAILURES', failures)
     return int(bool(failures))
 

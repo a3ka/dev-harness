@@ -16,12 +16,13 @@ import live
 import bridge
 import proxy_cases
 import host_cases
+import cli_cases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SUBJECT = 'ops/server/stend/agent/stend_agent.py'
 ALL_CASES = (*CASES, *bridge.CASES, 'schema-canon', *proxy_cases.CASES,
-             *host_cases.CASES, host_cases.DOC_CASE)
+             *host_cases.CASES, host_cases.DOC_CASE, *cli_cases.CASES)
 # defect -> distinguishing conformant input, unaffected honest neighbour,
 # required diagnosis of the *checker*, not the subject's red text.
 STABS = {
@@ -71,6 +72,7 @@ STABS.update({
 })
 STABS.update(proxy_cases.STABS)
 STABS.update(host_cases.STABS)
+STABS.update(cli_cases.STABS)
 
 
 def run_cells(path, chosen=None):
@@ -81,7 +83,9 @@ def run_cells(path, chosen=None):
         else:
             folder = Path(tempfile.mkdtemp(prefix='agent257-cell-'))
             try:
-                if name in proxy_cases.CASES:
+                if name in cli_cases.CASES:
+                    errors = cli_cases.check(path, name, folder)
+                elif name in proxy_cases.CASES:
                     proxy = HERE / 'proxy_reference.py' if path.parent == HERE else path.parent / 'model_proxy.py'
                     errors = proxy_cases.check(proxy, name, folder)
                 elif name in host_cases.CASES:
@@ -113,7 +117,12 @@ def stabs():
         return 1
     survivors = 0
     for name, (case, neighbor, diagnosis) in STABS.items():
-        if case in proxy_cases.CASES:
+        if case in cli_cases.CASES:
+            red = cli_cases.check(HERE / 'reference.py', case, Path(tempfile.mkdtemp(prefix='agent257-mutant-')),
+                                 name.split(':', 1)[0])
+            green = cli_cases.check(HERE / 'reference.py', neighbor, Path(tempfile.mkdtemp(prefix='agent257-neighbor-')),
+                                   name.split(':', 1)[0])
+        elif case in proxy_cases.CASES:
             mutant = Path(tempfile.mkdtemp(prefix='agent257-proxy-mutant-')) / 'model_proxy.py'
             mutant.write_text((HERE / 'proxy_reference.py').read_text().replace(
                 'DEFECT = None', 'DEFECT = ' + repr(name.removeprefix('proxy-').split(':', 1)[0])))
@@ -194,6 +203,9 @@ def main():
         for name in host_cases.CASES:
             print('CASE', name, 'BOUNDARY', 'operator-host-prepare')
         print('CASE', host_cases.DOC_CASE, 'BOUNDARY', 'daily-limit-documentation-canon')
+        for name, (operation, seam, payload, rc, output) in cli_cases.CASES.items():
+            print('CASE', name, 'OPERATION', operation, 'BOUNDARY', 'CLI/__main__/' + seam,
+                  'RC', rc, 'OUT', output.rstrip('\n') or '<empty-signal-control>')
         return 0
     if args.sintaksis:
         return syntax()

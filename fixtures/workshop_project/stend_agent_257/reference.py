@@ -12,6 +12,8 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import sys
+import traceback
 import urllib.request
 import uuid
 
@@ -20,7 +22,7 @@ import yaml
 import host_control
 
 HERE = Path(__file__).resolve().parent
-DEFECT = None
+DEFECT = globals().get('I7_DEFECT')
 DEFECT_AT = None
 
 def reject_constant(_):
@@ -90,6 +92,8 @@ def prepare(c):
         token = base64.urlsafe_b64encode(os.urandom(32)).decode().rstrip('=')
         private(token_path, h['serviceEnvName'] + '=' + token + '\n')
     token = token_path.read_text().split('=', 1)[1].strip()
+    if len(token) != 43:
+        raise Refusal('FORMAT_CHANGED')
     engine = folder / 'engine.env'
     if not engine.exists():
         private(engine, h['engineEnvName'] + '=postgres://' + h['engineRole'] + ':' +
@@ -213,7 +217,7 @@ def live(c):
     deadline = time.monotonic() + c['timeoutSeconds']
     while time.monotonic() < deadline:
         page, _ = http(c, '/v1/harness/conversations/' + cid + '/turns', headers=auth)
-        for turn in page['items']:
+        for turn in page.get('items', []):
             match = (turn.get('client_turn_id') == client and turn.get('operation_id') == receipt['id'] and
                      turn.get('conversation_id') == cid and turn.get('text') == message)
             if DEFECT == 'foreign-turn':
@@ -272,9 +276,25 @@ def main(argv=None):
     except Refusal as error:
         print('NEEDS_ENV: AGENT_ENV' if error.rc == 2 else 'RED: ' + error.reason)
         return error.rc
-    except (OSError, ValueError, KeyError, jsonschema.ValidationError):
-        print('RED: FORMAT_CHANGED')
-        return 1
+    except (OSError, ValueError, LookupError, TypeError, AttributeError, jsonschema.ValidationError) as error:
+        old = (OSError, ValueError, KeyError, TypeError, jsonschema.ValidationError)
+        if ((DEFECT == 'i7-attribute-only' and not isinstance(error, (*old, AttributeError))) or
+                (DEFECT == 'i7-lookup-only' and not isinstance(error, (*old, LookupError))) or
+                (DEFECT == 'i7-live-only' and args.operation != 'live') or
+                (DEFECT == 'i7-prepare-only' and args.operation != 'prepare')):
+            raise
+        if DEFECT == 'i7-repr':
+            print(repr(error), file=sys.stderr)
+        if DEFECT == 'i7-traceback':
+            traceback.print_exc()
+        if DEFECT != 'i7-empty-output':
+            print('RED: FORMAT_CHANGED')
+        return 0 if DEFECT == 'i7-zero-rc' else 1
+    except BaseException:
+        if DEFECT == 'i7-bare-except':
+            print('RED: FORMAT_CHANGED')
+            return 1
+        raise
 
 
 if __name__ == '__main__':
