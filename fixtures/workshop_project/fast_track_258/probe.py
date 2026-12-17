@@ -309,7 +309,10 @@ else: sys.stdout.buffer.write(raw)
     w = dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
     if attach_review and case.startswith('done-'):
         try:
-            attach_review = model.card_class(card(case)) or case == 'done-quoted-class'
+            # Скрытый fence-класс не должен маскировать мутанта отсутствием review.
+            # Честный класс остаётся на полном пути; ordinary/risky review не получают.
+            attach_review = (model.card_class(card(case)) or case == 'done-quoted-class'
+                             or case.startswith('done-fence-'))
         except model.Refusal:
             attach_review = False
     return reviewer_259.attach(w, case, git) if attach_review else w
