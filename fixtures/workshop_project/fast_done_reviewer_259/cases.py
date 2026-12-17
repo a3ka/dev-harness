@@ -38,6 +38,12 @@ CASES = {
     'unknown-object': (2, 'NOT_DETERMINED'),
     'no-object': (1, 'FAST_TRACK_REVIEW'),
     'duplicate-object': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-invalid': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-other': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-empty': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-prose': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-space': (1, 'FAST_TRACK_REVIEW'),
+    'duplicate-object-crlf': (1, 'FAST_TRACK_REVIEW'),
     'tail-code': (1, 'FAST_TRACK_REVIEW'),
     'tail-test': (1, 'FAST_TRACK_REVIEW'),
     'tail-card': (1, 'FAST_TRACK_REVIEW'),
@@ -77,20 +83,24 @@ CASES = {
     'ordinary': (1, 'FAST_TRACK_NOT_FAST'),
     'risky': (1, 'FAST_TRACK_NOT_FAST'),
 }
-# Отказы старой двери, совпадающие с новым обязательством, — контроли, не новые красные.
+# Честные соседи обеих публичных дверей: то же поле, без второй строки.
+OBJECT_NEIGHBORS = {
+    'duplicate-object': 'empty-reviews',
+    'duplicate-object-invalid': 'empty-reviews',
+    'duplicate-object-other': 'empty-reviews',
+    'duplicate-object-empty': 'empty-reviews',
+    'duplicate-object-prose': 'empty-reviews',
+    'duplicate-object-space': 'empty-reviews',
+    'duplicate-object-crlf': 'crlf',
+}
+# Красное множество на носителе adversary 9a6b34dc6, не на историческом BASE 258.
+# Другой валидный OBJECT и CRLF-дубль уже отвергаются: это честные негативные контроли.
 BEFORE_RED = {
-    'empty-reviews', 'approved-no-verdict', 'fail', 'late-fail', 'round-ten-fail',
-    'duplicate-round', 'conflict-round', 'role-adversary', 'role-critic', 'other-number',
-    'nonancestor', 'unknown-object', 'no-object', 'duplicate-object', 'tail-code',
-    'tail-test', 'tail-card', 'tail-other', 'tail-prefix', 'tail-rename', 'dirty',
-    'untracked', 'work-symlink', 'second-line', 'prose', 'bom', 'cr-junk', 'spaces',
-    'accept-with', 'self-author', 'code-reviewer', 'dismissed', 'reviews-5xx',
-    'reviews-malformed', 'reviews-duplicate', 'future-tags',
-    'record-role-critic', 'record-role-adversary', 'record-no-role', 'record-no-phase',
-    'record-no-call', 'record-no-model', 'record-empty-role', 'record-empty-phase',
-    'record-empty-call', 'record-empty-model', 'record-duplicate-role',
-    'record-duplicate-phase', 'record-duplicate-call', 'record-duplicate-model', 'record-absent',
+    'duplicate-object-invalid', 'duplicate-object-empty',
+    'duplicate-object-prose', 'duplicate-object-space',
 }
 CELLS = {door + '/' + name: outcome for door in ('shell', 'lib') for name, outcome in CASES.items()}
 CELLS['full-path-unchanged'] = (0, '')
 BEFORE_CELLS = {door + '/' + name for door in ('shell', 'lib') for name in BEFORE_RED}
+NEIGHBORS = {door + '/' + name: door + '/' + neighbor
+             for door in ('shell', 'lib') for name, neighbor in OBJECT_NEIGHBORS.items()}

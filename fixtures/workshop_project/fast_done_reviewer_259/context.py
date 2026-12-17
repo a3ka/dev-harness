@@ -62,7 +62,8 @@ def source():
 def catalog():
     cases = load('cases_context259', HERE / 'cases.py')
     stabs = load('stabs_context259', HERE / 'stabs.py')
-    return {'cells': cases.CELLS, 'stabs': stabs.LINKS, 'before_red': sorted(cases.BEFORE_CELLS)}
+    return {'cells': cases.CELLS, 'stabs': stabs.LINKS, 'before_red': sorted(cases.BEFORE_CELLS),
+            'honest_neighbors': cases.NEIGHBORS}
 
 
 def capture_tags():
@@ -84,6 +85,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', action='store_true')
     parser.add_argument('--refresh-258', action='store_true')
+    parser.add_argument('--refresh-catalog', action='store_true',
+                        help='Обновить только каталог рабочих клеток, не frozen/source-снимок')
     args = parser.parse_args()
     module = load('census235_259', ROOT / 'fixtures/workshop_project/zakryt_spawn_235/context.py')
     module.ZONES = {}
@@ -101,6 +104,9 @@ def main():
         text = replace(CONTRACT.read_text(), 'FROZEN CENSUS', '\n'.join(rows))
         CONTRACT.write_text(replace(text, 'ROLE REQUESTS', role_requests()))
     data = json.loads(saved_path.read_text())
+    if args.refresh_catalog:
+        data['catalog'] = catalog()
+        saved_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     if not data['tags']:
         raise RuntimeError('EMPTY_FROZEN_SAMPLE')
     for tag, commit in data['tags'].items():

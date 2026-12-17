@@ -114,6 +114,16 @@ def configure_world(case, w):
         content = content.replace('OBJECT=' + obj + '\n', '')
     if case == 'duplicate-object':
         content += 'OBJECT=' + obj + '\n'
+    extra_objects = {
+        'duplicate-object-invalid': 'invalid\n',
+        'duplicate-object-other': w['base'] + '\n',
+        'duplicate-object-empty': '\n',
+        'duplicate-object-prose': obj + ' пояснение\n',
+        'duplicate-object-space': obj + ' \n',
+        'duplicate-object-crlf': obj + '\r\n',
+    }
+    if case in extra_objects:
+        content += 'OBJECT=' + extra_objects[case]
     if case == 'conflict-round':
         content = content.replace('вызов=1;', 'вызов=2;')
     author = 'Fixture' if case == 'self-author' else 'reviewer'

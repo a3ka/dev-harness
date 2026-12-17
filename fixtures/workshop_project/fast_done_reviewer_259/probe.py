@@ -9,8 +9,8 @@ from pathlib import Path
 import sys
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
-from cases import CELLS, CASES, BEFORE_CELLS
-from stabs import LINKS
+from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
+from stabs import LINKS, regex_object_mutant
 import world
 from adapter import reference, select_shard, run_workers, waited_run
 
@@ -47,6 +47,9 @@ def full_guard(repo):
 
 
 def evaluate(cell, repo=None, mutation=''):
+    if mutation == 'regex-object-count':
+        with regex_object_mutant(ROOT) as installation:
+            return evaluate(cell, repo=installation)
     if cell == 'full-path-unchanged':
         return full_guard(repo)
     with world.world(cell.split('/')[1]) as w:
@@ -167,7 +170,8 @@ def main():
             parser.error('--jobs 2 требует --shard')
         return run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
-        print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS)}, ensure_ascii=False, indent=2))
+        print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS),
+                          'honest_neighbors': NEIGHBORS}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
         return int(not CELLS or not LINKS)
     if args.sintaksis:
@@ -183,6 +187,13 @@ def main():
     selected = [args.case] if args.case else select_shard(CELLS, args.shard)
     for cell in selected:
         ok, why, result = evaluate(cell, args.repo.resolve() if args.repo else None)
+        if cell in NEIGHBORS:
+            neighbor = NEIGHBORS[cell]
+            if neighbor not in controls:
+                controls[neighbor] = evaluate(neighbor, args.repo.resolve() if args.repo else None)[0]
+            print('HONEST_NEIGHBOR', cell, neighbor, controls[neighbor], flush=True)
+            if not controls[neighbor]:
+                ok, why = False, why + ',HONEST_NEIGHBOR'
         controls[cell] = ok
         print('CELL', cell, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'], flush=True)
         if not ok:

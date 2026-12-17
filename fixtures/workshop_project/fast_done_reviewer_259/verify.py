@@ -180,7 +180,7 @@ def main():
         count = len(literal('cases.py', 'CASES')) * 2 + 1
         stabs = len(literal('stabs.py', 'LINKS'))
         rows = json.loads((HERE / 'evidence.json').read_text())
-        latest = {r['name']: r for r in rows}
+        latest = {r['name'].removeprefix('fix6:'): r for r in rows}
         green, red = cell_sets(latest['model']['stdout'])
         caught = {line.split()[1] for line in latest['stabs']['stdout'].splitlines()
                   if line.startswith('STAB ') and 'NAMED_RED True HONEST_NEIGHBOR True CONTROL True' in line}

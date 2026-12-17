@@ -105,10 +105,11 @@ def check(repo, base, head, number, git, refusal, mutation=''):
     _, path, text, _ = sorted(carriers, reverse=mutation != 'first-accept')[0]
     if mutation != 'exists-only' and text.split('\n')[0] != 'accept':
         deny('decision')
-    objects = re.findall(r'^OBJECT=([0-9a-f]{40})$', text, re.M)
+    # Сначала число полей независимо от грамматики их значений.
+    objects = [line[len('OBJECT='):] for line in text.split('\n') if line.startswith('OBJECT=')]
     if mutation == 'no-object':
         obj = head
-    elif len(objects) != 1:
+    elif len(objects) != 1 or re.fullmatch(r'[0-9a-f]{40}', objects[0]) is None:
         deny('object')
     else:
         obj = objects[0]

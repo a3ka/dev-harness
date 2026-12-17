@@ -14674,6 +14674,30 @@
         1,
         "FAST_TRACK_REVIEW"
       ],
+      "shell/duplicate-object-invalid": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/duplicate-object-other": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/duplicate-object-empty": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/duplicate-object-prose": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/duplicate-object-space": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/duplicate-object-crlf": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
       "shell/tail-code": [
         1,
         "FAST_TRACK_REVIEW"
@@ -14978,6 +15002,30 @@
         1,
         "FAST_TRACK_REVIEW"
       ],
+      "lib/duplicate-object-invalid": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/duplicate-object-other": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/duplicate-object-empty": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/duplicate-object-prose": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/duplicate-object-space": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/duplicate-object-crlf": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
       "lib/tail-code": [
         1,
         "FAST_TRACK_REVIEW"
@@ -15183,111 +15231,37 @@
       "writes-register": [
         "shell/verdict-descendant",
         "shell/fail"
+      ],
+      "regex-object-count": [
+        "shell/duplicate-object-invalid",
+        "shell/empty-reviews"
       ]
     },
     "before_red": [
-      "lib/accept-with",
-      "lib/approved-no-verdict",
-      "lib/bom",
-      "lib/code-reviewer",
-      "lib/conflict-round",
-      "lib/cr-junk",
-      "lib/dirty",
-      "lib/dismissed",
-      "lib/duplicate-object",
-      "lib/duplicate-round",
-      "lib/empty-reviews",
-      "lib/fail",
-      "lib/future-tags",
-      "lib/late-fail",
-      "lib/no-object",
-      "lib/nonancestor",
-      "lib/other-number",
-      "lib/prose",
-      "lib/record-absent",
-      "lib/record-duplicate-call",
-      "lib/record-duplicate-model",
-      "lib/record-duplicate-phase",
-      "lib/record-duplicate-role",
-      "lib/record-empty-call",
-      "lib/record-empty-model",
-      "lib/record-empty-phase",
-      "lib/record-empty-role",
-      "lib/record-no-call",
-      "lib/record-no-model",
-      "lib/record-no-phase",
-      "lib/record-no-role",
-      "lib/record-role-adversary",
-      "lib/record-role-critic",
-      "lib/reviews-5xx",
-      "lib/reviews-duplicate",
-      "lib/reviews-malformed",
-      "lib/role-adversary",
-      "lib/role-critic",
-      "lib/round-ten-fail",
-      "lib/second-line",
-      "lib/self-author",
-      "lib/spaces",
-      "lib/tail-card",
-      "lib/tail-code",
-      "lib/tail-other",
-      "lib/tail-prefix",
-      "lib/tail-rename",
-      "lib/tail-test",
-      "lib/unknown-object",
-      "lib/untracked",
-      "lib/work-symlink",
-      "shell/accept-with",
-      "shell/approved-no-verdict",
-      "shell/bom",
-      "shell/code-reviewer",
-      "shell/conflict-round",
-      "shell/cr-junk",
-      "shell/dirty",
-      "shell/dismissed",
-      "shell/duplicate-object",
-      "shell/duplicate-round",
-      "shell/empty-reviews",
-      "shell/fail",
-      "shell/future-tags",
-      "shell/late-fail",
-      "shell/no-object",
-      "shell/nonancestor",
-      "shell/other-number",
-      "shell/prose",
-      "shell/record-absent",
-      "shell/record-duplicate-call",
-      "shell/record-duplicate-model",
-      "shell/record-duplicate-phase",
-      "shell/record-duplicate-role",
-      "shell/record-empty-call",
-      "shell/record-empty-model",
-      "shell/record-empty-phase",
-      "shell/record-empty-role",
-      "shell/record-no-call",
-      "shell/record-no-model",
-      "shell/record-no-phase",
-      "shell/record-no-role",
-      "shell/record-role-adversary",
-      "shell/record-role-critic",
-      "shell/reviews-5xx",
-      "shell/reviews-duplicate",
-      "shell/reviews-malformed",
-      "shell/role-adversary",
-      "shell/role-critic",
-      "shell/round-ten-fail",
-      "shell/second-line",
-      "shell/self-author",
-      "shell/spaces",
-      "shell/tail-card",
-      "shell/tail-code",
-      "shell/tail-other",
-      "shell/tail-prefix",
-      "shell/tail-rename",
-      "shell/tail-test",
-      "shell/unknown-object",
-      "shell/untracked",
-      "shell/work-symlink"
-    ]
+      "lib/duplicate-object-empty",
+      "lib/duplicate-object-invalid",
+      "lib/duplicate-object-prose",
+      "lib/duplicate-object-space",
+      "shell/duplicate-object-empty",
+      "shell/duplicate-object-invalid",
+      "shell/duplicate-object-prose",
+      "shell/duplicate-object-space"
+    ],
+    "honest_neighbors": {
+      "shell/duplicate-object": "shell/empty-reviews",
+      "shell/duplicate-object-invalid": "shell/empty-reviews",
+      "shell/duplicate-object-other": "shell/empty-reviews",
+      "shell/duplicate-object-empty": "shell/empty-reviews",
+      "shell/duplicate-object-prose": "shell/empty-reviews",
+      "shell/duplicate-object-space": "shell/empty-reviews",
+      "shell/duplicate-object-crlf": "shell/crlf",
+      "lib/duplicate-object": "lib/empty-reviews",
+      "lib/duplicate-object-invalid": "lib/empty-reviews",
+      "lib/duplicate-object-other": "lib/empty-reviews",
+      "lib/duplicate-object-empty": "lib/empty-reviews",
+      "lib/duplicate-object-prose": "lib/empty-reviews",
+      "lib/duplicate-object-space": "lib/empty-reviews",
+      "lib/duplicate-object-crlf": "lib/crlf"
+    }
   }
 }
