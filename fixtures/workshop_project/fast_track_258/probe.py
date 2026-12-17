@@ -14,6 +14,7 @@ import lifecycle
 import test_requirement
 import fences
 import model
+import reviewer_259
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -51,7 +52,7 @@ CELLS = {
     'done-protected': (1, 'FAST_TRACK_SCOPE'), 'done-no-review': (1, 'FAST_TRACK_REVIEW'),
     'done-stale-review': (1, 'FAST_TRACK_REVIEW'), 'done-self-review': (1, 'FAST_TRACK_REVIEW'),
     'done-changes-requested': (1, 'FAST_TRACK_REVIEW'), 'done-dismissed': (1, 'FAST_TRACK_REVIEW'),
-    'done-other-pr-review': (1, 'FAST_TRACK_REVIEW'), 'done-duplicate-review': (1, 'FAST_TRACK_REVIEW'),
+    'done-other-pr-review': (1, 'FAST_TRACK_REVIEW'), 'done-duplicate-review': (2, 'NOT_DETERMINED'),
     'done-reviews-truncated': (2, 'NOT_DETERMINED'), 'done-wrong-pr-head': (1, 'FAST_TRACK_PR'),
     'done-wrong-pr-base': (1, 'FAST_TRACK_PR'), 'done-foreign-repo': (1, 'FAST_TRACK_PR'),
     'done-unmerged': (1, 'FAST_TRACK_PR'), 'done-ambiguous-pr': (1, 'FAST_TRACK_PR'),
@@ -149,7 +150,7 @@ def card(case):
     return ('\r\n' if case == 'done-crlf-card' or case.endswith('-crlf') else '\n').join(lines) + '\n'
 
 
-def world(case):
+def world(case, attach_review=True):
     case = case.split('-env-', 1)[0]
     outer = Path(tempfile.mkdtemp(prefix='fast258-', dir=os.environ.get('TMPDIR') or '/tmp'))
     root = outer / 'repo'
@@ -305,7 +306,13 @@ else: sys.stdout.buffer.write(raw)
     if case in ('scope-delete', 'scope-rename-out'): protected = 'secure/auth.js'
     if case == 'scope-rename-in': protected = 'secure/new.js'
     if case == 'scope-policy-change': protected = 'harness.project.json'
-    return dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
+    w = dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
+    if attach_review and case.startswith('done-'):
+        try:
+            attach_review = model.card_class(card(case)) or case == 'done-quoted-class'
+        except model.Refusal:
+            attach_review = False
+    return reviewer_259.attach(w, case, git) if attach_review else w
 
 
 def snapshot(root, all_git=False):
@@ -329,7 +336,8 @@ def evaluate(case, repo=None, mutation=''):
         norms = json.loads((HERE / 'norms.json').read_text())
         tree = repo or ROOT
         missing = [key for key, value in norms.items()
-                   if value not in (tree / key.split(' §', 1)[0]).read_text()]
+                   if (reviewer_259.migrated_norm(value) if repo is not None else value)
+                   not in (tree / key.split(' §', 1)[0]).read_text()]
         if repo is None:
             missing = [key for key, value in norms.items()
                        if value not in (ROOT / 'contracts/258-fast-track.md').read_text()]
@@ -438,6 +446,30 @@ def compatibility(repo):
     return 0
 
 
+def run_stabs(selected, controls):
+    # Только честный результат повторной клетки общий; мутант и его сосед
+    # каждый раз исполняются в свежем Git-мире, без общего TMPDIR/репозитория.
+    def honest(case):
+        if case not in controls:
+            controls[case] = evaluate(case)[0]
+        return controls[case]
+    failures = 0
+    for name in selected:
+        red, neighbor = LINKS[name]
+        honest_red = honest(red)
+        honest_neighbor = honest(neighbor)
+        caught, why, result = evaluate(red, mutation=name)
+        mutated_neighbor = evaluate(neighbor, mutation=name)[0]
+        named = (not caught and result is not None and 'TOOL_FAILURE' not in why
+                 and (result['rc'] != CELLS[red][0] or why in ('REASON', 'LEDGER_EFFECT', 'SCOPE_OUTPUT')))
+        ok = honest_red and honest_neighbor and mutated_neighbor and named
+        print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
+              'CONTROL', honest_red, 'REASON', why, flush=True)
+        failures += not ok
+    print('ZHIVYH', failures)
+    return int(bool(failures))
+
+
 def main():
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
@@ -448,8 +480,19 @@ def main():
     group.add_argument('--sintaksis', action='store_true')
     parser.add_argument('--compat', action='store_true')
     parser.add_argument('--case', choices=CELLS)
+    parser.add_argument('--shard', help='Детерминированная часть i/n каталога')
+    parser.add_argument('--with-stabs', action='store_true', help='Модель и мутации с общими честными контролями')
+    parser.add_argument('--jobs', type=int, choices=(1, 2), default=1)
     parser.add_argument('--i9', action='store_true', help='Select the launch-door delta only')
     args = parser.parse_args()
+    if args.shard and (args.case or args.i9 or not (args.model or args.stabs)):
+        parser.error('--shard требует --model или --stabs без --case/--i9')
+    if args.with_stabs and (not args.model or args.case or args.i9 or args.compat):
+        parser.error('--with-stabs требует --model без --case/--i9/--compat')
+    if args.jobs == 2:
+        if not args.shard:
+            parser.error('--jobs 2 требует --shard')
+        return reviewer_259.run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
         print(json.dumps({'cells': CELLS, 'stabs': LINKS}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
@@ -457,35 +500,25 @@ def main():
     if args.sintaksis: return syntax()
     if args.compat: return compatibility(args.repo.resolve())
     if args.stabs:
-        failures = 0
-        for name, (red, neighbor) in LINKS.items():
-            honest_red = evaluate(red)[0]
-            honest_neighbor = evaluate(neighbor)[0]
-            caught, why, result = evaluate(red, mutation=name)
-            mutated_neighbor = evaluate(neighbor, mutation=name)[0]
-            named = (not caught and result is not None and 'TOOL_FAILURE' not in why
-                     and (result['rc'] != CELLS[red][0] or why in ('REASON', 'LEDGER_EFFECT', 'SCOPE_OUTPUT')))
-            ok = honest_red and honest_neighbor and mutated_neighbor and named
-            print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
-                  'CONTROL', honest_red, 'REASON', why)
-            failures += not ok
-        print('ZHIVYH', failures)
-        return int(bool(failures))
+        return run_stabs(reviewer_259.select_shard(LINKS, args.shard), {})
     failed = 0
-    selected = [args.case] if args.case else (lifecycle.CELLS if args.i9 else CELLS)
+    controls = {}
+    selected = [args.case] if args.case else (lifecycle.CELLS if args.i9 else reviewer_259.select_shard(CELLS, args.shard))
     for name in selected:
         ok, why, result = evaluate(name, args.repo.resolve() if args.repo else None)
+        controls[name] = ok
         print('CELL', name, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'] if result else '-')
         if not ok and result:
             print(result['stdout'] + result['stderr'])
         failed += not ok
     print('CELLS', len(selected), 'FAILURES', failed)
-    return int(bool(failed))
+    stabs_failed = run_stabs([name for name, (red, _) in LINKS.items() if red in selected], controls) if args.with_stabs else 0
+    return int(bool(failed or stabs_failed))
 
 
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (RuntimeError, OSError) as error:
+    except (RuntimeError, OSError, ValueError) as error:
         print('NOT_IMPLEMENTED:', error, file=sys.stderr)
         sys.exit(2)

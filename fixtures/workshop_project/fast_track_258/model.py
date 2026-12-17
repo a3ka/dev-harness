@@ -9,6 +9,7 @@ import subprocess
 import sys
 import jsonschema
 from test_requirement import required_test
+import reviewer_259
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -221,28 +222,8 @@ def done(repo, target, reason):
     checks = api(prefix + '/commits/' + h + '/check-runs?per_page=100')
     if not isinstance(checks, dict) or not checks.get('check_runs') or any(row.get('head_sha') != h for row in checks['check_runs']):
         raise Refusal(1, 'FAST_TRACK_CI')
-    reviews = api(prefix + '/pulls/' + str(pr['number']) + '/reviews?per_page=100')
-    try:
-        if not isinstance(reviews, list) or len(reviews) >= 100:
-            raise Refusal(2, 'NOT_DETERMINED: reviews')
-        if len({x['id'] for x in reviews}) != len(reviews):
-            raise ValueError('duplicate review')
-        latest = {}
-        for row in sorted(reviews, key=lambda x: x['id']):
-            if type(row['id']) is not int or row['state'] not in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED', 'COMMENTED', 'PENDING'):
-                raise ValueError('invalid review')
-            if row['state'] not in ('COMMENTED', 'PENDING'):
-                latest[row['user']['login']] = row
-        approved = any(x['state'] == 'APPROVED' and x['commit_id'] == h and user != pr['user']['login'] for user, x in latest.items())
-        blocked = any(x['state'] == 'CHANGES_REQUESTED' for x in latest.values())
-        if MUTATION == 'no-review':
-            approved, blocked = True, False
-        if MUTATION == 'stale-review':
-            approved = any(x['state'] == 'APPROVED' for x in latest.values())
-        if not approved or blocked:
-            raise Refusal(1, 'FAST_TRACK_REVIEW')
-    except (KeyError, TypeError, ValueError):
-        raise Refusal(1, 'FAST_TRACK_REVIEW')
+    reviewer_259.review(repo, b, h, n[1], prefix + '/pulls/' + str(pr['number']),
+                        git, run, Refusal, MUTATION)
     result = run(['git', '-C', repo, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local', 'tag', '-a', tag, '-m', reason, h])
     if result.returncode:
         raise Refusal(1, 'FAST_TRACK_TAG')

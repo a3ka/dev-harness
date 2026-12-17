@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Публичные done CLI; независимые ожидания rc/эффекта находятся в памяти до субъекта."""
+import argparse
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+# Локальные модули загружаются до добавления пути семьи 258 в world.
+from cases import CELLS, CASES, BEFORE_CELLS
+from stabs import LINKS
+import world
+from adapter import reference, select_shard, run_workers
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = '884dc49f00527c15e74b4eddf28ef9f6485a4ffa'
+
+
+def call(command, **kw):
+    return subprocess.run(list(map(str, command)), capture_output=True, **kw)
+
+
+def snapshot(root):
+    result = {}
+    for path in root.rglob('*'):
+        rel = path.relative_to(root).as_posix()
+        if rel.startswith('.git/objects/') or rel.startswith('.git/refs/tags/'):
+            continue
+        if path.is_symlink():
+            result[rel] = ('link', os.readlink(path))
+        elif path.is_file():
+            result[rel] = ('file', hashlib.sha256(path.read_bytes()).hexdigest())
+    return result
+
+
+def full_guard(repo):
+    # Статика доказывает ровно неизменность полного пути, не смысл исторического done.
+    expected = call(['git', '-C', ROOT, 'show', BASE + ':scripts/done_contract.sh'])
+    if expected.returncode:
+        raise RuntimeError('NOT_IMPLEMENTED: historical BASE')
+    actual = ((repo or ROOT) / 'scripts/done_contract.sh').read_bytes()
+    ok = expected.stdout == actual
+    return ok, '' if ok else 'FULL_PATH_CHANGED', {'rc': int(not ok), 'stdout': '', 'stderr': ''}
+
+
+def evaluate(cell, repo=None, mutation=''):
+    if cell == 'full-path-unchanged':
+        return full_guard(repo)
+    door, case = cell.split('/')
+    w = world.world(case)
+    root, env = w['root'], w['env']
+    expected, reason = CELLS[cell]
+    if door == 'shell' and case in ('ordinary', 'risky'):
+        reason = ''  # Полная дверь отказывает отсутствующему frozen; classify не выдаётся за fast.
+    before = snapshot(root)
+    refs = world.prior.git(root, 'show-ref')
+    head = w['head']
+    tag = world.TAG
+    # Замкнутый алфавит, а не поиск известных секретов в произвольном stdout.
+    prefixes = ('', 'done: ', 'NOT_IMPLEMENTED: done: ')
+    reasons = ['FAST_TRACK_REVIEW'] + ['FAST_TRACK_REVIEW ' + r for r in reference.REASONS]
+    reasons += ['NOT_DETERMINED: ' + p for p in ('git', 'verdict', 'verdicts', 'reviews', 'refs.head', 'diff')]
+    reasons += ['FAST_TRACK_PR', 'FAST_TRACK_CI', 'FAST_TRACK_TEST_DIFF', 'FAST_TRACK_NOT_FAST']
+    reasons += ['FAST_TRACK_SCOPE PROTECTED_PATH: "secure/auth.js"']
+    reasons += ['NOT_DETERMINED: ' + json.dumps(world.VERDICT)]
+    allowed = {p + r + '\n' for p in prefixes for r in reasons} | {'v1\n'}
+    if mutation:
+        env['FAST258_MUTATION'] = mutation
+    env['FAST259_DOOR'] = door
+    if repo is None:
+        command = ['python3', '-B', HERE / 'model.py', 'done', '--repo', root, '--card', world.CARD, '--reason', 'fixture closure']
+    elif door == 'lib':
+        command = ['python3', '-B', repo / 'scripts/lib_fast_track.py', 'done', '--repo', root,
+                   '--card', world.CARD, '--reason', 'fixture closure']
+    else:
+        command = ['bash', repo / 'scripts/done_contract.sh', world.CARD, 'fixture closure', root]
+    p = call(command, cwd=root, env=env)
+    output = (p.stdout + p.stderr).decode(errors='replace')
+    failures = []
+    if p.returncode != expected:
+        failures.append('RC')
+    if reason and not any(line in (reason, 'done: ' + reason, 'NOT_IMPLEMENTED: done: ' + reason)
+                          or line.startswith(tuple(x + reason + ' ' for x in prefixes))
+                          or (reason == 'NOT_DETERMINED' and 'NOT_DETERMINED: ' in line)
+                          for line in output.splitlines()):
+        failures.append('REASON')
+    if case not in ('ordinary', 'risky') and output not in allowed:
+        failures.append('OUTPUT')
+    if any(token in output for token in ('Traceback', 'SyntaxError', 'command not found')):
+        failures.append('TOOL_FAILURE')
+    if snapshot(root) != before:
+        failures.append('SIDE_EFFECT')
+    tag_result = call(['git', '-C', root, 'rev-parse', '--verify', 'refs/tags/' + tag])
+    if expected == 0:
+        if (tag_result.returncode or world.prior.git(root, 'cat-file', '-t', 'refs/tags/' + tag) != 'tag'
+                or world.prior.git(root, 'rev-parse', tag + '^{commit}') != head):
+            failures.append('TAG_EFFECT')
+        after_refs = world.prior.git(root, 'show-ref')
+        if set(after_refs.splitlines()) != set(refs.splitlines()) | {tag_result.stdout.decode().strip() + ' refs/tags/' + tag}:
+            failures.append('REFS_CHANGED')
+    elif tag_result.returncode == 0:
+        failures.append('TAG_BEFORE_DENIAL')
+    elif world.prior.git(root, 'show-ref') != refs:
+        failures.append('REFS_CHANGED')
+    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace')}
+
+
+def syntax():
+    for directory in (HERE, HERE.parent / 'fast_track_258'):
+        for path in directory.glob('*.py'):
+            ast.parse(path.read_text(), filename=str(path))
+    for path in sorted(HERE.glob('*.sh')):
+        p = call(['bash', ROOT / 'scripts/validate_std.sh', 'bash', path])
+        sys.stdout.buffer.write(p.stdout)
+        sys.stderr.buffer.write(p.stderr)
+        if p.returncode:
+            return p.returncode
+    return 0
+
+
+def run_stabs(selected, controls):
+    def honest(cell):
+        if cell not in controls:
+            controls[cell] = evaluate(cell)[0]
+        return controls[cell]
+    live = 0
+    for name in selected:
+        red, neighbor = LINKS[name]
+        control = honest(red)
+        honest_neighbor = honest(neighbor)
+        caught, why, result = evaluate(red, mutation=name)
+        mutated_neighbor = evaluate(neighbor, mutation=name)[0]
+        named = (not caught and 'TOOL_FAILURE' not in why and result is not None
+                 and (result['rc'] != CELLS[red][0] or 'SIDE_EFFECT' in why))
+        ok = control and honest_neighbor and mutated_neighbor and named
+        print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
+              'CONTROL', control, 'REASON', why, flush=True)
+        live += not ok
+    print('ZHIVYH', live)
+    return int(bool(live))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    modes = parser.add_mutually_exclusive_group(required=True)
+    for mode in ('model', 'stabs', 'catalog', 'sintaksis', 'installation'):
+        modes.add_argument('--' + mode, action='store_true')
+    modes.add_argument('--repo', type=Path)
+    parser.add_argument('--case', choices=CELLS)
+    parser.add_argument('--shard', help='Детерминированная часть i/n каталога')
+    parser.add_argument('--with-stabs', action='store_true', help='Модель и адресные мутации с общими честными контролями')
+    parser.add_argument('--jobs', type=int, choices=(1, 2), default=1)
+    args = parser.parse_args()
+    if args.shard and (args.case or not (args.model or args.repo)):
+        parser.error('--shard требует --model или --repo без --case')
+    if args.with_stabs and (not args.model or args.case):
+        parser.error('--with-stabs требует --model без --case')
+    if args.jobs == 2:
+        if not args.shard:
+            parser.error('--jobs 2 требует --shard')
+        return run_workers(Path(__file__).resolve(), sys.argv[1:])
+    if args.catalog:
+        print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS)}, ensure_ascii=False, indent=2))
+        print('CELLS', len(CELLS), 'STABS', len(LINKS))
+        return int(not CELLS or not LINKS)
+    if args.sintaksis:
+        return syntax()
+    if args.installation:
+        p = call(['git', '-C', ROOT, 'cat-file', '-e', BASE + '^{commit}'])
+        print('HISTORICAL_BASE', BASE, 'RC', p.returncode)
+        return 2 if p.returncode else 0
+    if args.stabs:
+        return run_stabs(LINKS, {})
+    failures = 0
+    controls = {}
+    selected = [args.case] if args.case else select_shard(CELLS, args.shard)
+    for cell in selected:
+        ok, why, result = evaluate(cell, args.repo.resolve() if args.repo else None)
+        controls[cell] = ok
+        print('CELL', cell, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'], flush=True)
+        if not ok:
+            print(result['stdout'] + result['stderr'])
+        failures += not ok
+    print('CELLS', len(selected), 'FAILURES', failures)
+    stabs_failed = run_stabs([name for name, (red, _) in LINKS.items() if red in selected], controls) if args.with_stabs else 0
+    return int(bool(failures or stabs_failed))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError, ValueError) as error:
+        print('NOT_IMPLEMENTED:', error, file=sys.stderr)
+        sys.exit(2)

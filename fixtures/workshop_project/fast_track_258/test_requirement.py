@@ -4,6 +4,7 @@ from pathlib import Path
 import shlex
 import re
 import yaml
+import reviewer_259
 
 HERE = Path(__file__).resolve().parent
 TEST = 'test/integration.cjs'
@@ -279,6 +280,8 @@ def norm_case(case, repo, mutation, root):
            else 'roles/reviewer.md §Предмет-сверка')
     path, title = key.split(' §')
     expected = norms[key]  # Memory oracle before subject text is read.
+    if repo is not None:
+        expected = reviewer_259.migrated_norm(expected)
     if repo is None:
         text = (root / 'contracts/258-fast-track.md').read_text()
         title = key
@@ -288,6 +291,8 @@ def norm_case(case, repo, mutation, root):
     if mutation == 'route-with-architect': text = text.replace('| 2 | implementer: код + тест |', '| 2 | architect → implementer: код + тест |')
     if mutation == 'route-outside-norm':
         route = norms['roles/orchestrator.md §Порядок судей и класс риска']
+        if repo is not None:
+            route = reviewer_259.migrated_norm(route)
         text = text.replace(route, '') + '\n## Проза вне нормы\n' + route
     if mutation == 'reviewer-no-scenario':
         text = text.replace(norms['roles/reviewer.md §Предмет-сверка'].split('\n\n')[-1], '')
