@@ -71,6 +71,12 @@ def main():
                  ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
                  ('model-258', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--model'], 0),
                  ('stabs-258', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--stabs'], 0)]
+    commands += [('census-regression', ['python3', '-B', str(HERE / 'census_regression.py')], 0),
+                 ('precision', ['bash', 'scripts/check_precision_gate.sh', str(ROOT), CONTRACT], 0),
+                 ('ceilings', ['bash', 'scripts/check_ceilings.sh', '.'], 0),
+                 ('predposylki', ['bash', 'scripts/check_predposylki.sh', '.', CONTRACT], 0),
+                 ('trek', ['bash', 'scripts/check_trek_ekrana.sh', '.', CONTRACT], 0),
+                 ('pre-critic', ['bash', 'scripts/pre_critic.sh', CONTRACT], 0)]
     if args.b4:
         commands = [r for r in commands if r[0] in ('model', 'stabs', 'repo-before', 'repo-after')]
     if args.prepare:

@@ -143,6 +143,8 @@ B = `bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewe
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только 259; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только 259; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только 259; остальное неизменно
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только 259; остальное неизменно
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только 259; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только 259; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только 259; остальное неизменно
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только 259; остальное неизменно

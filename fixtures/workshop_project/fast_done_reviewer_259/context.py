@@ -54,7 +54,8 @@ def source():
     paths = ('scripts/lib_fast_track.py', 'scripts/done_contract.sh', 'config/done_forms.json',
              'scripts/judge_gate.sh', 'scripts/check_sud_model.sh', 'roles/reviewer.md',
              'roles/orchestrator.md', 'fixtures/workshop_project/fast_track_258/probe.py',
-             'fixtures/workshop_project/fast_track_258/model.py')
+             'fixtures/workshop_project/fast_track_258/model.py',
+             'fixtures/workshop_project/fast_track_258/context.json')
     return [{'commit': BASE, 'path': p, 'sha256': hashlib.sha256(g('show', BASE + ':' + p).encode()).hexdigest()} for p in paths]
 
 
@@ -62,6 +63,21 @@ def catalog():
     cases = load('cases_context259', HERE / 'cases.py')
     stabs = load('stabs_context259', HERE / 'stabs.py')
     return {'cells': cases.CELLS, 'stabs': stabs.LINKS, 'before_red': sorted(cases.BEFORE_CELLS)}
+
+
+def capture_tags():
+    # Frozen на боковой ветке может отсутствовать среди предков BASE.
+    # Наследуем известные refs из committed снимка 258, затем добавляем
+    # предков BASE (включая заморозки самой 258 после её снимка).
+    tags = set(json.loads(g('show', BASE + ':fixtures/workshop_project/fast_track_258/context.json'))['tags'])
+    for tag in g('tag', '-l', 'frozen/contracts/*/*').splitlines():
+        commit = g('rev-parse', tag + '^{commit}').strip()
+        p = subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', commit, BASE], capture_output=True)
+        if p.returncode == 0:
+            tags.add(tag)
+    if not tags:
+        raise RuntimeError('EMPTY_FROZEN_SAMPLE')
+    return sorted(tags)
 
 
 def main():
@@ -75,15 +91,7 @@ def main():
         module.ZONES.setdefault(role, []).append(path)
     saved_path = HERE / 'context.json'
     if args.capture:
-        # Только tags, чьи объекты уже лежали в истории BASE; фиксируем имена и commit.
-        tags = []
-        for tag in g('tag', '-l', 'frozen/contracts/*/*').splitlines():
-            commit = g('rev-parse', tag + '^{commit}').strip()
-            p = subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', commit, BASE], capture_output=True)
-            if p.returncode == 0:
-                tags.append(tag)
-        if not tags:
-            raise RuntimeError('EMPTY_FROZEN_SAMPLE')
+        tags = capture_tags()
         records, rows = module.census(tags)
         rows = [r.replace('только 235', 'только 259') for r in rows]
         data = {'base': BASE, 'tags': {t: g('rev-parse', t + '^{commit}').strip() for t in tags},

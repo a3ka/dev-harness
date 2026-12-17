@@ -13,6 +13,7 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 - Syntax · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --sintaksis · 0 · 0
 - Installation · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --installation · 0 · 0
 - Census · fixtures/workshop_project/fast_done_reviewer_259/context.py · 0 · 0
+- Census-regression · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door census-regression · 0 · 0
 - Hygiene · bash fixtures/workshop_project/fast_done_reviewer_259/hygiene.sh · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
@@ -23,7 +24,7 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 
 ## Каталог и измеренный исход
 
-CELLS 113 STABS 11. Токен двери: `CELLS 113 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 113 FAILURES 72`, ровно 72 новых красных и 41 зелёный контроль. Авторская команда verify.py --b4 --before-implementation вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат.
+CELLS 113 STABS 11. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 113 STABS 11`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 113 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 113 FAILURES 72`, ровно 72 новых красных и 41 зелёный контроль. Авторская команда verify.py --b4 --before-implementation вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат.
 
 Перечень всех имён клеток, ожидаемых rc/причин и связей стабов печатает B --catalog; нормативный источник — cases.CASES, раздельные shell/lib клетки и full-path-unchanged. Модель не устанавливается в scripts и не исполняется вместо production в --repo. Независимый счёт — verify.py --counts: AST литерального каталога/связей против фактических множеств GREEN/RED и пойманных стабов.
 
@@ -65,7 +66,7 @@ probe.py: добавлен адаптер committed review после исход
 
 Первый модельный прогон выявил ошибки самой проверки: whitelist не включал прежний scope-отказ с относительным symlink-путём; r1 носитель объявлял конфликтующее поколение v1 при default_version=0; эталон direct-lib ошибочно делегировал обычный класс полному CLI. Исправлены причина и честные контроли, обязательства не ослаблялись; повторный --b4 подтвердил весь модельный каталог и адресные мутации. Цена/источник — первый model rc1, его сырой транскрипт сохранён в evidence.
 
-Итоговая сдача: `verify.py --b4` rc0; `check_provodka.sh . contracts/259-fast-done-reviewer-verdikt.md` rc0; `check_sdacha.sh . contracts/259-fast-done-reviewer-verdikt.md --run` rc0, сырой итог `СДАЧА: лист зелёный (двери=12 карта=17/17 дельта=0)`. Прогоны 258 внутри сдаточного листа вызываются через существующий recorder verify.py, поэтому их полный stdout/stderr/rc остаётся в evidence, а перед каждым создаётся свежий TMPDIR. После реализации обязательна замена Repo-before на Repo-after и отдельный --after-implementation; до неё 72 красных не выдаются за зелёный production.
+Итоговая сдача: `verify.py --b4` rc0; `check_provodka.sh . contracts/259-fast-done-reviewer-verdikt.md` rc0; `check_sdacha.sh . contracts/259-fast-done-reviewer-verdikt.md --run` rc0, сырой итог `СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=0)`. Прогоны 258 внутри сдаточного листа вызываются через существующий recorder verify.py, поэтому их полный stdout/stderr/rc остаётся в evidence, а перед каждым создаётся свежий TMPDIR. После реализации обязательна замена Repo-before на Repo-after и отдельный --after-implementation; до неё 72 красных не выдаются за зелёный production.
 
 При конверсии 258 сначала выяснилось, что добавление accept к не-быстрым test-ordinary/test-risky меняло прежнюю именованную причину отказа, а отсутствие независимой ревью-предпосылки у quoted-class маскировало старую мутацию free-text-class новым отказом ревью-ноги. Исправлен мир: обычные/рисковые карточки сохраняют отсутствие review, quoted-class получает независимую предпосылку, чтобы дефект классификации оставался наблюдаем. Полярности клеток и связи stabs.py не менялись. Финальные сырые итоги: `CELLS 246 FAILURES 0`, `ZHIVYH 0`, оба rc0. Конверсионный раздел SDACHA 258 размещён до BEGIN I9 SUBMISSION, чтобы его сохранял существующий генератор submission().
 

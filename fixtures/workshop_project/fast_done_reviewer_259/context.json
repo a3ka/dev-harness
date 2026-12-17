@@ -146,9 +146,12 @@
     "frozen/contracts/078/1": "e66f75b6c591a85714f50c87800e619f2bd18901",
     "frozen/contracts/079/1": "122573de68ac611c5900fdb476c9af0d77811b0e",
     "frozen/contracts/079/2": "e1c20ff1179ac6f3beae6a3ef9079ae9dc5b2669",
+    "frozen/contracts/080/1": "9c248ff0216d70b6dd6bf18f8079af144e202e32",
     "frozen/contracts/080/2": "27b1f05eec6bc8ac883f18f2943560c017a746a3",
     "frozen/contracts/080/3": "09dd3d7ce77c41319bbb85b55873acd33c544eee",
+    "frozen/contracts/080/4": "2d6deb6c9fd987c28cc4804dee13b2bba0ade265",
     "frozen/contracts/081/1": "8329d85a6d1cfeed52c7a0ad706242a6c964d951",
+    "frozen/contracts/082/1": "75e8d7239c0adc8edd6d94bf0e8e5c030512c6f2",
     "frozen/contracts/082/2": "46619bb025da6da5332b0244d6617fbcb095bf95",
     "frozen/contracts/083/1": "52c90c730255f4a7b8c94e117695fcc994cc360e",
     "frozen/contracts/083/2": "d69a3bc2c6e6d9e0ea73451bd31b266900c641d2",
@@ -163,10 +166,19 @@
     "frozen/contracts/088/1": "79f0756f981870abb9d554dc839145182b2b7de9",
     "frozen/contracts/090/1": "6a4bb8cacdaed7d4c4ec50141928d96c765708fe",
     "frozen/contracts/090/2": "93c604d1f2fe2be8890bc6d408e9e55070e78de9",
+    "frozen/contracts/091/1": "4bee92474fcee3935973adfc39236e0d06c8fbac",
     "frozen/contracts/092/1": "b6daee0a0205d1e1008948e4332781dd9d10dd34",
+    "frozen/contracts/093/1": "c89e31b4dbfcbe8886d5e5d1f7400dc18a782fb7",
+    "frozen/contracts/093/2": "56152a4e67679d53246d1994397468fc17121fec",
+    "frozen/contracts/093/3": "078ba068f2ab46b0cc5ed7b1b7ade173c626b3d1",
     "frozen/contracts/093/4": "e47816784c5a4ac2656cb4bab4d48f9b3c2411e4",
     "frozen/contracts/094/1": "d3c778b97119bb265c21fb14d30ad8ee8a7217dc",
+    "frozen/contracts/094/2": "e29e426050b67308e6a874dcf33cff23ad468ee6",
     "frozen/contracts/095/1": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+    "frozen/contracts/097/1": "1447c86b30507d120c6d85c0f9691d4d4d07ccc9",
+    "frozen/contracts/098/1": "ff51125845cc782964d18e7a40891c181f1f3f7d",
+    "frozen/contracts/099/1": "430522cefa0350bae1ac610559a01ed0e7f17283",
+    "frozen/contracts/100/1": "dfec709dff4ca711a1edf84acf3915c308168fc1",
     "frozen/contracts/103/1": "28b26c64ae94dea8ab445c90b61634bde8334e15",
     "frozen/contracts/104/1": "452f682b7159dda9c51234d1d8f9fd9b5e0b943c",
     "frozen/contracts/104/2": "745d45f8941841964f69da375a73e9c867825d10",
@@ -219,16 +231,19 @@
     "frozen/contracts/123/3": "2fd679c3111605fdc6a87cc9f38246c3540db338",
     "frozen/contracts/124/1": "73afa71f519d296cf7c3500c47925ae6f818e7b8",
     "frozen/contracts/124/2": "df61cab2f3a321738b9c89a40cd78958aaf90e4b",
+    "frozen/contracts/125/1": "8f5262686662fa8a2be8d74165f26ec2b4ecc01f",
     "frozen/contracts/127/1": "84839bdaaa07d6d5f605432fce0bb0a0b1ae9ff0",
     "frozen/contracts/127/2": "5d98a1cd745ce08eeb21b89f8e05750c4e769a0e",
     "frozen/contracts/128/1": "461f60192c41dc3968238d571562a493d92e2f0a",
     "frozen/contracts/128/2": "1935fb5c08cbff391ab46191254b398cf1a644a8",
+    "frozen/contracts/129/1": "d51152bbf8b3cd0a088a19942e5ac4b0ec35dcff",
     "frozen/contracts/129/2": "d21816fc33bd76c8a90b37e681d0045547544ca4",
     "frozen/contracts/130/1": "d21816fc33bd76c8a90b37e681d0045547544ca4",
     "frozen/contracts/131/1": "d21816fc33bd76c8a90b37e681d0045547544ca4",
     "frozen/contracts/132/1": "80872afca91a7bf485c376e7c14910daf86dc41f",
     "frozen/contracts/132/2": "557f87d39ce09193a6e4a9315dc9b29f240cfcd9",
     "frozen/contracts/133/1": "80872afca91a7bf485c376e7c14910daf86dc41f",
+    "frozen/contracts/133/2": "da4c4dddb08d8f5ce4a432692fdb09cb68ed429e",
     "frozen/contracts/135/1": "ca277b3ac80c052bdb6b984953fa3ba23c64bab5",
     "frozen/contracts/136/1": "8a52257f7f4dfadb9e5ed45d1548e3e5e8f36ffb",
     "frozen/contracts/136/2": "522f21ce9d6d34f6722adb5437497b6feeb74589",
@@ -329,6 +344,7 @@
     "frozen/contracts/191/1": "c3f1335a7ea99872b43705a778e67d5a6b736b6e",
     "frozen/contracts/192/1": "2209698f861714e562afcbd793d2688de51d1861",
     "frozen/contracts/193/1": "cc9a650fd27a8badfd8f3b7cc47b106ba51868b2",
+    "frozen/contracts/193/2": "82d5cfabb76cdaeb8041dd6182fa14a5a7100f5b",
     "frozen/contracts/193/3": "f059ac84873eec9580359912978fa5792b349994",
     "frozen/contracts/195/1": "464e9e4d8514dc50626c531d37b68049b812da51",
     "frozen/contracts/196/1": "c0ec72e343fdbfdefadb3a8b9614966aaf619999",
@@ -2026,10 +2042,10 @@
       ]
     },
     {
-      "tag": "frozen/contracts/094/1",
-      "commit": "d3c778b97119bb265c21fb14d30ad8ee8a7217dc",
+      "tag": "frozen/contracts/094/2",
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
       "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md",
-      "sha256": "112271e44d500179e2a0d300142b5acc0816c9558d67e929811499f31c833a3e",
+      "sha256": "f72c9e31ebe2eeee72e23c22aa57842d78c8cd8c63b0b2c69bc7c032696d59b6",
       "zones": [
         "ЗОНА implementer: scripts/accept_publish.sh registry/candidates.tsv scripts/judge_gate.sh scripts/pre_critic.sh scripts/gitw_preflight_071.sh scripts/check_ci_gate.sh scripts/ci_klass.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md scripts/land_agent.sh scripts/land_project.sh scripts/profile_resolver.sh"
       ],
@@ -2048,7 +2064,7 @@
         },
         {
           "line": 62,
-          "text": "- **И-0 грамматики (замкнутые алфавиты).** Политика — текстовые строки `repoId=`, `mandatory=`, `targetBranches=`: repoId `[A-Za-z0-9._-]+`; имя проверки `[A-Za-z0-9._-]+` (запятая — только разделитель CSV); ветка `[A-Za-z0-9._/-]+`; sha — 40 hex. Доверенные определения обязательных проверок — `harness/checks/<имя>.cmd` на ДОВЕРЕННОЙ версии (base SHA; toy-носитель CI-шагов/workflow), wfsha = sha256 байтов определения. Журнал — TAB-строки: `verdict TAB задача TAB object_id TAB accept|fail TAB seq`; `check TAB object_id TAB имя TAB ok|fail TAB run TAB wfsha TAB дерево`; `policy TAB object_id TAB старая TAB новая TAB accept TAB seq`; `published TAB object_id TAB merge TAB seq`; seq/run — положительные целые; object_id/wfsha/версии политики — 64 hex; дерево строки check — 40 hex tree sha ИСПОЛНЕННОГО дерева (Б3, арбитраж 094). Открытая находка — файл `.review/<имя>.md` в ДЕРЕВЕ кандидата со строкой `status: ready` (grep -Fx; закрытая — иная строка status). Вне алфавита — rc 1 «политика: грамматика» / «журнал: грамматика». Сопоставления литеральные (eq / grep -Fx), никакого eval/собирания команд из значений."
+          "text": "- **И-0 грамматики (замкнутые алфавиты).** Политика — текстовые строки `repoId=`, `mandatory=`, `targetBranches=`: repoId `[A-Za-z0-9._-]+`; имя проверки `[A-Za-z0-9._-]+` (запятая — только разделитель CSV); ПУСТОЙ перечень `mandatory=` (пустое значение ключа) — вне алфавита: любой глагол (prepare/object/publish) даёт rc 1 «политика: грамматика» ДО движения refs и без строки `published`; ПУСТОЙ CSV-КОМПОНЕНТ перечня (ведущая/хвостая/двойная запятая в `mandatory=`/`targetBranches=`) — вне алфавита: тот же rc 1 «политика: грамматика» на каждом глаголе ДО разбиения списка и ДО движения refs (bash `read -ra` молча роняет пустые компоненты — проверка текстовая, круг 2 adversary); ветка `[A-Za-z0-9._/-]+`; sha — 40 hex. Доверенные определения обязательных проверок — `harness/checks/<имя>.cmd` на ДОВЕРЕННОЙ версии (base SHA; toy-носитель CI-шагов/workflow), wfsha = sha256 байтов определения. Журнал — TAB-строки: `verdict TAB задача TAB object_id TAB accept|fail TAB seq`; `check TAB object_id TAB имя TAB ok|fail TAB run TAB wfsha TAB дерево`; `policy TAB object_id TAB старая TAB новая TAB accept TAB seq`; `published TAB object_id TAB merge TAB seq`; seq/run — положительные целые; object_id/wfsha/версии политики — 64 hex; дерево строки check — 40 hex tree sha ИСПОЛНЕННОГО дерева (Б3, арбитраж 094). Открытая находка — файл `.review/<имя>.md` в ДЕРЕВЕ кандидата со строкой `status: ready` (grep -Fx; закрытая — иная строка status). Вне алфавита — rc 1 «политика: грамматика» / «журнал: грамматика». Сопоставления литеральные (eq / grep -Fx), никакого eval/собирания команд из значений. rc: `bash fixtures/accept_publish_094/red_pustoj_csv_element.sh` (обе формы пустого CSV-компонента; вакуумный перечень — клетка red_pustoj_mandatory.sh у И-4)"
         },
         {
           "line": 65,
@@ -2180,6 +2196,172 @@
         {
           "line": 215,
           "text": "ПРОВОДКА-ЭНФОРСМЕНТ: состав пака (источники, слои профиля, видимость, бюджеты, свидетельства, независимость судьи) — чистый энфорсмент дверью make_task и её батареей (guard); поведенческие хвосты (кто и когда зовёт дверь и спавн, что пишет руками) — перечисленные role-каналы (038: поведенческая норма — role-каналом). Guard подключается в CI ТОЛЬКО ПОСЛЕ landing предмета (прецедент 074/093/094): преждевременная строка держала бы CI красным до реализации."
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/099/1",
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "path": "contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md",
+      "sha256": "903acbb7f3a947e32434b262dd60b5431ef2c38f2bddced5e4e2c57453a11bff",
+      "zones": [
+        "ЗОНА implementer: scripts/pr_dopusk.sh scripts/check_sud_model.sh config/transition_defects_099.tsv config/transition_producers_099.tsv scripts/land_agent.sh scripts/gitw_preflight_071.sh scripts/check_staged.sh scripts/check_no_leak.sh .github/workflows/ci.yml package.json roles/orchestrator.md"
+      ],
+      "clauses": [
+        {
+          "line": 7,
+          "text": "ВТОРОЕ ТРЕБОВАНИЕ (слово владельца 2026-10-12 ~18:35 UTC через консультанта, ДОСЛОВНО): «спавн судейской роли (critic, adversary, reviewer, arbiter) без явного agent либо с моделью, не совпадающей с тиром роли в `config/agent_models.json`, — механический ОТКАЗ (до учёта результата); после спавна — сверка модели в трассе субагента с тиром роли; несовпадение — вердикт не материализуется (не коммитится в main), именованная причина»."
+        },
+        {
+          "line": 18,
+          "text": "- **`config/agent_models.json`** — ЕДИНСТВЕННЫЙ источник назначений: roles→tiers→models, @семейство резолвится в `models` (владелец 2026-09-12/26). Судьи: adversary→advisor→@gpt-terra, critic→apex→@gpt-astra, reviewer→audit→@opus, arbiter→plan→@fable."
+        },
+        {
+          "line": 20,
+          "text": "- **`scripts/spawn_agent.sh`** (016 срез 2 + 095 И-15): CLI подготовки ветки wip/<NNN>/<автор> + worktree вне стерегомого дерева (манифест-нога 095, атомарность 016). НЕ точка перехвата реального запроса (арбитраж 099, замер 1: за всю историю ни одной ветки wip/*/critic|adversary|arbiter — судьи спавнятся изолированными сессиями `_task`, omp/task/<id>): нога `--agent` судила бы запрос, которого у судей нет."
+        },
+        {
+          "line": 32,
+          "text": "- **Служебные коммиты**: «Коммитить вне main, публиковать пакетными PR. Обновить роли и потребителей, предполагающих немедленное попадание записи в main.» — поведенческая норма, role-канал (ПРОВОДКА); механически наследуется PR-only маршрутом (прямых пушей в main нет после серверного правила §5.3, live-класс)."
+        },
+        {
+          "line": 53,
+          "text": "4. **Н-270, дверь сверки — новый `scripts/check_sud_model.sh`** (юнит; первая половина З-7 сохраняется): `--spawn <роль> [<модель>] [--root <кат>]` — модель ОБЯЗАТЕЛЬНА (нет → «ОТКАЗ: спавн судьи без явного agent: <роль>»), литеральная сверка с тиром роли из `config/agent_models.json` (roles→tiers→models, @семейство резолвится; 041: замкнутый алфавит ролей {critic, adversary, reviewer, arbiter}; значение модели — алфавит латиница/цифры/`-._/`, TAB/пробел вне алфавита); несовпадение → «ОТКАЗ: модель не тира роли: <роль> тир <expected> спавн <actual>». `--frontmatter <роль> [--root <кат>]` — статическая сверка модели спавна: frontmatter `.omp/agents/<роль>.md` (строка `model: [\"@<тир>\"]`) против тира роли из `config/agent_models.json`; несовпадение → «ОТКАЗ: frontmatter роли не тира роли: <роль> frontmatter <fm> тир <expected>»; файл/строка не читаются → rc 2 fail-closed «ОТКАЗ: frontmatter роли не читается: <роль>» (несовпадение frontmatter и источника назначений не молчит; динамический фолбэк модели — только трасса, З-8). `--verdict <роль> --trace <tsv>` — та же сверка по трассе (грамматика — ЕДИНЫЙ источник `роль TAB модель TAB allowed|denied` из make_task/models_actual --tsv): несовпадение → «ОТКАЗ: вердикт не материализуется: судья <роль> на модели <actual>, тир <expected> (Н-270)»; трасса без строки роли / битая грамматика → rc 2 fail-closed (= не материализуется)."
+        },
+        {
+          "line": 56,
+          "text": "6. **`check_no_leak.sh`: зонная нога в ahead-режиме** — `--retake-ahead` получает ту же ногу, что 031/044: каждый ahead-путь покрыт судейской зоной полного реестра, автор дельты — владелец зоны; произвольная дельта → «переснятие-ahead не доказано: …» (отказ именованный, фраза-семейство 031/044, не вторая конвенция); `--snapshot`/`--check`/031/044 не трогаются. PR-работа в отдельном дереве и штатная доверенная операция обновления — role-канал (ПРОВОДКА)."
+        },
+        {
+          "line": 69,
+          "text": "- **З-7 (Н-270) перехват спавна точкой, через которую идёт РЕАЛЬНЫЙ запрос.** Юнит двери: `--spawn critic` без модели → «спавн судьи без явного agent: critic»; `--spawn critic zai/glm-5.3` (модель автора) → «модель не тира роли»; `--spawn critic openai-codex/gpt-5.6-terra` (чужой правильный тир — разведение семейств 095 не ловит) → «модель не тира роли»; `--spawn critic openai-codex/gpt-6-astra` → rc 0; `--frontmatter critic` с frontmatter `model: [\"@slow\"]` ≠ тир apex → «frontmatter роли не тира роли: critic frontmatter @slow тир apex», честный `[\"@apex\"]` → rc 0. Перехват — хук `spawn-guard.ts` (фабричный seam, событие измеренной формы `{type:'tool_call', toolName:'task', toolCallId, input:{context, tasks:[{name, agent, task}]}}`): `agent:\"task\"` → block «ОТКАЗ: спавн без явного agent»; `agent:\"m1\"`/`agent:\"sonic\"`/произвольная строка вне алфавита → block «ОТКАЗ: тип агента вне алфавита: <agent>»; `agent` ∈ {critic, adversary, reviewer, arbiter, architect, implementer, scout} → undefined; batch с одним плохим среди хороших → block; `toolName:\"write\"` → undefined; битый input (строка / tasks не массив / элемент не объект / agent не строка) → block fail-closed. rc: `bash fixtures/zashchita_main_099/red_sud_model_dver_spavna.sh` (юнит) + `bash fixtures/zashchita_main_099/red_huk_task_spavna.sh` (хук)"
+        },
+        {
+          "line": 75,
+          "text": "Конформные входы: роли-судьи ∈ {critic, adversary, reviewer, arbiter}; модель — непустая строка в алфавите `config/agent_models.json` (латиница/цифры/`-._/`); трасса — строки `роль TAB модель TAB allowed|denied`; sha — 40/64 hex; имена checks — строки реестра перехода (составляющие в шаг-гранулярности, не job-агрегаты; в клетках записи подаются `|`-строкой — summary отказов содержит пробелы); события фабричного seam хука — `{type:'tool_call', toolName, toolCallId, input}` с `input.tasks[]`-элементами `{name, agent, task}` (agent — РЕЗОЛВНУТАЯ строка; алфавит — роли `config/agent_models.json` + scout, `task` не входит); frontmatter роли — строка `model: [\"@<тир>\"]`; refspec/теги/реестр — грамматики 071/023. Валидный контрпример = инвариантность к ЗНАЧЕНИЯМ конформных полей ∧ расхождение честной реализации и контрпримера на КОНФОРМНОМ входе клетки (sha/имена/порты случайны на прогон). Неконформные (битый sha, TAB в роли, неизвестный ключ check) — предмет именованных отказов двери, не контрпримеры."
+        },
+        {
+          "line": 124,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/check_staged.sh — 016 implementer-зона (заморожена): дельта 099 — нога check_sud_model --verdict для staged verdicts/<роль>/**; прочие суждения 016 не меняются"
+        },
+        {
+          "line": 146,
+          "text": "## ПРОВОДКА"
+        },
+        {
+          "line": 148,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 152,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: механическая часть — чистый энфорсмент (двери/крюки/раннер); guard подключается в CI ТОЛЬКО ПОСЛЕ landing предмета (прецедент 074/093/098). Поведенческие нормы (судейский спавн — только с явным agent, механизм — хук З-7; PR-работа в отдельном дереве; служебные записи пакетными PR; owner-PR без переавторства; слияние — доверенный компонент; обновление основного чекаута — штатная доверенная операция) идут role-каналом roles/orchestrator.md в РЕАЛИЗАЦИОННОЙ пачке (Решения 6/7); хук З-7 — механическая часть (guard-канал семьи 099)."
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/100/1",
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "path": "contracts/100-doverennye-isklyucheniya-main-ci.md",
+      "sha256": "dca0895ad3405abff6c61b209a1dfb00026f798c49f3064659acce0379717a8d",
+      "zones": [
+        "ЗОНА implementer: scripts/gitw_preflight_071.sh registry/main-ci-exceptions.json .github/workflows/ci.yml package.json fixtures/gitw_predpolet/red_predpolet_071.sh"
+      ],
+      "clauses": [
+        {
+          "line": 14,
+          "text": "(ap2/l4/l7 — чужие зоны), поставка невозможна. Круг 2: закрыты блокеры Б1–Б7 вердикта"
+        },
+        {
+          "line": 18,
+          "text": "различение отсутствия и нечитаемости). Круг 3: Б1/Б2 закрыты ДОСЛОВНО по решению арбитража"
+        },
+        {
+          "line": 103,
+          "text": "- Формат/порядок работы канала владельца (принос подписанных записей) — норма роли, ПРОВОДКА."
+        },
+        {
+          "line": 230,
+          "text": "6. **Жизненный цикл списка** (нормы, ПРОВОДКА role-каналом; механическая часть — 5в и записи):"
+        },
+        {
+          "line": 347,
+          "text": "- **И-15 полнота и согласованность любого результата** (Б5). Под-входы, все — отказ, не «находки"
+        },
+        {
+          "line": 404,
+          "text": "- неполноту исполнения — И-5 + И-15 (терминальная строка каждого обязательного ключа ЛЮБОГО"
+        },
+        {
+          "line": 429,
+          "text": "  тела проверяльщика закрыта И-12б/в; замыкание исполнения ЦЕЛИКОМ (доверенный workflow"
+        },
+        {
+          "line": 453,
+          "text": "   п4а/п4б/п4е батареи 071 переведены на новые фразы (ПЕРЕСЕЧЕНИЕ, реализационная пачка), прочие"
+        },
+        {
+          "line": 480,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 010 architect-зона (историческая заявка): 100 не отнимает файл у 010 — заявка orchestrator несёт только строки ПРОВОДКА текущего контракта (порядок лендов после установки, судьи с явным agent Н-270, жизненный цикл списка)"
+        },
+        {
+          "line": 481,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 012 implementer-зона: изоляция прогонов (verify_antiplacebo, .omp/config.yml) не тронута; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 482,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 037 architect-зона: пин WORKTREE и стражи cwd/приёмника task не тронуты; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 483,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 050 architect-зона: нормы сложности/нарезки/reslop ролей не меняются; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 484,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 068 architect-зона: mint-строка и порядок пачки не тронуты; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 485,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 069 architect-зона: PR-маршрут не тронут; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 486,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 072 implementer-зона: дверь перезапуска сессии и pre_critic не тронуты; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 487,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 074 implementer-зона: серверная обвязка ops/server не тронута; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 488,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 094 implementer-зона: приём/публикация кандидата не тронуты (дельта 100 — только предикат чека 3 в gitw_preflight_071.sh, заявлен отдельной строкой); заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 489,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 095 implementer-зона: профиль/контекстпак агента не тронуты; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 490,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: roles/orchestrator.md — 099 implementer-зона: защищённый переходный маршрут 099 — цель после 100, не тронут; заявка orchestrator у 100 — только строки ПРОВОДКА"
+        },
+        {
+          "line": 496,
+          "text": "  ЗАЩИЩАЕТ) — предмет 099 (M^1); прямая подмена тел закрыта. Цена закрепления корней (замер"
+        },
+        {
+          "line": 514,
+          "text": "- Бутстрап не самозакрыт: до установки первого подписанного списка механизм эквивалентен строгому"
+        },
+        {
+          "line": 520,
+          "text": "## ПРОВОДКА"
+        },
+        {
+          "line": 522,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 527,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: механическая часть (предикат чека 3, грамматика списка, отчёт job и аннотации, слой определений) — чистый энфорсмент; guard подключается в CI ТОЛЬКО ПОСЛЕ landing предмета (прецедент 074/093/098/099)."
         }
       ]
     },
@@ -13979,6 +14161,8 @@
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 093 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 094 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 095 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 099 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 100 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 109 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 110 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 112 только 259; остальное неизменно",
@@ -14329,6 +14513,11 @@
       "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
       "path": "fixtures/workshop_project/fast_track_258/model.py",
       "sha256": "6d3c166b82d62d8c20a92f3f5c197d5c1fdba279a01df4d4a78e13b556b5e2b0"
+    },
+    {
+      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "path": "fixtures/workshop_project/fast_track_258/context.json",
+      "sha256": "5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b"
     }
   ],
   "catalog": {
