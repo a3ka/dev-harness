@@ -14,7 +14,7 @@ import tempfile
 from cases import CELLS, CASES, BEFORE_CELLS
 from stabs import LINKS
 import world
-from adapter import reference
+from adapter import reference, select_shard, run_workers
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -123,6 +123,28 @@ def syntax():
     return 0
 
 
+def run_stabs(selected, controls):
+    def honest(cell):
+        if cell not in controls:
+            controls[cell] = evaluate(cell)[0]
+        return controls[cell]
+    live = 0
+    for name in selected:
+        red, neighbor = LINKS[name]
+        control = honest(red)
+        honest_neighbor = honest(neighbor)
+        caught, why, result = evaluate(red, mutation=name)
+        mutated_neighbor = evaluate(neighbor, mutation=name)[0]
+        named = (not caught and 'TOOL_FAILURE' not in why and result is not None
+                 and (result['rc'] != CELLS[red][0] or 'SIDE_EFFECT' in why))
+        ok = control and honest_neighbor and mutated_neighbor and named
+        print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
+              'CONTROL', control, 'REASON', why, flush=True)
+        live += not ok
+    print('ZHIVYH', live)
+    return int(bool(live))
+
+
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_mutually_exclusive_group(required=True)
@@ -130,7 +152,18 @@ def main():
         modes.add_argument('--' + mode, action='store_true')
     modes.add_argument('--repo', type=Path)
     parser.add_argument('--case', choices=CELLS)
+    parser.add_argument('--shard', help='Детерминированная часть i/n каталога')
+    parser.add_argument('--with-stabs', action='store_true', help='Модель и адресные мутации с общими честными контролями')
+    parser.add_argument('--jobs', type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
+    if args.shard and (args.case or not (args.model or args.repo)):
+        parser.error('--shard требует --model или --repo без --case')
+    if args.with_stabs and (not args.model or args.case):
+        parser.error('--with-stabs требует --model без --case')
+    if args.jobs == 2:
+        if not args.shard:
+            parser.error('--jobs 2 требует --shard')
+        return run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
         print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS)}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
@@ -142,30 +175,20 @@ def main():
         print('HISTORICAL_BASE', BASE, 'RC', p.returncode)
         return 2 if p.returncode else 0
     if args.stabs:
-        live = 0
-        for name, (red, neighbor) in LINKS.items():
-            honest = evaluate(red)[0]
-            honest_neighbor = evaluate(neighbor)[0]
-            caught, why, result = evaluate(red, mutation=name)
-            mutated_neighbor = evaluate(neighbor, mutation=name)[0]
-            named = (not caught and 'TOOL_FAILURE' not in why and result is not None
-                     and (result['rc'] != CELLS[red][0] or 'SIDE_EFFECT' in why))
-            ok = honest and honest_neighbor and mutated_neighbor and named
-            print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
-                  'CONTROL', honest, 'REASON', why, flush=True)
-            live += not ok
-        print('ZHIVYH', live)
-        return int(bool(live))
+        return run_stabs(LINKS, {})
     failures = 0
-    selected = [args.case] if args.case else CELLS
+    controls = {}
+    selected = [args.case] if args.case else select_shard(CELLS, args.shard)
     for cell in selected:
         ok, why, result = evaluate(cell, args.repo.resolve() if args.repo else None)
+        controls[cell] = ok
         print('CELL', cell, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'], flush=True)
         if not ok:
             print(result['stdout'] + result['stderr'])
         failures += not ok
     print('CELLS', len(selected), 'FAILURES', failures)
-    return int(bool(failures))
+    stabs_failed = run_stabs([name for name, (red, _) in LINKS.items() if red in selected], controls) if args.with_stabs else 0
+    return int(bool(failures or stabs_failed))
 
 
 if __name__ == '__main__':

@@ -9,3 +9,5 @@ spec.loader.exec_module(adapter)
 review = adapter.review
 attach = adapter.attach258
 migrated_norm = adapter.migrated_norm
+select_shard = adapter.select_shard
+run_workers = adapter.run_workers

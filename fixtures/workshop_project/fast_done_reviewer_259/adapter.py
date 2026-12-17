@@ -9,6 +9,54 @@ reference = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reference)
 
 
+def select_shard(items, coordinate):
+    """Один примитив разбиения для исполнителей и проверки полноты."""
+    names = tuple(items)
+    if coordinate is None:
+        return names
+    index, count = map(int, coordinate.split('/'))
+    if not 1 <= index <= count <= len(names):
+        raise ValueError('SHARD_COORDINATE')
+    return names[index - 1::count]
+
+
+def worker_shards(coordinate):
+    index, count = map(int, coordinate.split('/'))
+    if not 1 <= index <= count:
+        raise ValueError('SHARD_COORDINATE')
+    return tuple(f'{index + offset * count}/{count * 2}' for offset in (0, 1))
+
+
+def run_workers(script, arguments):
+    """Два процесса с раздельными HOME/TMPDIR; вывод в порядке координат."""
+    from concurrent.futures import ThreadPoolExecutor
+    import os
+    import subprocess
+    import sys
+    import tempfile
+    args = list(arguments)
+    jobs = args.index('--jobs')
+    args[jobs + 1] = '1'
+    shard = args.index('--shard')
+    coordinates = worker_shards(args[shard + 1])
+    def run(coordinate):
+        scratch = Path(tempfile.mkdtemp(prefix='worker259-', dir='/tmp'))
+        home = scratch / 'home'
+        home.mkdir()
+        env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GH_', 'GITHUB_'))}
+        env.update(HOME=str(home), TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1')
+        child = list(args)
+        child[shard + 1] = coordinate
+        return subprocess.run([sys.executable, '-B', str(script), *child], env=env, capture_output=True)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(run, coordinates))
+    for result in results:
+        sys.stdout.buffer.write(result.stdout)
+        sys.stderr.buffer.write(result.stderr)
+    print('WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT', flush=True)
+    return 2 if any(p.returncode < 0 for p in results) else max(p.returncode for p in results)
+
+
 def fetch_reviews(prefix, run, refusal):
     p = run(['curl', '-fsS', '--max-time', '20', prefix + '/reviews?per_page=100'])
     if p.returncode:

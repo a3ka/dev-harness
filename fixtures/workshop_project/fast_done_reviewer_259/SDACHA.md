@@ -6,9 +6,10 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 
 ## Двери
 
-- Model · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model · 0 · 0
-- Stabs · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . · 1 · 1
+- Model-1 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door model-1 · 0 · 0
+- Model-2 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door model-2 · 0 · 0
+- Repo-1 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --before-implementation --door repo-1 · 0 · 0
+- Repo-2 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --before-implementation --door repo-2 · 0 · 0
 - Catalog · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --sintaksis · 0 · 0
 - Installation · bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --installation · 0 · 0
@@ -17,16 +18,23 @@ BASE=884dc49f00527c15e74b4eddf28ef9f6485a4ffa. Начальная копия det
 - Hygiene · bash fixtures/workshop_project/fast_done_reviewer_259/hygiene.sh · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/259-fast-done-reviewer-verdikt.md · 0 · 0
-- Model-258 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door model-258 · 0 · 0
-- Stabs-258 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door stabs-258 · 0 · 0
+- Suite-258-1 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-1 · 0 · 0
+- Suite-258-2 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-2 · 0 · 0
+- Suite-258-3 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-3 · 0 · 0
+- Suite-258-4 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-4 · 0 · 0
+- Partitions · fixtures/workshop_project/fast_done_reviewer_259/verify.py --partitions · 0 · 0
 
-Лист авторской формы ДО production: Repo-before ожидает rc1, но verify.py --b4 (как и явный --b4 --before-implementation) требует ровно cases.BEFORE_CELLS, не произвольное падение. После реализации orchestrator переводит эту строку в Repo-after с 0/0 и запускает verify.py --b4 --after-implementation. Обычный verify.py без --b4/--before-implementation требует полного зелёного production и не определяет автоматически, что считать красным.
+Лист авторской формы ДО production: Repo-1/Repo-2 требуют ровно свою часть cases.BEFORE_CELLS и её зелёное дополнение; rc1 субъекта принимается recorder только после сверки множеств, наружный rc0. После реализации orchestrator заменяет --before-implementation на --after-implementation в обеих строках и обновляет канон shard_lines; запускает verify.py --b4 --after-implementation. Обычный verify.py без --b4/--before-implementation требует полного зелёного production и не определяет автоматически, что считать красным.
 
 ## Каталог и измеренный исход
 
 CELLS 113 STABS 11. Census: `FROZEN 447 INTERSECTIONS 372 CELLS 113 STABS 11`; source@sha256 committed снимка 258: `5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b`. Токен двери: `CELLS 113 FAILURES 0`; `ZHIVYH 0`; каждая строка стабов — NAMED_RED True HONEST_NEIGHBOR True CONTROL True. На BASE `CELLS 113 FAILURES 72`, ровно 72 новых красных и 41 зелёный контроль. Авторская команда verify.py --b4 --before-implementation вернула rc0. Сырые команды/rc/stdout/stderr, ожидаемые и наблюдённые множества — evidence.json/evidence.txt, не переписанный вручную результат.
 
 Перечень всех имён клеток, ожидаемых rc/причин и связей стабов печатает B --catalog; нормативный источник — cases.CASES, раздельные shell/lib клетки и full-path-unchanged. Модель не устанавливается в scripts и не исполняется вместо production в --repo. Независимый счёт — verify.py --counts: AST литерального каталога/связей против фактических множеств GREEN/RED и пойманных стабов.
+
+Разбиение листа: 17 дверей вместо исходных 13; model+stabs 259 и repo 259 — по две части, model+stabs 258 — четыре. SHARDS и shard_lines в verify.py — единый манифест/генератор канонических строк. --partitions и --counts сверяют полные каталоги клеток И стабов с объединением частей через Counter (без потери/дубля), канон строк — побайтно с секцией «Двери». --partition-regression предъявляет потерю и дубль части каждой семьи и честную перестановку. Внутри части честный результат model служит тем же честным контролем stabs; каждый мутант и его сосед получают свежие отдельные миры. Общий только результат в памяти одного процесса, не Git/TMPDIR. Лимиты станции 300/900 не повышаются; отдельные полные --model и --stabs обеих семей сохраняются.
+
+Команды листа запускаются по одной. Внутри тяжёлой части --jobs 2 делит координату ещё пополам через worker_shards: ровно два дочерних процесса, у каждого отдельные mkdtemp TMPDIR и HOME, без унаследованных GIT_*/GitHub credentials. Каждый процесс строит свои Git-миры и собственный cache мутантов; writable Git/TMPDIR между ними нет. stdout/stderr собираются родителем и печатаются в порядке координат, evidence пишет только родитель. --partitions проверяет также объединение внутренних частей, recorder сверяет фактические клетки и успешные предъявления с полными ожидаемыми множествами ДО субъекта. Потеря/дубль внутреннего worker проверяется --partition-regression.
 
 Предъявления: пустые reviews и verdict-only потомок, две verdict-only записи, LF/CRLF, APPROVED без вердикта, FAIL/поздний FAIL/поздний accept/круг 10/дубли/конфликты, critic/adversary/чужой предмет, nonancestor/неизвестный/пустой/двойной OBJECT, отдельные код/тест/карточка/иной путь/похожий префикс/rename в хвосте, dirty/untracked/work-symlink/Git-symlink, первая строка/проза/BOM/CR/пробелы/accept-with, два направления identity-конфликта, CHANGES_REQUESTED/COMMENTED/DISMISSED, API 5xx/невалидный JSON/неполнота/дубликаты, прежние PR/CI/scope/test/class-ноги, own/foreign будущие теги, корневая и проектная раскладки, исторические формы config/done_forms. Связи обманок — только stabs.LINKS.
 
@@ -71,3 +79,15 @@ probe.py: добавлен адаптер committed review после исход
 При конверсии 258 сначала выяснилось, что добавление accept к не-быстрым test-ordinary/test-risky меняло прежнюю именованную причину отказа, а отсутствие независимой ревью-предпосылки у quoted-class маскировало старую мутацию free-text-class новым отказом ревью-ноги. Исправлен мир: обычные/рисковые карточки сохраняют отсутствие review, quoted-class получает независимую предпосылку, чтобы дефект классификации оставался наблюдаем. Полярности клеток и связи stabs.py не менялись. Финальные сырые итоги: `CELLS 246 FAILURES 0`, `ZHIVYH 0`, оба rc0. Конверсионный раздел SDACHA 258 размещён до BEGIN I9 SUBMISSION, чтобы его сохранял существующий генератор submission().
 
 Полный check_zones.sh не запускался; выполнена только сверка ЗОНА-строк. CI/уставные замены и pre_critic на итоговом кандидате проводит orchestrator. Источник проверки счёта: `AST_CELLS 113 RUN_GREEN 113 AST_STABS 11 RUN_CAUGHT 11`, rc0. Процессный журнал main в этой ветке не менялся.
+
+## Дельта
+
+- К-01 · канон/инструмент · fixtures/workshop_project/fast_done_reviewer_259/verify.py --partition-regression · 0 · 0
+
+## Замеры fix2 — история до окончательного кандидата
+
+На базе 04568d5882608e41e87267ca4aeec2e668bde166 исходные 13 дверей замерены отдельно: model 180.152 с, stabs 64.191 с, repo-before 207.298 с, catalog 0.165 с, syntax 0.286 с, installation 0.157 с, census 4.516 с, census-regression 0.324 с, hygiene 5.954 с, spec 0.089 с, grammar 0.114 с, model-258 138.691 с, stabs-258 402.561 с. Uptime/load average в сырых строках evidence: 21.57/13.81/7.72 в начале → 13.66/11.92/11.17 перед листом; исходный лист rc1 за 601.753 с, таймаут 300 с stabs-258; конец 6.03/8.87/10.02. Риск >150 с: model, repo-before, stabs-258.
+
+Первое разбиение (20 дверей, ещё отдельные model/stabs) дало все rc0, максимум отдельной двери 100.810 с, но лист 686.972 с при load average 3.20/5.38/7.46 → 4.98/5.34/6.28: недостаточный запас от бюджета 900. Поэтому окончательная форма объединяет model+stabs внутри частей и повторно использует уже измеренные честные результаты, а не повторяет те же проверки; различающая сила мутантов/соседей неизменна. Исторические записи evidence сохранены.
+
+Второй последовательный вариант (17 объединённых дверей) дал rc0 всех команд и листа, но 643.462 с листа при load average 8.65/10.47/8.69 → 2.47/4.52/6.43; отдельная suite-258-3 заняла 162.653 с на load 11.42→13.27. Адресный профиль девяти фабрик мутантов — по 0.744–0.855 с, всего 7.13 с: гипотеза «дорогое клонирование — основная причина» отвергнута, перекройка групп мутаций не применялась. Для запаса по wall-clock использованы два полностью изолированных worker внутри каждой тяжёлой двери с детерминированным порядком вывода, без изменения набора предъявлений и лимитов.
