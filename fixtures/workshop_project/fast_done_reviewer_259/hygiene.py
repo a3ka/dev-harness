@@ -54,7 +54,7 @@ def main():
         return int(honest != (0, 0) or mutant != (0, 1))
     commands = [narrow,
                 ['bash', str(HERE / 'red_fast_done_reviewer_259.sh'),
-                 '--model', '--shard', '1/153', '--jobs', '2'],
+                 '--model', '--shard', '2/76', '--jobs', '2'],
                 [sys.executable, '-B', str(Path(__file__).resolve()), '--door-probe']]
     results = [check(command) for command in commands]
     return int(any(rc != 0 or count != 0 for rc, count in results))

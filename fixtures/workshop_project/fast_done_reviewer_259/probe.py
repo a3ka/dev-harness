@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.

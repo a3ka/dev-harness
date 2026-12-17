@@ -36,14 +36,22 @@ def cleanup_on_termination():
 def remove_directory(path):
     """Удаляем только свой каталог; отказ уборки не подменяет исход клетки."""
     def writable_retry(function, name, error):
+        if isinstance(error[1], FileNotFoundError):
+            return
         target = Path(name)
         target.parent.chmod(target.parent.stat().st_mode | stat.S_IWUSR | stat.S_IXUSR)
         if not target.is_symlink():
-            target.chmod(target.stat().st_mode | stat.S_IWUSR)
-        function(name)
+            mode = target.stat().st_mode | stat.S_IWUSR
+            target.chmod(mode | stat.S_IRUSR | stat.S_IXUSR if target.is_dir() else mode)
+        if not target.is_symlink() and target.is_dir():
+            # После отказа scandir/open обход уже прерван: возобновляем дерево,
+            # а не просто повторяем открытие и забываем вложенные объекты.
+            shutil.rmtree(target, onerror=writable_retry)
+        else:
+            function(name)
     try:
         shutil.rmtree(path, onerror=writable_retry)
-    except OSError as error:
+    except Exception as error:
         print('WARNING temporary directory cleanup:', path, error, file=sys.stderr)
 
 

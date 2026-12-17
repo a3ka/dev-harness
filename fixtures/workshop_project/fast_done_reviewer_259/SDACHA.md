@@ -230,3 +230,34 @@ check_precision_gate, check_spec_ready, check_threat_model, check_ceilings, chec
 Вне зоны оставлены самостоятельные утечки: fast_track_258/verify.py:75 (verify258-), lifecycle.py:97 (launch258-), fences.py:73 (кэш mutant258-), before_fences.py:27 (before258-), before_review.py:70 (review-before258-); все пути относительно fixtures/workshop_project/. Их собственная уборка — отдельный предмет, а не неявное расширение fix5. Запуск этих детей внутри собственного worker/verify-корня ограничивает время жизни вложенных каталогов, но их самостоятельные прямые запуски этим не исправлены.
 
 Процессное наблюдение для main-журнала, без номера А: изоляция HOME/TMPDIR без finally ограничивала взаимное влияние, но не время жизни копий; повторные суды превращали безопасные одноразовые миры в накопление диска. Источник — adapter.run_workers/verify.main и узкое предъявление 0→1; класс конструкции; закрыто контекстным владением и поведенческим контролем. Общий журнал main в wip не редактируется.
+
+### fix5: последовательная проверка
+
+Перед каждой командой измеритель создавал новый системный mkdtemp TMPDIR, передавал его через env вместе с PYTHONDONTWRITEBYTECODE=1 и pinned VALIDATE_STD_SHELLCHECK; затем убирал только собственный корень. Тяжёлые команды не перекрывались. Для КАЖДОЙ строки ниже сырой итог каталогов: `OWNED_BEFORE 0 OWNED_AFTER 0 NEW 0` и `GLOBAL_BEFORE 15 GLOBAL_AFTER 15 NEW 0`; исходные 15 каталогов /tmp не удалялись. Полные команды/stdout/stderr/rc/secs — записи fix5:* evidence.
+
+| Команда | rc | с | Наблюдение |
+|---|---:|---:|---|
+| 259 --repo . | 0 | 194.889 | CELLS 153 FAILURES 0 |
+| 259 --model | 0 | 143.688 | CELLS 153 FAILURES 0 |
+| 259 --stabs | 0 | 33.971 | ZHIVYH 0, все NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| 259 --catalog | 0 | 0.133 | CELLS 153 STABS 12 |
+| 259 --sintaksis | 0 | 0.216 | синтаксис и pinned shellcheck |
+| 259 --installation | 0 | 0.135 | HISTORICAL_BASE RC 0 |
+| context.py | 0 | 2.981 | FROZEN 447 INTERSECTIONS 372 CELLS 153 STABS 12 |
+| hygiene.sh (исправленный вход) | 0 | 6.579 | 5/5 классов |
+| hygiene.py --mutation-regression | 0 | 2.373 | HONEST (0, 0), WITHOUT_FINALLY (0, 1) |
+| 258 --model | 0 | 117.177 | CELLS 246 FAILURES 0 |
+| 258 --stabs | 0 | 326.667 | ZHIVYH 0, все NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| verify.py --door suite-258-1 | 0 | 56.327 | AUTHOR_FAILURES []; тело двери 56.172 с |
+| verify.py --door model-1 | 0 | 40.169 | AUTHOR_FAILURES []; тело двери 40.104 с |
+| verify.py --partitions | 0 | 0.138 | model=153/2 repo=153/2 suite-258=246/4, STABS 12/90 |
+| census_regression.py | 0 | 0.179 | собственный Git-мир удалён |
+| адресные исключения/сигналы | 0 | 0.339 | SIGTERM rc143, KeyboardInterrupt rc-2, RuntimeError/ошибка построения; каталоги удалены |
+
+Первый новый worker-вход гигиены был неконформным: 1/153 после удвоения даёт знаменатель 306 при каталоге 153. Сохранён исход fix5:hygiene rc1, 4/5, NOT_IMPLEMENTED: SHARD_COORDINATE. Исправлен только вход регрессии на 2/76 (две настоящие verdict-descendant клетки в разных воркерах); прежняя грамматика координат, четыре класса, каталог и проверки не ослаблялись. После правки входа 5/5.
+
+Лимиты листа не повышались: обе требуемые тяжёлые двери меньше 300 с; полный прямой --stabs 258 занял 326.667 с, но не является отдельной дверью листа 259 (там сохранено разбиение на четыре). Полный check_sdacha/pre_critic/check_provodka и весь лист на финальном кандидате в fix5 не прогонялись; их выполняет orchestrator. Не доказаны SIGKILL/авария станции, успешная уборка при отказе прав/ФС (в этом случае предусмотрено предупреждение), живой GitHub/CI и исправление самостоятельных утечек вне зоны.
+
+fix5: дополнительная адресная проба read-only дерева и отказа callback — rc0, 0.028 с, `READONLY_TREE REMOVED True`, `CLEANUP_FAILURE WARNING True SUBJECT_RC 7`; OWNED 0→0, GLOBAL 15→15. Уборка восстанавливает обход недоступного каталога после chmod, а не теряет его содержимое после повторного scandir/open. Ошибка самой уборки любого обычного exception-класса остаётся предупреждением и не подменяет исход субъекта.
+
+fix5: сверка исторических байтов — rc0: `HISTORY JSON_RECORDS 313 PRESERVED 313`, `HISTORY JSON_PREFIX_BYTES_PRESERVED TEXT_PREFIX_PRESERVED SDACHA_PREFIX_PRESERVED`; новые записи имеют только префикс fix5:. В JSON меняется необходимый разделитель перед новыми элементами массива, старые записи и их сериализованный префикс сохраняются; evidence.txt и SDACHA.md сохраняют исходные файлы побайтными префиксами. Одноразовые измерители/пробы не включаются в коммиты.

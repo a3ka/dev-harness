@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Настоящий Git: frozen на боковой ветке остаётся в историческом census."""
 import json
-from pathlib import Path
 import subprocess
 from adapter import temporary_directory
 
