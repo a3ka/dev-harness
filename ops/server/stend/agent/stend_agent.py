@@ -166,13 +166,19 @@ def service_credential(c, folder):
     32 случайных байта, base64url без padding (43 знака). В API уходит только
     SHA256; сырой секрет живёт только в приватном файле каталога кандидата
     (0600) и в argv/stderr/вывод не попадает (И2).
+
+    Сохранённый файл — форма KEY=VALUE: пустой, без '=' или без значения —
+    именованный отказ И7, а не исключение наружу (Ф-1).
     """
     host = c['host']
     path = folder / 'service.env'
     if not path.exists():
         token = base64.urlsafe_b64encode(os.urandom(32)).decode().rstrip('=')
         private(path, host['serviceEnvName'] + '=' + token + '\n')
-    token = path.read_text().split('=', 1)[1].strip()
+    parts = path.read_text().split('=', 1)
+    if len(parts) != 2:
+        raise Refusal('FORMAT_CHANGED')
+    token = parts[1].strip()
     if len(token) != 43:
         raise Refusal('FORMAT_CHANGED')
     return token
@@ -413,6 +419,28 @@ def http(c, path, body=None, headers=None):
         raise Refusal('CHAT_FAILED') from None
 
 
+def response_object(value):
+    """Форма ответа бэка: JSON-объект.
+
+    Форму тела задаёт внешний сервер: валидный JSON не той формы — именованный
+    отказ И7, а не исключение наружу (Ф-1).
+    """
+    if not isinstance(value, dict):
+        raise Refusal('FORMAT_CHANGED')
+    return value
+
+
+def response_field(value, name, kind):
+    """Поле ответа бэка ожидаемого типа (строка — непустая).
+
+    Иная форма ответа — именованный отказ И7, а не исключение наружу (Ф-1).
+    """
+    field = value.get(name)
+    if type(field) is not kind or (kind is str and not field):
+        raise Refusal('FORMAT_CHANGED')
+    return field
+
+
 def header(headers, name):
     """Заголовок ответа по имени — без учёта регистра."""
     for key, value in headers.items():
@@ -427,31 +455,40 @@ def live(c):
     Ответ засчитывается только после turn'а того же разговора/операции с
     непустым answer в состоянии ANSWERED/GENERAL; 202/PENDING, чужой turn и
     пустой ответ — именованный отказ (И6).
+
+    Формы ответов бэка проверяются на шве: валидный JSON не той формы —
+    именованный отказ И7, а не исключение наружу (Ф-1).
     """
     probe(c)
     password = Path(c['passwordFile']).read_text().rstrip('\n')
-    session, _ = http(c, '/api/auth/sign-in/email', {'email': c['email'], 'password': password})
-    auth = {'Authorization': 'Bearer ' + session['token'], 'Origin': c['backendUrl'],
+    sign_in, _ = http(c, '/api/auth/sign-in/email', {'email': c['email'], 'password': password})
+    token = response_field(response_object(sign_in), 'token', str)
+    auth = {'Authorization': 'Bearer ' + token, 'Origin': c['backendUrl'],
             CONTRACT_HEADER: CONTRACT_VALUE, 'X-Scope-Id': c['scopeId']}
     payload = {'locale': 'de-DE', 'origin': 'DIRECT', 'notice_exposure_ids': c['noticeExposureIds']}
     conversation_id = str(uuid.uuid4())
     conversation, headers = http(c, '/v1/harness/conversations', payload,
                                  {**auth, 'X-Command-Id': conversation_id,
                                   'Idempotency-Key': conversation_id})
-    cid = conversation['id']
+    created = response_object(conversation)
+    cid = response_field(created, 'id', str)
+    generation = response_field(created, 'generation', int)
     client = str(uuid.uuid4())
     message = 'Synthetic stand check ' + str(uuid.uuid4())
     turn_command = str(uuid.uuid4())
     receipt, _ = http(c, '/v1/harness/conversations/' + cid + '/turns',
                       {'channel': TEXT_CHANNEL, 'client_turn_id': client,
-                       'generation': conversation['generation'], 'text': message},
+                       'generation': generation, 'text': message},
                       {**auth, 'If-Match': header(headers, 'ETag'), 'X-Command-Id': turn_command,
                        'Idempotency-Key': turn_command})
+    operation = response_field(response_object(receipt), 'id', str)
     deadline = time.monotonic() + c['timeoutSeconds']
     while time.monotonic() < deadline:
         page, _ = http(c, '/v1/harness/conversations/' + cid + '/turns', headers=auth)
-        for turn in page.get('items', []):
-            match = (turn.get('client_turn_id') == client and turn.get('operation_id') == receipt['id'] and
+        for turn in response_field(response_object(page), 'items', list):
+            if not isinstance(turn, dict):
+                raise Refusal('FORMAT_CHANGED')
+            match = (turn.get('client_turn_id') == client and turn.get('operation_id') == operation and
                      turn.get('conversation_id') == cid and turn.get('text') == message)
             if not match:
                 continue
@@ -512,6 +549,9 @@ def main(argv=None):
         print('NEEDS_ENV: AGENT_ENV' if error.rc == 2 else 'RED: ' + error.reason)
         return error.rc
     except (OSError, ValueError, KeyError, TypeError, jsonschema.ValidationError):
+        # Форма профиля оператора и файлов кандидата вне схемы — закрытый
+        # отказ И7. Формы швов Ф-1 проверяются на шве, поэтому перехват не
+        # расширен; SystemExit/KeyboardInterrupt (BaseException) не глотаются.
         print('RED: FORMAT_CHANGED')
         return 1
 
