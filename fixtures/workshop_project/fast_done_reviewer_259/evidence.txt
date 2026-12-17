@@ -25125,7 +25125,7 @@ $ bash scripts/pre_critic.sh contracts/259-fast-done-reviewer-verdikt.md
   ok   проводка красна
   ok   сдаточный лист красен
 
-RC=0 EXPECTED=0 secs=394.533 load_before=[0.9140625, 1.68359375, 1.92236328125] load_after=[3.2900390625, 2.8369140625, 2.359375]
+RC=0 EXPECTED=0 secs=394.533 load_before=(0.9140625, 1.68359375, 1.92236328125) load_after=(3.2900390625, 2.8369140625, 2.359375)
 
 $ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --stabs
 STAB always-green NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
