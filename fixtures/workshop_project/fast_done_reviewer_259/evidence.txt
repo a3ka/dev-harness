@@ -24183,4 +24183,946 @@ real 278.15
 user 130.94
 sys 153.14
 
-RC=0 EXPECTED=0 secs=278.157 load_before=(2.0068359375, 2.39501953125, 2.142578125) load_after=(1.6123046875, 1.97900390625, 2.03125)
+RC=0 EXPECTED=0 secs=278.157 load_before=[2.0068359375, 2.39501953125, 2.142578125] load_after=[1.6123046875, 1.97900390625, 2.03125]
+
+$ python3 -B /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t421f7d445/m/fixtures/workshop_project/fast_done_reviewer_259/census_regression.py
+CENSUS_REGRESSION sibling=1 cross_role=1 future_own=1 future_foreign=1 honest_ancestor=1
+
+RC=0 EXPECTED=0 secs=0.125 load_before=[1.21728515625, 1.70458984375, 1.923828125] load_after=[1.21728515625, 1.70458984375, 1.923828125]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 2/2 --jobs 2
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-no-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-empty-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-duplicate-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/duplicate-round RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/other-number RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/duplicate-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-other RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/untracked RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/accept-with RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/dismissed RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+done: FAST_TRACK_REVIEW
+
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-no-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-empty-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-duplicate-model RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/duplicate-round RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/other-number RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/duplicate-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-other RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/untracked RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/prose RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/accept-with RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/dismissed RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+FAST_TRACK_REVIEW
+
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 38 FAILURES 26
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-empty-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-duplicate-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/unknown-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-test RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-rename RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/code-reviewer RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/reviews-5xx RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+done: FAST_TRACK_PR
+
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+done: FAST_TRACK_REVIEW
+
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-empty-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-duplicate-phase RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/unknown-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-test RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-rename RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/code-reviewer RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/reviews-5xx RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+FAST_TRACK_PR
+
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+FAST_TRACK_REVIEW
+
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 38 FAILURES 22
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=1 EXPECTED=1 secs=37.948 load_before=[1.2802734375, 1.7099609375, 1.92431640625] load_after=[1.8203125, 1.80810546875, 1.94921875]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo . --shard 1/2 --jobs 2
+CELL shell/empty-reviews RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+done: FAST_TRACK_REVIEW
+
+CELL shell/record-role-critic RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-no-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-empty-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-duplicate-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/round-ten-fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/role-critic RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/no-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-card RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/dirty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/second-line RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/spaces RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed RED RC,REASON SUBJECT_RC 1
+done: FAST_TRACK_PR
+
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1
+FAST_TRACK_REVIEW
+
+CELL lib/record-role-critic RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-no-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-empty-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-duplicate-call RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/round-ten-fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/role-critic RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/no-object RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-card RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/dirty RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/second-line RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/spaces RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed RED RC,REASON SUBJECT_RC 1
+FAST_TRACK_PR
+
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 39 FAILURES 28
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-empty-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-duplicate-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-absent RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/conflict-round RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/nonancestor RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-code RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/tail-prefix RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/work-symlink RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/bom RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/self-author RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate RED RC,REASON SUBJECT_RC 1
+done: FAST_TRACK_REVIEW
+
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-empty-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-duplicate-role RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-absent RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/conflict-round RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/nonancestor RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-code RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/tail-prefix RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/work-symlink RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/bom RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/self-author RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate RED RC,REASON SUBJECT_RC 1
+FAST_TRACK_REVIEW
+
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 38 FAILURES 26
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=1 EXPECTED=1 secs=38.846 load_before=[1.8203125, 1.80810546875, 1.94921875] load_after=[2.69921875, 2.0224609375, 2.0166015625]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 2/2 --jobs 2
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELLS 38 FAILURES 0
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+ZHIVYH 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELLS 38 FAILURES 0
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=36.095 load_before=[2.69921875, 2.0224609375, 2.0166015625] load_after=[3.236328125, 2.24169921875, 2.09130859375]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 1/2 --jobs 2
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 39 FAILURES 0
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELLS 38 FAILURES 0
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=36.501 load_before=[3.236328125, 2.24169921875, 2.09130859375] load_after=[2.68798828125, 2.21337890625, 2.08740234375]
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --with-stabs --shard 1/4 --jobs 2
+CELL scope-safe GREEN  SUBJECT_RC 0
+CELL scope-glob-zero GREEN  SUBJECT_RC 1
+CELL scope-two-json GREEN  SUBJECT_RC 2
+CELL scope-cr-pattern GREEN  SUBJECT_RC 2
+CELL scope-safe-link GREEN  SUBJECT_RC 2
+CELL done-crlf-card GREEN  SUBJECT_RC 0
+CELL done-changes-requested GREEN  SUBJECT_RC 1
+CELL done-unmerged GREEN  SUBJECT_RC 1
+CELL done-card-short GREEN  SUBJECT_RC 1
+CELL done-fenced-class GREEN  SUBJECT_RC 1
+CELL done-fence-short-close GREEN  SUBJECT_RC 1
+CELL done-fence-single-unclosed GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL scope-protected-env-literal GREEN  SUBJECT_RC 1
+CELL scope-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL done-empty-policy GREEN  SUBJECT_RC 2
+CELL make-ordinary GREEN  SUBJECT_RC 1
+CELL make-short GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL make-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL spawn-protected-env-literal GREEN  SUBJECT_RC 1
+CELL spawn-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-stale-sha GREEN  SUBJECT_RC 1
+CELL lock-ordinary GREEN  SUBJECT_RC 1
+CELL flow-fast GREEN  SUBJECT_RC 0
+CELL done-test-renamed-modified GREEN  SUBJECT_RC 0
+CELL done-test-registry-active GREEN  SUBJECT_RC 0
+CELL done-test-dirty-ci GREEN  SUBJECT_RC 1
+CELL done-test-check-pending GREEN  SUBJECT_RC 1
+CELL done-test-step-skipped GREEN  SUBJECT_RC 1
+CELLS 31 FAILURES 0
+STAB test-accept-pending NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB test-accept-step-skipped NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-done-short NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-tilde NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-tilde-info/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-pathspec/scope-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-pathspec/spawn-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/spawn-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/spawn-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+ZHIVYH 0
+CELL scope-delete GREEN  SUBJECT_RC 1
+CELL scope-empty-policy GREEN  SUBJECT_RC 2
+CELL scope-no-profile GREEN  SUBJECT_RC 2
+CELL scope-bad-base GREEN  SUBJECT_RC 2
+CELL scope-worktree-policy GREEN  SUBJECT_RC 1
+CELL done-protected GREEN  SUBJECT_RC 1
+CELL done-reviews-truncated GREEN  SUBJECT_RC 2
+CELL done-ci-red GREEN  SUBJECT_RC 1
+CELL done-duplicate-field GREEN  SUBJECT_RC 1
+CELL done-no-class GREEN  SUBJECT_RC 1
+CELL done-fence-unclosed-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-u2028 GREEN  SUBJECT_RC 1
+CELL done-fence-single GREEN  SUBJECT_RC 0
+CELL scope-protected-env-glob GREEN  SUBJECT_RC 1
+CELL scope-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-card-30 GREEN  SUBJECT_RC 0
+CELL make-quoted GREEN  SUBJECT_RC 1
+CELL make-duplicate-class GREEN  SUBJECT_RC 1
+CELL make-fence-longer-close GREEN  SUBJECT_RC 0
+CELL make-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL make-fence-close-four GREEN  SUBJECT_RC 1
+CELL spawn-protected-env-glob GREEN  SUBJECT_RC 1
+CELL spawn-protected-env-icase GREEN  SUBJECT_RC 1
+CELL lock-fast GREEN  SUBJECT_RC 0
+CELL lock-duplicate GREEN  SUBJECT_RC 1
+CELL done-test-modified GREEN  SUBJECT_RC 0
+CELL done-test-disabled-job GREEN  SUBJECT_RC 1
+CELL done-test-ci-defaults-dir GREEN  SUBJECT_RC 1
+CELL done-test-dispatch-unrelated GREEN  SUBJECT_RC 1
+CELL done-test-check-stale-head GREEN  SUBJECT_RC 1
+CELL done-test-ci-trigger-list GREEN  SUBJECT_RC 0
+CELLS 31 FAILURES 0
+STAB ignore-deletion NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB empty-policy NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT
+STAB make-quote NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB test-accept-other-check NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-stale-check NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB fence-boolean-done-unclosed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-splitlines/done-u2028 NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-lazy/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-indent/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/scope-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-pathspec/scope-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/scope-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/spawn-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/scope-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB review-omit-scope/spawn-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=47.81 load_before=[2.68798828125, 2.21337890625, 2.08740234375] load_after=[2.53564453125, 2.2314453125, 2.10009765625]
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --with-stabs --shard 2/4 --jobs 2
+CELL scope-protected GREEN  SUBJECT_RC 1
+CELL scope-case-sensitive GREEN  SUBJECT_RC 0
+CELL scope-wrong-type GREEN  SUBJECT_RC 2
+CELL scope-question-pattern GREEN  SUBJECT_RC 2
+CELL scope-gitlink GREEN  SUBJECT_RC 2
+CELL done-card-15 GREEN  SUBJECT_RC 0
+CELL done-dismissed GREEN  SUBJECT_RC 1
+CELL done-ambiguous-pr GREEN  SUBJECT_RC 1
+CELL done-card-long GREEN  SUBJECT_RC 1
+CELL done-prose-class GREEN  SUBJECT_RC 1
+CELL done-fence-text-close GREEN  SUBJECT_RC 1
+CELL done-fence-same-inside GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL scope-safe-env-literal GREEN  SUBJECT_RC 0
+CELL scope-safe-env-noglob GREEN  SUBJECT_RC 0
+CELL norms GREEN  SUBJECT_RC 0
+CELL make-risky GREEN  SUBJECT_RC 1
+CELL make-long GREEN  SUBJECT_RC 1
+CELL make-fence-mixed-crlf GREEN  SUBJECT_RC 1
+CELL make-fence-bt-info GREEN  SUBJECT_RC 1
+CELL make-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL spawn-fast-env-literal GREEN  SUBJECT_RC 0
+CELL spawn-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-foreign-branch GREEN  SUBJECT_RC 1
+CELL lock-risky GREEN  SUBJECT_RC 1
+CELL route-five-steps GREEN  SUBJECT_RC 0
+CELL done-test-not-ci GREEN  SUBJECT_RC 1
+CELL done-test-registry-comment GREEN  SUBJECT_RC 1
+CELL done-test-dirty-file GREEN  SUBJECT_RC 1
+CELL done-test-check-failure GREEN  SUBJECT_RC 1
+CELL done-test-ci-pull-request GREEN  SUBJECT_RC 0
+CELLS 31 FAILURES 0
+STAB always-green NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB legacy-unfrozen NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB legacy-lock NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB test-accept-unbound-ci NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB route-six-steps NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
+STAB route-with-architect NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
+STAB route-outside-norm NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
+STAB fence-boolean-done-text NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-bt-info/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+ZHIVYH 0
+CELL scope-rename-out GREEN  SUBJECT_RC 1
+CELL scope-missing-policy GREEN  SUBJECT_RC 2
+CELL scope-negation GREEN  SUBJECT_RC 2
+CELL scope-bad-head GREEN  SUBJECT_RC 2
+CELL scope-policy-change GREEN  SUBJECT_RC 1
+CELL done-no-review GREEN  SUBJECT_RC 1
+CELL done-wrong-pr-head GREEN  SUBJECT_RC 1
+CELL done-ci-missing GREEN  SUBJECT_RC 1
+CELL done-duplicate-class GREEN  SUBJECT_RC 1
+CELL done-dirty-card GREEN  SUBJECT_RC 1
+CELL done-fence-closed GREEN  SUBJECT_RC 0
+CELL done-fence-fs GREEN  SUBJECT_RC 1
+CELL done-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL scope-safe-env-glob GREEN  SUBJECT_RC 0
+CELL scope-safe-env-icase GREEN  SUBJECT_RC 0
+CELL make-crlf GREEN  SUBJECT_RC 0
+CELL make-protected GREEN  SUBJECT_RC 1
+CELL make-fence-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-indented-close GREEN  SUBJECT_RC 0
+CELL make-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL make-fence-close-three GREEN  SUBJECT_RC 0
+CELL spawn-fast-env-glob GREEN  SUBJECT_RC 0
+CELL spawn-fast-env-icase GREEN  SUBJECT_RC 0
+CELL lock-limit GREEN  SUBJECT_RC 0
+CELL lock-release GREEN  SUBJECT_RC 0
+CELL done-test-code-only GREEN  SUBJECT_RC 1
+CELL done-test-echo-ci GREEN  SUBJECT_RC 1
+CELL done-test-ci-defaults-explicit GREEN  SUBJECT_RC 0
+CELL done-test-dispatch-only GREEN  SUBJECT_RC 1
+CELL done-test-check-other-job GREEN  SUBJECT_RC 1
+CELL done-test-ci-trigger-map GREEN  SUBJECT_RC 0
+CELLS 31 FAILURES 0
+STAB ignore-rename-source NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB no-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB make-ignore-scope NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB lock-ignore-fast NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON REASON
+STAB test-accept-code-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-dispatch NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-mixed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-splitlines/done-fs NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-lazy/make-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/spawn-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,PIN_EFFECT
+STAB review-pathspec/spawn-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,PIN_EFFECT
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=44.092 load_before=[2.53564453125, 2.2314453125, 2.10009765625] load_after=[2.37451171875, 2.2548828125, 2.11474609375]
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --with-stabs --shard 3/4 --jobs 2
+CELL scope-space GREEN  SUBJECT_RC 1
+CELL scope-crlf GREEN  SUBJECT_RC 0
+CELL scope-profile-symlink GREEN  SUBJECT_RC 2
+CELL scope-invalid-glob GREEN  SUBJECT_RC 2
+CELL scope-newline-path GREEN  SUBJECT_RC 2
+CELL done-card-30 GREEN  SUBJECT_RC 0
+CELL done-other-pr-review GREEN  SUBJECT_RC 1
+CELL done-api-failure GREEN  SUBJECT_RC 1
+CELL done-missing-test GREEN  SUBJECT_RC 1
+CELL done-ordinary GREEN  SUBJECT_RC 1
+CELL done-fence-tilde-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-heading-boundary GREEN  SUBJECT_RC 1
+CELL done-fence-quote-blank GREEN  SUBJECT_RC 0
+CELL done-protected-env-literal GREEN  SUBJECT_RC 1
+CELL done-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL make-fast GREEN  SUBJECT_RC 0
+CELL make-prose GREEN  SUBJECT_RC 1
+CELL make-foreign-branch GREEN  SUBJECT_RC 1
+CELL make-fence-unclosed-mixed GREEN  SUBJECT_RC 1
+CELL make-fence-u2028 GREEN  SUBJECT_RC 1
+CELL make-fence-single GREEN  SUBJECT_RC 0
+CELL make-protected-env-glob GREEN  SUBJECT_RC 1
+CELL make-protected-env-icase GREEN  SUBJECT_RC 1
+CELL spawn-ordinary GREEN  SUBJECT_RC 1
+CELL lock-unknown GREEN  SUBJECT_RC 1
+CELL reviewer-real-test GREEN  SUBJECT_RC 0
+CELL done-test-comment-ci GREEN  SUBJECT_RC 1
+CELL done-test-quoted-ci GREEN  SUBJECT_RC 0
+CELL done-test-ordinary GREEN  SUBJECT_RC 1
+CELL done-test-check-neutral GREEN  SUBJECT_RC 1
+CELL done-test-ci-push GREEN  SUBJECT_RC 0
+CELLS 31 FAILURES 0
+STAB ignore-space NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB make-prose NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB reviewer-no-scenario NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON NORM_MISSING
+STAB fence-boolean-done-tilde NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-unclosed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-splitlines/make-u2028 NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/done-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/done-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/done-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+ZHIVYH 0
+CELL scope-rename-in GREEN  SUBJECT_RC 1
+CELL scope-bad-json GREEN  SUBJECT_RC 2
+CELL scope-absolute-pattern GREEN  SUBJECT_RC 2
+CELL scope-nonancestor GREEN  SUBJECT_RC 2
+CELL scope-charter GREEN  SUBJECT_RC 1
+CELL done-stale-review GREEN  SUBJECT_RC 1
+CELL done-wrong-pr-base GREEN  SUBJECT_RC 1
+CELL done-ci-foreign-head GREEN  SUBJECT_RC 1
+CELL done-conflicting-class GREEN  SUBJECT_RC 1
+CELL done-existing-tag GREEN  SUBJECT_RC 1
+CELL done-fence-longer-close GREEN  SUBJECT_RC 0
+CELL done-fence-lazy-quote GREEN  SUBJECT_RC 1
+CELL done-fence-close-four GREEN  SUBJECT_RC 1
+CELL done-protected-env-glob GREEN  SUBJECT_RC 1
+CELL done-protected-env-icase GREEN  SUBJECT_RC 1
+CELL make-brief GREEN  SUBJECT_RC 1
+CELL make-scope-unknown GREEN  SUBJECT_RC 1
+CELL make-fence-short-close GREEN  SUBJECT_RC 1
+CELL make-fence-single-unclosed GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-inside GREEN  SUBJECT_RC 1
+CELL make-protected-env-literal GREEN  SUBJECT_RC 1
+CELL make-protected-env-noglob GREEN  SUBJECT_RC 1
+CELL spawn-fast GREEN  SUBJECT_RC 0
+CELL lock-below-limit GREEN  SUBJECT_RC 0
+CELL lock-wrong-holder GREEN  SUBJECT_RC 1
+CELL done-test-deleted GREEN  SUBJECT_RC 1
+CELL done-test-name-only-ci GREEN  SUBJECT_RC 1
+CELL done-test-empty-file GREEN  SUBJECT_RC 0
+CELL done-test-schedule-only GREEN  SUBJECT_RC 1
+CELL done-test-check-other-workflow GREEN  SUBJECT_RC 1
+CELLS 30 FAILURES 0
+STAB stale-review NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-deleted NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-other-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-short NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-lazy/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-tilde-info/make NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-indent/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-pathspec/make-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/done-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB review-pathspec/done-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH
+STAB review-omit-scope/make-literal NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/done-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-omit-scope/make-noglob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-omit-scope/done-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,NAMED_PATH,TAG_BEFORE_DENIAL,REFS_CHANGED
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=75.583 load_before=[2.37451171875, 2.2548828125, 2.11474609375] load_after=[4.05419921875, 2.79833984375, 2.3154296875]
+
+$ bash fixtures/workshop_project/fast_track_258/red_fast_track_258.sh --model --with-stabs --shard 4/4 --jobs 2
+CELL scope-dash GREEN  SUBJECT_RC 1
+CELL scope-empty-diff GREEN  SUBJECT_RC 0
+CELL scope-head-policy-bad GREEN  SUBJECT_RC 2
+CELL scope-duplicate-pattern GREEN  SUBJECT_RC 2
+CELL scope-absolute-ref GREEN  SUBJECT_RC 2
+CELL done-future-tags GREEN  SUBJECT_RC 0
+CELL done-duplicate-review GREEN  SUBJECT_RC 2
+CELL done-api-malformed GREEN  SUBJECT_RC 1
+CELL done-unit-test GREEN  SUBJECT_RC 1
+CELL done-risky GREEN  SUBJECT_RC 1
+CELL done-fence-mixed-crlf GREEN  SUBJECT_RC 1
+CELL done-fence-bt-info GREEN  SUBJECT_RC 1
+CELL done-fence-quote-blank-crlf GREEN  SUBJECT_RC 0
+CELL done-green-env-literal GREEN  SUBJECT_RC 0
+CELL done-green-env-noglob GREEN  SUBJECT_RC 0
+CELL make-card-15 GREEN  SUBJECT_RC 0
+CELL make-fenced GREEN  SUBJECT_RC 1
+CELL make-dirty-card GREEN  SUBJECT_RC 1
+CELL make-fence-closed GREEN  SUBJECT_RC 0
+CELL make-fence-fs GREEN  SUBJECT_RC 1
+CELL make-fence-u2028-lf GREEN  SUBJECT_RC 0
+CELL make-fast-env-glob GREEN  SUBJECT_RC 0
+CELL make-fast-env-icase GREEN  SUBJECT_RC 0
+CELL spawn-risky GREEN  SUBJECT_RC 1
+CELL lock-not-isolated GREEN  SUBJECT_RC 1
+CELL done-test-added GREEN  SUBJECT_RC 0
+CELL done-test-disabled-ci GREEN  SUBJECT_RC 1
+CELL done-test-ci-defaults-shell GREEN  SUBJECT_RC 1
+CELL done-test-risky GREEN  SUBJECT_RC 1
+CELL done-test-check-skipped GREEN  SUBJECT_RC 1
+CELL done-test-ci-named-job GREEN  SUBJECT_RC 0
+CELLS 31 FAILURES 0
+STAB ignore-leading-dash NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,SCOPE_OUTPUT,NAMED_PATH
+STAB make-fence NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB legacy-spawn NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB test-ignore-ci-defaults NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB test-accept-skipped NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-done-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB scope-stderr NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SCOPE_OUTPUT
+STAB review-bt-info/done NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB review-splitlines/make-fs NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-pathspec/make-glob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,CARD_PROVENANCE
+STAB review-pathspec/make-icase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,CARD_PROVENANCE
+ZHIVYH 0
+CELL scope-glob-deep GREEN  SUBJECT_RC 1
+CELL scope-duplicate-key GREEN  SUBJECT_RC 2
+CELL scope-dotdot-pattern GREEN  SUBJECT_RC 2
+CELL scope-protected-link GREEN  SUBJECT_RC 1
+CELL done-green GREEN  SUBJECT_RC 0
+CELL done-self-review GREEN  SUBJECT_RC 1
+CELL done-foreign-repo GREEN  SUBJECT_RC 1
+CELL done-not-on-main GREEN  SUBJECT_RC 1
+CELL done-quoted-class GREEN  SUBJECT_RC 1
+CELL done-fence-mixed GREEN  SUBJECT_RC 1
+CELL done-fence-indented-close GREEN  SUBJECT_RC 0
+CELL done-fence-lazy-quote-crlf GREEN  SUBJECT_RC 1
+CELL done-fence-close-three GREEN  SUBJECT_RC 0
+CELL done-green-env-glob GREEN  SUBJECT_RC 0
+CELL done-green-env-icase GREEN  SUBJECT_RC 0
+CELL make-no-class GREEN  SUBJECT_RC 1
+CELL make-semantic-risk GREEN  SUBJECT_RC 1
+CELL make-fence-text-close GREEN  SUBJECT_RC 1
+CELL make-fence-same-inside GREEN  SUBJECT_RC 1
+CELL make-fence-tilde-bt-info-closed GREEN  SUBJECT_RC 0
+CELL make-fast-env-literal GREEN  SUBJECT_RC 0
+CELL make-fast-env-noglob GREEN  SUBJECT_RC 0
+CELL spawn-no-manifest GREEN  SUBJECT_RC 1
+CELL lock-reviewer GREEN  SUBJECT_RC 0
+CELL lock-live-release GREEN  SUBJECT_RC 1
+CELL done-test-renamed-only GREEN  SUBJECT_RC 1
+CELL done-test-registry-only GREEN  SUBJECT_RC 1
+CELL done-test-no-assertions GREEN  SUBJECT_RC 0
+CELL done-test-check-missing GREEN  SUBJECT_RC 1
+CELL done-test-run-missing GREEN  SUBJECT_RC 1
+CELLS 30 FAILURES 0
+STAB free-text-class NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB make-any-card NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB spawn-no-manifest NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB test-accept-rename NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-done-mixed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+STAB fence-boolean-make-text NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,DENIAL_EFFECT
+STAB review-lazy/done-crlf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_BEFORE_DENIAL,REFS_CHANGED
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=48.48 load_before=[4.37060546875, 2.884765625, 2.34619140625] load_after=[3.40234375, 2.85107421875, 2.361328125]
+
+$ bash scripts/pre_critic.sh contracts/259-fast-done-reviewer-verdikt.md
+КРИТИК: дверь зелёная
+  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=3
+  ok   гейт трека: 
+  ok   модель угроз красна
+  ok   потолки красны
+  ok   проводка красна
+  ok   сдаточный лист красен
+
+RC=0 EXPECTED=0 secs=394.533 load_before=(0.9140625, 1.68359375, 1.92236328125) load_after=(3.2900390625, 2.8369140625, 2.359375)
