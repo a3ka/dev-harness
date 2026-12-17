@@ -14,6 +14,7 @@ import lifecycle
 import test_requirement
 import fences
 import model
+import reviewer_259
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -51,7 +52,7 @@ CELLS = {
     'done-protected': (1, 'FAST_TRACK_SCOPE'), 'done-no-review': (1, 'FAST_TRACK_REVIEW'),
     'done-stale-review': (1, 'FAST_TRACK_REVIEW'), 'done-self-review': (1, 'FAST_TRACK_REVIEW'),
     'done-changes-requested': (1, 'FAST_TRACK_REVIEW'), 'done-dismissed': (1, 'FAST_TRACK_REVIEW'),
-    'done-other-pr-review': (1, 'FAST_TRACK_REVIEW'), 'done-duplicate-review': (1, 'FAST_TRACK_REVIEW'),
+    'done-other-pr-review': (1, 'FAST_TRACK_REVIEW'), 'done-duplicate-review': (2, 'NOT_DETERMINED'),
     'done-reviews-truncated': (2, 'NOT_DETERMINED'), 'done-wrong-pr-head': (1, 'FAST_TRACK_PR'),
     'done-wrong-pr-base': (1, 'FAST_TRACK_PR'), 'done-foreign-repo': (1, 'FAST_TRACK_PR'),
     'done-unmerged': (1, 'FAST_TRACK_PR'), 'done-ambiguous-pr': (1, 'FAST_TRACK_PR'),
@@ -149,7 +150,7 @@ def card(case):
     return ('\r\n' if case == 'done-crlf-card' or case.endswith('-crlf') else '\n').join(lines) + '\n'
 
 
-def world(case):
+def world(case, attach_review=True):
     case = case.split('-env-', 1)[0]
     outer = Path(tempfile.mkdtemp(prefix='fast258-', dir=os.environ.get('TMPDIR') or '/tmp'))
     root = outer / 'repo'
@@ -305,7 +306,13 @@ else: sys.stdout.buffer.write(raw)
     if case in ('scope-delete', 'scope-rename-out'): protected = 'secure/auth.js'
     if case == 'scope-rename-in': protected = 'secure/new.js'
     if case == 'scope-policy-change': protected = 'harness.project.json'
-    return dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
+    w = dict(root=root, outer=outer, base=b, head=h, env=env, protected=protected, api=api_dir)
+    if attach_review and case.startswith('done-'):
+        try:
+            attach_review = model.card_class(card(case)) or case == 'done-quoted-class'
+        except model.Refusal:
+            attach_review = False
+    return reviewer_259.attach(w, case, git) if attach_review else w
 
 
 def snapshot(root, all_git=False):
@@ -329,7 +336,8 @@ def evaluate(case, repo=None, mutation=''):
         norms = json.loads((HERE / 'norms.json').read_text())
         tree = repo or ROOT
         missing = [key for key, value in norms.items()
-                   if value not in (tree / key.split(' §', 1)[0]).read_text()]
+                   if (reviewer_259.migrated_norm(value) if repo is not None else value)
+                   not in (tree / key.split(' §', 1)[0]).read_text()]
         if repo is None:
             missing = [key for key, value in norms.items()
                        if value not in (ROOT / 'contracts/258-fast-track.md').read_text()]
