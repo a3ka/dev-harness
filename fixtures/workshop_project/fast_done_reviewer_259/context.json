@@ -1,5 +1,5 @@
 {
-  "base": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+  "base": "d6d67eb96438a29330de040af55555eb391969dc",
   "tags": {
     "frozen/contracts/001/1": "9a821fb31b9205a5d58a78006dabbbad0e440576",
     "frozen/contracts/002/1": "29b3b9fc51a50a0bb07a76c9753ca5ae2c651f60",
@@ -430,6 +430,8 @@
     "frozen/contracts/257/1": "b9c0eff7ed070809bc448f556a85444147747fb3",
     "frozen/contracts/258/1": "651d737077f3d3998419eca06fb36b0f1837fbb3",
     "frozen/contracts/258/2": "8cd44634649a737857716f31c76e40b46aa334e7",
+    "frozen/contracts/259/1": "1d7ec81a9c8d29c80d136ed71e40ec672b755261",
+    "frozen/contracts/260/1": "a71adccdb020238569ebcdaa174921decfd703d3",
     "frozen/contracts/991/1": "28e3a711e86f6642cc13b0ac5845e88a54bef6e3",
     "frozen/contracts/991/2": "2831d37a43dcce0abc9f4d3064fee41f329adbe8",
     "frozen/contracts/991/3": "801b9e16a2dc243a49625960dda3b2d0aeb23ab3",
@@ -13817,6 +13819,78 @@
       ]
     },
     {
+      "tag": "frozen/contracts/259/1",
+      "commit": "1d7ec81a9c8d29c80d136ed71e40ec672b755261",
+      "path": "contracts/259-fast-done-reviewer-verdikt.md",
+      "sha256": "7f67a9b9976e717ac8078a016ff4c00435f8efc66c520dcd1858745932a3c627",
+      "zones": [
+        "ЗОНА architect: contracts/259-fast-done-reviewer-verdikt.md fixtures/workshop_project/fast_done_reviewer_259/ fixtures/workshop_project/fast_track_258/probe.py fixtures/workshop_project/fast_track_258/model.py fixtures/workshop_project/fast_track_258/test_requirement.py fixtures/workshop_project/fast_track_258/reviewer_259.py fixtures/workshop_project/fast_track_258/source.json fixtures/workshop_project/fast_track_258/SDACHA.md",
+        "ЗОНА implementer: scripts/lib_fast_track.py",
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 5,
+          "text": "КЛАСС РИСКА: рисковый — безопасность двери закрытия и независимость суда."
+        },
+        {
+          "line": 60,
+          "text": "- От потери отрицательного review-сигнала, fail-open при нечитаемом локальном факте и утечки stderr: закрытый исход rc1/rc2 и whitelist, отдельные негативы CLI."
+        },
+        {
+          "line": 457,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 462,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: изменяемая проверка scripts/lib_fast_track.py вызывается неизменной публичной обвязкой scripts/done_contract.sh; orchestrator подключает прямой guard-канал в registry/ci-steps.tsv своим шагом check:fast-done-reviewer-259-family-selftest до done. Ловцы: check_provodka.sh на done (наличие и подключение), B --repo . и reviewer (предмет проверки); нормы поведения остаются role-каналами. Полный done_contract.sh не меняется."
+        },
+        {
+          "line": 477,
+          "text": "FAST-TRACK R-1012: явный класс быстрый закрывается по scope, CI и независимому reviewer одного PR/HEAD; полный путь обычный/рисковый сохраняется. Класс берётся из самостоятельной декларации committed карточки, не прозы; обязательные рисковые области перечислены в AGENTS.md §5. Карточка 15–30 строк содержит ЦЕЛЬ, КОД, ТЕСТ integration|e2e и SCOPE. Для быстрого предмета make_task строит манифест с путём и sha committed карточки вместо frozen-контракта, spawn_agent строит по нему пин-worktree, zamok_predmeta учитывает предмет и сохраняет штатные лимиты, --sudit и --osvobodit. check_fast_track_scope.sh --repo R --base B --head H сверяет protectedPaths; rc1 запрещает быстрый, rc2 NOT_DETERMINED останавливает закрытие с названным местом. После зелёного CI и закоммиченного независимого reviewer accept, связанного с HEAD по контракту 259, merge/done допускается только установленным FAST-TRACK из harness-stable; отдельный PR вердикта не нужен. При отсутствии явного быстрого класса действует прежний порядок, отсутствие legacy-записи означает рисковый."
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/260/1",
+      "commit": "a71adccdb020238569ebcdaa174921decfd703d3",
+      "path": "contracts/260-dver-arhitektury-l2-vneshnij-objekt.md",
+      "sha256": "a5747f767f1e3a7fbd5328d5be3ce1d152c5acdfea7d9f3f5a2c31312b81cce8",
+      "zones": [
+        "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "clauses": [
+        {
+          "line": 108,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/merge_architecture_pr.sh — 252 только явный L2 и внешняя фаза/исключение; прочие обязательства 252 сохраняются"
+        },
+        {
+          "line": 261,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 252 только явный L2 и внешняя фаза/исключение; прочие обязательства 252 сохраняются"
+        },
+        {
+          "line": 372,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 252 только явный L2 и внешняя фаза/исключение; прочие обязательства 252 сохраняются"
+        },
+        {
+          "line": 471,
+          "text": "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 252 только явный L2 и внешняя фаза/исключение; прочие обязательства 252 сохраняются"
+        },
+        {
+          "line": 481,
+          "text": "## ПРОВОДКА"
+        },
+        {
+          "line": 483,
+          "text": "ПРОВОДКА:"
+        },
+        {
+          "line": 488,
+          "text": "ПРОВОДКА-ЭНФОРСМЕНТ: расширяются существующие guard-двери и транспорт уже действующей нормы 186/188. Новая роль, новый судейский журнал и общий bypass не вводятся. До done orchestrator подключает собственную строку CI; grammar-only не выдаётся за полную проводку."
+        }
+      ]
+    },
+    {
       "tag": "frozen/contracts/993/1",
       "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
       "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
@@ -14095,35 +14169,44 @@
     }
   ],
   "rows": [
+    "ПЕРЕСЕЧЕНИЕ architect: contracts/259-fast-done-reviewer-verdikt.md — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: contracts/259-fast-done-reviewer-verdikt.md — 993 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_done_reviewer_259/ — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_done_reviewer_259/ — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_done_reviewer_259/ — 105 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_done_reviewer_259/ — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/SDACHA.md — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/SDACHA.md — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/SDACHA.md — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/SDACHA.md — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/SDACHA.md — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/model.py — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/model.py — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/model.py — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/model.py — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/model.py — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/probe.py — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/probe.py — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/probe.py — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/probe.py — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/probe.py — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/reviewer_259.py — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/reviewer_259.py — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/reviewer_259.py — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/reviewer_259.py — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/reviewer_259.py — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/source.json — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/source.json — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/source.json — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/source.json — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/source.json — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/test_requirement.py — 054 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/test_requirement.py — 055 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/test_requirement.py — 105 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/test_requirement.py — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/fast_track_258/test_requirement.py — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_fast_track.py — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_fast_track.py — 259 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только 259; остальное неизменно",
@@ -14258,6 +14341,8 @@
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 256 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 257 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 259 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 260 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 994 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 995 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 996 только 259; остальное неизменно",
@@ -14368,6 +14453,8 @@
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 256 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 257 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 259 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 260 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 994 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 995 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 996 только 259; остальное неизменно",
@@ -14466,56 +14553,58 @@
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 256 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 257 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 258 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 259 только 259; остальное неизменно",
+    "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 260 только 259; остальное неизменно",
     "ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только 259; остальное неизменно"
   ],
   "sources": [
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "scripts/lib_fast_track.py",
-      "sha256": "d88f4ecf96cc1ca1c1e9f7155561f27cc3fc17c81c6af00e0503162e9a9ede64"
+      "sha256": "10581fbe393d22bcbf96573243eedbb18127eb34d3dff91c50570d8e685d3242"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "scripts/done_contract.sh",
       "sha256": "bb8b0d3b761deeae2e14ea40916cab40248074d912d6a503c56d56a1a8b8faf5"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "config/done_forms.json",
       "sha256": "d6a9e6c94007566e19d66fd81bc897af7fea85808f7d9caa5e31dbe81f8c7546"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "scripts/judge_gate.sh",
       "sha256": "43f20abd44cc5e1b67b12ec140c473a193ef269193ff04f3e0736d0c09df0a05"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "scripts/check_sud_model.sh",
       "sha256": "af08626caf08240eda08ff295e8aede8f40765f5cf0ccf3cc56de802f7cfd183"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "roles/reviewer.md",
       "sha256": "8582f51244e60580808cc6e68ef8ff1cef5782dc7e4266794af92a37dec5717f"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "roles/orchestrator.md",
       "sha256": "80be10c1f0e3881c1a8cd2479d0ad1407b1383fcd6e057b0f0fa2e51138d66e9"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "fixtures/workshop_project/fast_track_258/probe.py",
-      "sha256": "44b0e6dcfd8cfec020189cc39d86d888992398e27599cde2c69c0fc30d09d79c"
+      "sha256": "7503e6f0c5b68a0c3f7652a67002f7cf774deec60923ea858c1bcf122bc9bbe9"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "fixtures/workshop_project/fast_track_258/model.py",
-      "sha256": "6d3c166b82d62d8c20a92f3f5c197d5c1fdba279a01df4d4a78e13b556b5e2b0"
+      "sha256": "53143eb333cca9b272e124f5fcf2f09a485a7de17dc69e7dfa6cd8b3e6ba0d69"
     },
     {
-      "commit": "884dc49f00527c15e74b4eddf28ef9f6485a4ffa",
+      "commit": "d6d67eb96438a29330de040af55555eb391969dc",
       "path": "fixtures/workshop_project/fast_track_258/context.json",
       "sha256": "5605a6fc0f20cef5416bf7a1d125a311fbd361f5b66f0989361a18dd07b8520b"
     }
@@ -14850,6 +14939,186 @@
         1,
         "FAST_TRACK_NOT_FAST"
       ],
+      "shell/lane-active": [
+        0,
+        ""
+      ],
+      "shell/lane-quoted": [
+        0,
+        ""
+      ],
+      "shell/lane-dynamic-job": [
+        0,
+        ""
+      ],
+      "shell/lane-wrong-lane": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-commented": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-similar-test": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-unused": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-disabled-step": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-disabled-job": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-other-directory": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-shell-wrapper": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-unknown-flag": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-nonliteral": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-dirty-catalog": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-card-flags": [
+        0,
+        ""
+      ],
+      "shell/lane-invalid-kind": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-empty-title": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-invalid-output": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-other-red-job": [
+        0,
+        ""
+      ],
+      "shell/witness-run-other-head": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-job-other-head": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-job-cancelled": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-job-pending": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-job-skipped": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-step-missing": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-step-skipped": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-step-cancelled": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/witness-run-pending": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/merged-carrier-head": [
+        0,
+        ""
+      ],
+      "shell/merged-carrier-verdict-tail": [
+        0,
+        ""
+      ],
+      "shell/merged-carrier-blob-mismatch": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-source-orchestrator": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-source-rewritten": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-main-rewritten": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-unpublished": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-deleted-branch": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-wrong-published-tip": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-foreign-object": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-code-tail": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-ancestor-object": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-fail": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-foreign-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-unmerged": [
+        1,
+        "FAST_TRACK_PR"
+      ],
+      "shell/merged-carrier-foreign-merge": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/merged-carrier-code-reviewer": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
       "lib/empty-reviews": [
         0,
         ""
@@ -15178,6 +15447,186 @@
         1,
         "FAST_TRACK_NOT_FAST"
       ],
+      "lib/lane-active": [
+        0,
+        ""
+      ],
+      "lib/lane-quoted": [
+        0,
+        ""
+      ],
+      "lib/lane-dynamic-job": [
+        0,
+        ""
+      ],
+      "lib/lane-wrong-lane": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-commented": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-similar-test": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-unused": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-disabled-step": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-disabled-job": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-other-directory": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-shell-wrapper": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-unknown-flag": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-nonliteral": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-dirty-catalog": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-card-flags": [
+        0,
+        ""
+      ],
+      "lib/lane-invalid-kind": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-empty-title": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-invalid-output": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-other-red-job": [
+        0,
+        ""
+      ],
+      "lib/witness-run-other-head": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-job-other-head": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-job-cancelled": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-job-pending": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-job-skipped": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-step-missing": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-step-skipped": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-step-cancelled": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/witness-run-pending": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/merged-carrier-head": [
+        0,
+        ""
+      ],
+      "lib/merged-carrier-verdict-tail": [
+        0,
+        ""
+      ],
+      "lib/merged-carrier-blob-mismatch": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-source-orchestrator": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-source-rewritten": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-main-rewritten": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-unpublished": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-deleted-branch": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-wrong-published-tip": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-foreign-object": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-code-tail": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-ancestor-object": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-fail": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-foreign-role": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-unmerged": [
+        1,
+        "FAST_TRACK_PR"
+      ],
+      "lib/merged-carrier-foreign-merge": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/merged-carrier-code-reviewer": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
       "full-path-unchanged": [
         0,
         ""
@@ -15235,17 +15684,67 @@
       "regex-object-count": [
         "shell/duplicate-object-invalid",
         "shell/empty-reviews"
+      ],
+      "v2-lane-ignore-key": [
+        "shell/lane-wrong-lane",
+        "shell/lane-active"
+      ],
+      "v2-lane-allow-prefix": [
+        "shell/lane-similar-test",
+        "shell/lane-quoted"
+      ],
+      "v2-lane-use-worktree": [
+        "shell/lane-dirty-catalog",
+        "shell/lane-active"
+      ],
+      "v2-run-global-success": [
+        "shell/witness-other-red-job",
+        "shell/verdict-descendant"
+      ],
+      "v2-ignore-job-success": [
+        "shell/witness-job-skipped",
+        "shell/witness-other-red-job"
+      ],
+      "v2-ignore-step-success": [
+        "shell/witness-step-skipped",
+        "shell/witness-other-red-job"
+      ],
+      "v2-ignore-blob-match": [
+        "shell/merged-carrier-blob-mismatch",
+        "shell/merged-carrier-head"
+      ],
+      "v2-ignore-source-author": [
+        "shell/merged-carrier-source-orchestrator",
+        "shell/merged-carrier-head"
+      ],
+      "v2-ignore-publication": [
+        "shell/merged-carrier-unpublished",
+        "shell/merged-carrier-head"
+      ],
+      "v2-object-any-descendant": [
+        "shell/merged-carrier-code-tail",
+        "shell/merged-carrier-verdict-tail"
+      ],
+      "v2-source-any-history": [
+        "shell/merged-carrier-source-rewritten",
+        "shell/merged-carrier-verdict-tail"
       ]
     },
     "before_red": [
-      "lib/duplicate-object-empty",
-      "lib/duplicate-object-invalid",
-      "lib/duplicate-object-prose",
-      "lib/duplicate-object-space",
-      "shell/duplicate-object-empty",
-      "shell/duplicate-object-invalid",
-      "shell/duplicate-object-prose",
-      "shell/duplicate-object-space"
+      "lib/lane-active",
+      "lib/lane-card-flags",
+      "lib/lane-dynamic-job",
+      "lib/lane-quoted",
+      "lib/merged-carrier-head",
+      "lib/merged-carrier-verdict-tail",
+      "lib/witness-other-red-job",
+      "shell/lane-active",
+      "shell/lane-card-flags",
+      "shell/lane-dynamic-job",
+      "shell/lane-quoted",
+      "shell/merged-carrier-head",
+      "shell/merged-carrier-verdict-tail",
+      "shell/witness-other-red-job"
     ],
     "honest_neighbors": {
       "shell/duplicate-object": "shell/empty-reviews",

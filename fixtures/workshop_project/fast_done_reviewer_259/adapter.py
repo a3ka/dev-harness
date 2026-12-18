@@ -147,7 +147,27 @@ def review(repo, base, head, number, prefix, git, run, refusal, mutation=''):
     try:
         reference.check(repo, base, head, number, git, refusal, mutation)
     except refusal as error:
-        if mutation != 'swallow-unknown' or error.rc != 2:
+        if error.reason == 'FAST_TRACK_REVIEW missing':
+            api_prefix = prefix.rsplit('/pulls/', 1)[0]
+            result = run(['curl', '-fsS', '--max-time', '20', prefix])
+            if result.returncode:
+                raise refusal(2, 'NOT_DETERMINED: verdict')
+            try:
+                detail = json.loads(result.stdout)
+                merge = detail.get('merge_commit_sha')
+                if detail.get('merged') is not True or detail.get('head', {}).get('sha') != head:
+                    raise refusal(1, 'FAST_TRACK_REVIEW object')
+                main = git(repo, 'rev-parse', 'refs/remotes/origin/main').decode().strip()
+                if not isinstance(merge, str) or head not in git(repo, 'rev-list', merge).decode().splitlines() or merge not in git(repo, 'rev-list', main).decode().splitlines():
+                    raise refusal(1, 'FAST_TRACK_REVIEW object')
+            except (ValueError, KeyError, TypeError):
+                raise refusal(1, 'FAST_TRACK_REVIEW object')
+            spec = importlib.util.spec_from_file_location('carrier_reference259', HERE / 'carrier_v2.py')
+            carrier = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(carrier)
+            source = carrier.published_source(repo, number, api_prefix, git, run, refusal, mutation)
+            reference.check(repo, base, head, number, git, refusal, mutation, main, source, merge)
+        elif mutation != 'swallow-unknown' or error.rc != 2:
             raise
     rows = fetch_reviews(prefix, run, refusal)
     if mutation == 'require-approved' and not any(r['state'] == 'APPROVED' for r in rows):
@@ -194,7 +214,7 @@ def attach258(w, case, git):
 # Ровно две устаревшие фразы, остальной канон 258 сохраняется побайтно.
 NORM_REPLACEMENTS = {
     'APPROVED на GitHub PR — accept быстрого маршрута; при новой голове требуется новый accept.':
-        'Закоммиченный вердикт reviewer с первой строкой accept закрывает быстрый маршрут; OBJECT равен HEAD либо предшествует ему с хвостом только workflowPaths.verdicts/**. APPROVED на GitHub сам по себе done не открывает.',
+        'Закоммиченный вердикт reviewer с первой строкой accept закрывает быстрый маршрут; OBJECT и происхождение reviewer-носителя связаны с HEAD по контракту 259. APPROVED на GitHub сам по себе done не открывает.',
 }
 
 

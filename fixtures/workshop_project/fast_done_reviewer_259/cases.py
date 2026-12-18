@@ -83,6 +83,8 @@ CASES = {
     'ordinary': (1, 'FAST_TRACK_NOT_FAST'),
     'risky': (1, 'FAST_TRACK_NOT_FAST'),
 }
+from v2 import CASES as V2_CASES, BEFORE_RED as V2_BEFORE_RED
+CASES.update(V2_CASES)
 # Честные соседи обеих публичных дверей: то же поле, без второй строки.
 OBJECT_NEIGHBORS = {
     'duplicate-object': 'empty-reviews',
@@ -93,12 +95,8 @@ OBJECT_NEIGHBORS = {
     'duplicate-object-space': 'empty-reviews',
     'duplicate-object-crlf': 'crlf',
 }
-# Красное множество на носителе adversary 9a6b34dc6, не на историческом BASE 258.
-# Другой валидный OBJECT и CRLF-дубль уже отвергаются: это честные негативные контроли.
-BEFORE_RED = {
-    'duplicate-object-invalid', 'duplicate-object-empty',
-    'duplicate-object-prose', 'duplicate-object-space',
-}
+# Production /37 already implements all v1 obligations.
+BEFORE_RED = V2_BEFORE_RED
 CELLS = {door + '/' + name: outcome for door in ('shell', 'lib') for name, outcome in CASES.items()}
 CELLS['full-path-unchanged'] = (0, '')
 BEFORE_CELLS = {door + '/' + name for door in ('shell', 'lib') for name in BEFORE_RED}

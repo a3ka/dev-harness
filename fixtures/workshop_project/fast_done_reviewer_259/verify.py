@@ -138,6 +138,11 @@ def run_door(name, command, expected):
             wanted_cells = set(select_shard(catalog['cells'], command[command.index('--shard') + 1]))
             if '--with-stabs' in command:
                 wanted_stabs = {n for n, (red, _) in catalog['stabs'].items() if red in wanted_cells}
+        if name == 'regression-258':
+            catalog_result = waited_run(['bash', RUNNER258, '--catalog'], cwd=ROOT, env=env, text=True)
+            catalog_result.check_returncode()
+            catalog, _ = json.JSONDecoder().raw_decode(catalog_result.stdout)
+            wanted_cells = set(catalog['cells'])
         started, load_before = time.monotonic(), os.getloadavg()
         try:
             p = waited_run(command, cwd=ROOT, env=env, text=True, timeout=3600)
@@ -177,15 +182,20 @@ def main():
         return partition_regression()
     if args.counts:
         check_partitions()
-        count = len(literal('cases.py', 'CASES')) * 2 + 1
-        stabs = len(literal('stabs.py', 'LINKS'))
+        count = sum(len(literal(file, 'CASES')) for file in ('cases.py', 'v2.py', 'carrier_v2.py')) * 2 + 1
+        stabs = sum(len(literal(file, 'LINKS')) for file in ('stabs.py', 'v2.py', 'carrier_v2.py'))
         rows = json.loads((HERE / 'evidence.json').read_text())
         latest = {r['name'].removeprefix('fix6:'): r for r in rows}
-        green, red = cell_sets(latest['model']['stdout'])
-        caught = {line.split()[1] for line in latest['stabs']['stdout'].splitlines()
-                  if line.startswith('STAB ') and 'NAMED_RED True HONEST_NEIGHBOR True CONTROL True' in line}
+        measured = [latest[f'model-{i}'] for i in range(1, SHARDS['model'] + 1)]
+        output = '\n'.join(r['stdout'] for r in measured)
+        green, red = cell_sets(output)
+        cells = Counter(line.split()[1] for line in output.splitlines() if line.startswith('CELL '))
+        caught = Counter(line.split()[1] for line in output.splitlines()
+                         if line.startswith('STAB ') and 'NAMED_RED True HONEST_NEIGHBOR True CONTROL True' in line)
         print('AST_CELLS', count, 'RUN_GREEN', len(green), 'AST_STABS', stabs, 'RUN_CAUGHT', len(caught))
-        return int(count != len(CELLS) or green != set(CELLS) or bool(red) or stabs != len(LINKS) or caught != set(LINKS))
+        return int(count != len(CELLS) or cells != Counter({c: 1 for c in CELLS}) or bool(red)
+                   or stabs != len(LINKS) or caught != Counter({s: 1 for s in LINKS})
+                   or any(r['rc'] != 0 for r in measured))
     commands = [(mode, ['bash', RUNNER, '--' + mode], 0) for mode in ('catalog', 'sintaksis', 'installation', 'model', 'stabs')]
     commands += [('repo-before' if before else 'repo-after', ['bash', RUNNER, '--repo', '.'], 1 if before else 0),
                  ('context', ['python3', '-B', str(HERE / 'context.py')], 0),
@@ -197,6 +207,8 @@ def main():
                  ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT], 0),
                  ('model-258', ['bash', RUNNER258, '--model'], 0),
                  ('stabs-258', ['bash', RUNNER258, '--stabs'], 0),
+                 ('compat-258', ['bash', RUNNER258, '--compat', '--repo', '.'], 0),
+                 ('regression-258', ['bash', RUNNER258, '--repo', '.'], 1),
                  ('partitions', ['python3', '-B', SELF, '--partitions'], 0),
                  ('partition-regression', ['python3', '-B', SELF, '--partition-regression'], 0)]
     commands += [('census-regression', ['python3', '-B', str(HERE / 'census_regression.py')], 0),
@@ -210,7 +222,7 @@ def main():
         check_partitions()
         commands = [r for r in commands if r[0] in ('model', 'stabs', 'repo-before', 'repo-after')]
     if args.prepare:
-        commands = [('prepare', ['python3', '-B', str(HERE / 'context.py'), '--capture', '--refresh-258'], 0)]
+        commands = [('prepare', ['python3', '-B', str(HERE / 'context.py'), '--capture'], 0)]
     if args.door:
         known = {r[0] for r in commands}
         if set(args.door) - known:
@@ -228,11 +240,17 @@ def main():
             row['observed_red'], row['expected_red'] = sorted(red), sorted(wanted_red)
             if red != wanted_red or green != selected - wanted_red:
                 failed.append('exact-production-cell-set')
+        if name == 'regression-258':
+            green, red = cell_sets(row['stdout'])
+            wanted_red = {'norms', 'route-five-steps', 'reviewer-real-test'}
+            row['observed_red'], row['expected_red'] = sorted(red), sorted(wanted_red)
+            if red != wanted_red or green != wanted_cells - wanted_red:
+                failed.append('exact-258-production-cell-set')
         if wanted_cells is not None:
             cells = Counter(line.split()[1] for line in row['stdout'].splitlines() if line.startswith('CELL '))
             if cells != Counter({cell: 1 for cell in wanted_cells}):
                 failed.append('exact-shard-cell-set')
-            if not name.startswith('repo-') and cell_sets(row['stdout']) != (wanted_cells, set()):
+            if not name.startswith('repo-') and name != 'regression-258' and cell_sets(row['stdout']) != (wanted_cells, set()):
                 failed.append('exact-model-cell-set')
             if wanted_stabs is not None:
                 caught = Counter(line.split()[1] for line in row['stdout'].splitlines()

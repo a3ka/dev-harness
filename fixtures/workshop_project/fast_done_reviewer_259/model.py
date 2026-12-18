@@ -6,6 +6,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'fast_track_258'))
 import model as prior
+import v2
+prior.required_test = v2.required_test
 
 if __name__ == '__main__':
     # Запуск файлом (__main__), импорт model здесь разрешает именно соседнюю семью 258.

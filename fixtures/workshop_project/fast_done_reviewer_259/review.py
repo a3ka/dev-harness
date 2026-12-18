@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[3]
 REASONS = ('missing', 'carrier', 'round', 'decision', 'dirty', 'object', 'tail', 'identity', 'changes')
 
 
-def check(repo, base, head, number, git, refusal, mutation=''):
+def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None, reviewer_ref=None, merge=None):
     def deny(why):
         raise refusal(1, 'FAST_TRACK_REVIEW ' + why)
 
@@ -16,7 +16,8 @@ def check(repo, base, head, number, git, refusal, mutation=''):
     if not directory or directory.startswith('/') or any(p in ('', '.', '..') for p in directory.split('/')):
         raise refusal(2, 'NOT_DETERMINED: verdicts')
     prefix = directory + '/review/contracts-' + number + '-'
-    entries = git(repo, 'ls-tree', '-r', '-z', head).split(b'\0')
+    tree = carrier_ref or head
+    entries = git(repo, 'ls-tree', '-r', '-z', tree).split(b'\0')
     carriers = []
     forms = json.loads(git(ROOT, 'show', 'HEAD:config/done_forms.json'))
     for entry in filter(None, entries):
@@ -29,9 +30,9 @@ def check(repo, base, head, number, git, refusal, mutation=''):
             continue
         if meta.split()[:2] not in ([b'100644', b'blob'], [b'100755', b'blob']):
             deny('carrier')
-        blob = git(repo, 'show', head + ':' + path)
+        blob = git(repo, 'show', tree + ':' + path)
         work = Path(repo) / path
-        if mutation != 'untracked':
+        if carrier_ref is None and mutation != 'untracked':
             if work.is_symlink() or not work.is_file():
                 deny('dirty')
             try:
@@ -118,17 +119,35 @@ def check(repo, base, head, number, git, refusal, mutation=''):
     if mutation not in ('no-object', 'stale-review'):
         # resolve отдельно отличает отсутствующий commit от определённого non-ancestor.
         git(repo, 'cat-file', '-e', obj + '^{commit}')
-        ancestors = git(repo, 'rev-list', head).decode().splitlines()
+        endpoint = reviewer_ref or head
+        ancestors = git(repo, 'rev-list', endpoint).decode().splitlines()
         if obj not in ancestors:
             deny('object')
-        paths = git(repo, 'diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', obj, head).split(b'\0')
-        if mutation != 'any-tail' and any(not p.decode().startswith(directory + '/') for p in paths if p):
+        if carrier_ref and head not in git(repo, 'rev-list', obj).decode().splitlines():
+            deny('object')
+        paths = git(repo, 'diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', head if carrier_ref else obj, obj if carrier_ref else head).split(b'\0')
+        if mutation not in ('any-tail', 'v2-object-any-descendant') and any(not p.decode().startswith(directory + '/') for p in paths if p):
             deny('tail')
+        if carrier_ref:
+            source_paths = git(repo, 'diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', obj, endpoint).split(b'\0')
+            if any(not p.decode().startswith(directory + '/') for p in source_paths if p):
+                deny('tail')
+            main_cid = git(repo, 'log', '-1', '--format=%H', tree, '--', path).decode().strip()
+            if main_cid == merge or merge not in git(repo, 'rev-list', main_cid).decode().splitlines():
+                deny('carrier')
+            entry = git(repo, 'ls-tree', '-z', endpoint, '--', path)
+            if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+                deny('carrier')
+            if mutation != 'v2-ignore-blob-match' and git(repo, 'show', tree + ':' + path) != git(repo, 'show', endpoint + ':' + path):
+                deny('identity')
     if mutation not in ('self-author', 'untracked'):
-        cid = git(repo, 'log', '-1', '--format=%H', head, '--', path).decode().strip()
+        cid = git(repo, 'log', '-1', '--format=%H', reviewer_ref or head, '--', path).decode().strip()
         if not cid:
             raise refusal(2, 'NOT_DETERMINED: verdict')
-        if git(repo, 'show', '-s', '--format=%an', cid).decode().strip() != 'reviewer':
+        identity = git(repo, 'show', '-s', '--format=%an', cid).decode().strip()
+        if identity != 'reviewer' and mutation == 'v2-source-any-history':
+            identity = 'reviewer' if 'reviewer' in git(repo, 'log', '--format=%an', reviewer_ref or head, '--', path).decode().splitlines() else identity
+        if identity != 'reviewer' and mutation != 'v2-ignore-source-author':
             deny('identity')
         for commit in git(repo, 'rev-list', base + '..' + head).decode().splitlines():
             paths = git(repo, 'diff-tree', '--root', '-m', '--no-commit-id', '--no-renames', '--name-only', '-r', '-z', commit).split(b'\0')

@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASE = '884dc49f00527c15e74b4eddf28ef9f6485a4ffa'
+BASE = 'd6d67eb96438a29330de040af55555eb391969dc'
 CONTRACT = ROOT / 'contracts/259-fast-done-reviewer-verdikt.md'
 
 

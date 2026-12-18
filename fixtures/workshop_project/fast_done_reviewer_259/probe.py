@@ -70,7 +70,7 @@ def evaluate_world(cell, w, repo, mutation):
     prefixes = ('', 'done: ', 'NOT_IMPLEMENTED: done: ')
     reasons = ['FAST_TRACK_REVIEW'] + ['FAST_TRACK_REVIEW ' + r for r in reference.REASONS]
     reasons += ['NOT_DETERMINED: ' + p for p in ('git', 'verdict', 'verdicts', 'reviews', 'refs.head', 'diff')]
-    reasons += ['FAST_TRACK_PR', 'FAST_TRACK_CI', 'FAST_TRACK_TEST_DIFF', 'FAST_TRACK_NOT_FAST']
+    reasons += ['FAST_TRACK_PR', 'FAST_TRACK_CI', 'FAST_TRACK_TEST_DIFF', 'FAST_TRACK_TEST_CI', 'FAST_TRACK_NOT_FAST']
     reasons += ['FAST_TRACK_SCOPE PROTECTED_PATH: "secure/auth.js"']
     reasons += ['NOT_DETERMINED: ' + json.dumps(world.VERDICT)]
     allowed = {p + r + '\n' for p in prefixes for r in reasons} | {'v1\n'}
