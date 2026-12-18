@@ -3,7 +3,8 @@
 База своей копии: d6d67eb96438a29330de040af55555eb391969dc.
 Предыдущая пачка aca759537b98ee17264645b96b9ae58676c44856 перенесена
 в свою ветку коммитом 81ae97b12; ниже — адресная правка её FAIL.
-Предмет: R-1135 п.6; scripts/gitw_teg_130.sh и scripts/gitw не изменены.
+Предмет: R-1135 п.6; правка листа поверх production 4d73554fe20902b0f7dfa9a9fe1ad572078f99d7.
+scripts/gitw_teg_130.sh, scripts/gitw и замороженный контракт в этой пачке не меняются.
 Проверки выполняются соло, при load1 < 24, TMPDIR — отдельный mktemp
 с удалением; PYTHONDONTWRITEBYTECODE=1, shellcheck 0.11.0 задан check_v2.sh.
 Две настоящие спецификации уже отвергаются текущим production: этот контроль
@@ -16,7 +17,7 @@
 - Мутации · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --stabs --seed 7 · 0 · 0
 - Каталог · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --catalog · 0 · 0
 - Сохранение v1 · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --legacy --seed 7 · 0 · 0
-- Production до v2 · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --seed 7 · 1 · 1
+- Production после v2 · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --seed 7 · 0 · 0
 - Потолки · bash scripts/check_ceilings.sh . · 0 · 0
 - Спецификация · bash scripts/check_spec_ready.sh . contracts/130-teg-posle-teksta.md · 0 · 0
 - ПРОВОДКА грамматика · bash scripts/check_provodka.sh --grammar . contracts/130-teg-posle-teksta.md · 0 · 0
@@ -78,13 +79,15 @@ publish rc=1, n=0. После правки тот же вход в полном 
 строки есть честные отказные контроли n=0/n=2, blob и отсутствующий вердикт;
 пропуск проектного blob/accept красит соответствующий негативный контроль.
 
-## Измерения этой пачки
+## Исторические измерения до production v2
 
 check_v2.sh --batteries → rc 0 (97.51 с): seed 7 и 42, модель 67/67,
 мутации 48/48; --legacy production 48/48 и мутации 29/29.
 Каталог: CELLS 67, STABS 48; до исправительного круга — 60/41
 (каталог предыдущей сдачи и вердикт критика); историческое v1 — 48/29.
-Полный production → rc 1, 60/67: только c49/c51/c59/c60/c61/c63/c65.
+Production до v2 на 6b16e2877c6f8561c67a379e53cbc8fbae6c8bd1 → rc 1:
+клеток 67, сошлось 60, расхождений 7 — только c49/c51/c59/c60/c61/c63/c65.
+Повторено при правке листа в одноразовом --no-hardlinks клоне этого снимка.
 Два настоящих (c50/c62), приоритет корня (c64), проектные blob/вердикт
 (c66/c67) уже сходятся до production v2 и не объявляются красными.
 Неизвестная клетка → rc 2 NOT_IMPLEMENTED.
@@ -111,8 +114,8 @@ check_v2.sh --batteries → rc 0 (97.51 с): seed 7 и 42, модель 67/67,
 | c66-proekt-staryj-blob | 1 | 1 (blob) | 0/0 |
 | c67-proekt-bez-verdikta | 1 | 1 (вердикт) | 0/0 |
 
-После production implementer переводит строку «Production до v2» дверей на
-ожидаемый rc 0; предметные ожидаемые исходы клеток при этом не меняются.
+После production строка «Production после v2» дверей и полный production
+в check_v2.sh --batteries ожидают rc 0; предметные исходы клеток не меняются.
 
 ## Остаток за границей решения владельца
 
@@ -133,7 +136,7 @@ frozen-обязательств. В этом исправлении закрыт
 первый check_v2 отказал mktemp; env -u TMPDIR перед check_v2 восстановил
 штатное создание временного корня. Это не подмена предметной проверки.
 
-## Результаты дверей
+## Исторические результаты дверей до production v2
 
 Последовательный прогон check_v2.sh --syntax, --gates, --sdacha → каждый rc 0
 (суммарно 456.59 с). bash -n/shellcheck прошли на раннере, модели и check_v2.
@@ -142,3 +145,35 @@ pre_critic, ceilings, spec_ready, provodka --grammar, threat_model, precision
 «СДАЧА: лист зелёный (двери=12 карта=17/17 дельта=4)».
 Эта запись фиксирует полученный вывод, машинные команды/ожидания листа
 после прогона не менялись.
+
+## Измерения после production v2
+
+База production: 4d73554fe20902b0f7dfa9a9fe1ad572078f99d7.
+check_v2.sh --batteries → rc 0 (84.40 с), CHECK_V2 mismatches 0:
+--repo . --seed 7 — 67/67; --model seed 7 и 42 — 67/67;
+--stabs seed 7 и 42 — 48/48; --catalog — CELLS 67, STABS 48;
+--legacy production — 48/48, --stabs --legacy — 29/29.
+Неизвестная клетка дала ожидаемый rc 2 NOT_IMPLEMENTED.
+check_v2.sh --syntax → rc 0: стандартные bash -n/shellcheck для раннера,
+модели и check_v2.sh. Все остальные двери --gates, кроме pre_critic,
+выполнены последовательно отдельными командами с rc 0: ceilings,
+spec_ready, provodka --grammar, threat_model, precision, полная provodka.
+
+NOT_RUN: pre_critic, полный --gates, check_sdacha --run и --sdacha:
+Pre-critic остаётся исполняемой дверью листа; её полный прогон поручен
+оркестратору, а запуск check_sdacha --run также вызывает эту дверь.
+Обхода или подмены pre_critic нет; историческая зелень выше не является
+результатом этих команд после production.
+
+Замороженный §Приёмочный критерий п.2 уже различает «Дано текущий
+production до v2» и «После реализации implementer та же полная команда
+→ rc 0». Строка служебного прогона сохраняет историческое описание
+«включает ожидаемо красный production до v2»; лист теперь описывает
+стадию после production. Контракт не менялся; предложение — читать
+эту оговорку как историческую, не возвращать ложное ожидание rc 1.
+
+Наблюдение процесса: задание требует check_sdacha --run и одновременно
+запрещает полный pre_critic, хотя первый вызывает второй через дверь листа.
+Цена — невозможность честно заявить зелень полного листа в этой пачке;
+ловец и исполнитель полного прогона — оркестратор. Общий А-журнал
+не менялся: запись в main вне зоны этой ветки.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Исполнимая приёмка v2: прогоны без production-правок и без live refs установки.
-# --batteries: честная модель, мутации, каталог, сохранение v1, красный production.
+# Исполнимая приёмка v2 после production, без зависимости от live refs установки.
+# --batteries: честная модель, мутации, каталог, сохранение v1, зелёный production.
 # --sdacha: самостоятельный прогон штатного листа с тем же окружением.
 # --gates: независимые штатные двери формы; --syntax: стандартные валидаторы.
 set -uo pipefail
@@ -35,8 +35,8 @@ case "${1:-}" in
     run 0 bash "$B" --stabs --seed 42
     run 0 bash "$B" --repo . --legacy --seed 7
     run 0 bash "$B" --stabs --legacy --seed 7
-    # До production v2: точные draft дают именованные расхождения, не аварии среды.
-    run 1 bash "$B" --repo . --seed 7
+    # После production v2 полная батарея должна сходиться.
+    run 0 bash "$B" --repo . --seed 7
     run 2 bash "$B" --cell net-takoj ;;
   --gates)
     run 0 bash scripts/pre_critic.sh "$C"
