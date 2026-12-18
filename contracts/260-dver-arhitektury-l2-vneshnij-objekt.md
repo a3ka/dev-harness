@@ -7,6 +7,8 @@
 СДАЧА: fixtures/workshop_project/architecture_door_260/SDACHA.md
 КОНТЕКСТ: R-1126 от 18.12.2026 разрешил #63 разово ручным маршрутом и выделил продолжение двери отдельным предметом; Н-ст-1812-1 в cb6cd5366:NABLIUDENIA.md фиксирует около часа ручной подготовки одного PR. BASE=5c92b8c3c8b17b3e1cf65ae7c085ee1a8e33a962; HANDOFF старее дерева. Порядок задаёт kontrol; 260 зарезервирован, строки плана пока нет.
 
+v2: схема production переносится в config/architecture_l2.schema.json из-за area-scan verify_antiplacebo; лист авторских дверей не подменяет обязательную приёмку production после реализации.
+
 ## Существующее
 
 - scripts/merge_architecture_pr.sh:300–453 уже читает critic blob из evidence-ref, предка HEAD и origin/main харнесса; проверяет три разных session-id, настоящие models_actual --bind/check_sud_model, точный head, все страницы check-runs, чистый checkout и match-head. Запись владельца сейчас НЕ читается: L2 и L3 безусловно отвергаются. Форма СУД ограничена L1 и нет/SANKCIJA.
@@ -31,7 +33,7 @@
 
 L1 CLI 252 остаётся без изменений. L2 — тот же CLI с единственной дополнительной конечной парой `--level L2`. Флаг выбирает проверяемый путь, НЕ объявляет измеренный уровень и НЕ является разрешением. Другие значения/дубли/перестановка — EVIDENCE_ARGUMENT_INVALID, rc1 до сети. Без нового флага старые L2/L3-отказы 252 сохраняются; это не скрытый fallback.
 
-Акт читается только regular blob 100644 `governance/decisions/architecture-merges.json` на однократно зафиксированном refs/remotes/origin/main АРХИТЕКТУРЫ. Файл по схеме fixtures/workshop_project/architecture_door_260/approval.schema.json; production несёт её побайтово как scripts/architecture_l2.schema.json. JSON Schema 2020-12 — единственный источник грамматики. Поля записи: decision, repository, pr, head, baseCommit, beforeDigest, afterDigest, deltaSha256, snapshot. По точному repository/pr/head нужна ровно одна запись. R-номер — ссылка на owner-публикацию, НЕ разрешение произвольному писателю. Источник обслуживает только owner-канал защищённой ветки; кандидат не задаёт путь/ref/ключ доверия.
+Акт читается только regular blob 100644 `governance/decisions/architecture-merges.json` на однократно зафиксированном refs/remotes/origin/main АРХИТЕКТУРЫ. Файл по схеме fixtures/workshop_project/architecture_door_260/approval.schema.json; production несёт её побайтово как config/architecture_l2.schema.json. Прежний scripts/architecture_l2.schema.json implementer удаляет при переносе, без дублирования схемы. JSON Schema 2020-12 — единственный источник грамматики. Поля записи: decision, repository, pr, head, baseCommit, beforeDigest, afterDigest, deltaSha256, snapshot. По точному repository/pr/head нужна ровно одна запись. R-номер — ссылка на owner-публикацию, НЕ разрешение произвольному писателю. Источник обслуживает только owner-канал защищённой ветки; кандидат не задаёт путь/ref/ключ доверия.
 
 baseCommit — предок head и закреплённого protected main. beforeDigest — канонический digest baseline из baseCommit, вычисленный существующим release.js; afterDigest — digest snapshot кандидата, также каноническим инструментом, не SHA-256 pretty JSON. deltaSha256 — SHA-256 сырых байтов `git diff --binary --full-index --no-ext-diff --no-renames baseCommit head --` всего дерева, не только module.js. snapshot — regular защищённый blob governance/decisions/L2-R-NNNN.json на том же protected commit. Он опубликован владельцем ДО merge и его канонический digest равен afterDigest. В нём нет самоссылки на commit собственного акта. Дельта, head или digest поменялись — требуется новая точная запись.
 
@@ -91,7 +93,7 @@ B = `bash fixtures/workshop_project/architecture_door_260/red_architecture_260.s
 ## Зоны и исполнение
 
 ЗОНА architect: contracts/260-dver-arhitektury-l2-vneshnij-objekt.md fixtures/workshop_project/architecture_door_260/
-ЗОНА implementer: scripts/merge_architecture_pr.sh scripts/architecture_l2.py scripts/architecture_l2.schema.json scripts/architecture_object.py scripts/pre_judge.sh scripts/zamok_predmeta.sh
+ЗОНА implementer: scripts/merge_architecture_pr.sh scripts/architecture_l2.py scripts/architecture_l2.schema.json config/architecture_l2.schema.json scripts/architecture_object.py scripts/pre_judge.sh scripts/zamok_predmeta.sh
 ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
 ЗОНА critic: verdicts/critic/
 ЗОНА adversary: verdicts/adversary/
@@ -104,6 +106,8 @@ B = `bash fixtures/workshop_project/architecture_door_260/red_architecture_260.s
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/architecture_door_260/ — 054 только предмет 260; остальные обязательства сохраняются
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/architecture_door_260/ — 055 только предмет 260; остальные обязательства сохраняются
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/architecture_door_260/ — 105 только предмет 260; остальные обязательства сохраняются
+ПЕРЕСЕЧЕНИЕ implementer: config/architecture_l2.schema.json — 002 только предмет 260; остальные обязательства сохраняются
+ПЕРЕСЕЧЕНИЕ implementer: config/architecture_l2.schema.json — 003 только предмет 260; остальные обязательства сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/merge_architecture_pr.sh — 186 только предмет 260; остальные обязательства сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/merge_architecture_pr.sh — 252 только явный L2 и внешняя фаза/исключение; прочие обязательства 252 сохраняются
 ПЕРЕСЕЧЕНИЕ implementer: scripts/pre_judge.sh — 071 только предмет 260; остальные обязательства сохраняются
