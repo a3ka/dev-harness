@@ -69,8 +69,14 @@ GW = 'gitw'
 PF = 'gitw_preflight_071.sh'
 
 DRAFT_FILTER = (
-    '    if [[ "$p" =~ ^${dir}/${nnn}-v([0-9]+)-draft\\.md$ ]] \\\n'
+    '    if [[ "$p" =~ ^${pre_re}${dir}/${nnn}-v([0-9]+)-draft\\.md$ ]] \\\n'
     '      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi\n')
+
+PROJECT_FALLBACK = (
+    '  if [ -z "$names" ]; then\n'
+    '    names="$(git ls-tree --name-only "$commit" -- ".harness/$dir/" 2>/dev/null)"\n'
+    '    [ -n "$names" ] && { pre=".harness/"; pre_re=\'\\.harness/\'; }\n'
+    '  fi\n')
 
 
 # id, клетка, файл, якорь, замена, дефект
@@ -229,6 +235,30 @@ STUBS = [
     ('s44-veduschie-nuli', 'c60-draft-v02', G,
      DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v([2-9]|[1-9][0-9]+)-draft\\.md$ ]]; then continue; fi\n',
      'десятичная версия с ведущим нулём ошибочно не исключается'),
+    ('s45-bez-proektnogo-fallback', 'c61-proekt-kontrakt-i-draft', G,
+     PROJECT_FALLBACK, '',
+     'мутация критика: удалён поиск проектной раскладки'),
+    ('s46-bez-prefiksa-verdikta', 'c61-proekt-kontrakt-i-draft', G,
+     '    vpath="${pre}verdicts/critic/${dir}-${nnn}-v${vk}.md"\n',
+     '    vpath="verdicts/critic/${dir}-${nnn}-v${vk}.md"\n',
+     'проектный вердикт ошибочно ищется в корне'),
+    ('s47-proektnyj-draft-schitaetsya', 'c61-proekt-kontrakt-i-draft', G,
+     DRAFT_FILTER, DRAFT_FILTER.replace('${pre_re}', ''),
+     'точный draft исключён только в корневой раскладке'),
+    ('s48-fallback-posle-draft', 'c65-koren-draft-proekt-kontrakt', G,
+     PROJECT_FALLBACK,
+     PROJECT_FALLBACK.replace('[ -z "$names" ]', '[ -z "$names" ] || [[ "$names" = "$dir/$nnn-v2-draft.md" ]]'),
+     'удаление корневого draft ошибочно открывает проектный fallback'),
+    ('s49-proekt-vmesto-kornya', 'c64-koren-kontrakt-proekt-draft', G,
+     PROJECT_FALLBACK, PROJECT_FALLBACK.replace('[ -z "$names" ]', 'true'),
+     'непустая корневая раскладка ошибочно заменяется проектной'),
+    ('s50-proekt-bez-blob', 'c66-proekt-staryj-blob', G,
+     'if ! [ "$blob_main" = "$blob_tag" ]; then',
+     'if [ -z "$pre" ] && ! [ "$blob_main" = "$blob_tag" ]; then',
+     'проектный текст сверяется без равенства blob'),
+    ('s51-proekt-bez-accept', 'c67-proekt-bez-verdikta', G,
+     '  vk=1\n', '  vk=1; [ -n "$pre" ] && vk=$((v + 1))\n',
+     'проектная раскладка обходит проверку accept')
 ]
 
 
