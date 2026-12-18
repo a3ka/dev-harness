@@ -68,6 +68,11 @@ G = 'gitw_teg_130.sh'
 GW = 'gitw'
 PF = 'gitw_preflight_071.sh'
 
+DRAFT_FILTER = (
+    '    if [[ "$p" =~ ^${dir}/${nnn}-v([0-9]+)-draft\\.md$ ]] \\\n'
+    '      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi\n')
+
+
 # id, клетка, файл, якорь, замена, дефект
 STUBS = [
     ('s01-vsegda-razreshaet', 'c02-tolko-wip', G,
@@ -186,6 +191,44 @@ STUBS = [
      WL_REPLACE.replace('-q|--quiet', '--quiet')
      + WL_PASS.replace('|-6|--ipv6)', '|-6|--ipv6|-q)'),
      '-q в PASS вместо REPLACE: -q глушит porcelain пробы, ложный отказ «состав обмена не читается» на легитимном тихом допуске'),
+    ('s33-draft-schitaetsya', 'c49-kontrakt-i-draft', G,
+     DRAFT_FILTER, '',
+     'старый счётчик считает точный draft вторым контрактом'),
+    ('s34-pervyj-kontrakt', 'c50-dva-kontrakta', G,
+     '  if [ "$n" -ne 1 ]; then\n', '  if [ "$n" -eq 0 ]; then\n',
+     'два настоящих контракта допускаются как один'),
+    ('s35-pustota-dopustima', 'c51-tolko-draft', G,
+     '  if [ "$n" -ne 1 ]; then\n', '  if [ "$n" -eq 0 ]; then return 0; fi\n  if [ "$n" -ne 1 ]; then\n',
+     'после исключения draft ноль контрактов допускается'),
+    ('s36-draft-bez-registra', 'c53-draft-registr', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-[dD][rR][aA][fF][tT]\\.md$ ]]; then continue; fi\n',
+     'исключение нечувствительно к регистру draft'),
+    ('s37-draft-bez-versii', 'c54-draft-bez-versii', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]*-draft\\.md$ ]]; then continue; fi\n',
+     'исключение разрешает пустой номер версии'),
+    ('s38-draft-suffiks', 'c55-draftx', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft.*\\.md$ ]]; then continue; fi\n',
+     'исключение разрешает лишние символы после draft'),
+    ('s39-bak-schitaetsya', 'c52-draft-bak', G,
+     '    [ -n "$p" ] || continue\n',
+     '    [ -n "$p" ] || continue\n    if [[ "$p" = "$dir/$nnn-v2-draft.md.bak" ]]; then n=$((n + 1)); fi\n',
+     'расширение .md.bak ошибочно входит в исходное множество .md'),
+    ('s40-chuzhoj-schitaetsya', 'c56-chuzhoj-draft', G,
+     '    [ -n "$p" ] || continue\n',
+     '    [ -n "$p" ] || continue\n    if [[ "$p" =~ ^${dir}/[0-9]{3}-v2-draft\\.md$ && "$p" != "$dir/$nnn-v2-draft.md" ]]; then n=$((n + 1)); fi\n',
+     'файл чужого номера ошибочно входит в множество текущего номера'),
+    ('s41-draft-v1', 'c57-draft-v1', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft\\.md$ ]]; then continue; fi\n',
+     'исключение не проверяет нижнюю границу версии'),
+    ('s42-draft-v0', 'c58-draft-v0', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft\\.md$ ]]; then continue; fi\n',
+     'нулевая версия ошибочно освобождается'),
+    ('s43-tolko-v2', 'c59-draft-v12', G,
+     DRAFT_FILTER, '    if [[ "$p" = "$dir/$nnn-v2-draft.md" ]]; then continue; fi\n',
+     'исключение зашито только под v2'),
+    ('s44-veduschie-nuli', 'c60-draft-v02', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v([2-9]|[1-9][0-9]+)-draft\\.md$ ]]; then continue; fi\n',
+     'десятичная версия с ведущим нулём ошибочно не исключается'),
 ]
 
 
@@ -230,7 +273,9 @@ def model(sd):
 
 
 def main(argv):
-    if len(argv) >= 1 and argv[0] == 'list':
+    if len(argv) >= 1 and argv[0] in ('list', 'catalog'):
+        if argv[0] == 'catalog':
+            print('STABS %d' % len(STUBS))
         for s in STUBS:
             print('%s\t%s\t%s' % (s[0], s[1], s[5]))
         return 0
