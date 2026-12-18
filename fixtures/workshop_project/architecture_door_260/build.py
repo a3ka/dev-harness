@@ -55,7 +55,7 @@ esac
 '''
     judge = replace(blob('scripts/pre_judge.sh'), 'set -uo pipefail', wrapper + 'set -uo pipefail')
     return {SUBJECT: model(), 'scripts/architecture_l2.py': (HERE / 'l2_model.py').read_text(),
-            'scripts/architecture_l2.schema.json': (HERE / 'approval.schema.json').read_text(),
+            'config/architecture_l2.schema.json': (HERE / 'approval.schema.json').read_text(),
             'scripts/pre_judge.sh': judge, 'scripts/architecture_object.py': (HERE / 'judge_model.py').read_text()}
 
 

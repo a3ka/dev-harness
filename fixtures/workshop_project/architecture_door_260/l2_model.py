@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator
 
 SOURCE = 'governance/decisions/architecture-merges.json'
 PROTECTED = 'refs/remotes/origin/main'
-SCHEMA = Path(__file__).with_name('architecture_l2.schema.json')
+SCHEMA = Path(__file__).resolve().parents[1] / 'config/architecture_l2.schema.json'
 
 
 def deny(reason):
