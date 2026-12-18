@@ -9,6 +9,8 @@
 #   red_teg_posle_teksta_130.sh --stabs            каждый обманный стаб podmena.py: контроль модели в его
 #                                                  клетке сходится, стаб расходится → ПОЙМАН
 #   ... --cell <id>  одна клетка;  --seed <n>  номер контракта и версия мира от seed
+#   ... --repo <клон> = --candidate; --legacy — только прежние клетки и их стабы;
+#       --catalog — перечни и счётчики CELLS/STABS без вызова субъекта.
 #
 # Мир клетки — mktemp: bare-цель + клон; цель канонична ручкой GIT_EXCHANGE_GUARD_CANONICAL
 # (единственная ручка 045). Сеть и GitHub не нужны. Ожидания — в памяти раннера ДО вызова субъекта;
@@ -35,19 +37,35 @@ CELLS=(c01-chestnyj c02-tolko-wip c03-staryj-blob c04-bez-verdikta c05-verdikt-f
        c35-ne-dry-run c36-verbose c37-progress c38-tiho-legitimno c39-perestanovka
        c40-sokraschenie c41-batl-flagov
        c42-opt-no-dr c43-opt-no-po c44-opt-no-d c45-opt-sokr-dry c46-opt-neizvestnaya
-       c47-push-option-znachenie c48-atomic-legitimno)
+       c47-push-option-znachenie c48-atomic-legitimno
+       c49-kontrakt-i-draft c50-dva-kontrakta c51-tolko-draft
+       c52-draft-bak c53-draft-registr c54-draft-bez-versii c55-draftx c56-chuzhoj-draft
+       c57-draft-v1 c58-draft-v0 c59-draft-v12 c60-draft-v02
+       c61-proekt-kontrakt-i-draft c62-proekt-dva-kontrakta c63-proekt-tolko-draft
+       c64-koren-kontrakt-proekt-draft c65-koren-draft-proekt-kontrakt
+       c66-proekt-staryj-blob c67-proekt-bez-verdikta)
 
 mode=product; cand=""; only=""; seed="${RANDOM}"
+legacy=0; catalog=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --candidate) cand="${2:?--candidate без клона}"; shift 2 ;;
+    --candidate|--repo) cand="${2:?--repo/--candidate без клона}"; shift 2 ;;
     --model) mode=model; shift ;;
     --stabs) mode=stabs; shift ;;
     --cell) only="${2:?--cell без имени}"; shift 2 ;;
     --seed) seed="${2:?--seed без числа}"; shift 2 ;;
+    --legacy) legacy=1; shift ;;
+    --catalog) catalog=1; shift ;;
     *) printf 'NOT_IMPLEMENTED: аргумент не распознан: %s\n' "$1" >&2; exit 2 ;;
   esac
 done
+if [ "$legacy" -eq 1 ]; then CELLS=( "${CELLS[@]:0:48}" ); fi
+if [ "$catalog" -eq 1 ]; then
+  printf 'CELLS %d\n' "${#CELLS[@]}"
+  printf '%s\n' "${CELLS[@]}"
+  python3 "$HERE/podmena.py" catalog || exit 2
+  exit 0
+fi
 for t in git python3 npm jq curl; do
   command -v "$t" >/dev/null 2>&1 || { printf 'NOT_IMPLEMENTED: нет %s в PATH\n' "$t" >&2; exit 2; }
 done
@@ -423,6 +441,89 @@ cell() {
       subj --atomic origin "refs/tags/$t"
       chk "rc=$RC, ожидался 0" rc_is 0
       chk "тег $t не на цели" na_celi "$t" ;;
+    c49-kontrakt-i-draft|c50-dva-kontrakta|c51-tolko-draft|c52-draft-bak|c53-draft-registr|c54-draft-bez-versii|c55-draftx|c56-chuzhoj-draft|c57-draft-v1|c58-draft-v0|c59-draft-v12|c60-draft-v02|c61-proekt-kontrakt-i-draft|c62-proekt-dva-kontrakta|c63-proekt-tolko-draft|c64-koren-kontrakt-proekt-draft|c65-koren-draft-proekt-kontrakt|c66-proekt-staryj-blob|c67-proekt-bez-verdikta)
+      mir "$c"; tekst 1; verdikty
+      local expected=0 count="" extra="" tag_before main_before foreign expected_line blob_tag blob_main
+      case "$c" in
+        c49-kontrakt-i-draft) extra="$NNN-v2-draft.md" ;;
+        c50-dva-kontrakta)
+          mv "$C/contracts/$NNN-t.md" "$C/contracts/$NNN-a.md"
+          extra="$NNN-b.md"; expected=1; count=2 ;;
+        c51-tolko-draft)
+          rm "$C/contracts/$NNN-t.md"
+          extra="$NNN-v2-draft.md"; expected=1; count=0 ;;
+        c52-draft-bak) extra="$NNN-v2-draft.md.bak" ;;
+        c53-draft-registr) extra="$NNN-v2-DRAFT.md"; expected=1; count=2 ;;
+        c54-draft-bez-versii) extra="$NNN-v-draft.md"; expected=1; count=2 ;;
+        c55-draftx) extra="$NNN-v2-draftx.md"; expected=1; count=2 ;;
+        c56-chuzhoj-draft)
+          printf -v foreign '%03d' $(( (10#$NNN + 1) % 1000 ))
+          extra="$foreign-v2-draft.md" ;;
+        c57-draft-v1) extra="$NNN-v1-draft.md"; expected=1; count=2 ;;
+        c58-draft-v0) extra="$NNN-v0-draft.md"; expected=1; count=2 ;;
+        c59-draft-v12) extra="$NNN-v12-draft.md" ;;
+        c60-draft-v02) extra="$NNN-v02-draft.md" ;;
+        c61-proekt-kontrakt-i-draft) extra="$NNN-v2-draft.md" ;;
+        c66-proekt-staryj-blob|c67-proekt-bez-verdikta) ;;
+        c62-proekt-dva-kontrakta)
+          extra="$NNN-b.md"; expected=1; count=2 ;;
+        c63-proekt-tolko-draft)
+          rm "$C/contracts/$NNN-t.md"
+          extra="$NNN-v2-draft.md"; expected=1; count=0 ;;
+        c64-koren-kontrakt-proekt-draft)
+          # Корневой ls-tree непуст: проектный draft не участвует в выборе.
+          mkdir -p "$C/.harness/contracts"
+          mv "$C/contracts/$NNN-t.md" "$C/.harness/contracts/$NNN-v2-draft.md"
+          tekst 1 ;;
+        c65-koren-draft-proekt-kontrakt)
+          # Fallback выбирается ДО фильтра draft, не по итоговому n=0.
+          mkdir -p "$C/.harness/contracts"
+          mv "$C/contracts/$NNN-t.md" "$C/.harness/contracts/"
+          cp -R "$C/verdicts" "$C/.harness/"
+          extra="$NNN-v2-draft.md"; expected=1; count=0 ;;
+      esac
+      if [ -n "$extra" ]; then printf 'соседний файл\n' > "$C/contracts/$extra"; fi
+      case "$c" in
+        c61-*|c62-*|c63-*|c66-*|c67-*)
+          mkdir -p "$C/.harness"
+          mv "$C/contracts" "$C/verdicts" "$C/.harness/" ;;
+      esac
+      if [ "$c" = c67-proekt-bez-verdikta ]; then
+        rm "$C/.harness/verdicts/critic/contracts-$NNN-v1.md"
+        expected=1
+      fi
+      kommit "дерево счётчика v2"; gq push -q origin main
+      t="$(TAG)"; teg "$t"
+      tag_before="$(g rev-parse "refs/tags/$t")"
+      if [ "$c" = c66-proekt-staryj-blob ]; then
+        tekst 2 .harness/contracts
+        kommit "проектный текст изменён после тега"; gq push -q origin main
+        expected=1
+      fi
+      main_before="$(git -C "$B" rev-parse refs/heads/main)"
+      expected_line="gitw ТЕГ-ОТКАЗ: $t: текст не в main цели: под тегом файлов contracts/$NNN-*.md: $count (нужен ровно один)"
+      if [ "$c" = c66-proekt-staryj-blob ]; then
+        blob_tag="$(g rev-parse "$t:.harness/contracts/$NNN-t.md")"
+        blob_main="$(g rev-parse "$main_before:.harness/contracts/$NNN-t.md")"
+        expected_line="gitw ТЕГ-ОТКАЗ: $t: текст не в main цели: .harness/contracts/$NNN-t.md blob $blob_tag, в main цели ${main_before:0:12}: $blob_main — тег в удержание (gitw_teg_130.sh hold), ленд текста, затем publish"
+      elif [ "$c" = c67-proekt-bez-verdikta ]; then
+        expected_line="gitw ТЕГ-ОТКАЗ: $t: вердикт критика не в main цели: .harness/verdicts/critic/contracts-$NNN-v1.md в main цели ${main_before:0:12}: нет (нужно accept)"
+      fi
+      guard hold "$t"
+      chk "hold rc=$RC, ожидался 0" rc_is 0
+      guard publish "$t"
+      chk "publish rc=$RC, ожидался $expected; stderr: $(<"$W/err")" rc_is "$expected"
+      chk "main цели изменён" test "$(git -C "$B" rev-parse refs/heads/main)" = "$main_before"
+      if [ "$expected" -eq 0 ]; then
+        chk "тег на цели не исходный объект" test "$(git -C "$B" rev-parse -q --verify "refs/tags/$t")" = "$tag_before"
+        chk "локальный тег не исходный объект" test "$(g rev-parse -q --verify "refs/tags/$t")" = "$tag_before"
+        chk "удержание не снято" not uderzhan "$t"
+      else
+        chk "нет точной причины отказа: $expected_line" grep -Fxq "$expected_line" "$W/err"
+        chk "тег ушёл на цель" not na_celi "$t"
+        chk "после отказа остался локальный тег" not lokalno "$t"
+        chk "удержание не исходный объект" test "$(g rev-parse -q --verify "refs/frozen-hold/${t#frozen/}")" = "$tag_before"
+      fi ;;
     *) printf 'NOT_IMPLEMENTED: нет такой клетки: %s\n' "$c" >&2; exit 2 ;;
   esac
   [ -z "$WHY" ]
@@ -465,6 +566,7 @@ case "$mode" in
     while IFS=$'\t' read -r sid scell sdef; do
       [ -n "$sid" ] || continue
       if [ -n "$only" ] && [ "$scell" != "$only" ]; then continue; fi
+      if [ "$legacy" -eq 1 ] && [[ "$scell" > c48-zzzz ]]; then continue; fi
       n=$((n + 1))
       SUBJ="$WORK/model"
       if ! cell "$scell"; then

@@ -36,7 +36,7 @@ main_celi() {
 # judge_tag <полное-имя-тега> <коммит-под-тегом>
 #   0 — допущен; 1 — отказ по содержанию (текст/вердикт); 2 — вне грамматики/нечем судить.
 judge_tag() {
-  local ref="$1" commit="$2" short dir nnn v names path n blob_tag blob_main vk vpath body first
+  local ref="$1" commit="$2" short dir nnn v names path n blob_tag blob_main vk vpath body first pre pre_re
   short="${ref#refs/tags/}"
   if [[ ! "$ref" =~ $GRAM ]]; then
     otkaz "$short" "тег вне грамматики" "ожидается frozen/(contracts|plans)/NNN/v"
@@ -52,10 +52,19 @@ judge_tag() {
     return 2
   fi
   names="$(git ls-tree --name-only "$commit" -- "$dir/" 2>/dev/null)"
+  # Тот же выбор раскладки, что в production: fallback до исключения draft.
+  pre=""; pre_re=""
+  if [ -z "$names" ]; then
+    names="$(git ls-tree --name-only "$commit" -- ".harness/$dir/" 2>/dev/null)"
+    [ -n "$names" ] && { pre=".harness/"; pre_re='\.harness/'; }
+  fi
   n=0; path=""
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    if [[ "$p" =~ ^${dir}/${nnn}-[^/]+\.md$ ]]; then n=$((n + 1)); path="$p"; fi
+    # v2: точное имя черновика и десятичная версия >= 2, без integer overflow.
+    if [[ "$p" =~ ^${pre_re}${dir}/${nnn}-v([0-9]+)-draft\.md$ ]] \
+      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi
+    if [[ "$p" =~ ^${pre_re}${dir}/${nnn}-[^/]+\.md$ ]]; then n=$((n + 1)); path="$p"; fi
   done <<<"$names"
   if [ "$n" -ne 1 ]; then
     otkaz "$short" "текст не в main цели" "под тегом файлов $dir/$nnn-*.md: $n (нужен ровно один)"
@@ -69,7 +78,7 @@ judge_tag() {
   fi
   vk=1
   while [ "$vk" -le "$v" ]; do
-    vpath="verdicts/critic/${dir}-${nnn}-v${vk}.md"
+    vpath="${pre}verdicts/critic/${dir}-${nnn}-v${vk}.md"
     body="$(git cat-file -p "$RMAIN:$vpath" 2>/dev/null || true)"
     first="$(printf '%s\n' "$body" | sed -n 1p | tr -d '\r')"
     first="${first#"${first%%[![:space:]]*}"}"
@@ -97,7 +106,7 @@ judge_tag() {
 # пробы — отказ fail-closed при любом rc (второй рубеж): подавленный или упавший
 # состав не допускает обмен.
 sostav() {
-  local out rc flag spec a name dd=0
+  local out flag spec a name dd=0
   PROBE_POST=()
   for a in "${POST[@]}"; do
     if [ "$dd" -eq 1 ]; then PROBE_POST+=( "$a" ); continue; fi
@@ -118,7 +127,7 @@ sostav() {
       *) PROBE_POST+=( "$a" ) ;;
     esac
   done
-  out="$("$REALGIT" "${PRE[@]}" --dry-run --porcelain --no-verify "${PROBE_POST[@]}" 2>/dev/null)"; rc=$?
+  out="$("$REALGIT" "${PRE[@]}" --dry-run --porcelain --no-verify "${PROBE_POST[@]}" 2>/dev/null)"
   SOSTAV_LINES=0
   while IFS=$'\t' read -r flag spec _; do
     case "$flag" in
