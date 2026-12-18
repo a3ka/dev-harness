@@ -55,6 +55,9 @@ judge_tag() {
   n=0; path=""
   while IFS= read -r p; do
     [ -n "$p" ] || continue
+    # v2: точное имя черновика и десятичная версия >= 2, без integer overflow.
+    if [[ "$p" =~ ^${dir}/${nnn}-v([0-9]+)-draft\.md$ ]] \
+      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi
     if [[ "$p" =~ ^${dir}/${nnn}-[^/]+\.md$ ]]; then n=$((n + 1)); path="$p"; fi
   done <<<"$names"
   if [ "$n" -ne 1 ]; then
@@ -97,7 +100,7 @@ judge_tag() {
 # пробы — отказ fail-closed при любом rc (второй рубеж): подавленный или упавший
 # состав не допускает обмен.
 sostav() {
-  local out rc flag spec a name dd=0
+  local out flag spec a name dd=0
   PROBE_POST=()
   for a in "${POST[@]}"; do
     if [ "$dd" -eq 1 ]; then PROBE_POST+=( "$a" ); continue; fi
@@ -118,7 +121,7 @@ sostav() {
       *) PROBE_POST+=( "$a" ) ;;
     esac
   done
-  out="$("$REALGIT" "${PRE[@]}" --dry-run --porcelain --no-verify "${PROBE_POST[@]}" 2>/dev/null)"; rc=$?
+  out="$("$REALGIT" "${PRE[@]}" --dry-run --porcelain --no-verify "${PROBE_POST[@]}" 2>/dev/null)"
   SOSTAV_LINES=0
   while IFS=$'\t' read -r flag spec _; do
     case "$flag" in
