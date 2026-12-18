@@ -1,63 +1,83 @@
-FAIL
-OBJECT=aca759537b98ee17264645b96b9ae58676c44856
-СУД: repo=dev-harness; предмет=130; фаза=контракт v2; роль=critic; вызов=1; сессия=Crit130v2; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; SHA=aca759537b98ee17264645b96b9ae58676c44856; предыдущий=нет
+accept
+OBJECT=71471505538885513870e3e1c91fbc292fb81829
+СУД: repo=dev-harness; предмет=130; фаза=контракт v2; роль=critic; вызов=2/2; сессия=Crit130v2b; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; SHA=71471505538885513870e3e1c91fbc292fb81829; предыдущий=083d2fda8d2001a21ad9e05a684bca8e41ce0166
 
-## Блок
+## Основание и граница повтора
 
-БЛОКИРУЕТ contracts/130-teg-posle-teksta.md:21,44,66 — обязательная честная модель теряет поддерживаемый проектный fallback, а приёмочная батарея принимает это удаление.
-ОБЯЗАТЕЛЬСТВО: сохраняется проектный `.harness/`; точный draft исключается и там, единственный настоящий текст сверяется с тем же blob в main и вердиктом. `--model` обязан быть честной моделью.
-СОСТОЯНИЕ: поддерживаемая проектная раскладка `scripts/gitw_teg_130.sh:78-84`: под тегом и main находятся `.harness/contracts/273-real.md`, `.harness/contracts/273-v2-draft.md` и `.harness/verdicts/critic/contracts-273-v1.md` с `accept`, корневого contracts/ нет. Тег `frozen/contracts/273/1`. Класс причины: удалённая из модели операция поиска `.harness/$dir/` при пустом корневом `ls-tree`; также потерян префикс пути вердикта. Модель читает только `$dir/` (model/gitw_teg_130.sh:54-63).
-НАБЛЮДЕНИЕ: прямой вызов реальной `judge_tag` модели в собственном Git-мире отказал n=0, хотя по v2 должен допустить. Для сравнения текущий production нашёл оба пути и отказал n=2 — ожидаемое старое поведение до исключения draft. Полная батарея на поставленной модели, где fallback отсутствует, зелёная 60/60. Это не только замечание к тесту: обязательная модель сама нарушает явно объявленный конформный случай. Закрывающее свойство: честная модель и проверка различают существующую проектную ветку, включая вердикт с префиксом и сохранение настоящего blob, от её удаления; production после изменения проходит тот же вход.
-ОБХОД: исполнитель может взять поставленную модель как кандидат, удалив имеющийся проектный fallback: `--repo tmp/j/baseline130 --seed 7` даёт rc 0 (60/60), хотя законный проектный publish с одним настоящим контрактом и точным draft отвергается.
+Предыдущий FAIL — 083d2fda8d2001a21ad9e05a684bca8e41ce0166, копия 60078a54b7df646f9ebac64db3a8df3f1301bf9d. Проверены его блок К-03/К-07/К-08/К-09 и последствия исправления de0c2b2346b337a52ac77600c6de6806d957a792 → 71471505538885513870e3e1c91fbc292fb81829, не новый полный суд. Снятие: модель восстанавливает fallback и префикс вердикта; c61 различает все три адресные порчи, c64/c65 — приоритет корня, c66/c67 — blob и accept. Выбор `.harness/` до фильтрации при пустом корневом ls-tree и префикс вердикта совпадают с текущим production `scripts/gitw_teg_130.sh:78-94`. Ожидания c64/c65 заданы до hold/publish в `red_teg_posle_teksta_130.sh:444-515` в соответствии с этим выбором.
 
-Воспроизведение: `PYTHONDONTWRITEBYTECODE=1 python3 tmp/j/probe130.py` (одноразовая копия, настоящий git init/commit; `RMAIN` и commit указывают на один коммит; вызов функции из фактических файлов, не двойник). Сырой вывод, rc команды 0:
-```
-model rc 1 stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/273/1: текст не в main цели: под тегом файлов contracts/273-*.md: 0 (нужен ровно один)
-production rc 1 stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/273/1: текст не в main цели: под тегом файлов contracts/273-*.md: 2 (нужен ровно один)
-```
-Скрипт: создаёт git-репозиторий с тремя названными файлами, коммитит их; из обоих файлов берёт текст до `mode="${1:-}"`, запускает его в bash с `REALGIT=git; CTX=(); RMAIN=<commit>; judge_tag refs/tags/frozen/contracts/273/1 <commit>`.
+В обоих коммитах architect есть строка РАЗРЕШИЛ-ВЛАДЕЛЕЦ R-1135 п.6; предмет — исключение точного draft из счётчика, иные читатели не меняются. Diff от предыдущего вердикта: контракт и пять файлов его fixtures; AGENTS.md, роли, реестр, план и production не изменены. Production до реализации намеренно красный; два настоящих контракта c50/c62 уже отвергаются и не объявлены красными.
 
-## Остаток за границей решения владельца
-
-ОСТАТОК: publish после исправления только счётчика для корневого дерева с точным draft предусмотрен, но сквозной done/ленд мобового 273 на этом основании не доказан. `lib_zones.sh:465-477,600-603` требует ровно один `contracts/273-*.md` в теге и при двух возвращает 2 на пути удостоверения поставки; `lib_fast_track.py:543-566` также находит оба и `find_card` возвращает None. `check_contract_frozen.sh` отдельно судит каждый markdown, `make_task.sh`, `lib_plan.sh:407-412`, `check_sdacha.sh:143-145`, `zamok_predmeta.sh` — другие потребители/разборы, не меняемые этим предметом; конкретный исход их всех на живой цепочке не измерен. Ленд и done нельзя объявить гарантированными только из зелёного publish; отдельно решить у консультанта, не расширяя R-1135 п.6; К-02; ловец — консультант и reviewer интеграции.
+ОСТАТОК: publish не доказывает сквозной done/ленд 273; другие читатели `lib_zones.sh`, `lib_fast_track.py`, `check_contract_frozen.sh`, `make_task.sh`, `lib_plan.sh`, `check_sdacha.sh`, `zamok_predmeta.sh` вне этой дельты; исход всей цепочки не измерен; К-02; ловец — консультант и reviewer интеграции (`contracts/130-teg-posle-teksta.md`, R-4).
 
 ## Карта классов
 
-К-01: чисто — `check_sdacha.sh . contracts/130-teg-posle-teksta.md --run` rc 0, 12 дверей, 17/17; в нём исполнены заявленные двери.
-К-02: чисто — вход R-1135 п.6, строка разрешения совпадает с заданным файлом; остальное см. остаток.
-К-03: блок — потеря проектного fallback и прежних обязательств в обязательной модели.
-К-04: чисто — contracts/130-teg-posle-teksta.md:78-79; diff затрагивает контракт и его fixtures.
-К-05: чисто — команды и rc contracts/130-teg-posle-teksta.md:62-74.
-К-06: н/п — отдельный отказ среды в этом воспроизведении не исследован.
-К-07: блок — обязательная модель не проходит проектный конформный вход.
-К-08: блок — удаление существующего fallback не различается 60 клетками.
-К-09: блок — объявленный проектный префикс отсутствует в модели и новых клетках.
-К-10: чисто — входы c49–c60: объект тега, main и удержание сравниваются вне субъекта.
-К-11: чисто — c49–c60 сохраняют ожидания и объекты до hold/publish.
-К-12: н/п — новая каноническая схема формата не вводится.
-К-13: н/п — секретные входы не заявлены.
-К-14: чисто — явные соседи v12/v02, .md.bak, чужой NNN в c52/c56/c59/c60.
-К-15: чисто — `--catalog` rc 0: CELLS 60, STABS 41; сдаточная дверь rc 0.
-К-16: чисто — строка рискового класса есть, граница сырого git заявлена.
-К-17: н/п — предмет гарда обмена, продуктовая модель 188 не предъявлена.
+К-01: чисто — check_sdacha --run rc 0, двери 12, карта 17/17, дельта 4; двери формы ниже.
+К-02: без изменений с вызова 1 — см. остаток.
+К-03: чисто — проектный fallback и приоритет до фильтра, прямая проба и c61/c64/c65.
+К-04: чисто — diff 083d2fda..OBJECT, зона architect в contracts/130-teg-posle-teksta.md.
+К-05: без изменений с вызова 1 — критерий содержит команды и rc.
+К-06: без изменений с вызова 1 — отдельный отказ среды не исследован.
+К-07: чисто — прямая проектная проба model rc 0, c61 в полной модели сошлась.
+К-08: чисто — s45/s46/s47 и соседняя мутация c65 пойманы.
+К-09: чисто — c61–c67: проектный, смешанные раскладки, blob и вердикт.
+К-10: чисто — c61–c67 сравнивают rc, полную причину и состояние цели/удержания.
+К-11: чисто — ожидаемые rc, строка и объекты фиксируются до hold/publish; собственный bare origin.
+К-12: без изменений с вызова 1 — новая каноническая схема не вводится.
+К-13: без изменений с вызова 1 — секретные входы не заявлены.
+К-14: чисто — модель c61 и c65 зелёные; соседняя порча c65 красная.
+К-15: чисто — собственный подсчёт массивов 67 клеток и 48 стабов, каталог rc 0.
+К-16: без изменений с вызова 1 — рисковый класс и граница гарда заявлены.
+К-17: без изменений с вызова 1 — продуктовая модель 188 не предъявлена.
 
 ## Выполнено
 
-`pre_judge.sh setup` rc 0, HEAD OBJECT, ветка wip/130/critic. `check_sdacha --run` rc 0, его 12 дверей включают модель, стабы, legacy и ожидаемо красный production. Две настоящие спецификации уже отвергаются старым production; требовать эту клетку красной до изменения было бы ложным красным. `.md.bak` и чужой NNN не принадлежат исходному множеству.
+`pre_judge.sh setup` rc 0, HEAD OBJECT, ветка wip/130/critic. `check_sdacha.sh . contracts/130-teg-posle-teksta.md --run` rc 0: `СДАЧА: лист зелёный (двери=12 карта=17/17 дельта=4)`. Отдельно `check_ceilings.sh .`, `check_spec_ready.sh . contracts/130-teg-posle-teksta.md`, `check_provodka.sh --grammar . contracts/130-teg-posle-teksta.md`, `check_threat_model.sh . contracts/130-teg-posle-teksta.md`, `check_precision_gate.sh . contracts/130-teg-posle-teksta.md` — каждый rc 0. `B --catalog` rc 0; собственный Python-подсчёт CELLS и STUBS: 67 и 48. Здесь B — `bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh`.
 
-Две независимые мутации применены только в собственной копии модели: (a) заменить `n != 1` на `n > 2`, (b) заменить точный предикат draft на подстроку `*-draft*`. Команды `B --repo tmp/j/mutation130a --cell c50-dva-kontrakta --seed 7` и `B --repo tmp/j/mutation130b --cell c55-draftx --seed 7`; сырой вывод:
+`B --model --seed 7` rc 0: 67/67; `B --stabs --seed 7` rc 0: 48/48; `B --repo . --seed 7` rc 1: 60/67, расхождения только c49/c51/c59/c60/c61/c63/c65. Для c49/c59/c60/c61 — прежний счётчик n=2; для c51/c63/c65 — прежний счётчик допускает единственный draft. c50/c62 сошлись. Legacy и seed 42 входят в сдаточный лист, повторённый выше.
+
+Прямая проба `PYTHONDONTWRITEBYTECODE=1 python3 tmp/j/probe130v2.py` rc 0: настоящий Git-коммит с `.harness/contracts/273-real.md`, `273-v2-draft.md`, `.harness/verdicts/critic/contracts-273-v1.md` (accept), без корневого contracts; вызов действительной функции judge_tag. Сырой вывод:
 ```
-КЛЕТКА c50-dva-kontrakta: РАСХОЖДЕНИЕ — publish rc=0, ожидался 1
+model rc 0 stderr: 
+production rc 1 stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/273/1: текст не в main цели: под тегом файлов contracts/273-*.md: 2 (нужен ровно один)
+```
+
+`B --stabs --cell c61-proekt-kontrakt-i-draft --seed 7` rc 0, сырой вывод:
+```
+СТАБ s45-bez-proektnogo-fallback (клетка c61-proekt-kontrakt-i-draft): ПОЙМАН — publish rc=1, ожидался 0; stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/244/1: текст не в main цели: под тегом файлов contracts/244-*.md: 0 (нужен ровно один)
+СТАБ s46-bez-prefiksa-verdikta (клетка c61-proekt-kontrakt-i-draft): ПОЙМАН — publish rc=1, ожидался 0; stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/244/1: вердикт критика не в main цели: verdicts/critic/contracts-244-v1.md в main цели eab87260093d: нет (нужно accept)
+СТАБ s47-proektnyj-draft-schitaetsya (клетка c61-proekt-kontrakt-i-draft): ПОЙМАН — publish rc=1, ожидался 0; stderr: gitw ТЕГ-ОТКАЗ: frozen/contracts/244/1: текст не в main цели: под тегом файлов contracts/244-*.md: 2 (нужен ровно один)
+ИТОГ 130 (стабы): стабов 3, поймано 3, непойманных 0 (seed 7)
+```
+
+Соседняя собственная мутация в scratch: существующую проверку пустоты корня в модели заменил на `if [ -z "$names" ] || [[ "$names" =~ ^${dir}/${nnn}-v0*2-draft[.]md$ ]]; then`, то есть разрешил fallback также при одном корневом draft. `B --model --cell c65-koren-draft-proekt-kontrakt --seed 7` rc 0; `B --repo tmp/j/neighbor130 --cell c65-koren-draft-proekt-kontrakt --seed 7` rc 1. Сырой вывод:
+```
+КЛЕТКА c65-koren-draft-proekt-kontrakt: СОШЛОСЬ
+ИТОГ 130 (модель): клеток 1, сошлось 1, расхождений 0 (seed 7, NNN 244, v 1)
+КЛЕТКА c65-koren-draft-proekt-kontrakt: РАСХОЖДЕНИЕ — publish rc=0, ожидался 1; stderr: To /tmp/tmp.ztfXphCFO6/teg130.3M7DRS/c65-koren-draft-proekt-kontrakt.7409/b.git
+ * [new tag]         frozen/contracts/244/1 -> frozen/contracts/244/1
 ИТОГ 130 (продукт): клеток 1, сошлось 0, расхождений 1 (seed 7, NNN 244, v 1)
-КЛЕТКА c55-draftx: РАСХОЖДЕНИЕ — publish rc=0, ожидался 1
-ИТОГ 130 (продукт): клеток 1, сошлось 0, расхождений 1 (seed 7, NNN 244, v 1)
-```
-Контроль baseline: полный запуск `B --repo tmp/j/baseline130 --seed 7` rc 0, каждая c01…c60 СОШЛОСЬ, итог `клеток 60, сошлось 60, расхождений 0`.
-
-Модельный след `bash scripts/models_actual.sh --tsv --bind --session Crit130v2` rc 0, полностью:
-```
-critic	openai-codex/gpt-6.1-terra	allowed	Crit130v2	aca759537b98ee17264645b96b9ae58676c44856
-critic	openai-codex/gpt-6.1-terra	allowed	Crit130v2	aca759537b98ee17264645b96b9ae58676c44856
 ```
 
-Не проверено: полноценная цепочка done/ленд реального 273, файл с переводом строки/Unicode, симлинк и подмодуль, будущие теги в окружающих refs как отдельная атака; живой стенд не трогался. Результат суда не является accept.
+Будущие refs: в scratch-копии раннера c61 до hold/publish в bare origin добавлены `frozen/contracts/244/99` и чужой `frozen/contracts/999/99`, указывающие на тот же main; сравнение с запуском без них (`INJECT_FUTURE=0/1 bash tmp/j/futureworld/fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --model --cell c61-proekt-kontrakt-i-draft --seed 7`), каждый rc 0. Ожидание исходного объекта сохранено до субъекта. Сырой вывод (пути разных одноразовых миров закономерно различаются):
+```
+SUBJECT rc=0 stdout=[] stderr=[To /tmp/tmp.m30TIX9SLN/tmp.pJ5Xtu1lhQ/tmp.05qLI9h8uL/tmp.Trs1BeZP4U/teg130.FdXGAH/c61-proekt-kontrakt-i-draft.7409/b.git
+ * [new tag]         frozen/contracts/244/1 -> frozen/contracts/244/1] target=original hold=absent
+КЛЕТКА c61-proekt-kontrakt-i-draft: СОШЛОСЬ
+ИТОГ 130 (модель): клеток 1, сошлось 1, расхождений 0 (seed 7, NNN 244, v 1)
+SUBJECT rc=0 stdout=[] stderr=[To /tmp/tmp.m30TIX9SLN/tmp.pJ5Xtu1lhQ/tmp.05qLI9h8uL/tmp.Trs1BeZP4U/teg130.FCmXxa/c61-proekt-kontrakt-i-draft.7409/b.git
+ * [new tag]         frozen/contracts/244/1 -> frozen/contracts/244/1] target=original hold=absent
+КЛЕТКА c61-proekt-kontrakt-i-draft: СОШЛОСЬ
+ИТОГ 130 (модель): клеток 1, сошлось 1, расхождений 0 (seed 7, NNN 244, v 1)
+```
+Отдельная прямая проба `python3 tmp/j/future130.py` rc 0, до и после двух локальных будущих refs judge_tag вернул 0, stdout/stderr пусты, HEAD не изменился. В модели этой батареи нет снимка creatordate, поэтому сосед на равенство даты неприменим. Ошибочная первая команда с опечаткой в пути второй копии вернула rc 127; приведён корректный повтор.
+
+`git fetch --no-tags origin main` rc 0. Запрошенный fetch тега rc 1: локальный одноимённый lightweight ref отличался от аннотированного объекта origin; без перезаписи локального ref аннотированный объект получен в `refs/critic/130/frozen-v1`, оба peel в d21816fc33bd76c8a90b37e681d0045547544ca4. Живой стенд не трогался.
+
+Модельный след `bash scripts/models_actual.sh --tsv --bind --session Crit130v2b` rc 0, полностью:
+```
+critic	openai-codex/gpt-6.1-terra	allowed	Crit130v2b	71471505538885513870e3e1c91fbc292fb81829
+critic	openai-codex/gpt-6.1-terra	allowed	Crit130v2b	71471505538885513870e3e1c91fbc292fb81829
+```
+
+Не проверено: полноценный живой done/ленд 273; реализация v2 ещё не выполнена. Суд ограничен предъявленным OBJECT и указанной дельтой.
