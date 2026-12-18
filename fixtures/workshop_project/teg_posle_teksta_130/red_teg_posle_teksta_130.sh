@@ -40,7 +40,10 @@ CELLS=(c01-chestnyj c02-tolko-wip c03-staryj-blob c04-bez-verdikta c05-verdikt-f
        c47-push-option-znachenie c48-atomic-legitimno
        c49-kontrakt-i-draft c50-dva-kontrakta c51-tolko-draft
        c52-draft-bak c53-draft-registr c54-draft-bez-versii c55-draftx c56-chuzhoj-draft
-       c57-draft-v1 c58-draft-v0 c59-draft-v12 c60-draft-v02)
+       c57-draft-v1 c58-draft-v0 c59-draft-v12 c60-draft-v02
+       c61-proekt-kontrakt-i-draft c62-proekt-dva-kontrakta c63-proekt-tolko-draft
+       c64-koren-kontrakt-proekt-draft c65-koren-draft-proekt-kontrakt
+       c66-proekt-staryj-blob c67-proekt-bez-verdikta)
 
 mode=product; cand=""; only=""; seed="${RANDOM}"
 legacy=0; catalog=0
@@ -438,9 +441,9 @@ cell() {
       subj --atomic origin "refs/tags/$t"
       chk "rc=$RC, ожидался 0" rc_is 0
       chk "тег $t не на цели" na_celi "$t" ;;
-    c49-kontrakt-i-draft|c50-dva-kontrakta|c51-tolko-draft|c52-draft-bak|c53-draft-registr|c54-draft-bez-versii|c55-draftx|c56-chuzhoj-draft|c57-draft-v1|c58-draft-v0|c59-draft-v12|c60-draft-v02)
+    c49-kontrakt-i-draft|c50-dva-kontrakta|c51-tolko-draft|c52-draft-bak|c53-draft-registr|c54-draft-bez-versii|c55-draftx|c56-chuzhoj-draft|c57-draft-v1|c58-draft-v0|c59-draft-v12|c60-draft-v02|c61-proekt-kontrakt-i-draft|c62-proekt-dva-kontrakta|c63-proekt-tolko-draft|c64-koren-kontrakt-proekt-draft|c65-koren-draft-proekt-kontrakt|c66-proekt-staryj-blob|c67-proekt-bez-verdikta)
       mir "$c"; tekst 1; verdikty
-      local expected=0 count="" extra="" tag_before main_before foreign
+      local expected=0 count="" extra="" tag_before main_before foreign expected_line blob_tag blob_main
       case "$c" in
         c49-kontrakt-i-draft) extra="$NNN-v2-draft.md" ;;
         c50-dva-kontrakta)
@@ -460,25 +463,63 @@ cell() {
         c58-draft-v0) extra="$NNN-v0-draft.md"; expected=1; count=2 ;;
         c59-draft-v12) extra="$NNN-v12-draft.md" ;;
         c60-draft-v02) extra="$NNN-v02-draft.md" ;;
+        c61-proekt-kontrakt-i-draft) extra="$NNN-v2-draft.md" ;;
+        c66-proekt-staryj-blob|c67-proekt-bez-verdikta) ;;
+        c62-proekt-dva-kontrakta)
+          extra="$NNN-b.md"; expected=1; count=2 ;;
+        c63-proekt-tolko-draft)
+          rm "$C/contracts/$NNN-t.md"
+          extra="$NNN-v2-draft.md"; expected=1; count=0 ;;
+        c64-koren-kontrakt-proekt-draft)
+          # Корневой ls-tree непуст: проектный draft не участвует в выборе.
+          mkdir -p "$C/.harness/contracts"
+          mv "$C/contracts/$NNN-t.md" "$C/.harness/contracts/$NNN-v2-draft.md"
+          tekst 1 ;;
+        c65-koren-draft-proekt-kontrakt)
+          # Fallback выбирается ДО фильтра draft, не по итоговому n=0.
+          mkdir -p "$C/.harness/contracts"
+          mv "$C/contracts/$NNN-t.md" "$C/.harness/contracts/"
+          cp -R "$C/verdicts" "$C/.harness/"
+          extra="$NNN-v2-draft.md"; expected=1; count=0 ;;
       esac
-      printf 'соседний файл\n' > "$C/contracts/$extra"
+      if [ -n "$extra" ]; then printf 'соседний файл\n' > "$C/contracts/$extra"; fi
+      case "$c" in
+        c61-*|c62-*|c63-*|c66-*|c67-*)
+          mkdir -p "$C/.harness"
+          mv "$C/contracts" "$C/verdicts" "$C/.harness/" ;;
+      esac
+      if [ "$c" = c67-proekt-bez-verdikta ]; then
+        rm "$C/.harness/verdicts/critic/contracts-$NNN-v1.md"
+        expected=1
+      fi
       kommit "дерево счётчика v2"; gq push -q origin main
       t="$(TAG)"; teg "$t"
       tag_before="$(g rev-parse "refs/tags/$t")"
+      if [ "$c" = c66-proekt-staryj-blob ]; then
+        tekst 2 .harness/contracts
+        kommit "проектный текст изменён после тега"; gq push -q origin main
+        expected=1
+      fi
       main_before="$(git -C "$B" rev-parse refs/heads/main)"
+      expected_line="gitw ТЕГ-ОТКАЗ: $t: текст не в main цели: под тегом файлов contracts/$NNN-*.md: $count (нужен ровно один)"
+      if [ "$c" = c66-proekt-staryj-blob ]; then
+        blob_tag="$(g rev-parse "$t:.harness/contracts/$NNN-t.md")"
+        blob_main="$(g rev-parse "$main_before:.harness/contracts/$NNN-t.md")"
+        expected_line="gitw ТЕГ-ОТКАЗ: $t: текст не в main цели: .harness/contracts/$NNN-t.md blob $blob_tag, в main цели ${main_before:0:12}: $blob_main — тег в удержание (gitw_teg_130.sh hold), ленд текста, затем publish"
+      elif [ "$c" = c67-proekt-bez-verdikta ]; then
+        expected_line="gitw ТЕГ-ОТКАЗ: $t: вердикт критика не в main цели: .harness/verdicts/critic/contracts-$NNN-v1.md в main цели ${main_before:0:12}: нет (нужно accept)"
+      fi
       guard hold "$t"
       chk "hold rc=$RC, ожидался 0" rc_is 0
       guard publish "$t"
-      chk "publish rc=$RC, ожидался $expected" rc_is "$expected"
+      chk "publish rc=$RC, ожидался $expected; stderr: $(<"$W/err")" rc_is "$expected"
       chk "main цели изменён" test "$(git -C "$B" rev-parse refs/heads/main)" = "$main_before"
       if [ "$expected" -eq 0 ]; then
         chk "тег на цели не исходный объект" test "$(git -C "$B" rev-parse -q --verify "refs/tags/$t")" = "$tag_before"
         chk "локальный тег не исходный объект" test "$(g rev-parse -q --verify "refs/tags/$t")" = "$tag_before"
         chk "удержание не снято" not uderzhan "$t"
       else
-        chk "нет прежнего класса отказа" otkaz130 "$t" "текст не в main цели"
-        chk "нет точной причины счётчика n=$count" \
-          grep -Fxq "gitw ТЕГ-ОТКАЗ: $t: текст не в main цели: под тегом файлов contracts/$NNN-*.md: $count (нужен ровно один)" "$W/err"
+        chk "нет точной причины отказа: $expected_line" grep -Fxq "$expected_line" "$W/err"
         chk "тег ушёл на цель" not na_celi "$t"
         chk "после отказа остался локальный тег" not lokalno "$t"
         chk "удержание не исходный объект" test "$(g rev-parse -q --verify "refs/frozen-hold/${t#frozen/}")" = "$tag_before"
