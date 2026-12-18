@@ -8,7 +8,13 @@
 #
 #   bash scripts/merge_architecture_pr.sh <корень-CompliorOS-architecture> <номер-PR> \
 #     --evidence-ref <sha40> --verdict verdicts/critic/architecture-<PR>-<head>.md \
-#     --author-session <id> --critic-session <id> --merger-session <id>
+#     --author-session <id> --critic-session <id> --merger-session <id> [--level L2]
+#
+# Явный вход `--level L2` (контракт 260) — ЕДИНСТВЕННАЯ дополнительная
+# конечная пара: она выбирает проверяемый путь (решение по акту владельца),
+# НЕ объявляет измеренный уровень и НЕ является разрешением. Другие значения,
+# повтор пары и перестановка — EVIDENCE_ARGUMENT_INVALID (rc 1) ДО сети.
+# Без флага прежние отказы L2/L3 сохраняются: скрытого запасного пути нет.
 #
 # Порядок (каждый шаг — именованный отказ БЕЗ слияния):
 #   0. грамматика вызова (номер PR, флаги по одному и в указанном порядке,
@@ -60,8 +66,13 @@
 #      проекта: baseline PASS (L1 выводится механически), защищённые секции не задеты.
 #      Расхождение вне защищённых секций — L2: без записи владельца дверь отказывает
 #      L2_OWNER_APPROVAL_REQUIRED; расхождение в защищённой секции — L3:
-#      L3_OWNER_APPROVAL_REQUIRED. L2/L3 эта дверь не сливает НИКОГДА: решение и
-#      снимок публикует владелец, слияние ведёт его отдельный маршрут;
+#      L3_OWNER_APPROVAL_REQUIRED. L3 эта дверь не сливает НИКОГДА: решение и
+#      снимок публикует владелец, слияние ведёт его отдельный маршрут.
+#      На ЯВНОМ входе `--level L2` решение по L2 принимает не эта проверка, а
+#      scripts/architecture_l2.py: акт владельца на защищённом main архитектуры
+#      (governance/decisions/architecture-merges.json по схеме
+#      scripts/architecture_l2.schema.json) и опубликованный им owner-snapshot.
+#      Без флага прежние L2/L3-отказы сохраняются;
 #   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`
 #      — ровно один вызов, и только после всех предыдущих проверок.
 #
@@ -81,9 +92,11 @@ usage() {
 
 # Нулевой вызов — судить нечего (usage, rc 2). Любой другой неполный, лишний или
 # переставленный набор аргументов — именованный отказ EVIDENCE_ARGUMENT_INVALID
-# (rc 1, слияния нет): старый двухаргументный API удалён.
+# (rc 1, слияния нет): старый двухаргументный API удалён. 14 аргументов —
+# канонический вызов плюс ЕДИНСТВЕННАЯ дополнительная конечная пара `--level L2`;
+# сама пара разбирается и проверяется ниже, до сети.
 [ "$#" -eq 0 ] && usage
-[ "$#" -eq 12 ] || { printf '%s\n' EVIDENCE_ARGUMENT_INVALID; exit 1; }
+[ "$#" -eq 12 ] || [ "$#" -eq 14 ] || { printf '%s\n' EVIDENCE_ARGUMENT_INVALID; exit 1; }
 PROJECT="$1"
 PR_NUMBER="$2"
 # PR — положительное десятичное число (контракт 252 §Интерфейс и грамматика).
@@ -114,6 +127,15 @@ from pathlib import Path
 
 project, number, repo, registry_path = sys.argv[1:5]
 options = sys.argv[5:]
+# Явный вход уровня (контракт 260): единственная дополнительная КОНЕЧНАЯ пара
+# `--level L2`. Она выбирает проверяемый путь, а не объявляет измеренный
+# уровень и не является разрешением. Иное значение, повтор пары и перестановка
+# остаются прежним именованным отказом: разбор ниже отвергнет такой набор
+# ДО любого обращения к GitHub.
+level = 'L1'
+if options[-2:] == ['--level', 'L2']:
+    level = 'L2'
+    options = options[:-2]
 
 work_item_re = re.compile(r'\bCOMPLIOR-[0-9]+\b')
 sha_re = re.compile(r'[0-9a-f]{40}\Z')
@@ -345,11 +367,11 @@ if len(pairs) != len(names) or {p[0] for p in pairs} != set(names) or any(p[1] !
     refuse('CRITIC_VERDICT_INVALID')
 fields = {name: value for name, _, value in pairs}
 if (fields['repo'] != repo or fields['предмет'] != work_item_re.findall(title)[0]
-        or fields['фаза'] != 'L1' or fields['роль'] != 'critic'
+        or fields['фаза'] != level or fields['роль'] != 'critic'
         or not re.fullmatch(r'[1-9][0-9]*/[1-9][0-9]*', fields['вызов'])
         or fields['сессия'] != critic_session or fields['SHA'] != sha
         or not re.fullmatch(r'(?:нет|verdicts/critic/[A-Za-z0-9._-]+\.md)', fields['предыдущий'])
-        or not re.fullmatch(r'(?:нет|SANKCIJA-[A-Za-z0-9._-]+)', fields['исключение'])):
+        or not re.fullmatch(r'(?:нет|SANKCIJA-[A-Za-z0-9._-]+|R-[0-9]{4})', fields['исключение'])):
     refuse('CRITIC_VERDICT_INVALID')
 if fields['модель-факт'] != critic_model:
     refuse('CRITIC_MODEL_MISMATCH')
@@ -426,26 +448,40 @@ if head != sha:
 if call(['git', 'status', '--porcelain'], project).strip():
     refuse('CHECKOUT_DIRTY')
 
-check = subprocess.run(['npm', 'run', 'check', '--', '--base',
-                         'governance/baseline/approved.json', '--report'],
-                        cwd=project, text=True, capture_output=True)
-if check.returncode not in (0, 2):
-    broken('npm run check: ' + (check.stderr.strip() or check.stdout.strip()))
-try:
-    status = json.loads(check.stdout)
-except ValueError:
-    broken('npm run check: вывод не разобран как JSON')
-findings = status.get('findings') or []
-mismatches = [finding.get('section') for finding in findings
-              if isinstance(finding, dict) and finding.get('code') == 'BASELINE_MISMATCH']
-if mismatches:
-    if any(section in protected_sections for section in mismatches):
-        refuse('L3_OWNER_APPROVAL_REQUIRED')
-    refuse('L2_OWNER_APPROVAL_REQUIRED')
-if status.get('baselineStatus') != 'PASS':
-    refuse('BASELINE_NOT_PASS')
-if (status.get('contractReadiness') or {}).get('incompatibleContracts'):
-    refuse('BASELINE_NOT_PASS')
+if level == 'L2':
+    # Явный L2-путь (контракт 260): решение принимает дверь по акту владельца
+    # — scripts/architecture_l2.py. Причину отказа она печатает сама (stdout),
+    # инфраструктурный сбой — в stderr; обе линии передаются вызывающему
+    # ДО слияния, код возврата сохраняется: 1 — именованный отказ, 2 — нечем
+    # проверить. Проверки выше (актор, вердикт на head, CI на head, checkout)
+    # для этого пути остаются в силе.
+    l2 = subprocess.run(['python3', str(harness / 'scripts/architecture_l2.py'),
+                         project, number, sha, repo], capture_output=True, text=True)
+    if l2.returncode:
+        print(l2.stdout, end='')
+        print(l2.stderr, end='', file=sys.stderr)
+        raise SystemExit(l2.returncode)
+else:
+    check = subprocess.run(['npm', 'run', 'check', '--', '--base',
+                             'governance/baseline/approved.json', '--report'],
+                            cwd=project, text=True, capture_output=True)
+    if check.returncode not in (0, 2):
+        broken('npm run check: ' + (check.stderr.strip() or check.stdout.strip()))
+    try:
+        status = json.loads(check.stdout)
+    except ValueError:
+        broken('npm run check: вывод не разобран как JSON')
+    findings = status.get('findings') or []
+    mismatches = [finding.get('section') for finding in findings
+                  if isinstance(finding, dict) and finding.get('code') == 'BASELINE_MISMATCH']
+    if mismatches:
+        if any(section in protected_sections for section in mismatches):
+            refuse('L3_OWNER_APPROVAL_REQUIRED')
+        refuse('L2_OWNER_APPROVAL_REQUIRED')
+    if status.get('baselineStatus') != 'PASS':
+        refuse('BASELINE_NOT_PASS')
+    if (status.get('contractReadiness') or {}).get('incompatibleContracts'):
+        refuse('BASELINE_NOT_PASS')
 
 call(['gh', 'pr', 'merge', number, '-R', repo, '--merge', '--match-head-commit', sha],
      project)

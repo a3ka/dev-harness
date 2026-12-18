@@ -371,6 +371,18 @@ fakt_zapis() { FAKT="${FAKT}${FAKT:+$'\n'}$1|$2"; }
 fakt_dlya() {  # <idx> → фактический OBJECT (пусто, если нет)
   printf '%s\n' "$FAKT" | grep -E "^$1\|" | sed -n '1p' | cut -d'|' -f2
 }
+# 260: явный внешний triple предъявленного объекта (repository/pr) — буфер
+# "idx|repository|pr". Заполняется ТОЛЬКО для судьи, чьё задание предъявило
+# обе координаты; пустая запись означает «внутренний объект» — прежнее
+# поведение D9 (поиск SHA в харнессе) сохраняется.
+EXT=''
+ext_zapis() {  # <idx> <repository> <pr>
+  [ -n "$2" ] || return 0
+  EXT="${EXT}${EXT:+$'\n'}$1|$2|$3"
+}
+ext_dlya() {  # <idx> → "repository|pr" (пусто, если внешнего предъявления нет)
+  printf '%s\n' "$EXT" | grep -E "^$1\|" | sed -n '1p' | cut -d'|' -f2,3
+}
 # Отказы, которые общая строка владельца пропускает (слово владельца
 # 21.11 12:06). Неотменяемые (изоляция, живой рабочий, мьютекс решения, живой
 # судья, дубль пакета, живой автор, брошенный замок) в перечень НЕ входят —
@@ -1371,6 +1383,9 @@ sudit() {
   GATED=''
   local i=0 agent name task in_w in_j s sv p wt br o obj obj171 klass rol r
   local pov psv2 prol2 pobj2
+  # 260: явный внешний triple (repository/pr/head) — координаты внешнего
+  # объекта и разобранный ответ живого PR.
+  local ext ext_repo ext_pr ext_head ext_head_json ext_start xrepo xpr
   local transfer P_JSON P_WT P_BRANCH P_OBJECT P_FROZEN risk_repo
   local kl_bootstrap kl_frozen
   while [ "$i" -lt "$N" ]; do
@@ -1489,6 +1504,18 @@ sudit() {
         dva)  otp BITYJ_VHOD "item $i: строк OBJECT= больше одной" ;;
         *)    otp BITYJ_VHOD "item $i: OBJECT вне грамматики 40-hex" ;;
       esac
+      # 260: явный внешний triple (repository/pr/head) — форма внешнего объекта.
+      # Обе координаты предъявляются самостоятельными строками рядом с OBJECT=;
+      # половина тройки — не «внутренний объект», а битое предъявление.
+      ext_repo="$(printf '%s\n' "$task" | grep -E '^REPOSITORY=[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' | sed -n '1p' | cut -d= -f2-)"
+      ext_pr="$(printf '%s\n' "$task" | grep -E '^PR=[1-9][0-9]*$' | sed -n '1p' | cut -d= -f2-)"
+      if [ -n "$ext_repo" ] || [ -n "$ext_pr" ]; then
+        [ -n "$ext_repo" ] && [ -n "$ext_pr" ] \
+          || otp BITYJ_VHOD "item $i: внешняя тройка неполна — REPOSITORY= и PR= предъявляются рядом с OBJECT="
+      else
+        ext_repo=''; ext_pr=''
+      fi
+      ext_zapis "$i" "$ext_repo" "$ext_pr"
       wt='-'; br='-'; klass='sudja'; rol="$agent"
     fi
     GATED="${GATED}${i}|${agent}|${name}|${sv}|${obj}|${wt}|${br}|${klass}|${rol}
@@ -1546,6 +1573,10 @@ EOF
   # [D26 paket-otkat] суд под мьютексами; записи — только после решения по ВСЕМУ пакету
   while IFS='|' read -r idx agent name sv obj wt br klass rol; do
     [ -n "$sv" ] || continue
+    # 260: координаты внешнего объекта — по item'у: внутренний item не
+    # наследует тройку предыдущего (иначе чужие repository/pr попали бы в его
+    # START).
+    ext=''; ext_repo=''; ext_pr=''
     # 258 FAST-TRACK (И9(в)): КАРТОЧНЫЙ ДОПУСК предмета. Предмет, у которого
     # нет frozen-контракта, начинается по committed карточке формата И1/И4 в
     # ветке автора: карточка обязана объявлять единственную самостоятельную
@@ -1651,6 +1682,31 @@ EOF
       fi
     fi
     if [ "$klass" = 'sudja' ]; then
+      # 260: внешний объект — адресная замена D9-случая. Явный triple
+      # (repository/pr/head) сверяется по ЖИВОМУ PR и по внешнему дереву
+      # репозитория: SHA внешнего кандидата в харнессе не ищется и не обязан
+      # там быть. Сверка — ДО START и ДО любых записей: чужой head отказывает
+      # без занятия и без START.
+      ext=''; ext_repo=''; ext_pr=''
+      ext="$(ext_dlya "$idx")"
+      if [ -n "$ext" ]; then
+        ext_repo="$(printf '%s' "$ext" | cut -d'|' -f1)"
+        ext_pr="$(printf '%s' "$ext" | cut -d'|' -f2)"
+        command -v gh >/dev/null 2>&1 || { mutexi_snyat_vse; skip 'нет gh для сверки внешнего PR'; }
+        if ! ext_head_json="$(gh pr view "$ext_pr" -R "$ext_repo" --json headRefOid 2>/dev/null)"; then
+          mutexi_snyat_vse
+          skip "внешний PR $ext_pr ($ext_repo) не прочитан"
+        fi
+        ext_head="$(printf '%s' "$ext_head_json" | jq -r '.headRefOid // ""' 2>/dev/null)"
+        [ "$ext_head" = "$obj" ] || {
+          mutexi_snyat_vse
+          otp OBJECT_RASHODITSJA "предмет $sv: внешний OBJECT $obj ≠ head PR $ext_pr ($ext_repo): ${ext_head:-нет}"
+        }
+        if ! gh api "repos/$ext_repo/commits/$obj" >/dev/null 2>&1; then
+          mutexi_snyat_vse
+          otp OBJECT_RASHODITSJA "предмет $sv: внешний OBJECT $obj не читается в дереве репозитория $ext_repo"
+        fi
+      fi
       rab="$(poslednij_rabochij "$sv")"
       if [ -z "$rab" ]; then
         # [D12 rabochego-net] судья без автора предмета — ПРЕДУПРЕЖДЕНИЕ с
@@ -1716,8 +1772,11 @@ EOF
       # tip; расхождение вне предковости — именованный отказ с причиной и
       # выходом (инварианты 2–5 контракта 208). Для входов вне предмета 208
       # поведение двери A2 (v8) сохранено дословно.
+      # 260: для ВНЕШНЕГО объекта этот случай ЗАМЕНЁН адресной сверкой выше
+      # (живой PR и внешнее дерево): SHA внешнего кандидата в харнессе не
+      # ищется, и опубликованность в харнессе от него не требуется.
       obj_fakt="$obj"; tip=''
-      if git -C "$r_wt" rev-parse --verify "$r_br^{commit}" >/dev/null 2>&1; then
+      if [ -z "$ext_repo" ] && git -C "$r_wt" rev-parse --verify "$r_br^{commit}" >/dev/null 2>&1; then
         tip="$(object_kandidata "$r_wt" "$sv" "$r_br")" || tip=''
         if [ -z "$tip" ]; then
           # [D9c merge-porjadok] (208, боль 152/177): резолвер отверг ветку
@@ -1766,7 +1825,7 @@ EOF
             otp OBJECT_RASHODITSJA "предмет $sv: OBJECT задания $obj ≠ tip ветки $r_br ($tip) и не связан предковостью с работой последнего START; выход: новый OBJECT (исправительный круг) либо опубликовать ветку с этой работой"
           fi
         fi
-      else
+      elif [ -z "$ext_repo" ]; then
         predupr "$sv" 'VETKA_NEDOSTUPNA' "предмет $sv: ветка $r_br в $r_wt не читается — OBJECT не сверить" "$obj"
       fi
       # [D42 frozen-risk] Всегда frozen соответствующего владельца, не OBJECT.
@@ -1894,10 +1953,20 @@ EOF
     mkdir -p "$zdir/zanyat" 2>/dev/null || skip "занятие не создать: $zdir/zanyat"
     printf '{"holder":"%s","klass":"%s","rol":"%s","object":"%s","startedAt":"%s"}\n' \
       "$name" "$klass" "$rol" "$obj" "$(ts_now)" > "$zdir/zanyat/holder.json"
+    # 260: внешний объект — в START сохраняются внешний OBJECT (поле object) и
+    # координаты repository/pr. SHA носителя вердикта в START не попадает:
+    # носитель — свидетельство суда, а не объект суда.
+    ext_start="$(ext_dlya "$idx")"
+    xrepo=''; xpr=''
+    if [ -n "$ext_start" ]; then
+      xrepo="$(printf '%s' "$ext_start" | cut -d'|' -f1)"
+      xpr="$(printf '%s' "$ext_start" | cut -d'|' -f2)"
+    fi
     jq -nc --arg t START --arg r "$REPO_ID" --arg s "$sv" --arg g "$grp2" \
           --arg h "$name" --arg k "$klass" --arg ro "$rol" --arg o "$obj" \
           --arg w "$wt" --arg b "$br" --arg at "$(ts_now)" --arg iz "$izl" \
-      '{t:$t,repoId:$r,subjectId:$s,group:$g,holder:$h,klass:$k,rol:$ro,object:$o,worktree:$w,branch:$b,at:$at} + (if $iz == "true" then {isolated:true} elif $iz == "false" then {isolated:false} else {} end)' \
+          --arg xr "$xrepo" --arg xp "$xpr" \
+      '{t:$t,repoId:$r,subjectId:$s,group:$g,holder:$h,klass:$k,rol:$ro,object:$o,worktree:$w,branch:$b,at:$at} + (if $iz == "true" then {isolated:true} elif $iz == "false" then {isolated:false} else {} end) + (if $xr != "" then {repository:$xr, pr:(($xp|tonumber?) // $xp)} else {} end)' \
       >> "$LEDGER"
     printf 'PUSCHEM %s %s/%s (%s/%s)\n' "$name" "$REPO_ID" "$sv" "$klass" "$rol"
   done <<EOF
@@ -1962,7 +2031,14 @@ verdict_sessii() {  # <NNN> <holder> <rol> <OBJECT>
       # переименованы; доказательство (коммит автора-роли, blob по пути, первая
       # строка accept|FAIL, самостоятельная OBJECT=<sha>, поля роли/сессии в СУД)
       # — прежнее и то же для обеих форм имени.
-      case "$path" in "$vbase"/"$dir"/contracts-"$1"-v[0-9]*.md|"$vbase"/"$dir"/contracts-"$1"-impl-v[0-9]*.md) ;; *) continue ;; esac
+      # 260: третья форма имени — носитель вердикта архитектурного PR
+      # `architecture-<PR>-<head>.md`, где <head> — ровно OBJECT доказанного
+      # суда (привязку даёт и сам блоб). Прежние формы имени не ужесточены.
+      case "$path" in
+        "$vbase"/"$dir"/contracts-"$1"-v[0-9]*.md|"$vbase"/"$dir"/contracts-"$1"-impl-v[0-9]*.md) ;;
+        "$vbase"/"$dir"/architecture-*-"$4".md) [ -n "$4" ] || continue ;;
+        *) continue ;;
+      esac
       blob="$(git -C "$REPO" show "$c:$path" 2>/dev/null)" || continue
       IFS= read -r first <<< "$blob"
       case "$first" in accept|FAIL|БЛОК-СРЕДЫ) ;; *) continue ;; esac
