@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# НЕ БАРЬЕР: модуль решения по акту владельца (контракт 260), а не дверь: право
+# владения и все решения по слиянию остаются в scripts/merge_architecture_pr.sh,
+# грамматика акта — в scripts/architecture_l2.schema.json; приёмка предмета —
+# батарея fixtures/workshop_project/architecture_door_260/red_architecture_260.sh,
+# а не этот модуль; коды возврата перечислены в докстринге ниже.
 """Дверь L2 архитектурного слияния: явный вход по акту владельца (контракт 260).
 
 ВХОД (вызывает scripts/merge_architecture_pr.sh при явном `--level L2`):
