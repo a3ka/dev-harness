@@ -57,7 +57,7 @@ main_celi() {
 # judge_tag <полное-имя-тега> <коммит-под-тегом>   (И-4, И-5)
 #   0 — допущен; 1 — отказ по содержанию (текст/вердикт); 2 — вне грамматики/нечем судить.
 judge_tag() {
-  local ref="$1" commit="$2" short dir nnn v names path n blob_tag blob_main vk vpath body first
+  local ref="$1" commit="$2" short dir nnn v names path n blob_tag blob_main vk vpath body first pre pre_re
   short="${ref#refs/tags/}"
   if [[ ! "$ref" =~ $GRAM ]]; then
     otkaz "$short" "тег вне грамматики" "ожидается frozen/(contracts|plans)/NNN/v"
@@ -86,6 +86,15 @@ judge_tag() {
   n=0; path=""
   while IFS= read -r p; do
     [ -n "$p" ] || continue
+    # Грамматика v2: черновик следующей версии — basename ТОЧНОЙ формы
+    # `^<NNN>-v<k>-draft\.md$` (k — десятичное ≥ 2, ведущие нули допустимы) —
+    # НЕ второй контракт: исключается из исходного множества `<dir>/<NNN>-*.md`.
+    # Иные имена сохраняют прежнюю классификацию (считаются настоящими):
+    # `NNN-v2-DRAFT.md` (регистр), `NNN-v-draft.md` (без номера версии),
+    # `NNN-v2-draftx.md` (лишние символы), версии 0 и 1; `.md.bak` и чужой
+    # номер в исходное множество текущего NNN не входят изначально.
+    if [[ "$p" =~ ^${pre_re}${dir}/${nnn}-v([0-9]+)-draft\.md$ ]] \
+      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi
     if [[ "$p" =~ ^${pre_re}${dir}/${nnn}-[^/]+\.md$ ]]; then n=$((n + 1)); path="$p"; fi
   done <<<"$names"
   if [ "$n" -ne 1 ]; then
