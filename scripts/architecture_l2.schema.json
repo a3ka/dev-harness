@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "approvals"],
+  "properties": {
+    "format": {"const": "complior.architecture-merge-approvals/1"},
+    "approvals": {"type": "array", "items": {"$ref": "#/$defs/approval"}}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"},
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "repository", "pr", "head", "baseCommit", "beforeDigest", "afterDigest", "deltaSha256", "snapshot"],
+      "properties": {
+        "decision": {"type": "string", "pattern": "^R-[0-9]{4}(?![\\s\\S])"},
+        "repository": {"type": "string", "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?![\\s\\S])"},
+        "pr": {"type": "integer", "minimum": 1},
+        "head": {"$ref": "#/$defs/sha"},
+        "baseCommit": {"$ref": "#/$defs/sha"},
+        "beforeDigest": {"$ref": "#/$defs/digest"},
+        "afterDigest": {"$ref": "#/$defs/digest"},
+        "deltaSha256": {"$ref": "#/$defs/digest"},
+        "snapshot": {"type": "string", "pattern": "^governance/decisions/L2-R-[0-9]{4}[.]json(?![\\s\\S])"}
+      }
+    }
+  }
+}
