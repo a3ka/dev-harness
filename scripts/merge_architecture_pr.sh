@@ -71,7 +71,7 @@
 #      На ЯВНОМ входе `--level L2` решение по L2 принимает не эта проверка, а
 #      scripts/architecture_l2.py: акт владельца на защищённом main архитектуры
 #      (governance/decisions/architecture-merges.json по схеме
-#      scripts/architecture_l2.schema.json) и опубликованный им owner-snapshot.
+#      config/architecture_l2.schema.json) и опубликованный им owner-snapshot.
 #      Без флага прежние L2/L3-отказы сохраняются;
 #   7. `gh pr merge <номер> -R a3ka/CompliorOS-architecture --merge --match-head-commit <head>`
 #      — ровно один вызов, и только после всех предыдущих проверок.

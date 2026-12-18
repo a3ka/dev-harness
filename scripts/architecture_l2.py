@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # НЕ БАРЬЕР: модуль решения по акту владельца (контракт 260), а не дверь: право
 # владения и все решения по слиянию остаются в scripts/merge_architecture_pr.sh,
-# грамматика акта — в scripts/architecture_l2.schema.json; приёмка предмета —
+# грамматика акта — в config/architecture_l2.schema.json; приёмка предмета —
 # батарея fixtures/workshop_project/architecture_door_260/red_architecture_260.sh,
 # а не этот модуль; коды возврата перечислены в докстринге ниже.
 """Дверь L2 архитектурного слияния: явный вход по акту владельца (контракт 260).
@@ -14,8 +14,8 @@
      governance/decisions/architecture-merges.json на однократно зафиксированном
      refs/remotes/origin/main АРХИТЕКТУРЫ. Ни рабочее дерево, ни ветка PR, ни
      тело PR, ни чат источником не являются. Грамматика записи — JSON Schema
-     2020-12 (scripts/architecture_l2.schema.json): это единственный источник
-     грамматики, и она несёт побайтово схему фикстуры.
+     2020-12 (config/architecture_l2.schema.json — от корня установки): это
+     единственный источник грамматики, и она несёт побайтово схему фикстуры.
   2. По точному repository/pr/head нужна РОВНО ОДНА запись. Её поля обязаны
      совпасть с живым состоянием: baseCommit — предок head И protected main;
      beforeDigest — канонический digest baseline из baseCommit (существующий
@@ -45,7 +45,12 @@ from jsonschema import Draft202012Validator
 SOURCE = 'governance/decisions/architecture-merges.json'
 PROTECTED = 'refs/remotes/origin/main'
 BASELINE = 'governance/baseline/approved.json'
-SCHEMA = Path(__file__).with_name('architecture_l2.schema.json')
+# Грамматика акта лежит в config/ КОРНЯ УСТАНОВКИ (тот же корень, что и
+# остальные пути харнесса): путь выводится от собственного положения модуля,
+# а не от cwd и не из переменной окружения — иначе дверь читала бы грамматику
+# из чужого каталога. Схема в scripts/ не лежит: area-scan verify_antiplacebo
+# считает каждый файл scripts/ исполняемым скриптом с шапкой роли.
+SCHEMA = Path(__file__).resolve().parents[1] / 'config/architecture_l2.schema.json'
 # Защищённые секции модели: их изменение — уровень L3, а не L2.
 PROTECTED_SECTIONS = ('resources', 'authority', 'policies', 'repositoryLayout',
                       'systemModel', 'changeScenarios')
@@ -101,13 +106,27 @@ def trusted_blob(project, ref, path):
     return run(['git', 'show', ref + ':' + path], project).stdout
 
 
+def load_schema():
+    """Грамматика акта — из config/ корня установки, единственный источник.
+
+    Схема — часть установки харнесса, а не данные владельца: недоступна или
+    нечитаема она, то «нечем проверить» (rc 2 DOOR_INFRA_ERROR), а не отказ
+    по акту. Именованный отказ по акту остаётся только там, где виноват акт.
+    """
+    try:
+        return json.loads(SCHEMA.read_text())
+    except (OSError, ValueError) as error:
+        print('DOOR_INFRA_ERROR: схема акта недоступна: ' + str(error), file=sys.stderr)
+        raise SystemExit(2)
+
+
 def main():
     project, number, sha, repository = sys.argv[1:]
     try:
         # Зафиксированный носитель акта: protected main архитектуры.
         protected = run(['git', 'rev-parse', PROTECTED], project).stdout.decode().strip()
         source = json.loads(trusted_blob(project, protected, SOURCE))
-        schema = json.loads(SCHEMA.read_text())
+        schema = load_schema()
         if next(Draft202012Validator(schema).iter_errors(source), None):
             deny('L2_OWNER_APPROVAL_INVALID')
         matches = [r for r in source['approvals'] if r['repository'] == repository
