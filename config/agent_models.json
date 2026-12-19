@@ -159,14 +159,14 @@
         "role": "consultant"
       },
       {
-        "class": "UI в Complior-mob и Unaided-mob: экраны, вёрстка, кадры, картинки, визуальная доводка — весь UI, первая реализация и правки в любом круге",
+        "class": "дизайн и вёрстка страниц Complior-mob и Unaided-mob, визуальная доводка кадров эмулятора под макет",
         "role": "implementer-vision",
-        "constraint": "слово владельца R-1171 (2026-12-19; продолжает R-0139/R-0412): UI этих сессий НЕ выдаётся implementer и implementer-glm; прочий код — стандартная схема правил выше"
+        "constraint": "слово владельца R-1171/R-1173 (2026-12-19; продолжает R-0139/R-0412): Opus (тир vision) — ТОЛЬКО дизайн, вёрстка и визуальная доводка; логику, порты, состояние, API и тесты этих сессий пишет implementer/implementer-glm по правилам выше (FAST-TRACK или строгий трек); вёрстка implementer и implementer-glm не выдаётся"
       },
       {
-        "class": "суд перед слиянием UI-работы в Complior-mob и Unaided-mob",
+        "class": "ревью работы Complior-mob и Unaided-mob до слияния — вёрстка и механика",
         "role": "reviewer",
-        "constraint": "слово владельца R-1171/R-0412: модель вызова — @gpt-sol (perCallModel; запасная тира audit — check_sud_model пропускает); не-UI и прочие сессии — штатный reviewer"
+        "constraint": "слово владельца R-1173/R-0412: модель вызова — @gpt-sol (perCallModel; запасная тира audit — check_sud_model пропускает); прочие сессии — штатный reviewer"
       },
       {
         "class": "кадры и картинки",
