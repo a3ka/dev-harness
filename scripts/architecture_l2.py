@@ -16,6 +16,9 @@
      тело PR, ни чат источником не являются. Грамматика записи — JSON Schema
      2020-12 (config/architecture_l2.schema.json — от корня установки): это
      единственный источник грамматики, и она несёт побайтово схему фикстуры.
+     Сама схема перед этим проверяется (метасхема 2020-12 + минимальная
+     грамматика акта): повреждённая или бессодержательная схема — rc 2
+     DOOR_INFRA_ERROR, ДО любого решения по акту.
   2. По точному repository/pr/head нужна РОВНО ОДНА запись. Её поля обязаны
      совпасть с живым состоянием: baseCommit — предок head И protected main;
      beforeDigest — канонический digest baseline из baseCommit (существующий
@@ -40,7 +43,7 @@ import subprocess
 import sys
 import tempfile
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, SchemaError
 
 SOURCE = 'governance/decisions/architecture-merges.json'
 PROTECTED = 'refs/remotes/origin/main'
@@ -54,6 +57,11 @@ SCHEMA = Path(__file__).resolve().parents[1] / 'config/architecture_l2.schema.js
 # Защищённые секции модели: их изменение — уровень L3, а не L2.
 PROTECTED_SECTIONS = ('resources', 'authority', 'policies', 'repositoryLayout',
                       'systemModel', 'changeScenarios')
+# Поля привязки акта: они обязаны быть И объявлены, И обязательны в определении
+# approval. Схема без них ничего не привязывает к PR — значит, это не грамматика
+# акта, а пустая оболочка, и проверять по ней нечем.
+ACT_BINDING_FIELDS = ('decision', 'repository', 'pr', 'head', 'baseCommit',
+                       'beforeDigest', 'afterDigest', 'deltaSha256', 'snapshot')
 
 
 def git_env():
@@ -106,27 +114,83 @@ def trusted_blob(project, ref, path):
     return run(['git', 'show', ref + ':' + path], project).stdout
 
 
+def infra_error(reason):
+    """Нечем проверить: DOOR_INFRA_ERROR в stderr, код 2, без traceback.
+
+    Красным по инфраструктуре это не зачитывается: ни разрешения, ни поимки.
+    """
+    print('DOOR_INFRA_ERROR: ' + reason, file=sys.stderr)
+    raise SystemExit(2)
+
+
+def require_act_grammar(schema):
+    """Минимальная грамматика акта: конверт и поля привязки.
+
+    Это не второй экземпляр грамматики (её задаёт сама схема), а структурный
+    минимум, по которому видно, что схема вообще описывает акт владельца:
+    конверт format/approvals и привязка к PR в определении approval. Схема без
+    этого — пустая оболочка, и «проверять» по ней нечего.
+    """
+    if not isinstance(schema, dict) or schema.get('type') != 'object':
+        raise ValueError('нет конверта акта: ожидается объект с type=object')
+    required = schema.get('required')
+    if not isinstance(required, list) or not {'format', 'approvals'} <= set(required):
+        raise ValueError('нет обязательных полей конверта акта: format, approvals')
+    properties = schema.get('properties')
+    if not isinstance(properties, dict) or not {'format', 'approvals'} <= set(properties):
+        raise ValueError('нет свойств конверта акта: format, approvals')
+    approvals = properties.get('approvals')
+    if not isinstance(approvals, dict) or approvals.get('type') != 'array':
+        raise ValueError('approvals не объявлен массивом')
+    if approvals.get('items') != {'$ref': '#/$defs/approval'}:
+        raise ValueError('approvals не ссылается на определение $defs/approval')
+    defs = schema.get('$defs')
+    approval = defs.get('approval') if isinstance(defs, dict) else None
+    if not isinstance(approval, dict) or approval.get('type') != 'object':
+        raise ValueError('нет определения approval как объекта')
+    approval_required = approval.get('required')
+    if not isinstance(approval_required, list) or not set(ACT_BINDING_FIELDS) <= set(approval_required):
+        raise ValueError('в approval нет обязательных полей привязки')
+    approval_properties = approval.get('properties')
+    if not isinstance(approval_properties, dict) or not set(ACT_BINDING_FIELDS) <= set(approval_properties):
+        raise ValueError('в approval нет полей привязки')
+
+
 def load_schema():
     """Грамматика акта — из config/ корня установки, единственный источник.
 
     Схема — часть установки харнесса, а не данные владельца: недоступна или
     нечитаема она, то «нечем проверить» (rc 2 DOOR_INFRA_ERROR), а не отказ
     по акту. Именованный отказ по акту остаётся только там, где виноват акт.
+
+    Но наличие файла схемы — ещё не грамматика акта. Принимается только схема,
+    которая (1) валидна по метасхеме JSON Schema 2020-12, (2) имеет корень —
+    объект, и (3) несёт минимальную грамматику акта. Повреждённая или
+    бессодержательная схема — тот же rc 2: дверь, «проверившая» запись по
+    грамматике, которой нет, ничего не проверила.
     """
     try:
-        return json.loads(SCHEMA.read_text())
+        schema = json.loads(SCHEMA.read_text())
     except (OSError, ValueError) as error:
-        print('DOOR_INFRA_ERROR: схема акта недоступна: ' + str(error), file=sys.stderr)
-        raise SystemExit(2)
+        infra_error('схема акта недоступна: ' + str(error))
+    try:
+        Draft202012Validator.check_schema(schema)
+        require_act_grammar(schema)
+    except (SchemaError, ValueError, TypeError) as error:
+        infra_error('схема акта непригодна: ' + str(error))
+    return schema
 
 
 def main():
     project, number, sha, repository = sys.argv[1:]
     try:
+        # Грамматика акта проверяется ПЕРВОЙ: повреждённая или бессодержательная
+        # схема — «нечем проверить» (rc 2), и до этого ни допуска, ни предметного
+        # отказа по акту не происходит.
+        schema = load_schema()
         # Зафиксированный носитель акта: protected main архитектуры.
         protected = run(['git', 'rev-parse', PROTECTED], project).stdout.decode().strip()
         source = json.loads(trusted_blob(project, protected, SOURCE))
-        schema = load_schema()
         if next(Draft202012Validator(schema).iter_errors(source), None):
             deny('L2_OWNER_APPROVAL_INVALID')
         matches = [r for r in source['approvals'] if r['repository'] == repository
