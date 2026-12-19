@@ -3,6 +3,8 @@
 Предмет — три адресные замены /37: committed LANES argv, success нужного job/шага вместо conclusion всего run, post-merge reviewer blob по опубликованной ветке. Production, полный done_contract.sh, другие контракты/семьи, продукты и owner-каналы не меняются. До действительной строки владельца — черновик V-0634, не разрешение на freeze.
 
 Швы: bash scripts/done_contract.sh CARD REASON R и python3 scripts/lib_fast_track.py done --repo R --card CARD --reason REASON. Настоящие одноразовые Git-миры, реальный check_ci_gate, прежний внешний curl-transport 258. Ожидания rc/reason/refs/files/index и целевого annotated tag на H снимаются в память до субъекта. Модель не устанавливается в scripts и не подменяет --repo.
+Окружение приёмки: `SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=600`, существующий ENV-шов 193 И3/R-0102; станционные fallback 300/900 и сама дверь неизменны. Перед тяжёлой командой load1 < 24, иначе sleep 120, не более 20 замеров; каждый запуск получает новый системный TMPDIR и PYTHONDONTWRITEBYTECODE=1. Для B --catalog и синтаксиса обязателен `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`; без валидатора окружение может дать rc2 VALIDATOR_MISSING, это не предметная краснота и не зелёная проверка.
+
 
 ## Двери
 
@@ -32,7 +34,7 @@ Read-only: Complior-back@184a9a413e15cf7305ae7eb88d0716de184972f0:tests/tools/ru
 
 Mob279: git log последнего изменения .harness/verdicts/review/contracts-279-impl-v2.md на origin/main: 065606f3334fc12a742da32a6bf0cd17cc72e544, author/committer orchestrator. Raw Git blob 4bb16059470ddc9b822caedb40c266d47a131814 совпадает с origin/wip/279/reviewer; последний коммит файла 5b28b804a04dff0ffd393e642d4d4ec623713674 имеет author reviewer/committer orchestrator. Значит (А) должен проверять авторство источника и побайтное равенство, а не переименовать author main. OBJECT=1ac7b33553a0263ac7e7e94d8d7b54d26dca4ff6 — потомок PR head69b2f5be с verdict-only дельтой: равенства O=H недостаточно.
 
-## Измеренные результаты v2
+## Исторические результаты v2 до Crit259v2
 
 До/после: каталог 165/13 → 255/24 (клетки/стабы). Независимый `verify.py --counts` rc0: `AST_CELLS 255 RUN_GREEN 255 AST_STABS 24 RUN_CAUGHT 24`; используются полные именованные model-шарды и Counter без потери/дублирования, не сумма придуманных чисел.
 Обе Model-части листа rc0: все 255 клеток зелены и 24 адресных стаба пойманы с честным соседом. Обе Repo-части rc0 recorder: subject rc1, ровно 14 новых красных; 165 прежних клеток зелены. Прежние отрицательные контроли новых ветвей уже отвергаются production, их не объявляем ложными новыми красными.
@@ -73,6 +75,25 @@ Mob279: git log последнего изменения .harness/verdicts/review
 - К-16 · чисто · вход: Git author не удостоверяет личность; materialization/check_sud_model/reviewer остаются ловцами · - · -
 - К-17 · н/п · вход: станционная дверь, не продуктовая операция/новый writer/isolationKey · - · -
 
+## Ревизия по Crit259v2
+
+Источник блоков — закоммиченный `wip/259/critic:verdicts/critic/contracts-259-v2.md`, OBJECT 8d193c420eb101e86c0e2376bd41c8f30cc68fae. В исходной delivery-базе этого файла нет; чужая зона verdicts не переносится и рабочий файл не выдаётся за HEAD-вердикт.
+
+Каталог после правки по `revision_checks.py --counts`: CELLS 297, STABS 32, BEFORE_CELLS 30 (прежние 255/24/14). Добавлены 42 клетки обеих CLI и 8 стабов. До реализации 16 дополнительных production-красных: два lane-readonly, шесть reviewer2/reviewer12/second-source и восемь прямых continue-on-error (step/job, true/expression). Восемь отрицательных lane-мутаций и отрицательные формы веток относятся к model-части: production /37 уже отказывает им другой сохранённой ногой; новые дефекты production там не заявляются. Explicit boolean false на шаге/job — честные положительные соседи и production-красными не являются.
+
+Б-1 — AST запрещает записи/удаления, именованные связывания и мутирующие вызовы на LANES на любой глубине; lane-late-override/reassign/mutate/nested-mutate/augmented/rebind-function/get-mutate/alias-declaration и readonly-сосед проходят через обе публичные CLI. Стабы отдельно отключают поиск записей и мутирующих вызовов; адресная дельта проверяет эти мутации на каждом отрицательном входе. Честный сосед читает get/keys и передаёт нерелевантный keyword `LANES=None`, не мутируя каталог и не связывая имя LANES. Строковые поля проверяются только у binding-узлов AST; ast.keyword не связывает имя. Использован канон ast.parse, не исполнение недоверенного runner; снятие/граница не закрывают требуемую связь с каталогом.
+
+Б-2 — статический отбор исключает continue-on-error, кроме отсутствия/boolean false, независимо на шаге и job; подавленный failure с conclusion=success и динамическое выражение не принимаются. Адресные стабы отдельно пропускают step/job-политику, а explicit false остаётся зелёным.
+
+Б-3 — опубликованные origin refs перечисляются Git plumbing, номер совпадает литерально, reviewer либо reviewer с десятичным суффиксом разрешены. Все публикации сверяются по конкретному ref/type/sha, затем проверяется носитель; неподходящий первый ref не скрывает подходящий второй. reviewer-x, чужой номер и иная роль отказаны. Стабы exact-only/any-suffix/any-number/first-only различимы на своих входах, связи остаются только в коде.
+
+## Дельта
+
+- К-02 · канон/инструмент · fixtures/workshop_project/fast_done_reviewer_259/revision_checks.py --block b3 · 0 · 0
+- К-08 · клетка · fixtures/workshop_project/fast_done_reviewer_259/revision_checks.py --block b1 · 0 · 0
+- К-09 · клетка · fixtures/workshop_project/fast_done_reviewer_259/revision_checks.py --block b2 · 0 · 0
+- К-14 · клетка · fixtures/workshop_project/fast_done_reviewer_259/revision_checks.py --block b2 · 0 · 0
+
 ## Граница доказательства
 
 Synthetic transport не доказывает live CI/полномочия. Net-diff не ловит изменение с полным откатом; ловец reviewer аудитом истории. Опубликованная ветка должна сохраняться; удаление означает отказ, не новый доверенный архив. Same-uid/PATH/Git/API compromise — прежняя TCB, не sandbox. Самоссылочный OBJECT=H внутри H не подделывается: post-merge честный пример имеет настоящий O=H, потому что blob живёт в другом коммите.
@@ -84,3 +105,15 @@ Synthetic transport не доказывает live CI/полномочия. Net-
 Первый --compat 258 недостоверен: автор изменил этот SDACHA.md во время общего tree-census verify_antiplacebo; 125 immutable файлов и предметные контроли прошли, но внешний tree-guard честно отказал. Причина — конкурентная запись документа автором, не продуктовый дефект. Повтор назначается только после завершения ВСЕХ правок; никакой census-exception/подавления нет.
 
 Правка формы листа: префиксы машинных рядов вне секций «Двери», «Карта классов», «Дельта» сняты; прежние тексты, числа и машинные секции сохранены.
+
+Наблюдение для main-журнала, без номера А и без расширения контракта: `context.py --refresh-catalog` сохраняет обновлённый JSON, затем детерминированно возвращает rc2 PINNED_CONTEXT_DRIFT — data.catalog ещё содержит Python tuples, а current уже нормализован JSON в lists (context.py:108–119). Refresh не объявляется зелёным; приёмка сохранённого снимка — отдельный `context.py` без флага. Исправление этого самостоятельного класса не включено в 259. Временный диагностический файл удалён.
+
+## Результаты продолжения после стража
+
+Перенесены десять незакоммиченных файлов предыдущего архитектора поверх 8d193c420. Исправлен только оставшийся ложный отказ Б-1: keyword LANES в вызове не является binding-узлом. `revision_checks.py --block b1` rc0: обе CLI отвергают каждую из восьми отрицательных форм, адресная мутация на каждой форме даёт NAMED_RED True; оба стаба пойманы, readonly-сосед с `LANES=None` имеет SUBJECT_RC 0.
+
+`verify.py --b4 --before-implementation` rc0 / AUTHOR_FAILURES []: B --model rc0 (CELLS 297 FAILURES 0), B --stabs rc0 (ZHIVYH 0), B --repo . rc1 ровно на 30 BEFORE_CELLS. Catalog/sintaksis/installation/context/hygiene/spec/grammar/threat/precision/ceilings/partitions/partition-regression — каждый rc0, сырые выводы и нагрузки дописаны в evidence.json/evidence.txt. Сохранённый context.json проверен отдельным context.py: FROZEN 449 INTERSECTIONS 387 CELLS 297 STABS 32; известный rc2 refresh-catalog не исправлялся.
+
+Первый новый check_sdacha --run rc1: таймаут 600 с строки 26 (suite-258-4), secs=1371.576. Перед этой дверью suite-258-3 завершилась с load1=28.44091796875; при возврате листа load1=31.083984375. Отдельного subject rc для suite-258-4 в этом запуске нет; предметная краснота не заявляется. После измеренного восстановления среды (uptime load1=10.67, следующий recorder load1=10.3232421875) выполнен один полный повтор с теми же командами/порогами, без отключения проверки: rc0, «СДАЧА: лист зелёный (двери=17 карта=17/17 дельта=4)», secs=917.023. Оба исхода сохранены. Процессное наблюдение для main-журнала, без номера А: ожидание load внутри двери расходует внешний 600-секундный таймаут; остаточный риск общей нагрузки ОТКРЫТ, пороги и дверь не менялись.
+
+Независимый `verify.py --counts` rc0: `AST_CELLS 297 RUN_GREEN 297 AST_STABS 32 RUN_CAUGHT 32`; `revision_checks.py --counts` rc0: cells=297 stabs=32 before_red=30. Это результаты конструкции до реализации production, не обещание исправленной production. Pre_critic, live GitHub CI и достижимость шести старых PR в этом продолжении не проверялись.
