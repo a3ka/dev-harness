@@ -36,6 +36,16 @@ CELLS = {
     'l2-duplicate-record': (1, 'L2_OWNER_APPROVAL_BINDING_MISMATCH'),
     'l2-invalid-record': (1, 'L2_OWNER_APPROVAL_INVALID'),
     'l2-final-fail': (1, 'BASELINE_NOT_PASS'),
+    'l2-base-outside-protected': (1, 'L2_OWNER_APPROVAL_BINDING_MISMATCH'),
+    'l2-owner-snapshot-differs': (1, 'BASELINE_NOT_PASS'),
+    'l2-schema-empty': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-type-invalid': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-array': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-string': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-null': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-object-only': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-invalid-keyword': (2, 'DOOR_INFRA_ERROR'),
+    'l2-schema-empty-file': (2, 'DOOR_INFRA_ERROR'),
     'l2-nonbaseline-error': (1, 'BASELINE_NOT_PASS'),
     'l2-ci-red': (1, 'CI_NOT_GREEN_ON_HEAD'),
     'l2-files-stale': (1, 'CI_NOT_GREEN_ON_HEAD'),
@@ -103,6 +113,20 @@ def world(tmp, name, files):
                 else 'l2' if l2 or name == 'l2-no-approval' else name if name in old.CELLS else 'one-account')
     p, h, env, argv, sha = old.world(tmp, old_case, files[SUBJECT])
     env['TOY_REAL_NODE'] = shutil.which('node')
+    # Installation corruption, not an untrusted owner record; keep a valid act.
+    schemas = {'l2-schema-empty': '{}', 'l2-schema-type-invalid': '{"type":123}',
+               'l2-schema-array': '[]', 'l2-schema-string': '"schema"',
+               'l2-schema-null': 'null', 'l2-schema-object-only': '{"type":"object"}',
+               'l2-schema-empty-file': ''}
+    if name in schemas or name == 'l2-schema-invalid-keyword':
+        files = dict(files)
+        if name == 'l2-schema-invalid-keyword':
+            schema = json.loads((HERE / 'approval.schema.json').read_text())
+            # Ignored by instance validation, but forbidden by the metaschema.
+            schema['title'] = 123
+            files['config/architecture_l2.schema.json'] = json.dumps(schema)
+        else:
+            files['config/architecture_l2.schema.json'] = schemas[name]
     for path, body in files.items():
         if path != SUBJECT:
             old.write(h, path, body)
@@ -140,9 +164,14 @@ def world(tmp, name, files):
         records = [] if name in ('l2-no-record', 'l2-pr-record-only') else [record]
         if name == 'l2-duplicate-record': records.append(dict(record))
         old.git(p, 'switch', '-q', 'main')
+        if name == 'l2-base-outside-protected':
+            # Separate publication history; base remains an ancestor of head,
+            # but cannot be an ancestor of this protected root.
+            old.git(p, 'switch', '--orphan', 'owner-publication')
+            old.write(p, 'governance/baseline/approved.json', json.dumps(baseline))
         if name != 'l2-no-source':
             old.write(p, SOURCE, json.dumps({'format': 'complior.architecture-merge-approvals/1', 'approvals': records}))
-        old.write(p, OWNER_SNAPSHOT, json.dumps(current))
+        old.write(p, OWNER_SNAPSHOT, json.dumps(baseline if name == 'l2-owner-snapshot-differs' else current))
         protected = old.commit(p, 'protected owner publication')
         if name == 'l2-source-ancestor':
             old.write(p, 'later.txt', 'unrelated owner publication\n')
@@ -179,7 +208,9 @@ def cell(files, name):
             ok = (result.returncode == 0 and merges == [['gh', 'pr', 'merge', '42', '-R', REPO,
                    '--merge', '--match-head-commit', sha]] and len(parents) == 3 and parents[2] == sha)
         else:
-            ok = (result.returncode == expected and reason in result.stdout.splitlines()
+            diagnostic = (reason in result.stdout.splitlines() if expected != 2 else
+                          any(line.startswith(reason + ':') for line in result.stderr.splitlines()))
+            ok = (result.returncode == expected and diagnostic
                   and not merges and old.fingerprint(p) == before)
         ok = ok and old.fingerprint(h) == installation and 'Traceback' not in result.stderr
         return ok, result
@@ -195,7 +226,11 @@ def main():
     for option in ('model', 'stabs', 'catalog', 'sintaksis'): g.add_argument('--' + option, action='store_true')
     g.add_argument('--repo', type=Path)
     ap.add_argument('--case', choices=all_cells)
+    ap.add_argument('--production-residuals', action='store_true',
+                    help='exercise the two adversary residual mutations against --repo')
     args = ap.parse_args()
+    if args.production_residuals and (not args.repo or args.case):
+        ap.error('--production-residuals requires --repo without --case')
     if not os.environ.get('TMPDIR'):
         (ROOT / 'tmp').mkdir(exist_ok=True)
         os.environ['TMPDIR'] = str(ROOT / 'tmp')
@@ -213,6 +248,20 @@ def main():
     files = build260.files()
     if args.repo:
         files = {path: (args.repo.resolve() / path).read_text() for path in files if (args.repo.resolve() / path).is_file()}
+    if args.production_residuals:
+        failures = 0
+        for name in ('base-not-protected', 'candidate-is-baseline'):
+            bad, good, *_ = build260.LINKS[name]
+            honest, _ = evaluate(files, bad)
+            bad_ok, result = evaluate(build260.mutated(name, files), bad)
+            neighbor, _ = evaluate(build260.mutated(name, files), good)
+            caught = honest and not bad_ok and neighbor and result.returncode == 0
+            print('PRODUCTION_STAB', name, 'NAMED_RED', caught, 'HONEST_CONTROL', honest,
+                  'HONEST_NEIGHBOR', neighbor, 'rc=' + str(result.returncode),
+                  json.dumps({'stdout': result.stdout, 'stderr': result.stderr}, ensure_ascii=False))
+            failures += not caught
+        print('FAILURES', failures)
+        return int(bool(failures))
     if args.sintaksis:
         for p in HERE.glob('*.py'): ast.parse(p.read_text(), filename=str(p))
         ast.parse(build260.files()['scripts/architecture_l2.py'])
@@ -236,7 +285,9 @@ def main():
             neighbor, _ = evaluate(mutated, good)
             precise_wrong_refusal = (name in ('self-author', 'self-merger') and bad_result.returncode == 1
                                      and bad_result.stdout == 'ACTOR_TRACE_MISMATCH\n' and not bad_result.stderr)
-            caught = not bad_ok and neighbor and (bad_result.returncode == 0 or precise_wrong_refusal)
+            precise_schema_refusal = (name == 'schema-error-is-record' and bad_result.returncode == 1
+                                      and bad_result.stdout == 'L2_OWNER_APPROVAL_INVALID\n' and not bad_result.stderr)
+            caught = not bad_ok and neighbor and (bad_result.returncode == 0 or precise_wrong_refusal or precise_schema_refusal)
             print('STAB', name, 'NAMED_RED', caught, 'HONEST_NEIGHBOR', neighbor)
             failures += not caught
     print('FAILURES', failures)

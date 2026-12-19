@@ -1,6 +1,6 @@
 # СДАЧА 260
 
-Ожидаемые rc таблицы ниже — критерии, не утверждение о проведённом прогоне. Фактические rc/stdout/stderr пишет verify.py в evidence.json/evidence.txt. До реализации production намеренно красен; --model не подменяет --repo. Швы — CLI merge_architecture_pr и новые формы pre_judge; сеть/checker в toy заменены адаптерами, Git/setup/verdict/models_actual/check_sud_model настоящие. Положительные merge-клетки требуют двухродительский Git merge и точный argv, отрицательные — свою причину и отсутствие эффекта. Реальный checker отдельно проверяется real_checker.py, не fake-npm.
+Ожидаемые rc таблицы ниже — критерии, не утверждение о проведённом прогоне. Фактические rc/stdout/stderr пишет verify.py; исправительный замер `--schema-repair` сохраняется отдельно в evidence-schema-repair.json/txt, прежние evidence остаются историческими. До исправления schema-дефекта production намеренно красен; --model не подменяет --repo. Швы — CLI merge_architecture_pr и новые формы pre_judge; сеть/checker в toy заменены адаптерами, Git/setup/verdict/models_actual/check_sud_model настоящие. Положительные merge-клетки требуют двухродительский Git merge и точный argv, отрицательные — свою причину и отсутствие эффекта. Реальный checker отдельно проверяется real_checker.py, не fake-npm.
 
 ## Двери
 
@@ -87,3 +87,42 @@ CELLS/STABS неизменны: 43/15 → 43/15; независимый AST-сч
 Исторический production 3f233af97 повторно не прогонялся: его 16 красных l2-клеток и причина пути сохранены выше как замер прошлого захода. Мигрированный production, pre_critic на committed OBJECT, live START/RELEASE и живой GitHub/CI здесь не проверялись; их ловцы остаются orchestrator и независимые судьи реализации.
 
 Наблюдение процесса v2b для main-журнала без А-номера: лист с единственным ожиданием Repo-after=0 несовместим с авторским кандидатом без production. Цена — преграда pre_critic; класс конструкции сдачи. Закрыто разделением постоянных авторских дверей и отдельной обязательной после-реализационной приёмки, разрешённым дополнением; зелёная форма не объявляется доказательством production. Прежняя предпосылка В3 закрыта объединением путей для реального delete/create, не фиктивным СПАСЕНО. Общий журнал в wip не изменён.
+
+## Исправительный замер по adversary 874cb2ceb
+
+Контракт не пинит числа каталога: §Приёмочный критерий прямо относит каталог и адресные мутации к исполняемому коду. Замороженный текст не изменён. `B --repo .` остаётся вне исполняемой секции «Двери»: до implementer проверяется ожидаемая краснота по дефекту схемы, после implementer обязательны rc0 FAILURES 0, а не зелёная модель вместо production.
+
+Содержательность схемы в модели: валидная Draft 2020-12 метасхема, envelope object с format/approvals в properties и required; approvals — array с items-ссылкой на $defs/approval; approval — object со всеми девятью полями привязки и в properties, и в required. Сама грамматика значений остаётся в единственной approval.schema.json. Пустая схема, object без грамматики, неверные типы и неверный метаключ считаются ошибкой установки, не владельца акта.
+
+Добавлены также различающие миры: baseCommit — предок head, но не независимого protected-публикационного корня; опубликованный snapshot отличается от кандидата, поэтому baseline PASS возможен только при незаконной замене его кандидатом. У каждого адресного стаба честный сосед l2-owner.
+
+Наблюдение процесса для общего main-журнала без А-номера: прежний verify.py фиксировал только исторический BASE и потому не мог честно измерить новые красные после частичной реализации. Закрыто отдельным режимом с заранее фиксированным множеством красных и отдельными evidence, без переписывания прошлых замеров. Общий журнал в wip не изменён.
+
+### Результаты 19.12.2026
+
+`python3 -B fixtures/workshop_project/architecture_door_260/verify.py --schema-repair` → rc0; сырые команды/rc/stdout/stderr — evidence-schema-repair.json/txt. CELLS/STABS: 43/15 → 53/20; независимый AST-счёт context.py: 53/20. Census: FROZEN 236 SOURCES 148 INTERSECTIONS 378 MISSING 0 EXTRA 0.
+
+| Команда | rc | Наблюдение |
+|---|---:|---|
+| B --repo . на production 874cb2ceb | 1 | FAILURES 7, прежние 43 клетки зелёные; из новых зелёные empty-file и оба residual-сценария |
+| B --model | 0 | FAILURES 0 |
+| B --stabs | 0 | Все 20 NAMED_RED True и HONEST_NEIGHBOR True |
+| B --catalog | 0 | CELLS 53 STABS 20 |
+| B --sintaksis | 0 | SYNTAX 0, shellcheck 0.11.0 |
+| context.py | 0 | AST_CELLS 53 AST_STABS 20; MISSING 0 EXTRA 0 |
+| check_spec_ready | 0 | OK |
+| check_provodka --grammar | 0 | Грамматика |
+| check_threat_model | 0 | Секция валидна |
+| check_precision_gate | 0 | OK |
+| check_ceilings | 0 | Потолки в порядке |
+| SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=600 check_sdacha --run | 0 | Двери=9, карта=17/17, дельта=0 |
+
+Точное заранее заданное множество красных совпало с результатом: l2-schema-empty, l2-schema-type-invalid, l2-schema-array, l2-schema-string, l2-schema-null, l2-schema-object-only, l2-schema-invalid-keyword. Empty/object-only/invalid-keyword дают незаконный rc0; type-invalid — неверный rc1 L2_OWNER_APPROVAL_INVALID; array/string/null — rc1 с traceback, а не требуемый rc2 DOOR_INFRA_ERROR. Последние не засчитаны поимкой стаба. Model на каждой из этих клеток даёт rc2 с именованной инфраструктурной причиной и без merge.
+
+Новые привязки кода: schema-no-check → l2-schema-invalid-keyword; schema-empty-allowed → l2-schema-empty; schema-error-is-record → l2-schema-type-invalid; base-not-protected → l2-base-outside-protected; candidate-is-baseline → l2-owner-snapshot-differs. Для schema-error-is-record засчитывается только точный неправильный rc1 L2_OWNER_APPROVAL_INVALID без stderr, не произвольный сбой.
+
+`python3 -B fixtures/workshop_project/architecture_door_260/verify.py --production-residuals` → rc0; evidence-production-residuals.json/txt. Команда `B --repo . --production-residuals` подменяет в памяти ровно две адресные операции production по build.LINKS: обе мутации дают СЛИТО rc0 на своей отрицательной клетке; HONEST_CONTROL/HONEST_NEIGHBOR/NAMED_RED True, FAILURES 0. Честный production на обеих клетках отказывает без эффекта, честный сосед каждой мутации сливается штатно. Остатка по пункту 3 задания нет.
+
+До каждой тяжёлой команды capacity проверял load1<24 и диск<85%; при load1 31.9/29.28 запуск отложен до 16.62. TMPDIR — отдельный TemporaryDirectory под своим pwd/tmp с удалением finally, PYTHONDONTWRITEBYTECODE=1. Regression252 исполнялась строкой листа, отдельно сверх задания не запускалась.
+
+НЕ ПРОВЕРЕНО: production после исправления implementer, pre_critic, реальный GitHub/ruleset/публикация акта и живой START/RELEASE, повтор real_checker #63. Производственные файлы и контракт не изменены. После implementer отдельная приёмка B --repo . обязана стать rc0 FAILURES 0; текущий зелёный авторский лист этого не утверждает.
