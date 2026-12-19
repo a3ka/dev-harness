@@ -7,6 +7,9 @@ import json
 import os
 from pathlib import Path
 import sys
+import atexit
+from contextlib import ExitStack
+import trusted
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
@@ -17,6 +20,9 @@ from adapter import reference, select_shard, run_workers, waited_run
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = '884dc49f00527c15e74b4eddf28ef9f6485a4ffa'
+INSTALLATION_STACK = ExitStack()
+INSTALLATIONS = {}
+atexit.register(INSTALLATION_STACK.close)
 
 
 def call(command, **kw):
@@ -52,6 +58,12 @@ def evaluate(cell, repo=None, mutation=''):
             return evaluate(cell, repo=installation)
     if cell == 'full-path-unchanged':
         return full_guard(repo)
+    if repo is not None and cell.split('/')[1].startswith('lane-'):
+        variant = 'unreadable' if cell.endswith('/lane-unreadable-trust') else 'normal'
+        key = (repo, variant)
+        if key not in INSTALLATIONS:
+            INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(trusted.installation(repo, variant))
+        repo = INSTALLATIONS[key]
     with world.world(cell.split('/')[1]) as w:
         return evaluate_world(cell, w, repo, mutation)
 
@@ -69,7 +81,7 @@ def evaluate_world(cell, w, repo, mutation):
     # Замкнутый алфавит, а не поиск известных секретов в произвольном stdout.
     prefixes = ('', 'done: ', 'NOT_IMPLEMENTED: done: ')
     reasons = ['FAST_TRACK_REVIEW'] + ['FAST_TRACK_REVIEW ' + r for r in reference.REASONS]
-    reasons += ['NOT_DETERMINED: ' + p for p in ('git', 'verdict', 'verdicts', 'reviews', 'refs.head', 'diff')]
+    reasons += ['NOT_DETERMINED: ' + p for p in ('git', 'verdict', 'verdicts', 'reviews', 'refs.head', 'diff', 'runner')]
     reasons += ['FAST_TRACK_PR', 'FAST_TRACK_CI', 'FAST_TRACK_TEST_DIFF', 'FAST_TRACK_TEST_CI', 'FAST_TRACK_NOT_FAST']
     reasons += ['FAST_TRACK_SCOPE PROTECTED_PATH: "secure/auth.js"']
     reasons += ['NOT_DETERMINED: ' + json.dumps(world.VERDICT)]

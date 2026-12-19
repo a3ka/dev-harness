@@ -1,10 +1,14 @@
-"""259 v2: committed lane argv and job/step witnesses at the existing done seam."""
+"""259 v2: qualified committed runner bytes and job/step witnesses at done."""
 import ast
 import json
+import os
 import re
 import shlex
 
 import yaml
+import trusted
+from carrier_v2 import CASES as CARRIER_CASES, LINKS as CARRIER_LINKS, BEFORE_RED as CARRIER_RED
+from review_paths import CASES as REVIEW_CASES, LINKS as REVIEW_LINKS, BEFORE_RED as REVIEW_RED
 
 RUNNER = 'tests/tools/run_backend_ci.py'
 COMMAND = 'python3 ' + RUNNER + ' --lane postgres --out evidence/ci/postgres'
@@ -36,6 +40,17 @@ CASES = {
     'lane-get-mutate': (1, 'FAST_TRACK_TEST_CI'),
     'lane-alias-declaration': (1, 'FAST_TRACK_TEST_CI'),
     'lane-readonly': (0, ''),
+    'lane-alias': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-globals': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-unknown': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-self-qualified': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-canonical-dirty': (0, ''),
+    'lane-unreadable-trust': (2, 'NOT_DETERMINED'),
+    'lane-dependency': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-dependency-valid': (0, ''),
+    'lane-minimal': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-unqualified-readonly': (1, 'FAST_TRACK_TEST_CI'),
+    'lane-real-pinned': (0, ''),
     'witness-step-continue-error': (1, 'FAST_TRACK_TEST_CI'),
     'witness-job-continue-error': (1, 'FAST_TRACK_TEST_CI'),
     'witness-step-continue-expression': (1, 'FAST_TRACK_TEST_CI'),
@@ -53,8 +68,8 @@ CASES = {
     'witness-step-cancelled': (1, 'FAST_TRACK_TEST_CI'),
     'witness-run-pending': (1, 'FAST_TRACK_TEST_CI'),
 }
-# /37 rejects lane syntax but still accepts direct steps with suppressed failures.
 BEFORE_RED = {'lane-active', 'lane-quoted', 'lane-dynamic-job', 'lane-card-flags', 'lane-readonly',
+              'lane-canonical-dirty', 'lane-unreadable-trust', 'lane-dependency-valid', 'lane-real-pinned',
               'witness-other-red-job', 'witness-step-continue-error', 'witness-job-continue-error',
               'witness-step-continue-expression', 'witness-job-continue-expression'}
 LINKS = {
@@ -64,42 +79,61 @@ LINKS = {
     'v2-run-global-success': ('shell/witness-other-red-job', 'shell/verdict-descendant'),
     'v2-ignore-job-success': ('shell/witness-job-skipped', 'shell/witness-other-red-job'),
     'v2-ignore-step-success': ('shell/witness-step-skipped', 'shell/witness-other-red-job'),
+    # Old stub names now bypass the whole-byte operation, not a retired AST visitor.
     'v2-lane-ignore-writes': ('shell/lane-late-override', 'shell/lane-readonly'),
     'v2-lane-ignore-mutations': ('shell/lane-mutate', 'shell/lane-readonly'),
     'v2-ignore-step-continue': ('shell/witness-step-continue-error', 'shell/witness-step-continue-false'),
     'v2-ignore-job-continue': ('shell/witness-job-continue-error', 'shell/witness-job-continue-false'),
+    'v2-trust-ignore-bytes': ('shell/lane-alias', 'shell/lane-active'),
+    'v2-trust-reject-all': ('shell/lane-active', 'shell/lane-unknown'),
+    'v2-trust-candidate': ('shell/lane-self-qualified', 'shell/lane-active'),
+    'v2-trust-unreadable-as-denial': ('shell/lane-unreadable-trust', 'shell/lane-active'),
+    'v2-trust-ignore-dependency': ('shell/lane-dependency', 'shell/lane-dependency-valid'),
 }
-from carrier_v2 import CASES as CARRIER_CASES, LINKS as CARRIER_LINKS, BEFORE_RED as CARRIER_RED
 CASES.update(CARRIER_CASES)
+CASES.update(REVIEW_CASES)
 LINKS.update(CARRIER_LINKS)
+LINKS.update(REVIEW_LINKS)
 BEFORE_RED.update(CARRIER_RED)
+BEFORE_RED.update(REVIEW_RED)
+NEW_MUTANTS = {
+    'lane-alias': 'v2-trust-ignore-bytes', 'lane-globals': 'v2-trust-ignore-bytes',
+    'lane-unknown': 'v2-trust-ignore-bytes', 'lane-self-qualified': 'v2-trust-candidate',
+    'lane-canonical-dirty': 'v2-lane-use-worktree', 'lane-unreadable-trust': 'v2-trust-unreadable-as-denial',
+    'lane-dependency': 'v2-trust-ignore-dependency', 'lane-dependency-valid': 'v2-trust-reject-all',
+    'lane-minimal': 'v2-trust-ignore-bytes', 'lane-unqualified-readonly': 'v2-trust-ignore-bytes',
+    'lane-real-pinned': 'v2-trust-reject-all',
+}
 
 
 def configure(case, w, prior, commit_verdict, rehead, text, verdict):
-    root, g, old = w['root'], w['git'], w['head']
+    root, old = w['root'], w['head']
     if case in CARRIER_CASES:
         from carrier_v2 import configure as configure_carrier
         return configure_carrier(case, w, prior, commit_verdict, text, verdict)
+    if case in REVIEW_CASES:
+        from review_paths import configure as configure_review
+        return configure_review(case, w, prior, commit_verdict, rehead, text, verdict)
     if case.startswith('lane-'):
-        argv = ['node', '--test', '--test-concurrency=1', 'test/integration.cjs']
-        if case == 'lane-similar-test':
-            argv[-1] += '.other'
-        if case == 'lane-unknown-flag':
-            argv.insert(1, '--import=untrusted')
-        source = "LANES = {'postgres': [('runtime', 'scenario', " + repr(argv) + ")], 'backend': []}\n"
-        if case == 'lane-invalid-kind': source = source.replace("'runtime'", "'not-a-kind'", 1)
-        if case == 'lane-empty-title': source = source.replace("'scenario'", "''", 1)
+        variants = {'lane-invalid-kind': 'kind', 'lane-empty-title': 'title',
+                    'lane-nonliteral': 'nonliteral', 'lane-wrong-lane': 'wrong-lane',
+                    'lane-similar-test': 'similar', 'lane-unknown-flag': 'flag',
+                    'lane-readonly': 'readonly', 'lane-dependency': 'dependency',
+                    'lane-dependency-valid': 'dependency', 'lane-real-pinned': 'real'}
+        source = trusted.SOURCES[variants.get(case, 'base')].decode()
         tails = {
             'lane-late-override': "if True:\n    LANES['postgres'] = []\n",
             'lane-reassign': "if True:\n    LANES = {'postgres': []}\n",
-            'lane-mutate': "LANES.clear()\n",
+            'lane-mutate': 'LANES.clear()\n',
             'lane-nested-mutate': "if True:\n    LANES['postgres'].clear()\n",
             'lane-augmented': "LANES |= {'postgres': []}\n",
-            'lane-rebind-function': "def LANES():\n    return {}\n",
+            'lane-rebind-function': 'def LANES():\n    return {}\n',
             'lane-get-mutate': "LANES.get('postgres').clear()\n",
-            'lane-readonly': ("def selected(lane, **options):\n    return LANES.get(lane)\n"
-                              "keys = list(LANES.keys())\nselected('postgres', LANES=None)\n"),
-            'lane-alias-declaration': "mirror.clear()\n",
+            'lane-alias-declaration': 'mirror.clear()\n',
+            'lane-alias': "catalog = LANES\ncatalog['postgres'] = []\n",
+            'lane-globals': "globals()['LANES']['postgres'] = []\n",
+            'lane-unknown': '# unknown even though semantically harmless\n',
+            'lane-self-qualified': 'QUALIFIED_RUNNER = True\n',
         }
         source += tails.get(case, '')
         if case == 'lane-alias-declaration':
@@ -107,25 +141,26 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
         if case == 'lane-card-flags':
             card = root / prior.CARD
             card.write_text(card.read_text().replace('integration node ', 'integration node --test --test-concurrency=2 '))
-        if case == 'lane-wrong-lane':
-            source = source.replace("'postgres'", "'temporary'", 1).replace("'backend'", "'postgres'", 1)
         if case in ('lane-commented', 'lane-dirty-catalog'):
-            source = '# ' + source + "LANES = {'postgres': []}\n"
-        if case == 'lane-nonliteral':
-            source = "def argv():\n    raise RuntimeError('catalog must never execute')\nLANES = {'postgres': [('runtime', 'scenario', argv())]}\n"
+            source = '# unknown version\n' + trusted.DECLARATION.replace("'postgres'", "'other'", 1)
+        if case in ('lane-minimal', 'lane-unqualified-readonly'):
+            source = trusted.DECLARATION + (trusted.READONLY if case.endswith('readonly') else '')
+        if case == 'lane-unreadable-trust':
+            w['env']['FAST259_TRUST_VARIANT'] = 'unreadable'
+        if case in ('lane-dependency', 'lane-dependency-valid'):
+            prior.put(root, 'lane_helper.py', trusted.DEPENDENCY.decode() if case.endswith('-valid') else '# unconfirmed dependency\n')
+        if case == 'lane-real-pinned':
+            card = root / prior.CARD
+            card.write_text(card.read_text().replace('test/integration.cjs', 'tests/e2e/271-agent-owner-channels.test.js'))
+            prior.put(root, 'tests/e2e/271-agent-owner-channels.test.js', '// fixture delta, product test is not executed\n')
         prior.put(root, RUNNER, source)
         command = COMMAND
-        if case == 'lane-unused':
-            command = command.replace('--lane postgres', '--lane backend')
-        if case == 'lane-quoted':
-            command = command.replace('--lane postgres', '--lane "postgres"')
-        if case == 'lane-shell-wrapper':
-            command = 'bash -c ' + shlex.quote(command)
-        if case == 'lane-invalid-output':
-            command = command.replace('evidence/ci/postgres', '../outside')
+        if case == 'lane-unused': command = command.replace('--lane postgres', '--lane backend')
+        if case == 'lane-quoted': command = command.replace('--lane postgres', '--lane "postgres"')
+        if case == 'lane-shell-wrapper': command = 'bash -c ' + shlex.quote(command)
+        if case == 'lane-invalid-output': command = command.replace('evidence/ci/postgres', '../outside')
         job_if = "    if: needs.scope.outputs.harness_only != 'true'\n" if case == 'lane-dynamic-job' else ''
-        if case == 'lane-disabled-job':
-            job_if = '    if: false\n'
+        if case == 'lane-disabled-job': job_if = '    if: false\n'
         extra = ('        if: false\n' if case == 'lane-disabled-step' else
                  '        working-directory: other\n' if case == 'lane-other-directory' else '')
         prior.put(root, '.github/workflows/test.yml', 'name: test\non: push\njobs:\n  integration:\n'
@@ -133,8 +168,8 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
                   + extra + '        run: ' + command + '\n')
         h = prior.commit(root, 'committed lane invocation')
         rehead(w, old, h)
-        if case == 'lane-dirty-catalog':
-            prior.put(root, RUNNER, "LANES = {'postgres': [('runtime', 'scenario', " + repr(argv) + ")]}\n")
+        if case == 'lane-dirty-catalog': (root / RUNNER).write_bytes(trusted.BASE)
+        if case == 'lane-canonical-dirty': prior.put(root, RUNNER, '# dirty worktree is not the committed source\n')
         data = json.loads((w['api'] / 'jobs.json').read_text())
         data['jobs'][0]['steps'][0]['name'] = 'scenario'
         (w['api'] / 'jobs.json').write_text(json.dumps(data))
@@ -170,9 +205,7 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
         if case == 'witness-step-missing': job['steps'] = []
         if '-continue-' in case:
             job['steps'][0]['name'] = 'scenario'
-            # A suppressed failure still has conclusion=success in the API.
-            if not case.endswith('-false'):
-                job['steps'][0]['outcome'] = 'failure'
+            if not case.endswith('-false'): job['steps'][0]['outcome'] = 'failure'
         (w['api'] / 'runs.json').write_text(json.dumps(runs))
         (w['api'] / 'jobs.json').write_text(json.dumps(jobs))
     return w
@@ -180,82 +213,42 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
 
 def node_argv(argv):
     """Only the two documented Node flags may differ from the card argv."""
-    if not isinstance(argv, list) or not all(isinstance(x, str) for x in argv):
-        return None
-    if not argv or argv[0] != 'node':
-        return argv
+    if not isinstance(argv, list) or not all(isinstance(x, str) for x in argv): return None
+    if not argv or argv[0] != 'node': return argv
     return [argv[0], *(x for x in argv[1:] if x != '--test' and not re.fullmatch(r'--test-concurrency=[1-9][0-9]*', x))]
 
 
-def catalog_unchanged(tree, declaration, mutation):
-    """Reject rebinding and writes/calls rooted at the literal catalog, at any depth."""
-    def rooted(node):
-        while isinstance(node, (ast.Subscript, ast.Attribute, ast.Call)):
-            node = node.func if isinstance(node, ast.Call) else node.value
-        return isinstance(node, ast.Name) and node.id == 'LANES'
-
-    for node in ast.walk(tree):
-        if mutation != 'v2-lane-ignore-writes':
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.arg,
-                                 ast.alias, ast.ExceptHandler, ast.MatchAs, ast.MatchStar, ast.MatchMapping)):
-                if any(field in ('name', 'arg', 'asname', 'rest') and value == 'LANES'
-                       for field, value in ast.iter_fields(node)):
-                    return False
-            if isinstance(node, ast.Name) and node.id == 'LANES' and isinstance(node.ctx, (ast.Store, ast.Del)):
-                if node not in declaration.targets:
-                    return False
-            if isinstance(node, (ast.Subscript, ast.Attribute)) and rooted(node) and isinstance(node.ctx, (ast.Store, ast.Del)):
-                return False
-        if mutation != 'v2-lane-ignore-mutations' and isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and rooted(node.func):
-            if not (isinstance(node.func.value, ast.Name) and node.func.attr in ('get', 'keys', 'items', 'values', 'copy')):
-                return False
-    return True
-
-
 def lane_match(raw, invocation, argv, mutation):
+    """Data extraction only; caller has already checked the complete trusted bytes."""
     tokens = shlex.split(invocation, comments=True)
-    if len(tokens) not in (4, 6) or tokens[:3] != ['python3', RUNNER, '--lane']:
-        return False
-    if not re.fullmatch(r'[A-Za-z0-9_-]+', tokens[3]):
-        return False
+    if len(tokens) not in (4, 6) or tokens[:3] != ['python3', RUNNER, '--lane']: return False
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', tokens[3]): return False
     if len(tokens) == 6 and (tokens[4] != '--out' or not re.fullmatch(r'[\w./-]+', tokens[5])
                              or tokens[5].startswith('/') or any(p in ('', '.', '..') for p in tokens[5].split('/'))):
         return False
     tree = ast.parse(raw)
     assignments = [n for n in tree.body if isinstance(n, ast.Assign)
                    and any(isinstance(t, ast.Name) and t.id == 'LANES' for t in n.targets)]
-    if len(assignments) != 1 or not isinstance(assignments[0].value, ast.Dict):
-        return False
-    if mutation != 'v2-lane-ignore-writes' and len(assignments[0].targets) != 1:
-        return False
-    if not catalog_unchanged(tree, assignments[0], mutation):
-        return False
+    if len(assignments) != 1 or not isinstance(assignments[0].value, ast.Dict): return False
+    if len(assignments[0].targets) != 1 and mutation != 'v2-lane-ignore-writes': return False
     lanes = assignments[0].value
-    if any(not isinstance(k, ast.Constant) or not isinstance(k.value, str) for k in lanes.keys):
-        return False
-    if len(set(k.value for k in lanes.keys)) != len(lanes.keys):
-        return False
+    if any(not isinstance(k, ast.Constant) or not isinstance(k.value, str) for k in lanes.keys): return False
+    if len(set(k.value for k in lanes.keys)) != len(lanes.keys): return False
     for key, rows in zip(lanes.keys, lanes.values):
-        if mutation != 'v2-lane-ignore-key' and key.value != tokens[3]:
-            continue
-        if not isinstance(rows, (ast.List, ast.Tuple)):
-            continue
+        if mutation != 'v2-lane-ignore-key' and key.value != tokens[3]: continue
+        if not isinstance(rows, (ast.List, ast.Tuple)): continue
         for row in rows.elts:
-            if not isinstance(row, (ast.List, ast.Tuple)) or len(row.elts) != 3:
-                continue
-            if not isinstance(row.elts[0], ast.Constant) or row.elts[0].value not in ('static', 'runtime'):
-                continue
-            if not isinstance(row.elts[1], ast.Constant) or not isinstance(row.elts[1].value, str) or not row.elts[1].value:
-                continue
+            if not isinstance(row, (ast.List, ast.Tuple)) or len(row.elts) != 3: continue
+            if not isinstance(row.elts[0], ast.Constant) or row.elts[0].value not in ('static', 'runtime'): continue
+            if not isinstance(row.elts[1], ast.Constant) or not isinstance(row.elts[1].value, str) or not row.elts[1].value: continue
+            if not isinstance(row.elts[2], ast.List): continue
             try:
                 candidate = ast.literal_eval(row.elts[2])
             except (ValueError, TypeError):
                 continue
             normalized = node_argv(candidate)
-            if normalized == node_argv(argv):
-                return True
-            if mutation == 'v2-lane-allow-prefix' and normalized and normalized[-1].startswith(argv[-1]):
-                return True
+            if normalized == node_argv(argv): return True
+            if mutation == 'v2-lane-allow-prefix' and normalized and normalized[-1].startswith(argv[-1]): return True
     return False
 
 
@@ -301,6 +294,9 @@ def required_test(repo, base, head, text, profile, git, refusal, mutation, api, 
                     if mutation == 'v2-lane-use-worktree':
                         from pathlib import Path
                         raw = (Path(repo) / RUNNER).read_bytes()
+                    if mutation == 'v2-trust-reject-all': continue
+                    if not trusted.qualified(raw, profile, repo, head, git, refusal, mutation,
+                                             os.environ.get('FAST259_TRUST_VARIANT', 'normal')): continue
                     if not lane_match(raw, command, argv, mutation): continue
                 active.append((job.get('name', key), step.get('name', 'Run ' + command)))
         if not active or not execution_witness(workflow_path, workflow['name'], active, allowed, head, api, prefix, checks, mutation): deny()

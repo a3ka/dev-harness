@@ -12,7 +12,8 @@ from probe import evaluate, run_stabs
 
 BLOCKS = {
     'b1': ('lane-late-override', 'lane-reassign', 'lane-mutate', 'lane-nested-mutate',
-           'lane-augmented', 'lane-rebind-function', 'lane-get-mutate', 'lane-alias-declaration', 'lane-readonly'),
+           'lane-augmented', 'lane-rebind-function', 'lane-get-mutate', 'lane-alias-declaration',
+           'lane-alias', 'lane-globals', 'lane-readonly'),
     'b2': ('witness-step-continue-error', 'witness-job-continue-error',
            'witness-step-continue-expression', 'witness-job-continue-expression',
            'witness-step-continue-false', 'witness-job-continue-false'),

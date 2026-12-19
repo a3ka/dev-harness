@@ -1,6 +1,6 @@
 # СДАЧА 259 v2 — FAST-DONE
 
-Предмет — три адресные замены /37: committed LANES argv, success нужного job/шага вместо conclusion всего run, post-merge reviewer blob по опубликованной ветке. Production, полный done_contract.sh, другие контракты/семьи, продукты и owner-каналы не меняются. До действительной строки владельца — черновик V-0634, не разрешение на freeze.
+Текущая дельта R-1180/арбитраж b1d68b8c3: конечный канон целого runner вместо анализа чистоты Python; root .review/ в identity/хвосте. Б-2/Б-3 сохраняются. Production и полный done_contract.sh не меняются; реализация и квалификация production-эталона — после freeze. Исторические результаты ниже относятся к прежним OBJECT, не являются результатами этой дельты.
 
 Швы: bash scripts/done_contract.sh CARD REASON R и python3 scripts/lib_fast_track.py done --repo R --card CARD --reason REASON. Настоящие одноразовые Git-миры, реальный check_ci_gate, прежний внешний curl-transport 258. Ожидания rc/reason/refs/files/index и целевого annotated tag на H снимаются в память до субъекта. Модель не устанавливается в scripts и не подменяет --repo.
 Окружение приёмки: `SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=600`, существующий ENV-шов 193 И3/R-0102; станционные fallback 300/900 и сама дверь неизменны. Перед тяжёлой командой load1 < 24, иначе sleep 120, не более 20 замеров; каждый запуск получает новый системный TMPDIR и PYTHONDONTWRITEBYTECODE=1. Для B --catalog и синтаксиса обязателен `VALIDATE_STD_SHELLCHECK=/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck`; без валидатора окружение может дать rc2 VALIDATOR_MISSING, это не предметная краснота и не зелёная проверка.
@@ -25,6 +25,8 @@
 - Suite-258-3 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-3 · 0 · 0
 - Suite-258-4 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-4 · 0 · 0
 - Partitions · fixtures/workshop_project/fast_done_reviewer_259/verify.py --partitions · 0 · 0
+- Qualification · python3 -B fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.py · 0 · 0
+- Qualification-delta · python3 -B fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.py --delta · 0 · 0
 
 До реализации Repo-части требуют только точное новое множество BEFORE_CELLS; после implementer обе строки и канон verify.shard_lines переводятся на --after-implementation. Старые красные 259 v1 не возвращаются: production /37 уже исполняет все его обязательства. Каталог/связи — cases.py, v2.py, carrier_v2.py, stabs.py; численность генерируется B --catalog. Сырые исходы, длительности и load_before/load_after сохраняет verify.py в evidence.json/evidence.txt. До каждого запуска recorder создаёт независимый TMPDIR/HOME, не наследует credentials/GIT_*.
 
@@ -117,3 +119,44 @@ Synthetic transport не доказывает live CI/полномочия. Net-
 Первый новый check_sdacha --run rc1: таймаут 600 с строки 26 (suite-258-4), secs=1371.576. Перед этой дверью suite-258-3 завершилась с load1=28.44091796875; при возврате листа load1=31.083984375. Отдельного subject rc для suite-258-4 в этом запуске нет; предметная краснота не заявляется. После измеренного восстановления среды (uptime load1=10.67, следующий recorder load1=10.3232421875) выполнен один полный повтор с теми же командами/порогами, без отключения проверки: rc0, «СДАЧА: лист зелёный (двери=17 карта=17/17 дельта=4)», secs=917.023. Оба исхода сохранены. Процессное наблюдение для main-журнала, без номера А: ожидание load внутри двери расходует внешний 600-секундный таймаут; остаточный риск общей нагрузки ОТКРЫТ, пороги и дверь не менялись.
 
 Независимый `verify.py --counts` rc0: `AST_CELLS 297 RUN_GREEN 297 AST_STABS 32 RUN_CAUGHT 32`; `revision_checks.py --counts` rc0: cells=297 stabs=32 before_red=30. Это результаты конструкции до реализации production, не обещание исправленной production. Pre_critic, live GitHub CI и достижимость шести старых PR в этом продолжении не проверялись.
+
+## R-1180 — текущая конструкция после арбитража
+
+Канон/инструмент + граница: неизвестный целый runner отказывается до AST. В модели больше нет catalog_unchanged и обещания чистоты произвольного Python. Alias/globals/conditional, весь прежний b1-набор и минимальный readonly — изменённые/неизвестные байты, rc1. Пять прежних положительных назначений обеих CLI сохранены на конечном синтетическом пин-наборе с реальным consumer, включая точный get/keys/LANES=None хвост; минимальные прежние фрагменты отдельно отказаны. Старые названия ignore-writes/ignore-mutations теперь портят полное сравнение, не мёртвый AST visitor. Н-39: связи только в v2.py/review_paths.py/stabs.py и qualification_checks.py.
+
+Доверенная production-зона implementer — scripts/qualified_runners_259/ (manifest.json и полные source/dependency blobs), фиксируется commit I установки до чтения кандидата. Candidate H/main, локальный working file и QUALIFIED_RUNNER не меняют этот набор. Регистрация — только независимая квалификация reviewer/adversary всего потребителя/разрешаемых зависимостей. Первый КАНДИДАТ: Complior-back@184a9a413e15cf7305ae7eb88d0716de184972f0:tests/tools/run_backend_ci.py, blob 1bf4caad1270e003594e6f59c27feb283e390e28; снят git show в pins/complior-back-184a9a.py, не исполнен и не объявлен production-квалифицированным. Измерено: literal 271 среди нелитеральных соседей, sorted/set/enumerate и обработка rc в Run.lane/Run.sh.
+
+Синтетические pins не production-доверие: trusted.installation строит отдельную .git установку реального production-кода с тестовым manifest до создания кандидата; ни новой CLI опции доверия, ни кандидатного env/config обхода нет. Модель использует тот же конечный fixture-набор до чтения H. Нечитаемый эталон реально отсутствует; неподтверждённая зависимость имеет несовпадающий committed blob. qualification_checks запускает только безопасный синтетический consumer и настоящий Node: recorder пишет argv, тест пишет факт и выходит 7, consumer обязан выйти 1. Исторический runner не выполняется.
+
+И5/И4: directory — workflowPaths.verdicts, .review/ всегда в корне. Полное ASCII имя даты/номера, regular blob на обеих сторонах изменения; symlink/gitlink в промежуточном reviewer-коммите не скрываются последующим удалением. Identity-клетки берут OBJECT после заметки, хвостовые — до неё; кодовый хвост пишет Fixture, чтобы identity не маскировала отдельный отказ tail. .review/ не становится accept-носителем, не-reviewer заметка не создаёт вердикт. Одиночный invalid OBJECT отличает rc1 от rc2 мутанта без fullmatch.
+
+Числа из revision_checks.py --counts: клетки 351, стабы 44, BEFORE_CELLS 46; это каталог ожиданий, не заранее объявленная зелень прогона. Адресные предъявления новых входов: qualification_checks.py --delta, 54 (обе CLI). Полные исходы текущих проверок — v2c-results.json; прежние evidence.json/evidence.txt остаются историческими. check_sdacha --run в этом задании НЕ запускается по указанию orchestrator (ENV-шов 193 И3); лист не объявляется пройденным.
+
+Процессное наблюдение для main-журнала (без номера А, запись в main делает orchestrator): на первом delta-run any-tail на reviewer-кодовом хвосте дал другой rc1 identity вместо rc0 — две ноги маскировали мутацию. Н-39 применён к фикстуре: хвостовая кодовая правка теперь author Fixture, отдельная identity-клетка сохраняет reviewer. Цена — один адресный прогон; источник v2c-results.json; класс конструкции; закрыто адресным различением ветвей, без ослабления обязательства.
+
+## Результаты текущей дельты R-1180
+
+Сырые rc/stdout/stderr/длительности — v2c-results.json. Исторический Б-1 воспроизведён на a0bbe825d: conditional model=False, alias/globals model=True при runtime=[], readonly=True с исходной тройкой; rc0.
+
+| Дверь | rc | Наблюдение |
+| --- | --- | --- |
+| check_ceilings | 0 | потолки в порядке |
+| check_spec_ready | 0 | OK |
+| check_provodka --grammar | 0 | без ошибки |
+| check_threat_model | 0 | 4 защищающих / 6 остаточных буллетов |
+| check_precision_gate | 0 | OK |
+| B --model | 0 | CELLS 351 FAILURES 0 |
+| B --stabs | 0 | 44 NAMED_RED/HONEST_NEIGHBOR/CONTROL True, ZHIVYH 0 |
+| B --catalog | 0 | CELLS 351 STABS 44 |
+| B --sintaksis | 0 | без ошибки |
+| revision_checks --counts | 0 | 351 / 44 / 46 |
+| B --repo . | 1 | CELLS 351 FAILURES 46; точное BEFORE_CELLS |
+| qualification_checks | 0 | реальный Node, test exit7 → consumer rc1; argv и факт записаны; pinned blob равен |
+| qualification_checks --delta | 0 | 54 своих предъявления, у всех NAMED_RED/HONEST_NEIGHBOR/CONTROL True |
+| revision_checks --block b1 | 0 | все прежние отрицательные формы + alias/globals красны своими мутациями, readonly зелён |
+| context --capture | 0 | FROZEN 449 INTERSECTIONS 387 CELLS 351 STABS 44 |
+
+Независимый разбор уже полученных выводов (без повторного запуска субъектов) подтвердил: model просмотрел ровно все 351 клетки по одному разу, production — те же 351 и ровно 46 BEFORE_CELLS, stabs — ровно все 44 без дубля и с тремя True. Первый --delta rc1 сохранён: ошибочная привязка кодового хвоста маскировалась identity; после адресного исправления фикстуры второй rc0, не повтор до случайного зелёного.
+
+NOT_RUN: check_sdacha --run (явный запрет задания), полный pre_critic/pre_judge/check_provodka done, живой GitHub/продуктовый CI и production runner, полная квалификация его зависимостей, выпуск harness-stable/достижимость старых PR. Б-2/Б-3 вошли в полный model/stabs без перепроектирования; отдельного нового поиска не было. Следующие двери и суд нового OBJECT проводит orchestrator.
+

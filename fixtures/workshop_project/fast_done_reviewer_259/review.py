@@ -7,6 +7,28 @@ ROOT = Path(__file__).resolve().parents[3]
 REASONS = ('missing', 'carrier', 'round', 'decision', 'dirty', 'object', 'tail', 'identity', 'changes')
 
 
+def allowed_path(repo, path, before, after, directory, git, mutation, identity=False):
+    if path.startswith(directory + '/'):
+        return True
+    if identity and mutation == 'review-any-path':
+        return True
+    if mutation == ('review-verdicts-only' if identity else 'review-tail-verdicts-only'):
+        return False
+    if mutation == 'review-any-note':
+        return path.startswith(('.review/', '.harness/.review/'))
+    if re.fullmatch(r'\.review/[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2,}\.md', path) is None:
+        return False
+    # Deletions and both sides of renames are checked in their respective trees.
+    found = False
+    for tree in (before, after):
+        entry = git(repo, 'ls-tree', '-z', tree, '--', path)
+        if entry:
+            found = True
+            if mutation != 'review-any-type' and not entry.startswith((b'100644 blob ', b'100755 blob ')):
+                return False
+    return found
+
+
 def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None, reviewer_ref=None, merge=None):
     def deny(why):
         raise refusal(1, 'FAST_TRACK_REVIEW ' + why)
@@ -97,7 +119,7 @@ def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None,
             if candidates:
                 carriers = [((1, 1), str(candidates[0].relative_to(repo)), candidates[0].read_text(), 'explicit')]
         if not carriers:
-            if mutation == 'no-review':
+            if mutation in ('no-review', 'review-foreign-is-verdict'):
                 return
             deny('missing')
     keys = [c[0] for c in carriers]
@@ -110,7 +132,7 @@ def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None,
     objects = [line[len('OBJECT='):] for line in text.split('\n') if line.startswith('OBJECT=')]
     if mutation == 'no-object':
         obj = head
-    elif len(objects) != 1 or re.fullmatch(r'[0-9a-f]{40}', objects[0]) is None:
+    elif len(objects) != 1 or (mutation != 'object-no-fullmatch' and re.fullmatch(r'[0-9a-f]{40}', objects[0]) is None):
         deny('object')
     else:
         obj = objects[0]
@@ -126,11 +148,13 @@ def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None,
         if carrier_ref and head not in git(repo, 'rev-list', obj).decode().splitlines():
             deny('object')
         paths = git(repo, 'diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', head if carrier_ref else obj, obj if carrier_ref else head).split(b'\0')
-        if mutation not in ('any-tail', 'v2-object-any-descendant') and any(not p.decode().startswith(directory + '/') for p in paths if p):
+        if mutation not in ('any-tail', 'v2-object-any-descendant') and any(
+                not allowed_path(repo, p.decode(), head if carrier_ref else obj,
+                                 obj if carrier_ref else head, directory, git, mutation) for p in paths if p):
             deny('tail')
         if carrier_ref:
             source_paths = git(repo, 'diff', '--no-renames', '--ignore-submodules=none', '--name-only', '-z', obj, endpoint).split(b'\0')
-            if any(not p.decode().startswith(directory + '/') for p in source_paths if p):
+            if any(not allowed_path(repo, p.decode(), obj, endpoint, directory, git, mutation) for p in source_paths if p):
                 deny('tail')
             main_cid = git(repo, 'log', '-1', '--format=%H', tree, '--', path).decode().strip()
             if main_cid == merge or merge not in git(repo, 'rev-list', main_cid).decode().splitlines():
@@ -151,8 +175,10 @@ def check(repo, base, head, number, git, refusal, mutation='', carrier_ref=None,
             deny('identity')
         for commit in git(repo, 'rev-list', base + '..' + head).decode().splitlines():
             paths = git(repo, 'diff-tree', '--root', '-m', '--no-commit-id', '--no-renames', '--name-only', '-r', '-z', commit).split(b'\0')
-            if any(not p.decode().startswith(directory + '/') for p in paths if p):
-                if git(repo, 'show', '-s', '--format=%an', commit).decode().strip() == 'reviewer':
+            if git(repo, 'show', '-s', '--format=%an', commit).decode().strip() == 'reviewer':
+                parents = git(repo, 'show', '-s', '--format=%P', commit).decode().split()
+                if any(not allowed_path(repo, p.decode(), parent, commit, directory, git, mutation, True)
+                       for parent in parents for p in paths if p):
                     deny('identity')
 
 

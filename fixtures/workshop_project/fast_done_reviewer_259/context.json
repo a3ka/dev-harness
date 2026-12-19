@@ -15047,6 +15047,50 @@
         0,
         ""
       ],
+      "shell/lane-alias": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-globals": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-unknown": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-self-qualified": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-canonical-dirty": [
+        0,
+        ""
+      ],
+      "shell/lane-unreadable-trust": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/lane-dependency": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-dependency-valid": [
+        0,
+        ""
+      ],
+      "shell/lane-minimal": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-unqualified-readonly": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "shell/lane-real-pinned": [
+        0,
+        ""
+      ],
       "shell/witness-step-continue-error": [
         1,
         "FAST_TRACK_TEST_CI"
@@ -15202,6 +15246,70 @@
       "shell/merged-carrier-second-source": [
         0,
         ""
+      ],
+      "shell/review-note": [
+        0,
+        ""
+      ],
+      "shell/review-note-long-number": [
+        0,
+        ""
+      ],
+      "shell/review-code": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-subdirectory": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-extension": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-short-number": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-symlink-history": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-gitlink-history": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/review-foreign-author": [
+        0,
+        ""
+      ],
+      "shell/review-foreign-no-verdict": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "shell/review-tail-note": [
+        0,
+        ""
+      ],
+      "shell/review-tail-code": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "shell/review-tail-subdirectory": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "shell/review-tail-extension": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "shell/review-profile-relative": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "shell/object-single-invalid": [
+        1,
+        "FAST_TRACK_REVIEW object"
       ],
       "lib/empty-reviews": [
         0,
@@ -15639,6 +15747,50 @@
         0,
         ""
       ],
+      "lib/lane-alias": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-globals": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-unknown": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-self-qualified": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-canonical-dirty": [
+        0,
+        ""
+      ],
+      "lib/lane-unreadable-trust": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/lane-dependency": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-dependency-valid": [
+        0,
+        ""
+      ],
+      "lib/lane-minimal": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-unqualified-readonly": [
+        1,
+        "FAST_TRACK_TEST_CI"
+      ],
+      "lib/lane-real-pinned": [
+        0,
+        ""
+      ],
       "lib/witness-step-continue-error": [
         1,
         "FAST_TRACK_TEST_CI"
@@ -15795,6 +15947,70 @@
         0,
         ""
       ],
+      "lib/review-note": [
+        0,
+        ""
+      ],
+      "lib/review-note-long-number": [
+        0,
+        ""
+      ],
+      "lib/review-code": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-subdirectory": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-extension": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-short-number": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-symlink-history": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-gitlink-history": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/review-foreign-author": [
+        0,
+        ""
+      ],
+      "lib/review-foreign-no-verdict": [
+        1,
+        "FAST_TRACK_REVIEW"
+      ],
+      "lib/review-tail-note": [
+        0,
+        ""
+      ],
+      "lib/review-tail-code": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "lib/review-tail-subdirectory": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "lib/review-tail-extension": [
+        1,
+        "FAST_TRACK_REVIEW tail"
+      ],
+      "lib/review-profile-relative": [
+        1,
+        "FAST_TRACK_REVIEW identity"
+      ],
+      "lib/object-single-invalid": [
+        1,
+        "FAST_TRACK_REVIEW object"
+      ],
       "full-path-unchanged": [
         0,
         ""
@@ -15893,6 +16109,26 @@
         "shell/witness-job-continue-error",
         "shell/witness-job-continue-false"
       ],
+      "v2-trust-ignore-bytes": [
+        "shell/lane-alias",
+        "shell/lane-active"
+      ],
+      "v2-trust-reject-all": [
+        "shell/lane-active",
+        "shell/lane-unknown"
+      ],
+      "v2-trust-candidate": [
+        "shell/lane-self-qualified",
+        "shell/lane-active"
+      ],
+      "v2-trust-unreadable-as-denial": [
+        "shell/lane-unreadable-trust",
+        "shell/lane-active"
+      ],
+      "v2-trust-ignore-dependency": [
+        "shell/lane-dependency",
+        "shell/lane-dependency-valid"
+      ],
       "v2-ignore-blob-match": [
         "shell/merged-carrier-blob-mismatch",
         "shell/merged-carrier-head"
@@ -15928,34 +16164,78 @@
       "v2-source-first-only": [
         "shell/merged-carrier-second-source",
         "shell/merged-carrier-head"
+      ],
+      "review-verdicts-only": [
+        "shell/review-note",
+        "shell/review-code"
+      ],
+      "review-tail-verdicts-only": [
+        "shell/review-tail-note",
+        "shell/review-tail-code"
+      ],
+      "review-any-path": [
+        "shell/review-code",
+        "shell/review-note"
+      ],
+      "review-any-note": [
+        "shell/review-subdirectory",
+        "shell/review-note"
+      ],
+      "review-any-type": [
+        "shell/review-symlink-history",
+        "shell/review-note"
+      ],
+      "review-foreign-is-verdict": [
+        "shell/review-foreign-no-verdict",
+        "shell/review-foreign-author"
+      ],
+      "object-no-fullmatch": [
+        "shell/object-single-invalid",
+        "shell/empty-reviews"
       ]
     },
     "before_red": [
       "lib/lane-active",
+      "lib/lane-canonical-dirty",
       "lib/lane-card-flags",
+      "lib/lane-dependency-valid",
       "lib/lane-dynamic-job",
       "lib/lane-quoted",
       "lib/lane-readonly",
+      "lib/lane-real-pinned",
+      "lib/lane-unreadable-trust",
       "lib/merged-carrier-head",
       "lib/merged-carrier-reviewer12",
       "lib/merged-carrier-reviewer2",
       "lib/merged-carrier-second-source",
       "lib/merged-carrier-verdict-tail",
+      "lib/review-foreign-author",
+      "lib/review-note",
+      "lib/review-note-long-number",
+      "lib/review-tail-note",
       "lib/witness-job-continue-error",
       "lib/witness-job-continue-expression",
       "lib/witness-other-red-job",
       "lib/witness-step-continue-error",
       "lib/witness-step-continue-expression",
       "shell/lane-active",
+      "shell/lane-canonical-dirty",
       "shell/lane-card-flags",
+      "shell/lane-dependency-valid",
       "shell/lane-dynamic-job",
       "shell/lane-quoted",
       "shell/lane-readonly",
+      "shell/lane-real-pinned",
+      "shell/lane-unreadable-trust",
       "shell/merged-carrier-head",
       "shell/merged-carrier-reviewer12",
       "shell/merged-carrier-reviewer2",
       "shell/merged-carrier-second-source",
       "shell/merged-carrier-verdict-tail",
+      "shell/review-foreign-author",
+      "shell/review-note",
+      "shell/review-note-long-number",
+      "shell/review-tail-note",
       "shell/witness-job-continue-error",
       "shell/witness-job-continue-expression",
       "shell/witness-other-red-job",
@@ -15970,13 +16250,15 @@
       "shell/duplicate-object-prose": "shell/empty-reviews",
       "shell/duplicate-object-space": "shell/empty-reviews",
       "shell/duplicate-object-crlf": "shell/crlf",
+      "shell/object-single-invalid": "shell/empty-reviews",
       "lib/duplicate-object": "lib/empty-reviews",
       "lib/duplicate-object-invalid": "lib/empty-reviews",
       "lib/duplicate-object-other": "lib/empty-reviews",
       "lib/duplicate-object-empty": "lib/empty-reviews",
       "lib/duplicate-object-prose": "lib/empty-reviews",
       "lib/duplicate-object-space": "lib/empty-reviews",
-      "lib/duplicate-object-crlf": "lib/crlf"
+      "lib/duplicate-object-crlf": "lib/crlf",
+      "lib/object-single-invalid": "lib/empty-reviews"
     }
   }
 }

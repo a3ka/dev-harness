@@ -94,6 +94,7 @@ OBJECT_NEIGHBORS = {
     'duplicate-object-prose': 'empty-reviews',
     'duplicate-object-space': 'empty-reviews',
     'duplicate-object-crlf': 'crlf',
+    'object-single-invalid': 'empty-reviews',
 }
 # Production /37 already implements all v1 obligations.
 BEFORE_RED = V2_BEFORE_RED
