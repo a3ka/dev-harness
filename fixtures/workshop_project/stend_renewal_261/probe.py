@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""261 offline acceptance. Expectations stay in checker memory before the subject."""
+import argparse
+import ast
+import base64
+import hashlib
+import hmac
+import re
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from unittest.mock import patch
+from urllib.parse import quote
+import uuid
+
+import yaml
+import jsonschema
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+SUBJECT = 'ops/server/stend/agent/renewal.py'
+RUNTIME = 'ops/server/stend/agent/renewal-runtime.cjs'
+ADAPTER = 'ops/server/stend/adapter/stend_adapter.py'
+AGENT = 'ops/server/stend/agent/stend_agent.py'
+FLAGS = ('rolsuper', 'rolcreatedb', 'rolcreaterole', 'rolreplication', 'rolbypassrls', 'rolinherit')
+PREPARE = ('prepare', 'equivalent-json', 'repeat-files', 'preserve-command', 'missing-secret',
+           'public-secret', 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
+           'role-injection', 'same-login', 'different-database', 'bad-principal', 'bad-command',
+           'config-unknown', 'config-newline', 'compose-failure')
+ROLE = ('role-create', 'role-repeat', 'role-extra-membership', 'role-no-login',
+        *(f'role-{flag}' for flag in FLAGS), 'role-admin', 'role-inherit', 'role-no-set',
+        'role-connect-failure', 'role-query-failure', 'api-secret-boundary')
+LOG = ('tick-good', 'tick-mixed', 'tick-empty', 'tick-old', 'tick-failed', 'tick-substring',
+       'tick-other-role', 'tick-numeric', 'tick-nonobject')
+CASES = (*PREPARE, *ROLE, *LOG, 'bridge-enabled', 'bridge-disabled', 'bridge-agent-command',
+         'bridge-missing-secret', 'bridge-agent-requires-secret', 'deploy-config-field', 'schema-canon')
+# Each mutant is attached to an input on which its defect is observable, not all inputs.
+# tuple = (source, old, new, distinguishing cell, honest neighbour, checker diagnosis)
+STABS = {
+    'missing-secret-wrong-reason': ('reference.py', "        if not p.is_file() or p.is_symlink() or p.stat().st_mode & 0o077:\n            raise Refusal('SECRET_FILE', 2)", "        if not p.is_file() or p.is_symlink() or p.stat().st_mode & 0o077:\n            raise Refusal('SECRET_FILE', 1)", 'missing-secret', 'prepare', 'RC_OR_OUTPUT'),
+    'public-secret-accepted': ('reference.py', 'or p.stat().st_mode & 0o077', '', 'public-secret', 'prepare', 'RC_OR_OUTPUT'),
+    'secret-not-validated': ('reference.py', '    validate_secret(secret)', '    pass', 'unknown-secret', 'prepare', 'RC_OR_OUTPUT'),
+    'secret-in-compose': ('reference.py', "'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts, 'secrets': [secret_mount]", "'environment': {'SERVICE_RENEWAL_DATABASE_URL': secret['renewalUrl']}, 'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts, 'secrets': [secret_mount]", 'prepare', 'tick-good', 'SECRET_DISCLOSED'),
+    'no-bootstrap-dependency': ('reference.py', "'depends_on': {'renewal-bootstrap': {'condition': 'service_completed_successfully'}}", "'depends_on': {}", 'prepare', 'tick-good', 'BOOTSTRAP_NOT_BEFORE_API'),
+    'ignore-original-command': ('reference.py', "*original]", "'node', 'server/main.js']", 'preserve-command', 'prepare', 'COMMAND_CHANGED'),
+    'rewrite-on-repeat': ('reference.py', 'if path.exists() and path.read_text() == data:', 'if False:', 'repeat-files', 'prepare', 'REPEAT_CHANGED_FILES'),
+    'root-api': ('reference.py', "'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts", "'user': '0:0', 'volumes': mounts", 'prepare', 'tick-good', 'SECRET_UID_UNREADABLE'),
+    'role-superuser': ('renewal-runtime.cjs', 'LOGIN NOSUPERUSER', 'LOGIN SUPERUSER', 'role-create', 'role-repeat', 'CREATE_NOT_MINIMAL'),
+    'role-extra-grant': ('renewal-runtime.cjs', 'GRANT ${ROLE} TO', 'GRANT brokeros_authorizer TO', 'role-create', 'role-repeat', 'GRANT_NOT_MINIMAL'),
+    'plaintext-sql-password': ('renewal-runtime.cjs', '${verifier(password)}', '${password}', 'role-create', 'role-repeat', 'SQL_PASSWORD_DISCLOSED'),
+    'wrong-password-verifier': ('renewal-runtime.cjs', ".update('Server Key')", ".update('Wrong Key')", 'role-create', 'role-repeat', 'PASSWORD_VERIFIER_WRONG'),
+    'repeat-rotates-password': ('renewal-runtime.cjs', 'if (!exists.rows.length)', 'if (true)', 'role-repeat', 'role-create', 'ROLE_REPEAT_WRITES'),
+    'ignore-extra-membership': ('renewal-runtime.cjs', 'members.length !== 1', 'members.length < 1', 'role-extra-membership', 'role-repeat', 'ROLE_AUDIT_BYPASSED'),
+    'ignore-login': ('renewal-runtime.cjs', '!profile.rolcanlogin ||', '', 'role-no-login', 'role-repeat', 'ROLE_AUDIT_BYPASSED'),
+    'ignore-admin-option': ('renewal-runtime.cjs', 'members[0].admin_option ||', '', 'role-admin', 'role-repeat', 'ROLE_AUDIT_BYPASSED'),
+    'ignore-inherit-option': ('renewal-runtime.cjs', 'members[0].inherit_option ||', '', 'role-inherit', 'role-repeat', 'ROLE_AUDIT_BYPASSED'),
+    'ignore-set-option': ('renewal-runtime.cjs', '|| !members[0].set_option', '', 'role-no-set', 'role-repeat', 'ROLE_AUDIT_BYPASSED'),
+    'entry-no-renewal': ('renewal-runtime.cjs', 'SERVICE_RENEWAL_DATABASE_URL: secret.renewalUrl,', '', 'api-secret-boundary', 'role-repeat', 'RUNTIME_ENV_MISSING'),
+    'entry-wrong-command': ('renewal-runtime.cjs', '...argv.slice(1)', "'server/main.js'", 'api-secret-boundary', 'role-repeat', 'RUNTIME_COMMAND_CHANGED'),
+    'runtime-error-leak': ('renewal-runtime.cjs', "process.stdout.write('RENEWAL: ' + reason + '\\n');", "process.stdout.write('RENEWAL: ' + error.message + '\\n');", 'role-query-failure', 'role-repeat', 'RUNTIME_DIAGNOSTIC_DISCLOSED'),
+    'old-tick-accepted': ('reference.py', 'stamp >= since_ms', 'stamp >= 0', 'tick-old', 'tick-good', 'RC_OR_OUTPUT'),
+    'empty-tick-accepted': ('reference.py', "any(isinstance(row, dict) and row.get('serviceRole') == 'brokeros_agent_router' and\n                            row.get('scopeId') and row.get('untilAt') for row in renewed)", 'True', 'tick-other-role', 'tick-good', 'RC_OR_OUTPUT'),
+    'substring-tick': ('reference.py', "item.get('msg') == 'service lifecycle tick'", "'service lifecycle tick' in item.get('msg', '')", 'tick-substring', 'tick-good', 'RC_OR_OUTPUT'),
+    'bridge-not-wired': ('bridge_reference.py', "if not deploy.get('renewalSecretFile'):", 'if True:', 'bridge-enabled', 'bridge-disabled', 'BRIDGE_RENEWAL_MISSING'),
+    'agent-wrapper-lost': ('bridge_reference.py', "api['command'] = ['node', reference.MOUNT + '/runtime.cjs', 'api', '--', *api['command']]", 'pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_COMMAND_UNWRAPPED'),
+    'agent-no-renewal-prerequisite': ('bridge_reference.py', "if deploy.get('agentConfigFile') and not deploy.get('renewalSecretFile'):", 'if False:', 'bridge-agent-requires-secret', 'bridge-disabled', 'RENEWAL_PREREQUISITE_NOT_ENFORCED'),
+    'deploy-field-not-accepted': ('bridge_reference.py', "schema['properties']['renewalSecretFile'] = {'$ref': '#/$defs/path'}", 'pass', 'deploy-config-field', 'bridge-disabled', 'DEPLOY_RENEWAL_FIELD_MISSING'),
+}
+for flag in FLAGS:
+    STABS['ignore-' + flag] = ('renewal-runtime.cjs', 'profile.' + flag + ' ||', '',
+                              'role-' + flag, 'role-repeat', 'ROLE_AUDIT_BYPASSED')
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location('subject_' + uuid.uuid4().hex, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class World:
+    def __init__(self, folder):
+        self.folder = folder
+        self.marker = 'PRIVATE_' + uuid.uuid4().hex
+        self.name = 'renew_' + uuid.uuid4().hex[:12]
+        self.password = self.marker + "'!"
+        self.secret = {'renewalUrl': f'postgres://{self.name}:{quote(self.password, safe="")}@pg:5432/stand',
+                       'authorizerUrl': 'postgres://auth_' + uuid.uuid4().hex[:12] + ':' + self.marker + '@pg:5432/stand',
+                       'principalId': str(uuid.uuid4()), 'commandId': 'renew:261.' + uuid.uuid4().hex}
+        self.secret_path = folder / 'private secret.json'
+        self.secret_path.write_text(json.dumps(self.secret))
+        self.secret_path.chmod(0o600)
+        self.compose = folder / 'base.yml'
+        self.base = {'services': {'role-bootstrap': {'image': 'synthetic-back', 'environment': {
+            'MIGRATION_DATABASE_URL': 'postgres://fixture-admin:fixture-admin@pg/stand'}},
+            'api': {'command': ['node', 'server/main.js'], 'environment': {'PORT': '3000'}}}}
+        self.compose.write_text(yaml.safe_dump(self.base))
+        self.config = {'version': 1, 'candidateDir': str(folder / 'candidate with spaces'),
+                       'composeFile': str(self.compose), 'secretFile': str(self.secret_path)}
+        self.config_path = folder / 'input.json'
+
+    def write(self):
+        self.secret_path.write_text(json.dumps(self.secret))
+        self.config_path.write_text(json.dumps(self.config))
+
+
+def check_prepare(subject, name, w):
+    expected = (0, 'RENEWAL: PREPARED\n')
+    if name == 'public-secret':
+        w.secret_path.chmod(0o644)
+    if name in ('missing-secret', 'public-secret'):
+        expected = (2, 'RENEWAL: SECRET_FILE\n')
+    elif name in ('bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url', 'role-injection',
+                  'same-login', 'different-database', 'bad-principal', 'bad-command'):
+        expected = (1, 'RENEWAL: SECRET_FORMAT\n')
+    elif name.startswith('config-'):
+        expected = (1, 'RENEWAL: CONFIG_FORMAT\n')
+    elif name == 'compose-failure':
+        expected = (1, 'RENEWAL: COMPOSE_FORMAT\n')
+    if name == 'unknown-secret': w.secret['unknown'] = w.marker
+    if name == 'invalid-url': w.secret['renewalUrl'] = 'https://pg/stand'
+    if name == 'role-injection': w.secret['renewalUrl'] = 'postgres://renew%2E%2A:' + w.marker + '@pg/stand'
+    if name == 'same-login': w.secret['authorizerUrl'] = w.secret['renewalUrl']
+    if name == 'different-database': w.secret['authorizerUrl'] = w.secret['authorizerUrl'].replace('/stand', '/other')
+    if name == 'bad-principal': w.secret['principalId'] = 'not-a-uuid'
+    if name == 'bad-command': w.secret['commandId'] = 'bad\ncommand'
+    if name == 'config-unknown': w.config['unknown'] = w.marker
+    if name == 'config-newline': w.config['candidateDir'] += '\nextra'
+    if name == 'preserve-command':
+        w.base['services']['api']['command'] = ['node', '/stand/stand-entry.js']
+        w.compose.write_text(yaml.safe_dump(w.base))
+    w.write()
+    if name == 'missing-secret': w.secret_path.unlink()
+    if name == 'bad-json': w.secret_path.write_text('{')
+    if name == 'duplicate-secret':
+        w.secret_path.write_text('{"commandId":"ignored",' + json.dumps(w.secret)[1:])
+    if name == 'equivalent-json': w.secret_path.write_text(json.dumps(w.secret, indent=2, sort_keys=True) + '\n')
+    if name == 'compose-failure': w.compose.write_text('services: [')
+    base_bytes = w.compose.read_bytes()
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        rc = subject.main(['prepare', '--config', str(w.config_path)])
+    errors = []
+    if (rc, out.getvalue()) != expected or err.getvalue(): errors.append('RC_OR_OUTPUT')
+    if w.compose.read_bytes() != base_bytes: errors.append('BASE_CHANGED')
+    folder = Path(w.config['candidateDir'])
+    if expected[0]:
+        if folder.exists(): errors.append('EFFECT_BEFORE_VALIDATION')
+        return errors
+    overlay_file = folder / 'compose.renewal.yml'
+    if not overlay_file.exists(): return errors + ['OVERLAY_MISSING']
+    text = overlay_file.read_text()
+    overlay = yaml.safe_load(text)
+    api = overlay['services']['api']
+    boot = overlay['services']['renewal-bootstrap']
+    if any(value in text + out.getvalue() + err.getvalue() for value in (w.marker, w.secret['renewalUrl'])):
+        errors.append('SECRET_DISCLOSED')
+    if api.get('depends_on', {}).get('renewal-bootstrap') != {'condition': 'service_completed_successfully'}:
+        errors.append('BOOTSTRAP_NOT_BEFORE_API')
+    if boot.get('depends_on', {}).get('role-bootstrap') != {'condition': 'service_completed_successfully'}:
+        errors.append('MIGRATION_ORDER_LOST')
+    if api.get('command', [])[4:] != w.base['services']['api']['command']: errors.append('COMMAND_CHANGED')
+    if overlay.get('secrets', {}).get('stend-renewal', {}).get('file') != str(w.secret_path): errors.append('SECRET_MOUNT_MISSING')
+    for service in (api, boot):
+        if service.get('user') != f'{os.getuid()}:{os.getgid()}': errors.append('SECRET_UID_UNREADABLE')
+        if service.get('secrets') != [{'source': 'stend-renewal', 'target': 'stend-renewal.json'}]: errors.append('SECRET_MOUNT_MISSING')
+        if not all(m.get('read_only') for m in service.get('volumes', [])): errors.append('WRITABLE_RUNTIME')
+        if 'SERVICE_RENEWAL_DATABASE_URL' in service.get('environment', {}): errors.append('SECRET_DISCLOSED')
+    files = [overlay_file, folder / 'renewal-runtime.cjs']
+    if folder.stat().st_mode & 0o777 != 0o700 or any(p.stat().st_mode & 0o777 != 0o600 for p in files): errors.append('PRIVATE_MODES_LOST')
+    if name == 'repeat-files':
+        before = {p: (p.read_bytes(), p.stat().st_mtime_ns, p.stat().st_ino) for p in files}
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            subject.main(['prepare', '--config', str(w.config_path)])
+        if any(before[p] != (p.read_bytes(), p.stat().st_mtime_ns, p.stat().st_ino) for p in files): errors.append('REPEAT_CHANGED_FILES')
+    return sorted(set(errors))
+
+
+def check_runtime(runtime, name, w):
+    request = {'secret': w.secret, 'marker': w.marker, 'exists': name != 'role-create',
+               'operation': 'api' if name == 'api-secret-boundary' else 'bootstrap'}
+    reject = name not in ('role-create', 'role-repeat', 'api-secret-boundary')
+    if name == 'role-repeat': request['repeat'] = True
+    if name == 'role-extra-membership': request['members'] = [
+        {'rolname': 'brokeros_service_renewal', 'admin_option': False, 'inherit_option': False, 'set_option': True},
+        {'rolname': 'brokeros_authorizer', 'admin_option': False, 'inherit_option': False, 'set_option': True}]
+    if name == 'role-no-login': request['profile'] = {'rolcanlogin': False}
+    for flag in FLAGS:
+        if name == 'role-' + flag: request['profile'] = {flag: True}
+    for cell, option, value in (('role-admin', 'admin_option', True), ('role-inherit', 'inherit_option', True), ('role-no-set', 'set_option', False)):
+        if name == cell:
+            request['members'] = [{'rolname': 'brokeros_service_renewal', 'admin_option': False, 'inherit_option': False, 'set_option': True}]
+            request['members'][0][option] = value
+    if name == 'role-connect-failure': request['fault'] = 'connect'
+    if name == 'role-query-failure': request['fault'] = 'query'
+    result = subprocess.run(['node', str(HERE / 'runtime-world.cjs'), str(runtime)],
+                            input=json.dumps(request), capture_output=True, text=True, timeout=15)
+    if result.returncode or result.stderr: return ['RUNTIME_WORLD_FAILED']
+    actual = json.loads(result.stdout)
+    if 'infrastructure' in actual: return ['RUNTIME_WORLD_FAILED']
+    errors = []
+    if actual['rc'] != int(reject): errors.append('ROLE_AUDIT_BYPASSED' if reject else 'RUNTIME_RC')
+    if w.marker in actual['output']: errors.append('RUNTIME_DIAGNOSTIC_DISCLOSED')
+    permitted = ('RENEWAL: BOOTSTRAPPED\n', 'RENEWAL: BOOTSTRAPPED\nRENEWAL: BOOTSTRAPPED\n',
+                 'RENEWAL: ROLE_NOT_MINIMAL\n', 'RENEWAL: RUNTIME_FAILED\n', '')
+    if actual['output'] not in permitted: errors.append('RUNTIME_DIAGNOSTIC_DISCLOSED')
+    queries = [event for event in actual['events'] if event['type'] == 'query']
+    if name == 'role-create':
+        create = [event['sql'] for event in queries if event['sql'].startswith('CREATE ROLE')]
+        prefix = f'CREATE ROLE "{w.name}" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT PASSWORD '
+        match = re.fullmatch(re.escape(prefix) + r"'SCRAM-SHA-256\$4096:([A-Za-z0-9+/=]+)\$([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+)'", create[0]) if len(create) == 1 else None
+        if not match:
+            errors.append('CREATE_NOT_MINIMAL')
+        else:
+            salt, stored, server = map(base64.b64decode, match.groups())
+            salted = hashlib.pbkdf2_hmac('sha256', w.password.encode(), salt, 4096)
+            client = hmac.digest(salted, b'Client Key', 'sha256')
+            if hashlib.sha256(client).digest() != stored or hmac.digest(salted, b'Server Key', 'sha256') != server:
+                errors.append('PASSWORD_VERIFIER_WRONG')
+        if any(w.marker in event['sql'] for event in queries):
+            errors.append('SQL_PASSWORD_DISCLOSED')
+        grant = [event['sql'] for event in queries if event['sql'].startswith('GRANT ')]
+        if grant != [f'GRANT brokeros_service_renewal TO "{w.name}" WITH ADMIN FALSE, INHERIT FALSE, SET TRUE']: errors.append('GRANT_NOT_MINIMAL')
+    if name == 'role-repeat' and actual['writes'] != 0: errors.append('ROLE_REPEAT_WRITES')
+    if name == 'api-secret-boundary':
+        events = [event for event in actual['events'] if event['type'] == 'execve']
+        if len(events) != 1: return ['RUNTIME_NOT_EXECUTED']
+        event = events[0]
+        for key, source in (('SERVICE_RENEWAL_DATABASE_URL', 'renewalUrl'), ('SERVICE_AUTHORIZER_DATABASE_URL', 'authorizerUrl'),
+                            ('SERVICE_LIFECYCLE_PRINCIPAL_ID', 'principalId'), ('SERVICE_LIFECYCLE_COMMAND_ID', 'commandId')):
+            if event['env'].get(key) != w.secret[source]: errors.append('RUNTIME_ENV_MISSING')
+        if event['argv'] != ['/usr/local/bin/node', '/stand/stand-entry.js']: errors.append('RUNTIME_COMMAND_CHANGED')
+        if 'MIGRATION_DATABASE_URL' in event['env']: errors.append('MIGRATION_SECRET_IN_API')
+        if w.marker in json.dumps(event['argv']): errors.append('RUNTIME_ARGV_SECRET')
+    return sorted(set(errors))
+
+
+def check_log(subject, name, w):
+    good = {'msg': 'service lifecycle tick', 'time': 2000,
+            'renewed': [{'serviceRole': 'brokeros_agent_router', 'scopeId': str(uuid.uuid4()), 'untilAt': '2026-12-20T00:00:00.000Z'}]}
+    if name == 'tick-mixed': good['renewed'].append({'serviceRole': 'brokeros_run_maintenance', 'scopeId': str(uuid.uuid4()), 'untilAt': '2026-12-20T00:00:00.000Z'})
+    if name == 'tick-empty': good['renewed'] = []
+    if name == 'tick-old': good['time'] = 999
+    if name == 'tick-failed': good['msg'] = 'service lifecycle tick failed'
+    if name == 'tick-substring': good['msg'] = 'prefix service lifecycle tick suffix'
+    if name == 'tick-other-role': good['renewed'][0]['serviceRole'] = 'brokeros_run_maintenance'
+    if name == 'tick-numeric': good['renewed'] = 1
+    if name == 'tick-nonobject': good = ['service lifecycle tick', 1]
+    path = w.folder / 'api.log'
+    path.write_text('unstructured ignored\n' + json.dumps(good) + '\n')
+    expected = (0, 'RENEWAL: OBSERVED\n') if name in ('tick-good', 'tick-mixed') else (1, 'RENEWAL: TICK_NOT_OBSERVED\n')
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        rc = subject.main(['observe', '--log-file', str(path), '--since-ms', '1000'])
+    return [] if (rc, out.getvalue()) == expected and not err.getvalue() else ['RC_OR_OUTPUT']
+
+
+def check_bridge(repo, model, name, w, model_dir):
+    adapter = load(repo / ADAPTER)
+    if name == 'bridge-agent-command':
+        agent = load(repo / AGENT)
+        folder = Path(w.config['candidateDir'])
+        folder.mkdir()
+        (folder / 'compose.renewal.yml').write_text('services: {}\n')
+        (folder / 'renewal-runtime.cjs').write_text('// model\n')
+        config = {'host': {'image': 'synthetic', 'command': ['node', 'agent.js'],
+                  'healthCommand': ['true'], 'bootstrapCommand': ['true']},
+                  'llmEnvFile': '/synthetic/llm', 'profileFile': '/synthetic/profile',
+                  'migrationEnvFile': '/synthetic/migration', 'composeFile': str(w.compose)}
+        api = agent.overlay_document(config, folder, {}, None)['services']['api']
+        if model: api = load(model_dir / 'bridge_reference.py').agent_api(api)
+        return [] if api.get('command') == ['node', '/run/stend-renewal/runtime.cjs', 'api', '--',
+                     'node', '/stand/stand-entry.js'] else ['AGENT_COMMAND_UNWRAPPED']
+    mail = w.folder / 'mail.env'
+    email = {'AUTH_EMAIL_CHANNEL': 'provider', 'BREVO_API_KEY': w.marker,
+             'BREVO_SENDER_EMAIL': 'fixture@example.test', 'BREVO_SENDER_NAME': 'Fixture', 'BREVO_REPLY_TO': 'fixture@example.test'}
+    mail.write_text(''.join(k + '=' + v + '\n' for k, v in email.items()))
+    mail.chmod(0o600)
+    deploy = {'project': 'stend-fixture', 'buildDir': str(w.folder / 'build'), 'image': 'synthetic',
+              'backCheckout': str(w.folder / 'back'), 'pgUser': 'stand', 'pgDb': 'stand', 'pgPassword': 'fixture',
+              'apiRoleName': 'narrow_api', 'apiRolePassword': 'fixture-api', 'emailEnvFile': str(mail),
+              'apiEnv': {'ALLOWED_ORIGINS': 'http://127.0.0.1:18084'}, 'upstreamFile': str(w.folder / 'upstream')}
+    if name != 'bridge-disabled': deploy['renewalSecretFile'] = str(w.secret_path)
+    refused = name in ('bridge-missing-secret', 'bridge-agent-requires-secret')
+    if name == 'bridge-missing-secret':
+        w.secret_path.unlink()
+    if name == 'bridge-agent-requires-secret':
+        deploy.pop('renewalSecretFile')
+        deploy['agentConfigFile'] = str(w.folder / 'unread-agent-profile.json')
+    target = {'back': 'a' * 40, 'mob': 'b' * 40}
+    seen, errors = [], []
+    def process(argv, **kwargs):
+        argv = list(map(str, argv))
+        seen.append(argv)
+        if 'up' in argv:
+            paths = [Path(argv[i + 1]) for i, word in enumerate(argv) if word in ('--file', '-f')]
+            plans = [yaml.safe_load(p.read_text()) for p in paths]
+            wired = any('renewal-bootstrap' in plan.get('services', {}) for plan in plans)
+            if (name == 'bridge-enabled') != wired: errors.append('BRIDGE_RENEWAL_MISSING')
+        return subprocess.CompletedProcess(argv, 0, json.dumps({'services': {'api': {'environment': email}}}), '')
+    out, err = io.StringIO(), io.StringIO()
+    caught = None
+    with patch.object(subprocess, 'run', process), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        try:
+            if model:
+                bridge = load(model_dir / 'bridge_reference.py')
+                bridge.reference = load(model_dir / 'reference.py')
+                bridge.stage(adapter, deploy, target, 'synthetic')
+            else: adapter.stage(deploy, target, 'synthetic')
+        except Exception as error:
+            caught = error
+    if refused:
+        if not isinstance(caught, adapter.NeedsEnv) or any('up' in argv for argv in seen):
+            errors.append('RENEWAL_PREREQUISITE_NOT_ENFORCED')
+    elif caught or not any('up' in argv for argv in seen):
+        errors.append('BRIDGE_NO_UP')
+    if w.marker in out.getvalue() + err.getvalue(): errors.append('BRIDGE_DIAGNOSTIC_DISCLOSED')
+    return sorted(set(errors))
+
+
+def run_cell(repo, model_dir, name):
+    with tempfile.TemporaryDirectory(prefix='renewal-261-', dir=HERE) as tmp:
+        w = World(Path(tmp))
+        model = model_dir is not None
+        path = model_dir / 'reference.py' if model else repo / SUBJECT
+        runtime = model_dir / 'renewal-runtime.cjs' if model else repo / RUNTIME
+        if name == 'deploy-config-field':
+            schema = json.loads((repo / 'ops/server/stend/adapter/deploy.schema.json').read_text())
+            if model:
+                schema = load(model_dir / 'bridge_reference.py').deploy_schema(schema)
+            document = json.loads((repo / 'ops/server/stend/config/deploy.json.example').read_text())
+            document['renewalSecretFile'] = str(w.secret_path)
+            return [] if jsonschema.Draft202012Validator(schema).is_valid(document) else ['DEPLOY_RENEWAL_FIELD_MISSING']
+        if name.startswith('bridge-'):
+            return check_bridge(repo, model, name, w, model_dir)
+        if name == 'schema-canon':
+            path = model_dir / 'renewal.schema.json' if model else repo / 'ops/server/stend/agent/renewal.schema.json'
+            if not path.exists(): return ['SUBJECT_MISSING']
+            return [] if path.read_bytes() == (HERE / 'renewal.schema.json').read_bytes() else ['SCHEMA_DRIFT']
+        if name in ROLE:
+            if not runtime.exists(): return ['SUBJECT_MISSING']
+            return check_runtime(runtime, name, w)
+        if not path.exists(): return ['SUBJECT_MISSING']
+        subject = load(path)
+        if name in PREPARE: return check_prepare(subject, name, w)
+        return check_log(subject, name, w)
+
+
+def cells(repo, model_dir, names):
+    failures = 0
+    for name in names:
+        try: errors = run_cell(repo, model_dir, name)
+        except Exception as error: errors = ['CHECKER_EXCEPTION:' + type(error).__name__]
+        print('CELL', name, 'RED ' + ','.join(errors) if errors else 'GREEN')
+        failures += bool(errors)
+    print('CELLS', len(names), 'FAILURES', failures)
+    return int(bool(failures))
+
+
+def stabs(repo):
+    if cells(repo, HERE, CASES): return 1
+    survivors = 0
+    for key, (source, old, new, cell, neighbour, reason) in STABS.items():
+        with tempfile.TemporaryDirectory(prefix='renewal-mutant-261-', dir=HERE) as tmp:
+            folder = Path(tmp)
+            for filename in ('reference.py', 'bridge_reference.py', 'renewal-runtime.cjs', 'renewal.schema.json'):
+                shutil.copyfile(HERE / filename, folder / filename)
+            path = folder / source
+            text = path.read_text()
+            if text.count(old) != 1:
+                print('STAB', key, 'ANCHOR_NOT_UNIQUE', text.count(old))
+                return 2
+            path.write_text(text.replace(old, new))
+            errors = run_cell(repo, folder, cell)
+            neighbor_errors = run_cell(repo, folder, neighbour)
+            caught = reason in errors and not any(e.startswith('CHECKER_') for e in errors)
+            print('STAB', key, 'CELL', cell, 'NAMED_RED', caught, 'HONEST_NEIGHBOR', not neighbor_errors)
+            survivors += not caught or bool(neighbor_errors)
+    print('STABS', len(STABS), 'ZHIVYH', survivors)
+    return int(bool(survivors))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--repo', type=Path, default=ROOT)
+    p.add_argument('--model', action='store_true')
+    p.add_argument('--stabs', action='store_true')
+    p.add_argument('--catalog', action='store_true')
+    p.add_argument('--sintaksis', action='store_true')
+    p.add_argument('--case', choices=CASES)
+    a = p.parse_args()
+    if a.catalog:
+        for name in CASES: print('CASE', name)
+        for name, row in STABS.items(): print('STAB', name, 'CELL', row[3], 'NEIGHBOR', row[4], 'REASON', row[5])
+        print('CELLS', len(CASES), 'STABS', len(STABS))
+        return 0
+    if a.sintaksis:
+        jsonschema.Draft202012Validator.check_schema(json.loads((HERE / 'renewal.schema.json').read_text()))
+        for path in HERE.glob('*.py'): ast.parse(path.read_text())
+        for path in HERE.glob('*.cjs'):
+            subprocess.run(['node', '--check', str(path)], check=True)
+        for path in HERE.glob('*.sh'):
+            subprocess.run(['bash', str(ROOT / 'scripts/validate_std.sh'), 'bash', str(path)],
+                           check=True, env=dict(os.environ, SHELLCHECK_OPTS='-x'))
+        return 0
+    if a.stabs: return stabs(a.repo.resolve())
+    return cells(a.repo.resolve(), HERE if a.model else None, (a.case,) if a.case else CASES)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

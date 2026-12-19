@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "path": {"type": "string", "pattern": "^/[^\\r\\n\\u0000]+$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n\\u0000]+$"},
+    "secret": {
+      "type": "object", "additionalProperties": false,
+      "required": ["renewalUrl", "authorizerUrl", "principalId", "commandId"],
+      "properties": {
+        "renewalUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+$"},
+        "authorizerUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+$"},
+        "principalId": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"},
+        "commandId": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"}
+      }
+    }
+  },
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "candidateDir", "composeFile", "secretFile"],
+  "properties": {
+    "version": {"const": 1},
+    "candidateDir": {"$ref": "#/$defs/path"},
+    "composeFile": {"$ref": "#/$defs/path"},
+    "secretFile": {"$ref": "#/$defs/path"}
+  }
+}

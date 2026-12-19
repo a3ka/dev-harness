@@ -1,0 +1,359 @@
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --catalog
+STDOUT
+CASE prepare
+CASE equivalent-json
+CASE repeat-files
+CASE preserve-command
+CASE missing-secret
+CASE public-secret
+CASE bad-json
+CASE duplicate-secret
+CASE unknown-secret
+CASE invalid-url
+CASE role-injection
+CASE same-login
+CASE different-database
+CASE bad-principal
+CASE bad-command
+CASE config-unknown
+CASE config-newline
+CASE compose-failure
+CASE role-create
+CASE role-repeat
+CASE role-extra-membership
+CASE role-no-login
+CASE role-rolsuper
+CASE role-rolcreatedb
+CASE role-rolcreaterole
+CASE role-rolreplication
+CASE role-rolbypassrls
+CASE role-rolinherit
+CASE role-admin
+CASE role-inherit
+CASE role-no-set
+CASE role-connect-failure
+CASE role-query-failure
+CASE api-secret-boundary
+CASE tick-good
+CASE tick-mixed
+CASE tick-empty
+CASE tick-old
+CASE tick-failed
+CASE tick-substring
+CASE tick-other-role
+CASE tick-numeric
+CASE tick-nonobject
+CASE bridge-enabled
+CASE bridge-disabled
+CASE bridge-agent-command
+CASE bridge-missing-secret
+CASE bridge-agent-requires-secret
+CASE deploy-config-field
+CASE schema-canon
+STAB missing-secret-wrong-reason CELL missing-secret NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB public-secret-accepted CELL public-secret NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB secret-not-validated CELL unknown-secret NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB secret-in-compose CELL prepare NEIGHBOR tick-good REASON SECRET_DISCLOSED
+STAB no-bootstrap-dependency CELL prepare NEIGHBOR tick-good REASON BOOTSTRAP_NOT_BEFORE_API
+STAB ignore-original-command CELL preserve-command NEIGHBOR prepare REASON COMMAND_CHANGED
+STAB rewrite-on-repeat CELL repeat-files NEIGHBOR prepare REASON REPEAT_CHANGED_FILES
+STAB root-api CELL prepare NEIGHBOR tick-good REASON SECRET_UID_UNREADABLE
+STAB role-superuser CELL role-create NEIGHBOR role-repeat REASON CREATE_NOT_MINIMAL
+STAB role-extra-grant CELL role-create NEIGHBOR role-repeat REASON GRANT_NOT_MINIMAL
+STAB plaintext-sql-password CELL role-create NEIGHBOR role-repeat REASON SQL_PASSWORD_DISCLOSED
+STAB wrong-password-verifier CELL role-create NEIGHBOR role-repeat REASON PASSWORD_VERIFIER_WRONG
+STAB repeat-rotates-password CELL role-repeat NEIGHBOR role-create REASON ROLE_REPEAT_WRITES
+STAB ignore-extra-membership CELL role-extra-membership NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-login CELL role-no-login NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-admin-option CELL role-admin NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-inherit-option CELL role-inherit NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-set-option CELL role-no-set NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB entry-no-renewal CELL api-secret-boundary NEIGHBOR role-repeat REASON RUNTIME_ENV_MISSING
+STAB entry-wrong-command CELL api-secret-boundary NEIGHBOR role-repeat REASON RUNTIME_COMMAND_CHANGED
+STAB runtime-error-leak CELL role-query-failure NEIGHBOR role-repeat REASON RUNTIME_DIAGNOSTIC_DISCLOSED
+STAB old-tick-accepted CELL tick-old NEIGHBOR tick-good REASON RC_OR_OUTPUT
+STAB empty-tick-accepted CELL tick-other-role NEIGHBOR tick-good REASON RC_OR_OUTPUT
+STAB substring-tick CELL tick-substring NEIGHBOR tick-good REASON RC_OR_OUTPUT
+STAB bridge-not-wired CELL bridge-enabled NEIGHBOR bridge-disabled REASON BRIDGE_RENEWAL_MISSING
+STAB agent-wrapper-lost CELL bridge-agent-command NEIGHBOR bridge-disabled REASON AGENT_COMMAND_UNWRAPPED
+STAB agent-no-renewal-prerequisite CELL bridge-agent-requires-secret NEIGHBOR bridge-disabled REASON RENEWAL_PREREQUISITE_NOT_ENFORCED
+STAB deploy-field-not-accepted CELL deploy-config-field NEIGHBOR bridge-disabled REASON DEPLOY_RENEWAL_FIELD_MISSING
+STAB ignore-rolsuper CELL role-rolsuper NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-rolcreatedb CELL role-rolcreatedb NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-rolcreaterole CELL role-rolcreaterole NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-rolreplication CELL role-rolreplication NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-rolbypassrls CELL role-rolbypassrls NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+STAB ignore-rolinherit CELL role-rolinherit NEIGHBOR role-repeat REASON ROLE_AUDIT_BYPASSED
+CELLS 50 STABS 34
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --model
+STDOUT
+CELL prepare GREEN
+CELL equivalent-json GREEN
+CELL repeat-files GREEN
+CELL preserve-command GREEN
+CELL missing-secret GREEN
+CELL public-secret GREEN
+CELL bad-json GREEN
+CELL duplicate-secret GREEN
+CELL unknown-secret GREEN
+CELL invalid-url GREEN
+CELL role-injection GREEN
+CELL same-login GREEN
+CELL different-database GREEN
+CELL bad-principal GREEN
+CELL bad-command GREEN
+CELL config-unknown GREEN
+CELL config-newline GREEN
+CELL compose-failure GREEN
+CELL role-create GREEN
+CELL role-repeat GREEN
+CELL role-extra-membership GREEN
+CELL role-no-login GREEN
+CELL role-rolsuper GREEN
+CELL role-rolcreatedb GREEN
+CELL role-rolcreaterole GREEN
+CELL role-rolreplication GREEN
+CELL role-rolbypassrls GREEN
+CELL role-rolinherit GREEN
+CELL role-admin GREEN
+CELL role-inherit GREEN
+CELL role-no-set GREEN
+CELL role-connect-failure GREEN
+CELL role-query-failure GREEN
+CELL api-secret-boundary GREEN
+CELL tick-good GREEN
+CELL tick-mixed GREEN
+CELL tick-empty GREEN
+CELL tick-old GREEN
+CELL tick-failed GREEN
+CELL tick-substring GREEN
+CELL tick-other-role GREEN
+CELL tick-numeric GREEN
+CELL tick-nonobject GREEN
+CELL bridge-enabled GREEN
+CELL bridge-disabled GREEN
+CELL bridge-agent-command GREEN
+CELL bridge-missing-secret GREEN
+CELL bridge-agent-requires-secret GREEN
+CELL deploy-config-field GREEN
+CELL schema-canon GREEN
+CELLS 50 FAILURES 0
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --stabs
+STDOUT
+CELL prepare GREEN
+CELL equivalent-json GREEN
+CELL repeat-files GREEN
+CELL preserve-command GREEN
+CELL missing-secret GREEN
+CELL public-secret GREEN
+CELL bad-json GREEN
+CELL duplicate-secret GREEN
+CELL unknown-secret GREEN
+CELL invalid-url GREEN
+CELL role-injection GREEN
+CELL same-login GREEN
+CELL different-database GREEN
+CELL bad-principal GREEN
+CELL bad-command GREEN
+CELL config-unknown GREEN
+CELL config-newline GREEN
+CELL compose-failure GREEN
+CELL role-create GREEN
+CELL role-repeat GREEN
+CELL role-extra-membership GREEN
+CELL role-no-login GREEN
+CELL role-rolsuper GREEN
+CELL role-rolcreatedb GREEN
+CELL role-rolcreaterole GREEN
+CELL role-rolreplication GREEN
+CELL role-rolbypassrls GREEN
+CELL role-rolinherit GREEN
+CELL role-admin GREEN
+CELL role-inherit GREEN
+CELL role-no-set GREEN
+CELL role-connect-failure GREEN
+CELL role-query-failure GREEN
+CELL api-secret-boundary GREEN
+CELL tick-good GREEN
+CELL tick-mixed GREEN
+CELL tick-empty GREEN
+CELL tick-old GREEN
+CELL tick-failed GREEN
+CELL tick-substring GREEN
+CELL tick-other-role GREEN
+CELL tick-numeric GREEN
+CELL tick-nonobject GREEN
+CELL bridge-enabled GREEN
+CELL bridge-disabled GREEN
+CELL bridge-agent-command GREEN
+CELL bridge-missing-secret GREEN
+CELL bridge-agent-requires-secret GREEN
+CELL deploy-config-field GREEN
+CELL schema-canon GREEN
+CELLS 50 FAILURES 0
+STAB missing-secret-wrong-reason CELL missing-secret NAMED_RED True HONEST_NEIGHBOR True
+STAB public-secret-accepted CELL public-secret NAMED_RED True HONEST_NEIGHBOR True
+STAB secret-not-validated CELL unknown-secret NAMED_RED True HONEST_NEIGHBOR True
+STAB secret-in-compose CELL prepare NAMED_RED True HONEST_NEIGHBOR True
+STAB no-bootstrap-dependency CELL prepare NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-original-command CELL preserve-command NAMED_RED True HONEST_NEIGHBOR True
+STAB rewrite-on-repeat CELL repeat-files NAMED_RED True HONEST_NEIGHBOR True
+STAB root-api CELL prepare NAMED_RED True HONEST_NEIGHBOR True
+STAB role-superuser CELL role-create NAMED_RED True HONEST_NEIGHBOR True
+STAB role-extra-grant CELL role-create NAMED_RED True HONEST_NEIGHBOR True
+STAB plaintext-sql-password CELL role-create NAMED_RED True HONEST_NEIGHBOR True
+STAB wrong-password-verifier CELL role-create NAMED_RED True HONEST_NEIGHBOR True
+STAB repeat-rotates-password CELL role-repeat NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-extra-membership CELL role-extra-membership NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-login CELL role-no-login NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-admin-option CELL role-admin NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-inherit-option CELL role-inherit NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-set-option CELL role-no-set NAMED_RED True HONEST_NEIGHBOR True
+STAB entry-no-renewal CELL api-secret-boundary NAMED_RED True HONEST_NEIGHBOR True
+STAB entry-wrong-command CELL api-secret-boundary NAMED_RED True HONEST_NEIGHBOR True
+STAB runtime-error-leak CELL role-query-failure NAMED_RED True HONEST_NEIGHBOR True
+STAB old-tick-accepted CELL tick-old NAMED_RED True HONEST_NEIGHBOR True
+STAB empty-tick-accepted CELL tick-other-role NAMED_RED True HONEST_NEIGHBOR True
+STAB substring-tick CELL tick-substring NAMED_RED True HONEST_NEIGHBOR True
+STAB bridge-not-wired CELL bridge-enabled NAMED_RED True HONEST_NEIGHBOR True
+STAB agent-wrapper-lost CELL bridge-agent-command NAMED_RED True HONEST_NEIGHBOR True
+STAB agent-no-renewal-prerequisite CELL bridge-agent-requires-secret NAMED_RED True HONEST_NEIGHBOR True
+STAB deploy-field-not-accepted CELL deploy-config-field NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolsuper CELL role-rolsuper NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolcreatedb CELL role-rolcreatedb NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolcreaterole CELL role-rolcreaterole NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolreplication CELL role-rolreplication NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolbypassrls CELL role-rolbypassrls NAMED_RED True HONEST_NEIGHBOR True
+STAB ignore-rolinherit CELL role-rolinherit NAMED_RED True HONEST_NEIGHBOR True
+STABS 34 ZHIVYH 0
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo .
+STDOUT
+CELL prepare RED SUBJECT_MISSING
+CELL equivalent-json RED SUBJECT_MISSING
+CELL repeat-files RED SUBJECT_MISSING
+CELL preserve-command RED SUBJECT_MISSING
+CELL missing-secret RED SUBJECT_MISSING
+CELL public-secret RED SUBJECT_MISSING
+CELL bad-json RED SUBJECT_MISSING
+CELL duplicate-secret RED SUBJECT_MISSING
+CELL unknown-secret RED SUBJECT_MISSING
+CELL invalid-url RED SUBJECT_MISSING
+CELL role-injection RED SUBJECT_MISSING
+CELL same-login RED SUBJECT_MISSING
+CELL different-database RED SUBJECT_MISSING
+CELL bad-principal RED SUBJECT_MISSING
+CELL bad-command RED SUBJECT_MISSING
+CELL config-unknown RED SUBJECT_MISSING
+CELL config-newline RED SUBJECT_MISSING
+CELL compose-failure RED SUBJECT_MISSING
+CELL role-create RED SUBJECT_MISSING
+CELL role-repeat RED SUBJECT_MISSING
+CELL role-extra-membership RED SUBJECT_MISSING
+CELL role-no-login RED SUBJECT_MISSING
+CELL role-rolsuper RED SUBJECT_MISSING
+CELL role-rolcreatedb RED SUBJECT_MISSING
+CELL role-rolcreaterole RED SUBJECT_MISSING
+CELL role-rolreplication RED SUBJECT_MISSING
+CELL role-rolbypassrls RED SUBJECT_MISSING
+CELL role-rolinherit RED SUBJECT_MISSING
+CELL role-admin RED SUBJECT_MISSING
+CELL role-inherit RED SUBJECT_MISSING
+CELL role-no-set RED SUBJECT_MISSING
+CELL role-connect-failure RED SUBJECT_MISSING
+CELL role-query-failure RED SUBJECT_MISSING
+CELL api-secret-boundary RED SUBJECT_MISSING
+CELL tick-good RED SUBJECT_MISSING
+CELL tick-mixed RED SUBJECT_MISSING
+CELL tick-empty RED SUBJECT_MISSING
+CELL tick-old RED SUBJECT_MISSING
+CELL tick-failed RED SUBJECT_MISSING
+CELL tick-substring RED SUBJECT_MISSING
+CELL tick-other-role RED SUBJECT_MISSING
+CELL tick-numeric RED SUBJECT_MISSING
+CELL tick-nonobject RED SUBJECT_MISSING
+CELL bridge-enabled RED BRIDGE_RENEWAL_MISSING
+CELL bridge-disabled GREEN
+CELL bridge-agent-command RED AGENT_COMMAND_UNWRAPPED
+CELL bridge-missing-secret RED RENEWAL_PREREQUISITE_NOT_ENFORCED
+CELL bridge-agent-requires-secret RED RENEWAL_PREREQUISITE_NOT_ENFORCED
+CELL deploy-config-field RED DEPLOY_RENEWAL_FIELD_MISSING
+CELL schema-canon RED SUBJECT_MISSING
+CELLS 50 FAILURES 49
+
+STDERR
+
+RC 1 EXPECTED 1
+
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --sintaksis
+STDOUT
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m/fixtures/workshop_project/stend_renewal_261/parsing_hygiene.sh
+STDOUT
+CELL config-newline GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend-renewal-261: класс delimiter-collision      — закрыт (rc 0)
+CELL role-injection GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend-renewal-261: класс regex-injection          — закрыт (rc 0)
+CELL unknown-secret GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend-renewal-261: класс silent-drop              — закрыт (rc 0)
+CELL prepare GREEN
+CELLS 1 FAILURES 0
+БАТАРЕЯ stend-renewal-261: класс self-application-green   — закрыт (rc 0)
+БАТАРЕЯ stend-renewal-261: итог 4/4 классов закрыто
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m contracts/261-stend-prodlenie-dopuskov.md
+STDOUT
+
+STDERR
+модель угроз: секция валидна (ЗАЩИЩАЕТ 4 буллет(ов), НЕ ЗАЩИЩАЕТ 5 буллет(ов))
+
+RC 0 EXPECTED 0
+
+COMMAND bash scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m contracts/261-stend-prodlenie-dopuskov.md
+STDOUT
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash scripts/check_provodka.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m contracts/261-stend-prodlenie-dopuskov.md
+STDOUT
+
+STDERR
+
+RC 0 EXPECTED 0
+
+COMMAND bash scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m contracts/261-stend-prodlenie-dopuskov.md
+STDOUT
+OK
+
+STDERR
+
+RC 0 EXPECTED 0
+
+AUTHOR_CHECK_FAILURES 0
