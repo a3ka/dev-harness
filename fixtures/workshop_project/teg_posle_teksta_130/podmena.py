@@ -7,7 +7,8 @@
                                            Дерево, где проводка 130 УЖЕ вставлена (реализация И-1),
                                            повторно её не вставляет — сверяет якорями IMPL_* (R130-A1)
   podmena.py stub <id> <каталог scripts>  поверх модели — одна обманная подмена
-  podmena.py list                          «<id>\t<клетка>\t<дефект>» по строке на стаб
+  podmena.py list                          «<id>\t<клетка>\t<дефект>\t<честный сосед>»;
+                                           последнее поле пусто для прежних стабов
 
 Каждый якорь обязан встречаться в своём файле РОВНО один раз, иначе rc 2 (подмена не
 состоялась — стаб был бы пойман пустым местом). Привязка стаба к клетке — поле cell ниже
@@ -67,6 +68,17 @@ WL_OTKAZ = (
 G = 'gitw_teg_130.sh'
 GW = 'gitw'
 PF = 'gitw_preflight_071.sh'
+
+DRAFT_FILTER = (
+    '    if [[ "$draft_path" =~ ^${dir}/${nnn}-v([0-9]+)-draft\\.md$ ]] \\\n'
+    '      && [[ "${BASH_REMATCH[1]}" =~ ^0*([2-9]|[1-9][0-9]+)$ ]]; then continue; fi\n')
+
+PROJECT_FALLBACK = (
+    '  if [ "${#names[@]}" -eq 0 ]; then\n'
+    '    mapfile -d \'\' -t names < <(git ls-tree -z --name-only "$commit" -- ".harness/$dir/" 2>/dev/null)\n'
+    '    [ "${#names[@]}" -gt 0 ] && { pre=".harness/"; pre_re=\'\\.harness/\'; }\n'
+    '  fi\n')
+
 
 # id, клетка, файл, якорь, замена, дефект
 STUBS = [
@@ -186,7 +198,110 @@ STUBS = [
      WL_REPLACE.replace('-q|--quiet', '--quiet')
      + WL_PASS.replace('|-6|--ipv6)', '|-6|--ipv6|-q)'),
      '-q в PASS вместо REPLACE: -q глушит porcelain пробы, ложный отказ «состав обмена не читается» на легитимном тихом допуске'),
+    ('s33-draft-schitaetsya', 'c49-kontrakt-i-draft', G,
+     DRAFT_FILTER, '',
+     'старый счётчик считает точный draft вторым контрактом'),
+    ('s34-pervyj-kontrakt', 'c50-dva-kontrakta', G,
+     '  if [ "$n" -ne 1 ]; then\n', '  if [ "$n" -eq 0 ]; then\n',
+     'два настоящих контракта допускаются как один'),
+    ('s35-pustota-dopustima', 'c51-tolko-draft', G,
+     '  if [ "$n" -ne 1 ]; then\n', '  if [ "$n" -eq 0 ]; then return 0; fi\n  if [ "$n" -ne 1 ]; then\n',
+     'после исключения draft ноль контрактов допускается'),
+    ('s36-draft-bez-registra', 'c53-draft-registr', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-[dD][rR][aA][fF][tT]\\.md$ ]]; then continue; fi\n',
+     'исключение нечувствительно к регистру draft'),
+    ('s37-draft-bez-versii', 'c54-draft-bez-versii', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]*-draft\\.md$ ]]; then continue; fi\n',
+     'исключение разрешает пустой номер версии'),
+    ('s38-draft-suffiks', 'c55-draftx', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft.*\\.md$ ]]; then continue; fi\n',
+     'исключение разрешает лишние символы после draft'),
+    ('s39-bak-schitaetsya', 'c52-draft-bak', G,
+     '    [ -n "$p" ] || continue\n',
+     '    [ -n "$p" ] || continue\n    if [[ "$p" = "$dir/$nnn-v2-draft.md.bak" ]]; then n=$((n + 1)); fi\n',
+     'расширение .md.bak ошибочно входит в исходное множество .md'),
+    ('s40-chuzhoj-schitaetsya', 'c56-chuzhoj-draft', G,
+     '    [ -n "$p" ] || continue\n',
+     '    [ -n "$p" ] || continue\n    if [[ "$p" =~ ^${dir}/[0-9]{3}-v2-draft\\.md$ && "$p" != "$dir/$nnn-v2-draft.md" ]]; then n=$((n + 1)); fi\n',
+     'файл чужого номера ошибочно входит в множество текущего номера'),
+    ('s41-draft-v1', 'c57-draft-v1', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft\\.md$ ]]; then continue; fi\n',
+     'исключение не проверяет нижнюю границу версии'),
+    ('s42-draft-v0', 'c58-draft-v0', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v[0-9]+-draft\\.md$ ]]; then continue; fi\n',
+     'нулевая версия ошибочно освобождается'),
+    ('s43-tolko-v2', 'c59-draft-v12', G,
+     DRAFT_FILTER, '    if [[ "$p" = "$dir/$nnn-v2-draft.md" ]]; then continue; fi\n',
+     'исключение зашито только под v2'),
+    ('s44-veduschie-nuli', 'c60-draft-v02', G,
+     DRAFT_FILTER, '    if [[ "$p" =~ ^${dir}/${nnn}-v([2-9]|[1-9][0-9]+)-draft\\.md$ ]]; then continue; fi\n',
+     'десятичная версия с ведущим нулём ошибочно не исключается'),
+    ('s45-bez-proektnogo-fallback', 'c61-proekt-kontrakt-i-draft', G,
+     PROJECT_FALLBACK, '',
+     'мутация критика: удалён поиск проектной раскладки'),
+    ('s46-bez-prefiksa-verdikta', 'c61-proekt-kontrakt-i-draft', G,
+     '    vpath="${pre}verdicts/critic/${dir}-${nnn}-v${vk}.md"\n',
+     '    vpath="verdicts/critic/${dir}-${nnn}-v${vk}.md"\n',
+     'проектный вердикт ошибочно ищется в корне'),
+    ('s47-proektnyj-draft-schitaetsya', 'c61-proekt-kontrakt-i-draft', G,
+     DRAFT_FILTER, DRAFT_FILTER.replace('$draft_path', '$p'),
+     'точный draft исключён только в корневой раскладке'),
+    ('s48-fallback-posle-draft', 'c65-koren-draft-proekt-kontrakt', G,
+     PROJECT_FALLBACK,
+     PROJECT_FALLBACK.replace('[ "${#names[@]}" -eq 0 ]', '[ "${#names[@]}" -eq 0 ] || [[ "${names[0]}" = "$dir/$nnn-v2-draft.md" ]]'),
+     'удаление корневого draft ошибочно открывает проектный fallback'),
+    ('s49-proekt-vmesto-kornya', 'c64-koren-kontrakt-proekt-draft', G,
+     PROJECT_FALLBACK, PROJECT_FALLBACK.replace('[ "${#names[@]}" -eq 0 ]', 'true'),
+     'непустая корневая раскладка ошибочно заменяется проектной'),
+    ('s50-proekt-bez-blob', 'c66-proekt-staryj-blob', G,
+     'if ! [ "$blob_main" = "$blob_tag" ]; then',
+     'if [ -z "$pre" ] && ! [ "$blob_main" = "$blob_tag" ]; then',
+     'проектный текст сверяется без равенства blob'),
+    ('s51-proekt-bez-accept', 'c67-proekt-bez-verdikta', G,
+     '  vk=1\n', '  vk=1; [ -n "$pre" ] && vk=$((v + 1))\n',
+     'проектная раскладка обходит проверку accept'),
+    ('s52-ls-tree-bez-z', 'c68-dva-lf', G,
+     'git ls-tree -z --name-only "$commit" -- "$dir/"',
+     'git ls-tree --name-only "$commit" -- "$dir/"',
+     'корневой ls-tree цитирует имена вместо NUL-путей'),
+    ('s53-razbor-po-lf', 'c68-dva-lf', G,
+     "  while IFS= read -r -d '' p; do\n",
+     "  while IFS= read -r -d $'\\n' p; do\n",
+     'полные NUL-пути разбираются по LF'),
+    ('s54-ascii-only', 'c71-dva-kirillica', G,
+     '^${pre_re}${dir}/${nnn}-[^/]+\\.md$',
+     '^${pre_re}${dir}/${nnn}-[A-Za-z0-9._-]+\\.md$',
+     'настоящие контракты ограничены ASCII'),
+    ('s55-draft-do-normalizacii', 'c76-proekt-odin-unicode', G,
+     '    draft_path="${p#"$pre"}"\n', '    draft_path="$p"\n',
+     'draft проверяется до удаления выбранного проектного префикса'),
+    ('s56-draft-lf-suffiks', 'c77-draft-lf', G,
+     DRAFT_FILTER, DRAFT_FILTER.replace('-draft\\.md$', '-draft.*\\.md$'),
+     'LF после draft ошибочно допускается в исключении'),
+    ('s57-draft-unicode-suffiks', 'c78-draft-unicode', G,
+     DRAFT_FILTER, DRAFT_FILTER.replace('-draft\\.md$', '-draft[^/]*\\.md$'),
+     'не-ASCII суффикс после draft ошибочно исключается'),
+    ('s58-quoted-bez-blob', 'c82-odin-lf-staryj-blob', G,
+     'if ! [ "$blob_main" = "$blob_tag" ]; then',
+     'if false; then',
+     'сверка blob пропущена для единственного полного пути'),
+    ('s59-quoted-bez-accept', 'c83-odin-kavychka-bez-accept', G,
+     '  vk=1\n', '  vk=$((v + 1))\n',
+     'сверка accept пропущена после выбора цитируемого пути')
 ]
+
+# Честный сосед исполняется и на модели, и на той же мутации: поимка не
+# засчитывается, если стаб просто ломает любой вход.
+NEIGHBORS = {
+    's52-ls-tree-bez-z': 'c51-tolko-draft',
+    's53-razbor-po-lf': 'c51-tolko-draft',
+    's54-ascii-only': 'c50-dva-kontrakta',
+    's55-draft-do-normalizacii': 'c50-dva-kontrakta',
+    's56-draft-lf-suffiks': 'c49-kontrakt-i-draft',
+    's57-draft-unicode-suffiks': 'c49-kontrakt-i-draft',
+    's58-quoted-bez-blob': 'c79-odin-lf',
+    's59-quoted-bez-accept': 'c80-odin-kavychka',
+}
 
 
 def die(msg, rc=2):
@@ -230,9 +345,11 @@ def model(sd):
 
 
 def main(argv):
-    if len(argv) >= 1 and argv[0] == 'list':
+    if len(argv) >= 1 and argv[0] in ('list', 'catalog'):
+        if argv[0] == 'catalog':
+            print('STABS %d' % len(STUBS))
         for s in STUBS:
-            print('%s\t%s\t%s' % (s[0], s[1], s[5]))
+            print('%s\t%s\t%s\t%s' % (s[0], s[1], s[5], NEIGHBORS.get(s[0], '')))
         return 0
     if len(argv) == 2 and argv[0] == 'model':
         model(argv[1])
