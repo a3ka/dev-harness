@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Исполнимая приёмка регрессии полных Git-путей до исправления production.
-# --batteries: честная модель, мутации, каталог, сохранение v1, красный production.
+# Исполнимая приёмка регрессии полных Git-путей после исправления production.
+# --batteries: честная модель, мутации, каталог, сохранение v1, зелёный production.
 # --sdacha: самостоятельный прогон штатного листа с тем же окружением.
 # --gates: независимые штатные двери формы; --syntax: стандартные валидаторы.
 set -uo pipefail
@@ -35,9 +35,10 @@ case "${1:-}" in
     run 0 bash "$B" --stabs --seed 42
     run 0 bash "$B" --repo . --legacy --seed 7
     run 0 bash "$B" --stabs --legacy --seed 7
-    # До исправления ls-tree/NUL production красен; после implementer architect
-    # последним коммитом переводит эту команду и строку листа на rc 0.
-    run 1 bash "$B" --repo . --seed 7
+    # После исправления ls-tree/NUL production обязан сойтись: 83/83.
+    # Отрицательный контроль — исторический клон dbf7350cc (см. SDACHA.md),
+    # не ожидание красного на текущем production.
+    run 0 bash "$B" --repo . --seed 7
     run 2 bash "$B" --cell net-takoj ;;
   --gates)
     run 0 bash scripts/check_ceilings.sh .
