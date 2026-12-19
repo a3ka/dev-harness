@@ -25,12 +25,12 @@
 - К-06 · чисто · вход: отсутствие новой production поверхности SUBJECT_MISSING, отсутствие реального тика NOT_RUN; rc2 secret/log file отделён от rc1 format; никакого ложного живого PASS · - · -
 - К-07 · чисто · вход: ожидаемые rc/строки/байты base, исходная команда и профиль роли заданы в памяти до subject; before-set проверяется отдельно от ненулевого rc · - · -
 - К-08 · чисто · вход: STABS в probe.py связывает каждый дефект с различающим входом и честным соседом; мутации имени единственного членства и raw LOGIN краснеют до итогового полного честного контроля · - · -
-- К-09 · чисто · вход: IDENTITY_CASES отдельно проходят prepare/bootstrap/api; raw и encoded совпадения, разные decoded LOGIN, пустое/percent-NUL/slash/double/uppercase/space/bad-percent в обоих URL; у каждого входа адресный стаб · - · -
+- К-09 · чисто · вход: IDENTITY_CASES отдельно проходят prepare/bootstrap/api; decoded LOGIN и сырой URL, включая case-fold host и нормализации parser, проверяются раздельно; дельта ниже фиксирует всю компонентную сверку · - · -
 - К-10 · чисто · вход: JSON Schema/PyYAML/ast/node --check/validate_std bash; сообщения API — JSONL, msg строгое поле, renewed непустой массив, не grep-подстрока · - · -
 - К-11 · чисто · вход: собственный временный файловый мини-мир и Node VM; subject не управляет ожиданиями проверяющего; Git refs и живые теги не влияют на постоянную батарею · - · -
 - К-12 · чисто · вход: DDL query trace сравнивается с канонической формой, SCRAM проверяется независимо Python hashlib/hmac; эта структурная проверка не объявлена настоящим PG18 audit · - · -
 - К-13 · чисто · вход: случайный canary не появляется в Compose/argv/закрытых stdout/stderr/SQL; положительные process.env видимы только внутри захваченного инструмента; реальные secrets не читаются · - · -
-- К-14 · чисто · вход: разные percent-encoded LOGIN и пароли остаются зелёными на всех швах, как equivalent-json/tick-mixed/legacy bridge-disabled; exact LOGIN в SQL audit и исходные URL/идентификаторы в execve сверяются в памяти · - · -
+- К-14 · чисто · вход: разные percent-encoded LOGIN/пароли, UTF-8 authorizer-пароль, postgresql и отсутствующий порт остаются зелёными на всех швах, как equivalent-json/tick-mixed/legacy bridge-disabled; exact LOGIN в SQL audit и исходные URL/идентификаторы в execve сверяются в памяти · - · -
 - К-15 · чисто · вход: каталог и фактические результаты генерируются командами, не ручными счётными списками; no-origin gh failure записан как ограничение, не как пустой список PR · - · -
 - К-16 · чисто · вход: повтор фиксирует байты/mtime/inode и нулевые DDL writes; все elevated-флаги и membership options проверяются отдельно; реальный PG audit и uid доступность — оператор после разрешения · - · -
 - К-17 · н/п · вход: станционная обвязка вне архитектуры продукта; sourceCanon не объявлен, код/модель Complior-back не изменяются · - · -
@@ -64,8 +64,42 @@
 
 Для новых проверяющих предикатов: exact runtime rc/output — адресные identity-стабы; отсутствие эффектов до отказа — identity-effect-before-refusal; decoded имя SQL audit — audit-raw-login; нулевые writes повтора — identity-repeat-writes; точная причина/отсутствие ремонта membership — membership-wrong-reason/membership-repairs-rights. У каждого есть собственный честный сосед в --catalog. Форматные запреты спарены с разными encoded LOGIN и обычным корректным secret, а не только с ещё одним отказом. Никаких новых production-обязательств или зон сверх двух блоков не добавлено.
 
+## Дельта по вердикту 3a379d324 (К-09 literal host)
+
+Способ — канон/инструмент: сырая грамматика URL в renewal.schema.json `$defs.urlShape.pattern`, Python fullmatch и побайтовая Node-копия до urlsplit/WHATWG URL. --sintaksis судит паритет данных, не переизобретает URL parser. Существующие LOGIN/membership обязательства и клетки не ослаблены; production не менялся.
+
+До правки выполнена компонентная проба обоих URL на prepare и bootstrap/api; ниже P означает Python prepare, N — оба Node runtime-шва. «0» — принятие с ожидаемым эффектом, F — rc1 SECRET_FORMAT без эффекта, R — прежний неверный rc1 RUNTIME_FAILED без эффекта. Полная red-предъявка новых отказов до правки — evidence-url-before.txt; это замер до добавления положительного UTF-8 соседа, не итоговый census.
+
+| Компонент / вход | Кто и какая форма ДО | До: P / N | Контрактное решение / ПОСЛЕ |
+|---|---|---|---|
+| scheme postgres, postgresql | P: schema проверяет сырой prefix, urlsplit.scheme нормализован; N: WHATWG protocol нормализован | 0 / 0 | Оба литерала допустимы; raw-shape перед parser, postgresql — зелёный сосед |
+| scheme POSTGRES | P: сырой schema prefix; N: нормализованный protocol | F / 0 | F на всех швах, только строчные scheme |
+| username raw / percent / одинаковые decoded LOGIN | P: unquote; N: decodeURIComponent, один decode; прежние клетки | Совпадают | Разные decoded LOGIN по LOGIN-грамматике; без trim/case-fold/double decode |
+| password корректный percent, encoded @/:/% | P: raw urlsplit.password + unquote; N: raw URL.password + decodeURIComponent renewal | 0 / 0 | Корректные percent-тройки и strict UTF-8 обоих userinfo; renewal сохраняет 32–128 printable ASCII, authorizer не получает это ограничение |
+| password %ZZ / %FF | P: permissive unquote; N: strict decode только renewal | %ZZ renewal 0/F; authorizer 0/0; %FF renewal F/F, authorizer 0/0 | F везде; raw percent-канон + strict UTF-8; encoded ASCII и UTF-8 authorizer — честные соседи |
+| host pg / PG | P: urlsplit.hostname понижает регистр; N: WHATWG opaque hostname сохраняет регистр | pg 0/0; PG 0/F | Только сырой pg; case-fold стаб отдельно для обоих URL и каждого шва |
+| host IDN pɡ / pg. / [::1] / percent-host | P: hostname, N: hostname | F / F | Сырой host pg; эти прежние одинаковые отказы не раздуваются новыми клетками |
+| userinfo-подмена @other@pg | P: последний @ отделяет authority; N: лишний @ канонизируется в password | 0 / 0 | F: ровно один сырой @, delimiter в userinfo только encoded; честный encoded @ остаётся зелёным |
+| port отсутствует / :5432 | P: .port None/5432; N: .port ''/'5432' | 0 / 0 | Оба допустимы; raw authority, отсутствие порта — зелёный сосед |
+| port пустой / :05432 | P: .port None/5432; N: .port ''/'5432' | 0 / 0 | F: только отсутствие порта либо точное :5432 |
+| port :0 / :65536 / нецифровой | P: .port 0 либо ValueError; N: port 0 либо WHATWG TypeError | :0 F/F; остальные F/R | F до parser на всех швах; :0 уже совпадал, новые клетки только для сменившихся диагностик |
+| path /stand, //stand, /Stand, /%73tand, /stand/, пустой | P: raw path; N: pathname (библиотечная нормализация возможна) | /stand 0/0, прочие F/F | Литеральная /[a-z][a-z0-9_]* и одна БД; raw-shape исключает нормализацию; новых одинаковых клеток нет |
+| ?sslmode=require / #x | P: query/fragment; N: search/hash | F / F | Ни query, ни fragment; решение не менялось |
+| пустые ? / # | P: query/fragment пусты; N: search/hash пусты | 0 / 0 | F: delimiter отсутствует, не только его содержимое |
+| ведущий space/NUL, встроенный LF, завершающий CR | P: schema отказывает сырью; N: WHATWG удаляет управляющие/trim | F / 0 | F по raw-shape, без trim до проверки |
+| TAB в host | P: urlsplit удаляет TAB; N: WHATWG удаляет TAB | 0 / 0 | F: сырые controls не входят в алфавит; тот же pg зелён |
+| raw space в password | P: raw unquote; N: WHATWG кодирует space | renewal F/F, authorizer 0/0 | Raw F, encoded authorizer не сужен; renewal прежний ASCII-инвариант |
+
+Все URL-клетки используют тот же публичный prepare/main либо bootstrap/api и существующие проверки точных rc/строк/нулевых эффектов, SQL LOGIN и точных исходных ENV. Новые предикаты субъекта — raw-shape и strict decode; их адресные мутации и честные эквиваленты заданы в probe.py и перечисляются --catalog. Для host это именно case-fold сырого authority перед shape-проверкой, не удаление всей валидации. Для остальных отрицательных URL-клеток отключение валидации различается по приёму, эффекту либо неверному RUNTIME_FAILED вместо SECRET_FORMAT; для положительных эквивалентов стаб отвергает только изменённое написание, сохраняя исходный pg/:5432 на том же шве. Каждый адресный стаб предъявляется ДО итогового честного контроля внутри --stabs.
+
+Новый предикат проверяющего --sintaksis: изменение Node-копии грамматики при сохранённом каноне → rc1 URL_GRAMMAR_DRIFT; честное изменение только JSON whitespace → rc0. Адресное свидетельство — evidence-url-grammar.txt. Остальные проверяющие предикаты переиспользованы без смены обязательств. Двери и итоговый census — фактический evidence.txt; check_sdacha --run не выполняется по заданию (ENV-шов — оркестратору).
+
+Фактический итог исправления: --model rc0 CELLS 242 FAILURES 0; --stabs rc0 STABS 231 ZHIVYH 0, у каждого NAMED_RED/HONEST_NEIGHBOR True; --catalog подтверждает 242/231. Независимый подсчёт строк evidence даёт 242 CELL в model, 231 STAB в stabs, 117 новых URL-клеток. --repo . остаётся rc1 CELLS 242 FAILURES 241, единственный зелёный — bridge-disabled. Остальные двери таблицы выполнены с ожидаемыми rc; AUTHOR_CHECK_FAILURES 0. Ни check_sdacha --run, ни живые PG/Docker/стенд не запускались.
+
 ## Рефлексия процесса для общего журнала на main
 
 Ненумерованная запись для оркестратора, общий NABLIUDENIA_ARCHITECT.md из wip не менялся: задание сформулировало три обязательства через один renewal URL и «renewed ≥1», тогда как продукт читает scope через отдельный authorizer и пишет renewed массивом; без чтения реального продукта контракт был бы недостижим. Цена предотвращена до суда; класс конструкции межрепозиторного шва; закрыто изучением product HEAD и явной конфигурацией authorizer/человеческого контекста/структурного лога. Дополнительно новая isolated-копия без origin не позволяет выполнить PR/frozen census: отсутствие источника не принимается за отсутствие конкурентов; замыкает оркестратор перед freeze.
 
 Наблюдение исправительного круга для записи на main: ранний return RUNTIME_NOT_EXECUTED стирал уже накопленный адресный диагноз IDENTITY_RC_OR_OUTPUT; первый локальный stab-прогон показал три NAMED_RED False при корректной красноте входов. Цена — один локальный прогон, не круг суда; класс конструкции checker-диагностики. Закрыто сохранением накопленных ошибок при отсутствии execve; те же адресные API-стабы теперь NAMED_RED True с честным соседом. Общий журнал из wip не менялся.
+
+Наблюдение текущего исправления для записи на main: библиотечный URL parser не является оракулом буквальных компонентов — Python hostname понижает регистр, Node нормализует port и управляющие, оба скрывают пустые query/fragment. Точечная правка сравнения host оставила бы этот же класс расхождений на других компонентах. Источник — К-09 и компонентная проба до правки; цена — один исправительный проход без нового платного суда; класс конструкции канона. Закрыто единым raw-shape перед parser, паритетом копии и адресными красными/честными соседями на трёх швах. Общий журнал из wip не менялся.

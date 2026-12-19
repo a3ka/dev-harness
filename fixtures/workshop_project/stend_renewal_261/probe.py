@@ -47,6 +47,35 @@ IDENTITY = {
     **{f'{side}-{kind}': False for side in ('renewal', 'authorizer')
        for kind in ('empty', 'nul', 'slash', 'double', 'uppercase', 'space', 'bad-percent')},
 }
+# Only decision/diagnostic mismatches and tightened raw-URL boundaries from the audit.
+# Already-agreeing IDN/path/port-zero negatives are recorded in SDACHA, not duplicated.
+URL_VARIANTS = {
+    'scheme-postgresql': (True, lambda u: u.replace('postgres:', 'postgresql:')),
+    'scheme-uppercase': (False, lambda u: u.replace('postgres:', 'POSTGRES:')),
+    'password-percent': (True, lambda u: u.replace('@pg', '%25%40%3A@pg')),
+    'password-unicode': (True, lambda u: u.replace('@pg', '%C3%A9@pg')),
+    'password-bad-percent': (False, lambda u: u.replace('@pg', '%ZZ@pg')),
+    'password-bad-utf8': (False, lambda u: u.replace('@pg', '%FF@pg')),
+    'host-uppercase': (False, lambda u: u.replace('@pg', '@PG')),
+    'host-userinfo': (False, lambda u: u.replace('@pg', '@other@pg')),
+    'port-absent': (True, lambda u: u.replace(':5432/', '/')),
+    'port-empty': (False, lambda u: u.replace(':5432/', ':/')),
+    'port-zeros': (False, lambda u: u.replace(':5432/', ':05432/')),
+    'port-range': (False, lambda u: u.replace(':5432/', ':65536/')),
+    'port-text': (False, lambda u: u.replace(':5432/', ':abc/')),
+    'query-empty': (False, lambda u: u + '?'),
+    'fragment-empty': (False, lambda u: u + '#'),
+    'space-leading': (False, lambda u: ' ' + u),
+    'space-password': (False, lambda u: u.replace('@pg', ' @pg')),
+    'nul-leading': (False, lambda u: '\0' + u),
+    'tab-host': (False, lambda u: u.replace('@pg', '@p\tg')),
+    'newline-host': (False, lambda u: u.replace('@pg', '@p\ng')),
+    'cr-trailing': (False, lambda u: u + '\r'),
+}
+IDENTITY.update({f'url-{side}-{kind}': accepted
+                 for side in ('renewal', 'authorizer')
+                 for kind, (accepted, _) in URL_VARIANTS.items()
+                 if not (side == 'renewal' and kind in ('password-bad-utf8', 'space-password', 'password-unicode'))})
 IDENTITY_CASES = {f'identity-{seam}-{variant}': (seam, variant, accepted)
                   for seam in ('prepare', 'bootstrap', 'api')
                   for variant, accepted in IDENTITY.items()}
@@ -125,6 +154,11 @@ STABS['identity-repeat-writes'] = (
 
 def identity_secret(w, variant):
     """Mutate only the named URL component; fixture names/passwords stay random."""
+    if variant.startswith('url-'):
+        _, side, kind = variant.split('-', 2)
+        key = side + 'Url'
+        w.secret[key] = URL_VARIANTS[kind][1](w.secret[key])
+        return
     renewal, authorizer = map(urlsplit, (w.secret['renewalUrl'], w.secret['authorizerUrl']))
     users = [renewal.username, authorizer.username]
     passwords = [renewal.password, authorizer.password]
@@ -180,6 +214,29 @@ def identity_stabs():
             else:
                 new = header + ("\n  const secret = load();\n  if (secret.authorizerUrl.includes('%') || "
                                 "new URL(secret.renewalUrl).username.includes('%')) throw Error('SECRET_FORMAT');")
+        if variant.startswith('url-'):
+            _, side, kind = variant.split('-', 2)
+            if kind == 'host-uppercase':
+                # Actual case-fold before raw-shape validation, not a bypass-all placebo.
+                old = 'URL_SHAPE.test(raw)' if seam != 'prepare' else "re.fullmatch(SCHEMA['$defs']['urlShape']['pattern'], raw)"
+                new = ("URL_SHAPE.test(raw.replace(/@([^:/]+)/, (s) => s.toLowerCase()))"
+                       if seam != 'prepare' else
+                       "re.fullmatch(SCHEMA['$defs']['urlShape']['pattern'], re.sub(r'@([^:/]+)', lambda m: m[0].lower(), raw))")
+            elif accepted:
+                # Reject only the equivalent spelling; baseline pg/:5432 remains green.
+                test = {'scheme-postgresql': ('postgresql:', 'startswith', 'startsWith'),
+                        'password-percent': ('%25%40%3A', '__contains__', 'includes'),
+                        'password-unicode': ('%C3%A9', '__contains__', 'includes'),
+                        'port-absent': (':5432/', '__contains__', 'includes')}[kind]
+                token, py_method, js_method = test
+                negate = 'not ' if kind == 'port-absent' else ''
+                if seam == 'prepare':
+                    new = (f"    if {negate}secret['{side}Url'].{py_method}({token!r}): raise Refusal('SECRET_FORMAT')\n"
+                           "    validate_secret(secret)")
+                else:
+                    negate = '!' if kind == 'port-absent' else ''
+                    new = header + (f"\n  const secret = load();\n  if ({negate}secret.{side}Url.{js_method}({token!r}))"
+                                    " throw Error('SECRET_FORMAT');")
         STABS[cell] = (source, old, new, cell, neighbour, reason)
 
 
@@ -544,6 +601,12 @@ def main():
         return 0
     if a.sintaksis:
         jsonschema.Draft202012Validator.check_schema(json.loads((HERE / 'renewal.schema.json').read_text()))
+        pattern = json.loads((HERE / 'renewal.schema.json').read_text())['$defs']['urlShape']['pattern']
+        embedded = subprocess.run(['node', '-e', 'process.stdout.write(require(process.argv[1]).URL_PATTERN)',
+                                   str(HERE / 'renewal-runtime.cjs')], check=True, capture_output=True, text=True)
+        if embedded.stdout != pattern:
+            print('URL_GRAMMAR_DRIFT')
+            return 1
         for path in HERE.glob('*.py'): ast.parse(path.read_text())
         for path in HERE.glob('*.cjs'):
             subprocess.run(['node', '--check', str(path)], check=True)

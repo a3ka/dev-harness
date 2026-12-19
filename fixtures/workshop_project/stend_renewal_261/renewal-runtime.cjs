@@ -5,16 +5,20 @@ const crypto = require('node:crypto');
 const ROLE = 'brokeros_service_renewal';
 const SECRET = '/run/secrets/stend-renewal.json';
 const FLAGS = 'rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolinherit';
+// Canon: renewal.schema.json $defs.urlShape.pattern. Syntax gate checks byte parity.
+const URL_PATTERN = "^postgres(?:ql)?://(?:[A-Za-z0-9._~!$&'()*+,;=-]|%[0-9A-Fa-f]{2})+:(?:[A-Za-z0-9._~!$&'()*+,;=:-]|%[0-9A-Fa-f]{2})+@pg(?::5432)?/[a-z][a-z0-9_]*(?![\\s\\S])";
+const URL_SHAPE = new RegExp(URL_PATTERN);
 
 function load() {
   try {
     const value = JSON.parse(fs.readFileSync(SECRET, 'utf8'));
     if (Object.keys(value).sort().join(',') !== 'authorizerUrl,commandId,principalId,renewalUrl') throw Error('SECRET_FORMAT');
     const urls = ['renewalUrl', 'authorizerUrl'].map((key) => {
-      const u = new URL(value[key]);
-      if (!['postgres:', 'postgresql:'].includes(u.protocol) || u.hostname !== 'pg' ||
-          !['', '5432'].includes(u.port) || !/^[a-z][a-z0-9_]{0,62}$/.test(decodeURIComponent(u.username)) ||
-          !u.password || !/^\/[a-z][a-z0-9_]*$/.test(u.pathname) || u.search || u.hash) throw Error('SECRET_FORMAT');
+      const raw = value[key];
+      if (typeof raw !== 'string' || !URL_SHAPE.test(raw)) throw Error('SECRET_FORMAT');
+      const u = new URL(raw);
+      if (!/^[a-z][a-z0-9_]{0,62}$/.test(decodeURIComponent(u.username))) throw Error('SECRET_FORMAT');
+      decodeURIComponent(u.password);
       return u;
     });
     if (!/^[\x21-\x7e]{32,128}$/.test(decodeURIComponent(urls[0].password))) throw Error('SECRET_FORMAT');
@@ -23,8 +27,8 @@ function load() {
         !/^[A-Za-z0-9_.:-]{1,128}$/.test(value.commandId)) throw Error('SECRET_FORMAT');
     return value;
   } catch (error) {
-    // A malformed percent escape is input, not a database/runtime failure.
-    if (error.name === 'URIError') throw Error('SECRET_FORMAT');
+    // URL syntax and decoding failures are input, never a database/runtime failure.
+    if (['URIError', 'TypeError', 'SyntaxError'].includes(error.name)) throw Error('SECRET_FORMAT');
     throw error;
   }
 }
@@ -97,5 +101,5 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-module.exports = { main, load, bootstrap, start };
+module.exports = { main, load, bootstrap, start, URL_PATTERN };
 if (require.main === module) main().then((rc) => { process.exitCode = rc; });

@@ -46,13 +46,16 @@ def private_json(path):
 def validate_secret(value):
     try:
         jsonschema.Draft202012Validator({'$ref': '#/$defs/secret', '$defs': SCHEMA['$defs']}).validate(value)
-        urls = [urlsplit(value[key]) for key in ('renewalUrl', 'authorizerUrl')]
-        for url in urls:
-            if (url.scheme not in ('postgres', 'postgresql') or not url.password or
-                    not re.fullmatch(r'[a-z][a-z0-9_]{0,62}', unquote(url.username or '')) or
-                    url.hostname != 'pg' or url.port not in (None, 5432) or
-                    not re.fullmatch(r'/[a-z][a-z0-9_]*', url.path) or url.query or url.fragment):
+        urls = []
+        for key in ('renewalUrl', 'authorizerUrl'):
+            raw = value[key]
+            if not re.fullmatch(SCHEMA['$defs']['urlShape']['pattern'], raw):
                 raise ValueError('url')
+            url = urlsplit(raw)
+            if not re.fullmatch(r'[a-z][a-z0-9_]{0,62}', unquote(url.username, errors='strict')):
+                raise ValueError('username')
+            unquote(url.password, errors='strict')
+            urls.append(url)
         if not re.fullmatch(r'[\x21-\x7e]{32,128}', unquote(urls[0].password)):
             raise ValueError('password')
         if unquote(urls[0].username) == unquote(urls[1].username) or urls[0].path != urls[1].path:

@@ -68,6 +68,45 @@ STAB identity-prepare-authorizer-double CELL identity-prepare-authorizer-double 
 STAB identity-prepare-authorizer-uppercase CELL identity-prepare-authorizer-uppercase NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-prepare-authorizer-space CELL identity-prepare-authorizer-space NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-prepare-authorizer-bad-percent CELL identity-prepare-authorizer-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-scheme-postgresql CELL identity-prepare-url-renewal-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-scheme-uppercase CELL identity-prepare-url-renewal-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-password-percent CELL identity-prepare-url-renewal-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-password-bad-percent CELL identity-prepare-url-renewal-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-host-uppercase CELL identity-prepare-url-renewal-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-host-userinfo CELL identity-prepare-url-renewal-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-port-absent CELL identity-prepare-url-renewal-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-port-empty CELL identity-prepare-url-renewal-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-port-zeros CELL identity-prepare-url-renewal-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-port-range CELL identity-prepare-url-renewal-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-port-text CELL identity-prepare-url-renewal-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-query-empty CELL identity-prepare-url-renewal-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-fragment-empty CELL identity-prepare-url-renewal-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-space-leading CELL identity-prepare-url-renewal-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-nul-leading CELL identity-prepare-url-renewal-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-tab-host CELL identity-prepare-url-renewal-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-newline-host CELL identity-prepare-url-renewal-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-renewal-cr-trailing CELL identity-prepare-url-renewal-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-scheme-postgresql CELL identity-prepare-url-authorizer-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-scheme-uppercase CELL identity-prepare-url-authorizer-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-password-percent CELL identity-prepare-url-authorizer-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-password-unicode CELL identity-prepare-url-authorizer-password-unicode NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-password-bad-percent CELL identity-prepare-url-authorizer-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-password-bad-utf8 CELL identity-prepare-url-authorizer-password-bad-utf8 NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-host-uppercase CELL identity-prepare-url-authorizer-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-host-userinfo CELL identity-prepare-url-authorizer-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-port-absent CELL identity-prepare-url-authorizer-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-port-empty CELL identity-prepare-url-authorizer-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-port-zeros CELL identity-prepare-url-authorizer-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-port-range CELL identity-prepare-url-authorizer-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-port-text CELL identity-prepare-url-authorizer-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-query-empty CELL identity-prepare-url-authorizer-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-fragment-empty CELL identity-prepare-url-authorizer-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-space-leading CELL identity-prepare-url-authorizer-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-space-password CELL identity-prepare-url-authorizer-space-password NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-nul-leading CELL identity-prepare-url-authorizer-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-tab-host CELL identity-prepare-url-authorizer-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-newline-host CELL identity-prepare-url-authorizer-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-prepare-url-authorizer-cr-trailing CELL identity-prepare-url-authorizer-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-bootstrap-same-raw CELL identity-bootstrap-same-raw NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-bootstrap-same-encoded-authorizer CELL identity-bootstrap-same-encoded-authorizer NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-bootstrap-same-encoded-renewal CELL identity-bootstrap-same-encoded-renewal NAMED_RED True HONEST_NEIGHBOR True
@@ -91,6 +130,45 @@ STAB identity-bootstrap-authorizer-double CELL identity-bootstrap-authorizer-dou
 STAB identity-bootstrap-authorizer-uppercase CELL identity-bootstrap-authorizer-uppercase NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-bootstrap-authorizer-space CELL identity-bootstrap-authorizer-space NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-bootstrap-authorizer-bad-percent CELL identity-bootstrap-authorizer-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-scheme-postgresql CELL identity-bootstrap-url-renewal-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-scheme-uppercase CELL identity-bootstrap-url-renewal-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-password-percent CELL identity-bootstrap-url-renewal-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-password-bad-percent CELL identity-bootstrap-url-renewal-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-host-uppercase CELL identity-bootstrap-url-renewal-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-host-userinfo CELL identity-bootstrap-url-renewal-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-port-absent CELL identity-bootstrap-url-renewal-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-port-empty CELL identity-bootstrap-url-renewal-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-port-zeros CELL identity-bootstrap-url-renewal-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-port-range CELL identity-bootstrap-url-renewal-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-port-text CELL identity-bootstrap-url-renewal-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-query-empty CELL identity-bootstrap-url-renewal-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-fragment-empty CELL identity-bootstrap-url-renewal-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-space-leading CELL identity-bootstrap-url-renewal-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-nul-leading CELL identity-bootstrap-url-renewal-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-tab-host CELL identity-bootstrap-url-renewal-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-newline-host CELL identity-bootstrap-url-renewal-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-renewal-cr-trailing CELL identity-bootstrap-url-renewal-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-scheme-postgresql CELL identity-bootstrap-url-authorizer-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-scheme-uppercase CELL identity-bootstrap-url-authorizer-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-password-percent CELL identity-bootstrap-url-authorizer-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-password-unicode CELL identity-bootstrap-url-authorizer-password-unicode NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-password-bad-percent CELL identity-bootstrap-url-authorizer-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-password-bad-utf8 CELL identity-bootstrap-url-authorizer-password-bad-utf8 NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-host-uppercase CELL identity-bootstrap-url-authorizer-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-host-userinfo CELL identity-bootstrap-url-authorizer-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-port-absent CELL identity-bootstrap-url-authorizer-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-port-empty CELL identity-bootstrap-url-authorizer-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-port-zeros CELL identity-bootstrap-url-authorizer-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-port-range CELL identity-bootstrap-url-authorizer-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-port-text CELL identity-bootstrap-url-authorizer-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-query-empty CELL identity-bootstrap-url-authorizer-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-fragment-empty CELL identity-bootstrap-url-authorizer-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-space-leading CELL identity-bootstrap-url-authorizer-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-space-password CELL identity-bootstrap-url-authorizer-space-password NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-nul-leading CELL identity-bootstrap-url-authorizer-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-tab-host CELL identity-bootstrap-url-authorizer-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-newline-host CELL identity-bootstrap-url-authorizer-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-bootstrap-url-authorizer-cr-trailing CELL identity-bootstrap-url-authorizer-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-api-same-raw CELL identity-api-same-raw NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-api-same-encoded-authorizer CELL identity-api-same-encoded-authorizer NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-api-same-encoded-renewal CELL identity-api-same-encoded-renewal NAMED_RED True HONEST_NEIGHBOR True
@@ -114,7 +192,46 @@ STAB identity-api-authorizer-double CELL identity-api-authorizer-double NAMED_RE
 STAB identity-api-authorizer-uppercase CELL identity-api-authorizer-uppercase NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-api-authorizer-space CELL identity-api-authorizer-space NAMED_RED True HONEST_NEIGHBOR True
 STAB identity-api-authorizer-bad-percent CELL identity-api-authorizer-bad-percent NAMED_RED True HONEST_NEIGHBOR True
-STABS 114 ZHIVYH 0
+STAB identity-api-url-renewal-scheme-postgresql CELL identity-api-url-renewal-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-scheme-uppercase CELL identity-api-url-renewal-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-password-percent CELL identity-api-url-renewal-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-password-bad-percent CELL identity-api-url-renewal-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-host-uppercase CELL identity-api-url-renewal-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-host-userinfo CELL identity-api-url-renewal-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-port-absent CELL identity-api-url-renewal-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-port-empty CELL identity-api-url-renewal-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-port-zeros CELL identity-api-url-renewal-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-port-range CELL identity-api-url-renewal-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-port-text CELL identity-api-url-renewal-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-query-empty CELL identity-api-url-renewal-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-fragment-empty CELL identity-api-url-renewal-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-space-leading CELL identity-api-url-renewal-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-nul-leading CELL identity-api-url-renewal-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-tab-host CELL identity-api-url-renewal-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-newline-host CELL identity-api-url-renewal-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-renewal-cr-trailing CELL identity-api-url-renewal-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-scheme-postgresql CELL identity-api-url-authorizer-scheme-postgresql NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-scheme-uppercase CELL identity-api-url-authorizer-scheme-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-password-percent CELL identity-api-url-authorizer-password-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-password-unicode CELL identity-api-url-authorizer-password-unicode NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-password-bad-percent CELL identity-api-url-authorizer-password-bad-percent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-password-bad-utf8 CELL identity-api-url-authorizer-password-bad-utf8 NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-host-uppercase CELL identity-api-url-authorizer-host-uppercase NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-host-userinfo CELL identity-api-url-authorizer-host-userinfo NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-port-absent CELL identity-api-url-authorizer-port-absent NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-port-empty CELL identity-api-url-authorizer-port-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-port-zeros CELL identity-api-url-authorizer-port-zeros NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-port-range CELL identity-api-url-authorizer-port-range NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-port-text CELL identity-api-url-authorizer-port-text NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-query-empty CELL identity-api-url-authorizer-query-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-fragment-empty CELL identity-api-url-authorizer-fragment-empty NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-space-leading CELL identity-api-url-authorizer-space-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-space-password CELL identity-api-url-authorizer-space-password NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-nul-leading CELL identity-api-url-authorizer-nul-leading NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-tab-host CELL identity-api-url-authorizer-tab-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-newline-host CELL identity-api-url-authorizer-newline-host NAMED_RED True HONEST_NEIGHBOR True
+STAB identity-api-url-authorizer-cr-trailing CELL identity-api-url-authorizer-cr-trailing NAMED_RED True HONEST_NEIGHBOR True
+STABS 231 ZHIVYH 0
 CELL prepare GREEN
 CELL equivalent-json GREEN
 CELL repeat-files GREEN
@@ -178,6 +295,45 @@ CELL identity-prepare-authorizer-double GREEN
 CELL identity-prepare-authorizer-uppercase GREEN
 CELL identity-prepare-authorizer-space GREEN
 CELL identity-prepare-authorizer-bad-percent GREEN
+CELL identity-prepare-url-renewal-scheme-postgresql GREEN
+CELL identity-prepare-url-renewal-scheme-uppercase GREEN
+CELL identity-prepare-url-renewal-password-percent GREEN
+CELL identity-prepare-url-renewal-password-bad-percent GREEN
+CELL identity-prepare-url-renewal-host-uppercase GREEN
+CELL identity-prepare-url-renewal-host-userinfo GREEN
+CELL identity-prepare-url-renewal-port-absent GREEN
+CELL identity-prepare-url-renewal-port-empty GREEN
+CELL identity-prepare-url-renewal-port-zeros GREEN
+CELL identity-prepare-url-renewal-port-range GREEN
+CELL identity-prepare-url-renewal-port-text GREEN
+CELL identity-prepare-url-renewal-query-empty GREEN
+CELL identity-prepare-url-renewal-fragment-empty GREEN
+CELL identity-prepare-url-renewal-space-leading GREEN
+CELL identity-prepare-url-renewal-nul-leading GREEN
+CELL identity-prepare-url-renewal-tab-host GREEN
+CELL identity-prepare-url-renewal-newline-host GREEN
+CELL identity-prepare-url-renewal-cr-trailing GREEN
+CELL identity-prepare-url-authorizer-scheme-postgresql GREEN
+CELL identity-prepare-url-authorizer-scheme-uppercase GREEN
+CELL identity-prepare-url-authorizer-password-percent GREEN
+CELL identity-prepare-url-authorizer-password-unicode GREEN
+CELL identity-prepare-url-authorizer-password-bad-percent GREEN
+CELL identity-prepare-url-authorizer-password-bad-utf8 GREEN
+CELL identity-prepare-url-authorizer-host-uppercase GREEN
+CELL identity-prepare-url-authorizer-host-userinfo GREEN
+CELL identity-prepare-url-authorizer-port-absent GREEN
+CELL identity-prepare-url-authorizer-port-empty GREEN
+CELL identity-prepare-url-authorizer-port-zeros GREEN
+CELL identity-prepare-url-authorizer-port-range GREEN
+CELL identity-prepare-url-authorizer-port-text GREEN
+CELL identity-prepare-url-authorizer-query-empty GREEN
+CELL identity-prepare-url-authorizer-fragment-empty GREEN
+CELL identity-prepare-url-authorizer-space-leading GREEN
+CELL identity-prepare-url-authorizer-space-password GREEN
+CELL identity-prepare-url-authorizer-nul-leading GREEN
+CELL identity-prepare-url-authorizer-tab-host GREEN
+CELL identity-prepare-url-authorizer-newline-host GREEN
+CELL identity-prepare-url-authorizer-cr-trailing GREEN
 CELL identity-bootstrap-same-raw GREEN
 CELL identity-bootstrap-same-encoded-authorizer GREEN
 CELL identity-bootstrap-same-encoded-renewal GREEN
@@ -201,6 +357,45 @@ CELL identity-bootstrap-authorizer-double GREEN
 CELL identity-bootstrap-authorizer-uppercase GREEN
 CELL identity-bootstrap-authorizer-space GREEN
 CELL identity-bootstrap-authorizer-bad-percent GREEN
+CELL identity-bootstrap-url-renewal-scheme-postgresql GREEN
+CELL identity-bootstrap-url-renewal-scheme-uppercase GREEN
+CELL identity-bootstrap-url-renewal-password-percent GREEN
+CELL identity-bootstrap-url-renewal-password-bad-percent GREEN
+CELL identity-bootstrap-url-renewal-host-uppercase GREEN
+CELL identity-bootstrap-url-renewal-host-userinfo GREEN
+CELL identity-bootstrap-url-renewal-port-absent GREEN
+CELL identity-bootstrap-url-renewal-port-empty GREEN
+CELL identity-bootstrap-url-renewal-port-zeros GREEN
+CELL identity-bootstrap-url-renewal-port-range GREEN
+CELL identity-bootstrap-url-renewal-port-text GREEN
+CELL identity-bootstrap-url-renewal-query-empty GREEN
+CELL identity-bootstrap-url-renewal-fragment-empty GREEN
+CELL identity-bootstrap-url-renewal-space-leading GREEN
+CELL identity-bootstrap-url-renewal-nul-leading GREEN
+CELL identity-bootstrap-url-renewal-tab-host GREEN
+CELL identity-bootstrap-url-renewal-newline-host GREEN
+CELL identity-bootstrap-url-renewal-cr-trailing GREEN
+CELL identity-bootstrap-url-authorizer-scheme-postgresql GREEN
+CELL identity-bootstrap-url-authorizer-scheme-uppercase GREEN
+CELL identity-bootstrap-url-authorizer-password-percent GREEN
+CELL identity-bootstrap-url-authorizer-password-unicode GREEN
+CELL identity-bootstrap-url-authorizer-password-bad-percent GREEN
+CELL identity-bootstrap-url-authorizer-password-bad-utf8 GREEN
+CELL identity-bootstrap-url-authorizer-host-uppercase GREEN
+CELL identity-bootstrap-url-authorizer-host-userinfo GREEN
+CELL identity-bootstrap-url-authorizer-port-absent GREEN
+CELL identity-bootstrap-url-authorizer-port-empty GREEN
+CELL identity-bootstrap-url-authorizer-port-zeros GREEN
+CELL identity-bootstrap-url-authorizer-port-range GREEN
+CELL identity-bootstrap-url-authorizer-port-text GREEN
+CELL identity-bootstrap-url-authorizer-query-empty GREEN
+CELL identity-bootstrap-url-authorizer-fragment-empty GREEN
+CELL identity-bootstrap-url-authorizer-space-leading GREEN
+CELL identity-bootstrap-url-authorizer-space-password GREEN
+CELL identity-bootstrap-url-authorizer-nul-leading GREEN
+CELL identity-bootstrap-url-authorizer-tab-host GREEN
+CELL identity-bootstrap-url-authorizer-newline-host GREEN
+CELL identity-bootstrap-url-authorizer-cr-trailing GREEN
 CELL identity-api-same-raw GREEN
 CELL identity-api-same-encoded-authorizer GREEN
 CELL identity-api-same-encoded-renewal GREEN
@@ -224,6 +419,45 @@ CELL identity-api-authorizer-double GREEN
 CELL identity-api-authorizer-uppercase GREEN
 CELL identity-api-authorizer-space GREEN
 CELL identity-api-authorizer-bad-percent GREEN
+CELL identity-api-url-renewal-scheme-postgresql GREEN
+CELL identity-api-url-renewal-scheme-uppercase GREEN
+CELL identity-api-url-renewal-password-percent GREEN
+CELL identity-api-url-renewal-password-bad-percent GREEN
+CELL identity-api-url-renewal-host-uppercase GREEN
+CELL identity-api-url-renewal-host-userinfo GREEN
+CELL identity-api-url-renewal-port-absent GREEN
+CELL identity-api-url-renewal-port-empty GREEN
+CELL identity-api-url-renewal-port-zeros GREEN
+CELL identity-api-url-renewal-port-range GREEN
+CELL identity-api-url-renewal-port-text GREEN
+CELL identity-api-url-renewal-query-empty GREEN
+CELL identity-api-url-renewal-fragment-empty GREEN
+CELL identity-api-url-renewal-space-leading GREEN
+CELL identity-api-url-renewal-nul-leading GREEN
+CELL identity-api-url-renewal-tab-host GREEN
+CELL identity-api-url-renewal-newline-host GREEN
+CELL identity-api-url-renewal-cr-trailing GREEN
+CELL identity-api-url-authorizer-scheme-postgresql GREEN
+CELL identity-api-url-authorizer-scheme-uppercase GREEN
+CELL identity-api-url-authorizer-password-percent GREEN
+CELL identity-api-url-authorizer-password-unicode GREEN
+CELL identity-api-url-authorizer-password-bad-percent GREEN
+CELL identity-api-url-authorizer-password-bad-utf8 GREEN
+CELL identity-api-url-authorizer-host-uppercase GREEN
+CELL identity-api-url-authorizer-host-userinfo GREEN
+CELL identity-api-url-authorizer-port-absent GREEN
+CELL identity-api-url-authorizer-port-empty GREEN
+CELL identity-api-url-authorizer-port-zeros GREEN
+CELL identity-api-url-authorizer-port-range GREEN
+CELL identity-api-url-authorizer-port-text GREEN
+CELL identity-api-url-authorizer-query-empty GREEN
+CELL identity-api-url-authorizer-fragment-empty GREEN
+CELL identity-api-url-authorizer-space-leading GREEN
+CELL identity-api-url-authorizer-space-password GREEN
+CELL identity-api-url-authorizer-nul-leading GREEN
+CELL identity-api-url-authorizer-tab-host GREEN
+CELL identity-api-url-authorizer-newline-host GREEN
+CELL identity-api-url-authorizer-cr-trailing GREEN
 CELL tick-good GREEN
 CELL tick-mixed GREEN
 CELL tick-empty GREEN
@@ -240,7 +474,7 @@ CELL bridge-missing-secret GREEN
 CELL bridge-agent-requires-secret GREEN
 CELL deploy-config-field GREEN
 CELL schema-canon GREEN
-CELLS 125 FAILURES 0
+CELLS 242 FAILURES 0
 
 STDERR
 
@@ -311,6 +545,45 @@ CELL identity-prepare-authorizer-double GREEN
 CELL identity-prepare-authorizer-uppercase GREEN
 CELL identity-prepare-authorizer-space GREEN
 CELL identity-prepare-authorizer-bad-percent GREEN
+CELL identity-prepare-url-renewal-scheme-postgresql GREEN
+CELL identity-prepare-url-renewal-scheme-uppercase GREEN
+CELL identity-prepare-url-renewal-password-percent GREEN
+CELL identity-prepare-url-renewal-password-bad-percent GREEN
+CELL identity-prepare-url-renewal-host-uppercase GREEN
+CELL identity-prepare-url-renewal-host-userinfo GREEN
+CELL identity-prepare-url-renewal-port-absent GREEN
+CELL identity-prepare-url-renewal-port-empty GREEN
+CELL identity-prepare-url-renewal-port-zeros GREEN
+CELL identity-prepare-url-renewal-port-range GREEN
+CELL identity-prepare-url-renewal-port-text GREEN
+CELL identity-prepare-url-renewal-query-empty GREEN
+CELL identity-prepare-url-renewal-fragment-empty GREEN
+CELL identity-prepare-url-renewal-space-leading GREEN
+CELL identity-prepare-url-renewal-nul-leading GREEN
+CELL identity-prepare-url-renewal-tab-host GREEN
+CELL identity-prepare-url-renewal-newline-host GREEN
+CELL identity-prepare-url-renewal-cr-trailing GREEN
+CELL identity-prepare-url-authorizer-scheme-postgresql GREEN
+CELL identity-prepare-url-authorizer-scheme-uppercase GREEN
+CELL identity-prepare-url-authorizer-password-percent GREEN
+CELL identity-prepare-url-authorizer-password-unicode GREEN
+CELL identity-prepare-url-authorizer-password-bad-percent GREEN
+CELL identity-prepare-url-authorizer-password-bad-utf8 GREEN
+CELL identity-prepare-url-authorizer-host-uppercase GREEN
+CELL identity-prepare-url-authorizer-host-userinfo GREEN
+CELL identity-prepare-url-authorizer-port-absent GREEN
+CELL identity-prepare-url-authorizer-port-empty GREEN
+CELL identity-prepare-url-authorizer-port-zeros GREEN
+CELL identity-prepare-url-authorizer-port-range GREEN
+CELL identity-prepare-url-authorizer-port-text GREEN
+CELL identity-prepare-url-authorizer-query-empty GREEN
+CELL identity-prepare-url-authorizer-fragment-empty GREEN
+CELL identity-prepare-url-authorizer-space-leading GREEN
+CELL identity-prepare-url-authorizer-space-password GREEN
+CELL identity-prepare-url-authorizer-nul-leading GREEN
+CELL identity-prepare-url-authorizer-tab-host GREEN
+CELL identity-prepare-url-authorizer-newline-host GREEN
+CELL identity-prepare-url-authorizer-cr-trailing GREEN
 CELL identity-bootstrap-same-raw GREEN
 CELL identity-bootstrap-same-encoded-authorizer GREEN
 CELL identity-bootstrap-same-encoded-renewal GREEN
@@ -334,6 +607,45 @@ CELL identity-bootstrap-authorizer-double GREEN
 CELL identity-bootstrap-authorizer-uppercase GREEN
 CELL identity-bootstrap-authorizer-space GREEN
 CELL identity-bootstrap-authorizer-bad-percent GREEN
+CELL identity-bootstrap-url-renewal-scheme-postgresql GREEN
+CELL identity-bootstrap-url-renewal-scheme-uppercase GREEN
+CELL identity-bootstrap-url-renewal-password-percent GREEN
+CELL identity-bootstrap-url-renewal-password-bad-percent GREEN
+CELL identity-bootstrap-url-renewal-host-uppercase GREEN
+CELL identity-bootstrap-url-renewal-host-userinfo GREEN
+CELL identity-bootstrap-url-renewal-port-absent GREEN
+CELL identity-bootstrap-url-renewal-port-empty GREEN
+CELL identity-bootstrap-url-renewal-port-zeros GREEN
+CELL identity-bootstrap-url-renewal-port-range GREEN
+CELL identity-bootstrap-url-renewal-port-text GREEN
+CELL identity-bootstrap-url-renewal-query-empty GREEN
+CELL identity-bootstrap-url-renewal-fragment-empty GREEN
+CELL identity-bootstrap-url-renewal-space-leading GREEN
+CELL identity-bootstrap-url-renewal-nul-leading GREEN
+CELL identity-bootstrap-url-renewal-tab-host GREEN
+CELL identity-bootstrap-url-renewal-newline-host GREEN
+CELL identity-bootstrap-url-renewal-cr-trailing GREEN
+CELL identity-bootstrap-url-authorizer-scheme-postgresql GREEN
+CELL identity-bootstrap-url-authorizer-scheme-uppercase GREEN
+CELL identity-bootstrap-url-authorizer-password-percent GREEN
+CELL identity-bootstrap-url-authorizer-password-unicode GREEN
+CELL identity-bootstrap-url-authorizer-password-bad-percent GREEN
+CELL identity-bootstrap-url-authorizer-password-bad-utf8 GREEN
+CELL identity-bootstrap-url-authorizer-host-uppercase GREEN
+CELL identity-bootstrap-url-authorizer-host-userinfo GREEN
+CELL identity-bootstrap-url-authorizer-port-absent GREEN
+CELL identity-bootstrap-url-authorizer-port-empty GREEN
+CELL identity-bootstrap-url-authorizer-port-zeros GREEN
+CELL identity-bootstrap-url-authorizer-port-range GREEN
+CELL identity-bootstrap-url-authorizer-port-text GREEN
+CELL identity-bootstrap-url-authorizer-query-empty GREEN
+CELL identity-bootstrap-url-authorizer-fragment-empty GREEN
+CELL identity-bootstrap-url-authorizer-space-leading GREEN
+CELL identity-bootstrap-url-authorizer-space-password GREEN
+CELL identity-bootstrap-url-authorizer-nul-leading GREEN
+CELL identity-bootstrap-url-authorizer-tab-host GREEN
+CELL identity-bootstrap-url-authorizer-newline-host GREEN
+CELL identity-bootstrap-url-authorizer-cr-trailing GREEN
 CELL identity-api-same-raw GREEN
 CELL identity-api-same-encoded-authorizer GREEN
 CELL identity-api-same-encoded-renewal GREEN
@@ -357,6 +669,45 @@ CELL identity-api-authorizer-double GREEN
 CELL identity-api-authorizer-uppercase GREEN
 CELL identity-api-authorizer-space GREEN
 CELL identity-api-authorizer-bad-percent GREEN
+CELL identity-api-url-renewal-scheme-postgresql GREEN
+CELL identity-api-url-renewal-scheme-uppercase GREEN
+CELL identity-api-url-renewal-password-percent GREEN
+CELL identity-api-url-renewal-password-bad-percent GREEN
+CELL identity-api-url-renewal-host-uppercase GREEN
+CELL identity-api-url-renewal-host-userinfo GREEN
+CELL identity-api-url-renewal-port-absent GREEN
+CELL identity-api-url-renewal-port-empty GREEN
+CELL identity-api-url-renewal-port-zeros GREEN
+CELL identity-api-url-renewal-port-range GREEN
+CELL identity-api-url-renewal-port-text GREEN
+CELL identity-api-url-renewal-query-empty GREEN
+CELL identity-api-url-renewal-fragment-empty GREEN
+CELL identity-api-url-renewal-space-leading GREEN
+CELL identity-api-url-renewal-nul-leading GREEN
+CELL identity-api-url-renewal-tab-host GREEN
+CELL identity-api-url-renewal-newline-host GREEN
+CELL identity-api-url-renewal-cr-trailing GREEN
+CELL identity-api-url-authorizer-scheme-postgresql GREEN
+CELL identity-api-url-authorizer-scheme-uppercase GREEN
+CELL identity-api-url-authorizer-password-percent GREEN
+CELL identity-api-url-authorizer-password-unicode GREEN
+CELL identity-api-url-authorizer-password-bad-percent GREEN
+CELL identity-api-url-authorizer-password-bad-utf8 GREEN
+CELL identity-api-url-authorizer-host-uppercase GREEN
+CELL identity-api-url-authorizer-host-userinfo GREEN
+CELL identity-api-url-authorizer-port-absent GREEN
+CELL identity-api-url-authorizer-port-empty GREEN
+CELL identity-api-url-authorizer-port-zeros GREEN
+CELL identity-api-url-authorizer-port-range GREEN
+CELL identity-api-url-authorizer-port-text GREEN
+CELL identity-api-url-authorizer-query-empty GREEN
+CELL identity-api-url-authorizer-fragment-empty GREEN
+CELL identity-api-url-authorizer-space-leading GREEN
+CELL identity-api-url-authorizer-space-password GREEN
+CELL identity-api-url-authorizer-nul-leading GREEN
+CELL identity-api-url-authorizer-tab-host GREEN
+CELL identity-api-url-authorizer-newline-host GREEN
+CELL identity-api-url-authorizer-cr-trailing GREEN
 CELL tick-good GREEN
 CELL tick-mixed GREEN
 CELL tick-empty GREEN
@@ -373,7 +724,7 @@ CELL bridge-missing-secret GREEN
 CELL bridge-agent-requires-secret GREEN
 CELL deploy-config-field GREEN
 CELL schema-canon GREEN
-CELLS 125 FAILURES 0
+CELLS 242 FAILURES 0
 
 STDERR
 
@@ -444,6 +795,45 @@ CASE identity-prepare-authorizer-double
 CASE identity-prepare-authorizer-uppercase
 CASE identity-prepare-authorizer-space
 CASE identity-prepare-authorizer-bad-percent
+CASE identity-prepare-url-renewal-scheme-postgresql
+CASE identity-prepare-url-renewal-scheme-uppercase
+CASE identity-prepare-url-renewal-password-percent
+CASE identity-prepare-url-renewal-password-bad-percent
+CASE identity-prepare-url-renewal-host-uppercase
+CASE identity-prepare-url-renewal-host-userinfo
+CASE identity-prepare-url-renewal-port-absent
+CASE identity-prepare-url-renewal-port-empty
+CASE identity-prepare-url-renewal-port-zeros
+CASE identity-prepare-url-renewal-port-range
+CASE identity-prepare-url-renewal-port-text
+CASE identity-prepare-url-renewal-query-empty
+CASE identity-prepare-url-renewal-fragment-empty
+CASE identity-prepare-url-renewal-space-leading
+CASE identity-prepare-url-renewal-nul-leading
+CASE identity-prepare-url-renewal-tab-host
+CASE identity-prepare-url-renewal-newline-host
+CASE identity-prepare-url-renewal-cr-trailing
+CASE identity-prepare-url-authorizer-scheme-postgresql
+CASE identity-prepare-url-authorizer-scheme-uppercase
+CASE identity-prepare-url-authorizer-password-percent
+CASE identity-prepare-url-authorizer-password-unicode
+CASE identity-prepare-url-authorizer-password-bad-percent
+CASE identity-prepare-url-authorizer-password-bad-utf8
+CASE identity-prepare-url-authorizer-host-uppercase
+CASE identity-prepare-url-authorizer-host-userinfo
+CASE identity-prepare-url-authorizer-port-absent
+CASE identity-prepare-url-authorizer-port-empty
+CASE identity-prepare-url-authorizer-port-zeros
+CASE identity-prepare-url-authorizer-port-range
+CASE identity-prepare-url-authorizer-port-text
+CASE identity-prepare-url-authorizer-query-empty
+CASE identity-prepare-url-authorizer-fragment-empty
+CASE identity-prepare-url-authorizer-space-leading
+CASE identity-prepare-url-authorizer-space-password
+CASE identity-prepare-url-authorizer-nul-leading
+CASE identity-prepare-url-authorizer-tab-host
+CASE identity-prepare-url-authorizer-newline-host
+CASE identity-prepare-url-authorizer-cr-trailing
 CASE identity-bootstrap-same-raw
 CASE identity-bootstrap-same-encoded-authorizer
 CASE identity-bootstrap-same-encoded-renewal
@@ -467,6 +857,45 @@ CASE identity-bootstrap-authorizer-double
 CASE identity-bootstrap-authorizer-uppercase
 CASE identity-bootstrap-authorizer-space
 CASE identity-bootstrap-authorizer-bad-percent
+CASE identity-bootstrap-url-renewal-scheme-postgresql
+CASE identity-bootstrap-url-renewal-scheme-uppercase
+CASE identity-bootstrap-url-renewal-password-percent
+CASE identity-bootstrap-url-renewal-password-bad-percent
+CASE identity-bootstrap-url-renewal-host-uppercase
+CASE identity-bootstrap-url-renewal-host-userinfo
+CASE identity-bootstrap-url-renewal-port-absent
+CASE identity-bootstrap-url-renewal-port-empty
+CASE identity-bootstrap-url-renewal-port-zeros
+CASE identity-bootstrap-url-renewal-port-range
+CASE identity-bootstrap-url-renewal-port-text
+CASE identity-bootstrap-url-renewal-query-empty
+CASE identity-bootstrap-url-renewal-fragment-empty
+CASE identity-bootstrap-url-renewal-space-leading
+CASE identity-bootstrap-url-renewal-nul-leading
+CASE identity-bootstrap-url-renewal-tab-host
+CASE identity-bootstrap-url-renewal-newline-host
+CASE identity-bootstrap-url-renewal-cr-trailing
+CASE identity-bootstrap-url-authorizer-scheme-postgresql
+CASE identity-bootstrap-url-authorizer-scheme-uppercase
+CASE identity-bootstrap-url-authorizer-password-percent
+CASE identity-bootstrap-url-authorizer-password-unicode
+CASE identity-bootstrap-url-authorizer-password-bad-percent
+CASE identity-bootstrap-url-authorizer-password-bad-utf8
+CASE identity-bootstrap-url-authorizer-host-uppercase
+CASE identity-bootstrap-url-authorizer-host-userinfo
+CASE identity-bootstrap-url-authorizer-port-absent
+CASE identity-bootstrap-url-authorizer-port-empty
+CASE identity-bootstrap-url-authorizer-port-zeros
+CASE identity-bootstrap-url-authorizer-port-range
+CASE identity-bootstrap-url-authorizer-port-text
+CASE identity-bootstrap-url-authorizer-query-empty
+CASE identity-bootstrap-url-authorizer-fragment-empty
+CASE identity-bootstrap-url-authorizer-space-leading
+CASE identity-bootstrap-url-authorizer-space-password
+CASE identity-bootstrap-url-authorizer-nul-leading
+CASE identity-bootstrap-url-authorizer-tab-host
+CASE identity-bootstrap-url-authorizer-newline-host
+CASE identity-bootstrap-url-authorizer-cr-trailing
 CASE identity-api-same-raw
 CASE identity-api-same-encoded-authorizer
 CASE identity-api-same-encoded-renewal
@@ -490,6 +919,45 @@ CASE identity-api-authorizer-double
 CASE identity-api-authorizer-uppercase
 CASE identity-api-authorizer-space
 CASE identity-api-authorizer-bad-percent
+CASE identity-api-url-renewal-scheme-postgresql
+CASE identity-api-url-renewal-scheme-uppercase
+CASE identity-api-url-renewal-password-percent
+CASE identity-api-url-renewal-password-bad-percent
+CASE identity-api-url-renewal-host-uppercase
+CASE identity-api-url-renewal-host-userinfo
+CASE identity-api-url-renewal-port-absent
+CASE identity-api-url-renewal-port-empty
+CASE identity-api-url-renewal-port-zeros
+CASE identity-api-url-renewal-port-range
+CASE identity-api-url-renewal-port-text
+CASE identity-api-url-renewal-query-empty
+CASE identity-api-url-renewal-fragment-empty
+CASE identity-api-url-renewal-space-leading
+CASE identity-api-url-renewal-nul-leading
+CASE identity-api-url-renewal-tab-host
+CASE identity-api-url-renewal-newline-host
+CASE identity-api-url-renewal-cr-trailing
+CASE identity-api-url-authorizer-scheme-postgresql
+CASE identity-api-url-authorizer-scheme-uppercase
+CASE identity-api-url-authorizer-password-percent
+CASE identity-api-url-authorizer-password-unicode
+CASE identity-api-url-authorizer-password-bad-percent
+CASE identity-api-url-authorizer-password-bad-utf8
+CASE identity-api-url-authorizer-host-uppercase
+CASE identity-api-url-authorizer-host-userinfo
+CASE identity-api-url-authorizer-port-absent
+CASE identity-api-url-authorizer-port-empty
+CASE identity-api-url-authorizer-port-zeros
+CASE identity-api-url-authorizer-port-range
+CASE identity-api-url-authorizer-port-text
+CASE identity-api-url-authorizer-query-empty
+CASE identity-api-url-authorizer-fragment-empty
+CASE identity-api-url-authorizer-space-leading
+CASE identity-api-url-authorizer-space-password
+CASE identity-api-url-authorizer-nul-leading
+CASE identity-api-url-authorizer-tab-host
+CASE identity-api-url-authorizer-newline-host
+CASE identity-api-url-authorizer-cr-trailing
 CASE tick-good
 CASE tick-mixed
 CASE tick-empty
@@ -574,6 +1042,45 @@ STAB identity-prepare-authorizer-double CELL identity-prepare-authorizer-double 
 STAB identity-prepare-authorizer-uppercase CELL identity-prepare-authorizer-uppercase NEIGHBOR prepare REASON RC_OR_OUTPUT
 STAB identity-prepare-authorizer-space CELL identity-prepare-authorizer-space NEIGHBOR prepare REASON RC_OR_OUTPUT
 STAB identity-prepare-authorizer-bad-percent CELL identity-prepare-authorizer-bad-percent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-scheme-postgresql CELL identity-prepare-url-renewal-scheme-postgresql NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-scheme-uppercase CELL identity-prepare-url-renewal-scheme-uppercase NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-password-percent CELL identity-prepare-url-renewal-password-percent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-password-bad-percent CELL identity-prepare-url-renewal-password-bad-percent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-host-uppercase CELL identity-prepare-url-renewal-host-uppercase NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-host-userinfo CELL identity-prepare-url-renewal-host-userinfo NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-port-absent CELL identity-prepare-url-renewal-port-absent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-port-empty CELL identity-prepare-url-renewal-port-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-port-zeros CELL identity-prepare-url-renewal-port-zeros NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-port-range CELL identity-prepare-url-renewal-port-range NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-port-text CELL identity-prepare-url-renewal-port-text NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-query-empty CELL identity-prepare-url-renewal-query-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-fragment-empty CELL identity-prepare-url-renewal-fragment-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-space-leading CELL identity-prepare-url-renewal-space-leading NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-nul-leading CELL identity-prepare-url-renewal-nul-leading NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-tab-host CELL identity-prepare-url-renewal-tab-host NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-newline-host CELL identity-prepare-url-renewal-newline-host NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-renewal-cr-trailing CELL identity-prepare-url-renewal-cr-trailing NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-scheme-postgresql CELL identity-prepare-url-authorizer-scheme-postgresql NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-scheme-uppercase CELL identity-prepare-url-authorizer-scheme-uppercase NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-password-percent CELL identity-prepare-url-authorizer-password-percent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-password-unicode CELL identity-prepare-url-authorizer-password-unicode NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-password-bad-percent CELL identity-prepare-url-authorizer-password-bad-percent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-password-bad-utf8 CELL identity-prepare-url-authorizer-password-bad-utf8 NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-host-uppercase CELL identity-prepare-url-authorizer-host-uppercase NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-host-userinfo CELL identity-prepare-url-authorizer-host-userinfo NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-port-absent CELL identity-prepare-url-authorizer-port-absent NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-port-empty CELL identity-prepare-url-authorizer-port-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-port-zeros CELL identity-prepare-url-authorizer-port-zeros NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-port-range CELL identity-prepare-url-authorizer-port-range NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-port-text CELL identity-prepare-url-authorizer-port-text NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-query-empty CELL identity-prepare-url-authorizer-query-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-fragment-empty CELL identity-prepare-url-authorizer-fragment-empty NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-space-leading CELL identity-prepare-url-authorizer-space-leading NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-space-password CELL identity-prepare-url-authorizer-space-password NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-nul-leading CELL identity-prepare-url-authorizer-nul-leading NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-tab-host CELL identity-prepare-url-authorizer-tab-host NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-newline-host CELL identity-prepare-url-authorizer-newline-host NEIGHBOR prepare REASON RC_OR_OUTPUT
+STAB identity-prepare-url-authorizer-cr-trailing CELL identity-prepare-url-authorizer-cr-trailing NEIGHBOR prepare REASON RC_OR_OUTPUT
 STAB identity-bootstrap-same-raw CELL identity-bootstrap-same-raw NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-bootstrap-same-encoded-authorizer CELL identity-bootstrap-same-encoded-authorizer NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-bootstrap-same-encoded-renewal CELL identity-bootstrap-same-encoded-renewal NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
@@ -597,6 +1104,45 @@ STAB identity-bootstrap-authorizer-double CELL identity-bootstrap-authorizer-dou
 STAB identity-bootstrap-authorizer-uppercase CELL identity-bootstrap-authorizer-uppercase NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-bootstrap-authorizer-space CELL identity-bootstrap-authorizer-space NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-bootstrap-authorizer-bad-percent CELL identity-bootstrap-authorizer-bad-percent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-scheme-postgresql CELL identity-bootstrap-url-renewal-scheme-postgresql NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-scheme-uppercase CELL identity-bootstrap-url-renewal-scheme-uppercase NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-password-percent CELL identity-bootstrap-url-renewal-password-percent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-password-bad-percent CELL identity-bootstrap-url-renewal-password-bad-percent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-host-uppercase CELL identity-bootstrap-url-renewal-host-uppercase NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-host-userinfo CELL identity-bootstrap-url-renewal-host-userinfo NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-port-absent CELL identity-bootstrap-url-renewal-port-absent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-port-empty CELL identity-bootstrap-url-renewal-port-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-port-zeros CELL identity-bootstrap-url-renewal-port-zeros NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-port-range CELL identity-bootstrap-url-renewal-port-range NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-port-text CELL identity-bootstrap-url-renewal-port-text NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-query-empty CELL identity-bootstrap-url-renewal-query-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-fragment-empty CELL identity-bootstrap-url-renewal-fragment-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-space-leading CELL identity-bootstrap-url-renewal-space-leading NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-nul-leading CELL identity-bootstrap-url-renewal-nul-leading NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-tab-host CELL identity-bootstrap-url-renewal-tab-host NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-newline-host CELL identity-bootstrap-url-renewal-newline-host NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-renewal-cr-trailing CELL identity-bootstrap-url-renewal-cr-trailing NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-scheme-postgresql CELL identity-bootstrap-url-authorizer-scheme-postgresql NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-scheme-uppercase CELL identity-bootstrap-url-authorizer-scheme-uppercase NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-password-percent CELL identity-bootstrap-url-authorizer-password-percent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-password-unicode CELL identity-bootstrap-url-authorizer-password-unicode NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-password-bad-percent CELL identity-bootstrap-url-authorizer-password-bad-percent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-password-bad-utf8 CELL identity-bootstrap-url-authorizer-password-bad-utf8 NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-host-uppercase CELL identity-bootstrap-url-authorizer-host-uppercase NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-host-userinfo CELL identity-bootstrap-url-authorizer-host-userinfo NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-port-absent CELL identity-bootstrap-url-authorizer-port-absent NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-port-empty CELL identity-bootstrap-url-authorizer-port-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-port-zeros CELL identity-bootstrap-url-authorizer-port-zeros NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-port-range CELL identity-bootstrap-url-authorizer-port-range NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-port-text CELL identity-bootstrap-url-authorizer-port-text NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-query-empty CELL identity-bootstrap-url-authorizer-query-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-fragment-empty CELL identity-bootstrap-url-authorizer-fragment-empty NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-space-leading CELL identity-bootstrap-url-authorizer-space-leading NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-space-password CELL identity-bootstrap-url-authorizer-space-password NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-nul-leading CELL identity-bootstrap-url-authorizer-nul-leading NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-tab-host CELL identity-bootstrap-url-authorizer-tab-host NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-newline-host CELL identity-bootstrap-url-authorizer-newline-host NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-bootstrap-url-authorizer-cr-trailing CELL identity-bootstrap-url-authorizer-cr-trailing NEIGHBOR role-repeat REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-api-same-raw CELL identity-api-same-raw NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-api-same-encoded-authorizer CELL identity-api-same-encoded-authorizer NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-api-same-encoded-renewal CELL identity-api-same-encoded-renewal NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
@@ -620,7 +1166,46 @@ STAB identity-api-authorizer-double CELL identity-api-authorizer-double NEIGHBOR
 STAB identity-api-authorizer-uppercase CELL identity-api-authorizer-uppercase NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-api-authorizer-space CELL identity-api-authorizer-space NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
 STAB identity-api-authorizer-bad-percent CELL identity-api-authorizer-bad-percent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
-CELLS 125 STABS 114
+STAB identity-api-url-renewal-scheme-postgresql CELL identity-api-url-renewal-scheme-postgresql NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-scheme-uppercase CELL identity-api-url-renewal-scheme-uppercase NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-password-percent CELL identity-api-url-renewal-password-percent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-password-bad-percent CELL identity-api-url-renewal-password-bad-percent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-host-uppercase CELL identity-api-url-renewal-host-uppercase NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-host-userinfo CELL identity-api-url-renewal-host-userinfo NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-port-absent CELL identity-api-url-renewal-port-absent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-port-empty CELL identity-api-url-renewal-port-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-port-zeros CELL identity-api-url-renewal-port-zeros NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-port-range CELL identity-api-url-renewal-port-range NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-port-text CELL identity-api-url-renewal-port-text NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-query-empty CELL identity-api-url-renewal-query-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-fragment-empty CELL identity-api-url-renewal-fragment-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-space-leading CELL identity-api-url-renewal-space-leading NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-nul-leading CELL identity-api-url-renewal-nul-leading NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-tab-host CELL identity-api-url-renewal-tab-host NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-newline-host CELL identity-api-url-renewal-newline-host NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-renewal-cr-trailing CELL identity-api-url-renewal-cr-trailing NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-scheme-postgresql CELL identity-api-url-authorizer-scheme-postgresql NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-scheme-uppercase CELL identity-api-url-authorizer-scheme-uppercase NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-password-percent CELL identity-api-url-authorizer-password-percent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-password-unicode CELL identity-api-url-authorizer-password-unicode NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-password-bad-percent CELL identity-api-url-authorizer-password-bad-percent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-password-bad-utf8 CELL identity-api-url-authorizer-password-bad-utf8 NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-host-uppercase CELL identity-api-url-authorizer-host-uppercase NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-host-userinfo CELL identity-api-url-authorizer-host-userinfo NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-port-absent CELL identity-api-url-authorizer-port-absent NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-port-empty CELL identity-api-url-authorizer-port-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-port-zeros CELL identity-api-url-authorizer-port-zeros NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-port-range CELL identity-api-url-authorizer-port-range NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-port-text CELL identity-api-url-authorizer-port-text NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-query-empty CELL identity-api-url-authorizer-query-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-fragment-empty CELL identity-api-url-authorizer-fragment-empty NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-space-leading CELL identity-api-url-authorizer-space-leading NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-space-password CELL identity-api-url-authorizer-space-password NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-nul-leading CELL identity-api-url-authorizer-nul-leading NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-tab-host CELL identity-api-url-authorizer-tab-host NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-newline-host CELL identity-api-url-authorizer-newline-host NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+STAB identity-api-url-authorizer-cr-trailing CELL identity-api-url-authorizer-cr-trailing NEIGHBOR api-secret-boundary REASON IDENTITY_RC_OR_OUTPUT
+CELLS 242 STABS 231
 
 STDERR
 
@@ -698,6 +1283,45 @@ CELL identity-prepare-authorizer-double RED SUBJECT_MISSING
 CELL identity-prepare-authorizer-uppercase RED SUBJECT_MISSING
 CELL identity-prepare-authorizer-space RED SUBJECT_MISSING
 CELL identity-prepare-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-cr-trailing RED SUBJECT_MISSING
 CELL identity-bootstrap-same-raw RED SUBJECT_MISSING
 CELL identity-bootstrap-same-encoded-authorizer RED SUBJECT_MISSING
 CELL identity-bootstrap-same-encoded-renewal RED SUBJECT_MISSING
@@ -721,6 +1345,45 @@ CELL identity-bootstrap-authorizer-double RED SUBJECT_MISSING
 CELL identity-bootstrap-authorizer-uppercase RED SUBJECT_MISSING
 CELL identity-bootstrap-authorizer-space RED SUBJECT_MISSING
 CELL identity-bootstrap-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-cr-trailing RED SUBJECT_MISSING
 CELL identity-api-same-raw RED SUBJECT_MISSING
 CELL identity-api-same-encoded-authorizer RED SUBJECT_MISSING
 CELL identity-api-same-encoded-renewal RED SUBJECT_MISSING
@@ -744,6 +1407,45 @@ CELL identity-api-authorizer-double RED SUBJECT_MISSING
 CELL identity-api-authorizer-uppercase RED SUBJECT_MISSING
 CELL identity-api-authorizer-space RED SUBJECT_MISSING
 CELL identity-api-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-api-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-api-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-api-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-api-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-api-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-api-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-cr-trailing RED SUBJECT_MISSING
 CELL tick-good RED SUBJECT_MISSING
 CELL tick-mixed RED SUBJECT_MISSING
 CELL tick-empty RED SUBJECT_MISSING
@@ -760,13 +1462,13 @@ CELL bridge-missing-secret RED RENEWAL_PREREQUISITE_NOT_ENFORCED
 CELL bridge-agent-requires-secret RED RENEWAL_PREREQUISITE_NOT_ENFORCED
 CELL deploy-config-field RED DEPLOY_RENEWAL_FIELD_MISSING
 CELL schema-canon RED SUBJECT_MISSING
-CELLS 125 FAILURES 124
+CELLS 242 FAILURES 241
 
 STDERR
 
 RC 1 EXPECTED 1
 
-COMMAND bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2227f85b2/m contracts/261-stend-prodlenie-dopuskov.md
+COMMAND bash scripts/check_precision_gate.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6f221516a/m contracts/261-stend-prodlenie-dopuskov.md
 STDOUT
 OK
 
@@ -774,7 +1476,7 @@ STDERR
 
 RC 0 EXPECTED 0
 
-COMMAND bash scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2227f85b2/m contracts/261-stend-prodlenie-dopuskov.md
+COMMAND bash scripts/check_threat_model.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6f221516a/m contracts/261-stend-prodlenie-dopuskov.md
 STDOUT
 
 STDERR
@@ -782,14 +1484,14 @@ STDERR
 
 RC 0 EXPECTED 0
 
-COMMAND bash scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2227f85b2/m contracts/261-stend-prodlenie-dopuskov.md
+COMMAND bash scripts/check_provodka.sh --grammar /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6f221516a/m contracts/261-stend-prodlenie-dopuskov.md
 STDOUT
 
 STDERR
 
 RC 0 EXPECTED 0
 
-COMMAND bash scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2227f85b2/m contracts/261-stend-prodlenie-dopuskov.md
+COMMAND bash scripts/check_spec_ready.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6f221516a/m contracts/261-stend-prodlenie-dopuskov.md
 STDOUT
 OK
 
@@ -797,7 +1499,7 @@ STDERR
 
 RC 0 EXPECTED 0
 
-COMMAND bash scripts/check_ceilings.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2227f85b2/m
+COMMAND bash scripts/check_ceilings.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t6f221516a/m
 STDOUT
 
 STDERR
