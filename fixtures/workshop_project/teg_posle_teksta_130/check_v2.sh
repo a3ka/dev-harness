@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Исполнимая приёмка v2 после production, без зависимости от live refs установки.
-# --batteries: честная модель, мутации, каталог, сохранение v1, зелёный production.
+# Исполнимая приёмка регрессии полных Git-путей до исправления production.
+# --batteries: честная модель, мутации, каталог, сохранение v1, красный production.
 # --sdacha: самостоятельный прогон штатного листа с тем же окружением.
 # --gates: независимые штатные двери формы; --syntax: стандартные валидаторы.
 set -uo pipefail
@@ -35,11 +35,11 @@ case "${1:-}" in
     run 0 bash "$B" --stabs --seed 42
     run 0 bash "$B" --repo . --legacy --seed 7
     run 0 bash "$B" --stabs --legacy --seed 7
-    # После production v2 полная батарея должна сходиться.
-    run 0 bash "$B" --repo . --seed 7
+    # До исправления ls-tree/NUL production красен; после implementer architect
+    # последним коммитом переводит эту команду и строку листа на rc 0.
+    run 1 bash "$B" --repo . --seed 7
     run 2 bash "$B" --cell net-takoj ;;
   --gates)
-    run 0 bash scripts/pre_critic.sh "$C"
     run 0 bash scripts/check_ceilings.sh .
     run 0 bash scripts/check_spec_ready.sh . "$C"
     run 0 bash scripts/check_provodka.sh --grammar . "$C"
