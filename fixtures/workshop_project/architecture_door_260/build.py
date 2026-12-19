@@ -34,6 +34,11 @@ LINKS = {
     'stale-before': ('l2-stale-before', 'l2-owner', 'l2', "if before_digest != record['beforeDigest']:", "if False:"),
     'stale-delta': ('l2-stale-delta', 'l2-owner', 'l2', "hashlib.sha256(delta).hexdigest() != record['deltaSha256']", "False"),
     'pr-record': ('l2-pr-record-only', 'l2-owner', 'l2', "source = json.loads(trusted_blob(project, protected, SOURCE))", "source = json.loads((Path(project) / SOURCE).read_text()) if (Path(project) / SOURCE).is_file() else json.loads(trusted_blob(project, protected, SOURCE))"),
+    'schema-no-check': ('l2-schema-invalid-keyword', 'l2-owner', 'l2', 'Draft202012Validator.check_schema(schema)', 'pass'),
+    'schema-empty-allowed': ('l2-schema-empty', 'l2-owner', 'l2', 'Draft202012Validator.check_schema(schema)', 'Draft202012Validator.check_schema(schema)\n        if schema == {}:\n            return schema'),
+    'schema-error-is-record': ('l2-schema-type-invalid', 'l2-owner', 'l2', "print('DOOR_INFRA_ERROR: schema unavailable: ' + str(error), file=sys.stderr)\n        raise SystemExit(2)", "deny('L2_OWNER_APPROVAL_INVALID')"),
+    'base-not-protected': ('l2-base-outside-protected', 'l2-owner', 'l2', 'for ref in (sha, protected):', 'for ref in (sha,):'),
+    'candidate-is-baseline': ('l2-owner-snapshot-differs', 'l2-owner', 'l2', "check(approved_path, record['afterDigest'], tmp / 'final-report.json')", "check(snapshot, record['afterDigest'], tmp / 'final-report.json')"),
     'phase-wrong-level': ('l1-l2-phase', 'l1', 'merge', "fields['фаза'] != level", "fields['фаза'] not in ('L1', 'L2')"),
     'exception-any-text': ('exception-text', 'exception-r', 'merge', "r'(?:нет|SANKCIJA-[A-Za-z0-9._-]+|R-[0-9]{4})'", "r'.*'"),
     'wrong-head': ('other-head', 'l1', 'merge', 'if evidence_object != sha:', 'if False:'),
@@ -59,8 +64,8 @@ esac
             'scripts/pre_judge.sh': judge, 'scripts/architecture_object.py': (HERE / 'judge_model.py').read_text()}
 
 
-def mutated(name):
-    result = files()
+def mutated(name, source=None):
+    result = files() if source is None else dict(source)
     _, _, target, old, new = LINKS[name]
     path = (SUBJECT if target == 'merge' else 'scripts/architecture_object.py'
             if target == 'judge' else 'scripts/architecture_l2.py')

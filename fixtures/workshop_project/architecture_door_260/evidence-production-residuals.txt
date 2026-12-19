@@ -1,0 +1,6 @@
+$ bash fixtures/workshop_project/architecture_door_260/red_architecture_260.sh --repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tbbb595b02/m --production-residuals
+rc=0
+LOAD 5.35 ATTEMPT 0
+PRODUCTION_STAB base-not-protected NAMED_RED True HONEST_CONTROL True HONEST_NEIGHBOR True rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 734479c5c5802446ab0f2f6ade371895401b76f1\n", "stderr": ""}
+PRODUCTION_STAB candidate-is-baseline NAMED_RED True HONEST_CONTROL True HONEST_NEIGHBOR True rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head e16d2978e98736acd3e440fdfb289a98c9deceef\n", "stderr": ""}
+FAILURES 0

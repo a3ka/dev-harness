@@ -34,9 +34,13 @@ def main():
     ap.add_argument('--zones', action='store_true')
     ap.add_argument('--capture', action='store_true')
     ap.add_argument('--resume-sdacha', action='store_true')
+    ap.add_argument('--schema-repair', action='store_true',
+                    help='measure the adversary schema defect before production repair')
+    ap.add_argument('--production-residuals', action='store_true')
     a = ap.parse_args()
     (ROOT / 'tmp').mkdir(exist_ok=True)
     evidence = json.loads((HERE / 'evidence.json').read_text()) if a.resume_sdacha else []
+    suffix = '-schema-repair' if a.schema_repair else '-production-residuals' if a.production_residuals else '-zones' if a.zones else ''
     with tempfile.TemporaryDirectory(prefix='verify-260-', dir=ROOT / 'tmp') as scratch:
         env = dict(os.environ, TMPDIR=scratch, PYTHONDONTWRITEBYTECODE='1',
                    VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
@@ -47,14 +51,17 @@ def main():
             row = {'name': name, 'argv': list(map(str, argv)), 'expected': expected, 'rc': r.returncode,
                    'seconds': round(time.monotonic() - start, 3), 'stdout': r.stdout, 'stderr': r.stderr}
             evidence.append(row)
-            (HERE / ('evidence-zones.json' if a.zones else 'evidence.json')).write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
-            (HERE / ('evidence-zones.txt' if a.zones else 'evidence.txt')).write_text('\n'.join(
+            (HERE / ('evidence' + suffix + '.json')).write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
+            (HERE / ('evidence' + suffix + '.txt')).write_text('\n'.join(
                 '$ ' + ' '.join(x['argv']) + '\nrc=' + str(x['rc']) + '\n' + x['stdout'] + x['stderr'] for x in evidence))
             print(name, 'RC', r.returncode, 'EXPECTED', expected, 'SECONDS', row['seconds'], flush=True)
             if r.returncode != expected:
                 print(r.stdout, r.stderr, flush=True)
                 raise RuntimeError('ACCEPTANCE_REFUSED: ' + name)
             return r
+        if a.production_residuals:
+            run('Production-residuals', B + ['--repo', str(ROOT), '--production-residuals'])
+            return 0
         if a.zones:
             for name in ('check_zones', 'check_charter'):
                 cache = Path(scratch) / (name + '.cache')
@@ -76,6 +83,10 @@ def main():
         import probe
         import judge_probe
         expected_red = {name for name in probe.CELLS if name.startswith('l2-') and name != 'l2-no-approval'} | {'exception-r'} | set(judge_probe.CELLS)
+        if a.schema_repair:
+            expected_red = {'l2-schema-empty', 'l2-schema-type-invalid', 'l2-schema-array',
+                            'l2-schema-string', 'l2-schema-null', 'l2-schema-object-only',
+                            'l2-schema-invalid-keyword'}
         red = {line.split()[1] for line in result.stdout.splitlines() if line.startswith('CELL ') and line.split()[2] == 'RED'}
         if red != expected_red:
             raise RuntimeError('BEFORE_RED_SET_MISMATCH missing=' + repr(expected_red-red) + ' extra=' + repr(red-expected_red))
@@ -84,6 +95,11 @@ def main():
         run('Stabs', B + ['--stabs'])
         run('Catalog', B + ['--catalog'], heavy=False)
         run('Syntax', B + ['--sintaksis'], heavy=False)
+        if a.schema_repair:
+            run('Context', [sys.executable, '-B', HERE / 'context.py'], heavy=False)
+            run('Ceilings', ['bash', 'scripts/check_ceilings.sh', ROOT])
+            print('ACCEPTANCE_COMMANDS', len(evidence), flush=True)
+            return 0
         run('Regression252', ['bash', 'fixtures/workshop_project/architecture_actors_252/red_actors_252.sh', '--repo', str(ROOT)])
         run('Hygiene', ['bash', 'fixtures/parsing_hygiene_battery/run_battery.sh', '../../workshop_project/architecture_door_260/parsing_profile'])
         run('Real-checker', [sys.executable, '-B', HERE / 'real_checker.py', '--repo', '/tmp/dev-harness-verify/orch/arch63/repo'])
