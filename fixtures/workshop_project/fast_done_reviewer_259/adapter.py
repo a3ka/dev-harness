@@ -165,8 +165,16 @@ def review(repo, base, head, number, prefix, git, run, refusal, mutation=''):
             spec = importlib.util.spec_from_file_location('carrier_reference259', HERE / 'carrier_v2.py')
             carrier = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(carrier)
-            source = carrier.published_source(repo, number, api_prefix, git, run, refusal, mutation)
-            reference.check(repo, base, head, number, git, refusal, mutation, main, source, merge)
+            sources = carrier.published_sources(repo, number, api_prefix, git, run, refusal, mutation)
+            for source in sources:
+                try:
+                    reference.check(repo, base, head, number, git, refusal, mutation, main, source, merge)
+                    break
+                except refusal as source_error:
+                    if source_error.rc != 1:
+                        raise
+            else:
+                raise refusal(1, 'FAST_TRACK_REVIEW identity')
         elif mutation != 'swallow-unknown' or error.rc != 2:
             raise
     rows = fetch_reviews(prefix, run, refusal)

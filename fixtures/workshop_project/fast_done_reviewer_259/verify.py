@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Последовательные двери без повышения бюджетов; точные множества и сырые исходы."""
+"""Последовательные двери с ENV-бюджетом листа; точные множества и сырые исходы."""
 import argparse
 import ast
 from collections import Counter
@@ -121,7 +121,18 @@ def partition_regression():
     return 0
 
 
+def wait_for_load():
+    for attempt in range(20):
+        load = os.getloadavg()[0]
+        print('LOAD', attempt + 1, load, flush=True)
+        if load < 24:
+            return
+        time.sleep(120)
+    raise RuntimeError('LOAD_LIMIT: twenty measurements at load1 >= 24')
+
+
 def run_door(name, command, expected):
+    wait_for_load()
     with temporary_directory('verify259-') as scratch:
         home = scratch / 'home'
         home.mkdir()
