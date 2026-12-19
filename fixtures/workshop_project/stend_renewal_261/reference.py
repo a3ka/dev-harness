@@ -55,7 +55,7 @@ def validate_secret(value):
                 raise ValueError('url')
         if not re.fullmatch(r'[\x21-\x7e]{32,128}', unquote(urls[0].password)):
             raise ValueError('password')
-        if urls[0].username == urls[1].username or urls[0].path != urls[1].path:
+        if unquote(urls[0].username) == unquote(urls[1].username) or urls[0].path != urls[1].path:
             raise ValueError('isolation')
     except (ValueError, TypeError, KeyError, jsonschema.ValidationError):
         raise Refusal('SECRET_FORMAT') from None

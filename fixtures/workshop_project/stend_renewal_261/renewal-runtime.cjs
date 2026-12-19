@@ -7,20 +7,26 @@ const SECRET = '/run/secrets/stend-renewal.json';
 const FLAGS = 'rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolinherit';
 
 function load() {
-  const value = JSON.parse(fs.readFileSync(SECRET, 'utf8'));
-  if (Object.keys(value).sort().join(',') !== 'authorizerUrl,commandId,principalId,renewalUrl') throw Error('SECRET_FORMAT');
-  const urls = ['renewalUrl', 'authorizerUrl'].map((key) => {
-    const u = new URL(value[key]);
-    if (!['postgres:', 'postgresql:'].includes(u.protocol) || u.hostname !== 'pg' ||
-        !['', '5432'].includes(u.port) || !/^[a-z][a-z0-9_]{0,62}$/.test(decodeURIComponent(u.username)) ||
-        !u.password || !/^\/[a-z][a-z0-9_]*$/.test(u.pathname) || u.search || u.hash) throw Error('SECRET_FORMAT');
-    return u;
-  });
-  if (!/^[\x21-\x7e]{32,128}$/.test(decodeURIComponent(urls[0].password))) throw Error('SECRET_FORMAT');
-  if (urls[0].username === urls[1].username || urls[0].pathname !== urls[1].pathname ||
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.principalId) ||
-      !/^[A-Za-z0-9_.:-]{1,128}$/.test(value.commandId)) throw Error('SECRET_FORMAT');
-  return value;
+  try {
+    const value = JSON.parse(fs.readFileSync(SECRET, 'utf8'));
+    if (Object.keys(value).sort().join(',') !== 'authorizerUrl,commandId,principalId,renewalUrl') throw Error('SECRET_FORMAT');
+    const urls = ['renewalUrl', 'authorizerUrl'].map((key) => {
+      const u = new URL(value[key]);
+      if (!['postgres:', 'postgresql:'].includes(u.protocol) || u.hostname !== 'pg' ||
+          !['', '5432'].includes(u.port) || !/^[a-z][a-z0-9_]{0,62}$/.test(decodeURIComponent(u.username)) ||
+          !u.password || !/^\/[a-z][a-z0-9_]*$/.test(u.pathname) || u.search || u.hash) throw Error('SECRET_FORMAT');
+      return u;
+    });
+    if (!/^[\x21-\x7e]{32,128}$/.test(decodeURIComponent(urls[0].password))) throw Error('SECRET_FORMAT');
+    if (decodeURIComponent(urls[0].username) === decodeURIComponent(urls[1].username) || urls[0].pathname !== urls[1].pathname ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.principalId) ||
+        !/^[A-Za-z0-9_.:-]{1,128}$/.test(value.commandId)) throw Error('SECRET_FORMAT');
+    return value;
+  } catch (error) {
+    // A malformed percent escape is input, not a database/runtime failure.
+    if (error.name === 'URIError') throw Error('SECRET_FORMAT');
+    throw error;
+  }
 }
 
 function verifier(password) {

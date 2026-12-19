@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import tempfile
 from unittest.mock import patch
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 import uuid
 
 import yaml
@@ -33,12 +33,33 @@ PREPARE = ('prepare', 'equivalent-json', 'repeat-files', 'preserve-command', 'mi
            'public-secret', 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
            'role-injection', 'same-login', 'different-database', 'bad-principal', 'bad-command',
            'config-unknown', 'config-newline', 'compose-failure')
-ROLE = ('role-create', 'role-repeat', 'role-extra-membership', 'role-no-login',
+ROLE = ('role-create', 'role-create-encoded', 'role-repeat', 'role-extra-membership', 'role-no-login',
         *(f'role-{flag}' for flag in FLAGS), 'role-admin', 'role-inherit', 'role-no-set',
         'role-connect-failure', 'role-query-failure', 'api-secret-boundary')
+# Each URL identity input is exercised independently at prepare, bootstrap and execve.
+# The boolean is a literal contract oracle, not computed from subject URL parsing.
+IDENTITY = {
+    'same-raw': False,
+    'same-encoded-authorizer': False, 'same-encoded-renewal': False,
+    'different-encoded-authorizer': True, 'different-encoded-renewal': True,
+    'same-password-encoded': False, 'different-password-encoded': True,
+    'same-host-encoded': False, 'different-host-encoded': False,
+    **{f'{side}-{kind}': False for side in ('renewal', 'authorizer')
+       for kind in ('empty', 'nul', 'slash', 'double', 'uppercase', 'space', 'bad-percent')},
+}
+IDENTITY_CASES = {f'identity-{seam}-{variant}': (seam, variant, accepted)
+                  for seam in ('prepare', 'bootstrap', 'api')
+                  for variant, accepted in IDENTITY.items()}
+MEMBERSHIP = {
+    'role-wrong-membership': 'brokeros_authorizer',
+    'role-membership-case': 'BROKEROS_SERVICE_RENEWAL',
+    'role-membership-space': 'brokeros_service_renewal ',
+    'role-membership-nul': 'brokeros_service_renewal\0',
+    'role-membership-encoded': 'brokeros_service_%72enewal',
+}
 LOG = ('tick-good', 'tick-mixed', 'tick-empty', 'tick-old', 'tick-failed', 'tick-substring',
        'tick-other-role', 'tick-numeric', 'tick-nonobject')
-CASES = (*PREPARE, *ROLE, *LOG, 'bridge-enabled', 'bridge-disabled', 'bridge-agent-command',
+CASES = (*PREPARE, *ROLE, *MEMBERSHIP, *IDENTITY_CASES, *LOG, 'bridge-enabled', 'bridge-disabled', 'bridge-agent-command',
          'bridge-missing-secret', 'bridge-agent-requires-secret', 'deploy-config-field', 'schema-canon')
 # Each mutant is attached to an input on which its defect is observable, not all inputs.
 # tuple = (source, old, new, distinguishing cell, honest neighbour, checker diagnosis)
@@ -75,6 +96,94 @@ STABS = {
 for flag in FLAGS:
     STABS['ignore-' + flag] = ('renewal-runtime.cjs', 'profile.' + flag + ' ||', '',
                               'role-' + flag, 'role-repeat', 'ROLE_AUDIT_BYPASSED')
+for cell in MEMBERSHIP:
+    STABS['ignore-membership-name-' + cell] = (
+        'renewal-runtime.cjs', 'members[0].rolname !== ROLE ||', '',
+        cell, 'role-repeat', 'ROLE_AUDIT_BYPASSED')
+STABS['create-raw-login'] = (
+    'renewal-runtime.cjs', 'const name = decodeURIComponent(u.username);', 'const name = u.username;',
+    'role-create-encoded', 'role-create', 'CREATE_NOT_MINIMAL')
+STABS['audit-raw-login'] = (
+    'renewal-runtime.cjs', 'const name = decodeURIComponent(u.username);', 'const name = u.username;',
+    'identity-bootstrap-different-encoded-renewal', 'role-repeat', 'IDENTITY_AUDIT_NAME')
+STABS['membership-wrong-reason'] = (
+    'renewal-runtime.cjs', "throw Error('ROLE_NOT_MINIMAL');", "throw Error('RUNTIME_FAILED');",
+    'role-wrong-membership', 'role-repeat', 'MEMBERSHIP_RC_OR_OUTPUT')
+STABS['membership-repairs-rights'] = (
+    'renewal-runtime.cjs', "    if (!profile ||",
+    "    if (members[0].rolname !== ROLE) await admin.query('REVOKE brokeros_authorizer FROM fixture');\n    if (!profile ||",
+    'role-wrong-membership', 'role-repeat', 'ROLE_REPEAT_WRITES')
+STABS['identity-effect-before-refusal'] = (
+    'renewal-runtime.cjs', '  const secret = load();\n  if (argv[0]',
+    "  process.execve(process.execPath, [process.execPath], {});\n  const secret = load();\n  if (argv[0]",
+    'identity-api-same-raw', 'role-repeat', 'IDENTITY_EFFECT_BEFORE_VALIDATION')
+STABS['identity-repeat-writes'] = (
+    'renewal-runtime.cjs', '    if (!exists.rows.length) {',
+    "    if (u.username.includes('%')) await admin.query('ALTER ROLE fixture NOINHERIT');\n    if (!exists.rows.length) {",
+    'identity-bootstrap-different-encoded-renewal', 'role-repeat', 'ROLE_REPEAT_WRITES')
+
+
+def identity_secret(w, variant):
+    """Mutate only the named URL component; fixture names/passwords stay random."""
+    renewal, authorizer = map(urlsplit, (w.secret['renewalUrl'], w.secret['authorizerUrl']))
+    users = [renewal.username, authorizer.username]
+    passwords = [renewal.password, authorizer.password]
+    hosts = ['pg', 'pg']
+    if variant.startswith('same-'):
+        users[1] = users[0]
+    if '-encoded-authorizer' in variant:
+        users[1] = f'%{ord(users[1][0]):02x}' + users[1][1:]
+    if '-encoded-renewal' in variant:
+        users[0] = f'%{ord(users[0][0]):02X}' + users[0][1:]
+    if '-password-encoded' in variant:
+        passwords[1] = f'%{ord(w.marker[0]):02x}' + w.marker[1:] + '%25%40%3A'
+    if '-host-encoded' in variant:
+        hosts[1] = '%70g'
+    for i, side in enumerate(('renewal', 'authorizer')):
+        invalid = {'empty': '', 'nul': '%00', 'slash': '%2F',
+                   'double': '%2572' + users[i][1:], 'uppercase': users[i].upper(),
+                   'space': '%20' + users[i], 'bad-percent': '%ZZ' + users[i]}
+        for kind, value in invalid.items():
+            if variant == f'{side}-{kind}':
+                users[i] = value
+    for i, key in enumerate(('renewalUrl', 'authorizerUrl')):
+        w.secret[key] = f'postgres://{users[i]}:{passwords[i]}@{hosts[i]}:5432/stand'
+
+
+def identity_stabs():
+    """Bind every input to an observable lie, separately for each public seam."""
+    for cell, (seam, variant, accepted) in IDENTITY_CASES.items():
+        if seam == 'prepare':
+            source = 'reference.py'
+            old = '    validate_secret(secret)'
+            new = '    pass'
+            reason = 'RC_OR_OUTPUT'
+            neighbour = 'prepare'
+            if variant in ('same-encoded-authorizer', 'same-encoded-renewal'):
+                old = 'unquote(urls[0].username) == unquote(urls[1].username)'
+                new = 'urls[0].username == urls[1].username'
+        else:
+            source = 'renewal-runtime.cjs'
+            header = 'async function bootstrap() {' if seam == 'bootstrap' else 'function start(argv) {'
+            old = header + '\n  const secret = load();'
+            new = header + "\n  const secret = JSON.parse(fs.readFileSync(SECRET, 'utf8'));"
+            reason = 'IDENTITY_RC_OR_OUTPUT'
+            neighbour = 'role-repeat' if seam == 'bootstrap' else 'api-secret-boundary'
+            if variant in ('same-encoded-authorizer', 'same-encoded-renewal'):
+                old = 'decodeURIComponent(urls[0].username) === decodeURIComponent(urls[1].username)'
+                new = 'urls[0].username === urls[1].username'
+        # Reject-all must spare the honest baseline; restrict that mutant to encoded input.
+        if accepted:
+            if seam == 'prepare':
+                new = ("    if '%' in secret['authorizerUrl'] or '%' in urlsplit(secret['renewalUrl']).username:"
+                       " raise Refusal('SECRET_FORMAT')\n    validate_secret(secret)")
+            else:
+                new = header + ("\n  const secret = load();\n  if (secret.authorizerUrl.includes('%') || "
+                                "new URL(secret.renewalUrl).username.includes('%')) throw Error('SECRET_FORMAT');")
+        STABS[cell] = (source, old, new, cell, neighbour, reason)
+
+
+identity_stabs()
 
 
 def load(path):
@@ -119,6 +228,10 @@ def check_prepare(subject, name, w):
     elif name in ('bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url', 'role-injection',
                   'same-login', 'different-database', 'bad-principal', 'bad-command'):
         expected = (1, 'RENEWAL: SECRET_FORMAT\n')
+    if name in IDENTITY_CASES:
+        _, variant, accepted = IDENTITY_CASES[name]
+        identity_secret(w, variant)
+        expected = (0, 'RENEWAL: PREPARED\n') if accepted else (1, 'RENEWAL: SECRET_FORMAT\n')
     elif name.startswith('config-'):
         expected = (1, 'RENEWAL: CONFIG_FORMAT\n')
     elif name == 'compose-failure':
@@ -126,7 +239,7 @@ def check_prepare(subject, name, w):
     if name == 'unknown-secret': w.secret['unknown'] = w.marker
     if name == 'invalid-url': w.secret['renewalUrl'] = 'https://pg/stand'
     if name == 'role-injection': w.secret['renewalUrl'] = 'postgres://renew%2E%2A:' + w.marker + '@pg/stand'
-    if name == 'same-login': w.secret['authorizerUrl'] = w.secret['renewalUrl']
+    if name == 'same-login': identity_secret(w, 'same-encoded-authorizer')
     if name == 'different-database': w.secret['authorizerUrl'] = w.secret['authorizerUrl'].replace('/stand', '/other')
     if name == 'bad-principal': w.secret['principalId'] = 'not-a-uuid'
     if name == 'bad-command': w.secret['commandId'] = 'bad\ncommand'
@@ -183,13 +296,19 @@ def check_prepare(subject, name, w):
 
 
 def check_runtime(runtime, name, w):
-    request = {'secret': w.secret, 'marker': w.marker, 'exists': name != 'role-create',
+    create_role = name in ('role-create', 'role-create-encoded')
+    if name == 'role-create-encoded':
+        identity_secret(w, 'different-encoded-renewal')
+    request = {'secret': w.secret, 'marker': w.marker, 'exists': not create_role,
                'operation': 'api' if name == 'api-secret-boundary' else 'bootstrap'}
-    reject = name not in ('role-create', 'role-repeat', 'api-secret-boundary')
+    reject = not create_role and name not in ('role-repeat', 'api-secret-boundary')
     if name == 'role-repeat': request['repeat'] = True
     if name == 'role-extra-membership': request['members'] = [
         {'rolname': 'brokeros_service_renewal', 'admin_option': False, 'inherit_option': False, 'set_option': True},
         {'rolname': 'brokeros_authorizer', 'admin_option': False, 'inherit_option': False, 'set_option': True}]
+    if name in MEMBERSHIP:
+        request['members'] = [{'rolname': MEMBERSHIP[name], 'admin_option': False,
+                               'inherit_option': False, 'set_option': True}]
     if name == 'role-no-login': request['profile'] = {'rolcanlogin': False}
     for flag in FLAGS:
         if name == 'role-' + flag: request['profile'] = {flag: True}
@@ -199,19 +318,42 @@ def check_runtime(runtime, name, w):
             request['members'][0][option] = value
     if name == 'role-connect-failure': request['fault'] = 'connect'
     if name == 'role-query-failure': request['fault'] = 'query'
+    identity = IDENTITY_CASES.get(name)
+    if identity:
+        seam, variant, accepted = identity
+        identity_secret(w, variant)
+        request['operation'] = seam
+        request['exists'] = True
+        reject = not accepted
     result = subprocess.run(['node', str(HERE / 'runtime-world.cjs'), str(runtime)],
                             input=json.dumps(request), capture_output=True, text=True, timeout=15)
     if result.returncode or result.stderr: return ['RUNTIME_WORLD_FAILED']
     actual = json.loads(result.stdout)
     if 'infrastructure' in actual: return ['RUNTIME_WORLD_FAILED']
     errors = []
+    if name in MEMBERSHIP:
+        if (actual['rc'], actual['output']) != (1, 'RENEWAL: ROLE_NOT_MINIMAL\n'):
+            errors.append('MEMBERSHIP_RC_OR_OUTPUT')
+        if actual['writes']: errors.append('ROLE_REPEAT_WRITES')
+    if identity:
+        expected = ((0, '' if seam == 'api' else 'RENEWAL: BOOTSTRAPPED\n') if accepted
+                    else (1, 'RENEWAL: SECRET_FORMAT\n'))
+        if (actual['rc'], actual['output']) != expected: errors.append('IDENTITY_RC_OR_OUTPUT')
+        if not accepted:
+            if actual['events'] or actual['writes']: errors.append('IDENTITY_EFFECT_BEFORE_VALIDATION')
+            return errors
+        if seam == 'bootstrap':
+            params = [event['params'] for event in actual['events']
+                      if event['type'] == 'query' and event.get('params') is not None]
+            if params != [[w.name]] * 3: errors.append('IDENTITY_AUDIT_NAME')
+            if actual['writes']: errors.append('ROLE_REPEAT_WRITES')
     if actual['rc'] != int(reject): errors.append('ROLE_AUDIT_BYPASSED' if reject else 'RUNTIME_RC')
     if w.marker in actual['output']: errors.append('RUNTIME_DIAGNOSTIC_DISCLOSED')
     permitted = ('RENEWAL: BOOTSTRAPPED\n', 'RENEWAL: BOOTSTRAPPED\nRENEWAL: BOOTSTRAPPED\n',
                  'RENEWAL: ROLE_NOT_MINIMAL\n', 'RENEWAL: RUNTIME_FAILED\n', '')
     if actual['output'] not in permitted: errors.append('RUNTIME_DIAGNOSTIC_DISCLOSED')
     queries = [event for event in actual['events'] if event['type'] == 'query']
-    if name == 'role-create':
+    if create_role:
         create = [event['sql'] for event in queries if event['sql'].startswith('CREATE ROLE')]
         prefix = f'CREATE ROLE "{w.name}" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT PASSWORD '
         match = re.fullmatch(re.escape(prefix) + r"'SCRAM-SHA-256\$4096:([A-Za-z0-9+/=]+)\$([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+)'", create[0]) if len(create) == 1 else None
@@ -228,9 +370,9 @@ def check_runtime(runtime, name, w):
         grant = [event['sql'] for event in queries if event['sql'].startswith('GRANT ')]
         if grant != [f'GRANT brokeros_service_renewal TO "{w.name}" WITH ADMIN FALSE, INHERIT FALSE, SET TRUE']: errors.append('GRANT_NOT_MINIMAL')
     if name == 'role-repeat' and actual['writes'] != 0: errors.append('ROLE_REPEAT_WRITES')
-    if name == 'api-secret-boundary':
+    if name == 'api-secret-boundary' or (identity and seam == 'api'):
         events = [event for event in actual['events'] if event['type'] == 'execve']
-        if len(events) != 1: return ['RUNTIME_NOT_EXECUTED']
+        if len(events) != 1: return sorted(set(errors + ['RUNTIME_NOT_EXECUTED']))
         event = events[0]
         for key, source in (('SERVICE_RENEWAL_DATABASE_URL', 'renewalUrl'), ('SERVICE_AUTHORIZER_DATABASE_URL', 'authorizerUrl'),
                             ('SERVICE_LIFECYCLE_PRINCIPAL_ID', 'principalId'), ('SERVICE_LIFECYCLE_COMMAND_ID', 'commandId')):
@@ -343,12 +485,12 @@ def run_cell(repo, model_dir, name):
             path = model_dir / 'renewal.schema.json' if model else repo / 'ops/server/stend/agent/renewal.schema.json'
             if not path.exists(): return ['SUBJECT_MISSING']
             return [] if path.read_bytes() == (HERE / 'renewal.schema.json').read_bytes() else ['SCHEMA_DRIFT']
-        if name in ROLE:
+        if name in ROLE or name in MEMBERSHIP or (name in IDENTITY_CASES and IDENTITY_CASES[name][0] != 'prepare'):
             if not runtime.exists(): return ['SUBJECT_MISSING']
             return check_runtime(runtime, name, w)
         if not path.exists(): return ['SUBJECT_MISSING']
         subject = load(path)
-        if name in PREPARE: return check_prepare(subject, name, w)
+        if name in PREPARE or name in IDENTITY_CASES: return check_prepare(subject, name, w)
         return check_log(subject, name, w)
 
 
@@ -364,7 +506,6 @@ def cells(repo, model_dir, names):
 
 
 def stabs(repo):
-    if cells(repo, HERE, CASES): return 1
     survivors = 0
     for key, (source, old, new, cell, neighbour, reason) in STABS.items():
         with tempfile.TemporaryDirectory(prefix='renewal-mutant-261-', dir=HERE) as tmp:
@@ -383,7 +524,8 @@ def stabs(repo):
             print('STAB', key, 'CELL', cell, 'NAMED_RED', caught, 'HONEST_NEIGHBOR', not neighbor_errors)
             survivors += not caught or bool(neighbor_errors)
     print('STABS', len(STABS), 'ZHIVYH', survivors)
-    return int(bool(survivors))
+    honest = cells(repo, HERE, CASES)
+    return int(bool(survivors or honest))
 
 
 def main():

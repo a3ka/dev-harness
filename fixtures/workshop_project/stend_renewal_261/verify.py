@@ -17,16 +17,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--sdacha', action='store_true')
     a = p.parse_args()
-    commands = [('catalog', ['bash', B, '--catalog'], 0),
+    commands = [('stabs', ['bash', B, '--stabs'], 0),
                 ('model', ['bash', B, '--model'], 0),
-                ('stabs', ['bash', B, '--stabs'], 0),
-                ('production-before', ['bash', B, '--repo', '.'], 1),
+                ('catalog', ['bash', B, '--catalog'], 0),
                 ('syntax', ['bash', B, '--sintaksis'], 0),
-                ('parsing', ['bash', str(HERE / 'parsing_hygiene.sh')], 0),
+                ('production-before', ['bash', B, '--repo', '.'], 1),
+                ('precision', ['bash', 'scripts/check_precision_gate.sh', str(ROOT), CONTRACT], 0),
                 ('threat', ['bash', 'scripts/check_threat_model.sh', str(ROOT), CONTRACT], 0),
                 ('wiring', ['bash', 'scripts/check_provodka.sh', '--grammar', str(ROOT), CONTRACT], 0),
-                ('done-wiring', ['bash', 'scripts/check_provodka.sh', str(ROOT), CONTRACT], 0),
-                ('spec', ['bash', 'scripts/check_spec_ready.sh', str(ROOT), CONTRACT], 0)]
+                ('spec', ['bash', 'scripts/check_spec_ready.sh', str(ROOT), CONTRACT], 0),
+                ('ceilings', ['bash', 'scripts/check_ceilings.sh', str(ROOT)], 0)]
     if a.sdacha:
         commands = [('sdacha', ['bash', 'scripts/check_sdacha.sh', str(ROOT), CONTRACT, '--run'], 0)]
     transcript, failures = [], 0
