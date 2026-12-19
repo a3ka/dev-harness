@@ -1,16 +1,16 @@
 # Сдача 130 v2 — полные Git-пути без потерь
 
-База: 58bad704eb178a9f1579cda9cf690f8c3307a3f7. Адресное усиление батареи
-по FAIL adversary на этой базе (wip/130/adversary, contracts-130-impl-v2.md).
+База финальной сдачи: 367ec3b2ebb8f80f7f84d687770f50e5a3117802 —
+исправление production после адресного FAIL adversary на 58bad704e.
 Изменяются только fixtures/workshop_project/teg_posle_teksta_130/;
 production и замороженный контракт не меняются.
 
-Ожидаемые rc таблицы — критерии, не утверждение о проведённом прогоне.
-Production ДО исправления намеренно красен: построчный ls-tree теряет
-цитируемые имена, нарушая прежний инвариант ровно одного настоящего файла.
-После implementer та же команда обязана дать rc 0; architect ПОСЛЕДНИМ
-коммитом переводит строку «Production до исправления» и ожидание полного
---repo в check_v2.sh на rc 0. --model не подменяет итоговый --repo.
+Ожидаемые rc таблицы — критерии; собственные прогоны названы отдельно ниже.
+Production ПОСЛЕ исправления ls-tree/NUL: --repo . --seed 7 → rc 0,
+83/83 на базе 367ec3b2e (собственный прогон перед изменением листа).
+--model не подменяет итоговый --repo. Отрицательный контроль —
+исторический клон базы dbf7350cc: rc 1, красны ровно c68–c83;
+текущий production не должен повторять этот отказ.
 Pre-critic не запускается ни прямо, ни через лист (запрет задания).
 
 ## Существующее и граница доказательства
@@ -43,7 +43,7 @@ Live origin, другие читатели NNN-*.md и сквозной done н�
 - Мутации · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --stabs --seed 7 · 0 · 0
 - Каталог · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --catalog · 0 · 0
 - Сохранение v1 · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --legacy --seed 7 · 0 · 0
-- Production до исправления · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --seed 7 · 1 · 1
+- Production после исправления (83/83) · bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh --repo . --seed 7 · 0 · 0
 - Потолки · bash scripts/check_ceilings.sh . · 0 · 0
 - Спецификация · bash scripts/check_spec_ready.sh . contracts/130-teg-posle-teksta.md · 0 · 0
 - ПРОВОДКА грамматика · bash scripts/check_provodka.sh --grammar . contracts/130-teg-posle-teksta.md · 0 · 0
@@ -56,7 +56,7 @@ Live origin, другие читатели NNN-*.md и сквозной done н�
 - К-02 · чисто · вход: адресный FAIL подсчёта полных путей; production и контракт не меняются · - · -
 - К-03 · чисто · вход: приоритет корня до исключения draft, тот же blob и accept, проектный fallback сохранены · - · -
 - К-04 · чисто · вход: только fixtures/workshop_project/teg_posle_teksta_130/, без CI/реестров/судейских путей · - · -
-- К-05 · чисто · вход: production до исправления ожидает rc1, после implementer переводится на rc0 последним коммитом architect · - · -
+- К-05 · чисто · вход: полная production-команда после исправления ожидает rc0; отрицательный контроль — исторический клон dbf7350cc, rc1 · - · -
 - К-06 · чисто · вход: неизвестная клетка rc2, новый отказ проверяет полную причину и отсутствие эффекта · - · -
 - К-07 · чисто · вход: настоящий Git/Bash CLI, hold/publish в собственном bare-origin без сети · - · -
 - К-08 · чисто · вход: восемь адресных мутаций, по каждой честный контроль и не ломающийся на мутации сосед · - · -
@@ -93,14 +93,14 @@ Live origin, другие читатели NNN-*.md и сквозной done н�
 отсутствие прогона pre_critic названо явно; прочие штатные двери сохранены.
 Общий А-журнал в wip не меняется: запись с номером допустима только на main.
 
-## Фактические измерения этой пачки
+## Исторические измерения (клоны прежних коммитов, не текущее дерево)
 
-check_v2.sh --batteries → rc 0, CHECK_V2 mismatches 0 (146.53 с).
+На dbf7350cc: check_v2.sh --batteries → rc 0, CHECK_V2 mismatches 0 (146.53 с).
 Каталог до: CELLS 67 / STABS 48; после: CELLS 83 / STABS 56.
 Независимая мера — реально исполненные моделью клетки 83/83 и мутации
 56/56 на seed 7 и 42, каждый rc 0. Все восемь честных соседей сходятся
 также на соответствующих мутациях при обоих seed.
-Production --repo . --seed 7 → rc 1, 83 клетки, сошлось 67,
+Отрицательный контроль на dbf7350cc: Production --repo . --seed 7 → rc 1, 83 клетки, сошлось 67,
 расхождений 16: РОВНО c68–c83. Прежние c01–c67 сошлись.
 Из них c68–c72/c75/c77/c78 ошибочно публикуют два настоящих файла;
 c73/c74/c76/c79–c81 отказывают n=0 вместо допуска единственного файла;
@@ -117,15 +117,49 @@ check_threat_model и check_precision_gate → каждый rc 0
 Один полный LF/кавычка/косая путь допускается моделью (c79–c81);
 LF с другим blob и кавычка без accept дают точную ожидаемую причину
 (c82/c83). Сама сверка rev-parse/blob и accept в модели не менялась.
-Production до этих сверок не доходит: теряет единственный путь и даёт n=0.
+Production dbf7350cc до этих сверок не доходит: теряет единственный путь и даёт n=0.
 Независимый дефект blob-сверки после восстановления пути не наблюдён.
 
-NOT_RUN: pre_critic (прямо и косвенно), live push в origin установки,
-исправленная production-реализация (следующая пачка implementer), чужие
-батареи, сквозной done и другие читатели. В этой ветке нет push в origin.
+Исторический NOT_RUN этой пачки: pre_critic (прямо и косвенно), live push
+в origin установки, исправленная production-реализация (тогда следующая
+пачка implementer), чужие батареи, сквозной done и другие читатели.
 
 SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=600 check_v2.sh --sdacha
 → rc 0 (171.66 с); внутри выполнен штатный
 bash scripts/check_sdacha.sh . contracts/130-teg-posle-teksta.md --run:
 «СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=4)».
 Ни одна дверь листа не вызывает pre_critic.
+
+На носителе 6b16e2877 до реализации v2: полная production-команда → rc 1,
+60/67; исторический замер не заменяет проверку исправленного дерева.
+
+## Финальная сдача после исправления production
+
+Собственный прогон на базе 367ec3b2e:
+B --repo . --seed 7 → rc 0, 83/83, расхождений 0 (12.71 с).
+Здесь B = bash fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh.
+Исторические красные контроли выше в этой пачке повторно не запускались.
+
+check_v2.sh --batteries → rc 0, CHECK_V2 mismatches 0 (115.36 с):
+--model seed 7/42 → каждый rc 0, 83/83;
+--stabs seed 7/42 → каждый rc 0, 56/56;
+--catalog → rc 0, CELLS 83 / STABS 56;
+--repo . --legacy --seed 7 → rc 0, 48/48;
+--stabs --legacy --seed 7 → rc 0, 29/29;
+--repo . --seed 7 → rc 0, 83/83; неизвестная клетка → ожидаемый rc 2.
+
+check_v2.sh --syntax → rc 0, CHECK_V2 mismatches 0.
+check_spec_ready, check_ceilings, check_provodka --grammar,
+check_threat_model и check_precision_gate → каждый rc 0
+(вместе с --syntax, последовательная цепочка с &&, 17.59 с).
+Полный check_sdacha --run сдаётся отдельным фактическим результатом
+в докладе на итоговом коммите; ожидаемый rc 0, бюджет 2400 с, timeout 600 с.
+
+Наблюдение процесса: отрицательный контроль прежнего дефекта закреплён
+за коммитом базы, а не за текущей production-командой; иначе ожидаемый
+красный результат маскировал бы регрессию после исправления. Общий
+А-журнал в wip не меняется (запись допустима только на main).
+
+NOT_RUN финальной сдачи: pre_critic (прямо и косвенно), live push
+в origin установки, чужие батареи, сквозной done и другие читатели.
+Push в origin не выполняется; production и контракт не изменяются.
