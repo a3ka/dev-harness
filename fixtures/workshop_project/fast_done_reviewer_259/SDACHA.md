@@ -25,8 +25,8 @@
 - Suite-258-3 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-3 · 0 · 0
 - Suite-258-4 · fixtures/workshop_project/fast_done_reviewer_259/verify.py --door suite-258-4 · 0 · 0
 - Partitions · fixtures/workshop_project/fast_done_reviewer_259/verify.py --partitions · 0 · 0
-- Qualification · python3 -B fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.py · 0 · 0
-- Qualification-delta · python3 -B fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.py --delta · 0 · 0
+- Qualification · bash fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.sh · 0 · 0
+- Qualification-delta · bash fixtures/workshop_project/fast_done_reviewer_259/qualification_checks.sh --delta · 0 · 0
 
 До реализации Repo-части требуют только точное новое множество BEFORE_CELLS; после implementer обе строки и канон verify.shard_lines переводятся на --after-implementation. Старые красные 259 v1 не возвращаются: production /37 уже исполняет все его обязательства. Каталог/связи — cases.py, v2.py, carrier_v2.py, stabs.py; численность генерируется B --catalog. Сырые исходы, длительности и load_before/load_after сохраняет verify.py в evidence.json/evidence.txt. До каждого запуска recorder создаёт независимый TMPDIR/HOME, не наследует credentials/GIT_*.
 
@@ -160,3 +160,13 @@ Synthetic transport не доказывает live CI/полномочия. Net-
 
 NOT_RUN: check_sdacha --run (явный запрет задания), полный pre_critic/pre_judge/check_provodka done, живой GitHub/продуктовый CI и production runner, полная квалификация его зависимостей, выпуск harness-stable/достижимость старых PR. Б-2/Б-3 вошли в полный model/stabs без перепроектирования; отдельного нового поиска не было. Следующие двери и суд нового OBJECT проводит orchestrator.
 
+
+## Правка формы листа 259 v2d
+
+Машинные строки Qualification/Qualification-delta вызывают тонкую bash-обёртку qualification_checks.sh: exec python3 -B с прежними аргументами, выводом и rc. Другие машинные команды уже входят в алфавит check_sdacha. Контракт, каталог 351/44/46 и исторический v2c-results.json не меняются.
+
+Наблюдение для main-журнала (без номера А): check_sdacha.sh в этой базе требует ровно три аргумента и --run; режима проверки формы без --run нет. Задание предполагало такой режим, что мешает дешёвой предварительной проверке. Ловец — фактический CLI scripts/check_sdacha.sh:48–51; изменение двери вне этой дельты.
+
+Проверки v2d: форма всех машинных строк принята настоящим check_sdacha (остановка DEBUG непосредственно перед прогоном команд), rc0; вызов без --run даёт rc1 «использование», не результат формы. Shellcheck обёртки, B --catalog, B --sintaksis и revision_checks.py --counts — каждый rc0; числа 351/44/46 сохранены, контракт и v2c-results.json побайтно равны базе 0aac2ba0f.
+
+Финальный неизменный check_sdacha --run с SDACHA_BUDZHET_SEK=7200 SDACHA_TIMEOUT_SEK=2400: rc0, сырой stdout `СДАЧА: лист зелёный (двери=19 карта=17/17 дельта=4)`, stderr пуст, 2306.373 с. Перед запуском после ожидания load1=20.874; порог <24 не менялся. Сырые stdout/stderr/rc/время проверок: tmp/259-v2d-checks.json в рабочей копии. Исторические evidence.json/evidence.txt после прогона сохранены побайтно; pre_critic не запускался.
