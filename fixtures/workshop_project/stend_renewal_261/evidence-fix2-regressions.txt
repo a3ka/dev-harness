@@ -1,0 +1,509 @@
+OBJECT f2f8075a42b15c5acd42f0cc2374c84aa33cc1a8
+
+FIXTURE_BLOB probe.py 98078f3886e07db75556592007b38187cce7e4d1
+
+FIXTURE_BLOB bridge_reference.py 76d5f4841a68cafc318a5fbb6457e67e8e8138b0
+
+FIXTURE_BLOB verify.py 7774853f4d9fe9bf4b49683334a95abc17749054
+
+FIXTURE_BLOB SDACHA.md 55c19be3f2f3391603bb19689181ec4173c6964f
+
+COMMAND bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo .
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m
+LOAD1 7.21630859375
+STDOUT
+LIVE_ORACLE_STAB no-reconcile NAMED_RED true HONEST_NEIGHBOR true ERRORS RECONCILE_NOT_MEASURED
+LIVE_ORACLE_STAB no-count NAMED_RED true HONEST_NEIGHBOR true ERRORS MEASUREMENT_MISSING
+LIVE_ORACLE_STAB zero-publications NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB double-preview NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB non-atomic-publication NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB red-db-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-deployment-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-preview-changed NAMED_RED true HONEST_NEIGHBOR true ERRORS RED_CHANGED_PREVIOUS
+LIVE_ORACLE_STAB red-published NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_COUNT
+LIVE_ORACLE_STAB db-unobserved NAMED_RED true HONEST_NEIGHBOR true ERRORS DB_DEPLOYMENT_NOT_MEASURED,DB_DEPLOYMENT_NOT_MEASURED
+LIVE_ORACLE_STAB publication-before-home NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLICATION_BEFORE_LOGIN
+LIVE_ORACLE_STAB wrong-pair NAMED_RED true HONEST_NEIGHBOR true ERRORS PUBLISHED_PAIR
+LIVE_ORACLE_STABS 13 ZHIVYH 0
+PROMOTION_RESULT_CELL green-home-failed GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL home-with-other-red-control GREEN {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CELL success GREEN {"rc":0,"out":"MEASURED: PROMOTION_LOGIN_HOME"}
+PROMOTION_RESULT_CELL needs-env GREEN {"rc":2,"out":"UNMEASURABLE: NEEDS_ENV: CANDIDATE_MEASUREMENT"}
+PROMOTION_RESULT_CELL home-published-upstream GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-published-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-db GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-changed-preview GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL other-phase GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-text-in-noise GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-extra-line GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_CELL home-wrong-failure-rc GREEN {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB critic-generic-failure CASE green-home-failed NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: PROMOTION_MEASUREMENT_FAILED"}
+PROMOTION_RESULT_STAB guess-home-for-any-failure CASE other-phase NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-state CASE home-changed-db NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-publications CASE home-published-upstream NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB substring-home CASE home-text-in-noise NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_STAB ignore-failed-status CASE home-wrong-failure-rc NAMED_RED true HONEST_NEIGHBOR true ACTUAL {"rc":1,"out":"RED: HOME_FAILED"}
+PROMOTION_RESULT_CONTROLS 13 STABS 6 FAILURES 0
+CELL skip GREEN
+CELL back GREEN
+CELL mob GREEN
+CELL backlog GREEN
+CELL repeat GREEN
+CELL feature GREEN
+CELL source-failed GREEN
+CELL build-failed GREEN
+CELL stage-failed GREEN
+CELL ready-failed GREEN
+CELL login-failed GREEN
+CELL home-failed GREEN
+CELL promote-failed GREEN
+CELL needs-env GREEN
+CELL format-changed GREEN
+CELL equivalent-json GREEN
+CELL duplicate-key GREEN
+CELL newline GREEN
+CELL busy GREEN
+CELL concurrent GREEN
+CELL retry GREEN
+CELL future-tags GREEN
+CELL side-parent GREEN
+CELL checkpoint-failed GREEN
+CELL promote-preview-failed GREEN
+CELL promote-attempt-failed GREEN
+CELL post-promote-preview-failed GREEN
+CELL post-promote-checkpoint-failed GREEN
+CELL post-promote-attempt-failed GREEN
+CELL publication-success GREEN
+CELL preview-write-failed GREEN
+CELL preview-write-success GREEN
+CELL adapter-reload-failed GREEN
+CELL adapter-promote-success GREEN
+CELL candidate-identity GREEN
+CELL candidate-repeat GREEN
+CELL candidate-discard GREEN
+CELL candidate-slot-collision GREEN
+CELL station-ports-mismatch GREEN
+CELL station-ports-match GREEN
+CELL published-slot-collision GREEN
+CELL published-slot-repeat GREEN
+CELL installed-executables GREEN
+CELL installed-deploy-environment GREEN
+MODE installed-source-owner-only bin/stend-avto SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/deploy.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o744 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/model_proxy.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/profile.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/renewal-runtime.cjs SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/renewal.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/renewal.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/stand-entry.js SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/agent/stend_agent.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/compose/Caddyfile.candidate SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/compose/docker-compose.candidate.yml SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/compose/upstream.caddy SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/probe/login_home.cjs SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .config/systemd/user/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-owner-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-owner-only .local/state/dev-harness/stend/tunnel/stend-avto-tunnel SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+VERIFY installed-source-owner-only RC 0 STDOUT 'сверка stend-avto: 25/25\n'
+SEAM installed-source-owner-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-owner-only GREEN
+MODE installed-source-other-only bin/stend-avto SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/deploy.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/model_proxy.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/profile.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/renewal-runtime.cjs SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/renewal.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/renewal.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/stand-entry.js SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/agent/stend_agent.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/compose/Caddyfile.candidate SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/compose/docker-compose.candidate.yml SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/compose/upstream.caddy SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o645 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/probe/login_home.cjs SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .config/systemd/user/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-other-only .local/state/dev-harness/stend/stend_avto.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-other-only .local/state/dev-harness/stend/tunnel/stend-avto-tunnel SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+VERIFY installed-source-other-only RC 0 STDOUT 'сверка stend-avto: 25/25\n'
+SEAM installed-source-other-only RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-other-only GREEN
+MODE installed-source-canonical bin/stend-avto SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/deploy.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/adapter/stend_adapter.py SOURCE 0o755 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/model_proxy.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/profile.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/renewal-runtime.cjs SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/renewal.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/renewal.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/stand-entry.js SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/agent/stend_agent.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/compose/Caddyfile.candidate SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/compose/docker-compose.candidate.yml SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/compose/upstream.caddy SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/deploy.json.example SOURCE 0o644 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/config/stend.json.example SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/probe/login_home.cjs SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/protocol.schema.json SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto-tunnel.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.service SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .config/systemd/user/stend-avto.timer SOURCE 0o664 EXPECTED 0o644 ACTUAL 0o644
+MODE installed-source-canonical .local/state/dev-harness/stend/stend_avto.py SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+MODE installed-source-canonical .local/state/dev-harness/stend/tunnel/stend-avto-tunnel SOURCE 0o775 EXPECTED 0o755 ACTUAL 0o755
+VERIFY installed-source-canonical RC 0 STDOUT 'сверка stend-avto: 25/25\n'
+SEAM installed-source-canonical RC 1 STDOUT 'RED: BUILD_FAILED\n' BUILD_REACHED True
+CELL installed-source-canonical GREEN
+CELL image-closure GREEN
+CELL image-copied-neighbour GREEN
+CELL image-back-checkout GREEN
+CELL env-migrations GREEN
+CELL env-bootstrap GREEN
+CELL env-pg18 GREEN
+CELL env-api-role GREEN
+CELL env-export GREEN
+CELL env-checkout GREEN
+CELL env-trusted-proxy GREEN
+CELL robot-seed-structure GREEN
+CELL same-origin-build GREEN
+CELL external-origin GREEN
+CELL provider-email GREEN
+CELL probe-origins GREEN
+CELL email-channel-provider GREEN
+CELL email-channel-synthetic GREEN
+CELL email-channel-empty GREEN
+CELL email-channel-case GREEN
+CELL email-channel-space GREEN
+CELL email-channel-duplicate GREEN
+CELL email-channel-comment GREEN
+CELL email-channel-quoted-synthetic GREEN
+CELL email-channel-quoted-provider GREEN
+CELL email-channel-spaced-provider GREEN
+CELL email-channel-last-provider GREEN
+CELL email-channel-missing-keys GREEN
+CELL robot-seed-repeat-cooldown GREEN
+CELL robot-seed-repeat-unconfirmed GREEN
+CELL robot-seed-fresh GREEN
+CELL robot-seed-send-failed GREEN
+CELL email-compose-unset-braced GREEN
+CELL email-compose-unset-bare GREEN
+CELL email-compose-cli-missing GREEN
+CELL email-compose-cli-failed GREEN
+CELL email-compose-invalid-json GREEN
+CELL email-compose-invalid-shape GREEN
+CELL email-compose-nonstring GREEN
+CELL email-compose-missing-key GREEN
+CELL email-compose-resolved GREEN
+CELL email-compose-envfile-chain GREEN
+CELL email-compose-literal-quoted GREEN
+CELL email-compose-literal-escaped GREEN
+CELL email-compose-literal-dollar GREEN
+CELL email-compose-sender-dollar GREEN
+CELL email-compose-bom GREEN
+CELL email-compose-private-capture GREEN
+CELL email-compose-auth-email-channel-empty GREEN
+CELL email-compose-auth-email-channel-nonstring GREEN
+CELL email-compose-brevo-api-key-empty GREEN
+CELL email-compose-brevo-api-key-nonstring GREEN
+CELL email-compose-brevo-sender-email-empty GREEN
+CELL email-compose-brevo-sender-email-nonstring GREEN
+CELL email-compose-brevo-sender-name-empty GREEN
+CELL email-compose-brevo-sender-name-nonstring GREEN
+CELL email-compose-brevo-reply-to-empty GREEN
+CELL email-compose-brevo-reply-to-nonstring GREEN
+CELL robot-cleanup-needs-env GREEN
+CELL robot-cleanup-phase-failed GREEN
+CELL robot-cleanup-unexpected GREEN
+CELL robot-cleanup-success-restore-failed GREEN
+CELL robot-cleanup-needs-env-restore-failed GREEN
+CELL robot-cleanup-phase-restore-failed GREEN
+CELL robot-cleanup-partial-switch GREEN
+CELL robot-cleanup-restore-stderr-closed GREEN
+CELL robot-cleanup-restore-argv-closed GREEN
+CELL robot-cleanup-restore-timeout-closed GREEN
+CELL robot-cleanup-restore-oserror-closed GREEN
+CELL robot-cleanup-restore-exception-closed GREEN
+CELL robot-cleanup-reload-stderr-closed GREEN
+CELL robot-cleanup-reload-timeout-closed GREEN
+CELL robot-cleanup-reload-oserror-closed GREEN
+CELL robot-cleanup-reload-exception-closed GREEN
+CELL robot-cleanup-ready-exception-closed GREEN
+CELL tunnel-token-other-read GREEN
+CELL tunnel-token-other-write GREEN
+CELL tunnel-token-mode-matrix GREEN
+CELL tunnel-token-mode-parity GREEN
+CELLS 125 FAILURES 0
+
+STDERR
+кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=36161 preview=56161
+кандидат identity=e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda project=synthetic254-e2b0cbb905bf82cef8a0f8631833a87f311d2f70ab28c4387ee0e7f3a009bfda api=37305 preview=57305
+кандидат identity=5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 project=synthetic254-5aa5d021f210e12a920be40fa374159953ded416c76c0c101d05ae6f9c624af8 api=36161 preview=56161
+порт-слот совпал с опубликованным контуром: 261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683
+кандидат identity=261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 project=synthetic254-261de86f2b941d885f8fef35381121c2fb0423e8b915f994870fb612769b7683 api=34255 preview=54255
+
+RC 0 EXPECTED 0
+
+COMMAND bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo .
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m
+LOAD1 9.95751953125
+STDOUT
+CELL prepare GREEN 
+CELL repeat GREEN 
+CELL probe GREEN 
+CELL live-answer GREEN 
+CELL missing-key GREEN 
+CELL missing-env GREEN 
+CELL public-env GREEN 
+CELL symlink-env GREEN 
+CELL unknown-field GREEN 
+CELL invalid-window GREEN 
+CELL route-unresolved GREEN 
+CELL engine-privileged GREEN 
+CELL health-refused GREEN 
+CELL service-refused GREEN 
+CELL anonymous-accepted GREEN 
+CELL password-refused GREEN 
+CELL llm-refused GREEN 
+CELL llm-empty GREEN 
+CELL foreign-turn GREEN 
+CELL pending-receipt GREEN 
+CELL network-failed GREEN 
+CELL http-malformed GREEN 
+CELL duplicate-key GREEN 
+CELL trailing-json GREEN 
+CELL newline GREEN 
+CELL role-metachar GREEN 
+CELL equivalent-json GREEN 
+CELL budget-prepare-missing-policy GREEN 
+CELL budget-prepare-input-excess GREEN 
+CELL budget-prepare-output-excess GREEN 
+CELL budget-prepare-attempt-excess GREEN 
+CELL budget-prepare-daily-excess GREEN 
+CELL budget-prepare-input-string GREEN 
+CELL budget-prepare-output-string GREEN 
+CELL budget-prepare-attempt-string GREEN 
+CELL budget-prepare-attempt-nonfinite GREEN 
+CELL budget-prepare-daily-string GREEN 
+CELL budget-prepare-input-zero GREEN 
+CELL budget-prepare-output-negative GREEN 
+CELL budget-prepare-attempt-zero GREEN 
+CELL budget-prepare-daily-negative GREEN 
+CELL budget-prepare-input-fractional GREEN 
+CELL budget-prepare-output-boolean GREEN 
+CELL budget-prepare-real-data GREEN 
+CELL budget-prepare-synthetic-string GREEN 
+CELL budget-prepare-wrong-version GREEN 
+CELL budget-prepare-wrong-scope GREEN 
+CELL budget-prepare-missing-version GREEN 
+CELL budget-prepare-missing-scope GREEN 
+CELL budget-prepare-missing-inputTokens GREEN 
+CELL budget-prepare-missing-outputTokens GREEN 
+CELL budget-prepare-missing-attemptUsd GREEN 
+CELL budget-prepare-missing-dailyUsd GREEN 
+CELL budget-prepare-missing-syntheticOnly GREEN 
+CELL budget-prepare-host-policy-missing GREEN 
+CELL budget-prepare-host-policy-mismatch GREEN 
+CELL budget-prepare-lower GREEN 
+CELL budget-probe-missing-policy GREEN 
+CELL budget-probe-input-excess GREEN 
+CELL budget-probe-output-excess GREEN 
+CELL budget-probe-attempt-excess GREEN 
+CELL budget-probe-daily-excess GREEN 
+CELL budget-probe-input-string GREEN 
+CELL budget-probe-output-string GREEN 
+CELL budget-probe-attempt-string GREEN 
+CELL budget-probe-attempt-nonfinite GREEN 
+CELL budget-probe-daily-string GREEN 
+CELL budget-probe-input-zero GREEN 
+CELL budget-probe-output-negative GREEN 
+CELL budget-probe-attempt-zero GREEN 
+CELL budget-probe-daily-negative GREEN 
+CELL budget-probe-input-fractional GREEN 
+CELL budget-probe-output-boolean GREEN 
+CELL budget-probe-real-data GREEN 
+CELL budget-probe-synthetic-string GREEN 
+CELL budget-probe-wrong-version GREEN 
+CELL budget-probe-wrong-scope GREEN 
+CELL budget-probe-missing-version GREEN 
+CELL budget-probe-missing-scope GREEN 
+CELL budget-probe-missing-inputTokens GREEN 
+CELL budget-probe-missing-outputTokens GREEN 
+CELL budget-probe-missing-attemptUsd GREEN 
+CELL budget-probe-missing-dailyUsd GREEN 
+CELL budget-probe-missing-syntheticOnly GREEN 
+CELL budget-probe-host-policy-missing GREEN 
+CELL budget-probe-host-policy-mismatch GREEN 
+CELL budget-probe-lower GREEN 
+CELL budget-live-missing-policy GREEN 
+CELL budget-live-input-excess GREEN 
+CELL budget-live-output-excess GREEN 
+CELL budget-live-attempt-excess GREEN 
+CELL budget-live-daily-excess GREEN 
+CELL budget-live-input-string GREEN 
+CELL budget-live-output-string GREEN 
+CELL budget-live-attempt-string GREEN 
+CELL budget-live-attempt-nonfinite GREEN 
+CELL budget-live-daily-string GREEN 
+CELL budget-live-input-zero GREEN 
+CELL budget-live-output-negative GREEN 
+CELL budget-live-attempt-zero GREEN 
+CELL budget-live-daily-negative GREEN 
+CELL budget-live-input-fractional GREEN 
+CELL budget-live-output-boolean GREEN 
+CELL budget-live-real-data GREEN 
+CELL budget-live-synthetic-string GREEN 
+CELL budget-live-wrong-version GREEN 
+CELL budget-live-wrong-scope GREEN 
+CELL budget-live-missing-version GREEN 
+CELL budget-live-missing-scope GREEN 
+CELL budget-live-missing-inputTokens GREEN 
+CELL budget-live-missing-outputTokens GREEN 
+CELL budget-live-missing-attemptUsd GREEN 
+CELL budget-live-missing-dailyUsd GREEN 
+CELL budget-live-missing-syntheticOnly GREEN 
+CELL budget-live-host-policy-missing GREEN 
+CELL budget-live-host-policy-mismatch GREEN 
+CELL budget-live-lower GREEN 
+CELL privacy-config-status GREEN 
+CELL privacy-config-timeout GREEN 
+CELL privacy-config-oserror GREEN 
+CELL privacy-config-exception GREEN 
+CELL privacy-bootstrap-status GREEN 
+CELL privacy-bootstrap-timeout GREEN 
+CELL privacy-bootstrap-oserror GREEN 
+CELL privacy-bootstrap-exception GREEN 
+CELL privacy-audit-status GREEN 
+CELL privacy-audit-timeout GREEN 
+CELL privacy-audit-oserror GREEN 
+CELL privacy-audit-exception GREEN 
+CELL privacy-up-status GREEN 
+CELL privacy-up-timeout GREEN 
+CELL privacy-up-oserror GREEN 
+CELL privacy-up-exception GREEN 
+CELL privacy-health-status GREEN 
+CELL privacy-health-timeout GREEN 
+CELL privacy-health-oserror GREEN 
+CELL privacy-health-exception GREEN 
+CELL privacy-service-status GREEN 
+CELL privacy-service-timeout GREEN 
+CELL privacy-service-oserror GREEN 
+CELL privacy-service-exception GREEN 
+CELL privacy-cleanup-status GREEN 
+CELL privacy-cleanup-timeout GREEN 
+CELL privacy-cleanup-oserror GREEN 
+CELL privacy-cleanup-exception GREEN 
+CELL bridge-enabled RED AGENT_BRIDGE_MISSING
+CELL bridge-disabled GREEN 
+CELL bridge-needs-env RED BRIDGE_REFUSAL_NOT_PROPAGATED
+CELL bridge-failed RED BRIDGE_REFUSAL_NOT_PROPAGATED
+CELL schema-canon GREEN 
+CELL proxy-path GREEN 
+CELL proxy-body-binary GREEN 
+CELL proxy-body-large GREEN 
+CELL proxy-body-empty GREEN 
+CELL proxy-body-whitespace GREEN 
+CELL proxy-authorization GREEN 
+CELL proxy-content-type GREEN 
+CELL proxy-hop-request GREEN 
+CELL proxy-hop-response GREEN 
+CELL proxy-logs-request GREEN 
+CELL proxy-logs-response GREEN 
+CELL proxy-logs-auth GREEN 
+CELL proxy-default-timeout GREEN 
+CELL proxy-timeout GREEN 
+CELL proxy-status-200 GREEN 
+CELL proxy-status-201 GREEN 
+CELL proxy-status-400 GREEN 
+CELL proxy-status-429 GREEN 
+CELL proxy-status-500 GREEN 
+CELL proxy-status-503 GREEN 
+CELL proxy-redirect-301 GREEN 
+CELL proxy-redirect-302 GREEN 
+CELL proxy-redirect-303 GREEN 
+CELL proxy-redirect-307 GREEN 
+CELL proxy-redirect-308 GREEN 
+CELL proxy-reject-other GREEN 
+CELL proxy-reject-prefix GREEN 
+CELL proxy-reject-slash GREEN 
+CELL proxy-reject-query GREEN 
+CELL proxy-method-get GREEN 
+CELL proxy-method-put GREEN 
+CELL proxy-method-delete GREEN 
+CELL proxy-method-patch GREEN 
+CELL proxy-method-head GREEN 
+CELL proxy-method-options GREEN 
+CELL proxy-method-trace GREEN 
+CELL proxy-method-connect GREEN 
+CELL proxy-method-brew GREEN 
+CELL proxy-origin-http GREEN 
+CELL proxy-origin-path GREEN 
+CELL proxy-origin-query GREEN 
+CELL proxy-origin-fragment GREEN 
+CELL proxy-origin-userinfo GREEN 
+CELL host-root-literals GREEN 
+CELL host-root-secrets GREEN 
+CELL host-manifest-missing GREEN 
+CELL host-backend-http GREEN 
+CELL host-model-http GREEN 
+CELL host-root-path GREEN 
+CELL host-root-query GREEN 
+CELL host-root-userinfo GREEN 
+CELL host-prompt-relative GREEN 
+CELL host-secret-literal GREEN 
+CELL host-env-assignment GREEN 
+CELL host-env-prompt GREEN 
+CELL host-env-model GREEN 
+CELL host-env-backend GREEN 
+CELL host-daily-documentation GREEN 
+CELL i7-turns-array GREEN 
+CELL i7-turns-null GREEN 
+CELL i7-turns-null-item GREEN 
+CELL i7-turns-string-items GREEN 
+CELL i7-turns-int-item GREEN 
+CELL i7-turns-array-item GREEN 
+CELL i7-signin-null GREEN 
+CELL i7-signin-array GREEN 
+CELL i7-signin-string GREEN 
+CELL i7-create-null GREEN 
+CELL i7-create-array GREEN 
+CELL i7-submit-null GREEN 
+CELL i7-submit-array GREEN 
+CELL i7-service-empty GREEN 
+CELL i7-service-no-equals GREEN 
+CELL i7-service-empty-value GREEN 
+CELL i7-live-honest GREEN 
+CELL i7-prepare-honest GREEN 
+CELL i7-service-honest GREEN 
+CELL i7-live-systemexit GREEN 
+CELL i7-live-keyboardinterrupt GREEN 
+CELL i7-prepare-systemexit GREEN 
+CELL i7-prepare-keyboardinterrupt GREEN 
+CELLS 231 FAILURES 3
+
+STDERR
+
+RC 1 EXPECTED 1
+
+EXACT_257_INTEGRATION_BLOCK True
+
+AUTHOR_CHECK_FAILURES 0

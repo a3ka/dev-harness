@@ -1,0 +1,21 @@
+OBJECT f2f8075a42b15c5acd42f0cc2374c84aa33cc1a8
+
+FIXTURE_BLOB probe.py 98078f3886e07db75556592007b38187cce7e4d1
+
+FIXTURE_BLOB bridge_reference.py 76d5f4841a68cafc318a5fbb6457e67e8e8138b0
+
+FIXTURE_BLOB verify.py 7774853f4d9fe9bf4b49683334a95abc17749054
+
+FIXTURE_BLOB SDACHA.md 55c19be3f2f3391603bb19689181ec4173c6964f
+
+COMMAND bash scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m contracts/261-stend-prodlenie-dopuskov.md --run
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m
+LOAD1 10.041015625
+STDOUT
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=0)
+
+STDERR
+
+RC 0 EXPECTED 0
+
+AUTHOR_CHECK_FAILURES 0
