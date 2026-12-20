@@ -2,6 +2,7 @@
 """Honest station model; prepares files only, never starts a container."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -89,6 +90,7 @@ def prepare(config):
         if not isinstance(original, list) or not original or original[0] != 'node':
             raise ValueError('command')
         migration = role['environment']['MIGRATION_DATABASE_URL']
+        image = role['image']
         folder = Path(config['candidateDir'])
         folder.mkdir(parents=True, exist_ok=True, mode=0o700)
         folder.chmod(0o700)
@@ -101,7 +103,7 @@ def prepare(config):
             'secrets': {'stend-renewal': {'file': config['secretFile']}},
             'services': {
                 'renewal-bootstrap': {
-                    'image': role['image'], 'restart': 'no', 'user': f'{os.getuid()}:{os.getgid()}',
+                    'image': image, 'restart': 'no', 'user': f'{os.getuid()}:{os.getgid()}',
                     'command': ['node', MOUNT + '/runtime.cjs', 'bootstrap'],
                     'environment': {'MIGRATION_DATABASE_URL': migration},
                     'volumes': mounts, 'secrets': [secret_mount], 'networks': ['stend'],
@@ -114,12 +116,19 @@ def prepare(config):
         raise Refusal('COMPOSE_FORMAT') from None
 
 
+def finite_number(raw):
+    value = float(raw)
+    if not math.isfinite(value):
+        raise ValueError('nonfinite')
+    return value
+
+
 def observe(path, since_ms):
     try:
         with open(path) as stream:
             for line in stream:
                 try:
-                    item = json.loads(line)
+                    item = json.loads(line, parse_constant=finite_number, parse_float=finite_number)
                 except ValueError:
                     continue
                 if not isinstance(item, dict):

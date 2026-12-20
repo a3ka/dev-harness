@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Record actual offline commands/stdout/stderr/rc on the current fixture object."""
 import argparse
+import contextlib
+import io
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -18,15 +22,25 @@ def main():
     p.add_argument('--sdacha', action='store_true')
     p.add_argument('--before', choices=('main', 'impl'))
     p.add_argument('--regressions', action='store_true')
+    p.add_argument('--redcells', action='store_true',
+                   help='Record the adversary red checkpoint before production repair')
+    p.add_argument('--observe-survey', action='store_true',
+                   help='Record related timestamp inputs already rejected by production')
     a = p.parse_args()
     transcript, failures = [], 0
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
     env.setdefault('VALIDATE_STD_SHELLCHECK', '/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     env.update(SDACHA_BUDZHET_SEK='7200', SDACHA_TIMEOUT_SEK='4200')
+    env['TMPDIR'] = str(ROOT / 'tmp/j')
+    Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
 
     def run(label, argv, expected, cwd=ROOT, timeout=4200):
         nonlocal failures
         load = os.getloadavg()[0]
+        while a.redcells and load >= 24:
+            transcript.append(f'{label}: RESOURCE_WAIT load1={load}\n')
+            time.sleep(15)
+            load = os.getloadavg()[0]
         if load >= 24:
             transcript.append(f'{label}: NOT_RUN RESOURCE_PRECONDITION load1={load}\n')
             failures += 1
@@ -41,10 +55,31 @@ def main():
 
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
     transcript.append('OBJECT ' + sha + '\n')
-    for name in ('probe.py', 'bridge_reference.py', 'verify.py', 'SDACHA.md'):
+    for name in ('probe.py', 'reference.py', 'bridge_reference.py', 'renewal-runtime.cjs',
+                 'renewal.schema.json', 'verify.py', 'SDACHA.md'):
         blob = subprocess.run(['git', 'hash-object', str(HERE / name)], cwd=ROOT,
                               check=True, capture_output=True, text=True).stdout.strip()
         transcript.append('FIXTURE_BLOB ' + name + ' ' + blob + '\n')
+    if a.observe_survey:
+        from probe import load, SUBJECT
+        subject = load(ROOT / SUBJECT)
+        with tempfile.TemporaryDirectory(prefix='observe-survey-261-', dir=env['TMPDIR']) as tmp:
+            path = Path(tmp) / 'api.log'
+            for label, stamp in (('nan', float('nan')), ('negative-infinity', float('-inf')),
+                                 ('boolean', True), ('string', '2000')):
+                record = {'time': stamp, 'msg': 'service lifecycle tick',
+                          'renewed': [{'serviceRole': 'brokeros_agent_router', 'scopeId': 's', 'untilAt': 'u'}]}
+                data = json.dumps(record) + '\n'
+                path.write_text(data)
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    rc = subject.main(['observe', '--log-file', str(path), '--since-ms', '1000'])
+                transcript.append(f'INPUT {label} {data}STDOUT\n{out.getvalue()}STDERR\n{err.getvalue()}RC {rc}\n')
+                failures += (rc, out.getvalue(), err.getvalue()) != (1, 'RENEWAL: TICK_NOT_OBSERVED\n', '')
+        transcript.append(f'AUTHOR_CHECK_FAILURES {failures}\n')
+        (HERE / 'evidence-redcells-survey.txt').write_text('\n'.join(transcript))
+        print('AUTHOR_CHECK_FAILURES', failures)
+        return int(bool(failures))
     if a.sdacha:
         commands = [('sdacha', ['bash', 'scripts/check_sdacha.sh', str(ROOT), CONTRACT, '--run'], 0)]
         suffix = 'sdacha'
@@ -90,6 +125,13 @@ def main():
                         failures += not valid
                         transcript.append('BEFORE_NAMED_RED ' + str(valid) + '\n')
         commands = []
+    elif a.redcells:
+        suffix = 'redcells'
+        commands = [('model', ['nice', '-n', '10', 'bash', B, '--model'], 0),
+                    ('stabs', ['nice', '-n', '10', 'bash', B, '--stabs'], 0),
+                    ('catalog', ['nice', '-n', '10', 'bash', B, '--catalog'], 0),
+                    ('syntax', ['nice', '-n', '10', 'bash', B, '--sintaksis'], 0),
+                    ('production', ['nice', '-n', '10', 'bash', B, '--repo', '.'], 1)]
     else:
         suffix = 'doors'
         commands = [('production', ['bash', B, '--repo', '.'], 0),
@@ -104,6 +146,16 @@ def main():
                     ('ceilings', ['bash', 'scripts/check_ceilings.sh', str(ROOT)], 0)]
     for label, argv, expected in commands:
         result = run(label, argv, expected)
+        if a.redcells and label == 'production' and result:
+            from probe import CASES
+            rows = [line.split() for line in result.stdout.splitlines() if line.startswith('CELL ')]
+            expected_red = {'compose-format-no-effects': 'EFFECT_BEFORE_VALIDATION',
+                            'observe-nonjson-constant': 'RC_OR_OUTPUT'}
+            actual_red = {row[1]: row[3] for row in rows if row[2] == 'RED'}
+            valid = (len(rows) == len(CASES) and {row[1] for row in rows} == set(CASES)
+                     and actual_red == expected_red)
+            transcript.append('PRODUCTION_EXACT_RED ' + str(valid) + '\n')
+            failures += not valid
     transcript.append(f'AUTHOR_CHECK_FAILURES {failures}\n')
     prefix = 'evidence-v2-' if not a.before else 'evidence-fix2-'
     (HERE / (prefix + suffix + '.txt')).write_text('\n'.join(transcript))

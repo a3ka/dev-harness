@@ -1,6 +1,6 @@
-# СДАЧА 261 v2 — переход bridge-мира 257 по R-1200
+# СДАЧА 261 — красный checkpoint по FAIL adversary на 21b836d61
 
-OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2); кандидат — эта база плюс миграция bridge.py семьи257 и три пересечения CI с235 в тексте261 v2. Команды offline, без Docker socket, PG, настоящих секретов и live-выкладки. verify.py сохраняет фактический OBJECT, blob-идентичности проверяющих и сырой stdout/stderr/rc в evidence-v2-*.txt; прежние evidence*.txt исторические и неизменны. Каталог клеток/стабов генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
+Текущий OBJECT production-базы: 21b836d61667bde032a08b48c1551a497d4be003. Дельта только в этой fixture-семье; production, README, frozen261/2 и реестры не меняются. Текущие пять дверей записаны в evidence-v2-redcells.txt командой `nice -n 10 python3 -B fixtures/workshop_project/stend_renewal_261/verify.py --redcells`; OBJECT и FIXTURE_BLOB фиксируют файлы на момент прогона, до этого обновления листа. Все остальные evidence*.txt и разделы прежних исправлений ниже — исторические свидетельства, не проверки текущей дельты. Каталог генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
 
 ## Двери
 
@@ -8,16 +8,7 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 - Stabs · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --sintaksis · 0 · 0
-- Production · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 0 · 0
-- Precision · bash scripts/check_precision_gate.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Threat · bash scripts/check_threat_model.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Wiring · bash scripts/check_provodka.sh --grammar . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Specification · bash scripts/check_spec_ready.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
-- Legacy254 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
-- Agent257 · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo . · 0 · 0
-- Agent257Model · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model · 0 · 0
-- Agent257Stabs · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs · 0 · 0
+- ProductionRedCheckpoint · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 1 · 1
 
 ## Карта классов
 
@@ -45,7 +36,7 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 
 Текущий product logger пишет renewed массивом, тик не немедленный: отдельный authorizer pool и human principal/admin-command нужны по прочитанному коду, а не являются новой выдуманной привилегией renewal-логина. Runtime наследует существующий stand-entry, иначе тихо пропадёт денежная политика257. Secret0600 должен быть читаем UID контейнера: этот стык нельзя доказать chmod параметром Docker secrets.mode, игнорируемым bind backend.
 
-Дверь Production относится к текущему реализованному кандидату и ожидает rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. R-1200 разрешает миграцию bridge-enabled/bridge-needs-env/bridge-failed257 на приватный синтетический renewalSecretFile: прежние prepare/probe, identity, закрытая диагностика и rc сохраняются; bridge-disabled без обоих opt-in полей. Обязательный отказ agentConfigFile без renewalSecretFile остаётся bridge-agent-requires-secret261, его честный сосед — bridge-agent-with-secret. Этот лист не означает accept, done или разрешение выкладки.
+Дверь ProductionRedCheckpoint намеренно ожидает rc1 и ровно две предметные красные клетки; это не accept, done или разрешение выкладки. Исполнитель следующим шагом исправляет production, после чего обычная Production-дверь снова обязана дать rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. Ранее выполненные precision/threat/wiring/spec/ceilings и регрессы254/257 относятся к историческим evidence-v2-doors.txt/evidence-v2-regressions.txt, в этой адресной пачке не запускались.
 
 ## Дельта по вердикту d4ae43dc3 (блоки 1 и 2)
 
@@ -140,3 +131,19 @@ evidence-v2-census.txt: независимый подсчёт каталогов
 Шесть файлов перед копированием приняты по SHA256SUMS.txt из задания; все шесть проверок sha256sum --check дали OK. evidence-v2-sdacha.txt перезаписан реальным повтором на 6ddee6e90: check_sdacha --run rc0, двери=14, карта=17/17, дельта=0; сырой stdout/stderr и OBJECT записаны runner verify.py. Следующий последовательный verify.py остановил все десять независимых дверей до запуска: load1=31.25634765625 ≥24, NOT_RUN RESOURCE_PRECONDITION, AUTHOR_CHECK_FAILURES 10, rc1. Этот отказ сохранён отдельно в evidence-v2c-doors-not-run.txt; evidence-v2-doors.txt остаётся неизменным историческим свидетельством предшественника. Независимые повторные двери261 и регресс257 на этой копии пока NOT_RUN; зелёный check_sdacha не подменяет требуемые отдельные прогоны.
 
 Наблюдение процесса для записи оркестратором на main: после разрешённого удаления local user.* сохранилась identity implementer из внешнего session .gitconfig; запрет обходить иной источник остановил коммит до решения оркестратора. После успешного последовательного check_sdacha нагрузка выросла выше установленной предпосылки runner; NOT_RUN сохранён отдельно, историческая зелень не выдана за новый прогон. Общий журнал из wip не изменён.
+
+## Адресная дельта FAIL adversary 261 impl-v2
+
+Основание: verdicts/adversary/contracts-261-impl-v2.md, OBJECT 21b836d61667bde032a08b48c1551a497d4be003. Обязательства И3/И5 не менялись; связь каждого живого стаба с различающим входом, честным соседом и диагнозом задаётся только STABS в probe.py и выводом --catalog.
+
+| Блок | Способ | Наблюдение |
+|---|---|---|
+| 1 / И3 | клетка + порядок в эталоне | Отсутствие image даёт COMPOSE_FORMAT, но production оставляет candidateDir/runtime: compose-format-no-effects красна EFFECT_BEFORE_VALIDATION. Эталон извлекает image до создания каталога. Родственные отсутствующие api/migration, environment-список, строковая и не-node команда проверены отдельными зелёными отказами; для каждого входа есть собственный эффект-стаб и честный prepare. |
+| 2 / И5 | канон/инструмент + клетка | Единственная строка с time=Infinity не является JSON-свидетельством: observe-nonjson-constant красна RC_OR_OUTPUT. Эталон использует json.loads с отказом для не-конечных чисел. Родственные NaN, -Infinity, boolean и строка уже отвергаются production; наследованное evidence-redcells-survey.txt сохраняет фактический OBJECT b53a5fa8d и не переименовано в новый прогон. |
+| остатки 1–3 | клетки | Включительная граница time=since-ms, приватность режимов0640/0604 и пустой файл-лог имеют собственные входы; production зелён. Все адресные мутации пойманы с NAMED_RED True и HONEST_NEIGHBOR True. |
+
+ДО: 244 клетки, 237 стабов (сырой census adversary и исторический evidence-v2-doors.txt). ПОСЛЕ: --catalog даёт 255 клеток и 248 стабов; --model — CELLS 255 FAILURES 0; --stabs — STABS 248 ZHIVYH 0 и честный контроль CELLS 255 FAILURES 0. --repo . — CELLS 255 FAILURES 2: только compose-format-no-effects и observe-nonjson-constant; PRODUCTION_EXACT_RED True. Остальные 253 зелёные, включая все прежние 244. Полный каталог и stdout/stderr/сырой rc каждой двери — evidence-v2-redcells.txt; AUTHOR_CHECK_FAILURES 0. Syntax rc0, все пять команд выполнены последовательно с nice -n10 и load1<24 на старте.
+
+ОСТАТОК: условная нейтрализация `if not os.environ.get('PATH'): return` принята как остаток проверки, а не доказанный дефект production; отдельную клетку не добавляли, ловец reviewer. Истинный внешний отказ rc127, гонки, Docker, PG и живой стенд — NOT_RUN.
+
+Наблюдение процесса для записи оркестратором на main: условие load1<24 должно откладывать тяжёлую дверь, а не завершать адресную приёмку NOT_RUN. Runner --redcells теперь ждёт снижения нагрузки и сохраняет RESOURCE_WAIT; в текущем прогоне это понадобилось перед catalog. Цена — ожидание без потерянной двери; класс процедуры запуска, закрыто в runner. Общий NABLIUDENIA_ARCHITECT.md из wip не изменялся.

@@ -1,0 +1,35 @@
+OBJECT b53a5fa8d8653348b6aad2e52594e258565fb48f
+
+FIXTURE_BLOB probe.py 302ee57f0fd08fe6cfa7f3c7841d7ae5e1e61f98
+
+FIXTURE_BLOB bridge_reference.py 76d5f4841a68cafc318a5fbb6457e67e8e8138b0
+
+FIXTURE_BLOB verify.py 455702051570b4afb59fbf78936ded1d93c67c12
+
+FIXTURE_BLOB SDACHA.md b7f2066314f38e6eeeeb72f8fe096725103579ab
+
+INPUT nan {"time": NaN, "msg": "service lifecycle tick", "renewed": [{"serviceRole": "brokeros_agent_router", "scopeId": "s", "untilAt": "u"}]}
+STDOUT
+RENEWAL: TICK_NOT_OBSERVED
+STDERR
+RC 1
+
+INPUT negative-infinity {"time": -Infinity, "msg": "service lifecycle tick", "renewed": [{"serviceRole": "brokeros_agent_router", "scopeId": "s", "untilAt": "u"}]}
+STDOUT
+RENEWAL: TICK_NOT_OBSERVED
+STDERR
+RC 1
+
+INPUT boolean {"time": true, "msg": "service lifecycle tick", "renewed": [{"serviceRole": "brokeros_agent_router", "scopeId": "s", "untilAt": "u"}]}
+STDOUT
+RENEWAL: TICK_NOT_OBSERVED
+STDERR
+RC 1
+
+INPUT string {"time": "2000", "msg": "service lifecycle tick", "renewed": [{"serviceRole": "brokeros_agent_router", "scopeId": "s", "untilAt": "u"}]}
+STDOUT
+RENEWAL: TICK_NOT_OBSERVED
+STDERR
+RC 1
+
+AUTHOR_CHECK_FAILURES 0

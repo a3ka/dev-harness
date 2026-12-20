@@ -30,10 +30,16 @@ RUNTIME = 'ops/server/stend/agent/renewal-runtime.cjs'
 ADAPTER = 'ops/server/stend/adapter/stend_adapter.py'
 AGENT = 'ops/server/stend/agent/stend_agent.py'
 FLAGS = ('rolsuper', 'rolcreatedb', 'rolcreaterole', 'rolreplication', 'rolbypassrls', 'rolinherit')
+# Unsupported inputs already refused by production, covering KeyError/TypeError/ValueError.
+COMPOSE_FORMAT = ('compose-format-no-effects', 'compose-format-missing-api',
+                  'compose-format-missing-migration', 'compose-format-environment-list',
+                  'compose-format-command-string', 'compose-format-command-not-node')
+SECRET_MODES = {'public-secret': 0o644, 'secret-group-readable': 0o640,
+                'secret-other-readable': 0o604}
 PREPARE = ('prepare', 'equivalent-json', 'repeat-files', 'preserve-command', 'missing-secret',
-           'public-secret', 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
+           *SECRET_MODES, 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
            'role-injection', 'same-login', 'different-database', 'bad-principal', 'bad-command',
-           'config-unknown', 'config-newline', 'compose-failure')
+           'config-unknown', 'config-newline', 'compose-failure', *COMPOSE_FORMAT)
 ROLE = ('role-create', 'role-create-encoded', 'role-repeat', 'role-extra-membership', 'role-no-login',
         *(f'role-{flag}' for flag in FLAGS), 'role-admin', 'role-inherit', 'role-no-set',
         'role-connect-failure', 'role-query-failure', 'api-secret-boundary')
@@ -88,7 +94,8 @@ MEMBERSHIP = {
     'role-membership-encoded': 'brokeros_service_%72enewal',
 }
 LOG = ('tick-good', 'tick-mixed', 'tick-empty', 'tick-old', 'tick-failed', 'tick-substring',
-       'tick-other-role', 'tick-numeric', 'tick-nonobject')
+       'tick-other-role', 'tick-numeric', 'tick-nonobject', 'observe-nonjson-constant',
+       'observe-since-boundary', 'observe-empty-log')
 CASES = (*PREPARE, *ROLE, *MEMBERSHIP, *IDENTITY_CASES, *LOG, 'bridge-enabled', 'bridge-disabled', 'bridge-agent-command',
          'bridge-missing-secret', 'bridge-agent-requires-secret', 'bridge-agent-with-secret',
          'bridge-agent-unread-profile', 'deploy-config-field', 'schema-canon')
@@ -158,6 +165,27 @@ STABS['identity-repeat-writes'] = (
     'renewal-runtime.cjs', '    if (!exists.rows.length) {',
     "    if (u.username.includes('%')) await admin.query('ALTER ROLE fixture NOINHERIT');\n    if (!exists.rows.length) {",
     'identity-bootstrap-different-encoded-renewal', 'role-repeat', 'ROLE_REPEAT_WRITES')
+for cell in COMPOSE_FORMAT:
+    STABS['effect-before-' + cell] = (
+        'reference.py', "        base = yaml.safe_load(Path(config['composeFile']).read_text())",
+        "        Path(config['candidateDir']).mkdir(parents=True, exist_ok=True, mode=0o700)\n"
+        "        base = yaml.safe_load(Path(config['composeFile']).read_text())",
+        cell, 'prepare', 'EFFECT_BEFORE_VALIDATION')
+for cell in ('secret-group-readable', 'secret-other-readable'):
+    STABS['private-mask-' + cell] = (
+        'reference.py', 'p.stat().st_mode & 0o077',
+        'p.stat().st_mode & ' + ('0o007' if cell == 'secret-group-readable' else '0o070'),
+        cell, 'prepare', 'RC_OR_OUTPUT')
+STABS['observe-nonjson-accepted'] = (
+    'reference.py', 'json.loads(line, parse_constant=finite_number, parse_float=finite_number)',
+    'json.loads(line)', 'observe-nonjson-constant', 'tick-good', 'RC_OR_OUTPUT')
+STABS['observe-since-exclusive'] = (
+    'reference.py', 'stamp >= since_ms', 'stamp > since_ms',
+    'observe-since-boundary', 'tick-good', 'RC_OR_OUTPUT')
+STABS['observe-empty-log-success'] = (
+    'reference.py', "    raise Refusal('TICK_NOT_OBSERVED')",
+    "    if Path(path).stat().st_size == 0: return\n    raise Refusal('TICK_NOT_OBSERVED')",
+    'observe-empty-log', 'tick-good', 'RC_OR_OUTPUT')
 
 
 def identity_secret(w, variant):
@@ -286,9 +314,9 @@ class World:
 
 def check_prepare(subject, name, w):
     expected = (0, 'RENEWAL: PREPARED\n')
-    if name == 'public-secret':
-        w.secret_path.chmod(0o644)
-    if name in ('missing-secret', 'public-secret'):
+    if name in SECRET_MODES:
+        w.secret_path.chmod(SECRET_MODES[name])
+    if name == 'missing-secret' or name in SECRET_MODES:
         expected = (2, 'RENEWAL: SECRET_FILE\n')
     elif name in ('bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url', 'role-injection',
                   'same-login', 'different-database', 'bad-principal', 'bad-command'):
@@ -299,7 +327,7 @@ def check_prepare(subject, name, w):
         expected = (0, 'RENEWAL: PREPARED\n') if accepted else (1, 'RENEWAL: SECRET_FORMAT\n')
     elif name.startswith('config-'):
         expected = (1, 'RENEWAL: CONFIG_FORMAT\n')
-    elif name == 'compose-failure':
+    elif name == 'compose-failure' or name in COMPOSE_FORMAT:
         expected = (1, 'RENEWAL: COMPOSE_FORMAT\n')
     if name == 'unknown-secret': w.secret['unknown'] = w.marker
     if name == 'invalid-url': w.secret['renewalUrl'] = 'https://pg/stand'
@@ -320,6 +348,20 @@ def check_prepare(subject, name, w):
         w.secret_path.write_text('{"commandId":"ignored",' + json.dumps(w.secret)[1:])
     if name == 'equivalent-json': w.secret_path.write_text(json.dumps(w.secret, indent=2, sort_keys=True) + '\n')
     if name == 'compose-failure': w.compose.write_text('services: [')
+    if name in COMPOSE_FORMAT:
+        if name == 'compose-format-no-effects':
+            del w.base['services']['role-bootstrap']['image']
+        elif name == 'compose-format-missing-api':
+            del w.base['services']['api']
+        elif name == 'compose-format-missing-migration':
+            del w.base['services']['role-bootstrap']['environment']['MIGRATION_DATABASE_URL']
+        elif name == 'compose-format-environment-list':
+            w.base['services']['role-bootstrap']['environment'] = []
+        elif name == 'compose-format-command-string':
+            w.base['services']['api']['command'] = 'node server/main.js'
+        elif name == 'compose-format-command-not-node':
+            w.base['services']['api']['command'] = ['sh', 'server/main.js']
+        w.compose.write_text(yaml.safe_dump(w.base))
     base_bytes = w.compose.read_bytes()
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -459,9 +501,18 @@ def check_log(subject, name, w):
     if name == 'tick-other-role': good['renewed'][0]['serviceRole'] = 'brokeros_run_maintenance'
     if name == 'tick-numeric': good['renewed'] = 1
     if name == 'tick-nonobject': good = ['service lifecycle tick', 1]
+    if name == 'observe-nonjson-constant': good['time'] = float('inf')
+    if name == 'observe-since-boundary': good['time'] = 1000
     path = w.folder / 'api.log'
-    path.write_text('unstructured ignored\n' + json.dumps(good) + '\n')
-    expected = (0, 'RENEWAL: OBSERVED\n') if name in ('tick-good', 'tick-mixed') else (1, 'RENEWAL: TICK_NOT_OBSERVED\n')
+    if name == 'observe-empty-log':
+        path.write_text('')
+    elif name.startswith('observe-'):
+        # Exactly one JSONL record: no prefix or second line can supply evidence.
+        path.write_text(json.dumps(good) + '\n')
+    else:
+        path.write_text('unstructured ignored\n' + json.dumps(good) + '\n')
+    expected = (0, 'RENEWAL: OBSERVED\n') if name in (
+        'tick-good', 'tick-mixed', 'observe-since-boundary') else (1, 'RENEWAL: TICK_NOT_OBSERVED\n')
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         rc = subject.main(['observe', '--log-file', str(path), '--since-ms', '1000'])
