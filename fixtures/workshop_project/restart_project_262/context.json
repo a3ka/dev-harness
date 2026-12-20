@@ -1,0 +1,1028 @@
+{
+  "tags": [
+    "frozen/contracts/001/1",
+    "frozen/contracts/002/1",
+    "frozen/contracts/002/2",
+    "frozen/contracts/002/3",
+    "frozen/contracts/002/4",
+    "frozen/contracts/002/5",
+    "frozen/contracts/002/6",
+    "frozen/contracts/002/7",
+    "frozen/contracts/003/1",
+    "frozen/contracts/003/2",
+    "frozen/contracts/003/3",
+    "frozen/contracts/003/4",
+    "frozen/contracts/003/5",
+    "frozen/contracts/003/6",
+    "frozen/contracts/004/1",
+    "frozen/contracts/005/1",
+    "frozen/contracts/005/2",
+    "frozen/contracts/006/1",
+    "frozen/contracts/007/1",
+    "frozen/contracts/008/1",
+    "frozen/contracts/008/2",
+    "frozen/contracts/010/1",
+    "frozen/contracts/010/2",
+    "frozen/contracts/011/1",
+    "frozen/contracts/011/2",
+    "frozen/contracts/011/3",
+    "frozen/contracts/012/1",
+    "frozen/contracts/012/2",
+    "frozen/contracts/012/3",
+    "frozen/contracts/013/1",
+    "frozen/contracts/013/2",
+    "frozen/contracts/013/3",
+    "frozen/contracts/014/1",
+    "frozen/contracts/014/2",
+    "frozen/contracts/015/1",
+    "frozen/contracts/015/2",
+    "frozen/contracts/016/1",
+    "frozen/contracts/016/2",
+    "frozen/contracts/016/3",
+    "frozen/contracts/016/4",
+    "frozen/contracts/016/5",
+    "frozen/contracts/017/1",
+    "frozen/contracts/018/1",
+    "frozen/contracts/019/1",
+    "frozen/contracts/019/2",
+    "frozen/contracts/020/1",
+    "frozen/contracts/020/2",
+    "frozen/contracts/021/1",
+    "frozen/contracts/021/2",
+    "frozen/contracts/022/1",
+    "frozen/contracts/023/1",
+    "frozen/contracts/024/1",
+    "frozen/contracts/024/2",
+    "frozen/contracts/024/3",
+    "frozen/contracts/024/4",
+    "frozen/contracts/024/5",
+    "frozen/contracts/024/6",
+    "frozen/contracts/025/1",
+    "frozen/contracts/025/2",
+    "frozen/contracts/025/3",
+    "frozen/contracts/025/4",
+    "frozen/contracts/025/5",
+    "frozen/contracts/026/1",
+    "frozen/contracts/026/2",
+    "frozen/contracts/026/3",
+    "frozen/contracts/026/4",
+    "frozen/contracts/027/1",
+    "frozen/contracts/027/2",
+    "frozen/contracts/027/3",
+    "frozen/contracts/028/1",
+    "frozen/contracts/028/2",
+    "frozen/contracts/028/3",
+    "frozen/contracts/029/1",
+    "frozen/contracts/029/2",
+    "frozen/contracts/030/1",
+    "frozen/contracts/031/1",
+    "frozen/contracts/031/2",
+    "frozen/contracts/031/3",
+    "frozen/contracts/031/4",
+    "frozen/contracts/032/1",
+    "frozen/contracts/032/2",
+    "frozen/contracts/033/1",
+    "frozen/contracts/033/2",
+    "frozen/contracts/034/1",
+    "frozen/contracts/035/1",
+    "frozen/contracts/035/2",
+    "frozen/contracts/036/1",
+    "frozen/contracts/036/2",
+    "frozen/contracts/036/3",
+    "frozen/contracts/036/4",
+    "frozen/contracts/037/1",
+    "frozen/contracts/037/2",
+    "frozen/contracts/037/3",
+    "frozen/contracts/038/1",
+    "frozen/contracts/038/2",
+    "frozen/contracts/039/1",
+    "frozen/contracts/040/1",
+    "frozen/contracts/040/2",
+    "frozen/contracts/041/1",
+    "frozen/contracts/042/1",
+    "frozen/contracts/043/1",
+    "frozen/contracts/043/2",
+    "frozen/contracts/043/3",
+    "frozen/contracts/044/1",
+    "frozen/contracts/045/1",
+    "frozen/contracts/045/2",
+    "frozen/contracts/045/3",
+    "frozen/contracts/046/1",
+    "frozen/contracts/047/1",
+    "frozen/contracts/047/2",
+    "frozen/contracts/048/1",
+    "frozen/contracts/049/1",
+    "frozen/contracts/050/1",
+    "frozen/contracts/051/1",
+    "frozen/contracts/052/1",
+    "frozen/contracts/052/2",
+    "frozen/contracts/053/1",
+    "frozen/contracts/054/1",
+    "frozen/contracts/055/1",
+    "frozen/contracts/056/1",
+    "frozen/contracts/057/1",
+    "frozen/contracts/058/1",
+    "frozen/contracts/059/1",
+    "frozen/contracts/060/1",
+    "frozen/contracts/060/2",
+    "frozen/contracts/061/1",
+    "frozen/contracts/062/1",
+    "frozen/contracts/063/1",
+    "frozen/contracts/064/1",
+    "frozen/contracts/065/1",
+    "frozen/contracts/066/1",
+    "frozen/contracts/067/1",
+    "frozen/contracts/068/1",
+    "frozen/contracts/069/1",
+    "frozen/contracts/070/1",
+    "frozen/contracts/071/1",
+    "frozen/contracts/071/2",
+    "frozen/contracts/071/3",
+    "frozen/contracts/072/1",
+    "frozen/contracts/073/1",
+    "frozen/contracts/074/1",
+    "frozen/contracts/074/2",
+    "frozen/contracts/078/1",
+    "frozen/contracts/079/1",
+    "frozen/contracts/079/2",
+    "frozen/contracts/080/1",
+    "frozen/contracts/080/2",
+    "frozen/contracts/080/3",
+    "frozen/contracts/080/4",
+    "frozen/contracts/081/1",
+    "frozen/contracts/082/1",
+    "frozen/contracts/082/2",
+    "frozen/contracts/083/1",
+    "frozen/contracts/083/2",
+    "frozen/contracts/083/3",
+    "frozen/contracts/084/1",
+    "frozen/contracts/085/1",
+    "frozen/contracts/085/2",
+    "frozen/contracts/085/3",
+    "frozen/contracts/086/1",
+    "frozen/contracts/087/1",
+    "frozen/contracts/087/2",
+    "frozen/contracts/088/1",
+    "frozen/contracts/090/1",
+    "frozen/contracts/090/2",
+    "frozen/contracts/091/1",
+    "frozen/contracts/092/1",
+    "frozen/contracts/093/1",
+    "frozen/contracts/093/2",
+    "frozen/contracts/093/3",
+    "frozen/contracts/093/4",
+    "frozen/contracts/094/1",
+    "frozen/contracts/094/2",
+    "frozen/contracts/095/1",
+    "frozen/contracts/097/1",
+    "frozen/contracts/098/1",
+    "frozen/contracts/099/1",
+    "frozen/contracts/100/1",
+    "frozen/contracts/103/1",
+    "frozen/contracts/104/1",
+    "frozen/contracts/104/2",
+    "frozen/contracts/105/1",
+    "frozen/contracts/106/1",
+    "frozen/contracts/107/1",
+    "frozen/contracts/108/1",
+    "frozen/contracts/109/1",
+    "frozen/contracts/109/2",
+    "frozen/contracts/109/3",
+    "frozen/contracts/109/4",
+    "frozen/contracts/109/5",
+    "frozen/contracts/109/6",
+    "frozen/contracts/110/1",
+    "frozen/contracts/111/1",
+    "frozen/contracts/111/2",
+    "frozen/contracts/111/3",
+    "frozen/contracts/111/4",
+    "frozen/contracts/111/5",
+    "frozen/contracts/112/1",
+    "frozen/contracts/112/2",
+    "frozen/contracts/113/1",
+    "frozen/contracts/114/1",
+    "frozen/contracts/115/1",
+    "frozen/contracts/116/1",
+    "frozen/contracts/116/2",
+    "frozen/contracts/116/3",
+    "frozen/contracts/116/4",
+    "frozen/contracts/117/1",
+    "frozen/contracts/117/2",
+    "frozen/contracts/117/3",
+    "frozen/contracts/117/4",
+    "frozen/contracts/117/5",
+    "frozen/contracts/118/1",
+    "frozen/contracts/118/2",
+    "frozen/contracts/118/3",
+    "frozen/contracts/119/1",
+    "frozen/contracts/119/2",
+    "frozen/contracts/120/1",
+    "frozen/contracts/121/1",
+    "frozen/contracts/122/1",
+    "frozen/contracts/122/2",
+    "frozen/contracts/122/3",
+    "frozen/contracts/122/4",
+    "frozen/contracts/122/5",
+    "frozen/contracts/122/6",
+    "frozen/contracts/122/7",
+    "frozen/contracts/123/1",
+    "frozen/contracts/123/2",
+    "frozen/contracts/123/3",
+    "frozen/contracts/124/1",
+    "frozen/contracts/124/2",
+    "frozen/contracts/125/1",
+    "frozen/contracts/127/1",
+    "frozen/contracts/127/2",
+    "frozen/contracts/128/1",
+    "frozen/contracts/128/2",
+    "frozen/contracts/129/1",
+    "frozen/contracts/129/2",
+    "frozen/contracts/130/1",
+    "frozen/contracts/130/2",
+    "frozen/contracts/131/1",
+    "frozen/contracts/132/1",
+    "frozen/contracts/132/2",
+    "frozen/contracts/133/1",
+    "frozen/contracts/133/2",
+    "frozen/contracts/135/1",
+    "frozen/contracts/136/1",
+    "frozen/contracts/136/2",
+    "frozen/contracts/138/1",
+    "frozen/contracts/139/1",
+    "frozen/contracts/139/2",
+    "frozen/contracts/139/3",
+    "frozen/contracts/140/1",
+    "frozen/contracts/140/2",
+    "frozen/contracts/140/3",
+    "frozen/contracts/140/4",
+    "frozen/contracts/140/5",
+    "frozen/contracts/140/6",
+    "frozen/contracts/140/7",
+    "frozen/contracts/140/8",
+    "frozen/contracts/141/1",
+    "frozen/contracts/141/2",
+    "frozen/contracts/141/3",
+    "frozen/contracts/142/1",
+    "frozen/contracts/142/2",
+    "frozen/contracts/142/3",
+    "frozen/contracts/142/4",
+    "frozen/contracts/143/1",
+    "frozen/contracts/143/2",
+    "frozen/contracts/143/3",
+    "frozen/contracts/143/4",
+    "frozen/contracts/143/5",
+    "frozen/contracts/143/6",
+    "frozen/contracts/145/1",
+    "frozen/contracts/145/2",
+    "frozen/contracts/145/3",
+    "frozen/contracts/145/4",
+    "frozen/contracts/146/1",
+    "frozen/contracts/147/1",
+    "frozen/contracts/147/2",
+    "frozen/contracts/147/3",
+    "frozen/contracts/147/4",
+    "frozen/contracts/147/5",
+    "frozen/contracts/147/6",
+    "frozen/contracts/148/1",
+    "frozen/contracts/148/2",
+    "frozen/contracts/148/3",
+    "frozen/contracts/148/5",
+    "frozen/contracts/149/1",
+    "frozen/contracts/149/2",
+    "frozen/contracts/151/1",
+    "frozen/contracts/153/1",
+    "frozen/contracts/154/1",
+    "frozen/contracts/154/2",
+    "frozen/contracts/157/1",
+    "frozen/contracts/158/1",
+    "frozen/contracts/158/2",
+    "frozen/contracts/158/3",
+    "frozen/contracts/158/4",
+    "frozen/contracts/159/1",
+    "frozen/contracts/159/2",
+    "frozen/contracts/161/1",
+    "frozen/contracts/162/1",
+    "frozen/contracts/162/2",
+    "frozen/contracts/162/3",
+    "frozen/contracts/163/1",
+    "frozen/contracts/166/1",
+    "frozen/contracts/166/2",
+    "frozen/contracts/167/1",
+    "frozen/contracts/167/2",
+    "frozen/contracts/168/1",
+    "frozen/contracts/169/1",
+    "frozen/contracts/170/1",
+    "frozen/contracts/171/1",
+    "frozen/contracts/171/2",
+    "frozen/contracts/171/3",
+    "frozen/contracts/172/1",
+    "frozen/contracts/172/2",
+    "frozen/contracts/173/1",
+    "frozen/contracts/174/1",
+    "frozen/contracts/175/1",
+    "frozen/contracts/175/2",
+    "frozen/contracts/175/3",
+    "frozen/contracts/177/1",
+    "frozen/contracts/178/1",
+    "frozen/contracts/180/1",
+    "frozen/contracts/181/1",
+    "frozen/contracts/182/1",
+    "frozen/contracts/182/2",
+    "frozen/contracts/184/1",
+    "frozen/contracts/185/1",
+    "frozen/contracts/186/1",
+    "frozen/contracts/186/2",
+    "frozen/contracts/186/3",
+    "frozen/contracts/187/1",
+    "frozen/contracts/187/2",
+    "frozen/contracts/187/3",
+    "frozen/contracts/187/4",
+    "frozen/contracts/188/1",
+    "frozen/contracts/188/2",
+    "frozen/contracts/189/1",
+    "frozen/contracts/190/1",
+    "frozen/contracts/191/1",
+    "frozen/contracts/192/1",
+    "frozen/contracts/193/1",
+    "frozen/contracts/193/2",
+    "frozen/contracts/193/3",
+    "frozen/contracts/195/1",
+    "frozen/contracts/196/1",
+    "frozen/contracts/197/1",
+    "frozen/contracts/197/2",
+    "frozen/contracts/197/3",
+    "frozen/contracts/197/4",
+    "frozen/contracts/198/1",
+    "frozen/contracts/198/2",
+    "frozen/contracts/199/1",
+    "frozen/contracts/200/1",
+    "frozen/contracts/201/1",
+    "frozen/contracts/201/2",
+    "frozen/contracts/203/1",
+    "frozen/contracts/204/1",
+    "frozen/contracts/205/1",
+    "frozen/contracts/206/1",
+    "frozen/contracts/207/1",
+    "frozen/contracts/208/1",
+    "frozen/contracts/209/1",
+    "frozen/contracts/210/1",
+    "frozen/contracts/211/1",
+    "frozen/contracts/212/1",
+    "frozen/contracts/215/1",
+    "frozen/contracts/215/2",
+    "frozen/contracts/217/1",
+    "frozen/contracts/217/2",
+    "frozen/contracts/218/1",
+    "frozen/contracts/219/1",
+    "frozen/contracts/221/1",
+    "frozen/contracts/222/1",
+    "frozen/contracts/223/1",
+    "frozen/contracts/224/1",
+    "frozen/contracts/224/2",
+    "frozen/contracts/224/3",
+    "frozen/contracts/224/4",
+    "frozen/contracts/226/1",
+    "frozen/contracts/226/2",
+    "frozen/contracts/227/1",
+    "frozen/contracts/227/2",
+    "frozen/contracts/228/1",
+    "frozen/contracts/228/2",
+    "frozen/contracts/229/1",
+    "frozen/contracts/229/2",
+    "frozen/contracts/229/3",
+    "frozen/contracts/231/1",
+    "frozen/contracts/231/2",
+    "frozen/contracts/231/3",
+    "frozen/contracts/232/1",
+    "frozen/contracts/233/1",
+    "frozen/contracts/234/1",
+    "frozen/contracts/234/2",
+    "frozen/contracts/235/1",
+    "frozen/contracts/235/2",
+    "frozen/contracts/236/1",
+    "frozen/contracts/237/1",
+    "frozen/contracts/238/1",
+    "frozen/contracts/239/1",
+    "frozen/contracts/241/1",
+    "frozen/contracts/242/1",
+    "frozen/contracts/243/1",
+    "frozen/contracts/244/1",
+    "frozen/contracts/244/2",
+    "frozen/contracts/245/1",
+    "frozen/contracts/245/2",
+    "frozen/contracts/246/1",
+    "frozen/contracts/246/2",
+    "frozen/contracts/247/1",
+    "frozen/contracts/247/2",
+    "frozen/contracts/247/3",
+    "frozen/contracts/248/1",
+    "frozen/contracts/248/2",
+    "frozen/contracts/249/1",
+    "frozen/contracts/250/1",
+    "frozen/contracts/251/1",
+    "frozen/contracts/252/1",
+    "frozen/contracts/254/1",
+    "frozen/contracts/254/2",
+    "frozen/contracts/254/3",
+    "frozen/contracts/254/4",
+    "frozen/contracts/255/1",
+    "frozen/contracts/256/1",
+    "frozen/contracts/257/1",
+    "frozen/contracts/258/1",
+    "frozen/contracts/258/2",
+    "frozen/contracts/259/1",
+    "frozen/contracts/260/1",
+    "frozen/contracts/260/2",
+    "frozen/contracts/991/1",
+    "frozen/contracts/991/2",
+    "frozen/contracts/991/3",
+    "frozen/contracts/992/1",
+    "frozen/contracts/992/2",
+    "frozen/contracts/993/1",
+    "frozen/contracts/994/1",
+    "frozen/contracts/995/1",
+    "frozen/contracts/995/2",
+    "frozen/contracts/995/3",
+    "frozen/contracts/995/4",
+    "frozen/contracts/995/5",
+    "frozen/contracts/996/1",
+    "frozen/contracts/996/2",
+    "frozen/contracts/997/1",
+    "frozen/contracts/998/1",
+    "frozen/contracts/999/1",
+    "frozen/contracts/999/2"
+  ],
+  "records": [
+    {
+      "tag": "frozen/contracts/002/7",
+      "commit": "060b1942443f16b492a8fb62c1b996169224b03a",
+      "path": "contracts/002-approval-mode-steward.md",
+      "sha256": "abcb1d74f037c72b220e949aaba81e2f8351ba491884bea1ce7e6fcbb15e6adf",
+      "zones": [
+        "ЗОНА architect: AGENTS.md roles/arbiter.md scripts/roles.ts plans/006-approval-mode-and-steward.md contracts/002-approval-mode-steward.md NABLIUDENIA.md .omp/agents/ HANDOFF.md scripts/check_zones.sh fixtures/check_zones/ roles/architect.md roles/implementer.md plans/008-skills-metta-adaptacija.md",
+        "ЗОНА implementer: .omp/config.yml workshop scripts/check_decisions.sh fixtures/check_decisions/ decisions/ roles/steward.md .omp/agents/ package.json config/ .github/workflows/ci.yml scripts/check_approval.sh fixtures/check_approval/ scripts/overlay.sh"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/003/6",
+      "commit": "23946e6e6585bac8e8e64be97c3257a9ea09a946",
+      "path": "contracts/003-skills-metta-adaptacija.md",
+      "sha256": "e9d8fb3b43e1059c8dd796221abfc4384d597a23ba1d63be280b70b143869de6",
+      "zones": [
+        "ЗОНА architect: contracts/003-skills-metta-adaptacija.md plans/008-skills-metta-adaptacija.md NABLIUDENIA.md HANDOFF.md fixtures/check_skills/ fixtures/check_zones/ fixtures/gen-harness/ decisions/ roles/architect.md roles/implementer.md scripts/check_skills.sh scripts/check_zones.sh scripts/gen-harness.ts .omp/agents/",
+        "ЗОНА implementer: skills/ .agents/skills/ package.json .github/workflows/ci.yml scripts/overlay.sh config/ .omp/agents/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/005/2",
+      "commit": "ebab21d7c368a8844eb21fe8820b2d35ac6b51e7",
+      "path": "contracts/005-avtonomija-proksi.md",
+      "sha256": "4f73e24d9b1853ac3139484413cec7feef73a240bd6cd84913df14f6da128da1",
+      "zones": [
+        "ЗОНА architect: contracts/005-avtonomija-proksi.md scripts/proxy/ scripts/check_metering.sh fixtures/check_metering/ config/metering.json NABLIUDENIA.md HANDOFF.md roles/ .omp/config.yml .omp/agents/ .gitignore"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/008/2",
+      "commit": "d1dedc8adb62383908e5d9e606aed6df08c3d519",
+      "path": "contracts/008-deshevye-sudejskie-krugi.md",
+      "sha256": "2ed246a9882f564c40d7f90dd8e4d2dee94b5cae69b8e18ab604f7b649383287",
+      "zones": [
+        "ЗОНА architect: fixtures/check_check_contract_ready/ scripts/check_check_contract_ready.sh fixtures/check_judge_gate/ scripts/check_judge_gate.sh roles/ NABLIUDENIA.md HANDOFF.md contracts/008-deshevye-sudejskie-krugi.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/010/2",
+      "commit": "abec38c5d07017d42096e5017ccba50898d72cde",
+      "path": "contracts/010-topologija-orkestrator-arhitektor.md",
+      "sha256": "341b2c2831f0ab0b0cceed5db7761f41db049788b106b809cfb9733f6b653666",
+      "zones": [
+        "ЗОНА architect: roles/orchestrator.md roles/architect.md scripts/roles.ts workshop .omp/config.yml .omp/agents/ AGENTS.md contracts/010-topologija-orkestrator-arhitektor.md NABLIUDENIA.md HANDOFF.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/011/3",
+      "commit": "aea7c052407001a1a764505a0ffd018d8da6b776",
+      "path": "contracts/011-prijomka-sudi-i-gigiiena-rannera.md",
+      "sha256": "097b4c03dba8bb6f4da331e7cb2326a615b59c60926864a35c48452fba9d02e6",
+      "zones": [
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/ .omp/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/012/3",
+      "commit": "eb520eb2a5e8f08c132dd84dd7c9ea20c324f413",
+      "path": "contracts/012-izoljacija-progonov.md",
+      "sha256": "1756c5754ee9dd3bd98c2b7c0416f942640aba686863aa46d4d37091e5425cd3",
+      "zones": [
+        "ЗОНА implementer: scripts/verify_antiplacebo.sh roles/orchestrator.md roles/architect.md .omp/config.yml"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/015/2",
+      "commit": "8b9def6f51270743f18c54828b26c8fdcfe8700c",
+      "path": "contracts/015-jadro-avtonomnosti-nabljudenij.md",
+      "sha256": "cb442e6995d12e27750d935dc8a0128291e21b0275ffe6425993fc255661408c",
+      "zones": [
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/018/1",
+      "commit": "67c613c25ae0fda93c02d384cc47c227b48b797a",
+      "path": "contracts/018-vetka-na-agenta.md",
+      "sha256": "1fbd3b536c2a68e6ebc85ca4e4378351dacccd969d579c525d47342b3ff4c365",
+      "zones": [],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/026/4",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/026-zhnec-tmp.md",
+      "sha256": "78554b5e65486fd67940da2d813e8f2be04903952181072419ca54d571177d94",
+      "zones": [
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/orchestrator.md (Б5: проводка"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/027/3",
+      "commit": "06792d37899e82994815569d7ac0d6ff07438a24",
+      "path": "contracts/027-doc-priemka.md",
+      "sha256": "4dc6eff0f906cfd22eee2ea068aa8a91283bcdfba83e9e338b5b581628be877a",
+      "zones": [
+        "ЗОНА orchestrator: AGENTS.md roles/orchestrator.md HANDOFF.md NABLIUDENIA.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/028/3",
+      "commit": "eaf1a2f5ebbf0c1d4362f1d01f674e688b1f8262",
+      "path": "contracts/028-home-sessii-vne-dereva.md",
+      "sha256": "8a6e263c25a91b2834056aed023712286182f6a4d7714dfe856ae0b911abe130",
+      "zones": [
+        "ЗОНА orchestrator: AGENTS.md roles/orchestrator.md HANDOFF.md NABLIUDENIA.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/029/2",
+      "commit": "e1a39716e97efcd88e9fc1c662878e1056e98154",
+      "path": "contracts/029-auto-konsultant-forkov.md",
+      "sha256": "b0e04faf2fd23cb2cd1949660a097e98077930bb5c0105cf0284ed855b491b81",
+      "zones": [
+        "ЗОНА orchestrator: roles/orchestrator.md HANDOFF.md NABLIUDENIA.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/031/4",
+      "commit": "dc550fdaaeb1bfa9733a90a9da97f2f75948f0ed",
+      "path": "contracts/031-strazh-semejstvo-mint-i-bazlajn.md",
+      "sha256": "eee38e2fb2c9e3b3f2761cc03ec5fcfd5ca9f243cd168975797311d597ac335a",
+      "zones": [
+        "ЗОНА orchestrator: roles/orchestrator.md HANDOFF.md NABLIUDENIA.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/037/3",
+      "commit": "cef6e551bcfbee5afabdfff6e7b37d4e5947d05e",
+      "path": "contracts/037-samodostatochnyj-cwd-i-priemnik-task.md",
+      "sha256": "9c88bc41d7614b7cfe98d084d8285b281dabf7de966d2056b6a081d19ffa413b",
+      "zones": [
+        "ЗОНА architect: contracts/037-samodostatochnyj-cwd-i-priemnik-task.md fixtures/self_contained_cwd/red_self_contained_cwd.sh fixtures/accept_task_commit/red_accept_task_commit.sh roles/architect.md roles/orchestrator.md NABLIUDENIA_ARCHITECT.md",
+        "ЗОНА implementer: scripts/accept_task_commit.sh scripts/privjazka_sdachi.sh roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/038/2",
+      "commit": "7aa36bf1c2cee4b1f55c1242690984dd01b9b7c3",
+      "path": "contracts/038-provodka-done-gejt.md",
+      "sha256": "c489a2a39f0ef86c7a4f8f440ecfde66481ef18c24e6a071226464529d54b19c",
+      "zones": [
+        "ЗОНА orchestrator: roles/architect.md roles/orchestrator.md roles/reviewer.md HANDOFF.md NABLIUDENIA.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/050/1",
+      "commit": "2239a770b1b361ae2902c1888ed3834af6fca3be",
+      "path": "contracts/050-faza-b-slozhnost-narezka-ac-reslop.md",
+      "sha256": "e60d6ce3b3c1b7670d616d72d041c881e0d8ed20df375aa2e122c5f0b4cde0fb",
+      "zones": [
+        "ЗОНА architect: contracts/050-faza-b-slozhnost-narezka-ac-reslop.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/054/1",
+      "commit": "b78d81d5e560738b772f00b777d1058d44435b9e",
+      "path": "contracts/054-profil-dva-sloja-launcher-proekta.md",
+      "sha256": "f14a7049245721616652a9feb45ee38365a147ebeaf58f5fab22030452a62ad4",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh scripts/gen-harness.ts fixtures/workshop_project/ fixtures/_krasnye_054.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/055/1",
+      "commit": "563db171aa8609bc6f4e9aa825de08c398d840eb",
+      "path": "contracts/055-izoljacija-sostojanija-po-projectid.md",
+      "sha256": "6b0152177f838dc1efa36f5776f3ddb28bf38f0469b22f97287169d1ec9e733c",
+      "zones": [
+        "ЗОНА implementer: workshop scripts/profile_resolver.sh fixtures/workshop_project/ fixtures/_krasnye_055.sh fixtures/parsing_hygiene_battery/profiles/profile_resolver.sh"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/061/1",
+      "commit": "96b95041f3bc0ec90101118c662728e84842cb7a",
+      "path": "contracts/061-uchetnyj-marshrut.md",
+      "sha256": "b7a45555676324cd69893a4239469b59c9417da8243e21442404d3d484e31286",
+      "zones": [
+        "ЗОНА orchestrator: NABLIUDENIA.md HANDOFF.md roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/068/1",
+      "commit": "cc4904ccf22fecd62e23d4f1827977fdf0fd0e84",
+      "path": "contracts/068-porjadok-pachki-i-mint-stroka.md",
+      "sha256": "058d57a03eec3b44d36a16fbc4a19fc265089c9043a60c7af157548e19b566f5",
+      "zones": [
+        "ЗОНА architect: contracts/068-porjadok-pachki-i-mint-stroka.md scripts/mint_line.sh scripts/accept_task_commit.sh fixtures/mint_line/ fixtures/accept_task_commit/red_porjadok_diapazona_068.sh roles/orchestrator.md .omp/agents/orchestrator.md NABLIUDENIA_ARCHITECT.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/069/1",
+      "commit": "3626145fd56f96b9531f3a40d90462dc9dca1b9c",
+      "path": "contracts/069-pr-marshrut-minimalnyj.md",
+      "sha256": "3930b6c836917a945734c74bb05a90268cf674205c16b6b271a206c7a7228d39",
+      "zones": [
+        "ЗОНА architect: contracts/069-pr-marshrut-minimalnyj.md roles/orchestrator.md .omp/agents/orchestrator.md fixtures/land_agent/red_knopka_github_069.sh NABLIUDENIA_ARCHITECT.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/072/1",
+      "commit": "bdb9893e13b7821c8750627141f60bed4c63ebc3",
+      "path": "contracts/072-dver-perezapuska-sessii.md",
+      "sha256": "d0f44eb73a11007e1a25c160284b359ae1e22088639e3c2235503eee751fe650",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/pre_critic.sh scripts/gc_agent_branches.sh fixtures/orch_restart/ fixtures/pre_critic/ roles/orchestrator.md package.json .github/workflows/ci.yml"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/074/2",
+      "commit": "67f965fde0d47c50809424cfd53c954f3d15bb8c",
+      "path": "contracts/074-server-obvjazka-edinyy-istochnik.md",
+      "sha256": "1d1c99e30c95241f90412e9135f6b48876d1d0faf3f918400758923e95246c6f",
+      "zones": [
+        "ЗОНА implementer: ops/server/install.sh ops/server/README.md ops/server/user/orch-loop ops/server/root/ roles/orchestrator.md HANDOFF.md AGENTS.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/080/4",
+      "commit": "2d6deb6c9fd987c28cc4804dee13b2bba0ade265",
+      "path": "contracts/080-dver-bugfiks-perezapuska.md",
+      "sha256": "bf643e4a045630c4f326f69c4cc3e7cefbbd8672ab9c473dca0f2eeaaa59a392",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/lib_session.sh scripts/check_staged.sh ops/server/root/orch-peak scripts/check_hooks.sh"
+      ],
+      "intersections": [
+        {
+          "line": 713,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 072 implementer-зона (landed): дельта — только identity-нога (а) + нога живых субагентов (б) + шов `ORCH_SESS_DIR`; остальные ноги (а)/(б)/(в)/(г)/(д) гейта 072, fail-closed rc 2, коды возврата — без изменений; след сессии (инв. 11 072) — без изменений; (в2) committer-дата > следа — переход к инварианту 2 настоящего контракта (identity из env/--as, не file-config); замороженная батарея 072 зелёна"
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/088/1",
+      "commit": "79f0756f981870abb9d554dc839145182b2b7de9",
+      "path": "contracts/088-v-polete-nichego-dver-i-ukazatel-handoff.md",
+      "sha256": "ec7a752e171fa7bdcbf16d6245ee59614b685ec690ee4561146f704b5f384647",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_restart.sh scripts/check_staged.sh"
+      ],
+      "intersections": [
+        {
+          "line": 204,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 072 done, файл в union исторически; 088 меняет только подключение lib_session.sh и вызов current_session_dir ноги (1), ноги (0), (а)–(д) не трогает"
+        },
+        {
+          "line": 205,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 080 done, файл в union исторически; 088 меняет только подключение lib_session.sh и вызов current_session_dir ноги (1), ноги (0), (а)–(д) не трогает"
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/094/2",
+      "commit": "e29e426050b67308e6a874dcf33cff23ad468ee6",
+      "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md",
+      "sha256": "f72c9e31ebe2eeee72e23c22aa57842d78c8cd8c63b0b2c69bc7c032696d59b6",
+      "zones": [
+        "ЗОНА implementer: scripts/accept_publish.sh registry/candidates.tsv scripts/judge_gate.sh scripts/pre_critic.sh scripts/gitw_preflight_071.sh scripts/check_ci_gate.sh scripts/ci_klass.sh scripts/done_contract.sh scripts/check_consumers.sh scripts/consumers.d/ registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md scripts/land_agent.sh scripts/land_project.sh scripts/profile_resolver.sh"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/095/1",
+      "commit": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8",
+      "path": "contracts/095-profil-i-vhod-agenta-contextpack.md",
+      "sha256": "05646f5e3102c1ff2dd499314cfb7cbc9b3731560da58b4b27c60194f15f297c",
+      "zones": [
+        "ЗОНА implementer: scripts/make_task.sh scripts/profile_resolver.sh scripts/spawn_agent.sh scripts/pre_critic.sh scripts/check_skills.sh scripts/models_actual.sh harness.project.json registry/harness-project.json registry/lessons-harness.tsv registry/ci-steps.tsv .github/workflows/ci.yml package.json roles/orchestrator.md fixtures/profile_resolver/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/099/1",
+      "commit": "430522cefa0350bae1ac610559a01ed0e7f17283",
+      "path": "contracts/099-zashchishchennyj-perehodnyj-marshrut-v-main.md",
+      "sha256": "903acbb7f3a947e32434b262dd60b5431ef2c38f2bddced5e4e2c57453a11bff",
+      "zones": [
+        "ЗОНА implementer: scripts/pr_dopusk.sh scripts/check_sud_model.sh config/transition_defects_099.tsv config/transition_producers_099.tsv scripts/land_agent.sh scripts/gitw_preflight_071.sh scripts/check_staged.sh scripts/check_no_leak.sh .github/workflows/ci.yml package.json roles/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/100/1",
+      "commit": "dfec709dff4ca711a1edf84acf3915c308168fc1",
+      "path": "contracts/100-doverennye-isklyucheniya-main-ci.md",
+      "sha256": "dca0895ad3405abff6c61b209a1dfb00026f798c49f3064659acce0379717a8d",
+      "zones": [
+        "ЗОНА orchestrator: roles/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/104/2",
+      "commit": "745d45f8941841964f69da375a73e9c867825d10",
+      "path": "contracts/104-uzkij-doverennyj-gejt-sudi.md",
+      "sha256": "c398bc95ad432b2961ab854998fb4ec948fee65e086651093d8aa1adb0873bc5",
+      "zones": [
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/check_sud_model.sh scripts/models_actual.sh scripts/judge_gate.sh roles/orchestrator.md fixtures/dokazatelstva_098/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/105/1",
+      "commit": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e",
+      "path": "contracts/105-lanuncher-politika-proekta.md",
+      "sha256": "833d940679112a82c208f5dadda55e89b67703c763c9f3256d72de3b58a7331e",
+      "zones": [
+        "ЗОНА architect: contracts/105-lanuncher-politika-proekta.md fixtures/workshop_project/ fixtures/_krasnye_105.sh NABLIUDENIA_ARCHITECT.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/124/2",
+      "commit": "df61cab2f3a321738b9c89a40cd78958aaf90e4b",
+      "path": "contracts/124-push-produkta.md",
+      "sha256": "97c2af4d23d9b1ae95955a4ad8daa56a353b2bcd0329a5436e288cb695838ac8",
+      "zones": [
+        "ЗОНА implementer: .omp/agents/orchestrator.md",
+        "ЗОНА implementer: scripts/push_product.sh roles/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/166/2",
+      "commit": "8cd1a1cd6e12ee6a35c64f2d4b1ce38894c07aae",
+      "path": "contracts/166-snyatie-ogranichitelya-modelej.md",
+      "sha256": "a0c4ff2b459bcdf1481be428791948f50d3a47e8400692915ba13fbcd1aeceda",
+      "zones": [
+        "ЗОНА implementer: .omp/agents/ .omp/config.yml",
+        "ЗОНА implementer: roles/critic.md roles/critic-sol.md roles/reviewer.md roles/adversary.md roles/arbiter.md roles/orchestrator.md roles/consultant.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/167/2",
+      "commit": "587b04f787339a52a51ccba31844812f853dd7b7",
+      "path": "contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md",
+      "sha256": "9de883d00a52ecff34752de8756b25a8bae6223d2343e728f88fd9f66885c5c1",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh .githooks/pre-push roles/orchestrator.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/probe.py"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/169/1",
+      "commit": "5d48155f2623b6f6cdc7b112fe42510c54f96b71",
+      "path": "contracts/169-model-trace-put-i-project-brief.md",
+      "sha256": "89617edb08e6feee2a8c4eeaf30da88c7e326a396e36686e44923a302ee04ed7",
+      "zones": [
+        "ЗОНА implementer: scripts/make_task.sh roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/171/3",
+      "commit": "56ddb28efb06e92f9f1ec77ecfef378d1de0580f",
+      "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md",
+      "sha256": "d632c50f98426846ef8717385f48c4ff2f24e33c0b939f9cf6c08298a35b2b51",
+      "zones": [
+        "ЗОНА implementer: scripts/lib_klass_nahodki.py scripts/pre_critic.sh scripts/pre_judge.sh scripts/zamok_predmeta.sh scripts/profile_resolver.sh ops/server/user/orch-tablo registry/harness-project.json roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/172/2",
+      "commit": "26a78d5f0c0b0f7a0c0c7544d623657c0df3dae0",
+      "path": "contracts/172-predverie-sudejskoj-provodki.md",
+      "sha256": "d59d4a4397cded9320732ed041615bde1977756556224b5c4bd4bd846ec7aff9",
+      "zones": [
+        "ЗОНА implementer: scripts/pre_judge.sh roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/182/2",
+      "commit": "d7b18b463e77c5bb8c09ef31e4b613cc56b652ce",
+      "path": "contracts/182-plan-posle-perezapuska.md",
+      "sha256": "a2a788401a6c2f36be01e4ef77728d2ef2e3653652a939197bb1c80a63a11c54",
+      "zones": [
+        "ЗОНА implementer: scripts/orch_plan_slice.sh roles/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/186/3",
+      "commit": "8d47f490573557c24aa8a3a255c90f24285ecc0b",
+      "path": "contracts/186-hranitel-arhitektury.md",
+      "sha256": "c18b650fd237522a4e847f5872aa8c4754c7bef65330cfa4fa7391824394f6c8",
+      "zones": [
+        "ЗОНА implementer: roles/architecture-steward.md config/agent_models.json .omp/agents/architecture-steward.md .omp/config.yml scripts/findings_status.py scripts/architecture_review.py scripts/merge_architecture_pr.sh scripts/check_architecture_pin.sh ops/server/root/systemd/orch-architecture.timer ops/server/root/orch-peak ops/server/install.sh ops/server/README.md roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/188/2",
+      "commit": "857d7b11dd443303441cf06fd6f773b9594372a1",
+      "path": "contracts/188-roli-po-arhitekture.md",
+      "sha256": "68b5931d4491fd16da1918679ad450b234048f63cb08a4503b821101109d1ae7",
+      "zones": [
+        "ЗОНА implementer: roles/architect.md roles/critic.md roles/implementer.md roles/implementer-glm.md roles/adversary.md roles/reviewer.md roles/arbiter.md roles/orchestrator.md .omp/agents/architect.md .omp/agents/critic.md .omp/agents/implementer.md .omp/agents/implementer-glm.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/arbiter.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/192/1",
+      "commit": "2209698f861714e562afcbd793d2688de51d1861",
+      "path": "contracts/192-normy-roley-svyazki.md",
+      "sha256": "10cc5e25698c25cc06bc6c15d5650e53bfd587a09ae86d6270605340dcecb708",
+      "zones": [
+        "ЗОНА implementer: roles/critic.md roles/architect.md roles/orchestrator.md roles/arbiter.md roles/adversary.md roles/reviewer.md roles/critic-sol.md .omp/agents/critic.md .omp/agents/architect.md .omp/agents/orchestrator.md .omp/agents/arbiter.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/critic-sol.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/199/1",
+      "commit": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb",
+      "path": "contracts/199-sol-v-izolyacii.md",
+      "sha256": "f6541a1564a77cb7db6037890755b8610497479a9b4a1bdbc8f670cce5e29186",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/privjazka_sdachi.sh .omp/extensions/spawn-guard.ts scripts/spawn_agent.sh roles/orchestrator.md ops/server/README.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/215/2",
+      "commit": "7719e51c01837082dcf17d1681abb78de18b1c2a",
+      "path": "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md",
+      "sha256": "e3016c78d7e9f646e97282fced2a3839a3b368cc0e905f74fee82526b5e295ca",
+      "zones": [
+        "ЗОНА orchestrator: roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/222/1",
+      "commit": "244370cb4fd21c849bbf0396561b83cb931e73c4",
+      "path": "contracts/222-sudja-ljubaja-model.md",
+      "sha256": "b4633b01b3653c015d58fce19d2737ff2d9ce19db5bc0012563108673bc59b7b",
+      "zones": [
+        "ЗОНА implementer: scripts/check_sud_model.sh scripts/judge_gate.sh scripts/roles.ts scripts/check_fork_route.sh fixtures/zashchita_main_104/ fixtures/workshop_project/sud_model_173/ fixtures/workshop_project/modeli_tolko_v_reestre_198/ fixtures/check_fork_route/ roles/critic.md roles/critic-sol.md roles/arbiter.md roles/consultant.md roles/orchestrator.md .omp/agents/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/229/3",
+      "commit": "cf7ed42d118ba4eec7d6edce620faf7c1e15ed7b",
+      "path": "contracts/229-g1-g9-judges-policy.md",
+      "sha256": "25bdc28204d42c0f1b042e96ec20a67e684b724e3ea82c44758ad4f2a6646034",
+      "zones": [
+        "ЗОНА implementer: scripts/zamok_predmeta.sh scripts/pre_judge.sh scripts/make_task.sh scripts/freeze_contract.sh scripts/profile_resolver.sh scripts/judges_policy.py config/judges-policy.json harness.project.json roles/critic.md roles/adversary.md roles/reviewer.md roles/architect.md roles/orchestrator.md .omp/agents/critic.md .omp/agents/adversary.md .omp/agents/reviewer.md .omp/agents/architect.md .omp/agents/orchestrator.md fixtures/workshop_project/odin_agent_140/ fixtures/parsing_hygiene_battery/profiles/zamok_predmeta.sh"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/234/2",
+      "commit": "75c9538a29ddd23e68e765f60cf90196e223bba6",
+      "path": "contracts/234-vynos-zashityh-znachenij.md",
+      "sha256": "55a36431321da2edadc1f8c52ec7abef3d34d74eb4f3d9e361602998b5e84a22",
+      "zones": [
+        "ЗОНА implementer: .omp/extensions/spawn-guard.ts scripts/profile_resolver.sh harness.project.json ops/server/user/orch-tablo config/subject-groups.json scripts/zamok_predmeta.sh scripts/lib_agent_state.sh scripts/spawn_agent.sh scripts/make_task.sh scripts/orch_restart.sh ops/server/user/orch-loop ops/server/root/orch-peak ops/server/README.md fixtures/workshop_project/proektnaja_raskladka_161/ fixtures/fix_090_orch_peak_home/ fixtures/ops_server/orch_loop_997/ fixtures/ops_server/red_cikl_perezapuska_085.sh fixtures/dver_bugfiks_080/ fixtures/ops_granica/ fixtures/ops_server/red_server_obvjazka_074.sh fixtures/workshop_project/odin_agent_140/process_ekrany_140.py fixtures/dver_pered_kritikom/predverie_172/red_predverie_172.py fixtures/workshop_project/pre_judge_leak_185/probe.py"
+      ],
+      "intersections": [
+        {
+          "line": 176,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 072 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость"
+        },
+        {
+          "line": 177,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 080 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость"
+        },
+        {
+          "line": 178,
+          "text": "ПЕРЕСЕЧЕНИЕ implementer: scripts/orch_restart.sh — 088 только перенос источника данных 234; неизменные обязательства сохраняются, конфликтующие перечислены в разделе Совместимость"
+        }
+      ]
+    },
+    {
+      "tag": "frozen/contracts/237/1",
+      "commit": "273e418bf94db5cb02c653696316b0fa224e9c4d",
+      "path": "contracts/237-krasnyj-main.md",
+      "sha256": "7a4199173beb1d52ee5ad943be7b92c55b3fb84cd3d432afb450e921507c8236",
+      "zones": [
+        "ЗОНА implementer: roles/orchestrator.md roles/architect.md roles/critic.md .omp/agents/orchestrator.md .omp/agents/architect.md .omp/agents/critic.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/244/2",
+      "commit": "e579e0b0c95861dc282ed3cd269c89907f2392ec",
+      "path": "contracts/244-shm1-model-ne-zapiraet-start.md",
+      "sha256": "f80f6f73cd3145b7ae38ee847654b01b17d5e06929a0e2eaa82cd5e3a03100b5",
+      "zones": [
+        "ЗОНА implementer: scripts/connect_project.sh scripts/check_project_session.sh workshop roles/orchestrator.md .omp/agents/orchestrator.md ops/server/user/orch-loop ops/server/README.md fixtures/workshop_project/sessii_125/ fixtures/workshop_project/sessii_136/ fixtures/ops_server/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/246/2",
+      "commit": "c285c84e8531f38b809347bd8f9830d856ddda4d",
+      "path": "contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md",
+      "sha256": "9ade3582e50d95fbe9f00de70415d5e9043a1b1f67a7058d53a27523669d9920",
+      "zones": [
+        "ЗОНА implementer: scripts/judges_policy.py scripts/judges_repair.py scripts/zamok_predmeta.sh scripts/freeze_contract.sh config/judges-policy.json config/judges-repair.schema.json roles/critic.md roles/orchestrator.md roles/reviewer.md roles/adversary.md roles/arbiter.md roles/architect.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/252/1",
+      "commit": "f7656c2508585716926bc74643da46354d4f0faa",
+      "path": "contracts/252-architecture-actors.md",
+      "sha256": "1edf5c56b7a8b082dcdf58434eab180c0e4f420c50bae841c8412db8933f9c34",
+      "zones": [
+        "ЗОНА implementer: scripts/merge_architecture_pr.sh fixtures/workshop_project/architecture_steward_186/door_probe.py roles/orchestrator.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/258/2",
+      "commit": "8cd44634649a737857716f31c76e40b46aa334e7",
+      "path": "contracts/258-fast-track.md",
+      "sha256": "8b2ac025d857ad1d20df918a72ef8a7e25a9f87ff89eea90ae18d3a6d16ac99a",
+      "zones": [
+        "ЗОНА orchestrator: AGENTS.md roles/orchestrator.md roles/reviewer.md registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/993/1",
+      "commit": "950dd973efb443ba56a329909cecc0671abff3ac",
+      "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
+      "sha256": "8ee21f53e059cc1cefedd6fdafd147870ba0c37746d858572e3dca80b00866b6",
+      "zones": [
+        "ЗОНА implementer: tests/validate_contract_v3_9.py contracts/ tools/generate_derived.py evidence/contracts/ README_RU.md VALIDATION.json FILES.sha256 VERSION_MANIFEST.json tools/validate_alignment_11782_31422.py tools/validate_invitation_target_31421.py data/client-field-decisions-v3_10.json tests/acceptance-ux1175.json server/mock-5_8.json server/src/mock-5_8.ts server/test/mock-5_8.test.ts Complior_Backend_Architecture_v3_14_RU.md tools/verify_handoff.py contracts/backend-5_8_3-alignment.json evidence/contracts/993/"
+      ],
+      "intersections": []
+    },
+    {
+      "tag": "frozen/contracts/998/1",
+      "commit": "c609c2ef5bc46497973402d49b0fbe0f959c802a",
+      "path": "contracts/998-pravila-modelei.md",
+      "sha256": "6dc0a7eb7afbd7c869afb0fe46033a11b511dbb9dad944e295d9273c6a1e34df",
+      "zones": [
+        "ЗОНА implementer: roles/implementer-glm.md config/agent_models.json scripts/roles.ts scripts/gen-harness.ts roles/orchestrator.md roles/consultant.md decisions/002-raskladka-modelei-dorogoe-tochechno.md decisions/005-kritik-na-top-chuzogo-semeistva.md AGENTS.md registry/ci-steps.tsv .omp/config.yml .omp/agents/implementer-glm.md .omp/agents/consultant.md .omp/agents/orchestrator.md"
+      ],
+      "intersections": []
+    }
+  ],
+  "sourceCommit": "f4a59a861e8f0d40666475d27531f053fc967cae"
+}
