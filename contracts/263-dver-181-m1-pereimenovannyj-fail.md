@@ -13,20 +13,20 @@
 
 ## Существующее
 
-- Поиск выполнен в contracts/, scripts/, fixtures/, registry/plan.tsv и локальных/origin wip refs. PR #1829 owner/plan-263-264 MERGED, строка 263 плана с источником 6c633e3c9 уже в дереве. tmp/263-stub — только ранняя затравка d2a0e44cc; рабочая ветка при старте равна BASE. PR #263 — старый чужой поезд; #1789 — 255 про done, не этот индекс. HANDOFF старее дерева, его main не принимается за фактический.
-- scripts/lib_karta_sdachi.sh:karta_index — единственное место решения. На BASE строки 360–364 извлекают первые строки, неравенство сразу даёт «неоднозначный вызов N», ещё до проверки OBJECT и ancestry (:365–381). Поэтому FAIL→accept по тому же пути и rename с изменением решения одинаково отвергаются. Исторические имена уже собираются --raw --full-history -m --no-renames; introducing commit и %an уже есть. Дорабатывается этот индекс, не CLI и не новый реестр.
-- check_verdict_karta.sh вызывает karta_proverit; check_sdacha.sh вызывает его и karta_poslednij_fail. Ссылка в карте принуждает индекс; лист также проверяет последний FAIL без ссылок. Сохраняются обе настоящие публичные двери, их rc/полные stdout/stderr и HEAD-only. registry/karta-exceptions.json меняет только карту точного blob, не первую строку/OBJECT и не неоднозначность.
-- Frozen 181/1 М1 сейчас допускает лишь две редакции с побайтно равной первой строкой, %an, единственным равным OBJECT и строгим потомством. М2 выбирает поздний источник ссылок и FAIL, исчезнувшие ранние блоки долга не создают. М3/204 И5 сохраняют два обхода истории; 193 И5/И7 — полные карты/последний FAIL; 232 — установочные исключения по исходному blob; 239 — кеш по HEAD/истории/составу; найденный census владелец 249/1 — только пропуск недекодируемого исторического blob с предупреждением и без амнистии текущего. Ни эти обязанности, ни done 224/231, ни consumers 195 этим срезом не меняются.
-- Живые git show frozen/contracts/N/vmax^{commit}:contracts/… для всех владельцев объявленных путей выполняет существующий census 235, переиспользованный context.py. context.json хранит точные refs/commits/sha256/ЗОНА/обязательства; intersections.txt — канон строк ниже. Включены 181/193/204/232/239/249 и все владельцы CI. Н-71: не угадываем владельцев по памяти. Forward-проверка новой 263 настоящим verify из census 235 проводится в одноразовом SSH-клоне с настоящими тегами, не в основном .git. Полный live census там уже красен до 263: NEW_INTERSECTION_MISSING frozen/contracts/261/1 registry/ci-steps.tsv; после 263 причина та же. Scoped 263 зелена, общий дефект 261 остаётся за orchestrator, не маскируется общей зеленью.
-- Семья remont_dverej_181 — прецедент настоящего DAG, карт 17/17 и оракула неизменности; семьи 261/262 — интерфейса раннера/листа/evidence. Новая семья не меняет старые fixtures. Старое отрицательное ожидание map-other-first семьи 181 получает явно разрешённую смену: теперь конформный FAIL→accept того же пути принимается; её старая frozen-батарея не переписывается и не объявляется полным регрессом 263. Остальные запреты и равные первые строки сохраняются.
+- scripts/lib_karta_sdachi.sh:karta_index — единственное место решения. BASE=781fd8febc772e3565e47684d73870bf66bf0560. Неравенство первых строк сейчас даёт «неоднозначный вызов N» до OBJECT/ancestry. Исторические имена, introducing-коммиты и %an уже собираются первым из двух обходов; дорабатывается этот индекс, не CLI/реестр.
+- check_verdict_karta.sh использует karta_proverit; check_sdacha.sh также karta_poslednij_fail. Карта принуждается ссылкой, долг — листом. registry/karta-exceptions.json не меняет первую строку/OBJECT/неоднозначность.
+- Frozen 181/1 М1 требует равные первые строки; разрешённая R-1198 дельта — только точная пара FAIL/accept одного файла либо Git-rename. М2 (поздние ссылки/FAIL), М3/204 И5 (два обхода), 193 И5/И7 (карты/долг), 232 (исходный blob), 239 (HEAD-кеш), 249 (недекодируемый исторический blob), done 224/231 и consumers 195 сохраняются.
+- Семья remont_dverej_181 уже строит настоящие DAG/карты/полный CLI-оракул. Её map-other-first содержит FAIL→accept по тому же пути, одному %an/OBJECT и строгому потомку: это разрешённая новая семантика, не дефект reference.repair. Crit263c на 8da5d210f доказал несовместимость прежнего ожидания с честной моделью. Существующий CI запускает полную семью 181, поэтому исключение этого шага из регресса недопустимо.
+- Маршрут миграции: architect 263 меняет только вход map-other-first на подлинную не-пару FAIL→reject, сохраняя прежний rc1 и полный вывод отказа. Допустимая FAIL→accept остаётся положительным требованием новой семьи, прочие запреты 181 не меняются. Текст frozen 181, его модель, каталог и активная CI-команда неизменны. Это согласованная миграция разрешённой R-1198 семантики без снятия запрета иных первых строк; не новая owner-амнистия.
+- context.py переиспользует census 235: context.json несёт живые highest frozen refs/commits/sha256/ЗОНА/обязательства, intersections.txt — канон. Включаются все владельцы адресного старого probe.py, библиотеки и CI. Полный live census 235 уже отказывает на NEW_INTERSECTION_MISSING frozen/contracts/261/1 registry/ci-steps.tsv; чужой дефект остаётся за orchestrator, scoped-проверка 263 не выдаётся за общую зелень.
 
-Обещание: только доказанная авторская редакция решения снимает ложную коллизию. Наблюдение: rc, полные трубы обеих CLI, раскрытая карта через ссылки и долг дельты; HEAD/refs/index/файлы до/после неизменны. Происхождение — настоящий Git DAG и %an, а не даты/имена моделей или свободная проза. Frozen-изменение ровно одно: исключение к равенству первой строки М1; М2/М3 и остальные обязанности неизменны.
+Обещание: только доказанная авторская редакция решения снимает ложную коллизию. Наблюдение: rc, полные stdout/stderr обеих публичных дверей, раскрытые ссылки/долг и неизменность bytes/HEAD/refs/index; полная совместимая батарея 181 зелена на честной новой библиотеке. Происхождение — настоящий DAG/%an. Frozen-дельта ровно одна: исключение к равенству первой строки М1; остальные обязательства сохранены.
 
 ## Frontier и решение
 
-1. Адресное исключение по номеру/blob либо переименование чужих вердиктов: отвергнуто. Чинит только 274, не класс; требует обхода/переподписи исторического суда. Цена — повторная остановка на следующем файле; защита не становится общей.
-2. Снимать равенство первых строк для любых потомков: отвергнуто. Дёшево, но произвольное решение или отдельный файл можно выдать за редакцию. Остаток — настоящая подмена.
-3. Выбрано: сохранить старый М1 целиком и добавить только точную пару решений FAIL/accept в том же файле либо Git-распознаваемом rename, при всех прежних provenance/OBJECT/ancestry ограничениях. Цена — путь introducing-записи в существующем первом проходе и точечный diff двух коммитов лишь для смешанной пары разных путей. Новый обход истории/парсер карты не нужен. Низкая rename-схожесть остаётся отказом; способ предъявить ту же операцию — отдельный content-preserving rename перед редакцией, без изменения судебных байтов.
+1. Сохранить прежнюю батарею без изменения и исключить её активный CI-шаг из интеграции: отвергнуто. Измеренная цена — обязательный шаг 181 красен на честной модели (Crit263c); выключение шага снимает чужую защиту.
+2. Ограничить 263 так, чтобы старая FAIL→accept всё ещё отказывала: отвергнуто. Вход — тот же путь, %an/OBJECT и строгая ancestry; это прямо сохраняет боль R-1198 вместо ремонта. Замена только ожидания на rc0 также оставила бы старый запрет иных первых строк без его входа.
+3. Выбрано: адресно мигрировать старый отрицательный вход на не-пару, сохранив отказ, и предъявлять полную семью 181 на честной библиотеке новой семантики. Цена — один вход старого probe.py и явные пересечения его владельцев; исторические тексты и CI-команда не меняются. Сам индекс получает лишь точную пару FAIL/accept при прежних provenance/OBJECT/ancestry и same-path/Git-rename; нет исключений по номеру/blob, произвольных потомков или переподписи суда.
 
 ## Инварианты
 
@@ -42,15 +42,16 @@
 
 ## Приёмочный критерий
 
-B = bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh; команды из корня копии. Публичные швы — настоящие check_sdacha.sh ROOT CONTRACT --run и check_verdict_karta.sh ROOT VERDICT, не извлечённая приватная функция.
+B = bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh; команды из корня копии. Публичные швы — настоящие check_sdacha.sh ROOT CONTRACT --run и check_verdict_karta.sh ROOT VERDICT.
 
-- Дано BASE с дефектом; когда `bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh --repo . --case same-sdacha`; тогда ДО rc1, RED same-sdacha, фактический отказ неоднозначности вместо rc0. ПОСЛЕ та же команда → rc0, GREEN. Это предметная красная, не NOT_IMPLEMENTED.
+- Дано BASE с дефектом; когда `bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh --repo . --case same-sdacha`; тогда ДО rc1, RED same-sdacha, отказ неоднозначности вместо rc0. ПОСЛЕ та же команда → rc0, GREEN.
 - `bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh --repo . --case same-sdacha` → красная: RED same-sdacha
-- Дано полный каталог; когда B --repo .; ДО rc1 с адресным результатом каждого входа, ПОСЛЕ rc0 FAILURES 0. Пары двух судей/OBJECT/непотомка, первой строки, rename/копии и позднего FAIL судятся раздельно обеими дверями. Полные исходные и after-результаты — evidence, не перепись ожиданий дефекта.
-- Дано узкая накладка на настоящую библиотеку BASE; когда B --model; тогда rc0 FAILURES 0. Дано адресные мутации после полного честного контроля; когда B --stabs; тогда rc0 ZHIVYH 0, каждое NAMED_RED/CONTROL/HONEST_NEIGHBOR True. Непредусмотренный сбой не поимка.
-- Правило формы/источников: B --catalog, B --sintaksis, bash fixtures/workshop_project/dver_181_m1_263/check_context.sh → rc0; Python ast.parse, Bash bash -n/shellcheck через существующий validate_std, frozen-контекст существующим census 235. Отсутствие runtime → именованный rc2.
+- Дано полный каталог; когда B --repo .; ДО rc1 с адресным результатом каждого входа, ПОСЛЕ rc0 FAILURES 0. Запреты разных судей/OBJECT/ветвей/первых строк/копии/числа blob и долг FAIL проверяются раздельно обеими дверями.
+- Дано честная накладка на настоящую pinned библиотеку BASE; когда B --model; тогда rc0 FAILURES 0. Дано адресные мутации после полного честного контроля; когда B --stabs; тогда rc0 ZHIVYH 0, каждое NAMED_RED/CONTROL/HONEST_NEIGHBOR True. Непредусмотренный сбой не поимка; связи предъявлений только в коде.
+- Дано мигрированный отрицательный вход старой семьи и честная новая библиотека; когда B --model --case legacy-ci-181; тогда rc0, KRASNYH 0 на ПОЛНОМ существующем каталоге 181 (карта/done/consumers), без фильтра клетки. Отрицательный контроль не-пары остаётся rc1 со штатной причиной; допустимая пара даёт rc0 в новой семье. До production и после него `bash fixtures/workshop_project/remont_dverej_181/red_remont_181.sh --repo .` → rc0, KRASNYH 0.
+- Правило формы/источников: B --catalog, B --sintaksis, bash fixtures/workshop_project/dver_181_m1_263/check_context.sh → rc0; ast.parse, validate_std с bash -n/shellcheck и census 235. Отсутствие runtime → именованный rc2.
 - Правило сдачи: bash scripts/check_spec_ready.sh . contracts/263-dver-181-m1-pereimenovannyj-fail.md; bash scripts/check_precision_gate.sh . contracts/263-dver-181-m1-pereimenovannyj-fail.md; bash scripts/check_threat_model.sh . contracts/263-dver-181-m1-pereimenovannyj-fail.md; bash scripts/check_ceilings.sh .; bash scripts/check_provodka.sh --grammar . contracts/263-dver-181-m1-pereimenovannyj-fail.md; bash scripts/check_sdacha.sh . contracts/263-dver-181-m1-pereimenovannyj-fail.md --run → каждый rc0. pre_critic запускает orchestrator. Полный check_provodka до новой CI-строки ожидаемо rc1, после подключения rc0; grammar не заменяет done.
-- Дано реализованный носитель; когда CI-шаг check:dver-181-m1-263-family-selftest исполняет B --repo ., B --stabs, B --sintaksis и check_context.sh; тогда все rc0. Orchestrator в своей зоне вносит только эту строку/замер, генерирует CI и проверяет gen_ci_steps.sh --check rc0. Существующие чужие шаги не отключаются. Поздняя собственная и чужая frozen-версия не меняют pinned батарею; forward census новой заморозки не краснит 235.
+- Дано реализованный носитель; когда CI-шаг check:dver-181-m1-263-family-selftest исполняет B --repo ., B --stabs, B --sintaksis и check_context.sh; тогда все rc0. Orchestrator вносит только новую строку/замер, генерирует CI и проверяет gen_ci_steps.sh --check rc0. Существующий полный CI-шаг 181 остаётся активным и зелёным; его команда не меняется. Поздняя собственная и чужая frozen-версия не меняют pinned батарею; forward census новой заморозки не краснит 235.
 
 ## Проводка и исполнение
 
@@ -61,20 +62,24 @@ B = bash fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh; ко�
 
 ## Зоны
 
-ЗОНА architect: contracts/263-dver-181-m1-pereimenovannyj-fail.md fixtures/workshop_project/dver_181_m1_263/
+ЗОНА architect: contracts/263-dver-181-m1-pereimenovannyj-fail.md fixtures/workshop_project/dver_181_m1_263/ fixtures/workshop_project/remont_dverej_181/probe.py
 ЗОНА implementer: scripts/lib_karta_sdachi.sh
 ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
 ЗОНА critic: verdicts/critic/
 ЗОНА adversary: verdicts/adversary/
 ЗОНА reviewer: verdicts/review/
 
-Порядок: architect контракт/накладка/красные предъявления → critic → freeze → implementer библиотека → orchestrator CI → adversary → reviewer → main/done → полномочная установка. Архитектор не пишет production, роль, CI, старые контракты/вердикты/общие журналы. Новый отказ за этой границей — отдельный доклад, не расширение текущего предмета.
+Порядок: architect контракт/накладка/красные предъявления и адресная миграция отрицательного входа 181 → critic → freeze → implementer библиотека → orchestrator CI → adversary → reviewer → main/done → полномочная установка. Архитектор не пишет production/роль/CI, frozen-тексты, вердикты или общие журналы. Новый отказ за этой границей — отдельный доклад, не расширение текущего предмета.
 
 <!-- BEGIN FROZEN CENSUS -->
 ПЕРЕСЕЧЕНИЕ architect: contracts/263-dver-181-m1-pereimenovannyj-fail.md — 993 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 054 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 055 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 105 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 054 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 055 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 105 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 181 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 181 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 193 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 204 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены

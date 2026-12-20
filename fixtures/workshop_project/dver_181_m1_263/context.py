@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CARD = 'contracts/263-dver-181-m1-pereimenovannyj-fail.md'
 ZONES = {
-    'architect': [CARD, 'fixtures/workshop_project/dver_181_m1_263/'],
+    'architect': [CARD, 'fixtures/workshop_project/dver_181_m1_263/',
+                  'fixtures/workshop_project/remont_dverej_181/probe.py'],
     'implementer': ['scripts/lib_karta_sdachi.sh'],
     'orchestrator': ['registry/ci-steps.tsv', 'registry/ci-zamery.tsv', '.github/workflows/ci.yml'],
 }
@@ -78,12 +79,17 @@ def forward():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--write', action='store_true')
+    parser.add_argument('--source', type=Path, help='author-only live census clone; requires --write')
     parser.add_argument('--forward', action='store_true')
     args = parser.parse_args()
     if args.forward:
         forward()
         return 0
     module = census()
+    if args.source:
+        if not args.write:
+            raise RuntimeError('SOURCE_REQUIRES_WRITE')
+        module.ROOT = args.source.resolve()
     path = HERE / 'context.json'
     if args.write:
         tags = module.frozen_tags()

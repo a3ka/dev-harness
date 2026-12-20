@@ -2,6 +2,7 @@
 """263: real public doors, private Git DAGs, full output and immutable oracle."""
 import argparse
 import ast
+import importlib.util
 import io
 import json
 import os
@@ -18,6 +19,26 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import reference
 
+
+def legacy_ci(tools, scratch):
+    """Run every existing 181 CI case against this exact candidate library."""
+    directory = HERE.parent / 'remont_dverej_181'
+    sys.path.insert(0, str(directory))
+    spec = importlib.util.spec_from_file_location('legacy181', directory / 'probe.py')
+    old = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(old)
+    # Existing builders and public doors; installation dependencies stay pinned.
+    old.ROOT = tools
+    old.done.ROOT = tools
+    candidate = {name: (tools / 'scripts' / name).read_bytes() for name in old.NAMES}
+    count = len(old.CASES)
+    if not count:
+        raise RuntimeError('EMPTY_LEGACY_CATALOG')
+    errors = old.suite(candidate, old.CASES, scratch)
+    print(('RED' if errors else 'GREEN'), 'legacy-ci-181',
+          'KLETKI', count, 'KRASNYH', errors, flush=True)
+    return errors == 0, False
+
 BASE = '781fd8febc772e3565e47684d73870bf66bf0560'
 LIB = 'scripts/lib_karta_sdachi.sh'
 # Each shape runs at both existing CLI consumers; no union-case credit.
@@ -26,7 +47,7 @@ SHAPES = ('same', 'rename', 'single', 'judge', 'object', 'missing', 'duplicate',
           'equal-fail', 'equal-cr', 'phase', 'merged-copy', 'three')
 CELLS = tuple(shape + '-' + door for shape in SHAPES for door in ('karta', 'sdacha'))
 CELLS += ('later-fail-empty-sdacha', 'later-fail-closed-sdacha',
-          'prior-fail-empty-sdacha', 'prior-fail-closed-sdacha')
+          'prior-fail-empty-sdacha', 'prior-fail-closed-sdacha', 'legacy-ci-181')
 
 
 def environment():
@@ -220,6 +241,9 @@ def suite(archive, lib, names, scratch, wrong=None):
             tar.extractall(tools, filter='data')
         (tools / LIB).write_bytes(lib)
         for i, name in enumerate(names):
+            if name == 'legacy-ci-181':
+                results.append(legacy_ci(tools, scratch))
+                continue
             base = work / str(i)
             base.mkdir()
             results.append(cell(base, tools, name, wrong))
@@ -240,7 +264,7 @@ def main():
         print('CELLS', len(CELLS), 'STABS', len(reference.LINKS))
         print('\n'.join(CELLS))
         return 0
-    scratch = ROOT / 'tmp/dver263'
+    scratch = Path(os.environ.get('TMPDIR', str(ROOT / 'tmp/dver263')))
     scratch.mkdir(parents=True, exist_ok=True)
     os.environ['TMPDIR'] = str(scratch)
     archive = pinned()

@@ -17,6 +17,8 @@ RUNNER = 'fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh'
 CONTEXT = 'fixtures/workshop_project/dver_181_m1_263/check_context.sh'
 COMMANDS = {
     'battery': [('repo-before', ['bash', RUNNER, '--repo', '.'], 1, True),
+                ('model', ['bash', RUNNER, '--model'], 0, True),
+                ('legacy-before', ['bash', 'fixtures/workshop_project/remont_dverej_181/red_remont_181.sh', '--repo', '.'], 0, True),
                 ('stabs', ['bash', RUNNER, '--stabs'], 0, True),
                 ('catalog', ['bash', RUNNER, '--catalog'], 0, False),
                 ('syntax', ['bash', RUNNER, '--sintaksis'], 0, False),
@@ -33,6 +35,7 @@ COMMANDS = {
     'forward': [('forward235', ['bash', CONTEXT, '--forward'], 0, True)],
     'final': [('syntax-final', ['bash', RUNNER, '--sintaksis'], 0, False),
               ('context-final', ['bash', CONTEXT], 0, False)],
+    'zones': [('zones', ['bash', 'scripts/check_zones.sh'], 0, False)],
     'staged': [('check-staged', ['bash', 'scripts/check_staged.sh', str(ROOT)], 0, False)],
 }
 
@@ -46,19 +49,22 @@ def main():
     env = dict(os.environ)
     env.update(SDACHA_TIMEOUT_SEK='1800', SDACHA_BUDZHET_SEK='3600',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
+    env.update(TMPDIR='/tmp/dev-harness-verify/arch263f-tmp', PYTHONDONTWRITEBYTECODE='1')
     env.update(GIT_AUTHOR_NAME='architect', GIT_AUTHOR_EMAIL='architect@dev-harness.local',
                GIT_COMMITTER_NAME='architect', GIT_COMMITTER_EMAIL='architect@dev-harness.local')
     errors = 0
+    start_at = len(records)
     for label, argv, expected, heavy in COMMANDS[args.stage]:
         load = float(Path('/proc/loadavg').read_text().split()[0])
-        record = {'label': label, 'command': argv, 'expected': expected, 'load1': load}
+        record = {'label': label, 'command': argv, 'expected': expected, 'load1': load,
+                  'candidate': 'Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3'}
         if heavy and load >= 24:
             record.update(status='NOT_RUN', reason='load1 >= 24')
             errors += 1
         else:
             start = time.monotonic()
             try:
-                p = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True, timeout=3600)
+                p = subprocess.run(['nice', '-n', '10', *argv], cwd=ROOT, env=env, capture_output=True, timeout=3600)
                 record.update(status='RAN', rc=p.returncode, stdout=p.stdout.decode(), stderr=p.stderr.decode(),
                               seconds=round(time.monotonic() - start, 3))
                 errors += p.returncode != expected
@@ -80,7 +86,7 @@ def main():
         spec = importlib.util.spec_from_file_location('battery263', HERE / 'probe.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        for record in records:
+        for record in reversed(records[start_at:]):
             if record['label'] == 'repo-before' and record['status'] == 'RAN':
                 lines = record['stdout'].splitlines()
                 seen = [line.split()[1] for line in lines if line.startswith(('GREEN ', 'RED '))]
@@ -89,6 +95,7 @@ def main():
                     raise RuntimeError('EXECUTED_CATALOG_DIFFERS')
                 print('INDEPENDENT_CENSUS', len(seen), 'RED', len(red), 'GREEN', len(seen) - len(red))
                 print('RED_NAMES', ','.join(red))
+                break
     return int(errors != 0)
 
 

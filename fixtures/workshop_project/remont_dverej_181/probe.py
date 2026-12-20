@@ -155,7 +155,9 @@ def map_cell(base, tools, case):
     elif case == 'map-parallel':
         newpath = 'verdicts/critic/contracts-777-v1-vyzov1-side.md'
     if case == 'map-other-first':
-        new = verdict(obj, first='accept', block=0, note='поздний')
+        # 263 moves the authorized FAIL/accept transition to its own coverage.
+        # Keep this refusal on a genuinely different, non-pair first line.
+        new = verdict(obj, first='reject', block=0, note='поздний')
     if case == 'map-other-object':
         new = verdict('e' * 40, block=3, note='поздний')
     if case == 'map-no-object':

@@ -2,6 +2,10 @@
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 054 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 055 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/dver_181_m1_263/ — 105 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 054 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 055 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 105 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/remont_dverej_181/probe.py — 181 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 181 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 193 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены
 ПЕРЕСЕЧЕНИЕ implementer: scripts/lib_karta_sdachi.sh — 204 только 263 (М1 и собственный CI-шаг); остальные обязательства сохранены

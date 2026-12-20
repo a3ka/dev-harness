@@ -4051,6 +4051,7 @@
       "path": "contracts/181-remont-dverej-sdachi-done.md",
       "sha256": "e3c8157eb0471579fbcdc602bece996ebc48a581e0b1b5eb48cb8d5809400af9",
       "zones": [
+        "ЗОНА architect: contracts/181-remont-dverej-sdachi-done.md fixtures/workshop_project/remont_dverej_181/",
         "ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/done_contract.sh scripts/check_consumers.sh",
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],

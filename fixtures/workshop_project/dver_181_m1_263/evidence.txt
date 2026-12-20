@@ -557,3 +557,646 @@ fixtures/workshop_project/
 ok: staged в зоне автора architect (13 путь/путей)
 
 STDERR
+
+{"label": "repo-before", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--repo", "."], "expected": 1, "load1": 29.89, "status": "NOT_RUN", "reason": "load1 >= 24"}
+STDOUT
+
+STDERR
+
+{"label": "model", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--model"], "expected": 0, "load1": 29.89, "status": "NOT_RUN", "reason": "load1 >= 24"}
+STDOUT
+
+STDERR
+
+{"label": "legacy-before", "command": ["bash", "fixtures/workshop_project/remont_dverej_181/red_remont_181.sh", "--repo", "."], "expected": 0, "load1": 28.94, "status": "NOT_RUN", "reason": "load1 >= 24"}
+STDOUT
+
+STDERR
+
+{"label": "stabs", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--stabs"], "expected": 0, "load1": 28.94, "status": "NOT_RUN", "reason": "load1 >= 24"}
+STDOUT
+
+STDERR
+
+{"label": "catalog", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--catalog"], "expected": 0, "load1": 28.94, "status": "RAN", "rc": 0, "seconds": 0.069}
+STDOUT
+CELLS 43 STABS 14
+same-karta
+same-sdacha
+rename-karta
+rename-sdacha
+single-karta
+single-sdacha
+judge-karta
+judge-sdacha
+object-karta
+object-sdacha
+missing-karta
+missing-sdacha
+duplicate-karta
+duplicate-sdacha
+fork-karta
+fork-sdacha
+same-commit-karta
+same-commit-sdacha
+empty-karta
+empty-sdacha
+cr-karta
+cr-sdacha
+unknown-karta
+unknown-sdacha
+copy-karta
+copy-sdacha
+email-karta
+email-sdacha
+equal-fail-karta
+equal-fail-sdacha
+equal-cr-karta
+equal-cr-sdacha
+phase-karta
+phase-sdacha
+merged-copy-karta
+merged-copy-sdacha
+three-karta
+three-sdacha
+later-fail-empty-sdacha
+later-fail-closed-sdacha
+prior-fail-empty-sdacha
+prior-fail-closed-sdacha
+legacy-ci-181
+
+STDERR
+
+{"label": "syntax", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--sintaksis"], "expected": 0, "load1": 28.94, "status": "RAN", "rc": 0, "seconds": 1.095}
+STDOUT
+SYNTAX
+
+STDERR
+
+{"label": "context", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/check_context.sh"], "expected": 0, "load1": 28.94, "status": "RAN", "rc": 0, "seconds": 3.097}
+STDOUT
+FROZEN_SOURCES 150 INTERSECTIONS 366
+LIVE_GIT_SHOW frozen/contracts/181/1^{commit}:contracts/181-remont-dverej-sdachi-done.md ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7
+ЗОНА architect: contracts/181-remont-dverej-sdachi-done.md fixtures/workshop_project/remont_dverej_181/
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/done_contract.sh scripts/check_consumers.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/193/3^{commit}:contracts/193-svyazka-sdatochnyj-list.md f059ac84873eec9580359912978fa5792b349994
+ЗОНА implementer: scripts/check_sdacha.sh scripts/check_verdict_karta.sh scripts/lib_karta_sdachi.sh scripts/pre_critic.sh scripts/freeze_contract.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/204/1^{commit}:contracts/204-karta-vyzova-po-faze.md fd294feda1b08c36d08f90dd3b2d50e3f083d445
+ЗОНА implementer: scripts/lib_karta_sdachi.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/232/1^{commit}:contracts/232-gramm-karta-krome.md 27bdfae85bbac91feb8beebd8e1ab967a3c28c02
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/check_verdict_karta.sh scripts/pre_judge.sh scripts/karta_registry.py registry/karta-exceptions.json registry/karta-exceptions.schema.json
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/239/1^{commit}:contracts/239-kesh-karty-sudit.md de3359ba620caab751c9cf0c7e917d086b642e64
+ЗОНА implementer: scripts/zamok_predmeta.sh scripts/lib_klass_nahodki.py scripts/lib_karta_sdachi.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/249/1^{commit}:contracts/249-karta-nedekodiruemyj-blob.md 3945e312cb311bbb4064ad492aa8ea5e8c8ab9b9
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/karta_registry.py
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+
+STDERR
+
+{"label": "spec", "command": ["bash", "scripts/check_spec_ready.sh", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md"], "expected": 0, "load1": 23.97, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 1.288}
+STDOUT
+OK
+
+STDERR
+
+{"label": "precision", "command": ["bash", "scripts/check_precision_gate.sh", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md"], "expected": 0, "load1": 23.97, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 24.159}
+STDOUT
+OK
+
+STDERR
+
+{"label": "grammar", "command": ["bash", "scripts/check_provodka.sh", "--grammar", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md"], "expected": 0, "load1": 20.59, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 0.144}
+STDOUT
+
+STDERR
+
+{"label": "full-provodka-before", "command": ["bash", "scripts/check_provodka.sh", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md"], "expected": 1, "load1": 20.59, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 1, "seconds": 1.046}
+STDOUT
+
+STDERR
+проводка: guard не подключён: fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh не вызывается в .githooks/ или .github/workflows/
+
+{"label": "threat", "command": ["bash", "scripts/check_threat_model.sh", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md"], "expected": 0, "load1": 20.59, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 0.305}
+STDOUT
+
+STDERR
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))
+
+{"label": "ceilings", "command": ["bash", "scripts/check_ceilings.sh", "."], "expected": 0, "load1": 20.59, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 0.857}
+STDOUT
+
+STDERR
+  ok   персоны: 13 файл(ов), потолок 90112 байт
+  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 33280)
+  ok   раздел требований: 245 черновик(ов) судится, замороженные — по тегам
+потолки в порядке
+
+{"label": "sdacha", "command": ["bash", "scripts/check_sdacha.sh", ".", "contracts/263-dver-181-m1-pereimenovannyj-fail.md", "--run"], "expected": 0, "load1": 20.59, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 303.484}
+STDOUT
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=0)
+
+STDERR
+
+{"label": "repo-before", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--repo", "."], "expected": 1, "load1": 16.21, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 1, "seconds": 100.331}
+STDOUT
+RED same-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+RED same-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+RED rename-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+RED rename-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN single-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN single-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN judge-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN judge-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN object-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN object-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN missing-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN missing-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN duplicate-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN duplicate-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN fork-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN fork-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN same-commit-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-commit-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN empty-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN cr-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN cr-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN unknown-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN unknown-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN copy-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN copy-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+RED email-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+RED email-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN equal-fail-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-fail-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN equal-cr-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-cr-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN phase-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN phase-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+RED merged-copy-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+RED merged-copy-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN three-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN three-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+RED later-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+RED later-fail-closed-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+RED prior-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 2\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+RED prior-fail-closed-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 2\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-same-commit-karta-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-karta-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-suffixed-zone-prefix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+GREEN legacy-ci-181 KLETKI 56 KRASNYH 0
+CELLS 43 FAILURES 12
+
+STDERR
+
+{"label": "model", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--model"], "expected": 0, "load1": 15.95, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 110.806}
+STDOUT
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN same-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN rename-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN rename-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN single-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN single-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN judge-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN judge-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN object-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN object-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN missing-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN missing-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN duplicate-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN duplicate-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN fork-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN fork-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN same-commit-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-commit-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN empty-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN cr-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN cr-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN unknown-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN unknown-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN copy-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN copy-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN email-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN email-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN equal-fail-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-fail-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN equal-cr-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-cr-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN phase-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN phase-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN merged-copy-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN merged-copy-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN three-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN three-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN later-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN later-fail-closed-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN prior-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN prior-fail-closed-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-same-commit-karta-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-karta-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-suffixed-zone-prefix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+GREEN legacy-ci-181 KLETKI 56 KRASNYH 0
+CELLS 43 FAILURES 0
+
+STDERR
+
+{"label": "legacy-before", "command": ["bash", "fixtures/workshop_project/remont_dverej_181/red_remont_181.sh", "--repo", "."], "expected": 0, "load1": 11.97, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 68.839}
+STDOUT
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-same-commit-karta-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-karta-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-suffixed-zone-prefix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+KLETKI 56 KRASNYH 0
+
+STDERR
+
+{"label": "stabs", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--stabs"], "expected": 0, "load1": 10.73, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 164.647}
+STDOUT
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN same-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN rename-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN rename-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN single-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN single-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN judge-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN judge-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN object-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN object-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN missing-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN missing-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN duplicate-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN duplicate-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN fork-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN fork-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN same-commit-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-commit-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN empty-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN cr-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN cr-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN unknown-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN unknown-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN copy-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN copy-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN email-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN email-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN equal-fail-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-fail-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN equal-cr-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN equal-cr-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN phase-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN phase-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN merged-copy-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN merged-copy-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN three-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN three-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n"]}
+GREEN later-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN later-fail-closed-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+GREEN prior-fail-empty-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN prior-fail-closed-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n", ""]}
+181 review-sankcija GREEN  RAW_RC 0 
+181 review-numeric GREEN  RAW_RC 0 
+181 review-fraction GREEN  RAW_RC 0 
+181 review-conflict GREEN  RAW_RC 1 
+181 review-zero GREEN  RAW_RC 1 
+181 review-leading-zero GREEN  RAW_RC 1 
+181 review-missing GREEN  RAW_RC 1 
+181 review-duplicate GREEN  RAW_RC 1 
+181 review-plain GREEN  RAW_RC 0 
+181 review-late-fail GREEN  RAW_RC 1 
+181 adversary-sankcija GREEN  RAW_RC 0 
+181 adversary-numeric GREEN  RAW_RC 0 
+181 adversary-fraction GREEN  RAW_RC 0 
+181 adversary-conflict GREEN  RAW_RC 1 
+181 adversary-zero GREEN  RAW_RC 1 
+181 adversary-leading-zero GREEN  RAW_RC 1 
+181 adversary-missing GREEN  RAW_RC 1 
+181 adversary-duplicate GREEN  RAW_RC 1 
+181 adversary-plain GREEN  RAW_RC 0 
+181 adversary-late-fail GREEN  RAW_RC 1 
+map-single GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-sdacha GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-linear-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-other-judge GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-first GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-parallel GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-phase GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-identical-blob GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-no-object GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-other-email-same-name GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-late-fail-empty-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-late-fail-early-delta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n' UNCHANGED True
+map-first-crlf-lf-karta GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-first-lf-crlf-sdacha GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-first-crlf-equal-karta GREEN RAW_RC 0 stdout='КАРТА: 17/17 зелёный\n' stderr='' UNCHANGED True
+map-merged-copy GREEN RAW_RC 0 stdout='СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=1)\n' stderr='' UNCHANGED True
+map-same-commit-karta-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-karta-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: verdicts/critic/contracts-777-v1-vyzov2.md: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ab GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+map-same-commit-sdacha-ba GREEN RAW_RC 1 stdout='' stderr='ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n' UNCHANGED True
+consumer-foreign-suffix GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-foreign-exact GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-own-priority GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-own-probed GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-other-role GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-empty-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-invalid-suffix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-extended-name GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-exact-suffixed-zone GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-wrong-path GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-before-freeze GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-after-done GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-no-change GREEN RAW_RC 0 stdout='' stderr='' UNCHANGED True
+consumer-literal-metachar GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+consumer-suffixed-zone-prefix GREEN RAW_RC 1 stdout='' stderr='потребители 116: писатель scripts/freeze_contract.sh изменён, потребитель fixtures/reader.sh не верифицирован: нет ПОТРЕБИТЕЛЬ-пробы\n' UNCHANGED True
+GREEN legacy-ci-181 KLETKI 56 KRASNYH 0
+RED same-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: предыдущий вердикт: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN single-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+STAB old-refusal CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED judge-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB any-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED object-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB any-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED missing-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB missing-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED duplicate-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB duplicate-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED fork-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB any-ancestry CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED same-commit-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB nonstrict CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED empty-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB any-first CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED cr-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB normalize-cr CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED copy-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n"]}
+GREEN rename-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB any-file CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED rename-karta {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: verdicts/critic/contracts-777-v1-current.md: неоднозначный вызов 1\n", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+GREEN same-karta {"rc": 0, "stdout": "КАРТА: 17/17 зелёный\n", "stderr": "", "unchanged": true, "expected": [0, "КАРТА: 17/17 зелёный\n", ""]}
+STAB no-rename CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED same-sdacha {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: блок К-02 предыдущего вердикта не закрыт в «## Дельта»\n", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+GREEN single-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+STAB keep-old CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED later-fail-empty-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-03 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN same-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+STAB ignore-last-fail CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+RED prior-fail-empty-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [1, "", "ОТКАЗ: блок К-04 предыдущего вердикта не закрыт в «## Дельта»\n"]}
+GREEN same-sdacha {"rc": 0, "stdout": "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", "stderr": "", "unchanged": true, "expected": [0, "СДАЧА: лист зелёный (двери=1 карта=17/17 дельта=0)\n", ""]}
+STAB erase-earlier-call CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STABS 14 ZHIVYH 0
+
+STDERR
+
+{"label": "catalog", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--catalog"], "expected": 0, "load1": 14.61, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 0.057}
+STDOUT
+CELLS 43 STABS 14
+same-karta
+same-sdacha
+rename-karta
+rename-sdacha
+single-karta
+single-sdacha
+judge-karta
+judge-sdacha
+object-karta
+object-sdacha
+missing-karta
+missing-sdacha
+duplicate-karta
+duplicate-sdacha
+fork-karta
+fork-sdacha
+same-commit-karta
+same-commit-sdacha
+empty-karta
+empty-sdacha
+cr-karta
+cr-sdacha
+unknown-karta
+unknown-sdacha
+copy-karta
+copy-sdacha
+email-karta
+email-sdacha
+equal-fail-karta
+equal-fail-sdacha
+equal-cr-karta
+equal-cr-sdacha
+phase-karta
+phase-sdacha
+merged-copy-karta
+merged-copy-sdacha
+three-karta
+three-sdacha
+later-fail-empty-sdacha
+later-fail-closed-sdacha
+prior-fail-empty-sdacha
+prior-fail-closed-sdacha
+legacy-ci-181
+
+STDERR
+
+{"label": "syntax", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh", "--sintaksis"], "expected": 0, "load1": 14.61, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 0.897}
+STDOUT
+SYNTAX
+
+STDERR
+
+{"label": "context", "command": ["bash", "fixtures/workshop_project/dver_181_m1_263/check_context.sh"], "expected": 0, "load1": 14.61, "candidate": "Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3", "status": "RAN", "rc": 0, "seconds": 2.567}
+STDOUT
+FROZEN_SOURCES 150 INTERSECTIONS 366
+LIVE_GIT_SHOW frozen/contracts/181/1^{commit}:contracts/181-remont-dverej-sdachi-done.md ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7
+ЗОНА architect: contracts/181-remont-dverej-sdachi-done.md fixtures/workshop_project/remont_dverej_181/
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/done_contract.sh scripts/check_consumers.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/193/3^{commit}:contracts/193-svyazka-sdatochnyj-list.md f059ac84873eec9580359912978fa5792b349994
+ЗОНА implementer: scripts/check_sdacha.sh scripts/check_verdict_karta.sh scripts/lib_karta_sdachi.sh scripts/pre_critic.sh scripts/freeze_contract.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/204/1^{commit}:contracts/204-karta-vyzova-po-faze.md fd294feda1b08c36d08f90dd3b2d50e3f083d445
+ЗОНА implementer: scripts/lib_karta_sdachi.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/232/1^{commit}:contracts/232-gramm-karta-krome.md 27bdfae85bbac91feb8beebd8e1ab967a3c28c02
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/check_verdict_karta.sh scripts/pre_judge.sh scripts/karta_registry.py registry/karta-exceptions.json registry/karta-exceptions.schema.json
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/239/1^{commit}:contracts/239-kesh-karty-sudit.md de3359ba620caab751c9cf0c7e917d086b642e64
+ЗОНА implementer: scripts/zamok_predmeta.sh scripts/lib_klass_nahodki.py scripts/lib_karta_sdachi.sh
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+LIVE_GIT_SHOW frozen/contracts/249/1^{commit}:contracts/249-karta-nedekodiruemyj-blob.md 3945e312cb311bbb4064ad492aa8ea5e8c8ab9b9
+ЗОНА implementer: scripts/lib_karta_sdachi.sh scripts/karta_registry.py
+ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+
+STDERR
