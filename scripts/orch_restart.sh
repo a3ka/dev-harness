@@ -1,10 +1,27 @@
 #!/usr/bin/env bash
-# ДВЕРЬ ПЕРЕЗАПУСКА СЕССИИ (контракт 072, расширен контрактом 080, 088).
+# ДВЕРЬ ПЕРЕЗАПУСКА СЕССИИ (контракт 072, расширен контрактом 080, 088,
+# 262).
 # ЕДИНСТВЕННАЯ постановка маркера /tmp/dev-harness-verify/orch-restart
 # (до реализационной пачки — прежний touch по чеклисту; с этой пачкой
 # маркер — ТОЛЬКО этой дверью; см. roles/orchestrator.md §Автоперезапуск).
 #
-# Гейт (контракт 072 + расширения 080, 088):
+# РЕПОЗИТОРИЙ СЕССИИ (контракт 262, инв. И1–И4; Н-456). Два корня — две
+# сущности: ROOT — корень КОДА (установка; оттуда берутся
+# check_no_leak.sh, gc_agent_branches.sh, lib_session.sh), REPO_ROOT — корень
+# ДАННЫХ (репозиторий сессии). Непустой ORCH_REPO_ROOT (абсолютный корень
+# РАБОЧЕГО git-репозитория) задаёт проверяемый корень; он канонизируется
+# физически один раз, и ВСЕ repo-факты (sanity, HEAD, origin/main без
+# fetch, porcelain, HANDOFF.md, список worktree, исключение собственного
+# корня) идут из него; ТОТ ЖЕ канонический корень передаётся
+# check_no_leak.sh --check и gc_agent_branches.sh --root. Невалидный корень
+# (относительный/отсутствующий путь, файл, не-Git каталог, bare, внутренний
+# подкаталог) → именованный отказ rc 2 «NOT_IMPLEMENTED: ORCH_REPO_ROOT: …»
+# ДО любых процессов/удалений/маркера, без fallback. Unset/пустой
+# ORCH_REPO_ROOT → станционный режим (REPO_ROOT = ROOT), побайтно как
+# прежний вызов. Выбор репозитория НЕ трогает швы сессии/маркера/следа
+# (ORCH_SESS_DIR/ORCH_SESS_GLOB, ORCH_RESTART_MARKER, ORCH_SESSION_START).
+#
+# Гейт (контракт 072 + расширения 080, 088, 262):
 #   (0) identity — env `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME`, `--as <имя>`,
 #       за неимением обоих — именованный отказ rc 1 «identity двери
 #       не определена» (предмет (а) 080). `.git/config user.name` НЕ
@@ -71,7 +88,38 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P 2>/dev/null)" \
 command -v git >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет git\n' >&2; exit 2; }
 
-g() { git -C "$ROOT" "$@"; }
+# ── Выбор проверяемого репозитория (контракт 262, инв. И1–И4) ──────────────
+# Два корня — две сущности (Н-456): ROOT — корень КОДА (установка; оттуда
+# берутся check_no_leak.sh, gc_agent_branches.sh, lib_session.sh — проектные
+# одноимённые файлы НЕ исполняются), REPO_ROOT — корень ДАННЫХ (репозиторий
+# сессии, который судит дверь). Непустой ORCH_REPO_ROOT авторитетен
+# независимо от cwd; unset/empty → станционный режим (REPO_ROOT = ROOT) —
+# побайтно как прежний вызов (инв. И4). Корень НЕ выводится из cwd, профиля
+# или HOME.
+#
+# Валидация (инв. И1) — ДО любых процессов/удалений/маркера: относительный
+# путь, отсутствующий путь, файл, не-Git каталог, bare и внутренний
+# подкаталог вместо корня → именованный отказ rc 2 «NOT_IMPLEMENTED:
+# ORCH_REPO_ROOT: …»; БЕЗ fallback к установке/cwd.
+REPO_ROOT="$ROOT"
+if [ -n "${ORCH_REPO_ROOT:-}" ]; then
+  case "$ORCH_REPO_ROOT" in
+    /*) ;;
+    *) printf 'NOT_IMPLEMENTED: ORCH_REPO_ROOT: требуется абсолютный корень репозитория\n' >&2; exit 2 ;;
+  esac
+  # Канонизация ФИЗИЧЕСКАЯ и РОВНО ОДИН РАЗ (инв. И1): cd + pwd -P снимает
+  # завершающий «/» и симлинк-алиас; пробелы/Unicode/метасимволы — данные.
+  REPO_ROOT="$(cd -- "$ORCH_REPO_ROOT" 2>/dev/null && pwd -P)" \
+    || { printf 'NOT_IMPLEMENTED: ORCH_REPO_ROOT: нет каталога\n' >&2; exit 2; }
+  # Корень РАБОЧЕГО репозитория, а не подкаталог и не bare (инв. И1).
+  _orch_top="$(git -C "$REPO_ROOT" rev-parse --show-toplevel 2>/dev/null)" \
+    || { printf 'NOT_IMPLEMENTED: ORCH_REPO_ROOT: нет рабочего репозитория\n' >&2; exit 2; }
+  [ "$_orch_top" = "$REPO_ROOT" ] \
+    || { printf 'NOT_IMPLEMENTED: ORCH_REPO_ROOT: требуется корень рабочего репозитория\n' >&2; exit 2; }
+  unset _orch_top
+fi
+
+g() { git -C "$REPO_ROOT" "$@"; }
 
 # Подключение общей библиотеки сессии (контракт 080, инв. 13): источник
 # `current_session_dir` / `live_subagents_in`. Bootstrap-защита — прецедент
@@ -271,12 +319,12 @@ fi
 
 # ── санитизация репозитория ──────────────────────────────────────────────────
 g rev-parse --git-dir >/dev/null 2>&1 \
-  || { printf 'NOT_IMPLEMENTED: %s не репозиторий git\n' "$ROOT" >&2; exit 2; }
+  || { printf 'NOT_IMPLEMENTED: %s не репозиторий git\n' "$REPO_ROOT" >&2; exit 2; }
 g rev-parse --verify HEAD >/dev/null 2>&1 \
-  || { printf 'NOT_IMPLEMENTED: в %s нет ни одного коммита\n' "$ROOT" >&2; exit 2; }
+  || { printf 'NOT_IMPLEMENTED: в %s нет ни одного коммита\n' "$REPO_ROOT" >&2; exit 2; }
 g rev-parse --verify origin/main >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет origin/main\n' >&2; exit 2; }
-[ -f "$ROOT/HANDOFF.md" ] \
+[ -f "$REPO_ROOT/HANDOFF.md" ] \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 
 # ВСЕ git-вызовы — с -C; GIT_CONFIG снят; sanity-gate выше.
@@ -377,7 +425,7 @@ c_ep="$(g log -1 --format=%ct -- HANDOFF.md 2>/dev/null)" \
   || { printf 'ОТКАЗ: HANDOFF.md изменён до стартового следа сессии\n' >&2; exit 1; }
 
 # ── (г) check_no_leak --check rc 0 ──────────────────────────────────────────
-dout="$(bash "$ROOT/scripts/check_no_leak.sh" --check "$ROOT" 2>&1)"; drc=$?
+dout="$(bash "$ROOT/scripts/check_no_leak.sh" --check "$REPO_ROOT" 2>&1)"; drc=$?
 [ "$drc" -eq 0 ] \
   || { printf 'ОТКАЗ: детектор красен: %s\n' "$dout" >&2; exit 1; }
 
@@ -387,14 +435,14 @@ dout="$(bash "$ROOT/scripts/check_no_leak.sh" --check "$ROOT" 2>&1)"; drc=$?
 # (включая detached/bare). GC СВОЕГО корня расширением удаляет чистые
 # приземлённые мусорные; грязные/неприземлённые — называются GC.
 gc_rc=0
-bash "$ROOT/scripts/gc_agent_branches.sh" --root "$ROOT" >/dev/null 2>&1 || gc_rc=$?
+bash "$ROOT/scripts/gc_agent_branches.sh" --root "$REPO_ROOT" >/dev/null 2>&1 || gc_rc=$?
 # rc GC нас не интересует — список worktree ПЕРЕСНИМАЕТСЯ после GC;
 # грязные/неприземлённые GC мог назвать, наш гейт — список ПОСЛЕ GC.
 
 found_garbage=0
 while IFS='|' read -r wt_path wt_head wt_branch; do
   [ -n "$wt_path" ] || continue
-  [ "$wt_path" = "$ROOT" ] && continue
+  [ "$wt_path" = "$REPO_ROOT" ] && continue
   case "$wt_branch" in
     refs/heads/wip/[0-9][0-9][0-9]/*) continue ;;
   esac
