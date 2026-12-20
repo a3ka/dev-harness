@@ -1,0 +1,9 @@
+COMMAND bash scripts/check_sdacha.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/td8e8e9af6/m contracts/261-stend-prodlenie-dopuskov.md --run
+STDOUT
+СДАЧА: лист зелёный (двери=9 карта=17/17 дельта=0)
+
+STDERR
+
+RC 0 EXPECTED 0
+
+AUTHOR_CHECK_FAILURES 0
