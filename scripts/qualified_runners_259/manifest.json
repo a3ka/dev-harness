@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "runners": [
+    {
+      "canonicalRemote": "https://github.com/a3ka/Complior-back.git",
+      "profile": "harness.project.json",
+      "path": "tests/tools/run_backend_ci.py",
+      "source": "complior-back-184a9a.py",
+      "dependencies": [],
+      "provenance": "Complior-back@184a9a413e15cf7305ae7eb88d0716de184972f0:tests/tools/run_backend_ci.py, blob 1bf4caad1270e003594e6f59c27feb283e390e28; измерение арбитража b1d68b8c3 (literal-тест 271 среди динамических соседей, sorted/set/enumerate в потребителях); первый кандидат production-эталона, квалификация потребителя (выбор lane -> argv -> запуск -> rc) — независимый суд reviewer/adversary; единственный нестандартный импорт PyYAML (requirements-validation.txt продукта) не является файлом репозитория и потому вне грамматики dependencies"
+    }
+  ]
+}

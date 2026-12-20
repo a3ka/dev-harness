@@ -29,7 +29,24 @@
     HEAD (259), аннотированный тег; GitHub reviews — только отрицательный
     сигнал, APPROVED сам по себе быстрый маршрут не открывает;
   * нога R-1018 (И10б): добавленный/изменённый блоб теста из committed поля
-    ТЕСТ и положительное свидетельство исполнения CI-шага на том же HEAD.
+    ТЕСТ и положительное свидетельство исполнения CI-шага на том же HEAD;
+  * 259 v2 — свидетельство lane-вызова (И7–И9): шаг исполняет
+    `python3 tests/tools/run_backend_ci.py --lane X [--out P]`, и тогда
+    источником свидетельства является ТОЛЬКО целый runner, чьи все байты и
+    закреплённые зависимости совпадают с эталоном доверенной базы
+    scripts/qualified_runners_259/ установки harness на закреплённом коммите I
+    (кандидат эталон себе не пишет); неизвестная/изменённая версия — отказ
+    rc1 FAST_TRACK_TEST_CI, нечитаемый эталон — rc2; continue-on-error на
+    job/шаге допускается только отсутствующим или явно ложным, условие job
+    может быть динамическим (его истинность подтверждает исполнение), а
+    успех всего run не требуется — посторонний красный job не отменяет
+    нужное свидетельство (независимый check_ci_gate обязателен);
+  * 259 v2 — носитель accept (И2–И5): свой носитель на H либо post-merge
+    носитель на M=refs/remotes/origin/main, подтверждённый опубликованной
+    reviewer-веткой S (raw blob M равен blob того же пути на S, последнее
+    изменение носителя на M строго после merge-коммита G, H ≤ OBJECT ≤ S);
+    хвост и касание reviewer-коммита допускают каталог носителей и корневые
+    заметки .review/ регулярной blob.
 
 Модель из fixtures в production НЕ переносится: здесь единственный рабочий
 код. Грамматика protectedPaths — правило И3, выраженное одной машиночитаемой
@@ -39,6 +56,7 @@
 Коды возврата CLI: 0 — факт подтверждён; 1 — именованный отказ (FAST_TRACK_*);
 2 — неопределённость (NOT_DETERMINED: <место>) — проверять нечем.
 """
+import ast
 import json
 import os
 import re
@@ -242,6 +260,242 @@ def resolve(repo, ref, place):
     if process.returncode:
         raise Refusal(2, 'NOT_DETERMINED: refs.' + place)
     return process.stdout.decode('utf-8', 'replace').strip()
+
+
+# ── Доверенная база квалифицированных runner (259 v2, И7) ────────────────────
+# Свидетельство lane-вызова выдаётся ТОЛЬКО целому runner, чьи ВСЕ байты
+# совпадают с эталоном доверенной установки harness, вместе с закреплёнными
+# зависимостями. Эталон читается из репозитория УСТАНОВКИ на закреплённом
+# коммите I, а не из проверяемого продукта (H/main/рабочее дерево): кандидат
+# не может дописать эталон сам себе. Неизвестная/изменённая версия — отказ
+# rc1 FAST_TRACK_TEST_CI без тега; нечитаемый эталон — rc2 NOT_DETERMINED.
+QUALIFIED_DIR = 'scripts/qualified_runners_259'
+QUALIFIED_MANIFEST = QUALIFIED_DIR + '/manifest.json'
+PROFILE_NAME = 'harness.project.json'
+LANE_RUNNER = 'tests/tools/run_backend_ci.py'
+SOURCE_NAME = re.compile(r'[A-Za-z0-9_.-]+')
+LANE_NAME = re.compile(r'[A-Za-z0-9_-]+')
+LANE_OUTPUT = re.compile(r'[\w./-]+')
+INSTALLATION = {}
+
+
+def installation():
+    """Репозиторий УСТАНОВКИ harness и коммит I доверенной базы (фиксируются один раз).
+
+    Коммит I закрепляется ДО чтения кандидата и не меняется в пределах прогона:
+    все блобы базы читаются только на нём.
+    """
+    if not INSTALLATION:
+        process = subprocess.run(['git', '-C', str(SELF_DIR), 'rev-parse', '--show-toplevel'],
+                                  env=git_env(), capture_output=True)
+        if process.returncode:
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        root = process.stdout.decode('utf-8', 'replace').strip()
+        commit = subprocess.run(['git', '-C', root, 'rev-parse', '--verify', 'HEAD^{commit}'],
+                                env=git_env(), capture_output=True)
+        if not root or commit.returncode:
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        INSTALLATION['root'] = root
+        INSTALLATION['commit'] = commit.stdout.decode('utf-8', 'replace').strip()
+    return INSTALLATION['root'], INSTALLATION['commit']
+
+
+def installation_blob(path):
+    """Байты regular blob доверенной базы на коммите I установки."""
+    root, commit = installation()
+    entry = subprocess.run(['git', '-C', root, 'ls-tree', '-z', commit, '--', path],
+                           env=git_env(), capture_output=True)
+    if not entry.stdout.startswith((b'100644 blob ', b'100755 blob ')):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    process = subprocess.run(['git', '-C', root, 'show', commit + ':' + path],
+                             env=git_env(), capture_output=True)
+    if process.returncode:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    return process.stdout
+
+
+def source_name(name):
+    """Имя файла базы: ASCII basename без '.' и '..' (грамматика манифеста)."""
+    return isinstance(name, str) and bool(SOURCE_NAME.fullmatch(name)) and name not in ('.', '..')
+
+
+def relative_path(path):
+    """Относительный POSIX-путь без пустых/'.'/'..' сегментов (грамматика И7)."""
+    if not isinstance(path, str) or not path or path.startswith('/'):
+        return False
+    if any(part in ('', '.', '..') for part in path.split('/')):
+        return False
+    return not any(ord(char) < 0x20 or ord(char) == 0x7f for char in path)
+
+
+def qualified_manifest():
+    """Записи доверенной базы: manifest.json версии 1 на коммите I установки."""
+    try:
+        data = document(installation_blob(QUALIFIED_MANIFEST))
+    except (ValueError, UnicodeDecodeError):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    if not isinstance(data, dict) or data.get('version') != 1:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    runners = data.get('runners')
+    if not isinstance(runners, list):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    return runners
+
+
+def qualified_reference(candidate, repo, head, profile, path):
+    """Эталон доверенной базы для байтов кандидата; None — версия не квалифицирована.
+
+    Ключ repo/profile/path сравнивается литерально; совпавшие байты источника
+    и закреплённых зависимостей — единственное основание допуска. Нечитаемый
+    эталон или зависимость — rc2 NOT_DETERMINED; несовпадение байтов,
+    неподтверждённая зависимость или неизвестная версия — отказ rc1.
+    """
+    runners = qualified_manifest()
+    git_section = profile.get('git') if isinstance(profile, dict) else None
+    remote = git_section.get('canonicalRemote') if isinstance(git_section, dict) else None
+    if not isinstance(remote, str) or not remote:
+        return None
+    for entry in runners:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get('path') != path or entry.get('profile') != PROFILE_NAME:
+            continue
+        if entry.get('canonicalRemote') != remote:
+            continue
+        source = entry.get('source')
+        dependencies = entry.get('dependencies', [])
+        if not source_name(source) or not isinstance(dependencies, list):
+            continue
+        reference = installation_blob(QUALIFIED_DIR + '/' + source)
+        if reference != candidate:
+            continue
+        confirmed = True
+        for dependency in dependencies:
+            if not isinstance(dependency, dict):
+                confirmed = False
+                break
+            path_in_repo = dependency.get('path')
+            source_in_base = dependency.get('source')
+            if not relative_path(path_in_repo) or not source_name(source_in_base):
+                confirmed = False
+                break
+            content = installation_blob(QUALIFIED_DIR + '/' + source_in_base)
+            tree = git_out(repo, 'ls-tree', '-z', head, '--', path_in_repo)
+            if not tree.startswith((b'100644 blob ', b'100755 blob ')):
+                confirmed = False
+                break
+            if git_out(repo, 'show', head + ':' + path_in_repo) != content:
+                confirmed = False
+                break
+        if confirmed:
+            return reference
+    return None
+
+
+def node_argv(argv):
+    """Node-argv без двух документированных флагов ('--test', '--test-concurrency=N')."""
+    if not isinstance(argv, list) or not all(isinstance(item, str) for item in argv):
+        return None
+    if not argv or argv[0] != 'node':
+        return argv
+    kept = [argv[0]]
+    for item in argv[1:]:
+        if item == '--test' or re.fullmatch(r'--test-concurrency=[1-9][0-9]*', item):
+            continue
+        kept.append(item)
+    return kept
+
+
+def lane_invocation(command):
+    """(runner, lane) канонического lane-вызова; None — вызов не lane-вызов.
+
+    Грамматика И7: `python3 tests/tools/run_backend_ci.py --lane X [--out P]`,
+    X — непустой ASCII [A-Za-z0-9_-]+, P — относительный POSIX без пустых,
+    '.'/'..' сегментов, без glob и shell-операторов.
+    """
+    try:
+        tokens = shlex.split(command, comments=True)
+    except ValueError:
+        return None
+    if len(tokens) not in (4, 6):
+        return None
+    if tokens[0] != 'python3' or tokens[1] != LANE_RUNNER or tokens[2] != '--lane':
+        return None
+    if not LANE_NAME.fullmatch(tokens[3]):
+        return None
+    if len(tokens) == 6:
+        if tokens[4] != '--out' or not LANE_OUTPUT.fullmatch(tokens[5]):
+            return None
+        if tokens[5].startswith('/') or any(part in ('', '.', '..') for part in tokens[5].split('/')):
+            return None
+    return tokens[1], tokens[3]
+
+
+def lane_rows(raw, lane):
+    """Строки каталога LANES для lane: извлечение данных из доверенных байтов.
+
+    Канон: одна верхнеуровневая Assign с единственной целью Name LANES и
+    значением Dict; уникальные строковые ключи; свидетельствует только строка
+    из трёх элементов — literal 'static'|'runtime', непустой literal title,
+    literal List argv. Никаких вычислений, импорта и eval.
+    """
+    try:
+        tree = ast.parse(raw)
+    except (SyntaxError, ValueError):
+        return []
+    assignments = [node for node in tree.body
+                   if isinstance(node, ast.Assign)
+                   and any(isinstance(target, ast.Name) and target.id == 'LANES'
+                           for target in node.targets)]
+    if len(assignments) != 1:
+        return []
+    assignment = assignments[0]
+    if len(assignment.targets) != 1:
+        return []
+    if not isinstance(assignment.targets[0], ast.Name) or assignment.targets[0].id != 'LANES':
+        return []
+    if not isinstance(assignment.value, ast.Dict):
+        return []
+    catalog = assignment.value
+    keys = []
+    for key in catalog.keys:
+        if not isinstance(key, ast.Constant) or not isinstance(key.value, str):
+            return []
+        keys.append(key.value)
+    if len(set(keys)) != len(keys):
+        return []
+    rows = []
+    for key, value in zip(catalog.keys, catalog.values):
+        if key.value != lane or not isinstance(value, (ast.List, ast.Tuple)):
+            continue
+        for row in value.elts:
+            if not isinstance(row, (ast.List, ast.Tuple)) or len(row.elts) != 3:
+                continue
+            kind, title, argv = row.elts
+            if not isinstance(kind, ast.Constant) or kind.value not in ('static', 'runtime'):
+                continue
+            if not isinstance(title, ast.Constant) or not isinstance(title.value, str) or not title.value:
+                continue
+            if not isinstance(argv, ast.List):
+                continue
+            try:
+                literal = ast.literal_eval(argv)
+            except (ValueError, TypeError):
+                continue
+            if not isinstance(literal, list) or not all(isinstance(item, str) for item in literal):
+                continue
+            rows.append(literal)
+    return rows
+
+
+def lane_matches(raw, lane, argv):
+    """True — literal-строка каталога свидетельствует тот же тест, что и карточка."""
+    wanted = node_argv(argv)
+    for row in lane_rows(raw, lane):
+        candidate = node_argv(row)
+        if candidate is not None and candidate == wanted:
+            return True
+    return False
 
 
 def read_profile(repo, sha, where, validate=False):
@@ -677,6 +931,13 @@ def api(url):
 
 
 # ── Нога R-1018 (И10б): изменённый тест и исполненный CI-шаг ────────────────
+def job_condition_false(condition):
+    """Литерально ложное условие job — исключено; динамическое не угадывается."""
+    if condition is False:
+        return True
+    return isinstance(condition, str) and condition in ('false', '${{ false }}')
+
+
 def required_test(repo, base, head, text, profile, checks, prefix):
     """Механическая нога: блоб теста изменён и его шаг исполнен на HEAD."""
     value = next(x[6:] for x in split_lines(text) if x.startswith('ТЕСТ: '))
@@ -684,9 +945,10 @@ def required_test(repo, base, head, text, profile, checks, prefix):
         argv = shlex.split(value)[1:]
     except ValueError:
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
-    if len(argv) != 2 or argv[0] not in TEST_RUNNERS:
+    normalized = node_argv(argv)
+    if normalized is None or len(normalized) != 2 or normalized[0] not in TEST_RUNNERS:
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
-    path = argv[1]
+    path = normalized[1]
     if (not re.fullmatch(r'[\w .@+/-]+', path) or path.startswith(('/', '-'))
             or any(x in ('', '.', '..') for x in path.split('/'))):
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
@@ -726,7 +988,13 @@ def required_test(repo, base, head, text, profile, checks, prefix):
         for key, job in jobs.items():
             if not isinstance(job, dict):
                 continue
-            if job.get('if', True) not in (True, '${{ true }}'):
+            # Условие job может быть динамическим: его истинность не угадывается,
+            # а подтверждается исполнением (И9). Литерально ложное — исключено.
+            if job_condition_false(job.get('if', True)):
+                continue
+            # continue-on-error на job/шаге допускается только отсутствующим или
+            # явно ложным: подавленный провал успехом не свидетельствует (И8).
+            if job.get('continue-on-error', False) is not False:
                 continue
             run_defaults = workflow.get('defaults')
             job_defaults = job.get('defaults')
@@ -739,6 +1007,8 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                     continue
                 if step.get('if', True) not in (True, '${{ true }}'):
                     continue
+                if step.get('continue-on-error', False) is not False:
+                    continue
                 if step.get('working-directory', defaults.get('working-directory', '.')) != '.':
                     continue
                 if step.get('shell', defaults.get('shell', 'bash')) not in ('bash', 'sh'):
@@ -748,6 +1018,22 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                     continue
                 if shlex.split(run, comments=True) == argv:
                     active.append((job.get('name', key), step.get('name', 'Run ' + run)))
+                    continue
+                # Lane-вызов: свидетельство даёт только квалифицированный целый
+                # runner установки harness (И7); AST извлекает данные, не чистоту.
+                invocation = lane_invocation(run)
+                if not invocation:
+                    continue
+                runner_path, lane = invocation
+                entry = git_out(repo, 'ls-tree', '-z', head, '--', runner_path)
+                if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+                    continue
+                raw = git_out(repo, 'show', head + ':' + runner_path)
+                if qualified_reference(raw, repo, head, profile, runner_path) is None:
+                    continue
+                if not lane_matches(raw, lane, normalized):
+                    continue
+                active.append((job.get('name', key), step.get('name', 'Run ' + run)))
         if not active:
             raise Refusal(1, 'FAST_TRACK_TEST_CI')
     except Refusal:
@@ -783,7 +1069,9 @@ def execution_witness(workflow_path, workflow_name, active, allowed, head, prefi
             continue
         if run.get('path') != workflow_path or run.get('name') != workflow_name:
             continue
-        if not same_head(run) or run.get('event') not in allowed or not complete(run):
+        # Итог всего run не требуется: посторонний красный job не делает
+        # нужное свидетельство отрицательным (независимый check_ci_gate обязателен).
+        if not same_head(run) or run.get('event') not in allowed or run.get('status') != 'completed':
             continue
         if type(run.get('id')) is not int:
             continue
@@ -820,6 +1108,29 @@ REVIEW_FIELDS = ('роль', 'фаза', 'вызов', 'модель-факт')
 REVIEW_ROLE = 'reviewer'
 REVIEW_STATES = ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED', 'COMMENTED', 'PENDING')
 REVIEW_DECISION = 'accept'
+# Корневая заметка .review/ — не носитель вердикта, но законный хвост и
+# законное касание reviewer-коммита: имя задаёт дату и номер (И4/И5).
+REVIEW_NOTE = re.compile(r'\.review/[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2,}\.md')
+
+
+def allowed_path(repo, path, before, after, directory):
+    """Путь вне каталога носителей: только корневая заметка .review/ регулярной blob.
+
+    Оба конца изменения проверяются в своих деревьях: symlink/gitlink в
+    истории носителем не являются (И4).
+    """
+    if path.startswith(directory + '/'):
+        return True
+    if not REVIEW_NOTE.fullmatch(path):
+        return False
+    found = False
+    for tree in (before, after):
+        entry = git_out(repo, 'ls-tree', '-z', tree, '--', path)
+        if entry:
+            found = True
+            if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+                return False
+    return found
 
 
 def profile_verdicts_dir(profile):
@@ -984,16 +1295,40 @@ def verdict_carriers(repo, head, number, directory, forms):
     return carriers
 
 
-def reviewer_accept(repo, base, head, number, directory, forms):
+def reviewer_commits(repo, base, head, directory):
+    """Коммиты reviewer в B..H: только носители и корневые заметки .review/ (И5).
+
+    Автор кода не может быть автором засчитываемого вердикта; тип файла в
+    обоих деревьях проверяется: symlink/gitlink в истории — не носитель.
+    """
+    for item in git_out(repo, 'rev-list', base + '..' + head).decode('utf-8', 'replace').splitlines():
+        if git_out(repo, 'show', '-s', '--format=%an', item).decode('utf-8', 'replace').strip() != REVIEW_ROLE:
+            continue
+        touched = git_out(repo, 'diff-tree', '--root', '-m', '--no-commit-id', '--no-renames',
+                          '--name-only', '-r', '-z', item).split(b'\0')
+        parents = git_out(repo, 'show', '-s', '--format=%P', item).decode('utf-8', 'replace').split()
+        for parent in parents:
+            for raw in touched:
+                if not raw:
+                    continue
+                name = raw.decode('utf-8', 'replace')
+                if not allowed_path(repo, name, parent, item, directory):
+                    raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+
+
+def reviewer_accept(repo, base, head, number, directory, forms, detail=None, prefix=None):
     """Committed accept независимого reviewer, связанный с тем же H (И2–И5).
 
     OBJECT разрешается в локальный commit не старше H; итоговая дельта OBJECT..H
     обязана лежать целиком в workflowPaths.verdicts (граница каталога — '/',
-    не сходный префикс): оба конца rename/delete участвуют.
+    не сходный префикс): оба конца rename/delete участвуют. Своего носителя на
+    H нет — допускается post-merge носитель на M, подтверждённый опубликованной
+    reviewer-веткой S (И2/И5).
     """
     carriers = verdict_carriers(repo, head, number, directory, forms)
     if not carriers:
-        raise Refusal(1, 'FAST_TRACK_REVIEW missing')
+        merged_accept(repo, base, head, number, directory, forms, detail, prefix)
+        return
     coordinates = [carrier[0] for carrier in carriers]
     if len(set(coordinates)) != len(coordinates):
         raise Refusal(1, 'FAST_TRACK_REVIEW round')
@@ -1014,7 +1349,8 @@ def reviewer_accept(repo, base, head, number, directory, forms):
         raise Refusal(1, 'FAST_TRACK_REVIEW object')
     changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
                       '--name-only', '-z', obj, head).split(b'\0')
-    if any(not raw.decode('utf-8', 'replace').startswith(directory + '/') for raw in changed if raw):
+    if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), obj, head, directory)
+           for raw in changed if raw):
         raise Refusal(1, 'FAST_TRACK_REVIEW tail')
     commit = git_out(repo, 'log', '-1', '--format=%H', head, '--', path).decode('utf-8', 'replace').strip()
     if not commit:
@@ -1022,12 +1358,162 @@ def reviewer_accept(repo, base, head, number, directory, forms):
     if git_out(repo, 'show', '-s', '--format=%an', commit).decode('utf-8', 'replace').strip() != REVIEW_ROLE:
         raise Refusal(1, 'FAST_TRACK_REVIEW identity')
     # Автор кода не может быть автором засчитываемого вердикта (И5).
-    for item in git_out(repo, 'rev-list', base + '..' + head).decode('utf-8', 'replace').splitlines():
-        touched = git_out(repo, 'diff-tree', '--root', '-m', '--no-commit-id', '--no-renames',
-                          '--name-only', '-r', '-z', item).split(b'\0')
-        if any(not raw.decode('utf-8', 'replace').startswith(directory + '/') for raw in touched if raw):
-            if git_out(repo, 'show', '-s', '--format=%an', item).decode('utf-8', 'replace').strip() == REVIEW_ROLE:
-                raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+    reviewer_commits(repo, base, head, directory)
+
+
+def git_ref(prefix, branch):
+    """Публикация ветки: ref/type/sha из GitHub git/ref/heads (И5).
+
+    Нечитаемая публикация — неопределённость (rc2); ответ без ожидаемых
+    полей — обычный отказ этой ветки, а не источник вердикта.
+    """
+    argv = ['curl', '-fsS', '--max-time', '20', '-H', 'Accept: application/vnd.github+json']
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    if token:
+        argv += ['-H', 'Authorization: Bearer ' + token]
+    argv.append(prefix + '/git/ref/heads/' + branch)
+    process = subprocess.run(argv, capture_output=True)
+    if process.returncode:
+        raise Refusal(2, 'NOT_DETERMINED: verdict')
+    try:
+        return document(process.stdout)
+    except (ValueError, UnicodeDecodeError):
+        raise Refusal(2, 'NOT_DETERMINED: verdict')
+
+
+def published_reviewers(repo, number, prefix):
+    """Опубликованные reviewer-ветки предмета: подтверждённые tips (И5).
+
+    Ветка без опубликованного ref, с иным типом объекта или с расхождением
+    sha источником не является. Достаточен один подходящий S — первый ref
+    перечисления не отменяет остальные.
+    """
+    listing = git_out(repo, 'for-each-ref', '--format=%(refname)', 'refs/remotes/origin/wip/')
+    pattern = re.compile(r'wip/' + re.escape(number) + r'/reviewer[0-9]*')
+    branches = []
+    for ref in listing.decode('utf-8', 'replace').splitlines():
+        name = ref.removeprefix('refs/remotes/origin/')
+        if pattern.fullmatch(name):
+            branches.append(name)
+    tips = []
+    for branch in branches:
+        row = git_ref(prefix, branch)
+        if not isinstance(row, dict) or row.get('ref') != 'refs/heads/' + branch:
+            continue
+        target = row.get('object')
+        if not isinstance(target, dict) or target.get('type') != 'commit':
+            continue
+        tip = git_out(repo, 'rev-parse', '--verify',
+                      'refs/remotes/origin/' + branch).decode('utf-8', 'replace').strip()
+        if target.get('sha') != tip:
+            continue
+        tips.append(tip)
+    return tips
+
+
+def carrier_accept(repo, base, head, number, directory, forms, main, source, merge):
+    """Post-merge носитель: blob на M равен blob того же пути на S (И2/И5).
+
+    Рабочий checkout остаётся H: отсутствующий там файл не материализуется,
+    untracked-файл его не заменяет. Последнее изменение носителя на M — строго
+    после merge-коммита G; OBJECT ограничен H ≤ O ≤ S.
+    """
+    prefix = directory + '/review/contracts-' + number + '-'
+    listing = git_out(repo, 'ls-tree', '-r', '-z', main)
+    carriers = []
+    for entry in listing.split(b'\0'):
+        if not entry or b'\t' not in entry:
+            continue
+        meta, raw_path = entry.split(b'\t', 1)
+        path = raw_path.decode('utf-8', 'replace')
+        if not path.startswith(prefix) or '/' in path[len(prefix):] or not path.endswith('.md'):
+            continue
+        if meta.split()[:2] not in ([b'100644', b'blob'], [b'100755', b'blob']):
+            raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+        blob = git_out(repo, 'show', main + ':' + path)
+        text = blob.decode('utf-8', 'replace').replace('\r\n', '\n')
+        coordinate, mode = carrier_coordinate(path, text, forms)
+        carriers.append((coordinate, path, text, mode))
+    if not carriers:
+        raise Refusal(1, 'FAST_TRACK_REVIEW missing')
+    coordinates = [carrier[0] for carrier in carriers]
+    if len(set(coordinates)) != len(coordinates):
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    if len(carriers) > 1 and any(not carrier[3] for carrier in carriers):
+        raise Refusal(1, 'FAST_TRACK_REVIEW round')
+    _, path, text, _ = sorted(carriers, reverse=True)[0]
+    if text.split('\n')[0] != REVIEW_DECISION:
+        raise Refusal(1, 'FAST_TRACK_REVIEW decision')
+    objects = re.findall(r'^OBJECT=(.*)$', text, re.M)
+    if len(objects) != 1 or not re.fullmatch(r'[0-9a-f]{40}', objects[0]):
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    obj = objects[0]
+    git_out(repo, 'cat-file', '-e', obj + '^{commit}')
+    if obj not in git_out(repo, 'rev-list', source).decode('utf-8', 'replace').splitlines():
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    if head not in git_out(repo, 'rev-list', obj).decode('utf-8', 'replace').splitlines():
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
+                      '--name-only', '-z', head, obj).split(b'\0')
+    if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), head, obj, directory)
+           for raw in changed if raw):
+        raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+    changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
+                      '--name-only', '-z', obj, source).split(b'\0')
+    if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), obj, source, directory)
+           for raw in changed if raw):
+        raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+    main_commit = git_out(repo, 'log', '-1', '--format=%H', main,
+                          '--', path).decode('utf-8', 'replace').strip()
+    if (not main_commit or main_commit == merge
+            or merge not in git_out(repo, 'rev-list', main_commit).decode('utf-8', 'replace').splitlines()):
+        raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+    entry = git_out(repo, 'ls-tree', '-z', source, '--', path)
+    if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+        raise Refusal(1, 'FAST_TRACK_REVIEW carrier')
+    if git_out(repo, 'show', main + ':' + path) != git_out(repo, 'show', source + ':' + path):
+        raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+    commit = git_out(repo, 'log', '-1', '--format=%H', source,
+                     '--', path).decode('utf-8', 'replace').strip()
+    if not commit:
+        raise Refusal(2, 'NOT_DETERMINED: verdict')
+    if git_out(repo, 'show', '-s', '--format=%an', commit).decode('utf-8', 'replace').strip() != REVIEW_ROLE:
+        raise Refusal(1, 'FAST_TRACK_REVIEW identity')
+    reviewer_commits(repo, base, head, directory)
+
+
+def merged_accept(repo, base, head, number, directory, forms, detail, prefix):
+    """Своего носителя на H нет: post-merge носитель M + опубликованная ветка S.
+
+    Порядок: Detail PR подтверждает merged=true и merge_commit_sha=G; требуются
+    H ≤ G ≤ M (M = refs/remotes/origin/main). Публикация S подтверждается
+    GitHub git/ref/heads/<branch>: ref, type=commit и sha равны remote-tracking
+    ref. Отсутствующая/неопубликованная ветка или расхождение — отказ.
+    """
+    merge = detail.get('merge_commit_sha') if isinstance(detail, dict) else None
+    if not isinstance(merge, str) or not re.fullmatch(r'[0-9a-f]{40}', merge):
+        raise Refusal(1, 'FAST_TRACK_REVIEW missing')
+    if not prefix:
+        raise Refusal(1, 'FAST_TRACK_REVIEW missing')
+    process = subprocess.run(['git', '-C', str(repo), 'rev-parse', '--verify',
+                               '--end-of-options', 'refs/remotes/origin/main^{commit}'],
+                              env=git_env(), capture_output=True)
+    if process.returncode:
+        raise Refusal(2, 'NOT_DETERMINED: verdict')
+    main = process.stdout.decode('utf-8', 'replace').strip()
+    if not git_ok(repo, 'merge-base', '--is-ancestor', head, merge):
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    if not git_ok(repo, 'merge-base', '--is-ancestor', merge, main):
+        raise Refusal(1, 'FAST_TRACK_REVIEW object')
+    for source in published_reviewers(repo, number, prefix):
+        try:
+            carrier_accept(repo, base, head, number, directory, forms, main, source, merge)
+        except Refusal as error:
+            if error.rc != 1:
+                raise
+            continue
+        return
+    raise Refusal(1, 'FAST_TRACK_REVIEW identity')
 
 
 def github_reviews_signal(prefix, number):
@@ -1144,7 +1630,7 @@ def fast_done(repo, card_rel, reason):
             or any(row.get('head_sha') != head for row in checks['check_runs'])):
         raise Refusal(1, 'FAST_TRACK_CI')
     reviewer_accept(repo, base, head, number.group(1),
-                    verdicts_directory(profile), forms_config())
+                    verdicts_directory(profile), forms_config(), fresh, prefix)
     github_reviews_signal(prefix, pull['number'])
     created = subprocess.run(
         ['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
