@@ -35,6 +35,7 @@
     "apiRolePassword": {"type": "string", "minLength": 1},
     "emailEnvFile": {"$ref": "#/$defs/path"},
     "agentConfigFile": {"$ref": "#/$defs/path"},
+    "renewalSecretFile": {"$ref": "#/$defs/path"},
     "apiEnv": {"type": "object", "additionalProperties": {"type": "string"}},
     "tunnelId": {"$ref": "#/$defs/text"},
     "tunnelTokenFile": {"$ref": "#/$defs/path"}

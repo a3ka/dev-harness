@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 from unittest.mock import patch
+import uuid
 
 from cases import World, Response, load
 
@@ -34,6 +35,16 @@ def check(path, name, folder):
                 'apiEnv': {'ALLOWED_ORIGINS': 'http://127.0.0.1:18084'}, 'agentConfigFile': str(world.path)}
     if name == 'bridge-disabled':
         del document['agentConfigFile']
+    else:
+        # R-1200: agent deploy requires renewal; retain the helper rc oracle below.
+        secret = folder / 'renewal-secret.json'
+        secret.write_text(json.dumps({
+            'renewalUrl': 'postgres://renew_' + uuid.uuid4().hex + ':' + world.marker + '@pg:5432/stand',
+            'authorizerUrl': 'postgres://auth_' + uuid.uuid4().hex + ':' + world.marker + '@pg:5432/stand',
+            'principalId': str(uuid.uuid4()), 'commandId': 'renew:257.' + uuid.uuid4().hex,
+        }))
+        secret.chmod(0o600)
+        document['renewalSecretFile'] = str(secret)
     target = {'back': 'a' * 40, 'mob': 'b' * 40}
     values = adapter.compose_values(document, target, document['image'])
     expected_folder = Path(values['WEB_DIR']).parent

@@ -1,0 +1,33 @@
+OBJECT 16bc662d02193f6892a95e007d17f6ad245a52be
+
+COMMAND python3 -B fixtures/workshop_project/zakryt_spawn_235/context.py
+STDERR (terminal exception)
+AssertionError: SNAPSHOT_TAG_CHANGED frozen/contracts/001/1
+RC 1
+
+COMMAND git rev-parse frozen/contracts/001/1
+STDOUT
+9a821fb31b9205a5d58a78006dabbbad0e440576
+RC 0
+COMMAND git cat-file -t frozen/contracts/001/1
+STDOUT
+commit
+RC 0
+COMMAND git ls-remote /home/harness/dev-harness refs/tags/frozen/contracts/001/1
+STDOUT
+892b07e33bd38a628154047d906263f9c9ee1bbf	refs/tags/frozen/contracts/001/1
+RC 0
+
+COMMAND GIT_AUTHOR_NAME=architect GIT_AUTHOR_EMAIL=architect@dev-harness.local GIT_COMMITTER_NAME=architect GIT_COMMITTER_EMAIL=architect@dev-harness.local bash scripts/check_staged.sh /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb533c0227/m
+STDERR
+ОТКАЗ: identity в общем .git/config запрещена: user.name и user.email в shared worktree config (рецидив 2026-10-03); передавай через -c или env
+RC 1
+STOP reported to Main; .git/config not changed.
+
+COMMAND bash scripts/check_zones.sh
+TOOL_TIMEOUT 120 seconds; not a successful completed gate, no final subject rc observed.
+RAW_OUTPUT artifact://16136
+Observed historical failures before timeout (excerpt):
+  FAIL коммит вне зоны: orchestrator 63c3d44f registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/037 не аннотированный
+  FAIL коммит вне зоны: orchestrator 8baa6fb8 registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/036 не аннотированный
+  FAIL коммит вне зоны: orchestrator ba3ebfe0 registry/contracts.tsv — дверь минта 031: тег id/CONTRACT/039 не аннотированный

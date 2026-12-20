@@ -1128,7 +1128,9 @@ fallback на иной регион или провайдера. Описани�
 
 Ручное включение и выключение: установка — только opt-in
 (`bash ops/server/install.sh stend-avto`, без enable/start); слой агента
-включается объявлением `agentConfigFile` в файле параметров развёртывания.
+включается объявлением `agentConfigFile` в файле параметров развёртывания
+вместе с обязательным при нём `renewalSecretFile` (261: без секрета
+продления — `NEEDS_ENV` до первого `up`, живой стенд не поднимается).
 Выключение — убрать поле из файла параметров (кандидат 254 остаётся
 рабочим) и снять кандидат адресно (`docker compose down --volumes` в его
 проекте и по его плану); юниты стенда (`stand-f0-tunnel`, `expo-qr-go`) не
@@ -1157,6 +1159,102 @@ AGENT-HOST не исполняет суточный лимит $2. Его limits
 ограничивает только одну попытку суммой $0.01; llmPolicy.dailyUsd=2
 не является агентским суточным счётчиком. Жёсткий суточный лимит scope
 STEND-CHAT подтверждает оператор/консультант до live и enable.
+
+## Продление допусков стенда (контракт 261 — STEND-RENEWAL)
+
+Слой продления — opt-in поверх кандидата 254 и поверх слоя агента 257:
+кандидатный API получает штатные часовые пулы lifecycle190 продукта, а
+отдельный bootstrap создаёт и проверяет узкую LOGIN-роль продления. Второй
+продляющий таймер, новый установщик и новый демон не заводятся; временный
+таймер консультанта не трогается.
+
+Предпосылка агентного контура (решение арбитража 261): при объявленном
+`agentConfigFile` поле `renewalSecretFile` обязательно — агент без канала
+продления допусков не является готовностью. Его отсутствие даёт
+`NEEDS_ENV` до первого `up` (до материализации кандидата и внешних
+операций), живой стенд — NOT_RUN; читать профиль агента вместо этого
+нельзя. Без `agentConfigFile` поле остаётся необязательным: прежняя ветвь
+254 неизменна.
+
+Файлы (единый источник — `ops/server/stend/agent/`):
+
+| файл | назначение |
+|---|---|
+| `ops/server/stend/agent/renewal.py` | CLI слоя: `python3 ops/server/stend/agent/renewal.py prepare --config ABS_JSON` и `python3 ops/server/stend/agent/renewal.py observe --log-file ABS_JSONL --since-ms INTEGER`; импортируемый `main(argv)` — тот же путь исполнения. Наружу — ровно одна строка закрытого алфавита: `RENEWAL: PREPARED` / `RENEWAL: OBSERVED` / `RENEWAL: SECRET_FILE` / `RENEWAL: SECRET_FORMAT` / `RENEWAL: CONFIG_FORMAT` / `RENEWAL: COMPOSE_FORMAT` / `RENEWAL: TICK_NOT_OBSERVED` / `RENEWAL: LOG_FILE` / `RENEWAL: INTERNAL_ERROR`; stderr пуст, текст исключений и SQL наружу не выходят |
+| `ops/server/stend/agent/renewal.schema.json` | канон грамматики config'а и секрета (побайтно канон семьи `fixtures/workshop_project/stend_renewal_261/renewal.schema.json`) |
+| `ops/server/stend/agent/renewal-runtime.cjs` | рантайм внутри контейнера: режим `bootstrap` (роль продления) и режим `api -- node ORIGINAL_SCRIPT [ARGS]` (загрузчик штатной команды API) |
+
+Настройка оператора:
+
+- `renewalSecretFile` в файле параметров развёртывания — ТОЛЬКО путь к
+  приватному файлу секрета (как `emailEnvFile`). Без `agentConfigFile` это
+  поле не нужно: прежняя ветвь 254 неизменна — прежний кандидат, прежняя
+  сборка образа, прежняя установка и прежняя сверка; при `agentConfigFile`
+  поле обязательно — его отсутствие даёт `NEEDS_ENV` до первого `up`.
+- Сам файл секрета — вне Git, режим 0600, только владелец; ровно четыре поля
+  и никаких других: `renewalUrl`, `authorizerUrl`, `principalId`,
+  `commandId`. URL: схема `postgres`/`postgresql`, host литерально `pg`, порт
+  отсутствует либо ровно `:5432`, одна база данных, непустые пароли, без
+  query и fragment; оба LOGIN после однократного percent-декодирования
+  обязаны быть разными и совпадать с `[a-z][a-z0-9_]{0,62}`.
+
+Как это устроено (И1–И5):
+
+- `adapter.stage` ДО первого `up` материализует план продления в каталоге
+  кандидата (тот же каталог identity выбранной пары SHA): приватные
+  `compose.renewal.yml` и `renewal-runtime.cjs` (каталог 0700, файлы 0600) и
+  добавляет `--file compose.renewal.yml` к командам этого кандидата. Базовый
+  Compose не меняется, значения секрета в дерево не попадают.
+- Секрет доставляется в контейнер через `secrets` (только локатор) и
+  читается рантаймом ВНУТРИ контейнера под непривилегированным uid:gid
+  владельца файла. API получает ровно четыре переменные
+  `SERVICE_RENEWAL_DATABASE_URL`, `SERVICE_AUTHORIZER_DATABASE_URL`,
+  `SERVICE_LIFECYCLE_PRINCIPAL_ID`, `SERVICE_LIFECYCLE_COMMAND_ID`;
+  `MIGRATION_DATABASE_URL` в API не переносится.
+- `renewal-bootstrap` ждёт завершившегося `role-bootstrap`, а `api` — завершившегося
+  `renewal-bootstrap`. Роль продления: LOGIN, не superuser/CREATEDB/
+  CREATEROLE/REPLICATION/BYPASSRLS/INHERIT, член ровно `brokeros_service_renewal`
+  с ADMIN=false, INHERIT=false, SET=true. Существующая несоответствующая роль
+  даёт `RENEWAL: ROLE_NOT_MINIMAL` — чужие права не «чинятся». Пароль в SQL не
+  передаётся: PostgreSQL получает стандартный SCRAM-SHA-256 verifier.
+- Слой агента (257) loader продления НЕ перетирает: свой окончательный
+  `stand-entry` оборачивается загрузчиком, а secret/mount/depends_on/uid слоя
+  сохраняются; последующие `ready`/`probe`/`up` агента включают план
+  продления в свои команды Compose.
+
+Наблюдение тика (оператор, без открытия секрета): продукт пишет в JSONL
+API структурную запись `msg: "service lifecycle tick"` с полем `renewed` —
+массивом записей `{serviceRole, scopeId, untilAt}`. Свидетельство продления —
+непустой `renewed` с записью `brokeros_agent_router`:
+
+```sh
+python3 ops/server/stend/agent/renewal.py observe \
+  --log-file /path/to/api.jsonl --since-ms 1766000000000
+# → RENEWAL: OBSERVED (rc 0) либо RENEWAL: TICK_NOT_OBSERVED (rc 1)
+```
+
+Подстрока вместо `msg`, пустой массив, чужая роль и числовой счётчик
+свидетельством не являются; таймер не форсируется — нужен состоявшийся
+штатный тик.
+
+Живая выкладка (пересоздание API кандидата, настоящий аудит прав в PG18 и
+наблюдение настоящего тика) в поставку НЕ входит и НЕ выполняется: до
+отдельного слова владельца её статус — NOT_RUN.
+
+Проверка: `bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo .`
+(offline-батарея семейства; Docker socket и PostgreSQL не открываются),
+`--catalog` и `--sintaksis` (грамматика: JSON Schema, побайтовый паритет
+URL-канона, `ast`/`node --check`), `--model` и `--stabs` (честный контроль
+чувствительности измерителя и адресные мутации). Установка и сверка слоя —
+те же `install.sh stend-avto` и `verify-stend-avto`: новые файлы `agent/`
+копируются тем же правилом (sha256 и режим каждой копии), отдельный
+установщик не нужен.
+
+Откат: откат слоя продления — убрать `renewalSecretFile` из файла
+параметров вместе с `agentConfigFile` (агентный контур без секрета
+продления не поднимается — `NEEDS_ENV` до первого `up`) и снять кандидат
+адресно (`docker compose down --volumes` в его проекте и по его плану);
+прежние файлы кандидата, образ, БД и upstream остаются.
 
 ## Обслуживание .git/config (снятие/возврат +i)
 

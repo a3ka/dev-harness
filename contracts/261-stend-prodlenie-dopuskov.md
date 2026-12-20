@@ -1,4 +1,4 @@
-# Контракт 261 — STEND-RENEWAL: постоянное автопродление допусков стенда
+# Контракт 261 v2 — STEND-RENEWAL: постоянное автопродление допусков стенда
 
 ПРОДУКТ: станция
 КЛАСС ЗАДАЧИ: смешанный — контракт и красная батарея одной пачкой; production после critic/freeze пишет implementer.
@@ -6,6 +6,7 @@
 АРХИТЕКТУРА: нет компонента (станционная обвязка, ядро продукта не меняется).
 СДАЧА: fixtures/workshop_project/stend_renewal_261/SDACHA.md
 КОНТЕКСТ: R-1168 через консультанта m5474: «Постоянный фикс автопродления допусков стенда — отдельной задачей. Владелец сборки стенда — станция (stend/build/4a858d46…, compose.candidate.yml / compose.agent.yml).» Основа дерева f697dc9fa48c3a51b24dc87e966e08bde8bd9429; HANDOFF старее дерева. Номер 261 уже зарезервирован, новый номер не выдаётся.
+V2 не заморожен. R-1200: добавлены только три пересечения CI с 235; остальные обязательства v1 неизменны.
 
 ## Существующее
 
@@ -64,6 +65,9 @@ B = bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh. �
 ЗОНА implementer: ops/server/stend/agent/ ops/server/stend/adapter/stend_adapter.py ops/server/stend/adapter/deploy.schema.json ops/server/stend/config/deploy.json.example ops/server/README.md
 ПЕРЕСЕЧЕНИЕ implementer: ops/server/README.md — 245 только описание настройки и наблюдения lifecycle190 стенда по 261; чужие разделы неизменны.
 ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-steps.tsv — 235 только сгенерированный шаг батареи check:stend-renewal-261-family-selftest; чужие шаги неизменны.
+ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 235 только замер шага батареи check:stend-renewal-261-family-selftest; чужие шаги неизменны.
+ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 235 только производная материализация генератором; чужие шаги неизменны.
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 002 только производная материализация генератором.
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 003 только производная материализация генератором.
 ПЕРЕСЕЧЕНИЕ orchestrator: .github/workflows/ci.yml — 004 только производная материализация генератором.

@@ -1,0 +1,290 @@
+OBJECT f2f8075a42b15c5acd42f0cc2374c84aa33cc1a8
+
+FIXTURE_BLOB probe.py 98078f3886e07db75556592007b38187cce7e4d1
+
+FIXTURE_BLOB bridge_reference.py 76d5f4841a68cafc318a5fbb6457e67e8e8138b0
+
+FIXTURE_BLOB verify.py 7774853f4d9fe9bf4b49683334a95abc17749054
+
+FIXTURE_BLOB SDACHA.md 55c19be3f2f3391603bb19689181ec4173c6964f
+
+BEFORE_REF origin/main f528856d479f518a9b627155b01827867f80cf4a
+
+COMMAND git clone --no-hardlinks --no-checkout /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m/tmp/before-261-3r__gsvh/repo
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m
+LOAD1 7.21630859375
+STDOUT
+
+STDERR
+Cloning into '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m/tmp/before-261-3r__gsvh/repo'...
+done.
+
+RC 0 EXPECTED 0
+
+COMMAND git switch --detach f528856d479f518a9b627155b01827867f80cf4a
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m/tmp/before-261-3r__gsvh/repo
+LOAD1 7.21630859375
+STDOUT
+
+STDERR
+HEAD is now at f528856d4 реестр: REPLACE строки 261 (replace_line, контракт 212)
+
+RC 0 EXPECTED 0
+
+COMMAND bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo .
+CWD /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tebb962304/m/tmp/before-261-3r__gsvh/repo
+LOAD1 7.21630859375
+STDOUT
+CELL prepare RED SUBJECT_MISSING
+CELL equivalent-json RED SUBJECT_MISSING
+CELL repeat-files RED SUBJECT_MISSING
+CELL preserve-command RED SUBJECT_MISSING
+CELL missing-secret RED SUBJECT_MISSING
+CELL public-secret RED SUBJECT_MISSING
+CELL bad-json RED SUBJECT_MISSING
+CELL duplicate-secret RED SUBJECT_MISSING
+CELL unknown-secret RED SUBJECT_MISSING
+CELL invalid-url RED SUBJECT_MISSING
+CELL role-injection RED SUBJECT_MISSING
+CELL same-login RED SUBJECT_MISSING
+CELL different-database RED SUBJECT_MISSING
+CELL bad-principal RED SUBJECT_MISSING
+CELL bad-command RED SUBJECT_MISSING
+CELL config-unknown RED SUBJECT_MISSING
+CELL config-newline RED SUBJECT_MISSING
+CELL compose-failure RED SUBJECT_MISSING
+CELL role-create RED SUBJECT_MISSING
+CELL role-create-encoded RED SUBJECT_MISSING
+CELL role-repeat RED SUBJECT_MISSING
+CELL role-extra-membership RED SUBJECT_MISSING
+CELL role-no-login RED SUBJECT_MISSING
+CELL role-rolsuper RED SUBJECT_MISSING
+CELL role-rolcreatedb RED SUBJECT_MISSING
+CELL role-rolcreaterole RED SUBJECT_MISSING
+CELL role-rolreplication RED SUBJECT_MISSING
+CELL role-rolbypassrls RED SUBJECT_MISSING
+CELL role-rolinherit RED SUBJECT_MISSING
+CELL role-admin RED SUBJECT_MISSING
+CELL role-inherit RED SUBJECT_MISSING
+CELL role-no-set RED SUBJECT_MISSING
+CELL role-connect-failure RED SUBJECT_MISSING
+CELL role-query-failure RED SUBJECT_MISSING
+CELL api-secret-boundary RED SUBJECT_MISSING
+CELL role-wrong-membership RED SUBJECT_MISSING
+CELL role-membership-case RED SUBJECT_MISSING
+CELL role-membership-space RED SUBJECT_MISSING
+CELL role-membership-nul RED SUBJECT_MISSING
+CELL role-membership-encoded RED SUBJECT_MISSING
+CELL identity-prepare-same-raw RED SUBJECT_MISSING
+CELL identity-prepare-same-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-prepare-same-encoded-renewal RED SUBJECT_MISSING
+CELL identity-prepare-different-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-prepare-different-encoded-renewal RED SUBJECT_MISSING
+CELL identity-prepare-same-password-encoded RED SUBJECT_MISSING
+CELL identity-prepare-different-password-encoded RED SUBJECT_MISSING
+CELL identity-prepare-same-host-encoded RED SUBJECT_MISSING
+CELL identity-prepare-different-host-encoded RED SUBJECT_MISSING
+CELL identity-prepare-renewal-empty RED SUBJECT_MISSING
+CELL identity-prepare-renewal-nul RED SUBJECT_MISSING
+CELL identity-prepare-renewal-slash RED SUBJECT_MISSING
+CELL identity-prepare-renewal-double RED SUBJECT_MISSING
+CELL identity-prepare-renewal-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-renewal-space RED SUBJECT_MISSING
+CELL identity-prepare-renewal-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-empty RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-nul RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-slash RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-double RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-space RED SUBJECT_MISSING
+CELL identity-prepare-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-prepare-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-prepare-url-authorizer-cr-trailing RED SUBJECT_MISSING
+CELL identity-bootstrap-same-raw RED SUBJECT_MISSING
+CELL identity-bootstrap-same-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-bootstrap-same-encoded-renewal RED SUBJECT_MISSING
+CELL identity-bootstrap-different-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-bootstrap-different-encoded-renewal RED SUBJECT_MISSING
+CELL identity-bootstrap-same-password-encoded RED SUBJECT_MISSING
+CELL identity-bootstrap-different-password-encoded RED SUBJECT_MISSING
+CELL identity-bootstrap-same-host-encoded RED SUBJECT_MISSING
+CELL identity-bootstrap-different-host-encoded RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-nul RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-slash RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-double RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-space RED SUBJECT_MISSING
+CELL identity-bootstrap-renewal-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-nul RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-slash RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-double RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-space RED SUBJECT_MISSING
+CELL identity-bootstrap-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-bootstrap-url-authorizer-cr-trailing RED SUBJECT_MISSING
+CELL identity-api-same-raw RED SUBJECT_MISSING
+CELL identity-api-same-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-api-same-encoded-renewal RED SUBJECT_MISSING
+CELL identity-api-different-encoded-authorizer RED SUBJECT_MISSING
+CELL identity-api-different-encoded-renewal RED SUBJECT_MISSING
+CELL identity-api-same-password-encoded RED SUBJECT_MISSING
+CELL identity-api-different-password-encoded RED SUBJECT_MISSING
+CELL identity-api-same-host-encoded RED SUBJECT_MISSING
+CELL identity-api-different-host-encoded RED SUBJECT_MISSING
+CELL identity-api-renewal-empty RED SUBJECT_MISSING
+CELL identity-api-renewal-nul RED SUBJECT_MISSING
+CELL identity-api-renewal-slash RED SUBJECT_MISSING
+CELL identity-api-renewal-double RED SUBJECT_MISSING
+CELL identity-api-renewal-uppercase RED SUBJECT_MISSING
+CELL identity-api-renewal-space RED SUBJECT_MISSING
+CELL identity-api-renewal-bad-percent RED SUBJECT_MISSING
+CELL identity-api-authorizer-empty RED SUBJECT_MISSING
+CELL identity-api-authorizer-nul RED SUBJECT_MISSING
+CELL identity-api-authorizer-slash RED SUBJECT_MISSING
+CELL identity-api-authorizer-double RED SUBJECT_MISSING
+CELL identity-api-authorizer-uppercase RED SUBJECT_MISSING
+CELL identity-api-authorizer-space RED SUBJECT_MISSING
+CELL identity-api-authorizer-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-api-url-renewal-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-renewal-password-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-password-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-host-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-renewal-host-userinfo RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-absent RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-zeros RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-range RED SUBJECT_MISSING
+CELL identity-api-url-renewal-port-text RED SUBJECT_MISSING
+CELL identity-api-url-renewal-query-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-fragment-empty RED SUBJECT_MISSING
+CELL identity-api-url-renewal-space-leading RED SUBJECT_MISSING
+CELL identity-api-url-renewal-nul-leading RED SUBJECT_MISSING
+CELL identity-api-url-renewal-tab-host RED SUBJECT_MISSING
+CELL identity-api-url-renewal-newline-host RED SUBJECT_MISSING
+CELL identity-api-url-renewal-cr-trailing RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-scheme-postgresql RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-scheme-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-percent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-unicode RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-bad-percent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-password-bad-utf8 RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-host-uppercase RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-host-userinfo RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-absent RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-zeros RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-range RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-port-text RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-query-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-fragment-empty RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-space-leading RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-space-password RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-nul-leading RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-tab-host RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-newline-host RED SUBJECT_MISSING
+CELL identity-api-url-authorizer-cr-trailing RED SUBJECT_MISSING
+CELL tick-good RED SUBJECT_MISSING
+CELL tick-mixed RED SUBJECT_MISSING
+CELL tick-empty RED SUBJECT_MISSING
+CELL tick-old RED SUBJECT_MISSING
+CELL tick-failed RED SUBJECT_MISSING
+CELL tick-substring RED SUBJECT_MISSING
+CELL tick-other-role RED SUBJECT_MISSING
+CELL tick-numeric RED SUBJECT_MISSING
+CELL tick-nonobject RED SUBJECT_MISSING
+CELL bridge-enabled RED BRIDGE_RENEWAL_MISSING
+CELL bridge-disabled GREEN
+CELL bridge-agent-command RED BRIDGE_RENEWAL_MISSING,AGENT_COMMAND_UNWRAPPED
+CELL bridge-missing-secret RED BRIDGE_RENEWAL_MISSING,RENEWAL_PREREQUISITE_NOT_ENFORCED
+CELL bridge-agent-requires-secret RED BRIDGE_RENEWAL_MISSING,RENEWAL_EFFECT_BEFORE_PREREQUISITE,RENEWAL_PREREQUISITE_NOT_ENFORCED
+CELL bridge-agent-with-secret RED BRIDGE_RENEWAL_MISSING
+CELL bridge-agent-unread-profile RED BRIDGE_RENEWAL_MISSING,RENEWAL_PREREQUISITE_NOT_ENFORCED
+CELL deploy-config-field RED DEPLOY_RENEWAL_FIELD_MISSING
+CELL schema-canon RED SUBJECT_MISSING
+CELLS 244 FAILURES 243
+
+STDERR
+
+RC 1 EXPECTED 1
+
+BEFORE_NAMED_RED True
+
+AUTHOR_CHECK_FAILURES 0

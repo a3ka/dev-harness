@@ -1,6 +1,6 @@
-# СДАЧА 261 — STEND-RENEWAL, авторская пачка до реализации
+# СДАЧА 261 v2 — переход bridge-мира 257 по R-1200
 
-Команды ниже — offline; никакой строки живой выкладки или чтения настоящего секрета. Полный каталог клеток/стабов выдаёт probe.py --catalog; числа не дублируются вручную. Текущие stdout/stderr/rc сохраняет verify.py в evidence.txt; evidence-sdacha.txt — исторический прогон исходного кандидата, check_sdacha --run в исправительном круге не запускается по заданию. Авторская модель — честный контроль чувствительности, не production и не PostgreSQL.
+OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2); кандидат — эта база плюс миграция bridge.py семьи257 и три пересечения CI с235 в тексте261 v2. Команды offline, без Docker socket, PG, настоящих секретов и live-выкладки. verify.py сохраняет фактический OBJECT, blob-идентичности проверяющих и сырой stdout/stderr/rc в evidence-v2-*.txt; прежние evidence*.txt исторические и неизменны. Каталог клеток/стабов генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
 
 ## Двери
 
@@ -8,23 +8,27 @@
 - Stabs · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --sintaksis · 0 · 0
-- ProductionBefore · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 1 · 1
+- Production · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Threat · bash scripts/check_threat_model.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Wiring · bash scripts/check_provodka.sh --grammar . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Specification · bash scripts/check_spec_ready.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
+- Legacy254 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
+- Agent257 · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo . · 0 · 0
+- Agent257Model · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model · 0 · 0
+- Agent257Stabs · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: verify.py исполняет двери и сравнивает фактические rc, для production дополнительно проверяет точное множество клеток и отсутствие checker exceptions · - · -
+- К-01 · чисто · вход: verify.py сравнивает фактические rc; BEFORE main/impl остаются историческими свидетельствами; текущий регресс254 и вся семья257 обязаны дать rc0, включая model/stabs257 · - · -
 - К-02 · чисто · вход: R-1168 — отдельная станционная задача; запрет рестартов и исключение живой выкладки сохранены буквально предметом и offline-границей батареи · - · -
 - К-03 · чисто · вход: Существующее фиксирует product HEAD, service-lifecycle/main/database/server, API role-bootstrap непригоден из-за двух чужих членств, stage/agent overlay/install/schema переиспользуются · - · -
-- К-04 · чисто · вход: правки только contracts261 и собственной fixture-семьи; production-зоны перечислены по существующему дереву, внешние product/build paths не являются зонами записи; origin census назван недоступным · - · -
+- К-04 · чисто · вход: R-1200 разрешает только переход bridge-мира257 и три пересечения CI в261 v2; production-база17223445f неизменна, frozen257/1 и261/1 не переписываются; мутации adapter/agent/schema исполняются в одноразовых копиях · - · -
 - К-05 · чисто · вход: файловый prepare, настоящий stage/overlay_document с fake subprocess, runtime cjs в свежей Node VM с query/execve-наблюдателем; логи Pino структурные с датой старта · - · -
 - К-06 · чисто · вход: отсутствие новой production поверхности SUBJECT_MISSING, отсутствие реального тика NOT_RUN; rc2 secret/log file отделён от rc1 format; никакого ложного живого PASS · - · -
 - К-07 · чисто · вход: ожидаемые rc/строки/байты base, исходная команда и профиль роли заданы в памяти до subject; before-set проверяется отдельно от ненулевого rc · - · -
-- К-08 · чисто · вход: STABS в probe.py связывает каждый дефект с различающим входом и честным соседом; мутации имени единственного членства и raw LOGIN краснеют до итогового полного честного контроля · - · -
+- К-08 · чисто · вход: STABS связывает дефект с различающим входом и честным соседом; bridge-стабы работают на мутированной production-копии без model и fallback; удалённый вызов раннего guard и ослабленный guard проверяются отдельно · - · -
 - К-09 · чисто · вход: IDENTITY_CASES отдельно проходят prepare/bootstrap/api; decoded LOGIN и сырой URL, включая case-fold host и нормализации parser, проверяются раздельно; дельта ниже фиксирует всю компонентную сверку · - · -
 - К-10 · чисто · вход: JSON Schema/PyYAML/ast/node --check/validate_std bash; сообщения API — JSONL, msg строгое поле, renewed непустой массив, не grep-подстрока · - · -
 - К-11 · чисто · вход: собственный временный файловый мини-мир и Node VM; subject не управляет ожиданиями проверяющего; Git refs и живые теги не влияют на постоянную батарею · - · -
@@ -41,7 +45,7 @@
 
 Текущий product logger пишет renewed массивом, тик не немедленный: отдельный authorizer pool и human principal/admin-command нужны по прочитанному коду, а не являются новой выдуманной привилегией renewal-логина. Runtime наследует существующий stand-entry, иначе тихо пропадёт денежная политика257. Secret0600 должен быть читаем UID контейнера: этот стык нельзя доказать chmod параметром Docker secrets.mode, игнорируемым bind backend.
 
-Вывод --repo до реализации должен быть красным по каждой новой клетке; единственный прежний зелёный контроль — bridge-disabled. ProductionBefore в этом листе ИСТОРИЧЕСКИЙ author-режим, после реализации оркестратор меняет ожидаемый rc на0 вместе с реальным замером, а не заставляет живой продукт оставаться красным. Ни этот лист, ни модель не означают critic accept/freeze/done или состоявшуюся выкладку.
+Дверь Production относится к текущему реализованному кандидату и ожидает rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. R-1200 разрешает миграцию bridge-enabled/bridge-needs-env/bridge-failed257 на приватный синтетический renewalSecretFile: прежние prepare/probe, identity, закрытая диагностика и rc сохраняются; bridge-disabled без обоих opt-in полей. Обязательный отказ agentConfigFile без renewalSecretFile остаётся bridge-agent-requires-secret261, его честный сосед — bridge-agent-with-secret. Этот лист не означает accept, done или разрешение выкладки.
 
 ## Дельта по вердикту d4ae43dc3 (блоки 1 и 2)
 
@@ -94,7 +98,7 @@
 
 Новый предикат проверяющего --sintaksis: изменение Node-копии грамматики при сохранённом каноне → rc1 URL_GRAMMAR_DRIFT; честное изменение только JSON whitespace → rc0. Адресное свидетельство — evidence-url-grammar.txt. Остальные проверяющие предикаты переиспользованы без смены обязательств. Двери и итоговый census — фактический evidence.txt; check_sdacha --run не выполняется по заданию (ENV-шов — оркестратору).
 
-Фактический итог исправления: --model rc0 CELLS 242 FAILURES 0; --stabs rc0 STABS 231 ZHIVYH 0, у каждого NAMED_RED/HONEST_NEIGHBOR True; --catalog подтверждает 242/231. Независимый подсчёт строк evidence даёт 242 CELL в model, 231 STAB в stabs, 117 новых URL-клеток. --repo . остаётся rc1 CELLS 242 FAILURES 241, единственный зелёный — bridge-disabled. Остальные двери таблицы выполнены с ожидаемыми rc; AUTHOR_CHECK_FAILURES 0. Ни check_sdacha --run, ни живые PG/Docker/стенд не запускались.
+Исторический итог предыдущего исправления (не результат текущего OBJECT): --model rc0 CELLS 242 FAILURES 0; --stabs rc0 STABS 231 ZHIVYH 0, у каждого NAMED_RED/HONEST_NEIGHBOR True; --catalog подтверждает 242/231. Независимый подсчёт строк прежнего evidence даёт 242 CELL в model, 231 STAB в stabs, 117 новых URL-клеток. --repo . был rc1 CELLS 242 FAILURES 241, единственный зелёный — bridge-disabled. Остальные двери прежней таблицы выполнены с ожидаемыми rc; AUTHOR_CHECK_FAILURES 0. Ни check_sdacha --run, ни живые PG/Docker/стенд тогда не запускались.
 
 ## Рефлексия процесса для общего журнала на main
 
@@ -103,3 +107,36 @@
 Наблюдение исправительного круга для записи на main: ранний return RUNTIME_NOT_EXECUTED стирал уже накопленный адресный диагноз IDENTITY_RC_OR_OUTPUT; первый локальный stab-прогон показал три NAMED_RED False при корректной красноте входов. Цена — один локальный прогон, не круг суда; класс конструкции checker-диагностики. Закрыто сохранением накопленных ошибок при отсутствии execve; те же адресные API-стабы теперь NAMED_RED True с честным соседом. Общий журнал из wip не менялся.
 
 Наблюдение текущего исправления для записи на main: библиотечный URL parser не является оракулом буквальных компонентов — Python hostname понижает регистр, Node нормализует port и управляющие, оба скрывают пустые query/fragment. Точечная правка сравнения host оставила бы этот же класс расхождений на других компонентах. Источник — К-09 и компонентная проба до правки; цена — один исправительный проход без нового платного суда; класс конструкции канона. Закрыто единым raw-shape перед parser, паритетом копии и адресными красными/честными соседями на трёх швах. Общий журнал из wip не менялся.
+
+## Адресная дельта арбитража 58c30a0f4
+
+| Блок | Способ | Проверяемый класс |
+|---|---|---|
+| Б2 | клетка | bridge-agent-requires-secret получает приватный валидный профиль и все его файлы из существующего мира257; отсутствует только renewalSecretFile. Отдельно проверяются NeedsEnv, отсутствие любых внешних операций и materialization до отказа. bridge-agent-with-secret использует тот же конструктор профиля с валидным secret и требует up, затем agent prepare с валидным кандидатным конфигом. Нечитаемый профиль сохранён отдельной bridge-agent-unread-profile. |
+| Б3 / вход model | канон/инструмент | Ожидаемые поля API заданы до renewal.prepare/overlay_document; model получает отдельный необёрнутый stand-entry, а не результат production. Никакого распознавания уже имеющегося loader. Model deploy-schema получает исходную схему без нового свойства. |
+| Б3 / Н-39 | клетка | Четыре прежних bridge-стаба перенесены на настоящие adapter.stage, agent.apply_renewal и deploy.schema.json. Новый agent-renewal-guard-call-lost удаляет вызов check_agent_renewal; прежний agent-no-renewal-prerequisite ослабляет само условие. Оба сохраняют честного соседа с agent+secret. Якорь обязан быть единственным, иначе rc2 без fallback. |
+| §3/§4 композиция | канон/инструмент + клетка | Настоящий renewal.prepare создаёт полный compose.renewal.yml. Независимо сверяются один loader вокруг stand-entry, uid:gid, secret locator/mapping, read-only mount, bootstrap completed dependency, ENV/stand policy и порядок base → renewal → agent в config/up. Удаление каждого сохраняемого поля и renewal-файла — адресный production-стаб; bridge-disabled остаётся зелёным. |
+
+Все прежние клетки и отрицательные входы сохранены; каталог и evidence дают текущие счётные значения. Честные эквиваленты equivalent-json, tick-mixed и encoded-URL соседи не изменены. Вновь проверяемые сохраняемые поля принимают как production, так и независимо построенный model-вариант; guard допускает профиль с корректным secret и legacy без agent opt-in. Свойства совместимости257 не ослаблены и её мир не мигрирован ночью.
+
+Фактические двери и BEFORE — evidence-fix2-doors.txt, evidence-fix2-before-main.txt, evidence-fix2-before-impl.txt; точный регресс — evidence-fix2-regressions.txt; исполнение листа с SDACHA_BUDZHET_SEK=7200 и SDACHA_TIMEOUT_SEK=4200 — evidence-fix2-sdacha.txt. Запуск каждой тяжёлой команды требует load1 <24; NOT_RUN не считается зелёным. Исторические файлы evidence.txt/evidence-sdacha.txt неизменны.
+
+Наблюдение процесса для записи оркестратором на main: модель, применённая после production-преобразования, может одновременно удвоить корректную обёртку и маскировать мутацию; prerequisite-клетка с посторонним unread-профилем даёт ложную зелень. Источник — арбитраж Б2/Б3, цена — адресный ремонт одного fixture-мира. Закрыто независимым входом модели, полноценным планом, production-мутациями и позитивным соседом с тем же конструктором профиля; общий журнал из wip не изменялся.
+
+## Свидетельство v2: миграция 9bf36eacf, контракт 6ddee6e90
+
+Фактическая цепочка доставки: 17223445f → 9bf36eacf (миграция257) → 6ddee6e90a3d30b86dde552bb7a3c966398cf4c5 (контракт261 v2). OBJECT 16bc662d0 в скопированных doors/regressions/census/environment — исторический объект предшественника до пересборки; сырые свидетельства не переименованы в результат нового объекта. Ссылки на d1169529d из пересобранной цепочки не требуются.
+
+evidence-v2-doors.txt: production/model261 — CELLS 244 FAILURES 0; stabs261 — STABS 237 ZHIVYH 0; catalog/sintaksis/precision/threat/wiring/spec/ceilings — каждый rc0. evidence-v2-regressions.txt: legacy254 — CELLS 125 FAILURES 0; repo/model257 — CELLS 231 FAILURES 0; stabs257 — STABS 226 ZHIVYH 0. Все адресные NAMED_RED/HONEST_NEIGHBOR истинны.
+
+evidence-v2-census.txt: независимый подсчёт каталогов в одноразовой Git-копии на базе17223445f и кандидате подтверждает неизменные числа: 257 клетки231→231/стабы226→226; 261 клетки244→244/стабы237→237. Привязки стабов и отказ bridge-agent-requires-secret261 не менялись.
+
+Полный census235 НЕ зелёный. В изолированной копии frozen/contracts/001/1 указывает непосредственно на commit9a821fb31b9205a5d58a78006dabbbad0e440576, тогда как snapshot и исходный репозиторий несут tag-object892b07e33bd38a628154047d906263f9c9ee1bbf: штатный context.py даёт rc1 SNAPSHOT_TAG_CHANGED frozen/contracts/001/1. В одноразовой копии после fetch настоящих тегов с /home/harness/dev-harness та же команда даёт rc1 NEW_INTERSECTION_MISSING frozen/contracts/261/1 registry/ci-steps.tsv: forward-проверка перебирает все поздние теги, не только высшие версии. Frozen261/1 не переписывается. Штатный verify со snapshot и только новым кандидатным261/2 даёт rc0 — это ограниченное доказательство трёх новых строк, НЕ accept полного census. Снятие карантина235 заблокировано до адресного решения оркестратора вне зоны этой пачки; freeze261/2 сам по себе старый тег не исключает.
+
+Наблюдение процесса для записи на main: isolated-копия несёт peeled commit вместо annotated identity frozen001/1; pinned snapshot-гейт поэтому отказывает до предметной проверки. Отдельно all-version forward-census не может озелениться новой версией исправленного контракта, пока судит прежний несовместимый тег. Источник — реальные два census-отказа; цена — один disposable Git-замер. Граница явно доложена оркестратору, теги и семья235 этой пачкой не менялись; ОТКРЫТО вне зоны. Общий журнал из wip не изменён.
+
+## Повтор на фактической базе 6ddee6e90
+
+Шесть файлов перед копированием приняты по SHA256SUMS.txt из задания; все шесть проверок sha256sum --check дали OK. evidence-v2-sdacha.txt перезаписан реальным повтором на 6ddee6e90: check_sdacha --run rc0, двери=14, карта=17/17, дельта=0; сырой stdout/stderr и OBJECT записаны runner verify.py. Следующий последовательный verify.py остановил все десять независимых дверей до запуска: load1=31.25634765625 ≥24, NOT_RUN RESOURCE_PRECONDITION, AUTHOR_CHECK_FAILURES 10, rc1. Этот отказ сохранён отдельно в evidence-v2c-doors-not-run.txt; evidence-v2-doors.txt остаётся неизменным историческим свидетельством предшественника. Независимые повторные двери261 и регресс257 на этой копии пока NOT_RUN; зелёный check_sdacha не подменяет требуемые отдельные прогоны.
+
+Наблюдение процесса для записи оркестратором на main: после разрешённого удаления local user.* сохранилась identity implementer из внешнего session .gitconfig; запрет обходить иной источник остановил коммит до решения оркестратора. После успешного последовательного check_sdacha нагрузка выросла выше установленной предпосылки runner; NOT_RUN сохранён отдельно, историческая зелень не выдана за новый прогон. Общий журнал из wip не изменён.

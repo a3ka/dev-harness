@@ -35,6 +35,13 @@ STAND_ENTRY = HERE / 'stand-entry.js'
 STAND_ENTRY_NAME = 'stand-entry.js'
 STAND_POLICY_NAME = 'stand-policy.json'
 STAND_MOUNT = '/stand'
+# 261 (STEND-RENEWAL): слой продления допусков. План кандидата
+# compose.renewal.yml кладёт загрузчик в /run/stend-renewal/runtime.cjs и
+# объявляет секрет stend-renewal; слой агента этот loader НЕ перетирает:
+# свой окончательный stand-entry оборачивается им, а secret/mount/
+# depends_on/uid слоя продления сохраняются (И4).
+RENEWAL_MOUNT = '/run/stend-renewal'
+RENEWAL_OVERLAY = 'compose.renewal.yml'
 # Конечные границы ожидания: короткие команды оператора — его timeoutSeconds,
 # подъём контура (PG18, миграции, образ агента) — отдельная граница.
 BRINGUP_TIMEOUT = 1800
@@ -118,8 +125,13 @@ def compose(c, *args, reason='AGENT_FAILED', timeout=None):
     Наружу не выходят ни argv, ни stdout/stderr команды, ни текст исключения:
     только имя причины и rc (И7). Timeout — конечный: ожидание оператора.
     """
-    argv = ['docker', 'compose', '--project-name', c['project'], '--file', c['composeFile'],
-            '--file', str(Path(c['candidateDir']) / 'compose.agent.yml'), *args]
+    argv = ['docker', 'compose', '--project-name', c['project'], '--file', c['composeFile']]
+    # 261: слой продления — часть плана кандидата: без него api остался бы
+    # без штатных пулов lifecycle190 и без bootstrap роли продления (И4).
+    renewal = Path(c['candidateDir']) / RENEWAL_OVERLAY
+    if renewal.is_file():
+        argv += ['--file', str(renewal)]
+    argv += ['--file', str(Path(c['candidateDir']) / 'compose.agent.yml'), *args]
     try:
         result = subprocess.run(argv, capture_output=True, text=True,
                                 timeout=c['timeoutSeconds'] if timeout is None else timeout)
@@ -304,6 +316,76 @@ def stand_policy(host_profile):
     return policy
 
 
+def renewal_layer(folder):
+    """Слой продления (261) в каталоге кандидата: план compose.renewal.yml.
+
+    Нет плана — None: путь без слоя продления. В deploy-контуре adapter
+    при agentConfigFile этого случая не остаётся: без renewalSecretFile
+    агентный контур отсечён на deploy-шве до первого up (NEEDS_ENV,
+    check_agent_renewal адаптера), план материализуется раньше слоя
+    агента; None остаётся путём standalone-вызовов CLI вне adapter
+    (клетки 257, ручной запуск оператора без плана).
+    """
+    path = Path(folder) / RENEWAL_OVERLAY
+    if not path.is_file():
+        return None
+    try:
+        document = yaml.safe_load(path.read_text())
+    except (OSError, yaml.YAMLError):
+        return None
+    return document if isinstance(document, dict) else {}
+
+
+def renewal_api(plan):
+    """Сервис api плана продления (пустой словарь, если его нет)."""
+    services = plan.get('services', {}) if isinstance(plan, dict) else {}
+    api = services.get('api', {}) if isinstance(services, dict) else {}
+    return api if isinstance(api, dict) else {}
+
+
+def apply_renewal(api, plan):
+    """Loader продления поверх команды api и сохранение полей слоя.
+
+    Команда api становится загрузчиком продления поверх исходной
+    (stand-entry 257); секрет, монтирование загрузчика, непривилегированный
+    uid:gid и зависимость от завершившегося renewal-bootstrap сохраняются
+    из плана продления: compose.agent.yml не перетирает loader слоя (И2/И4).
+    """
+    renewal = renewal_api(plan)
+    check_renewal_secret(plan)
+    api['command'] = ['node', RENEWAL_MOUNT + '/runtime.cjs', 'api', '--', *api.get('command', [])]
+    for key in ('user', 'secrets'):
+        if renewal.get(key):
+            api[key] = renewal[key]
+    if renewal.get('volumes'):
+        api['volumes'] = list(renewal['volumes']) + list(api.get('volumes', []))
+    if renewal.get('depends_on'):
+        api['depends_on'] = {**renewal['depends_on'], **api.get('depends_on', {})}
+
+
+def check_renewal_secret(plan):
+    """Секрет слоя продления доступен контейнеру api — предпосылка
+    готовности агентного контура.
+
+    Секрет продления — приватный файл оператора (0600): если он не
+    объявлен или доступен не только владельцу, api кандидата поднялся бы
+    без канала продления (тихое отключение) — NEEDS_ENV (И2/И3).
+    """
+    locator = plan.get('secrets', {}) if isinstance(plan, dict) else {}
+    if not isinstance(locator, dict):
+        return
+    for name, item in locator.items():
+        path = item.get('file') if isinstance(item, dict) else None
+        if not path:
+            continue
+        try:
+            mode = os.stat(path).st_mode & 0o777
+        except OSError:
+            raise Refusal('NEEDS_ENV', 2) from None
+        if mode & 0o077:
+            raise Refusal('NEEDS_ENV', 2)
+
+
 def overlay_document(c, folder, policy, manifest=None):
     """Слой кандидата: сервис агента, его bootstrap и вход агента в api.
 
@@ -341,6 +423,15 @@ def overlay_document(c, folder, policy, manifest=None):
         overlay['services']['api']['volumes'] = [
             str(folder / STAND_ENTRY_NAME) + ':' + STAND_MOUNT + '/' + STAND_ENTRY_NAME + ':ro',
             str(folder / STAND_POLICY_NAME) + ':' + STAND_MOUNT + '/policy.json:ro']
+        # 261: loader продления оборачивает СВОЙ окончательный stand-entry,
+        # а поля слоя (secret/mount/depends_on/uid) сохраняются (И4). В
+        # deploy-контуре adapter при agentConfigFile план обязан быть:
+        # отсутствие renewalSecretFile отсечено до первого up, так что
+        # отсутствие плана здесь — не допустимая готовность агентного
+        # контура.
+        plan = renewal_layer(folder)
+        if plan is not None:
+            apply_renewal(overlay['services']['api'], plan)
     if manifest is not None:
         # Манифест AGENT-HOST: приватный файл каталога кандидата (0600),
         # подключается в контейнер агента read-only. Исходный операторский
