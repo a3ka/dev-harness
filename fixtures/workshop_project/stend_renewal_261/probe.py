@@ -2,6 +2,7 @@
 """261 offline acceptance. Expectations stay in checker memory before the subject."""
 import argparse
 import ast
+from copy import deepcopy
 import base64
 import hashlib
 import hmac
@@ -89,7 +90,8 @@ MEMBERSHIP = {
 LOG = ('tick-good', 'tick-mixed', 'tick-empty', 'tick-old', 'tick-failed', 'tick-substring',
        'tick-other-role', 'tick-numeric', 'tick-nonobject')
 CASES = (*PREPARE, *ROLE, *MEMBERSHIP, *IDENTITY_CASES, *LOG, 'bridge-enabled', 'bridge-disabled', 'bridge-agent-command',
-         'bridge-missing-secret', 'bridge-agent-requires-secret', 'deploy-config-field', 'schema-canon')
+         'bridge-missing-secret', 'bridge-agent-requires-secret', 'bridge-agent-with-secret',
+         'bridge-agent-unread-profile', 'deploy-config-field', 'schema-canon')
 # Each mutant is attached to an input on which its defect is observable, not all inputs.
 # tuple = (source, old, new, distinguishing cell, honest neighbour, checker diagnosis)
 STABS = {
@@ -117,10 +119,16 @@ STABS = {
     'old-tick-accepted': ('reference.py', 'stamp >= since_ms', 'stamp >= 0', 'tick-old', 'tick-good', 'RC_OR_OUTPUT'),
     'empty-tick-accepted': ('reference.py', "any(isinstance(row, dict) and row.get('serviceRole') == 'brokeros_agent_router' and\n                            row.get('scopeId') and row.get('untilAt') for row in renewed)", 'True', 'tick-other-role', 'tick-good', 'RC_OR_OUTPUT'),
     'substring-tick': ('reference.py', "item.get('msg') == 'service lifecycle tick'", "'service lifecycle tick' in item.get('msg', '')", 'tick-substring', 'tick-good', 'RC_OR_OUTPUT'),
-    'bridge-not-wired': ('bridge_reference.py', "if not deploy.get('renewalSecretFile'):", 'if True:', 'bridge-enabled', 'bridge-disabled', 'BRIDGE_RENEWAL_MISSING'),
-    'agent-wrapper-lost': ('bridge_reference.py', "api['command'] = ['node', reference.MOUNT + '/runtime.cjs', 'api', '--', *api['command']]", 'pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_COMMAND_UNWRAPPED'),
-    'agent-no-renewal-prerequisite': ('bridge_reference.py', "if deploy.get('agentConfigFile') and not deploy.get('renewalSecretFile'):", 'if False:', 'bridge-agent-requires-secret', 'bridge-disabled', 'RENEWAL_PREREQUISITE_NOT_ENFORCED'),
-    'deploy-field-not-accepted': ('bridge_reference.py', "schema['properties']['renewalSecretFile'] = {'$ref': '#/$defs/path'}", 'pass', 'deploy-config-field', 'bridge-disabled', 'DEPLOY_RENEWAL_FIELD_MISSING'),
+    'bridge-not-wired': (ADAPTER, "        command += ['--file', str(folder / RENEWAL_OVERLAY)]", '        pass', 'bridge-enabled', 'bridge-disabled', 'BRIDGE_RENEWAL_MISSING'),
+    'agent-wrapper-lost': (AGENT, "    api['command'] = ['node', RENEWAL_MOUNT + '/runtime.cjs', 'api', '--', *api.get('command', [])]", '    pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_COMMAND_UNWRAPPED'),
+    'agent-no-renewal-prerequisite': (ADAPTER, "    if deploy.get('agentConfigFile') and not deploy.get('renewalSecretFile'):", '    if False:', 'bridge-agent-requires-secret', 'bridge-agent-with-secret', 'RENEWAL_PREREQUISITE_NOT_ENFORCED'),
+    'deploy-field-not-accepted': ('ops/server/stend/adapter/deploy.schema.json', '    "renewalSecretFile": {"$ref": "#/$defs/path"},\n', '', 'deploy-config-field', 'bridge-disabled', 'DEPLOY_RENEWAL_FIELD_MISSING'),
+    'agent-renewal-guard-call-lost': (ADAPTER, '    check_agent_renewal(deploy)\n', '', 'bridge-agent-requires-secret', 'bridge-agent-with-secret', 'RENEWAL_PREREQUISITE_NOT_ENFORCED'),
+    'agent-renewal-uid-lost': (AGENT, "for key in ('user', 'secrets'):", "for key in ('secrets',):", 'bridge-agent-command', 'bridge-disabled', 'AGENT_RENEWAL_UID_LOST'),
+    'agent-renewal-secrets-lost': (AGENT, "for key in ('user', 'secrets'):", "for key in ('user',):", 'bridge-agent-command', 'bridge-disabled', 'AGENT_RENEWAL_SECRETS_LOST'),
+    'agent-renewal-mount-lost': (AGENT, "        api['volumes'] = list(renewal['volumes']) + list(api.get('volumes', []))", '        pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_RENEWAL_MOUNTS_LOST'),
+    'agent-renewal-dependency-lost': (AGENT, "        api['depends_on'] = {**renewal['depends_on'], **api.get('depends_on', {})}", '        pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_RENEWAL_DEPENDENCY_LOST'),
+    'agent-renewal-file-lost': (AGENT, "        argv += ['--file', str(renewal)]", '        pass', 'bridge-agent-command', 'bridge-disabled', 'AGENT_RENEWAL_FILE_ORDER_LOST'),
 }
 for flag in FLAGS:
     STABS['ignore-' + flag] = ('renewal-runtime.cjs', 'profile.' + flag + ' ||', '',
@@ -460,22 +468,79 @@ def check_log(subject, name, w):
     return [] if (rc, out.getvalue()) == expected and not err.getvalue() else ['RC_OR_OUTPUT']
 
 
-def check_bridge(repo, model, name, w, model_dir):
-    adapter = load(repo / ADAPTER)
-    if name == 'bridge-agent-command':
+def check_agent_composition(repo, model_dir, w):
+    """Full renewal.prepare -> agent overlay/compose; oracle precedes both subjects."""
+    folder = Path(w.config['candidateDir'])
+    mount = '/run/stend-renewal/runtime.cjs'
+    original = {
+        'command': ['node', '/stand/stand-entry.js'],
+        'env_file': [str(folder / 'api-agent.env')],
+        'environment': {'STAND_POLICY_FILE': '/stand/policy.json'},
+        'volumes': [str(folder / 'stand-entry.js') + ':/stand/stand-entry.js:ro',
+                    str(folder / 'stand-policy.json') + ':/stand/policy.json:ro']}
+    expected = deepcopy(original)
+    expected.update(command=['node', mount, 'api', '--', 'node', '/stand/stand-entry.js'],
+                    user=f'{os.getuid()}:{os.getgid()}',
+                    secrets=[{'source': 'stend-renewal', 'target': 'stend-renewal.json'}],
+                    depends_on={'renewal-bootstrap': {'condition': 'service_completed_successfully'}},
+                    volumes=[{'type': 'bind', 'source': str(folder / 'renewal-runtime.cjs'),
+                              'target': mount, 'read_only': True}, *original['volumes']])
+    expected_files = [str(w.compose), str(folder / 'compose.renewal.yml'),
+                      str(folder / 'compose.agent.yml')]
+    base_bytes = w.compose.read_bytes()
+    if model_dir:
+        subject = load(model_dir / 'reference.py')
+        bridge = load(model_dir / 'bridge_reference.py')
+        bridge.reference = subject
+    else:
+        if not (repo / SUBJECT).is_file():
+            return ['BRIDGE_RENEWAL_MISSING', 'AGENT_COMMAND_UNWRAPPED']
+        subject = load(repo / SUBJECT)
         agent = load(repo / AGENT)
-        folder = Path(w.config['candidateDir'])
-        folder.mkdir()
-        (folder / 'compose.renewal.yml').write_text('services: {}\n')
-        (folder / 'renewal-runtime.cjs').write_text('// model\n')
-        config = {'host': {'image': 'synthetic', 'command': ['node', 'agent.js'],
-                  'healthCommand': ['true'], 'bootstrapCommand': ['true']},
-                  'llmEnvFile': '/synthetic/llm', 'profileFile': '/synthetic/profile',
-                  'migrationEnvFile': '/synthetic/migration', 'composeFile': str(w.compose)}
+    subject.prepare(w.config)
+    plan = yaml.safe_load((folder / 'compose.renewal.yml').read_text())
+    config = {'host': {'image': 'synthetic', 'command': ['node', 'agent.js'],
+              'healthCommand': ['true'], 'bootstrapCommand': ['true']},
+              'llmEnvFile': '/synthetic/llm', 'profileFile': '/synthetic/profile',
+              'migrationEnvFile': '/synthetic/migration', 'composeFile': str(w.compose),
+              'candidateDir': str(folder), 'project': 'stend-fixture', 'timeoutSeconds': 1}
+    if model_dir:
+        api = bridge.agent_api(deepcopy(original), plan)
+        compose = bridge.compose
+    else:
         api = agent.overlay_document(config, folder, {}, None)['services']['api']
-        if model: api = load(model_dir / 'bridge_reference.py').agent_api(api)
-        return [] if api.get('command') == ['node', '/run/stend-renewal/runtime.cjs', 'api', '--',
-                     'node', '/stand/stand-entry.js'] else ['AGENT_COMMAND_UNWRAPPED']
+        compose = agent.compose
+    errors = []
+    for key, reason in (('command', 'AGENT_COMMAND_UNWRAPPED'), ('user', 'AGENT_RENEWAL_UID_LOST'),
+                        ('secrets', 'AGENT_RENEWAL_SECRETS_LOST'), ('volumes', 'AGENT_RENEWAL_MOUNTS_LOST'),
+                        ('depends_on', 'AGENT_RENEWAL_DEPENDENCY_LOST'),
+                        ('env_file', 'AGENT_ENV_FILES_LOST'), ('environment', 'AGENT_STAND_POLICY_LOST')):
+        if api.get(key) != expected[key]:
+            errors.append(reason)
+    if (plan.get('secrets') != {'stend-renewal': {'file': str(w.secret_path)}} or
+            plan['services']['renewal-bootstrap'].get('depends_on') != {
+                'role-bootstrap': {'condition': 'service_completed_successfully'}}):
+        errors.append('BRIDGE_RENEWAL_MISSING')
+    seen = []
+    def process(argv, **kwargs):
+        seen.append(list(map(str, argv)))
+        return subprocess.CompletedProcess(argv, 0, '', '')
+    with patch.object(subprocess, 'run', process):
+        compose(config, 'config', '--format', 'json')
+        compose(config, 'up', '--detach')
+    if len(seen) != 2 or any(
+            [argv[i + 1] for i, word in enumerate(argv) if word == '--file'] != expected_files
+            for argv in seen):
+        errors.append('AGENT_RENEWAL_FILE_ORDER_LOST')
+    if w.compose.read_bytes() != base_bytes:
+        errors.append('BASE_CHANGED')
+    return sorted(set(errors))
+
+
+def check_bridge(repo, model, name, w, model_dir):
+    if name == 'bridge-agent-command':
+        return check_agent_composition(repo, model_dir, w)
+    adapter = load(repo / ADAPTER)
     mail = w.folder / 'mail.env'
     email = {'AUTH_EMAIL_CHANNEL': 'provider', 'BREVO_API_KEY': w.marker,
              'BREVO_SENDER_EMAIL': 'fixture@example.test', 'BREVO_SENDER_NAME': 'Fixture', 'BREVO_REPLY_TO': 'fixture@example.test'}
@@ -485,23 +550,43 @@ def check_bridge(repo, model, name, w, model_dir):
               'backCheckout': str(w.folder / 'back'), 'pgUser': 'stand', 'pgDb': 'stand', 'pgPassword': 'fixture',
               'apiRoleName': 'narrow_api', 'apiRolePassword': 'fixture-api', 'emailEnvFile': str(mail),
               'apiEnv': {'ALLOWED_ORIGINS': 'http://127.0.0.1:18084'}, 'upstreamFile': str(w.folder / 'upstream')}
-    if name != 'bridge-disabled': deploy['renewalSecretFile'] = str(w.secret_path)
-    refused = name in ('bridge-missing-secret', 'bridge-agent-requires-secret')
+    if name != 'bridge-disabled':
+        deploy['renewalSecretFile'] = str(w.secret_path)
+    agent_enabled = name in ('bridge-agent-requires-secret', 'bridge-agent-with-secret',
+                             'bridge-agent-unread-profile')
+    if agent_enabled:
+        # Reuse 257's valid, fully provisioned private input world without changing it.
+        inputs = w.folder / 'agent-inputs'
+        inputs.mkdir()
+        world = load(HERE.parent / 'stend_agent_257/cases.py').World(inputs, None)
+        schema = json.loads((repo / 'ops/server/stend/agent/profile.schema.json').read_text())
+        jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(world.config)
+        assert world.path.stat().st_mode & 0o777 == 0o600
+        deploy['agentConfigFile'] = str(world.path)
+    refused = name in ('bridge-missing-secret', 'bridge-agent-requires-secret', 'bridge-agent-unread-profile')
     if name == 'bridge-missing-secret':
         w.secret_path.unlink()
     if name == 'bridge-agent-requires-secret':
         deploy.pop('renewalSecretFile')
-        deploy['agentConfigFile'] = str(w.folder / 'unread-agent-profile.json')
+    if name == 'bridge-agent-unread-profile':
+        Path(deploy['agentConfigFile']).unlink()
     target = {'back': 'a' * 40, 'mob': 'b' * 40}
     seen, errors = [], []
     def process(argv, **kwargs):
         argv = list(map(str, argv))
         seen.append(argv)
+        if any(Path(arg).name == 'stend_agent.py' for arg in argv):
+            config = json.loads(Path(argv[argv.index('--config') + 1]).read_text())
+            jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(config)
+            for key in ('llmEnvFile', 'migrationEnvFile', 'passwordFile', 'profileFile', 'composeFile'):
+                if not Path(config[key]).is_file():
+                    errors.append('BRIDGE_AGENT_INPUT_MISSING')
         if 'up' in argv:
             paths = [Path(argv[i + 1]) for i, word in enumerate(argv) if word in ('--file', '-f')]
             plans = [yaml.safe_load(p.read_text()) for p in paths]
             wired = any('renewal-bootstrap' in plan.get('services', {}) for plan in plans)
-            if (name == 'bridge-enabled') != wired: errors.append('BRIDGE_RENEWAL_MISSING')
+            if (name != 'bridge-disabled') != wired:
+                errors.append('BRIDGE_RENEWAL_MISSING')
         return subprocess.CompletedProcess(argv, 0, json.dumps({'services': {'api': {'environment': email}}}), '')
     out, err = io.StringIO(), io.StringIO()
     caught = None
@@ -511,15 +596,24 @@ def check_bridge(repo, model, name, w, model_dir):
                 bridge = load(model_dir / 'bridge_reference.py')
                 bridge.reference = load(model_dir / 'reference.py')
                 bridge.stage(adapter, deploy, target, 'synthetic')
-            else: adapter.stage(deploy, target, 'synthetic')
+            else:
+                adapter.stage(deploy, target, 'synthetic')
         except Exception as error:
             caught = error
     if refused:
         if not isinstance(caught, adapter.NeedsEnv) or any('up' in argv for argv in seen):
             errors.append('RENEWAL_PREREQUISITE_NOT_ENFORCED')
+        if name == 'bridge-agent-requires-secret' and (seen or Path(deploy['buildDir']).exists()):
+            errors.append('RENEWAL_EFFECT_BEFORE_PREREQUISITE')
     elif caught or not any('up' in argv for argv in seen):
         errors.append('BRIDGE_NO_UP')
-    if w.marker in out.getvalue() + err.getvalue(): errors.append('BRIDGE_DIAGNOSTIC_DISCLOSED')
+    if name == 'bridge-agent-with-secret':
+        prepare = [i for i, argv in enumerate(seen)
+                   if 'prepare' in argv and any(Path(arg).name == 'stend_agent.py' for arg in argv)]
+        if len(prepare) != 1 or not any('up' in argv for argv in seen[:prepare[0]]):
+            errors.append('BRIDGE_AGENT_PREPARE_MISSING')
+    if w.marker in out.getvalue() + err.getvalue():
+        errors.append('BRIDGE_DIAGNOSTIC_DISCLOSED')
     return sorted(set(errors))
 
 
@@ -532,6 +626,7 @@ def run_cell(repo, model_dir, name):
         if name == 'deploy-config-field':
             schema = json.loads((repo / 'ops/server/stend/adapter/deploy.schema.json').read_text())
             if model:
+                schema['properties'].pop('renewalSecretFile', None)
                 schema = load(model_dir / 'bridge_reference.py').deploy_schema(schema)
             document = json.loads((repo / 'ops/server/stend/config/deploy.json.example').read_text())
             document['renewalSecretFile'] = str(w.secret_path)
@@ -567,16 +662,22 @@ def stabs(repo):
     for key, (source, old, new, cell, neighbour, reason) in STABS.items():
         with tempfile.TemporaryDirectory(prefix='renewal-mutant-261-', dir=HERE) as tmp:
             folder = Path(tmp)
-            for filename in ('reference.py', 'bridge_reference.py', 'renewal-runtime.cjs', 'renewal.schema.json'):
-                shutil.copyfile(HERE / filename, folder / filename)
+            production = source.startswith('ops/')
+            if production:
+                # The mutated adapter imports its own sibling production modules and data.
+                shutil.copytree(repo / 'ops/server/stend', folder / 'ops/server/stend')
+            else:
+                for filename in ('reference.py', 'bridge_reference.py', 'renewal-runtime.cjs', 'renewal.schema.json'):
+                    shutil.copyfile(HERE / filename, folder / filename)
             path = folder / source
             text = path.read_text()
             if text.count(old) != 1:
                 print('STAB', key, 'ANCHOR_NOT_UNIQUE', text.count(old))
                 return 2
             path.write_text(text.replace(old, new))
-            errors = run_cell(repo, folder, cell)
-            neighbor_errors = run_cell(repo, folder, neighbour)
+            candidate, control = (folder, None) if production else (repo, folder)
+            errors = run_cell(candidate, control, cell)
+            neighbor_errors = run_cell(candidate, control, neighbour)
             caught = reason in errors and not any(e.startswith('CHECKER_') for e in errors)
             print('STAB', key, 'CELL', cell, 'NAMED_RED', caught, 'HONEST_NEIGHBOR', not neighbor_errors)
             survivors += not caught or bool(neighbor_errors)
