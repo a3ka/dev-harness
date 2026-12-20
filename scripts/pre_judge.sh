@@ -8,12 +8,14 @@
 # Форма prepare дополнительно удостоверяет успех (071 v3): nonce экземпляра
 # созданной Git-регистрации и запись RUNTIME_PREPARE_071 во внешнем учёте.
 #
-# ВЫЗОВ (грамматика argv замкнута, пять форм):
+# ВЫЗОВ (грамматика argv замкнута, семь форм):
 #   bash scripts/pre_judge.sh prepare   --repo R --branch B --sostojanie S [--timeout T] [--role ROLE]
 #   bash scripts/pre_judge.sh sync-main --repo R
 #   bash scripts/pre_judge.sh verdict   --repo R --file V
 #   bash scripts/pre_judge.sh archive   --repo R
 #   bash scripts/pre_judge.sh setup     --repo R --object O --subject N --role ROLE
+#   bash scripts/pre_judge.sh architecture-prepare --repo R --project P --repository OWNER/REPO --pr N --head SHA40
+#   bash scripts/pre_judge.sh architecture-verdict --repo R --project P --repository OWNER/REPO --pr N --head SHA40 --file V --critic-session ID
 #
 # Коды возврата:
 #   0 — преддверие готово. Машинный вывод — stdout (OBJECT=, RUNTIME_WORKTREE=,
@@ -83,6 +85,17 @@ set -uo pipefail
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_TEMPLATE_DIR GIT_CEILING_DIRECTORIES
+
+# 260: внешние формы архитектурного объекта — преддверие и материализация по
+# ЯВНОЙ тройке repository/pr/head (контракт 260 «Дверь архитектуры»). Формы
+# расширяют существующую дверь, а не вводят обычный task-спавн мимо неё:
+# подготовка зовёт ШТАТНЫЙ setup 229, материализация — ШТАТНЫЙ verdict и
+# настоящие models_actual/check_sud_model. Ветка стоит ДО общего разбора argv:
+# её грамматика — argv самих внешних форм.
+case "${1:-}" in
+  architecture-prepare|architecture-verdict)
+    exec python3 "$(dirname "${BASH_SOURCE[0]}")/architecture_object.py" "$@" ;;
+esac
 
 # 229 (Г-1): новая форма `setup` — подготовка среды судьи В ЕГО СОБСТВЕННОЙ
 # копии (HEAD=OBJECT, ветка wip/NNN/роль, JUDGE_SCRATCH=<копия>/tmp/j, запуск
