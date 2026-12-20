@@ -26,6 +26,9 @@ def world(case):
 
 def configure_world(case, w):
     w['git'] = prior.git
+    import v2
+    if case in v2.CASES:
+        return v2.configure(case, w, prior, commit_verdict, rehead, text, VERDICT)
     root, g = w['root'], prior.git
     old = obj = w['head']
     verdict = VERDICT

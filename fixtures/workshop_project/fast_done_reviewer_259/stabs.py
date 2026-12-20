@@ -20,6 +20,8 @@ LINKS = {
     'writes-register': ('shell/verdict-descendant', 'shell/fail'),
     'regex-object-count': ('shell/duplicate-object-invalid', 'shell/empty-reviews'),
 }
+from v2 import LINKS as V2_LINKS
+LINKS.update(V2_LINKS)
 
 
 @contextmanager
