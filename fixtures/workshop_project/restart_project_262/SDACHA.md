@@ -1,12 +1,12 @@
-# СДАЧА 262 — проектный корень двери
+# СДАЧА 262 v2 — профильный HANDOFF и state-ref
 
-Швы: установленная scripts/orch_restart.sh --as с явным ORCH_REPO_ROOT; собственные реальные Git-репозитории, detector, GC, lib_session; журналы/маркер/след в мире. Reference-накладка живёт только в probe.py и не реализует production. Полные ожидания и fingerprints удерживаются в памяти до субъекта. --compat сравнивает существующие клетки побайтно до/после; L1 живой станции исключена из sandbox-прогона явно, не названа зелёной.
+Шов: установленная scripts/orch_restart.sh --as с ORCH_REPO_ROOT PRIMARY и явным ORCH_STATE_BRANCH из живого пина caller. Путь даёт настоящий project_paths_resolve установки. Reference-накладка только в семье, production не написан. Миры имеют отдельные .git, настоящие resolver/detector/GC; ожидаемые rc/строки/argv/байты/refs удерживаются в памяти до субъекта. Вызов resolver засвидетельствован вставкой записи argv перед неизменным телом его функции, не подменой результата. Проверяется сохранность state-WT, его файлов и refs.
 
 ## Двери
 
 - Model · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --stabs · 0 · 0
-- Repo-before · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --repo . · 1 · 1
+- Repo-before-v2 · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --repo . · 1 · 1
 - Catalog · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/restart_project_262/red_restart_project_262.sh --sintaksis · 0 · 0
 - Context · bash fixtures/workshop_project/restart_project_262/check_context.sh · 0 · 0
@@ -14,49 +14,47 @@
 - Spec · bash scripts/check_spec_ready.sh . contracts/262-dver-perezapuska-proektov.md · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/262-dver-perezapuska-proektov.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/262-dver-perezapuska-proektov.md · 0 · 0
-- Full-provodka-before · bash scripts/check_provodka.sh . contracts/262-dver-perezapuska-proektov.md · 1 · 1
+- Full-provodka-before-v2 · bash scripts/check_provodka.sh . contracts/262-dver-perezapuska-proektov.md · 1 · 1
 - Threat · bash scripts/check_threat_model.sh . contracts/262-dver-perezapuska-proektov.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 - Pre-critic · bash scripts/pre_critic.sh contracts/262-dver-perezapuska-proektov.md · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: раздел Двери; verify.sh фиксирует каждый фактический rc и сырой вывод, check_sdacha --run проверяет заявленные rc · - · -
-- К-02 · чисто · вход: R-1195/Н-456, полный файл task-262-architect.md, §Существующее и BASE; gh pr view 1822 дал MERGED, строка плана не выдумана в старой базе · - · -
-- К-03 · чисто · вход: context.json с точными frozen-ЗОНА/ПЕРЕСЕЧЕНИЕ; --model --compat сравнивает старые rc/stdout/stderr, старые клетки не редактируются · - · -
-- К-04 · чисто · вход: architect только контракт и новая семья; implementer дверь, role-источник и его производная, существующий census 235; live installation вне записи · - · -
-- К-05 · чисто · вход: --repo до реализации rc1, --model rc0; после реализации тот же --repo и full-provodka обязаны стать rc0, не перезапись ожиданий дефекта · - · -
-- К-06 · чисто · вход: tool/BASE/timeout -> rc2 NOT_IMPLEMENTED; авария субъекта не считается поимкой, предметный rc2 отдельно требует именованную причину и отсутствие эффекта · - · -
-- К-07 · чисто · вход: полная реальная Bash-дверь и реальные detector/GC; --model не отдельный двойник CLI, а адресная маршрутизационная накладка на исторический текст · - · -
-- К-08 · чисто · вход: LINKS в probe.py: каждый мутант исполняется на различающем входе и честном соседе, весь честный каталог перед ним обязателен · - · -
-- К-09 · чисто · вход: явный/unset/empty корень, symlink/trailing slash/cwd/Unicode/metachar, HEAD ahead/behind, грязь/автор/дата/HANDOFF/origin, сессия/env/argv, detector/GC и невалидные корни · - · -
-- К-10 · чисто · вход: полные rc/stdout/stderr, маркер и время следа, точные argv зависимостей, удалённый проектный мусор и сохранённый чужой worktree/неслитый wip · - · -
-- К-11 · чисто · вход: expected() и before fingerprints до execute, snapshot() до изменения ignored-файла, журнал wrappers — свидетель зависимости от настоящего инструмента · - · -
-- К-12 · чисто · вход: настоящий Git plumbing и старый census 235, ast.parse, validate_std.sh bash с bash -n/shellcheck; новый парсер профиля отсутствует · - · -
-- К-13 · н/п · вход: новый канал вывода секретов не вводится, synthetic значения и прежние отказные сообщения; небезопасный произвольный stderr не объявлен новым защищённым интерфейсом · - · -
-- К-14 · чисто · вход: каждая LINKS-связь несёт HONEST_NEIGHBOR, эквивалентные корни alias/trailing slash и безфайловые identity-env остаются зелёными · - · -
-- К-15 · чисто · вход: --catalog считает CELLS/LINKS; verify.py независимо literal_eval AST присваиваний и сравнивает точное множество исполненных строк · - · -
-- К-16 · чисто · вход: рисковый lifecycle/GC, явные caller-session/marker предпосылки, Н-222 и окно 120 с не объявлены исправленными · - · -
-- К-17 · н/п · вход: станционный Bash CLI; продуктовая модель операций/writers/isolationKeys не объявлена · - · -
+- К-01 · чисто · вход: раздел Двери; заявленные rc проверяет check_sdacha --run, фактические команды/rc/полные stdout/stderr и OBJECT записывает verify.py в evidence.json/evidence.txt · - · -
+- К-02 · чисто · вход: task-262-architect-v2.md; измеренный rc2 обоих проектов и отсутствие поля ветки в обоих настоящих профилях, §Существующее и Frontier контракта · - · -
+- К-03 · чисто · вход: закреплённые frozen-источники context.json, v1-инварианты И1–И4 и прежние клетки/мутации не ослаблены; --model --compat остаётся байтовым сравнением старых четырёх команд, отдельный CI 234 не заменён · - · -
+- К-04 · чисто · вход: architect только contracts/262 и restart_project_262; implementer дверь/роль/производная; orchestrator только собственный существующий CI-шаг, замер и генерация, пересечения из census 235 · - · -
+- К-05 · чисто · вход: на production v1 --repo даёт rc1 только по новым профильным клеткам, --model rc0; после реализации --repo/full-provodka обязаны стать rc0 с after-evidence, а не сохранением before-ожиданий · - · -
+- К-06 · чисто · вход: отсутствие BASE/инструмента или авария раннера даёт rc2 NOT_IMPLEMENTED; предметные rc2 отдельно требуют место отказа и неизменный след/маркер/данные · - · -
+- К-07 · чисто · вход: неизменная реальная Bash-дверь исторического BASE с test-only маршрутизационной накладкой; профиль разрешает настоящий 996, detector/GC исполняются настоящими установленными инструментами · - · -
+- К-08 · чисто · вход: код LINKS обеих частей семейства; каждый мутант исполняется на собственном различающем входе, честном контроле и честном соседе, весь честный каталог обязателен · - · -
+- К-09 · чисто · вход: профильный main, custom state, отдельный wip-state без файла на main, root/no-profile и root/profile; отсутствие пути/ветки/ref/blob, invalid ref, foreign author/old date на state, main-decoy, PRIMARY ahead/dirty, station unset/empty при битом профиле · - · -
+- К-10 · чисто · вход: точные rc/stdout/stderr, маркер/след, argv detector/GC и resolver, fingerprints установки/проекта/state-WT, сохранность state-WT и прежний GC мусора · - · -
+- К-11 · чисто · вход: expected() и before fingerprints до execute, witness resolver пишет только аргумент до настоящего тела; чужой автор и старая дата различаются отдельными входами · - · -
+- К-12 · чисто · вход: настоящий project_paths_resolve/profile_resolver, Git check-ref-format/plumbing, ast.parse, validate_std.sh с bash -n/pinned shellcheck; формат профиля не разбирается самописной проверкой · - · -
+- К-13 · н/п · вход: новый канал вывода секретов не вводится, миры и значения синтетические; произвольный stderr same-uid кода не объявлен защищённым интерфейсом · - · -
+- К-14 · чисто · вход: честный сосед каждой кодовой мутации, custom state и root-profile, станционные unset/empty с битым профилем; эквивалентные корни и env identity v1 остаются зелёными · - · -
+- К-15 · чисто · вход: --catalog считает оба каталога, verify.py независимо literal_eval AST присваиваний в probe.py/handoff_v2.py и сверяет точные имена исполненных клеток и стабов · - · -
+- К-16 · чисто · вход: рисковый lifecycle/GC; явный caller pin и session/marker предпосылки, Н-222 и гонки/120 с не объявлены исправленными; state wip/136/demo уже не мусор по существующему правилу · - · -
+- К-17 · н/п · вход: станционный Bash CLI; продуктовая модель 188 не объявлена · - · -
 
 ## Воспроизведение
 
-bash fixtures/workshop_project/restart_project_262/verify.sh запускает все двери последовательно и сохраняет фактические stdout/stderr/rc в evidence.json/evidence.txt. Сам check_sdacha не включён в собственный раздел Двери, чтобы не создавать рекурсию; verify.sh запускает его после остальных форм. Бюджет одной команды листа 300 с; ambient Git/ORCH в тест-миры не попадают. Проверки станции идут только внутри собственных .git и швов, не меняют установку/живой marker. Для --sintaksis задан существующий pinned VALIDATE_STD_SHELLCHECK. Репозиторный scratch — уникальные каталоги под pwd/tmp; после прогона удаляются.
+verify.sh последовательно сохраняет реальные stdout/stderr/rc; записи version=2 несут object и sha256 production-двери, а исторические записи v1 не переписываются. Команды запускаются с nice -n 10, TMPDIR=/tmp/dev-harness-verify/arch262v2-tmp, PYTHONDONTWRITEBYTECODE=1 и pinned VALIDATE_STD_SHELLCHECK. check_sdacha --run не включён в собственные двери; SDACHA_OKRUG существующего механизма разрывает рекурсию pre_critic. Тяжёлые команды идут по одной, общий лист исполняется только при load1 <24. Числа и rc ниже — наблюдённые, не требование frozen-контракта.
 
-Full-provodka-before=1 фиксирует ещё не внесённую норму: это не зелёная проводка. До done implementer вносит норму, генератор и production, затем --repo/full-provodka/--compat должны быть rc0; лист дополняется after-evidence, историческое before сохраняется. CI чужих семейств не отключается и не редактируется этой пачкой.
+## Фактическое предъявление v2
 
-## Остатки с ловцами
+Production OBJECT=579e9d78c1731eafaac649b711c361c32e4bdbcb. Каталог: CELLS 67 STABS 27 (до: 50/16). --model: rc0, CELLS 67 FAILURES 0. --stabs: rc0, STABS 27 ZHIVYH 0, все NAMED_RED/CONTROL/HONEST_NEIGHBOR True. --repo .: rc1, CELLS 67 FAILURES 15: 50 прежних клеток v1 и 2 новые станционные зелены; все 15 профильных красны. Независимые AST-множества и строки evidence совпали. --catalog/--sintaksis: rc0. --model --compat: rc0, четыре BYTE_EQUAL True. Spec/precision/grammar/threat/ceilings: rc0. Context: rc0, FROZEN_SOURCES 169 INTERSECTIONS 436. Общий check_sdacha --run: rc0 за 418.791 с при стартовом load1=10.60 (<24), stdout «СДАЧА: лист зелёный (двери=14 карта=17/17 дельта=0)», stderr пуст; pre_critic исполнен внутри этого листа, отдельно не заявляется. Полные исходные строки — evidence.json/evidence.txt.
 
-Конечные тесты не удостоверяют злонамеренный same-uid код. Принадлежность caller-сессии/маркера/следа — роль и reviewer живого вызова, не ORCH_REPO_ROOT. Непиннованный старт Н-222 и root-ветка сторожа — отдельные предметы. Корневой HANDOFF.md сохраняется как у 072, профильная раскладка state здесь не мигрируется. Новая семья не заменяет исторический CI 072/080/088/234.
+## Остатки и зависимости
+
+Same-uid субъект не удостоверяется конечной батареей; caller сам переносит BRANCH из своей живой пин-пары в ORCH_STATE_BRANCH, принадлежность сессии проверяют роль/reviewer. Resolver не объявляет ветку: выдуманного stateBranch в JSON нет. Произвольные state-ветки вне main/wip/NNN/автор и гонки — границы контракта, не новые GC-исключения. Остатки v1 (compat не включает отдельную батарею 234; submodule-мутация) этой пачкой не расширяются и не объявляются закрытыми.
+
+Текст контракта не закоммичен — ждёт строки владельца: файл msg-262-v2-commit.txt отсутствует. context/intersections/эта SDACHA и новые form-evidence зависимы от незакоммиченного текста v2. Отдельно check_staged с env identity architect отказал из-за уже существующих user.name/user.email в shared .git/config; хук/config не обходились, коммит по && не выполнялся. Дословный отказ и фактические sha/пути передаются Main, а не называются зеленью.
+
+Полный bash scripts/check_zones.sh запущен с TMPDIR под /tmp/dev-harness-verify и nice -n 10; остановлен deadline инструмента через 1200 с: «Command timed out after 1200 seconds». Итогового rc/счётчика проверенных зон нет, зелень не заявляется. Это не scoped-доказательство новых коммитов: новых коммитов нет из-за check_staged. Повторять полный исторический обход для подтверждения не стали; незавершённый исторический census передан Main.
 
 ## Наблюдение процесса для main-журнала
 
-Без номера А, только для переноса в main: первое красное предъявление попыталось прочитать отсутствующий маркер ожидаемого успеха и превратило предметный HEAD-отказ в rc2 раннера. Цена — один адресный прогон; источник — --repo --case project-install-ahead; класс конструкции — оракул должен сохранять диагностику при нарушении предпосылок успеха. Закрыто независимой проверкой наличия перед чтением, тот же прогон теперь даёт rc1 и точный HEAD-отказ. Общий NABLIUDENIA_ARCHITECT.md в wip не правится.
-
-## Фактическая сдача 20.12.2026
-
-Каталог: CELLS 50 STABS 16; независимый AST-счёт verify.py совпал с именами исполненных строк. --model: rc0, CELLS 50 FAILURES 0. --stabs: rc0, STABS 16 ZHIVYH 0, все CONTROL/NAMED_RED/HONEST_NEIGHBOR True. --repo .: rc1, CELLS 50 FAILURES 33; красная project-install-ahead вернула исходный ОТКАЗ: HEAD расходится с origin/main. Полные исходные строки — evidence.json/evidence.txt, запись repo-before.
-
-Финальная verify.sh --forms: spec=0, precision=0, grammar=0, full-provodka-before=1 (норма-строка ещё не реализована), threat=0, ceilings=0, check_sdacha --run=0 (303.239 с), pre_critic=0 (304.451 с). Сырые итоги: СДАЧА: лист зелёный (двери=14 карта=17/17 дельта=0); КРИТИК: дверь зелёная. Оба исполнения листа включили исправленную --model --compat с ожидаемым rc0; новые проверки не подменяют дальнейшую реализацию.
-
-История неудачных проб сохранена в evidence, а не переписана в зелень. Исправлены причины: (1) четыре provenance-мутации меняют адрес и на project-green, их честный сосед перенесён на станционный режим, ожидания клеток не ослаблялись; (2) ambient GIT_AUTHOR/COMMITTER ошибочно менял авторство миров старых батарей — снят из конструктора; (3) 072 печатает случайный путь своего мира в диагностике ожидаемого стаба, поэтому только её верхнеуровневый mktemp -d получает фиксированный эксклюзивный каталог. BASH_ENV-allocator определяется исключительно в процессе самой батареи 072, в субъекты не экспортируется; detector/GC используют настоящие инструменты. Все остальные bytes сравниваются без нормализации/фильтрации. Ненулевой исход честной старой батареи теперь даёт rc2 COMPAT_HONEST_CONTROL, не зелень по совпадению отказов. (4) Поле ПРОВОДКА закрыто отдельным заголовком до ЗОНА-строк.
+Без номера А, только для переноса в main: полный startup fetch frozen-тегов в isolated-копии отказал would clobber existing tag, хотя HEAD и полученный origin/main совпадают; форсировать теги не стал. Далее check_staged запретил уже существующую shared-config identity, несмотря на явные architect env. Цена — невозможность штатного commit этой пачки; источник — сырые rc1 стартового fetch и check_staged; класс процедуры/среды — задания требуют commit, но изолированная копия должна входить без запрещённой shared identity. ОТКРЫТО: штатное устранение среды ведущей сессией; общий NABLIUDENIA_ARCHITECT.md в wip не правится.

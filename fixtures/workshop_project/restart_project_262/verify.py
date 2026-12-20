@@ -2,6 +2,7 @@
 """Run and record only the scoped 262 submission; never manufacture evidence."""
 import argparse
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,8 +22,9 @@ def main():
     parser.add_argument('--only')
     args = parser.parse_args()
     env = os.environ.copy()
-    env.update(PYTHONDONTWRITEBYTECODE='1', TMPDIR='/tmp/dev-harness-verify',
+    env.update(PYTHONDONTWRITEBYTECODE='1', TMPDIR='/tmp/dev-harness-verify/arch262v2-tmp',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
+    Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     probes = [
         ('model', ['bash', B, '--model'], 0),
         ('stabs', ['bash', B, '--stabs'], 0),
@@ -49,12 +51,15 @@ def main():
             parser.error('unknown scoped command')
     evidence_path = HERE / 'evidence.json'
     records = json.loads(evidence_path.read_text()) if evidence_path.exists() else []
+    object_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     failed = False
     for name, command, expected in commands:
         start = time.monotonic()
         p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
+        record.update(version=2, object=object_sha,
+                      subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest())
         records.append(record)
         evidence_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
         (HERE / 'evidence.txt').write_text('\n'.join(
@@ -69,6 +74,9 @@ def main():
             tree = ast.parse((HERE / 'probe.py').read_text())
             catalog = next(ast.literal_eval(n.value) for n in tree.body
                            if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'CELLS' for t in n.targets))
+            extension = ast.parse((HERE / 'handoff_v2.py').read_text())
+            catalog += next(ast.literal_eval(n.value) for n in extension.body
+                            if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'CELLS' for t in n.targets))
             actual = [line.split(' ', 2)[1] for line in p.stdout.splitlines()
                       if line.startswith(('GREEN ', 'RED '))]
             assert set(actual) == set(catalog) and len(actual) == len(catalog), 'INDEPENDENT_CELL_COUNT'
@@ -76,6 +84,9 @@ def main():
             tree = ast.parse((HERE / 'probe.py').read_text())
             links = next(ast.literal_eval(n.value) for n in tree.body
                          if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'LINKS' for t in n.targets))
+            extension = ast.parse((HERE / 'handoff_v2.py').read_text())
+            links.update(next(ast.literal_eval(n.value) for n in extension.body
+                              if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'LINKS' for t in n.targets)))
             actual = [line.split(' ', 2)[1] for line in p.stdout.splitlines() if line.startswith('STAB ')]
             assert set(actual) == set(links) and len(actual) == len(links), 'INDEPENDENT_STAB_COUNT'
     return int(failed)
