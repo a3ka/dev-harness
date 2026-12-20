@@ -127,6 +127,17 @@
       "author": "implementer",
       "date": "2026-12-14",
       "owner_ref": "R-0934"
+    },
+    {
+      "blob": "a4d99ef9dbaad9265db625f23d3d8c41b37c4460",
+      "call": "3",
+      "kind": "numeric-conflict",
+      "carrier": "verdicts/review/contracts-130-impl-v2-vyzov3.md",
+      "role": "review",
+      "reason": "Числовой конфликт имени vyzov3 и метки вызова=2 reviewer-вердикта 130 impl v2: адресное исключение по слову владельца R-1184 (В-0661), переименование не делается",
+      "author": "implementer",
+      "date": "2026-12-19",
+      "owner_ref": "R-1184"
     }
   ]
 }
