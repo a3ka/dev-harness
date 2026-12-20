@@ -22,7 +22,8 @@ def main():
     parser.add_argument('--only')
     args = parser.parse_args()
     env = os.environ.copy()
-    env.update(PYTHONDONTWRITEBYTECODE='1', TMPDIR='/tmp/dev-harness-verify/arch262v2-tmp',
+    env.update(PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(ROOT / 'tmp/j'),
+               SDACHA_TIMEOUT_SEK='1200',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     probes = [
@@ -54,18 +55,29 @@ def main():
     object_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     failed = False
     for name, command, expected in commands:
+        if name in ('model', 'stabs', 'repo-before', 'compat-model', 'sdacha', 'pre-critic') and os.getloadavg()[0] >= 24:
+            print('NOT_IMPLEMENTED: load1 >= 24; тяжёлая проверка не запущена', flush=True)
+            return 2
+        command_env = env | {'HARNESS_PROJECT_LAYER_ROOT': '/nonexistent'} if name == 'model' else env
         start = time.monotonic()
-        p = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1200)
+        p = subprocess.run(command, cwd=ROOT, env=command_env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
-        record.update(version=2, object=object_sha,
-                      subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest())
+        record.update(version=2, revision='critic-fix-1', object=object_sha,
+                      subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest(),
+                      contract_sha256=hashlib.sha256((ROOT / CARD).read_bytes()).hexdigest(),
+                      fixtures_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in sorted(HERE.iterdir()) if p.suffix in ('.py', '.sh')},
+                      model_environment={'HARNESS_PROJECT_LAYER_ROOT': '/nonexistent'} if name == 'model' else {})
         records.append(record)
         evidence_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
         (HERE / 'evidence.txt').write_text('\n'.join(
             '$ ' + ' '.join(r['command']) + '\nrc=' + str(r['rc']) + '\n' + r['stdout'] + r['stderr']
             for r in records))
         print(name, 'RC', p.returncode, 'EXPECTED', expected, 'SECONDS', record['seconds'], flush=True)
+        for line in p.stdout.splitlines():
+            if line.startswith(('CELLS ', 'STABS ', 'COMPAT ', 'FROZEN_SOURCES ', 'СДАЧА: ')):
+                print(line, flush=True)
         if p.returncode != expected:
             print(p.stdout, p.stderr, flush=True)
             failed = True

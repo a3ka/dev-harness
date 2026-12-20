@@ -436,6 +436,7 @@
     "frozen/contracts/260/1",
     "frozen/contracts/260/2",
     "frozen/contracts/261/1",
+    "frozen/contracts/261/2",
     "frozen/contracts/262/1",
     "frozen/contracts/991/1",
     "frozen/contracts/991/2",
@@ -2121,10 +2122,10 @@
       "intersections": []
     },
     {
-      "tag": "frozen/contracts/261/1",
-      "commit": "8f6e03fc1900c3d758285647f3c0231c58df393f",
+      "tag": "frozen/contracts/261/2",
+      "commit": "5cb5d02d1e970a4e90651244461bae5696d4602d",
       "path": "contracts/261-stend-prodlenie-dopuskov.md",
-      "sha256": "ce4a189763b5037b485b66355d5bd32234dbe0079c2466c11814fb9906d88f31",
+      "sha256": "dd4963ce0e4a33bbc92ee9e3617f4e41c89074caaadd79f9df87e43f6a74b24c",
       "zones": [
         "ЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml"
       ],

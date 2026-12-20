@@ -74,7 +74,7 @@ LINKS.update(handoff_v2.LINKS)
 
 def clean_env():
     env = {k: v for k, v in os.environ.items()
-           if not k.startswith(('GIT_', 'ORCH_', 'BASH_FUNC_'))
+           if not k.startswith(('GIT_', 'ORCH_', 'HARNESS_', 'BASH_FUNC_'))
            and k not in ('BASH_ENV', 'ENV', 'CDPATH')}
     env.update(PATH='/usr/bin:/bin', LC_ALL='C.UTF-8', PYTHONDONTWRITEBYTECODE='1',
                GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null')
@@ -171,7 +171,8 @@ class World:
         self.env.update(HOME=str(base / 'home'), TMPDIR=str(base / 'tmp'),
                         HARNESS_AGENT_STATE_HOME=str(base / 'state'))
         self.install = base / 'installation'
-        self.project = base / ('проект [x] $; repo' if name == 'project-path-characters' else 'project')
+        self.project = base / ('проект [x] * ? $; repo' if name == 'profile-path-characters' else
+                               'проект [x] $; repo' if name == 'project-path-characters' else 'project')
         self.trace = base / 'trace'
         self.marker = base / 'marker'
         self.trace.write_text('2000-01-01T00:00:00+00:00\n')
@@ -473,6 +474,22 @@ fi
             if outputs[0][0] != 0:
                 raise RuntimeError('COMPAT_HONEST_CONTROL ' + command[1])
             failures += not equal
+        for name in ('station-explicit-profile', 'station-explicit-invalid-profile',
+                     'station-explicit-profile-alias'):
+            outputs = []
+            world_path = work / 'explicit-station-world'
+            for code in (original().encode(), candidate):
+                world_path.mkdir()
+                world = World(world_path, code.decode(), name)
+                result = world.execute()
+                outputs.append((result, world.marker.read_bytes() if world.marker.exists() else None))
+                shutil.rmtree(world_path)
+            equal = outputs[0] == outputs[1]
+            print('COMPAT', name, 'BYTE_EQUAL', equal, 'CONTROL', outputs[0][0]['ok'],
+                  'CANDIDATE', outputs[1][0]['ok'])
+            if not outputs[0][0]['ok']:
+                raise RuntimeError('COMPAT_HONEST_CONTROL ' + name)
+            failures += not equal or not outputs[1][0]['ok']
         return int(bool(failures))
 
 
@@ -487,6 +504,9 @@ def main():
     parser.add_argument('--compat', action='store_true')
     parser.add_argument('--case', choices=CELLS)
     args = parser.parse_args()
+    for tool in ('bash', 'git', 'python3', 'date', 'jq'):
+        if shutil.which(tool, path=clean_env()['PATH']) is None:
+            raise RuntimeError('нет инструмента ' + tool)
     if args.catalog:
         assert len(CELLS) == len(set(CELLS)) and LINKS
         assert all(t in CELLS and n in CELLS and t != n for t, n in LINKS.values())

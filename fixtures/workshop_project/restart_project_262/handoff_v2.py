@@ -11,6 +11,14 @@ CELLS = [
     'profile-invalid', 'profile-state-ahead', 'profile-state-dirty',
     'profile-no-path', 'profile-root', 'profile-invalid-branch',
     'station-profile-unset', 'station-profile-empty',
+    'profile-tip-author', 'profile-tip-date', 'profile-tip-foreign',
+    'profile-tip-old', 'profile-alias', 'profile-trailing-slash',
+    'profile-foreign-cwd', 'profile-path-characters', 'profile-remote-ref',
+    'profile-sha-ref', 'profile-head-ref', 'profile-empty-branch',
+    'profile-no-workflow', 'profile-unicode-branch', 'profile-tree',
+    'profile-symlink', 'profile-project-scripts', 'profile-author-date-old',
+    'profile-committer-date-old', 'station-explicit-profile',
+    'station-explicit-invalid-profile', 'station-explicit-profile-alias',
 ]
 LINKS = {
     'root-handoff': ('profile-main', 'project-green'),
@@ -24,13 +32,34 @@ LINKS = {
     'path-fallback': ('profile-invalid', 'project-green'),
     'branch-expression': ('profile-invalid-branch', 'profile-main'),
     'manual-state': ('profile-main', 'station-unset'),
+    'no-pathspec-author': ('profile-tip-author', 'profile-main'),
+    'no-pathspec-date': ('profile-tip-date', 'profile-main'),
+    'no-pathspec-both': ('profile-tip-foreign', 'profile-main'),
+    'strip-glob': ('profile-path-characters', 'profile-main'),
+    'strip-raw-root': ('profile-alias', 'profile-main'),
+    'resolver-cwd': ('profile-foreign-cwd', 'profile-main'),
+    'gate-cwd': ('profile-foreign-cwd', 'profile-main'),
+    'raw-resolve': ('profile-remote-ref', 'profile-main'),
+    'explicit-profile': ('station-explicit-profile', 'station-unset'),
+    'blob-e': ('profile-tree', 'profile-main'),
+    'symlink-blob': ('profile-symlink', 'profile-main'),
+    'resolver-project-first': ('profile-project-scripts', 'profile-main'),
+    'at-for-ct': ('profile-committer-date-old', 'profile-main'),
 }
 
 # Test-only overlay on the old real door. No production file is written.
+PROFILE_GATE = '[ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] && [ -f "$REPO_ROOT/harness.project.json" ]'
+BLOB = '''[ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" = blob ] &&
+  case "$(g ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH")" in
+    '100644 blob'|'100755 blob') true ;;
+    *) false ;;
+  esac || {
+    printf 'NOT_IMPLEMENTED: handoff: нет %s:%s\\n' "$HANDOFF_REF" "$HANDOFF_PATH" >&2; exit 2;
+  }'''
 SELECT = r'''
 HANDOFF_PATH=HANDOFF.md
 HANDOFF_REF=HEAD
-if [ -n "${ORCH_REPO_ROOT:-}" ] && [ -f "$REPO_ROOT/harness.project.json" ]; then
+if PROFILE_GATE; then
   NEXT_ID_LIB=1 . "$ROOT/scripts/next_id.sh"
   _paths="$(project_paths_resolve "$REPO_ROOT" 2>/dev/null)" || {
     printf 'NOT_IMPLEMENTED: project_paths_resolve: %s/harness.project.json\n' "$REPO_ROOT" >&2; exit 2;
@@ -48,13 +77,11 @@ if [ -n "${ORCH_REPO_ROOT:-}" ] && [ -f "$REPO_ROOT/harness.project.json" ]; the
     g rev-parse --verify "$HANDOFF_REF^{commit}" >/dev/null 2>&1 || {
     printf 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: нет %s\n' "$HANDOFF_REF" >&2; exit 2;
   }
-  [ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" = blob ] || {
-    printf 'NOT_IMPLEMENTED: handoff: нет %s:%s\n' "$HANDOFF_REF" "$HANDOFF_PATH" >&2; exit 2;
-  }
+  REGULAR_BLOB
 else
   [ -f "$REPO_ROOT/HANDOFF.md" ] || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 fi
-'''
+'''.replace('PROFILE_GATE', PROFILE_GATE).replace('REGULAR_BLOB', BLOB)
 
 
 def overlay(text, replace, mutation=None):
@@ -67,12 +94,25 @@ def overlay(text, replace, mutation=None):
             text = replace(text, old, f'g log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"')
     if mutation is None:
         return text
+    if mutation.startswith('no-pathspec-'):
+        fields = ('an', 'ct') if mutation.endswith('both') else ('an',) if mutation.endswith('author') else ('ct',)
+        for field in fields:
+            text = replace(text, f'g log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"',
+                           f'g log -1 --format=%{field} "$HANDOFF_REF"')
+        return text
+    if mutation == 'raw-resolve':
+        for token in ('g rev-parse --verify "$HANDOFF_REF^{commit}"',
+                      'g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH"',
+                      'g ls-tree --format=\'%(objectmode) %(objecttype)\' "$HANDOFF_REF"',
+                      'g log -1 --format=%an "$HANDOFF_REF"', 'g log -1 --format=%ct "$HANDOFF_REF"'):
+            text = replace(text, token, token.replace('$HANDOFF_REF', '${HANDOFF_REF#refs/heads/}'))
+        return text
     edits = {
         'root-handoff': ('HANDOFF_PATH="${_handoff#"$REPO_ROOT"/}"', 'HANDOFF_PATH=HANDOFF.md'),
         'guess-harness': ('HANDOFF_PATH="${_handoff#"$REPO_ROOT"/}"', 'HANDOFF_PATH=.harness/HANDOFF.md'),
         'head-author': ('--format=%an "$HANDOFF_REF"', '--format=%an HEAD'),
         'head-date': ('--format=%ct "$HANDOFF_REF"', '--format=%ct HEAD'),
-        'head-file': ('"$HANDOFF_REF:$HANDOFF_PATH"', '"HEAD:$HANDOFF_PATH"'),
+        'head-file': ('\'%(objectmode) %(objecttype)\' "$HANDOFF_REF"', '\'%(objectmode) %(objecttype)\' HEAD'),
         'skip-state-author': ('{ [ -n "$la" ] && [ -n "$me" ] && [ "$la" = "$me" ]; }', 'true'),
         'skip-state-date': ('[ "$c_ep" -gt "$t_ep" ]', 'true'),
         'branch-fallback': ('HANDOFF_REF="${ORCH_STATE_BRANCH:-}"', 'HANDOFF_REF="${ORCH_STATE_BRANCH:-main}"'),
@@ -80,27 +120,21 @@ def overlay(text, replace, mutation=None):
         'branch-expression': ('g check-ref-format "$HANDOFF_REF" >/dev/null 2>&1 &&', 'true &&'),
         'manual-state': ('_paths="$(project_paths_resolve "$REPO_ROOT" 2>/dev/null)"',
                          '_paths="$(jq -n --arg handoff "$REPO_ROOT/.harness/HANDOFF.md" \'{handoff:$handoff}\')"'),
+        'strip-glob': ('${_handoff#"$REPO_ROOT"/}', '${_handoff#$REPO_ROOT/}'),
+        'strip-raw-root': ('${_handoff#"$REPO_ROOT"/}', '${_handoff#"$ORCH_REPO_ROOT"/}'),
+        'resolver-cwd': ('project_paths_resolve "$REPO_ROOT" 2>/dev/null', 'project_paths_resolve "$PWD" 2>/dev/null'),
+        'gate-cwd': ('[ -f "$REPO_ROOT/harness.project.json" ]', '[ -f harness.project.json ]'),
+        'explicit-profile': (' && [ "$REPO_ROOT" != "$ROOT" ]', ''),
+        'blob-e': (BLOB, 'g cat-file -e "$HANDOFF_REF:$HANDOFF_PATH"'),
+        'symlink-blob': ("'100644 blob'|'100755 blob'", "'100644 blob'|'100755 blob'|'120000 blob'"),
+        'resolver-project-first': ('NEXT_ID_LIB=1 . "$ROOT/scripts/next_id.sh"',
+                                   '_next_id="$ROOT/scripts/next_id.sh"; [ ! -f "$REPO_ROOT/scripts/next_id.sh" ] || _next_id="$REPO_ROOT/scripts/next_id.sh"; NEXT_ID_LIB=1 . "$_next_id"'),
+        'at-for-ct': ('--format=%ct "$HANDOFF_REF"', '--format=%at "$HANDOFF_REF"'),
     }
     return replace(text, *edits[mutation])
 
 
-def setup(world, name):
-    if name not in CELLS:
-        return False
-    if name.startswith('station-profile-'):
-        world.target = world.install
-        world.cwd = world.install
-        world.env.pop('ORCH_REPO_ROOT')
-        world.env['ORCH_STATE_BRANCH'] = 'not-a-ref~1'
-        if name == 'station-profile-empty':
-            world.env['ORCH_REPO_ROOT'] = ''
-        (world.install / 'harness.project.json').write_text('{invalid\n')
-        world.commit(world.install)
-        world.git(world.install, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
-        return True
-    state = '.' if name == 'profile-root' else '.workflow-state' if name == 'profile-custom-state' else '.harness'
-    world.profile_mode = True
-    repo = world.project
+def write_profile(repo, state):
     for directory in (state, '.harness/contracts', '.harness/verdicts', '.harness/registry', '.harness/fixtures'):
         (repo / directory).mkdir(parents=True, exist_ok=True)
     profile = {'schemaVersion': 1, 'repoId': 'toy262', 'language': 'bash',
@@ -110,48 +144,117 @@ def setup(world, name):
     (repo / 'harness.project.json').write_text(json.dumps(profile) + '\n')
     (repo / '.harness/project-layer.json').write_text(json.dumps(
         {'schemaVersion': 1, 'version': '1', 'projectId': 'toy262', 'workspaceId': 'toy262'}) + '\n')
+    return profile
+
+
+def setup(world, name):
+    if name not in CELLS:
+        return False
+    if name.startswith(('station-profile-', 'station-explicit-')):
+        world.target = world.install
+        world.cwd = world.install
+        world.env.pop('ORCH_REPO_ROOT')
+        if name.startswith('station-explicit-'):
+            write_profile(world.install, '.')
+            world.env['ORCH_REPO_ROOT'] = str(world.install)
+            if name == 'station-explicit-invalid-profile':
+                (world.install / 'harness.project.json').write_text('{invalid\n')
+            if name == 'station-explicit-profile-alias':
+                alias = world.base / 'installation alias'
+                alias.symlink_to(world.install, target_is_directory=True)
+                world.env['ORCH_REPO_ROOT'] = str(alias) + '/'
+        else:
+            world.env['ORCH_STATE_BRANCH'] = 'not-a-ref~1'
+            if name == 'station-profile-empty':
+                world.env['ORCH_REPO_ROOT'] = ''
+            (world.install / 'harness.project.json').write_text('{invalid\n')
+        world.commit(world.install)
+        world.git(world.install, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+        return True
+    state = '.' if name in ('profile-root', 'profile-no-workflow') else '.workflow-state' if name == 'profile-custom-state' else '.harness'
+    world.profile_mode = True
+    repo = world.project
+    profile = write_profile(repo, state)
     handoff = repo / state / 'HANDOFF.md'
-    if name in ('profile-main', 'profile-custom-state', 'profile-state-branch'):
+    if name in ('profile-main', 'profile-custom-state', 'profile-state-branch',
+                'profile-alias', 'profile-trailing-slash', 'profile-foreign-cwd',
+                'profile-path-characters'):
         (repo / 'HANDOFF.md').unlink()
-    # Main carries a plausible decoy; state-specific tests distinguish its author/date.
     handoff.write_text('main checkpoint\n')
     world.commit(repo)
     world.git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
     world.env['ORCH_STATE_BRANCH'] = 'main'
     if name in ('profile-state-branch', 'profile-state-author', 'profile-state-old',
-                'profile-main-decoy', 'profile-missing-file'):
+                'profile-main-decoy', 'profile-missing-file', 'profile-unicode-branch') or name.startswith('profile-tip-'):
         if name != 'profile-main-decoy':
             handoff.unlink()
             world.commit(repo)
             world.git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
         wt = world.base / 'state-worktree'
-        world.git(repo, 'worktree', 'add', '-q', '-b', 'wip/136/demo', wt)
-        world.env['ORCH_STATE_BRANCH'] = 'wip/136/demo'
+        branch = 'wip/136/автор.тест' if name == 'profile-unicode-branch' else 'wip/136/demo'
+        world.git(repo, 'worktree', 'add', '-q', '-b', branch, wt)
+        world.env['ORCH_STATE_BRANCH'] = branch
         target = wt / state / 'HANDOFF.md'
         if name != 'profile-missing-file':
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text('state checkpoint\n')
-            world.commit(wt, author='foreign262' if name == 'profile-state-author' else 'architect',
-                         when='1990-01-01T00:00:00+00:00' if name == 'profile-state-old' else '2020-02-01T00:00:00+00:00')
-        # HANDOFF on main is not sufficient when a different ref is declared.
+            world.commit(wt, author='foreign262' if name in ('profile-state-author', 'profile-tip-author') else 'architect',
+                         when='1990-01-01T00:00:00+00:00' if name in ('profile-state-old', 'profile-tip-date') else '2020-02-01T00:00:00+00:00')
         if name == 'profile-main-decoy':
             target.unlink()
             world.commit(wt)
+        if name.startswith('profile-tip-'):
+            (wt / state / 'ROADMAP.md').write_text('later commit outside HANDOFF\n')
+            world.commit(wt, author='foreign262' if name == 'profile-tip-foreign' else 'architect',
+                         when='1990-01-01T00:00:00+00:00' if name == 'profile-tip-old' else '2020-03-01T00:00:00+00:00')
         world.state_wt = wt
     if name == 'profile-no-branch':
         world.env.pop('ORCH_STATE_BRANCH')
+    if name == 'profile-empty-branch':
+        world.env['ORCH_STATE_BRANCH'] = ''
     if name == 'profile-missing-ref':
         world.env['ORCH_STATE_BRANCH'] = 'wip/136/missing'
     if name == 'profile-invalid-branch':
         world.env['ORCH_STATE_BRANCH'] = 'main~1'
-    if name == 'profile-no-path':
-        del profile['workflowPaths']['contracts']
-        (repo / 'harness.project.json').write_text(json.dumps(profile) + '\n')
+    if name in ('profile-remote-ref', 'profile-sha-ref', 'profile-head-ref'):
+        world.env['ORCH_STATE_BRANCH'] = {'profile-remote-ref': 'origin/main',
+                                         'profile-sha-ref': world.git(repo, 'rev-parse', 'HEAD').strip(),
+                                         'profile-head-ref': 'HEAD'}[name]
+    if name == 'profile-alias':
+        alias = world.base / 'profile alias'
+        alias.symlink_to(repo, target_is_directory=True)
+        world.env['ORCH_REPO_ROOT'] = str(alias)
+    if name == 'profile-trailing-slash':
+        world.env['ORCH_REPO_ROOT'] += '/'
+    if name == 'profile-foreign-cwd':
+        world.cwd = world.install
+    if name in ('profile-invalid', 'profile-no-path', 'profile-no-workflow', 'profile-tree',
+                'profile-symlink', 'profile-project-scripts'):
+        if name == 'profile-invalid':
+            (repo / 'harness.project.json').write_text('{invalid\n')
+        elif name in ('profile-no-path', 'profile-no-workflow'):
+            if name == 'profile-no-path':
+                del profile['workflowPaths']['contracts']
+            else:
+                del profile['workflowPaths']
+            (repo / 'harness.project.json').write_text(json.dumps(profile) + '\n')
+        elif name in ('profile-tree', 'profile-symlink'):
+            handoff.unlink()
+            if name == 'profile-tree':
+                handoff.mkdir()
+                (handoff / 'child').write_text('not a blob\n')
+            else:
+                handoff.symlink_to('../HANDOFF.md')
+        else:
+            trap = 'printf PROJECT_CODE_EXECUTED >> ' + shlex.quote(str(world.resolver_calls)) + '\n'
+            (repo / 'scripts/next_id.sh').write_text(trap + '. ' + shlex.quote(str(world.install / 'scripts/next_id.sh')) + '\n')
+            (repo / 'scripts/profile_resolver.sh').write_text(trap + 'return 0\n')
         world.commit(repo)
         world.git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
-    if name == 'profile-invalid':
-        (repo / 'harness.project.json').write_text('{invalid\n')
-        world.commit(repo)
+    if name in ('profile-author-date-old', 'profile-committer-date-old'):
+        world.git(repo, 'commit', '--amend', '--no-edit', '--date=' + (
+            '1990-01-01T00:00:00+00:00' if name == 'profile-author-date-old' else '2020-02-01T00:00:00+00:00'),
+            when='1990-01-01T00:00:00+00:00' if name == 'profile-committer-date-old' else '2020-02-01T00:00:00+00:00')
         world.git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
     if name == 'profile-state-ahead':
         world.defect(repo, 'ahead')
@@ -164,18 +267,18 @@ def expected(world):
     name = world.name
     if name not in CELLS:
         return None
-    if name == 'profile-state-author':
+    if name in ('profile-state-author', 'profile-tip-author'):
         return 1, '', 'ОТКАЗ: HANDOFF.md изменён не этой сессией\n'
-    if name == 'profile-state-old':
+    if name in ('profile-state-old', 'profile-tip-date', 'profile-committer-date-old'):
         return 1, '', 'ОТКАЗ: HANDOFF.md изменён до стартового следа сессии\n'
-    if name == 'profile-no-branch':
+    if name in ('profile-no-branch', 'profile-empty-branch'):
         return 2, '', 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: не объявлена ветка состояния\n'
-    if name == 'profile-missing-ref':
-        return 2, '', 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: нет refs/heads/wip/136/missing\n'
-    if name == 'profile-invalid-branch':
-        return 2, '', 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: нет refs/heads/main~1\n'
+    if name in ('profile-missing-ref', 'profile-invalid-branch', 'profile-remote-ref', 'profile-sha-ref', 'profile-head-ref'):
+        return 2, '', 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: нет refs/heads/' + world.env['ORCH_STATE_BRANCH'] + '\n'
     if name in ('profile-missing-file', 'profile-main-decoy'):
         return 2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/wip/136/demo:.harness/HANDOFF.md\n'
+    if name in ('profile-tree', 'profile-symlink'):
+        return 2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'
     if name in ('profile-invalid', 'profile-no-path'):
         return 2, '', f'NOT_IMPLEMENTED: project_paths_resolve: {world.project}/harness.project.json\n'
     if name == 'profile-state-ahead':
