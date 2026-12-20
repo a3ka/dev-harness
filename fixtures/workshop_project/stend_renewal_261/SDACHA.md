@@ -14,7 +14,10 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 - Wiring · bash scripts/check_provodka.sh --grammar . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Specification · bash scripts/check_spec_ready.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
-- Compatibility · python3 -B fixtures/workshop_project/stend_renewal_261/verify.py --regressions · 0 · 0
+- Legacy254 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
+- Agent257 · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo . · 0 · 0
+- Agent257Model · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model · 0 · 0
+- Agent257Stabs · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs · 0 · 0
 
 ## Карта классов
 
@@ -119,3 +122,21 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 Фактические двери и BEFORE — evidence-fix2-doors.txt, evidence-fix2-before-main.txt, evidence-fix2-before-impl.txt; точный регресс — evidence-fix2-regressions.txt; исполнение листа с SDACHA_BUDZHET_SEK=7200 и SDACHA_TIMEOUT_SEK=4200 — evidence-fix2-sdacha.txt. Запуск каждой тяжёлой команды требует load1 <24; NOT_RUN не считается зелёным. Исторические файлы evidence.txt/evidence-sdacha.txt неизменны.
 
 Наблюдение процесса для записи оркестратором на main: модель, применённая после production-преобразования, может одновременно удвоить корректную обёртку и маскировать мутацию; prerequisite-клетка с посторонним unread-профилем даёт ложную зелень. Источник — арбитраж Б2/Б3, цена — адресный ремонт одного fixture-мира. Закрыто независимым входом модели, полноценным планом, production-мутациями и позитивным соседом с тем же конструктором профиля; общий журнал из wip не изменялся.
+
+## Свидетельство v2: миграция 9bf36eacf, контракт 6ddee6e90
+
+Фактическая цепочка доставки: 17223445f → 9bf36eacf (миграция257) → 6ddee6e90a3d30b86dde552bb7a3c966398cf4c5 (контракт261 v2). OBJECT 16bc662d0 в скопированных doors/regressions/census/environment — исторический объект предшественника до пересборки; сырые свидетельства не переименованы в результат нового объекта. Ссылки на d1169529d из пересобранной цепочки не требуются.
+
+evidence-v2-doors.txt: production/model261 — CELLS 244 FAILURES 0; stabs261 — STABS 237 ZHIVYH 0; catalog/sintaksis/precision/threat/wiring/spec/ceilings — каждый rc0. evidence-v2-regressions.txt: legacy254 — CELLS 125 FAILURES 0; repo/model257 — CELLS 231 FAILURES 0; stabs257 — STABS 226 ZHIVYH 0. Все адресные NAMED_RED/HONEST_NEIGHBOR истинны.
+
+evidence-v2-census.txt: независимый подсчёт каталогов в одноразовой Git-копии на базе17223445f и кандидате подтверждает неизменные числа: 257 клетки231→231/стабы226→226; 261 клетки244→244/стабы237→237. Привязки стабов и отказ bridge-agent-requires-secret261 не менялись.
+
+Полный census235 НЕ зелёный. В изолированной копии frozen/contracts/001/1 указывает непосредственно на commit9a821fb31b9205a5d58a78006dabbbad0e440576, тогда как snapshot и исходный репозиторий несут tag-object892b07e33bd38a628154047d906263f9c9ee1bbf: штатный context.py даёт rc1 SNAPSHOT_TAG_CHANGED frozen/contracts/001/1. В одноразовой копии после fetch настоящих тегов с /home/harness/dev-harness та же команда даёт rc1 NEW_INTERSECTION_MISSING frozen/contracts/261/1 registry/ci-steps.tsv: forward-проверка перебирает все поздние теги, не только высшие версии. Frozen261/1 не переписывается. Штатный verify со snapshot и только новым кандидатным261/2 даёт rc0 — это ограниченное доказательство трёх новых строк, НЕ accept полного census. Снятие карантина235 заблокировано до адресного решения оркестратора вне зоны этой пачки; freeze261/2 сам по себе старый тег не исключает.
+
+Наблюдение процесса для записи на main: isolated-копия несёт peeled commit вместо annotated identity frozen001/1; pinned snapshot-гейт поэтому отказывает до предметной проверки. Отдельно all-version forward-census не может озелениться новой версией исправленного контракта, пока судит прежний несовместимый тег. Источник — реальные два census-отказа; цена — один disposable Git-замер. Граница явно доложена оркестратору, теги и семья235 этой пачкой не менялись; ОТКРЫТО вне зоны. Общий журнал из wip не изменён.
+
+## Повтор на фактической базе 6ddee6e90
+
+Шесть файлов перед копированием приняты по SHA256SUMS.txt из задания; все шесть проверок sha256sum --check дали OK. evidence-v2-sdacha.txt перезаписан реальным повтором на 6ddee6e90: check_sdacha --run rc0, двери=14, карта=17/17, дельта=0; сырой stdout/stderr и OBJECT записаны runner verify.py. Следующий последовательный verify.py остановил все десять независимых дверей до запуска: load1=31.25634765625 ≥24, NOT_RUN RESOURCE_PRECONDITION, AUTHOR_CHECK_FAILURES 10, rc1. Этот отказ сохранён отдельно в evidence-v2c-doors-not-run.txt; evidence-v2-doors.txt остаётся неизменным историческим свидетельством предшественника. Независимые повторные двери261 и регресс257 на этой копии пока NOT_RUN; зелёный check_sdacha не подменяет требуемые отдельные прогоны.
+
+Наблюдение процесса для записи оркестратором на main: после разрешённого удаления local user.* сохранилась identity implementer из внешнего session .gitconfig; запрет обходить иной источник остановил коммит до решения оркестратора. После успешного последовательного check_sdacha нагрузка выросла выше установленной предпосылки runner; NOT_RUN сохранён отдельно, историческая зелень не выдана за новый прогон. Общий журнал из wip не изменён.
