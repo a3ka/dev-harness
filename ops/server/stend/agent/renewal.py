@@ -22,6 +22,7 @@ config'а и секрета — renewal.schema.json этой семьи (поб�
 """
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -138,9 +139,10 @@ def stable_private(path, data):
 def prepare(config):
     """Материализация плана продления в каталоге кандидата.
 
-    Порядок: канон config'а → приватный секрет → базовый Compose → и только
-    потом файлы каталога кандидата. До отказа ни каталога, ни файлов, ни
-    процессов не остаётся (И3).
+    Порядок: канон config'а → приватный секрет → ПОЛНАЯ валидация базового
+    Compose → и только потом каталог кандидата и его файлы. Валидация сама
+    по себе не имеет эффектов, поэтому любой отказ (COMPOSE_FORMAT включительно)
+    оставляет кандидат без каталога и без файлов, процессов не запускает (И3).
 
     В overlay попадают только локатор секрета и команды без значений: URL и
     пароли живут в приватном файле и читаются рантаймом внутри контейнера
@@ -161,11 +163,10 @@ def prepare(config):
         if not isinstance(original, list) or not original or original[0] != 'node':
             raise ValueError('command')
         migration = role['environment']['MIGRATION_DATABASE_URL']
+        image = role['image']
         folder = Path(config['candidateDir'])
-        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-        folder.chmod(0o700)
         runtime = folder / RUNTIME_NAME
-        stable_private(runtime, (HERE / RUNTIME_NAME).read_text())
+        runtime_payload = (HERE / RUNTIME_NAME).read_text()
         mounts = [{'type': 'bind', 'source': str(runtime),
                    'target': MOUNT + '/runtime.cjs', 'read_only': True}]
         secret_mount = {'source': SECRET_NAME, 'target': SECRET_TARGET}
@@ -173,7 +174,7 @@ def prepare(config):
             'secrets': {SECRET_NAME: {'file': config['secretFile']}},
             'services': {
                 'renewal-bootstrap': {
-                    'image': role['image'], 'restart': 'no',
+                    'image': image, 'restart': 'no',
                     'user': f'{os.getuid()}:{os.getgid()}',
                     'command': ['node', MOUNT + '/runtime.cjs', 'bootstrap'],
                     'environment': {'MIGRATION_DATABASE_URL': migration},
@@ -183,9 +184,29 @@ def prepare(config):
                         'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts,
                         'secrets': [secret_mount],
                         'depends_on': {'renewal-bootstrap': {'condition': 'service_completed_successfully'}}}}}
-        stable_private(folder / OVERLAY_NAME, yaml.safe_dump(overlay, sort_keys=True))
-    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
+        overlay_payload = yaml.safe_dump(overlay, sort_keys=True)
+        # Эффекты — только здесь и только после всей валидации: до этой
+        # строки кандидат не существует, отказ не оставляет ни каталога,
+        # ни файлов (И3).
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        folder.chmod(0o700)
+        stable_private(runtime, runtime_payload)
+        stable_private(folder / OVERLAY_NAME, overlay_payload)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, yaml.YAMLError):
         raise Refusal('COMPOSE_FORMAT') from None
+
+
+def finite_number(raw):
+    """Строгий JSON: не-конечное число — не число, а ошибка разбора.
+
+    Стандартный json.loads молча принимает константы Infinity/NaN/-Infinity
+    (и переполненные литералы), из-за чего не-числовое время проходило бы
+    проверку «не старее since-ms» и выдавало ложное свидетельство (И5).
+    """
+    value = float(raw)
+    if not math.isfinite(value):
+        raise ValueError('nonfinite')
+    return value
 
 
 def observe(path, since_ms):
@@ -196,12 +217,16 @@ def observe(path, since_ms):
     продлённый brokeros_agent_router со scopeId и untilAt. Подстрока, пустой
     массив, чужой роль, числовой счётчик и неструктурный шум — не
     свидетельство (И5). Таймер не форсируется: нужен состоявшийся тик.
+
+    Разбор строгий: Infinity/NaN/-Infinity — не JSON, а время нечисловое,
+    булево или строковое — не свидетельство (И5).
     """
     try:
         with open(path) as stream:
             for line in stream:
                 try:
-                    item = json.loads(line)
+                    item = json.loads(line, parse_constant=finite_number,
+                                      parse_float=finite_number)
                 except ValueError:
                     continue
                 if not isinstance(item, dict):
