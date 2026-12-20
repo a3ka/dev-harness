@@ -53,7 +53,9 @@ AGENT_TIMEOUT = 1800
 # (agent/renewal.py) — тот же код, что и CLI оператора; отдельный
 # установщик, daemon и таймер не нужны. Файл плана лежит в каталоге
 # кандидата (identity выбранной пары SHA) и входит в команды этого
-# кандидата.
+# кандидата. Для агентного контура (agentConfigFile) файл секрета —
+# обязательная предпосылка: без renewalSecretFile агентный deploy не
+# является готовностью (NEEDS_ENV до первого up).
 RENEWAL_MODULE = RUNTIME / 'agent/renewal.py'
 RENEWAL_OVERLAY = 'compose.renewal.yml'
 # R-1036: Dockerfile бэка копирует только server/ app/, а .dockerignore режет
@@ -442,6 +444,9 @@ def stage(deploy, target, image):
     План, окружение и каталоги лежат в каталоге кандидата (идентичность
     пары SHA) — выпуски не затирают друг друга (И3).
     """
+    # 261: предпосылка агентного контура — до материализации каталога
+    # кандидата и до любых внешних операций (первая из них — Compose up).
+    check_agent_renewal(deploy)
     values = compose_values(deploy, target, image)
     check_published_slot(deploy, values)
     folder = Path(values['WEB_DIR']).parent
@@ -471,7 +476,9 @@ def stage(deploy, target, image):
     # 261: план продления допусков материализуется ДО первого up того же
     # кандидата, а его файл входит в команды этого кандидата (тот же
     # каталог identity, тот же проект) — слой не теряется последующими
-    # операциями (И4). Без renewalSecretFile прежняя ветвь 254 неизменна.
+    # операций (И4). Отсутствие renewalSecretFile оставляет прежней только
+    # ветвь 254 (без agentConfigFile): агентный контур без секрета продления
+    # отсечён выше — check_agent_renewal.
     if deploy.get('renewalSecretFile'):
         prepare_renewal(folder, rendered, deploy['renewalSecretFile'])
         command += ['--file', str(folder / RENEWAL_OVERLAY)]
@@ -530,9 +537,11 @@ def check_agent_profile(deploy):
     означал бы кандидат без агентного слоя (тихое отключение обязательства
     257) — NEEDS_ENV, а не «выполненное обязательство» (И3).
 
-    Готовность слоя продления проверяется отдельно: объявленный секрет
-    продления (renewalSecretFile) материализует план слоя, а его приватный
-    файл обязан быть доступен контейнеру api (И2/И4).
+    Читаемости профиля недостаточно для готовности агентного контура:
+    продление допусков — его предпосылка (check_agent_renewal), а
+    объявленный секрет продления валидируется и материализуется планом
+    слоя отдельно (prepare_renewal); приватный файл секрета обязан быть
+    доступен контейнеру api (И2/И4).
     """
     path = deploy.get('agentConfigFile', '')
     if not path:
@@ -541,6 +550,22 @@ def check_agent_profile(deploy):
         json.loads(Path(path).read_text())
     except (OSError, ValueError):
         raise NeedsEnv('профиль агента не читается') from None
+
+
+def check_agent_renewal(deploy):
+    """Предпосылка агентного контура (261): канал продления допусков.
+
+    Opt-in агентного контура — agentConfigFile (257); продление допусков —
+    обязательная предпосылка ЭТОГО контура, а не отдельная отключаемая
+    опция: агент без renewalSecretFile поднимался бы без канала продления
+    (тихое отключение обязательства 261). Отсутствие поля — NEEDS_ENV до
+    материализации кандидата и до первого up; «прочитали профиль — значит
+    renewal готов» fallback'ом не является. Без agentConfigFile поле
+    остаётся необязательным: прежняя ветвь 254 неизменна. Путь и значение
+    секрета не читаются и не выводятся.
+    """
+    if deploy.get('agentConfigFile') and not deploy.get('renewalSecretFile'):
+        raise NeedsEnv('агентный контур стенда требует renewalSecretFile')
 
 
 def check_prerequisites(deploy):

@@ -319,7 +319,12 @@ def stand_policy(host_profile):
 def renewal_layer(folder):
     """Слой продления (261) в каталоге кандидата: план compose.renewal.yml.
 
-    Нет плана — None: ветвь 254/257 без продления (прежнее поведение).
+    Нет плана — None: путь без слоя продления. В deploy-контуре adapter
+    при agentConfigFile этого случая не остаётся: без renewalSecretFile
+    агентный контур отсечён на deploy-шве до первого up (NEEDS_ENV,
+    check_agent_renewal адаптера), план материализуется раньше слоя
+    агента; None остаётся путём standalone-вызовов CLI вне adapter
+    (клетки 257, ручной запуск оператора без плана).
     """
     path = Path(folder) / RENEWAL_OVERLAY
     if not path.is_file():
@@ -418,9 +423,12 @@ def overlay_document(c, folder, policy, manifest=None):
         overlay['services']['api']['volumes'] = [
             str(folder / STAND_ENTRY_NAME) + ':' + STAND_MOUNT + '/' + STAND_ENTRY_NAME + ':ro',
             str(folder / STAND_POLICY_NAME) + ':' + STAND_MOUNT + '/policy.json:ro']
-        # 261: слой продления, если он есть в каталоге кандидата, — loader
-        # продления оборачивает СВОЙ окончательный stand-entry, а поля слоя
-        # (secret/mount/depends_on/uid) сохраняются (И4).
+        # 261: loader продления оборачивает СВОЙ окончательный stand-entry,
+        # а поля слоя (secret/mount/depends_on/uid) сохраняются (И4). В
+        # deploy-контуре adapter при agentConfigFile план обязан быть:
+        # отсутствие renewalSecretFile отсечено до первого up, так что
+        # отсутствие плана здесь — не допустимая готовность агентного
+        # контура.
         plan = renewal_layer(folder)
         if plan is not None:
             apply_renewal(overlay['services']['api'], plan)
