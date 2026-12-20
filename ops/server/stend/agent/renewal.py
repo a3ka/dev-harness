@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""261 STEND-RENEWAL — постоянное автопродление допусков стенда.
+
+Станционная обвязка (не продукт): кандидатный API получает штатные
+lifecycle190-пулы через приватный файл секрета, отдельный bootstrap создаёт
+идемпотентно узкую LOGIN-роль продления, а оператор умеет подтвердить
+состоявшийся тик, не открывая секрет.
+
+Публичный шов: `python3 ops/server/stend/agent/renewal.py prepare --config
+ABS_JSON` и `python3 ops/server/stend/agent/renewal.py observe --log-file
+ABS_JSONL --since-ms INTEGER`; импортируемый main(argv) — тот же путь
+исполнения. Наружу — ровно одна строка закрытого алфавита: RENEWAL:
+PREPARED|OBSERVED|SECRET_FILE|SECRET_FORMAT|CONFIG_FORMAT|COMPOSE_FORMAT|
+TICK_NOT_OBSERVED|LOG_FILE|INTERNAL_ERROR; stderr пуст, значения секрета,
+текст исключений и SQL с паролем наружу не выходят (И2/И3).
+
+prepare ТОЛЬКО проверяет и создаёт приватные compose.renewal.yml и
+renewal-runtime.cjs в каталоге кандидата: Docker и PostgreSQL не
+запускаются, базовый Compose кандидата не меняется (И3). Канон грамматики
+config'а и секрета — renewal.schema.json этой семьи (побайтно тот же, что
+в fixtures/workshop_project/stend_renewal_261/renewal.schema.json).
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+import jsonschema
+import yaml
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = json.loads((HERE / 'renewal.schema.json').read_text())
+# Сырая грамматика URL — единый канон $defs.urlShape.pattern: сверка идёт
+# ДО разбора библиотекой, иначе её нормализация (регистр host, порт,
+# пробелы) скрыла бы неконформное написание (К-09).
+URL_SHAPE = re.compile(SCHEMA['$defs']['urlShape']['pattern'])
+LOGIN_SHAPE = re.compile(r'[a-z][a-z0-9_]{0,62}')
+PASSWORD_SHAPE = re.compile(r'[\x21-\x7e]{32,128}')
+# Каталог кандидата: приватный overlay продления и загрузчик рантайма.
+MOUNT = '/run/stend-renewal'
+RUNTIME_NAME = 'renewal-runtime.cjs'
+OVERLAY_NAME = 'compose.renewal.yml'
+SECRET_NAME = 'stend-renewal'
+SECRET_TARGET = 'stend-renewal.json'
+# Штатная команда API кандидата, если базовый Compose её не объявил.
+DEFAULT_API_COMMAND = ['node', 'server/main.js']
+
+
+class Refusal(Exception):
+    """Закрытый отказ: имя причины и rc, без текста исключения наружу."""
+
+    def __init__(self, reason, rc=1):
+        super().__init__(reason)
+        self.reason, self.rc = reason, rc
+
+
+class Parser(argparse.ArgumentParser):
+    """Разбор аргументов без вывода в stderr: отказ — закрытая причина."""
+
+    def error(self, message):
+        raise Refusal('CONFIG_FORMAT')
+
+
+def strict_pairs(pairs):
+    """Дубли ключей — не молчание: документ с дублем не разбирается."""
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError('DUPLICATE_KEY')
+        value[key] = item
+    return value
+
+
+def private_secret(path):
+    """Приватный файл секрета оператора: 0600, не симлинк, только владелец.
+
+    Нет файла или файл доступен не только владельцу — rc2 SECRET_FILE:
+    рабочего канала продления нет, это не успех и не измеренный дефект (И3).
+    """
+    try:
+        target = Path(path)
+        if not target.is_file() or target.is_symlink() or target.stat().st_mode & 0o077:
+            raise Refusal('SECRET_FILE', 2)
+        return json.loads(target.read_text(), object_pairs_hook=strict_pairs)
+    except Refusal:
+        raise
+    except OSError:
+        raise Refusal('SECRET_FILE', 2) from None
+    except (ValueError, UnicodeError):
+        raise Refusal('SECRET_FORMAT') from None
+
+
+def validate_secret(secret):
+    """Канон секрета: ровно четыре поля, сырая грамматика URL, разные LOGIN.
+
+    Оба URL сверяются с каноном ДО разбора библиотекой; LOGIN сравниваются
+    ПОСЛЕ однократного percent-декодирования (без смены регистра, trim и
+    повторного декодирования) — разные decoded-LOGIN обязаны быть разными
+    и одна база данных; пароль нового логина продления — 32..128 печатных
+    ASCII-байт, пароль authorizer этим ограничением не связан (И1/И2).
+    """
+    try:
+        jsonschema.Draft202012Validator(
+            {'$ref': '#/$defs/secret', '$defs': SCHEMA['$defs']}).validate(secret)
+        urls = []
+        for key in ('renewalUrl', 'authorizerUrl'):
+            raw = secret[key]
+            if not URL_SHAPE.fullmatch(raw):
+                raise ValueError('url')
+            url = urlsplit(raw)
+            if not LOGIN_SHAPE.fullmatch(unquote(url.username, errors='strict')):
+                raise ValueError('login')
+            unquote(url.password, errors='strict')
+            urls.append(url)
+        if not PASSWORD_SHAPE.fullmatch(unquote(urls[0].password)):
+            raise ValueError('password')
+        if unquote(urls[0].username) == unquote(urls[1].username) or urls[0].path != urls[1].path:
+            raise ValueError('isolation')
+    except (ValueError, TypeError, KeyError, UnicodeError, jsonschema.ValidationError):
+        raise Refusal('SECRET_FORMAT') from None
+
+
+def stable_private(path, data):
+    """Приватный файл каталога кандидата: 0600; повтор с тем же содержимым
+    файл НЕ переписывает — байты, mtime и inode сохраняются (И1)."""
+    payload = data.encode()
+    if path.exists() and path.read_bytes() == payload:
+        path.chmod(0o600)
+        return
+    fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(payload)
+    path.chmod(0o600)
+
+
+def prepare(config):
+    """Материализация плана продления в каталоге кандидата.
+
+    Порядок: канон config'а → приватный секрет → базовый Compose → и только
+    потом файлы каталога кандидата. До отказа ни каталога, ни файлов, ни
+    процессов не остаётся (И3).
+
+    В overlay попадают только локатор секрета и команды без значений: URL и
+    пароли живут в приватном файле и читаются рантаймом внутри контейнера
+    (И2). Оба сервиса идут под непривилегированным uid:gid владельца файла
+    секрета, монтируются read-only и ждут завершившегося bootstrap (И4).
+    """
+    try:
+        jsonschema.Draft202012Validator(SCHEMA).validate(config)
+    except jsonschema.ValidationError:
+        raise Refusal('CONFIG_FORMAT') from None
+    secret = private_secret(config['secretFile'])
+    validate_secret(secret)
+    try:
+        base = yaml.safe_load(Path(config['composeFile']).read_text())
+        role = base['services']['role-bootstrap']
+        api = base['services']['api']
+        original = api.get('command', DEFAULT_API_COMMAND)
+        if not isinstance(original, list) or not original or original[0] != 'node':
+            raise ValueError('command')
+        migration = role['environment']['MIGRATION_DATABASE_URL']
+        folder = Path(config['candidateDir'])
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        folder.chmod(0o700)
+        runtime = folder / RUNTIME_NAME
+        stable_private(runtime, (HERE / RUNTIME_NAME).read_text())
+        mounts = [{'type': 'bind', 'source': str(runtime),
+                   'target': MOUNT + '/runtime.cjs', 'read_only': True}]
+        secret_mount = {'source': SECRET_NAME, 'target': SECRET_TARGET}
+        overlay = {
+            'secrets': {SECRET_NAME: {'file': config['secretFile']}},
+            'services': {
+                'renewal-bootstrap': {
+                    'image': role['image'], 'restart': 'no',
+                    'user': f'{os.getuid()}:{os.getgid()}',
+                    'command': ['node', MOUNT + '/runtime.cjs', 'bootstrap'],
+                    'environment': {'MIGRATION_DATABASE_URL': migration},
+                    'volumes': mounts, 'secrets': [secret_mount], 'networks': ['stend'],
+                    'depends_on': {'role-bootstrap': {'condition': 'service_completed_successfully'}}},
+                'api': {'command': ['node', MOUNT + '/runtime.cjs', 'api', '--', *original],
+                        'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts,
+                        'secrets': [secret_mount],
+                        'depends_on': {'renewal-bootstrap': {'condition': 'service_completed_successfully'}}}}}
+        stable_private(folder / OVERLAY_NAME, yaml.safe_dump(overlay, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
+        raise Refusal('COMPOSE_FORMAT') from None
+
+
+def observe(path, since_ms):
+    """Наблюдение штатного тика lifecycle190 в сохранённом JSONL API.
+
+    Свидетельство — структурная запись тика: msg ровно 'service lifecycle
+    tick', время не раньше заданного старта и непустой renewed, содержащий
+    продлённый brokeros_agent_router со scopeId и untilAt. Подстрока, пустой
+    массив, чужой роль, числовой счётчик и неструктурный шум — не
+    свидетельство (И5). Таймер не форсируется: нужен состоявшийся тик.
+    """
+    try:
+        with open(path) as stream:
+            for line in stream:
+                try:
+                    item = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(item, dict):
+                    continue
+                stamp = item.get('time')
+                renewed = item.get('renewed')
+                if (item.get('msg') == 'service lifecycle tick' and
+                        isinstance(stamp, (int, float)) and not isinstance(stamp, bool) and
+                        stamp >= since_ms and isinstance(renewed, list) and renewed and
+                        any(isinstance(row, dict) and
+                            row.get('serviceRole') == 'brokeros_agent_router' and
+                            row.get('scopeId') and row.get('untilAt') for row in renewed)):
+                    return
+    except OSError:
+        raise Refusal('LOG_FILE', 2) from None
+    raise Refusal('TICK_NOT_OBSERVED')
+
+
+def main(argv=None):
+    """Точка входа CLI: prepare|observe."""
+    parser = Parser(add_help=False)
+    parser.add_argument('operation', choices=('prepare', 'observe'))
+    parser.add_argument('--config')
+    parser.add_argument('--log-file')
+    parser.add_argument('--since-ms', type=int)
+    try:
+        args = parser.parse_args(argv)
+        if args.operation == 'prepare':
+            try:
+                config = json.loads(Path(args.config).read_text(), object_pairs_hook=strict_pairs)
+            except (OSError, ValueError, TypeError):
+                raise Refusal('CONFIG_FORMAT') from None
+            prepare(config)
+            print('RENEWAL: PREPARED')
+        else:
+            if args.since_ms is None or args.since_ms < 0:
+                raise Refusal('CONFIG_FORMAT')
+            observe(args.log_file, args.since_ms)
+            print('RENEWAL: OBSERVED')
+        return 0
+    except Refusal as error:
+        print('RENEWAL: ' + error.reason)
+        return error.rc
+    except Exception:
+        print('RENEWAL: INTERNAL_ERROR')
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

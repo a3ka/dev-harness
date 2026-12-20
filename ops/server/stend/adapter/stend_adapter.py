@@ -17,6 +17,7 @@ deploy.schema.json), путь к нему в STEND_AVTO_DEPLOY; путь config'
 это не успех и не пойманный дефект (И3/И4).
 """
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -47,6 +48,14 @@ READY_STEP = 3
 # Без поля agentConfigFile в файле параметров прежняя ветвь 254 неизменна.
 AGENT_CLI = RUNTIME / 'agent/stend_agent.py'
 AGENT_TIMEOUT = 1800
+# 261 (STEND-RENEWAL): слой продления допусков — кандидатный API получает
+# штатные пулы lifecycle190 через приватный файл секрета. Модуль продления
+# (agent/renewal.py) — тот же код, что и CLI оператора; отдельный
+# установщик, daemon и таймер не нужны. Файл плана лежит в каталоге
+# кандидата (identity выбранной пары SHA) и входит в команды этого
+# кандидата.
+RENEWAL_MODULE = RUNTIME / 'agent/renewal.py'
+RENEWAL_OVERLAY = 'compose.renewal.yml'
 # R-1036: Dockerfile бэка копирует только server/ app/, а .dockerignore режет
 # docs/ — без слоя семейство /v1/harness/* в образе кандидата не опубликовано.
 # Слой собирается отдельным контекстом: каталог chat-m1 выбранного SHA бэка
@@ -454,6 +463,18 @@ def stage(deploy, target, image):
     caddy.write_text(render(CADDY_SOURCE.read_text(), values))
     command = ['docker', 'compose', '--project-name', values['PROJECT'],
                '--file', str(rendered)]
+    # 257: слой агента — отдельный opt-in контур поверх кандидата: его
+    # профиль оператора читается ДО первого up, иначе кандидат поднялся бы
+    # без агентного слоя (тихое отключение обязательства) — NEEDS_ENV.
+    if deploy.get('agentConfigFile'):
+        check_agent_profile(deploy)
+    # 261: план продления допусков материализуется ДО первого up того же
+    # кандидата, а его файл входит в команды этого кандидата (тот же
+    # каталог identity, тот же проект) — слой не теряется последующими
+    # операциями (И4). Без renewalSecretFile прежняя ветвь 254 неизменна.
+    if deploy.get('renewalSecretFile'):
+        prepare_renewal(folder, rendered, deploy['renewalSecretFile'])
+        command += ['--file', str(folder / RENEWAL_OVERLAY)]
     # И12: рабочий канал provider проверяется тем же Compose и в том же
     # контексте, что и подъём контура, — до первого внешнего up.
     check_email_env(deploy, command)
@@ -464,6 +485,62 @@ def stage(deploy, target, image):
     # отказ — именованный отказ фазы, кандидат 254 при этом не трогается.
     if deploy.get('agentConfigFile'):
         invoke_agent(deploy, values, 'prepare')
+
+
+def renewal_module():
+    """Модуль продления (261) — тот же код, что и CLI оператора.
+
+    Загружается по пути (adapter и agent лежат в одном дереве поставки,
+    sys.path станции не меняется): отдельная копия логики продления не
+    заводится (И7).
+    """
+    spec = importlib.util.spec_from_file_location('stend_renewal_261', RENEWAL_MODULE)
+    if spec is None or spec.loader is None:
+        raise NeedsEnv('нет модуля продления стенда')
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except ImportError as error:
+        raise NeedsEnv('нет модуля продления стенда') from error
+    return module
+
+
+def prepare_renewal(folder, compose_file, secret_file):
+    """План продления (261): приватные compose.renewal.yml и
+    renewal-runtime.cjs в каталоге кандидата.
+
+    Отказ по секрету (нет файла или он доступен не только владельцу) —
+    NEEDS_ENV: рабочего канала продления нет. Отказ по форме — именованный
+    отказ фазы; значения секрета в диагностику не попадают (И2/И3).
+    """
+    module = renewal_module()
+    try:
+        module.prepare({'version': 1, 'candidateDir': str(folder),
+                        'composeFile': str(compose_file), 'secretFile': secret_file})
+    except module.Refusal as error:
+        if error.rc == 2:
+            raise NeedsEnv('renewalSecretFile') from None
+        raise PhaseFailed('STAGE_FAILED') from None
+
+
+def check_agent_profile(deploy):
+    """Профиль агента оператора читается ДО первого up кандидата.
+
+    Профиль — доверенный приватный ввод оператора: нечитаемый профиль
+    означал бы кандидат без агентного слоя (тихое отключение обязательства
+    257) — NEEDS_ENV, а не «выполненное обязательство» (И3).
+
+    Готовность слоя продления проверяется отдельно: объявленный секрет
+    продления (renewalSecretFile) материализует план слоя, а его приватный
+    файл обязан быть доступен контейнеру api (И2/И4).
+    """
+    path = deploy.get('agentConfigFile', '')
+    if not path:
+        raise NeedsEnv('нет профиля агента (agentConfigFile)')
+    try:
+        json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        raise NeedsEnv('профиль агента не читается') from None
 
 
 def check_prerequisites(deploy):

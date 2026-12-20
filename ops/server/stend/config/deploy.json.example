@@ -20,6 +20,7 @@
   "apiRolePassword": "CHANGE-ME-private-file",
   "emailEnvFile": "/home/harness/.config/dev-harness/stend-email.env",
   "agentConfigFile": "/home/harness/.config/dev-harness/stend-agent.json",
+  "renewalSecretFile": "/home/harness/.config/dev-harness/stend-renewal.json",
   "apiEnv": {
     "ALLOWED_ORIGINS": "https://stend.complior.dev",
     "AUTH_EMAIL_CHANNEL": "provider"
