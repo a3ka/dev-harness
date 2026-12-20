@@ -257,3 +257,9 @@ Docker/PG/AGENT-HOST/OpenRouter/секреты станции, оплаченн�
 отличается от не-JSON. Цена — пропуск восьми наблюдаемых Ф-1 входов при зелёных прежних
 208 клетках. Закрыто отдельным процессом и адресными BaseException-контролями.
 Общий журнал находится вне зоны wip и этой пачкой не изменён.
+
+## Миграция совместного deploy-мира 261/257 — R-1200
+
+Только bridge-enabled, bridge-needs-env и bridge-failed получают синтетический renewalSecretFile0600 текущего владельца процесса. Прежние ожидания helper prepare/probe, candidate identity, закрытой диагностики и передачи rc неизменны. Bridge-disabled не содержит ни agentConfigFile, ни renewalSecretFile. Отказ agentConfigFile без renewalSecretFile не удалён: обязательная клетка bridge-agent-requires-secret семьи261 и её честный сосед bridge-agent-with-secret.
+
+Клетки и стабы не добавлены и не удалены; источник счёта — probe.py --catalog. Текущие прогоны полной семьи257 --repo/--model/--stabs и legacy254 записывает fixtures/workshop_project/stend_renewal_261/verify.py --regressions в evidence-v2-regressions.txt с фактическим OBJECT. Прежние evidence и frozen257/1 остаются историческими, live — NOT_RUN.

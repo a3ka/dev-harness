@@ -50,7 +50,9 @@ def main():
         suffix = 'sdacha'
     elif a.regressions:
         commands = [('legacy-254', ['bash', 'fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh', '--repo', '.'], 0),
-                    ('agent-257-integration-block', ['bash', 'fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh', '--repo', '.'], 1)]
+                    ('agent-257', ['bash', 'fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh', '--repo', '.'], 0),
+                    ('agent-257-model', ['bash', 'fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh', '--model'], 0),
+                    ('agent-257-stabs', ['bash', 'fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh', '--stabs'], 0)]
         suffix = 'regressions'
     elif a.before:
         suffix = 'before-' + a.before
@@ -102,14 +104,9 @@ def main():
                     ('ceilings', ['bash', 'scripts/check_ceilings.sh', str(ROOT)], 0)]
     for label, argv, expected in commands:
         result = run(label, argv, expected)
-        if result and label == 'agent-257-integration-block':
-            reds = {line.split()[1] for line in result.stdout.splitlines()
-                    if line.startswith('CELL ') and ' RED ' in line}
-            valid = reds == {'bridge-enabled', 'bridge-needs-env', 'bridge-failed'}
-            failures += not valid
-            transcript.append('EXACT_257_INTEGRATION_BLOCK ' + str(valid) + '\n')
     transcript.append(f'AUTHOR_CHECK_FAILURES {failures}\n')
-    (HERE / ('evidence-fix2-' + suffix + '.txt')).write_text('\n'.join(transcript))
+    prefix = 'evidence-v2-' if not a.before else 'evidence-fix2-'
+    (HERE / (prefix + suffix + '.txt')).write_text('\n'.join(transcript))
     print('AUTHOR_CHECK_FAILURES', failures)
     return int(bool(failures))
 

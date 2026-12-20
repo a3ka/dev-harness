@@ -1,6 +1,6 @@
-# СДАЧА 261 — исправление измерителя по арбитражу 58c30a0f4
+# СДАЧА 261 v2 — переход bridge-мира 257 по R-1200
 
-Текущий кандидат: production-база wip/261/g2 (82cf7a6a3) плюс адресные fixture-правки Б2/Б3. Команды offline, без Docker socket, PG, настоящих секретов и live-выкладки. verify.py сохраняет новый OBJECT, blob-идентичности проверяющих и сырой stdout/stderr/rc в evidence-fix2-*.txt; прежние evidence*.txt не переименованы в новые прогоны. Каталог клеток/стабов генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
+OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2); кандидат — эта база плюс миграция bridge.py семьи257 и три пересечения CI с235 в тексте261 v2. Команды offline, без Docker socket, PG, настоящих секретов и live-выкладки. verify.py сохраняет фактический OBJECT, blob-идентичности проверяющих и сырой stdout/stderr/rc в evidence-v2-*.txt; прежние evidence*.txt исторические и неизменны. Каталог клеток/стабов генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
 
 ## Двери
 
@@ -14,13 +14,14 @@
 - Wiring · bash scripts/check_provodka.sh --grammar . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Specification · bash scripts/check_spec_ready.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
+- Compatibility · python3 -B fixtures/workshop_project/stend_renewal_261/verify.py --regressions · 0 · 0
 
 ## Карта классов
 
-- К-01 · чисто · вход: verify.py сравнивает фактические rc; BEFORE main проверяет точный набор клеток и отсутствие checker exceptions, BEFORE impl — предметный prerequisite-отказ; регресс 257 обязан краснеть ровно на трёх известных bridge-входах · - · -
+- К-01 · чисто · вход: verify.py сравнивает фактические rc; BEFORE main/impl остаются историческими свидетельствами; текущий регресс254 и вся семья257 обязаны дать rc0, включая model/stabs257 · - · -
 - К-02 · чисто · вход: R-1168 — отдельная станционная задача; запрет рестартов и исключение живой выкладки сохранены буквально предметом и offline-границей батареи · - · -
 - К-03 · чисто · вход: Существующее фиксирует product HEAD, service-lifecycle/main/database/server, API role-bootstrap непригоден из-за двух чужих членств, stage/agent overlay/install/schema переиспользуются · - · -
-- К-04 · чисто · вход: исправление меняет только fixture-семью261; frozen-контракт и семья257 неизменны, production — назначенная база82cf7a6a3; одноразовые копии production несут реальные мутации adapter/agent/schema · - · -
+- К-04 · чисто · вход: R-1200 разрешает только переход bridge-мира257 и три пересечения CI в261 v2; production-база17223445f неизменна, frozen257/1 и261/1 не переписываются; мутации adapter/agent/schema исполняются в одноразовых копиях · - · -
 - К-05 · чисто · вход: файловый prepare, настоящий stage/overlay_document с fake subprocess, runtime cjs в свежей Node VM с query/execve-наблюдателем; логи Pino структурные с датой старта · - · -
 - К-06 · чисто · вход: отсутствие новой production поверхности SUBJECT_MISSING, отсутствие реального тика NOT_RUN; rc2 secret/log file отделён от rc1 format; никакого ложного живого PASS · - · -
 - К-07 · чисто · вход: ожидаемые rc/строки/байты base, исходная команда и профиль роли заданы в памяти до subject; before-set проверяется отдельно от ненулевого rc · - · -
@@ -41,7 +42,7 @@
 
 Текущий product logger пишет renewed массивом, тик не немедленный: отдельный authorizer pool и human principal/admin-command нужны по прочитанному коду, а не являются новой выдуманной привилегией renewal-логина. Runtime наследует существующий stand-entry, иначе тихо пропадёт денежная политика257. Secret0600 должен быть читаем UID контейнера: этот стык нельзя доказать chmod параметром Docker secrets.mode, игнорируемым bind backend.
 
-Дверь Production относится к текущему реализованному кандидату и ожидает rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. Новые BEFORE-прогоны используют одноразовые Git-копии с собственной .git: origin/main без реализации и wip/261/impl без раннего guard. Общая интеграция 257 остаётся заблокирована до адресного решения владельца: bridge-enabled, bridge-needs-env, bridge-failed. Этот лист не означает accept, done или разрешение выкладки.
+Дверь Production относится к текущему реализованному кандидату и ожидает rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. R-1200 разрешает миграцию bridge-enabled/bridge-needs-env/bridge-failed257 на приватный синтетический renewalSecretFile: прежние prepare/probe, identity, закрытая диагностика и rc сохраняются; bridge-disabled без обоих opt-in полей. Обязательный отказ agentConfigFile без renewalSecretFile остаётся bridge-agent-requires-secret261, его честный сосед — bridge-agent-with-secret. Этот лист не означает accept, done или разрешение выкладки.
 
 ## Дельта по вердикту d4ae43dc3 (блоки 1 и 2)
 
