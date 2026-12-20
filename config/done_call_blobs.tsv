@@ -17,3 +17,4 @@ f1d8f8fb96e2be6cfea8a96a9bdc51ef119a12e8	6	Complior-back 263 adversary impl-6 (�
 4aa53fa7c7db1f38dce1a266c695ea120ba9e62f	3	Complior-agent 179 adversary impl-3 (СУД «вызов=сверх 2/2 (scoped, 1 из 1 по R-0970)», номер раунда = имя файла; inbox-agent-1947-179-done-call-blobs; R-0843)
 97f7aff953ff9119d5a58755e598dffbe2c38926	2	Complior-mob 280 adversary impl-v2 (СУД «вызов=2 (узкий…)» + второе «вызов=» прозой в поле «предыдущий»; номер = имя файла; main fdfb6244e; inbox-mob-0205-done-280-281)
 d6061f7466f47d8e2ad36f0f00af69bcdc2fac7c	2	Complior-mob 281 review impl-v2 (СУД «вызов=2, УЗКИЙ» — токен с запятой; номер = имя файла; main fdfb6244e; inbox-mob-0205-done-280-281)
+43af726a13d8cd2771eca6d8201365aa6ec3a82c	4	Complior-back 294 adversary impl-4 (СУД «вызов=4-повтор (узкий, R-1179 …)» — нечисловой токен; номер = имя файла; main 19f738a8; inbox-back2-1600-done294-blob)
