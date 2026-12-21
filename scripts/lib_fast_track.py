@@ -288,6 +288,26 @@ INSTALLATION = {}
 # регистрацию runner-а (И7).
 IMPORT_HOOKS = frozenset(('sitecustomize', 'usercustomize'))
 IMPORT_ENV = ('PYTHONPATH', 'PYTHONHOME')
+# Импортное окружение своей области (И7): любой PYTHON* кроме PYTHONPATH/
+# PYTHONHOME (их отсекает прежний предикат), LD_PRELOAD и PATH меняют путь
+# импорта или загрузку модулей runner-а.
+IMPORT_SCOPE_ENV = ('LD_PRELOAD', 'PATH')
+# Каналы, которыми шаг меняет окружение ПОСЛЕДУЮЩИХ шагов того же job:
+# GITHUB_ENV/GITHUB_PATH применяются GitHub к следующим шагам, PYTHON* и
+# LD_PRELOAD меняют интерпретатор, sitecustomize/usercustomize/.pth — импорт.
+IMPORT_CHANNELS = (
+    re.compile(r'\bGITHUB_ENV\b'),
+    re.compile(r'\bGITHUB_PATH\b'),
+    re.compile(r'\bPYTHON[A-Z0-9_]*\b'),
+    re.compile(r'\bLD_PRELOAD\b'),
+    re.compile(r'\bsitecustomize\b'),
+    re.compile(r'\busercustomize\b'),
+    re.compile(r'\.pth\b'),
+)
+# Файлы, в которые шаг дописывает переменные для следующих шагов job.
+STEP_ENV_FILES = ('$GITHUB_OUTPUT', '${GITHUB_OUTPUT}', '$GITHUB_STATE', '${GITHUB_STATE}')
+# Символы expansions и операторов: в разбираемом literal их быть не должно.
+SHELL_OPERATORS = '$`;|&<>()'
 STDLIB_MODULES = frozenset(getattr(sys, 'stdlib_module_names', ()))
 TREE_NAMES = {}
 
@@ -400,6 +420,77 @@ def qualified_environment(workflow, job, step):
         if not isinstance(env, dict) or any(key in env for key in IMPORT_ENV):
             return False
     return True
+
+
+def qualified_scope_environment(workflow, job, step):
+    """Импортное окружение своей области исключает квалификацию runner-а (И7).
+
+    Ключ PYTHON* меняет интерпретатор, LD_PRELOAD — загрузку библиотек, PATH —
+    разрешение исполняемых файлов; значение не важно — важно само наличие ключа
+    в своей области (workflow, job, целевой шаг). PYTHONPATH/PYTHONHOME
+    отсекает прежний предикат: дублирующая охрана скрыла бы его адресные стабы.
+    """
+    for source in (workflow, job, step):
+        env = source.get('env', {})
+        if not isinstance(env, dict):
+            return False
+        for key in env:
+            if not isinstance(key, str):
+                return False
+            if key.startswith('PYTHON') and key not in IMPORT_ENV:
+                return False
+            if key in IMPORT_SCOPE_ENV:
+                return False
+    return True
+
+
+def literal_run(body):
+    """True — тело run-шага не меняет окружение последующих шагов job.
+
+    Разбирается только literal echo/printf без expansions и операторов либо
+    неиспользуемый append в GITHUB_OUTPUT/GITHUB_STATE. Канал, меняющий
+    окружение (GITHUB_ENV/GITHUB_PATH, PYTHON*, LD_PRELOAD, sitecustomize,
+    usercustomize, .pth), и любое неразобранное тело квалификацию исключают.
+    """
+    if not isinstance(body, str) or not body.strip():
+        return False
+    for pattern in IMPORT_CHANNELS:
+        if pattern.search(body):
+            return False
+    try:
+        lexer = shlex.shlex(body, posix=True, punctuation_chars=';&|<>()')
+        lexer.whitespace_split = True
+        tokens = list(lexer)
+    except ValueError:
+        return False
+    if len(tokens) == 4 and tokens[0] == 'echo' and tokens[2] == '>>':
+        if tokens[3] in STEP_ENV_FILES:
+            return '$' not in tokens[1] and '`' not in tokens[1]
+    if (tokens and tokens[0] in ('echo', 'printf') and '\n' not in body and '\r' not in body
+            and all(not any(char in word for char in SHELL_OPERATORS) for word in tokens[1:])):
+        return True
+    return False
+
+
+def qualified_previous_environment(workflow, job, step):
+    """Предыдущие шаги того же job не наследуются целевым шагом (И7).
+
+    GitHub Actions применяет GITHUB_ENV/GITHUB_PATH к последующим шагам того
+    же job, поэтому шаг перед целевым может подменить путь импорта runner-а.
+    Учитывается только префикс run-шагов того же job до целевого: чужой job,
+    последующие шаги и локальное env шага окружение не наследуют.
+    """
+    steps = job.get('steps')
+    if not isinstance(steps, list):
+        return False
+    for previous in steps:
+        if previous is step:
+            return True
+        if not isinstance(previous, dict):
+            return False
+        if 'run' in previous and not literal_run(previous['run']):
+            return False
+    return False
 
 
 def qualified_manifest():
@@ -1106,6 +1197,12 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                 # env своей области меняет путь импорта runner-а: значение
                 # PYTHONPATH/PYTHONHOME не важно, важно само наличие (И7).
                 if not qualified_environment(workflow, job, step):
+                    continue
+                # Прочие импортные ключи своей области и окружение, оставленное
+                # предыдущими шагами того же job, также исключают runner-а (И7).
+                if not qualified_scope_environment(workflow, job, step):
+                    continue
+                if not qualified_previous_environment(workflow, job, step):
                     continue
                 runner_path, lane = invocation
                 entry = git_out(repo, 'ls-tree', '-z', head, '--', runner_path)
