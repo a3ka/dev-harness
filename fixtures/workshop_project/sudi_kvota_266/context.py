@@ -24,6 +24,7 @@ ZONES = {
 
 
 def forward():
+    (ROOT / 'tmp/j').mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='forward266-', dir=ROOT / 'tmp/j') as directory:
         clone = Path(directory) / 'repo'
         subprocess.run(['git', 'clone', '--local', '--no-hardlinks', '--no-checkout', str(ROOT), str(clone)], check=True, capture_output=True)
