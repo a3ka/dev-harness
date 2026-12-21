@@ -33,7 +33,7 @@ def main():
         ('catalog', ['bash', B, '--catalog'], 0),
         ('syntax', ['bash', B, '--sintaksis'], 0),
         ('context', ['bash', 'fixtures/workshop_project/restart_project_262/check_context.sh'], 0),
-        ('compat-model', ['bash', B, '--model', '--compat'], 0),
+        ('compat-repo', ['bash', B, '--repo', '.', '--compat'], 0),
     ]
     forms = [
         ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CARD], 0),
@@ -55,7 +55,7 @@ def main():
     object_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     failed = False
     for name, command, expected in commands:
-        if name in ('model', 'stabs', 'repo-before', 'compat-model', 'sdacha', 'pre-critic') and os.getloadavg()[0] >= 24:
+        if name in ('model', 'stabs', 'repo-before', 'compat-repo', 'sdacha', 'pre-critic') and os.getloadavg()[0] >= 24:
             print('NOT_IMPLEMENTED: load1 >= 24; тяжёлая проверка не запущена', flush=True)
             return 2
         command_env = env | {'HARNESS_PROJECT_LAYER_ROOT': '/nonexistent'} if name == 'model' else env
@@ -63,7 +63,7 @@ def main():
         p = subprocess.run(command, cwd=ROOT, env=command_env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
-        record.update(version=2, revision='adversary-pathspec-fix-1', object=object_sha,
+        record.update(version=2, revision='adversary-pathspec-env-fix-2', object=object_sha,
                       subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest(),
                       contract_sha256=hashlib.sha256((ROOT / CARD).read_bytes()).hexdigest(),
                       fixtures_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()

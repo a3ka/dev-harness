@@ -40,6 +40,10 @@ CELLS = [
     'profile-literal-colon-slash-old', 'profile-literal-colon-slash-missing',
     'profile-literal-embedded-colon-fresh', 'profile-literal-embedded-colon-author',
     'profile-literal-embedded-colon-old', 'profile-literal-embedded-colon-missing',
+    'profile-env-glob', 'profile-env-icase', 'profile-env-literal',
+    'profile-env-noglob', 'profile-env-icase-missing',
+    'station-env-glob', 'station-env-icase', 'station-env-literal',
+    'station-env-noglob', 'station-env-icase-missing',
 ]
 LINKS = {
     'root-handoff': ('profile-main', 'project-green'),
@@ -69,12 +73,15 @@ LINKS = {
     'pathspec-magic': ('profile-literal-top-fresh', 'profile-literal-safe-fresh'),
     'literal-tree-only': ('profile-literal-star-author', 'profile-literal-safe-fresh'),
     'literal-top-only': ('profile-literal-star-fresh', 'profile-literal-top-fresh'),
+    'literal-env-unisolated': ('profile-env-glob', 'profile-env-literal'),
+    'literal-env-glob-only': ('profile-env-icase', 'profile-env-glob'),
+    'literal-env-tree-only': ('station-env-icase', 'station-env-literal'),
 }
 
 # Test-only overlay on the old real door. No production file is written.
 PROFILE_GATE = '[ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] && [ -f "$REPO_ROOT/harness.project.json" ]'
 BLOB = '''[ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" = blob ] &&
-  case "$(g --literal-pathspecs ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH")" in
+  case "$(g --literal-pathspecs ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" in
     '100644 blob'|'100755 blob') true ;;
     *) false ;;
   esac || {
@@ -108,7 +115,7 @@ fi
 '''.replace('PROFILE_GATE', PROFILE_GATE).replace('REGULAR_BLOB', BLOB)
 
 
-def overlay(text, replace, mutation=None):
+def unisolated_overlay(text, replace, mutation=None):
     if '[ -f "$REPO_ROOT/HANDOFF.md" ]' not in text:
         return text  # Existing v1 git-only mutant remains unchanged.
     text = replace(text, '[ -f "$REPO_ROOT/HANDOFF.md" ] \\\n  || { printf \'NOT_IMPLEMENTED: нет HANDOFF.md\\n\' >&2; exit 2; }', SELECT)
@@ -169,6 +176,22 @@ def overlay(text, replace, mutation=None):
     return replace(text, *edits[mutation])
 
 
+def overlay(text, replace, mutation=None):
+    env_mutation = mutation is not None and mutation.startswith('literal-env-')
+    text = unisolated_overlay(text, replace, None if env_mutation else mutation)
+    if mutation == 'literal-env-unisolated':
+        return text
+    settings = 'GIT_GLOB_PATHSPECS GIT_ICASE_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_LITERAL_PATHSPECS'
+    if mutation == 'literal-env-glob-only':
+        settings = settings.replace('GIT_ICASE_PATHSPECS ', '')
+    # Subshell isolation reaches both command substitutions, not only ls-tree.
+    helper = '( unset ' + settings + '; g --literal-pathspecs "$@" )'
+    if mutation == 'literal-env-tree-only':
+        helper = 'if [ "$1" = ls-tree ]; then ' + helper + '; else g --literal-pathspecs "$@"; fi'
+    text = text.replace('g --literal-pathspecs ', 'g_literal ')
+    return 'g_literal() { ' + helper + '; }\n' + text
+
+
 def write_profile(repo, state):
     for directory in (state, '.harness/contracts', '.harness/verdicts', '.harness/registry', '.harness/fixtures'):
         (repo / directory).mkdir(parents=True, exist_ok=True)
@@ -220,12 +243,30 @@ def setup_literal(world, name):
     world.env['ORCH_STATE_BRANCH'] = 'main'
 
 
+# Applied only after fixture Git operations and snapshots; clean_env stays strict.
+ENV_CASES = {
+    'profile-env-glob': ('profile-main', 'GIT_GLOB_PATHSPECS'),
+    'profile-env-icase': ('profile-main', 'GIT_ICASE_PATHSPECS'),
+    'profile-env-literal': ('profile-main', 'GIT_LITERAL_PATHSPECS'),
+    'profile-env-noglob': ('profile-main', 'GIT_NOGLOB_PATHSPECS'),
+    'profile-env-icase-missing': ('profile-main', 'GIT_ICASE_PATHSPECS'),
+    'station-env-glob': ('station-unset', 'GIT_GLOB_PATHSPECS'),
+    'station-env-icase': ('station-unset', 'GIT_ICASE_PATHSPECS'),
+    'station-env-literal': ('station-unset', 'GIT_LITERAL_PATHSPECS'),
+    'station-env-noglob': ('station-unset', 'GIT_NOGLOB_PATHSPECS'),
+    'station-env-icase-missing': ('station-no-handoff', 'GIT_ICASE_PATHSPECS'),
+}
+
+
 def named_red(name, result):
     """New stabs must fail by the named defect, not merely return nonzero."""
     expected = {
         'pathspec-magic': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main::(top)/HANDOFF.md\n'),
         'literal-tree-only': (0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''),
         'literal-top-only': (1, '', 'ОТКАЗ: HANDOFF.md изменён не этой сессией\n'),
+        'literal-env-unisolated': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'),
+        'literal-env-glob-only': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'),
+        'literal-env-tree-only': (2, '', 'NOT_IMPLEMENTED: нет HANDOFF.md\n'),
     }
     return not result['ok'] and (name not in expected or
         (result['rc'], result['stdout'], result['stderr']) == expected[name])
@@ -234,6 +275,15 @@ def named_red(name, result):
 def setup(world, name):
     if name not in CELLS:
         return False
+    if name in ENV_CASES:
+        base, setting = ENV_CASES[name]
+        world.change(base)
+        if name == 'profile-env-icase-missing':
+            (world.project / '.harness/HANDOFF.md').unlink()
+            world.commit(world.project)
+            world.git(world.project, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+        world.external_env = {setting: '1'}
+        return True
     if name.startswith('profile-literal-'):
         setup_literal(world, name)
         return True
@@ -354,6 +404,12 @@ def expected(world):
     name = world.name
     if name not in CELLS:
         return None
+    if name in ENV_CASES:
+        if name == 'profile-env-icase-missing':
+            return 2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'
+        if name == 'station-env-icase-missing':
+            return 2, '', 'NOT_IMPLEMENTED: нет HANDOFF.md\n'
+        return 0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''
     if name.startswith('profile-literal-'):
         key, variant = name.removeprefix('profile-literal-').rsplit('-', 1)
         if variant == 'author':

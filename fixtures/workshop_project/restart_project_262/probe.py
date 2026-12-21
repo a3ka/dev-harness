@@ -225,6 +225,7 @@ class World:
         self.before_install = self.fingerprint(self.install)
         self.before_project = self.fingerprint(self.project)
         handoff_v2.before(self)
+        self.env.update(getattr(self, 'external_env', {}))
 
     def git(self, repo, *args, author='architect', when='2020-01-01T00:00:00+00:00'):
         env = self.env | {'GIT_AUTHOR_DATE': when, 'GIT_COMMITTER_DATE': when}
