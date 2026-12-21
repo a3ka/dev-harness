@@ -16,9 +16,12 @@ TICK_NOT_OBSERVED|LOG_FILE|INTERNAL_ERROR; stderr пуст, значения с�
 
 prepare ТОЛЬКО проверяет и создаёт приватные compose.renewal.yml и
 renewal-runtime.cjs в каталоге кандидата: Docker и PostgreSQL не
-запускаются, базовый Compose кандидата не меняется (И3). Канон грамматики
-config'а и секрета — renewal.schema.json этой семьи (побайтно тот же, что
-в fixtures/workshop_project/stend_renewal_261/renewal.schema.json).
+запускаются, базовый Compose кандидата не меняется (И3). Отказ COMPOSE_FORMAT
+не оставляет ни каталога, ни файлов: непригодный базовый Compose отвергается
+до первого эффекта, а отказ записи второго файла откатывает первый (И3).
+Канон грамматики config'а и секрета — renewal.schema.json этой семьи
+(побайтно тот же, что в fixtures/workshop_project/stend_renewal_261/
+renewal.schema.json).
 """
 import argparse
 import json
@@ -136,13 +139,73 @@ def stable_private(path, data):
     path.chmod(0o600)
 
 
+def rollback_private(folder, snapshots, folder_before, created):
+    """Возврат к снимку: файлы — прежние байты и права, новые — снос.
+
+    Файл, созданный этим вызовом, удаляется; существовавший до вызова —
+    возвращается к прежним байтам, правам и времени. Каталоги, созданные
+    этим вызовом, сносятся; содержимое каталога кандидата, существовавшее до
+    вызова, не трогается (И3).
+    """
+    for path, before in snapshots.items():
+        if before is None:
+            if path.exists():
+                path.unlink()
+            continue
+        data, stat = before
+        if not path.exists() or path.read_bytes() != data:
+            path.write_bytes(data)
+        path.chmod(stat.st_mode & 0o777)
+        os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    for parent in created:
+        if parent.exists():
+            parent.rmdir()
+    if folder_before is not None and folder.exists():
+        folder.chmod(folder_before.st_mode & 0o777)
+        os.utime(folder, ns=(folder_before.st_atime_ns, folder_before.st_mtime_ns))
+
+
+def materialize_private(folder, payloads):
+    """Два приватных файла — одной материализацией с откатом.
+
+    Порядок: снимок целей и каталога → запись файлов. Отказ записи второго
+    файла откатывает первый и снимает созданное этим вызовом: отказ
+    COMPOSE_FORMAT не оставляет ни файлов, ни каталогов (И3).
+    """
+    snapshots = {}
+    for path in payloads:
+        # На месте файла — каталог или ссылка: это не наш путь, отказ ДО
+        # любого эффекта.
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError('target')
+        snapshots[path] = (path.read_bytes(), path.stat()) if path.exists() else None
+    if folder.exists() and not folder.is_dir():
+        raise ValueError('target')
+    folder_before = folder.stat() if folder.exists() else None
+    created = []
+    parent = folder
+    while not parent.exists():
+        created.append(parent)
+        parent = parent.parent
+    try:
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        folder.chmod(0o700)
+        for path, payload in payloads.items():
+            stable_private(path, payload)
+    except OSError:
+        rollback_private(folder, snapshots, folder_before, created)
+        raise
+
+
 def prepare(config):
     """Материализация плана продления в каталоге кандидата.
 
     Порядок: канон config'а → приватный секрет → ПОЛНАЯ валидация базового
-    Compose → и только потом каталог кандидата и его файлы. Валидация сама
-    по себе не имеет эффектов, поэтому любой отказ (COMPOSE_FORMAT включительно)
-    оставляет кандидат без каталога и без файлов, процессов не запускает (И3).
+    Compose → подготовка обоих файлов → и только потом каталог кандидата и
+    его файлы. Валидация и подготовка сами по себе эффектов не имеют,
+    поэтому любой отказ (COMPOSE_FORMAT включительно) оставляет кандидат без
+    каталога и без файлов, процессов не запускает (И3). Отказ записи второго
+    файла откатывает первый — частичной материализации не остаётся (И3).
 
     В overlay попадают только локатор секрета и команды без значений: URL и
     пароли живут в приватном файле и читаются рантаймом внутри контейнера
@@ -159,11 +222,19 @@ def prepare(config):
         base = yaml.safe_load(Path(config['composeFile']).read_text())
         role = base['services']['role-bootstrap']
         api = base['services']['api']
+        if not isinstance(api, dict):
+            raise ValueError('api')
         original = api.get('command', DEFAULT_API_COMMAND)
-        if not isinstance(original, list) or not original or original[0] != 'node':
+        if (not isinstance(original, list) or not original or original[0] != 'node' or
+                any(not isinstance(arg, str) for arg in original)):
             raise ValueError('command')
         migration = role['environment']['MIGRATION_DATABASE_URL']
         image = role['image']
+        # Непригодное значение базового Compose — тот же отказ, что и его
+        # отсутствие: пустой образ или URL миграции, не-строка в команде и
+        # пустая команда плана продления не дают (К-10).
+        if any(not isinstance(value, str) or not value.strip() for value in (migration, image)):
+            raise ValueError('base value')
         folder = Path(config['candidateDir'])
         runtime = folder / RUNTIME_NAME
         runtime_payload = (HERE / RUNTIME_NAME).read_text()
@@ -185,13 +256,11 @@ def prepare(config):
                         'secrets': [secret_mount],
                         'depends_on': {'renewal-bootstrap': {'condition': 'service_completed_successfully'}}}}}
         overlay_payload = yaml.safe_dump(overlay, sort_keys=True)
-        # Эффекты — только здесь и только после всей валидации: до этой
-        # строки кандидат не существует, отказ не оставляет ни каталога,
-        # ни файлов (И3).
-        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-        folder.chmod(0o700)
-        stable_private(runtime, runtime_payload)
-        stable_private(folder / OVERLAY_NAME, overlay_payload)
+        # Эффекты — только здесь и только после всей валидации и подготовки:
+        # до этой строки кандидат не существует, отказ не оставляет ни
+        # каталога, ни файлов (И3).
+        materialize_private(folder, {runtime: runtime_payload,
+                                     folder / OVERLAY_NAME: overlay_payload})
     except (OSError, ValueError, KeyError, TypeError, AttributeError, yaml.YAMLError):
         raise Refusal('COMPOSE_FORMAT') from None
 
