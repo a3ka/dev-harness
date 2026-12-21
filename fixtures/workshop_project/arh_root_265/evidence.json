@@ -1,0 +1,237 @@
+[
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/arh_root_265/red_arh_root_265.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "GREEN project-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-renamed-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-h0lur105/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nGREEN station-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-renamed-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-h0lur105/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nGREEN static-no-judge-root\nGREEN static-preserved-260\nCELLS 20 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "stabs",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/arh_root_265/red_arh_root_265.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "GREEN project-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-renamed-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-xcnhvgny/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nGREEN station-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-renamed-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-xcnhvgny/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nGREEN static-no-judge-root\nGREEN static-preserved-260\nRED project-accept {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nSTAB return-judge-root CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nRED project-wrong-pr {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nSTAB always-accept CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nRED project-other-object {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nSTAB skip-trace-gate CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nRED project-other-model {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nSTAB model-from-trace CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTABS 4 ZHIVYH 0\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "catalog",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/arh_root_265/red_arh_root_265.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "CELLS 20 STABS 4\nproject-accept\nproject-renamed-accept\nproject-other-model\nproject-other-object\nproject-foreign-session\nproject-empty-trace\nproject-wrong-pr\nproject-wrong-head\nproject-native-empty\nstation-accept\nstation-renamed-accept\nstation-other-model\nstation-other-object\nstation-foreign-session\nstation-empty-trace\nstation-wrong-pr\nstation-wrong-head\nstation-native-empty\nstatic-no-judge-root\nstatic-preserved-260\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "syntax",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/arh_root_265/red_arh_root_265.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "SYNTAX\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "production-before",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/arh_root_265/red_arh_root_265.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "RED project-accept {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nRED project-renamed-accept {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN project-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-qmnhhl35/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nGREEN station-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-renamed-accept {\"rc\": 0, \"stdout\": \"EXTERNAL_VERDICT_READY\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-model {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-other-object {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-foreign-session {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-empty-trace {\"rc\": 1, \"stdout\": \"CRITIC_TRACE_REJECTED\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-pr {\"rc\": 1, \"stdout\": \"VERDICT_BINDING_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-wrong-head {\"rc\": 1, \"stdout\": \"EXTERNAL_OBJECT_MISMATCH\\n\", \"stderr\": \"\", \"unchanged\": true}\nGREEN station-native-empty {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"DOOR_INFRA_ERROR: external object tool: bash /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/tmp/j/tools265-qmnhhl35/scripts/models_actual.sh --tsv --bind --session Critic265\\n\", \"unchanged\": true}\nRED static-no-judge-root\nGREEN static-preserved-260\nCELLS 20 FAILURES 3\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "context",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t33e40b588/m/fixtures/workshop_project/arh_root_265/check_context.sh"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "FROZEN_SOURCES 152 INTERSECTIONS 363 PINNED_TAGS 457\nSOURCE frozen/contracts/260/2 d1c88553fbde423b66c23dc2ee8e78cc5850da2d contracts/260-dver-arhitektury-l2-vneshnij-objekt.md 0dc2d8dbe3b2fa6e5f147a2ee3c08700c5e5828d354756e0d01ab1e48acb87cf\nЗОНА implementer: scripts/merge_architecture_pr.sh scripts/architecture_l2.py scripts/architecture_l2.schema.json config/architecture_l2.schema.json scripts/architecture_object.py scripts/pre_judge.sh scripts/zamok_predmeta.sh\nЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_spec_ready",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_provodka",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "проводка: строка вне грамматики: ЗОНА architect: contracts/265-arh-model-registry-root.md fixtures/workshop_project/arh_root_265/\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_threat_model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_precision_gate",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "sdacha",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md",
+      "--run"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "ОТКАЗ: строка 13: команда не существует (алфавит: bash <файл> | <файл>): python3 -B fixtures/workshop_project/arh_root_265/forward.py\n"
+  },
+  {
+    "stage": "final",
+    "name": "full-provodka-before",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "",
+    "stderr": "проводка: guard не подключён: fixtures/workshop_project/arh_root_265/red_arh_root_265.sh не вызывается в .githooks/ или .github/workflows/\n"
+  },
+  {
+    "stage": "final",
+    "name": "sdacha",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md",
+      "--run"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)\n",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "full-provodka-before",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/265-arh-model-registry-root.md"
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "",
+    "stderr": "проводка: guard не подключён: fixtures/workshop_project/arh_root_265/red_arh_root_265.sh не вызывается в .githooks/ или .github/workflows/\n"
+  }
+]
