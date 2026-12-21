@@ -1,0 +1,320 @@
+{
+  "model": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 93.64549161400646,
+    "load1": 17.12451171875,
+    "stdout": "CELL lib/sync-main GREEN  SUBJECT_RC 0\nCELL lib/sync-main-ancestor GREEN  SUBJECT_RC 0\nCELL lib/sync-main-twice GREEN  SUBJECT_RC 0\nCELL lib/sync-main-same-file GREEN  SUBJECT_RC 0\nCELL lib/sync-main-binary GREEN  SUBJECT_RC 0\nCELL lib/sync-main-delete GREEN  SUBJECT_RC 0\nCELL lib/sync-main-mode GREEN  SUBJECT_RC 0\nCELL lib/sync-main-space GREEN  SUBJECT_RC 0\nCELL lib/sync-main-after-note GREEN  SUBJECT_RC 0\nCELL lib/verdict-only GREEN  SUBJECT_RC 0\nCELL lib/evil-merge GREEN  SUBJECT_RC 1\nCELL lib/evil-main-drop GREEN  SUBJECT_RC 1\nCELL lib/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL lib/evil-mode GREEN  SUBJECT_RC 1\nCELL lib/evil-binary GREEN  SUBJECT_RC 1\nCELL lib/evil-delete GREEN  SUBJECT_RC 1\nCELL lib/foreign-parent GREEN  SUBJECT_RC 1\nCELL lib/reversed-parents GREEN  SUBJECT_RC 1\nCELL lib/octopus GREEN  SUBJECT_RC 1\nCELL lib/conflict-resolution GREEN  SUBJECT_RC 1\nCELL lib/nonancestor GREEN  SUBJECT_RC 1\nCELL lib/code-before-merge GREEN  SUBJECT_RC 1\nCELL lib/code-after-merge GREEN  SUBJECT_RC 1\nCELL lib/reviewer-merge GREEN  SUBJECT_RC 1\nCELL lib/self-carrier GREEN  SUBJECT_RC 1\nCELL lib/late-fail GREEN  SUBJECT_RC 1\nCELL lib/missing-object GREEN  SUBJECT_RC 2\nCELL shell/sync-main GREEN  SUBJECT_RC 0\nCELL shell/sync-main-ancestor GREEN  SUBJECT_RC 0\nCELL shell/sync-main-twice GREEN  SUBJECT_RC 0\nCELL shell/sync-main-same-file GREEN  SUBJECT_RC 0\nCELL shell/sync-main-binary GREEN  SUBJECT_RC 0\nCELL shell/sync-main-delete GREEN  SUBJECT_RC 0\nCELL shell/sync-main-mode GREEN  SUBJECT_RC 0\nCELL shell/sync-main-space GREEN  SUBJECT_RC 0\nCELL shell/sync-main-after-note GREEN  SUBJECT_RC 0\nCELL shell/verdict-only GREEN  SUBJECT_RC 0\nCELL shell/evil-merge GREEN  SUBJECT_RC 1\nCELL shell/evil-main-drop GREEN  SUBJECT_RC 1\nCELL shell/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL shell/evil-mode GREEN  SUBJECT_RC 1\nCELL shell/evil-binary GREEN  SUBJECT_RC 1\nCELL shell/evil-delete GREEN  SUBJECT_RC 1\nCELL shell/foreign-parent GREEN  SUBJECT_RC 1\nCELL shell/reversed-parents GREEN  SUBJECT_RC 1\nCELL shell/octopus GREEN  SUBJECT_RC 1\nCELL shell/conflict-resolution GREEN  SUBJECT_RC 1\nCELL shell/nonancestor GREEN  SUBJECT_RC 1\nCELL shell/code-before-merge GREEN  SUBJECT_RC 1\nCELL shell/code-after-merge GREEN  SUBJECT_RC 1\nCELL shell/reviewer-merge GREEN  SUBJECT_RC 1\nCELL shell/self-carrier GREEN  SUBJECT_RC 1\nCELL shell/late-fail GREEN  SUBJECT_RC 1\nCELL shell/missing-object GREEN  SUBJECT_RC 2\nCELLS 54 FAILURES 0\n",
+    "stderr": ""
+  },
+  "repo-before": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--repo",
+      ".",
+      "--before-implementation"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 123.30797904194333,
+    "load1": 18.96337890625,
+    "stdout": "CELL lib/sync-main RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-ancestor RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-twice RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-same-file RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-binary RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-delete RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-mode RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-space RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-after-note RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/verdict-only GREEN  SUBJECT_RC 0\nCELL lib/evil-merge GREEN  SUBJECT_RC 1\nCELL lib/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED SUBJECT_RC 0\nv1\n\nCELL lib/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL lib/evil-mode GREEN  SUBJECT_RC 1\nCELL lib/evil-binary GREEN  SUBJECT_RC 1\nCELL lib/evil-delete GREEN  SUBJECT_RC 1\nCELL lib/foreign-parent GREEN  SUBJECT_RC 1\nCELL lib/reversed-parents GREEN  SUBJECT_RC 1\nCELL lib/octopus GREEN  SUBJECT_RC 1\nCELL lib/conflict-resolution GREEN  SUBJECT_RC 1\nCELL lib/nonancestor GREEN  SUBJECT_RC 1\nCELL lib/code-before-merge GREEN  SUBJECT_RC 1\nCELL lib/code-after-merge GREEN  SUBJECT_RC 1\nCELL lib/reviewer-merge GREEN  SUBJECT_RC 1\nCELL lib/self-carrier GREEN  SUBJECT_RC 1\nCELL lib/late-fail GREEN  SUBJECT_RC 1\nCELL lib/missing-object GREEN  SUBJECT_RC 2\nCELL shell/sync-main RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-ancestor RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-twice RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-same-file RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-binary RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-delete RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-mode RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-space RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-after-note RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/verdict-only GREEN  SUBJECT_RC 0\nCELL shell/evil-merge GREEN  SUBJECT_RC 1\nCELL shell/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED SUBJECT_RC 0\nv1\n\nCELL shell/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL shell/evil-mode GREEN  SUBJECT_RC 1\nCELL shell/evil-binary GREEN  SUBJECT_RC 1\nCELL shell/evil-delete GREEN  SUBJECT_RC 1\nCELL shell/foreign-parent GREEN  SUBJECT_RC 1\nCELL shell/reversed-parents GREEN  SUBJECT_RC 1\nCELL shell/octopus GREEN  SUBJECT_RC 1\nCELL shell/conflict-resolution GREEN  SUBJECT_RC 1\nCELL shell/nonancestor GREEN  SUBJECT_RC 1\nCELL shell/code-before-merge GREEN  SUBJECT_RC 1\nCELL shell/code-after-merge GREEN  SUBJECT_RC 1\nCELL shell/reviewer-merge GREEN  SUBJECT_RC 1\nCELL shell/self-carrier GREEN  SUBJECT_RC 1\nCELL shell/late-fail GREEN  SUBJECT_RC 1\nCELL shell/missing-object GREEN  SUBJECT_RC 2\nCELLS 54 FAILURES 20\nBEFORE_EXACT True UNEXPECTED [] MISSING []\n",
+    "stderr": ""
+  },
+  "census-235-authentic": {
+    "status": "RUN",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tac38685a1/m/tmp/264-ssh-census/fixtures/workshop_project/zakryt_spawn_235/context.py"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 3.7916190149262547,
+    "load1": 22.3125,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tac38685a1/m/tmp/264-ssh-census/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 135, in <module>\n    verify(snapshot, live, records, rows)\n  File \"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tac38685a1/m/tmp/264-ssh-census/fixtures/workshop_project/zakryt_spawn_235/context.py\", line 115, in verify\n    assert re.search(pattern, text, re.M), 'NEW_INTERSECTION_MISSING ' + tag + ' ' + path\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: NEW_INTERSECTION_MISSING frozen/contracts/261/1 registry/ci-steps.tsv\n"
+  },
+  "previous": [
+    {
+      "name": "model",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+          "--model"
+        ],
+        "rc": 1,
+        "expected": 0,
+        "seconds": 108.50162738212384,
+        "load1": 23.5078125,
+        "stdout": "CELL lib/sync-main GREEN  SUBJECT_RC 0\nCELL lib/sync-main-ancestor GREEN  SUBJECT_RC 0\nCELL lib/sync-main-twice GREEN  SUBJECT_RC 0\nCELL lib/sync-main-same-file GREEN  SUBJECT_RC 0\nCELL lib/sync-main-binary GREEN  SUBJECT_RC 0\nCELL lib/sync-main-delete GREEN  SUBJECT_RC 0\nCELL lib/sync-main-mode GREEN  SUBJECT_RC 0\nCELL lib/sync-main-space GREEN  SUBJECT_RC 0\nCELL lib/sync-main-after-note GREEN  SUBJECT_RC 0\nCELL lib/verdict-only GREEN  SUBJECT_RC 0\nCELL lib/evil-merge GREEN  SUBJECT_RC 1\nCELL lib/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0\nv1\n\nCELL lib/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL lib/evil-mode GREEN  SUBJECT_RC 1\nCELL lib/evil-binary GREEN  SUBJECT_RC 1\nCELL lib/evil-delete GREEN  SUBJECT_RC 1\nCELL lib/foreign-parent GREEN  SUBJECT_RC 1\nCELL lib/reversed-parents GREEN  SUBJECT_RC 1\nCELL lib/octopus GREEN  SUBJECT_RC 1\nCELL lib/conflict-resolution GREEN  SUBJECT_RC 1\nCELL lib/nonancestor GREEN  SUBJECT_RC 1\nCELL lib/code-before-merge GREEN  SUBJECT_RC 1\nCELL lib/code-after-merge GREEN  SUBJECT_RC 1\nCELL lib/reviewer-merge GREEN  SUBJECT_RC 1\nCELL lib/self-carrier GREEN  SUBJECT_RC 1\nCELL lib/late-fail GREEN  SUBJECT_RC 1\nCELL lib/missing-object GREEN  SUBJECT_RC 2\nCELL shell/sync-main GREEN  SUBJECT_RC 0\nCELL shell/sync-main-ancestor GREEN  SUBJECT_RC 0\nCELL shell/sync-main-twice GREEN  SUBJECT_RC 0\nCELL shell/sync-main-same-file GREEN  SUBJECT_RC 0\nCELL shell/sync-main-binary GREEN  SUBJECT_RC 0\nCELL shell/sync-main-delete GREEN  SUBJECT_RC 0\nCELL shell/sync-main-mode GREEN  SUBJECT_RC 0\nCELL shell/sync-main-space GREEN  SUBJECT_RC 0\nCELL shell/sync-main-after-note GREEN  SUBJECT_RC 0\nCELL shell/verdict-only GREEN  SUBJECT_RC 0\nCELL shell/evil-merge GREEN  SUBJECT_RC 1\nCELL shell/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0\nv1\n\nCELL shell/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL shell/evil-mode GREEN  SUBJECT_RC 1\nCELL shell/evil-binary GREEN  SUBJECT_RC 1\nCELL shell/evil-delete GREEN  SUBJECT_RC 1\nCELL shell/foreign-parent GREEN  SUBJECT_RC 1\nCELL shell/reversed-parents GREEN  SUBJECT_RC 1\nCELL shell/octopus GREEN  SUBJECT_RC 1\nCELL shell/conflict-resolution GREEN  SUBJECT_RC 1\nCELL shell/nonancestor GREEN  SUBJECT_RC 1\nCELL shell/code-before-merge GREEN  SUBJECT_RC 1\nCELL shell/code-after-merge GREEN  SUBJECT_RC 1\nCELL shell/reviewer-merge GREEN  SUBJECT_RC 1\nCELL shell/self-carrier GREEN  SUBJECT_RC 1\nCELL shell/late-fail GREEN  SUBJECT_RC 1\nCELL shell/missing-object GREEN  SUBJECT_RC 2\nCELLS 54 FAILURES 2\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "repo-before",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+          "--repo",
+          ".",
+          "--before-implementation"
+        ],
+        "rc": 1,
+        "expected": 0,
+        "seconds": 112.20102645712905,
+        "load1": 23.1015625,
+        "stdout": "CELL lib/sync-main RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-ancestor RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-twice RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-same-file RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-binary RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-delete RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-mode RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-space RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/sync-main-after-note RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\nFAST_TRACK_REVIEW tail\n\nCELL lib/verdict-only GREEN  SUBJECT_RC 0\nCELL lib/evil-merge GREEN  SUBJECT_RC 1\nCELL lib/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0\nv1\n\nCELL lib/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL lib/evil-mode GREEN  SUBJECT_RC 1\nCELL lib/evil-binary GREEN  SUBJECT_RC 1\nCELL lib/evil-delete GREEN  SUBJECT_RC 1\nCELL lib/foreign-parent GREEN  SUBJECT_RC 1\nCELL lib/reversed-parents GREEN  SUBJECT_RC 1\nCELL lib/octopus GREEN  SUBJECT_RC 1\nCELL lib/conflict-resolution GREEN  SUBJECT_RC 1\nCELL lib/nonancestor GREEN  SUBJECT_RC 1\nCELL lib/code-before-merge GREEN  SUBJECT_RC 1\nCELL lib/code-after-merge GREEN  SUBJECT_RC 1\nCELL lib/reviewer-merge GREEN  SUBJECT_RC 1\nCELL lib/self-carrier GREEN  SUBJECT_RC 1\nCELL lib/late-fail GREEN  SUBJECT_RC 1\nCELL lib/missing-object GREEN  SUBJECT_RC 2\nCELL shell/sync-main RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-ancestor RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-twice RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-same-file RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-binary RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-delete RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-mode RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-space RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/sync-main-after-note RED RC,TAG_EFFECT,REFS_CHANGED SUBJECT_RC 1\ndone: FAST_TRACK_REVIEW tail\n\nCELL shell/verdict-only GREEN  SUBJECT_RC 0\nCELL shell/evil-merge GREEN  SUBJECT_RC 1\nCELL shell/evil-main-drop RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0\nv1\n\nCELL shell/evil-reviewed-drop GREEN  SUBJECT_RC 1\nCELL shell/evil-mode GREEN  SUBJECT_RC 1\nCELL shell/evil-binary GREEN  SUBJECT_RC 1\nCELL shell/evil-delete GREEN  SUBJECT_RC 1\nCELL shell/foreign-parent GREEN  SUBJECT_RC 1\nCELL shell/reversed-parents GREEN  SUBJECT_RC 1\nCELL shell/octopus GREEN  SUBJECT_RC 1\nCELL shell/conflict-resolution GREEN  SUBJECT_RC 1\nCELL shell/nonancestor GREEN  SUBJECT_RC 1\nCELL shell/code-before-merge GREEN  SUBJECT_RC 1\nCELL shell/code-after-merge GREEN  SUBJECT_RC 1\nCELL shell/reviewer-merge GREEN  SUBJECT_RC 1\nCELL shell/self-carrier GREEN  SUBJECT_RC 1\nCELL shell/late-fail GREEN  SUBJECT_RC 1\nCELL shell/missing-object GREEN  SUBJECT_RC 2\nCELLS 54 FAILURES 20\nBEFORE_EXACT False UNEXPECTED ['lib/evil-main-drop', 'shell/evil-main-drop'] MISSING []\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "stabs",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+          "--stabs"
+        ],
+        "rc": 1,
+        "expected": 0,
+        "seconds": 213.98796463315375,
+        "load1": 19.18212890625,
+        "stdout": "STAB lib/reject-sync CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,TAG_EFFECT,REFS_CHANGED\nSTAB shell/reject-sync CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,TAG_EFFECT,REFS_CHANGED\nSTAB lib/trust-merge CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/trust-merge CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-main-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-main-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-review-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-review-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-mode CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-mode CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-binary CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-binary CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-delete CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-delete CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-parent CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-parent CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-order CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-order CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-arity CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-arity CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-resolution CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-resolution CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-pre-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-pre-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-post-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-post-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-merge-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-merge-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-carrier-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-carrier-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-decision CONTROL True NAMED_RED False HONEST_NEIGHBOR True REASON \nSTAB shell/ignore-decision CONTROL True NAMED_RED False HONEST_NEIGHBOR True REASON \nSTAB lib/swallow-unknown CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/swallow-unknown CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nZHIVYH 2\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "catalog",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+          "--catalog"
+        ],
+        "rc": 0,
+        "expected": 0,
+        "seconds": 0.22345479694195092,
+        "load1": 18.8603515625,
+        "stdout": "{\n  \"cells\": {\n    \"lib/sync-main\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-ancestor\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-twice\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-same-file\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-binary\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-delete\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-mode\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-space\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-after-note\": [\n      0,\n      \"\"\n    ],\n    \"lib/verdict-only\": [\n      0,\n      \"\"\n    ],\n    \"lib/evil-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-main-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-reviewed-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-mode\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-binary\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-delete\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/foreign-parent\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/reversed-parents\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/octopus\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/conflict-resolution\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/nonancestor\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/code-before-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/code-after-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/reviewer-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/self-carrier\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/late-fail\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/missing-object\": [\n      2,\n      \"NOT_DETERMINED\"\n    ],\n    \"shell/sync-main\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-ancestor\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-twice\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-same-file\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-binary\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-delete\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-mode\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-space\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-after-note\": [\n      0,\n      \"\"\n    ],\n    \"shell/verdict-only\": [\n      0,\n      \"\"\n    ],\n    \"shell/evil-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-main-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-reviewed-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-mode\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-binary\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-delete\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/foreign-parent\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/reversed-parents\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/octopus\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/conflict-resolution\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/nonancestor\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/code-before-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/code-after-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/reviewer-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/self-carrier\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/late-fail\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/missing-object\": [\n      2,\n      \"NOT_DETERMINED\"\n    ]\n  },\n  \"stabs\": {\n    \"reject-sync\": [\n      \"sync-main\",\n      \"verdict-only\"\n    ],\n    \"trust-merge\": [\n      \"evil-merge\",\n      \"sync-main\"\n    ],\n    \"ignore-main-loss\": [\n      \"evil-main-drop\",\n      \"sync-main\"\n    ],\n    \"ignore-review-loss\": [\n      \"evil-reviewed-drop\",\n      \"sync-main\"\n    ],\n    \"ignore-mode\": [\n      \"evil-mode\",\n      \"sync-main-mode\"\n    ],\n    \"ignore-binary\": [\n      \"evil-binary\",\n      \"sync-main-binary\"\n    ],\n    \"ignore-delete\": [\n      \"evil-delete\",\n      \"sync-main-delete\"\n    ],\n    \"any-parent\": [\n      \"foreign-parent\",\n      \"sync-main\"\n    ],\n    \"any-order\": [\n      \"reversed-parents\",\n      \"sync-main\"\n    ],\n    \"any-arity\": [\n      \"octopus\",\n      \"sync-main\"\n    ],\n    \"allow-resolution\": [\n      \"conflict-resolution\",\n      \"sync-main-same-file\"\n    ],\n    \"any-object\": [\n      \"nonancestor\",\n      \"sync-main\"\n    ],\n    \"allow-pre-code\": [\n      \"code-before-merge\",\n      \"sync-main\"\n    ],\n    \"allow-post-code\": [\n      \"code-after-merge\",\n      \"sync-main-after-note\"\n    ],\n    \"ignore-merge-author\": [\n      \"reviewer-merge\",\n      \"sync-main\"\n    ],\n    \"ignore-carrier-author\": [\n      \"self-carrier\",\n      \"sync-main\"\n    ],\n    \"ignore-decision\": [\n      \"late-fail\",\n      \"sync-main\"\n    ],\n    \"swallow-unknown\": [\n      \"missing-object\",\n      \"sync-main\"\n    ]\n  },\n  \"before_red\": [\n    \"lib/evil-main-drop\",\n    \"lib/sync-main\",\n    \"lib/sync-main-after-note\",\n    \"lib/sync-main-ancestor\",\n    \"lib/sync-main-binary\",\n    \"lib/sync-main-delete\",\n    \"lib/sync-main-mode\",\n    \"lib/sync-main-same-file\",\n    \"lib/sync-main-space\",\n    \"lib/sync-main-twice\",\n    \"shell/evil-main-drop\",\n    \"shell/sync-main\",\n    \"shell/sync-main-after-note\",\n    \"shell/sync-main-ancestor\",\n    \"shell/sync-main-binary\",\n    \"shell/sync-main-delete\",\n    \"shell/sync-main-mode\",\n    \"shell/sync-main-same-file\",\n    \"shell/sync-main-space\",\n    \"shell/sync-main-twice\"\n  ]\n}\nCELLS 54 STABS 36\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "syntax",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+          "--sintaksis"
+        ],
+        "rc": 0,
+        "expected": 0,
+        "seconds": 0.28692132607102394,
+        "load1": 18.8603515625,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "context",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "python3",
+          "-B",
+          "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tac38685a1/m/fixtures/workshop_project/fast_done_sync_264/context.py"
+        ],
+        "rc": 0,
+        "expected": 0,
+        "seconds": 3.9004968719091266,
+        "load1": 18.8603515625,
+        "stdout": "FROZEN_SOURCES 150 INTERSECTIONS 358 PINNED_TAGS 454\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "spec",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "scripts/check_spec_ready.sh",
+          ".",
+          "contracts/264-fast-done-sync-main-posle-accept.md"
+        ],
+        "rc": 0,
+        "expected": 0,
+        "seconds": 0.1260109799914062,
+        "load1": 19.11181640625,
+        "stdout": "OK\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "grammar",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "scripts/check_provodka.sh",
+          "--grammar",
+          ".",
+          "contracts/264-fast-done-sync-main-posle-accept.md"
+        ],
+        "rc": 1,
+        "expected": 0,
+        "seconds": 0.23430795897729695,
+        "load1": 19.11181640625,
+        "stdout": "",
+        "stderr": "проводка: строка вне грамматики: ПРЕДПОСЫЛКИ:\n"
+      }
+    },
+    {
+      "name": "threat",
+      "result": {
+        "status": "RUN",
+        "command": [
+          "bash",
+          "scripts/check_threat_model.sh",
+          ".",
+          "contracts/264-fast-done-sync-main-posle-accept.md"
+        ],
+        "rc": 0,
+        "expected": 0,
+        "seconds": 0.36423805193044245,
+        "load1": 19.11181640625,
+        "stdout": "",
+        "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+      }
+    }
+  ],
+  "stabs": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 299.5728937389795,
+    "load1": 19.69482421875,
+    "stdout": "STAB lib/reject-sync CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,TAG_EFFECT,REFS_CHANGED\nSTAB shell/reject-sync CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,TAG_EFFECT,REFS_CHANGED\nSTAB lib/trust-merge CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/trust-merge CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-main-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-main-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-review-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-review-loss CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-mode CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-mode CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-binary CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-binary CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-delete CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-delete CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-parent CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-parent CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-order CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-order CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-arity CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-arity CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-resolution CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-resolution CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/any-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/any-object CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-pre-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-pre-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/allow-post-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/allow-post-code CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-merge-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-merge-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-carrier-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-carrier-author CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/ignore-decision CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/ignore-decision CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB lib/swallow-unknown CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nSTAB shell/swallow-unknown CONTROL True NAMED_RED True HONEST_NEIGHBOR True REASON RC,REASON,TAG_BEFORE_DENIAL,OBJECT_DB_CHANGED\nZHIVYH 0\n",
+    "stderr": ""
+  },
+  "catalog": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 2.1016871558967978,
+    "load1": 34.78173828125,
+    "stdout": "{\n  \"cells\": {\n    \"lib/sync-main\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-ancestor\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-twice\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-same-file\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-binary\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-delete\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-mode\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-space\": [\n      0,\n      \"\"\n    ],\n    \"lib/sync-main-after-note\": [\n      0,\n      \"\"\n    ],\n    \"lib/verdict-only\": [\n      0,\n      \"\"\n    ],\n    \"lib/evil-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-main-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-reviewed-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-mode\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-binary\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/evil-delete\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/foreign-parent\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/reversed-parents\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/octopus\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/conflict-resolution\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/nonancestor\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/code-before-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/code-after-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/reviewer-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/self-carrier\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/late-fail\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"lib/missing-object\": [\n      2,\n      \"NOT_DETERMINED\"\n    ],\n    \"shell/sync-main\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-ancestor\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-twice\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-same-file\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-binary\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-delete\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-mode\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-space\": [\n      0,\n      \"\"\n    ],\n    \"shell/sync-main-after-note\": [\n      0,\n      \"\"\n    ],\n    \"shell/verdict-only\": [\n      0,\n      \"\"\n    ],\n    \"shell/evil-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-main-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-reviewed-drop\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-mode\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-binary\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/evil-delete\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/foreign-parent\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/reversed-parents\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/octopus\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/conflict-resolution\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/nonancestor\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/code-before-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/code-after-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/reviewer-merge\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/self-carrier\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/late-fail\": [\n      1,\n      \"FAST_TRACK_REVIEW\"\n    ],\n    \"shell/missing-object\": [\n      2,\n      \"NOT_DETERMINED\"\n    ]\n  },\n  \"stabs\": {\n    \"reject-sync\": [\n      \"sync-main\",\n      \"verdict-only\"\n    ],\n    \"trust-merge\": [\n      \"evil-merge\",\n      \"sync-main\"\n    ],\n    \"ignore-main-loss\": [\n      \"evil-main-drop\",\n      \"sync-main\"\n    ],\n    \"ignore-review-loss\": [\n      \"evil-reviewed-drop\",\n      \"sync-main\"\n    ],\n    \"ignore-mode\": [\n      \"evil-mode\",\n      \"sync-main-mode\"\n    ],\n    \"ignore-binary\": [\n      \"evil-binary\",\n      \"sync-main-binary\"\n    ],\n    \"ignore-delete\": [\n      \"evil-delete\",\n      \"sync-main-delete\"\n    ],\n    \"any-parent\": [\n      \"foreign-parent\",\n      \"sync-main\"\n    ],\n    \"any-order\": [\n      \"reversed-parents\",\n      \"sync-main\"\n    ],\n    \"any-arity\": [\n      \"octopus\",\n      \"sync-main\"\n    ],\n    \"allow-resolution\": [\n      \"conflict-resolution\",\n      \"sync-main-same-file\"\n    ],\n    \"any-object\": [\n      \"nonancestor\",\n      \"sync-main\"\n    ],\n    \"allow-pre-code\": [\n      \"code-before-merge\",\n      \"sync-main\"\n    ],\n    \"allow-post-code\": [\n      \"code-after-merge\",\n      \"sync-main-after-note\"\n    ],\n    \"ignore-merge-author\": [\n      \"reviewer-merge\",\n      \"sync-main\"\n    ],\n    \"ignore-carrier-author\": [\n      \"self-carrier\",\n      \"sync-main\"\n    ],\n    \"ignore-decision\": [\n      \"late-fail\",\n      \"sync-main\"\n    ],\n    \"swallow-unknown\": [\n      \"missing-object\",\n      \"sync-main\"\n    ]\n  },\n  \"before_red\": [\n    \"lib/evil-main-drop\",\n    \"lib/sync-main\",\n    \"lib/sync-main-after-note\",\n    \"lib/sync-main-ancestor\",\n    \"lib/sync-main-binary\",\n    \"lib/sync-main-delete\",\n    \"lib/sync-main-mode\",\n    \"lib/sync-main-same-file\",\n    \"lib/sync-main-space\",\n    \"lib/sync-main-twice\",\n    \"shell/evil-main-drop\",\n    \"shell/sync-main\",\n    \"shell/sync-main-after-note\",\n    \"shell/sync-main-ancestor\",\n    \"shell/sync-main-binary\",\n    \"shell/sync-main-delete\",\n    \"shell/sync-main-mode\",\n    \"shell/sync-main-same-file\",\n    \"shell/sync-main-space\",\n    \"shell/sync-main-twice\"\n  ]\n}\nCELLS 54 STABS 36\n",
+    "stderr": ""
+  },
+  "syntax": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 1.105870925122872,
+    "load1": 34.78173828125,
+    "stdout": "",
+    "stderr": ""
+  },
+  "context": {
+    "status": "RUN",
+    "command": [
+      "python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tac38685a1/m/fixtures/workshop_project/fast_done_sync_264/context.py"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 17.244077101815492,
+    "load1": 34.78173828125,
+    "stdout": "FROZEN_SOURCES 150 INTERSECTIONS 358 PINNED_TAGS 454\n",
+    "stderr": ""
+  },
+  "spec": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/264-fast-done-sync-main-posle-accept.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.5130369369871914,
+    "load1": 39.4052734375,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  "grammar": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/264-fast-done-sync-main-posle-accept.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 0.39661596110090613,
+    "load1": 39.4052734375,
+    "stdout": "",
+    "stderr": ""
+  },
+  "threat": {
+    "status": "RUN",
+    "command": [
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/264-fast-done-sync-main-posle-accept.md"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 1.0491876490414143,
+    "load1": 39.4052734375,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+  },
+  "sdacha": {
+    "status": "NOT_RUN",
+    "load1": 39.4052734375,
+    "command": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/264-fast-done-sync-main-posle-accept.md",
+      "--run"
+    ]
+  }
+}
