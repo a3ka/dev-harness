@@ -37,8 +37,14 @@
     scripts/qualified_runners_259/ установки harness на закреплённом коммите I
     (кандидат эталон себе не пишет); неизвестная/изменённая версия — отказ
     rc1 FAST_TRACK_TEST_CI, нечитаемый эталон — rc2; файл каталога runner-а,
-    перекрывающий импорт, и PYTHONPATH/PYTHONHOME в env workflow/job/шага —
-    тоже непроверенный изменяемый импорт, runner не регистрируется;
+    перекрывающий импорт, и непустой env workflow/job/шага — тоже
+    непроверенный изменяемый импорт, runner не регистрируется; свидетельством
+    является ЭФФЕКТИВНЫЙ КОНТЕКСТ запуска шага: закрытый малый язык префикса
+    (все элементы steps до позиции цели), эффективные shell/cwd с учётом
+    defaults workflow/job, env своей области, закрытые множества ключей
+    workflow/job/цели, тело run целиком по грамматике и только
+    квалифицированные таблицей установки I action-и; неизвестный значимый
+    контекст отказывает;
     continue-on-error на job/шаге допускается только отсутствующим или явно
     ложным, условие job может быть динамическим (его истинность
     подтверждает исполнение), а успех всего run не требуется — посторонний
@@ -281,33 +287,13 @@ SOURCE_NAME = re.compile(r'[A-Za-z0-9_.-]+')
 LANE_NAME = re.compile(r'[A-Za-z0-9_-]+')
 LANE_OUTPUT = re.compile(r'[\w./-]+')
 INSTALLATION = {}
+MANIFEST = {}
 # Теневой импорт runner-а (И7): каталог runner-а стоит первым в sys.path[0]
 # запуска, поэтому одноимённый файл в нём перехватывает импорт ДО main().
-# Ни такой файл, ни env job/шага/workflow (PYTHONPATH/PYTHONHOME) не совпадают
-# с проверенными байтами на I: непроверенный изменяемый импорт исключает
-# регистрацию runner-а (И7).
+# Ни такой файл, ни непустой env job/шага/workflow не совпадают с проверенными
+# байтами на I: непроверенный изменяемый импорт исключает регистрацию
+# runner-а (И7).
 IMPORT_HOOKS = frozenset(('sitecustomize', 'usercustomize'))
-IMPORT_ENV = ('PYTHONPATH', 'PYTHONHOME')
-# Импортное окружение своей области (И7): любой PYTHON* кроме PYTHONPATH/
-# PYTHONHOME (их отсекает прежний предикат), LD_PRELOAD и PATH меняют путь
-# импорта или загрузку модулей runner-а.
-IMPORT_SCOPE_ENV = ('LD_PRELOAD', 'PATH')
-# Каналы, которыми шаг меняет окружение ПОСЛЕДУЮЩИХ шагов того же job:
-# GITHUB_ENV/GITHUB_PATH применяются GitHub к следующим шагам, PYTHON* и
-# LD_PRELOAD меняют интерпретатор, sitecustomize/usercustomize/.pth — импорт.
-IMPORT_CHANNELS = (
-    re.compile(r'\bGITHUB_ENV\b'),
-    re.compile(r'\bGITHUB_PATH\b'),
-    re.compile(r'\bPYTHON[A-Z0-9_]*\b'),
-    re.compile(r'\bLD_PRELOAD\b'),
-    re.compile(r'\bsitecustomize\b'),
-    re.compile(r'\busercustomize\b'),
-    re.compile(r'\.pth\b'),
-)
-# Файлы, в которые шаг дописывает переменные для следующих шагов job.
-STEP_ENV_FILES = ('$GITHUB_OUTPUT', '${GITHUB_OUTPUT}', '$GITHUB_STATE', '${GITHUB_STATE}')
-# Символы expansions и операторов: в разбираемом literal их быть не должно.
-SHELL_OPERATORS = '$`;|&<>()'
 STDLIB_MODULES = frozenset(getattr(sys, 'stdlib_module_names', ()))
 TREE_NAMES = {}
 
@@ -409,102 +395,509 @@ def shadowed_import(repo, head, path, source):
     return False
 
 
-def qualified_environment(workflow, job, step):
-    """env workflow/job/шага не может менять источник импорта runner-а.
+# ── Эффективный контекст запуска lane-шага (259 v2, И7–И9) ─────────────────
+# Исполняемая единица lane-свидетельства — не тело `run`, а эффективный
+# контекст запуска: способ запуска, унаследованная конфигурация, действия
+# предыдущих шагов и доступные источники импорта. Закрытый малый язык ниже —
+# единственное основание допуска: элемент префикса либо принадлежит ему,
+# либо точному recipe доверенной установки I. Неизвестный значимый контекст
+# отказывает (rc1 FAST_TRACK_TEST_CI), а не проходит «по имени».
+CONTEXT_WORKFLOW_KEYS = ('name', 'on', 'run-name', 'jobs', 'env', 'defaults',
+                         'permissions', 'concurrency')
+CONTEXT_JOB_KEYS = ('name', 'if', 'runs-on', 'needs', 'steps', 'env', 'defaults',
+                    'continue-on-error', 'timeout-minutes', 'permissions', 'concurrency',
+                    'outputs', 'strategy')
+CONTEXT_STEP_KEYS = ('name', 'id', 'run', 'shell', 'working-directory', 'env', 'if',
+                     'continue-on-error', 'timeout-minutes')
+CONTEXT_ACTION_KEYS = ('uses', 'name', 'id', 'with')
+CONTEXT_DEFAULTS_KEYS = ('shell', 'working-directory')
+CONTEXT_SHELLS = ('bash', 'sh')
+CONTEXT_IMAGE = 'ubuntu-latest'
+CONTEXT_CHECKOUT_REF = '${{ github.event.pull_request.head.sha || github.sha }}'
+CONTEXT_IF = ('true', 'false', '${{ true }}', '${{ false }}')
+CONTEXT_ID = re.compile(r'[A-Za-z_][A-Za-z0-9_-]*')
+CONTEXT_KEY = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
+CONTEXT_ATOM = frozenset('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+                          '0123456789_./:=,+@%-')
+CONTEXT_CONTENT = CONTEXT_ATOM | {' '}
+CONTEXT_OPERANDS = ('"$GITHUB_OUTPUT"', '"${GITHUB_OUTPUT}"',
+                     '"$GITHUB_STATE"', '"${GITHUB_STATE}"')
 
-    PYTHONPATH/PYTHONHOME переопределяют путь импорта; значение не важно —
-    важно само наличие переменной в своей области (workflow, job, шаг).
+
+def context_closed(mapping, allowed):
+    """True — отображение, все ключи которого входят в закрытое множество."""
+    return isinstance(mapping, dict) and all(key in allowed for key in mapping)
+
+
+def context_literal(value):
+    """True — literal без control-байтов и без '$'/'`' (то есть не expression)."""
+    return isinstance(value, str) and not re.search(r'[\x00-\x1f\x7f$`]', value)
+
+
+def context_separator(text):
+    """Хвост после обязательного разделителя (пробел/TAB); None — разделителя нет."""
+    index = 0
+    while index < len(text) and text[index] in ' \t':
+        index += 1
+    return text[index:] if index else None
+
+
+def context_after(text, literal):
+    """Хвост после literal и разделителя; None — форма не начинается так."""
+    if not text.startswith(literal):
+        return None
+    return context_separator(text[len(literal):])
+
+
+def context_run_words(text):
+    """Слова малого языка тела run; ValueError — тело вне языка.
+
+    Читаются ИСХОДНЫЕ байты тела: shell и Actions видят кавычки, комментарии и
+    escape, поэтому разбор уже токенизированного текста недопустим (R-3).
+    """
+    words = []
+    index = 0
+    length = len(text)
+    while index < length:
+        spaced = False
+        while index < length and text[index] in ' \t':
+            index += 1
+            spaced = True
+        if index >= length:
+            raise ValueError('trailing separator')
+        char = text[index]
+        if char in '"\'':
+            quote = char
+            index += 1
+            start = index
+            while index < length and text[index] != quote:
+                if text[index] not in CONTEXT_CONTENT:
+                    raise ValueError('character')
+                index += 1
+            if index >= length:
+                raise ValueError('unbalanced quote')
+            content = text[start:index]
+            index += 1
+        elif char in CONTEXT_ATOM:
+            start = index
+            while index < length and text[index] in CONTEXT_ATOM:
+                index += 1
+            content = text[start:index]
+        else:
+            raise ValueError('character')
+        if words and not spaced:
+            raise ValueError('concatenation')
+        words.append(content)
+    return words
+
+
+def context_payload(text):
+    """(payload, остаток) формы `KEY=VALUE`; None — это не payload."""
+    if not text:
+        return None, text
+    if text[0] in '"\'':
+        quote = text[0]
+        index = 1
+        start = index
+        while index < len(text) and text[index] != quote:
+            if text[index] not in CONTEXT_CONTENT:
+                return None, text
+            index += 1
+        if index >= len(text):
+            return None, text
+        content = text[start:index]
+        rest = text[index + 1:]
+    else:
+        index = 0
+        while index < len(text) and text[index] in CONTEXT_ATOM:
+            index += 1
+        content = text[:index]
+        rest = text[index:]
+    key, separator, _ = content.partition('=')
+    if not separator or not CONTEXT_KEY.fullmatch(key):
+        return None, text
+    return content, rest
+
+
+def context_run_echo(body):
+    """`echo W …` — один builtin-вызов; ни опций, ни конкатенации, ни escape."""
+    rest = context_after(body, 'echo')
+    if rest is None:
+        return False
+    try:
+        words = context_run_words(rest)
+    except ValueError:
+        return False
+    if not words:
+        return False
+    return not any(word.startswith(('-', '::')) for word in words)
+
+
+def context_run_printf(body):
+    """`printf '%s\\n' W …` — фиксированный формат, без произвольного."""
+    rest = context_after(body, 'printf')
+    if rest is None:
+        return False
+    rest = context_after(rest, "'%s\\n'")
+    if rest is None:
+        return False
+    try:
+        words = context_run_words(rest)
+    except ValueError:
+        return False
+    if not words:
+        return False
+    return not any(word.startswith(('-', '::')) for word in words)
+
+
+def context_run_command_file(body):
+    """`echo KEY=VALUE >> "$GITHUB_OUTPUT|$GITHUB_STATE"` — ровно один payload."""
+    rest = context_after(body, 'echo')
+    if rest is None:
+        return False
+    payload, rest = context_payload(rest)
+    if payload is None:
+        return False
+    rest = context_separator(rest)
+    if rest is None or not rest.startswith('>>'):
+        return False
+    rest = context_separator(rest[2:])
+    return rest is not None and rest in CONTEXT_OPERANDS
+
+
+def context_run_ok(body):
+    """True — тело run принадлежит малому языку запуска (целиком)."""
+    if not isinstance(body, str) or not body:
+        return False
+    return context_run_echo(body) or context_run_printf(body) or context_run_command_file(body)
+
+
+def context_yaml_findings(raw):
+    """Что YAML теряет до словарей: повтор ключа, якорь/слияние, явный тег.
+
+    Читается ИСХОДНЫЙ текст committed workflow: last-wins в safe_load скрыл бы
+    второй `shell`/`env`, поэтому потеря ищется по событиям и узлам YAML.
+    """
+    import yaml
+    findings = set()
+    try:
+        for event in yaml.parse(raw):
+            if isinstance(event, yaml.AliasEvent) or getattr(event, 'anchor', None):
+                findings.add('graph')
+            if getattr(event, 'tag', None):
+                findings.add('tag')
+
+        def visit(node):
+            if isinstance(node, yaml.MappingNode):
+                labels = [key.value for key, _ in node.value if isinstance(key, yaml.ScalarNode)]
+                if len(labels) != len(set(labels)):
+                    findings.add('duplicate')
+                if '<<' in labels:
+                    findings.add('graph')
+                for _, value in node.value:
+                    visit(value)
+            elif isinstance(node, yaml.SequenceNode):
+                for value in node.value:
+                    visit(value)
+
+        visit(yaml.compose(raw, Loader=yaml.SafeLoader))
+    except yaml.YAMLError:
+        findings.add('invalid')
+    return findings
+
+
+def context_run_defaults(scope):
+    """Значения defaults.run области (пусто — наследования нет)."""
+    defaults = scope.get('defaults')
+    if not isinstance(defaults, dict):
+        return {}
+    run = defaults.get('run')
+    return run if isinstance(run, dict) else {}
+
+
+def context_effective(job, workflow, step, field, builtin):
+    """(происхождение, значение) наследуемого поля шага."""
+    if field in step:
+        return 'step', step[field]
+    for origin, scope in (('job', job), ('workflow', workflow)):
+        values = context_run_defaults(scope)
+        if field in values:
+            return origin, values[field]
+    return 'builtin', builtin
+
+
+def context_step_table(item):
+    """Таблица допусков метаданных шага префикса (арбитраж 259, §1.2)."""
+    if 'name' in item:
+        value = item['name']
+        if not isinstance(value, str) or not value or not context_literal(value):
+            return False
+    if 'id' in item:
+        value = item['id']
+        if not isinstance(value, str) or not CONTEXT_ID.fullmatch(value):
+            return False
+    if 'env' in item:
+        env = item['env']
+        if not isinstance(env, dict):
+            return False
+        for key, value in env.items():
+            if key != 'PYTHONPATH' or not context_literal(value):
+                return False
+    if 'if' in item:
+        value = item['if']
+        if not isinstance(value, bool) and value not in CONTEXT_IF:
+            return False
+    if 'continue-on-error' in item and item['continue-on-error'] is not False:
+        return False
+    if 'timeout-minutes' in item:
+        value = item['timeout-minutes']
+        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 360:
+            return False
+    if 'shell' in item and item['shell'] not in CONTEXT_SHELLS:
+        return False
+    if 'working-directory' in item and item['working-directory'] != '.':
+        return False
+    return True
+
+
+def context_defaults(scope):
+    """defaults области: только run.shell/run.working-directory."""
+    if 'defaults' not in scope:
+        return True
+    defaults = scope['defaults']
+    if not context_closed(defaults, ('run',)):
+        return False
+    if 'run' not in defaults:
+        return True
+    return context_closed(defaults['run'], CONTEXT_DEFAULTS_KEYS)
+
+
+def context_needs(job):
+    """needs — литеральный job-id либо список уникальных литералов."""
+    if 'needs' not in job:
+        return True
+    value = job['needs']
+    if isinstance(value, str):
+        return bool(CONTEXT_ID.fullmatch(value))
+    if isinstance(value, list):
+        if not all(isinstance(item, str) and CONTEXT_ID.fullmatch(item) for item in value):
+            return False
+        return len(set(value)) == len(value)
+    return False
+
+
+def context_position(steps, target):
+    """Цель стоит ровно в одной позиции списка; её имя уникально."""
+    places = [index for index, item in enumerate(steps) if item is target]
+    if len(places) != 1:
+        return False
+    name = target.get('name')
+    if name is None:
+        return True
+    return sum(1 for item in steps if isinstance(item, dict) and item.get('name') == name) == 1
+
+
+def context_ids(steps):
+    """Идентификаторы шагов уникальны в пределах job."""
+    values = [item['id'] for item in steps
+              if isinstance(item, dict) and isinstance(item.get('id'), str)]
+    return len(values) == len(set(values))
+
+
+def context_triggers(scope):
+    """Имена событий-триггеров workflow (YAML 1.1 отдаёт `on` как True)."""
+    value = scope.get('on')
+    if isinstance(value, str):
+        return {value}
+    if isinstance(value, (list, dict)):
+        return {name for name in value if isinstance(name, str)}
+    return set()
+
+
+def context_action_parameters(item, triggers):
+    """Параметры квалифицированного checkout: закрытое множество (И7–И9)."""
+    parameters = item.get('with', {})
+    if not isinstance(parameters, dict):
+        return False
+    allowed = ('ref', 'fetch-depth', 'clean', 'persist-credentials')
+    if any(key not in allowed for key in parameters):
+        return False
+    if 'ref' in parameters:
+        if parameters['ref'] != CONTEXT_CHECKOUT_REF:
+            return False
+    elif triggers != {'push'}:
+        return False
+    if 'fetch-depth' in parameters:
+        value = parameters['fetch-depth']
+        if isinstance(value, bool) or value not in (0, 1, '0', '1'):
+            return False
+    if 'clean' in parameters:
+        value = parameters['clean']
+        if value is not True and value != 'true':
+            return False
+    if 'persist-credentials' in parameters:
+        value = parameters['persist-credentials']
+        if value is not False and value != 'false':
+            return False
+    return True
+
+
+def context_actions(job, step, scope):
+    """Действия префикса — только записи квалифицированной таблицы установки I."""
+    steps = job.get('steps') or []
+    places = [index for index, item in enumerate(steps) if item is step]
+    if len(places) != 1:
+        return False
+    actions = [item for item in steps[:places[0]]
+               if isinstance(item, dict) and 'run' not in item and 'uses' in item]
+    canon = qualified_actions()
+    if any(item['uses'] not in canon for item in actions):
+        return False
+    triggers = context_triggers(scope)
+    for item in actions:
+        if item['uses'] not in canon:
+            continue
+        if not context_closed(item, CONTEXT_ACTION_KEYS):
+            return False
+        if not context_action_parameters(item, triggers):
+            return False
+    return True
+
+
+def qualified_environment(workflow, job, step):
+    """env workflow/job/целевого шага пуст или отсутствует (И7).
+
+    Любой непустой env своей области исключает квалификацию: значение может
+    менять оболочку, загрузчик или источник импорта до целевого runner-а.
     """
     for source in (workflow, job, step):
         env = source.get('env', {})
-        if not isinstance(env, dict) or any(key in env for key in IMPORT_ENV):
+        if not isinstance(env, dict) or env:
             return False
     return True
 
 
 def qualified_scope_environment(workflow, job, step):
-    """Импортное окружение своей области исключает квалификацию runner-а (И7).
+    """Env своей области (workflow, job) — тот же малый язык (И7).
 
-    Ключ PYTHON* меняет интерпретатор, LD_PRELOAD — загрузку библиотек, PATH —
-    разрешение исполняемых файлов; значение не важно — важно само наличие ключа
-    в своей области (workflow, job, целевой шаг). PYTHONPATH/PYTHONHOME
-    отсекает прежний предикат: дублирующая охрана скрыла бы его адресные стабы.
+    Отдельный адрес охраны для scope-уровней: непустой env workflow/job
+    исключает квалификацию целиком, даже если env целевого шага пуст.
     """
-    for source in (workflow, job, step):
+    for source in (workflow, job):
         env = source.get('env', {})
-        if not isinstance(env, dict):
+        if not isinstance(env, dict) or env:
             return False
-        for key in env:
-            if not isinstance(key, str):
-                return False
-            if key.startswith('PYTHON') and key not in IMPORT_ENV:
-                return False
-            if key in IMPORT_SCOPE_ENV:
-                return False
     return True
 
 
-def literal_run(body):
-    """True — тело run-шага не меняет окружение последующих шагов job.
-
-    Разбирается только literal echo/printf без expansions и операторов либо
-    неиспользуемый append в GITHUB_OUTPUT/GITHUB_STATE. Канал, меняющий
-    окружение (GITHUB_ENV/GITHUB_PATH, PYTHON*, LD_PRELOAD, sitecustomize,
-    usercustomize, .pth), и любое неразобранное тело квалификацию исключают.
-    """
-    if not isinstance(body, str) or not body.strip():
-        return False
-    for pattern in IMPORT_CHANNELS:
-        if pattern.search(body):
-            return False
-    try:
-        lexer = shlex.shlex(body, posix=True, punctuation_chars=';&|<>()')
-        lexer.whitespace_split = True
-        tokens = list(lexer)
-    except ValueError:
-        return False
-    if len(tokens) == 4 and tokens[0] == 'echo' and tokens[2] == '>>':
-        if tokens[3] in STEP_ENV_FILES:
-            return '$' not in tokens[1] and '`' not in tokens[1]
-    if (tokens and tokens[0] in ('echo', 'printf') and '\n' not in body and '\r' not in body
-            and all(not any(char in word for char in SHELL_OPERATORS) for word in tokens[1:])):
-        return True
-    return False
-
-
 def qualified_previous_environment(workflow, job, step):
-    """Предыдущие шаги того же job не наследуются целевым шагом (И7).
+    """Эффективный контекст префикса до цели: всё, что исполняется раньше (И7–И9).
 
     GitHub Actions применяет GITHUB_ENV/GITHUB_PATH к последующим шагам того
-    же job, поэтому шаг перед целевым может подменить путь импорта runner-а.
-    Учитывается только префикс run-шагов того же job до целевого: чужой job,
-    последующие шаги и локальное env шага окружение не наследуют.
+    же job, поэтому оболочка, окружение, действие и наследованная
+    конфигурация префикса способны изменить запуск целевого runner-а.
+    Учитываются ВСЕ элементы steps до позиции цели, а не только шаги с run;
+    безопасное переопределение цели не обезвреживает опасный default префикса.
     """
+    steps = job.get('steps')
+    if not isinstance(steps, list) or not isinstance(step, dict):
+        return False
+    places = [index for index, item in enumerate(steps) if item is step]
+    if len(places) != 1:
+        return False
+    prefix = steps[:places[0]]
+    for item in prefix:
+        if not isinstance(item, dict) or ('run' not in item and 'uses' not in item):
+            return False
+    runs = [item for item in prefix if isinstance(item, dict) and 'run' in item]
+    for item in runs:
+        if not context_closed(item, CONTEXT_STEP_KEYS):
+            return False
+        if not context_step_table(item):
+            return False
+        if not context_run_ok(item['run']):
+            return False
+    for item in runs + [step]:
+        origin, value = context_effective(job, workflow, item, 'shell', 'bash')
+        if origin in ('job', 'workflow') and value not in CONTEXT_SHELLS:
+            return False
+        origin, value = context_effective(job, workflow, item, 'working-directory', '.')
+        if origin in ('job', 'workflow') and value != '.':
+            return False
+    return True
+
+
+def qualified_effective_context(raw, workflow, job, step):
+    """Замкнутый контекст значимых областей: workflow, job, цель (И7–И9).
+
+    Значимая область — workflow целиком, конкретный job и его префикс/целевой
+    шаг. Другой job и шаги после цели не сканируются как будто исполненные
+    в этом префиксе; их значения становятся значимыми лишь при потреблении.
+    """
+    if context_yaml_findings(raw):
+        return False
+    scope = {('on' if key is True else key): value for key, value in workflow.items()}
+    if not context_closed(scope, CONTEXT_WORKFLOW_KEYS):
+        return False
+    if not context_closed(job, CONTEXT_JOB_KEYS):
+        return False
+    if 'strategy' in job:
+        return False
+    if job.get('runs-on') != CONTEXT_IMAGE:
+        return False
+    if not context_closed(step, CONTEXT_STEP_KEYS):
+        return False
+    if not qualified_environment(workflow, job, step):
+        return False
+    if not qualified_scope_environment(workflow, job, step):
+        return False
+    if not context_defaults(workflow) or not context_defaults(job):
+        return False
+    if not context_needs(job):
+        return False
     steps = job.get('steps')
     if not isinstance(steps, list):
         return False
-    for previous in steps:
-        if previous is step:
-            return True
-        if not isinstance(previous, dict):
-            return False
-        if 'run' in previous and not literal_run(previous['run']):
-            return False
-    return False
+    if not context_position(steps, step):
+        return False
+    if not context_ids(steps):
+        return False
+    return context_actions(job, step, scope)
+
+
+def qualified_manifest_document():
+    """Документ manifest.json версии 1 на коммите I установки (читается один раз)."""
+    if 'document' not in MANIFEST:
+        try:
+            data = document(installation_blob(QUALIFIED_MANIFEST))
+        except (ValueError, UnicodeDecodeError):
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        if not isinstance(data, dict) or data.get('version') != 1:
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        MANIFEST['document'] = data
+    return MANIFEST['document']
 
 
 def qualified_manifest():
     """Записи доверенной базы: manifest.json версии 1 на коммите I установки."""
-    try:
-        data = document(installation_blob(QUALIFIED_MANIFEST))
-    except (ValueError, UnicodeDecodeError):
-        raise Refusal(2, 'NOT_DETERMINED: runner')
-    if not isinstance(data, dict) or data.get('version') != 1:
-        raise Refusal(2, 'NOT_DETERMINED: runner')
-    runners = data.get('runners')
+    runners = qualified_manifest_document().get('runners')
     if not isinstance(runners, list):
         raise Refusal(2, 'NOT_DETERMINED: runner')
     return runners
+
+
+def qualified_actions():
+    """Квалифицированные action-и доверенной установки I (таблица по умолчанию пуста).
+
+    Имя или тег action-а не доказывают отсутствие побочных эффектов: допускаются
+    только точные записи, закреплённые в установке (uses + provenance).
+    """
+    entries = qualified_manifest_document().get('actions', [])
+    if not isinstance(entries, list):
+        return frozenset()
+    return frozenset(entry['uses'] for entry in entries
+                     if isinstance(entry, dict)
+                     and isinstance(entry.get('uses'), str) and entry['uses'])
 
 
 def qualified_reference(candidate, repo, head, profile, path):
@@ -1143,7 +1536,8 @@ def required_test(repo, base, head, text, profile, checks, prefix):
     except Exception:
         raise Refusal(2, 'NOT_DETERMINED: yaml')
     try:
-        workflow = yaml.safe_load(git_out(repo, 'show', head + ':' + workflow_path))
+        raw_workflow = git_out(repo, 'show', head + ':' + workflow_path)
+        workflow = yaml.safe_load(raw_workflow)
         if not isinstance(workflow, dict):
             raise Refusal(1, 'FAST_TRACK_TEST_CI')
         triggers = workflow.get('on', workflow.get(True))
@@ -1194,15 +1588,11 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                 invocation = lane_invocation(run)
                 if not invocation:
                     continue
-                # env своей области меняет путь импорта runner-а: значение
-                # PYTHONPATH/PYTHONHOME не важно, важно само наличие (И7).
-                if not qualified_environment(workflow, job, step):
-                    continue
-                # Прочие импортные ключи своей области и окружение, оставленное
-                # предыдущими шагами того же job, также исключают runner-а (И7).
-                if not qualified_scope_environment(workflow, job, step):
-                    continue
+                # Эффективный контекст запуска: префикс, defaults, env и
+                # закрытые множества ключей workflow/job/цели (И7–И9).
                 if not qualified_previous_environment(workflow, job, step):
+                    continue
+                if not qualified_effective_context(raw_workflow, workflow, job, step):
                     continue
                 runner_path, lane = invocation
                 entry = git_out(repo, 'ls-tree', '-z', head, '--', runner_path)
@@ -1870,6 +2260,14 @@ def main(argv):
     repo = args.get('repo')
     if not repo:
         return usage()
+    # Доверенная установка и её коммит I закрепляются ДО чтения кандидата:
+    # HEAD установки может сдвинуться между чтениями, а I обязан быть один и
+    # тем же для всей базы (R-4). Неразрешимая установка здесь не фатальна:
+    # прежний отказ rc2 возникает там же, где база читается по-настоящему.
+    try:
+        installation()
+    except Refusal:
+        pass
     try:
         if command == 'scope':
             scope(repo, args.get('base'), args.get('head'))
