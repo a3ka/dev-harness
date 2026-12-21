@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import previous_steps
 
 HERE = Path(__file__).resolve().parent
 REFERENCE_OBJECT = '8fac80f8de21592be635fdc92664d6e3f350309d'
@@ -35,9 +36,8 @@ CASES = {
     'f2-success-other-head': (1, 'FAST_TRACK_TEST_CI'),
     'f2-honest-other-run': (0, ''),
 }
-PRODUCTION_RED = {name for name in CASES
-                  if name.startswith(('f1-shadow-', 'f1-env-'))
-                  or name in ('f2-dupjob', 'f2-dupjob-reversed')}
+CASES.update(previous_steps.CASES)
+PRODUCTION_RED = {name for name, (rc, _) in previous_steps.CASES.items() if rc != 0}
 # Every new cell (including controls and each CLI) has its own named mutant.
 NEIGHBORS = {name: (('f2-dupjob-control' if rc == 0 else 'f2-single-success')
                     if name.startswith('f2-') else ('f1-comment' if rc == 0 else 'f1-clean'))
@@ -70,10 +70,12 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
     prior.put(root, RUNNER, source.decode())
     # Attack presentations have a genuinely failing card test. Honest controls
     # keep the fixture's real scenario green, not a forged success marker.
-    failing = case.startswith(('f1-shadow-', 'f1-env-')) or (case.startswith('f2-') and CASES[case][0] != 0)
+    failing = (case.startswith(('f1-shadow-', 'f1-env-'))
+               or (case.startswith(('f2-', 'prior-')) and CASES[case][0] != 0))
     test = ("throw new Error('card test fails if it ever runs');\n" if failing else
             "require('node:assert/strict').equal(require('../../app/ui.js')(), 'new');\n")
     prior.put(root, TEST, test)
+    previous_steps.prepare(case, root, prior.put)
     workflow_env = job_env = step_env = ''
     hijack = "import sys\nprint('ADV259_IMPORT_HIJACK')\nsys.exit(0)\n"
     if case.startswith('f1-shadow-'):
@@ -91,7 +93,7 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
     if case in ('f2-dupjob', 'f2-dupjob-reversed'):
         workflow += ('  shadow:\n    name: integration\n    runs-on: ubuntu-latest\n'
                      '    steps:\n      - name: scenario\n        run: echo ok\n')
-    prior.put(root, '.github/workflows/test.yml', workflow)
+    prior.put(root, '.github/workflows/test.yml', previous_steps.workflow(case, workflow))
     obj = prior.commit(root, 'candidate F1 F2 presentation')
     head = commit_verdict(w, verdict, text(obj))
     rehead(w, old, head)
@@ -152,6 +154,7 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
             raise RuntimeError('ADV259_INVALID_PRESENTATION: ' + case)
         w['presentation'] = {'runner_rc': runner.returncode, 'runner_stdout': runner.stdout.decode(),
                              'card_test_rc': card_test.returncode}
+    previous_steps.present(case, w)
     w['verdict'] = verdict
     return w
 
@@ -173,7 +176,7 @@ def reference_source(source, mutation=''):
                           '    if not adv259_imports(repo, head, path):\n        return None\n'
                           '    runners = qualified_manifest()\n')
     source = replace_once(source, '                runner_path, lane = invocation\n',
-                          '                if not adv259_environment(workflow, job, step):\n                    continue\n'
+                          '                if not adv259_environment(workflow, job, step) or not adv259_previous_environment(workflow, job, step):\n                    continue\n'
                           '                runner_path, lane = invocation\n')
     source = replace_once(source, '        for job in jobs:\n',
                           '        run_active = []\n'
@@ -185,13 +188,16 @@ def reference_source(source, mutation=''):
     source = replace_once(source, '            for job_name, step_name in active:\n',
                           '            for job_name, step_name in run_active:\n')
     # Import the reference predicates from the fixture, not from the candidate.
-    source = 'from adv259_reference import imports as adv259_imports, environment as adv259_environment\n' + source
+    source = ('from adv259_reference import imports as adv259_imports, environment as adv259_environment\n'
+              'from adv259_previous_reference import environment as adv259_previous_environment\n') + source
     # Keep a shebang harmless, but Python's future-import ordering must survive.
     ast.parse(source)
     if mutation.startswith('adv259-'):
         _, door, case = mutation.split('-', 2)
         del door
-        if case.startswith('f2-') and CASES[case][0] == 0:
+        if case in previous_steps.CASES:
+            pass  # The installed previous-step predicate mutates its own branch.
+        elif case.startswith('f2-') and CASES[case][0] == 0:
             source = replace_once(source, '    runs = full(api(prefix + \'/actions/runs?head_sha=\' + head + \'&per_page=100\'), \'workflow_runs\')\n',
                                   '    return False  # mutant: reject a valid job witness\n'
                                   '    runs = full(api(prefix + \'/actions/runs?head_sha=\' + head + \'&per_page=100\'), \'workflow_runs\')\n')
@@ -253,6 +259,13 @@ def installation(repo, reference=False, mutation=''):
             lib.write_text(reference_source(lib.read_text(), mutation))
             helper = (HERE / 'f1f2_reference.py').read_text()
             (target / 'scripts/adv259_reference.py').write_text('MUTATION = ' + repr(mutation) + '\n' + helper)
+            channel = ''
+            if mutation.startswith('adv259-'):
+                case = mutation.split('-', 2)[2]
+                channel = previous_steps.CHANNELS.get(case, '')
+            helper = (HERE / 'previous_steps_reference.py').read_text()
+            (target / 'scripts/adv259_previous_reference.py').write_text(
+                'MUTATION_CHANNEL = ' + repr(channel) + '\n' + helper)
         for args in (('init', '-q'), ('add', '-A'),
                      ('-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
                       'commit', '-qm', 'production installation before candidate')):

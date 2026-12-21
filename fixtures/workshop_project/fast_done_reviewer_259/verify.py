@@ -14,6 +14,7 @@ from cases import CELLS, BEFORE_CELLS
 from stabs import LINKS
 from adapter import select_shard, worker_shards, temporary_directory, waited_run
 import f1f2
+import previous_steps
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -175,15 +176,19 @@ def save(rows):
                                              + '\n' for r in rows))
 
 
-def check_adv259(after=False):
-    """Five sequential acceptance doors; preserve the earlier evidence files."""
-    new_cells = {f'{door}/{name}' for door in ('shell', 'lib') for name in f1f2.CASES}
+def check_adv259(after=False, previous=False):
+    """Five sequential acceptance doors; append raw evidence, never replace it."""
+    additions = previous_steps.CASES if previous else f1f2.CASES
+    new_cells = {f'{door}/{name}' for door in ('shell', 'lib') for name in additions}
     expected_red = set() if after else {f'{door}/{name}' for door in ('shell', 'lib')
                                       for name in f1f2.PRODUCTION_RED}
     old_cells = set(CELLS) - new_cells
     expected_stabs = set(LINKS)
-    if len(old_cells) != 351 or len(expected_stabs - set(f1f2.LINKS)) != 44:
+    new_stabs = {name for name, (cell, _) in f1f2.LINKS.items() if cell in new_cells}
+    baseline = (381, 74) if previous else (351, 44)
+    if (len(old_cells), len(expected_stabs - new_stabs)) != baseline:
         raise ValueError('ADV259_BASELINE_CATALOG')
+    evidence = HERE / ('evidence-v2-previous-steps.txt' if previous else 'evidence-v2-f1f2.txt')
     commands = [(mode, ['bash', RUNNER, '--' + mode], 0)
                 for mode in ('model', 'stabs', 'catalog', 'sintaksis')]
     commands.append(('repo', ['bash', RUNNER, '--repo', '.'], 0 if after else 1))
@@ -213,9 +218,9 @@ def check_adv259(after=False):
                 failures.append('catalog:sets')
         # Raw evidence, including the actual CLI rc and red lines, not a
         # verdict derived by rereading anything from the candidate's disk.
-        (HERE / 'evidence-v2-f1f2.txt').write_text(''.join(
-            '$ ' + ' '.join(r['command']) + '\n' + r['stdout'] + r['stderr']
-            + '\nRC=' + str(r['rc']) + ' EXPECTED=' + str(r['expected']) + '\n' for r in rows))
+        with evidence.open('a') as stream:
+            stream.write('$ ' + ' '.join(row['command']) + '\n' + row['stdout'] + row['stderr']
+                         + '\nRC=' + str(row['rc']) + ' EXPECTED=' + str(row['expected']) + '\n')
         print('CHECK', mode, 'RAW_RC', row['rc'], 'EXPECTED', expected, flush=True)
     print('ADV259_COUNTS', 'CELLS', len(CELLS), 'STABS', len(LINKS),
           'OLD_CELLS', len(old_cells), 'NEW_CELLS', len(new_cells))
@@ -228,6 +233,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--b4', action='store_true')
     parser.add_argument('--adv259', action='store_true', help='Sequential F1/F2 acceptance with raw evidence')
+    parser.add_argument('--previous-steps', action='store_true', help='Adv259w F1 sequential acceptance')
+    parser.add_argument('--attack-prior', action='store_true', help='Reproduce the Adv259w public-CLI bypass')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--before-implementation', action='store_true')
     group.add_argument('--after-implementation', action='store_true')
@@ -238,8 +245,10 @@ def main():
     parser.add_argument('--door', nargs='+')
     args = parser.parse_args()
     before = args.before_implementation or (args.b4 and not args.after_implementation)
-    if args.adv259:
-        return check_adv259(args.after_implementation)
+    if args.attack_prior:
+        return previous_steps.reproduce(ROOT)
+    if args.adv259 or args.previous_steps:
+        return check_adv259(args.after_implementation, args.previous_steps)
     if args.partitions:
         return check_partitions()
     if args.partition_regression:
@@ -247,9 +256,10 @@ def main():
     if args.counts:
         check_partitions()
         count = sum(len(literal(file, 'CASES')) for file in
-                    ('cases.py', 'v2.py', 'carrier_v2.py', 'review_paths.py', 'f1f2.py')) * 2 + 1
+                    ('cases.py', 'v2.py', 'carrier_v2.py', 'review_paths.py', 'f1f2.py', 'previous_steps.py')) * 2 + 1
         stabs = sum(len(literal(file, 'LINKS')) for file in
-                    ('stabs.py', 'v2.py', 'carrier_v2.py', 'review_paths.py')) + 2 * len(literal('f1f2.py', 'CASES'))
+                    ('stabs.py', 'v2.py', 'carrier_v2.py', 'review_paths.py')) + 2 * sum(
+                        len(literal(file, 'CASES')) for file in ('f1f2.py', 'previous_steps.py'))
         rows = json.loads((HERE / 'evidence.json').read_text())
         latest = {r['name'].removeprefix('fix6:'): r for r in rows}
         measured = [latest[f'model-{i}'] for i in range(1, SHARDS['model'] + 1)]

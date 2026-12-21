@@ -11,6 +11,7 @@ import atexit
 from contextlib import ExitStack
 import trusted
 import f1f2
+import previous_steps
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
@@ -193,9 +194,12 @@ def main():
             parser.error('--jobs 2 требует --shard')
         return run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
+        if not (set(previous_steps.CASES) == set(previous_steps.BODIES) == set(previous_steps.CHANNELS)):
+            raise RuntimeError('ADV259W_CATALOG: case/body/branch mismatch')
         print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS),
                           'honest_neighbors': NEIGHBORS,
                           'adv259_reference_object': f1f2.REFERENCE_OBJECT,
+                          'adv259w_previous_branches': previous_steps.CHANNELS,
                           'adv259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')
                                                          for name in f1f2.PRODUCTION_RED)}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
@@ -207,7 +211,8 @@ def main():
         print('HISTORICAL_BASE', BASE, 'RC', p.returncode)
         return 2 if p.returncode else 0
     if args.stabs:
-        return run_stabs(LINKS, {})
+        return run_stabs([name for name, (cell, _) in LINKS.items()
+                          if not args.case or cell == args.case], {})
     failures = 0
     controls = {}
     selected = [args.case] if args.case else select_shard(CELLS, args.shard)
