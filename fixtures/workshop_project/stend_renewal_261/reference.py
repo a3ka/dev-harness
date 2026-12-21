@@ -2,6 +2,7 @@
 """Honest station model; prepares files only, never starts a container."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -74,6 +75,42 @@ def stable_private(path, data):
     path.chmod(0o600)
 
 
+def materialize_private(folder, payloads):
+    """Preflight both targets; undo a partial two-file write on refusal."""
+    snapshots = {}
+    for path in payloads:
+        snapshots[path] = (path.read_bytes(), path.stat()) if path.exists() else None
+    folder_before = folder.stat() if folder.exists() else None
+    missing = []
+    parent = folder
+    while not parent.exists():
+        missing.append(parent)
+        parent = parent.parent
+    try:
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        folder.chmod(0o700)
+        for path, data in payloads.items():
+            stable_private(path, data)
+    except OSError:
+        for path, before in snapshots.items():
+            if before is None:
+                if path.exists():
+                    path.unlink()
+            else:
+                data, stat = before
+                if path.read_bytes() != data:
+                    path.write_bytes(data)
+                path.chmod(stat.st_mode & 0o777)
+                os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+        for parent in missing:
+            if parent.exists():
+                parent.rmdir()
+        if folder_before is not None:
+            folder.chmod(folder_before.st_mode & 0o777)
+            os.utime(folder, ns=(folder_before.st_atime_ns, folder_before.st_mtime_ns))
+        raise
+
+
 def prepare(config):
     try:
         jsonschema.Draft202012Validator(SCHEMA).validate(config)
@@ -85,15 +122,19 @@ def prepare(config):
         base = yaml.safe_load(Path(config['composeFile']).read_text())
         role = base['services']['role-bootstrap']
         api = base['services']['api']
+        if not isinstance(api, dict):
+            raise ValueError('api')
         original = api.get('command', ['node', 'server/main.js'])
-        if not isinstance(original, list) or not original or original[0] != 'node':
+        if (not isinstance(original, list) or not original or original[0] != 'node' or
+                any(not isinstance(arg, str) for arg in original)):
             raise ValueError('command')
         migration = role['environment']['MIGRATION_DATABASE_URL']
+        image = role['image']
+        if any(not isinstance(value, str) or not value.strip() for value in (migration, image)):
+            raise ValueError('base value')
         folder = Path(config['candidateDir'])
-        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-        folder.chmod(0o700)
         runtime = folder / 'renewal-runtime.cjs'
-        stable_private(runtime, (HERE / 'renewal-runtime.cjs').read_text())
+        runtime_payload = (HERE / 'renewal-runtime.cjs').read_text()
         mounts = [{'type': 'bind', 'source': str(runtime),
                    'target': MOUNT + '/runtime.cjs', 'read_only': True}]
         secret_mount = {'source': 'stend-renewal', 'target': 'stend-renewal.json'}
@@ -101,7 +142,7 @@ def prepare(config):
             'secrets': {'stend-renewal': {'file': config['secretFile']}},
             'services': {
                 'renewal-bootstrap': {
-                    'image': role['image'], 'restart': 'no', 'user': f'{os.getuid()}:{os.getgid()}',
+                    'image': image, 'restart': 'no', 'user': f'{os.getuid()}:{os.getgid()}',
                     'command': ['node', MOUNT + '/runtime.cjs', 'bootstrap'],
                     'environment': {'MIGRATION_DATABASE_URL': migration},
                     'volumes': mounts, 'secrets': [secret_mount], 'networks': ['stend'],
@@ -109,9 +150,18 @@ def prepare(config):
                 'api': {'command': ['node', MOUNT + '/runtime.cjs', 'api', '--', *original],
                         'user': f'{os.getuid()}:{os.getgid()}', 'volumes': mounts, 'secrets': [secret_mount],
                         'depends_on': {'renewal-bootstrap': {'condition': 'service_completed_successfully'}}}}}
-        stable_private(folder / 'compose.renewal.yml', yaml.safe_dump(overlay, sort_keys=True))
+        overlay_payload = yaml.safe_dump(overlay, sort_keys=True)
+        materialize_private(folder, {runtime: runtime_payload,
+                                    folder / 'compose.renewal.yml': overlay_payload})
     except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
         raise Refusal('COMPOSE_FORMAT') from None
+
+
+def finite_number(raw):
+    value = float(raw)
+    if not math.isfinite(value):
+        raise ValueError('nonfinite')
+    return value
 
 
 def observe(path, since_ms):
@@ -119,7 +169,7 @@ def observe(path, since_ms):
         with open(path) as stream:
             for line in stream:
                 try:
-                    item = json.loads(line)
+                    item = json.loads(line, parse_constant=finite_number, parse_float=finite_number)
                 except ValueError:
                     continue
                 if not isinstance(item, dict):

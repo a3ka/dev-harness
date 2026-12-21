@@ -1,6 +1,6 @@
-# СДАЧА 261 v2 — переход bridge-мира 257 по R-1200
+# СДАЧА 261 — красный checkpoint по FAIL Adv261e, Б-1 (LF-хвост)
 
-OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2); кандидат — эта база плюс миграция bridge.py семьи257 и три пересечения CI с235 в тексте261 v2. Команды offline, без Docker socket, PG, настоящих секретов и live-выкладки. verify.py сохраняет фактический OBJECT, blob-идентичности проверяющих и сырой stdout/stderr/rc в evidence-v2-*.txt; прежние evidence*.txt исторические и неизменны. Каталог клеток/стабов генерируется probe.py --catalog. Model — независимый контроль, не production и не PostgreSQL.
+HEAD копии: 2a3a27cc85949bdca53635eb423b59c5a2a32a55. До работы в индекс по порядку применены доставленные 0001…0004 — цепочка OBJECT 0fe10f14b62da45b9689fb156ddecf2428ab050c. Базовый --repo . дал rc0 CELLS 266 FAILURES 0. Новая неиндексированная дельта — только эта fixture-семья; production, README, контракт, frozen261/2 и реестры этой пачкой не менялись. Текущие пять дверей записаны в evidence-v2-lf-cells.txt командой `nice -n 10 python3 -B fixtures/workshop_project/stend_renewal_261/verify.py --lf-cells`; OBJECT — HEAD, FIXTURE_BLOB — байты файлов после патчей и новой дельты до обновления этого листа. Все остальные evidence*.txt и разделы прежних исправлений ниже — исторические свидетельства, не проверки текущей дельты. Каталог генерируется probe.py --catalog и целиком записан в текущем evidence. Model — независимый контроль, не production и не PostgreSQL.
 
 ## Двери
 
@@ -8,20 +8,11 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 - Stabs · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --sintaksis · 0 · 0
-- Production · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 0 · 0
-- Precision · bash scripts/check_precision_gate.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Threat · bash scripts/check_threat_model.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Wiring · bash scripts/check_provodka.sh --grammar . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Specification · bash scripts/check_spec_ready.sh . contracts/261-stend-prodlenie-dopuskov.md · 0 · 0
-- Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
-- Legacy254 · bash fixtures/workshop_project/stend_avto_254/red_stend_avto_254.sh --repo . · 0 · 0
-- Agent257 · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --repo . · 0 · 0
-- Agent257Model · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --model · 0 · 0
-- Agent257Stabs · bash fixtures/workshop_project/stend_agent_257/red_stend_agent_257.sh --stabs · 0 · 0
+- ProductionRedCheckpoint · bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh --repo . · 1 · 1
 
 ## Карта классов
 
-- К-01 · чисто · вход: verify.py сравнивает фактические rc; BEFORE main/impl остаются историческими свидетельствами; текущий регресс254 и вся семья257 обязаны дать rc0, включая model/stabs257 · - · -
+- К-01 · чисто · вход: verify.py --lf-cells сравнивает фактические rc пяти адресных дверей и точное множество красных; BEFORE и регрессы254/257 остаются историческими свидетельствами, в этом повторе не запускались · - · -
 - К-02 · чисто · вход: R-1168 — отдельная станционная задача; запрет рестартов и исключение живой выкладки сохранены буквально предметом и offline-границей батареи · - · -
 - К-03 · чисто · вход: Существующее фиксирует product HEAD, service-lifecycle/main/database/server, API role-bootstrap непригоден из-за двух чужих членств, stage/agent overlay/install/schema переиспользуются · - · -
 - К-04 · чисто · вход: R-1200 разрешает только переход bridge-мира257 и три пересечения CI в261 v2; production-база17223445f неизменна, frozen257/1 и261/1 не переписываются; мутации adapter/agent/schema исполняются в одноразовых копиях · - · -
@@ -29,12 +20,12 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 - К-06 · чисто · вход: отсутствие новой production поверхности SUBJECT_MISSING, отсутствие реального тика NOT_RUN; rc2 secret/log file отделён от rc1 format; никакого ложного живого PASS · - · -
 - К-07 · чисто · вход: ожидаемые rc/строки/байты base, исходная команда и профиль роли заданы в памяти до subject; before-set проверяется отдельно от ненулевого rc · - · -
 - К-08 · чисто · вход: STABS связывает дефект с различающим входом и честным соседом; bridge-стабы работают на мутированной production-копии без model и fallback; удалённый вызов раннего guard и ослабленный guard проверяются отдельно · - · -
-- К-09 · чисто · вход: IDENTITY_CASES отдельно проходят prepare/bootstrap/api; decoded LOGIN и сырой URL, включая case-fold host и нормализации parser, проверяются раздельно; дельта ниже фиксирует всю компонентную сверку · - · -
+- К-09 · чисто · вход: LINE_CASES независимо предъявляет каждому полю LF-хвост, CR-хвост, LF-голову, LF-середину и честное значение через prepare; прежние IDENTITY_CASES отдельно проходят prepare/bootstrap/api · - · -
 - К-10 · чисто · вход: JSON Schema/PyYAML/ast/node --check/validate_std bash; сообщения API — JSONL, msg строгое поле, renewed непустой массив, не grep-подстрока · - · -
 - К-11 · чисто · вход: собственный временный файловый мини-мир и Node VM; subject не управляет ожиданиями проверяющего; Git refs и живые теги не влияют на постоянную батарею · - · -
 - К-12 · чисто · вход: DDL query trace сравнивается с канонической формой, SCRAM проверяется независимо Python hashlib/hmac; эта структурная проверка не объявлена настоящим PG18 audit · - · -
 - К-13 · чисто · вход: случайный canary не появляется в Compose/argv/закрытых stdout/stderr/SQL; положительные process.env видимы только внутри захваченного инструмента; реальные secrets не читаются · - · -
-- К-14 · чисто · вход: разные percent-encoded LOGIN/пароли, UTF-8 authorizer-пароль, postgresql и отсутствующий порт остаются зелёными на всех швах, как equivalent-json/tick-mixed/legacy bridge-disabled; exact LOGIN в SQL audit и исходные URL/идентификаторы в execve сверяются в памяти · - · -
+- К-14 · чисто · вход: line-*-plain остаются PREPARED на честной модели и на каждом адресном $-стабе; прежние equivalent-json/tick-mixed и допустимые encoded URL остаются зелёными · - · -
 - К-15 · чисто · вход: каталог и фактические результаты генерируются командами, не ручными счётными списками; no-origin gh failure записан как ограничение, не как пустой список PR · - · -
 - К-16 · чисто · вход: повтор фиксирует байты/mtime/inode и нулевые DDL writes; все elevated-флаги и membership options проверяются отдельно; реальный PG audit и uid доступность — оператор после разрешения · - · -
 - К-17 · н/п · вход: станционная обвязка вне архитектуры продукта; sourceCanon не объявлен, код/модель Complior-back не изменяются · - · -
@@ -45,7 +36,7 @@ OBJECT production-базы: 17223445f6b3ab0ccc807ab3d18f0570fc528927 (wip/261/f2
 
 Текущий product logger пишет renewed массивом, тик не немедленный: отдельный authorizer pool и human principal/admin-command нужны по прочитанному коду, а не являются новой выдуманной привилегией renewal-логина. Runtime наследует существующий stand-entry, иначе тихо пропадёт денежная политика257. Secret0600 должен быть читаем UID контейнера: этот стык нельзя доказать chmod параметром Docker secrets.mode, игнорируемым bind backend.
 
-Дверь Production относится к текущему реализованному кандидату и ожидает rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. R-1200 разрешает миграцию bridge-enabled/bridge-needs-env/bridge-failed257 на приватный синтетический renewalSecretFile: прежние prepare/probe, identity, закрытая диагностика и rc сохраняются; bridge-disabled без обоих opt-in полей. Обязательный отказ agentConfigFile без renewalSecretFile остаётся bridge-agent-requires-secret261, его честный сосед — bridge-agent-with-secret. Этот лист не означает accept, done или разрешение выкладки.
+Дверь ProductionRedCheckpoint намеренно ожидает rc1 и ровно шесть красных клеток текущей дельты: LF-хвост каждого из пяти полей и schema-canon SCHEMA_DRIFT. Это не accept, done или разрешение выкладки. Исполнитель копирует обновлённый канон в production-схему, после чего обычная Production-дверь снова обязана дать rc0. Исторический BEFORE ниже остаётся записью предыдущего авторского объекта. Ранее выполненные precision/threat/wiring/spec/ceilings и регрессы254/257 относятся к историческим evidence, в этой адресной пачке не запускались.
 
 ## Дельта по вердикту d4ae43dc3 (блоки 1 и 2)
 
@@ -140,3 +131,58 @@ evidence-v2-census.txt: независимый подсчёт каталогов
 Шесть файлов перед копированием приняты по SHA256SUMS.txt из задания; все шесть проверок sha256sum --check дали OK. evidence-v2-sdacha.txt перезаписан реальным повтором на 6ddee6e90: check_sdacha --run rc0, двери=14, карта=17/17, дельта=0; сырой stdout/stderr и OBJECT записаны runner verify.py. Следующий последовательный verify.py остановил все десять независимых дверей до запуска: load1=31.25634765625 ≥24, NOT_RUN RESOURCE_PRECONDITION, AUTHOR_CHECK_FAILURES 10, rc1. Этот отказ сохранён отдельно в evidence-v2c-doors-not-run.txt; evidence-v2-doors.txt остаётся неизменным историческим свидетельством предшественника. Независимые повторные двери261 и регресс257 на этой копии пока NOT_RUN; зелёный check_sdacha не подменяет требуемые отдельные прогоны.
 
 Наблюдение процесса для записи оркестратором на main: после разрешённого удаления local user.* сохранилась identity implementer из внешнего session .gitconfig; запрет обходить иной источник остановил коммит до решения оркестратора. После успешного последовательного check_sdacha нагрузка выросла выше установленной предпосылки runner; NOT_RUN сохранён отдельно, историческая зелень не выдана за новый прогон. Общий журнал из wip не изменён.
+
+## Адресная дельта FAIL adversary 261 impl-v2
+
+Основание: verdicts/adversary/contracts-261-impl-v2.md, OBJECT 21b836d61667bde032a08b48c1551a497d4be003. Обязательства И3/И5 не менялись; связь каждого живого стаба с различающим входом, честным соседом и диагнозом задаётся только STABS в probe.py и выводом --catalog.
+
+| Блок | Способ | Наблюдение |
+|---|---|---|
+| 1 / И3 | клетка + порядок в эталоне | Отсутствие image даёт COMPOSE_FORMAT, но production оставляет candidateDir/runtime: compose-format-no-effects красна EFFECT_BEFORE_VALIDATION. Эталон извлекает image до создания каталога. Родственные отсутствующие api/migration, environment-список, строковая и не-node команда проверены отдельными зелёными отказами; для каждого входа есть собственный эффект-стаб и честный prepare. |
+| 2 / И5 | канон/инструмент + клетка | Единственная строка с time=Infinity не является JSON-свидетельством: observe-nonjson-constant красна RC_OR_OUTPUT. Эталон использует json.loads с отказом для не-конечных чисел. Родственные NaN, -Infinity, boolean и строка уже отвергаются production; наследованное evidence-redcells-survey.txt сохраняет фактический OBJECT b53a5fa8d и не переименовано в новый прогон. |
+| остатки 1–3 | клетки | Включительная граница time=since-ms, приватность режимов0640/0604 и пустой файл-лог имеют собственные входы; production зелён. Все адресные мутации пойманы с NAMED_RED True и HONEST_NEIGHBOR True. |
+
+ДО: 244 клетки, 237 стабов (сырой census adversary и исторический evidence-v2-doors.txt). ПОСЛЕ: --catalog даёт 255 клеток и 248 стабов; --model — CELLS 255 FAILURES 0; --stabs — STABS 248 ZHIVYH 0 и честный контроль CELLS 255 FAILURES 0. --repo . — CELLS 255 FAILURES 2: только compose-format-no-effects и observe-nonjson-constant; PRODUCTION_EXACT_RED True. Остальные 253 зелёные, включая все прежние 244. Полный каталог и stdout/stderr/сырой rc каждой двери — evidence-v2-redcells.txt; AUTHOR_CHECK_FAILURES 0. Syntax rc0, все пять команд выполнены последовательно с nice -n10 и load1<24 на старте.
+
+ОСТАТОК: условная нейтрализация `if not os.environ.get('PATH'): return` принята как остаток проверки, а не доказанный дефект production; отдельную клетку не добавляли, ловец reviewer. Истинный внешний отказ rc127, гонки, Docker, PG и живой стенд — NOT_RUN.
+
+Наблюдение процесса для записи оркестратором на main: условие load1<24 должно откладывать тяжёлую дверь, а не завершать адресную приёмку NOT_RUN. Runner --redcells теперь ждёт снижения нагрузки и сохраняет RESOURCE_WAIT; в текущем прогоне это понадобилось перед catalog. Цена — ожидание без потерянной двери; класс процедуры запуска, закрыто в runner. Общий NABLIUDENIA_ARCHITECT.md из wip не изменялся.
+
+## Адресная дельта FAIL Adv261d, круг 2
+
+Основание: verdict adversary на OBJECT 813bd294627fba6d15bfdaf4f3d4f82d0175c778, блок К-10, родственные empty/null image и раздел мутаций проверки. Frozen261/2 неизменён. Публичный шов — тот же prepare/main, только синтетические файлы. Стаб, различающий вход, честный сосед и именованный диагноз связываются в STABS/--catalog, не в контракте или этой прозе.
+
+| Блок | Способ | Свидетельство по классу |
+|---|---|---|
+| К-10 / И3 | клетка + атомарная материализация эталона | Существующий candidateDir с каталогом вместо второго выходного файла: COMPOSE_FORMAT без runtime и без изменения существующего содержимого. Отдельная клетка отказывает в записи второго файла через реальный os.open после полной предвалидации; эталон восстанавливает прежние bytes/mode/mtime/inode обоих файлов и mode/mtime каталога. Снимок всего исходного дерева, включая вложенные файлы и каталоги, остаётся в памяти до main. Исключения внешнего процесса не заменяют предметный диагноз. |
+| Непригодные значения base Compose | клетка + явная валидация эталона | Image пустой/null/числовой, migration ENV пустой/null/список и нестроковый элемент команды отвергаются до эффектов. Четыре родственных дополнительных значения — три migration и один аргумент команды; api/migration image не добавлены, потому что prepare их не читает. Честный контроль сохраняет другой непустой image, migration URL и node-команду с дополнительными строковыми аргументами, включая пустой аргумент и пробел. |
+| Мутации проверки Adv261d | клетки | Пустая команда получила свой зелёный отказ и точный ранний mkdir-мутант. Exclusive-time, group-mask и empty-log уже различимы имеющимися клетками; их живые стабы и честные соседи повторно выполнены. Ослабление валидации значений, частичная запись до отказа и пропуск отката имеют адресные стабы; честные эквиваленты остаются зелёными. |
+
+ДО: 255 клеток / 248 стабов (доставленный OBJECT, базовый --repo rc0). ПОСЛЕ: --catalog rc0 CELLS 266 STABS 268; --model rc0 CELLS 266 FAILURES 0; --stabs rc0 STABS 268 ZHIVYH 0, каждый NAMED_RED True / HONEST_NEIGHBOR True, итоговый честный контроль CELLS 266 FAILURES 0; --sintaksis rc0. --repo . rc1 CELLS 266 FAILURES 9, ровно семь непригодных значений и две ветви отказа второго файла; PRODUCTION_EXACT_RED True. Остальные 257 клеток зелёные, включая все прежние 255. Имена красных клеток, полный каталог, сырые stdout/stderr/rc и load1 каждой последовательно запущенной nice -n10 двери — evidence-v2-redcells2.txt; AUTHOR_CHECK_FAILURES 0. Модель до её исправления на новом directory-входе дала rc1 CELL compose-format-overlay-is-directory RED EFFECT_BEFORE_VALIDATION.
+
+ОСТАТОК: условная PATH-нейтрализация без доказанного production-дефекта остаётся принятым остатком проверки с ловцом reviewer; новая клетка не добавлялась. Duplicate-ключи JSONL остаются остатком reviewer, не новым запретом формата. Реальные Docker/PG, bind UID, конкурентные изменения файлов, отказ самого отката и живой тик — не измерялись; операторская приёмка по-прежнему требует отдельного разрешения.
+
+Наблюдение процесса для записи оркестратором на main: предвалидация структуры Compose не доказывает отсутствие эффектов при отказе записи второго выходного файла; более ранний checkpoint имел только отсутствующий candidateDir. Источник — Adv261d К-10; цена — один адресный ремонт fixture-мира. Закрыто существующим каталогом с вложенным содержимым, снимком в памяти, отдельным отказом записи через настоящий os.open и живой мутацией без отката. Общий NABLIUDENIA_ARCHITECT.md из wip не менялся.
+
+## Адресная дельта FAIL Adv261e, Б-1
+
+Основание: `/tmp/dev-harness-verify/v261c/contracts-261-impl-v2.md`, OBJECT 0fe10f14b62da45b9689fb156ddecf2428ab050c, Б-1. Обещание неизменно: неверный идентификатор или путь даёт SECRET_FORMAT/CONFIG_FORMAT rc1 до эффектов; честное значение — PREPARED. Frozen261/2 и его И3 не менялись.
+
+§Существующее: reference.py загружает соседний renewal.schema.json; JSON Schema уже применяется на публичном шве prepare --config. `$defs.urlShape` уже использует абсолютный конец `(?![\s\S])`. World, проверка закрытых stdout/stderr и снимок candidateDir до subject переиспользованы; нового валидатора нет.
+
+| Блок | Способ | Команда | rc |
+|---|---|---|---|
+| Б-1: канон и модель | канон/инструмент: абсолютный конец во всех прежних $-pattern, включая path/text и строковые поля secret; модель читает этот канон | B --model | 0 |
+| Б-1: различающие LF-входы и соседи | клетки: пять полей независимо × LF-хвост/CR-хвост/LF-голова/LF-середина/plain; реальные newline-named compose/secret файлы исключают случайный отказ чтения вместо FORMAT | B --repo . | 1 |
+| Б-1: возврат $ | адресная мутация той ветви схемы, которая валидирует поле; различающий LF-хвост и честный plain-сосед привязаны только кодом STABS | B --stabs | 0 |
+| Каталог | данные батареи | B --catalog | 0 |
+| Формат | JSON Schema, ast, node --check, validate_std bash | B --sintaksis | 0 |
+
+Здесь B = `nice -n 10 bash fixtures/workshop_project/stend_renewal_261/red_stend_renewal_261.sh`. Сырой stdout/stderr/rc каждой двери и load1 — evidence-v2-lf-cells.txt. AUTHOR_CHECK_FAILURES 0; PRODUCTION_EXACT_RED True.
+
+ДО: 266 клеток / 268 стабов. ПОСЛЕ: CELLS 291 STABS 273; модель CELLS 291 FAILURES 0; STABS 273 ZHIVYH 0, каждый новый NAMED_RED True / HONEST_NEIGHBOR True; production CELLS 291 FAILURES 6. Независимый подсчёт строк model/catalog в сохранённом evidence: 291/291, новых line-клеток 25, catalog-стабов 273, dollar-end-стабов 5, production RED-строк 6. По Н-39 возврат $ привязан только к LF-хвостам: CR-хвост и LF-голова/середина всё ещё отвергаются этим мутантом, поэтому требовать его красноты на контрольных входах было бы ложным диагнозом.
+
+ОСТАТОК: Р-1…Р-7 Adv261e — только для сведения, вне этой адресной дельты; их исправление не заявлено. Production-схема намеренно не изменена: копирование канона — зона implementer. Docker/PG и живой стенд не запускались.
+
+Рефлексия процесса для оркестратора: новых препятствий следующей пачке не обнаружено. Н-39 применён по коду: один общий path-pattern получает отдельное предъявление для каждого использующего его config-поля; контрольные CR/head/middle не объявлены различающими возврат $. Общий NABLIUDENIA_ARCHITECT.md из wip не менялся.
+

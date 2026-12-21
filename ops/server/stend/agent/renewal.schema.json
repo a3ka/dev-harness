@@ -5,16 +5,16 @@
       "description": "Raw URL grammar; runtime embeds this pattern byte-for-byte, checked by --sintaksis.",
       "pattern": "^postgres(?:ql)?://(?:[A-Za-z0-9._~!$&'()*+,;=-]|%[0-9A-Fa-f]{2})+:(?:[A-Za-z0-9._~!$&'()*+,;=:-]|%[0-9A-Fa-f]{2})+@pg(?::5432)?/[a-z][a-z0-9_]*(?![\\s\\S])"
     },
-    "path": {"type": "string", "pattern": "^/[^\\r\\n\\u0000]+$"},
-    "text": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n\\u0000]+$"},
+    "path": {"type": "string", "pattern": "^/[^\\r\\n\\u0000]+(?![\\s\\S])"},
+    "text": {"type": "string", "minLength": 1, "pattern": "^[^\\r\\n\\u0000]+(?![\\s\\S])"},
     "secret": {
       "type": "object", "additionalProperties": false,
       "required": ["renewalUrl", "authorizerUrl", "principalId", "commandId"],
       "properties": {
-        "renewalUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+$"},
-        "authorizerUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+$"},
-        "principalId": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"},
-        "commandId": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"}
+        "renewalUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+(?![\\s\\S])"},
+        "authorizerUrl": {"type": "string", "pattern": "^postgres(ql)?://[^\\r\\n\\u0000]+(?![\\s\\S])"},
+        "principalId": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![\\s\\S])"},
+        "commandId": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}(?![\\s\\S])"}
       }
     }
   },
