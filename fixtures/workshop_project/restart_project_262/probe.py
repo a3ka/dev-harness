@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import handoff_v2
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -48,6 +49,7 @@ CELLS = [
     'station-no-identity', 'station-detector', 'station-garbage-dirty',
     'station-garbage-clean',
 ]
+CELLS += handoff_v2.CELLS
 # mutation -> (distinguishing input, honest equivalent neighbor)
 LINKS = {
     'ignore-root': ('project-install-ahead', 'station-unset'),
@@ -67,11 +69,12 @@ LINKS = {
     'author-install': ('project-author', 'project-green'),
     'date-install': ('project-old', 'project-green'),
 }
+LINKS.update(handoff_v2.LINKS)
 
 
 def clean_env():
     env = {k: v for k, v in os.environ.items()
-           if not k.startswith(('GIT_', 'ORCH_', 'BASH_FUNC_'))
+           if not k.startswith(('GIT_', 'ORCH_', 'HARNESS_', 'BASH_FUNC_'))
            and k not in ('BASH_ENV', 'ENV', 'CDPATH')}
     env.update(PATH='/usr/bin:/bin', LC_ALL='C.UTF-8', PYTHONDONTWRITEBYTECODE='1',
                GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null')
@@ -128,8 +131,10 @@ def model(source, mutation=None):
         text = replace(text, old, new)
     assert text.count('"$ROOT" >&2; exit 2; }') == 2
     text = text.replace('"$ROOT" >&2; exit 2; }', '"$REPO_ROOT" >&2; exit 2; }')
+    if mutation in handoff_v2.LINKS:
+        return handoff_v2.overlay(text, replace, mutation)
     if not mutation:
-        return text
+        return handoff_v2.overlay(text, replace)
     edits = {
         'ignore-root': (SELECTOR, '\nREPO_ROOT="$ROOT"\n'),
         'all-root': ('g() { git -C "$REPO_ROOT" "$@"; }',
@@ -154,7 +159,7 @@ def model(source, mutation=None):
     if mutation == 'project-library':
         assert text.count(old) == 2
         return text.replace(old, new)
-    return replace(text, old, new)
+    return handoff_v2.overlay(replace(text, old, new), replace)
 
 
 class World:
@@ -166,7 +171,8 @@ class World:
         self.env.update(HOME=str(base / 'home'), TMPDIR=str(base / 'tmp'),
                         HARNESS_AGENT_STATE_HOME=str(base / 'state'))
         self.install = base / 'installation'
-        self.project = base / ('проект [x] $; repo' if name == 'project-path-characters' else 'project')
+        self.project = base / ('проект [x] * ? $; repo' if name == 'profile-path-characters' else
+                               'проект [x] $; repo' if name == 'project-path-characters' else 'project')
         self.trace = base / 'trace'
         self.marker = base / 'marker'
         self.trace.write_text('2000-01-01T00:00:00+00:00\n')
@@ -181,6 +187,7 @@ class World:
         (scripts / 'orch_restart.sh').write_text(subject)
         for file in ('lib_session.sh', 'check_no_leak.sh', 'gc_agent_branches.sh', 'lib_agent_state.sh'):
             shutil.copyfile(ROOT / 'scripts' / file, scripts / file)
+        handoff_v2.install(self, scripts, ROOT)
         # Delegation witnesses wrap the real tools; expected argv remains in memory.
         for file in ('check_no_leak.sh', 'gc_agent_branches.sh'):
             real = scripts / ('real_' + file)
@@ -217,6 +224,7 @@ class World:
         self.before_trace = self.trace.read_bytes()
         self.before_install = self.fingerprint(self.install)
         self.before_project = self.fingerprint(self.project)
+        handoff_v2.before(self)
 
     def git(self, repo, *args, author='architect', when='2020-01-01T00:00:00+00:00'):
         env = self.env | {'GIT_AUTHOR_DATE': when, 'GIT_COMMITTER_DATE': when}
@@ -267,6 +275,8 @@ class World:
             self.args = []
 
     def change(self, name):
+        if handoff_v2.setup(self, name):
+            return
         if name.startswith('station-'):
             self.target = self.install
             self.env.pop('ORCH_REPO_ROOT')
@@ -316,6 +326,9 @@ class World:
 
     def expected(self):
         name = self.name
+        profile_result = handoff_v2.expected(self)
+        if profile_result is not None:
+            return profile_result
         if name.startswith('project-invalid-'):
             # The unborn repo reaches the existing no-commit sanitation gate.
             return 2, '', 'NOT_IMPLEMENTED:' if name.endswith('unborn') else 'NOT_IMPLEMENTED: ORCH_REPO_ROOT:'
@@ -357,9 +370,12 @@ class World:
                 if not (self.base / 'wt-install').exists(): errors.append('FOREIGN_GC_EFFECT')
             elif wt.exists(): errors.append('GC_EFFECT')
         if self.name == 'project-wip' and not (self.base / 'wt-project' / 'worker262').exists(): errors.append('WIP_LOST')
+        if hasattr(self, 'state_wt') and not self.state_wt.is_dir():
+            errors.append('STATE_WORKTREE_LOST')
         if 'PROJECT_CODE_EXECUTED' in p.stdout + p.stderr: errors.append('PROJECT_EXECUTION')
         if p.returncode not in (0, 1, 2) or 'command not found' in p.stderr or 'Traceback' in p.stderr:
             raise RuntimeError('SUBJECT_TOOL_FAILURE ' + p.stderr)
+        handoff_v2.after(self, errors)
         return {'cell': self.name, 'ok': not errors, 'errors': errors, 'rc': p.returncode,
                 'stdout': p.stdout, 'stderr': p.stderr, 'calls': calls}
 
@@ -458,6 +474,22 @@ fi
             if outputs[0][0] != 0:
                 raise RuntimeError('COMPAT_HONEST_CONTROL ' + command[1])
             failures += not equal
+        for name in ('station-explicit-profile', 'station-explicit-invalid-profile',
+                     'station-explicit-profile-alias'):
+            outputs = []
+            world_path = work / 'explicit-station-world'
+            for code in (original().encode(), candidate):
+                world_path.mkdir()
+                world = World(world_path, code.decode(), name)
+                result = world.execute()
+                outputs.append((result, world.marker.read_bytes() if world.marker.exists() else None))
+                shutil.rmtree(world_path)
+            equal = outputs[0] == outputs[1]
+            print('COMPAT', name, 'BYTE_EQUAL', equal, 'CONTROL', outputs[0][0]['ok'],
+                  'CANDIDATE', outputs[1][0]['ok'])
+            if not outputs[0][0]['ok']:
+                raise RuntimeError('COMPAT_HONEST_CONTROL ' + name)
+            failures += not equal or not outputs[1][0]['ok']
         return int(bool(failures))
 
 
@@ -472,6 +504,9 @@ def main():
     parser.add_argument('--compat', action='store_true')
     parser.add_argument('--case', choices=CELLS)
     args = parser.parse_args()
+    for tool in ('bash', 'git', 'python3', 'date', 'jq'):
+        if shutil.which(tool, path=clean_env()['PATH']) is None:
+            raise RuntimeError('нет инструмента ' + tool)
     if args.catalog:
         assert len(CELLS) == len(set(CELLS)) and LINKS
         assert all(t in CELLS and n in CELLS and t != n for t, n in LINKS.values())

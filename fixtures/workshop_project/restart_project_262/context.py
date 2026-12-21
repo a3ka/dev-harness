@@ -13,6 +13,7 @@ CARD = 'contracts/262-dver-perezapuska-proektov.md'
 ZONES = {
     'architect': [CARD, 'fixtures/workshop_project/restart_project_262/'],
     'implementer': ['scripts/orch_restart.sh', 'roles/orchestrator.md', '.omp/agents/orchestrator.md'],
+    'orchestrator': ['registry/ci-steps.tsv', 'registry/ci-zamery.tsv', '.github/workflows/ci.yml'],
 }
 
 
@@ -40,10 +41,19 @@ def main():
                             module.g('show', r['commit'] + ':' + r['path']).splitlines(), 1)
                             if l.startswith('ПЕРЕСЕЧЕНИЕ ') and 'scripts/orch_restart.sh' in l])
                    for r in records]
-        payload = {'tags': tags, 'records': records,
-                   'sourceCommit': 'f4a59a861e8f0d40666475d27531f053fc967cae'}
+        candidate = '579e9d78c1731eafaac649b711c361c32e4bdbcb'
+        sources = ('scripts/orch_restart.sh', 'scripts/next_id.sh',
+                   'scripts/project_workflow.sh', 'scripts/connect_project.sh')
+        payload = {'version': 2, 'tags': tags, 'records': records,
+                   'sourceCommit': 'f4a59a861e8f0d40666475d27531f053fc967cae',
+                   'candidateProductionCommit': candidate,
+                   'candidateSources': {p: hashlib.sha256(module.g('show', candidate + ':' + p).encode()).hexdigest()
+                                        for p in sources}}
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
     payload = json.loads(path.read_text())
+    assert payload['version'] == 2, 'CONTEXT_VERSION'
+    assert all(hashlib.sha256(module.g('show', payload['candidateProductionCommit'] + ':' + p).encode()).hexdigest() == sha
+               for p, sha in payload['candidateSources'].items()), 'CANDIDATE_SOURCE_CHANGED'
     expected, old_rows = module.census(payload['tags'])
     rows = [r.replace('только 235; остальное неизменно',
                      'только 262; старые нормы и станционные исходы неизменны') for r in old_rows]
