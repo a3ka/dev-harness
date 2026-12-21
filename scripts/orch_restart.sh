@@ -21,6 +21,35 @@
 # прежний вызов. Выбор репозитория НЕ трогает швы сессии/маркера/следа
 # (ORCH_SESS_DIR/ORCH_SESS_GLOB, ORCH_RESTART_MARKER, ORCH_SESSION_START).
 #
+# ПРОЕКТНЫЙ HANDOFF (контракт 262 v2, инв. И7–И9). Только при непустом
+# ORCH_REPO_ROOT, каноническом REPO_ROOT, ОТЛИЧНОМ от канонического ROOT
+# установки, и объявленном harness.project.json:
+#   * путь HANDOFF — результат установленной project_paths_resolve (импорт из
+#     установленной scripts/next_id.sh, как в make_task.sh); собственный разбор
+#     профиля запрещён;
+#   * ветка состояния — ЯВНАЯ ORCH_STATE_BRANCH (существующая локальная main
+#     либо wip/NNN/автор): настоящий git check-ref-format, чтения — по полному
+#     refs/heads/<значение>; remote-ref/SHA/rev-expression объявление не
+#     заменяют;
+#   * обе проверки коммита HANDOFF (автор, дата) читают этот ref по ОДНОМУ
+#     pathspec; наличие — regular blob (mode 100644/100755) на том же ref.
+#   * путь HANDOFF — БУКВАЛЬНЫЙ: три ПРОФИЛЬНЫХ чтения по нему (ls-tree и оба
+#     log) изолированы от глобальных pathspec-настроек окружения вызывающего
+#     (GIT_GLOB_PATHSPECS, GIT_ICASE_PATHSPECS, GIT_NOGLOB_PATHSPECS,
+#     GIT_LITERAL_PATHSPECS) — они несовместимы с --literal-pathspecs
+#     (git: «fatal: global 'literal' pathspec setting is incompatible with
+#     all other global pathspec settings», rc 128), и без изоляции отказ git
+#     выдавался за «нет HANDOFF.md» (находка Adv262b, К-09). Настройки
+#     снимаются ТОЛЬКО для этих трёх чтений; остальные git-вызовы видят
+#     окружение вызывающего как есть.
+# Станция (unset/empty ORCH_REPO_ROOT либо корень = установки) и корневой
+# проект без профиля — прежняя раскладка побайтно (инв. И4, И10): там Git
+# читается РОВНО как в историческом BASE — имя HANDOFF.md фиксировано,
+# pathspec-магии нет, --literal-pathspecs и снятия GIT_*_PATHSPECS НЕТ.
+# Поэтому отказ Git на конфликтных сочетаниях переменных остаётся прежним
+# отказом станции (rc 2 «NOT_IMPLEMENTED: нет HANDOFF.md», маркер не ставится),
+# а не обходится (находка Adv262c, К-09).
+#
 # Гейт (контракт 072 + расширения 080, 088, 262):
 #   (0) identity — env `GIT_AUTHOR_NAME`/`GIT_COMMITTER_NAME`, `--as <имя>`,
 #       за неимением обоих — именованный отказ rc 1 «identity двери
@@ -42,6 +71,9 @@
 #                                                            → «HANDOFF.md изменён не этой сессией»
 #       (в2) committer-дата этого коммита > стартового следа сессии
 #                                                            → «HANDOFF.md изменён до стартового следа сессии»
+#       Путь и ref этих двух проверок — ПРОЕКТНЫЙ HANDOFF (262 v2): путь из
+#       project_paths_resolve, ref — refs/heads/<ORCH_STATE_BRANCH>; в станции
+#       и корневом проекте без профиля — корневой HANDOFF.md на HEAD.
 #   (г) check_no_leak.sh --check rc 0                      → «детектор …»
 #   (д) нет мусорных worktree ПОСЛЕ делегирования GC       → «мусорный worktree: <путь>»
 #
@@ -120,6 +152,38 @@ if [ -n "${ORCH_REPO_ROOT:-}" ]; then
 fi
 
 g() { git -C "$REPO_ROOT" "$@"; }
+
+# Чтение по БУКВАЛЬНОМУ пути HANDOFF — изоляция от pathspec-окружения
+# вызывающего (находка Adv262b, К-09; повтор исправления 246). Четыре
+# переменные (GIT_GLOB_PATHSPECS, GIT_ICASE_PATHSPECS, GIT_NOGLOB_PATHSPECS,
+# GIT_LITERAL_PATHSPECS) задают pathspec-режим Git ГЛОБАЛЬНО, и вместе с
+# --literal-pathspecs они несовместимы: git отвечает «fatal: global 'literal'
+# pathspec setting is incompatible with all other global pathspec settings»
+# (rc 128). Прежняя правка прятала этот отказ под 2>/dev/null — и дверь
+# отвечала «нет HANDOFF.md» (ложный rc 2) в профильном режиме.
+#
+# ИЗОЛЯЦИЯ — ТОЛЬКО ПРОФИЛЬНАЯ (находка Adv262c, К-09; повтор исправления
+# 246): три чтения ПРОЕКТНОГО HANDOFF (ls-tree и оба log) идут через
+# g_literal. Станционные чтения (unset/empty ORCH_REPO_ROOT, корень =
+# установка, корневой проект без профиля) — обычный вызов Git: окружение
+# вызывающего как есть, БЕЗ --literal-pathspecs и БЕЗ снятия переменных.
+# Иначе конфликтные сочетания GIT_*_PATHSPECS (напр. GIT_ICASE_PATHSPECS=1
+# вместе с GIT_LITERAL_PATHSPECS=1) обходили бы прежний отказ Git и давали
+# маркер там, где BASE отказывал (инв. И4, И10: побайтно как BASE, включая
+# отказные исходы).
+g_literal() { ( unset GIT_GLOB_PATHSPECS GIT_ICASE_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_LITERAL_PATHSPECS; g --literal-pathspecs "$@" ); }
+
+# Маршрут чтений HANDOFF: профиль — буквальный путь и изолированное от
+# pathspec-окружения чтение; станция — обычный Git (окружение вызывающего
+# как есть, отказ Git виден как отказ). Флаг HANDOFF_PROFILE ставится при
+# выборе проектной ноги (ниже); здесь он всегда инициализирован.
+g_handoff() {
+  if [ "$HANDOFF_PROFILE" -eq 1 ]; then
+    g_literal "$@"
+  else
+    g "$@"
+  fi
+}
 
 # Подключение общей библиотеки сессии (контракт 080, инв. 13): источник
 # `current_session_dir` / `live_subagents_in`. Bootstrap-защита — прецедент
@@ -324,8 +388,85 @@ g rev-parse --verify HEAD >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: в %s нет ни одного коммита\n' "$REPO_ROOT" >&2; exit 2; }
 g rev-parse --verify origin/main >/dev/null 2>&1 \
   || { printf 'NOT_IMPLEMENTED: нет origin/main\n' >&2; exit 2; }
-[ -f "$REPO_ROOT/HANDOFF.md" ] \
-  || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
+
+# ── Путь и ref HANDOFF (контракт 262 v2, инв. И7–И9) ───────────────────────
+# Проектная нога — ТОЛЬКО при непустом ORCH_REPO_ROOT, каноническом
+# REPO_ROOT, ОТЛИЧНОМ от канонического ROOT установки, и объявленном
+# harness.project.json (инв. И7). Станция (unset/empty ORCH_REPO_ROOT либо
+# корень = установка) и корневой проект без профиля — прежняя раскладка
+# побайтно (инв. И4, И10): корневой HANDOFF.md, ref — HEAD.
+#
+# Резолвер — установленный scripts/next_id.sh (импорт как в make_task.sh);
+# собственный разбор профиля запрещён (инв. И7). Вызов — РОВНО ОДИН, с
+# каноническим REPO_ROOT, здесь — в санитизации, после identity/HEAD/
+# origin/main и ДО ног живых субагентов, HEAD/porcelain и HANDOFF.
+HANDOFF_PATH="HANDOFF.md"
+HANDOFF_REF="HEAD"
+# 1 — проектная нога (буквальный путь, изолированные чтения), 0 — станция
+# (Git читается ровно как в BASE: без --literal-pathspecs и без снятия
+# GIT_*_PATHSPECS — инв. И4, И10; находка Adv262c).
+HANDOFF_PROFILE=0
+if [ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] \
+   && [ -f "$REPO_ROOT/harness.project.json" ]; then
+  HANDOFF_PROFILE=1
+  [ -f "$ROOT/scripts/next_id.sh" ] \
+    || { printf 'NOT_IMPLEMENTED: project_paths_resolve: нет %s\n' "$ROOT/scripts/next_id.sh" >&2; exit 2; }
+  # Библиотечный вход next_id.sh (как в make_task.sh): переменная читается
+  # ПОДКЛЮЧАЕМЫМ файлом, поэтому она экспортирована.
+  export NEXT_ID_LIB=1
+  # shellcheck disable=SC1091
+  . "$ROOT/scripts/next_id.sh"
+  _paths="$(project_paths_resolve "$REPO_ROOT" 2>/dev/null)" \
+    || { printf 'NOT_IMPLEMENTED: project_paths_resolve: %s/harness.project.json\n' "$REPO_ROOT" >&2; exit 2; }
+  _handoff="$(printf '%s' "$_paths" | jq -er '.handoff | select(type == "string" and length > 0)')" \
+    || { printf 'NOT_IMPLEMENTED: project_paths_resolve: handoff\n' >&2; exit 2; }
+  # pathspec — repo-relative: снятие КАНОНИЧЕСКОГО REPO_ROOT (инв. И7).
+  HANDOFF_PATH="${_handoff#"$REPO_ROOT"/}"
+  # Ветка состояния — ЯВНОЕ объявление caller (инв. И8): пустое/отсутствующее
+  # объявление — честный rc 2, без поиска чужой ветки по имени файла.
+  HANDOFF_REF="${ORCH_STATE_BRANCH:-}"
+  [ -n "$HANDOFF_REF" ] \
+    || { printf 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: не объявлена ветка состояния\n' >&2; exit 2; }
+  HANDOFF_REF="refs/heads/$HANDOFF_REF"
+  if ! g check-ref-format "$HANDOFF_REF" >/dev/null 2>&1 \
+     || ! g rev-parse --verify "$HANDOFF_REF^{commit}" >/dev/null 2>&1; then
+    printf 'NOT_IMPLEMENTED: ORCH_STATE_BRANCH: нет %s\n' "$HANDOFF_REF" >&2
+    exit 2
+  fi
+  # Наличие — regular blob на ОБЪЯВЛЕННОМ ref (инв. И9): mode 100644/100755,
+  # не symlink (120000) и не tree; тип и mode судит Git, не самописный разбор.
+  # Файл в FS или на main при отсутствии blob на этом ref — не наличие.
+  #
+  # Путь HANDOFF — БУКВАЛЬНЫЙ (находка Adv262a): `--` НЕ отключает
+  # pathspec-магию Git, а путь из project_paths_resolve — законное имя
+  # каталога/файла и может содержать `:(top)`, `:(glob)`, `:!x`, `:^x`, `*`,
+  # `?`, `[ab]`, `:`. Без литерального режима Git истолковал бы их как
+  # pathspec (магия/glob), а не как имя: ls-tree/log увидели бы чужой файл
+  # или пусто. `--literal-pathspecs` выключает и магию, и glob — путь
+  # трактуется ровно как имя. cat-file ниже берёт путь как путь дерева
+  # (`<ref>:<path>`) — там магии нет.
+  #
+  # Чтение изолировано от pathspec-окружения вызывающего (находка Adv262b,
+  # К-09): g_literal снимает глобальные настройки pathspec ТОЛЬКО для этого
+  # ПРОФИЛЬНОГО чтения (и двух log ниже) — путь виден буквально при любом их
+  # сочетании. Станция этого чтения не имеет вовсе (инв. И4, И10).
+  _mode="$(g_literal ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)"; _mode_rc=$?
+  if [ "$_mode_rc" -ne 0 ]; then
+    # Git ОТКАЗАЛ (rc≠0) — это НЕ «нет regular blob»: отказ Git и отсутствие
+    # файла — разные причины, и выдавать первое за второе нельзя (прежняя
+    # правка ровно этим и прикрывала конфликт pathspec, rc 128).
+    printf 'NOT_IMPLEMENTED: handoff: git не прочитал %s:%s (rc %s)\n' "$HANDOFF_REF" "$HANDOFF_PATH" "$_mode_rc" >&2
+    exit 2
+  fi
+  if [ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" != blob ] \
+     || { [ "$_mode" != '100644 blob' ] && [ "$_mode" != '100755 blob' ]; }; then
+    printf 'NOT_IMPLEMENTED: handoff: нет %s:%s\n' "$HANDOFF_REF" "$HANDOFF_PATH" >&2
+    exit 2
+  fi
+else
+  [ -f "$REPO_ROOT/HANDOFF.md" ] \
+    || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
+fi
 
 # ВСЕ git-вызовы — с -C; GIT_CONFIG снят; sanity-gate выше.
 
@@ -387,7 +528,19 @@ o="$(g rev-parse origin/main 2>/dev/null)" \
   || { printf 'ОТКАЗ: porcelain непуст\n' >&2; exit 1; }
 
 # ── (в) HANDOFF.md изменён коммитом ЭТОЙ сессии ─────────────────────────────
-la="$(g log -1 --format=%an -- HANDOFF.md 2>/dev/null)" \
+# Путь HANDOFF — буквальный и здесь (находка Adv262a): иначе pathspec-магия
+# Git отдала бы чужой файл (последний коммит по ДРУГОМУ пути) — и/или пусто.
+# Чтение идёт через маршрут g_handoff: в ПРОФИЛЕ — изолированно от
+# pathspec-окружения вызывающего (находка Adv262b, К-09: g_literal снимает
+# глобальные настройки pathspec ТОЛЬКО для этого чтения); в СТАНЦИИ — обычный
+# Git, ровно как в BASE: имя HANDOFF.md фиксировано, pathspec-магии нет,
+# --literal-pathspecs и снятия GIT_*_PATHSPECS НЕТ, поэтому отказ Git на
+# конфликтных сочетаниях переменных остаётся прежним отказом станции
+# (находка Adv262c, К-09; инв. И4, И10).
+# Отказ git (rc≠0) и отсутствие коммита по пути (пустой вывод, rc 0) — разные
+# причины: первое даёт rc 2 ниже, второе — rc 1 по автору. Текст отказа —
+# прежний, побайтно (И4: станционный результат не меняется).
+la="$(g_handoff log -1 --format=%an "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 me="$IDENTITY"
 # (в1) identity — author последнего коммита HANDOFF.md == self-identity
@@ -418,7 +571,7 @@ done < "$TRACE" 2>/dev/null \
   || { printf 'NOT_IMPLEMENTED: стартовый след не ровно одна строка\n' >&2; exit 2; }
 t_ep="$(date -d "$t_line" +%s 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: стартовый след нечитаем\n' >&2; exit 2; }
-c_ep="$(g log -1 --format=%ct -- HANDOFF.md 2>/dev/null)" \
+c_ep="$(g_handoff log -1 --format=%ct "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 # (в2) committer-дата > стартового следа
 [ "$c_ep" -gt "$t_ep" ] \

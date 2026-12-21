@@ -225,6 +225,7 @@ class World:
         self.before_install = self.fingerprint(self.install)
         self.before_project = self.fingerprint(self.project)
         handoff_v2.before(self)
+        self.env.update(getattr(self, 'external_env', {}))
 
     def git(self, repo, *args, author='architect', when='2020-01-01T00:00:00+00:00'):
         env = self.env | {'GIT_AUTHOR_DATE': when, 'GIT_COMMITTER_DATE': when}
@@ -404,8 +405,9 @@ def stabs():
         control = cell(model(source), target)
         attack = cell(mutant, target)
         honest = cell(mutant, neighbor)
-        caught = control['ok'] and not attack['ok'] and honest['ok']
-        print('STAB', name, 'NAMED_RED', not attack['ok'], 'CONTROL', control['ok'],
+        named_red = handoff_v2.named_red(name, attack)
+        caught = control['ok'] and named_red and honest['ok']
+        print('STAB', name, 'NAMED_RED', named_red, 'CONTROL', control['ok'],
               'HONEST_NEIGHBOR', honest['ok'], json.dumps(attack, ensure_ascii=False))
         failures += not caught
     print('STABS', len(LINKS), 'ZHIVYH', failures)

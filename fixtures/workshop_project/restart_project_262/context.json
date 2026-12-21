@@ -1,5 +1,9 @@
 {
   "version": 2,
+  "catalog": {
+    "cells": 148,
+    "stabs": 49
+  },
   "tags": [
     "frozen/contracts/001/1",
     "frozen/contracts/002/1",

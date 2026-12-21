@@ -27,13 +27,17 @@ def main():
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     probes = [
+        ('station-base', ['python3', '-B', '-c',
+                         "import sys; sys.path.insert(0, 'fixtures/workshop_project/restart_project_262'); "
+                         "import probe; sys.exit(probe.suite(probe.original(), "
+                         "[n for n in probe.CELLS if n.startswith(('station-env-', 'station-explicit-env-'))]))"], 0),
         ('model', ['bash', B, '--model'], 0),
         ('stabs', ['bash', B, '--stabs'], 0),
         ('repo-before', ['bash', B, '--repo', '.'], 1),
         ('catalog', ['bash', B, '--catalog'], 0),
         ('syntax', ['bash', B, '--sintaksis'], 0),
         ('context', ['bash', 'fixtures/workshop_project/restart_project_262/check_context.sh'], 0),
-        ('compat-model', ['bash', B, '--model', '--compat'], 0),
+        ('compat-repo', ['bash', B, '--repo', '.', '--compat'], 0),
     ]
     forms = [
         ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CARD], 0),
@@ -55,7 +59,7 @@ def main():
     object_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     failed = False
     for name, command, expected in commands:
-        if name in ('model', 'stabs', 'repo-before', 'compat-model', 'sdacha', 'pre-critic') and os.getloadavg()[0] >= 24:
+        if name in ('model', 'stabs', 'repo-before', 'compat-repo', 'sdacha', 'pre-critic') and os.getloadavg()[0] >= 24:
             print('NOT_IMPLEMENTED: load1 >= 24; тяжёлая проверка не запущена', flush=True)
             return 2
         command_env = env | {'HARNESS_PROJECT_LAYER_ROOT': '/nonexistent'} if name == 'model' else env
@@ -63,7 +67,7 @@ def main():
         p = subprocess.run(command, cwd=ROOT, env=command_env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
-        record.update(version=2, revision='critic-fix-1', object=object_sha,
+        record.update(version=2, revision='adversary-station-env-fix-3', object=object_sha,
                       subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest(),
                       contract_sha256=hashlib.sha256((ROOT / CARD).read_bytes()).hexdigest(),
                       fixtures_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
