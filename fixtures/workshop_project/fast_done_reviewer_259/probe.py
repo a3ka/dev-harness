@@ -10,6 +10,7 @@ import sys
 import atexit
 from contextlib import ExitStack
 import trusted
+import f1f2
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
@@ -58,6 +59,15 @@ def evaluate(cell, repo=None, mutation=''):
             return evaluate(cell, repo=installation)
     if cell == 'full-path-unchanged':
         return full_guard(repo)
+    if cell.split('/')[1] in f1f2.CASES:
+        # Production retains its real manifest. Only the explicit model/stab
+        # route adds the reference corrections in a separate installation.
+        key = ('adv259', repo or ROOT, repo is None, mutation)
+        if key not in INSTALLATIONS:
+            INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(
+                f1f2.installation(repo or ROOT, reference=repo is None, mutation=mutation))
+        with world.world(cell.split('/')[1]) as w:
+            return evaluate_world(cell, w, INSTALLATIONS[key], '')
     if repo is not None and cell.split('/')[1].startswith('lane-'):
         variant = 'unreadable' if cell.endswith('/lane-unreadable-trust') else 'normal'
         key = (repo, variant)
@@ -124,7 +134,8 @@ def evaluate_world(cell, w, repo, mutation):
         failures.append('TAG_BEFORE_DENIAL')
     elif world.prior.git(root, 'show-ref') != refs:
         failures.append('REFS_CHANGED')
-    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace')}
+    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace'),
+                                            'presentation': w.get('presentation')}
 
 
 def syntax():
@@ -183,7 +194,10 @@ def main():
         return run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
         print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS),
-                          'honest_neighbors': NEIGHBORS}, ensure_ascii=False, indent=2))
+                          'honest_neighbors': NEIGHBORS,
+                          'adv259_reference_object': f1f2.REFERENCE_OBJECT,
+                          'adv259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')
+                                                         for name in f1f2.PRODUCTION_RED)}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
         return int(not CELLS or not LINKS)
     if args.sintaksis:
@@ -207,6 +221,8 @@ def main():
             if not controls[neighbor]:
                 ok, why = False, why + ',HONEST_NEIGHBOR'
         controls[cell] = ok
+        if result.get('presentation'):
+            print('PRESENTATION', cell, json.dumps(result['presentation'], sort_keys=True), flush=True)
         print('CELL', cell, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'], flush=True)
         if not ok:
             print(result['stdout'] + result['stderr'])

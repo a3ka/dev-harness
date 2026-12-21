@@ -13,6 +13,7 @@ import time
 from cases import CELLS, BEFORE_CELLS
 from stabs import LINKS
 from adapter import select_shard, worker_shards, temporary_directory, waited_run
+import f1f2
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -174,9 +175,59 @@ def save(rows):
                                              + '\n' for r in rows))
 
 
+def check_adv259(after=False):
+    """Five sequential acceptance doors; preserve the earlier evidence files."""
+    new_cells = {f'{door}/{name}' for door in ('shell', 'lib') for name in f1f2.CASES}
+    expected_red = set() if after else {f'{door}/{name}' for door in ('shell', 'lib')
+                                      for name in f1f2.PRODUCTION_RED}
+    old_cells = set(CELLS) - new_cells
+    expected_stabs = set(LINKS)
+    if len(old_cells) != 351 or len(expected_stabs - set(f1f2.LINKS)) != 44:
+        raise ValueError('ADV259_BASELINE_CATALOG')
+    commands = [(mode, ['bash', RUNNER, '--' + mode], 0)
+                for mode in ('model', 'stabs', 'catalog', 'sintaksis')]
+    commands.append(('repo', ['bash', RUNNER, '--repo', '.'], 0 if after else 1))
+    failures, rows = [], []
+    for mode, command, expected in commands:
+        row, _, _ = run_door('adv259-' + mode, command, expected)
+        rows.append(row)
+        if row['rc'] != expected:
+            failures.append(mode + ':rc')
+        output = row['stdout']
+        if mode in ('model', 'repo'):
+            good, red = cell_sets(output)
+            wanted_red = expected_red if mode == 'repo' else set()
+            counts = Counter(line.split()[1] for line in output.splitlines() if line.startswith('CELL '))
+            if (good != set(CELLS) - wanted_red or red != wanted_red
+                    or counts != Counter({cell: 1 for cell in CELLS})):
+                failures.append(mode + ':cells')
+        elif mode == 'stabs':
+            caught = Counter(line.split()[1] for line in output.splitlines()
+                             if line.startswith('STAB ')
+                             and 'NAMED_RED True HONEST_NEIGHBOR True CONTROL True' in line)
+            if caught != Counter({name: 1 for name in expected_stabs}) or 'ZHIVYH 0' not in output.splitlines():
+                failures.append('stabs:named')
+        elif mode == 'catalog':
+            catalog, _ = json.JSONDecoder().raw_decode(output)
+            if set(catalog['cells']) != set(CELLS) or set(catalog['stabs']) != expected_stabs:
+                failures.append('catalog:sets')
+        # Raw evidence, including the actual CLI rc and red lines, not a
+        # verdict derived by rereading anything from the candidate's disk.
+        (HERE / 'evidence-v2-f1f2.txt').write_text(''.join(
+            '$ ' + ' '.join(r['command']) + '\n' + r['stdout'] + r['stderr']
+            + '\nRC=' + str(r['rc']) + ' EXPECTED=' + str(r['expected']) + '\n' for r in rows))
+        print('CHECK', mode, 'RAW_RC', row['rc'], 'EXPECTED', expected, flush=True)
+    print('ADV259_COUNTS', 'CELLS', len(CELLS), 'STABS', len(LINKS),
+          'OLD_CELLS', len(old_cells), 'NEW_CELLS', len(new_cells))
+    print('ADV259_PRODUCTION_RED', json.dumps(sorted(expected_red)))
+    print('ADV259_FAILURES', failures)
+    return int(bool(failures))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--b4', action='store_true')
+    parser.add_argument('--adv259', action='store_true', help='Sequential F1/F2 acceptance with raw evidence')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--before-implementation', action='store_true')
     group.add_argument('--after-implementation', action='store_true')
@@ -187,14 +238,18 @@ def main():
     parser.add_argument('--door', nargs='+')
     args = parser.parse_args()
     before = args.before_implementation or (args.b4 and not args.after_implementation)
+    if args.adv259:
+        return check_adv259(args.after_implementation)
     if args.partitions:
         return check_partitions()
     if args.partition_regression:
         return partition_regression()
     if args.counts:
         check_partitions()
-        count = sum(len(literal(file, 'CASES')) for file in ('cases.py', 'v2.py', 'carrier_v2.py')) * 2 + 1
-        stabs = sum(len(literal(file, 'LINKS')) for file in ('stabs.py', 'v2.py', 'carrier_v2.py'))
+        count = sum(len(literal(file, 'CASES')) for file in
+                    ('cases.py', 'v2.py', 'carrier_v2.py', 'review_paths.py', 'f1f2.py')) * 2 + 1
+        stabs = sum(len(literal(file, 'LINKS')) for file in
+                    ('stabs.py', 'v2.py', 'carrier_v2.py', 'review_paths.py')) + 2 * len(literal('f1f2.py', 'CASES'))
         rows = json.loads((HERE / 'evidence.json').read_text())
         latest = {r['name'].removeprefix('fix6:'): r for r in rows}
         measured = [latest[f'model-{i}'] for i in range(1, SHARDS['model'] + 1)]

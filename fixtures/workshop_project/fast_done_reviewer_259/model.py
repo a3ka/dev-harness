@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""259 переиспользует неизменённые ноги эталона 258, заменена только ревью-нога."""
+"""259 reuses 258; Adv259 F1/F2 reference installations are selected in probe.evaluate."""
 import os
 from pathlib import Path
 import sys

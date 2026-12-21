@@ -85,6 +85,8 @@ CASES = {
 }
 from v2 import CASES as V2_CASES, BEFORE_RED as V2_BEFORE_RED
 CASES.update(V2_CASES)
+from f1f2 import CASES as F1F2_CASES, NEIGHBORS as F1F2_NEIGHBORS
+CASES.update(F1F2_CASES)
 # Честные соседи обеих публичных дверей: то же поле, без второй строки.
 OBJECT_NEIGHBORS = {
     'duplicate-object': 'empty-reviews',
@@ -103,3 +105,5 @@ CELLS['full-path-unchanged'] = (0, '')
 BEFORE_CELLS = {door + '/' + name for door in ('shell', 'lib') for name in BEFORE_RED}
 NEIGHBORS = {door + '/' + name: door + '/' + neighbor
              for door in ('shell', 'lib') for name, neighbor in OBJECT_NEIGHBORS.items()}
+NEIGHBORS.update({door + '/' + name: door + '/' + neighbor
+                  for door in ('shell', 'lib') for name, neighbor in F1F2_NEIGHBORS.items()})
