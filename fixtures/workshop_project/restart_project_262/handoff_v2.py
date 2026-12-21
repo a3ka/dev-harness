@@ -44,6 +44,10 @@ CELLS = [
     'profile-env-noglob', 'profile-env-icase-missing',
     'station-env-glob', 'station-env-icase', 'station-env-literal',
     'station-env-noglob', 'station-env-icase-missing',
+    'station-env-icase-literal', 'station-env-glob-noglob', 'station-env-all',
+    'station-env-literal-noglob',
+    'station-explicit-env-icase-literal', 'station-explicit-env-glob-noglob',
+    'station-explicit-env-all', 'station-explicit-env-literal-noglob',
 ]
 LINKS = {
     'root-handoff': ('profile-main', 'project-green'),
@@ -76,6 +80,9 @@ LINKS = {
     'literal-env-unisolated': ('profile-env-glob', 'profile-env-literal'),
     'literal-env-glob-only': ('profile-env-icase', 'profile-env-glob'),
     'literal-env-tree-only': ('station-env-icase', 'station-env-literal'),
+    'station-env-isolate-all': ('station-env-icase-literal', 'station-env-literal-noglob'),
+    'station-env-isolate-pair': ('station-env-icase-literal', 'station-env-glob-noglob'),
+    'station-env-profile-unisolated': ('profile-env-glob', 'station-env-icase-literal'),
 }
 
 # Test-only overlay on the old real door. No production file is written.
@@ -177,7 +184,7 @@ def unisolated_overlay(text, replace, mutation=None):
 
 
 def overlay(text, replace, mutation=None):
-    env_mutation = mutation is not None and mutation.startswith('literal-env-')
+    env_mutation = mutation is not None and mutation.startswith(('literal-env-', 'station-env-'))
     text = unisolated_overlay(text, replace, None if env_mutation else mutation)
     if mutation == 'literal-env-unisolated':
         return text
@@ -189,6 +196,15 @@ def overlay(text, replace, mutation=None):
     if mutation == 'literal-env-tree-only':
         helper = 'if [ "$1" = ls-tree ]; then ' + helper + '; else g --literal-pathspecs "$@"; fi'
     text = text.replace('g --literal-pathspecs ', 'g_literal ')
+    if mutation == 'station-env-profile-unisolated':
+        helper = 'g --literal-pathspecs "$@"'
+    if mutation not in ('literal-env-tree-only', 'station-env-isolate-all'):
+        # Station history retains BASE's Git environment, including refusals.
+        station = 'g "$@"'
+        if mutation == 'station-env-isolate-pair':
+            station = '( unset GIT_ICASE_PATHSPECS GIT_LITERAL_PATHSPECS; g "$@" )'
+        route = 'g_handoff() { if ' + PROFILE_GATE + '; then g_literal "$@"; else ' + station + '; fi; }\n'
+        text = route + text.replace('g_literal log ', 'g_handoff log ')
     return 'g_literal() { ' + helper + '; }\n' + text
 
 
@@ -245,17 +261,32 @@ def setup_literal(world, name):
 
 # Applied only after fixture Git operations and snapshots; clean_env stays strict.
 ENV_CASES = {
-    'profile-env-glob': ('profile-main', 'GIT_GLOB_PATHSPECS'),
-    'profile-env-icase': ('profile-main', 'GIT_ICASE_PATHSPECS'),
-    'profile-env-literal': ('profile-main', 'GIT_LITERAL_PATHSPECS'),
-    'profile-env-noglob': ('profile-main', 'GIT_NOGLOB_PATHSPECS'),
-    'profile-env-icase-missing': ('profile-main', 'GIT_ICASE_PATHSPECS'),
-    'station-env-glob': ('station-unset', 'GIT_GLOB_PATHSPECS'),
-    'station-env-icase': ('station-unset', 'GIT_ICASE_PATHSPECS'),
-    'station-env-literal': ('station-unset', 'GIT_LITERAL_PATHSPECS'),
-    'station-env-noglob': ('station-unset', 'GIT_NOGLOB_PATHSPECS'),
-    'station-env-icase-missing': ('station-no-handoff', 'GIT_ICASE_PATHSPECS'),
+    'profile-env-glob': ('profile-main', ('GIT_GLOB_PATHSPECS',)),
+    'profile-env-icase': ('profile-main', ('GIT_ICASE_PATHSPECS',)),
+    'profile-env-literal': ('profile-main', ('GIT_LITERAL_PATHSPECS',)),
+    'profile-env-noglob': ('profile-main', ('GIT_NOGLOB_PATHSPECS',)),
+    'profile-env-icase-missing': ('profile-main', ('GIT_ICASE_PATHSPECS',)),
+    'station-env-glob': ('station-unset', ('GIT_GLOB_PATHSPECS',)),
+    'station-env-icase': ('station-unset', ('GIT_ICASE_PATHSPECS',)),
+    'station-env-literal': ('station-unset', ('GIT_LITERAL_PATHSPECS',)),
+    'station-env-noglob': ('station-unset', ('GIT_NOGLOB_PATHSPECS',)),
+    'station-env-icase-missing': ('station-no-handoff', ('GIT_ICASE_PATHSPECS',)),
+    'station-env-icase-literal': ('station-unset', ('GIT_ICASE_PATHSPECS', 'GIT_LITERAL_PATHSPECS')),
+    'station-env-glob-noglob': ('station-unset', ('GIT_GLOB_PATHSPECS', 'GIT_NOGLOB_PATHSPECS')),
+    'station-env-all': ('station-unset', ('GIT_GLOB_PATHSPECS', 'GIT_ICASE_PATHSPECS',
+                                          'GIT_NOGLOB_PATHSPECS', 'GIT_LITERAL_PATHSPECS')),
+    'station-env-literal-noglob': ('station-unset', ('GIT_LITERAL_PATHSPECS', 'GIT_NOGLOB_PATHSPECS')),
+    'station-explicit-env-icase-literal': ('station-explicit-profile', ('GIT_ICASE_PATHSPECS', 'GIT_LITERAL_PATHSPECS')),
+    'station-explicit-env-glob-noglob': ('station-explicit-profile', ('GIT_GLOB_PATHSPECS', 'GIT_NOGLOB_PATHSPECS')),
+    'station-explicit-env-all': ('station-explicit-profile', ('GIT_GLOB_PATHSPECS', 'GIT_ICASE_PATHSPECS',
+                                                             'GIT_NOGLOB_PATHSPECS', 'GIT_LITERAL_PATHSPECS')),
+    'station-explicit-env-literal-noglob': ('station-explicit-profile', ('GIT_LITERAL_PATHSPECS', 'GIT_NOGLOB_PATHSPECS')),
 }
+STATION_ENV_DENIALS = (
+    'station-env-icase-literal', 'station-env-glob-noglob', 'station-env-all',
+    'station-explicit-env-icase-literal', 'station-explicit-env-glob-noglob',
+    'station-explicit-env-all',
+)
 
 
 def named_red(name, result):
@@ -267,6 +298,9 @@ def named_red(name, result):
         'literal-env-unisolated': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'),
         'literal-env-glob-only': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'),
         'literal-env-tree-only': (2, '', 'NOT_IMPLEMENTED: нет HANDOFF.md\n'),
+        'station-env-isolate-all': (0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''),
+        'station-env-isolate-pair': (0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''),
+        'station-env-profile-unisolated': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'),
     }
     return not result['ok'] and (name not in expected or
         (result['rc'], result['stdout'], result['stderr']) == expected[name])
@@ -276,13 +310,13 @@ def setup(world, name):
     if name not in CELLS:
         return False
     if name in ENV_CASES:
-        base, setting = ENV_CASES[name]
+        base, settings = ENV_CASES[name]
         world.change(base)
         if name == 'profile-env-icase-missing':
             (world.project / '.harness/HANDOFF.md').unlink()
             world.commit(world.project)
             world.git(world.project, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
-        world.external_env = {setting: '1'}
+        world.external_env = {setting: '1' for setting in settings}
         return True
     if name.startswith('profile-literal-'):
         setup_literal(world, name)
@@ -407,7 +441,7 @@ def expected(world):
     if name in ENV_CASES:
         if name == 'profile-env-icase-missing':
             return 2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:.harness/HANDOFF.md\n'
-        if name == 'station-env-icase-missing':
+        if name == 'station-env-icase-missing' or name in STATION_ENV_DENIALS:
             return 2, '', 'NOT_IMPLEMENTED: нет HANDOFF.md\n'
         return 0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''
     if name.startswith('profile-literal-'):
@@ -459,6 +493,11 @@ def before(world):
 
 
 def after(world, errors):
+    if world.name in STATION_ENV_DENIALS:
+        if world.fingerprint(world.install) != world.before_install:
+            errors.append('INSTALL_CHANGED')
+        if world.calls.exists():
+            errors.append('DELEGATION_ON_DENIAL')
     expected_calls = (str(world.project).encode() + b'\0') if getattr(world, 'profile_mode', False) else b''
     actual_calls = world.resolver_calls.read_bytes() if world.resolver_calls.exists() else b''
     if actual_calls != expected_calls:

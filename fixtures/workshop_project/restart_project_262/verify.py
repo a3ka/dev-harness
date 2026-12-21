@@ -27,6 +27,10 @@ def main():
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
     Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     probes = [
+        ('station-base', ['python3', '-B', '-c',
+                         "import sys; sys.path.insert(0, 'fixtures/workshop_project/restart_project_262'); "
+                         "import probe; sys.exit(probe.suite(probe.original(), "
+                         "[n for n in probe.CELLS if n.startswith(('station-env-', 'station-explicit-env-'))]))"], 0),
         ('model', ['bash', B, '--model'], 0),
         ('stabs', ['bash', B, '--stabs'], 0),
         ('repo-before', ['bash', B, '--repo', '.'], 1),
@@ -63,7 +67,7 @@ def main():
         p = subprocess.run(command, cwd=ROOT, env=command_env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
-        record.update(version=2, revision='adversary-pathspec-env-fix-2', object=object_sha,
+        record.update(version=2, revision='adversary-station-env-fix-3', object=object_sha,
                       subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest(),
                       contract_sha256=hashlib.sha256((ROOT / CARD).read_bytes()).hexdigest(),
                       fixtures_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
