@@ -47,11 +47,16 @@ COMPOSE_FORMAT = ('compose-format-no-effects', 'compose-format-missing-api',
 COMPOSE_WRITE = ('compose-format-overlay-is-directory', 'compose-format-overlay-write-failure')
 SECRET_MODES = {'public-secret': 0o644, 'secret-group-readable': 0o640,
                 'secret-other-readable': 0o604}
+# Schema end-anchor regression through prepare, with independently declared outcomes.
+LINE_FIELDS = ('principalId', 'commandId', 'candidateDir', 'composeFile', 'secretFile')
+LINE_CASES = {f'line-{field}-{variant}': (field, variant)
+              for field in LINE_FIELDS
+              for variant in ('lf-tail', 'cr-tail', 'lf-head', 'lf-middle', 'plain')}
 PREPARE = ('prepare', 'equivalent-json', 'repeat-files', 'preserve-command', 'missing-secret',
            *SECRET_MODES, 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
            'role-injection', 'same-login', 'different-database', 'bad-principal', 'bad-command',
            'config-unknown', 'config-newline', 'compose-failure', *COMPOSE_FORMAT,
-           *COMPOSE_WRITE, 'compose-values-valid')
+           *COMPOSE_WRITE, 'compose-values-valid', *LINE_CASES)
 ROLE = ('role-create', 'role-create-encoded', 'role-repeat', 'role-extra-membership', 'role-no-login',
         *(f'role-{flag}' for flag in FLAGS), 'role-admin', 'role-inherit', 'role-no-set',
         'role-connect-failure', 'role-query-failure', 'api-secret-boundary')
@@ -227,6 +232,17 @@ STABS['reject-valid-compose-values'] = (
     "        if len(original) > 2: raise ValueError('extra args')\n"
     "        migration = role['environment']['MIGRATION_DATABASE_URL']",
     'compose-values-valid', 'prepare', 'RC_OR_OUTPUT')
+# Reverting an end assertion to "$" is observable ONLY on the LF-tail input.
+# CR/head/middle controls must not be attached to a mutant that still refuses them.
+_schema = json.loads((HERE / 'renewal.schema.json').read_text())
+for field in LINE_FIELDS:
+    branch = (_schema['$defs']['secret']['properties'][field]
+              if field in ('principalId', 'commandId') else _schema['$defs']['path'])
+    pattern = branch['pattern']
+    assert pattern.endswith(r'(?![\s\S])')
+    STABS['dollar-end-' + field] = (
+        'renewal.schema.json', json.dumps(pattern), json.dumps(pattern[:-10] + '$'),
+        f'line-{field}-lf-tail', f'line-{field}-plain', 'RC_OR_OUTPUT')
 
 
 def identity_secret(w, variant):
@@ -379,6 +395,32 @@ def check_prepare(subject, name, w):
     if name == 'bad-command': w.secret['commandId'] = 'bad\ncommand'
     if name == 'config-unknown': w.config['unknown'] = w.marker
     if name == 'config-newline': w.config['candidateDir'] += '\nextra'
+    if name in LINE_CASES:
+        field, variant = LINE_CASES[name]
+        document = w.secret if field in ('principalId', 'commandId') else w.config
+        value = document[field]
+        if variant == 'lf-tail':
+            value += '\n'
+        elif variant == 'cr-tail':
+            value += '\r'
+        elif variant == 'lf-head':
+            value = '\n' + value
+        elif variant == 'lf-middle':
+            middle = len(value) // 2 if field in ('principalId', 'commandId') else value.rfind('/') + 1
+            value = value[:middle] + '\n' + value[middle:]
+        document[field] = value
+        if variant != 'plain':
+            reason = 'SECRET_FORMAT' if document is w.secret else 'CONFIG_FORMAT'
+            expected = (1, f'RENEWAL: {reason}\n')
+        # Existing newline-named input files make an accepted bad path reach PREPARED,
+        # rather than hiding the validation defect behind an incidental missing file.
+        if field == 'composeFile' and Path(value).is_absolute():
+            w.compose = Path(value)
+            w.compose.write_text(yaml.safe_dump(w.base))
+        elif field == 'secretFile' and Path(value).is_absolute():
+            w.secret_path = Path(value)
+            w.secret_path.write_text(json.dumps(w.secret))
+            w.secret_path.chmod(0o600)
     if name == 'preserve-command':
         w.base['services']['api']['command'] = ['node', '/stand/stand-entry.js']
         w.compose.write_text(yaml.safe_dump(w.base))

@@ -24,6 +24,8 @@ def main():
     p.add_argument('--regressions', action='store_true')
     p.add_argument('--redcells', action='store_true',
                    help='Record the adversary red checkpoint before production repair')
+    p.add_argument('--lf-cells', action='store_true',
+                   help='Record the LF-end-anchor checkpoint before production schema repair')
     p.add_argument('--observe-survey', action='store_true',
                    help='Record related timestamp inputs already rejected by production')
     a = p.parse_args()
@@ -37,7 +39,7 @@ def main():
     def run(label, argv, expected, cwd=ROOT, timeout=4200):
         nonlocal failures
         load = os.getloadavg()[0]
-        while a.redcells and load >= 24:
+        while (a.redcells or a.lf_cells) and load >= 24:
             transcript.append(f'{label}: RESOURCE_WAIT load1={load}\n')
             time.sleep(15)
             load = os.getloadavg()[0]
@@ -125,8 +127,8 @@ def main():
                         failures += not valid
                         transcript.append('BEFORE_NAMED_RED ' + str(valid) + '\n')
         commands = []
-    elif a.redcells:
-        suffix = 'redcells2'
+    elif a.redcells or a.lf_cells:
+        suffix = 'lf-cells' if a.lf_cells else 'redcells2'
         commands = [('model', ['nice', '-n', '10', 'bash', B, '--model'], 0),
                     ('stabs', ['nice', '-n', '10', 'bash', B, '--stabs'], 0),
                     ('catalog', ['nice', '-n', '10', 'bash', B, '--catalog'], 0),
@@ -146,13 +148,19 @@ def main():
                     ('ceilings', ['bash', 'scripts/check_ceilings.sh', str(ROOT)], 0)]
     for label, argv, expected in commands:
         result = run(label, argv, expected)
-        if a.redcells and label == 'production' and result:
+        if (a.redcells or a.lf_cells) and label == 'production' and result:
             from probe import CASES
             rows = [line.split() for line in result.stdout.splitlines() if line.startswith('CELL ')]
-            from probe import COMPOSE_VALUES, COMPOSE_WRITE
-            expected_red = {name: 'RC_OR_OUTPUT,EFFECT_BEFORE_VALIDATION'
-                            for name in COMPOSE_VALUES}
-            expected_red.update({name: 'EFFECT_BEFORE_VALIDATION' for name in COMPOSE_WRITE})
+            if a.lf_cells:
+                from probe import LINE_FIELDS
+                expected_red = {f'line-{field}-lf-tail': 'RC_OR_OUTPUT,EFFECT_BEFORE_VALIDATION'
+                                for field in LINE_FIELDS}
+                expected_red['schema-canon'] = 'SCHEMA_DRIFT'
+            else:
+                from probe import COMPOSE_VALUES, COMPOSE_WRITE
+                expected_red = {name: 'RC_OR_OUTPUT,EFFECT_BEFORE_VALIDATION'
+                                for name in COMPOSE_VALUES}
+                expected_red.update({name: 'EFFECT_BEFORE_VALIDATION' for name in COMPOSE_WRITE})
             actual_red = {row[1]: row[3] for row in rows if row[2] == 'RED'}
             valid = (len(rows) == len(CASES) and {row[1] for row in rows} == set(CASES)
                      and actual_red == expected_red)
