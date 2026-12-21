@@ -1,0 +1,2944 @@
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL shell/lane-active GREEN  SUBJECT_RC 0
+CELL shell/lane-quoted GREEN  SUBJECT_RC 0
+CELL shell/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL shell/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL shell/lane-commented GREEN  SUBJECT_RC 1
+CELL shell/lane-similar-test GREEN  SUBJECT_RC 1
+CELL shell/lane-unused GREEN  SUBJECT_RC 1
+CELL shell/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL shell/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL shell/lane-other-directory GREEN  SUBJECT_RC 1
+CELL shell/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL shell/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL shell/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL shell/lane-card-flags GREEN  SUBJECT_RC 0
+CELL shell/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL shell/lane-empty-title GREEN  SUBJECT_RC 1
+CELL shell/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL shell/lane-late-override GREEN  SUBJECT_RC 1
+CELL shell/lane-reassign GREEN  SUBJECT_RC 1
+CELL shell/lane-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-augmented GREEN  SUBJECT_RC 1
+CELL shell/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL shell/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL shell/lane-readonly GREEN  SUBJECT_RC 0
+CELL shell/lane-alias GREEN  SUBJECT_RC 1
+CELL shell/lane-globals GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown GREEN  SUBJECT_RC 1
+CELL shell/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL shell/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL shell/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL shell/lane-dependency GREEN  SUBJECT_RC 1
+CELL shell/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL shell/lane-minimal GREEN  SUBJECT_RC 1
+CELL shell/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL shell/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL shell/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL shell/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL shell/witness-job-pending GREEN  SUBJECT_RC 1
+CELL shell/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL shell/witness-step-missing GREEN  SUBJECT_RC 1
+CELL shell/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL shell/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL shell/witness-run-pending GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL shell/review-note GREEN  SUBJECT_RC 0
+CELL shell/review-note-long-number GREEN  SUBJECT_RC 0
+CELL shell/review-code GREEN  SUBJECT_RC 1
+CELL shell/review-subdirectory GREEN  SUBJECT_RC 1
+CELL shell/review-extension GREEN  SUBJECT_RC 1
+CELL shell/review-short-number GREEN  SUBJECT_RC 1
+CELL shell/review-symlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-foreign-author GREEN  SUBJECT_RC 0
+CELL shell/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/review-tail-note GREEN  SUBJECT_RC 0
+CELL shell/review-tail-code GREEN  SUBJECT_RC 1
+CELL shell/review-tail-subdirectory GREEN  SUBJECT_RC 1
+CELL shell/review-tail-extension GREEN  SUBJECT_RC 1
+CELL shell/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/object-single-invalid shell/empty-reviews True
+CELL shell/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-clean shell/f1-comment True
+CELL shell/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f1-comment shell/f1-clean True
+CELL shell/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-argparse shell/f1-clean True
+PRESENTATION shell/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-argparse GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-pathlib shell/f1-clean True
+PRESENTATION shell/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-pathlib GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-subprocess shell/f1-clean True
+PRESENTATION shell/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-subprocess GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-env-workflow shell/f1-clean True
+PRESENTATION shell/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-env-job shell/f1-clean True
+PRESENTATION shell/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-env-step shell/f1-clean True
+PRESENTATION shell/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob shell/f2-single-success True
+CELL shell/f2-dupjob GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob-reversed shell/f2-single-success True
+CELL shell/f2-dupjob-reversed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob-control shell/f2-single-success True
+CELL shell/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-single-success shell/f2-dupjob-control True
+CELL shell/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f2-success-other-run shell/f2-single-success True
+CELL shell/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-success-other-head shell/f2-single-success True
+CELL shell/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-honest-other-run shell/f2-dupjob-control True
+CELL shell/f2-honest-other-run GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELL lib/lane-active GREEN  SUBJECT_RC 0
+CELL lib/lane-quoted GREEN  SUBJECT_RC 0
+CELL lib/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL lib/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL lib/lane-commented GREEN  SUBJECT_RC 1
+CELL lib/lane-similar-test GREEN  SUBJECT_RC 1
+CELL lib/lane-unused GREEN  SUBJECT_RC 1
+CELL lib/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL lib/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL lib/lane-other-directory GREEN  SUBJECT_RC 1
+CELL lib/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL lib/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL lib/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL lib/lane-card-flags GREEN  SUBJECT_RC 0
+CELL lib/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL lib/lane-empty-title GREEN  SUBJECT_RC 1
+CELL lib/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL lib/lane-late-override GREEN  SUBJECT_RC 1
+CELL lib/lane-reassign GREEN  SUBJECT_RC 1
+CELL lib/lane-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-augmented GREEN  SUBJECT_RC 1
+CELL lib/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL lib/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL lib/lane-readonly GREEN  SUBJECT_RC 0
+CELL lib/lane-alias GREEN  SUBJECT_RC 1
+CELL lib/lane-globals GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown GREEN  SUBJECT_RC 1
+CELL lib/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL lib/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL lib/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL lib/lane-dependency GREEN  SUBJECT_RC 1
+CELL lib/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL lib/lane-minimal GREEN  SUBJECT_RC 1
+CELL lib/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL lib/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL lib/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL lib/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL lib/witness-job-pending GREEN  SUBJECT_RC 1
+CELL lib/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL lib/witness-step-missing GREEN  SUBJECT_RC 1
+CELL lib/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL lib/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL lib/witness-run-pending GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL lib/review-note GREEN  SUBJECT_RC 0
+CELL lib/review-note-long-number GREEN  SUBJECT_RC 0
+CELL lib/review-code GREEN  SUBJECT_RC 1
+CELL lib/review-subdirectory GREEN  SUBJECT_RC 1
+CELL lib/review-extension GREEN  SUBJECT_RC 1
+CELL lib/review-short-number GREEN  SUBJECT_RC 1
+CELL lib/review-symlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-foreign-author GREEN  SUBJECT_RC 0
+CELL lib/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/review-tail-note GREEN  SUBJECT_RC 0
+CELL lib/review-tail-code GREEN  SUBJECT_RC 1
+CELL lib/review-tail-subdirectory GREEN  SUBJECT_RC 1
+CELL lib/review-tail-extension GREEN  SUBJECT_RC 1
+CELL lib/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/object-single-invalid lib/empty-reviews True
+CELL lib/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-clean lib/f1-comment True
+CELL lib/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f1-comment lib/f1-clean True
+CELL lib/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-argparse lib/f1-clean True
+PRESENTATION lib/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-argparse GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-pathlib lib/f1-clean True
+PRESENTATION lib/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-pathlib GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-subprocess lib/f1-clean True
+PRESENTATION lib/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-subprocess GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-env-workflow lib/f1-clean True
+PRESENTATION lib/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-env-job lib/f1-clean True
+PRESENTATION lib/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-env-step lib/f1-clean True
+PRESENTATION lib/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob lib/f2-single-success True
+CELL lib/f2-dupjob GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob-reversed lib/f2-single-success True
+CELL lib/f2-dupjob-reversed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob-control lib/f2-single-success True
+CELL lib/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-single-success lib/f2-dupjob-control True
+CELL lib/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f2-success-other-run lib/f2-single-success True
+CELL lib/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-success-other-head lib/f2-single-success True
+CELL lib/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-honest-other-run lib/f2-dupjob-control True
+CELL lib/f2-honest-other-run GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 381 FAILURES 0
+
+RC=0 EXPECTED=0
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --stabs
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+STAB regex-object-count NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-ignore-key NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-allow-prefix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-use-worktree NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-run-global-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-ignore-job-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-step-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-ignore-writes NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-ignore-mutations NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-step-continue NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-job-continue NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-ignore-bytes NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-reject-all NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-trust-candidate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-unreadable-as-denial NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON
+STAB v2-trust-ignore-dependency NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-blob-match NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-source-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-publication NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-object-any-descendant NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-any-history NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-exact-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-source-any-suffix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-any-number NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-first-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB review-verdicts-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB review-tail-verdicts-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB review-any-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-any-note NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-any-type NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-foreign-is-verdict NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB object-no-fullmatch NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON
+STAB adv259-shell-f1-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-f1-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-argparse NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-pathlib NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-subprocess NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-env-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob-reversed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob-control NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-single-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-f2-success-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-success-other-head NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-honest-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-shadow-argparse NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-shadow-pathlib NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-shadow-subprocess NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-env-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob-reversed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob-control NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-single-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f2-success-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-success-other-head NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-honest-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+
+RC=0 EXPECTED=0
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --catalog
+{
+  "cells": {
+    "shell/empty-reviews": [
+      0,
+      ""
+    ],
+    "shell/verdict-descendant": [
+      0,
+      ""
+    ],
+    "shell/verdict-tail-two": [
+      0,
+      ""
+    ],
+    "shell/crlf": [
+      0,
+      ""
+    ],
+    "shell/record-role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-no-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-empty-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-duplicate-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-absent": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/record-ratio": [
+      0,
+      ""
+    ],
+    "shell/record-sanction": [
+      0,
+      ""
+    ],
+    "shell/record-note": [
+      0,
+      ""
+    ],
+    "shell/record-reordered": [
+      0,
+      ""
+    ],
+    "shell/record-model-note": [
+      0,
+      ""
+    ],
+    "shell/approved-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/late-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/late-accept": [
+      0,
+      ""
+    ],
+    "shell/round-ten-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/conflict-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/other-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/nonancestor": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/unknown-object": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/no-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-invalid": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-empty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-space": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/duplicate-object-crlf": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-code": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-test": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-card": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-prefix": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/tail-rename": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/dirty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/untracked": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/work-symlink": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/blob-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/second-line": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/bom": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/cr-junk": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/spaces": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/accept-with": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/self-author": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/dismissed": [
+      0,
+      ""
+    ],
+    "shell/comment-after-changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/reviews-5xx": [
+      0,
+      ""
+    ],
+    "shell/reviews-malformed": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/reviews-duplicate": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "shell/ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "shell/protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "shell/test-missing": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "shell/future-tags": [
+      0,
+      ""
+    ],
+    "shell/root-layout": [
+      0,
+      ""
+    ],
+    "shell/form-r": [
+      0,
+      ""
+    ],
+    "shell/form-plain": [
+      0,
+      ""
+    ],
+    "shell/form-numbered": [
+      0,
+      ""
+    ],
+    "shell/form-legacy": [
+      0,
+      ""
+    ],
+    "shell/form-single": [
+      0,
+      ""
+    ],
+    "shell/ordinary": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "shell/risky": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "shell/lane-active": [
+      0,
+      ""
+    ],
+    "shell/lane-quoted": [
+      0,
+      ""
+    ],
+    "shell/lane-dynamic-job": [
+      0,
+      ""
+    ],
+    "shell/lane-wrong-lane": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-commented": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-similar-test": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-unused": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-disabled-step": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-disabled-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-other-directory": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-shell-wrapper": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-unknown-flag": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-nonliteral": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-dirty-catalog": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-card-flags": [
+      0,
+      ""
+    ],
+    "shell/lane-invalid-kind": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-empty-title": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-invalid-output": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-late-override": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-reassign": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-nested-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-augmented": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-rebind-function": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-get-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-alias-declaration": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-readonly": [
+      0,
+      ""
+    ],
+    "shell/lane-alias": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-globals": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-unknown": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-self-qualified": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-canonical-dirty": [
+      0,
+      ""
+    ],
+    "shell/lane-unreadable-trust": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "shell/lane-dependency": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-dependency-valid": [
+      0,
+      ""
+    ],
+    "shell/lane-minimal": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-unqualified-readonly": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/lane-real-pinned": [
+      0,
+      ""
+    ],
+    "shell/witness-step-continue-error": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-continue-error": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-step-continue-expression": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-continue-expression": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-step-continue-false": [
+      0,
+      ""
+    ],
+    "shell/witness-job-continue-false": [
+      0,
+      ""
+    ],
+    "shell/witness-other-red-job": [
+      0,
+      ""
+    ],
+    "shell/witness-run-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-cancelled": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-job-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-step-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-step-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-step-cancelled": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/witness-run-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/merged-carrier-head": [
+      0,
+      ""
+    ],
+    "shell/merged-carrier-verdict-tail": [
+      0,
+      ""
+    ],
+    "shell/merged-carrier-blob-mismatch": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-source-orchestrator": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-source-rewritten": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-main-rewritten": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-unpublished": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-deleted-branch": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-wrong-published-tip": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-foreign-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-code-tail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-ancestor-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-foreign-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "shell/merged-carrier-foreign-merge": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-reviewer2": [
+      0,
+      ""
+    ],
+    "shell/merged-carrier-reviewer12": [
+      0,
+      ""
+    ],
+    "shell/merged-carrier-reviewer-x": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-foreign-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-non-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/merged-carrier-second-source": [
+      0,
+      ""
+    ],
+    "shell/review-note": [
+      0,
+      ""
+    ],
+    "shell/review-note-long-number": [
+      0,
+      ""
+    ],
+    "shell/review-code": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-subdirectory": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-extension": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-short-number": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-symlink-history": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-gitlink-history": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/review-foreign-author": [
+      0,
+      ""
+    ],
+    "shell/review-foreign-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "shell/review-tail-note": [
+      0,
+      ""
+    ],
+    "shell/review-tail-code": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "shell/review-tail-subdirectory": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "shell/review-tail-extension": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "shell/review-profile-relative": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "shell/object-single-invalid": [
+      1,
+      "FAST_TRACK_REVIEW object"
+    ],
+    "shell/f1-clean": [
+      0,
+      ""
+    ],
+    "shell/f1-comment": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-shadow-argparse": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-shadow-pathlib": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-shadow-subprocess": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-env-workflow": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-env-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f1-env-step": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-dupjob": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-dupjob-reversed": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-dupjob-control": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-single-success": [
+      0,
+      ""
+    ],
+    "shell/f2-success-other-run": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-success-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "shell/f2-honest-other-run": [
+      0,
+      ""
+    ],
+    "lib/empty-reviews": [
+      0,
+      ""
+    ],
+    "lib/verdict-descendant": [
+      0,
+      ""
+    ],
+    "lib/verdict-tail-two": [
+      0,
+      ""
+    ],
+    "lib/crlf": [
+      0,
+      ""
+    ],
+    "lib/record-role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-no-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-empty-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-phase": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-call": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-duplicate-model": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-absent": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/record-ratio": [
+      0,
+      ""
+    ],
+    "lib/record-sanction": [
+      0,
+      ""
+    ],
+    "lib/record-note": [
+      0,
+      ""
+    ],
+    "lib/record-reordered": [
+      0,
+      ""
+    ],
+    "lib/record-model-note": [
+      0,
+      ""
+    ],
+    "lib/approved-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/late-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/late-accept": [
+      0,
+      ""
+    ],
+    "lib/round-ten-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/conflict-round": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/role-adversary": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/role-critic": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/other-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/nonancestor": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/unknown-object": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/no-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-invalid": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-empty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-space": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/duplicate-object-crlf": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-code": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-test": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-card": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-other": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-prefix": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/tail-rename": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/dirty": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/untracked": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/work-symlink": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/blob-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/second-line": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/prose": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/bom": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/cr-junk": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/spaces": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/accept-with": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/self-author": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/dismissed": [
+      0,
+      ""
+    ],
+    "lib/comment-after-changes": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/reviews-5xx": [
+      0,
+      ""
+    ],
+    "lib/reviews-malformed": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/reviews-duplicate": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "lib/ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "lib/protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "lib/test-missing": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "lib/future-tags": [
+      0,
+      ""
+    ],
+    "lib/root-layout": [
+      0,
+      ""
+    ],
+    "lib/form-r": [
+      0,
+      ""
+    ],
+    "lib/form-plain": [
+      0,
+      ""
+    ],
+    "lib/form-numbered": [
+      0,
+      ""
+    ],
+    "lib/form-legacy": [
+      0,
+      ""
+    ],
+    "lib/form-single": [
+      0,
+      ""
+    ],
+    "lib/ordinary": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "lib/risky": [
+      1,
+      "FAST_TRACK_NOT_FAST"
+    ],
+    "lib/lane-active": [
+      0,
+      ""
+    ],
+    "lib/lane-quoted": [
+      0,
+      ""
+    ],
+    "lib/lane-dynamic-job": [
+      0,
+      ""
+    ],
+    "lib/lane-wrong-lane": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-commented": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-similar-test": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-unused": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-disabled-step": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-disabled-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-other-directory": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-shell-wrapper": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-unknown-flag": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-nonliteral": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-dirty-catalog": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-card-flags": [
+      0,
+      ""
+    ],
+    "lib/lane-invalid-kind": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-empty-title": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-invalid-output": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-late-override": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-reassign": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-nested-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-augmented": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-rebind-function": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-get-mutate": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-alias-declaration": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-readonly": [
+      0,
+      ""
+    ],
+    "lib/lane-alias": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-globals": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-unknown": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-self-qualified": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-canonical-dirty": [
+      0,
+      ""
+    ],
+    "lib/lane-unreadable-trust": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "lib/lane-dependency": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-dependency-valid": [
+      0,
+      ""
+    ],
+    "lib/lane-minimal": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-unqualified-readonly": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/lane-real-pinned": [
+      0,
+      ""
+    ],
+    "lib/witness-step-continue-error": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-continue-error": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-step-continue-expression": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-continue-expression": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-step-continue-false": [
+      0,
+      ""
+    ],
+    "lib/witness-job-continue-false": [
+      0,
+      ""
+    ],
+    "lib/witness-other-red-job": [
+      0,
+      ""
+    ],
+    "lib/witness-run-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-cancelled": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-job-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-step-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-step-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-step-cancelled": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/witness-run-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/merged-carrier-head": [
+      0,
+      ""
+    ],
+    "lib/merged-carrier-verdict-tail": [
+      0,
+      ""
+    ],
+    "lib/merged-carrier-blob-mismatch": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-source-orchestrator": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-source-rewritten": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-main-rewritten": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-unpublished": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-deleted-branch": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-wrong-published-tip": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-foreign-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-code-tail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-ancestor-object": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-fail": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-foreign-role": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "lib/merged-carrier-foreign-merge": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-code-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-reviewer2": [
+      0,
+      ""
+    ],
+    "lib/merged-carrier-reviewer12": [
+      0,
+      ""
+    ],
+    "lib/merged-carrier-reviewer-x": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-foreign-number": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-non-reviewer": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/merged-carrier-second-source": [
+      0,
+      ""
+    ],
+    "lib/review-note": [
+      0,
+      ""
+    ],
+    "lib/review-note-long-number": [
+      0,
+      ""
+    ],
+    "lib/review-code": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-subdirectory": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-extension": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-short-number": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-symlink-history": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-gitlink-history": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/review-foreign-author": [
+      0,
+      ""
+    ],
+    "lib/review-foreign-no-verdict": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "lib/review-tail-note": [
+      0,
+      ""
+    ],
+    "lib/review-tail-code": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "lib/review-tail-subdirectory": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "lib/review-tail-extension": [
+      1,
+      "FAST_TRACK_REVIEW tail"
+    ],
+    "lib/review-profile-relative": [
+      1,
+      "FAST_TRACK_REVIEW identity"
+    ],
+    "lib/object-single-invalid": [
+      1,
+      "FAST_TRACK_REVIEW object"
+    ],
+    "lib/f1-clean": [
+      0,
+      ""
+    ],
+    "lib/f1-comment": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-shadow-argparse": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-shadow-pathlib": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-shadow-subprocess": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-env-workflow": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-env-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f1-env-step": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-dupjob": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-dupjob-reversed": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-dupjob-control": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-single-success": [
+      0,
+      ""
+    ],
+    "lib/f2-success-other-run": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-success-other-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "lib/f2-honest-other-run": [
+      0,
+      ""
+    ],
+    "full-path-unchanged": [
+      0,
+      ""
+    ]
+  },
+  "stabs": {
+    "exists-only": [
+      "shell/fail",
+      "shell/verdict-descendant"
+    ],
+    "no-object": [
+      "shell/nonancestor",
+      "shell/verdict-descendant"
+    ],
+    "equal-only": [
+      "shell/verdict-descendant",
+      "shell/approved-no-verdict"
+    ],
+    "any-tail": [
+      "shell/tail-code",
+      "shell/verdict-descendant"
+    ],
+    "first-accept": [
+      "shell/late-fail",
+      "shell/verdict-descendant"
+    ],
+    "any-role": [
+      "shell/role-adversary",
+      "shell/verdict-descendant"
+    ],
+    "foreign-record-role": [
+      "shell/record-role-critic",
+      "shell/empty-reviews"
+    ],
+    "untracked": [
+      "shell/untracked",
+      "shell/verdict-descendant"
+    ],
+    "self-author": [
+      "shell/self-author",
+      "shell/verdict-descendant"
+    ],
+    "require-approved": [
+      "shell/empty-reviews",
+      "shell/verdict-descendant"
+    ],
+    "swallow-unknown": [
+      "shell/unknown-object",
+      "shell/verdict-descendant"
+    ],
+    "writes-register": [
+      "shell/verdict-descendant",
+      "shell/fail"
+    ],
+    "regex-object-count": [
+      "shell/duplicate-object-invalid",
+      "shell/empty-reviews"
+    ],
+    "v2-lane-ignore-key": [
+      "shell/lane-wrong-lane",
+      "shell/lane-active"
+    ],
+    "v2-lane-allow-prefix": [
+      "shell/lane-similar-test",
+      "shell/lane-quoted"
+    ],
+    "v2-lane-use-worktree": [
+      "shell/lane-dirty-catalog",
+      "shell/lane-active"
+    ],
+    "v2-run-global-success": [
+      "shell/witness-other-red-job",
+      "shell/verdict-descendant"
+    ],
+    "v2-ignore-job-success": [
+      "shell/witness-job-skipped",
+      "shell/witness-other-red-job"
+    ],
+    "v2-ignore-step-success": [
+      "shell/witness-step-skipped",
+      "shell/witness-other-red-job"
+    ],
+    "v2-lane-ignore-writes": [
+      "shell/lane-late-override",
+      "shell/lane-readonly"
+    ],
+    "v2-lane-ignore-mutations": [
+      "shell/lane-mutate",
+      "shell/lane-readonly"
+    ],
+    "v2-ignore-step-continue": [
+      "shell/witness-step-continue-error",
+      "shell/witness-step-continue-false"
+    ],
+    "v2-ignore-job-continue": [
+      "shell/witness-job-continue-error",
+      "shell/witness-job-continue-false"
+    ],
+    "v2-trust-ignore-bytes": [
+      "shell/lane-alias",
+      "shell/lane-active"
+    ],
+    "v2-trust-reject-all": [
+      "shell/lane-active",
+      "shell/lane-unknown"
+    ],
+    "v2-trust-candidate": [
+      "shell/lane-self-qualified",
+      "shell/lane-active"
+    ],
+    "v2-trust-unreadable-as-denial": [
+      "shell/lane-unreadable-trust",
+      "shell/lane-active"
+    ],
+    "v2-trust-ignore-dependency": [
+      "shell/lane-dependency",
+      "shell/lane-dependency-valid"
+    ],
+    "v2-ignore-blob-match": [
+      "shell/merged-carrier-blob-mismatch",
+      "shell/merged-carrier-head"
+    ],
+    "v2-ignore-source-author": [
+      "shell/merged-carrier-source-orchestrator",
+      "shell/merged-carrier-head"
+    ],
+    "v2-ignore-publication": [
+      "shell/merged-carrier-unpublished",
+      "shell/merged-carrier-head"
+    ],
+    "v2-object-any-descendant": [
+      "shell/merged-carrier-code-tail",
+      "shell/merged-carrier-verdict-tail"
+    ],
+    "v2-source-any-history": [
+      "shell/merged-carrier-source-rewritten",
+      "shell/merged-carrier-verdict-tail"
+    ],
+    "v2-source-exact-only": [
+      "shell/merged-carrier-reviewer2",
+      "shell/merged-carrier-head"
+    ],
+    "v2-source-any-suffix": [
+      "shell/merged-carrier-reviewer-x",
+      "shell/merged-carrier-reviewer2"
+    ],
+    "v2-source-any-number": [
+      "shell/merged-carrier-foreign-number",
+      "shell/merged-carrier-reviewer12"
+    ],
+    "v2-source-first-only": [
+      "shell/merged-carrier-second-source",
+      "shell/merged-carrier-head"
+    ],
+    "review-verdicts-only": [
+      "shell/review-note",
+      "shell/review-code"
+    ],
+    "review-tail-verdicts-only": [
+      "shell/review-tail-note",
+      "shell/review-tail-code"
+    ],
+    "review-any-path": [
+      "shell/review-code",
+      "shell/review-note"
+    ],
+    "review-any-note": [
+      "shell/review-subdirectory",
+      "shell/review-note"
+    ],
+    "review-any-type": [
+      "shell/review-symlink-history",
+      "shell/review-note"
+    ],
+    "review-foreign-is-verdict": [
+      "shell/review-foreign-no-verdict",
+      "shell/review-foreign-author"
+    ],
+    "object-no-fullmatch": [
+      "shell/object-single-invalid",
+      "shell/empty-reviews"
+    ],
+    "adv259-shell-f1-clean": [
+      "shell/f1-clean",
+      "shell/f1-comment"
+    ],
+    "adv259-shell-f1-comment": [
+      "shell/f1-comment",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-shadow-argparse": [
+      "shell/f1-shadow-argparse",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-shadow-pathlib": [
+      "shell/f1-shadow-pathlib",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-shadow-subprocess": [
+      "shell/f1-shadow-subprocess",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-env-workflow": [
+      "shell/f1-env-workflow",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-env-job": [
+      "shell/f1-env-job",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f1-env-step": [
+      "shell/f1-env-step",
+      "shell/f1-clean"
+    ],
+    "adv259-shell-f2-dupjob": [
+      "shell/f2-dupjob",
+      "shell/f2-single-success"
+    ],
+    "adv259-shell-f2-dupjob-reversed": [
+      "shell/f2-dupjob-reversed",
+      "shell/f2-single-success"
+    ],
+    "adv259-shell-f2-dupjob-control": [
+      "shell/f2-dupjob-control",
+      "shell/f2-single-success"
+    ],
+    "adv259-shell-f2-single-success": [
+      "shell/f2-single-success",
+      "shell/f2-dupjob-control"
+    ],
+    "adv259-shell-f2-success-other-run": [
+      "shell/f2-success-other-run",
+      "shell/f2-single-success"
+    ],
+    "adv259-shell-f2-success-other-head": [
+      "shell/f2-success-other-head",
+      "shell/f2-single-success"
+    ],
+    "adv259-shell-f2-honest-other-run": [
+      "shell/f2-honest-other-run",
+      "shell/f2-dupjob-control"
+    ],
+    "adv259-lib-f1-clean": [
+      "lib/f1-clean",
+      "lib/f1-comment"
+    ],
+    "adv259-lib-f1-comment": [
+      "lib/f1-comment",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-shadow-argparse": [
+      "lib/f1-shadow-argparse",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-shadow-pathlib": [
+      "lib/f1-shadow-pathlib",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-shadow-subprocess": [
+      "lib/f1-shadow-subprocess",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-env-workflow": [
+      "lib/f1-env-workflow",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-env-job": [
+      "lib/f1-env-job",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f1-env-step": [
+      "lib/f1-env-step",
+      "lib/f1-clean"
+    ],
+    "adv259-lib-f2-dupjob": [
+      "lib/f2-dupjob",
+      "lib/f2-single-success"
+    ],
+    "adv259-lib-f2-dupjob-reversed": [
+      "lib/f2-dupjob-reversed",
+      "lib/f2-single-success"
+    ],
+    "adv259-lib-f2-dupjob-control": [
+      "lib/f2-dupjob-control",
+      "lib/f2-single-success"
+    ],
+    "adv259-lib-f2-single-success": [
+      "lib/f2-single-success",
+      "lib/f2-dupjob-control"
+    ],
+    "adv259-lib-f2-success-other-run": [
+      "lib/f2-success-other-run",
+      "lib/f2-single-success"
+    ],
+    "adv259-lib-f2-success-other-head": [
+      "lib/f2-success-other-head",
+      "lib/f2-single-success"
+    ],
+    "adv259-lib-f2-honest-other-run": [
+      "lib/f2-honest-other-run",
+      "lib/f2-dupjob-control"
+    ]
+  },
+  "before_red": [
+    "lib/lane-active",
+    "lib/lane-canonical-dirty",
+    "lib/lane-card-flags",
+    "lib/lane-dependency-valid",
+    "lib/lane-dynamic-job",
+    "lib/lane-quoted",
+    "lib/lane-readonly",
+    "lib/lane-real-pinned",
+    "lib/lane-unreadable-trust",
+    "lib/merged-carrier-head",
+    "lib/merged-carrier-reviewer12",
+    "lib/merged-carrier-reviewer2",
+    "lib/merged-carrier-second-source",
+    "lib/merged-carrier-verdict-tail",
+    "lib/review-foreign-author",
+    "lib/review-note",
+    "lib/review-note-long-number",
+    "lib/review-tail-note",
+    "lib/witness-job-continue-error",
+    "lib/witness-job-continue-expression",
+    "lib/witness-other-red-job",
+    "lib/witness-step-continue-error",
+    "lib/witness-step-continue-expression",
+    "shell/lane-active",
+    "shell/lane-canonical-dirty",
+    "shell/lane-card-flags",
+    "shell/lane-dependency-valid",
+    "shell/lane-dynamic-job",
+    "shell/lane-quoted",
+    "shell/lane-readonly",
+    "shell/lane-real-pinned",
+    "shell/lane-unreadable-trust",
+    "shell/merged-carrier-head",
+    "shell/merged-carrier-reviewer12",
+    "shell/merged-carrier-reviewer2",
+    "shell/merged-carrier-second-source",
+    "shell/merged-carrier-verdict-tail",
+    "shell/review-foreign-author",
+    "shell/review-note",
+    "shell/review-note-long-number",
+    "shell/review-tail-note",
+    "shell/witness-job-continue-error",
+    "shell/witness-job-continue-expression",
+    "shell/witness-other-red-job",
+    "shell/witness-step-continue-error",
+    "shell/witness-step-continue-expression"
+  ],
+  "honest_neighbors": {
+    "shell/duplicate-object": "shell/empty-reviews",
+    "shell/duplicate-object-invalid": "shell/empty-reviews",
+    "shell/duplicate-object-other": "shell/empty-reviews",
+    "shell/duplicate-object-empty": "shell/empty-reviews",
+    "shell/duplicate-object-prose": "shell/empty-reviews",
+    "shell/duplicate-object-space": "shell/empty-reviews",
+    "shell/duplicate-object-crlf": "shell/crlf",
+    "shell/object-single-invalid": "shell/empty-reviews",
+    "lib/duplicate-object": "lib/empty-reviews",
+    "lib/duplicate-object-invalid": "lib/empty-reviews",
+    "lib/duplicate-object-other": "lib/empty-reviews",
+    "lib/duplicate-object-empty": "lib/empty-reviews",
+    "lib/duplicate-object-prose": "lib/empty-reviews",
+    "lib/duplicate-object-space": "lib/empty-reviews",
+    "lib/duplicate-object-crlf": "lib/crlf",
+    "lib/object-single-invalid": "lib/empty-reviews",
+    "shell/f1-clean": "shell/f1-comment",
+    "shell/f1-comment": "shell/f1-clean",
+    "shell/f1-shadow-argparse": "shell/f1-clean",
+    "shell/f1-shadow-pathlib": "shell/f1-clean",
+    "shell/f1-shadow-subprocess": "shell/f1-clean",
+    "shell/f1-env-workflow": "shell/f1-clean",
+    "shell/f1-env-job": "shell/f1-clean",
+    "shell/f1-env-step": "shell/f1-clean",
+    "shell/f2-dupjob": "shell/f2-single-success",
+    "shell/f2-dupjob-reversed": "shell/f2-single-success",
+    "shell/f2-dupjob-control": "shell/f2-single-success",
+    "shell/f2-single-success": "shell/f2-dupjob-control",
+    "shell/f2-success-other-run": "shell/f2-single-success",
+    "shell/f2-success-other-head": "shell/f2-single-success",
+    "shell/f2-honest-other-run": "shell/f2-dupjob-control",
+    "lib/f1-clean": "lib/f1-comment",
+    "lib/f1-comment": "lib/f1-clean",
+    "lib/f1-shadow-argparse": "lib/f1-clean",
+    "lib/f1-shadow-pathlib": "lib/f1-clean",
+    "lib/f1-shadow-subprocess": "lib/f1-clean",
+    "lib/f1-env-workflow": "lib/f1-clean",
+    "lib/f1-env-job": "lib/f1-clean",
+    "lib/f1-env-step": "lib/f1-clean",
+    "lib/f2-dupjob": "lib/f2-single-success",
+    "lib/f2-dupjob-reversed": "lib/f2-single-success",
+    "lib/f2-dupjob-control": "lib/f2-single-success",
+    "lib/f2-single-success": "lib/f2-dupjob-control",
+    "lib/f2-success-other-run": "lib/f2-single-success",
+    "lib/f2-success-other-head": "lib/f2-single-success",
+    "lib/f2-honest-other-run": "lib/f2-dupjob-control"
+  },
+  "adv259_reference_object": "8fac80f8de21592be635fdc92664d6e3f350309d",
+  "adv259_production_red": [
+    "lib/f1-env-job",
+    "lib/f1-env-step",
+    "lib/f1-env-workflow",
+    "lib/f1-shadow-argparse",
+    "lib/f1-shadow-pathlib",
+    "lib/f1-shadow-subprocess",
+    "lib/f2-dupjob",
+    "lib/f2-dupjob-reversed",
+    "shell/f1-env-job",
+    "shell/f1-env-step",
+    "shell/f1-env-workflow",
+    "shell/f1-shadow-argparse",
+    "shell/f1-shadow-pathlib",
+    "shell/f1-shadow-subprocess",
+    "shell/f2-dupjob",
+    "shell/f2-dupjob-reversed"
+  ]
+}
+CELLS 381 STABS 74
+
+RC=0 EXPECTED=0
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --sintaksis
+
+RC=0 EXPECTED=0
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --repo .
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+CELL shell/other-number GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL shell/lane-active GREEN  SUBJECT_RC 0
+CELL shell/lane-quoted GREEN  SUBJECT_RC 0
+CELL shell/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL shell/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL shell/lane-commented GREEN  SUBJECT_RC 1
+CELL shell/lane-similar-test GREEN  SUBJECT_RC 1
+CELL shell/lane-unused GREEN  SUBJECT_RC 1
+CELL shell/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL shell/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL shell/lane-other-directory GREEN  SUBJECT_RC 1
+CELL shell/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL shell/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL shell/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL shell/lane-card-flags GREEN  SUBJECT_RC 0
+CELL shell/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL shell/lane-empty-title GREEN  SUBJECT_RC 1
+CELL shell/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL shell/lane-late-override GREEN  SUBJECT_RC 1
+CELL shell/lane-reassign GREEN  SUBJECT_RC 1
+CELL shell/lane-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-augmented GREEN  SUBJECT_RC 1
+CELL shell/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL shell/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL shell/lane-readonly GREEN  SUBJECT_RC 0
+CELL shell/lane-alias GREEN  SUBJECT_RC 1
+CELL shell/lane-globals GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown GREEN  SUBJECT_RC 1
+CELL shell/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL shell/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL shell/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL shell/lane-dependency GREEN  SUBJECT_RC 1
+CELL shell/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL shell/lane-minimal GREEN  SUBJECT_RC 1
+CELL shell/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL shell/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL shell/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL shell/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL shell/witness-job-pending GREEN  SUBJECT_RC 1
+CELL shell/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL shell/witness-step-missing GREEN  SUBJECT_RC 1
+CELL shell/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL shell/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL shell/witness-run-pending GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL shell/review-note GREEN  SUBJECT_RC 0
+CELL shell/review-note-long-number GREEN  SUBJECT_RC 0
+CELL shell/review-code GREEN  SUBJECT_RC 1
+CELL shell/review-subdirectory GREEN  SUBJECT_RC 1
+CELL shell/review-extension GREEN  SUBJECT_RC 1
+CELL shell/review-short-number GREEN  SUBJECT_RC 1
+CELL shell/review-symlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-foreign-author GREEN  SUBJECT_RC 0
+CELL shell/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/review-tail-note GREEN  SUBJECT_RC 0
+CELL shell/review-tail-code GREEN  SUBJECT_RC 1
+CELL shell/review-tail-subdirectory GREEN  SUBJECT_RC 1
+CELL shell/review-tail-extension GREEN  SUBJECT_RC 1
+CELL shell/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/object-single-invalid shell/empty-reviews True
+CELL shell/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-clean shell/f1-comment True
+CELL shell/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f1-comment shell/f1-clean True
+CELL shell/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-argparse shell/f1-clean True
+PRESENTATION shell/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-argparse RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f1-shadow-pathlib shell/f1-clean True
+PRESENTATION shell/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-pathlib RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f1-shadow-subprocess shell/f1-clean True
+PRESENTATION shell/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-subprocess RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f1-env-workflow shell/f1-clean True
+PRESENTATION shell/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-workflow RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f1-env-job shell/f1-clean True
+PRESENTATION shell/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-job RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f1-env-step shell/f1-clean True
+PRESENTATION shell/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-step RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f2-dupjob shell/f2-single-success True
+CELL shell/f2-dupjob RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f2-dupjob-reversed shell/f2-single-success True
+CELL shell/f2-dupjob-reversed RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR shell/f2-dupjob-control shell/f2-single-success True
+CELL shell/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-single-success shell/f2-dupjob-control True
+CELL shell/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f2-success-other-run shell/f2-single-success True
+CELL shell/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-success-other-head shell/f2-single-success True
+CELL shell/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-honest-other-run shell/f2-dupjob-control True
+CELL shell/f2-honest-other-run GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+CELL lib/other-number GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELL lib/lane-active GREEN  SUBJECT_RC 0
+CELL lib/lane-quoted GREEN  SUBJECT_RC 0
+CELL lib/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL lib/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL lib/lane-commented GREEN  SUBJECT_RC 1
+CELL lib/lane-similar-test GREEN  SUBJECT_RC 1
+CELL lib/lane-unused GREEN  SUBJECT_RC 1
+CELL lib/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL lib/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL lib/lane-other-directory GREEN  SUBJECT_RC 1
+CELL lib/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL lib/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL lib/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL lib/lane-card-flags GREEN  SUBJECT_RC 0
+CELL lib/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL lib/lane-empty-title GREEN  SUBJECT_RC 1
+CELL lib/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL lib/lane-late-override GREEN  SUBJECT_RC 1
+CELL lib/lane-reassign GREEN  SUBJECT_RC 1
+CELL lib/lane-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-augmented GREEN  SUBJECT_RC 1
+CELL lib/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL lib/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL lib/lane-readonly GREEN  SUBJECT_RC 0
+CELL lib/lane-alias GREEN  SUBJECT_RC 1
+CELL lib/lane-globals GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown GREEN  SUBJECT_RC 1
+CELL lib/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL lib/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL lib/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL lib/lane-dependency GREEN  SUBJECT_RC 1
+CELL lib/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL lib/lane-minimal GREEN  SUBJECT_RC 1
+CELL lib/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL lib/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL lib/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL lib/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL lib/witness-job-pending GREEN  SUBJECT_RC 1
+CELL lib/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL lib/witness-step-missing GREEN  SUBJECT_RC 1
+CELL lib/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL lib/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL lib/witness-run-pending GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL lib/review-note GREEN  SUBJECT_RC 0
+CELL lib/review-note-long-number GREEN  SUBJECT_RC 0
+CELL lib/review-code GREEN  SUBJECT_RC 1
+CELL lib/review-subdirectory GREEN  SUBJECT_RC 1
+CELL lib/review-extension GREEN  SUBJECT_RC 1
+CELL lib/review-short-number GREEN  SUBJECT_RC 1
+CELL lib/review-symlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-foreign-author GREEN  SUBJECT_RC 0
+CELL lib/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/review-tail-note GREEN  SUBJECT_RC 0
+CELL lib/review-tail-code GREEN  SUBJECT_RC 1
+CELL lib/review-tail-subdirectory GREEN  SUBJECT_RC 1
+CELL lib/review-tail-extension GREEN  SUBJECT_RC 1
+CELL lib/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/object-single-invalid lib/empty-reviews True
+CELL lib/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-clean lib/f1-comment True
+CELL lib/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f1-comment lib/f1-clean True
+CELL lib/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-argparse lib/f1-clean True
+PRESENTATION lib/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-argparse RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f1-shadow-pathlib lib/f1-clean True
+PRESENTATION lib/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-pathlib RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f1-shadow-subprocess lib/f1-clean True
+PRESENTATION lib/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-subprocess RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f1-env-workflow lib/f1-clean True
+PRESENTATION lib/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-workflow RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f1-env-job lib/f1-clean True
+PRESENTATION lib/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-job RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f1-env-step lib/f1-clean True
+PRESENTATION lib/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-step RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f2-dupjob lib/f2-single-success True
+CELL lib/f2-dupjob RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f2-dupjob-reversed lib/f2-single-success True
+CELL lib/f2-dupjob-reversed RED RC,REASON,TAG_BEFORE_DENIAL SUBJECT_RC 0
+v1
+
+HONEST_NEIGHBOR lib/f2-dupjob-control lib/f2-single-success True
+CELL lib/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-single-success lib/f2-dupjob-control True
+CELL lib/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f2-success-other-run lib/f2-single-success True
+CELL lib/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-success-other-head lib/f2-single-success True
+CELL lib/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-honest-other-run lib/f2-dupjob-control True
+CELL lib/f2-honest-other-run GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 381 FAILURES 16
+
+RC=1 EXPECTED=1

@@ -22,6 +22,10 @@ LINKS = {
 }
 from v2 import LINKS as V2_LINKS
 LINKS.update(V2_LINKS)
+from f1f2 import LINKS as F1F2_LINKS
+LINKS.update(F1F2_LINKS)
+from cli_environment import LINKS as CLI_LINKS
+LINKS.update(CLI_LINKS)
 
 
 @contextmanager

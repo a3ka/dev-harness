@@ -47909,4 +47909,1352 @@ RC=0 EXPECTED=0 secs=103.453 load_before=[21.09716796875, 17.59228515625, 18.151
 $ bash scripts/check_sdacha.sh . contracts/259-fast-done-reviewer-verdikt.md --run
 СДАЧА: лист зелёный (двери=17 карта=17/17 дельта=4)
 
-RC=0 EXPECTED=0 secs=917.023 load_before=(10.3232421875, 19.35595703125, 21.56298828125) load_after=(25.35595703125, 20.837890625, 19.2861328125)
+RC=0 EXPECTED=0 secs=917.023 load_before=[10.3232421875, 19.35595703125, 21.56298828125] load_after=[25.35595703125, 20.837890625, 19.2861328125]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 1/3 --jobs 2
+CELL shell/empty-reviews GREEN  SUBJECT_RC 0
+CELL shell/record-no-role GREEN  SUBJECT_RC 1
+CELL shell/record-empty-call GREEN  SUBJECT_RC 1
+CELL shell/record-absent GREEN  SUBJECT_RC 1
+CELL shell/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL shell/conflict-round GREEN  SUBJECT_RC 1
+CELL shell/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-space shell/empty-reviews True
+CELL shell/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL shell/tail-prefix GREEN  SUBJECT_RC 1
+CELL shell/second-line GREEN  SUBJECT_RC 1
+CELL shell/self-author GREEN  SUBJECT_RC 1
+CELL shell/reviews-malformed GREEN  SUBJECT_RC 2
+CELL shell/test-missing GREEN  SUBJECT_RC 1
+CELL shell/form-legacy GREEN  SUBJECT_RC 0
+CELL shell/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL shell/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL shell/lane-card-flags GREEN  SUBJECT_RC 0
+CELL shell/lane-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-readonly GREEN  SUBJECT_RC 0
+CELL shell/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL shell/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL shell/witness-step-missing GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL shell/review-subdirectory GREEN  SUBJECT_RC 1
+CELL shell/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/object-single-invalid shell/empty-reviews True
+CELL shell/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-env-workflow shell/f1-clean True
+PRESENTATION shell/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-single-success shell/f2-dupjob-control True
+CELL shell/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/prior-env-printf shell/f1-clean True
+PRESENTATION shell/prior-env-printf {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-printf GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-pythonstartup shell/f1-clean True
+CELL shell/prior-pythonstartup GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-sitecustomize shell/f1-clean True
+CELL shell/prior-sitecustomize GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-opaque-script shell/f1-clean True
+CELL shell/prior-opaque-script GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-other-job shell/f1-comment True
+CELL shell/prior-other-job GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-shell-job shell/ctx-clean True
+PRESENTATION shell/ctx-shell-job {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/ctx-shell-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-unknown-workflow shell/ctx-clean True
+CELL shell/ctx-unknown-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-runs-on shell/ctx-clean True
+CELL shell/ctx-runs-on GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-target shell/ctx-clean True
+CELL shell/ctx-env-target GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-expression shell/ctx-clean True
+CELL shell/ctx-env-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-setup-python shell/ctx-clean True
+CELL shell/ctx-setup-python GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-keys shell/ctx-checkout-member True
+CELL shell/ctx-checkout-keys GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-id-duplicate shell/ctx-clean True
+CELL shell/ctx-id-duplicate GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-if-false-unsafe shell/ctx-clean True
+CELL shell/ctx-if-false-unsafe GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-concat-quote shell/ctx-clean True
+CELL shell/ctx-concat-quote GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-printf-format shell/ctx-clean True
+CELL shell/ctx-printf-format GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-yaml-merge shell/ctx-clean True
+CELL shell/ctx-yaml-merge GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-shadow-yaml shell/ctx-clean True
+CELL shell/ctx-shadow-yaml GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-default-bash shell/f1-comment True
+PRESENTATION shell/ctx-default-bash {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-default-bash GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-metadata shell/f1-comment True
+PRESENTATION shell/ctx-metadata {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-metadata GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-after-target shell/f1-comment True
+CELL shell/ctx-after-target GREEN  SUBJECT_RC 0
+CELL lib/empty-reviews GREEN  SUBJECT_RC 0
+CELL lib/record-no-role GREEN  SUBJECT_RC 1
+CELL lib/record-empty-call GREEN  SUBJECT_RC 1
+CELL lib/record-absent GREEN  SUBJECT_RC 1
+CELL lib/approved-no-verdict GREEN  SUBJECT_RC 1
+CELL lib/conflict-round GREEN  SUBJECT_RC 1
+CELL lib/no-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-space lib/empty-reviews True
+CELL lib/duplicate-object-space GREEN  SUBJECT_RC 1
+CELL lib/tail-prefix GREEN  SUBJECT_RC 1
+CELL lib/second-line GREEN  SUBJECT_RC 1
+CELL lib/self-author GREEN  SUBJECT_RC 1
+CELL lib/reviews-malformed GREEN  SUBJECT_RC 2
+CELL lib/test-missing GREEN  SUBJECT_RC 1
+CELL lib/form-legacy GREEN  SUBJECT_RC 0
+CELL lib/lane-dynamic-job GREEN  SUBJECT_RC 0
+CELL lib/lane-disabled-job GREEN  SUBJECT_RC 1
+CELL lib/lane-card-flags GREEN  SUBJECT_RC 0
+CELL lib/lane-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-readonly GREEN  SUBJECT_RC 0
+CELL lib/lane-unreadable-trust GREEN  SUBJECT_RC 2
+CELL lib/witness-step-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-other-red-job GREEN  SUBJECT_RC 0
+CELL lib/witness-step-missing GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-blob-mismatch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-wrong-published-tip GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-unmerged GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-number GREEN  SUBJECT_RC 1
+CELL lib/review-subdirectory GREEN  SUBJECT_RC 1
+CELL lib/review-foreign-no-verdict GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/object-single-invalid lib/empty-reviews True
+CELL lib/object-single-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-env-workflow lib/f1-clean True
+PRESENTATION lib/f1-env-workflow {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-single-success lib/f2-dupjob-control True
+CELL lib/f2-single-success GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/prior-env-printf lib/f1-clean True
+PRESENTATION lib/prior-env-printf {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-printf GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-pythonstartup lib/f1-clean True
+CELL lib/prior-pythonstartup GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-sitecustomize lib/f1-clean True
+CELL lib/prior-sitecustomize GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-opaque-script lib/f1-clean True
+CELL lib/prior-opaque-script GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-other-job lib/f1-comment True
+CELL lib/prior-other-job GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-shell-job lib/ctx-clean True
+PRESENTATION lib/ctx-shell-job {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/ctx-shell-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-unknown-workflow lib/ctx-clean True
+CELL lib/ctx-unknown-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-runs-on lib/ctx-clean True
+CELL lib/ctx-runs-on GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-target lib/ctx-clean True
+CELL lib/ctx-env-target GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-expression lib/ctx-clean True
+CELL lib/ctx-env-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-setup-python lib/ctx-clean True
+CELL lib/ctx-setup-python GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-keys lib/ctx-checkout-member True
+CELL lib/ctx-checkout-keys GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-id-duplicate lib/ctx-clean True
+CELL lib/ctx-id-duplicate GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-if-false-unsafe lib/ctx-clean True
+CELL lib/ctx-if-false-unsafe GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-concat-quote lib/ctx-clean True
+CELL lib/ctx-concat-quote GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-printf-format lib/ctx-clean True
+CELL lib/ctx-printf-format GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-yaml-merge lib/ctx-clean True
+CELL lib/ctx-yaml-merge GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-shadow-yaml lib/ctx-clean True
+CELL lib/ctx-shadow-yaml GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-default-bash lib/f1-comment True
+PRESENTATION lib/ctx-default-bash {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-default-bash GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-metadata lib/f1-comment True
+PRESENTATION lib/ctx-metadata {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-metadata GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-after-target lib/f1-comment True
+CELL lib/ctx-after-target GREEN  SUBJECT_RC 0
+CELL full-path-unchanged GREEN  SUBJECT_RC 0
+CELLS 107 FAILURES 0
+STAB self-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB require-approved NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-run-global-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-lane-ignore-mutations NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-step-continue NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-unreadable-as-denial NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON
+STAB v2-ignore-blob-match NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-any-number NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-any-note NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-foreign-is-verdict NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB object-no-fullmatch NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON
+STAB adv259-shell-f1-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-single-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-prior-env-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-pythonstartup NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-sitecustomize NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-opaque-script NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-other-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-single-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-prior-env-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-pythonstartup NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-sitecustomize NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-opaque-script NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-other-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-shell-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-unknown-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-runs-on NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-setup-python NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-keys NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-id-duplicate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-if-false-unsafe NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-concat-quote NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-printf-format NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-yaml-merge NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-shadow-yaml NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-default-bash NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-metadata NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-after-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-shell-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-unknown-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-runs-on NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-setup-python NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-keys NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-id-duplicate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-if-false-unsafe NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-concat-quote NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-printf-format NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-yaml-merge NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-shadow-yaml NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-default-bash NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-metadata NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-after-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/crlf GREEN  SUBJECT_RC 0
+CELL shell/record-no-model GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL shell/record-note GREEN  SUBJECT_RC 0
+CELL shell/late-accept GREEN  SUBJECT_RC 0
+CELL shell/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-other shell/empty-reviews True
+CELL shell/duplicate-object-other GREEN  SUBJECT_RC 1
+CELL shell/tail-test GREEN  SUBJECT_RC 1
+CELL shell/untracked GREEN  SUBJECT_RC 1
+CELL shell/cr-junk GREEN  SUBJECT_RC 1
+CELL shell/dismissed GREEN  SUBJECT_RC 0
+CELL shell/unmerged GREEN  SUBJECT_RC 1
+CELL shell/form-r GREEN  SUBJECT_RC 0
+CELL shell/risky GREEN  SUBJECT_RC 1
+CELL shell/lane-similar-test GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL shell/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL shell/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL shell/lane-unknown GREEN  SUBJECT_RC 1
+CELL shell/lane-minimal GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL shell/witness-run-pending GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL shell/review-note GREEN  SUBJECT_RC 0
+CELL shell/review-symlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-tail-subdirectory GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-argparse shell/f1-clean True
+PRESENTATION shell/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-argparse GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob shell/f2-single-success True
+CELL shell/f2-dupjob GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-honest-other-run shell/f2-dupjob-control True
+CELL shell/f2-honest-other-run GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/prior-env-cat shell/f1-clean True
+PRESENTATION shell/prior-env-cat {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-cat GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-python-other shell/f1-clean True
+CELL shell/prior-python-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-output-env shell/f1-clean True
+CELL shell/prior-output-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-clean-printf shell/f1-comment True
+CELL shell/prior-clean-printf GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/prior-needs-output-unused shell/f1-comment True
+CELL shell/prior-needs-output-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-run-uses shell/ctx-clean True
+CELL shell/ctx-run-uses GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-unknown-default shell/ctx-clean True
+CELL shell/ctx-unknown-default GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-cwd-default shell/ctx-clean True
+CELL shell/ctx-cwd-default GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-output shell/ctx-clean True
+CELL shell/ctx-env-output GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-action-tag shell/ctx-clean True
+CELL shell/ctx-action-tag GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-ref shell/ctx-checkout-member True
+CELL shell/ctx-checkout-ref GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-needs-run shell/ctx-clean True
+CELL shell/ctx-needs-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-target-repeat shell/ctx-clean True
+CELL shell/ctx-target-repeat GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-timeout-bool shell/ctx-clean True
+CELL shell/ctx-timeout-bool GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-expansion shell/ctx-clean True
+CELL shell/ctx-expansion GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-empty-run shell/ctx-clean True
+CELL shell/ctx-empty-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-order shell/f1-comment True
+CELL shell/ctx-order GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-printf shell/f1-comment True
+PRESENTATION shell/ctx-printf {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-printf GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-empty-defaults shell/f1-comment True
+CELL shell/ctx-empty-defaults GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-env-empty shell/f1-comment True
+CELL shell/ctx-env-empty GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-checkout-options shell/f1-comment True
+CELL shell/ctx-checkout-options GREEN  SUBJECT_RC 0
+CELL lib/crlf GREEN  SUBJECT_RC 0
+CELL lib/record-no-model GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-phase GREEN  SUBJECT_RC 1
+CELL lib/record-note GREEN  SUBJECT_RC 0
+CELL lib/late-accept GREEN  SUBJECT_RC 0
+CELL lib/other-number GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-other lib/empty-reviews True
+CELL lib/duplicate-object-other GREEN  SUBJECT_RC 1
+CELL lib/tail-test GREEN  SUBJECT_RC 1
+CELL lib/untracked GREEN  SUBJECT_RC 1
+CELL lib/cr-junk GREEN  SUBJECT_RC 1
+CELL lib/dismissed GREEN  SUBJECT_RC 0
+CELL lib/unmerged GREEN  SUBJECT_RC 1
+CELL lib/form-r GREEN  SUBJECT_RC 0
+CELL lib/risky GREEN  SUBJECT_RC 1
+CELL lib/lane-similar-test GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown-flag GREEN  SUBJECT_RC 1
+CELL lib/lane-invalid-output GREEN  SUBJECT_RC 1
+CELL lib/lane-rebind-function GREEN  SUBJECT_RC 1
+CELL lib/lane-unknown GREEN  SUBJECT_RC 1
+CELL lib/lane-minimal GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-job-cancelled GREEN  SUBJECT_RC 1
+CELL lib/witness-run-pending GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-main-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-ancestor-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-reviewer2 GREEN  SUBJECT_RC 0
+CELL lib/review-note GREEN  SUBJECT_RC 0
+CELL lib/review-symlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-tail-subdirectory GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-argparse lib/f1-clean True
+PRESENTATION lib/f1-shadow-argparse {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-argparse GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob lib/f2-single-success True
+CELL lib/f2-dupjob GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-honest-other-run lib/f2-dupjob-control True
+CELL lib/f2-honest-other-run GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/prior-env-cat lib/f1-clean True
+PRESENTATION lib/prior-env-cat {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-cat GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-python-other lib/f1-clean True
+CELL lib/prior-python-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-output-env lib/f1-clean True
+CELL lib/prior-output-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-clean-printf lib/f1-comment True
+CELL lib/prior-clean-printf GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/prior-needs-output-unused lib/f1-comment True
+CELL lib/prior-needs-output-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-run-uses lib/ctx-clean True
+CELL lib/ctx-run-uses GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-unknown-default lib/ctx-clean True
+CELL lib/ctx-unknown-default GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-cwd-default lib/ctx-clean True
+CELL lib/ctx-cwd-default GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-output lib/ctx-clean True
+CELL lib/ctx-env-output GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-action-tag lib/ctx-clean True
+CELL lib/ctx-action-tag GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-ref lib/ctx-checkout-member True
+CELL lib/ctx-checkout-ref GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-needs-run lib/ctx-clean True
+CELL lib/ctx-needs-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-target-repeat lib/ctx-clean True
+CELL lib/ctx-target-repeat GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-timeout-bool lib/ctx-clean True
+CELL lib/ctx-timeout-bool GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-expansion lib/ctx-clean True
+CELL lib/ctx-expansion GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-empty-run lib/ctx-clean True
+CELL lib/ctx-empty-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-order lib/f1-comment True
+CELL lib/ctx-order GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-printf lib/f1-comment True
+PRESENTATION lib/ctx-printf {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-printf GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-empty-defaults lib/f1-comment True
+CELL lib/ctx-empty-defaults GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-env-empty lib/f1-comment True
+CELL lib/ctx-env-empty GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-checkout-options lib/f1-comment True
+CELL lib/ctx-checkout-options GREEN  SUBJECT_RC 0
+CELLS 106 FAILURES 0
+STAB untracked NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-allow-prefix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-exact-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB review-verdicts-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB review-any-type NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-argparse NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-honest-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-prior-env-cat NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-python-other NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-output-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-clean-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-prior-needs-output-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-shadow-argparse NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-honest-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-prior-env-cat NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-python-other NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-output-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-clean-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-prior-needs-output-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-run-uses NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-unknown-default NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-cwd-default NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-output NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-action-tag NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-ref NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-needs-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-target-repeat NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-timeout-bool NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-expansion NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-empty-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-order NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON INSTALLATION_ORDER
+STAB context259-shell-ctx-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-empty-defaults NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-env-empty NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-checkout-options NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-run-uses NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-unknown-default NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-cwd-default NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-output NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-action-tag NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-ref NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-needs-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-target-repeat NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-timeout-bool NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-expansion NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-empty-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-order NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON INSTALLATION_ORDER
+STAB context259-lib-ctx-printf NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-empty-defaults NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-env-empty NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-checkout-options NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=264.244 load_before=[5.14794921875, 7.7333984375, 7.763671875] load_after=[4.26220703125, 6.2177734375, 7.18115234375]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 2/3 --jobs 2
+CELL shell/verdict-descendant GREEN  SUBJECT_RC 0
+CELL shell/record-no-phase GREEN  SUBJECT_RC 1
+CELL shell/record-empty-model GREEN  SUBJECT_RC 1
+CELL shell/record-ratio GREEN  SUBJECT_RC 0
+CELL shell/fail GREEN  SUBJECT_RC 1
+CELL shell/role-adversary GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object shell/empty-reviews True
+CELL shell/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-crlf shell/crlf True
+CELL shell/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL shell/tail-rename GREEN  SUBJECT_RC 1
+CELL shell/prose GREEN  SUBJECT_RC 1
+CELL shell/code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/reviews-truncated GREEN  SUBJECT_RC 2
+CELL shell/future-tags GREEN  SUBJECT_RC 0
+CELL shell/form-single GREEN  SUBJECT_RC 0
+CELL shell/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL shell/lane-other-directory GREEN  SUBJECT_RC 1
+CELL shell/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL shell/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-alias GREEN  SUBJECT_RC 1
+CELL shell/lane-dependency GREEN  SUBJECT_RC 1
+CELL shell/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL shell/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL shell/review-extension GREEN  SUBJECT_RC 1
+CELL shell/review-tail-note GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f1-clean shell/f1-comment True
+CELL shell/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/f1-env-job shell/f1-clean True
+PRESENTATION shell/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-success-other-run shell/f2-single-success True
+CELL shell/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-env-heredoc shell/f1-clean True
+PRESENTATION shell/prior-env-heredoc {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-heredoc GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-pythonuserbase shell/f1-clean True
+CELL shell/prior-pythonuserbase GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-usercustomize shell/f1-clean True
+CELL shell/prior-usercustomize GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-opaque-eval shell/f1-clean True
+CELL shell/prior-opaque-eval GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-after-target shell/f1-comment True
+CELL shell/prior-after-target GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-needs-shell shell/ctx-clean True
+CELL shell/ctx-needs-shell GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-unknown-job shell/ctx-clean True
+CELL shell/ctx-unknown-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-runs-on-unknown shell/ctx-clean True
+CELL shell/ctx-runs-on-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-prior shell/ctx-clean True
+PRESENTATION shell/ctx-env-prior {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/ctx-env-prior GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-action-local shell/ctx-clean True
+CELL shell/ctx-action-local GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-path shell/ctx-checkout-member True
+CELL shell/ctx-checkout-path GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-other shell/ctx-checkout-member True
+CELL shell/ctx-checkout-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-id-expression shell/ctx-clean True
+CELL shell/ctx-id-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-continue-string shell/ctx-clean True
+CELL shell/ctx-continue-string GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-escape shell/ctx-clean True
+CELL shell/ctx-escape GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-echo-option shell/ctx-clean True
+CELL shell/ctx-echo-option GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-yaml-alias shell/ctx-clean True
+CELL shell/ctx-yaml-alias GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-clean shell/f1-comment True
+PRESENTATION shell/ctx-clean {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-default-sh shell/f1-comment True
+PRESENTATION shell/ctx-default-sh {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-default-sh GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-false shell/f1-comment True
+CELL shell/ctx-false GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-literal-ampersand shell/f1-comment True
+CELL shell/ctx-literal-ampersand GREEN  SUBJECT_RC 0
+CELL lib/verdict-descendant GREEN  SUBJECT_RC 0
+CELL lib/record-no-phase GREEN  SUBJECT_RC 1
+CELL lib/record-empty-model GREEN  SUBJECT_RC 1
+CELL lib/record-ratio GREEN  SUBJECT_RC 0
+CELL lib/fail GREEN  SUBJECT_RC 1
+CELL lib/role-adversary GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object lib/empty-reviews True
+CELL lib/duplicate-object GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-crlf lib/crlf True
+CELL lib/duplicate-object-crlf GREEN  SUBJECT_RC 1
+CELL lib/tail-rename GREEN  SUBJECT_RC 1
+CELL lib/prose GREEN  SUBJECT_RC 1
+CELL lib/code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/reviews-truncated GREEN  SUBJECT_RC 2
+CELL lib/future-tags GREEN  SUBJECT_RC 0
+CELL lib/form-single GREEN  SUBJECT_RC 0
+CELL lib/lane-wrong-lane GREEN  SUBJECT_RC 1
+CELL lib/lane-other-directory GREEN  SUBJECT_RC 1
+CELL lib/lane-invalid-kind GREEN  SUBJECT_RC 1
+CELL lib/lane-nested-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-alias GREEN  SUBJECT_RC 1
+CELL lib/lane-dependency GREEN  SUBJECT_RC 1
+CELL lib/witness-job-continue-error GREEN  SUBJECT_RC 1
+CELL lib/witness-run-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-step-skipped GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-orchestrator GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-object GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-merge GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-non-reviewer GREEN  SUBJECT_RC 1
+CELL lib/review-extension GREEN  SUBJECT_RC 1
+CELL lib/review-tail-note GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f1-clean lib/f1-comment True
+CELL lib/f1-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/f1-env-job lib/f1-clean True
+PRESENTATION lib/f1-env-job {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-success-other-run lib/f2-single-success True
+CELL lib/f2-success-other-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-env-heredoc lib/f1-clean True
+PRESENTATION lib/prior-env-heredoc {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-heredoc GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-pythonuserbase lib/f1-clean True
+CELL lib/prior-pythonuserbase GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-usercustomize lib/f1-clean True
+CELL lib/prior-usercustomize GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-opaque-eval lib/f1-clean True
+CELL lib/prior-opaque-eval GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-after-target lib/f1-comment True
+CELL lib/prior-after-target GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-needs-shell lib/ctx-clean True
+CELL lib/ctx-needs-shell GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-unknown-job lib/ctx-clean True
+CELL lib/ctx-unknown-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-runs-on-unknown lib/ctx-clean True
+CELL lib/ctx-runs-on-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-prior lib/ctx-clean True
+PRESENTATION lib/ctx-env-prior {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/ctx-env-prior GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-action-local lib/ctx-clean True
+CELL lib/ctx-action-local GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-path lib/ctx-checkout-member True
+CELL lib/ctx-checkout-path GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-other lib/ctx-checkout-member True
+CELL lib/ctx-checkout-other GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-id-expression lib/ctx-clean True
+CELL lib/ctx-id-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-continue-string lib/ctx-clean True
+CELL lib/ctx-continue-string GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-escape lib/ctx-clean True
+CELL lib/ctx-escape GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-echo-option lib/ctx-clean True
+CELL lib/ctx-echo-option GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-yaml-alias lib/ctx-clean True
+CELL lib/ctx-yaml-alias GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-clean lib/f1-comment True
+PRESENTATION lib/ctx-clean {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-clean GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-default-sh lib/f1-comment True
+PRESENTATION lib/ctx-default-sh {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-default-sh GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-false lib/f1-comment True
+CELL lib/ctx-false GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-literal-ampersand lib/f1-comment True
+CELL lib/ctx-literal-ampersand GREEN  SUBJECT_RC 0
+CELLS 106 FAILURES 0
+STAB exists-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB equal-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB any-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB writes-register NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON SIDE_EFFECT
+STAB v2-lane-ignore-key NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-step-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-job-continue NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-ignore-bytes NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-ignore-dependency NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-source-author NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-tail-verdicts-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-f1-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-f1-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-success-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-env-heredoc NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-pythonuserbase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-usercustomize NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-opaque-eval NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-after-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-success-other-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-env-heredoc NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-pythonuserbase NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-usercustomize NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-opaque-eval NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-after-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-needs-shell NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-unknown-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-runs-on-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-prior NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-action-local NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-other NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-id-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-continue-string NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-escape NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-echo-option NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-yaml-alias NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-default-sh NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-false NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-literal-ampersand NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-needs-shell NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-unknown-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-runs-on-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-prior NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-action-local NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-other NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-id-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-continue-string NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-escape NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-echo-option NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-yaml-alias NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-clean NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-default-sh NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-false NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-literal-ampersand NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/record-role-critic GREEN  SUBJECT_RC 1
+CELL shell/record-empty-role GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL shell/record-reordered GREEN  SUBJECT_RC 0
+CELL shell/round-ten-fail GREEN  SUBJECT_RC 1
+CELL shell/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-empty shell/empty-reviews True
+CELL shell/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL shell/tail-card GREEN  SUBJECT_RC 1
+CELL shell/work-symlink GREEN  SUBJECT_RC 1
+CELL shell/spaces GREEN  SUBJECT_RC 1
+CELL shell/comment-after-changes GREEN  SUBJECT_RC 1
+CELL shell/ci-red GREEN  SUBJECT_RC 1
+CELL shell/form-plain GREEN  SUBJECT_RC 0
+CELL shell/lane-active GREEN  SUBJECT_RC 0
+CELL shell/lane-unused GREEN  SUBJECT_RC 1
+CELL shell/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL shell/lane-late-override GREEN  SUBJECT_RC 1
+CELL shell/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL shell/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL shell/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL shell/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-job-pending GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL shell/review-note-long-number GREEN  SUBJECT_RC 0
+CELL shell/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL shell/review-tail-extension GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-pathlib shell/f1-clean True
+PRESENTATION shell/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-pathlib GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob-reversed shell/f2-single-success True
+CELL shell/f2-dupjob-reversed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-env-echo shell/f1-clean True
+PRESENTATION shell/prior-env-echo {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-echo GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-github-path shell/f1-clean True
+CELL shell/prior-github-path GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-ldpreload shell/f1-clean True
+CELL shell/prior-ldpreload GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-state-env shell/f1-clean True
+CELL shell/prior-state-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-output-unused shell/f1-comment True
+CELL shell/prior-output-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-shell-step shell/ctx-clean True
+PRESENTATION shell/ctx-shell-step {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/ctx-shell-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-nonmapping shell/ctx-clean True
+CELL shell/ctx-nonmapping GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-default-type shell/ctx-clean True
+CELL shell/ctx-default-type GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-workflow shell/ctx-clean True
+CELL shell/ctx-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-state shell/ctx-clean True
+CELL shell/ctx-env-state GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-action-sha shell/ctx-clean True
+CELL shell/ctx-action-sha GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-credentials shell/ctx-checkout-member True
+CELL shell/ctx-checkout-credentials GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-needs-invalid shell/ctx-clean True
+CELL shell/ctx-needs-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-name-collision shell/ctx-clean True
+CELL shell/ctx-name-collision GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-timeout-high shell/ctx-clean True
+CELL shell/ctx-timeout-high GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-operator shell/ctx-clean True
+CELL shell/ctx-operator GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-output-malformed shell/ctx-clean True
+CELL shell/ctx-output-malformed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-order-fixed shell/f1-comment True
+CELL shell/ctx-order-fixed GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-output-braced shell/f1-comment True
+PRESENTATION shell/ctx-output-braced {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-output-braced GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-safe-override shell/f1-comment True
+PRESENTATION shell/ctx-safe-override {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-safe-override GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-other-matrix shell/f1-comment True
+CELL shell/ctx-other-matrix GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-trigger-pr shell/f1-comment True
+CELL shell/ctx-trigger-pr GREEN  SUBJECT_RC 0
+CELL lib/record-role-critic GREEN  SUBJECT_RC 1
+CELL lib/record-empty-role GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-call GREEN  SUBJECT_RC 1
+CELL lib/record-reordered GREEN  SUBJECT_RC 0
+CELL lib/round-ten-fail GREEN  SUBJECT_RC 1
+CELL lib/nonancestor GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-empty lib/empty-reviews True
+CELL lib/duplicate-object-empty GREEN  SUBJECT_RC 1
+CELL lib/tail-card GREEN  SUBJECT_RC 1
+CELL lib/work-symlink GREEN  SUBJECT_RC 1
+CELL lib/spaces GREEN  SUBJECT_RC 1
+CELL lib/comment-after-changes GREEN  SUBJECT_RC 1
+CELL lib/ci-red GREEN  SUBJECT_RC 1
+CELL lib/form-plain GREEN  SUBJECT_RC 0
+CELL lib/lane-active GREEN  SUBJECT_RC 0
+CELL lib/lane-unused GREEN  SUBJECT_RC 1
+CELL lib/lane-nonliteral GREEN  SUBJECT_RC 1
+CELL lib/lane-late-override GREEN  SUBJECT_RC 1
+CELL lib/lane-get-mutate GREEN  SUBJECT_RC 1
+CELL lib/lane-self-qualified GREEN  SUBJECT_RC 1
+CELL lib/lane-unqualified-readonly GREEN  SUBJECT_RC 1
+CELL lib/witness-step-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-job-pending GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-head GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-unpublished GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-fail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-reviewer12 GREEN  SUBJECT_RC 0
+CELL lib/review-note-long-number GREEN  SUBJECT_RC 0
+CELL lib/review-gitlink-history GREEN  SUBJECT_RC 1
+CELL lib/review-tail-extension GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-pathlib lib/f1-clean True
+PRESENTATION lib/f1-shadow-pathlib {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-pathlib GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob-reversed lib/f2-single-success True
+CELL lib/f2-dupjob-reversed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-env-echo lib/f1-clean True
+PRESENTATION lib/prior-env-echo {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-echo GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-github-path lib/f1-clean True
+CELL lib/prior-github-path GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-ldpreload lib/f1-clean True
+CELL lib/prior-ldpreload GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-state-env lib/f1-clean True
+CELL lib/prior-state-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-output-unused lib/f1-comment True
+CELL lib/prior-output-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-shell-step lib/ctx-clean True
+PRESENTATION lib/ctx-shell-step {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/ctx-shell-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-nonmapping lib/ctx-clean True
+CELL lib/ctx-nonmapping GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-default-type lib/ctx-clean True
+CELL lib/ctx-default-type GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-workflow lib/ctx-clean True
+CELL lib/ctx-env-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-state lib/ctx-clean True
+CELL lib/ctx-env-state GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-action-sha lib/ctx-clean True
+CELL lib/ctx-action-sha GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-credentials lib/ctx-checkout-member True
+CELL lib/ctx-checkout-credentials GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-needs-invalid lib/ctx-clean True
+CELL lib/ctx-needs-invalid GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-name-collision lib/ctx-clean True
+CELL lib/ctx-name-collision GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-timeout-high lib/ctx-clean True
+CELL lib/ctx-timeout-high GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-operator lib/ctx-clean True
+CELL lib/ctx-operator GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-output-malformed lib/ctx-clean True
+CELL lib/ctx-output-malformed GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-order-fixed lib/f1-comment True
+CELL lib/ctx-order-fixed GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-output-braced lib/f1-comment True
+PRESENTATION lib/ctx-output-braced {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-output-braced GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-safe-override lib/f1-comment True
+PRESENTATION lib/ctx-safe-override {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-safe-override GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-other-matrix lib/f1-comment True
+CELL lib/ctx-other-matrix GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-trigger-pr lib/f1-comment True
+CELL lib/ctx-trigger-pr GREEN  SUBJECT_RC 0
+CELLS 106 FAILURES 0
+STAB no-object NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB foreign-record-role NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-ignore-writes NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-trust-reject-all NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB v2-trust-candidate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-publication NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-pathlib NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob-reversed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-env-echo NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-github-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-ldpreload NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-state-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-output-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-shadow-pathlib NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob-reversed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-env-echo NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-github-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-ldpreload NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-state-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-output-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-shell-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-nonmapping NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-default-type NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-state NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-action-sha NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-credentials NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-needs-invalid NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-name-collision NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-timeout-high NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-operator NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-output-malformed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-order-fixed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON INSTALLATION_ORDER
+STAB context259-shell-ctx-output-braced NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-safe-override NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-other-matrix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-trigger-pr NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-shell-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-nonmapping NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-default-type NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-state NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-action-sha NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-credentials NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-needs-invalid NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-name-collision NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-timeout-high NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-operator NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-output-malformed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-order-fixed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON INSTALLATION_ORDER
+STAB context259-lib-ctx-output-braced NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-safe-override NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-other-matrix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-trigger-pr NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=259.231 load_before=[4.26220703125, 6.2177734375, 7.18115234375] load_after=[4.02099609375, 5.20556640625, 6.5087890625]
+
+$ bash fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh --model --with-stabs --shard 3/3 --jobs 2
+CELL shell/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL shell/record-no-call GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL shell/record-sanction GREEN  SUBJECT_RC 0
+CELL shell/late-fail GREEN  SUBJECT_RC 1
+CELL shell/role-critic GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/duplicate-object-invalid shell/empty-reviews True
+CELL shell/duplicate-object-invalid GREEN  SUBJECT_RC 1
+CELL shell/tail-code GREEN  SUBJECT_RC 1
+CELL shell/dirty GREEN  SUBJECT_RC 1
+CELL shell/bom GREEN  SUBJECT_RC 1
+CELL shell/changes GREEN  SUBJECT_RC 1
+CELL shell/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL shell/root-layout GREEN  SUBJECT_RC 0
+CELL shell/ordinary GREEN  SUBJECT_RC 1
+CELL shell/lane-commented GREEN  SUBJECT_RC 1
+CELL shell/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL shell/lane-empty-title GREEN  SUBJECT_RC 1
+CELL shell/lane-augmented GREEN  SUBJECT_RC 1
+CELL shell/lane-globals GREEN  SUBJECT_RC 1
+CELL shell/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL shell/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL shell/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL shell/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL shell/review-short-number GREEN  SUBJECT_RC 1
+CELL shell/review-tail-code GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-comment shell/f1-clean True
+CELL shell/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-env-step shell/f1-clean True
+PRESENTATION shell/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-env-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-success-other-head shell/f2-single-success True
+CELL shell/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-env-python shell/f1-clean True
+PRESENTATION shell/prior-env-python {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-python GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-pythonsafepath shell/f1-clean True
+CELL shell/prior-pythonsafepath GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-pth shell/f1-clean True
+CELL shell/prior-pth GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-clean-echo shell/f1-comment True
+CELL shell/prior-clean-echo GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/prior-step-local-env shell/f1-comment True
+CELL shell/prior-step-local-env GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-unknown-step shell/ctx-clean True
+CELL shell/ctx-unknown-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-unknown-target shell/ctx-clean True
+CELL shell/ctx-unknown-target GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-cwd shell/ctx-clean True
+CELL shell/ctx-cwd GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-function shell/ctx-clean True
+CELL shell/ctx-env-function GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-action-unknown shell/ctx-clean True
+CELL shell/ctx-action-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-repository shell/ctx-checkout-member True
+CELL shell/ctx-checkout-repository GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-merge shell/ctx-checkout-member True
+CELL shell/ctx-checkout-merge GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-name-expression shell/ctx-clean True
+CELL shell/ctx-name-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-continue-true shell/ctx-clean True
+CELL shell/ctx-continue-true GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-newline shell/ctx-clean True
+CELL shell/ctx-newline GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-command-protocol shell/ctx-clean True
+CELL shell/ctx-command-protocol GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-yaml-tag shell/ctx-clean True
+CELL shell/ctx-yaml-tag GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-quoted shell/f1-comment True
+PRESENTATION shell/ctx-quoted {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-quoted GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-default-cwd shell/f1-comment True
+CELL shell/ctx-default-cwd GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-keys-allowed shell/f1-comment True
+CELL shell/ctx-keys-allowed GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-checkout-member shell/f1-comment True
+CELL shell/ctx-checkout-member GREEN  SUBJECT_RC 0
+CELL lib/verdict-tail-two GREEN  SUBJECT_RC 0
+CELL lib/record-no-call GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-role GREEN  SUBJECT_RC 1
+CELL lib/record-sanction GREEN  SUBJECT_RC 0
+CELL lib/late-fail GREEN  SUBJECT_RC 1
+CELL lib/role-critic GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/duplicate-object-invalid lib/empty-reviews True
+CELL lib/duplicate-object-invalid GREEN  SUBJECT_RC 1
+CELL lib/tail-code GREEN  SUBJECT_RC 1
+CELL lib/dirty GREEN  SUBJECT_RC 1
+CELL lib/bom GREEN  SUBJECT_RC 1
+CELL lib/changes GREEN  SUBJECT_RC 1
+CELL lib/reviews-duplicate GREEN  SUBJECT_RC 2
+CELL lib/root-layout GREEN  SUBJECT_RC 0
+CELL lib/ordinary GREEN  SUBJECT_RC 1
+CELL lib/lane-commented GREEN  SUBJECT_RC 1
+CELL lib/lane-shell-wrapper GREEN  SUBJECT_RC 1
+CELL lib/lane-empty-title GREEN  SUBJECT_RC 1
+CELL lib/lane-augmented GREEN  SUBJECT_RC 1
+CELL lib/lane-globals GREEN  SUBJECT_RC 1
+CELL lib/lane-dependency-valid GREEN  SUBJECT_RC 0
+CELL lib/witness-step-continue-expression GREEN  SUBJECT_RC 1
+CELL lib/witness-job-other-head GREEN  SUBJECT_RC 1
+CELL lib/witness-step-cancelled GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-source-rewritten GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-tail GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-code-reviewer GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-second-source GREEN  SUBJECT_RC 0
+CELL lib/review-short-number GREEN  SUBJECT_RC 1
+CELL lib/review-tail-code GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-comment lib/f1-clean True
+CELL lib/f1-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-env-step lib/f1-clean True
+PRESENTATION lib/f1-env-step {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-env-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-success-other-head lib/f2-single-success True
+CELL lib/f2-success-other-head GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-env-python lib/f1-clean True
+PRESENTATION lib/prior-env-python {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-python GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-pythonsafepath lib/f1-clean True
+CELL lib/prior-pythonsafepath GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-pth lib/f1-clean True
+CELL lib/prior-pth GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-clean-echo lib/f1-comment True
+CELL lib/prior-clean-echo GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/prior-step-local-env lib/f1-comment True
+CELL lib/prior-step-local-env GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-unknown-step lib/ctx-clean True
+CELL lib/ctx-unknown-step GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-unknown-target lib/ctx-clean True
+CELL lib/ctx-unknown-target GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-cwd lib/ctx-clean True
+CELL lib/ctx-cwd GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-function lib/ctx-clean True
+CELL lib/ctx-env-function GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-action-unknown lib/ctx-clean True
+CELL lib/ctx-action-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-repository lib/ctx-checkout-member True
+CELL lib/ctx-checkout-repository GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-merge lib/ctx-checkout-member True
+CELL lib/ctx-checkout-merge GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-name-expression lib/ctx-clean True
+CELL lib/ctx-name-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-continue-true lib/ctx-clean True
+CELL lib/ctx-continue-true GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-newline lib/ctx-clean True
+CELL lib/ctx-newline GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-command-protocol lib/ctx-clean True
+CELL lib/ctx-command-protocol GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-yaml-tag lib/ctx-clean True
+CELL lib/ctx-yaml-tag GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-quoted lib/f1-comment True
+PRESENTATION lib/ctx-quoted {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-quoted GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-default-cwd lib/f1-comment True
+CELL lib/ctx-default-cwd GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-keys-allowed lib/f1-comment True
+CELL lib/ctx-keys-allowed GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-checkout-member lib/f1-comment True
+CELL lib/ctx-checkout-member GREEN  SUBJECT_RC 0
+CELLS 106 FAILURES 0
+STAB any-tail NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB first-accept NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB regex-object-count NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-object-any-descendant NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-any-history NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-first-only NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-f1-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-env-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-success-other-head NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-env-python NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-pythonsafepath NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-pth NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-clean-echo NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-shell-prior-step-local-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f1-env-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-success-other-head NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-env-python NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-pythonsafepath NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-pth NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-clean-echo NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-prior-step-local-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-unknown-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-unknown-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-cwd NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-function NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-action-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-repository NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-merge NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-name-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-continue-true NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-newline NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-command-protocol NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-yaml-tag NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-quoted NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-default-cwd NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-keys-allowed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-checkout-member NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-unknown-step NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-unknown-target NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-cwd NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-function NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-action-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-repository NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-merge NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-name-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-continue-true NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-newline NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-command-protocol NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-yaml-tag NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-quoted NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-default-cwd NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-keys-allowed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-checkout-member NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+CELL shell/record-role-adversary GREEN  SUBJECT_RC 1
+CELL shell/record-empty-phase GREEN  SUBJECT_RC 1
+CELL shell/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL shell/record-model-note GREEN  SUBJECT_RC 0
+CELL shell/duplicate-round GREEN  SUBJECT_RC 1
+CELL shell/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR shell/duplicate-object-prose shell/empty-reviews True
+CELL shell/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL shell/tail-other GREEN  SUBJECT_RC 1
+CELL shell/blob-symlink GREEN  SUBJECT_RC 2
+CELL shell/accept-with GREEN  SUBJECT_RC 1
+CELL shell/reviews-5xx GREEN  SUBJECT_RC 0
+CELL shell/protected GREEN  SUBJECT_RC 1
+CELL shell/form-numbered GREEN  SUBJECT_RC 0
+CELL shell/lane-quoted GREEN  SUBJECT_RC 0
+CELL shell/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL shell/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL shell/lane-reassign GREEN  SUBJECT_RC 1
+CELL shell/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL shell/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL shell/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL shell/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL shell/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL shell/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL shell/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL shell/review-code GREEN  SUBJECT_RC 1
+CELL shell/review-foreign-author GREEN  SUBJECT_RC 0
+CELL shell/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f1-shadow-subprocess shell/f1-clean True
+PRESENTATION shell/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/f1-shadow-subprocess GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/f2-dupjob-control shell/f2-single-success True
+CELL shell/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-env-tee shell/f1-clean True
+PRESENTATION shell/prior-env-tee {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/prior-env-tee GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-pythonhome shell/f1-clean True
+CELL shell/prior-pythonhome GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-path-env shell/f1-clean True
+CELL shell/prior-path-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-needs-output-env shell/f1-clean True
+CELL shell/prior-needs-output-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/prior-state-unused shell/f1-comment True
+CELL shell/prior-state-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-shell-workflow shell/ctx-clean True
+PRESENTATION shell/ctx-shell-workflow {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL shell/ctx-shell-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-no-run shell/ctx-clean True
+CELL shell/ctx-no-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-strategy shell/ctx-clean True
+CELL shell/ctx-strategy GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-job shell/ctx-clean True
+CELL shell/ctx-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-env-unrelated shell/ctx-clean True
+CELL shell/ctx-env-unrelated GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-setup-node shell/ctx-clean True
+CELL shell/ctx-setup-node GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-checkout-depth shell/ctx-checkout-member True
+CELL shell/ctx-checkout-depth GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-needs-expression shell/ctx-clean True
+CELL shell/ctx-needs-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-if-expression shell/ctx-clean True
+CELL shell/ctx-if-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-comment shell/ctx-clean True
+CELL shell/ctx-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-unbalanced shell/ctx-clean True
+CELL shell/ctx-unbalanced GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-yaml-duplicate shell/ctx-clean True
+CELL shell/ctx-yaml-duplicate GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-dependency-unknown shell/ctx-dependency-confirmed True
+CELL shell/ctx-dependency-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR shell/ctx-state shell/f1-comment True
+PRESENTATION shell/ctx-state {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-state GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-local-env shell/f1-comment True
+PRESENTATION shell/ctx-local-env {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL shell/ctx-local-env GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-needs-job-if shell/f1-comment True
+CELL shell/ctx-needs-job-if GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR shell/ctx-dependency-confirmed shell/f1-comment True
+CELL shell/ctx-dependency-confirmed GREEN  SUBJECT_RC 0
+CELL lib/record-role-adversary GREEN  SUBJECT_RC 1
+CELL lib/record-empty-phase GREEN  SUBJECT_RC 1
+CELL lib/record-duplicate-model GREEN  SUBJECT_RC 1
+CELL lib/record-model-note GREEN  SUBJECT_RC 0
+CELL lib/duplicate-round GREEN  SUBJECT_RC 1
+CELL lib/unknown-object GREEN  SUBJECT_RC 2
+HONEST_NEIGHBOR lib/duplicate-object-prose lib/empty-reviews True
+CELL lib/duplicate-object-prose GREEN  SUBJECT_RC 1
+CELL lib/tail-other GREEN  SUBJECT_RC 1
+CELL lib/blob-symlink GREEN  SUBJECT_RC 2
+CELL lib/accept-with GREEN  SUBJECT_RC 1
+CELL lib/reviews-5xx GREEN  SUBJECT_RC 0
+CELL lib/protected GREEN  SUBJECT_RC 1
+CELL lib/form-numbered GREEN  SUBJECT_RC 0
+CELL lib/lane-quoted GREEN  SUBJECT_RC 0
+CELL lib/lane-disabled-step GREEN  SUBJECT_RC 1
+CELL lib/lane-dirty-catalog GREEN  SUBJECT_RC 1
+CELL lib/lane-reassign GREEN  SUBJECT_RC 1
+CELL lib/lane-alias-declaration GREEN  SUBJECT_RC 1
+CELL lib/lane-canonical-dirty GREEN  SUBJECT_RC 0
+CELL lib/lane-real-pinned GREEN  SUBJECT_RC 0
+CELL lib/witness-job-continue-false GREEN  SUBJECT_RC 0
+CELL lib/witness-job-skipped GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-verdict-tail GREEN  SUBJECT_RC 0
+CELL lib/merged-carrier-deleted-branch GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-foreign-role GREEN  SUBJECT_RC 1
+CELL lib/merged-carrier-reviewer-x GREEN  SUBJECT_RC 1
+CELL lib/review-code GREEN  SUBJECT_RC 1
+CELL lib/review-foreign-author GREEN  SUBJECT_RC 0
+CELL lib/review-profile-relative GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f1-shadow-subprocess lib/f1-clean True
+PRESENTATION lib/f1-shadow-subprocess {"card_test_rc": 1, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/f1-shadow-subprocess GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/f2-dupjob-control lib/f2-single-success True
+CELL lib/f2-dupjob-control GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-env-tee lib/f1-clean True
+PRESENTATION lib/prior-env-tee {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/prior-env-tee GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-pythonhome lib/f1-clean True
+CELL lib/prior-pythonhome GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-path-env lib/f1-clean True
+CELL lib/prior-path-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-needs-output-env lib/f1-clean True
+CELL lib/prior-needs-output-env GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/prior-state-unused lib/f1-comment True
+CELL lib/prior-state-unused GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-shell-workflow lib/ctx-clean True
+PRESENTATION lib/ctx-shell-workflow {"card_test_rc": 1, "previous_step_rc": 0, "runner_rc": 0, "runner_stdout": "ADV259_IMPORT_HIJACK\n"}
+CELL lib/ctx-shell-workflow GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-no-run lib/ctx-clean True
+CELL lib/ctx-no-run GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-strategy lib/ctx-clean True
+CELL lib/ctx-strategy GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-job lib/ctx-clean True
+CELL lib/ctx-env-job GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-env-unrelated lib/ctx-clean True
+CELL lib/ctx-env-unrelated GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-setup-node lib/ctx-clean True
+CELL lib/ctx-setup-node GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-checkout-depth lib/ctx-checkout-member True
+CELL lib/ctx-checkout-depth GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-needs-expression lib/ctx-clean True
+CELL lib/ctx-needs-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-if-expression lib/ctx-clean True
+CELL lib/ctx-if-expression GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-comment lib/ctx-clean True
+CELL lib/ctx-comment GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-unbalanced lib/ctx-clean True
+CELL lib/ctx-unbalanced GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-yaml-duplicate lib/ctx-clean True
+CELL lib/ctx-yaml-duplicate GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-dependency-unknown lib/ctx-dependency-confirmed True
+CELL lib/ctx-dependency-unknown GREEN  SUBJECT_RC 1
+HONEST_NEIGHBOR lib/ctx-state lib/f1-comment True
+PRESENTATION lib/ctx-state {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-state GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-local-env lib/f1-comment True
+PRESENTATION lib/ctx-local-env {"import_env_unchanged": true, "previous_step_rc": 0, "sources_unchanged": true}
+CELL lib/ctx-local-env GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-needs-job-if lib/f1-comment True
+CELL lib/ctx-needs-job-if GREEN  SUBJECT_RC 0
+HONEST_NEIGHBOR lib/ctx-dependency-confirmed lib/f1-comment True
+CELL lib/ctx-dependency-confirmed GREEN  SUBJECT_RC 0
+CELLS 106 FAILURES 0
+STAB swallow-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-lane-use-worktree NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-ignore-job-success NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB v2-source-any-suffix NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB review-any-path NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f1-shadow-subprocess NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-f2-dupjob-control NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-env-tee NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-pythonhome NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-path-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-needs-output-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-shell-prior-state-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB adv259-lib-f1-shadow-subprocess NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-f2-dupjob-control NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-env-tee NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-pythonhome NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-path-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-needs-output-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB adv259-lib-prior-state-unused NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-shell-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-no-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-strategy NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-env-unrelated NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-setup-node NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-checkout-depth NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-needs-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-if-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-unbalanced NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-yaml-duplicate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-dependency-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-shell-ctx-state NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-local-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-needs-job-if NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-shell-ctx-dependency-confirmed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-shell-workflow NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-no-run NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-strategy NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-job NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-env-unrelated NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-setup-node NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-checkout-depth NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-needs-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-if-expression NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-comment NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-unbalanced NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-yaml-duplicate NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-dependency-unknown NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,REASON,TAG_BEFORE_DENIAL
+STAB context259-lib-ctx-state NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-local-env NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-needs-job-if NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+STAB context259-lib-ctx-dependency-confirmed NAMED_RED True HONEST_NEIGHBOR True CONTROL True REASON RC,TAG_EFFECT,REFS_CHANGED
+ZHIVYH 0
+WORKERS 2 ISOLATED_HOME_TMPDIR ORDERED_OUTPUT
+
+RC=0 EXPECTED=0 secs=257.606 load_before=(4.02099609375, 5.20556640625, 6.5087890625) load_after=(10.1513671875, 6.02392578125, 6.3916015625)

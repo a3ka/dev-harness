@@ -10,6 +10,10 @@ import sys
 import atexit
 from contextlib import ExitStack
 import trusted
+import f1f2
+import previous_steps
+import effective_context
+import cli_environment
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
@@ -58,6 +62,35 @@ def evaluate(cell, repo=None, mutation=''):
             return evaluate(cell, repo=installation)
     if cell == 'full-path-unchanged':
         return full_guard(repo)
+    case = cell.split('/')[1]
+    if case in cli_environment.CASES:
+        target = repo
+        if target is None:
+            key = ('cli259', bool(mutation))
+            if key not in INSTALLATIONS:
+                INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(
+                    cli_environment.installation(ROOT, mutation=mutation))
+            target = INSTALLATIONS[key]
+        return cli_environment.evaluate(cell, target, snapshot, mutation)
+    if case in effective_context.CASES or mutation.startswith('context259-'):
+        operation, variant = effective_context.shape(mutation, case)
+        key = ('context259', repo or ROOT, repo is None, operation, variant)
+        if key not in INSTALLATIONS:
+            INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(
+                effective_context.installation(repo or ROOT, reference=repo is None,
+                                               operation=operation, variant=variant))
+        with world.world(case) as w:
+            effective_context.arm(w, INSTALLATIONS[key], case)
+            return evaluate_world(cell, w, INSTALLATIONS[key], '')
+    if cell.split('/')[1] in f1f2.CASES:
+        # Production retains its real manifest. Only the explicit model/stab
+        # route adds the reference corrections in a separate installation.
+        key = ('adv259', repo or ROOT, repo is None, mutation)
+        if key not in INSTALLATIONS:
+            INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(
+                f1f2.installation(repo or ROOT, reference=repo is None, mutation=mutation))
+        with world.world(cell.split('/')[1]) as w:
+            return evaluate_world(cell, w, INSTALLATIONS[key], '')
     if repo is not None and cell.split('/')[1].startswith('lane-'):
         variant = 'unreadable' if cell.endswith('/lane-unreadable-trust') else 'normal'
         key = (repo, variant)
@@ -110,6 +143,11 @@ def evaluate_world(cell, w, repo, mutation):
         failures.append('OUTPUT')
     if any(token in output for token in ('Traceback', 'SyntaxError', 'command not found')):
         failures.append('TOOL_FAILURE')
+    order = None
+    if 'order' in w:
+        order = effective_context.order_observed(*w['order'])
+        if not order:
+            failures.append('INSTALLATION_ORDER')
     if snapshot(root) != before:
         failures.append('SIDE_EFFECT')
     tag_result = call(['git', '-C', root, 'rev-parse', '--verify', 'refs/tags/' + tag])
@@ -124,7 +162,8 @@ def evaluate_world(cell, w, repo, mutation):
         failures.append('TAG_BEFORE_DENIAL')
     elif world.prior.git(root, 'show-ref') != refs:
         failures.append('REFS_CHANGED')
-    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace')}
+    return not failures, ','.join(failures), {'rc': p.returncode, 'stdout': p.stdout.decode(errors='replace'), 'stderr': p.stderr.decode(errors='replace'),
+                                            'presentation': w.get('presentation'), 'installation_order': order}
 
 
 def syntax():
@@ -153,7 +192,9 @@ def run_stabs(selected, controls):
         caught, why, result = evaluate(red, mutation=name)
         mutated_neighbor = evaluate(neighbor, mutation=name)[0]
         named = (not caught and 'TOOL_FAILURE' not in why and result is not None
-                 and (result['rc'] != CELLS[red][0] or 'SIDE_EFFECT' in why))
+                 and (result['rc'] != CELLS[red][0] or 'SIDE_EFFECT' in why
+                      or (name.startswith('context259-') and 'INSTALLATION_ORDER' in why
+                          and result.get('installation_order') is False)))
         ok = control and honest_neighbor and mutated_neighbor and named
         print('STAB', name, 'NAMED_RED', named, 'HONEST_NEIGHBOR', honest_neighbor and mutated_neighbor,
               'CONTROL', control, 'REASON', why, flush=True)
@@ -182,8 +223,23 @@ def main():
             parser.error('--jobs 2 требует --shard')
         return run_workers(Path(__file__).resolve(), sys.argv[1:])
     if args.catalog:
+        if not (set(previous_steps.CASES) == set(previous_steps.BODIES) == set(previous_steps.CHANNELS)):
+            raise RuntimeError('ADV259W_CATALOG: case/body/branch mismatch')
+        import effective_context_reference
+        if ({row[2] for row in effective_context.RECORDS.values()}
+                - effective_context_reference.OPERATIONS - effective_context.INSTALLATION_OPS):
+            raise RuntimeError('CONTEXT259_CATALOG: operation without a reference branch')
         print(json.dumps({'cells': CELLS, 'stabs': LINKS, 'before_red': sorted(BEFORE_CELLS),
-                          'honest_neighbors': NEIGHBORS}, ensure_ascii=False, indent=2))
+                          'honest_neighbors': NEIGHBORS,
+                          'adv259_reference_object': f1f2.REFERENCE_OBJECT,
+                          'adv259w_previous_branches': previous_steps.CHANNELS,
+                          'effective_context_operations': {name: row[2] for name, row in effective_context.RECORDS.items()},
+                          'cli259_production_red': sorted(cli_environment.PRODUCTION_RED),
+                          'cli259_commands': cli_environment.COMMANDS,
+                          'context259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')
+                                                              for name in effective_context.PRODUCTION_RED),
+                          'adv259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')
+                                                         for name in f1f2.PRODUCTION_RED)}, ensure_ascii=False, indent=2))
         print('CELLS', len(CELLS), 'STABS', len(LINKS))
         return int(not CELLS or not LINKS)
     if args.sintaksis:
@@ -193,7 +249,8 @@ def main():
         print('HISTORICAL_BASE', BASE, 'RC', p.returncode)
         return 2 if p.returncode else 0
     if args.stabs:
-        return run_stabs(LINKS, {})
+        return run_stabs([name for name, (cell, _) in LINKS.items()
+                          if not args.case or cell == args.case], {})
     failures = 0
     controls = {}
     selected = [args.case] if args.case else select_shard(CELLS, args.shard)
@@ -207,6 +264,8 @@ def main():
             if not controls[neighbor]:
                 ok, why = False, why + ',HONEST_NEIGHBOR'
         controls[cell] = ok
+        if result.get('presentation'):
+            print('PRESENTATION', cell, json.dumps(result['presentation'], sort_keys=True), flush=True)
         print('CELL', cell, 'GREEN' if ok else 'RED', why, 'SUBJECT_RC', result['rc'], flush=True)
         if not ok:
             print(result['stdout'] + result['stderr'])

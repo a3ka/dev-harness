@@ -13,6 +13,9 @@ import time
 from cases import CELLS, BEFORE_CELLS
 from stabs import LINKS
 from adapter import select_shard, worker_shards, temporary_directory, waited_run
+import f1f2
+import previous_steps
+import effective_context
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -21,7 +24,7 @@ RUNNER258 = 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh'
 SELF = 'fixtures/workshop_project/fast_done_reviewer_259/verify.py'
 CONTRACT = 'contracts/259-fast-done-reviewer-verdikt.md'
 # Единственный манифест дверей; каталоги и связи по-прежнему принадлежат семьям.
-SHARDS = {'model': 2, 'repo': 2, 'suite-258': 4}
+SHARDS = {'model': 3, 'repo': 2, 'suite-258': 4}
 LABELS = {'model': 'Model', 'repo': 'Repo', 'suite-258': 'Suite-258'}
 
 
@@ -174,9 +177,72 @@ def save(rows):
                                              + '\n' for r in rows))
 
 
+def check_adv259(after=False, previous=False, context=False):
+    """Five sequential acceptance doors; append raw evidence, never replace it."""
+    if context:
+        additions, red_names = effective_context.CASES, effective_context.PRODUCTION_RED
+        baseline, name = (441, 134), 'evidence-v2-effective-context.txt'
+    elif previous:
+        additions, red_names = {**previous_steps.CASES, **effective_context.CASES}, f1f2.PRODUCTION_RED
+        baseline, name = (381, 74), 'evidence-v2-previous-steps.txt'
+    else:
+        additions, red_names = f1f2.CASES, f1f2.PRODUCTION_RED
+        baseline, name = (351, 44), 'evidence-v2-f1f2.txt'
+    new_cells = {f'{door}/{case}' for door in ('shell', 'lib') for case in additions}
+    expected_red = set() if after else {f'{door}/{case}' for door in ('shell', 'lib') for case in red_names}
+    old_cells = set(CELLS) - new_cells
+    expected_stabs = set(LINKS)
+    new_stabs = {stab for stab, (cell, _) in f1f2.LINKS.items() if cell in new_cells}
+    if (len(old_cells), len(expected_stabs - new_stabs)) != baseline:
+        raise ValueError('ADV259_BASELINE_CATALOG')
+    evidence = HERE / name
+    commands = [(mode, ['bash', RUNNER, '--' + mode], 0)
+                for mode in ('model', 'stabs', 'catalog', 'sintaksis')]
+    commands.append(('repo', ['bash', RUNNER, '--repo', '.'], 0 if after else 1))
+    failures, rows = [], []
+    for mode, command, expected in commands:
+        row, _, _ = run_door('adv259-' + mode, command, expected)
+        rows.append(row)
+        if row['rc'] != expected:
+            failures.append(mode + ':rc')
+        output = row['stdout']
+        if mode in ('model', 'repo'):
+            good, red = cell_sets(output)
+            wanted_red = expected_red if mode == 'repo' else set()
+            counts = Counter(line.split()[1] for line in output.splitlines() if line.startswith('CELL '))
+            if (good != set(CELLS) - wanted_red or red != wanted_red
+                    or counts != Counter({cell: 1 for cell in CELLS})):
+                failures.append(mode + ':cells')
+        elif mode == 'stabs':
+            caught = Counter(line.split()[1] for line in output.splitlines()
+                             if line.startswith('STAB ')
+                             and 'NAMED_RED True HONEST_NEIGHBOR True CONTROL True' in line)
+            if caught != Counter({name: 1 for name in expected_stabs}) or 'ZHIVYH 0' not in output.splitlines():
+                failures.append('stabs:named')
+        elif mode == 'catalog':
+            catalog, _ = json.JSONDecoder().raw_decode(output)
+            if set(catalog['cells']) != set(CELLS) or set(catalog['stabs']) != expected_stabs:
+                failures.append('catalog:sets')
+        # Raw evidence, including the actual CLI rc and red lines, not a
+        # verdict derived by rereading anything from the candidate's disk.
+        with evidence.open('a') as stream:
+            stream.write('$ ' + ' '.join(row['command']) + '\n' + row['stdout'] + row['stderr']
+                         + '\nRC=' + str(row['rc']) + ' EXPECTED=' + str(row['expected']) + '\n')
+        print('CHECK', mode, 'RAW_RC', row['rc'], 'EXPECTED', expected, flush=True)
+    print('ADV259_COUNTS', 'CELLS', len(CELLS), 'STABS', len(LINKS),
+          'OLD_CELLS', len(old_cells), 'NEW_CELLS', len(new_cells))
+    print('ADV259_PRODUCTION_RED', json.dumps(sorted(expected_red)))
+    print('ADV259_FAILURES', failures)
+    return int(bool(failures))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--b4', action='store_true')
+    parser.add_argument('--context', action='store_true', help='Arbitration F1 effective-context sequential acceptance')
+    parser.add_argument('--adv259', action='store_true', help='Sequential F1/F2 acceptance with raw evidence')
+    parser.add_argument('--previous-steps', action='store_true', help='Adv259w F1 sequential acceptance')
+    parser.add_argument('--attack-prior', action='store_true', help='Reproduce the Adv259w public-CLI bypass')
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--before-implementation', action='store_true')
     group.add_argument('--after-implementation', action='store_true')
@@ -187,14 +253,26 @@ def main():
     parser.add_argument('--door', nargs='+')
     args = parser.parse_args()
     before = args.before_implementation or (args.b4 and not args.after_implementation)
+    if args.attack_prior:
+        return previous_steps.reproduce(ROOT)
+    if args.adv259 or args.previous_steps or args.context:
+        return check_adv259(args.after_implementation, args.previous_steps, args.context)
     if args.partitions:
         return check_partitions()
     if args.partition_regression:
         return partition_regression()
     if args.counts:
         check_partitions()
-        count = sum(len(literal(file, 'CASES')) for file in ('cases.py', 'v2.py', 'carrier_v2.py')) * 2 + 1
-        stabs = sum(len(literal(file, 'LINKS')) for file in ('stabs.py', 'v2.py', 'carrier_v2.py'))
+        record_node = next(node.value for node in ast.parse((HERE / 'effective_context.py').read_text()).body
+                           if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == 'RECORDS' for target in node.targets))
+        context_count = len(record_node.keys)
+        count = (sum(len(literal(file, 'CASES')) for file in
+                     ('cases.py', 'v2.py', 'carrier_v2.py', 'review_paths.py', 'f1f2.py', 'previous_steps.py'))
+                 + context_count) * 2 + 1
+        stabs = sum(len(literal(file, 'LINKS')) for file in
+                    ('stabs.py', 'v2.py', 'carrier_v2.py', 'review_paths.py')) + 2 * (
+                        sum(len(literal(file, 'CASES')) for file in ('f1f2.py', 'previous_steps.py')) + context_count)
         rows = json.loads((HERE / 'evidence.json').read_text())
         latest = {r['name'].removeprefix('fix6:'): r for r in rows}
         measured = [latest[f'model-{i}'] for i in range(1, SHARDS['model'] + 1)]
