@@ -14,10 +14,13 @@ FIRST = '''            if [ "$pervaia_a" != "$pervaia_b" ]; then
 # Existing equal-header M1 remains byte-exact. Only mixed decisions require
 # file continuity, checked with real Git rename detection, not a second history walk.
 TRANSITION = r'''            if [ "$pervaia_a" != "$pervaia_b" ]; then
+                razl_pervykh=1
                 case "$pervaia_a|$pervaia_b" in
                     'FAIL|accept'|'accept|FAIL') : ;;
                     *) printf 'неоднозначный вызов %s' "$nom"; return 1 ;;
                 esac
+            fi
+            if [ "$razl_pervykh" = 1 ]; then
                 local early late from to entry source target linked=0
                 if [ "$vybrannyy" = "$b" ]; then
                     early="$ka" late="$kb" from="${blob_put[$a]}" to="${blob_put[$b]}"
@@ -58,6 +61,19 @@ def repair(data):
         fi
         # Публичный индекс'''
     text = one(text, anchor, TRANSITION + anchor)
+    # Match the production decision lifetime: a flag belongs to ONE call.
+    text = one(text, '    for nom in "${nom_poryadok[@]}"; do\n',
+               '    local razl_pervykh=0\n    for nom in "${nom_poryadok[@]}"; do\n        razl_pervykh=0\n')
+    # Keep the second plumbing walk, but use only object IDs from its output.
+    # Raw NUL-delimited paths/provenance already came from the first walk.
+    text = one(text, 'rev-list --objects --full-history HEAD -- "${puti[@]}"',
+               'rev-list --objects --no-object-names --full-history HEAD -- "${puti[@]}"')
+    text = one(text, '''        blob="${stroka%% *}"
+        f="${stroka#* }"
+        [ "$blob" != "$f" ] || continue      # объект без пути — не файл каталога
+''', '''        blob="$stroka"
+        f="${blob_put[$blob]:-}"
+''')
     return text.encode()
 
 
@@ -79,6 +95,21 @@ LINKS = {
     'ignore-last-fail': ('later-fail-empty-sdacha', 'same-sdacha', 'green'),
     'erase-earlier-call': ('prior-fail-empty-sdacha', 'same-sdacha', 'green'),
 }
+
+# Adv263a: bindings mirror the two faulty production branches, not output stubs.
+# ASCII/direct-map and equal-only worlds are controls, not falsely "red" targets.
+for _order in ('equal-then-changed', 'changed-and-equal'):
+    for _door in ('karta', 'sdacha'):
+        LINKS['carry-pair-flag-' + _order + '-' + _door] = (
+            'multi-call-' + _order + '-' + _door,
+            'multi-call-equal-only-' + _door, 'ambiguous')
+for _mode in ('honest', 'hostile-ref'):
+    for _door in ('karta', 'sdacha'):
+        LINKS['lf-object-lines-' + _mode + '-' + _door] = (
+            'history-' + _mode + '-lf-' + _door,
+            'history-' + _mode + '-ascii-' + _door, 'missing')
+LINKS['lf-object-lines-hostile-sdacha'] = (
+    'history-hostile-lf-sdacha', 'history-hostile-ascii-sdacha', 'green')
 
 
 def mutant(name, original):
@@ -115,6 +146,19 @@ def mutant(name, original):
     elif name == 'erase-earlier-call':
         text = one(text, '    [ -n "$K193_POSLED_FAIL" ] || return 0',
                    '    if [ -n "${K193_TEKST[2]:-}" ] && [ "${K193_TEKST[2]%%$\'\\n\'*}" = accept ]; then return 0; fi\n    [ -n "$K193_POSLED_FAIL" ] || return 0')
+    elif name.startswith('carry-pair-flag-'):
+        text = one(text, '        razl_pervykh=0\n', '')
+    elif name.startswith('lf-object-lines-'):
+        # Restore the exact a3108cf7d representation/filter branch: rev-list
+        # prints LF paths as physical lines; the .md filter silently loses them.
+        text = one(text, 'rev-list --objects --no-object-names --full-history',
+                   'rev-list --objects --full-history')
+        text = one(text, '''        blob="$stroka"
+        f="${blob_put[$blob]:-}"
+''', '''        blob="${stroka%% *}"
+        f="${stroka#* }"
+        [ "$blob" != "$f" ] || continue
+''')
     else:
         raise ValueError(name)
     return text.encode()

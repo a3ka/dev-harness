@@ -48,6 +48,18 @@ SHAPES = ('same', 'rename', 'single', 'judge', 'object', 'missing', 'duplicate',
 CELLS = tuple(shape + '-' + door for shape in SHAPES for door in ('karta', 'sdacha'))
 CELLS += ('later-fail-empty-sdacha', 'later-fail-closed-sdacha',
           'prior-fail-empty-sdacha', 'prior-fail-closed-sdacha', 'legacy-ci-181')
+MULTI_SHAPES = ('multi-call-equal-only', 'multi-call-equal-then-changed',
+                'multi-call-changed-and-equal', 'multi-call-changed-only')
+HISTORY_NAMES = {
+    'ascii': 'plain', 'lf': 'bad\nname', 'tab': 'bad\tname',
+    'space': 'bad name', 'cyrillic': 'имя', 'quote': 'bad"name',
+    'leading-dash': '-contracts-777-v1-name.md',
+}
+REGRESSION_SHAPES = MULTI_SHAPES + tuple(
+    'history-' + mode + '-' + spelling
+    for mode in ('honest', 'hostile') for spelling in HISTORY_NAMES)
+REGRESSION_SHAPES += tuple('history-hostile-ref-' + spelling for spelling in ('ascii', 'lf'))
+CELLS += tuple(shape + '-' + door for shape in REGRESSION_SHAPES for door in ('karta', 'sdacha'))
 
 
 def environment():
@@ -113,14 +125,73 @@ def expected(kind, door, current, closed=0):
     if kind == 'ambiguous':
         prefix = current + ': ' if door == 'karta' else 'предыдущий вердикт: '
         return 1, b'', ('ОТКАЗ: ' + prefix + 'неоднозначный вызов 1\n').encode()
+    if kind == 'missing':
+        prefix = current + ': ' if door == 'karta' else 'предыдущий вердикт: '
+        return 1, b'', ('ОТКАЗ: ' + prefix + 'отсутствует вызов 1 (К-01)\n').encode()
+    if kind == 'last-ambiguous':
+        return 1, b'', 'ОТКАЗ: последний FAIL: неоднозначный вызов 1\n'.encode()
     if kind.startswith('block'):
         return 1, b'', ('ОТКАЗ: блок К-%02d предыдущего вердикта не закрыт в «## Дельта»\n' % int(kind[5:])).encode()
     raise ValueError(kind)
 
 
+def regression_cell(base, tools, name, wrong):
+    """Adv263a worlds: real introducing commits, unchanged public consumers."""
+    shape, door = name.rsplit('-', 1)
+    root = base / 'subject'
+    root.mkdir()
+    git(root, 'init', '-q', '-b', 'main')
+    put(root, 'contracts/777-work.md', 'СДАЧА: sdacha.md\n')
+    put(root, 'scripts/ok.sh', '#!/usr/bin/env bash\nexit 0\n')
+    obj = commit(root, 'world', 'architect <architect@dev-harness.local>')
+    prefix = 'verdicts/critic/contracts-777-v1-'
+    current = prefix + 'current.md'
+    kind = 'green'
+    if shape in MULTI_SHAPES:
+        if shape != 'multi-call-changed-only':
+            put(root, prefix + 'equal-old.md', verdict(obj, first='accept', block=0, note='first'))
+            commit(root, 'equal-old')
+            put(root, prefix + 'equal-new.md', verdict(obj, first='accept', block=0, note='second'))
+            commit(root, 'equal-new')
+        if shape != 'multi-call-equal-only':
+            put(root, prefix + 'changed.md', verdict(obj, block=0, call=2))
+            commit(root, 'changed-old')
+            put(root, prefix + 'changed.md', verdict(obj, first='accept', block=0, call=2))
+            commit(root, 'changed-new')
+        # Both mixed cases reproduce attack263c's DAG; the second references
+        # the changed pair as well, so it cannot pass by ignoring that call.
+        ref = 2 if shape in ('multi-call-changed-only', 'multi-call-changed-and-equal') else 1
+        call = 3
+    else:
+        mode, spelling = next(
+            (mode, spelling) for mode in ('honest', 'hostile', 'hostile-ref')
+            for spelling in HISTORY_NAMES if shape == 'history-' + mode + '-' + spelling)
+        path = (prefix + HISTORY_NAMES[spelling] + '.md' if spelling != 'leading-dash'
+                else 'verdicts/critic/' + HISTORY_NAMES[spelling])
+        put(root, path, verdict(obj))
+        commit(root, 'FAIL', 'critic-a <a@local>')
+        put(root, path, verdict(obj, first='accept', block=0))
+        commit(root, 'accept', ('critic-a' if mode == 'honest' else 'critic-b') + ' <b@local>')
+        ref = 1 if mode in ('honest', 'hostile-ref') else None
+        call = 2
+        if mode == 'hostile-ref':
+            kind = 'ambiguous'
+        elif mode == 'hostile' and door == 'sdacha':
+            kind = 'last-ambiguous'
+    cur = verdict(obj, first='accept', block=0, call=call, note='current')
+    if ref is not None:
+        cur = cur.replace('К-01: чисто — вход: current', 'К-01: без изменений с вызова ' + str(ref))
+    put(root, current, cur)
+    put(root, 'sdacha.md', sheet(current, ()))
+    commit(root, 'current', 'architect <architect@dev-harness.local>')
+    return observe(root, tools, name, door, current, kind, (), wrong)
+
+
 def cell(base, tools, name, wrong=None):
     door = name.rsplit('-', 1)[1]
     shape = name[:-(len(door) + 1)]
+    if shape in REGRESSION_SHAPES:
+        return regression_cell(base, tools, name, wrong)
     root = base / 'subject'
     root.mkdir()
     git(root, 'init', '-q', '-b', 'main')
@@ -204,6 +275,10 @@ def cell(base, tools, name, wrong=None):
                          'empty', 'cr', 'unknown', 'copy', 'three')
     kind = ('ambiguous' if rejected else 'block3' if shape == 'later-fail-empty' else
             'block4' if shape == 'prior-fail-empty' else 'green')
+    return observe(root, tools, name, door, current, kind, closed, wrong)
+
+
+def observe(root, tools, name, door, current, kind, closed, wrong):
     want = expected(kind, door, current, len(closed))
     wrong_expected = expected(wrong, door, current, len(closed)) if wrong else None
     # Oracle is complete in memory before the subject. File bytes after the
@@ -281,6 +356,12 @@ def main():
                 p = run(['bash', ROOT / 'scripts/validate_std.sh', 'bash', target])
                 if p.returncode:
                     sys.stdout.buffer.write(p.stdout)
+                    sys.stderr.buffer.write(p.stderr)
+                    return p.returncode
+            for name in reference.LINKS:
+                path.write_bytes(reference.mutant(name, original))
+                p = run(['bash', '-n', path])
+                if p.returncode:
                     sys.stderr.buffer.write(p.stderr)
                     return p.returncode
         print('SYNTAX')

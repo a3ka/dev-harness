@@ -210,6 +210,14 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     local -A blob_kommit=()
     local -A blob_avtor=()
     local -A blob_teksta=()
+    # Путь введения блоба: путь, по которому introducing-коммит принёс этот
+    # блоб. 263 (И3) сверяет его с путём позднего блоба — по нему же ищется
+    # Git-rename между ранним и поздним introducing-коммитами.
+    local -A blob_put=()
+    # Любой путь каталога, по которому блоб встречался в первом обходе:
+    # 263 (И1/И5) — запасной источник имени блоба, когда introducing-коммита
+    # нет. Имя всегда буквальное (NUL-разделённая запись первого обхода).
+    local -A blob_lyuboy=()
     local -A nom_blobov=()
     local -a puti=()
     local -a nom_poryadok=()
@@ -217,6 +225,8 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     local -a bloby=()
     local field meta kommit rod avtor_kommit dst status sostoyanie=meta rest
     local kluc a b ka kb pervaia_a pervaia_b object_a object_b vybrannyy
+    local razl_pervykh=0 ranniy_kommit pozdniy_kommit ranniy_put pozdniy_put
+    local zapis istok cel svyaz
     local mark=$'\x01KARTA181\x01' rcmark=$'\x01KARTA181RC\x01' rc=0
     # Источники — закоммиченные артефакты critic-каталога предъявленного
     # вердикта и его достижимой из HEAD истории. Один обход git plumbing
@@ -240,8 +250,10 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     # имена файлов фазы, и данные происхождения блоба (сам introducing-коммит,
     # его РОДИТЕЛИ и имя автора %an): `--raw` вместо голого `--name-only`
     # обогащает тот же обход, а не добавляет третий. Второй —
-    # `git rev-list --objects --full-history` по выбранным путям. ls-tree по
-    # каждому коммиту не применяется (frozen 204/1 И5).
+    # `git rev-list --objects --no-object-names --full-history` по выбранным
+    # путям: имена объектов не печатаются (имя с LF иначе обрывается на LF),
+    # а путь блоба берётся из первого обхода. ls-tree по каждому коммиту не
+    # применяется (frozen 204/1 И5).
     #
     # 181 (М1): из двух РАЗНЫХ blob одного ключа (предмет, фаза, номер вызова)
     # допускается ПОЗДНИЙ, только если introducing-коммиты достижимы из HEAD,
@@ -249,6 +261,15 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     # (байты до первого LF, включая предшествующий CR), в каждом ровно одна
     # самостоятельная OBJECT=<40 hex> и OBJECT равны, а поздний — потомок
     # раннего. Иначе — прежний отказ «неоднозначный вызов N».
+    #
+    # 263 (И2/И3): прежний М1 не меняется — при ПОБАЙТНО равных первых строках
+    # (включая CR до LF) действует прежнее правило. Единственное новое
+    # допустимое неравенство — точная пара байтов «FAIL» и «accept» в любом
+    # временном направлении: решение изменилось, значит это авторская
+    # редакция ОДНОГО файла, и файловая непрерывность проверяется настоящим
+    # Git-rename того же пути (или тем же самым путём), а не вторым обходом
+    # истории. Пустая строка, CR-вариант и иное написание/решение этого
+    # исключения не получают: строки не нормализуются, отказ прежний.
     #
     # 181 (М2): выбранный блоб становится источником и раскрытия ссылок, и
     # последнего FAIL; исчезнувшие ранние блоки не создают ложного долга.
@@ -286,6 +307,12 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
                         fi
                     fi
                     [ "${put_videli[$field]}" = 1 ] || continue
+                    # Имя блоба — буквальный путь из NUL-разделённой записи
+                    # первого обхода: LF внутри имени — данные, а не конец
+                    # строки (263 И1/И5).
+                    if [ -z "${blob_lyuboy[$dst]:-}" ]; then
+                        blob_lyuboy[$dst]="$field"
+                    fi
                     # Блоб введён коммитом, только если он отличается от КАЖДОГО
                     # родителя (--raw -m показывает diff к каждому родителю).
                     kluc="$kommit|$field|$dst"
@@ -294,6 +321,7 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
                        && [ -z "${blob_kommit[$dst]:-}" ]; then
                         blob_kommit[$dst]="$kommit"
                         blob_avtor[$dst]="${avtor[$kommit]}"
+                        blob_put[$dst]="$field"
                     fi
                 else
                     meta="${field##$'\n'}"
@@ -313,11 +341,16 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
                 _rc=$?; printf '%s\0' "${rcmark}${_rc}"; } )
     [ "$rc" = 0 ] || return 1
     [ "${#puti[@]}" -gt 0 ] || return 0
-    objects="$(git -C "$root" rev-list --objects --full-history HEAD -- "${puti[@]}")" || return 1
+    objects="$(git -C "$root" rev-list --objects --no-object-names --full-history HEAD -- "${puti[@]}")" || return 1
     while IFS= read -r stroka; do
-        blob="${stroka%% *}"
-        f="${stroka#* }"
-        [ "$blob" != "$f" ] || continue      # объект без пути — не файл каталога
+        # 263 (И1/И5): имена объектов НЕ печатаются — git печатает имя до
+        # первого LF, и путь с LF (LF — допустимый байт имени) потерял бы
+        # расширение, а с ним и сам блоб: подмена судьи и исчезнувший FAIL
+        # исчезли бы из истории. Путь блоба берётся из ПЕРВОГО обхода
+        # (`log --raw -z`, имена NUL-разделённые) — буквально, как байты.
+        blob="$stroka"
+        f="${blob_put[$blob]:-${blob_lyuboy[$blob]:-}}"
+        [ -n "$f" ] || continue                # объект не файла каталога
         [[ "$f" == *.md ]] || continue
         [ -z "${videli[$blob]:-}" ] || continue
         videli[$blob]=1
@@ -345,6 +378,12 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
     # при условиях М1, иначе прежний отказ; больше двух — отказ (выбор не
     # определён).
     for nom in "${nom_poryadok[@]}"; do
+        # 263 (И2/И3): «первые строки разошлись» — решение ОДНОГО вызова
+        # (предмет, фаза, номер). Флаг живёт внутри пары и сбрасывается на
+        # каждой: решение о проверке непрерывности путей вычисляется для
+        # КАЖДОГО ключа независимо — равная пара другого вызова не судится
+        # проверкой чужой пары.
+        razl_pervykh=0
         IFS=' ' read -r -a bloby <<< "${nom_blobov[$nom]}"
         if [ "${#bloby[@]}" -eq 1 ]; then
             vybrannyy="${bloby[0]}"
@@ -360,7 +399,15 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
             pervaia_a="${blob_teksta[$a]%%$'\n'*}"
             pervaia_b="${blob_teksta[$b]%%$'\n'*}"
             if [ "$pervaia_a" != "$pervaia_b" ]; then
-                printf 'неоднозначный вызов %s' "$nom"; return 1
+                # 263 (И2): из неравных первых строк допустима РОВНО одна пара —
+                # побайтные «FAIL» и «accept» в любом временном направлении.
+                # Пустая строка, CR-вариант, иное написание или иное решение
+                # этого исключения не получают: прежний отказ.
+                razl_pervykh=1
+                case "$pervaia_a|$pervaia_b" in
+                    'FAIL|accept'|'accept|FAIL') : ;;
+                    *) printf 'неоднозначный вызов %s' "$nom"; return 1 ;;
+                esac
             fi
             object_a="$(karta_object_standalon "${blob_teksta[$a]}")" || object_a=''
             object_b="$(karta_object_standalon "${blob_teksta[$b]}")" || object_b=''
@@ -379,6 +426,39 @@ karta_index() { # ROOT, путь предъявленного вердикта, 
                 vybrannyy="$a"
             else
                 printf 'неоднозначный вызов %s' "$nom"; return 1
+            fi
+            if [ "$razl_pervykh" -eq 1 ]; then
+                # 263 (И3): изменилось решение — это редакция ОДНОГО файла.
+                # Файловая непрерывность: тот же путь либо настоящий Git-rename
+                # ровно этого пути между ранним и поздним introducing-коммитами.
+                # Переименование ищет сам Git (порог 50%, renameLimit=0, пути
+                # читаются NUL-полями как литералы); pathspec до rename-detection
+                # не сужает diff, иначе rename выродился бы в add/delete.
+                # Копия (источник не удалён) rename не является.
+                if [ "$vybrannyy" = "$b" ]; then
+                    ranniy_kommit="$ka" pozdniy_kommit="$kb"
+                    ranniy_put="${blob_put[$a]:-}" pozdniy_put="${blob_put[$b]:-}"
+                else
+                    ranniy_kommit="$kb" pozdniy_kommit="$ka"
+                    ranniy_put="${blob_put[$b]:-}" pozdniy_put="${blob_put[$a]:-}"
+                fi
+                svyaz=1
+                if [ "$ranniy_put" != "$pozdniy_put" ]; then
+                    svyaz=0
+                    while IFS= read -r -d '' zapis; do
+                        IFS= read -r -d '' istok || break
+                        case "$zapis" in
+                            R[0-9]*)
+                                IFS= read -r -d '' cel || break
+                                if [ "$istok" = "$ranniy_put" ] && [ "$cel" = "$pozdniy_put" ]; then
+                                    svyaz=1
+                                fi ;;
+                            C[0-9]*) IFS= read -r -d '' cel || break ;;
+                        esac
+                    done < <(git -C "$root" -c diff.renameLimit=0 diff --name-status -z \
+                        --find-renames=50% "$ranniy_kommit" "$pozdniy_kommit" --)
+                fi
+                [ "$svyaz" -eq 1 ] || { printf 'неоднозначный вызов %s' "$nom"; return 1; }
             fi
         else
             printf 'неоднозначный вызов %s' "$nom"; return 1
