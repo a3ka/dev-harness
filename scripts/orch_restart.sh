@@ -33,6 +33,15 @@
 #     заменяют;
 #   * обе проверки коммита HANDOFF (автор, дата) читают этот ref по ОДНОМУ
 #     pathspec; наличие — regular blob (mode 100644/100755) на том же ref.
+#   * путь HANDOFF — БУКВАЛЬНЫЙ: три чтения по нему (ls-tree и оба log)
+#     изолированы от глобальных pathspec-настроек окружения вызывающего
+#     (GIT_GLOB_PATHSPECS, GIT_ICASE_PATHSPECS, GIT_NOGLOB_PATHSPECS,
+#     GIT_LITERAL_PATHSPECS) — они несовместимы с --literal-pathspecs
+#     (git: «fatal: global 'literal' pathspec setting is incompatible with
+#     all other global pathspec settings», rc 128), и без изоляции отказ git
+#     выдавался за «нет HANDOFF.md» (находка Adv262b, К-09). Настройки
+#     снимаются ТОЛЬКО для этих трёх чтений; остальные git-вызовы видят
+#     окружение вызывающего как есть.
 # Станция (unset/empty ORCH_REPO_ROOT либо корень = установки) и корневой
 # проект без профиля — прежняя раскладка побайтно (инв. И4, И10).
 #
@@ -138,6 +147,20 @@ if [ -n "${ORCH_REPO_ROOT:-}" ]; then
 fi
 
 g() { git -C "$REPO_ROOT" "$@"; }
+
+# Чтение по БУКВАЛЬНОМУ пути HANDOFF — изоляция от pathspec-окружения
+# вызывающего (находка Adv262b, К-09; повтор исправления 246). Четыре
+# переменные (GIT_GLOB_PATHSPECS, GIT_ICASE_PATHSPECS, GIT_NOGLOB_PATHSPECS,
+# GIT_LITERAL_PATHSPECS) задают pathspec-режим Git ГЛОБАЛЬНО, и вместе с
+# --literal-pathspecs они несовместимы: git отвечает «fatal: global 'literal'
+# pathspec setting is incompatible with all other global pathspec settings»
+# (rc 128). Прежняя правка прятала этот отказ под 2>/dev/null — и дверь
+# отвечала «нет HANDOFF.md» (ложный rc 2) и в профильном, и в СТАНЦИОННОМ
+# режиме (регресс против И4 «станционный результат побайтно прежний»).
+# Здесь настройки снимаются ТОЛЬКО в подкосточке трёх чтений по пути HANDOFF
+# (ls-tree и оба log): остальные git-вызовы двери видят окружение вызывающего
+# как есть — глобальный unset в начале скрипта запрещён.
+g_literal() { ( unset GIT_GLOB_PATHSPECS GIT_ICASE_PATHSPECS GIT_NOGLOB_PATHSPECS GIT_LITERAL_PATHSPECS; g --literal-pathspecs "$@" ); }
 
 # Подключение общей библиотеки сессии (контракт 080, инв. 13): источник
 # `current_session_dir` / `live_subagents_in`. Bootstrap-защита — прецедент
@@ -394,7 +417,18 @@ if [ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] \
   # или пусто. `--literal-pathspecs` выключает и магию, и glob — путь
   # трактуется ровно как имя. cat-file ниже берёт путь как путь дерева
   # (`<ref>:<path>`) — там магии нет.
-  _mode="$(g --literal-pathspecs ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)"
+  #
+  # Чтение изолировано от pathspec-окружения вызывающего (находка Adv262b,
+  # К-09): g_literal снимает глобальные настройки pathspec ТОЛЬКО для этого
+  # чтения (и двух log ниже) — путь виден буквально при любом их сочетании.
+  _mode="$(g_literal ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)"; _mode_rc=$?
+  if [ "$_mode_rc" -ne 0 ]; then
+    # Git ОТКАЗАЛ (rc≠0) — это НЕ «нет regular blob»: отказ Git и отсутствие
+    # файла — разные причины, и выдавать первое за второе нельзя (прежняя
+    # правка ровно этим и прикрывала конфликт pathspec, rc 128).
+    printf 'NOT_IMPLEMENTED: handoff: git не прочитал %s:%s (rc %s)\n' "$HANDOFF_REF" "$HANDOFF_PATH" "$_mode_rc" >&2
+    exit 2
+  fi
   if [ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" != blob ] \
      || { [ "$_mode" != '100644 blob' ] && [ "$_mode" != '100755 blob' ]; }; then
     printf 'NOT_IMPLEMENTED: handoff: нет %s:%s\n' "$HANDOFF_REF" "$HANDOFF_PATH" >&2
@@ -467,7 +501,12 @@ o="$(g rev-parse origin/main 2>/dev/null)" \
 # ── (в) HANDOFF.md изменён коммитом ЭТОЙ сессии ─────────────────────────────
 # Путь HANDOFF — буквальный и здесь (находка Adv262a): иначе pathspec-магия
 # Git отдала бы чужой файл (последний коммит по ДРУГОМУ пути) — и/или пусто.
-la="$(g --literal-pathspecs log -1 --format=%an "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
+# Чтение изолировано от pathspec-окружения вызывающего (находка Adv262b, К-09):
+# g_literal снимает глобальные настройки pathspec ТОЛЬКО для этого чтения.
+# Отказ git (rc≠0) и отсутствие коммита по пути (пустой вывод, rc 0) — разные
+# причины: первое даёт rc 2 ниже, второе — rc 1 по автору. Текст отказа —
+# прежний, побайтно (И4: станционный результат не меняется).
+la="$(g_literal log -1 --format=%an "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 me="$IDENTITY"
 # (в1) identity — author последнего коммита HANDOFF.md == self-identity
@@ -498,7 +537,7 @@ done < "$TRACE" 2>/dev/null \
   || { printf 'NOT_IMPLEMENTED: стартовый след не ровно одна строка\n' >&2; exit 2; }
 t_ep="$(date -d "$t_line" +%s 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: стартовый след нечитаем\n' >&2; exit 2; }
-c_ep="$(g --literal-pathspecs log -1 --format=%ct "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
+c_ep="$(g_literal log -1 --format=%ct "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 # (в2) committer-дата > стартового следа
 [ "$c_ep" -gt "$t_ep" ] \
