@@ -36,11 +36,15 @@
     закреплённые зависимости совпадают с эталоном доверенной базы
     scripts/qualified_runners_259/ установки harness на закреплённом коммите I
     (кандидат эталон себе не пишет); неизвестная/изменённая версия — отказ
-    rc1 FAST_TRACK_TEST_CI, нечитаемый эталон — rc2; continue-on-error на
-    job/шаге допускается только отсутствующим или явно ложным, условие job
-    может быть динамическим (его истинность подтверждает исполнение), а
-    успех всего run не требуется — посторонний красный job не отменяет
-    нужное свидетельство (независимый check_ci_gate обязателен);
+    rc1 FAST_TRACK_TEST_CI, нечитаемый эталон — rc2; файл каталога runner-а,
+    перекрывающий импорт, и PYTHONPATH/PYTHONHOME в env workflow/job/шага —
+    тоже непроверенный изменяемый импорт, runner не регистрируется;
+    continue-on-error на job/шаге допускается только отсутствующим или явно
+    ложным, условие job может быть динамическим (его истинность
+    подтверждает исполнение), а успех всего run не требуется — посторонний
+    красный job не отменяет нужное свидетельство (независимый check_ci_gate
+    обязателен); одноимённые job одного run неоднозначны — свидетельство
+    требует успеха всех;
   * 259 v2 — носитель accept (И2–И5): свой носитель на H либо post-merge
     носитель на M=refs/remotes/origin/main, подтверждённый опубликованной
     reviewer-веткой S (raw blob M равен blob того же пути на S, последнее
@@ -277,6 +281,15 @@ SOURCE_NAME = re.compile(r'[A-Za-z0-9_.-]+')
 LANE_NAME = re.compile(r'[A-Za-z0-9_-]+')
 LANE_OUTPUT = re.compile(r'[\w./-]+')
 INSTALLATION = {}
+# Теневой импорт runner-а (И7): каталог runner-а стоит первым в sys.path[0]
+# запуска, поэтому одноимённый файл в нём перехватывает импорт ДО main().
+# Ни такой файл, ни env job/шага/workflow (PYTHONPATH/PYTHONHOME) не совпадают
+# с проверенными байтами на I: непроверенный изменяемый импорт исключает
+# регистрацию runner-а (И7).
+IMPORT_HOOKS = frozenset(('sitecustomize', 'usercustomize'))
+IMPORT_ENV = ('PYTHONPATH', 'PYTHONHOME')
+STDLIB_MODULES = frozenset(getattr(sys, 'stdlib_module_names', ()))
+TREE_NAMES = {}
 
 
 def installation():
@@ -328,6 +341,67 @@ def relative_path(path):
     return not any(ord(char) < 0x20 or ord(char) == 0x7f for char in path)
 
 
+def tree_names(repo, head):
+    """Пути дерева head: одно чтение на пару (репозиторий, коммит)."""
+    key = (str(repo), head)
+    if key not in TREE_NAMES:
+        raw = git_out(repo, 'ls-tree', '-r', '-z', '--name-only', head)
+        TREE_NAMES[key] = [name.decode('utf-8', 'replace')
+                           for name in raw.split(b'\0') if name]
+    return TREE_NAMES[key]
+
+
+def runner_imports(raw):
+    """Верхнеуровневые имена модулей, которые импортирует runner (по его байтам).
+
+    Ленивый импорт внутри функции — тоже импорт: `import yaml` в теле runner-а
+    перехватывается каталогом runner-а так же, как и импорт в шапке.
+    """
+    try:
+        tree = ast.parse(raw)
+    except (SyntaxError, ValueError):
+        return frozenset()
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name.split('.', 1)[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
+            names.add(node.module.split('.', 1)[0])
+    return frozenset(names)
+
+
+def shadowed_import(repo, head, path, source):
+    """True — каталог runner-а в дереве H перекрывает импорт модуля.
+
+    Каталог runner-а стоит первым в sys.path[0] запуска, поэтому одноимённый
+    файл в нём становится источником импорта. Байты такого файла не совпадают
+    с проверенными на I (установка harness такого каталога не содержит), а
+    непроверенный изменяемый импорт исключает регистрацию runner-а (И7).
+    """
+    directory = path.rsplit('/', 1)[0] + '/'
+    shadowed = STDLIB_MODULES | IMPORT_HOOKS | runner_imports(source)
+    for name in tree_names(repo, head):
+        if not name.startswith(directory):
+            continue
+        module = name[len(directory):].split('/', 1)[0].split('.', 1)[0]
+        if module in shadowed:
+            return True
+    return False
+
+
+def qualified_environment(workflow, job, step):
+    """env workflow/job/шага не может менять источник импорта runner-а.
+
+    PYTHONPATH/PYTHONHOME переопределяют путь импорта; значение не важно —
+    важно само наличие переменной в своей области (workflow, job, шаг).
+    """
+    for source in (workflow, job, step):
+        env = source.get('env', {})
+        if not isinstance(env, dict) or any(key in env for key in IMPORT_ENV):
+            return False
+    return True
+
+
 def qualified_manifest():
     """Записи доверенной базы: manifest.json версии 1 на коммите I установки."""
     try:
@@ -348,7 +422,8 @@ def qualified_reference(candidate, repo, head, profile, path):
     Ключ repo/profile/path сравнивается литерально; совпавшие байты источника
     и закреплённых зависимостей — единственное основание допуска. Нечитаемый
     эталон или зависимость — rc2 NOT_DETERMINED; несовпадение байтов,
-    неподтверждённая зависимость или неизвестная версия — отказ rc1.
+    неподтверждённая зависимость, неизвестная версия или теневой импорт
+    (файл каталога runner-а в дереве H перекрывает модуль) — отказ rc1.
     """
     runners = qualified_manifest()
     git_section = profile.get('git') if isinstance(profile, dict) else None
@@ -369,6 +444,10 @@ def qualified_reference(candidate, repo, head, profile, path):
         reference = installation_blob(QUALIFIED_DIR + '/' + source)
         if reference != candidate:
             continue
+        # Теневой импорт: файл каталога runner-а в дереве H перехватывает
+        # импорт раньше main() — непроверенный изменяемый импорт (И7).
+        if shadowed_import(repo, head, path, candidate):
+            return None
         confirmed = True
         for dependency in dependencies:
             if not isinstance(dependency, dict):
@@ -1024,6 +1103,10 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                 invocation = lane_invocation(run)
                 if not invocation:
                     continue
+                # env своей области меняет путь импорта runner-а: значение
+                # PYTHONPATH/PYTHONHOME не важно, важно само наличие (И7).
+                if not qualified_environment(workflow, job, step):
+                    continue
                 runner_path, lane = invocation
                 entry = git_out(repo, 'ls-tree', '-z', head, '--', runner_path)
                 if not entry.startswith((b'100644 blob ', b'100755 blob ')):
@@ -1050,7 +1133,11 @@ def required_test(repo, base, head, text, profile, checks, prefix):
 
 
 def execution_witness(workflow_path, workflow_name, active, allowed, head, prefix, checks):
-    """Связка workflow → run → job → check-run → шаг на том же HEAD."""
+    """Связка workflow → run → job → check-run → шаг на том же HEAD.
+
+    Одноимённые job одного run неоднозначны: свидетельство даёт только случай,
+    когда ВСЕ они выполнены успешно на том же HEAD.
+    """
     def complete(row):
         return row.get('status') == 'completed' and row.get('conclusion') == 'success'
 
@@ -1076,12 +1163,22 @@ def execution_witness(workflow_path, workflow_name, active, allowed, head, prefi
         if type(run.get('id')) is not int:
             continue
         jobs = full(api(prefix + '/actions/runs/' + str(run['id']) + '/jobs?per_page=100'), 'jobs')
+        # Одноимённый job неоднозначен: свидетельство даёт только случай, когда
+        # ВСЕ одноимённые job этого run выполнены успешно на том же HEAD (И9).
+        # Посторонний job другого имени (красный, посторонний run) правило не
+        # отменяет — успех всего run не требуется.
+        run_active = []
+        for job_name, step_name in active:
+            named = [row for row in jobs
+                     if isinstance(row, dict) and row.get('name') == job_name]
+            if named and all(same_head(row) and complete(row) for row in named):
+                run_active.append((job_name, step_name))
         for job in jobs:
             if not isinstance(job, dict):
                 continue
             if not same_head(job) or not complete(job):
                 continue
-            for job_name, step_name in active:
+            for job_name, step_name in run_active:
                 if job.get('name') != job_name:
                     continue
                 check_url = job.get('check_run_url')
