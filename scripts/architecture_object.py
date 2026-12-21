@@ -140,7 +140,7 @@ def main():
         trace = Path(directory) / 'trace.tsv'
         trace.write_text(rows)
         gate = call(['bash', scripts / 'check_sud_model.sh', '--verdict', 'critic', '--trace', trace,
-                     '--object', a.head, '--session', a.critic_session, '--root', a.repo], a.repo, (0, 1, 2))
+                     '--object', a.head, '--session', a.critic_session], a.repo, (0, 1, 2))
     if gate.returncode:
         deny('CRITIC_TRACE_REJECTED')
     print('EXTERNAL_VERDICT_READY')
