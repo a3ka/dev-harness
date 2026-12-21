@@ -57,7 +57,7 @@ function registerQuota266(pi: QuotaApi): void {
       const message = event.message;
       if (message.role !== 'assistant') return;
       if (message.stopReason !== 'error') return;
-      if (message.errorStatus !== 429 && QUOTA_MUTATION !== 'marker-on-400') return;
+      if (message.errorStatus !== 429 && QUOTA_MUTATION !== 'marker-on-400' && QUOTA_MUTATION !== 'no-status') return;
       failed.add(`${message.provider}/${message.model}`);
       if (!allowed.every((s) => failed.has(s)) && QUOTA_MUTATION !== 'early-stop' && QUOTA_MUTATION !== 'marker-on-400') return;
       if (QUOTA_MUTATION === 'no-stop') return;

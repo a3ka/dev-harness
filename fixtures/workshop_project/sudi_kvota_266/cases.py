@@ -33,6 +33,10 @@ CASES.update({
         receipt={'reason': 'TIER_QUOTA_EXHAUSTED', 'tier': 'advisor', 'role': 'adversary', 'retryAfterMs': '31561000'}),
     'adversary/assigned-outside-quota': dict(role='adversary', assigned='opus', modes={'opus': 'quota'},
         status='failed', trace=('opus',), receipt=None),
+    # 400 is not quota exhaustion, even when the next permitted model returns 429.
+    'adversary/validation-then-quota': dict(role='adversary',
+        modes={'gpt-terra': 'validation', 'glm': 'quota'}, status='completed',
+        trace=('gpt-terra', 'glm', 'sonnet'), receipt=None),
     'adversary/effort-exhausted': dict(CASES['adversary/exhausted'], role_effort='high'),
     'architect/healthy': dict(role='architect', modes={}, status='completed', trace=('gpt-sol',), receipt=None),
     'architect/within-tier': dict(role='architect', modes={'gpt-sol': 'quota'},
@@ -60,4 +64,5 @@ STABS = {
     'config-route': ('protected-sources', 'gate/allowed-fallback'),
     'metadata-primary': ('adversary/effort-exhausted', 'adversary/healthy'),
     'tier-primary': ('adversary/assigned-exhausted', 'adversary/assigned-other'),
+    'no-status': ('adversary/validation-then-quota', 'adversary/not-quota'),
 }
