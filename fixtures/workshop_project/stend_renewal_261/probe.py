@@ -30,16 +30,28 @@ RUNTIME = 'ops/server/stend/agent/renewal-runtime.cjs'
 ADAPTER = 'ops/server/stend/adapter/stend_adapter.py'
 AGENT = 'ops/server/stend/agent/stend_agent.py'
 FLAGS = ('rolsuper', 'rolcreatedb', 'rolcreaterole', 'rolreplication', 'rolbypassrls', 'rolinherit')
-# Unsupported inputs already refused by production, covering KeyError/TypeError/ValueError.
+# Malformed base Compose and failed materialization refuse without file effects.
+COMPOSE_VALUES = {
+    'compose-format-image-empty': ('image', ''),
+    'compose-format-image-null': ('image', None),
+    'compose-format-image-nonstring': ('image', 42),
+    'compose-format-migration-empty': ('migration', ''),
+    'compose-format-migration-null': ('migration', None),
+    'compose-format-migration-nonstring': ('migration', []),
+    'compose-format-command-nonstring-arg': ('command', ['node', None]),
+}
 COMPOSE_FORMAT = ('compose-format-no-effects', 'compose-format-missing-api',
                   'compose-format-missing-migration', 'compose-format-environment-list',
-                  'compose-format-command-string', 'compose-format-command-not-node')
+                  'compose-format-command-string', 'compose-format-command-not-node',
+                  'compose-format-command-empty', *COMPOSE_VALUES)
+COMPOSE_WRITE = ('compose-format-overlay-is-directory', 'compose-format-overlay-write-failure')
 SECRET_MODES = {'public-secret': 0o644, 'secret-group-readable': 0o640,
                 'secret-other-readable': 0o604}
 PREPARE = ('prepare', 'equivalent-json', 'repeat-files', 'preserve-command', 'missing-secret',
            *SECRET_MODES, 'bad-json', 'duplicate-secret', 'unknown-secret', 'invalid-url',
            'role-injection', 'same-login', 'different-database', 'bad-principal', 'bad-command',
-           'config-unknown', 'config-newline', 'compose-failure', *COMPOSE_FORMAT)
+           'config-unknown', 'config-newline', 'compose-failure', *COMPOSE_FORMAT,
+           *COMPOSE_WRITE, 'compose-values-valid')
 ROLE = ('role-create', 'role-create-encoded', 'role-repeat', 'role-extra-membership', 'role-no-login',
         *(f'role-{flag}' for flag in FLAGS), 'role-admin', 'role-inherit', 'role-no-set',
         'role-connect-failure', 'role-query-failure', 'api-secret-boundary')
@@ -186,6 +198,35 @@ STABS['observe-empty-log-success'] = (
     'reference.py', "    raise Refusal('TICK_NOT_OBSERVED')",
     "    if Path(path).stat().st_size == 0: return\n    raise Refusal('TICK_NOT_OBSERVED')",
     'observe-empty-log', 'tick-good', 'RC_OR_OUTPUT')
+STABS['early-empty-command'] = (
+    'reference.py', "            raise ValueError('command')",
+    "            if original == []: Path(config['candidateDir']).mkdir(parents=True, exist_ok=True)\n"
+    "            raise ValueError('command')",
+    'compose-format-command-empty', 'compose-values-valid', 'EFFECT_BEFORE_VALIDATION')
+for cell in COMPOSE_WRITE:
+    STABS['partial-write-' + cell] = (
+        'reference.py', '    snapshots = {}',
+        "    if folder.exists(): stable_private(folder / 'renewal-runtime.cjs', payloads[folder / 'renewal-runtime.cjs'])\n"
+        '    snapshots = {}',
+        cell, 'prepare', 'EFFECT_BEFORE_VALIDATION')
+STABS['rollback-omitted'] = (
+    'reference.py', '        for path, before in snapshots.items():',
+    '        raise\n        for path, before in snapshots.items():',
+    'compose-format-overlay-write-failure', 'prepare', 'EFFECT_BEFORE_VALIDATION')
+for cell, (field, _) in COMPOSE_VALUES.items():
+    if field == 'command':
+        old = 'any(not isinstance(arg, str) for arg in original)'
+        new = 'False'
+    else:
+        old = 'for value in (migration, image)'
+        new = 'for value in ' + ('(migration,)' if field == 'image' else '(image,)')
+    STABS['accept-' + cell] = (
+        'reference.py', old, new, cell, 'compose-values-valid', 'RC_OR_OUTPUT')
+STABS['reject-valid-compose-values'] = (
+    'reference.py', "        migration = role['environment']['MIGRATION_DATABASE_URL']",
+    "        if len(original) > 2: raise ValueError('extra args')\n"
+    "        migration = role['environment']['MIGRATION_DATABASE_URL']",
+    'compose-values-valid', 'prepare', 'RC_OR_OUTPUT')
 
 
 def identity_secret(w, variant):
@@ -327,7 +368,7 @@ def check_prepare(subject, name, w):
         expected = (0, 'RENEWAL: PREPARED\n') if accepted else (1, 'RENEWAL: SECRET_FORMAT\n')
     elif name.startswith('config-'):
         expected = (1, 'RENEWAL: CONFIG_FORMAT\n')
-    elif name == 'compose-failure' or name in COMPOSE_FORMAT:
+    elif name == 'compose-failure' or name in COMPOSE_FORMAT or name in COMPOSE_WRITE:
         expected = (1, 'RENEWAL: COMPOSE_FORMAT\n')
     if name == 'unknown-secret': w.secret['unknown'] = w.marker
     if name == 'invalid-url': w.secret['renewalUrl'] = 'https://pg/stand'
@@ -340,6 +381,11 @@ def check_prepare(subject, name, w):
     if name == 'config-newline': w.config['candidateDir'] += '\nextra'
     if name == 'preserve-command':
         w.base['services']['api']['command'] = ['node', '/stand/stand-entry.js']
+        w.compose.write_text(yaml.safe_dump(w.base))
+    if name == 'compose-values-valid':
+        w.base['services']['role-bootstrap']['image'] = 'registry.example.test/backend:renewal'
+        w.base['services']['role-bootstrap']['environment']['MIGRATION_DATABASE_URL'] = 'postgres://fixture-owner:fixture-password@pg/other'
+        w.base['services']['api']['command'] = ['node', '/stand/stand-entry.js', '--flag', '', 'space value']
         w.compose.write_text(yaml.safe_dump(w.base))
     w.write()
     if name == 'missing-secret': w.secret_path.unlink()
@@ -361,17 +407,52 @@ def check_prepare(subject, name, w):
             w.base['services']['api']['command'] = 'node server/main.js'
         elif name == 'compose-format-command-not-node':
             w.base['services']['api']['command'] = ['sh', 'server/main.js']
+        elif name == 'compose-format-command-empty':
+            w.base['services']['api']['command'] = []
+        elif name in COMPOSE_VALUES:
+            field, value = COMPOSE_VALUES[name]
+            if field == 'image':
+                w.base['services']['role-bootstrap']['image'] = value
+            elif field == 'migration':
+                w.base['services']['role-bootstrap']['environment']['MIGRATION_DATABASE_URL'] = value
+            else:
+                w.base['services']['api']['command'] = value
         w.compose.write_text(yaml.safe_dump(w.base))
+    folder = Path(w.config['candidateDir'])
+    if name in COMPOSE_WRITE:
+        folder.mkdir(mode=0o750)
+        (folder / 'unrelated.txt').write_text(w.marker)
+        (folder / 'existing').mkdir()
+        (folder / 'existing' / 'keep.txt').write_text('preserved ' + w.marker)
+        if name == 'compose-format-overlay-is-directory':
+            (folder / 'compose.renewal.yml').mkdir()
+            (folder / 'compose.renewal.yml' / 'keep.txt').write_text(w.marker)
+        else:
+            (folder / 'renewal-runtime.cjs').write_text('previous runtime ' + w.marker)
+            (folder / 'compose.renewal.yml').write_text('previous overlay ' + w.marker)
+    def snapshot():
+        if not folder.exists():
+            return None
+        return {str(p.relative_to(folder)): (
+            p.is_dir(), p.stat().st_mode, p.stat().st_mtime_ns, p.stat().st_ino,
+            None if p.is_dir() else p.read_bytes())
+            for p in (folder, *sorted(folder.rglob('*')))}
+    before = snapshot()
+    real_open = os.open
+    def open_file(path, flags, *args, **kwargs):
+        if (name == 'compose-format-overlay-write-failure' and
+                Path(path) == folder / 'compose.renewal.yml' and flags & os.O_WRONLY):
+            raise OSError('synthetic overlay write refusal')
+        return real_open(path, flags, *args, **kwargs)
     base_bytes = w.compose.read_bytes()
     out, err = io.StringIO(), io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), patch('os.open', open_file):
         rc = subject.main(['prepare', '--config', str(w.config_path)])
     errors = []
     if (rc, out.getvalue()) != expected or err.getvalue(): errors.append('RC_OR_OUTPUT')
     if w.compose.read_bytes() != base_bytes: errors.append('BASE_CHANGED')
-    folder = Path(w.config['candidateDir'])
     if expected[0]:
-        if folder.exists(): errors.append('EFFECT_BEFORE_VALIDATION')
+        if snapshot() != before: errors.append('EFFECT_BEFORE_VALIDATION')
         return errors
     overlay_file = folder / 'compose.renewal.yml'
     if not overlay_file.exists(): return errors + ['OVERLAY_MISSING']

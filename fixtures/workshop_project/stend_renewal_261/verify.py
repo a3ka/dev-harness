@@ -126,7 +126,7 @@ def main():
                         transcript.append('BEFORE_NAMED_RED ' + str(valid) + '\n')
         commands = []
     elif a.redcells:
-        suffix = 'redcells'
+        suffix = 'redcells2'
         commands = [('model', ['nice', '-n', '10', 'bash', B, '--model'], 0),
                     ('stabs', ['nice', '-n', '10', 'bash', B, '--stabs'], 0),
                     ('catalog', ['nice', '-n', '10', 'bash', B, '--catalog'], 0),
@@ -149,8 +149,10 @@ def main():
         if a.redcells and label == 'production' and result:
             from probe import CASES
             rows = [line.split() for line in result.stdout.splitlines() if line.startswith('CELL ')]
-            expected_red = {'compose-format-no-effects': 'EFFECT_BEFORE_VALIDATION',
-                            'observe-nonjson-constant': 'RC_OR_OUTPUT'}
+            from probe import COMPOSE_VALUES, COMPOSE_WRITE
+            expected_red = {name: 'RC_OR_OUTPUT,EFFECT_BEFORE_VALIDATION'
+                            for name in COMPOSE_VALUES}
+            expected_red.update({name: 'EFFECT_BEFORE_VALIDATION' for name in COMPOSE_WRITE})
             actual_red = {row[1]: row[3] for row in rows if row[2] == 'RED'}
             valid = (len(rows) == len(CASES) and {row[1] for row in rows} == set(CASES)
                      and actual_red == expected_red)
