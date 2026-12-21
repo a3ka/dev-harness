@@ -16,6 +16,12 @@ CARD = 'contracts/263-dver-181-m1-pereimenovannyj-fail.md'
 RUNNER = 'fixtures/workshop_project/dver_181_m1_263/red_dver_181_m1_263.sh'
 CONTEXT = 'fixtures/workshop_project/dver_181_m1_263/check_context.sh'
 COMMANDS = {
+    'f9k': [('model', ['bash', RUNNER, '--model'], 0, True),
+            ('stabs', ['bash', RUNNER, '--stabs'], 0, True),
+            ('catalog', ['bash', RUNNER, '--catalog'], 0, False),
+            ('syntax', ['bash', RUNNER, '--sintaksis'], 0, False),
+            ('production-red', ['bash', RUNNER, '--repo', '.'], 1, True),
+            ('context', ['bash', CONTEXT], 0, False)],
     'battery': [('repo-before', ['bash', RUNNER, '--repo', '.'], 1, True),
                 ('model', ['bash', RUNNER, '--model'], 0, True),
                 ('legacy-before', ['bash', 'fixtures/workshop_project/remont_dverej_181/red_remont_181.sh', '--repo', '.'], 0, True),
@@ -44,20 +50,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('stage', choices=COMMANDS)
     args = parser.parse_args()
-    path = HERE / 'evidence.json'
-    records = json.loads(path.read_text()) if path.exists() else []
+    f9k = args.stage == 'f9k'
+    path = HERE / ('evidence-v2-f9k.txt' if f9k else 'evidence.json')
+    records = [] if f9k else json.loads(path.read_text()) if path.exists() else []
     env = dict(os.environ)
     env.update(SDACHA_TIMEOUT_SEK='1800', SDACHA_BUDZHET_SEK='3600',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
-    env.update(TMPDIR='/tmp/dev-harness-verify/arch263f-tmp', PYTHONDONTWRITEBYTECODE='1')
-    env.update(GIT_AUTHOR_NAME='architect', GIT_AUTHOR_EMAIL='architect@dev-harness.local',
-               GIT_COMMITTER_NAME='architect', GIT_COMMITTER_EMAIL='architect@dev-harness.local')
+    env.update(TMPDIR=str(ROOT / 'tmp/j'), PYTHONDONTWRITEBYTECODE='1')
     errors = 0
     start_at = len(records)
     for label, argv, expected, heavy in COMMANDS[args.stage]:
         load = float(Path('/proc/loadavg').read_text().split()[0])
         record = {'label': label, 'command': argv, 'expected': expected, 'load1': load,
-                  'candidate': 'Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3'}
+                  'candidate': ('Adv263a cells over production a3108cf7dbf86f3dcc9dfff707277d46250b3a66'
+                                if f9k else 'Crit263c-fix over 8da5d210f280d7eb17a1b861083b73a0865ef4b3')}
         if heavy and load >= 24:
             record.update(status='NOT_RUN', reason='load1 >= 24')
             errors += 1
@@ -73,8 +79,9 @@ def main():
                               stderr=(error.stderr or b'').decode())
                 errors += 1
         records.append(record)
-        path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
-        (HERE / 'evidence.txt').write_text('\n'.join(
+        if not f9k:
+            path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
+        (path if f9k else HERE / 'evidence.txt').write_text('\n'.join(
             json.dumps({k: v for k, v in r.items() if k not in ('stdout', 'stderr')}, ensure_ascii=False) +
             '\nSTDOUT\n' + r.get('stdout', '') + '\nSTDERR\n' + r.get('stderr', '') for r in records))
         print(label, record['status'], 'RC', record.get('rc'), 'EXPECTED', expected, 'LOAD1', load, flush=True)
@@ -82,12 +89,12 @@ def main():
             print(record.get('stdout', ''), record.get('stderr', ''), flush=True)
     # Independent census: actual emitted cells must equal the Python catalog,
     # not merely agree with another count copied from its summary.
-    if args.stage == 'battery':
+    if args.stage in ('battery', 'f9k'):
         spec = importlib.util.spec_from_file_location('battery263', HERE / 'probe.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         for record in reversed(records[start_at:]):
-            if record['label'] == 'repo-before' and record['status'] == 'RAN':
+            if record['label'] in ('repo-before', 'production-red') and record['status'] == 'RAN':
                 lines = record['stdout'].splitlines()
                 seen = [line.split()[1] for line in lines if line.startswith(('GREEN ', 'RED '))]
                 red = [line.split()[1] for line in lines if line.startswith('RED ')]
