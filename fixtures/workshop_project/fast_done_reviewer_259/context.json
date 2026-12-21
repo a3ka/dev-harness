@@ -15883,6 +15883,62 @@
         0,
         ""
       ],
+      "shell/cli-nogit-scope": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-scope": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-classify": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-classify": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-card-path": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-card-path": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-subject-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-subject-admit": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-spawn-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-spawn-admit": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-admit": [
+        0,
+        ""
+      ],
+      "shell/cli-nogit-done": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "shell/cli-git-done": [
+        0,
+        ""
+      ],
       "lib/empty-reviews": [
         0,
         ""
@@ -17152,6 +17208,62 @@
         ""
       ],
       "lib/ctx-dependency-confirmed": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-scope": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-scope": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-classify": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-classify": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-card-path": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-card-path": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-subject-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-subject-admit": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-spawn-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-spawn-admit": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-admit": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-admit": [
+        0,
+        ""
+      ],
+      "lib/cli-nogit-done": [
+        2,
+        "NOT_DETERMINED"
+      ],
+      "lib/cli-git-done": [
         0,
         ""
       ],
@@ -18480,6 +18592,62 @@
       "context259-lib-ctx-dependency-confirmed": [
         "lib/ctx-dependency-confirmed",
         "lib/f1-comment"
+      ],
+      "cli259-shell-scope": [
+        "shell/cli-nogit-scope",
+        "shell/cli-git-scope"
+      ],
+      "cli259-shell-classify": [
+        "shell/cli-nogit-classify",
+        "shell/cli-git-classify"
+      ],
+      "cli259-shell-card-path": [
+        "shell/cli-nogit-card-path",
+        "shell/cli-git-card-path"
+      ],
+      "cli259-shell-subject-admit": [
+        "shell/cli-nogit-subject-admit",
+        "shell/cli-git-subject-admit"
+      ],
+      "cli259-shell-spawn-admit": [
+        "shell/cli-nogit-spawn-admit",
+        "shell/cli-git-spawn-admit"
+      ],
+      "cli259-shell-admit": [
+        "shell/cli-nogit-admit",
+        "shell/cli-git-admit"
+      ],
+      "cli259-shell-done": [
+        "shell/cli-nogit-done",
+        "shell/cli-git-done"
+      ],
+      "cli259-lib-scope": [
+        "lib/cli-nogit-scope",
+        "lib/cli-git-scope"
+      ],
+      "cli259-lib-classify": [
+        "lib/cli-nogit-classify",
+        "lib/cli-git-classify"
+      ],
+      "cli259-lib-card-path": [
+        "lib/cli-nogit-card-path",
+        "lib/cli-git-card-path"
+      ],
+      "cli259-lib-subject-admit": [
+        "lib/cli-nogit-subject-admit",
+        "lib/cli-git-subject-admit"
+      ],
+      "cli259-lib-spawn-admit": [
+        "lib/cli-nogit-spawn-admit",
+        "lib/cli-git-spawn-admit"
+      ],
+      "cli259-lib-admit": [
+        "lib/cli-nogit-admit",
+        "lib/cli-git-admit"
+      ],
+      "cli259-lib-done": [
+        "lib/cli-nogit-done",
+        "lib/cli-git-done"
       ]
     },
     "before_red": [
@@ -18832,7 +19000,21 @@
       "lib/ctx-checkout-member": "lib/f1-comment",
       "lib/ctx-checkout-options": "lib/f1-comment",
       "lib/ctx-trigger-pr": "lib/f1-comment",
-      "lib/ctx-dependency-confirmed": "lib/f1-comment"
+      "lib/ctx-dependency-confirmed": "lib/f1-comment",
+      "shell/cli-nogit-scope": "shell/cli-git-scope",
+      "shell/cli-nogit-classify": "shell/cli-git-classify",
+      "shell/cli-nogit-card-path": "shell/cli-git-card-path",
+      "shell/cli-nogit-subject-admit": "shell/cli-git-subject-admit",
+      "shell/cli-nogit-spawn-admit": "shell/cli-git-spawn-admit",
+      "shell/cli-nogit-admit": "shell/cli-git-admit",
+      "shell/cli-nogit-done": "shell/cli-git-done",
+      "lib/cli-nogit-scope": "lib/cli-git-scope",
+      "lib/cli-nogit-classify": "lib/cli-git-classify",
+      "lib/cli-nogit-card-path": "lib/cli-git-card-path",
+      "lib/cli-nogit-subject-admit": "lib/cli-git-subject-admit",
+      "lib/cli-nogit-spawn-admit": "lib/cli-git-spawn-admit",
+      "lib/cli-nogit-admit": "lib/cli-git-admit",
+      "lib/cli-nogit-done": "lib/cli-git-done"
     }
   }
 }

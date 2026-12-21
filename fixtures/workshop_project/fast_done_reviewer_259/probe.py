@@ -13,6 +13,7 @@ import trusted
 import f1f2
 import previous_steps
 import effective_context
+import cli_environment
 
 # Локальные модули загружаются до добавления пути семьи 258 в world.
 from cases import CELLS, CASES, BEFORE_CELLS, NEIGHBORS
@@ -62,6 +63,15 @@ def evaluate(cell, repo=None, mutation=''):
     if cell == 'full-path-unchanged':
         return full_guard(repo)
     case = cell.split('/')[1]
+    if case in cli_environment.CASES:
+        target = repo
+        if target is None:
+            key = ('cli259', bool(mutation))
+            if key not in INSTALLATIONS:
+                INSTALLATIONS[key] = INSTALLATION_STACK.enter_context(
+                    cli_environment.installation(ROOT, mutation=mutation))
+            target = INSTALLATIONS[key]
+        return cli_environment.evaluate(cell, target, snapshot, mutation)
     if case in effective_context.CASES or mutation.startswith('context259-'):
         operation, variant = effective_context.shape(mutation, case)
         key = ('context259', repo or ROOT, repo is None, operation, variant)
@@ -224,6 +234,8 @@ def main():
                           'adv259_reference_object': f1f2.REFERENCE_OBJECT,
                           'adv259w_previous_branches': previous_steps.CHANNELS,
                           'effective_context_operations': {name: row[2] for name, row in effective_context.RECORDS.items()},
+                          'cli259_production_red': sorted(cli_environment.PRODUCTION_RED),
+                          'cli259_commands': cli_environment.COMMANDS,
                           'context259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')
                                                               for name in effective_context.PRODUCTION_RED),
                           'adv259_production_red': sorted(f'{door}/{name}' for door in ('shell', 'lib')

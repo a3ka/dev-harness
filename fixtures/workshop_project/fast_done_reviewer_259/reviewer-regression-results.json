@@ -1,0 +1,43 @@
+{
+  "model": {
+    "raw_rc": 0,
+    "seconds": 719.0685119028203,
+    "red_cells": []
+  },
+  "stabs": {
+    "raw_rc": 0,
+    "seconds": 1479.5914915278554
+  },
+  "catalog": {
+    "raw_rc": 0,
+    "seconds": 0.12044841190800071
+  },
+  "sintaksis": {
+    "raw_rc": 0,
+    "seconds": 0.2880135579034686
+  },
+  "repo": {
+    "raw_rc": 1,
+    "seconds": 694.4880578899756,
+    "red_cells": [
+      "lib/cli-nogit-admit",
+      "lib/cli-nogit-card-path",
+      "lib/cli-nogit-classify",
+      "lib/cli-nogit-done",
+      "lib/cli-nogit-scope",
+      "lib/cli-nogit-spawn-admit",
+      "lib/cli-nogit-subject-admit",
+      "shell/cli-nogit-admit",
+      "shell/cli-nogit-card-path",
+      "shell/cli-nogit-classify",
+      "shell/cli-nogit-done",
+      "shell/cli-nogit-scope",
+      "shell/cli-nogit-spawn-admit",
+      "shell/cli-nogit-subject-admit"
+    ]
+  },
+  "context": {
+    "raw_rc": 0,
+    "seconds": 3.330386620014906
+  }
+}

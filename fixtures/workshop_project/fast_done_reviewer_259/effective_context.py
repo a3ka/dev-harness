@@ -362,8 +362,7 @@ def patch(target, reference, operation, variant):
                   '        return False\n\n\n') + source
         # The reference certificate judges schema/grammar itself; the historical
         # run-only predicates must not mask its addressed mutations.
-        for name in ('adv259_previous_environment', 'qualified_environment', 'qualified_scope_environment',
-                     'qualified_previous_environment'):
+        for name in ('adv259_previous_environment', 'qualified_environment', 'qualified_previous_environment'):
             source = source.replace('if not ' + name + '(workflow, job, step):', 'if False:')
         source = source.replace('or not adv259_previous_environment(workflow, job, step)', '')
         if operation != 'installation-order':
