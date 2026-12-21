@@ -385,7 +385,16 @@ if [ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] \
   # Наличие — regular blob на ОБЪЯВЛЕННОМ ref (инв. И9): mode 100644/100755,
   # не symlink (120000) и не tree; тип и mode судит Git, не самописный разбор.
   # Файл в FS или на main при отсутствии blob на этом ref — не наличие.
-  _mode="$(g ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)"
+  #
+  # Путь HANDOFF — БУКВАЛЬНЫЙ (находка Adv262a): `--` НЕ отключает
+  # pathspec-магию Git, а путь из project_paths_resolve — законное имя
+  # каталога/файла и может содержать `:(top)`, `:(glob)`, `:!x`, `:^x`, `*`,
+  # `?`, `[ab]`, `:`. Без литерального режима Git истолковал бы их как
+  # pathspec (магия/glob), а не как имя: ls-tree/log увидели бы чужой файл
+  # или пусто. `--literal-pathspecs` выключает и магию, и glob — путь
+  # трактуется ровно как имя. cat-file ниже берёт путь как путь дерева
+  # (`<ref>:<path>`) — там магии нет.
+  _mode="$(g --literal-pathspecs ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)"
   if [ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" != blob ] \
      || { [ "$_mode" != '100644 blob' ] && [ "$_mode" != '100755 blob' ]; }; then
     printf 'NOT_IMPLEMENTED: handoff: нет %s:%s\n' "$HANDOFF_REF" "$HANDOFF_PATH" >&2
@@ -456,7 +465,9 @@ o="$(g rev-parse origin/main 2>/dev/null)" \
   || { printf 'ОТКАЗ: porcelain непуст\n' >&2; exit 1; }
 
 # ── (в) HANDOFF.md изменён коммитом ЭТОЙ сессии ─────────────────────────────
-la="$(g log -1 --format=%an "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
+# Путь HANDOFF — буквальный и здесь (находка Adv262a): иначе pathspec-магия
+# Git отдала бы чужой файл (последний коммит по ДРУГОМУ пути) — и/или пусто.
+la="$(g --literal-pathspecs log -1 --format=%an "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 me="$IDENTITY"
 # (в1) identity — author последнего коммита HANDOFF.md == self-identity
@@ -487,7 +498,7 @@ done < "$TRACE" 2>/dev/null \
   || { printf 'NOT_IMPLEMENTED: стартовый след не ровно одна строка\n' >&2; exit 2; }
 t_ep="$(date -d "$t_line" +%s 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: стартовый след нечитаем\n' >&2; exit 2; }
-c_ep="$(g log -1 --format=%ct "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
+c_ep="$(g --literal-pathspecs log -1 --format=%ct "$HANDOFF_REF" -- "$HANDOFF_PATH" 2>/dev/null)" \
   || { printf 'NOT_IMPLEMENTED: нет HANDOFF.md\n' >&2; exit 2; }
 # (в2) committer-дата > стартового следа
 [ "$c_ep" -gt "$t_ep" ] \
