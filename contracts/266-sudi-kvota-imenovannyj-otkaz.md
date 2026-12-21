@@ -6,7 +6,9 @@
 АРХИТЕКТУРА: н/п — станционный маршрут моделей, продуктовой операции нет.
 КОНТЕКСТ: R-1233/V-0705, 21.12.2026: Adv259v2 (1ч09м) и Adv261e (51м) после terra429→glm429 продолжили на sonnet; check_sud_model отказал материализации, почти два часа суда потеряны. Обещание — остановка с отличимым квотным исходом ДО чужой модели; наблюдение — реальный omp, HTTP-транспорт и публичный JSONL ребёнка плюс его exit1. Статика не выдаётся за эффект.
 СДАЧА: fixtures/workshop_project/sudi_kvota_266/SDACHA.md
-ПРЕДПОСЫЛКИ: станционные runtime-прогоны требуют omp пина config/harness_pin.json, node, python3, Git и loopback; платные credentials не нужны. CI выполняет только catalog/syntax/context, без установки omp и без новых secrets/variables/environments.
+ПРЕДПОСЫЛКИ:
+- setting станционные runtime-прогоны требуют omp пина config/harness_pin.json, node, python3, Git и loopback; платные credentials не нужны.
+- setting CI выполняет только catalog/syntax/context, без установки omp и без новых secrets/variables/environments.
 
 ## Основание и предмет
 
@@ -531,6 +533,5 @@ B266 = bash fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh. Ко
 
 ПРОВОДКА-ЭНФОРСМЕНТ: CI несёт переносимые catalog/syntax/context; полное поведение требует настоящего omp на станции и доставляется role-каналом, как 129/215. Ни отсутствие omp, ни зелёный catalog не дают зелёного runtime/done.
 
-## Незаполненные требования
-
+## Незаполненные требования:
 нет
