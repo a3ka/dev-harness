@@ -19,6 +19,27 @@ CELLS = [
     'profile-symlink', 'profile-project-scripts', 'profile-author-date-old',
     'profile-committer-date-old', 'station-explicit-profile',
     'station-explicit-invalid-profile', 'station-explicit-profile-alias',
+    'profile-literal-safe-fresh',
+    'profile-literal-top-fresh', 'profile-literal-top-author',
+    'profile-literal-top-old', 'profile-literal-top-missing',
+    'profile-literal-glob-fresh', 'profile-literal-glob-author',
+    'profile-literal-glob-old', 'profile-literal-glob-missing',
+    'profile-literal-exclude-fresh', 'profile-literal-exclude-author',
+    'profile-literal-exclude-old', 'profile-literal-exclude-missing',
+    'profile-literal-exclude-caret-fresh', 'profile-literal-exclude-caret-author',
+    'profile-literal-exclude-caret-old', 'profile-literal-exclude-caret-missing',
+    'profile-literal-star-fresh', 'profile-literal-star-author',
+    'profile-literal-star-old', 'profile-literal-star-missing',
+    'profile-literal-question-fresh', 'profile-literal-question-author',
+    'profile-literal-question-old', 'profile-literal-question-missing',
+    'profile-literal-bracket-fresh', 'profile-literal-bracket-author',
+    'profile-literal-bracket-old', 'profile-literal-bracket-missing',
+    'profile-literal-colon-fresh', 'profile-literal-colon-author',
+    'profile-literal-colon-old', 'profile-literal-colon-missing',
+    'profile-literal-colon-slash-fresh', 'profile-literal-colon-slash-author',
+    'profile-literal-colon-slash-old', 'profile-literal-colon-slash-missing',
+    'profile-literal-embedded-colon-fresh', 'profile-literal-embedded-colon-author',
+    'profile-literal-embedded-colon-old', 'profile-literal-embedded-colon-missing',
 ]
 LINKS = {
     'root-handoff': ('profile-main', 'project-green'),
@@ -45,12 +66,15 @@ LINKS = {
     'symlink-blob': ('profile-symlink', 'profile-main'),
     'resolver-project-first': ('profile-project-scripts', 'profile-main'),
     'at-for-ct': ('profile-committer-date-old', 'profile-main'),
+    'pathspec-magic': ('profile-literal-top-fresh', 'profile-literal-safe-fresh'),
+    'literal-tree-only': ('profile-literal-star-author', 'profile-literal-safe-fresh'),
+    'literal-top-only': ('profile-literal-star-fresh', 'profile-literal-top-fresh'),
 }
 
 # Test-only overlay on the old real door. No production file is written.
 PROFILE_GATE = '[ -n "${ORCH_REPO_ROOT:-}" ] && [ "$REPO_ROOT" != "$ROOT" ] && [ -f "$REPO_ROOT/harness.project.json" ]'
 BLOB = '''[ "$(g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH" 2>/dev/null)" = blob ] &&
-  case "$(g ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH")" in
+  case "$(g --literal-pathspecs ls-tree --format='%(objectmode) %(objecttype)' "$HANDOFF_REF" -- "$HANDOFF_PATH")" in
     '100644 blob'|'100755 blob') true ;;
     *) false ;;
   esac || {
@@ -91,20 +115,31 @@ def overlay(text, replace, mutation=None):
     for field in ('an', 'ct'):
         old = f'g log -1 --format=%{field} -- HANDOFF.md'
         if old in text:
-            text = replace(text, old, f'g log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"')
+            text = replace(text, old, f'g --literal-pathspecs log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"')
     if mutation is None:
+        return text
+    if mutation in ('pathspec-magic', 'literal-tree-only', 'literal-top-only'):
+        # Production-like omissions: never alter a verdict, identity, or marker.
+        commands = ('log',) if mutation == 'literal-tree-only' else ('ls-tree', 'log')
+        for command in commands:
+            text = text.replace('g --literal-pathspecs ' + command, 'g ' + command)
+        if mutation == 'literal-top-only':
+            text = replace(text, 'HANDOFF_PATH=HANDOFF.md',
+                           'g_pathspec() { if [[ "$HANDOFF_PATH" == ":(top)/"* ]]; then g --literal-pathspecs "$@"; else g "$@"; fi; }\nHANDOFF_PATH=HANDOFF.md')
+            for command in commands:
+                text = text.replace('g ' + command, 'g_pathspec ' + command)
         return text
     if mutation.startswith('no-pathspec-'):
         fields = ('an', 'ct') if mutation.endswith('both') else ('an',) if mutation.endswith('author') else ('ct',)
         for field in fields:
-            text = replace(text, f'g log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"',
-                           f'g log -1 --format=%{field} "$HANDOFF_REF"')
+            text = replace(text, f'g --literal-pathspecs log -1 --format=%{field} "$HANDOFF_REF" -- "$HANDOFF_PATH"',
+                           f'g --literal-pathspecs log -1 --format=%{field} "$HANDOFF_REF"')
         return text
     if mutation == 'raw-resolve':
         for token in ('g rev-parse --verify "$HANDOFF_REF^{commit}"',
                       'g cat-file -t "$HANDOFF_REF:$HANDOFF_PATH"',
-                      'g ls-tree --format=\'%(objectmode) %(objecttype)\' "$HANDOFF_REF"',
-                      'g log -1 --format=%an "$HANDOFF_REF"', 'g log -1 --format=%ct "$HANDOFF_REF"'):
+                      'g --literal-pathspecs ls-tree --format=\'%(objectmode) %(objecttype)\' "$HANDOFF_REF"',
+                      'g --literal-pathspecs log -1 --format=%an "$HANDOFF_REF"', 'g --literal-pathspecs log -1 --format=%ct "$HANDOFF_REF"'):
             text = replace(text, token, token.replace('$HANDOFF_REF', '${HANDOFF_REF#refs/heads/}'))
         return text
     edits = {
@@ -147,9 +182,61 @@ def write_profile(repo, state):
     return profile
 
 
+# Input vocabulary, not a path parser: the real resolver/Git judge these values.
+PATHSPEC_STATES = {
+    'safe': ('safe-state', 'decoy/HANDOFF.md'),
+    'top': (':(top)', 'HANDOFF.md'),
+    'glob': (':(glob)x', 'x/HANDOFF.md'),
+    'exclude': (':!x', 'y/HANDOFF.md'),
+    'exclude-caret': (':^x', 'y/HANDOFF.md'),
+    'star': ('*', 'decoy/HANDOFF.md'),
+    'question': ('?x', 'ax/HANDOFF.md'),
+    'bracket': ('[ab]', 'a/HANDOFF.md'),
+    'colon': (':state', 'state/HANDOFF.md'),
+    'colon-slash': (':/state', 'state/HANDOFF.md'),
+    'embedded-colon': ('a:b', 'decoy/HANDOFF.md'),
+}
+
+
+def setup_literal(world, name):
+    key, variant = name.removeprefix('profile-literal-').rsplit('-', 1)
+    state, decoy = PATHSPEC_STATES[key]
+    repo = world.project
+    world.profile_mode = True
+    write_profile(repo, state)
+    (repo / 'HANDOFF.md').unlink()
+    if variant != 'missing':
+        (repo / state / 'HANDOFF.md').write_text('literal checkpoint\n')
+    world.commit(repo, author='foreign262' if variant == 'author' else 'architect',
+                 when='1990-01-01T00:00:00+00:00' if variant == 'old' else '2020-02-01T00:00:00+00:00')
+    # A later matching file must not supply the literal file's author or date.
+    # In missing worlds it is foreign: no regular literal blob exists at all.
+    target = repo / decoy
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text('different checkpoint, never the resolved literal\n')
+    world.commit(repo, author='architect' if variant in ('author', 'old') else 'foreign262',
+                 when='2020-03-01T00:00:00+00:00')
+    world.git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+    world.env['ORCH_STATE_BRANCH'] = 'main'
+
+
+def named_red(name, result):
+    """New stabs must fail by the named defect, not merely return nonzero."""
+    expected = {
+        'pathspec-magic': (2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main::(top)/HANDOFF.md\n'),
+        'literal-tree-only': (0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''),
+        'literal-top-only': (1, '', 'ОТКАЗ: HANDOFF.md изменён не этой сессией\n'),
+    }
+    return not result['ok'] and (name not in expected or
+        (result['rc'], result['stdout'], result['stderr']) == expected[name])
+
+
 def setup(world, name):
     if name not in CELLS:
         return False
+    if name.startswith('profile-literal-'):
+        setup_literal(world, name)
+        return True
     if name.startswith(('station-profile-', 'station-explicit-')):
         world.target = world.install
         world.cwd = world.install
@@ -267,6 +354,15 @@ def expected(world):
     name = world.name
     if name not in CELLS:
         return None
+    if name.startswith('profile-literal-'):
+        key, variant = name.removeprefix('profile-literal-').rsplit('-', 1)
+        if variant == 'author':
+            return 1, '', 'ОТКАЗ: HANDOFF.md изменён не этой сессией\n'
+        if variant == 'old':
+            return 1, '', 'ОТКАЗ: HANDOFF.md изменён до стартового следа сессии\n'
+        if variant == 'missing':
+            return 2, '', 'NOT_IMPLEMENTED: handoff: нет refs/heads/main:' + PATHSPEC_STATES[key][0] + '/HANDOFF.md\n'
+        return 0, 'ПЕРЕЗАПУСК: маркер поставлен\n', ''
     if name in ('profile-state-author', 'profile-tip-author'):
         return 1, '', 'ОТКАЗ: HANDOFF.md изменён не этой сессией\n'
     if name in ('profile-state-old', 'profile-tip-date', 'profile-committer-date-old'):

@@ -404,8 +404,9 @@ def stabs():
         control = cell(model(source), target)
         attack = cell(mutant, target)
         honest = cell(mutant, neighbor)
-        caught = control['ok'] and not attack['ok'] and honest['ok']
-        print('STAB', name, 'NAMED_RED', not attack['ok'], 'CONTROL', control['ok'],
+        named_red = handoff_v2.named_red(name, attack)
+        caught = control['ok'] and named_red and honest['ok']
+        print('STAB', name, 'NAMED_RED', named_red, 'CONTROL', control['ok'],
               'HONEST_NEIGHBOR', honest['ok'], json.dumps(attack, ensure_ascii=False))
         failures += not caught
     print('STABS', len(LINKS), 'ZHIVYH', failures)

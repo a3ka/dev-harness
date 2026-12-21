@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import probe
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -48,10 +49,12 @@ def main():
                    'sourceCommit': 'f4a59a861e8f0d40666475d27531f053fc967cae',
                    'candidateProductionCommit': candidate,
                    'candidateSources': {p: hashlib.sha256(module.g('show', candidate + ':' + p).encode()).hexdigest()
-                                        for p in sources}}
+                                        for p in sources},
+                   'catalog': {'cells': len(probe.CELLS), 'stabs': len(probe.LINKS)}}
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
     payload = json.loads(path.read_text())
     assert payload['version'] == 2, 'CONTEXT_VERSION'
+    assert payload['catalog'] == {'cells': len(probe.CELLS), 'stabs': len(probe.LINKS)}, 'CATALOG_CHANGED'
     assert all(hashlib.sha256(module.g('show', payload['candidateProductionCommit'] + ':' + p).encode()).hexdigest() == sha
                for p, sha in payload['candidateSources'].items()), 'CANDIDATE_SOURCE_CHANGED'
     expected, old_rows = module.census(payload['tags'])

@@ -63,7 +63,7 @@ def main():
         p = subprocess.run(command, cwd=ROOT, env=command_env, capture_output=True, text=True, timeout=1200)
         record = dict(name=name, command=command, expected=expected, rc=p.returncode,
                       seconds=round(time.monotonic() - start, 3), stdout=p.stdout, stderr=p.stderr)
-        record.update(version=2, revision='critic-fix-1', object=object_sha,
+        record.update(version=2, revision='adversary-pathspec-fix-1', object=object_sha,
                       subject_sha256=hashlib.sha256((ROOT / 'scripts/orch_restart.sh').read_bytes()).hexdigest(),
                       contract_sha256=hashlib.sha256((ROOT / CARD).read_bytes()).hexdigest(),
                       fixtures_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
