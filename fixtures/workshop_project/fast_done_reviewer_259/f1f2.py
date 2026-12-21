@@ -11,6 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import previous_steps
+import effective_context
 
 HERE = Path(__file__).resolve().parent
 REFERENCE_OBJECT = '8fac80f8de21592be635fdc92664d6e3f350309d'
@@ -37,13 +38,16 @@ CASES = {
     'f2-honest-other-run': (0, ''),
 }
 CASES.update(previous_steps.CASES)
+CASES.update(effective_context.CASES)
 PRODUCTION_RED = {name for name, (rc, _) in previous_steps.CASES.items() if rc != 0}
 # Every new cell (including controls and each CLI) has its own named mutant.
 NEIGHBORS = {name: (('f2-dupjob-control' if rc == 0 else 'f2-single-success')
                     if name.startswith('f2-') else ('f1-comment' if rc == 0 else 'f1-clean'))
              for name, (rc, _) in CASES.items()}
 LINKS = {f'adv259-{door}-{name}': (f'{door}/{name}', f'{door}/{NEIGHBORS[name]}')
-         for door in ('shell', 'lib') for name in CASES}
+         for door in ('shell', 'lib') for name in CASES if name not in effective_context.CASES}
+NEIGHBORS.update(effective_context.NEIGHBORS)
+LINKS.update(effective_context.LINKS)
 
 
 def configure(case, w, prior, commit_verdict, rehead, text, verdict):
@@ -71,11 +75,12 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
     # Attack presentations have a genuinely failing card test. Honest controls
     # keep the fixture's real scenario green, not a forged success marker.
     failing = (case.startswith(('f1-shadow-', 'f1-env-'))
-               or (case.startswith(('f2-', 'prior-')) and CASES[case][0] != 0))
+               or (case.startswith(('f2-', 'prior-', 'ctx-')) and CASES[case][0] != 0))
     test = ("throw new Error('card test fails if it ever runs');\n" if failing else
             "require('node:assert/strict').equal(require('../../app/ui.js')(), 'new');\n")
     prior.put(root, TEST, test)
     previous_steps.prepare(case, root, prior.put)
+    effective_context.prepare(case, root, prior.put)
     workflow_env = job_env = step_env = ''
     hijack = "import sys\nprint('ADV259_IMPORT_HIJACK')\nsys.exit(0)\n"
     if case.startswith('f1-shadow-'):
@@ -93,7 +98,8 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
     if case in ('f2-dupjob', 'f2-dupjob-reversed'):
         workflow += ('  shadow:\n    name: integration\n    runs-on: ubuntu-latest\n'
                      '    steps:\n      - name: scenario\n        run: echo ok\n')
-    prior.put(root, '.github/workflows/test.yml', previous_steps.workflow(case, workflow))
+    workflow = previous_steps.workflow(case, workflow)
+    prior.put(root, '.github/workflows/test.yml', effective_context.workflow(case, workflow))
     obj = prior.commit(root, 'candidate F1 F2 presentation')
     head = commit_verdict(w, verdict, text(obj))
     rehead(w, old, head)
@@ -155,6 +161,7 @@ def configure(case, w, prior, commit_verdict, rehead, text, verdict):
         w['presentation'] = {'runner_rc': runner.returncode, 'runner_stdout': runner.stdout.decode(),
                              'card_test_rc': card_test.returncode}
     previous_steps.present(case, w)
+    effective_context.present(case, w)
     w['verdict'] = verdict
     return w
 
@@ -237,7 +244,7 @@ def reference_source(source, mutation=''):
 
 
 @contextmanager
-def installation(repo, reference=False, mutation=''):
+def installation(repo, reference=False, mutation='', patch=None):
     """Snapshot the real production manifest unchanged, including its sources."""
     from adapter import temporary_directory
     with temporary_directory('adv259-installation-') as target:
@@ -266,6 +273,8 @@ def installation(repo, reference=False, mutation=''):
             helper = (HERE / 'previous_steps_reference.py').read_text()
             (target / 'scripts/adv259_previous_reference.py').write_text(
                 'MUTATION_CHANNEL = ' + repr(channel) + '\n' + helper)
+        if patch:
+            patch(target)  # slice-specific edits of this disposable copy, before it is committed
         for args in (('init', '-q'), ('add', '-A'),
                      ('-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
                       'commit', '-qm', 'production installation before candidate')):
