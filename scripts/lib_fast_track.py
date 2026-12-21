@@ -777,19 +777,6 @@ def qualified_environment(workflow, job, step):
     return True
 
 
-def qualified_scope_environment(workflow, job, step):
-    """Env своей области (workflow, job) — тот же малый язык (И7).
-
-    Отдельный адрес охраны для scope-уровней: непустой env workflow/job
-    исключает квалификацию целиком, даже если env целевого шага пуст.
-    """
-    for source in (workflow, job):
-        env = source.get('env', {})
-        if not isinstance(env, dict) or env:
-            return False
-    return True
-
-
 def qualified_previous_environment(workflow, job, step):
     """Эффективный контекст префикса до цели: всё, что исполняется раньше (И7–И9).
 
@@ -848,8 +835,6 @@ def qualified_effective_context(raw, workflow, job, step):
     if not context_closed(step, CONTEXT_STEP_KEYS):
         return False
     if not qualified_environment(workflow, job, step):
-        return False
-    if not qualified_scope_environment(workflow, job, step):
         return False
     if not context_defaults(workflow) or not context_defaults(job):
         return False
@@ -2264,11 +2249,15 @@ def main(argv):
     # HEAD установки может сдвинуться между чтениями, а I обязан быть один и
     # тем же для всей базы (R-4). Неразрешимая установка здесь не фатальна:
     # прежний отказ rc2 возникает там же, где база читается по-настоящему.
+    # Проба установки стоит ВНУТРИ общего try: недоступный git (OSError) —
+    # тот же отказ rc2 NOT_DETERMINED: input, что и у прежней двери, без
+    # трассировки и без абсолютных путей наружу (И8); собственный отказ
+    # установки (Refusal) остаётся локальным, как было.
     try:
-        installation()
-    except Refusal:
-        pass
-    try:
+        try:
+            installation()
+        except Refusal:
+            pass
         if command == 'scope':
             scope(repo, args.get('base'), args.get('head'))
             emit(sys.stdout, 'FAST_TRACK_SCOPE 0\n')
