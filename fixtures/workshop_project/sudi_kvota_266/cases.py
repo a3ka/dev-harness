@@ -28,6 +28,11 @@ CASES.update({
         modes={'gpt-terra': 'quota'}, trace=('gpt-terra',)),
     'adversary/assigned-other': dict(role='adversary', assigned='opus', modes={},
         status='completed', trace=('opus',), receipt=None),
+    'adversary/assigned-exhausted': dict(role='adversary', assigned='glm', modes={'glm': 'quota'},
+        status='failed', trace=('glm',),
+        receipt={'reason': 'TIER_QUOTA_EXHAUSTED', 'tier': 'advisor', 'role': 'adversary', 'retryAfterMs': '31561000'}),
+    'adversary/assigned-outside-quota': dict(role='adversary', assigned='opus', modes={'opus': 'quota'},
+        status='failed', trace=('opus',), receipt=None),
     'adversary/effort-exhausted': dict(CASES['adversary/exhausted'], role_effort='high'),
     'architect/healthy': dict(role='architect', modes={}, status='completed', trace=('gpt-sol',), receipt=None),
     'architect/within-tier': dict(role='architect', modes={'gpt-sol': 'quota'},
@@ -54,4 +59,5 @@ STABS = {
     'marker-on-400': ('adversary/not-quota', 'adversary/healthy'),
     'config-route': ('protected-sources', 'gate/allowed-fallback'),
     'metadata-primary': ('adversary/effort-exhausted', 'adversary/healthy'),
+    'tier-primary': ('adversary/assigned-exhausted', 'adversary/assigned-other'),
 }

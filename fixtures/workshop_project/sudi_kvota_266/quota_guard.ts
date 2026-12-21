@@ -37,7 +37,9 @@ function registerQuota266(pi: QuotaApi): void {
     tier = tierValue;
     const spec = raw.tiers[tier];
     if (!quotaObject(spec) || typeof spec.model !== 'string') throw new Error('QUOTA_TIER_INVALID');
-    const live = ctx.models.current();
+    const live = QUOTA_MUTATION === 'tier-primary'
+      ? ctx.models.resolve(spec.model.startsWith('@') ? raw.models[spec.model.slice(1)] as string : spec.model)
+      : ctx.models.current();
     if (!live) throw new Error('QUOTA_PRIMARY_INVALID');
     const primary = QUOTA_MUTATION === 'metadata-primary' && typeof init.resolvedModel === 'string'
       ? init.resolvedModel : `${live.provider}/${live.id}`;

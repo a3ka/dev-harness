@@ -84,7 +84,7 @@ def build(subject, world, case, model, mutation):
     agent = home / '.omp/agent'
     agent.mkdir(parents=True)
     (agent / 'config.yml').write_text(json.dumps({'task': {'perCallModel': 'on'},
-                                               'modelRoles': {'vision': mapped['opus']}}))
+                                               'modelRoles': {'vision': mapped[case.get('assigned', 'opus')]}}))
     (world / 'sessions').mkdir()
     providers = {}
     for family, selector in mapped.items():

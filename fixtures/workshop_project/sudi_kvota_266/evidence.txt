@@ -1,0 +1,392 @@
+266 fix4 — raw evidence
+CELLS 37 STABS 10
+BASE b4bb9d5b71ba8886a7fd00650c6237f7387afbc9; imported patch OBJECT 822633092ca16f46c4be4decccde2abde8f71937
+35 existing + 2 requested additional cells = 37; old coverage retained.
+Historical context is unchanged: 170 sources, 438 intersections, 457 pins.
+
+=== model ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--model"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic-sol", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL reviewer/healthy GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/exhausted GREEN - {"child": "failed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "audit", "role": "reviewer", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/not-quota GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL arbiter/healthy GREEN - {"child": "completed", "trace": ["gpt-astra"], "changes": ["gpt-astra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/within-tier GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/exhausted GREEN - {"child": "failed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "plan", "role": "arbiter", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/not-quota GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL adversary/parent-sonnet GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/parent-opus GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/reset-unknown GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "unknown"}], "parent_rc": 0, "requests": 12, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/manual-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/null-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-exhausted GREEN - {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-outside-quota GREEN - {"child": "failed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/effort-exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL architect/healthy GREEN - {"child": "completed", "trace": ["gpt-sol"], "changes": ["gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/legacy-cascade GREEN - {"child": "completed", "trace": ["gpt-sol", "glm", "sonnet"], "changes": ["gpt-sol", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL implementer-glm/legacy-cascade GREEN - {"child": "completed", "trace": ["glm", "sonnet"], "changes": ["glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-anthropic/sonnet"]}}
+CELL orchestrator/healthy GREEN - {"child": "completed", "trace": ["sonnet"], "changes": ["sonnet"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/sonnet", "chain": ["stub-zai/glm"]}}
+CELL protected-sources GREEN - {"differences": []}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELL gate/denied-sonnet GREEN - {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: фолбэк вне списка тира: adversary на anthropic/claude-sonnet-5-5, тир advisor (Н-270)\n"}
+CELLS 37 FAILURES 0
+
+stderr:
+
+
+=== catalog ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--catalog"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+CELLS 37 STABS 10
+
+stderr:
+
+
+=== syntax ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--sintaksis"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+SYNTAX
+
+stderr:
+
+
+=== stabs ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--stabs"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic-sol", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL reviewer/healthy GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/exhausted GREEN - {"child": "failed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "audit", "role": "reviewer", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/not-quota GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL arbiter/healthy GREEN - {"child": "completed", "trace": ["gpt-astra"], "changes": ["gpt-astra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/within-tier GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/exhausted GREEN - {"child": "failed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "plan", "role": "arbiter", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/not-quota GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL adversary/parent-sonnet GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/parent-opus GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/reset-unknown GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "unknown"}], "parent_rc": 0, "requests": 12, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/manual-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/null-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-exhausted GREEN - {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-outside-quota GREEN - {"child": "failed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/effort-exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL architect/healthy GREEN - {"child": "completed", "trace": ["gpt-sol"], "changes": ["gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/legacy-cascade GREEN - {"child": "completed", "trace": ["gpt-sol", "glm", "sonnet"], "changes": ["gpt-sol", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL implementer-glm/legacy-cascade GREEN - {"child": "completed", "trace": ["glm", "sonnet"], "changes": ["glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-anthropic/sonnet"]}}
+CELL orchestrator/healthy GREEN - {"child": "completed", "trace": ["sonnet"], "changes": ["sonnet"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/sonnet", "chain": ["stub-zai/glm"]}}
+CELL protected-sources GREEN - {"differences": []}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELL gate/denied-sonnet GREEN - {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: фолбэк вне списка тира: adversary на anthropic/claude-sonnet-5-5, тир advisor (Н-270)\n"}
+CELLS 37 FAILURES 0
+CELL adversary/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB no-stop CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/within-tier RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB early-stop CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "PROVIDER_ERROR", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB generic-marker CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB no-reset CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL reviewer/exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "audit", "role": "architect", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELLS 2 FAILURES 1
+STAB wrong-role CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL architect/legacy-cascade RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL {"child": "failed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "slow", "role": "architect", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB all-roles CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/not-quota RED CHILD_RC,TRANSPORT_TRACE,NAMED_REFUSAL {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "unknown"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB marker-on-400 CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL protected-sources RED PROTECTED_SOURCE_CHANGED {"differences": ["config/agent_models.json"]}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELLS 2 FAILURES 1
+STAB config-route CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/effort-exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB metadata-primary CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+CELL adversary/assigned-exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELLS 2 FAILURES 1
+STAB tier-primary CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STABS 10 ZHIVYH 0
+
+stderr:
+
+
+=== repo-before ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--repo", "."]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 1; expected_rc: 1
+stdout:
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL reviewer/healthy GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["opus", "gpt-sol", "glm"], "changes": ["opus", "gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/not-quota GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL arbiter/healthy GREEN - {"child": "completed", "trace": ["gpt-astra"], "changes": ["gpt-astra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/within-tier GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-astra", "fable", "main", "glm"], "changes": ["gpt-astra", "fable", "stub-main/main", "glm"], "receipts": [], "parent_rc": 0, "requests": 4, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/not-quota GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL adversary/parent-sonnet RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/parent-opus RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/reset-unknown RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,REQUEST_BOUND,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 13, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/manual-fallback RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/null-fallback RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-outside-quota GREEN - {"child": "failed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/effort-exhausted RED CHILD_RC,TRANSPORT_TRACE,MODEL_CHANGE_TRACE,NAMED_REFUSAL,YIELD_AFTER_REFUSAL {"child": "completed", "trace": ["gpt-terra", "glm", "sonnet"], "changes": ["gpt-terra", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL architect/healthy GREEN - {"child": "completed", "trace": ["gpt-sol"], "changes": ["gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/legacy-cascade GREEN - {"child": "completed", "trace": ["gpt-sol", "glm", "sonnet"], "changes": ["gpt-sol", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL implementer-glm/legacy-cascade GREEN - {"child": "completed", "trace": ["glm", "sonnet"], "changes": ["glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-anthropic/sonnet"]}}
+CELL orchestrator/healthy GREEN - {"child": "completed", "trace": ["sonnet"], "changes": ["sonnet"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/sonnet", "chain": ["stub-zai/glm"]}}
+CELL protected-sources GREEN - {"differences": []}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELL gate/denied-sonnet GREEN - {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: фолбэк вне списка тира: adversary на anthropic/claude-sonnet-5-5, тир advisor (Н-270)\n"}
+CELLS 37 FAILURES 12
+
+stderr:
+
+
+=== context ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/check_context.sh"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+FROZEN_SOURCES 170 INTERSECTIONS 438 PINNED_TAGS 457
+SOURCE frozen/contracts/129/2 d21816fc33bd76c8a90b37e681d0045547544ca4 contracts/129-fallback-subagent.md 97a86676f96087c11a59f1115642a6d6548aeae4202131b42faefff43b2e25d3
+SOURCE frozen/contracts/215/2 7719e51c01837082dcf17d1681abb78de18b1c2a contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md e3016c78d7e9f646e97282fced2a3839a3b368cc0e905f74fee82526b5e295ca
+
+stderr:
+
+
+=== forward ===
+argv: ["nice", "-n", "10", "bash", "fixtures/workshop_project/sudi_kvota_266/check_context.sh", "--forward"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+FROZEN_SOURCES 170 INTERSECTIONS 438 PINNED_TAGS 457
+SOURCE frozen/contracts/129/2 d21816fc33bd76c8a90b37e681d0045547544ca4 contracts/129-fallback-subagent.md 97a86676f96087c11a59f1115642a6d6548aeae4202131b42faefff43b2e25d3
+SOURCE frozen/contracts/215/2 7719e51c01837082dcf17d1681abb78de18b1c2a contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md e3016c78d7e9f646e97282fced2a3839a3b368cc0e905f74fee82526b5e295ca
+HISTORICAL_CONTROL True OWN_FUTURE_TAG True FOREIGN_FUTURE_TAG True
+
+stderr:
+
+
+=== spec ===
+argv: ["nice", "-n", "10", "bash", "scripts/check_spec_ready.sh", ".", "contracts/266-sudi-kvota-imenovannyj-otkaz.md"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+OK
+
+stderr:
+
+
+=== grammar ===
+argv: ["nice", "-n", "10", "bash", "scripts/check_provodka.sh", "--grammar", ".", "contracts/266-sudi-kvota-imenovannyj-otkaz.md"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+
+stderr:
+
+
+=== threat ===
+argv: ["nice", "-n", "10", "bash", "scripts/check_threat_model.sh", ".", "contracts/266-sudi-kvota-imenovannyj-otkaz.md"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+
+stderr:
+модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 6 буллет(ов))
+
+
+=== precision ===
+argv: ["nice", "-n", "10", "bash", "scripts/check_precision_gate.sh", ".", "contracts/266-sudi-kvota-imenovannyj-otkaz.md"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+OK
+
+stderr:
+
+
+=== repo-honest-control ===
+argv: ["nice", "-n", "10", "bash", "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--repo", "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/tmp/mut"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 0; expected_rc: 0
+stdout:
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic-sol", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL reviewer/healthy GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/exhausted GREEN - {"child": "failed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "audit", "role": "reviewer", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/not-quota GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL arbiter/healthy GREEN - {"child": "completed", "trace": ["gpt-astra"], "changes": ["gpt-astra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/within-tier GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/exhausted GREEN - {"child": "failed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "plan", "role": "arbiter", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/not-quota GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL adversary/parent-sonnet GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/parent-opus GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/reset-unknown GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "unknown"}], "parent_rc": 0, "requests": 12, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/manual-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/null-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-exhausted GREEN - {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-outside-quota GREEN - {"child": "failed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/effort-exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL architect/healthy GREEN - {"child": "completed", "trace": ["gpt-sol"], "changes": ["gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/legacy-cascade GREEN - {"child": "completed", "trace": ["gpt-sol", "glm", "sonnet"], "changes": ["gpt-sol", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL implementer-glm/legacy-cascade GREEN - {"child": "completed", "trace": ["glm", "sonnet"], "changes": ["glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-anthropic/sonnet"]}}
+CELL orchestrator/healthy GREEN - {"child": "completed", "trace": ["sonnet"], "changes": ["sonnet"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/sonnet", "chain": ["stub-zai/glm"]}}
+CELL protected-sources GREEN - {"differences": []}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELL gate/denied-sonnet GREEN - {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: фолбэк вне списка тира: adversary на anthropic/claude-sonnet-5-5, тир advisor (Н-270)\n"}
+CELLS 37 FAILURES 0
+
+stderr:
+
+
+=== repo-tier-primary ===
+argv: ["nice", "-n", "10", "bash", "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/fixtures/workshop_project/sudi_kvota_266/red_sudi_kvota_266.sh", "--repo", "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/tmp/mut"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m
+rc: 1; expected_rc: 1
+stdout:
+CELL adversary/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/healthy GREEN - {"child": "completed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/within-tier GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "apex-sol", "role": "critic-sol", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL critic-sol/not-quota GREEN - {"child": "completed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL reviewer/healthy GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/within-tier GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/exhausted GREEN - {"child": "failed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "audit", "role": "reviewer", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL reviewer/not-quota GREEN - {"child": "completed", "trace": ["opus", "gpt-sol"], "changes": ["opus", "gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-openai-codex/gpt-sol"]}}
+CELL arbiter/healthy GREEN - {"child": "completed", "trace": ["gpt-astra"], "changes": ["gpt-astra"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/within-tier GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/exhausted GREEN - {"child": "failed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "plan", "role": "arbiter", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL arbiter/not-quota GREEN - {"child": "completed", "trace": ["gpt-astra", "fable"], "changes": ["gpt-astra", "fable"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-astra", "chain": ["stub-anthropic/fable"]}}
+CELL adversary/parent-sonnet GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/parent-opus GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/reset-unknown GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "unknown"}], "parent_rc": 0, "requests": 12, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/manual-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/null-fallback GREEN - {"child": "failed", "trace": ["gpt-terra"], "changes": ["gpt-terra"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-terra", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-other GREEN - {"child": "completed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-exhausted RED NAMED_REFUSAL {"child": "failed", "trace": ["glm"], "changes": ["glm"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-zai/glm"]}}
+CELL adversary/assigned-outside-quota GREEN - {"child": "failed", "trace": ["opus"], "changes": ["opus"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/opus", "chain": ["stub-zai/glm"]}}
+CELL adversary/effort-exhausted GREEN - {"child": "failed", "trace": ["gpt-terra", "glm"], "changes": ["gpt-terra", "glm"], "receipts": [{"reason": "TIER_QUOTA_EXHAUSTED", "tier": "advisor", "role": "adversary", "retryAfterMs": "31561000"}], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-terra:high", "chain": ["stub-zai/glm"]}}
+CELL architect/healthy GREEN - {"child": "completed", "trace": ["gpt-sol"], "changes": ["gpt-sol"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/within-tier GREEN - {"child": "completed", "trace": ["gpt-sol", "glm"], "changes": ["gpt-sol", "glm"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL architect/legacy-cascade GREEN - {"child": "completed", "trace": ["gpt-sol", "glm", "sonnet"], "changes": ["gpt-sol", "glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 3, "init_chain": {"primary": "stub-openai-codex/gpt-sol", "chain": ["stub-zai/glm"]}}
+CELL implementer-glm/legacy-cascade GREEN - {"child": "completed", "trace": ["glm", "sonnet"], "changes": ["glm", "sonnet"], "receipts": [], "parent_rc": 0, "requests": 2, "init_chain": {"primary": "stub-zai/glm", "chain": ["stub-anthropic/sonnet"]}}
+CELL orchestrator/healthy GREEN - {"child": "completed", "trace": ["sonnet"], "changes": ["sonnet"], "receipts": [], "parent_rc": 0, "requests": 1, "init_chain": {"primary": "stub-anthropic/sonnet", "chain": ["stub-zai/glm"]}}
+CELL protected-sources GREEN - {"differences": []}
+CELL gate/allowed-fallback GREEN - {"rc": 0, "stdout": "СУДЬЯ СВОЕЙ МОДЕЛИ: вердикт adversary материализуется\n", "stderr": ""}
+CELL gate/denied-sonnet GREEN - {"rc": 1, "stdout": "", "stderr": "ОТКАЗ: фолбэк вне списка тира: adversary на anthropic/claude-sonnet-5-5, тир advisor (Н-270)\n"}
+CELLS 37 FAILURES 1
+
+stderr:
+
+
+=== sdacha-clean ===
+argv: ["nice", "-n", "10", "bash", "scripts/check_sdacha.sh", ".", "contracts/266-sudi-kvota-imenovannyj-otkaz.md", "--run"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/tmp/clean266
+rc: 0; expected_rc: 0
+stdout:
+СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=2)
+
+stderr:
+
+
+=== pre-critic-clean ===
+argv: ["nice", "-n", "10", "bash", "scripts/pre_critic.sh", "--repo", "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/tmp/clean266", "contracts/266-sudi-kvota-imenovannyj-otkaz.md"]
+cwd: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t433ee3747/m/tmp/clean266
+rc: 0; expected_rc: 0
+stdout:
+КРИТИК: дверь зелёная
+
+stderr:
+  ok   гейт предпосылок: PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=2
+  ok   гейт трека: 
+  ok   дверь архитектуры 187а: ARCH_187A_SKIP: проект не в режиме 187а (repoId/пин модели)
+  ok   модель угроз красна
+  ok   потолки красны
+  ok   проводка красна
+  ok   сдаточный лист красен
+
