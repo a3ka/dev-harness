@@ -32,9 +32,9 @@ FOREIGN = '''  INCR_FOREIGN=0
     base="$common"
   fi
 '''
-# Per-document certificate. Legal historical edits retain only that document's
-# old range; unrelated documents MUST still narrow. Production reuses index 113.
-CERTIFICATE = '''declare -A __incr_full_doc=()
+# Reference enumerates the graph, then compares each commit to its first parent.
+# It is a correctness witness, not production's shared-index performance canon.
+PATHSPEC_CERTIFICATE = '''declare -A __incr_full_doc=()
 if [ "${INCR_FOREIGN:-0}" = "1" ]; then
   while IFS= read -r -d '' cert_f && IFS= read -r -d '' cert_since; do
     if g merge-base --is-ancestor "$cert_since" "$INCR_BASE"; then
@@ -47,6 +47,15 @@ if [ "${INCR_FOREIGN:-0}" = "1" ]; then
   done < "$TMP/pairs"
 fi
 '''
+CERTIFICATE = replace(PATHSPEC_CERTIFICATE,
+    '      cert_commits="$(g log --format=%H -s --no-renames --diff-filter=MD --diff-merges=first-parent "${cert_since}..${INCR_BASE}" -- ":(literal)$cert_f")" || cert_rc=$?',
+    '''      cert_commits=""
+      cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?
+      while IFS= read -r cert_c; do
+        [ -n "$cert_c" ] || continue
+        cert_paths="$(g diff-tree --no-commit-id --name-only -r --no-renames --diff-filter=MD "$cert_c^1" "$cert_c" -- ":(literal)$cert_f")" || cert_rc=$?
+        if [ -n "$cert_paths" ]; then cert_commits="$cert_c"; break; fi
+      done <<< "$cert_graph"''')
 EFF_TEST = '&& g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then'
 EARLY = 'if [ "${INCR_MODE:-full}" = "incr" ] && [ "$INCR_BASE" = "$INCR_HEAD" ]; then'
 NORMALIZE = '    limit="${limit#"${limit%%[!0]*}"}"\n'
@@ -91,12 +100,14 @@ def honest():
     text = replace(text, 'env -u GITHUB_EVENT_NAME bash -c "$cmd"', 'env -u GITHUB_EVENT_NAME LC_ALL=C "${prefix[@]}" ' + command)
     text = replace(text, '      bash -c "$cmd"', '      LC_ALL=C "${prefix[@]}" ' + command)
     text = replace(text, '  t1="$(date +%s)"\n', '''  exec 2>&3 3>&-
+  timed_out=0
   if [ -n "$timer_log" ]; then
     cat "$timer_log" >&2
     if [ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"; then rc=124; fi
+    if grep -q '^timeout: sending signal ' "$timer_log"; then timed_out=1; fi
     rm -f "$timer_log"
   fi
-  if [ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ]; then
+  if [ "$rc" -eq 124 ] && [ "$timed_out" -eq 1 ]; then
     printf 'lane: LEGKIJ_TIMEOUT %s (%ss)\\n' "$k" "$limit" >&2
   fi
   t1="$(date +%s)"
@@ -115,6 +126,11 @@ LINKS = {
     'always-full': ('foreign-clean', 'unrelated-clean', 'WINDOW'),
     'M3-marker-with-full': ('foreign-clean', 'unrelated-clean', 'WINDOW'),
     'S3-whole-check-certificate': ('foreign-legal-prefix', 'foreign-clean', 'WINDOW'),
+    'certificate-pathspec-log': ('foreign-cache-landmerge-in-S-B',
+                               ('foreign-clean', 'd7-boundary'), 'VERDICT'),
+    'lane-any-124-is-timeout': ('lane-own-rc124-not-escalation',
+                              ('timeout', 'lane-status-137'),
+                              ('LANE_NESTED124', 'LANE_EXIT124')),
     'no-timeout': ('timeout', 'lane-success', 'TIMEOUT'),
     'silent-timeout': ('timeout', 'lane-success', 'TIMEOUT'),
     'swallow-124': ('timeout', 'lane-success', 'TIMEOUT'),
@@ -156,6 +172,11 @@ def mutant(name):
         files[charter] = replace(files[charter], EARLY.replace('; then', ' && [ "${INCR_FOREIGN:-0}" != 1 ]; then'), EARLY)
     elif name == 'inverse-is-ancestor':
         files[charter] = replace(files[charter], EFF_TEST, EFF_TEST.replace('"$since" "$INCR_BASE"', '"$INCR_BASE" "$since"'))
+    elif name == 'certificate-pathspec-log':
+        files[charter] = replace(files[charter], CERTIFICATE, PATHSPEC_CERTIFICATE)
+    elif name == 'lane-any-124-is-timeout':
+        files[runner] = replace(files[runner], '[ "$rc" -eq 124 ] && [ "$timed_out" -eq 1 ]',
+                                '[ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ]')
     elif name == 'global-cache-cut':
         files[charter] = replace(files[charter], EFF_TEST, '&& true; then')
     elif name == 'always-full':
