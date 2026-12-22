@@ -1,0 +1,12 @@
+probe-only каталог (контракт 259 v3, прецедент scripts/qualified_runners_259/.probe-only по контракту 038):
+предмет — закреплённая доверенная база КОНТЕКСТОВ 259 v3: manifest.json (связь
+canonicalRemote/profile/workflow/job/lane/source/provenance) и побайтный снимок
+committed workflow продукта complior-back-ci.yml (blob 68ec503238886d681605ab662ea7589dbf1f3b998e023b3387dfa769f9ec900e),
+на котором держится квалификация реального CI-контекста.
+per-file шапка «Коды возврата:/НЕ БАРЬЕР:» здесь невозможна: manifest.json — JSON без
+комментариев, а шапка в побайтном снимке изменила бы canon, на котором держится
+квалификация контекста и checkout-доказательство лога.
+Механизм тот же, что у scripts/qualified_runners_259/ и scripts/consumers.d/:
+непустой маркер с причиной — опт-аут area-scan verify_antiplacebo для этого каталога;
+пустой или отсутствующий маркер не легализует.
+Файлы каталога — данные и эталоны, а не проверяемые барьеры.

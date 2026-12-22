@@ -1054,6 +1054,350 @@ def lane_matches(raw, lane, argv):
     return False
 
 
+# ── 259/3: квалификация реального CI-контекста Complior-back (И11–И12) ──────
+# Конечный канон контекста лежит в scripts/qualified_runners_259/contexts/
+# установки I и читается ТОЛЬКО на закреплённом коммите I (installation_blob).
+# Кандидат канон НЕ расширяет: сравниваются разобранные стандартным
+# YAML-инструментом структуры — все поля workflow кроме jobs, все поля
+# выбранного job кроме steps и упорядоченные шаги от начала до цели
+# включительно. Первичный checkout продукта доказывается логом ТОГО ЖЕ
+# выбранного job/run: первая секция закреплённого checkout-action относится к
+# canonical продукту и несёт ровно одну упорядоченную тройку полных строк
+# fetch +M40:refs/remotes/pull/N/merge, checkout refs/remotes/pull/N/merge,
+# HEAD is now at M8–40 Merge H40 into B40; база B из лога достижима и является
+# предком H. Данные run.pull_requests и base текущего PR базой НЕ являются.
+# Квалифицированный контекст НЕ заменяет runner/его зависимости, lane, API
+# исполнения, check_ci_gate, scope и reviewer: это ДОПОЛНИТЕЛЬНЫЙ способ
+# доказать контекст запуска, а не ослабление прежних ног.
+CONTEXT_DIR = QUALIFIED_DIR + '/contexts'
+CONTEXT_MANIFEST = CONTEXT_DIR + '/manifest.json'
+CONTEXT_STATE = {}
+CONTEXT_NOT_QUALIFIED = 'CONTEXT_NOT_QUALIFIED'
+CONTEXT_UNPROVEN = 'CHECKOUT_MERGE_REF_UNPROVEN'
+CONTEXT_BASE = 'CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR'
+CONTEXT_LOG_UNAVAILABLE = 'CHECKOUT_MERGE_REF_LOG_UNAVAILABLE'
+CONTEXT_LOG_FORMAT = 'CHECKOUT_MERGE_REF_LOG_FORMAT'
+CONTEXT_ACTION = re.compile(r'actions/checkout@[0-9a-f]{40}')
+CONTEXT_STAMP = re.compile(r'\ufeff?(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{7}Z) (.*)')
+CONTEXT_FETCH = re.compile(
+    r'\[command\]/usr/bin/git -c protocol\.version=2 fetch --no-tags --prune --no-recurse-submodules'
+    r' origin \+refs/heads/\*:refs/remotes/origin/\* \+refs/tags/\*:refs/tags/\*'
+    r' \+([0-9a-f]{40}):refs/remotes/pull/([1-9][0-9]*)/merge')
+CONTEXT_CHECKOUT = re.compile(
+    r'\[command\]/usr/bin/git checkout --progress --force refs/remotes/pull/([1-9][0-9]*)/merge')
+CONTEXT_HEAD = re.compile(
+    r'HEAD is now at ([0-9a-f]{8,40}) Merge ([0-9a-f]{40}) into ([0-9a-f]{40})')
+
+
+def context_document():
+    """Документ contexts/manifest.json версии 1 на коммите I установки."""
+    if 'document' not in CONTEXT_STATE:
+        try:
+            data = document(installation_blob(CONTEXT_MANIFEST))
+        except (ValueError, UnicodeDecodeError):
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        if not isinstance(data, dict) or data.get('version') != 1:
+            raise Refusal(2, 'NOT_DETERMINED: runner')
+        CONTEXT_STATE['document'] = data
+    return CONTEXT_STATE['document']
+
+
+def context_entry(job, lane):
+    """Запись канона для пары job/lane; None — для пары канона нет.
+
+    Запись связывает canonicalRemote, profile, workflow, job, lane и source
+    (И11). Отбор идёт по паре job/lane: workflow и canonicalRemote — ПРОВЕНАНС
+    канона (путь committed workflow канонического продукта и его владелец),
+    а не путь кандидата: у кандидата свой профиль со своим ci.workflow.
+    """
+    entries = context_document().get('contexts')
+    if not isinstance(entries, list):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    found = [entry for entry in entries
+             if isinstance(entry, dict)
+             and entry.get('profile') == PROFILE_NAME
+             and entry.get('job') == job and entry.get('lane') == lane]
+    if len(found) > 1:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    return found[0] if found else None
+
+
+def context_copy(value):
+    """Копия разобранной YAML-структуры: значения не разделяются."""
+    if isinstance(value, dict):
+        return {key: context_copy(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [context_copy(item) for item in value]
+    return value
+
+
+def context_projection(workflow, job, step):
+    """(workflow кроме jobs, job кроме steps, шаги префикса до цели)."""
+    if not isinstance(workflow, dict) or not isinstance(job, dict):
+        return None
+    steps = job.get('steps')
+    if not isinstance(steps, list) or not isinstance(step, dict):
+        return None
+    places = [index for index, item in enumerate(steps) if item is step]
+    if len(places) != 1:
+        return None
+    return ({key: value for key, value in workflow.items() if key != 'jobs'},
+            {key: value for key, value in job.items() if key != 'steps'},
+            context_copy(steps[:places[0] + 1]))
+
+
+def context_step_ref(step):
+    """Ref checkout-шага: None — шаг не checkout либо ref отсутствует."""
+    if not isinstance(step, dict):
+        return None
+    parameters = step.get('with')
+    if not isinstance(parameters, dict):
+        return None
+    value = parameters.get('ref')
+    return value if isinstance(value, str) else None
+
+
+def context_job_ref(job):
+    """Ref первого шага job: явный checkout кандидата."""
+    steps = job.get('steps')
+    if not isinstance(steps, list) or not steps:
+        return None
+    return context_step_ref(steps[0])
+
+
+def context_repository(remote):
+    """owner/repo canonical продукта по его canonicalRemote."""
+    if not isinstance(remote, str):
+        return None
+    match = re.fullmatch(
+        r'(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)([\w.-]+/[\w.-]+?)(?:\.git)?',
+        remote)
+    return match.group(1) if match else None
+
+
+def context_equal(candidate, canon, head):
+    """True — структуры кандидата и канона совпадают (И11–И12).
+
+    Допустимы только два варианта: явный checkout на полном SHA H либо на
+    прежнее выражение `${{ github.event.pull_request.head.sha || github.sha }}`
+    (имя ветки не свидетельство H), и push-only триггер вместо полного
+    набора канона. Всё остальное — поля workflow кроме jobs, поля job кроме
+    steps и упорядоченные шаги префикса — сравнивается буквально.
+    """
+    if candidate is None or canon is None:
+        return False
+    left, right = context_copy(candidate), context_copy(canon)
+    reference = context_step_ref(left[2][0]) if left[2] else None
+    if reference is not None:
+        if reference != head and reference != CONTEXT_CHECKOUT_REF:
+            return False
+        left[2][0]['with'].pop('ref', None)
+    events = 'on' if 'on' in left[0] else True
+    canon_events = 'on' if 'on' in right[0] else True
+    if left[0].get(events) == 'push' and canon_events in right[0]:
+        right[0][canon_events] = 'push'
+    return left == right
+
+
+def context_canon(entry, lane):
+    """(canon, job канона, целевой шаг канона); нечитаемый канон — rc2."""
+    source = entry.get('source')
+    if not isinstance(source, str) or not relative_path(source):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    raw = installation_blob(CONTEXT_DIR + '/' + source)
+    if context_yaml_findings(raw):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    try:
+        import yaml
+    except Exception:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    try:
+        canon = yaml.safe_load(raw)
+    except Exception:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    if not isinstance(canon, dict):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    jobs = canon.get('jobs')
+    if not isinstance(jobs, dict):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    job = jobs.get(entry.get('job'))
+    if not isinstance(job, dict):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    targets = []
+    for step in job.get('steps') or []:
+        if not isinstance(step, dict) or not isinstance(step.get('run'), str):
+            continue
+        invocation = lane_invocation(step['run'])
+        if invocation and invocation[1] == lane:
+            targets.append(step)
+    if len(targets) != 1:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    return canon, job, targets[0]
+
+
+def context_action(job):
+    """Закреплённый checkout-action канона (uses первого шага job)."""
+    steps = job.get('steps')
+    if not isinstance(steps, list) or not steps:
+        return None
+    first = steps[0]
+    if not isinstance(first, dict):
+        return None
+    uses = first.get('uses')
+    return uses if isinstance(uses, str) and uses else None
+
+
+def context_log(prefix, job_id):
+    """Сырой лог job тем же авторизованным transport; None — недоступен."""
+    argv = ['curl', '-fsSL', '--max-time', '20', '-H', 'Accept: application/vnd.github+json']
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    if token:
+        argv += ['-H', 'Authorization: Bearer ' + token]
+    argv.append(prefix + '/actions/jobs/' + str(job_id) + '/logs')
+    process = subprocess.run(argv, capture_output=True)
+    return None if process.returncode else process.stdout
+
+
+def context_merge_base(raw, head, number, checkout_step, action, repository):
+    """B из лога checkout; None — форма лога не подтверждена (И12).
+
+    Берётся ТОЛЬКО первая секция закреплённого checkout-action: следующая
+    секция Run завершает её, а второй checkout архитектуры и чужой job/run
+    источником НЕ являются.
+    """
+    try:
+        rows = [CONTEXT_STAMP.fullmatch(line) for line in raw.decode('utf-8-sig').splitlines()]
+    except UnicodeError:
+        return None
+    if not rows or any(row is None for row in rows):
+        return None
+    starts = [index for index, row in enumerate(rows) if row[2].startswith('##[group]Run ')]
+    first = next((index for index in starts if rows[index][2] == '##[group]Run ' + action), None)
+    if first is None:
+        return None
+    stop = next((index for index in starts if index > first), None)
+    if stop is None:
+        return None
+    seconds = rows[first][1][:19] + 'Z'
+    started = checkout_step.get('started_at')
+    finished = checkout_step.get('completed_at')
+    if not isinstance(started, str) or not isinstance(finished, str):
+        return None
+    if not started <= seconds <= finished:
+        return None
+    block = [row[2] for row in rows[first:stop]]
+    if block.count('  repository: ' + repository) != 1:
+        return None
+    if block.count('##[group]Checking out the ref') != 1:
+        return None
+    signals = [line for line in block
+               if line.startswith('HEAD is now at ')
+               or (line.startswith('[command]/usr/bin/git ')
+                   and (' fetch ' in line or ' checkout ' in line))]
+    if len(signals) != 3:
+        return None
+    fetch = CONTEXT_FETCH.fullmatch(signals[0])
+    checkout = CONTEXT_CHECKOUT.fullmatch(signals[1])
+    checked = CONTEXT_HEAD.fullmatch(signals[2])
+    if not fetch or not checkout or not checked:
+        return None
+    if (fetch[2] != str(number) or checkout[1] != str(number) or checked[2] != head
+            or not fetch[1].startswith(checked[1])):
+        return None
+    return checked[3]
+
+
+def context_checkout(repo, prefix, head, run, workflow, job, api_job, number,
+                     action, repository):
+    """(ok, reason) — checkout продукта связан с тем же H (И12)."""
+    if run.get('head_sha') != head:
+        return False, CONTEXT_UNPROVEN
+    reference = context_job_ref(job)
+    if reference == head or reference == CONTEXT_CHECKOUT_REF:
+        return (True, '') if run.get('event') in ('push', 'pull_request') else (False, CONTEXT_UNPROVEN)
+    events = workflow.get('on', workflow.get(True))
+    triggers = {events} if isinstance(events, str) else set(events or ())
+    if run.get('event') == 'push' and triggers == {'push'}:
+        return True, ''
+    if run.get('event') != 'pull_request':
+        return False, CONTEXT_UNPROVEN
+    if (api_job.get('run_id') != run.get('id') or api_job.get('head_sha') != head
+            or api_job.get('run_attempt') != run.get('run_attempt')):
+        return False, CONTEXT_UNPROVEN
+    checkouts = [step for step in api_job.get('steps') or []
+                 if isinstance(step, dict) and step.get('name') == 'Run ' + action]
+    if not checkouts:
+        return False, CONTEXT_UNPROVEN
+    first = checkouts[0]
+    if first.get('conclusion') != 'success' or first.get('status') != 'completed':
+        return False, CONTEXT_UNPROVEN
+    raw = context_log(prefix, api_job.get('id'))
+    if raw is None:
+        return False, CONTEXT_LOG_UNAVAILABLE
+    base = context_merge_base(raw, head, number, first, action, repository)
+    if base is None:
+        return False, CONTEXT_LOG_FORMAT
+    for commit in (base, head):
+        if not git_ok(repo, 'cat-file', '-e', commit + '^{commit}'):
+            return False, CONTEXT_UNPROVEN
+    if not git_ok(repo, 'merge-base', '--is-ancestor', base, head):
+        return False, CONTEXT_BASE
+    return True, ''
+
+
+def context_qualification(repo, prefix, head, number, workflow, job, step, key, lane):
+    """(ok, reason, runs, jobs) — квалификация реального CI-контекста (И11–И12).
+
+    reason пуст, если для пары job/lane канона нет: тогда кандидат судится
+    прежним малым языком контекста, и отказ остаётся прежним.
+    """
+    entry = context_entry(key, lane)
+    if entry is None:
+        return False, '', set(), set()
+    canon, canon_job, canon_step = context_canon(entry, lane)
+    action = context_action(canon_job)
+    if action is None or not CONTEXT_ACTION.fullmatch(action):
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    repository = context_repository(entry.get('canonicalRemote'))
+    if repository is None:
+        raise Refusal(2, 'NOT_DETERMINED: runner')
+    candidate = context_projection(workflow, job, step)
+    expected = context_projection(canon, canon_job, canon_step)
+    if not context_equal(candidate, expected, head):
+        return False, CONTEXT_NOT_QUALIFIED, set(), set()
+    response = api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100')
+    if not isinstance(response, dict):
+        raise Refusal(1, 'FAST_TRACK_TEST_CI')
+    rows = response.get('workflow_runs')
+    if (not isinstance(rows, list) or type(response.get('total_count')) is not int
+            or response['total_count'] != len(rows) or len(rows) >= 100):
+        raise Refusal(1, 'FAST_TRACK_TEST_CI')
+    proven_runs, proven_jobs, reason = set(), set(), CONTEXT_UNPROVEN
+    for run in rows:
+        if not isinstance(run, dict) or type(run.get('id')) is not int:
+            continue
+        data = api(prefix + '/actions/runs/' + str(run['id']) + '/jobs?per_page=100')
+        if not isinstance(data, dict):
+            raise Refusal(1, 'FAST_TRACK_TEST_CI')
+        jobs = data.get('jobs')
+        if (not isinstance(jobs, list) or type(data.get('total_count')) is not int
+                or data['total_count'] != len(jobs) or len(jobs) >= 100):
+            raise Refusal(1, 'FAST_TRACK_TEST_CI')
+        for row in jobs:
+            if not isinstance(row, dict) or row.get('name') != job.get('name'):
+                continue
+            ok, why = context_checkout(repo, prefix, head, run, workflow, job, row,
+                                       number, action, repository)
+            if ok:
+                proven_runs.add(run['id'])
+                proven_jobs.add((run['id'], row.get('id')))
+            else:
+                reason = why
+    if not proven_jobs:
+        return False, reason, set(), set()
+    return True, '', proven_runs, proven_jobs
+
+
 def read_profile(repo, sha, where, validate=False):
     """Профиль ПРОЕКТА на коммите: regular blob, один JSON-объект."""
     entry = git_out(repo, 'ls-tree', '-z', sha, '--', 'harness.project.json')
@@ -1494,7 +1838,7 @@ def job_condition_false(condition):
     return isinstance(condition, str) and condition in ('false', '${{ false }}')
 
 
-def required_test(repo, base, head, text, profile, checks, prefix):
+def required_test(repo, base, head, text, profile, checks, prefix, number):
     """Механическая нога: блоб теста изменён и его шаг исполнен на HEAD."""
     value = next(x[6:] for x in split_lines(text) if x.startswith('ТЕСТ: '))
     try:
@@ -1542,6 +1886,8 @@ def required_test(repo, base, head, text, profile, checks, prefix):
         if not isinstance(jobs, dict):
             raise Refusal(1, 'FAST_TRACK_TEST_CI')
         active = []
+        proven = {'runs': set(), 'jobs': set()}
+        reason = ''
         for key, job in jobs.items():
             if not isinstance(job, dict):
                 continue
@@ -1581,13 +1927,25 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                 invocation = lane_invocation(run)
                 if not invocation:
                     continue
-                # Эффективный контекст запуска: префикс, defaults, env и
-                # закрытые множества ключей workflow/job/цели (И7–И9).
-                if not qualified_previous_environment(workflow, job, step):
-                    continue
-                if not qualified_effective_context(raw_workflow, workflow, job, step):
-                    continue
                 runner_path, lane = invocation
+                # Реальный CI-контекст (259/3, И11–И12): канон установки I и
+                # checkout-доказательство лога того же job/run. Квалифицированный
+                # контекст ЗАМЕНЯЕТ малый язык контекста; несоответствие канону
+                # или недоказанный checkout — именованный отказ.
+                qualified, context_reason, context_runs, context_jobs = context_qualification(
+                    repo, prefix, head, number, workflow, job, step, key, lane)
+                if qualified:
+                    proven['runs'].update(context_runs)
+                    proven['jobs'].update(context_jobs)
+                else:
+                    # Эффективный контекст запуска: префикс, defaults, env и
+                    # закрытые множества ключей workflow/job/цели (И7–И9).
+                    if not qualified_previous_environment(workflow, job, step):
+                        reason = reason or context_reason
+                        continue
+                    if not qualified_effective_context(raw_workflow, workflow, job, step):
+                        reason = reason or context_reason
+                        continue
                 entry = git_out(repo, 'ls-tree', '-z', head, '--', runner_path)
                 if not entry.startswith((b'100644 blob ', b'100755 blob ')):
                     continue
@@ -1598,25 +1956,28 @@ def required_test(repo, base, head, text, profile, checks, prefix):
                     continue
                 active.append((job.get('name', key), step.get('name', 'Run ' + run)))
         if not active:
-            raise Refusal(1, 'FAST_TRACK_TEST_CI')
+            raise Refusal(1, 'FAST_TRACK_TEST_CI' + (' ' + reason if reason else ''))
     except Refusal:
         raise
     except (KeyError, TypeError, ValueError):
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
     try:
         witness = execution_witness(workflow_path, workflow.get('name'), active,
-                                    allowed, head, prefix, checks)
+                                    allowed, head, prefix, checks, proven)
     except Refusal:
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
     if not witness:
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
 
 
-def execution_witness(workflow_path, workflow_name, active, allowed, head, prefix, checks):
+def execution_witness(workflow_path, workflow_name, active, allowed, head, prefix, checks,
+                      proven=None):
     """Связка workflow → run → job → check-run → шаг на том же HEAD.
 
     Одноимённые job одного run неоднозначны: свидетельство даёт только случай,
-    когда ВСЕ они выполнены успешно на том же HEAD.
+    когда ВСЕ они выполнены успешно на том же HEAD. Квалифицированный реальный
+    контекст (259/3) сужает свидетельство до ДОКАЗАННЫХ run/job: чужой run или
+    job того же имени не присоединяется.
     """
     def complete(row):
         return row.get('status') == 'completed' and row.get('conclusion') == 'success'
@@ -1633,6 +1994,10 @@ def execution_witness(workflow_path, workflow_name, active, allowed, head, prefi
     runs = full(api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100'), 'workflow_runs')
     for run in runs:
         if not isinstance(run, dict):
+            continue
+        # Квалифицированный реальный контекст: свидетельство только из
+        # ДОКАЗАННЫХ checkout-ом run (И12) — иной run не присоединяется.
+        if proven and proven['runs'] and run.get('id') not in proven['runs']:
             continue
         if run.get('path') != workflow_path or run.get('name') != workflow_name:
             continue
@@ -1655,6 +2020,9 @@ def execution_witness(workflow_path, workflow_name, active, allowed, head, prefi
                 run_active.append((job_name, step_name))
         for job in jobs:
             if not isinstance(job, dict):
+                continue
+            # Тот же запрет на склейку: job другого run/attempt не источник.
+            if proven and proven['jobs'] and (run.get('id'), job.get('id')) not in proven['jobs']:
                 continue
             if not same_head(job) or not complete(job):
                 continue
@@ -2296,7 +2664,7 @@ def fast_done(repo, card_rel, reason):
     checks = api(prefix + '/commits/' + head + '/check-runs?per_page=100')
     if not isinstance(checks, dict) or not checks.get('check_runs'):
         raise Refusal(1, 'FAST_TRACK_CI')
-    required_test(repo, base, head, text, profile, checks, prefix)
+    required_test(repo, base, head, text, profile, checks, prefix, pull['number'])
     gate = subprocess.run(['bash', str(SELF_DIR / 'check_ci_gate.sh'), str(repo), head],
                           env=git_env(), capture_output=True)
     if gate.returncode:

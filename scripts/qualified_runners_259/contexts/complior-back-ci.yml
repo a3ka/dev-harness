@@ -1,0 +1,422 @@
+# CI Complior-back (CMP-BCK-130). Команды lanes живут в tests/tools/run_backend_ci.py (те же, что `--local`);
+# здесь только окружение каждого lane.
+# `scope` (всегда) доказывает сокращённый прогон: полный diff BASE/HEAD (`git diff --raw -z -M`) сверяется
+# с compare API по той же паре SHA, и только `.harness/**` даёт harness_only=true. Тяжёлые lanes пропускаются
+# ТОЛЬКО при доказанном harness_only=true; `harness-fixtures` (всегда) судит изменённые `.harness/**` JS/JSON
+# через ESLint и Prettier без PostgreSQL.
+# Итог `required` — `run_backend_ci.py --aggregate --harness-only <флаг scope>`: полный прогон требует success
+# у каждого обязательного job, сокращённый — success у scope и harness-fixtures и строго skipped у тяжёлых lanes
+# (failure/cancelled/неожиданный skipped/отсутствие/неизвестный job → отказ).
+# Действия и образы закреплены по SHA/digest. Секретов поставщиков нет; БД — одноразовый сервис PostgreSQL 18.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Ручной прогон полосы arch: доверенная база задаётся явно (контракт 167, п.3).
+  # Подстановки HEAD нет никогда: пустое/нулевое/новое значение — отказ до кода кандидата.
+  workflow_dispatch:
+    inputs:
+      arch_base_sha:
+        description: 'Полный SHA backend main с architecture.lock.json и долгом (доверенная база arch)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scope:
+    name: scope
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 10
+    outputs:
+      harness_only: ${{ steps.scope.outputs.harness_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: scope
+        name: полный diff BASE/HEAD против compare API — сокращённый прогон только для .harness/**
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 tests/tools/ci_scope.py --files-json "$RUNNER_TEMP/envelope.json" --scope --compare-command "gh api repos/${GITHUB_REPOSITORY}/compare/${BASE}...${HEAD}" --raw-diff-command "git diff --raw -z -M ${BASE} ${HEAD}" --base "$BASE" --head "$HEAD" --output "$GITHUB_OUTPUT"
+
+  harness-fixtures:
+    name: harness-fixtures (ESLint + Prettier по изменённым .harness/**, без PostgreSQL)
+    needs: scope
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 10
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - run: npm ci --no-audit --no-fund
+      - run: python3 tests/tools/check_harness_fixtures.py --base "$BASE" --head "$HEAD"
+
+  arch:
+    name: arch (пин внешней архитектуры, model fitness + code-ratchet)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      ARCHITECTURE_ROOT: .architecture
+      ARCH_BASELINE_DIGEST: ${{ vars.ARCH_BASELINE_DIGEST }}
+      ARCH_CONFORMANCE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || inputs.arch_base_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the independent approval digest and trusted backend base
+        shell: bash
+        run: |
+          [[ "$ARCH_BASELINE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$ARCH_CONFORMANCE_BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$ARCH_CONFORMANCE_BASE_SHA^{commit}"
+          git merge-base --is-ancestor "$ARCH_CONFORMANCE_BASE_SHA" HEAD
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            git merge-base --is-ancestor "$ARCH_CONFORMANCE_BASE_SHA" origin/main
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: a3ka/CompliorOS-architecture
+          ref: main
+          fetch-depth: 0
+          path: .architecture
+          ssh-key: ${{ secrets.ARCHITECTURE_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      # Верификатор protected main исполняется ФАЙЛОМ (не `node -`) до установки пакетов и до
+      # любого кода кандидата: Ancestry, digest снимка, чистый checkout, ровно тот коммит пина.
+      # Контракт 243 (И2): stdout верификатора несёт идентичность снимка — он направлен в
+      # /dev/null; код отказа сохраняется, stderr (текст отказа) остаётся в логе.
+      - name: Verify the architecture checkout before the product lane
+        run: node .architecture/tooling/integration/verify-pin.js .architecture architecture.lock.json --checkout > /dev/null
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture
+      - run: npm ci --no-audit --no-fund
+      - run: pip install -r docs/requirements-validation.txt
+      - name: Run the shared backend runner
+        run: python3 tests/tools/run_backend_ci.py --lane arch --out evidence/ci/arch-runner
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-arch)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-arch
+          CI_ARTIFACT_SOURCES: evidence/ci/arch evidence/ci/arch-runner
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  backend:
+    name: backend (Node 24, lint/structure/test/audit)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund
+      - run: python3 tests/tools/run_backend_ci.py --lane backend --out evidence/ci/backend
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-backend)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-backend
+          CI_ARTIFACT_SOURCES: evidence/ci/backend
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  postgres:
+    name: postgres (PG18, migrations/health)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 45
+    services:
+      pg:
+        image: postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336
+        env:
+          POSTGRES_PASSWORD: ci-synthetic-only
+        # Хостовый порт не задан: Docker сам выбирает свободный порт при создании сервиса,
+        # поэтому полосы postgres и runtime-r0 не конкурируют за один номер на общем
+        # self-hosted раннере (иначе отказ контейнера "port is already allocated"). Порт
+        # контейнера остаётся 5432; адрес сервиса — job.services.pg.ports['5432'] —
+        # доставляется каждому потребителю в его step env.
+        ports: ['5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    # Контракт 243 (И2): полоса postgres получает тот же проверенный kit и ту же доверенную
+    # базу, что полоса arch, — выражения те же (base PR / event.before / inputs.arch_base_sha),
+    # HEAD и head PR базой не являются.
+    env:
+      ARCHITECTURE_ROOT: .architecture
+      ARCH_BASELINE_DIGEST: ${{ vars.ARCH_BASELINE_DIGEST }}
+      ARCH_CONFORMANCE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || inputs.arch_base_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      # Контракт 243 (И2): допуск kit'а в полосу postgres — те же шаги, что и в полосе arch:
+      # доверенная база, закреплённый checkout kit'а, верификатор protected main (тихий stdout)
+      # и установка его зависимостей. Шаги идут ДО установки зависимостей backend и ДО шагов
+      # lane; код отказа шага сохраняется (fail-closed), зелёного пропуска нет.
+      - name: Require the independent approval digest and trusted backend base
+        shell: bash
+        run: |
+          [[ "$ARCH_BASELINE_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$ARCH_CONFORMANCE_BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$ARCH_CONFORMANCE_BASE_SHA^{commit}"
+          git merge-base --is-ancestor "$ARCH_CONFORMANCE_BASE_SHA" HEAD
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            git merge-base --is-ancestor "$ARCH_CONFORMANCE_BASE_SHA" origin/main
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: a3ka/CompliorOS-architecture
+          ref: main
+          fetch-depth: 0
+          path: .architecture
+          ssh-key: ${{ secrets.ARCHITECTURE_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Verify the architecture checkout before the product lane
+        run: node .architecture/tooling/integration/verify-pin.js .architecture architecture.lock.json --checkout > /dev/null
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture
+      - run: npm ci --no-audit --no-fund
+      - env:
+          COMPLIOR_TEST_PG_ADMIN_URL: postgres://postgres:ci-synthetic-only@127.0.0.1:${{ job.services.pg.ports['5432'] }}/postgres
+          # Контракт 243 (И7): каталог мира world180 в CI принадлежит раннеру. Шаг (не job-env:
+          # runner-контекст в job-env недоступен) передаёт корень в канон 227 — станционный
+          # /tmp/dev-harness-verify раннеру не принадлежит и запись в него отказана.
+          P180_WORLD_ROOT: ${{ runner.temp }}/complior-world180
+        run: python3 tests/tools/run_backend_ci.py --lane postgres --out evidence/ci/postgres
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-postgres)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-postgres
+          CI_ARTIFACT_SOURCES: evidence/ci/postgres
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  checks:
+    name: checks (provenance, standards)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/tools/requirements-backend-checks.txt
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - run: npm ci --no-audit --no-fund
+      # provenance без клона донора: байты донора сверяются локально (`--local --donor`).
+      - run: python3 tests/tools/run_backend_ci.py --lane checks --out evidence/ci/checks
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-checks)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-checks
+          CI_ARTIFACT_SOURCES: evidence/ci/checks
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  image:
+    name: image (docker build + smoke)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: python3 tests/tools/run_backend_ci.py --lane image --out evidence/ci/image
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-image)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-image
+          CI_ARTIFACT_SOURCES: evidence/ci/image
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  package:
+    name: package (валидаторы комплекта 3.14.2.2)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r docs/requirements-validation.txt
+      # Доверенная база известных отказов валидатора — с origin/main (база только сужается).
+      - run: git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main
+      - run: python3 tests/tools/run_backend_ci.py --lane package --out evidence/ci/package
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-package)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-package
+          CI_ARTIFACT_SOURCES: evidence/ci/package
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  historical:
+    name: historical (tests/historical-server/ SYNTHETIC 3.9 + mock 5.8.2)
+    needs: scope
+    if: needs.scope.outputs.harness_only != 'true'
+    runs-on: [self-hosted, linux, x64, complior-back]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.0'
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: npm --prefix tests/historical-server ci --no-audit --no-fund
+      - run: python3 tests/tools/run_backend_ci.py --lane historical --out evidence/ci/historical
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (evidence-historical)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: evidence-historical
+          CI_ARTIFACT_SOURCES: evidence/ci/historical
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES"
+
+  runtime-r0:
+    runs-on: [self-hosted, linux, x64, complior-back]
+    services:
+      pg:
+        image: postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336
+        env:
+          POSTGRES_PASSWORD: ci-synthetic-only
+        # Тот же канонический сервис, что и в полосе postgres: свободный host-port,
+        # канонический healthcheck pg_isready; адрес доставляется потребителям в step env.
+        ports: ['5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Install YAML parser
+        run: python3 -m pip install PyYAML==6.0.3
+      - name: Install root PG driver
+        run: npm ci --no-audit --no-fund
+      - name: Install isolated engine
+        run: npm ci --prefix tests/spikes/runtime-r0
+      - name: Audit engine
+        run: npm --prefix tests/spikes/runtime-r0 audit --audit-level=high
+      - name: Check engine deps
+        run: node tests/spikes/runtime-r0/check-dependencies.js
+      - name: RE witnesses
+        env:
+          COMPLIOR_TEST_PG_ADMIN_URL: postgres://postgres:ci-synthetic-only@127.0.0.1:${{ job.services.pg.ports['5432'] }}/postgres
+        run: python3 .harness/fixtures/back_runtime_r0_174/red_runtime_r0_174.py --root .
+      - name: Run-state witnesses
+        env:
+          COMPLIOR_TEST_PG_ADMIN_URL: postgres://postgres:ci-synthetic-only@127.0.0.1:${{ job.services.pg.ports['5432'] }}/postgres
+        run: python3 .harness/fixtures/back_runtime_r0_174/red_runtime_r0_174.py --root . --run-state
+      - name: Evidence
+        env:
+          COMPLIOR_TEST_PG_ADMIN_URL: postgres://postgres:ci-synthetic-only@127.0.0.1:${{ job.services.pg.ports['5432'] }}/postgres
+        run: python3 .harness/fixtures/back_runtime_r0_174/red_runtime_r0_174.py --root . --evidence
+      # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
+      # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
+      # имя назначения прежнее, владелец — пользователь раннера, чтение — группа harness.
+      - if: always()
+        name: артефакты — локальный каталог (runtime-r0)
+        env:
+          CI_ARTIFACTS_ROOT: /var/lib/ci-artifacts/Complior-back
+          CI_RUN_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+          CI_ARTIFACT_NAME: runtime-r0
+          CI_ARTIFACT_SOURCES: tests/spikes/runtime-r0/report.json
+        run: python3 tests/tools/publish_ci_artifacts.py --root "$CI_ARTIFACTS_ROOT" --run "$CI_RUN_TAG" --name "$CI_ARTIFACT_NAME" --sources "$CI_ARTIFACT_SOURCES" --require
+
+  required:
+    name: required
+    if: always()
+    needs: [scope, harness-fixtures, arch, backend, postgres, checks, image, package, historical]
+    runs-on: [self-hosted, linux, x64, complior-back]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: обязательные jobs — ожидаемый результат (полный прогон или доказанный сокращённый)
+        env:
+          HARNESS_ONLY: ${{ needs.scope.outputs.harness_only }}
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 tests/tools/run_backend_ci.py --aggregate --harness-only "$HARNESS_ONLY" --results "$RESULTS"
