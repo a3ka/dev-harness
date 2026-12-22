@@ -203,13 +203,15 @@ def lane(tools, scratch, name):
     env = environment()
     env['CI_LEGKIJ_TIMEOUT_SECONDS'] = cases.LIMITS.get(name, '1')
     started = time.monotonic()
+    seconds = cases.TIMEOUT_SECONDS.get(name, 1)
+    deadline = 12 if name == 'timeout-config-decimal-ten' else max(6, seconds + 3)
     # A private session keeps even a mutant without kill-after bounded;
     # cleanup is the observer's deadline, never a subject success.
     p = subprocess.Popen(['bash', str(tools / 'scripts/run_ci_lane.sh'), key, 'later'],
                          cwd=world, env=env, stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        stdout, stderr = p.communicate(timeout=6)
+        stdout, stderr = p.communicate(timeout=deadline)
         actual = {'rc': p.returncode, 'stdout': stdout, 'stderr': stderr}
     except subprocess.TimeoutExpired:
         kill_session(p.pid)
@@ -220,7 +222,8 @@ def lane(tools, scratch, name):
     actual['seconds'] = time.monotonic() - started
     reasons = []
     if rc == 124:
-        if actual['rc'] != 124 or not re.search(r'^lane: LEGKIJ_TIMEOUT ' + re.escape(key) + r' \(1s\)$', actual['stderr'], re.M) or (world / 'later').exists() or actual['seconds'] >= 6:
+        wanted = f'lane: LEGKIJ_TIMEOUT {key} ({seconds}s)'
+        if actual['rc'] != 124 or wanted not in actual['stderr'].splitlines() or (world / 'later').exists() or not seconds <= actual['seconds'] < deadline:
             reasons.append('TIMEOUT')
     elif name.startswith('timeout-config-') and rc == 1:
         wanted = 'lane: LEGKIJ_TIMEOUT_CONFIG ' + key

@@ -49,7 +49,12 @@ fi
 '''
 EFF_TEST = '&& g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then'
 EARLY = 'if [ "${INCR_MODE:-full}" = "incr" ] && [ "$INCR_BASE" = "$INCR_HEAD" ]; then'
-CONFIG = '''    if [[ ! "$limit" =~ ^[1-9][0-9]*$ ]]; then
+NORMALIZE = '    limit="${limit#"${limit%%[!0]*}"}"\n'
+CONFIG = '''    if [[ ! "$limit" =~ ^0*[1-9][0-9]*$ ]]; then
+      printf 'lane: LEGKIJ_TIMEOUT_CONFIG %s\\n' "$k" >&2
+      exit 1
+    fi
+''' + NORMALIZE + '''    if [ "${#limit}" -gt 9 ]; then
       printf 'lane: LEGKIJ_TIMEOUT_CONFIG %s\\n' "$k" >&2
       exit 1
     fi
@@ -70,7 +75,7 @@ def honest():
     text = files[runner]
     text = replace(text, 'declare -A LANE_WEIGHT=()\n', 'declare -A LANE_WEIGHT=()\ndeclare -A LANE_KIND=()\n')
     text = replace(text, '      LANE_WEIGHT["$key"]="$weight"\n', '      LANE_WEIGHT["$key"]="$weight"\n      LANE_KIND["$key"]="$kind"\n')
-    text = replace(text, '  case "$k" in\n', '''  limit="${CI_LEGKIJ_TIMEOUT_SECONDS:-120}"
+    text = replace(text, '  case "$k" in\n', '''  limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"
   prefix=()
   timer_log=""
   if [ "${LANE_KIND[$k]}" = "legkij" ]; then
@@ -117,6 +122,13 @@ LINKS = {
     'M2-no-kill-after': ('timeout-kill', 'timeout', 'TIMEOUT'),
     'ignore-config-value': ('timeout-config-value', 'lane-success', 'LANE'),
     'normalize-any-137': ('lane-status-137', 'lane-refusal', 'LANE'),
+    'canonical-only-timeout': ('timeout-config-leading-zero', 'timeout-config-canonical', 'LANE'),
+    'octal-timeout-eight': ('timeout-decimal-eight-active', 'timeout-config-canonical', 'TIMEOUT'),
+    'octal-timeout-nine': ('timeout-decimal-nine-active', 'timeout-config-canonical', 'TIMEOUT'),
+    'octal-timeout-ten': ('timeout-config-decimal-ten', 'timeout-config-canonical', 'LANE'),
+    'early-leading-timeout': ('timeout-decimal-eight-active', 'timeout', 'TIMEOUT'),
+    'unbounded-timeout': ('timeout-config-too-large', 'timeout-config-long-padding', 'CONFIG'),
+    'empty-default-timeout': ('timeout-config-empty', 'timeout-config-canonical', 'CONFIG'),
     'finish-late-head': ('cache-start-head', 'foreign-clean', 'CACHE'),
     **{'unsafe-' + c: (c + '-violation', 'foreign-clean', 'VERDICT')
        for c in ('check_zones', 'check_ids', 'check_protected')},
@@ -153,9 +165,20 @@ def mutant(name):
     elif name == 'M2-no-kill-after':
         files[runner] = replace(files[runner], ' --kill-after=2s', '')
     elif name == 'ignore-config-value':
-        files[runner] = replace(files[runner], 'limit="${CI_LEGKIJ_TIMEOUT_SECONDS:-120}"', 'limit=1')
+        files[runner] = replace(files[runner], 'limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"', 'limit=1')
     elif name == 'normalize-any-137':
         files[runner] = replace(files[runner], '''[ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"''', '[ "$rc" -eq 137 ]')
+    elif name == 'canonical-only-timeout':
+        files[runner] = replace(files[runner], '^0*[1-9][0-9]*$', '^[1-9][0-9]*$')
+    elif name in ('octal-timeout-eight', 'octal-timeout-nine', 'octal-timeout-ten'):
+        files[runner] = replace(files[runner], NORMALIZE, '    limit=$((limit))\n')
+    elif name == 'early-leading-timeout':
+        files[runner] = replace(files[runner], ' --kill-after=2s "${limit}s")', ' --kill-after=2s "1s")')
+    elif name == 'unbounded-timeout':
+        files[runner] = replace(files[runner], '[ "${#limit}" -gt 9 ]', 'false')
+    elif name == 'empty-default-timeout':
+        files[runner] = replace(files[runner], 'limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"',
+                                'limit="${CI_LEGKIJ_TIMEOUT_SECONDS:-120}"')
     elif name == 'finish-late-head':
         files[lib] = replace(files[lib], '  local head="$INCR_HEAD"', '  local head\n  head="$(git -C "$INCR_GIT_ROOT" rev-parse HEAD)"')
     elif name.startswith('unsafe-check_'):
