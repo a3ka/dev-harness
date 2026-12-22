@@ -82,14 +82,14 @@ def honest():
 ''' + CONFIG + '''    timer_log="$(mktemp)" || exit 1
     prefix=(timeout --verbose --kill-after=2s "${limit}s")
   fi
-  # Keep timeout diagnostics separate enough to distinguish a natural exit 137
-  # from actual SIGKILL escalation. Restore the command's original stderr below.
+  # Only the outer timer writes this channel. Command stderr bypasses it.
   exec 3>&2
   if [ -n "$timer_log" ]; then exec 2>"$timer_log"; fi
   case "$k" in
 ''')
-    text = replace(text, 'env -u GITHUB_EVENT_NAME bash -c "$cmd"', 'env -u GITHUB_EVENT_NAME LC_ALL=C "${prefix[@]}" bash -c "$cmd"')
-    text = replace(text, '      bash -c "$cmd"', '      LC_ALL=C "${prefix[@]}" bash -c "$cmd"')
+    command = '''bash -c 'exec 2>&3 3>&-; eval "$1"' bash "$cmd"'''
+    text = replace(text, 'env -u GITHUB_EVENT_NAME bash -c "$cmd"', 'env -u GITHUB_EVENT_NAME LC_ALL=C "${prefix[@]}" ' + command)
+    text = replace(text, '      bash -c "$cmd"', '      LC_ALL=C "${prefix[@]}" ' + command)
     text = replace(text, '  t1="$(date +%s)"\n', '''  exec 2>&3 3>&-
   if [ -n "$timer_log" ]; then
     cat "$timer_log" >&2
@@ -122,6 +122,10 @@ LINKS = {
     'M2-no-kill-after': ('timeout-kill', 'timeout', 'TIMEOUT'),
     'ignore-config-value': ('timeout-config-value', 'lane-success', 'LANE'),
     'normalize-any-137': ('lane-status-137', 'lane-refusal', 'LANE'),
+    'normalize-by-command-stderr': (
+        ('lane-nested-timeout-137', 'lane-fake-escalation-stderr'),
+        ('timeout-kill', 'lane-status-137'), 'LANE'),
+    'never-normalize-137': ('timeout-kill', 'lane-status-137', 'TIMEOUT'),
     'canonical-only-timeout': ('timeout-config-leading-zero', 'timeout-config-canonical', 'LANE'),
     'octal-timeout-eight': ('timeout-decimal-eight-active', 'timeout-config-canonical', 'TIMEOUT'),
     'octal-timeout-nine': ('timeout-decimal-nine-active', 'timeout-config-canonical', 'TIMEOUT'),
@@ -135,6 +139,10 @@ LINKS = {
     **{'unsafe-' + c: (c + '-violation', 'foreign-clean', 'VERDICT')
        for c in ('check_zones', 'check_ids', 'check_protected')},
 }
+
+def link_cases(value):
+    return (value,) if isinstance(value, str) else value
+
 
 
 def mutant(name):
@@ -170,6 +178,13 @@ def mutant(name):
         files[runner] = replace(files[runner], 'limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"', 'limit=1')
     elif name == 'normalize-any-137':
         files[runner] = replace(files[runner], '''[ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"''', '[ "$rc" -eq 137 ]')
+    elif name == 'normalize-by-command-stderr':
+        for prefix in ('env -u GITHUB_EVENT_NAME ', ''):
+            invocation = '      ' + prefix + '''LC_ALL=C "${prefix[@]}" bash -c 'exec 2>&3 3>&-; eval "$1"' bash "$cmd"'''
+            files[runner] = replace(files[runner], invocation,
+                                    invocation.replace('exec 2>&3 3>&-; ', ''))
+    elif name == 'never-normalize-137':
+        files[runner] = replace(files[runner], 'then rc=124; fi', 'then :; fi')
     elif name == 'canonical-only-timeout':
         files[runner] = replace(files[runner], '^0*[1-9][0-9]*$', '^[1-9][0-9]*$')
     elif name in ('octal-timeout-eight', 'octal-timeout-nine', 'octal-timeout-ten'):
