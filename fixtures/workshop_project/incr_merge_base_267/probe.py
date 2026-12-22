@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""267: real Git worlds, pinned oracle in memory, public Bash subjects."""
+import argparse
+import ast
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+import cases
+import reference
+
+ROOT = reference.ROOT
+HERE = Path(__file__).resolve().parent
+
+
+def environment():
+    env = dict(os.environ, GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_SYSTEM='/dev/null',
+               PYTHONDONTWRITEBYTECODE='1', CI_LEGKIJ_TIMEOUT_SECONDS='1')
+    for key in ('GITHUB_EVENT_NAME', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE',
+                'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'HARNESS_PROJECT_LAYER_ROOT'):
+        env.pop(key, None)
+    return env
+
+
+def run(argv, cwd, env=None):
+    p = subprocess.run([str(x) for x in argv], cwd=cwd, env=env or environment(),
+                       capture_output=True, text=True, timeout=60)
+    return {'rc': p.returncode, 'stdout': p.stdout, 'stderr': p.stderr}
+
+
+def checked(argv, cwd):
+    result = run(argv, cwd)
+    if result['rc']:
+        raise RuntimeError('PREREQUISITE ' + json.dumps(result, ensure_ascii=False))
+    return result['stdout'].strip()
+
+
+def git(world, *args):
+    return checked(['git', '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false',
+                    '-c', 'user.name=fixture267', '-c', 'user.email=fixture267@local',
+                    '-C', world, *args], ROOT)
+
+
+def commit(world, filename, content):
+    (world / filename).write_text(content)
+    git(world, 'add', '--', filename)
+    git(world, 'commit', '-q', '-m', 'fixture 267 ' + filename)
+    return git(world, 'rev-parse', 'HEAD')
+
+
+def build(tools, scratch, name, corpus):
+    p = run(['bash', tools / 'fixtures/charter_fast_113/korpus_113.sh', scratch, corpus], ROOT)
+    if p['rc']:
+        raise RuntimeError('CORPUS ' + json.dumps(p, ensure_ascii=False))
+    fields = dict(line.split('=', 1) for line in p['stdout'].splitlines() if '=' in line)
+    world = Path(fields['ROOT'])
+    cache = Path(fields.get('CACHE', str(world / 'cache.sha')))
+    if name.startswith('foreign-') or name.startswith('library-'):
+        base = git(world, 'rev-parse', 'HEAD')
+        git(world, 'checkout', '-q', '-b', 'cached-line')
+        cached = commit(world, 'cached-line.txt', name)
+        git(world, 'checkout', '-q', 'main')
+        path = 'plans/001-p.md' if name == 'foreign-after-base' else 'main-line.txt'
+        commit(world, path, 'after merge-base ' + name)
+        cache.write_text(cached + '\n')
+        if git(world, 'merge-base', cached, 'HEAD') != base:
+            raise RuntimeError('TOPOLOGY_FOREIGN')
+    elif name.startswith('unrelated-'):
+        git(world, 'checkout', '-q', '--orphan', 'unrelated')
+        git(world, 'rm', '-rf', '--ignore-unmatch', '.')
+        cached = commit(world, 'other.txt', 'unrelated history')
+        git(world, 'checkout', '-q', 'main')
+        cache.write_text(cached + '\n')
+        if run(['git', '-C', world, 'merge-base', cached, 'HEAD'], ROOT)['rc'] != 1:
+            raise RuntimeError('TOPOLOGY_UNRELATED')
+    elif name == 'missing-object':
+        cache.write_text('1' * 40 + '\n')
+        if run(['git', '-C', world, 'cat-file', '-e', '1' * 40], ROOT)['rc'] == 0:
+            raise RuntimeError('MISSING_OBJECT_COLLISION')
+    elif name == 'corrupt-cache':
+        cache.write_text('not-a-sha\n')
+    elif name.startswith('ancestor-'):
+        base = commit(world, 'filler.txt', 'advance beyond since')
+        cache.write_text(base + '\n')
+        filename = 'plans/001-p.md' if name == 'ancestor-violation' else 'other.txt'
+        commit(world, filename, 'after valid cache')
+    elif name == 'cache-start-head':
+        cache.write_text(git(world, 'rev-parse', 'HEAD') + '\n')
+    return world, cache
+
+
+def fails(result):
+    return sorted(set(line for line in (result['stdout'] + result['stderr']).splitlines()
+                      if line.startswith('  FAIL ')))
+
+
+def charter(tools, oracle, scratch, name):
+    corpus, mode, rc = cases.CHARTER[name]
+    world, cache = build(tools, scratch, name, corpus)
+    head = git(world, 'rev-parse', 'HEAD')
+    before = cache.read_bytes() if cache.exists() else None
+    # The oracle is run BEFORE the subject; both channels and expected cache
+    # remain in memory. Candidate writes cannot redefine their own expectations.
+    expected = run(['bash', oracle / 'scripts/check_charter.sh', '--oracle', world], world)
+    if mode != 'corrupt' and expected['rc'] != rc:
+        raise RuntimeError('ORACLE_CONTROL ' + name + ' ' + json.dumps(expected, ensure_ascii=False))
+    base = None
+    if mode == 'incr':
+        cached = before.decode().strip()
+        base = git(world, 'merge-base', cached, head)
+        count = int(git(world, 'rev-list', '--count', base + '..' + head))
+    actual = run(['bash', tools / 'scripts/check_charter.sh', '--incr', cache, world], world)
+    reasons = []
+    if mode == 'corrupt':
+        if actual['rc'] != 1 or 'кеш повреждён:' not in actual['stderr'] or str(cache) not in actual['stderr']:
+            reasons.append('CORRUPT')
+    elif actual['rc'] != expected['rc'] or fails(actual) != fails(expected):
+        reasons.append('VERDICT')
+    if mode == 'full' and not any(line.startswith('incr: check_charter полный прогон (') for line in actual['stderr'].splitlines()):
+        reasons.append('WINDOW')
+    if mode == 'incr':
+        pattern = rf'^incr: check_charter судит {base[:8]}\.\.{head[:8]} \({count} коммит(?:ов|а)?\)$'
+        if not any(re.fullmatch(pattern, line) for line in actual['stderr'].splitlines()):
+            reasons.append('WINDOW')
+        if name == 'ancestor-advanced' and not any(line.startswith('  ok   AGENTS.md — уставной с ' + base + ',') for line in actual['stderr'].splitlines()):
+            reasons.append('WINDOW')
+    after = cache.read_bytes() if cache.exists() else None
+    expected_cache = (head + '\n').encode() if rc == 0 else before
+    if after != expected_cache:
+        reasons.append('CACHE')
+    return reasons, {'subject': actual, 'oracle': expected, 'base': base, 'head': head,
+                     'cache_before': None if before is None else before.decode(),
+                     'cache_after': None if after is None else after.decode()}
+
+
+def lane(tools, scratch, name):
+    kind, command, rc = cases.LANE[name]
+    world = scratch / 'lane'
+    (world / 'registry').mkdir(parents=True)
+    key = 'check:nonce-family-selftest' if name == 'timeout-selftest' else 'check:nonce'
+    (world / 'registry/ci-steps.tsv').write_text(
+        kind + '\t' + key + '\t0\t' + command + '\nstep\tlater\t0\ttouch later\n')
+    actual = run(['bash', tools / 'scripts/run_ci_lane.sh', key, 'later'], world)
+    reasons = []
+    if rc == 124:
+        if actual['rc'] != 124 or not re.search(r'^lane: LEGKIJ_TIMEOUT ' + re.escape(key) + r' \(1s\)$', actual['stderr'], re.M) or (world / 'later').exists():
+            reasons.append('TIMEOUT')
+    else:
+        if actual['rc'] != rc or (world / 'later').exists() != (rc == 0):
+            reasons.append('LANE')
+        if rc == 7 and 'lane: отказ ключа ' + key + ' (rc=7)' not in actual['stderr'].splitlines():
+            reasons.append('LANE')
+        if rc == 0 and 'executed' not in actual['stdout']:
+            reasons.append('LANE')
+    return reasons, actual
+
+
+def library(tools, scratch, name):
+    world, cache = build(tools, scratch, name, 'd0_chistoe')
+    head = git(world, 'rev-parse', 'HEAD')
+    cached = cache.read_text().strip()
+    base = git(world, 'merge-base', cached, head)
+    check = name[len('library-'):]
+    script = 'INCR_NAME="$1"; source "$2"; incr_parse --incr "$3"; printf "%s\\n%s\\n%s\\n%s\\n" "$INCR_MODE" "$INCR_BASE" "$INCR_HEAD" "$INCR_N"'
+    actual = run(['bash', '-c', script, 'probe', check, tools / 'scripts/lib_incr.sh', cache], world)
+    expected = 'incr\n' + base + '\n' + head + '\n1\n'
+    return ([] if actual['rc'] == 0 and actual['stdout'] == expected else ['WINDOW']), actual
+
+
+def cache_start(tools, scratch):
+    world, cache = build(tools, scratch, 'cache-start-head', 'd0_chistoe')
+    before = cache.read_bytes()
+    script = 'INCR_NAME=race267; source "$1"; incr_parse --incr "$2"; git -c core.hooksPath=/dev/null -c commit.gpgsign=false -c user.name=fixture267 -c user.email=fixture267@local commit -q --allow-empty -m concurrent; incr_finish 0'
+    actual = run(['bash', '-c', script, 'probe', tools / 'scripts/lib_incr.sh', cache], world)
+    changed = (git(world, 'rev-parse', 'HEAD') + '\n').encode() != before
+    if not changed:
+        raise RuntimeError('RACE_DID_NOT_HAPPEN')
+    return ([] if actual['rc'] == 0 and cache.read_bytes() == before else ['CACHE']), actual
+
+
+def suite(archive, files, names, scratch):
+    rows = {}
+    with tempfile.TemporaryDirectory(prefix='suite267.', dir=scratch) as temporary:
+        home = Path(temporary)
+        for dirname in ('subject', 'oracle'):
+            target = home / dirname
+            target.mkdir()
+            with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+                tar.extractall(target, filter='data')
+        tools, oracle = home / 'subject', home / 'oracle'
+        for path, text in files.items():
+            (tools / path).write_text(text)
+        for name in names:
+            case_scratch = home / name
+            case_scratch.mkdir()
+            if name in cases.CHARTER:
+                reasons, detail = charter(tools, oracle, case_scratch, name)
+            elif name in cases.LANE:
+                reasons, detail = lane(tools, case_scratch, name)
+            elif name in cases.LIBRARY:
+                reasons, detail = library(tools, case_scratch, name)
+            else:
+                reasons, detail = cache_start(tools, case_scratch)
+            rows[name] = reasons
+            print(('RED' if reasons else 'GREEN'), name, json.dumps({'reasons': reasons, 'observation': detail}, ensure_ascii=False), flush=True)
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--repo', type=Path)
+    for flag in ('model', 'stabs', 'catalog', 'sintaksis'):
+        mode.add_argument('--' + flag, action='store_true')
+    parser.add_argument('--case', choices=cases.CELLS)
+    parser.add_argument('--before-implementation', action='store_true')
+    args = parser.parse_args()
+    if not cases.CELLS or len(set(cases.CELLS)) != len(cases.CELLS):
+        raise RuntimeError('EMPTY_OR_DUPLICATE_CATALOG')
+    if args.catalog:
+        for red, green, _ in reference.LINKS.values():
+            if red == green or red not in cases.CELLS or green not in cases.CELLS:
+                raise RuntimeError('INVALID_LINK')
+        print('CELLS', len(cases.CELLS), 'STABS', len(reference.LINKS))
+        print('\n'.join(cases.CELLS))
+        return 0
+    scratch = ROOT / 'tmp/j'
+    scratch.mkdir(parents=True, exist_ok=True)
+    os.environ['TMPDIR'] = str(scratch)
+    if args.sintaksis:
+        for path in HERE.glob('*.py'):
+            ast.parse(path.read_bytes(), str(path))
+        for path in HERE.glob('*.sh'):
+            result = run(['bash', ROOT / 'scripts/validate_std.sh', 'bash', path], ROOT)
+            if result['rc']:
+                print(json.dumps(result, ensure_ascii=False))
+                return result['rc']
+        print('SYNTAX')
+        return 0
+    archive = subprocess.check_output(['git', '-C', str(ROOT), 'archive', reference.BASE, 'scripts',
+        'fixtures/charter_fast_113/korpus_113.sh', 'registry/owner-overrides.tsv'])
+    if args.stabs:
+        control = suite(archive, reference.honest(), cases.CELLS, scratch)
+        if any(control.values()):
+            raise RuntimeError('HONEST_CONTROL_FAILED')
+        alive = 0
+        for name, (red, green, reason) in reference.LINKS.items():
+            result = suite(archive, reference.mutant(name), (red, green), scratch)
+            killed = reason in result[red]
+            neighbor = not result[green]
+            print('STAB', name, 'CONTROL', True, 'NAMED_RED', killed, 'HONEST_NEIGHBOR', neighbor, flush=True)
+            alive += not (killed and neighbor)
+        print('STABS', len(reference.LINKS), 'ZHIVYH', alive)
+        return int(bool(alive))
+    files = reference.honest() if args.model else {p: (args.repo.resolve() / p).read_text() for p in reference.SUBJECTS}
+    names = (args.case,) if args.case else cases.CELLS
+    result = suite(archive, files, names, scratch)
+    red = {name for name, reasons in result.items() if reasons}
+    print('CELLS', len(names), 'FAILURES', len(red))
+    if args.before_implementation:
+        print('BEFORE_EXACT', red == cases.BEFORE_RED)
+        return int(red != cases.BEFORE_RED)
+    return int(bool(red))
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError, tarfile.TarError) as error:
+        print('NOT_IMPLEMENTED:', error, file=sys.stderr)
+        raise SystemExit(2)
