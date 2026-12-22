@@ -56,7 +56,14 @@
     reviewer-веткой S (raw blob M равен blob того же пути на S, последнее
     изменение носителя на M строго после merge-коммита G, H ≤ OBJECT ≤ S);
     хвост и касание reviewer-коммита допускают каталог носителей и корневые
-    заметки .review/ регулярной blob.
+    заметки .review/ регулярной blob;
+  * 264 — нога sync-main после accept: прямая нога O..H судится first-parent
+    цепочкой от H к O; линейный шаг меняет только учётные пути, merge — ровно
+    двухродительский sync, у которого второй родитель Q — предок либо сам
+    B=base.sha подтверждённого main PR, а дерево merge обязано совпасть с
+    каноническим результатом `git merge-tree --write-tree P Q`; replay идёт в
+    одноразовой собственной .git, исходные объекты читаются через alternates:
+    refs, index, config, worktree и object DB продукта не меняются.
 
 Модель из fixtures в production НЕ переносится: здесь единственный рабочий
 код. Грамматика protectedPaths — правило И3, выраженное одной машиночитаемой
@@ -73,6 +80,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SELF_DIR = Path(__file__).resolve().parent
@@ -1888,11 +1896,12 @@ def reviewer_commits(repo, base, head, directory):
 def reviewer_accept(repo, base, head, number, directory, forms, detail=None, prefix=None):
     """Committed accept независимого reviewer, связанный с тем же H (И2–И5).
 
-    OBJECT разрешается в локальный commit не старше H; итоговая дельта OBJECT..H
-    обязана лежать целиком в workflowPaths.verdicts (граница каталога — '/',
-    не сходный префикс): оба конца rename/delete участвуют. Своего носителя на
-    H нет — допускается post-merge носитель на M, подтверждённый опубликованной
-    reviewer-веткой S (И2/И5).
+    OBJECT разрешается в локальный commit не старше H; хвост OBJECT..H судится
+    sync-ногой 264: линейные шаги меняют только учётные пути, merge — только
+    канонический sync (граница каталога носителей — '/', не сходный префикс;
+    оба конца rename/delete участвуют). Своего носителя на H нет — допускается
+    post-merge носитель на M, подтверждённый опубликованной reviewer-веткой S
+    (И2/И5).
     """
     carriers = verdict_carriers(repo, head, number, directory, forms)
     if not carriers:
@@ -1916,11 +1925,7 @@ def reviewer_accept(repo, base, head, number, directory, forms, detail=None, pre
     git_out(repo, 'cat-file', '-e', obj + '^{commit}')
     if obj not in git_out(repo, 'rev-list', head).decode('utf-8', 'replace').splitlines():
         raise Refusal(1, 'FAST_TRACK_REVIEW object')
-    changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
-                      '--name-only', '-z', obj, head).split(b'\0')
-    if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), obj, head, directory)
-           for raw in changed if raw):
-        raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+    sync_tail(repo, base, obj, head, directory)
     commit = git_out(repo, 'log', '-1', '--format=%H', head, '--', path).decode('utf-8', 'replace').strip()
     if not commit:
         raise Refusal(2, 'NOT_DETERMINED: verdict')
@@ -1928,6 +1933,108 @@ def reviewer_accept(repo, base, head, number, directory, forms, detail=None, pre
         raise Refusal(1, 'FAST_TRACK_REVIEW identity')
     # Автор кода не может быть автором засчитываемого вердикта (И5).
     reviewer_commits(repo, base, head, directory)
+
+
+# ── Нога sync-main после accept (264): прямая нога O..H ──────────────────────
+# Хвост между объектом accept-вердикта (O) и HEAD (H) судится не «сетью
+# изменений», а first-parent цепочкой от H к O. Линейный шаг меняет только
+# учётные пути (каталог носителей вердиктов и корневая заметка .review/);
+# merge — ровно двухродительский sync: P — предыдущий first-parent, Q — предок
+# либо сам B (base.sha подтверждённого main PR), а дерево merge обязано совпасть
+# с каноническим результатом git merge-tree --write-tree P Q. Наличие Q в
+# позднем M через H доказательством происхождения main не является.
+#
+# Replay идёт в одноразовой собственной .git: объекты продукта читаются через
+# alternates, новые пишутся в собственную object DB — refs, index, config,
+# worktree и object DB продукта не меняются. Сырой вывод merge-tree наружу не
+# выходит: наружу — только прежний whitelist 259 (И3/И4).
+def canonical_merge_tree(repo, first, second):
+    """Дерево канонического merge P,Q: replay в одноразовой собственной .git.
+
+    None — конфликт (определённый отказ rc1); строка дерева — канонический
+    результат; недоступный инструмент или нечитаемый объект — неопределённость
+    rc2. Никакие merge-driver и внешняя конфигурация не наследуются.
+    """
+    with tempfile.TemporaryDirectory(prefix='fast-track-sync-') as scratch:
+        env = git_env()
+        init = subprocess.run(['git', 'init', '--bare', '-q', scratch], env=env,
+                              capture_output=True)
+        if init.returncode:
+            raise Refusal(2, 'NOT_DETERMINED: git')
+        objects = git_out(repo, 'rev-parse', '--git-path', 'objects').decode('utf-8', 'replace').strip()
+        if not objects:
+            raise Refusal(2, 'NOT_DETERMINED: git')
+        try:
+            alternates = Path(scratch) / 'objects' / 'info' / 'alternates'
+            alternates.write_text(str((Path(repo) / objects).resolve()) + '\n')
+        except OSError:
+            raise Refusal(2, 'NOT_DETERMINED: git')
+        result = subprocess.run(['git', '-C', scratch, '-c', 'core.hooksPath=/dev/null',
+                                 'merge-tree', '--write-tree', first, second],
+                                env=env, capture_output=True)
+        if result.returncode not in (0, 1):
+            raise Refusal(2, 'NOT_DETERMINED: git')
+        if result.returncode:
+            return None
+        tree = result.stdout.split(b'\n', 1)[0].decode('utf-8', 'replace').strip()
+        if not re.fullmatch(r'[0-9a-f]{40}', tree):
+            raise Refusal(2, 'NOT_DETERMINED: git')
+        return tree
+
+
+def sync_tail(repo, base, obj, head, directory):
+    """Прямая нога O..H: first-parent цепочка от H к O (264, И2–И3).
+
+    Каждый шаг цепочки проверяется отдельно, а не итоговой дельтой: линейный
+    шаг меняет только учётные пути, merge — только канонический sync с Q ≤ B и
+    полным равенством дерева результату Git. Прежняя линейная verdict-only
+    семантика 259 сохранена: merge в цепочке нет — хвост судится прежней
+    дельтой O..H; merge есть — replay обязателен даже при прежнем успехе
+    (merge может стереть все main-only изменения и выглядеть verdict-only).
+    """
+    changed = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
+                      '--name-only', '-z', obj, head).split(b'\0')
+    tail_failed = any(not allowed_path(repo, raw.decode('utf-8', 'replace'), obj, head, directory)
+                      for raw in changed if raw)
+    merges = git_out(repo, 'rev-list', '--first-parent', '--min-parents=2',
+                     obj + '..' + head).decode('utf-8', 'replace').split()
+    if not tail_failed and not merges:
+        return
+    current, merged, ancestors = head, False, None
+    while current != obj:
+        parents = git_out(repo, 'show', '-s', '--format=%P', current).decode('utf-8', 'replace').split()
+        if not parents:
+            # O вне first-parent цепочки H — определённый отказ, не отсутствие факта.
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        if len(parents) == 1:
+            paths = git_out(repo, 'diff', '--no-renames', '--name-only', '-z',
+                            parents[0], current).split(b'\0')
+            if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), parents[0], current, directory)
+                   for raw in paths if raw):
+                raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+            current = parents[0]
+            continue
+        merged = True
+        if len(parents) != 2:
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        first, second = parents[0], parents[1]
+        if ancestors is None:
+            ancestors = git_out(repo, 'rev-list', base).decode('utf-8', 'replace').splitlines()
+        if second not in ancestors:
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        # Автор sync не reviewer: носитель вердикта остаётся независимым (И5).
+        if git_out(repo, 'show', '-s', '--format=%an', current).decode('utf-8', 'replace').strip() == REVIEW_ROLE:
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        tree = canonical_merge_tree(repo, first, second)
+        if tree is None:
+            # Конфликт канонического merge — конфликтное разрешение не принимается.
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        actual = git_out(repo, 'rev-parse', current + '^{tree}').decode('utf-8', 'replace').strip()
+        if tree != actual:
+            raise Refusal(1, 'FAST_TRACK_REVIEW tail')
+        current = first
+    if not merged:
+        raise Refusal(1, 'FAST_TRACK_REVIEW tail')
 
 
 def git_ref(prefix, branch):
