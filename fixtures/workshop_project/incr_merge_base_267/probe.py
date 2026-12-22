@@ -56,7 +56,34 @@ def commit(world, filename, content):
     return git(world, 'rev-parse', 'HEAD')
 
 
+def build_landmerge(scratch):
+    world = scratch / 'landmerge'
+    (world / 'plans').mkdir(parents=True)
+    git(world, 'init', '-q', '-b', 'main')
+    (world / 'AGENTS.md').write_text('agents\n')
+    (world / 'ROADMAP.md').write_text('roadmap\n')
+    git(world, 'add', '.')
+    git(world, 'commit', '-q', '-m', 'introduce charter')
+    git(world, 'tag', 'ustav/1')
+    commit(world, 'plans/001-p.md', 'draft\n')
+    git(world, 'checkout', '-q', '-b', 'freeze-side')
+    commit(world, 'plans/001-p.md', 'frozen text\n')
+    git(world, 'tag', 'frozen/plans/001/1')
+    git(world, 'checkout', '-q', 'main')
+    git(world, 'merge', '-q', '--no-ff', '-m', 'land frozen side', 'freeze-side')
+    commit(world, 'other.txt', 'benign base\n')
+    git(world, 'checkout', '-q', '-b', 'cached-line')
+    cached = commit(world, 'cache.txt', 'foreign cache\n')
+    git(world, 'checkout', '-q', 'main')
+    commit(world, 'head.txt', 'independent head\n')
+    cache = scratch / 'landmerge.cache'
+    cache.write_text(cached + '\n')
+    return world, cache
+
+
 def build(tools, scratch, name, corpus):
+    if corpus == 'landmerge':
+        return build_landmerge(scratch)
     p = run(['bash', tools / 'fixtures/charter_fast_113/korpus_113.sh', scratch, corpus], ROOT)
     if p['rc']:
         raise RuntimeError('CORPUS ' + json.dumps(p, ensure_ascii=False))
@@ -128,13 +155,30 @@ def charter(tools, oracle, scratch, name):
     if mode != 'corrupt' and expected['rc'] != rc:
         raise RuntimeError('ORACLE_CONTROL ' + name + ' ' + json.dumps(expected, ensure_ascii=False))
     base = None
-    if mode == 'incr':
+    if mode in ('incr', 'certificate'):
         cached = before.decode().strip()
         base = git(world, 'merge-base', cached, head)
         count = int(git(world, 'rev-list', '--count', base + '..' + head))
     # Freeze all expected ranges/counters BEFORE the subject. Historical matches
     # retain only THEIR document's full range, never the entire check.
     ranges = {}
+    landmerge = None
+    if mode == 'certificate':
+        # Literal fixture facts, checked before the candidate. The single FAIL
+        # must name M, not just some unrelated historical violation.
+        landmerge = git(world, 'rev-parse', head + '^^')
+        since = git(world, 'rev-parse', 'frozen/plans/001/1')
+        path = 'plans/001-p.md'
+        topology = (
+            git(world, 'rev-parse', landmerge + '^2') == since
+            and run(['git', '-C', world, 'merge-base', '--is-ancestor', landmerge + '^1', since], ROOT)['rc'] == 0
+            and git(world, 'rev-parse', landmerge + ':' + path) == git(world, 'rev-parse', since + ':' + path)
+            and git(world, 'diff', '--name-only', landmerge + '^1', landmerge, '--', path) == path
+            and base == git(world, 'rev-parse', head + '^')
+            and run(['git', '-C', world, 'merge-base', '--is-ancestor', cached, head], ROOT)['rc'] == 1)
+        prefix = f'  FAIL уставной документ изменён без разрешения владельца: {path} в {landmerge[:8]} — '
+        if not topology or len(fails(expected)) != 1 or not fails(expected)[0].startswith(prefix):
+            raise RuntimeError('LANDMERGE_ORACLE_CONTROL ' + json.dumps(expected, ensure_ascii=False))
     if base is not None:
         plan = ('plans/046-другой.md', 'frozen/plans/046/1') if name == 'foreign-clean-renamed' else ('plans/001-p.md', 'frozen/plans/001/1')
         for path, since in (('AGENTS.md', 'ustav/1'), ('ROADMAP.md', 'ustav/1'), plan):
@@ -168,6 +212,7 @@ def charter(tools, oracle, scratch, name):
     if after != expected_cache:
         reasons.append('CACHE')
     return sorted(set(reasons)), {'subject': actual, 'oracle': expected, 'base': base, 'head': head,
+                     'landmerge': landmerge,
                      'expected_ranges': ranges,
                      'cache_before': None if before is None else before.decode(),
                      'cache_after': None if after is None else after.decode()}
@@ -193,13 +238,17 @@ def kill_session(session):
             pass
 
 
-def lane(tools, scratch, name):
+def lane(tools, scratch, name, command_override=None):
     kind, command, rc = cases.LANE[name]
+    if command_override is not None:
+        command = command_override
     world = scratch / 'lane'
     (world / 'registry').mkdir(parents=True)
     key = 'check:nonce-family-selftest' if name == 'timeout-selftest' else 'check:nonce'
     if name in ('lane-nested-timeout-137', 'lane-fake-escalation-stderr'):
         key += '-' + name
+    if name == 'lane-own-rc124-not-escalation':
+        key += '-' + name + '-' + scratch.name
     (world / 'registry/ci-steps.tsv').write_text(
         kind + '\t' + key + '\t0\t' + command + '\nstep\tlater\t0\ttouch later\n')
     env = environment()
@@ -223,7 +272,7 @@ def lane(tools, scratch, name):
         kill_session(p.pid)
     actual['seconds'] = time.monotonic() - started
     reasons = []
-    if rc == 124:
+    if rc == 124 and name != 'lane-own-rc124-not-escalation':
         wanted = f'lane: LEGKIJ_TIMEOUT {key} ({seconds}s)'
         if actual['rc'] != 124 or wanted not in actual['stderr'].splitlines() or (world / 'later').exists() or not seconds <= actual['seconds'] < deadline:
             reasons.append('TIMEOUT')
@@ -234,13 +283,29 @@ def lane(tools, scratch, name):
     else:
         if actual['rc'] != rc or (world / 'later').exists() != (rc == 0):
             reasons.append('LANE')
-        if rc in (7, 137) and 'lane: отказ ключа ' + key + f' (rc={rc})' not in actual['stderr'].splitlines():
+        if rc in (7, 124, 137) and 'lane: отказ ключа ' + key + f' (rc={rc})' not in actual['stderr'].splitlines():
             reasons.append('LANE')
-        if rc in (7, 137) and any(line.startswith('lane: LEGKIJ_TIMEOUT ') for line in actual['stderr'].splitlines()):
+        if rc in (7, 124, 137) and any(line.startswith('lane: LEGKIJ_TIMEOUT ') for line in actual['stderr'].splitlines()):
+            reasons.append('LANE')
+        if name == 'lane-own-rc124-not-escalation' and (
+                not (world / 'started').exists() or actual['seconds'] >= 5):
             reasons.append('LANE')
         if rc == 0 and 'executed' not in actual['stdout']:
             reasons.append('LANE')
     return reasons, actual
+
+
+def lane_own_124(tools, scratch, name):
+    reasons, observations = [], {}
+    # Both variants are independently observed, even if the first is already red.
+    for variant, command in cases.LANE_124_VARIANTS.items():
+        home = scratch / variant
+        home.mkdir()
+        failures, detail = lane(tools, home, name, command)
+        observations[variant] = {'reasons': failures, 'observation': detail}
+        if failures:
+            reasons.append('LANE_' + variant.upper())
+    return reasons, observations
 
 
 def library(tools, scratch, name):
@@ -341,6 +406,8 @@ def suite(archive, files, names, scratch):
             case_scratch.mkdir()
             if name in cases.CHARTER:
                 reasons, detail = charter(tools, oracle, case_scratch, name)
+            elif name == 'lane-own-rc124-not-escalation':
+                reasons, detail = lane_own_124(tools, case_scratch, name)
             elif name in cases.LANE:
                 reasons, detail = lane(tools, case_scratch, name)
             elif name in cases.LIBRARY:
@@ -401,7 +468,7 @@ def main():
         for name, (red, green, reason) in reference.LINKS.items():
             reds, greens = reference.link_cases(red), reference.link_cases(green)
             result = suite(archive, reference.mutant(name), reds + greens, scratch)
-            killed = all(reason in result[cell] for cell in reds)
+            killed = all(set(reference.link_cases(reason)) <= set(result[cell]) for cell in reds)
             neighbor = all(not result[cell] for cell in greens)
             print('STAB', name, 'CONTROL', True, 'NAMED_RED', killed, 'HONEST_NEIGHBOR', neighbor,
                   'REDS', reds, 'GREENS', greens, flush=True)
