@@ -1,0 +1,1181 @@
+{
+  "head": "a81157d24c8d29dd0d97f906972304926a6543f0",
+  "base": "3b8db9877551bca3bf9ad0134171a7208e04171b",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "since_ref": "ustav/1",
+      "since": "d7aa2f6eaf768f90f72c644dfeaa28225bf2c993"
+    },
+    {
+      "path": "ROADMAP.md",
+      "since_ref": "ustav/1",
+      "since": "d7aa2f6eaf768f90f72c644dfeaa28225bf2c993"
+    },
+    {
+      "path": "registry/owner-overrides.tsv",
+      "since_ref": "ustav/1",
+      "since": "d7aa2f6eaf768f90f72c644dfeaa28225bf2c993"
+    },
+    {
+      "path": "contracts/001-fikstura-antiplacebo.md",
+      "since_ref": "frozen/contracts/001/1",
+      "since": "9a821fb31b9205a5d58a78006dabbbad0e440576"
+    },
+    {
+      "path": "contracts/002-approval-mode-steward.md",
+      "since_ref": "frozen/contracts/002/1",
+      "since": "29b3b9fc51a50a0bb07a76c9753ca5ae2c651f60"
+    },
+    {
+      "path": "contracts/003-skills-metta-adaptacija.md",
+      "since_ref": "frozen/contracts/003/1",
+      "since": "866882343c08cf22017420e46c00d35ab5342bc9"
+    },
+    {
+      "path": "contracts/004-potolki-dokumentov.md",
+      "since_ref": "frozen/contracts/004/1",
+      "since": "30f0a5ef3535227e07d2d2ac6e52ff295066760d"
+    },
+    {
+      "path": "contracts/005-avtonomija-proksi.md",
+      "since_ref": "frozen/contracts/005/1",
+      "since": "c1fc292778f8264481a0f5f56c5f10d2b068a684"
+    },
+    {
+      "path": "contracts/006-scoped-izolirovannyj-gejt.md",
+      "since_ref": "frozen/contracts/006/1",
+      "since": "4775f8cc9210a25044574128c5c411b37d264a60"
+    },
+    {
+      "path": "contracts/007-scoped-ci-i-deflake-metering.md",
+      "since_ref": "frozen/contracts/007/1",
+      "since": "e8ee8569afcb1b03ea6df47a244858519d6e6da6"
+    },
+    {
+      "path": "contracts/008-deshevye-sudejskie-krugi.md",
+      "since_ref": "frozen/contracts/008/1",
+      "since": "7b70e894a5954d8d5d8b43a711faf44a5df5cff0"
+    },
+    {
+      "path": "contracts/010-topologija-orkestrator-arhitektor.md",
+      "since_ref": "frozen/contracts/010/1",
+      "since": "8b78a9d8545db8d6114d55143194a90573dd8d63"
+    },
+    {
+      "path": "contracts/011-prijomka-sudi-i-gigiiena-rannera.md",
+      "since_ref": "frozen/contracts/011/1",
+      "since": "91fd3bdab1bb2adc3e76c4541bc9bb2f43ba94e4"
+    },
+    {
+      "path": "contracts/012-izoljacija-progonov.md",
+      "since_ref": "frozen/contracts/012/1",
+      "since": "e63c1a9d5552d7e5fdf44bdeb40e9102d32e6e57"
+    },
+    {
+      "path": "contracts/013-processnye-artefakty-i-schet-krugov.md",
+      "since_ref": "frozen/contracts/013/1",
+      "since": "fe00b91e38310672e8a5e73cb6d0eb11722ef97e"
+    },
+    {
+      "path": "contracts/014-default-skratch-vne-dereva-pri-tmpdir.md",
+      "since_ref": "frozen/contracts/014/1",
+      "since": "a052efb10964d4921735f92e4639e96df0d56f04"
+    },
+    {
+      "path": "contracts/015-jadro-avtonomnosti-nabljudenij.md",
+      "since_ref": "frozen/contracts/015/1",
+      "since": "3a55e912098ae3b9458eeff0e8a1a666b1262f1f"
+    },
+    {
+      "path": "contracts/016-izoljacija-agenta.md",
+      "since_ref": "frozen/contracts/016/1",
+      "since": "ab07aebe6bd0a4a3307d8ac3415d1dadf00e9579"
+    },
+    {
+      "path": "contracts/017-deflejk-metiringa.md",
+      "since_ref": "frozen/contracts/017/1",
+      "since": "96816915595941171147590c2583d435d41c5706"
+    },
+    {
+      "path": "contracts/018-vetka-na-agenta.md",
+      "since_ref": "frozen/contracts/018/1",
+      "since": "67c613c25ae0fda93c02d384cc47c227b48b797a"
+    },
+    {
+      "path": "contracts/019-ustav-draft-klyuchi.md",
+      "since_ref": "frozen/contracts/019/1",
+      "since": "09ad72b45683d6a7022ff52a2d9b0e36e22d9abe"
+    },
+    {
+      "path": "contracts/020-shardirovanie-ci-antiplatsebo.md",
+      "since_ref": "frozen/contracts/020/1",
+      "since": "f86768526df6ae661a0bc67422b46eeff75326cb"
+    },
+    {
+      "path": "contracts/021-sud-okna-svoej-vetki.md",
+      "since_ref": "frozen/contracts/021/1",
+      "since": "accab06a4145e7e2aafd676d0348150c8d2ca7b3"
+    },
+    {
+      "path": "contracts/022-pre-push-charter-i-bez-avtopusha.md",
+      "since_ref": "frozen/contracts/022/1",
+      "since": "27cca5367a5872b3703a06a95f32793064bb545d"
+    },
+    {
+      "path": "contracts/023-rezervacija-nomera-dver-po-tegu.md",
+      "since_ref": "frozen/contracts/023/1",
+      "since": "854d15163f84c297dda1a544ca5005f48e331b79"
+    },
+    {
+      "path": "contracts/024-detektor-utechek-osnovnogo-chekauta.md",
+      "since_ref": "frozen/contracts/024/1",
+      "since": "cedaf6f143c85179ff6b101ca3ba308702845820"
+    },
+    {
+      "path": "contracts/025-sreda-cwd-rc.md",
+      "since_ref": "frozen/contracts/025/1",
+      "since": "cb8c9cf5cee34ff2c76a43e56406786a91902201"
+    },
+    {
+      "path": "contracts/026-zhnec-tmp.md",
+      "since_ref": "frozen/contracts/026/1",
+      "since": "dbeffd447dfda3c9cec9e7fe9c169ae86d58d038"
+    },
+    {
+      "path": "contracts/027-doc-priemka.md",
+      "since_ref": "frozen/contracts/027/1",
+      "since": "e2734f9437fdce2d9af6027ea54b308ccc6db029"
+    },
+    {
+      "path": "contracts/028-home-sessii-vne-dereva.md",
+      "since_ref": "frozen/contracts/028/1",
+      "since": "ba3370a4300e511e1bd689e1bd5a25e0f8929428"
+    },
+    {
+      "path": "contracts/029-auto-konsultant-forkov.md",
+      "since_ref": "frozen/contracts/029/1",
+      "since": "d5ead5c18abaf1754e989d0fd2c2e45c9f5ecf4c"
+    },
+    {
+      "path": "contracts/030-inventar-i-gonki-spavna.md",
+      "since_ref": "frozen/contracts/030/1",
+      "since": "f7c7ddccb544f303522c53585e520ff9b4bcb97d"
+    },
+    {
+      "path": "contracts/031-strazh-semejstvo-mint-i-bazlajn.md",
+      "since_ref": "frozen/contracts/031/1",
+      "since": "02e5148d48f9887ef2378e9a9412863e131b1230"
+    },
+    {
+      "path": "contracts/032-spawn-pinning-worktree.md",
+      "since_ref": "frozen/contracts/032/1",
+      "since": "d0e63cc3eb1d22a1c3523acfc6ffe5f5397176f2"
+    },
+    {
+      "path": "contracts/033-union-semantika-zon-check-zones.md",
+      "since_ref": "frozen/contracts/033/1",
+      "since": "d16e0589863f2586901cc37734786615818b369d"
+    },
+    {
+      "path": "contracts/034-ranner-probe-only-i-autentichnost-zamera.md",
+      "since_ref": "frozen/contracts/034/1",
+      "since": "f3ace2e7b42f208e52e46e661800051b6ce77a8a"
+    },
+    {
+      "path": "contracts/035-zhnets-tmp.md",
+      "since_ref": "frozen/contracts/035/1",
+      "since": "a2eadc2f89f33a0699ae7181e6220d79de02a843"
+    },
+    {
+      "path": "contracts/036-spec-tochnost-prefriz-gejt.md",
+      "since_ref": "frozen/contracts/036/1",
+      "since": "6fb44931c5821f92985282d030dc2db6d9a863e8"
+    },
+    {
+      "path": "contracts/037-samodostatochnyj-cwd-i-priemnik-task.md",
+      "since_ref": "frozen/contracts/037/1",
+      "since": "579da46b5ffe610643adabde058ac176627b7a64"
+    },
+    {
+      "path": "contracts/038-provodka-done-gejt.md",
+      "since_ref": "frozen/contracts/038/1",
+      "since": "56d19e2ea5d2d74c4803dbb81fdc813efb0ef74d"
+    },
+    {
+      "path": "contracts/039-check-protected-rename.md",
+      "since_ref": "frozen/contracts/039/1",
+      "since": "a2d06ea51ae20bf75f9fd1c9098143bc014550b7"
+    },
+    {
+      "path": "contracts/040-batching-git-vyzovov.md",
+      "since_ref": "frozen/contracts/040/1",
+      "since": "44e97b73691492f59ae3293ddd8916d6cb31ccb4"
+    },
+    {
+      "path": "contracts/041-gigiena-parsjaschih-gardov.md",
+      "since_ref": "frozen/contracts/041/1",
+      "since": "f813b6d0da034ce89a9f4610f6fafe36bdd37881"
+    },
+    {
+      "path": "contracts/042-excuse-for-otstavshij-roditel.md",
+      "since_ref": "frozen/contracts/042/1",
+      "since": "10d1966a21bd452fd7b28b2b8327d4b3b82230c9"
+    },
+    {
+      "path": "contracts/043-precizionnyj-prefriz-gejt.md",
+      "since_ref": "frozen/contracts/043/1",
+      "since": "f2259f8f243440b6dbe4a286b35246f313efe606"
+    },
+    {
+      "path": "contracts/044-bulk-peresnjatie-bazlajna.md",
+      "since_ref": "frozen/contracts/044/1",
+      "since": "aace01dd1f1b4959bcea061fc54c3e5e485934ba"
+    },
+    {
+      "path": "contracts/045-pre-exchange-guard-gitw.md",
+      "since_ref": "frozen/contracts/045/1",
+      "since": "d559f1dc3438aa704297b0afa1b2498bee168833"
+    },
+    {
+      "path": "contracts/046-germetichnoe-okruzhenie-check-protected.md",
+      "since_ref": "frozen/contracts/046/1",
+      "since": "7b0f536ebfceace9e3fd79813f408fb20a94b7c8"
+    },
+    {
+      "path": "contracts/047-blizhnec-priznanija-chernovika-check-zones.md",
+      "since_ref": "frozen/contracts/047/1",
+      "since": "72d25ce84a0aaf2303977d9f27b804199c5f2977"
+    },
+    {
+      "path": "contracts/048-priemka-spec-odelix-i-konspektov.md",
+      "since_ref": "frozen/contracts/048/1",
+      "since": "c099799e11928e219672275cf67c2aede89a210e"
+    },
+    {
+      "path": "contracts/049-dver-minta-zamena-na-frozen.md",
+      "since_ref": "frozen/contracts/049/1",
+      "since": "b3b0c933d70046fb951a996116872866060f05b0"
+    },
+    {
+      "path": "contracts/050-faza-b-slozhnost-narezka-ac-reslop.md",
+      "since_ref": "frozen/contracts/050/1",
+      "since": "2239a770b1b361ae2902c1888ed3834af6fca3be"
+    },
+    {
+      "path": "contracts/051-zhivoj-rezhim-fork-route-otvetchennye.md",
+      "since_ref": "frozen/contracts/051/1",
+      "since": "5788d09e3e626b0bddc55891e019c59bc9c623a2"
+    },
+    {
+      "path": "contracts/052-karta-perenosimosti.md",
+      "since_ref": "frozen/contracts/052/1",
+      "since": "b6c967e9ed4757d3d13ed2117c57080723d68de0"
+    },
+    {
+      "path": "contracts/053-snimki-standartov-i-gistov.md",
+      "since_ref": "frozen/contracts/053/1",
+      "since": "a10d19305d01f4cbc08e64aa2e0023c884c9a300"
+    },
+    {
+      "path": "contracts/054-profil-dva-sloja-launcher-proekta.md",
+      "since_ref": "frozen/contracts/054/1",
+      "since": "b78d81d5e560738b772f00b777d1058d44435b9e"
+    },
+    {
+      "path": "contracts/055-izoljacija-sostojanija-po-projectid.md",
+      "since_ref": "frozen/contracts/055/1",
+      "since": "563db171aa8609bc6f4e9aa825de08c398d840eb"
+    },
+    {
+      "path": "contracts/056-dver-retake-ahead.md",
+      "since_ref": "frozen/contracts/056/1",
+      "since": "72a359d242cd0c1f376bc1b172d1c6d3bb7035aa"
+    },
+    {
+      "path": "contracts/057-batareja-054-chestnyj-izmeritel.md",
+      "since_ref": "frozen/contracts/057/1",
+      "since": "939dc641863cfa22298acfd4ca3fd084f72228a2"
+    },
+    {
+      "path": "contracts/058-sharing-agentdb-dev-zona.md",
+      "since_ref": "frozen/contracts/058/1",
+      "since": "b92ca52a399932dff600cdc7bfbccef3ac0233e7"
+    },
+    {
+      "path": "contracts/059-sverka-objavlennyh-putej-profylja-s-derevom.md",
+      "since_ref": "frozen/contracts/059/1",
+      "since": "1e5ee7a4ec3e849b0bd749d1c1375b83be164480"
+    },
+    {
+      "path": "contracts/060-samodostatochnost-repo-mint-reestr-boli.md",
+      "since_ref": "frozen/contracts/060/1",
+      "since": "4ce4f2c2577848dd682b3245d6f32efbf3545be7"
+    },
+    {
+      "path": "contracts/061-uchetnyj-marshrut.md",
+      "since_ref": "frozen/contracts/061/1",
+      "since": "96b95041f3bc0ec90101118c662728e84842cb7a"
+    },
+    {
+      "path": "contracts/062-atribucija-okna-potrebitelej.md",
+      "since_ref": "frozen/contracts/062/1",
+      "since": "09f66a12842a28e2fd5d9ae2867ecadd97b328c0"
+    },
+    {
+      "path": "contracts/063-ci-proekta-iz-profylja-vorota-slijanija.md",
+      "since_ref": "frozen/contracts/063/1",
+      "since": "10319877ce86e34f9c39eebbff41b14df7867b9b"
+    },
+    {
+      "path": "contracts/064-raskrytie-home-rantajmom-proksi-ucheta.md",
+      "since_ref": "frozen/contracts/064/1",
+      "since": "3adf767fab9f18741c7ad0f7c094cb722e94c613"
+    },
+    {
+      "path": "contracts/065-perenos-strok-sankeij-v-merge-lendy.md",
+      "since_ref": "frozen/contracts/065/1",
+      "since": "2ddfd11d33f927f103f5189e91d2c7950d866cfb"
+    },
+    {
+      "path": "contracts/066-extractpin-pochinka.md",
+      "since_ref": "frozen/contracts/066/1",
+      "since": "94e0ed55a426d9273d992101d16e6962c88e27b9"
+    },
+    {
+      "path": "contracts/067-isolyacija-backend-auto.md",
+      "since_ref": "frozen/contracts/067/1",
+      "since": "29aa3ec09b8fa2e2e1b866c04c0764d37f3f6437"
+    },
+    {
+      "path": "contracts/068-porjadok-pachki-i-mint-stroka.md",
+      "since_ref": "frozen/contracts/068/1",
+      "since": "cc4904ccf22fecd62e23d4f1827977fdf0fd0e84"
+    },
+    {
+      "path": "contracts/069-pr-marshrut-minimalnyj.md",
+      "since_ref": "frozen/contracts/069/1",
+      "since": "3626145fd56f96b9531f3a40d90462dc9dca1b9c"
+    },
+    {
+      "path": "contracts/070-github-chtenie-ro-token-v-sessiju.md",
+      "since_ref": "frozen/contracts/070/1",
+      "since": "602bc2c1ef3eb2ba05e2d109114f33be6c7bfb4c"
+    },
+    {
+      "path": "contracts/071-predpolet-gitw-push-main.md",
+      "since_ref": "frozen/contracts/071/1",
+      "since": "989673d420ae57a6ec15c2c6387d222ec18cd3da"
+    },
+    {
+      "path": "contracts/072-dver-perezapuska-sessii.md",
+      "since_ref": "frozen/contracts/072/1",
+      "since": "bdb9893e13b7821c8750627141f60bed4c63ebc3"
+    },
+    {
+      "path": "contracts/073-get-zon-na-merge-head.md",
+      "since_ref": "frozen/contracts/073/1",
+      "since": "57c6cd757be9a99d8849d8bd1010e5decfb64b20"
+    },
+    {
+      "path": "contracts/074-server-obvjazka-edinyy-istochnik.md",
+      "since_ref": "frozen/contracts/074/1",
+      "since": "19de230b14f15d2aecbf486273dc9e87a032626b"
+    },
+    {
+      "path": "contracts/078-limit-aktivnyh-kontraktov.md",
+      "since_ref": "frozen/contracts/078/1",
+      "since": "e66f75b6c591a85714f50c87800e619f2bd18901"
+    },
+    {
+      "path": "contracts/079-pokrytie-invariantov-083-088-krasnymi-kletkami.md",
+      "since_ref": "frozen/contracts/079/1",
+      "since": "122573de68ac611c5900fdb476c9af0d77811b0e"
+    },
+    {
+      "path": "contracts/081-obshchij-git-konfig-strazh.md",
+      "since_ref": "frozen/contracts/081/1",
+      "since": "8329d85a6d1cfeed52c7a0ad706242a6c964d951"
+    },
+    {
+      "path": "contracts/083-ci-a-parallelnye-dzhoby-generator-shagov.md",
+      "since_ref": "frozen/contracts/083/1",
+      "since": "52c90c730255f4a7b8c94e117695fcc994cc360e"
+    },
+    {
+      "path": "contracts/084-reestr-plana.md",
+      "since_ref": "frozen/contracts/084/1",
+      "since": "e64ad53076b9c045962ade01d3ecc80d54db1837"
+    },
+    {
+      "path": "contracts/085-cikl-perezapuska-repo.md",
+      "since_ref": "frozen/contracts/085/1",
+      "since": "c44ae9266c953c3b0259ac397574941a0a6f19b0"
+    },
+    {
+      "path": "contracts/087-ci-b-klassy-izmenenij-hesh-koda.md",
+      "since_ref": "frozen/contracts/087/1",
+      "since": "650df93566436b7a23ae1c05717108b98b039617"
+    },
+    {
+      "path": "contracts/088-v-polete-nichego-dver-i-ukazatel-handoff.md",
+      "since_ref": "frozen/contracts/088/1",
+      "since": "79f0756f981870abb9d554dc839145182b2b7de9"
+    },
+    {
+      "path": "contracts/090-fix-orch-peak-home-install-safe-dir.md",
+      "since_ref": "frozen/contracts/090/1",
+      "since": "6a4bb8cacdaed7d4c4ec50141928d96c765708fe"
+    },
+    {
+      "path": "contracts/092-vozobnovlyaemoe-sostoyanie-zadachi.md",
+      "since_ref": "frozen/contracts/092/1",
+      "since": "b6daee0a0205d1e1008948e4332781dd9d10dd34"
+    },
+    {
+      "path": "contracts/094-prinyatie-i-publikatsiya-kandidata.md",
+      "since_ref": "frozen/contracts/094/1",
+      "since": "d3c778b97119bb265c21fb14d30ad8ee8a7217dc"
+    },
+    {
+      "path": "contracts/095-profil-i-vhod-agenta-contextpack.md",
+      "since_ref": "frozen/contracts/095/1",
+      "since": "ae6ccc71fb6961ad06a7fbb5534a3f6d68e80ce8"
+    },
+    {
+      "path": "contracts/103-profilnye-puti-vmesto-harness-layout.md",
+      "since_ref": "frozen/contracts/103/1",
+      "since": "28b26c64ae94dea8ab445c90b61634bde8334e15"
+    },
+    {
+      "path": "contracts/104-uzkij-doverennyj-gejt-sudi.md",
+      "since_ref": "frozen/contracts/104/1",
+      "since": "452f682b7159dda9c51234d1d8f9fd9b5e0b943c"
+    },
+    {
+      "path": "contracts/105-lanuncher-politika-proekta.md",
+      "since_ref": "frozen/contracts/105/1",
+      "since": "e9d0dd65fc74df15821a5baf5fd3b5cf3a70bf4e"
+    },
+    {
+      "path": "contracts/106-cmp-bck-133-spec-5-8-4.md",
+      "since_ref": "frozen/contracts/106/1",
+      "since": "20fb53843bd467bd56f46ee9dd45315078fd669a"
+    },
+    {
+      "path": "contracts/107-cmp-mob-003-erstinformation.md",
+      "since_ref": "frozen/contracts/107/1",
+      "since": "cd15c80761b44fe0ab513b5d1dd720718bcaf6dd"
+    },
+    {
+      "path": "contracts/108-cmp-mob-004-start.md",
+      "since_ref": "frozen/contracts/108/1",
+      "since": "596413745e76c948c25f1fd8c44ba6b263461029"
+    },
+    {
+      "path": "contracts/109-cmp-bck-004-stend-evidence.md",
+      "since_ref": "frozen/contracts/109/1",
+      "since": "b91be196514191953d9c8dba19326021ecb0ba32"
+    },
+    {
+      "path": "contracts/110-done-volny.md",
+      "since_ref": "frozen/contracts/110/1",
+      "since": "201805d77fd61ff74e6efaecfcddf5a778e53e92"
+    },
+    {
+      "path": "contracts/111-cmp-mob-first-run.md",
+      "since_ref": "frozen/contracts/111/1",
+      "since": "2f6ebcf592a937a367d8e80449c077c5b268a494"
+    },
+    {
+      "path": "contracts/112-podklyuchenie-proekta.md",
+      "since_ref": "frozen/contracts/112/1",
+      "since": "4dafcfecfbd5fa12c7cc77ed4eea647587903324"
+    },
+    {
+      "path": "contracts/113-bystryj-check-charter.md",
+      "since_ref": "frozen/contracts/113/1",
+      "since": "45c541701e6091c2f4a25d506daef5bb98558989"
+    },
+    {
+      "path": "contracts/114-vesa-lane-ci.md",
+      "since_ref": "frozen/contracts/114/1",
+      "since": "4d07f00035de7ef925a852f4138a69001abb0ef1"
+    },
+    {
+      "path": "contracts/115-standarty-bekenda-do-003.md",
+      "since_ref": "frozen/contracts/115/1",
+      "since": "721c937aa0233c165de4992ccb6ad4ddadbed154"
+    },
+    {
+      "path": "contracts/116-cmp-mob-005-mission.md",
+      "since_ref": "frozen/contracts/116/1",
+      "since": "9f89c3785b4655bd352b5f506dfe048dd80035c5"
+    },
+    {
+      "path": "contracts/117-cmp-mob-vkhod-splash.md",
+      "since_ref": "frozen/contracts/117/1",
+      "since": "593e43b53e18b098ab5652bbdd79939aff8bb88c"
+    },
+    {
+      "path": "contracts/118-erstinformation.md",
+      "since_ref": "frozen/contracts/118/1",
+      "since": "6591e8f90e0503bb7ea23041dfcd0235ac60cc04"
+    },
+    {
+      "path": "contracts/119-import-315-additivnoe-sliyanie.md",
+      "since_ref": "frozen/contracts/119/1",
+      "since": "4f70790391dad624f1c408aa6da3acd55dc62e52"
+    },
+    {
+      "path": "contracts/120-mobility-consumer-spec.md",
+      "since_ref": "frozen/contracts/120/1",
+      "since": "37280b8b2313f3ec31b09b5f79836497812e3425"
+    },
+    {
+      "path": "contracts/121-cmp-bck-003-yadro-bd.md",
+      "since_ref": "frozen/contracts/121/1",
+      "since": "b16db831904dedac73097ce0a60ad7475156f0ee"
+    },
+    {
+      "path": "contracts/122-ci-proekta.md",
+      "since_ref": "frozen/contracts/122/1",
+      "since": "04a429530c4e4077c9425444331aecafc493f771"
+    },
+    {
+      "path": "contracts/123-mob-sverka-maketa.md",
+      "since_ref": "frozen/contracts/123/1",
+      "since": "206c94f1261c7f165181f0f9f1a01d3b16b17809"
+    },
+    {
+      "path": "contracts/124-push-produkta.md",
+      "since_ref": "frozen/contracts/124/1",
+      "since": "73afa71f519d296cf7c3500c47925ae6f818e7b8"
+    },
+    {
+      "path": "contracts/127-back-http-chislo.md",
+      "since_ref": "frozen/contracts/127/1",
+      "since": "84839bdaaa07d6d5f605432fce0bb0a0b1ae9ff0"
+    },
+    {
+      "path": "contracts/128-wait-guard.md",
+      "since_ref": "frozen/contracts/128/1",
+      "since": "461f60192c41dc3968238d571562a493d92e2f0a"
+    },
+    {
+      "path": "contracts/130-teg-posle-teksta.md",
+      "since_ref": "frozen/contracts/130/1",
+      "since": "d21816fc33bd76c8a90b37e681d0045547544ca4"
+    },
+    {
+      "path": "contracts/131-poezd-bez-dogonyalok.md",
+      "since_ref": "frozen/contracts/131/1",
+      "since": "d21816fc33bd76c8a90b37e681d0045547544ca4"
+    },
+    {
+      "path": "contracts/132-ekran-shablon.md",
+      "since_ref": "frozen/contracts/132/1",
+      "since": "80872afca91a7bf485c376e7c14910daf86dc41f"
+    },
+    {
+      "path": "contracts/133-dovodka-ui.md",
+      "since_ref": "frozen/contracts/133/1",
+      "since": "80872afca91a7bf485c376e7c14910daf86dc41f"
+    },
+    {
+      "path": "contracts/135-first-run-ekran.md",
+      "since_ref": "frozen/contracts/135/1",
+      "since": "ca277b3ac80c052bdb6b984953fa3ba23c64bab5"
+    },
+    {
+      "path": "contracts/136-dovodka-sessij-proektov.md",
+      "since_ref": "frozen/contracts/136/1",
+      "since": "8a52257f7f4dfadb9e5ed45d1548e3e5e8f36ffb"
+    },
+    {
+      "path": "contracts/138-start-ekran.md",
+      "since_ref": "frozen/contracts/138/1",
+      "since": "da7029ead57b660316ae8c3020d9a759e06ec3e1"
+    },
+    {
+      "path": "contracts/139-e2e-avtoperezapusk.md",
+      "since_ref": "frozen/contracts/139/1",
+      "since": "da7029ead57b660316ae8c3020d9a759e06ec3e1"
+    },
+    {
+      "path": "contracts/140-odin-agent-na-predmet.md",
+      "since_ref": "frozen/contracts/140/1",
+      "since": "1bf527f1e10b99266f0af27e74708ddd1b97d218"
+    },
+    {
+      "path": "contracts/141-obryv-adb-diagnostika.md",
+      "since_ref": "frozen/contracts/141/1",
+      "since": "df66a1fd647a0366ba293fe79f5f91aaabffe58d"
+    },
+    {
+      "path": "contracts/142-skaner-sekretov.md",
+      "since_ref": "frozen/contracts/142/1",
+      "since": "8a476ab511e82a4d1771fdc2d77eaa6f6a242970"
+    },
+    {
+      "path": "contracts/143-mob-ci-razdelenie.md",
+      "since_ref": "frozen/contracts/143/1",
+      "since": "3d27e964d980aa6c6a4ae818f4dbd51a11e0041d"
+    },
+    {
+      "path": "contracts/145-faden-dvizok.md",
+      "since_ref": "frozen/contracts/145/1",
+      "since": "9cf7cdfc110195380464a54371e4e75dec9cabd5"
+    },
+    {
+      "path": "contracts/146-shablon-dvizhenie.md",
+      "since_ref": "frozen/contracts/146/1",
+      "since": "fbc23ab7e8aed5021c0ff2d633f5b2222dc4c17a"
+    },
+    {
+      "path": "contracts/147-gespraech-vhod-menu.md",
+      "since_ref": "frozen/contracts/147/1",
+      "since": "f194e7ba798200c3d442ed0a5b45b25648dc9f88"
+    },
+    {
+      "path": "contracts/148-vkladki-tabov.md",
+      "since_ref": "frozen/contracts/148/1",
+      "since": "3f6fac17fd786b310fcdeffbe7864f9c8ce540af"
+    },
+    {
+      "path": "contracts/149-gespraech-tekst-chat.md",
+      "since_ref": "frozen/contracts/149/1",
+      "since": "d01c9414ef792ea1382750c825759ab51a418ff4"
+    },
+    {
+      "path": "contracts/151-gespraech-otdacha.md",
+      "since_ref": "frozen/contracts/151/1",
+      "since": "7f3629b5f3fbdc9176dcfd969e4dfdddf9e46d7e"
+    },
+    {
+      "path": "contracts/153-nul-v-puti-istochnika.md",
+      "since_ref": "frozen/contracts/153/1",
+      "since": "bda15e0ee2c2adcb3e26645d56860c1f13f8954e"
+    },
+    {
+      "path": "contracts/154-schet-vyzovov-kritika.md",
+      "since_ref": "frozen/contracts/154/1",
+      "since": "874e13d15031365e84082f8421c0fba0452293d2"
+    },
+    {
+      "path": "contracts/157-spawn-guard-proektnye-sessii.md",
+      "since_ref": "frozen/contracts/157/1",
+      "since": "bb344b215f735411b41c350fd2f7f5dbdb15d15d"
+    },
+    {
+      "path": "contracts/158-ekrannyj-nabor.md",
+      "since_ref": "frozen/contracts/158/1",
+      "since": "9c6ebde774e8c0ac8c934dfbcc077741ea4c5baf"
+    },
+    {
+      "path": "contracts/159-pustoj-produkt-krasnyj.md",
+      "since_ref": "frozen/contracts/159/1",
+      "since": "ff320331c2ec964517928bdf456257a82c3c350e"
+    },
+    {
+      "path": "contracts/161-revizija-mekhanizmov-proektnaja-raskladka.md",
+      "since_ref": "frozen/contracts/161/1",
+      "since": "6d6f4fcdc482d31baaf2c294ebef8b9523ccc8f0"
+    },
+    {
+      "path": "contracts/162-standart-koda-mob.md",
+      "since_ref": "frozen/contracts/162/1",
+      "since": "430c44469dcd036c54dd99e1c0aa768a89629c7e"
+    },
+    {
+      "path": "contracts/163-revizija-ci-mob.md",
+      "since_ref": "frozen/contracts/163/1",
+      "since": "81e8ff6333a4bca1767d0fe4057d0307d360d5bf"
+    },
+    {
+      "path": "contracts/166-snyatie-ogranichitelya-modelej.md",
+      "since_ref": "frozen/contracts/166/1",
+      "since": "d2b691655e410443445d996427494a6ed34f99f1"
+    },
+    {
+      "path": "contracts/167-podtyagivanie-main-i-nezachet-oborvannogo-sudi.md",
+      "since_ref": "frozen/contracts/167/1",
+      "since": "31b25740cb3216c908e41b1c9e4eb2ada3a0d07d"
+    },
+    {
+      "path": "contracts/168-izveshchenie-proektov-o-mekhanizmakh.md",
+      "since_ref": "frozen/contracts/168/1",
+      "since": "0c8abd952d27931e61cc4fcd2d22407b74df7f99"
+    },
+    {
+      "path": "contracts/169-model-trace-put-i-project-brief.md",
+      "since_ref": "frozen/contracts/169/1",
+      "since": "5d48155f2623b6f6cdc7b112fe42510c54f96b71"
+    },
+    {
+      "path": "contracts/170-arch-component-brief-vhod-zadanija.md",
+      "since_ref": "frozen/contracts/170/1",
+      "since": "272e756d84ed6fe71b44d6f62682c2de5d4ea761"
+    },
+    {
+      "path": "contracts/171-odin-klass-povtor-klassa-nahodki.md",
+      "since_ref": "frozen/contracts/171/1",
+      "since": "772d0285478f47e14d2f4d02dc22e61bfdadb7f3"
+    },
+    {
+      "path": "contracts/172-predverie-sudejskoj-provodki.md",
+      "since_ref": "frozen/contracts/172/1",
+      "since": "24cc7ea9cafc20ecc0635bf8ac82dcd9b6d1ea2a"
+    },
+    {
+      "path": "contracts/173-normalizaciya-imyon-modelej-sudi.md",
+      "since_ref": "frozen/contracts/173/1",
+      "since": "06dd41c94bd423d79ea0c1c4339c446f092baf4b"
+    },
+    {
+      "path": "contracts/174-models-actual-session.md",
+      "since_ref": "frozen/contracts/174/1",
+      "since": "8ce8808a5f16ac1e0b47b87c04d72bfb58e0c898"
+    },
+    {
+      "path": "contracts/175-tablo-bez-demo.md",
+      "since_ref": "frozen/contracts/175/1",
+      "since": "81541e0ea6465340c50e84f9e44d9b8259e0be02"
+    },
+    {
+      "path": "contracts/177-zones-proektnyj-reestr.md",
+      "since_ref": "frozen/contracts/177/1",
+      "since": "3260ccdd6d45fd9270a3e51821268fa37468c8ab"
+    },
+    {
+      "path": "contracts/178-sigpipe-check-consumers.md",
+      "since_ref": "frozen/contracts/178/1",
+      "since": "715dd615ee768d28ab695095da22ab6318c31ba5"
+    },
+    {
+      "path": "contracts/180-verdict-sessii-profil.md",
+      "since_ref": "frozen/contracts/180/1",
+      "since": "ac7bedcfd8bfe66c7cd670ffab53b8c7fb7df2e5"
+    },
+    {
+      "path": "contracts/181-remont-dverej-sdachi-done.md",
+      "since_ref": "frozen/contracts/181/1",
+      "since": "ba92e6ed0ee63f2a7483bdb6c74168305a31fbd7"
+    },
+    {
+      "path": "contracts/182-plan-posle-perezapuska.md",
+      "since_ref": "frozen/contracts/182/1",
+      "since": "9681a6cbb1a50d7f70b9f83a06a549d7a16c31e8"
+    },
+    {
+      "path": "contracts/184-vneshnyaya-zamena-podkljucheniya-proekta.md",
+      "since_ref": "frozen/contracts/184/1",
+      "since": "c3812a6e1534d2755635a9823cfc4584a6945202"
+    },
+    {
+      "path": "contracts/185-pre-judge-proektnyj-rezhim.md",
+      "since_ref": "frozen/contracts/185/1",
+      "since": "b95f2abf671e7bb5c1a34a1edc83d143f80d366d"
+    },
+    {
+      "path": "contracts/186-hranitel-arhitektury.md",
+      "since_ref": "frozen/contracts/186/1",
+      "since": "da955f36c8c5f74261a7eb2e42b9e3e6d9866dad"
+    },
+    {
+      "path": "contracts/187-arhitektura-v-processe.md",
+      "since_ref": "frozen/contracts/187/1",
+      "since": "52d3a3a15c4abef583aab071f9fac552a81ee04c"
+    },
+    {
+      "path": "contracts/188-roli-po-arhitekture.md",
+      "since_ref": "frozen/contracts/188/1",
+      "since": "f5515c1fcdacd6e38dcb364a693c7bc8cadd56d9"
+    },
+    {
+      "path": "contracts/189-standartnye-validatory-i-kanon.md",
+      "since_ref": "frozen/contracts/189/1",
+      "since": "b8d02f4997956bd75ecf70c9f5af1dc4fabfc278"
+    },
+    {
+      "path": "contracts/190-zamer-svyazki.md",
+      "since_ref": "frozen/contracts/190/1",
+      "since": "b25edae81b4de1936f3c7f90717d7ea0f653f979"
+    },
+    {
+      "path": "contracts/191-forma-do-kritika.md",
+      "since_ref": "frozen/contracts/191/1",
+      "since": "c3f1335a7ea99872b43705a778e67d5a6b736b6e"
+    },
+    {
+      "path": "contracts/192-normy-roley-svyazki.md",
+      "since_ref": "frozen/contracts/192/1",
+      "since": "2209698f861714e562afcbd793d2688de51d1861"
+    },
+    {
+      "path": "contracts/193-svyazka-sdatochnyj-list.md",
+      "since_ref": "frozen/contracts/193/1",
+      "since": "cc9a650fd27a8badfd8f3b7cc47b106ba51868b2"
+    },
+    {
+      "path": "contracts/195-potrebiteli-116-okno-pr-sliyanij.md",
+      "since_ref": "frozen/contracts/195/1",
+      "since": "464e9e4d8514dc50626c531d37b68049b812da51"
+    },
+    {
+      "path": "contracts/196-lokalnye-artefakty-ci-stanciya.md",
+      "since_ref": "frozen/contracts/196/1",
+      "since": "c0ec72e343fdbfdefadb3a8b9614966aaf619999"
+    },
+    {
+      "path": "contracts/197-mob-ci-artefakty-lokalno.md",
+      "since_ref": "frozen/contracts/197/1",
+      "since": "7ab3f135c6b750b8af58c2fefb16bc2b80abc2bd"
+    },
+    {
+      "path": "contracts/198-modeli-tolko-v-reestre.md",
+      "since_ref": "frozen/contracts/198/1",
+      "since": "c2d63cb9f78f48c311d190b3fdcb7af8598c20bb"
+    },
+    {
+      "path": "contracts/199-sol-v-izolyacii.md",
+      "since_ref": "frozen/contracts/199/1",
+      "since": "14e783bad43e19ac1a9ca7fb72e4d1a91ac8b7fb"
+    },
+    {
+      "path": "contracts/200-okno-zamorozki-check-contract-frozen.md",
+      "since_ref": "frozen/contracts/200/1",
+      "since": "97eb6ed852f408136e95c6a7929ae9c28567dfb1"
+    },
+    {
+      "path": "contracts/201-done-dver-soderzhatelnaja-sverka.md",
+      "since_ref": "frozen/contracts/201/1",
+      "since": "9ec69d537a91a8357b291ad7480ef66e762ba799"
+    },
+    {
+      "path": "contracts/203-dver-brifa-arhitektury.md",
+      "since_ref": "frozen/contracts/203/1",
+      "since": "28e47b0e1d97b50ce326614b69923bb3b4563591"
+    },
+    {
+      "path": "contracts/204-karta-vyzova-po-faze.md",
+      "since_ref": "frozen/contracts/204/1",
+      "since": "fd294feda1b08c36d08f90dd3b2d50e3f083d445"
+    },
+    {
+      "path": "contracts/205-provodka-gate-profilja.md",
+      "since_ref": "frozen/contracts/205/1",
+      "since": "1873075ec47cd79a03634ca0aa4af7e78215940b"
+    },
+    {
+      "path": "contracts/206-sreda-sudji.md",
+      "since_ref": "frozen/contracts/206/1",
+      "since": "6e82cf0560b5f2a61da356903edb407be90b1259"
+    },
+    {
+      "path": "contracts/207-check-zones-incr-odin-sud-okna.md",
+      "since_ref": "frozen/contracts/207/1",
+      "since": "f3693b9d9e59ad1bbabb17ae1b36bd85d26446d7"
+    },
+    {
+      "path": "contracts/208-zamok-object-predok.md",
+      "since_ref": "frozen/contracts/208/1",
+      "since": "03ffef9eacf1ce17482cd1448d18e410e02eb02b"
+    },
+    {
+      "path": "contracts/209-zasev-trassy-proekta.md",
+      "since_ref": "frozen/contracts/209/1",
+      "since": "71cf86c6fb6ae5420e04296b355b651ae3a266fb"
+    },
+    {
+      "path": "contracts/210-charter-tekst-do-tega.md",
+      "since_ref": "frozen/contracts/210/1",
+      "since": "95aeaf386ec9b28022139d4f2ca893526cac4a25"
+    },
+    {
+      "path": "contracts/211-d52-bootstrap-sudej.md",
+      "since_ref": "frozen/contracts/211/1",
+      "since": "22ecc955c7aecca3fcd26700c6bc3299dcb881c3"
+    },
+    {
+      "path": "contracts/212-replace-posle-lenda.md",
+      "since_ref": "frozen/contracts/212/1",
+      "since": "0868aacc6dba067025f8481083c0f76c80ad4772"
+    },
+    {
+      "path": "contracts/215-otkaz-po-soderzhaniyu-zapasnaya.md",
+      "since_ref": "frozen/contracts/215/1",
+      "since": "1a3e7b9d2f2cb1d182fd877a150f3cf85e9e6ae4"
+    },
+    {
+      "path": "contracts/217-incr-pustoe-okno.md",
+      "since_ref": "frozen/contracts/217/1",
+      "since": "bc5cdc5e4c96bdbbc5d8eaec62073d9aff312cbc"
+    },
+    {
+      "path": "contracts/218-okno-frozen-v-pr.md",
+      "since_ref": "frozen/contracts/218/1",
+      "since": "b3333704e7c704176b56ba2fb19f082796b1d763"
+    },
+    {
+      "path": "contracts/219-uchetnye-puti-ci-klass.md",
+      "since_ref": "frozen/contracts/219/1",
+      "since": "37c1b897ef229cac61f1cf50697ae923a860f78b"
+    },
+    {
+      "path": "contracts/221-mint-line-proekt.md",
+      "since_ref": "frozen/contracts/221/1",
+      "since": "67288e882139c2bf261ea593d903578d664f7792"
+    },
+    {
+      "path": "contracts/222-sudja-ljubaja-model.md",
+      "since_ref": "frozen/contracts/222/1",
+      "since": "244370cb4fd21c849bbf0396561b83cb931e73c4"
+    },
+    {
+      "path": "contracts/223-arch-ci-review.md",
+      "since_ref": "frozen/contracts/223/1",
+      "since": "59719f4043d2eb6a11d9151bb65b98251669acc4"
+    },
+    {
+      "path": "contracts/224-svezhest-verdikta-done.md",
+      "since_ref": "frozen/contracts/224/1",
+      "since": "69b88241882320d67c007830dfdc343cf5739d14"
+    },
+    {
+      "path": "contracts/226-arch-door-profile-key.md",
+      "since_ref": "frozen/contracts/226/1",
+      "since": "9e07a4e32c51c6eb19f9aad3b9393ad9786c2a9a"
+    },
+    {
+      "path": "contracts/227-sh5f-zashivki-otchet.md",
+      "since_ref": "frozen/contracts/227/1",
+      "since": "d60966ce67bdfffc0f213c47ae5c55405099b538"
+    },
+    {
+      "path": "contracts/228-sh3-owner-overrides.md",
+      "since_ref": "frozen/contracts/228/1",
+      "since": "9ae40eba395357e6849cbc4cc6378f6479035988"
+    },
+    {
+      "path": "contracts/229-g1-g9-judges-policy.md",
+      "since_ref": "frozen/contracts/229/1",
+      "since": "f4f3fdcc70c3bc3d6f77e01b3d2ac36bb5eb5e2b"
+    },
+    {
+      "path": "contracts/231-sovmestimost-doski-224.md",
+      "since_ref": "frozen/contracts/231/1",
+      "since": "6081ed201c732a15bbe61f5a59f6c36aa8c23e28"
+    },
+    {
+      "path": "contracts/232-gramm-karta-krome.md",
+      "since_ref": "frozen/contracts/232/1",
+      "since": "27bdfae85bbac91feb8beebd8e1ab967a3c28c02"
+    },
+    {
+      "path": "contracts/233-zamok-verdikt-impl-v.md",
+      "since_ref": "frozen/contracts/233/1",
+      "since": "970ad18afeea4825d7abc20309f6634fda2b8e7b"
+    },
+    {
+      "path": "contracts/234-vynos-zashityh-znachenij.md",
+      "since_ref": "frozen/contracts/234/1",
+      "since": "e770ea845bf4ca990b46b2d039d16c9fd6a00ffe"
+    },
+    {
+      "path": "contracts/235-zakryt-spawn.md",
+      "since_ref": "frozen/contracts/235/1",
+      "since": "0f16fc5ef0c4b5d464cc25079916b8c11975a5a1"
+    },
+    {
+      "path": "contracts/236-okna-istorii.md",
+      "since_ref": "frozen/contracts/236/1",
+      "since": "db33fc6393b1fc4d46f14b156f8418dd562188a6"
+    },
+    {
+      "path": "contracts/237-krasnyj-main.md",
+      "since_ref": "frozen/contracts/237/1",
+      "since": "273e418bf94db5cb02c653696316b0fa224e9c4d"
+    },
+    {
+      "path": "contracts/238-land-generated.md",
+      "since_ref": "frozen/contracts/238/1",
+      "since": "3c3ac240eab294896d12ffa9c64293983ca45807"
+    },
+    {
+      "path": "contracts/239-kesh-karty-sudit.md",
+      "since_ref": "frozen/contracts/239/1",
+      "since": "de3359ba620caab751c9cf0c7e917d086b642e64"
+    },
+    {
+      "path": "contracts/241-sh7-b-check-zones-istorija.md",
+      "since_ref": "frozen/contracts/241/1",
+      "since": "0dcbf9d5f7d47bb3f897732d98d640fa1c50e0c9"
+    },
+    {
+      "path": "contracts/242-sh7-a-check-staged-vetka.md",
+      "since_ref": "frozen/contracts/242/1",
+      "since": "c34eb94d4ac2a8173f3a2365c6b466a2ec00066f"
+    },
+    {
+      "path": "contracts/243-sh5a-ci-required-checks.md",
+      "since_ref": "frozen/contracts/243/1",
+      "since": "c791773bc0d4dcaf33d9b11e142b45ce5c62a4bb"
+    },
+    {
+      "path": "contracts/244-shm1-model-ne-zapiraet-start.md",
+      "since_ref": "frozen/contracts/244/1",
+      "since": "c2de7ddc4bc5405fd6cebfbb1c40ee10fb70fd50"
+    },
+    {
+      "path": "contracts/245-odin-klass-dyry-sessii.md",
+      "since_ref": "frozen/contracts/245/1",
+      "since": "e9577715afca6a364a4876ad37339041dce274c4"
+    },
+    {
+      "path": "contracts/246-bjudzhet-krugov-ne-ostanavlivaet-pochinku.md",
+      "since_ref": "frozen/contracts/246/1",
+      "since": "fcd1e192d981be1642ae8894c0850cc29cbf17ff"
+    },
+    {
+      "path": "contracts/247-done-nechislovye-metki-vyzova.md",
+      "since_ref": "frozen/contracts/247/1",
+      "since": "bf42466feffd0764f59ce4e99e56ff4448fef684"
+    },
+    {
+      "path": "contracts/248-done-perenos-obekta-sudej.md",
+      "since_ref": "frozen/contracts/248/1",
+      "since": "fcd1e192d981be1642ae8894c0850cc29cbf17ff"
+    },
+    {
+      "path": "contracts/249-karta-nedekodiruemyj-blob.md",
+      "since_ref": "frozen/contracts/249/1",
+      "since": "3945e312cb311bbb4064ad492aa8ea5e8c8ab9b9"
+    },
+    {
+      "path": "contracts/250-perepis-ustojchivost.md",
+      "since_ref": "frozen/contracts/250/1",
+      "since": "3945e312cb311bbb4064ad492aa8ea5e8c8ab9b9"
+    },
+    {
+      "path": "contracts/251-karta-preduprezhdenija-proboshenie.md",
+      "since_ref": "frozen/contracts/251/1",
+      "since": "55239cea8300f49985a4baf22e1aeb0009ff89c3"
+    },
+    {
+      "path": "contracts/252-architecture-actors.md",
+      "since_ref": "frozen/contracts/252/1",
+      "since": "f7656c2508585716926bc74643da46354d4f0faa"
+    },
+    {
+      "path": "contracts/254-stend-avto.md",
+      "since_ref": "frozen/contracts/254/1",
+      "since": "bf42466feffd0764f59ce4e99e56ff4448fef684"
+    },
+    {
+      "path": "contracts/255-done-chislovaja-metka-protivorechit-imeni.md",
+      "since_ref": "frozen/contracts/255/1",
+      "since": "654043bef0b769a31ef80a50741e83f7b1c0e5d6"
+    },
+    {
+      "path": "contracts/256-door-187a-approval-trust.md",
+      "since_ref": "frozen/contracts/256/1",
+      "since": "cd681ed6f55328ba573a8e61d8413c2235b458c7"
+    },
+    {
+      "path": "contracts/257-stend-agent.md",
+      "since_ref": "frozen/contracts/257/1",
+      "since": "b9c0eff7ed070809bc448f556a85444147747fb3"
+    },
+    {
+      "path": "contracts/258-fast-track.md",
+      "since_ref": "frozen/contracts/258/1",
+      "since": "651d737077f3d3998419eca06fb36b0f1837fbb3"
+    },
+    {
+      "path": "contracts/259-fast-done-reviewer-verdikt.md",
+      "since_ref": "frozen/contracts/259/1",
+      "since": "1d7ec81a9c8d29c80d136ed71e40ec672b755261"
+    },
+    {
+      "path": "contracts/260-dver-arhitektury-l2-vneshnij-objekt.md",
+      "since_ref": "frozen/contracts/260/1",
+      "since": "a71adccdb020238569ebcdaa174921decfd703d3"
+    },
+    {
+      "path": "contracts/261-stend-prodlenie-dopuskov.md",
+      "since_ref": "frozen/contracts/261/1",
+      "since": "8f6e03fc1900c3d758285647f3c0231c58df393f"
+    },
+    {
+      "path": "contracts/262-dver-perezapuska-proektov.md",
+      "since_ref": "frozen/contracts/262/1",
+      "since": "ce591a9a4eb15ebe4eb1e9d6d81d3a54aefa0851"
+    },
+    {
+      "path": "contracts/263-dver-181-m1-pereimenovannyj-fail.md",
+      "since_ref": "frozen/contracts/263/1",
+      "since": "584267a3b659b45d7535fa43b9ac0ff3293abc05"
+    },
+    {
+      "path": "contracts/264-fast-done-sync-main-posle-accept.md",
+      "since_ref": "frozen/contracts/264/1",
+      "since": "884db9061ea15ec0ef5a1b4ec67b9dca274030d2"
+    },
+    {
+      "path": "contracts/265-arh-model-registry-root.md",
+      "since_ref": "frozen/contracts/265/1",
+      "since": "1a9310a93d496730178e2a84dfd2bb2493e84aba"
+    },
+    {
+      "path": "contracts/991-complior-repeticiya-p107-p111.md",
+      "since_ref": "frozen/contracts/991/1",
+      "since": "28e3a711e86f6642cc13b0ac5845e88a54bef6e3"
+    },
+    {
+      "path": "contracts/992-oshibka-eto-otkaz.md",
+      "since_ref": "frozen/contracts/992/1",
+      "since": "1f0672c340a38dce596c02f57349afbb80affbc5"
+    },
+    {
+      "path": "contracts/993-cmp-bck-121-validator-5-8-3.md",
+      "since_ref": "frozen/contracts/993/1",
+      "since": "950dd973efb443ba56a329909cecc0671abff3ac"
+    },
+    {
+      "path": "contracts/994-provodka-vneshnij-ci-guard.md",
+      "since_ref": "frozen/contracts/994/1",
+      "since": "1fe7d8f1fe449aa340a89a196322bc6ac9028b59"
+    },
+    {
+      "path": "contracts/995-cmp-mob-001-android-pilot.md",
+      "since_ref": "frozen/contracts/995/1",
+      "since": "511f9453f4f7b4571f4d231cb0743f9c20e15887"
+    },
+    {
+      "path": "contracts/996-rezhim-proekta-polnyj-cikl.md",
+      "since_ref": "frozen/contracts/996/1",
+      "since": "3719ad5de5df4b2d57a90a301634fed710f08bfb"
+    },
+    {
+      "path": "contracts/997-orch-loop-metka-perezapuska.md",
+      "since_ref": "frozen/contracts/997/1",
+      "since": "d67c32a458956539d8672234f9394721384de04c"
+    },
+    {
+      "path": "contracts/998-pravila-modelei.md",
+      "since_ref": "frozen/contracts/998/1",
+      "since": "c609c2ef5bc46497973402d49b0fbe0f959c802a"
+    },
+    {
+      "path": "contracts/999-cmp-mob-002-navigatsiya.md",
+      "since_ref": "frozen/contracts/999/1",
+      "since": "c9f680b4d9fd2e7eec24524c172343a70d2d8aae"
+    },
+    {
+      "path": "plans/007-reglament-vorkflou.md",
+      "since_ref": "frozen/plans/007/1",
+      "since": "9a821fb31b9205a5d58a78006dabbbad0e440576"
+    }
+  ]
+}

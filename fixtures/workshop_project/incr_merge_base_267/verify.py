@@ -28,11 +28,13 @@ def main():
         commands = [('model', B + ['--model'], 0), ('stabs', B + ['--stabs'], 0),
                     ('catalog', B + ['--catalog'], 0), ('syntax', B + ['--sintaksis'], 0),
                     ('production-before', B + ['--repo', '.'], 1),
-                    ('context', ['bash', str(HERE / 'check_context.sh')], 0)]
+                    ('context', ['bash', str(HERE / 'check_context.sh')], 0),
+                    ('design', B + ['--design'], 0)]
     elif a.stage == 'forms':
         commands = [(name, ['bash', 'scripts/' + name + '.sh', *argv], 0) for name, argv in (
             ('check_spec_ready', ['.', CARD]), ('check_provodka', ['--grammar', '.', CARD]),
-            ('check_threat_model', ['.', CARD]), ('check_precision_gate', ['.', CARD]))]
+            ('check_threat_model', ['.', CARD]), ('check_precision_gate', ['.', CARD]),
+            ('check_ceilings', []))]
     else:
         commands = [('forward', ['bash', str(HERE / 'check_context.sh'), '--future-refs'], 0),
                     ('sdacha', ['bash', 'scripts/check_sdacha.sh', '.', CARD, '--run'], 0)]

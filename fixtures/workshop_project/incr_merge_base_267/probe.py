@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
+import signal
 
 import cases
 import reference
@@ -61,12 +63,27 @@ def build(tools, scratch, name, corpus):
     fields = dict(line.split('=', 1) for line in p['stdout'].splitlines() if '=' in line)
     world = Path(fields['ROOT'])
     cache = Path(fields.get('CACHE', str(world / 'cache.sha')))
+    if name.startswith('foreign-legal-'):
+        # Reuse the EXISTING authorized AGENTS edit; never manufacture owner words.
+        git(world, 'checkout', '-q', '-B', 'main', 'HEAD^1')
+    if name == 'foreign-clean-renamed':
+        git(world, 'mv', 'plans/001-p.md', 'plans/046-другой.md')
+        git(world, 'commit', '-q', '-m', 'equivalent fresh document name')
+        git(world, 'tag', 'frozen/plans/046/1')
+    if name == 'ahead-violation':
+        base = git(world, 'merge-base', cache.read_text().strip(), 'HEAD')
+        git(world, 'checkout', '-q', '-B', 'main', base)
+    if name == 'ahead-clean':
+        git(world, 'checkout', '-q', '-b', 'cached-ahead')
+        cached = commit(world, 'cached-ahead.txt', 'cache ahead of checkout')
+        git(world, 'checkout', '-q', 'main')
+        cache.write_text(cached + '\n')
     if name.startswith('foreign-') or name.startswith('library-'):
         base = git(world, 'rev-parse', 'HEAD')
         git(world, 'checkout', '-q', '-b', 'cached-line')
         cached = commit(world, 'cached-line.txt', name)
         git(world, 'checkout', '-q', 'main')
-        path = 'plans/001-p.md' if name == 'foreign-after-base' else 'main-line.txt'
+        path = 'plans/001-p.md' if name in ('foreign-after-base', 'foreign-legal-after-base') else 'main-line.txt'
         commit(world, path, 'after merge-base ' + name)
         cache.write_text(cached + '\n')
         if git(world, 'merge-base', cached, 'HEAD') != base:
@@ -115,6 +132,14 @@ def charter(tools, oracle, scratch, name):
         cached = before.decode().strip()
         base = git(world, 'merge-base', cached, head)
         count = int(git(world, 'rev-list', '--count', base + '..' + head))
+    # Freeze all expected ranges/counters BEFORE the subject. Historical matches
+    # retain only THEIR document's full range, never the entire check.
+    ranges = {}
+    if base is not None:
+        plan = ('plans/046-другой.md', 'frozen/plans/046/1') if name == 'foreign-clean-renamed' else ('plans/001-p.md', 'frozen/plans/001/1')
+        for path, since in (('AGENTS.md', 'ustav/1'), ('ROADMAP.md', 'ustav/1'), plan):
+            effective = since if path in cases.FULL_DOCUMENTS.get(name, ()) else base
+            ranges[path] = (effective, int(git(world, 'rev-list', '--count', effective + '..' + head)))
     actual = run(['bash', tools / 'scripts/check_charter.sh', '--incr', cache, world], world)
     reasons = []
     if mode == 'corrupt':
@@ -128,15 +153,44 @@ def charter(tools, oracle, scratch, name):
         pattern = rf'^incr: check_charter судит {base[:8]}\.\.{head[:8]} \({count} коммит(?:ов|а)?\)$'
         if not any(re.fullmatch(pattern, line) for line in actual['stderr'].splitlines()):
             reasons.append('WINDOW')
-        if name == 'ancestor-advanced' and not any(line.startswith('  ok   AGENTS.md — уставной с ' + base + ',') for line in actual['stderr'].splitlines()):
+        if any(line.startswith('incr: check_charter полный прогон (') for line in actual['stderr'].splitlines()):
             reasons.append('WINDOW')
+        # A marker alone is not evidence. Compare actual ok range AND raw count
+        # for every green document against literals held before subject invocation.
+        for path, (effective, scanned) in ranges.items():
+            if any(path + ' в ' in line for line in fails(expected)):
+                continue
+            wanted = f'  ok   {path} — уставной с {effective}, коммитов в диапазоне {scanned}, изменений без разрешения нет'
+            if wanted not in actual['stderr'].splitlines():
+                reasons.append('WINDOW')
     after = cache.read_bytes() if cache.exists() else None
     expected_cache = (head + '\n').encode() if rc == 0 else before
     if after != expected_cache:
         reasons.append('CACHE')
-    return reasons, {'subject': actual, 'oracle': expected, 'base': base, 'head': head,
+    return sorted(set(reasons)), {'subject': actual, 'oracle': expected, 'base': base, 'head': head,
+                     'expected_ranges': ranges,
                      'cache_before': None if before is None else before.decode(),
                      'cache_after': None if after is None else after.decode()}
+
+
+def kill_session(session):
+    # timeout can create another process group inside our private session.
+    # Snapshot all such groups BEFORE killing their parents, without touching
+    # any process in the observer's own session.
+    groups = {session}
+    for path in Path('/proc').iterdir():
+        if path.name.isdecimal():
+            try:
+                pid = int(path.name)
+                if os.getsid(pid) == session:
+                    groups.add(os.getpgid(pid))
+            except ProcessLookupError:
+                pass
+    for group in groups:
+        try:
+            os.killpg(group, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
 
 
 def lane(tools, scratch, name):
@@ -146,15 +200,36 @@ def lane(tools, scratch, name):
     key = 'check:nonce-family-selftest' if name == 'timeout-selftest' else 'check:nonce'
     (world / 'registry/ci-steps.tsv').write_text(
         kind + '\t' + key + '\t0\t' + command + '\nstep\tlater\t0\ttouch later\n')
-    actual = run(['bash', tools / 'scripts/run_ci_lane.sh', key, 'later'], world)
+    env = environment()
+    env['CI_LEGKIJ_TIMEOUT_SECONDS'] = cases.LIMITS.get(name, '1')
+    started = time.monotonic()
+    # A private session keeps even a mutant without kill-after bounded;
+    # cleanup is the observer's deadline, never a subject success.
+    p = subprocess.Popen(['bash', str(tools / 'scripts/run_ci_lane.sh'), key, 'later'],
+                         cwd=world, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        stdout, stderr = p.communicate(timeout=6)
+        actual = {'rc': p.returncode, 'stdout': stdout, 'stderr': stderr}
+    except subprocess.TimeoutExpired:
+        kill_session(p.pid)
+        stdout, stderr = p.communicate()
+        actual = {'rc': None, 'stdout': stdout, 'stderr': stderr + '\nPROBE_DEADLINE'}
+    finally:
+        kill_session(p.pid)
+    actual['seconds'] = time.monotonic() - started
     reasons = []
     if rc == 124:
-        if actual['rc'] != 124 or not re.search(r'^lane: LEGKIJ_TIMEOUT ' + re.escape(key) + r' \(1s\)$', actual['stderr'], re.M) or (world / 'later').exists():
+        if actual['rc'] != 124 or not re.search(r'^lane: LEGKIJ_TIMEOUT ' + re.escape(key) + r' \(1s\)$', actual['stderr'], re.M) or (world / 'later').exists() or actual['seconds'] >= 6:
             reasons.append('TIMEOUT')
+    elif name.startswith('timeout-config-') and rc == 1:
+        wanted = 'lane: LEGKIJ_TIMEOUT_CONFIG ' + key
+        if actual['rc'] != 1 or wanted not in actual['stderr'].splitlines() or (world / 'started').exists() or (world / 'later').exists():
+            reasons.append('CONFIG')
     else:
         if actual['rc'] != rc or (world / 'later').exists() != (rc == 0):
             reasons.append('LANE')
-        if rc == 7 and 'lane: отказ ключа ' + key + ' (rc=7)' not in actual['stderr'].splitlines():
+        if rc in (7, 137) and 'lane: отказ ключа ' + key + f' (rc={rc})' not in actual['stderr'].splitlines():
             reasons.append('LANE')
         if rc == 0 and 'executed' not in actual['stdout']:
             reasons.append('LANE')
@@ -169,7 +244,8 @@ def library(tools, scratch, name):
     check = name[len('library-'):]
     script = 'INCR_NAME="$1"; source "$2"; incr_parse --incr "$3"; printf "%s\\n%s\\n%s\\n%s\\n" "$INCR_MODE" "$INCR_BASE" "$INCR_HEAD" "$INCR_N"'
     actual = run(['bash', '-c', script, 'probe', check, tools / 'scripts/lib_incr.sh', cache], world)
-    expected = 'incr\n' + base + '\n' + head + '\n1\n'
+    expected = ('incr\n' + base + '\n' + head + '\n1\n' if check == 'check_charter'
+                else 'full\n\n' + head + '\n0\n')
     return ([] if actual['rc'] == 0 and actual['stdout'] == expected else ['WINDOW']), actual
 
 
@@ -182,6 +258,63 @@ def cache_start(tools, scratch):
     if not changed:
         raise RuntimeError('RACE_DID_NOT_HAPPEN')
     return ([] if actual['rc'] == 0 and cache.read_bytes() == before else ['CACHE']), actual
+
+
+def consumer(tools, oracle, scratch, name):
+    check, violation = cases.CONSUMERS[name]
+    world = scratch / 'consumer'
+    world.mkdir()
+    (world / 'contracts').mkdir()
+    (world / 'plans').mkdir()
+    (world / 'tmp').mkdir()
+    git(world, 'init', '-q', '-b', 'main')
+    if check == 'check_zones':
+        commit(world, 'contracts/090-demo.md',
+               '# contract\n\nЗОНА fixture267: contracts/090-demo.md main-line.txt cached-line.txt\n')
+        git(world, 'tag', 'frozen/contracts/090/1')
+        if violation:
+            commit(world, 'outside.txt', 'outside the declared zone')
+    elif check == 'check_ids':
+        commit(world, 'contracts/082-ok.md', 'allocated')
+        git(world, 'tag', 'id/CONTRACT/082')
+        if violation:
+            commit(world, 'contracts/090-bad.md', 'unallocated')
+    else:
+        commit(world, 'plans/001-x.md', 'protected artifact')
+        if violation:
+            git(world, 'rm', '-q', 'plans/001-x.md')
+            git(world, 'commit', '-q', '-m', 'artifact disappeared before B')
+    base = git(world, 'rev-parse', 'HEAD')
+    git(world, 'checkout', '-q', '-b', 'cached-line')
+    cached = commit(world, 'cached-line.txt', 'main cache')
+    git(world, 'checkout', '-q', 'main')
+    commit(world, 'main-line.txt', 'local branch')
+    cache = world / 'cache.sha'
+    cache.write_text(cached + '\n')
+    before = cache.read_bytes()
+    head = git(world, 'rev-parse', 'HEAD')
+    expected = run(['bash', oracle / ('scripts/' + check + '.sh'), world], world)
+    if expected['rc'] != int(violation) or bool(fails(expected)) != violation:
+        raise RuntimeError('CONSUMER_ORACLE_CONTROL ' + name + ' ' + json.dumps(expected, ensure_ascii=False))
+    actual = run(['bash', tools / ('scripts/' + check + '.sh'), '--incr', cache, world], world)
+    reasons = []
+    if actual['rc'] != expected['rc'] or fails(actual) != fails(expected):
+        reasons.append('VERDICT')
+    if not any(line.startswith('incr: ' + check + ' полный прогон (') for line in actual['stderr'].splitlines()):
+        reasons.append('WINDOW')
+    if cache.read_bytes() != (before if violation else (head + '\n').encode()):
+        reasons.append('CACHE')
+    return reasons, {'subject': actual, 'oracle': expected, 'base': base}
+
+
+def pr_cache(tools, scratch):
+    world, cache = build(tools, scratch, 'pr-cache', 'd0_chistoe')
+    cache.write_text('broken cache that PR must ignore\n')
+    before = cache.read_bytes()
+    script = 'INCR_NAME=check_charter; PR_ACTIVE=1; source "$1"; incr_parse --incr "$2"; incr_finish 0; printf "%s:%s:%s\\n" "$INCR_MODE" "$INCR_BASE" "$INCR_CACHE"'
+    actual = run(['bash', '-c', script, 'probe', tools / 'scripts/lib_incr.sh', cache], world)
+    ok = actual['rc'] == 0 and actual['stdout'] == 'full::\n' and not actual['stderr'] and cache.read_bytes() == before
+    return ([] if ok else ['PR_CACHE']), actual
 
 
 def suite(archive, files, names, scratch):
@@ -205,6 +338,10 @@ def suite(archive, files, names, scratch):
                 reasons, detail = lane(tools, case_scratch, name)
             elif name in cases.LIBRARY:
                 reasons, detail = library(tools, case_scratch, name)
+            elif name in cases.CONSUMERS:
+                reasons, detail = consumer(tools, oracle, case_scratch, name)
+            elif name == 'pr-cache-independent':
+                reasons, detail = pr_cache(tools, case_scratch)
             else:
                 reasons, detail = cache_start(tools, case_scratch)
             rows[name] = reasons
@@ -216,11 +353,14 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--repo', type=Path)
-    for flag in ('model', 'stabs', 'catalog', 'sintaksis'):
+    for flag in ('model', 'stabs', 'catalog', 'sintaksis', 'design'):
         mode.add_argument('--' + flag, action='store_true')
     parser.add_argument('--case', choices=cases.CELLS)
     parser.add_argument('--before-implementation', action='store_true')
     args = parser.parse_args()
+    if args.design:
+        import design
+        return design.main()
     if not cases.CELLS or len(set(cases.CELLS)) != len(cases.CELLS):
         raise RuntimeError('EMPTY_OR_DUPLICATE_CATALOG')
     if args.catalog:
