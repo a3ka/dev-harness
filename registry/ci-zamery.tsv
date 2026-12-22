@@ -5,6 +5,7 @@ check:fast-track-258-family-selftest	100	150	0
 check:fast-done-reviewer-259-family-selftest	150	150	0
 check:architecture-door-260-family-selftest	150	150	0
 check:fast-done-sync-264-family-selftest	150	150	0
+check:fast-sudja-slitaya-268-family-selftest	150	150	0
 check:restart-project-262-family-selftest	150	150	0
 check:stend-renewal-261-family-selftest	150	150	0
 check:dver-181-m1-263-family-selftest	150	150	0
