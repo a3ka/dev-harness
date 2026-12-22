@@ -893,7 +893,7 @@ def qualified_actions():
                      and isinstance(entry.get('uses'), str) and entry['uses'])
 
 
-def qualified_reference(candidate, repo, head, profile, path):
+def qualified_reference(candidate, repo, head, profile, path, extra=None):
     """Эталон доверенной базы для байтов кандидата; None — версия не квалифицирована.
 
     Ключ repo/profile/path сравнивается литерально; совпавшие байты источника
@@ -901,12 +901,19 @@ def qualified_reference(candidate, repo, head, profile, path):
     эталон или зависимость — rc2 NOT_DETERMINED; несовпадение байтов,
     неподтверждённая зависимость, неизвестная версия или теневой импорт
     (файл каталога runner-а в дереве H перекрывает модуль) — отказ rc1.
+
+    extra — доверенная запись runner-а из манифеста квалифицированных
+    КОНТЕКСТОВ (259/3): она применяется, ТОЛЬКО когда манифест runner-ов не
+    регистрирует этот runner вовсе (нет записи с теми же байтами). Правила
+    проверки при этом прежние: те же байты, те же зависимости, тот же запрет
+    теневого импорта.
     """
     runners = qualified_manifest()
     git_section = profile.get('git') if isinstance(profile, dict) else None
     remote = git_section.get('canonicalRemote') if isinstance(git_section, dict) else None
     if not isinstance(remote, str) or not remote:
         return None
+    matched = False
     for entry in runners:
         if not isinstance(entry, dict):
             continue
@@ -921,6 +928,7 @@ def qualified_reference(candidate, repo, head, profile, path):
         reference = installation_blob(QUALIFIED_DIR + '/' + source)
         if reference != candidate:
             continue
+        matched = True
         # Теневой импорт: файл каталога runner-а в дереве H перехватывает
         # импорт раньше main() — непроверенный изменяемый импорт (И7).
         if shadowed_import(repo, head, path, candidate):
@@ -945,7 +953,39 @@ def qualified_reference(candidate, repo, head, profile, path):
                 break
         if confirmed:
             return reference
-    return None
+    if matched or extra is None:
+        return None
+    # Манифест runner-ов этого runner-а не регистрирует: доверенный источник
+    # квалифицированного контекста (те же байты, те же зависимости).
+    if not isinstance(extra, dict):
+        return None
+    if extra.get('path') != path or extra.get('profile') != PROFILE_NAME:
+        return None
+    if extra.get('canonicalRemote') != remote:
+        return None
+    source = extra.get('source')
+    dependencies = extra.get('dependencies', [])
+    if not source_name(source) or not isinstance(dependencies, list):
+        return None
+    reference = installation_blob(QUALIFIED_DIR + '/' + source)
+    if reference != candidate:
+        return None
+    if shadowed_import(repo, head, path, candidate):
+        return None
+    for dependency in dependencies:
+        if not isinstance(dependency, dict):
+            return None
+        path_in_repo = dependency.get('path')
+        source_in_base = dependency.get('source')
+        if not relative_path(path_in_repo) or not source_name(source_in_base):
+            return None
+        content = installation_blob(QUALIFIED_DIR + '/' + source_in_base)
+        tree = git_out(repo, 'ls-tree', '-z', head, '--', path_in_repo)
+        if not tree.startswith((b'100644 blob ', b'100755 blob ')):
+            return None
+        if git_out(repo, 'show', head + ':' + path_in_repo) != content:
+            return None
+    return reference
 
 
 def node_argv(argv):
@@ -1175,6 +1215,25 @@ def context_repository(remote):
     return match.group(1) if match else None
 
 
+def context_runner(entry):
+    """Доверенная запись runner-а канона; None — записи нет.
+
+    Запись приводится к виду манифеста runner-ов (canonicalRemote/profile/path/
+    source/dependencies), поэтому правила квалификации runner-а (И7) остаются
+    прежними: полные байты, закреплённые зависимости, запрет теневого импорта.
+    """
+    binding = entry.get('runner')
+    if not isinstance(binding, dict):
+        return None
+    source = binding.get('source')
+    dependencies = binding.get('dependencies', [])
+    if not source_name(source) or not isinstance(dependencies, list):
+        return None
+    return {'canonicalRemote': entry.get('canonicalRemote'), 'profile': PROFILE_NAME,
+            'path': binding.get('path'), 'source': source, 'dependencies': dependencies,
+            'provenance': '259/3 qualified context runner reference'}
+
+
 def context_equal(candidate, canon, head):
     """True — структуры кандидата и канона совпадают (И11–И12).
 
@@ -1346,14 +1405,15 @@ def context_checkout(repo, prefix, head, run, workflow, job, api_job, number,
 
 
 def context_qualification(repo, prefix, head, number, workflow, job, step, key, lane):
-    """(ok, reason, runs, jobs) — квалификация реального CI-контекста (И11–И12).
+    """(ok, reason, runs, jobs, runner) — квалификация реального CI-контекста (И11–И12).
 
     reason пуст, если для пары job/lane канона нет: тогда кандидат судится
-    прежним малым языком контекста, и отказ остаётся прежним.
+    прежним малым языком контекста, и отказ остаётся прежним. runner — доверенная
+    запись runner-а канона (дополнительный доверенный источник байтов).
     """
     entry = context_entry(key, lane)
     if entry is None:
-        return False, '', set(), set()
+        return False, '', set(), set(), None
     canon, canon_job, canon_step = context_canon(entry, lane)
     action = context_action(canon_job)
     if action is None or not CONTEXT_ACTION.fullmatch(action):
@@ -1361,10 +1421,11 @@ def context_qualification(repo, prefix, head, number, workflow, job, step, key, 
     repository = context_repository(entry.get('canonicalRemote'))
     if repository is None:
         raise Refusal(2, 'NOT_DETERMINED: runner')
+    runner = context_runner(entry)
     candidate = context_projection(workflow, job, step)
     expected = context_projection(canon, canon_job, canon_step)
     if not context_equal(candidate, expected, head):
-        return False, CONTEXT_NOT_QUALIFIED, set(), set()
+        return False, CONTEXT_NOT_QUALIFIED, set(), set(), runner
     response = api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100')
     if not isinstance(response, dict):
         raise Refusal(1, 'FAST_TRACK_TEST_CI')
@@ -1394,8 +1455,8 @@ def context_qualification(repo, prefix, head, number, workflow, job, step, key, 
             else:
                 reason = why
     if not proven_jobs:
-        return False, reason, set(), set()
-    return True, '', proven_runs, proven_jobs
+        return False, reason, set(), set(), runner
+    return True, '', proven_runs, proven_jobs, runner
 
 
 def read_profile(repo, sha, where, validate=False):
@@ -1932,12 +1993,13 @@ def required_test(repo, base, head, text, profile, checks, prefix, number):
                 # checkout-доказательство лога того же job/run. Квалифицированный
                 # контекст ЗАМЕНЯЕТ малый язык контекста; несоответствие канону
                 # или недоказанный checkout — именованный отказ.
-                qualified, context_reason, context_runs, context_jobs = context_qualification(
-                    repo, prefix, head, number, workflow, job, step, key, lane)
+                qualified, context_reason, context_runs, context_jobs, context_runner = \
+                    context_qualification(repo, prefix, head, number, workflow, job, step, key, lane)
                 if qualified:
                     proven['runs'].update(context_runs)
                     proven['jobs'].update(context_jobs)
                 else:
+                    context_runner = None
                     # Эффективный контекст запуска: префикс, defaults, env и
                     # закрытые множества ключей workflow/job/цели (И7–И9).
                     if not qualified_previous_environment(workflow, job, step):
@@ -1950,7 +2012,7 @@ def required_test(repo, base, head, text, profile, checks, prefix, number):
                 if not entry.startswith((b'100644 blob ', b'100755 blob ')):
                     continue
                 raw = git_out(repo, 'show', head + ':' + runner_path)
-                if qualified_reference(raw, repo, head, profile, runner_path) is None:
+                if qualified_reference(raw, repo, head, profile, runner_path, context_runner) is None:
                     continue
                 if not lane_matches(raw, lane, normalized):
                     continue
