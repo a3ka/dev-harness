@@ -198,6 +198,8 @@ def lane(tools, scratch, name):
     world = scratch / 'lane'
     (world / 'registry').mkdir(parents=True)
     key = 'check:nonce-family-selftest' if name == 'timeout-selftest' else 'check:nonce'
+    if name in ('lane-nested-timeout-137', 'lane-fake-escalation-stderr'):
+        key += '-' + name
     (world / 'registry/ci-steps.tsv').write_text(
         kind + '\t' + key + '\t0\t' + command + '\nstep\tlater\t0\ttouch later\n')
     env = environment()
@@ -233,6 +235,8 @@ def lane(tools, scratch, name):
         if actual['rc'] != rc or (world / 'later').exists() != (rc == 0):
             reasons.append('LANE')
         if rc in (7, 137) and 'lane: отказ ключа ' + key + f' (rc={rc})' not in actual['stderr'].splitlines():
+            reasons.append('LANE')
+        if rc in (7, 137) and any(line.startswith('lane: LEGKIJ_TIMEOUT ') for line in actual['stderr'].splitlines()):
             reasons.append('LANE')
         if rc == 0 and 'executed' not in actual['stdout']:
             reasons.append('LANE')
@@ -368,7 +372,8 @@ def main():
         raise RuntimeError('EMPTY_OR_DUPLICATE_CATALOG')
     if args.catalog:
         for red, green, _ in reference.LINKS.values():
-            if red == green or red not in cases.CELLS or green not in cases.CELLS:
+            if set(reference.link_cases(red)) & set(reference.link_cases(green)) or any(
+                    cell not in cases.CELLS for cell in reference.link_cases(red) + reference.link_cases(green)):
                 raise RuntimeError('INVALID_LINK')
         print('CELLS', len(cases.CELLS), 'STABS', len(reference.LINKS))
         print('\n'.join(cases.CELLS))
@@ -394,10 +399,12 @@ def main():
             raise RuntimeError('HONEST_CONTROL_FAILED')
         alive = 0
         for name, (red, green, reason) in reference.LINKS.items():
-            result = suite(archive, reference.mutant(name), (red, green), scratch)
-            killed = reason in result[red]
-            neighbor = not result[green]
-            print('STAB', name, 'CONTROL', True, 'NAMED_RED', killed, 'HONEST_NEIGHBOR', neighbor, flush=True)
+            reds, greens = reference.link_cases(red), reference.link_cases(green)
+            result = suite(archive, reference.mutant(name), reds + greens, scratch)
+            killed = all(reason in result[cell] for cell in reds)
+            neighbor = all(not result[cell] for cell in greens)
+            print('STAB', name, 'CONTROL', True, 'NAMED_RED', killed, 'HONEST_NEIGHBOR', neighbor,
+                  'REDS', reds, 'GREENS', greens, flush=True)
             alive += not (killed and neighbor)
         print('STABS', len(reference.LINKS), 'ZHIVYH', alive)
         return int(bool(alive))
