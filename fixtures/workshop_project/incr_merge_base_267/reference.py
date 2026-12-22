@@ -128,6 +128,8 @@ LINKS = {
     'octal-timeout-ten': ('timeout-config-decimal-ten', 'timeout-config-canonical', 'LANE'),
     'early-leading-timeout': ('timeout-decimal-eight-active', 'timeout', 'TIMEOUT'),
     'unbounded-timeout': ('timeout-config-too-large', 'timeout-config-long-padding', 'CONFIG'),
+    'raw-length-timeout': ('timeout-config-padded-maximum', 'timeout-config-maximum', 'LANE'),
+    'unbounded-timeout-19': ('timeout-config-beyond-signed64', 'timeout-config-padded-maximum', 'CONFIG'),
     'empty-default-timeout': ('timeout-config-empty', 'timeout-config-canonical', 'CONFIG'),
     'finish-late-head': ('cache-start-head', 'foreign-clean', 'CACHE'),
     **{'unsafe-' + c: (c + '-violation', 'foreign-clean', 'VERDICT')
@@ -174,7 +176,9 @@ def mutant(name):
         files[runner] = replace(files[runner], NORMALIZE, '    limit=$((limit))\n')
     elif name == 'early-leading-timeout':
         files[runner] = replace(files[runner], ' --kill-after=2s "${limit}s")', ' --kill-after=2s "1s")')
-    elif name == 'unbounded-timeout':
+    elif name == 'raw-length-timeout':
+        files[runner] = replace(files[runner], CONFIG, CONFIG.replace(NORMALIZE, '') + NORMALIZE)
+    elif name in ('unbounded-timeout', 'unbounded-timeout-19'):
         files[runner] = replace(files[runner], '[ "${#limit}" -gt 9 ]', 'false')
     elif name == 'empty-default-timeout':
         files[runner] = replace(files[runner], 'limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"',
