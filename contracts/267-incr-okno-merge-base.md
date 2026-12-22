@@ -515,5 +515,5 @@ B = bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.s
 ПЕРЕСЕЧЕНИЕ orchestrator: registry/ci-zamery.tsv — 995 только предмет 267; остальные обязательства сохранены
 <!-- END FROZEN CENSUS -->
 
-## Незаполненные требования
+## Незаполненные требования:
 нет
