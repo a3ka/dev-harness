@@ -33,7 +33,7 @@ FOREIGN = '''  INCR_FOREIGN=0
   fi
 '''
 # Reference enumerates the graph, then compares each commit to its first parent.
-# It is a correctness witness, not production's shared-index performance canon.
+# Its range oracle remains independent; Git read errors are explicit inputs.
 PATHSPEC_CERTIFICATE = '''declare -A __incr_full_doc=()
 if [ "${INCR_FOREIGN:-0}" = "1" ]; then
   while IFS= read -r -d '' cert_f && IFS= read -r -d '' cert_since; do
@@ -54,8 +54,27 @@ CERTIFICATE = replace(PATHSPEC_CERTIFICATE,
       while IFS= read -r cert_c; do
         [ -n "$cert_c" ] || continue
         cert_paths="$(g diff-tree --no-commit-id --name-only -r --no-renames --diff-filter=MD "$cert_c^1" "$cert_c" -- ":(literal)$cert_f")" || cert_rc=$?
-        if [ -n "$cert_paths" ]; then cert_commits="$cert_c"; break; fi
+        [ -n "$cert_paths" ] || continue
+        cert_brc=0
+        g merge-base --is-ancestor "$cert_c" "$INCR_BASE" 2>/dev/null || cert_brc=$?
+        [ "$cert_brc" -ne 1 ] || continue
+        cert_src=0
+        g merge-base --is-ancestor "$cert_c" "$cert_since" 2>/dev/null || cert_src=$?
+        if [ "$cert_brc" -gt 1 ] || [ "$cert_src" -ne 0 ]; then
+          cert_commits="$cert_c"
+          break
+        fi
       done <<< "$cert_graph"''')
+# Move the existing fast index before the certificate, never enumerate it twice.
+INDEX = '''  __ch_lr=0
+  g log -z --format=%x00%H --name-only \\
+      --no-renames --diff-filter=MD --diff-merges=first-parent HEAD \\
+      > "$TMP/log-data" 2>/dev/null || __ch_lr=$?
+'''
+CERTIFICATE = replace(CERTIFICATE, '      cert_rc=0',
+                      '      cert_rc="$__ch_lr"')
+CERTIFICATE = replace(CERTIFICATE, '      cert_commits=""',
+                      '      cert_commits=""\n      if [ "$cert_rc" -ne 0 ]; then __incr_full_doc["$cert_f"]=1; continue; fi')
 EFF_TEST = '&& g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then'
 EARLY = 'if [ "${INCR_MODE:-full}" = "incr" ] && [ "$INCR_BASE" = "$INCR_HEAD" ]; then'
 NORMALIZE = '    limit="${limit#"${limit%%[!0]*}"}"\n'
@@ -78,6 +97,9 @@ def honest():
     files[lib] = files[lib][:start] + FOREIGN + files[lib][end:]
     files[charter] = replace(files[charter], EARLY,
         EARLY.replace('; then', ' && [ "${INCR_FOREIGN:-0}" != 1 ]; then'))
+    files[charter] = replace(files[charter], INDEX, '')
+    files[charter] = replace(files[charter], 'docs=0; changes=0; excused=0\n',
+                            INDEX + 'docs=0; changes=0; excused=0\n')
     files[charter] = replace(files[charter], 'docs=0; changes=0; excused=0\n', CERTIFICATE + 'docs=0; changes=0; excused=0\n')
     files[charter] = replace(files[charter], EFF_TEST,
         '&& [ -z "${__incr_full_doc[$f]+set}" ] \\\n       ' + EFF_TEST)
@@ -128,6 +150,13 @@ LINKS = {
     'S3-whole-check-certificate': ('foreign-legal-prefix', 'foreign-clean', 'WINDOW'),
     'certificate-pathspec-log': ('foreign-cache-landmerge-in-S-B',
                                ('foreign-clean', 'd7-boundary'), 'VERDICT'),
+    'certificate-second-log': ('cert-single-enumeration',
+                               ('foreign-clean', 'foreign-cache-landmerge-in-S-B'), 'CERT_ENUMERATION'),
+    'ancestry-rc-failopen': (('cert-ancestry-failclosed-any', 'cert-ancestry-failclosed-S',
+                            'cert-ancestry-failclosed-B'),
+                           ('cert-single-enumeration', 'foreign-clean'), 'CERT_RANGE'),
+    'index-failopen': ('cert-index-unreadable',
+                       ('cert-single-enumeration', 'foreign-clean'), 'CERT_RANGE'),
     'lane-any-124-is-timeout': ('lane-own-rc124-not-escalation',
                               ('timeout', 'lane-status-137'),
                               ('LANE_NESTED124', 'LANE_EXIT124')),
@@ -172,6 +201,22 @@ def mutant(name):
         files[charter] = replace(files[charter], EARLY.replace('; then', ' && [ "${INCR_FOREIGN:-0}" != 1 ]; then'), EARLY)
     elif name == 'inverse-is-ancestor':
         files[charter] = replace(files[charter], EFF_TEST, EFF_TEST.replace('"$since" "$INCR_BASE"', '"$INCR_BASE" "$since"'))
+    elif name == 'certificate-second-log':
+        files[charter] = replace(files[charter], CERTIFICATE,
+            'if [ "${INCR_FOREIGN:-0}" = 1 ]; then\n' +
+            '  g log --name-only --diff-merges=first-parent "$INCR_BASE" >/dev/null\nfi\n' + CERTIFICATE)
+    elif name == 'ancestry-rc-failopen':
+        for field in ('cert_brc', 'cert_src'):
+            anchor = '        ' + ('[ "$cert_brc" -ne 1 ] || continue' if field == 'cert_brc'
+                                   else 'if [ "$cert_brc" -gt 1 ] || [ "$cert_src" -ne 0 ]; then')
+            files[charter] = replace(files[charter], anchor,
+                '        [ "$' + field + '" -le 1 ] || continue\n' + anchor)
+    elif name == 'index-failopen':
+        files[charter] = replace(files[charter],
+                                '      cert_rc="$__ch_lr"', '      cert_rc=0')
+        files[charter] = replace(files[charter],
+                                '      cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?',
+                                '      cert_graph=""\n      if [ "$__ch_lr" -eq 0 ]; then cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?; fi')
     elif name == 'certificate-pathspec-log':
         files[charter] = replace(files[charter], CERTIFICATE, PATHSPEC_CERTIFICATE)
     elif name == 'lane-any-124-is-timeout':
