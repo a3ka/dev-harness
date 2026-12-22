@@ -128,7 +128,7 @@ _select_round_verdict() {
   local version number declared call denominator phase_version explicit legacy plain
   local _fpat _fvg _fng _fdef _fmode _freject _rpat
   local day name_day field kind token rest
-  local count=0 best=0 seen=' ' dated='' prior_key prior_day _cb_over _cb_blob _cb_b _cb_c _cb_rest
+  local count=0 best=0 seen=' ' dated='' prior_key prior_day _cb_over _cb_blob _cb_b _cb_c _cb_rest _cb_day _cb_phase
 
   _rv_file='' _rv_cid='' _rv_first=''
 
@@ -193,14 +193,25 @@ _select_round_verdict() {
     # номер вызова и перекрывает ВСЕ объявления «вызов=» его СУД-строк (судья
     # написал два: «общий вызов=06, вызов=1»). Контент-адрес: правка текста
     # меняет blob, запись перестаёт совпадать. Нет записи — прежний разбор.
-    _cb_over=''
+    _cb_over='' _cb_day='' _cb_phase=''
     if [ -n "$_call_blobs" ]; then
       _cb_blob="$(git -C "$ROOT" rev-parse "HEAD:$f" 2>/dev/null)" || _cb_blob=''
       if [ -n "$_cb_blob" ]; then
-        while IFS=$'\t' read -r _cb_b _cb_c _cb_rest; do
+        while IFS=$'\t' read -r _cb_b _cb_c _cb_rest _cb_day _cb_phase; do
           [ "$_cb_b" = "$_cb_blob" ] && { _cb_over="$_cb_c"; break; }
+          _cb_day='' _cb_phase=''
         done <<< "$_call_blobs"
       fi
+    fi
+    # Новые поля реестра не переносят старый FAIL под имя нового поколения:
+    # дата привязана к исходной plain-координате вызова, поколение — к имени.
+    if [ -n "$_cb_day" ] && [ "$_cb_day" != '-' ]; then
+      [ "$plain" -eq 1 ] && [ "$version" = "$_cb_over" ] \
+        || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+    fi
+    if [ -n "$_cb_phase" ] && [ "$_cb_phase" != '-' ]; then
+      [ "$plain" -eq 1 ] && [ "$version" = "$_cb_phase" ] \
+        || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
     fi
     if [[ "$name" =~ -([0-9]{4}-[0-9]{2}-[0-9]{2})(-|\.md$) ]]; then
       name_day="${BASH_REMATCH[1]}"
@@ -267,6 +278,8 @@ _select_round_verdict() {
             ;;
           дата)
             token="${token%% *}"
+            # R-0843: каноническая дата только для точного исторического blob.
+            [ -z "$_cb_day" ] || [ "$_cb_day" = '-' ] || token="$_cb_day"
             [ -z "$day" ] || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
             [[ "$token" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] \
               || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
@@ -275,6 +288,16 @@ _select_round_verdict() {
         esac
       done
     done <<< "$text"
+
+    # R-0843: поколение исторического addendum задаётся только точным blob.
+    # Это НЕ пропуск носителя: он получает обычный ключ (поколение, вызов),
+    # сохраняет FAIL/accept и все проверки согласованности/дублей ниже.
+    if [ -n "$_cb_phase" ] && [ "$_cb_phase" != '-' ]; then
+      [[ "$_cb_phase" =~ ^[1-9][0-9]{0,8}$ ]] \
+        && { [ -z "$phase_version" ] || [ "$phase_version" = "$_cb_phase" ]; } \
+        || die "done: VERDICT_ROUND_CONFLICT: $role: $f"
+      phase_version="$_cb_phase"
+    fi
 
     # ── сверка объявлений с именем носителя ──────────────────────────────
     if [ "$legacy" -eq 1 ] && [ -n "$call" ] && [ "$call" != "$declared" ]; then
@@ -473,7 +496,9 @@ _forms_station="$(jq -r '.station_lines[]' "$_forms_file")" || die "done: DONE_F
 _forms_external="$(jq -r '.external_pattern' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 _forms_plain="$(jq -r '.plain_call_from_record' "$_forms_file")" || die "done: DONE_FORMS_CONFIG"
 # ХОТФИКС stable/16 (R-0843): реестр blob→call исторических нечисловых меток
-# вызова (blob40<TAB>call<TAB>основание); строки с # — комментарии. Нет файла —
+# вызова (blob40<TAB>call<TAB>основание[<TAB>дата|-<TAB>поколение|-]);
+# необязательные поля R-0843 канонизируют только точный blob, не исключают его.
+# Строки с # — комментарии. Нет файла —
 # пустой реестр, поведение прежнее.
 _call_blobs="$(git -C "$_forms_root" show "HEAD:config/done_call_blobs.tsv" 2>/dev/null | grep -Ev '^(#|$)' | grep -E '^[0-9a-f]{40}'$'\t''[1-9][0-9]{0,8}('$'\t''|$)')" || _call_blobs=''
 

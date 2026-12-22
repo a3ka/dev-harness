@@ -20,3 +20,8 @@ d6061f7466f47d8e2ad36f0f00af69bcdc2fac7c	2	Complior-mob 281 review impl-v2 (СУ
 43af726a13d8cd2771eca6d8201365aa6ec3a82c	4	Complior-back 294 adversary impl-4 (СУД «вызов=4-повтор (узкий, R-1179 …)» — нечисловой токен; номер = имя файла; main 19f738a8; inbox-back2-1600-done294-blob)
 6242ca9d65a866f8d78e367f2f65fb6c7737e8ed	3	Complior-back 290 adversary impl-3 (Adversary290C; СУД «вызов=3; предыдущий вызов=2» — второе «вызов=» в поле «предыдущий»; номер = имя файла; main d2c43f47; inbox-back2-2155)
 13d50271bedd81f3999dc11020fe9200532b7da8	4	Complior-back 290 adversary impl-4 (Adversary290D; СУД «вызов=2 (формат строки задания…)» при файле impl-4, исправительный вызов 4 по санкции; номер = имя файла; main d2c43f47; inbox-back2-2155)
+# R-0843, Complior-agent 144: необязательные 4/5 поля — дата и поколение СУД; «-» не меняет поле.
+# Все носители остаются кандидатами; addendum поколения 1/вызова 1 получает ключ 1000000001, не дублирует 1000000000.
+c0d72b03d8eaa7bbe32a43a909d46fffcf4d42eb	1	Complior-agent 144 adversary impl-v1; дата с конечной точкой; main 40eafa5a; R-0843	2026-11-25	-
+51719d42419c7484bdbb4c5d3d5c431602a7ad4a	1	Complior-agent 144 adversary impl-v1-addendum; дополнение поколения v1; main 40eafa5a; R-0843	-	1
+76112589f3eb9ebcc3eb94494f45ed87936c10cb	4	Complior-agent 144 adversary impl-v4; OWNER-аттестат, вызов=аттестат; main 40eafa5a; R-0843
