@@ -1336,21 +1336,112 @@ done <<<"$owner_file_commits"
 # суда каждого сегодняшнего документа. Для документа f с since=S: при S≤B и
 # отсутствии судимых first-parent M/D f в S..B диапазон f — B..H; иначе f сохраняет
 # S..H (законная правка A≤B пересуживается в полном диапазоне, чистый D сужается).
-# Ошибка чтения сертификата — fail-closed: диапазон f остаётся полным. Протокол
-# перечисления — тот же, что у носителя полномочия выше (`git log -s
-# --diff-filter=MD --diff-merges=first-parent` с pathspec по документу).
+# Ошибка чтения сертификата — fail-closed: диапазон f остаётся полным.
+#
+# ПЕРЕЧИСЛЕНИЕ СОБЫТИЙ — ТА ЖЕ МОДЕЛЬ, что у суда (индекс 113 ниже и --oracle):
+# дельта merge считается по ПЕРВОМУ родителю (`--diff-merges=first-parent`), фильтр
+# M/D, `--no-renames`. Отличие от прежней формы — ОТСУТСТВИЕ pathspec: с pathspec Git
+# упрощает историю (TREESAME) и прячет land-merge `--no-ff` (M^1 — предок заморозки
+# S, M^2 = S, дерево M по пути равно S). Такой merge судит полный обход (дельта по
+# первому родителю), а pathspec-перечисление его НЕ видит — и нарушение выпадало из
+# окна: кеш сторонней линии давал rc 0 и писал кеш=HEAD там, где полный суд даёт
+# rc 1. Поэтому события перечисляются ОДИН раз без pathspec и фильтруются по
+# документу В ПАМЯТИ (тот же перечень, что у индекса 113, — не новый log на пару).
+# Per-документно проверяется одно: есть ли коммит события ВНЕ reachable(S) — тогда
+# событие лежит в S..B, и документ сохраняет полный диапазон. rc merge-base ≠ 0 —
+# тоже «событие есть»: непрочитанная связь не равна её отсутствию.
 declare -A __incr_full_doc=()
+declare -A __incr_base_ok=()
 if [ "${INCR_FOREIGN:-0}" = "1" ]; then
-  while IFS= read -r -d '' cert_f && IFS= read -r -d '' cert_since; do
-    if g merge-base --is-ancestor "$cert_since" "$INCR_BASE" 2>/dev/null; then
-      cert_rc=0
-      cert_commits="$(g log --format=%H -s --no-renames --diff-filter=MD --diff-merges=first-parent "${cert_since}..${INCR_BASE}" -- ":(literal)$cert_f")" || cert_rc=$?
-      if [ "$cert_rc" -ne 0 ] || [ -n "$cert_commits" ]; then
-        __incr_full_doc["$cert_f"]=1
+  __cert_lr=0
+  g log -z --format=%x00%H --name-only \
+      --no-renames --diff-filter=MD --diff-merges=first-parent "$INCR_BASE" \
+      > "$TMP/cert-log" 2>/dev/null || __cert_lr=$?
+  __cert_ok=1
+  declare -A __cert_doc_commits=()
+  if [ "$__cert_lr" -ne 0 ]; then
+    __cert_ok=0
+  else
+    # ПРОТОКОЛ `git log -z --format=%x00%H --name-only` — тот же, что у индекса 113:
+    # запись формата даёт ПУСТУЮ запись, следующую — sha коммита; имя пути идёт
+    # следующей записью, и у ПЕРВОГО пути каждого коммита перед именем стоит ровно
+    # один служебный LF от git. Имена читаются NUL-транспортом (контракт 210): имя с
+    # control-байтом не может выдать себя за sha коммита.
+    declare -A __cert_is_doc=()
+    while IFS= read -r -d '' __cert_f && IFS= read -r -d '' __cert_since; do
+      [ -n "$__cert_f" ] || continue
+      __cert_is_doc["$__cert_f"]=1
+    done < "$TMP/pairs"
+    __cert_c=""
+    # ЧТЕНИЕ ПРОТОКОЛА — ОДНИМ mapfile: NUL-записи берутся на C-скорости, разбор
+    # идёт по тому же протоколу, что у индекса 113 (пустая запись → sha коммита,
+    # дальше — имена путей; у ПЕРВОГО пути каждого коммита служебный LF).
+    declare -a __cert_recs=()
+    mapfile -d '' -t __cert_recs < "$TMP/cert-log" || __cert_ok=0
+    __cert_i=0
+    while [ "$__cert_ok" -eq 1 ] && [ "$__cert_i" -lt "${#__cert_recs[@]}" ]; do
+      __cert_rec="${__cert_recs[$__cert_i]}"
+      __cert_i=$((__cert_i + 1))
+      if [ -z "$__cert_rec" ]; then
+        [ "$__cert_i" -lt "${#__cert_recs[@]}" ] || { __cert_ok=0; break; }
+        __cert_rec="${__cert_recs[$__cert_i]}"
+        __cert_i=$((__cert_i + 1))
+        case "${#__cert_rec}:$__cert_rec" in
+          40:*|64:*) case "$__cert_rec" in *[!0-9a-f]*) __cert_ok=0; break ;; esac ;;
+          *) __cert_ok=0; break ;;
+        esac
+        __cert_c="$__cert_rec"
+        continue
       fi
-    fi
-  done < "$TMP/pairs"
+      [ -n "$__cert_c" ] || { __cert_ok=0; break; }
+      __cert_p="${__cert_rec#$'\n'}"
+      [ -n "${__cert_is_doc[$__cert_p]+set}" ] || continue
+      __cert_doc_commits["$__cert_p"]="${__cert_doc_commits[$__cert_p]:-}$__cert_c"$'\n'
+    done
+  fi
+  if [ "$__cert_ok" -ne 1 ]; then
+    # Непрочитанный сертификат — fail-closed: КАЖДЫЙ документ сохраняет полный диапазон.
+    while IFS= read -r -d '' __cert_f && IFS= read -r -d '' __cert_since; do
+      [ -n "$__cert_f" ] || continue
+      __incr_full_doc["$__cert_f"]=1
+    done < "$TMP/pairs"
+  else
+    # Per-документно: (1) S≤B — документ вообще может сузиться до B; (2) есть ли
+    # коммит события ВНЕ reachable(S) — событие лежит в S..B, и документ сохраняет
+    # полный диапазон. Факт (1) запоминается в __incr_base_ok: сужение проверяет
+    # РОВНО тот же признак, поэтому второй раз он не спрашивается у git.
+    while IFS= read -r -d '' __cert_f && IFS= read -r -d '' __cert_since; do
+      [ -n "$__cert_f" ] || continue
+      if ! g merge-base --is-ancestor "$__cert_since" "$INCR_BASE" 2>/dev/null; then
+        __incr_base_ok["$__cert_f"]=0
+        __incr_full_doc["$__cert_f"]=1
+        continue
+      fi
+      __incr_base_ok["$__cert_f"]=1
+      __cert_hit=0
+      while IFS= read -r __cert_cc; do
+        [ -n "$__cert_cc" ] || continue
+        if ! g merge-base --is-ancestor "$__cert_cc" "$__cert_since" 2>/dev/null; then
+          __cert_hit=1
+          break
+        fi
+      done <<< "${__cert_doc_commits[$__cert_f]:-}"
+      [ "$__cert_hit" -eq 0 ] || __incr_full_doc["$__cert_f"]=1
+    done < "$TMP/pairs"
+  fi
+  unset __cert_is_doc __cert_doc_commits __cert_recs
 fi
+# ПРИЗНАК «S≤B» (сужение до базы окна для документа допустимо) — ОДИН вопрос на
+# документ: сертификат сторонней линии уже спросил git и запомнил ответ в
+# __incr_base_ok; в прочих режимах (кеш-предок, полный прогон) спрашиваем сами.
+# Второй вопрос git'у означал бы удвоенную работу на той же истории.
+__incr_since_le_base() {  # <путь> <since> → 0, если since — предок INCR_BASE
+  if [ -n "${__incr_base_ok[$1]+set}" ]; then
+    if [ "${__incr_base_ok[$1]}" = "1" ]; then return 0; fi
+    return 1
+  fi
+  g merge-base --is-ancestor "$2" "$INCR_BASE" 2>/dev/null
+}
 docs=0; changes=0; excused=0
 if [ "$ORACLE" = "1" ]; then
   # ── оракул: побайтово прежний (медленный) цикл по парам × коммиты ──
@@ -1370,7 +1461,7 @@ if [ "$ORACLE" = "1" ]; then
       # Сертификат Frontier (контракт 267): документ, в диапазоне since..INCR_BASE
       # которого есть судимые M/D, сохраняет свой диапазон — сужение не его.
       if [ -z "${__incr_full_doc[$f]+set}" ] \
-         && g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then
+         && __incr_since_le_base "$f" "$since"; then
         since="$INCR_BASE"
       fi
     fi
@@ -1462,7 +1553,7 @@ else
     # (сужение не его); остальные документы сужаются до INCR_BASE.
     if [ "${INCR_MODE:-full}" = "incr" ] \
        && [ -z "${__incr_full_doc[$f]+set}" ] \
-       && g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then
+       && __incr_since_le_base "$f" "$since"; then
       eff="$INCR_BASE"
     fi
     __ch_doc_eff["$f"]="$eff"
