@@ -1192,7 +1192,15 @@ g rev-parse --verify --quiet 'refs/tags/ustav/1' >/dev/null \
 # Перед ранним выходом остаются ДЕШЁВЫЕ отказы (нет git / не репозиторий / нет
 # HEAD / устав не введён): они O(1) и историю не обходят. Обход тегов реестра и
 # разведка документов — ЗА ранним выходом.
-if [ "${INCR_MODE:-full}" = "incr" ] && [ "$INCR_BASE" = "$INCR_HEAD" ]; then
+#
+# СТОРОННЯЯ ЛИНИЯ (контракт 267, И1): при кеше сторонней линии база окна — merge-base
+# (кеш, HEAD), и она МОЖЕТ совпасть с HEAD (кес впереди HEAD, H≤C → B=H). Тогда
+# «пустое окно» НЕ доказуемо: база — не свидетельство прежнего суда ни одного
+# сегодняшнего документа, и early-выход 217 здесь был бы амнистией. Поэтому при
+# INCR_FOREIGN=1 ранний выход НЕ применяется — суд идёт по общему правилу Frontier
+# (сертификат документа → диапазон f), и решает не «окно пусто», а документ.
+if [ "${INCR_MODE:-full}" = "incr" ] && [ "$INCR_BASE" = "$INCR_HEAD" ] \
+   && [ "${INCR_FOREIGN:-0}" != "1" ]; then
   incr_finish 0
   exit 0
 fi
@@ -1323,6 +1331,26 @@ while IFS= read -r owner_c; do
     bad "уставной документ изменён без разрешения владельца: registry/owner-overrides.tsv в ${owner_c:0:8}"
   fi
 done <<<"$owner_file_commits"
+# СЕРТИФИКАТ ПРИЗНАЧНОСТИ ОКНА (контракт 267, Frontier): база окна при кеше сторонней
+# линии — merge-base(кеш, HEAD), но это кандидат базы, а НЕ свидетельство прежнего
+# суда каждого сегодняшнего документа. Для документа f с since=S: при S≤B и
+# отсутствии судимых first-parent M/D f в S..B диапазон f — B..H; иначе f сохраняет
+# S..H (законная правка A≤B пересуживается в полном диапазоне, чистый D сужается).
+# Ошибка чтения сертификата — fail-closed: диапазон f остаётся полным. Протокол
+# перечисления — тот же, что у носителя полномочия выше (`git log -s
+# --diff-filter=MD --diff-merges=first-parent` с pathspec по документу).
+declare -A __incr_full_doc=()
+if [ "${INCR_FOREIGN:-0}" = "1" ]; then
+  while IFS= read -r -d '' cert_f && IFS= read -r -d '' cert_since; do
+    if g merge-base --is-ancestor "$cert_since" "$INCR_BASE" 2>/dev/null; then
+      cert_rc=0
+      cert_commits="$(g log --format=%H -s --no-renames --diff-filter=MD --diff-merges=first-parent "${cert_since}..${INCR_BASE}" -- ":(literal)$cert_f")" || cert_rc=$?
+      if [ "$cert_rc" -ne 0 ] || [ -n "$cert_commits" ]; then
+        __incr_full_doc["$cert_f"]=1
+      fi
+    fi
+  done < "$TMP/pairs"
+fi
 docs=0; changes=0; excused=0
 if [ "$ORACLE" = "1" ]; then
   # ── оракул: побайтово прежний (медленный) цикл по парам × коммиты ──
@@ -1339,7 +1367,10 @@ if [ "$ORACLE" = "1" ]; then
       # кеш чека. Если файл заморожен ПОСЛЕ кеша (since НЕ предок INCR_BASE), окно
       # обязано начинаться с заморозки, а не с кеша — иначе черновые commits ДО
       # заморозки попадут в проверяемое окно как «уставные без разрешения».
-      if g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then
+      # Сертификат Frontier (контракт 267): документ, в диапазоне since..INCR_BASE
+      # которого есть судимые M/D, сохраняет свой диапазон — сужение не его.
+      if [ -z "${__incr_full_doc[$f]+set}" ] \
+         && g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then
         since="$INCR_BASE"
       fi
     fi
@@ -1426,7 +1457,11 @@ else
     [ -n "$f" ] || continue
     docs=$((docs + 1))
     eff="$since"
+    # Сертификат Frontier (контракт 267): при кеше сторонней линии документ, в
+    # диапазоне since..INCR_BASE которого есть судимые M/D, сохраняет свой диапазон
+    # (сужение не его); остальные документы сужаются до INCR_BASE.
     if [ "${INCR_MODE:-full}" = "incr" ] \
+       && [ -z "${__incr_full_doc[$f]+set}" ] \
        && g merge-base --is-ancestor "$since" "$INCR_BASE" 2>/dev/null; then
       eff="$INCR_BASE"
     fi
