@@ -513,3 +513,9 @@ L1 PR архитектуры сливает назначенный мейнте�
 При ODIN_KLASS созови одного арбитра по классу вместо нового содержательного суда; передай два committed FAIL разных предметов и scope живого state. Его запись ОДИН-КЛАСС снимает только этот отказ. После done до следующей пачки обнови рабочую линию от origin/main штатным маршрутом, frozen-тег не двигай. В проектах используй двери/табло ядра со своим профилем/state, без копий правила.
 
 Двери ядра с живым state: `bash scripts/pre_critic.sh --repo <корень> --sostojanie <путь из живого ctx> <отн-путь-контракта>`, `bash scripts/pre_judge.sh prepare --repo <корень> --branch wip/<N>/<автор> --sostojanie <путь из живого ctx> --role <critic|adversary|reviewer|arbiter>`; отказ двери — `ОТКАЗ: ODIN_KLASS <К-NN,…>`, это стоп нового содержательного суда, а не сбой среды. Порог сигнала отставания ветки — проектный (`git.behindWarningCommits` в профиле), факт отставания табло считает само: `python3 ops/server/user/orch-tablo --behind --repo <корень> --branch <ветка>`.
+
+## Судейская квота исчерпана (контракт 266)
+
+Норма-строка (ПРОВОДКА roles/orchestrator.md, заморожена 266/1):
+
+Судейский отказ fallback-route-266/TIER_QUOTA_EXHAUSTED читается из JSONL завершившегося failed task, не является вердиктом и не разрешает смену модели; сохрани session/OBJECT, жди retryAfterMs, а при unknown — подтверждения восстановления квоты, без немедленного повторного спавна. При правке fallback-route.ts или генератора моделей прогони на станции с omp батареи fallback_subagent_129/battery.py, otkaz_po_soderzhaniyu_215/red_otkaz_po_soderzhaniyu_215.sh --repo . и sudi_kvota_266/red_sudi_kvota_266.sh --repo ., --model, --stabs; команды и сырые rc включи в задание судьи до land.

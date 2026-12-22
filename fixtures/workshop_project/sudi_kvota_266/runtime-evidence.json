@@ -1,0 +1,64 @@
+{
+  "base": "9bef08aacee048d3cb3090ca7d82d0751c976545",
+  "version": "omp/18.18.8",
+  "binary_sha256": "bfb7a85cceade6e5580fad59ff87570b4de50039b0428ed30339cf4286bd052f",
+  "effective_chains": {
+    "key": "retry.fallbackChains",
+    "value": {
+      "default": [
+        "zai/glm-5.3"
+      ],
+      "vision": [
+        "openai-codex/gpt-6.1-sol"
+      ],
+      "task-glm": [
+        "anthropic/claude-sonnet-5-5"
+      ],
+      "slow": [
+        "zai/glm-5.3"
+      ],
+      "advisor": [
+        "zai/glm-5.3"
+      ],
+      "apex-sol": [
+        "zai/glm-5.3"
+      ],
+      "audit": [
+        "openai-codex/gpt-6.1-sol"
+      ],
+      "plan": [
+        "anthropic/claude-fable-5-2"
+      ],
+      "consultant": [
+        "zai/glm-5.3"
+      ],
+      "steward-arch": [
+        "zai/glm-5.3"
+      ]
+    },
+    "type": "record",
+    "description": "JSON object mapping model roles, model selectors (\"provider/model-id\"), or provider wildcards (\"provider/*\") to ordered fallback selectors, e.g. {\"default\":[\"openai/gpt-4o-mini\"],\"google-antigravity/*\":[\"google/*\",\"google-vertex/*\"]}. Model-oriented keys apply whenever that model/provider is active, regardless of role; a \"provider/*\" entry keeps the failing model's id and swaps the provider. An id-prefixed wildcard (\"openrouter/google/*\") re-prefixes the failing model's bare id (google-antigravity/gemini-x -> openrouter/google/gemini-x) and, used as a key, matches only that provider's ids under the prefix. A fallback entry may carry an explicit thinking suffix (\"provider/model:low\", \":high\", \":max\", \":off\"); a bare entry inherits the failing turn's effort, and \"provider/*\" entries always inherit."
+  },
+  "embedded_source": {
+    "role-resolution": {
+      "offset": 181143060,
+      "source": "function Hx(e, n, r, i) {\n  const l = Bc(n, e.modelLookup);\n  const o = r ? li(Yt(r), l?.thinkingLevel) : undefined;\n  const d = l ?? (o ? Bc(o, e.modelLookup) : undefined);\n  if (!d) {\n    if (i && Array.isArray(e.chains[i]))\n      return i;\n    return;\n  }\n  const t = o && o !== n ? Bc(o, e.modelLookup) ?? d : undefined;\n  let f;\n  let c;\n  for (const s in e.chains) {\n    if (!ODe(s) || O9(s))\n      continue;\n    const k = R(v(e, s), d, t, r);\n    if (k === \"exact\")\n      return s;\n    if (k === \"normalized\")\n      f ??= s;\n    if (k === \"base\")\n      c ??= s;\n  }\n  if (f)\n    return f;\n  if (c)\n    return c;\n  let p;\n  let y = -1;\n  for (const s in e.chains) {\n    if (!O9(s) || !Array.isArray(e.chains[s]))\n      continue;\n    const { provider: k, idPrefix: b } = LDe(s, (m) => e.modelLookup.hasProvider(m));\n    if (k !== d.provider)\n      continue;\n    if (b !== undefined && !d.id.startsWith(`${b}/`))\n      continue;\n    const h = b?.length ?? 0;\n    if (h > y) {\n      p = s;\n      y = h;\n    }\n  }\n  if (p)\n    return p;\n  if (i && Array.isArray(e.chains[i]))\n    return i;\n  let g;\n  let a;\n  for (const s in e.chains) {\n    if (ODe(s) || F3(s))\n      continue;\n    const k = R(v(e, s), d, t, r);\n    if (k === \"none\")\n      continue;\n    if (k === \"effort\") {\n      if (s === \"default\" || a === undefined)\n        a = s;\n      continue;\n    }\n    if (s === \"default\")\n      return \"default\";\n    g ??= s;\n  }\n  if (g)\n    return g;\n  if (a)\n    return a;\n  const u = e.chains.default;\n  if (Array.isArray(u) && u.length > 0) {\n    return \"default\";\n  }\n  return;\n}\nfunction L(e, n, r) {\n  if (!O9(n))\n    return Bc(n, e.modelLookup);\n  if (!r)\n    return;\n  const { provider: i, idPrefix: l } = LDe(n, (t) => e.modelLookup.hasProvider(t));\n  const o = r.id.slice(r.id.lastIndexOf(\"/\") + 1);\n  let d;\n  if (l !== undefined) {\n    d = `${l}/${o}`;\n  } else if (o !== r.id && !e.modelLookup.find(i, r.id) && e.modelLookup.find(i, o)) {\n    d = o;\n  } else {\n    d = r.id;\n  }\n  return { raw: `${i}/${d}`, provider: i, id: d, thinkingLevel: undefined };\n}\nfunction S(e, n, r, i, l) {\n  const o = Bc(r, e.modelLookup);\n  const d = o ?? (i ? Bc(li(Yt(i), undefined), e.modelLookup) : undefined);\n  const t = new Set;\n  const f = [];\n  if (O9(n)) {\n    if (d) {\n      f.push(d);\n      t.add(d.raw);\n    }\n  } else {\n    const c = v(e, n);\n    if (c) {\n      f.push(c);\n      t.add(c.raw);\n    } else if ((n === \"default\" || l) && d) {\n      f.push(d);\n      t.add(d.raw);\n    } else if (!l) {\n      return [];\n    }\n  }\n  for (const c of e.chains[n] ?? []) {\n    const p = L(e, c, d);\n    if (!p || t.has(p.raw))\n      continue;\n    t.add(p.raw);\n    f.push(p);\n  }\n  return f;\n}\nfunction Ux(e, n, r, i, l) {\n  const o = S(e, n, r, i, l?.allowMissingPrimary === true);\n  const d = Bc(r, e.modelLookup);\n  const t = i ? li(Yt(i), d?.thinkingLevel) : undefined;\n  const f = d ?? (t ? Bc(t, e.modelLookup) : undefined);\n  if (!f)\n    return o;\n  if (o.length <= 1)\n    return [];\n  const c = L9(f);\n  const p = f && t && t !== r ? L9(Bc(t) ?? f) : undefined;\n  const y = o.findIndex((a) => a.raw === r || a.raw === t);\n  if (y >= 0) {\n    const a = o.slice(y + 1);\n    return l?.wrapAround ? [...a, ...o.slice(0, y)] : a;\n  }\n  const g = c ? o.findIndex((a) => {\n    const u = L9(a);\n    return u === c || u === p;\n  }) : -1;\n  if (g >= 0) {\n    const a = o.slice(g + 1);\n    return l?.wrapAround ? [...a, ...o.slice(0, g)] : a;\n  }\n  return o;\n}\n\nexport { YH, Bc, ODe, O9, LDe, wy, L9, NDe, tL, hte, Uut, N9, DDe, mte, D9, Hx, Ux };\n\u0000// @bun @bytecode\nimport {\n  eu\n} from \"/$bunfs/root/chunks/cli-n2cj0k2g.js\";\nimport {\n  j,\n  E\n} from \"/$bunfs/root/chunks/cli-9s5zhhd0.js\";\nimport {\n  U1,\n  x\n} from \"/$bunfs/root/chunks/cli-1c2pxd7f.js\";\nimport {\n  Y0\n} from \"/$bunfs/root/chunks/cli-3de1mmfm.js\";\nimport {\n  n,\n  l\n} from \"/$bunfs/root/chunks/cli-t60bgsma.js\";\nimport {\n  cHe\n} from \"/$bunfs/root/chunks/cli-56vvxxsz.js\";\nimport {\n  y\n} from \"/$bunfs/root/chunks/cli-e7t248nm.js\";\n\n// "
+    },
+    "child-chain": {
+      "offset": 183579968,
+      "source": "function Pj(t, s, a) {\n  const c = ca.get(t);\n  const u = (a !== undefined ? c?.[a] : undefined) ?? c?.default;\n  if (!Array.isArray(u) || !u.every((p) => typeof p === \"string\")) {\n    return;\n  }\n  const f = new Set(br.get(t));\n  return u.filter((p) => {\n    const g = Mo([p], s, t);\n    return !g.model || !f.has(g.model.provider);\n  });\n}\nfunction xj(t) {\n  const { settings: s, id: a, candidates: c, inheritedFallbackChain: u, model: f, authFallbackUsed: p } = t;\n  if (!f || p || c.length === 0)\n    return;\n  const g = c.findIndex((A) => A.model.provider === f.provider && A.model.id === f.id);\n  if (g < 0)\n    return;\n  const h = c.slice(g + 1).map((A) => A.selector);\n  const S = h.length > 0 ? h : u;\n  if (!Array.isArray(S) || !S.every((A) => typeof A === \"string\")) {\n    return;\n  }\n  const k = t9(a);\n  N9(s, k, { primary: c[g].selector, chain: S });\n  return k;\n}\nfunction Jlt(t, s, a) {\n  const c = t.listVisibleTo(s).sort((h, S) => (yNe[h.status] ?? 9) - (yNe[S.status] ?? 9) || S.lastActivity - h.lastActivity);\n  const u = sct;\n  const f = Math.max(0, c.length - u);\n  const p = (f > 0 ? c.slice(0, u) : c).map((h) => ({\n    id: h.id,\n    displayName: h.displayName,\n    kind: h.kind,\n    status: h.status,\n    activity: h.activity\n  }));\n  let g = 0;\n  for (const h of t.list()) {\n    if (h.id !== s && h.kind !== \"advisor\" && h.status === \"parked\" && tSt(h, a)) {\n      g++;\n    }\n  }\n  return { peers: p, parkedCount: g, omittedCount: f };\n}\nfunction Im(t) {\n  if (typeof t !== "
+    },
+    "runtime-chain-union": {
+      "offset": 181998967,
+      "source": "  retryFallbackChainKeys(e, t = this.#e.model(), s) {\n    const i = s?.pinnedRole ?? this.#r?.role;\n    const n = this.resolveRetryFallbackRole(e, t, s?.roleHint);\n    if (!i)\n      return n ? [n] : [];\n    return n && n !== i ? [i, n] : [i];\n  }\n  #ce(e) {\n    const t = this.#e.sessionManager?.getLastModelChangeRole?.({ skipEphemeral: true });\n    if (!t || !e)\n      return;\n    const s = this.#e.settings.getModelRole(t);\n    if (!s)\n      return;\n    const i = Mo([s], this.#e.modelRegistry, this.#e.settings);\n    return i.model && xn(i.model, e) ? t : undefined;\n  }\n  findRetryFallbackCandidates(e, t, s = this.#e.model(), i) {\n    return Ux(this.#W(), e, t, s, i);\n  }\n  async#ue(e, t) {\n    if (!zh.get(this.#e.settings))\n      return false;\n    const s = this.#e.model();\n    if (!s)\n      return false;\n    const i = this.#e.sessionManager.getSessionId();\n    const n = wy(s, this.#e.thinkingLevel());\n    let o;\n    try {\n      o = await this.#e.modelRegistry.authStorage.health.model(s.provider, {\n        modelId: s.id,\n        sessionId: this.#e.sessionId(),\n        baseUrl: s.baseUrl,\n        reserveFraction: pp.get(this.#e.settings) / 100,\n        signal: e\n      });\n    } catch (h) {\n      if (e.aborted || !xn(this.#e.model(), s))\n        return false;\n      l(\"Usage-aware runtime preflight failed open\", {\n        provider: s.provider,\n        model: s.id,\n        error: String(h)\n      });\n      return false;\n    }\n    if (e.aborted || !xn(this.#e.model(), s))\n      retu"
+    },
+    "spawn-chain": {
+      "offset": 183580310,
+      "source": "function xj(t) {\n  const { settings: s, id: a, candidates: c, inheritedFallbackChain: u, model: f, authFallbackUsed: p } = t;\n  if (!f || p || c.length === 0)\n    return;\n  const g = c.findIndex((A) => A.model.provider === f.provider && A.model.id === f.id);\n  if (g < 0)\n    return;\n  const h = c.slice(g + 1).map((A) => A.selector);\n  const S = h.length > 0 ? h : u;\n  if (!Array.isArray(S) || !S.every((A) => typeof A === \"string\")) {\n    return;\n  }\n  const k = t9(a);\n  N9(s, k, { primary: c[g].selector, chain: S });\n  return k;\n}\nfunction Jlt(t, s, a) {\n  const c = t.listVisibleTo(s).sort((h, S) => (yNe[h.status] ?? 9) - (yNe[S.status] ?? 9) || S.lastActivity - h.lastActivity);\n  const u = sct;\n  const f = Math.max(0, c.length - u);\n  const p = (f > 0 ? c.slice(0, u) : c).map((h) => ({\n    id: h.id,\n    displayName: h.displayName,\n    kind: h.kind,\n    status: h.status,\n    activity: h.activity\n  }));\n  let g = 0;\n  for (const h of t.list()) {\n    if (h.id !== s && h.kind !== \"advisor\" && h.status === \"parked\" && tSt(h, a)) {\n      g++;\n    }\n  }\n  return { peers: p, parkedCount: g, omittedCount: f };\n}\nfunction Im(t) {\n  if (typeof t !== \"string\")\n    return t;\n  const s = t.trim();\n  if (!s)\n    return t;\n  if (!(s.startsWith(\"{\") || s.startsWith(\"[\")))\n    return t;\n  try {\n    return JSON.parse(s);\n  } catch {\n    return t;\n  }\n}\nfunction Mj(t, s = 500) {\n  let a;\n  try {\n    a = JSON.stringify(t) ?? \"null\";\n  } catch {\n    a = String(t);\n  }\n  return a.length > s ? `${a"
+    },
+    "retry-walk": {
+      "offset": 182007472,
+      "source": "  async#pe(e, t, s) {\n    const i = this.#e.thinkingLevelCeiling();\n    const n = s?.preserveFailedTurn ? t : this.#e.agent.state.messages.findLast((h) => h.role === \"assistant\" && h !== t);\n    const o = t.fallbackCreditHandle;\n    const a = o ? this.#e.modelRegistry.find(t.provider, t.model) : undefined;\n    const d = a ? cCt(a) : [];\n    const c = this.#e.model();\n    const u = s?.sameModelRetryAvailable === true && n !== undefined && !!c && c.provider === n.provider && c.id === n.model;\n    for (const h of this.retryFallbackChainKeys(e)) {\n      for (const p of this.findRetryFallbackCandidates(h, e, undefined, s)) {\n        if (this.isRetryFallbackSelectorSuppressed(p))\n          continue;\n        if (s?.refusalWalk && this.#R.has(L9(p)))\n          continue;\n        const b = Mo([p.raw], this.#e.modelRegistry, this.#e.settings);\n        const R = b.model ?? this.#e.modelRegistry.find(p.provider, p.id);\n        if (!R)\n          continue;\n        if (this.#fe(R, p))\n          continue;\n        if (s?.excludeProvider === R.provider)\n          continue;\n        const T = o !== undefined && R.api === \"anthropic-messages\" && R.provider === t.provider && d.includes(R.id) && Date.now() < o.expiresAt;\n        const D = o !== undefined && d.length > 0 && Date.now() < o.expiresAt;\n        const g = s?.refusalWalk === true && D;\n        if ((u || g) && !T && R.api === \"anthropic-messages\" && n?.api === \"anthropic-messages\" && n.provider === R.provider && n.model !== R.id && n.conten"
+    }
+  }
+}
