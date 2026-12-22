@@ -16,6 +16,12 @@
 #     резолвится в `npm run <key>` в cwd (cwd обязан быть деревом с package.json).
 #   * Неизвестный ключ — именованный отказ rc 1, ни один более ранний ключ
 #     того же вызова не должен был не отработать.
+#   * legkij-ключ исполняется под лимитом времени (контракт 267, И5): предел —
+#     CI_LEGKIJ_TIMEOUT_SECONDS (ASCII-десятичная запись без знака, значение
+#     1…999999999 секунд; нет переменной — 120 секунд); истечение лимита —
+#     именованный отказ rc 124 со строкой `lane: LEGKIJ_TIMEOUT <ключ> (<секунд>s)`,
+#     поздние ключи не исполняются; значение вне области — именованный отказ rc 1
+#     `lane: LEGKIJ_TIMEOUT_CONFIG <ключ>` ДО запуска ключа.
 #
 # Защиты (модель угроз контракта 083, инвариант 2):
 #   * остановка на первом отказе — fail-fast (поведение прежней последовательной
@@ -48,12 +54,14 @@ fi
 # комментарии — строки, начинающиеся с «#» (после tab-strip'а).
 declare -A LANE_CMD=()
 declare -A LANE_WEIGHT=()
+declare -A LANE_KIND=()
 while IFS=$'\t' read -r kind key weight command; do
   case "$kind" in
     step|legkij)
       [ -n "$key" ] || continue
       LANE_CMD["$key"]="$command"
       LANE_WEIGHT["$key"]="$weight"
+      LANE_KIND["$key"]="$kind"
       ;;
   esac
 done < <(awk -F'	' '/^[[:space:]]*#/ {next} $1=="step" || $1=="legkij" {print}' "$REG")
@@ -69,6 +77,38 @@ for k in "$@"; do
   fi
   printf '+ %s\n' "$cmd" >&2
   t0="$(date +%s)"
+  # ЛИМИТ legkij-КЛЮЧА (контракт 267, И5): зависший лёгкий ключ заканчивается
+  # ИМЕНОВАННЫМ отказом rc124, поздние ключи не исполняются (fail-fast ниже).
+  # Предел — документированный runtime-шов CI_LEGKIJ_TIMEOUT_SECONDS: ASCII-десятичная
+  # запись без знака (полное совпадение ^0*[1-9][0-9]*$), значение 1…999999999 секунд
+  # ПОСЛЕ строкового удаления ведущих нулей (без восьмеричной интерпретации и без
+  # ограничения длины исходной записи). Нет переменной — 120 секунд; заданная пустая
+  # строка и всё вне области (не-цифры, «+1», «1000000000») — именованный отказ
+  # rc 1 «lane: LEGKIJ_TIMEOUT_CONFIG <ключ>» ДО запуска ключа, без насыщения и без
+  # замены default. Тяжёлый шаг (kind=step) этого лимита не получает.
+  limit=""
+  timer=()
+  timer_log=""
+  if [ "${LANE_KIND[$k]}" = "legkij" ]; then
+    limit="${CI_LEGKIJ_TIMEOUT_SECONDS-120}"
+    if [[ ! "$limit" =~ ^0*[1-9][0-9]*$ ]]; then
+      printf 'lane: LEGKIJ_TIMEOUT_CONFIG %s\n' "$k" >&2
+      exit 1
+    fi
+    limit="${limit#"${limit%%[!0]*}"}"
+    if [ "${#limit}" -gt 9 ]; then
+      printf 'lane: LEGKIJ_TIMEOUT_CONFIG %s\n' "$k" >&2
+      exit 1
+    fi
+    timer=(timeout --verbose --kill-after=2s "${limit}s")
+    # Диагностика таймера — в отдельный файл: по ней отличается ЭСКАЛАЦИЯ
+    # SIGKILL (таймер убит — приходит 137) от собственного exit 137 ключа.
+    timer_log="$(mktemp)" || exit 1
+  fi
+  # stderr команды (и диагностика таймера) уходят во временный файл и возвращаются
+  # в поток после исполнения — так строка о KILL доступна для разбора отказа.
+  exec 3>&2
+  if [ -n "$timer_log" ]; then exec 2>"$timer_log"; fi
   # GITHUB_EVENT_NAME у self-test'ов СНИМАЕТСЯ (решение консультанта m2541 п.3,
   # вариант (б)). Джоба pull_request экспортирует GITHUB_EVENT_NAME=pull_request
   # в окружение ВСЕХ шагов lane, а замороженное И1 218
@@ -93,13 +133,29 @@ for k in "$@"; do
   # видеть событие.
   case "$k" in
     *-family-selftest|check:document|drill:contract-change)
-      env -u GITHUB_EVENT_NAME bash -c "$cmd"
+      env -u GITHUB_EVENT_NAME "${timer[@]}" bash -c "$cmd"
       ;;
     *)
-      bash -c "$cmd"
+      "${timer[@]}" bash -c "$cmd"
       ;;
   esac
   rc=$?
+  exec 2>&3 3>&-
+  if [ -n "$timer_log" ]; then
+    cat "$timer_log" >&2
+    # ЭСКАЛАЦИЯ SIGKILL (kill-after=2с): таймер убит — приходит 137. Это НЕ
+    # собственный exit 137 ключа: доказательство эскалации — строка таймера о KILL.
+    # Собственный 137 ключа остаётся 137 (его проксирует «lane: отказ ключа …»).
+    if [ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"; then
+      rc=124
+    fi
+    rm -f "$timer_log"
+  fi
+  # ИСТЕЧЕНИЕ ЛИМИТА (контракт 267, И5): rc 124 — именованный отказ таймера; имя
+  # таймаута — отдельная строка stderr, чтобы отказ читался без разбора кодов.
+  if [ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ]; then
+    printf 'lane: LEGKIJ_TIMEOUT %s (%ss)\n' "$k" "$limit" >&2
+  fi
   t1="$(date +%s)"
   printf 'замер: %s %d\n' "$k" "$((t1 - t0))"
   if [ "$rc" -ne 0 ]; then
