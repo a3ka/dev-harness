@@ -8,8 +8,8 @@
 СДАЧА: fixtures/workshop_project/sharing_b11m_269/SDACHA.md
 
 ПРЕДПОСЫЛКИ:
-- Linux с /proc/self/fd, доступная CPU affinity, Bash, GNU readlink/ln/mv/taskset/nice, Python 3, Git с закреплёнными объектами истории, jq; shellcheck по ops/server/validators.tsv.
-- Существующий setting GitHub Actions и прежние permissions; новых secrets, variables, environments и прав не требуется. Нагрузка синтетическая, токены и настоящая agent.db не читаются.
+- setting Linux с /proc/self/fd, доступная CPU affinity, Bash, GNU readlink/ln/mv/taskset/nice, Python 3, Git с закреплёнными объектами истории, jq; shellcheck по ops/server/validators.tsv.
+- setting Существующий setting GitHub Actions и прежние permissions; новых secrets, variables, environments и прав не требуется. Нагрузка синтетическая, токены и настоящая agent.db не читаются.
 
 ## Предмет
 

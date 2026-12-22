@@ -428,5 +428,109 @@
     "expected_rc": 0,
     "stdout": "СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)\n",
     "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_spec_ready",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_provodka",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_threat_model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 2 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_precision_gate",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "provodka-done",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "sdacha",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md",
+      "--run"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)\n",
+    "stderr": ""
   }
 ]
