@@ -50,7 +50,7 @@ const EXHAUSTION_WAIT_MS = 300_000;
 const WAIT_MS_IN_ERROR = /retry-after-ms=(\d+)/;
 
 type Tier = { model?: unknown; fallback?: unknown; autoFallback?: unknown };
-type Roster = { models?: Record<string, unknown>; tiers?: Record<string, Tier> };
+type Roster = { models?: Record<string, unknown>; tiers?: Record<string, Tier>; roles?: Record<string, unknown> };
 // Снимок хода ассистента: каждое поле проверяется на месте использования (typeof),
 // граница — единственное место, где неизвестная форма события становится именованной.
 type TurnSnapshot = {
@@ -69,13 +69,15 @@ type SessionEntry = {
   type?: unknown;
   model?: unknown;
   modelRole?: unknown;
+  agent?: unknown;
   retryFallback?: { chain?: unknown } | null;
 };
 // Модель-факт omp (ctx.models.current/resolve): провайдер и идентификатор модели.
 type ModelFact = { provider?: unknown; id?: unknown };
 type ExtensionContext = {
-  sessionManager?: { getEntries?: () => unknown };
+  sessionManager?: { getEntries?: () => unknown; getSessionId?: () => unknown };
   models?: { current?: () => ModelFact | undefined; resolve?: (selector: string) => ModelFact | undefined };
+  abort?: () => unknown;
 };
 
 // Реестр исчерпаний ПРОЦЕССА, а не модуля: субагент грузит СВОЮ копию этого файла
@@ -94,16 +96,23 @@ function providerOf(selector: string): string | undefined {
   return slash > 0 ? selector.slice(0, slash) : undefined;
 }
 
+// Реестр УСТАНОВКИ: роли→тиры, тиры→модели, семейства→selector. Единственный
+// источник — config/agent_models.json (пин тот же, что и у 129/215). Источника нет или
+// он побит — назначений нет: спавн идёт как есть, квотного маршрута суда нет.
+function readRoster(): Roster | undefined {
+  try {
+    return JSON.parse(readFileSync(CFG, 'utf8')) as Roster;
+  } catch {
+    return undefined;
+  }
+}
+
 // Запасная модель тира: единственный источник — config/agent_models.json. Тир идёт
 // по modelRole спавна (`@slow` и `slow` — одна роль), помечается autoFallback,
 // ссылается на семейство `@…`, а селектор семейства берётся из models.
 function fallbackSelector(modelRole: string): string | undefined {
-  let roster: Roster;
-  try {
-    roster = JSON.parse(readFileSync(CFG, 'utf8')) as Roster;
-  } catch {
-    return undefined; // источника нет/побит — спавн идёт как есть
-  }
+  const roster = readRoster();
+  if (roster === undefined) return undefined;
   const tier = roster.tiers?.[modelRole.startsWith('@') ? modelRole.slice(1) : modelRole];
   if (!tier || tier.autoFallback !== true || typeof tier.fallback !== 'string') return undefined;
   const selector = roster.models?.[tier.fallback.startsWith('@') ? tier.fallback.slice(1) : tier.fallback];
@@ -289,6 +298,140 @@ async function routeContentRefusal(api: PiLike, event: unknown, ctx: unknown): P
   }
 }
 
+// ── 266: ИСЧЕРПАНИЕ КВОТЫ ТИРА → ИМЕНОВАННЫЙ ОТКАЗ ──────────────────────────
+// (контракт 266, frozen/contracts/266/1). Расширение маршрутов 129 и 215, НЕ второй
+// маршрутизатор: подмена на спавне (129) и отказ по содержанию (215) сохраняются.
+//
+// СИГНАЛ — квотный отказ 429: ход ассистента со stopReason=error и errorStatus=429.
+// 400 и прочие статусы квотным отказом НЕ являются (инвариант И4).
+//
+// РАЗРЕШЁННЫЙ НАБОР моделей тира (инвариант И2) — две: назначенная primary сессии
+// (первая модель сессии; при явном назначении 222 — именно она) и объявленный
+// авто-фолбэк тира при autoFallback=true. autoFallback=false/null ручную запасную не
+// открывает. Модель вне тира (sonnet через task-glm, parent, default, иной здоровый
+// провайдер) в набор НЕ входит: после исчерпания на неё не уходит ни одного
+// HTTP-вызова и ни одного model_change.
+//
+// ДЕЙСТВИЕ — исчерпание ВСЕХ разрешённых моделей: именованный квиток
+// fallback-route-266 (reason=TIER_QUOTA_EXHAUSTED, tier, role, retryAfterMs) в СВОЁМ
+// публичном JSONL и остановка сессии-судьи (exit 1 ребёнка) — без yield, вердикта и
+// вердикт-строки. Не-судейские роли (архитектор, исполнитель, оркестратор) квитка не
+// получают и ведут себя как прежде (инвариант И5).
+
+// Роли-СУДЬИ: конечный квотный маршрут только у них (инвариант И1).
+const JUDGE_ROLES: Record<string, true> = {
+  adversary: true,
+  critic: true,
+  'critic-sol': true,
+  reviewer: true,
+  arbiter: true,
+};
+
+// Срок сброса квоты, сообщённый провайдером: положительные миллисекунды. Срока нет —
+// литерал 'unknown' (инвариант И3): выдуманное время запрещено.
+const RETRY_AFTER_MS = /retry-after-ms=(\d+)/;
+
+// Состояние сессии-судьи: роль, тир, разрешённый набор и уже исчерпанные модели.
+type JudgeSession = {
+  role: string;
+  tier: string;
+  allowed: string[];
+  failed: Set<string>;
+  refused: boolean;
+};
+
+// Состояние — ПО СЕССИИ, а не по модулю: расширение обслуживает и родительскую
+// сессию, и сессию ребёнка; ключ — идентификатор сессии omp. Symbol.for — одно место
+// на globalThis для всех копий расширения в процессе (как у реестра 129 выше).
+const JUDGE_STATE = Symbol.for('dev-harness.fallback-route.judge.v1');
+const gj = globalThis as unknown as Record<symbol, Map<string, JudgeSession> | undefined>;
+const judgeSessions: Map<string, JudgeSession> = gj[JUDGE_STATE] ?? (gj[JUDGE_STATE] = new Map<string, JudgeSession>());
+
+// Тир роли-судьи и объявленный авто-фолбэк тира: реестр ролей УСТАНОВКИ
+// (config/agent_models.json: roles→tiers). Роли в реестре нет — суда нет.
+function tierOfJudge(roster: Roster, role: string): { tier: string; fallback?: string } | undefined {
+  const tier = roster.roles?.[role];
+  if (typeof tier !== 'string') return undefined;
+  const spec = roster.tiers?.[tier];
+  if (spec === undefined) return undefined;
+  if (spec.autoFallback !== true || typeof spec.fallback !== 'string') return { tier };
+  const selector = roster.models?.[spec.fallback.startsWith('@') ? spec.fallback.slice(1) : spec.fallback];
+  return typeof selector === 'string' ? { tier, fallback: selector } : { tier };
+}
+
+// Идентификатор сессии omp — ключ состояния. Неизвестная форма — пустой ключ.
+function sessionKey(ctx: unknown): string {
+  const manager = (ctx as ExtensionContext | undefined)?.sessionManager;
+  const id = typeof manager?.getSessionId === 'function' ? manager.getSessionId() : undefined;
+  return typeof id === 'string' ? id : '';
+}
+
+// session_start — фиксация разрешённого набора ДО первого хода: снимок модели
+// сессии берётся здесь, а не по факту отказа (к этому моменту omp уже мог переключить
+// модель, и набор вышел бы за тир — инвариант И2).
+function openJudgeSession(ctx: unknown): void {
+  const key = sessionKey(ctx);
+  // Состояние сессии начинается заново: чужая (не-судья) сессия в том же процессе
+  // не наследует квотный маршрут предыдущей (инвариант И5).
+  judgeSessions.delete(key);
+  const context = ctx as ExtensionContext | undefined;
+  const manager = context?.sessionManager;
+  if (manager === undefined || typeof manager.getEntries !== 'function') return;
+  const entries = manager.getEntries();
+  if (!Array.isArray(entries)) return;
+  const init = lastEntry(entries as SessionEntry[], 'session_init');
+  if (init === undefined) return;
+  const role = init.agent;
+  if (typeof role !== 'string' || JUDGE_ROLES[role] !== true) return;
+  const roster = readRoster();
+  if (roster === undefined) return;
+  const judge = tierOfJudge(roster, role);
+  if (judge === undefined) return;
+  const primary = selectorOf(context?.models?.current?.());
+  if (primary === undefined) return;
+  const allowed = [primary];
+  if (judge.fallback !== undefined) {
+    const target = selectorOf(context?.models?.resolve?.(judge.fallback));
+    if (target !== undefined && !allowed.includes(target)) allowed.push(target);
+  }
+  judgeSessions.set(key, { role, tier: judge.tier, allowed, failed: new Set(), refused: false });
+}
+
+// message_end — квотный отказ 429: модель в счёт исчерпанных; когда исчерпаны ВСЕ
+// разрешённые модели тира — именованный квиток и остановка сессии-судьи.
+function refuseOnTierExhaustion(api: PiLike, event: unknown, ctx: unknown): void {
+  const turn = (event as { message?: TurnSnapshot } | null)?.message;
+  if (turn === undefined) return;
+  if (turn.role !== 'assistant' || turn.stopReason !== 'error' || turn.errorStatus !== 429) return;
+  const state = judgeSessions.get(sessionKey(ctx));
+  if (state === undefined || state.refused) return;
+  const provider = turn.provider;
+  const model = turn.model;
+  if (typeof provider !== 'string' || typeof model !== 'string') return;
+  state.failed.add(`${provider}/${model}`);
+  if (!state.allowed.every((selector) => state.failed.has(selector))) return;
+  const wait = RETRY_AFTER_MS.exec(String(turn.errorMessage ?? ''));
+  const retryAfterMs = wait !== null && Number(wait[1]) > 0 ? wait[1] : 'unknown';
+  if (typeof api.appendEntry === 'function') {
+    api.appendEntry('fallback-route-266', {
+      reason: 'TIER_QUOTA_EXHAUSTED',
+      tier: state.tier,
+      role: state.role,
+      retryAfterMs,
+    });
+  }
+  state.refused = true;
+  // Остановка сессии-судьи: отказ ИМЕНОВАН, ход за границей разрешённого набора не
+  // уходит. abort() не ждём внутри хода, который он прерывает.
+  const context = ctx as ExtensionContext | undefined;
+  if (typeof context?.abort === 'function') {
+    const aborted = context.abort();
+    if (typeof (aborted as { catch?: unknown } | undefined)?.catch === 'function') {
+      (aborted as Promise<unknown>).catch(() => {});
+    }
+  }
+}
+
 type PiLike = {
   on?: (name: string, handler: (event: unknown, ctx?: unknown) => unknown) => unknown;
   setModel?: (model: unknown) => unknown;
@@ -308,5 +451,13 @@ export default function register(pi: unknown): void {
   // запасную модель тира при отказе по содержанию.
   api.on('message_end', async (event: unknown, ctx?: unknown) => {
     await routeContentRefusal(api, event, ctx);
+  });
+  // 266: разрешённый набор тира фиксируется на старте сессии; квотный отказ 429 на
+  // последней разрешённой модели останавливает сессию-судью именованным квитком.
+  api.on('session_start', (_event: unknown, ctx?: unknown) => {
+    openJudgeSession(ctx);
+  });
+  api.on('message_end', (event: unknown, ctx?: unknown) => {
+    refuseOnTierExhaustion(api, event, ctx);
   });
 }
