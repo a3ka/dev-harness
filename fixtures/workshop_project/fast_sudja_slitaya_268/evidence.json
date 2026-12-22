@@ -1,0 +1,249 @@
+[
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--model"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "GREEN merged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN protected-head/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN protected-head/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-policy/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN evil-policy/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nRED ff/alpha OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED ff/beta OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN rebase/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN rebase/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN octopus/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN octopus/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN ambiguous/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nGREEN ambiguous/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nRED unreachable/alpha OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED unreachable/beta OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN base-not-ancestor/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN base-not-ancestor/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN off-mainline/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN off-mainline/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN worker-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN worker-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN unmerged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN unmerged-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-safe/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN object-mismatch/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN object-mismatch/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN case-sensitive/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN case-sensitive/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN safe-symlink/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nGREEN safe-symlink/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nRED safe-gitlink/alpha OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED safe-gitlink/beta OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN builtin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN builtin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN empty-merged/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN empty-merged/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED lock-merged-safe/alpha RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-merged-safe/beta RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-protected/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-protected/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-evil/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-evil/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-worker/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-worker/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-gc/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-gc/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-poison-origin/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-poison-origin/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-unmerged/alpha RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nRED lock-unmerged/beta RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: GROUP_CONFIG_INVALID\\n\"}\nCELLS 78 FAILURES 20\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--model"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "GREEN merged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN protected-head/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN protected-head/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-policy/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN evil-policy/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN ff/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-no-merge\\n\"}\nGREEN ff/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-no-merge\\n\"}\nGREEN rebase/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN rebase/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN octopus/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN octopus/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN ambiguous/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nGREEN ambiguous/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nGREEN unreachable/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN unreachable/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN base-not-ancestor/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN base-not-ancestor/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN off-mainline/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN off-mainline/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN worker-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN worker-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN unmerged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN unmerged-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-safe/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN object-mismatch/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN object-mismatch/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN case-sensitive/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN case-sensitive/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN safe-symlink/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nGREEN safe-symlink/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nGREEN safe-gitlink/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/submodule\\\"\\n\"}\nGREEN safe-gitlink/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/submodule\\\"\\n\"}\nGREEN builtin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN builtin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN empty-merged/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN empty-merged/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED lock-merged-safe/alpha RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-merged-safe/beta RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-protected/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-protected/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-evil/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-evil/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-worker/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-worker/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-gc/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-gc/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-poison-origin/alpha REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-poison-origin/beta REASON {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-unmerged/alpha RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nRED lock-unmerged/beta RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: PROFIL_NEDOSTUPEN: путь реестра паузы предмета 761 не удостоверен\\n\"}\nCELLS 78 FAILURES 14\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "GREEN merged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-later-main/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN merged-ancestor-second/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN protected-head/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN protected-head/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-merge/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN evil-policy/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN evil-policy/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN policy-removal/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"harness.project.json\\\"\\n\"}\nGREEN ff/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-no-merge\\n\"}\nGREEN ff/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-no-merge\\n\"}\nGREEN rebase/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN rebase/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN octopus/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN octopus/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-octopus\\n\"}\nGREEN ambiguous/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nGREEN ambiguous/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-ambiguous\\n\"}\nGREEN unreachable/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN unreachable/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-unreachable\\n\"}\nGREEN base-not-ancestor/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN base-not-ancestor/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-base\\n\"}\nGREEN off-mainline/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN off-mainline/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-mainline\\n\"}\nGREEN worker-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN worker-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN unmerged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN unmerged-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-safe/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-author-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-card-base/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN poison-worker-origin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN object-mismatch/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN object-mismatch/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN gc-fallback/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base:judge-head\\n\"}\nGREEN case-sensitive/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN case-sensitive/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN safe-symlink/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nGREEN safe-symlink/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/link\\\"\\n\"}\nGREEN safe-gitlink/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/submodule\\\"\\n\"}\nGREEN safe-gitlink/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: \\\"app/submodule\\\"\\n\"}\nGREEN builtin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN builtin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"AGENTS.md\\\"\\n\"}\nGREEN empty-merged/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN empty-merged/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN future-tags/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN lock-merged-safe/alpha  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nGREEN lock-merged-safe/beta  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nGREEN lock-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-evil/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-evil/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-worker/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-worker/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-gc/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-gc/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-poison-origin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-poison-origin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-unmerged/alpha  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nGREEN lock-unmerged/beta  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nCELLS 78 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "stabs",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "STAB always-admit protected-head/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB always-admit protected-head/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB tip-without-ancestor evil-merge/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB tip-without-ancestor evil-merge/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB author-base poison-author-base/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB author-base poison-author-base/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB head-only evil-merge/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB head-only evil-merge/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB accept-ff ff/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB accept-ff ff/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB worker-too worker-merged/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB worker-too worker-merged/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB worker-origin poison-worker-origin/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB worker-origin poison-worker-origin/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-object object-mismatch/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-object object-mismatch/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB first-candidate ambiguous/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB first-candidate ambiguous/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-mainline off-mainline/alpha CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-mainline off-mainline/beta CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nZHIVYH 0 LIVE []\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "catalog",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "CELLS 78 STABS 10\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "syntax",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--sintaksis"
+    ],
+    "rc": 2,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "NOT_IMPLEMENTED: режим неизвестен: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh; использование: validate_std.sh workflow <файл> | bash <файл> | json <схема> <документ>\nNOT_IMPLEMENTED: Command '['bash', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/scripts/validate_std.sh', '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh']' returned non-zero exit status 2.\n"
+  },
+  {
+    "stage": "battery",
+    "name": "production-before",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "RED merged-safe/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED merged-safe/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED merged-later-main/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED merged-later-main/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED merged-ancestor-second/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED merged-ancestor-second/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED protected-head/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED protected-head/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED evil-merge/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED evil-merge/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED evil-policy/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED evil-policy/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED policy-removal/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED policy-removal/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED ff/alpha OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED ff/beta OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED rebase/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED rebase/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED octopus/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED octopus/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED ambiguous/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED ambiguous/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED unreachable/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED unreachable/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED base-not-ancestor/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED base-not-ancestor/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED off-mainline/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED off-mainline/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN worker-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN worker-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN unmerged-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-safe/beta  {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nGREEN unmerged-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN unmerged-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-merged/alpha  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-merged/beta  {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nGREEN scope-safe/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-safe/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/alpha  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-empty/beta  {\"rc\": 0, \"stdout\": \"FAST_TRACK_SCOPE 0\\n\", \"stderr\": \"\"}\nGREEN scope-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nGREEN scope-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PROTECTED_PATH: \\\"secure/key.js\\\"\\n\"}\nRED poison-author-base/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED poison-author-base/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED poison-card-base/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED poison-card-base/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED poison-worker-origin/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED poison-worker-origin/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED object-mismatch/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED object-mismatch/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED gc-fallback/alpha OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED gc-fallback/beta OUTCOME {\"rc\": 0, \"stdout\": \"FAST\\n\", \"stderr\": \"\"}\nRED case-sensitive/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED case-sensitive/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED safe-symlink/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED safe-symlink/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED safe-gitlink/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED safe-gitlink/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED builtin/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED builtin/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED empty-merged/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED empty-merged/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED future-tags/alpha OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED future-tags/beta OUTCOME {\"rc\": 2, \"stdout\": \"\", \"stderr\": \"NOT_DETERMINED: refs.base\\n\"}\nRED lock-merged-safe/alpha RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nRED lock-merged-safe/beta RC,START_EFFECT {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-protected/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-protected/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-evil/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-evil/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-worker/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-worker/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nRED lock-gc/alpha RC,REASON,DENIAL_LEDGER {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"ПРЕДУПРЕЖДЕНИЕ: VETKA_NEDOSTUPNA: предмет 761: ветка wip/761/implementer в /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/tmp/j/fast268-369q0n5_/candidate не читается — OBJECT не сверить\\n\"}\nRED lock-gc/beta RC,REASON,DENIAL_LEDGER {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"ПРЕДУПРЕЖДЕНИЕ: VETKA_NEDOSTUPNA: предмет 761: ветка wip/761/implementer в /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/tmp/j/fast268-6o_v84h1/candidate не читается — OBJECT не сверить\\n\"}\nGREEN lock-poison-origin/alpha  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-poison-origin/beta  {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"ОТКАЗ: FAST_TRACK_CARD: предмет 761: карточка быстрого маршрута не проходит допуск — контракт не заморожен: 761\\n\"}\nGREEN lock-unmerged/alpha  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nGREEN lock-unmerged/beta  {\"rc\": 0, \"stdout\": \"PUSCHEM Reviewer268 Complior-mob/761 (sudja/reviewer)\\n\", \"stderr\": \"\"}\nCELLS 78 FAILURES 54\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "context",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/fixtures/workshop_project/fast_sudja_slitaya_268/check_context.sh"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "FROZEN_SOURCES 157 INTERSECTIONS 393 PINNED_TAGS 461\nSOURCE frozen/contracts/258/2 8cd44634649a737857716f31c76e40b46aa334e7 contracts/258-fast-track.md 8b2ac025d857ad1d20df918a72ef8a7e25a9f87ff89eea90ae18d3a6d16ac99a\nЗОНА implementer: scripts/check_fast_track_scope.sh scripts/lib_fast_track.py scripts/fast_track.schema.json scripts/done_contract.sh scripts/make_task.sh scripts/spawn_agent.sh scripts/zamok_predmeta.sh\nЗОНА orchestrator: AGENTS.md roles/orchestrator.md roles/reviewer.md registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml\nSOURCE frozen/contracts/259/2 a7d779f3404b0d1b76c7a970f359ddcfcb8a8922 contracts/259-fast-done-reviewer-verdikt.md 828d784ada36b0c9cfcf4bb460ea18542d99a6cede6f4d9d35803f0d2ed814fc\nЗОНА implementer: scripts/lib_fast_track.py scripts/qualified_runners_259/\nЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml\nSOURCE frozen/contracts/264/1 884db9061ea15ec0ef5a1b4ec67b9dca274030d2 contracts/264-fast-done-sync-main-posle-accept.md 8a387e853c7a4dca9a07baae1e9ae4caef181f7a9f1b7b45c025b4573501cc14\nЗОНА implementer: scripts/lib_fast_track.py\nЗОНА orchestrator: registry/ci-steps.tsv registry/ci-zamery.tsv .github/workflows/ci.yml\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "syntax",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_spec_ready",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/268-fast-sudja-slitaya-golova.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_provodka",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/268-fast-sudja-slitaya-golova.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_threat_model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/268-fast-sudja-slitaya-golova.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_precision_gate",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/268-fast-sudja-slitaya-golova.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "future-refs",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb381013a8/m/fixtures/workshop_project/fast_sudja_slitaya_268/check_context.sh",
+      "--future-refs"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "FUTURE_REFS_UNCHANGED\n",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "sdacha",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/268-fast-sudja-slitaya-golova.md",
+      "--run"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=10 карта=17/17 дельта=0)\n",
+    "stderr": ""
+  }
+]
