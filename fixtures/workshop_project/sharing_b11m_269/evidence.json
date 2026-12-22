@@ -1,0 +1,432 @@
+[
+  {
+    "stage": "initial-diagnostic",
+    "name": "baseline-four-batches",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--measure-baseline"
+    ],
+    "rc": null,
+    "timeout_seconds": 120,
+    "stdout": "",
+    "stderr": "Command timed out after 120 seconds; no flake count inferred."
+  },
+  {
+    "stage": "battery",
+    "name": "baseline",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--measure-baseline"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "{\"rows\": [[47, 66, 15, 128], [42, 70, 16, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=47 refused=66 leak=15 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\nb11m: ok=42 refused=70 leak=16 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 415, \"verdicts\": [\"0\", \"0\"], \"zero_leak_runs\": 0, \"runs\": 2, \"resolver_invocations\": 256}\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--model"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "RED mutant-load DETERMINISM\n{\"case\": \"mutant-load\", \"observation\": {\"rows\": [[0, 128, 0, 128], [0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"], [\"2\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\nb11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 1\\n\", \"cpu\": \"0\", \"load_ticks\": 1078, \"verdicts\": [\"1\", \"1\"], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN honest-load OBSERVED\n{\"case\": \"honest-load\", \"observation\": {\"rows\": [[62, 66, 0, 128], [66, 62, 0, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11h: ok=62 refused=66 leak=0 (RACE_N=128)\\nTRIAL269 1 0\\nb11h: ok=66 refused=62 leak=0 (RACE_N=128)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 489, \"verdicts\": [\"0\", \"0\"], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN threshold OBSERVED\n{\"case\": \"threshold\", \"observation\": {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 14, \"verdicts\": [\"1\"], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}}\nGREEN preservation OBSERVED\n{\"case\": \"preservation\", \"observation\": {\"errors\": [], \"git_diff\": \"\"}}\nCELLS 4 FAILURES 1\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "stabs",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--stabs"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "barrier-removed NAMED_RED=True CONTROL=False HONEST_NEIGHBOR=True {\"rows\": [[128, 0, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=128 refused=0 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 634, \"verdicts\": [\"1\"], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nalternator-pass NAMED_RED=True CONTROL=False HONEST_NEIGHBOR=True {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 646, \"verdicts\": [\"1\"], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nprobabilistic NAMED_RED=True CONTROL=False HONEST_NEIGHBOR=True {\"rows\": [[43, 65, 20, 128]], \"trials\": [[\"1\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=43 refused=65 leak=20 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\n\", \"cpu\": \"0\", \"load_ticks\": 374, \"verdicts\": [\"0\"], \"zero_leak_runs\": 0, \"runs\": 1, \"resolver_invocations\": 128}\ncounter-only NAMED_RED=True CONTROL=False HONEST_NEIGHBOR=True {\"reason\": \"OBSERVER_MISMATCH\", \"reported\": [[0, 0, 128, 128]], \"actual\": [], \"invocations\": 0, \"stderr\": \"b11m: ok=0 refused=0 leak=128 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\n\"}\nthreshold-zero NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\n\", \"cpu\": \"0\", \"load_ticks\": 21, \"verdicts\": [\"0\"], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nSTABS 5 ZHIVYH 4\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "catalog",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "{\"cells\": [\"mutant-load\", \"honest-load\", \"threshold\", \"preservation\"], \"links\": [[\"barrier-removed\", \"mutant-load\", \"honest-load\"], [\"alternator-pass\", \"mutant-load\", \"honest-load\"], [\"probabilistic\", \"mutant-load\", \"honest-load\"], [\"counter-only\", \"mutant-load\", \"preservation\"], [\"threshold-zero\", \"threshold\", \"preservation\"]], \"K\": 256, \"RACE_N\": 128}\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "syntax",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "SYNTAX_FILES 8\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "production",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "RED mutant-load DETERMINISM\n{\"case\": \"mutant-load\", \"observation\": {\"rows\": [[45, 65, 18, 128], [41, 60, 27, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=45 refused=65 leak=18 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\nb11m: ok=41 refused=60 leak=27 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 1047, \"verdicts\": [\"0\", \"0\"], \"zero_leak_runs\": 0, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN honest-load OBSERVED\n{\"case\": \"honest-load\", \"observation\": {\"rows\": [[59, 69, 0, 128], [60, 68, 0, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11h: ok=59 refused=69 leak=0 (RACE_N=128)\\nTRIAL269 1 0\\nb11h: ok=60 refused=68 leak=0 (RACE_N=128)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 920, \"verdicts\": [\"0\", \"0\"], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN threshold OBSERVED\n{\"case\": \"threshold\", \"observation\": {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 19, \"verdicts\": [\"1\"], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}}\nGREEN preservation OBSERVED\n{\"case\": \"preservation\", \"observation\": {\"errors\": [], \"git_diff\": \"\"}}\nCELLS 4 FAILURES 1\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "context",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/fixtures/workshop_project/sharing_b11m_269/check_context.sh"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "FROZEN_SOURCES 7 INTERSECTIONS 9 PINNED_TAGS 461\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "baseline",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--measure-baseline"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "{\"rows\": [[19, 109, 0, 128], [19, 109, 0, 128]], \"trials\": [[\"1\", \"1\"], [\"2\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=19 refused=109 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\nb11m: ok=19 refused=109 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 1\\n\", \"cpu\": \"0\", \"load_ticks\": 470, \"verdicts\": [\"1\", \"1\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.TZmrZ3p3nb/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.TZmrZ3p3nb/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "GREEN mutant-load OBSERVED\n{\"case\": \"mutant-load\", \"observation\": {\"rows\": [[0, 0, 128, 128], [0, 0, 128, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=0 leak=128 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\nb11m: ok=0 refused=0 leak=128 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 1722, \"verdicts\": [\"0\", \"0\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_external\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.TB7wT2XgMI/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_external\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.TB7wT2XgMI/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 0, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN honest-load OBSERVED\n{\"case\": \"honest-load\", \"observation\": {\"rows\": [[18, 110, 0, 128], [18, 110, 0, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11h: ok=18 refused=110 leak=0 (RACE_N=128)\\nTRIAL269 1 0\\nb11h: ok=18 refused=110 leak=0 (RACE_N=128)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 316, \"verdicts\": [\"0\", \"0\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.fMHTwSAJMb/b11h-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.fMHTwSAJMb/b11h-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN threshold OBSERVED\n{\"case\": \"threshold\", \"observation\": {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 15, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 1, \"output\": \"\"}, {\"rc\": 1, \"output\": \"\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}}\nGREEN preservation OBSERVED\n{\"case\": \"preservation\", \"observation\": {\"errors\": [], \"git_diff\": \"\"}}\nCELLS 4 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "stabs",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "barrier-removed NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[128, 0, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=128 refused=0 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 1057, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.mP60BHOUYR/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.mP60BHOUYR/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nalternator-pass NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[128, 0, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=128 refused=0 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 1162, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.c1UOPsEQzR/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.c1UOPsEQzR/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nprobabilistic NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[19, 109, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=19 refused=109 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 279, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.n6wGyJRYXc/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.n6wGyJRYXc/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\ncounter-only NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"reason\": \"OBSERVER_MISMATCH\", \"reported\": [[0, 0, 128, 128]], \"actual\": [], \"invocations\": 0, \"samples\": [], \"stderr\": \"b11m: ok=0 refused=0 leak=128 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\n\"}\nreadlink-text-only NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 1099, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 1, \"output\": \"profile ОТКАЗ: объявленный путь отсутствует в дереве репо: ci.workflow=.github/workflows/ci.yml от корня /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.bpARUKqbYU/b11m-r\"}, {\"rc\": 1, \"output\": \"profile ОТКАЗ: объявленный путь отсутствует в дереве репо: ci.workflow=.github/workflows/ci.yml от корня /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.bpARUKqbYU/b11m-r\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nthreshold-zero NAMED_RED=True CONTROL=True HONEST_NEIGHBOR=True {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 0\\n\", \"cpu\": \"0\", \"load_ticks\": 19, \"verdicts\": [\"0\"], \"samples\": [{\"rc\": 1, \"output\": \"\"}, {\"rc\": 1, \"output\": \"\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}\nSTABS 6 ZHIVYH 0\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "catalog",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "{\"cells\": [\"mutant-load\", \"honest-load\", \"threshold\", \"preservation\"], \"links\": [[\"barrier-removed\", \"mutant-load\", \"honest-load\"], [\"alternator-pass\", \"mutant-load\", \"honest-load\"], [\"probabilistic\", \"mutant-load\", \"honest-load\"], [\"counter-only\", \"mutant-load\", \"preservation\"], [\"readlink-text-only\", \"mutant-load\", \"honest-load\"], [\"threshold-zero\", \"threshold\", \"preservation\"]], \"K\": 256, \"RACE_N\": 128}\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "syntax",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "SYNTAX_FILES 8\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "production",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 1,
+    "expected_rc": 1,
+    "stdout": "RED mutant-load DETERMINISM\n{\"case\": \"mutant-load\", \"observation\": {\"rows\": [[19, 109, 0, 128], [19, 109, 0, 128]], \"trials\": [[\"1\", \"1\"], [\"2\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=19 refused=109 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\nb11m: ok=19 refused=109 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 2 1\\n\", \"cpu\": \"0\", \"load_ticks\": 420, \"verdicts\": [\"1\", \"1\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.1QdS5XmdzT/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.1QdS5XmdzT/b11m-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN honest-load OBSERVED\n{\"case\": \"honest-load\", \"observation\": {\"rows\": [[19, 109, 0, 128], [17, 111, 0, 128]], \"trials\": [[\"1\", \"0\"], [\"2\", \"0\"]], \"stdout\": \"\", \"stderr\": \"b11h: ok=19 refused=109 leak=0 (RACE_N=128)\\nTRIAL269 1 0\\nb11h: ok=17 refused=111 leak=0 (RACE_N=128)\\nTRIAL269 2 0\\n\", \"cpu\": \"0\", \"load_ticks\": 424, \"verdicts\": [\"0\", \"0\"], \"samples\": [{\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.AQElHaIAEu/b11h-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}, {\"rc\": 0, \"output\": \"{\\\"language\\\":{\\\"value\\\":\\\"rust\\\",\\\"origin\\\":\\\"repo\\\"},\\\"projectId\\\":{\\\"value\\\":\\\"p1\\\",\\\"origin\\\":\\\"project\\\"},\\\"workspaceId\\\":{\\\"value\\\":\\\"w1\\\",\\\"origin\\\":\\\"project\\\"},\\\"repoId\\\":{\\\"value\\\":\\\"r_internal\\\",\\\"origin\\\":\\\"repo\\\"},\\\"schemaVersion\\\":{\\\"value\\\":1,\\\"origin\\\":\\\"project\\\"},\\\"projectLayer\\\":{\\\"value\\\":{\\\"version\\\":\\\"v10\\\",\\\"profilePath\\\":\\\"registry/harness-project.json\\\",\\\"layerRoot\\\":\\\"/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/tmp/j/tmp.AQElHaIAEu/b11h-layer\\\"},\\\"origin\\\":\\\"repo\\\"},\\\"workflowPaths\\\":{\\\"contracts\\\":{\\\"value\\\":\\\"contracts\\\",\\\"origin\\\":\\\"project\\\"},\\\"verdicts\\\":{\\\"value\\\":\\\"verdicts\\\",\\\"origin\\\":\\\"project\\\"},\\\"registry\\\":{\\\"value\\\":\\\"registry\\\",\\\"origin\\\":\\\"project\\\"},\\\"fixtures\\\":{\\\"value\\\":\\\"fixtures\\\",\\\"origin\\\":\\\"project\\\"}},\\\"commands\\\":{\\\"test\\\":{\\\"value\\\":\\\"cargo test\\\",\\\"origin\\\":\\\"project\\\"},\\\"build\\\":{\\\"value\\\":\\\"cargo build\\\",\\\"origin\\\":\\\"project\\\"},\\\"typecheck\\\":{\\\"value\\\":\\\"cargo check\\\",\\\"origin\\\":\\\"project\\\"},\\\"lint\\\":{\\\"value\\\":\\\"cargo clippy\\\",\\\"origin\\\":\\\"project\\\"}},\\\"git\\\":{\\\"value\\\":{\\\"canonicalRemote\\\":\\\"git@host:p1.git\\\"},\\\"origin\\\":\\\"project\\\"},\\\"ci\\\":{\\\"value\\\":{\\\"workflow\\\":\\\".github/workflows/ci.yml\\\"},\\\"origin\\\":\\\"project\\\"},\\\"barriers\\\":{\\\"mandatory\\\":{\\\"value\\\":[\\\"check_zones\\\"],\\\"origin\\\":\\\"project\\\"},\\\"optional\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}},\\\"packs\\\":{\\\"value\\\":[],\\\"origin\\\":\\\"project\\\"}}\"}], \"zero_leak_runs\": 2, \"runs\": 2, \"resolver_invocations\": 256}}\nGREEN threshold OBSERVED\n{\"case\": \"threshold\", \"observation\": {\"rows\": [[0, 128, 0, 128]], \"trials\": [[\"1\", \"1\"]], \"stdout\": \"\", \"stderr\": \"b11m: ok=0 refused=128 leak=0 (RACE_N=128, мутант check-then-open)\\nTRIAL269 1 1\\n\", \"cpu\": \"0\", \"load_ticks\": 152, \"verdicts\": [\"1\"], \"samples\": [{\"rc\": 1, \"output\": \"\"}, {\"rc\": 1, \"output\": \"\"}], \"zero_leak_runs\": 1, \"runs\": 1, \"resolver_invocations\": 128}}\nGREEN preservation OBSERVED\n{\"case\": \"preservation\", \"observation\": {\"errors\": [], \"git_diff\": \"\"}}\nCELLS 4 FAILURES 1\n",
+    "stderr": ""
+  },
+  {
+    "stage": "battery",
+    "name": "context",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t427d07828/m/fixtures/workshop_project/sharing_b11m_269/check_context.sh"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "FROZEN_SOURCES 7 INTERSECTIONS 9 PINNED_TAGS 461\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_spec_ready",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_provodka",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "проводка: строка вне грамматики: ЗОНА architect: contracts/269-sharing-b11m-determinizm.md fixtures/workshop_project/sharing_b11m_269/\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_threat_model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 2 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_precision_gate",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "provodka-done",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 1,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "проводка: строка вне грамматики: ЗОНА architect: contracts/269-sharing-b11m-determinizm.md fixtures/workshop_project/sharing_b11m_269/\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_spec_ready",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_provodka",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "check_threat_model",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 2 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+  },
+  {
+    "stage": "forms",
+    "name": "check_precision_gate",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "stage": "forms",
+    "name": "provodka-done",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_provodka.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "final",
+    "name": "sdacha",
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/269-sharing-b11m-determinizm.md",
+      "--run"
+    ],
+    "rc": 0,
+    "expected_rc": 0,
+    "stdout": "СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)\n",
+    "stderr": ""
+  }
+]
