@@ -2007,8 +2007,8 @@ def sync_tail(repo, base, obj, head, directory):
             # O вне first-parent цепочки H — определённый отказ, не отсутствие факта.
             raise Refusal(1, 'FAST_TRACK_REVIEW tail')
         if len(parents) == 1:
-            paths = git_out(repo, 'diff', '--no-renames', '--name-only', '-z',
-                            parents[0], current).split(b'\0')
+            paths = git_out(repo, 'diff', '--no-renames', '--ignore-submodules=none',
+                            '--name-only', '-z', parents[0], current).split(b'\0')
             if any(not allowed_path(repo, raw.decode('utf-8', 'replace'), parents[0], current, directory)
                    for raw in paths if raw):
                 raise Refusal(1, 'FAST_TRACK_REVIEW tail')
