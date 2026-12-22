@@ -25,7 +25,7 @@ def independent_counts():
             if isinstance(node, ast.Assign) and isinstance(node.value, ast.Dict):
                 if any(isinstance(t, ast.Name) and t.id == 'CASES' for t in node.targets):
                     literals.append(ast.literal_eval(node.value))
-    return 2 * sum(map(len, literals))
+    return 2 * sum(map(len, literals)) - len(cases.SINGLE_VARIANT_CASES)
 
 
 def main():
@@ -41,7 +41,8 @@ def main():
     if args.stage == 'battery':
         commands = [('model', B + ['--model'], 0), ('stabs', B + ['--stabs'], 0),
                     ('catalog', B + ['--catalog'], 0), ('syntax', B + ['--sintaksis'], 0),
-                    ('production-before', B + ['--repo', '.'], 1),
+                    ('production-after', B + ['--repo', '.'], 0),
+                    ('mutations', B + ['--mutations'], 0),
                     ('context', ['bash', str(HERE / 'check_context.sh')], 0)]
     elif args.stage == 'forms':
         commands = [(name, ['bash', 'scripts/' + name + '.sh', *argv], 0) for name, argv in (
@@ -66,13 +67,13 @@ def main():
         path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
         print(json.dumps(row, ensure_ascii=False), flush=True)
         failures += result.returncode != expected
-        if name in ('model', 'production-before'):
+        if name in ('model', 'production-after'):
             marks = [line.split()[:2] for line in result.stdout.splitlines()
                      if line.startswith(('RED ', 'GREEN '))]
             names = [cell for _, cell in marks]
             reds = {cell for color, cell in marks if color == 'RED'}
             cells = cases.CELLS + lock.CELLS
-            expected_red = cases.BEFORE_RED | lock.BEFORE_RED if name == 'production-before' else set()
+            expected_red = set()
             ok = len(names) == len(set(names)) == independent_counts() and set(names) == set(cells)
             ok = ok and reds == expected_red
             print('INDEPENDENT_CENSUS', name, 'CELLS', len(names), 'RED', len(reds), 'MATCH', ok, flush=True)

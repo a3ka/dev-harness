@@ -4,6 +4,10 @@ CASES = {
     'merged-later-main': (0, 'FAST\n', ''),
     'merged-ancestor-second': (0, 'FAST\n', ''),
     'protected-head': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
+    'judge-admit-on-merge-not-head': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
+    # И3 requires a defined M policy; its unreadable-profile refusal is rc2.
+    # Only the inherited NOT_DETERMINED class is promised here, not its suffix.
+    'judge-merge-policy-not-read': (2, '', 'NOT_DETERMINED'),
     'evil-merge': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
     'evil-policy': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
     'policy-removal': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
@@ -33,8 +37,12 @@ CASES = {
     'empty-merged': (0, 'FAST\n', ''),
     'future-tags': (0, 'FAST\n', ''),
 }
-# Run every graph with independent object identities and author branch names.
-CELLS = tuple(f'{name}/{variant}' for name in CASES for variant in ('alpha', 'beta'))
+# These two addressed cells extend the catalog by two; stabs additionally
+# exercise both object/branch variants for each new counterexample.
+SINGLE_VARIANT_CASES = ('judge-admit-on-merge-not-head', 'judge-merge-policy-not-read')
+CLASS_ONLY = ('judge-merge-policy-not-read',)
+CELLS = tuple(f'{name}/{variant}' for name in CASES
+              for variant in (('alpha',) if name in SINGLE_VARIANT_CASES else ('alpha', 'beta')))
 BEFORE_RED = {cell for cell in CELLS if cell.split('/')[0] not in {
     'worker-merged', 'unmerged-safe', 'unmerged-protected', 'scope-merged',
     'scope-safe', 'scope-empty', 'scope-protected'}}
@@ -49,4 +57,6 @@ LINKS = {
     'ignore-object': ('object-mismatch', 'merged-safe'),
     'first-candidate': ('ambiguous', 'merged-safe'),
     'ignore-mainline': ('off-mainline', 'merged-safe'),
+    'admit-on-merge': ('judge-admit-on-merge-not-head', 'merged-safe'),
+    'merge-policy-skip': ('judge-merge-policy-not-read', 'merged-safe'),
 }

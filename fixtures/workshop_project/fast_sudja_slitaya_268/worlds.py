@@ -90,7 +90,8 @@ def world(case, variant):
         branch = 'wip/761/' + ('author' if variant == 'alpha' else 'renamed-author')
         git(root, 'switch', '-qc', branch)
         protected = case in ('protected-head', 'poison-author-base', 'poison-card-base',
-                             'poison-worker-origin', 'unmerged-protected', 'scope-protected')
+                             'poison-worker-origin', 'unmerged-protected', 'scope-protected',
+                             'judge-admit-on-merge-not-head')
         if case == 'safe-symlink':
             (root / 'app/link').symlink_to('ui.js')
         elif case == 'safe-gitlink':
@@ -157,6 +158,19 @@ def world(case, variant):
                 m = commit(root, 'evil merge')
             else:
                 m = merge(root, second)
+            if case in ('judge-admit-on-merge-not-head', 'judge-merge-policy-not-read'):
+                if case == 'judge-admit-on-merge-not-head':
+                    # Preserve H's protected change, but undo it only in M.
+                    original = run(['git', '-C', root, 'show', b + ':secure/key.js'])
+                    if original.returncode:
+                        raise RuntimeError('GIT_WORLD: base protected file')
+                    (root / 'secure/key.js').write_bytes(original.stdout)
+                else:
+                    # B/H policies stay valid; only M is unreadable.
+                    put(root, 'harness.project.json', '{broken')
+                git(root, 'add', '-A')
+                git(root, 'commit', '--amend', '-qm', 'addressed merge ' + variant)
+                m = git(root, 'rev-parse', 'HEAD')
             tip = m
             if case == 'ambiguous':
                 git(root, 'switch', '-qc', 'again', h)
