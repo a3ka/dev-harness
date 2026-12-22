@@ -13,6 +13,7 @@ import tarfile
 import tempfile
 import time
 import signal
+import shutil
 
 import cases
 import reference
@@ -143,6 +144,32 @@ def fails(result):
     return sorted(set(line for line in (result['stdout'] + result['stderr']).splitlines()
                       if line.startswith('  FAIL ')))
 
+def certificate_environment(scratch, fault, world, event, base):
+    """Prove both the fault and a non-fault control before invoking the subject."""
+    shim = scratch / 'git-bin'
+    shim.mkdir()
+    executable = shim / 'git'
+    executable.write_bytes((HERE / 'git_fault.py').read_bytes())
+    executable.chmod(0o755)
+    journal = scratch / 'git-calls.jsonl'
+    env = dict(environment(), PATH=str(shim) + os.pathsep + os.environ['PATH'],
+               CERT267_FAULT=fault, CERT267_EVENT=event, CERT267_B=base,
+               CERT267_S=git(world, 'rev-parse', 'frozen/plans/001/1'),
+               CERT267_JOURNAL=str(journal), CERT267_REAL_GIT=shutil.which('git'))
+    if fault:
+        command = (['log', '--name-only', 'HEAD'] if fault == 'index' else
+                   ['merge-base', '--is-ancestor', event,
+                    env['CERT267_S'] if fault == 'S' else base])
+        control = run([executable, '-C', world, *command], world, env)
+        if control['rc'] != (127 if fault == 'index' else 128):
+            raise RuntimeError('FAULT_CONTROL ' + json.dumps(control))
+    control = run([executable, '-C', world, 'rev-list', '--count', 'HEAD'], world, env)
+    if control['rc'] or not control['stdout'].strip().isdigit():
+        raise RuntimeError('GIT_NEIGHBOR_CONTROL ' + json.dumps(control))
+    journal.write_text('')
+    return env, journal
+
+
 
 def charter(tools, oracle, scratch, name):
     corpus, mode, rc = cases.CHARTER[name]
@@ -184,11 +211,19 @@ def charter(tools, oracle, scratch, name):
         for path, since in (('AGENTS.md', 'ustav/1'), ('ROADMAP.md', 'ustav/1'), plan):
             effective = since if path in cases.FULL_DOCUMENTS.get(name, ()) else base
             ranges[path] = (effective, int(git(world, 'rev-list', '--count', effective + '..' + head)))
-    actual = run(['bash', tools / 'scripts/check_charter.sh', '--incr', cache, world], world)
+    env, journal = environment(), None
+    if name in cases.CERT_FAULTS:
+        env, journal = certificate_environment(scratch, cases.CERT_FAULTS[name],
+                                               world, landmerge, base)
+    actual = run(['bash', tools / 'scripts/check_charter.sh', '--incr', cache, world], world, env)
     reasons = []
     if mode == 'corrupt':
         if actual['rc'] != 1 or 'кеш повреждён:' not in actual['stderr'] or str(cache) not in actual['stderr']:
             reasons.append('CORRUPT')
+    elif name == 'cert-index-unreadable':
+        # Contract fixes failure/ranges/cache, not the wording of this Git error.
+        if actual['rc'] != rc:
+            reasons.append('INDEX_REFUSAL')
     elif actual['rc'] != expected['rc'] or fails(actual) != fails(expected):
         reasons.append('VERDICT')
     if mode == 'full' and not any(line.startswith('incr: check_charter полный прогон (') for line in actual['stderr'].splitlines()):
@@ -207,12 +242,28 @@ def charter(tools, oracle, scratch, name):
             wanted = f'  ok   {path} — уставной с {effective}, коммитов в диапазоне {scanned}, изменений без разрешения нет'
             if wanted not in actual['stderr'].splitlines():
                 reasons.append('WINDOW')
+    calls = [] if journal is None else [json.loads(line) for line in journal.read_text().splitlines()]
+    if name == 'cert-single-enumeration':
+        enumerations = [call for call in calls if all(
+            flag in call['args'] for flag in ('log', '--name-only', '--diff-merges=first-parent'))]
+        if len(enumerations) != 1:
+            reasons.append('CERT_ENUMERATION')
+    if name.startswith('cert-ancestry-failclosed-'):
+        full_range = 'frozen/plans/001/1..HEAD'
+        if not any('rev-list' in call['args'] and full_range in call['args'] for call in calls):
+            reasons.append('CERT_RANGE')
+    if name == 'cert-index-unreadable':
+        for path, (effective, scanned) in ranges.items():
+            wanted = f'  ok   {path} — уставной с {effective}, коммитов в диапазоне {scanned}, изменений без разрешения нет'
+            if wanted not in actual['stderr'].splitlines():
+                reasons.append('CERT_RANGE')
     after = cache.read_bytes() if cache.exists() else None
     expected_cache = (head + '\n').encode() if rc == 0 else before
     if after != expected_cache:
         reasons.append('CACHE')
     return sorted(set(reasons)), {'subject': actual, 'oracle': expected, 'base': base, 'head': head,
                      'landmerge': landmerge,
+                     'git_calls': calls,
                      'expected_ranges': ranges,
                      'cache_before': None if before is None else before.decode(),
                      'cache_after': None if after is None else after.decode()}

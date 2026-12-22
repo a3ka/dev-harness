@@ -8,6 +8,11 @@ CHARTER = {
     'foreign-legal-prefix': ('d2_merge', 'incr', 0),
     'foreign-legal-after-base': ('d2_merge', 'incr', 1),
     'foreign-cache-landmerge-in-S-B': ('landmerge', 'certificate', 1),
+    'cert-single-enumeration': ('landmerge', 'certificate', 1),
+    'cert-ancestry-failclosed-any': ('landmerge', 'certificate', 1),
+    'cert-ancestry-failclosed-S': ('landmerge', 'certificate', 1),
+    'cert-ancestry-failclosed-B': ('landmerge', 'certificate', 1),
+    'cert-index-unreadable': ('landmerge', 'certificate', 1),
     'ahead-violation': ('d7_kesh_linii', 'incr', 1),
     'ahead-clean': ('d0_chistoe', 'incr', 0),
     'unrelated-violation': ('d8_kesh_valid', 'full', 1),
@@ -79,6 +84,13 @@ FULL_DOCUMENTS = {'d7-boundary': ('plans/001-p.md',),
                   'foreign-legal-prefix': ('AGENTS.md',),
                   'foreign-legal-after-base': ('AGENTS.md',),
                   'd9-per-document': ('plans/001-p.md',)}
+CERT_FAULTS = {'cert-single-enumeration': '',
+               'cert-ancestry-failclosed-any': 'any',
+               'cert-ancestry-failclosed-S': 'S',
+               'cert-ancestry-failclosed-B': 'B',
+               'cert-index-unreadable': 'index'}
+FULL_DOCUMENTS.update({name: ('plans/001-p.md',) for name in CERT_FAULTS})
+FULL_DOCUMENTS['cert-index-unreadable'] = ('AGENTS.md', 'ROADMAP.md', 'plans/001-p.md')
 LIBRARY = tuple('library-' + name for name in ('check_charter', 'check_zones', 'check_ids', 'check_protected'))
 CONSUMERS = {name + '-' + state: (name, state == 'violation')
              for name in ('check_zones', 'check_ids', 'check_protected')
