@@ -1535,6 +1535,40 @@ input_class() { # <repo> <sha> → «линия» | «объект» | «ино�
 cache_written_ok() { # <кеш-файл> <ожидаемый-sha> → rc 0, если файл == «<sha>\n»
   [ -f "$1" ] && printf '%s\n' "$2" | cmp -s - "$1"
 }
+
+# 267 И6: полный вердикт и точные диапазоны фиксируются в памяти ДО субъекта.
+# Сторонняя линия с общей базой даёт per-document окно; отсутствующий объект
+# по-прежнему требует полного прохода. Судимое нарушение ниже B не амнистируется.
+charter_foreign_snapshot() { # <toy-dir> <cache-sha> <класс>
+  local world="$1" sha="$2" cls="$3"
+  CF_FULL="$(cd "$world" && timeout 60 bash scripts/check_charter.sh --oracle 2>&1)"; CF_RC=$?
+  CF_FAILS="$(grep '^  FAIL ' <<<"$CF_FULL" | sort -u)"
+  CF_HEAD="$(git -C "$world" rev-parse HEAD)" || return 1
+  CF_MARKER="incr: check_charter полный прогон (база ${sha:0:8} не предок HEAD ${CF_HEAD:0:8} — кеш сторонней линии)"
+  CF_ROADMAP=""; CF_AGENTS=""
+  if [ "$cls" = линия ]; then
+    CF_BASE="$(git -C "$world" merge-base "$sha" "$CF_HEAD")" || return 1
+    CF_N="$(git -C "$world" rev-list --count "$CF_BASE..$CF_HEAD")" || return 1
+    # Оба toy имеют ровно один benign-коммит после развилки.
+    [ "$CF_N" = 1 ] || return 1
+    CF_MARKER="incr: check_charter судит ${CF_BASE:0:8}..${CF_HEAD:0:8} (1 коммит)"
+    CF_ROADMAP="  ok   ROADMAP.md — уставной с $CF_BASE, коммитов в диапазоне $CF_N, изменений без разрешения нет"
+    CF_AGENTS="  ok   AGENTS.md — уставной с $CF_BASE, коммитов в диапазоне $CF_N, изменений без разрешения нет"
+  fi
+}
+charter_foreign_matches() { # <класс> <вывод> <rc>
+  local cls="$1" out="$2" rc="$3" actual_fails
+  actual_fails="$(grep '^  FAIL ' <<<"$out" | sort -u)"
+  [ "$rc" -eq "$CF_RC" ] && [ "$actual_fails" = "$CF_FAILS" ] || return 1
+  grep -Fxq "$CF_MARKER" <<<"$out" || return 1
+  if [ "$cls" = линия ]; then
+    ! grep -q '^incr: check_charter полный прогон (' <<<"$out" || return 1
+    grep -Fxq "$CF_ROADMAP" <<<"$out" || return 1
+    if [ "$CF_RC" -eq 0 ]; then
+      grep -Fxq "$CF_AGENTS" <<<"$out" || return 1
+    fi
+  fi
+}
 # И4-5 — ветвь (б) И-6 на CI-ФОРМЕ пути кеша (§Зоны: `tmp/ci-incr/<c>.sha`
 # от корня worktree; на свежем чекауте CI каталога tmp/ci-incr НЕТ: restore
 # промахнулся либо записи нет). Кеш отсутствует → полный прогон с маркером →
@@ -1675,9 +1709,8 @@ else
   else
     bad "И4-2: предмет отсутствует: ждали именованный отказ rc 1 с именем кеша; rc=$rc: $RUN_OUT"
   fi
-  # И4-3/И4-4 (v+1 в′): sha-не-предок — громкий полный прогон, не отказ. Каждая
-  # клетка — на ДВУХ классах входа, каждый своей строкой (input_class):
-  # линия (объект есть, rc 1 — кеш main у отстающей ветки) и объект (rc 128).
+  # 267 И6: линия — точное B..H с прежним rc/FAIL и per-document диапазоном;
+  # объект — прежний громкий полный проход. Классы проверены ДО субъекта.
   for cls in линия объект; do
     case "$cls" in линия) sha="$TV_SL" ;; *) sha="$FS4" ;; esac
     got="$(input_class "$SCRATCH/toy_viol" "$sha")"
@@ -1686,12 +1719,17 @@ else
       continue
     fi
     C="$SCRATCH/i43-$cls.cache"; printf '%s\n' "$sha" > "$C"
+    if ! charter_foreign_snapshot "$SCRATCH/toy_viol" "$sha" "$cls" || [ "$CF_RC" -ne 1 ]; then
+      bad "И4-3/$cls: полный oracle/окно не построены — клетка не судима"
+      continue
+    fi
     run_incr "$SCRATCH/toy_viol" "$C"; rc=$?
-    if [ "$rc" -eq 1 ] && grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' <<<"$RUN_OUT" \
-       && grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}" <<<"$RUN_OUT"; then
-      ok "И4-3/$cls: sha-не-предок (${sha:0:8}) на viol-toy — громкий полный прогон, rc 1 именует c2 (${TV_C2:0:8})"
+    if [ "$rc" -eq 1 ] && charter_foreign_matches "$cls" "$RUN_OUT" "$rc" \
+       && grep -q "уставной документ изменён без разрешения владельца: AGENTS.md в ${TV_C2:0:8}" <<<"$RUN_OUT" \
+       && cache_written_ok "$C" "$sha"; then
+      ok "И4-3/$cls: rc/FAIL совпали с полным oracle, ${CF_MARKER}; именует c2 (${TV_C2:0:8}), кеш не изменён"
     else
-      bad "И4-3/$cls: предмет отсутствует: ждали rc 1 ПОЛНЫМ прогоном (маркер «кеш сторонней линии» + имя ${TV_C2:0:8}), не отказ «не предок»; rc=$rc: $RUN_OUT"
+      bad "И4-3/$cls: ждали rc/FAIL полного oracle + ${CF_MARKER} + имя ${TV_C2:0:8} + неизменный кеш; rc=$rc: $RUN_OUT"
     fi
   done
   if [ -n "${TC_C1:-}" ] && [ "${TC_C1#НЕТ-ЗАВИСИМОСТ}" = "$TC_C1" ]; then
@@ -1703,12 +1741,16 @@ else
         continue
       fi
       C="$SCRATCH/i44-$cls.cache"; printf '%s\n' "$sha" > "$C"
+      if ! charter_foreign_snapshot "$SCRATCH/toy_clean" "$sha" "$cls" || [ "$CF_RC" -ne 0 ]; then
+        bad "И4-4/$cls: полный oracle/окно не построены — клетка не судима"
+        continue
+      fi
       run_incr "$SCRATCH/toy_clean" "$C"; rc=$?
-      if [ "$rc" -eq 0 ] && grep -q 'incr: check_charter полный прогон (база .* не предок HEAD .* — кеш сторонней линии)' <<<"$RUN_OUT" \
-         && [ "$(head -n1 "$C")" = "$TC_C3" ]; then
-        ok "И4-4/$cls: sha-не-предок (${sha:0:8}) на чистом toy — rc 0, кеш засеян HEAD своей линии"
+      if [ "$rc" -eq 0 ] && charter_foreign_matches "$cls" "$RUN_OUT" "$rc" \
+         && cache_written_ok "$C" "$TC_C3"; then
+        ok "И4-4/$cls: rc/FAIL совпали с полным oracle, ${CF_MARKER}; кеш засеян HEAD своей линии"
       else
-        bad "И4-4/$cls: предмет отсутствует: ждали rc 0 + маркер «кеш сторонней линии» + кеш=HEAD (${TC_C3:0:8}); rc=$rc: $RUN_OUT"
+        bad "И4-4/$cls: ждали rc/FAIL полного oracle + ${CF_MARKER} + кеш=HEAD (${TC_C3:0:8}); rc=$rc: $RUN_OUT"
       fi
     done
   else
