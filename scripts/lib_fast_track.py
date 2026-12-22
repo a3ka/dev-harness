@@ -64,6 +64,14 @@
     каноническим результатом `git merge-tree --write-tree P Q`; replay идёт в
     одноразовой собственной .git, исходные объекты читаются через alternates:
     refs, index, config, worktree и object DB продукта не меняются.
+  * 268 — нога судьи на слитой голове PR: база B восстанавливается из
+    истории доверенного репозитория двери (--main-repo) — T=refs/remotes/
+    origin/main, M — единственный двухродительский merge на first-parent линии
+    T, у которого H — предок не-первого родителя, B=M^1; OBJECT судьи
+    (--object) обязан совпасть с H; проверяются ОБЕ области B..H и B..M
+    (защита самого merge не обходит protectedPaths); любая неопределённость
+    топологии — именованный отказ rc2 NOT_DETERMINED: refs.base:judge-<место>;
+    без --klass sudja (рабочий, обычные двери) нога не включается.
 
 Модель из fixtures в production НЕ переносится: здесь единственный рабочий
 код. Грамматика protectedPaths — правило И3, выраженное одной машиночитаемой
@@ -1414,6 +1422,113 @@ def admit(repo, card_rel, base, head):
     return 'FAST'
 
 
+# ── 268: судейская нога на слитой голове PR (И1–И5) ─────────────────────────
+# База B восстанавливается ТОЛЬКО из истории доверенного репозитория двери:
+# T = refs/remotes/origin/main, M — единственный двухродительский merge на
+# first-parent линии T, у которого H — предок не-первого родителя, B = M^1.
+# OBJECT судьи обязан совпасть с H; любая неопределённость топологии —
+# именованный отказ rc2 NOT_DETERMINED: refs.base:judge-<место>. Имена веток,
+# текст карточки, --base и origin клона автора базу не сдвигают.
+JUDGE_PLACES = ('head', 'unreachable', 'octopus', 'mainline', 'no-merge',
+                'ambiguous', 'base')
+
+
+def judge_refuse(place):
+    """Именованный отказ судейской ноги: refs.base:judge-<место> (268)."""
+    raise Refusal(2, 'NOT_DETERMINED: refs.base:judge-' +
+                  (place if place in JUDGE_PLACES else 'base'))
+
+
+def commit_of(repo, ref):
+    """Коммит по ref; None — ref не разрешается (решение принимает вызывающий)."""
+    process = subprocess.run(
+        ['git', 'rev-parse', '--verify', '--end-of-options', str(ref) + '^{commit}'],
+        cwd=str(repo), env=git_env(), capture_output=True)
+    if process.returncode:
+        return None
+    value = process.stdout.decode('utf-8', 'replace').strip()
+    return value or None
+
+
+def is_ancestor(repo, ancestor, descendant):
+    """True — ancestor ≤ descendant; сбой Git — False (fail-closed)."""
+    return git_ok(repo, 'merge-base', '--is-ancestor', str(ancestor), str(descendant))
+
+
+def merged_pair(trusted, head, tip):
+    """M — merge на опубликованной main-линии, B = M^1 (268).
+
+    Кандидат — merge на ancestry-path H..T, у которого H — предок не-первого
+    родителя. Отказ: octopus (родителей не два), no-merge (кандидата нет),
+    mainline (кандидат вне first-parent T), ambiguous (кандидатов несколько),
+    base (B не предок H).
+    """
+    listing = git_out(trusted, 'rev-list', '--ancestry-path', '--min-parents=2',
+                      str(head) + '..' + str(tip)).decode('utf-8', 'replace').split()
+    candidates = []
+    for merge in listing:
+        parents = git_out(trusted, 'rev-list', '--parents', '-n', '1', merge
+                          ).decode('utf-8', 'replace').split()[1:]
+        if not any(is_ancestor(trusted, head, parent) for parent in parents[1:]):
+            continue
+        if len(parents) != 2:
+            judge_refuse('octopus')
+        candidates.append((merge, parents[0]))
+    if not candidates:
+        judge_refuse('no-merge')
+    line = git_out(trusted, 'rev-list', '--first-parent', str(tip)
+                   ).decode('utf-8', 'replace').split()
+    if any(merge not in line for merge, _ in candidates):
+        judge_refuse('mainline')
+    if len(candidates) != 1:
+        judge_refuse('ambiguous')
+    merge, base = candidates[0]
+    if not is_ancestor(trusted, base, head):
+        judge_refuse('base')
+    return merge, base
+
+
+def card_of(repo, head, number):
+    """Единственная быстрая карточка предмета на head; None — карточек нет."""
+    cards = fast_cards(repo, head, number)
+    if not cards:
+        return None
+    if len(cards) > 1:
+        raise Refusal(1, 'FAST_TRACK_CARD')
+    return cards[0]
+
+
+def judge_admit(repo, trusted, head, obj, number):
+    """Допуск судьи FAST на слитой голове PR (268, И1–И3).
+
+    repo — репозиторий рабочего (недоверенный источник прежней ноги);
+    trusted — репозиторий двери: T, M, B, карточка, политики и область
+    новой merged-ноги читаются только из его объектов. Обычная несмерженная
+    ветвь (T≤H) сохраняет прежнюю семантику в репозитории рабочего.
+    """
+    head_sha = commit_of(trusted, head)
+    object_sha = commit_of(trusted, obj)
+    if not head_sha or not object_sha or head_sha != object_sha:
+        judge_refuse('head')
+    tip = commit_of(trusted, 'refs/remotes/origin/main')
+    if not tip:
+        judge_refuse('base')
+    if tip != head_sha and is_ancestor(trusted, tip, head_sha):
+        card = card_of(repo, head_sha, number)
+        if not card:
+            return 'NOT_FAST'
+        return admit(repo, card, tip, head_sha)
+    if not is_ancestor(trusted, head_sha, tip):
+        judge_refuse('unreachable')
+    merge, base = merged_pair(trusted, head_sha, tip)
+    card = card_of(trusted, head_sha, number)
+    if not card:
+        return 'NOT_FAST'
+    result = admit(trusted, card, base, head_sha)
+    scope(trusted, base, merge)
+    return result
+
+
 def spawn_admit(repo, manifest_path, number):
     """Проверка происхождения карточки по манифесту make_task (И9(б)).
 
@@ -2322,7 +2437,8 @@ def usage():
     emit(sys.stderr,
          'NOT_IMPLEMENTED: lib_fast_track.py <scope|classify|card-path|subject-admit|'
          'spawn-admit|admit|done> --repo R [--base B] [--head H] [--card P] '
-         '[--number NNN] [--manifest F] [--reason S]\n')
+         '[--number NNN] [--manifest F] [--reason S] [--klass K] '
+         '[--main-repo R] [--object O]\n')
     return 2
 
 
@@ -2385,13 +2501,23 @@ def main(argv):
             return 0
         if command == 'subject-admit':
             head = args.get('head') or resolve(repo, 'HEAD', 'head')
-            cards = fast_cards(repo, head, args.get('number'))
-            if not cards:
-                emit(sys.stdout, 'NOT_FAST\n')
+            klass = args.get('klass')
+            if klass is None or klass == 'rabochij':
+                # Без класса судьи восстановление M не включается — прежняя нога.
+                card = card_of(repo, head, args.get('number'))
+                if not card:
+                    emit(sys.stdout, 'NOT_FAST\n')
+                    return 0
+                emit(sys.stdout, admit(repo, card, args.get('base'), head) + '\n')
                 return 0
-            if len(cards) > 1:
-                raise Refusal(1, 'FAST_TRACK_CARD')
-            emit(sys.stdout, admit(repo, cards[0], args.get('base'), head) + '\n')
+            if klass != 'sudja':
+                raise Refusal(2, 'NOT_DETERMINED: input')
+            main_repo = args.get('main-repo')
+            obj = args.get('object')
+            if not main_repo or not obj:
+                raise Refusal(2, 'NOT_DETERMINED: input')
+            emit(sys.stdout, judge_admit(repo, main_repo, head, obj,
+                                        args.get('number')) + '\n')
             return 0
         if command == 'spawn-admit':
             emit(sys.stdout, spawn_admit(repo, args.get('manifest'), args.get('number')) + '\n')
