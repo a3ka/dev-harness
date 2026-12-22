@@ -1,0 +1,158 @@
+{
+  "271": {
+    "head": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+    "pr": 1448,
+    "card": ".harness/contracts/271-agent-pull-ack-fast.md",
+    "files": {
+      "ci.yml": {
+        "source": "184a9a413e15cf7305ae7eb88d0716de184972f0:.github/workflows/ci.yml",
+        "sha256": "68ec503238886d681605ab662ea7589dbf1f3b998e023b3387dfa769f9ec900e"
+      },
+      "card.md": {
+        "source": "184a9a413e15cf7305ae7eb88d0716de184972f0:.harness/contracts/271-agent-pull-ack-fast.md",
+        "sha256": "c56101f0a3e57bc95396c6db0b7bf28e4998a7d547f671885d449d145df666ef"
+      },
+      "profile.json": {
+        "source": "184a9a413e15cf7305ae7eb88d0716de184972f0:harness.project.json",
+        "sha256": "8370ab7fc6611985f5a0453cf7c070ffd1f29cafb33fc09ee7cdbac9d2f10971"
+      },
+      "runner.py": {
+        "source": "184a9a413e15cf7305ae7eb88d0716de184972f0:tests/tools/run_backend_ci.py",
+        "sha256": "bce5a45905bf56abb6b475ac26510599d6ae51fd1d84e3fad5e7e2b45c1f0c8e"
+      },
+      "runs.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "468f8a4154fca01e26505fa0842b6500cdbc040fd98faa76e4b9445b8c4e81c4"
+      },
+      "run.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "71b3b0e968dfaa17ecde5dc4836dd9f80f890b4e0db8a6264b1c0c5a31f491c1"
+      },
+      "jobs.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "3ffdfca16094741a1ef780f035cf756454a80454421f8ec9844975b5e2454449"
+      },
+      "checks.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "f7c84a1beae85a74deacb6044ca8058a01c2091ead55d1dcc0a1a31bd40a8ecb"
+      },
+      "pr.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "0b56b66a03eb44d9183dc3ffeff484bad76c5fedda3bab0c8264915b0596f2dc"
+      },
+      "job-153894206372.log": {
+        "source": "GET repos/a3ka/Complior-back/actions/jobs/153894206372/logs",
+        "sha256": "5c36a2c54e9284c74f335915e05f38e749353c794abd6675dcdb07c30b977186"
+      },
+      "history.pack": {
+        "source": "git pack-objects immutable closure: 184a9a413e15cf7305ae7eb88d0716de184972f0,7757d2e76fd2b5fff102d8d1f972a064bd5b82e6,f3782597b1b139e77520f72520f63f3eeafcd65a,3cbad7f1a51921b0e966814120861b121bbb6e1e",
+        "sha256": "7fe71763b496af75827e70700e0914943682d8d2e6c877360dd6ab479842af52"
+      },
+      "refs.json": {
+        "source": "Git plumbing + GitHub git/ref/heads",
+        "sha256": "1966c5abff23471ac8e90e332f5616cea44ad140af366d913bba2ec9acd889ab"
+      },
+      "pulls.json": {
+        "source": "GET GitHub API same committed H/PR",
+        "sha256": "923e273126d8b67ed85aa28d6434660a97d1326c4a9e597c43aa0a0cd1e77410"
+      },
+      "reviews.json": {
+        "source": "GET GitHub API same committed H/PR",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "candidate-276.md": {
+        "source": "9d0655cc2a4e6241dc7a558ff88189c61ac40b48:.harness/contracts/276-scanner-port-fast.md",
+        "sha256": "bd16e2bb4349010121a0344d4c0602233f439c8b3eea1168185e6e80a536c5b4"
+      },
+      "candidate-277.md": {
+        "source": "f6a2f5b78cf46491c894725a9a64c3d4ed311b6c:.harness/contracts/277-s3-adapter-fast.md",
+        "sha256": "5133167a7840c6b60d6b2117874fb578b89a73a2659b3224141a26b4279a6028"
+      },
+      "candidate-278.md": {
+        "source": "65f5cbe7eb4d019e13f8f637bbd64f7e5d1e8e14:.harness/contracts/278-funnel-counts-fast.md",
+        "sha256": "0997ceeb876af5bd6dc40fad6aa06f7f2e5b15b707c43ef6877b1c05c15af7ec"
+      },
+      "candidate-280.md": {
+        "source": "0c3623acba5031af8e4192722b366dcef6194dc3:.harness/contracts/280-pdf-gotenberg-fast.md",
+        "sha256": "5790b4b278dda123992f3f8eef264787a2177f1b3efbfdbc5578bf667538d187"
+      },
+      "candidate-283.md": {
+        "source": "9f67b74219ced311a12b7fe6702654da097cb699:.harness/contracts/283-vert4-nafi-fast.md",
+        "sha256": "1cb9ddde46196261c58216298cf455bcff3187034a98295d118bde8e142a491b"
+      },
+      "candidate-284.md": {
+        "source": "c3a64c30a2542cbf68dfd5d711263ea5c010f02b:.harness/contracts/284-vert5-zulassung-fast.md",
+        "sha256": "43e621249c3554e94fa5bb1278526b79a9dceb502f1cc9c20c9b8b9880ef2672"
+      },
+      "candidate-287.md": {
+        "source": "334fe50a954e11e1e23078594d9429100a83e360:.harness/contracts/287-letterxpress-edge-fast.md",
+        "sha256": "a080120dd3b8b83984fd61df7fec194bed6b346be136fd786052de4079a66a03"
+      },
+      "candidates.json": {
+        "source": "Committed cards at authoritative merged implementation PR heads",
+        "sha256": "f48d73f2bf9448cf97e91aedd840a342bea86e6f665140fc8b8c735200521c98"
+      }
+    },
+    "merge_ref_evidence": {
+      "run_id": 49930960421,
+      "job_id": 153894206372,
+      "log": "job-153894206372.log",
+      "boundary_decision": "CHECKOUT_JOB_LOG_AND_BASE_ANCESTRY"
+    }
+  },
+  "275": {
+    "head": "d232d9998da2c231e598e6131f6f22fe95efa337",
+    "pr": 1460,
+    "card": ".harness/contracts/275-postal-port-fast.md",
+    "files": {
+      "ci.yml": {
+        "source": "d232d9998da2c231e598e6131f6f22fe95efa337:.github/workflows/ci.yml",
+        "sha256": "68ec503238886d681605ab662ea7589dbf1f3b998e023b3387dfa769f9ec900e"
+      },
+      "card.md": {
+        "source": "d232d9998da2c231e598e6131f6f22fe95efa337:.harness/contracts/275-postal-port-fast.md",
+        "sha256": "2991f2ce6ed960034bbf22678fb7b27df065779f18980ebccd62dbcab263ebda"
+      },
+      "profile.json": {
+        "source": "d232d9998da2c231e598e6131f6f22fe95efa337:harness.project.json",
+        "sha256": "8370ab7fc6611985f5a0453cf7c070ffd1f29cafb33fc09ee7cdbac9d2f10971"
+      },
+      "runner.py": {
+        "source": "d232d9998da2c231e598e6131f6f22fe95efa337:tests/tools/run_backend_ci.py",
+        "sha256": "bce5a45905bf56abb6b475ac26510599d6ae51fd1d84e3fad5e7e2b45c1f0c8e"
+      },
+      "runs.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "2e6034f410a4336057ad027edbb06016c287f0990a417743200b482a7c6fbd6d"
+      },
+      "run.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "f47aeb147b830ceb4507a32e5f4380e06740f5c54ca70d7304c4bd8acb64534f"
+      },
+      "jobs.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "24f31acf5406a695cc04b83bfc3b731d6fdd01e407c4cddb8eb28de81a10dbc7"
+      },
+      "checks.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "3854f7d8248a5d5b80c2a1504398fc584ec768c23ae37a144c5d9207925346a1"
+      },
+      "pr.json": {
+        "source": "GitHub API; 271 runs/checks: consultant/d271/api-evidence.json; remaining: gh api",
+        "sha256": "8a911a6749070165ac18dff6a6104a11823fd1b3c14688782e17ca44349b73d2"
+      }
+    },
+    "merge_ref_evidence": {
+      "run_id": 50201548371,
+      "event": "pull_request",
+      "head_sha": "d232d9998da2c231e598e6131f6f22fe95efa337",
+      "pull_requests": [],
+      "event_base_sha": null,
+      "pr_detail_base_sha_NOT_event_proof": "cd7a8efd5d8a3ed2c21059fdc670998ebdac021e",
+      "pr_detail_base_ancestor_rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "boundary_decision": "MISSING_RUN_EVENT_BASE: PR detail is not substituted for historical run evidence"
+    }
+  }
+}

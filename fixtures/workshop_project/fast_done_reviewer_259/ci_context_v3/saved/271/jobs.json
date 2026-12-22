@@ -1,0 +1,1442 @@
+{
+  "total_count": 11,
+  "jobs": [
+    {
+      "id": 153894066509,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M0ZTQ",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894066509",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894066509",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:18Z",
+      "started_at": "2026-12-16T23:23:19Z",
+      "completed_at": "2026-12-16T23:25:01Z",
+      "name": "runtime-r0",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:23:20Z",
+          "completed_at": "2026-12-16T23:23:22Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:23:22Z",
+          "completed_at": "2026-12-16T23:23:23Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:23:23Z",
+          "completed_at": "2026-12-16T23:23:30Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:23:30Z",
+          "completed_at": "2026-12-16T23:23:35Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:23:35Z",
+          "completed_at": "2026-12-16T23:23:35Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:23:35Z",
+          "completed_at": "2026-12-16T23:23:35Z"
+        },
+        {
+          "name": "Install YAML parser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:23:35Z",
+          "completed_at": "2026-12-16T23:23:36Z"
+        },
+        {
+          "name": "Install root PG driver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:23:36Z",
+          "completed_at": "2026-12-16T23:23:37Z"
+        },
+        {
+          "name": "Install isolated engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:23:37Z",
+          "completed_at": "2026-12-16T23:23:38Z"
+        },
+        {
+          "name": "Audit engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T23:23:38Z",
+          "completed_at": "2026-12-16T23:23:38Z"
+        },
+        {
+          "name": "Check engine deps",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T23:23:38Z",
+          "completed_at": "2026-12-16T23:23:38Z"
+        },
+        {
+          "name": "RE witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T23:23:38Z",
+          "completed_at": "2026-12-16T23:24:42Z"
+        },
+        {
+          "name": "Run-state witnesses",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T23:24:42Z",
+          "completed_at": "2026-12-16T23:24:55Z"
+        },
+        {
+          "name": "Evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T23:24:55Z",
+          "completed_at": "2026-12-16T23:24:56Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (runtime-r0)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T23:24:56Z",
+          "completed_at": "2026-12-16T23:24:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-16T23:24:56Z",
+          "completed_at": "2026-12-16T23:24:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-16T23:24:56Z",
+          "completed_at": "2026-12-16T23:24:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-16T23:24:56Z",
+          "completed_at": "2026-12-16T23:24:57Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-16T23:24:57Z",
+          "completed_at": "2026-12-16T23:24:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-16T23:24:58Z",
+          "completed_at": "2026-12-16T23:24:59Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894066509",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 22,
+      "runner_name": "station-back-2",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894066891,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M0ayw",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894066891",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894066891",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:18Z",
+      "started_at": "2026-12-16T23:23:19Z",
+      "completed_at": "2026-12-16T23:23:32Z",
+      "name": "scope",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:23:20Z",
+          "completed_at": "2026-12-16T23:23:22Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:23:22Z",
+          "completed_at": "2026-12-16T23:23:22Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:23:22Z",
+          "completed_at": "2026-12-16T23:23:28Z"
+        },
+        {
+          "name": "полный diff BASE/HEAD против compare API — сокращённый прогон только для .harness/**",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:23:28Z",
+          "completed_at": "2026-12-16T23:23:28Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:23:28Z",
+          "completed_at": "2026-12-16T23:23:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:23:28Z",
+          "completed_at": "2026-12-16T23:23:29Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894066891",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206279,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87Rw",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206279",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206279",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:28:46Z",
+      "completed_at": "2026-12-16T23:29:07Z",
+      "name": "checks (provenance, standards)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:28:47Z",
+          "completed_at": "2026-12-16T23:28:50Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:28:50Z",
+          "completed_at": "2026-12-16T23:28:50Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:28:50Z",
+          "completed_at": "2026-12-16T23:28:55Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:28:55Z",
+          "completed_at": "2026-12-16T23:28:55Z"
+        },
+        {
+          "name": "Run pip install -r tests/tools/requirements-backend-checks.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:28:55Z",
+          "completed_at": "2026-12-16T23:28:55Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:28:55Z",
+          "completed_at": "2026-12-16T23:28:56Z"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:28:56Z",
+          "completed_at": "2026-12-16T23:28:57Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane checks --out evidence/ci/checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:28:57Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-checks)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:29:02Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T23:29:02Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T23:29:02Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-16T23:29:02Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-16T23:29:02Z",
+          "completed_at": "2026-12-16T23:29:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206279",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206329,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87eQ",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206329",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206329",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:27:39Z",
+      "completed_at": "2026-12-16T23:28:45Z",
+      "name": "backend (Node 24, lint/structure/test/audit)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:27:40Z",
+          "completed_at": "2026-12-16T23:27:43Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:27:43Z",
+          "completed_at": "2026-12-16T23:27:43Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:27:43Z",
+          "completed_at": "2026-12-16T23:27:48Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:27:48Z",
+          "completed_at": "2026-12-16T23:27:49Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:27:49Z",
+          "completed_at": "2026-12-16T23:27:49Z"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:27:49Z",
+          "completed_at": "2026-12-16T23:27:50Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane backend --out evidence/ci/backend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:27:50Z",
+          "completed_at": "2026-12-16T23:28:40Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-backend)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:28:40Z",
+          "completed_at": "2026-12-16T23:28:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T23:28:40Z",
+          "completed_at": "2026-12-16T23:28:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T23:28:40Z",
+          "completed_at": "2026-12-16T23:28:40Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T23:28:40Z",
+          "completed_at": "2026-12-16T23:28:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T23:28:40Z",
+          "completed_at": "2026-12-16T23:28:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206329",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206337,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87gQ",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206337",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206337",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:23:33Z",
+      "completed_at": "2026-12-16T23:25:58Z",
+      "name": "arch (пин внешней архитектуры, model fitness + code-ratchet)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:23:34Z",
+          "completed_at": "2026-12-16T23:23:36Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:23:37Z",
+          "completed_at": "2026-12-16T23:23:37Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:23:37Z",
+          "completed_at": "2026-12-16T23:23:42Z"
+        },
+        {
+          "name": "Require the independent approval digest and trusted backend base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:23:42Z",
+          "completed_at": "2026-12-16T23:23:42Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:23:42Z",
+          "completed_at": "2026-12-16T23:23:49Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:23:49Z",
+          "completed_at": "2026-12-16T23:23:50Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:23:50Z",
+          "completed_at": "2026-12-16T23:23:50Z"
+        },
+        {
+          "name": "Verify the architecture checkout before the product lane",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:23:50Z",
+          "completed_at": "2026-12-16T23:23:50Z"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:23:50Z",
+          "completed_at": "2026-12-16T23:23:51Z"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T23:23:51Z",
+          "completed_at": "2026-12-16T23:23:52Z"
+        },
+        {
+          "name": "Run pip install -r docs/requirements-validation.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T23:23:52Z",
+          "completed_at": "2026-12-16T23:23:52Z"
+        },
+        {
+          "name": "Run the shared backend runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T23:23:52Z",
+          "completed_at": "2026-12-16T23:25:53Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-arch)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T23:25:53Z",
+          "completed_at": "2026-12-16T23:25:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-16T23:25:53Z",
+          "completed_at": "2026-12-16T23:25:53Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-16T23:25:53Z",
+          "completed_at": "2026-12-16T23:25:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-16T23:25:53Z",
+          "completed_at": "2026-12-16T23:25:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-16T23:25:54Z",
+          "completed_at": "2026-12-16T23:25:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-16T23:25:54Z",
+          "completed_at": "2026-12-16T23:25:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206337",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206366,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87ng",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206366",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206366",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:25:43Z",
+      "completed_at": "2026-12-16T23:26:01Z",
+      "name": "image (docker build + smoke)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:25:44Z",
+          "completed_at": "2026-12-16T23:25:46Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:25:46Z",
+          "completed_at": "2026-12-16T23:25:47Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:25:47Z",
+          "completed_at": "2026-12-16T23:25:51Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:25:51Z",
+          "completed_at": "2026-12-16T23:25:51Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:25:51Z",
+          "completed_at": "2026-12-16T23:25:52Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane image --out evidence/ci/image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:25:52Z",
+          "completed_at": "2026-12-16T23:25:57Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-image)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:25:57Z",
+          "completed_at": "2026-12-16T23:25:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T23:25:57Z",
+          "completed_at": "2026-12-16T23:25:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T23:25:57Z",
+          "completed_at": "2026-12-16T23:25:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T23:25:57Z",
+          "completed_at": "2026-12-16T23:25:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T23:25:58Z",
+          "completed_at": "2026-12-16T23:25:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206366",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 22,
+      "runner_name": "station-back-2",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206372,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87pA",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206372",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206372",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:26:03Z",
+      "completed_at": "2026-12-16T23:47:54Z",
+      "name": "postgres (PG18, migrations/health)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:26:04Z",
+          "completed_at": "2026-12-16T23:26:06Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:26:06Z",
+          "completed_at": "2026-12-16T23:26:06Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:26:06Z",
+          "completed_at": "2026-12-16T23:26:16Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:26:16Z",
+          "completed_at": "2026-12-16T23:26:22Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:26:22Z",
+          "completed_at": "2026-12-16T23:26:23Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:26:23Z",
+          "completed_at": "2026-12-16T23:26:23Z"
+        },
+        {
+          "name": "Require the independent approval digest and trusted backend base",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:26:23Z",
+          "completed_at": "2026-12-16T23:26:23Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:26:23Z",
+          "completed_at": "2026-12-16T23:26:30Z"
+        },
+        {
+          "name": "Verify the architecture checkout before the product lane",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:26:30Z",
+          "completed_at": "2026-12-16T23:26:30Z"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T23:26:30Z",
+          "completed_at": "2026-12-16T23:26:31Z"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T23:26:31Z",
+          "completed_at": "2026-12-16T23:26:32Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane postgres --out evidence/ci/postgres",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T23:26:32Z",
+          "completed_at": "2026-12-16T23:47:47Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-postgres)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T23:47:47Z",
+          "completed_at": "2026-12-16T23:47:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-16T23:47:47Z",
+          "completed_at": "2026-12-16T23:47:48Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-16T23:47:48Z",
+          "completed_at": "2026-12-16T23:47:48Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-16T23:47:48Z",
+          "completed_at": "2026-12-16T23:47:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-16T23:47:48Z",
+          "completed_at": "2026-12-16T23:47:48Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-16T23:47:48Z",
+          "completed_at": "2026-12-16T23:47:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-16T23:47:49Z",
+          "completed_at": "2026-12-16T23:47:49Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206372",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 22,
+      "runner_name": "station-back-2",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206376,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87qA",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206376",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206376",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:25:27Z",
+      "completed_at": "2026-12-16T23:25:42Z",
+      "name": "harness-fixtures (ESLint + Prettier по изменённым .harness/**, без PostgreSQL)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:25:28Z",
+          "completed_at": "2026-12-16T23:25:30Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:25:30Z",
+          "completed_at": "2026-12-16T23:25:30Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:25:30Z",
+          "completed_at": "2026-12-16T23:25:36Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:25:36Z",
+          "completed_at": "2026-12-16T23:25:36Z"
+        },
+        {
+          "name": "Run npm ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:25:36Z",
+          "completed_at": "2026-12-16T23:25:37Z"
+        },
+        {
+          "name": "Run python3 tests/tools/check_harness_fixtures.py --base \"$BASE\" --head \"$HEAD\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:25:37Z",
+          "completed_at": "2026-12-16T23:25:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T23:25:37Z",
+          "completed_at": "2026-12-16T23:25:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T23:25:37Z",
+          "completed_at": "2026-12-16T23:25:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T23:25:38Z",
+          "completed_at": "2026-12-16T23:25:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206376",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 22,
+      "runner_name": "station-back-2",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206380,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M87rA",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206380",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206380",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:26:00Z",
+      "completed_at": "2026-12-16T23:27:38Z",
+      "name": "package (валидаторы комплекта 3.14.2.2)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:26:01Z",
+          "completed_at": "2026-12-16T23:26:02Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:26:02Z",
+          "completed_at": "2026-12-16T23:26:03Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:26:03Z",
+          "completed_at": "2026-12-16T23:26:08Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:26:08Z",
+          "completed_at": "2026-12-16T23:26:08Z"
+        },
+        {
+          "name": "Run pip install -r docs/requirements-validation.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:26:08Z",
+          "completed_at": "2026-12-16T23:26:08Z"
+        },
+        {
+          "name": "Run git fetch --no-tags --depth=1 origin +main:refs/remotes/origin/main",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:26:08Z",
+          "completed_at": "2026-12-16T23:26:09Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane package --out evidence/ci/package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:26:09Z",
+          "completed_at": "2026-12-16T23:27:34Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-package)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:27:34Z",
+          "completed_at": "2026-12-16T23:27:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T23:27:34Z",
+          "completed_at": "2026-12-16T23:27:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T23:27:34Z",
+          "completed_at": "2026-12-16T23:27:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T23:27:34Z",
+          "completed_at": "2026-12-16T23:27:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206380",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153894206425,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1M872Q",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153894206425",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153894206425",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:23:32Z",
+      "started_at": "2026-12-16T23:25:03Z",
+      "completed_at": "2026-12-16T23:25:25Z",
+      "name": "historical (tests/historical-server/ SYNTHETIC 3.9 + mock 5.8.2)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:25:04Z",
+          "completed_at": "2026-12-16T23:25:06Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:25:06Z",
+          "completed_at": "2026-12-16T23:25:06Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:25:06Z",
+          "completed_at": "2026-12-16T23:25:12Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:25:12Z",
+          "completed_at": "2026-12-16T23:25:12Z"
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T23:25:12Z",
+          "completed_at": "2026-12-16T23:25:12Z"
+        },
+        {
+          "name": "Run npm --prefix tests/historical-server ci --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T23:25:12Z",
+          "completed_at": "2026-12-16T23:25:13Z"
+        },
+        {
+          "name": "Run python3 tests/tools/run_backend_ci.py --lane historical --out evidence/ci/historical",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T23:25:13Z",
+          "completed_at": "2026-12-16T23:25:21Z"
+        },
+        {
+          "name": "артефакты — локальный каталог (evidence-historical)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:25:21Z",
+          "completed_at": "2026-12-16T23:25:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T23:25:21Z",
+          "completed_at": "2026-12-16T23:25:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T23:25:21Z",
+          "completed_at": "2026-12-16T23:25:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-16T23:25:21Z",
+          "completed_at": "2026-12-16T23:25:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-16T23:25:21Z",
+          "completed_at": "2026-12-16T23:25:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153894206425",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 22,
+      "runner_name": "station-back-2",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    },
+    {
+      "id": 153908358557,
+      "run_id": 49930960421,
+      "workflow_name": "ci",
+      "head_branch": "wip/271/implementer",
+      "run_url": "https://api.github.com/repos/a3ka/Complior-back/actions/runs/49930960421",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVLfMd88AAAAj1actnQ",
+      "head_sha": "184a9a413e15cf7305ae7eb88d0716de184972f0",
+      "url": "https://api.github.com/repos/a3ka/Complior-back/actions/jobs/153908358557",
+      "html_url": "https://github.com/a3ka/Complior-back/actions/runs/49930960421/job/153908358557",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T23:47:54Z",
+      "started_at": "2026-12-16T23:47:55Z",
+      "completed_at": "2026-12-16T23:48:06Z",
+      "name": "required",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T23:47:56Z",
+          "completed_at": "2026-12-16T23:47:58Z"
+        },
+        {
+          "name": "Set up runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T23:47:58Z",
+          "completed_at": "2026-12-16T23:47:58Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T23:47:58Z",
+          "completed_at": "2026-12-16T23:48:03Z"
+        },
+        {
+          "name": "обязательные jobs — ожидаемый результат (полный прогон или доказанный сокращённый)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T23:48:03Z",
+          "completed_at": "2026-12-16T23:48:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T23:48:03Z",
+          "completed_at": "2026-12-16T23:48:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T23:48:03Z",
+          "completed_at": "2026-12-16T23:48:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/a3ka/Complior-back/check-runs/153908358557",
+      "labels": [
+        "self-hosted",
+        "linux",
+        "x64",
+        "complior-back"
+      ],
+      "runner_id": 21,
+      "runner_name": "station-back-1",
+      "runner_group_id": 1,
+      "runner_group_name": "Default"
+    }
+  ]
+}

@@ -5,8 +5,10 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -81,13 +83,47 @@ def capture_tags():
     return sorted(tags)
 
 
+def forward():
+    # Same isolated future-tag proof as family 266; never touch installation refs.
+    scratch = ROOT / 'tmp/j'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='forward259-', dir=scratch) as directory:
+        clone = Path(directory) / 'repo'
+        subprocess.run(['git', 'clone', '--local', '--no-hardlinks', '--no-checkout',
+                        str(ROOT), str(clone)], check=True, capture_output=True)
+        target = clone / HERE.relative_to(ROOT)
+        shutil.copytree(HERE, target, ignore=shutil.ignore_patterns('ci_context_v3', '__pycache__'))
+        for path in (CONTRACT, HERE.parent / 'fast_track_258/norms.json',
+                     HERE.parent / 'zakryt_spawn_235/context.py'):
+            destination = clone / path.relative_to(ROOT)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, destination)
+        command = [sys.executable, '-B', str(target / 'context.py')]
+        before = subprocess.run(command, cwd=clone, capture_output=True)
+        if before.returncode:
+            raise RuntimeError('FORWARD_CONTROL: ' + before.stderr.decode())
+        snapshot = (target / 'context.json').read_bytes()
+        for tag in ('frozen/contracts/259/99', 'frozen/contracts/777/99'):
+            subprocess.run(['git', '-C', str(clone), 'tag', tag, 'HEAD'],
+                           check=True, capture_output=True)
+        after = subprocess.run(command, cwd=clone, capture_output=True)
+        if after.returncode or (after.stdout, after.stderr) != (before.stdout, before.stderr) or (target / 'context.json').read_bytes() != snapshot:
+            raise RuntimeError('FUTURE_TAG_DRIFT')
+        print(before.stdout.decode().strip())
+        print('HISTORICAL_CONTROL True OWN_FUTURE_TAG True FOREIGN_FUTURE_TAG True')
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--capture', action='store_true')
     parser.add_argument('--refresh-258', action='store_true')
     parser.add_argument('--refresh-catalog', action='store_true',
                         help='Обновить только каталог рабочих клеток, не frozen/source-снимок')
+    parser.add_argument('--forward', action='store_true')
     args = parser.parse_args()
+    if args.forward:
+        return forward()
     module = load('census235_259', ROOT / 'fixtures/workshop_project/zakryt_spawn_235/context.py')
     module.ZONES = {}
     for role, path, _ in module.zone_rows(CONTRACT.read_text()):

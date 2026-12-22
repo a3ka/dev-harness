@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "repoId": "Complior-back",
+  "language": "javascript",
+  "projectLayer": { "version": "1", "profilePath": ".harness/project-layer.json" },
+  "workflowPaths": {
+    "contracts": ".harness/contracts",
+    "verdicts": ".harness/verdicts",
+    "registry": ".harness/registry",
+    "fixtures": ".harness/fixtures",
+    "state": ".harness"
+  },
+  "commands": {
+    "test": "npm --prefix . test",
+    "build": "npm --prefix . run smoke:image",
+    "typecheck": "node tests/tools/gen-contracts.js --check",
+    "lint": "npm --prefix . run lint"
+  },
+  "git": { "canonicalRemote": "https://github.com/a3ka/Complior-back.git" },
+  "ci": { "workflow": ".github/workflows/ci.yml" },
+  "pack": { "maxBytes": 260000 },
+  "hooks": { "archBrief": "a3ka/Complior-back" },
+  "contextPack": {
+    "rows": [
+      {
+        "kind": "map",
+        "path": "docs/architecture/INDEX.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": "Выбор норм по предмету; читать INDEX, не все издания"
+      },
+      {
+        "kind": "rules",
+        "path": "docs/context/CONTEXT-POLICY.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": ""
+      },
+      {
+        "kind": "rules",
+        "path": "docs/context/OWNER-DECISIONS.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": ""
+      },
+      {
+        "kind": "map",
+        "path": "docs/context/ARCHITECTURE-MODEL.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": "Модель архитектуры по пину architecture.lock.json старше 3.17/4.1 в структуре (компоненты, владельцы, операции, схемы, размещение); расхождение — находкой"
+      },
+      {
+        "kind": "map",
+        "path": "STRUCTURE.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": "Слои, домены и направления зависимостей"
+      },
+      {
+        "kind": "rules",
+        "path": "AGENTS.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": ""
+      },
+      {
+        "kind": "rules",
+        "path": "structure-policy.json",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": ""
+      },
+      {
+        "kind": "rules",
+        "path": "docs/CODING-STANDARDS.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": ""
+      },
+      {
+        "kind": "map",
+        "path": "docs/context/MODULE-MAP-SPEC.md",
+        "roles": "orchestrator,architect,critic,implementer,adversary,reviewer,arbiter",
+        "mandatory": true,
+        "why": "До спавна создать и проверить карту; затем читать нужные каталоги и исходный код"
+      },
+      {
+        "kind": "map",
+        "path": ".harness/ROADMAP.md",
+        "roles": "orchestrator,architect,critic",
+        "mandatory": true,
+        "why": "Порядок работ и точки встречи с мобом; общий блок правится парой коммитов в оба репо"
+      }
+    ]
+  },
+  "sourceCanon": {
+    "sources": [
+      {
+        "path": "docs/architecture/INDEX.md",
+        "priority": 0
+      },
+      {
+        "path": "docs/context/OWNER-DECISIONS.md",
+        "priority": 0
+      },
+      {
+        "path": "docs/context/ARCHITECTURE-MODEL.md",
+        "priority": 0
+      },
+      {
+        "path": "architecture.lock.json",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/sources/architecture-3.17.md",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/4.1/harness-4.1.md",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/sources/openapi-h317.yaml",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/4.1-addendum-1.3/INDEX.md",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/4.1-addendum-1.3/SLICES.json",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/sources/CompliorOS_Pi_Multiuser_Runtime_Addendum_RU.md",
+        "priority": 2
+      },
+      {
+        "path": "docs/architecture/sources/CompliorOS_ADR_Runtime_Foundation_RU.md",
+        "priority": 2
+      },
+      {
+        "path": "docs/contracts/BrokerOS_Unified_OpenAPI_v3.yaml",
+        "priority": 1
+      },
+      {
+        "path": "migrations/001_core.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/002_rls.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/003_finance.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/004_runtime_role_fixes.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/005_service_routing_and_effect_controls.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/006_deadline_basis_and_provenance.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/007_standalone_profile_assets.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/008_service_authorization_lifecycle.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/009_service_route_isolation.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/010_ux114_owners.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/011_profile_contact_extensions.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/012_evb_issuance_owner.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/013_profile_release_permissions.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/014_api_reads_migration_ledger.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/015_auth_entry_invitation.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/016_disclosure_catalog_ack.sql",
+        "priority": 1
+      },
+      {
+        "path": "migrations/017_disclosure_delivery_request.sql",
+        "priority": 1
+      },
+      {
+        "path": "server/infrastructure/migrations/auth/001_auth_core.sql",
+        "priority": 1
+      },
+      {
+        "path": "server/infrastructure/migrations/auth/002_auth_interreplica.sql",
+        "priority": 1
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/CODING-STANDARDS.md",
+        "priority": 3
+      },
+      {
+        "path": "AGENTS.md",
+        "priority": 3
+      },
+      {
+        "path": "STRUCTURE.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/DATABASE.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/RUNBOOK.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/backend/PORT-PLAN.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/backend/DONOR-INVENTORY.md",
+        "priority": 3
+      },
+      {
+        "path": "docs/backend/AUTH-AND-DB-DECISIONS.md",
+        "priority": 3
+      },
+      {
+        "path": "structure-policy.json",
+        "priority": 3
+      }
+    ],
+    "gate": ["python3", "tests/tools/check_sources_cited.py"]
+  },
+  "protectedPaths": [
+    "migrations/**",
+    "server/infrastructure/migrations/**",
+    "architecture.lock.json",
+    "docs/architecture/**",
+    "docs/contracts/**",
+    "server/src/auth/**",
+    "server/infrastructure/billing/**",
+    "app/application/session/**",
+    "app/application/data-rights/**",
+    "server/src/http.js",
+    "server/src/command-transport.js"
+  ]
+}
