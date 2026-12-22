@@ -327,10 +327,6 @@ const JUDGE_ROLES: Record<string, true> = {
   arbiter: true,
 };
 
-// Срок сброса квоты, сообщённый провайдером: положительные миллисекунды. Срока нет —
-// литерал 'unknown' (инвариант И3): выдуманное время запрещено.
-const RETRY_AFTER_MS = /retry-after-ms=(\d+)/;
-
 // Состояние сессии-судьи: роль, тир, разрешённый набор и уже исчерпанные модели.
 type JudgeSession = {
   role: string;
@@ -349,14 +345,14 @@ const judgeSessions: Map<string, JudgeSession> = gj[JUDGE_STATE] ?? (gj[JUDGE_ST
 
 // Тир роли-судьи и объявленный авто-фолбэк тира: реестр ролей УСТАНОВКИ
 // (config/agent_models.json: roles→tiers). Роли в реестре нет — суда нет.
+// Запасная модель берётся ТОЙ ЖЕ грамматикой, что у 129/215 (fallbackSelector):
+// autoFallback=true и семейство `@…` из models. Второго разбора тира в файле нет.
 function tierOfJudge(roster: Roster, role: string): { tier: string; fallback?: string } | undefined {
   const tier = roster.roles?.[role];
   if (typeof tier !== 'string') return undefined;
-  const spec = roster.tiers?.[tier];
-  if (spec === undefined) return undefined;
-  if (spec.autoFallback !== true || typeof spec.fallback !== 'string') return { tier };
-  const selector = roster.models?.[spec.fallback.startsWith('@') ? spec.fallback.slice(1) : spec.fallback];
-  return typeof selector === 'string' ? { tier, fallback: selector } : { tier };
+  if (roster.tiers?.[tier] === undefined) return undefined;
+  const fallback = fallbackSelector(tier);
+  return fallback === undefined ? { tier } : { tier, fallback };
 }
 
 // Идентификатор сессии omp — ключ состояния. Неизвестная форма — пустой ключ.
@@ -410,7 +406,10 @@ function refuseOnTierExhaustion(api: PiLike, event: unknown, ctx: unknown): void
   if (typeof provider !== 'string' || typeof model !== 'string') return;
   state.failed.add(`${provider}/${model}`);
   if (!state.allowed.every((selector) => state.failed.has(selector))) return;
-  const wait = RETRY_AFTER_MS.exec(String(turn.errorMessage ?? ''));
+  // Срок сброса квоты, сообщённый провайдером: положительные миллисекунды, разбор —
+  // тот же, что у 129 (WAIT_MS_IN_ERROR). Срока нет — литерал 'unknown'
+  // (инвариант И3): выдуманное время запрещено.
+  const wait = WAIT_MS_IN_ERROR.exec(String(turn.errorMessage ?? ''));
   const retryAfterMs = wait !== null && Number(wait[1]) > 0 ? wait[1] : 'unknown';
   if (typeof api.appendEntry === 'function') {
     api.appendEntry('fallback-route-266', {
