@@ -144,16 +144,21 @@ for k in "$@"; do
   # диагностики таймера он НЕ попадает (см. «КАНАЛ ФАКТА» выше): так файл остаётся
   # каналом ТОЛЬКО таймера, и вложенный timeout либо напечатанная ключом строка
   # «timeout: sending signal KILL to command …» не подделывают эскалацию.
+  # LC_ALL=C — ТАЙМЕР (и ключ под ним) говорит по-английски: канал факта истечения
+  # читается по строке таймера, и перевод сообщения сделал бы её нечитаемой
+  # (станция без переводов coreutils — риск пока недостижим, но свидетельство
+  # не должно зависеть от локали машины).
   case "$k" in
     *-family-selftest|check:document|drill:contract-change)
-      env -u GITHUB_EVENT_NAME "${timer[@]}" bash -c "exec 2>&3; $cmd"
+      env -u GITHUB_EVENT_NAME LC_ALL=C "${timer[@]}" bash -c "exec 2>&3; $cmd"
       ;;
     *)
-      "${timer[@]}" bash -c "exec 2>&3; $cmd"
+      LC_ALL=C "${timer[@]}" bash -c "exec 2>&3; $cmd"
       ;;
   esac
   rc=$?
   exec 2>&3 3>&-
+  lane_timer_expired=0
   if [ -n "$timer_log" ]; then
     cat "$timer_log" >&2
     # ЭСКАЛАЦИЯ SIGKILL (kill-after=2с): таймер убит — приходит 137. Это НЕ
@@ -165,11 +170,25 @@ for k in "$@"; do
     if [ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"; then
       rc=124
     fi
+    # ФАКТ ИСТЕЧЕНИЯ ЛИМИТА — ТОЛЬКО ИЗ КАНАЛА ТАЙМЕРА (файл диагностики, куда
+    # пишет ТОЛЬКО сам таймер): строка таймера о TERM (лимит истёк) либо о KILL
+    # (эскалация после kill-after). Это единственный канал, недоступный команде:
+    # stderr команды ушёл в fd 3, поэтому ни вложенный timeout, ни напечатанная
+    # ключом строка не могут выдать себя за истечение лимита раннера.
+    if grep -q '^timeout: sending signal TERM to command ' "$timer_log" \
+       || grep -q '^timeout: sending signal KILL to command ' "$timer_log"; then
+      lane_timer_expired=1
+    fi
     rm -f "$timer_log"
   fi
   # ИСТЕЧЕНИЕ ЛИМИТА (контракт 267, И5): rc 124 — именованный отказ таймера; имя
   # таймаута — отдельная строка stderr, чтобы отказ читался без разбора кодов.
-  if [ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ]; then
+  # Строка печатается ТОЛЬКО при ДОКАЗАННОМ истечении лимита раннера (свидетельство
+  # — канал таймера выше). Собственный rc 124 ключа (вложенный timeout, `exit 124`)
+  # под непросроченным лимитом — НЕ истечение раннера: он проксируется как есть
+  # («lane: отказ ключа … (rc=124)») и строки LEGKIJ_TIMEOUT не получает. Прежнее
+  # поведение для прочих rc (включая собственный 137 ключа) сохранено.
+  if [ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ] && [ "$lane_timer_expired" = "1" ]; then
     printf 'lane: LEGKIJ_TIMEOUT %s (%ss)\n' "$k" "$limit" >&2
   fi
   t1="$(date +%s)"
