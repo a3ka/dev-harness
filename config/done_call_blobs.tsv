@@ -30,3 +30,4 @@ c754c7778733c50010bd74d341b2e5b417919205	3	Unaided-mob 172 adversary impl-v3 (м
 e26af2a49407a06f6c77896779013a0249cc6fcd	1	Unaided-mob 172 critic round1-FAIL (метка «вызов=1/policy-station»); main 0586349a; R-0843
 cbc6c1cc80391aff7b5cd686b1bb63970af7f785	1	Unaided-mob 172 critic v1 (метка «вызов=2/policy-station», имя v1); main 0586349a; R-0843
 f434d81c700829d0d157a8b1ae00c8148873fa35	1	Unaided-mob 172 reviewer impl-v1 (метка «вызов=1/policy-station»); main 0586349a; R-0843
+8459eac85e714d80a0e845ed57d02b12f961d7f4	3	Complior-mob 278 adversary impl-v3 (accept на 2d6d3fb50; две метки «вызов=3/3» в одной СУД-строке); main 6a929173; R-0843
