@@ -1,0 +1,9 @@
+ПЕРЕСЕЧЕНИЕ architect: contracts/269-sharing-b11m-determinizm.md — 993 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/sharing_b11m_269/ — 054 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/sharing_b11m_269/ — 055 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ architect: fixtures/workshop_project/sharing_b11m_269/ — 105 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 054 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 055 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 057 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 059 только предмет 269; остальные обязательства сохранены
+ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 105 только предмет 269; остальные обязательства сохранены
