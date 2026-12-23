@@ -32,8 +32,9 @@ FOREIGN = '''  INCR_FOREIGN=0
     base="$common"
   fi
 '''
-# Reference enumerates the graph, then compares each commit to its first parent.
-# Its range oracle remains independent; Git read errors are explicit inputs.
+# Reference enumerates S..HEAD, then compares each commit to its first parent.
+# Like the shared production index, this includes events after B: ancestry must
+# exclude them. Enumeration/diff-tree remain independent of production's parser.
 PATHSPEC_CERTIFICATE = '''declare -A __incr_full_doc=()
 if [ "${INCR_FOREIGN:-0}" = "1" ]; then
   while IFS= read -r -d '' cert_f && IFS= read -r -d '' cert_since; do
@@ -50,7 +51,7 @@ fi
 CERTIFICATE = replace(PATHSPEC_CERTIFICATE,
     '      cert_commits="$(g log --format=%H -s --no-renames --diff-filter=MD --diff-merges=first-parent "${cert_since}..${INCR_BASE}" -- ":(literal)$cert_f")" || cert_rc=$?',
     '''      cert_commits=""
-      cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?
+      cert_graph="$(g rev-list HEAD "^${cert_since}")" || cert_rc=$?
       while IFS= read -r cert_c; do
         [ -n "$cert_c" ] || continue
         cert_paths="$(g diff-tree --no-commit-id --name-only -r --no-renames --diff-filter=MD "$cert_c^1" "$cert_c" -- ":(literal)$cert_f")" || cert_rc=$?
@@ -150,6 +151,8 @@ LINKS = {
     'S3-whole-check-certificate': ('foreign-legal-prefix', 'foreign-clean', 'WINDOW'),
     'certificate-pathspec-log': ('foreign-cache-landmerge-in-S-B',
                                ('foreign-clean', 'd7-boundary'), 'VERDICT'),
+    'certificate-boundary-B-dropped': ('cert-boundary-event-after-B-narrows',
+                                       'foreign-legal-prefix', 'WINDOW'),
     'certificate-second-log': ('cert-single-enumeration',
                                ('foreign-clean', 'foreign-cache-landmerge-in-S-B'), 'CERT_ENUMERATION'),
     'ancestry-rc-failopen': (('cert-ancestry-failclosed-any', 'cert-ancestry-failclosed-S',
@@ -201,6 +204,9 @@ def mutant(name):
         files[charter] = replace(files[charter], EARLY.replace('; then', ' && [ "${INCR_FOREIGN:-0}" != 1 ]; then'), EARLY)
     elif name == 'inverse-is-ancestor':
         files[charter] = replace(files[charter], EFF_TEST, EFF_TEST.replace('"$since" "$INCR_BASE"', '"$INCR_BASE" "$since"'))
+    elif name == 'certificate-boundary-B-dropped':
+        # Model equivalent of production's `[ "$__cert_b" -eq 0 ] && continue`.
+        files[charter] = replace(files[charter], '        [ "$cert_brc" -ne 1 ] || continue\n', '')
     elif name == 'certificate-second-log':
         files[charter] = replace(files[charter], CERTIFICATE,
             'if [ "${INCR_FOREIGN:-0}" = 1 ]; then\n' +
@@ -215,8 +221,8 @@ def mutant(name):
         files[charter] = replace(files[charter],
                                 '      cert_rc="$__ch_lr"', '      cert_rc=0')
         files[charter] = replace(files[charter],
-                                '      cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?',
-                                '      cert_graph=""\n      if [ "$__ch_lr" -eq 0 ]; then cert_graph="$(g rev-list "${cert_since}..${INCR_BASE}")" || cert_rc=$?; fi')
+                                '      cert_graph="$(g rev-list HEAD "^${cert_since}")" || cert_rc=$?',
+                                '      cert_graph=""\n      if [ "$__ch_lr" -eq 0 ]; then cert_graph="$(g rev-list HEAD "^${cert_since}")" || cert_rc=$?; fi')
     elif name == 'certificate-pathspec-log':
         files[charter] = replace(files[charter], CERTIFICATE, PATHSPEC_CERTIFICATE)
     elif name == 'lane-any-124-is-timeout':

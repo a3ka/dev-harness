@@ -82,9 +82,36 @@ def build_landmerge(scratch):
     return world, cache
 
 
+def build_after_b(scratch):
+    world = scratch / 'after-B'
+    world.mkdir()
+    git(world, 'init', '-q', '-b', 'main')
+    (world / 'AGENTS.md').write_text('agents\n')
+    (world / 'ROADMAP.md').write_text('roadmap\n')
+    git(world, 'add', '.')
+    git(world, 'commit', '-q', '-m', 'introduce charter')
+    git(world, 'tag', 'ustav/1')
+    commit(world, 'other.txt', 'benign base\n')
+    git(world, 'checkout', '-q', '-b', 'cached-line')
+    cached = commit(world, 'cache.txt', 'foreign cache\n')
+    git(world, 'checkout', '-q', 'main')
+    (world / 'ROADMAP.md').write_text('roadmap v2\n')
+    git(world, 'add', 'ROADMAP.md')
+    # Reuse an existing authorized body, pinned inside reference.BASE's history;
+    # no new owner words or owner identity are manufactured for this fixture.
+    body = checked(['git', 'show', '-s', '--format=%B',
+                    'bbc69be8014e5c9dac4aad75662d687e6227f7fb'], ROOT)
+    git(world, 'commit', '-q', '-m', body)
+    cache = scratch / 'after-B.cache'
+    cache.write_text(cached + '\n')
+    return world, cache
+
+
 def build(tools, scratch, name, corpus):
     if corpus == 'landmerge':
         return build_landmerge(scratch)
+    if corpus == 'after-B':
+        return build_after_b(scratch)
     p = run(['bash', tools / 'fixtures/charter_fast_113/korpus_113.sh', scratch, corpus], ROOT)
     if p['rc']:
         raise RuntimeError('CORPUS ' + json.dumps(p, ensure_ascii=False))
@@ -190,6 +217,21 @@ def charter(tools, oracle, scratch, name):
     # retain only THEIR document's full range, never the entire check.
     ranges = {}
     landmerge = None
+    if corpus == 'after-B':
+        # Literal fixture topology: S < B < H, no ROADMAP event in S..B,
+        # exactly one first-parent M after B, and C on a foreign branch.
+        since = git(world, 'rev-parse', 'ustav/1')
+        topology = (
+            git(world, 'rev-parse', base + '^') == since
+            and git(world, 'rev-parse', head + '^') == base
+            and git(world, 'rev-parse', cached + '^') == base
+            and git(world, 'diff', '--name-status', '--no-renames',
+                    '--diff-filter=MD', since, base, '--', 'ROADMAP.md') == ''
+            and git(world, 'diff-tree', '--no-commit-id', '--name-status', '-r',
+                    '--no-renames', '--diff-filter=MD', base, head) == 'M\tROADMAP.md'
+            and not fails(expected))
+        if not topology:
+            raise RuntimeError('AFTER_B_ORACLE_CONTROL ' + json.dumps(expected, ensure_ascii=False))
     if mode == 'certificate':
         # Literal fixture facts, checked before the candidate. The single FAIL
         # must name M, not just some unrelated historical violation.
@@ -207,8 +249,12 @@ def charter(tools, oracle, scratch, name):
         if not topology or len(fails(expected)) != 1 or not fails(expected)[0].startswith(prefix):
             raise RuntimeError('LANDMERGE_ORACLE_CONTROL ' + json.dumps(expected, ensure_ascii=False))
     if base is not None:
-        plan = ('plans/046-другой.md', 'frozen/plans/046/1') if name == 'foreign-clean-renamed' else ('plans/001-p.md', 'frozen/plans/001/1')
-        for path, since in (('AGENTS.md', 'ustav/1'), ('ROADMAP.md', 'ustav/1'), plan):
+        documents = [('AGENTS.md', 'ustav/1'), ('ROADMAP.md', 'ustav/1')]
+        if corpus != 'after-B':
+            documents.append(('plans/046-другой.md', 'frozen/plans/046/1')
+                             if name == 'foreign-clean-renamed'
+                             else ('plans/001-p.md', 'frozen/plans/001/1'))
+        for path, since in documents:
             effective = since if path in cases.FULL_DOCUMENTS.get(name, ()) else base
             ranges[path] = (effective, int(git(world, 'rev-list', '--count', effective + '..' + head)))
     env, journal = environment(), None

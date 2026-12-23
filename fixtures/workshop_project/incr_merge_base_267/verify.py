@@ -23,13 +23,14 @@ def main():
     scratch.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE='1',
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
-               SDACHA_TIMEOUT_SEK='1200', SDACHA_BUDZHET_SEK='1800')
+               SDACHA_TIMEOUT_SEK='900', SDACHA_BUDZHET_SEK='2400')
     if a.stage == 'battery':
         commands = [('model', B + ['--model'], 0), ('stabs', B + ['--stabs'], 0),
                     ('catalog', B + ['--catalog'], 0), ('syntax', B + ['--sintaksis'], 0),
-                    ('production-before', B + ['--repo', '.'], 1),
+                    ('production-after', B + ['--repo', '.'], 0),
                     ('context', ['bash', str(HERE / 'check_context.sh')], 0),
-                    ('design', B + ['--design'], 0)]
+                    ('design', B + ['--design'], 0),
+                    ('083', ['bash', 'fixtures/_krasnye_083.sh'], 0)]
     elif a.stage == 'forms':
         commands = [(name, ['bash', 'scripts/' + name + '.sh', *argv], 0) for name, argv in (
             ('check_spec_ready', ['.', CARD]), ('check_provodka', ['--grammar', '.', CARD]),
@@ -50,12 +51,12 @@ def main():
         path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
         print(json.dumps(row, ensure_ascii=False), flush=True)
         failures += result.returncode != expected
-        if name in ('model', 'production-before'):
+        if name in ('model', 'production-after'):
             marks = [line.split()[:2] for line in result.stdout.splitlines() if line.startswith(('RED ', 'GREEN '))]
             names = [cell for _, cell in marks]
             reds = {cell for color, cell in marks if color == 'RED'}
             ok = len(names) == len(set(names)) == len(cases.CELLS) and set(names) == set(cases.CELLS)
-            ok = ok and reds == (cases.BEFORE_RED if name == 'production-before' else set())
+            ok = ok and not reds
             print('INDEPENDENT_CENSUS', name, 'CELLS', len(names), 'RED', len(reds), 'MATCH', ok, flush=True)
             failures += not ok
     print('COMMANDS', len(commands), 'FAILURES', failures)
