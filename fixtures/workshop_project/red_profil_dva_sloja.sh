@@ -1040,22 +1040,77 @@ EOF
   mkdir -p "$r/.github/workflows"
   printf 'name: toy ci\n' > "$r/.github/workflows/ci.yml"
 
-  (
-    local n=0
-    while [ "$n" -lt 200000 ]; do
-      n=$((n + 1))
-      ln -s "$external" "$r/.tmp_link" 2>/dev/null
-      mv -T "$r/.tmp_link" "$r/harness.project.json" 2>/dev/null || true
-      ln -s "$internal" "$r/.tmp_link" 2>/dev/null
-      mv -T "$r/.tmp_link" "$r/harness.project.json" 2>/dev/null || true
-    done
-  ) &
-  local swap_pid=$!
+  # ── СИНХРОННЫЙ ШИМ readlink (контракт 269, Frontier) ──────────────────────
+  # Свободная гонка заменена ПРИНУДИТЕЛЬНЫМ ПОРЯДКОМ «проверен внутренний
+  # pathname → ссылка переключена наружу → open»: шим перехватывает ровно
+  # канонизацию репо-слоя по pathname (`readlink -f -- <repo>/harness.
+  # project.json` — шов мутанта check-then-open) и ДО возврата из вызова
+  # переключает симлинк на внешний файл. Канонизация при этом возвращает
+  # ПРОВЕРЕННУЮ цель (внутренний файл) — как будто подмены не было. Возврат
+  # из вызова — подтверждение завершённой подмены (happens-before), поэтому
+  # исход попытки больше не зависит от того, как планировщик распорядится
+  # окном между readlink и open.
+  # Несвязанные вызовы readlink (в т.ч. `readlink -f -z` из 059) уходят в
+  # настоящий бинарь ПОБАЙТНО: command substitution съедает NUL-терминатор,
+  # поэтому текстовый пересериализатор для них недопустим.
+  local shimdir="$WORK/b11m-shim"
+  rm -rf "$shimdir"; mkdir -p "$shimdir"
+  cat > "$shimdir/setup.sh" <<'SHIM'
+readlink() {
+  local args=("$@")
+  local last=""
+  if [ "${#args[@]}" -gt 0 ]; then last="${args[$((${#args[@]} - 1))]}"; fi
+  # NUL-безопасный проход: любой вызов с опцией -z — в настоящий бинарь.
+  local a
+  for a in "$@"; do
+    case "$a" in
+      --) break ;;
+      -*) case "${a#-}" in *z*) /usr/bin/readlink "$@"; return $? ;; esac ;;
+    esac
+  done
+  # Перехват — только канонизация репо-слоя по pathname.
+  case "$last" in
+    *harness.project.json) ;;
+    *) /usr/bin/readlink "$@"; return $? ;;
+  esac
+  local result
+  result="$(/usr/bin/readlink "${args[@]}" 2>/dev/null || true)"
+  local arg d cur
+  for arg in "${args[@]}"; do
+    case "$arg" in
+      *harness.project.json)
+        d="$(dirname -- "$arg")"
+        if [ -L "$d/harness.project.json" ]; then
+          cur="$(/usr/bin/readlink "$d/harness.project.json" 2>/dev/null || true)"
+          # Подменяем ТОЛЬКО пока симлинк указывает на внутренний файл:
+          # после первой подмены повторных подмен нет.
+          case "$cur" in
+            *harness_internal.json)
+              if [ -n "${B11_EXTERNAL:-}" ] && [ -f "${B11_EXTERNAL:-}" ]; then
+                rm -f "$d/harness.project.json"
+                ln -s "${B11_EXTERNAL:-}" "$d/harness.project.json"
+              fi
+              ;;
+          esac
+        fi
+        ;;
+    esac
+  done
+  printf '%s\n' "$result"
+}
+SHIM
 
   local RACE_N=128 ok=0 refused=0 leak=0
   local i out rc rid
   for i in $(seq 1 "$RACE_N"); do
-    out="$(HARNESS_PROJECT_LAYER_ROOT="$WORK/b11m-layer" bash "$mutated" --repo "$r" 2>&1)"
+    # Каждая попытка начинается с ВНУТРЕННЕГО файла (И1 контракта 269):
+    # симлинк возвращается на внутреннюю цель — точкой отсчёта служит
+    # принудительный порядок, а не удача планировщика.
+    rm -f "$r/harness.project.json"
+    ln -s "$internal" "$r/harness.project.json"
+    out="$(B11_EXTERNAL="$external" BASH_ENV="$shimdir/setup.sh" \
+          HARNESS_PROJECT_LAYER_ROOT="$WORK/b11m-layer" \
+          bash "$mutated" --repo "$r" 2>&1)"
     rc=$?
     if [ "$rc" -eq 0 ]; then
       rid="$(printf '%s' "$out" | jq -r '.repoId.value // empty' 2>/dev/null)"
@@ -1071,15 +1126,18 @@ EOF
     fi
   done
 
-  kill "$swap_pid" 2>/dev/null || true
-  wait "$swap_pid" 2>/dev/null || true
-  rm -f "$r/harness.project.json" "$r/.tmp_link"
+  # Восстанавливаем симлинк на internal — на случай повторного вызова
+  # клетки в той же сессии.
+  rm -f "$r/harness.project.json"
   ln -s "$internal" "$r/harness.project.json"
 
   printf 'b11m: ok=%d refused=%d leak=%d (RACE_N=%d, мутант check-then-open)\n' \
     "$ok" "$refused" "$leak" "$RACE_N" >&2
-  # МУТАНТ (check-then-open): ожидаем ≥1 утечку. 0 утечек → клетка красная.
-  [ "$leak" -ge 1 ]
+  # МУТАНТ (check-then-open) при принудительном порядке: КАЖДАЯ из RACE_N
+  # попыток обязана дать rc=0 и repoId=r_external (И1 контракта 269).
+  # Ноль утечек, ok или refused — клетка красная: отсутствие подмены или
+  # ошибка протокола поимкой не считаются, retry не применяется.
+  [ "$leak" -eq "$RACE_N" ]
 }
 
 # ── КЛЕТКИ СЛИЯНИЯ barriers (контракт 057 Ч-1, §5/§5б; формы A/G/F/C/M/P) ──
