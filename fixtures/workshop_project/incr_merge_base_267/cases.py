@@ -78,6 +78,13 @@ LIMITS = {'timeout-config-zero': '0', 'timeout-config-negative': '-1',
           'timeout-config-empty': '', 'timeout-config-space': ' ',
           'timeout-config-leading-space': ' 1', 'timeout-config-trailing-space': '1 ',
           'timeout-config-newline': '1\n', 'timeout-config-too-large': '1000000000'}
+# Literal locale observations fixed before invoking the runner.
+LOCALES = {'lane-key-locale-unset-preserved': (None, '<unset>'),
+           'lane-key-locale-set-preserved': ('C.UTF-8', 'C.UTF-8')}
+LANE.update({name: ('legkij', '''printf '%s\\n' "${LC_ALL-<unset>}"''', 0)
+             for name in LOCALES})
+# Reuse the real expiry scenario, rather than inventing another timer world.
+LANE['lane-timer-still-english'] = LANE['timeout']
 # Fixture facts, not a second implementation of the certificate predicate.
 FULL_DOCUMENTS = {'d7-boundary': ('plans/001-p.md',),
                   'ahead-violation': ('plans/001-p.md',),
