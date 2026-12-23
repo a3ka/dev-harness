@@ -82,9 +82,16 @@ judge_tag() {
   # шла по цитированному (несуществующему) пути.
   mapfile -d '' -t names < <(objgit ls-tree -z --name-only "$commit" -- "$dir/" 2>/dev/null)
   # Проектная раскладка (04.11, та же стенка, что #500/#504): у проекта тексты и вердикты
-  # лежат под .harness/. Станционный путь пуст под тегом → читаем проектный.
+  # лежат под .harness/. Под станционным путём нет ни одного <NNN>-*.md → читаем
+  # проектный. ХОТФИКС stable (R-0843, Unaided-mob 172): прежде условием была пустота
+  # всего <dir>/, и посторонний продуктовый каталог contracts/unaided прятал
+  # .harness/contracts/ — тег отказывал «файлов 0».
   pre=""; pre_re=""
-  if [ "${#names[@]}" -eq 0 ]; then
+  local _st_has=0
+  for p in "${names[@]}"; do
+    [[ "$p" =~ ^${dir}/${nnn}-[^/]+\.md$ ]] && { _st_has=1; break; }
+  done
+  if [ "$_st_has" -eq 0 ]; then
     mapfile -d '' -t names < <(objgit ls-tree -z --name-only "$commit" -- ".harness/$dir/" 2>/dev/null)
     [ "${#names[@]}" -gt 0 ] && { pre=".harness/"; pre_re='\.harness/'; }
   fi
