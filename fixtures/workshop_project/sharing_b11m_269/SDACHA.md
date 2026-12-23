@@ -8,7 +8,7 @@
 - Stabs · bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh --sintaksis · 0 · 0
-- Before · bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh --repo . --before-implementation · 0 · 0
+- Production · bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh --repo . · 0 · 0
 - Context · bash fixtures/workshop_project/sharing_b11m_269/check_context.sh · 0 · 0
 - Spec · bash scripts/check_spec_ready.sh . contracts/269-sharing-b11m-determinizm.md · 0 · 0
 - Grammar · bash scripts/check_provodka.sh --grammar . contracts/269-sharing-b11m-determinizm.md · 0 · 0
