@@ -64,8 +64,7 @@ def evaluate(cell, repo=None, mutation=''):
             actual = p.returncode, p.stdout.decode(errors='replace'), p.stderr.decode(errors='replace')
         after = snapshot(w['root']), snapshot(w['candidate'])
         errors = []
-        outcome = actual[:2] + (actual[2].partition(':')[0],) if case in cases.CLASS_ONLY else actual
-        if outcome != expected:
+        if actual != expected:
             errors.append('OUTCOME')
         if before != after:
             errors.append('READ_ONLY')

@@ -1,10 +1,14 @@
-"""Adv268a's exact production mutations, each in a fresh disposable Git clone."""
+"""Adv268a's exact mutations of a pinned product in disposable Git clones."""
 import json
 from pathlib import Path
 import tempfile
 import subprocess
 
 import worlds
+
+# Historical production witness, not the current candidate or a moving ref.
+PRODUCTION = 'f29961ae7241e0cb92d56c65a8a0407ff4629387'
+PRODUCTION_FILES = ('scripts/lib_fast_track.py', 'scripts/zamok_predmeta.sh')
 
 MUTATIONS = {
     'admit-on-merge': (
@@ -28,6 +32,11 @@ def run(root, here, cells):
             clone = worlds.run(['git', 'clone', '--local', '--no-hardlinks', '-q', root, repo])
             if clone.returncode:
                 raise RuntimeError('NOT_IMPLEMENTED: MUTATION_CLONE')
+            for relative in PRODUCTION_FILES:
+                blob = worlds.run(['git', '-C', root, 'show', PRODUCTION + ':' + relative])
+                if blob.returncode:
+                    raise RuntimeError('NOT_IMPLEMENTED: MUTATION_SNAPSHOT ' + relative)
+                (repo / relative).write_bytes(blob.stdout)
             path = repo / 'scripts/lib_fast_track.py'
             source = path.read_text()
             for old, new in replacements:

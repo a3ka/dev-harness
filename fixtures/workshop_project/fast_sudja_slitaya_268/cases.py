@@ -5,9 +5,9 @@ CASES = {
     'merged-ancestor-second': (0, 'FAST\n', ''),
     'protected-head': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
     'judge-admit-on-merge-not-head': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
-    # И3 requires a defined M policy; its unreadable-profile refusal is rc2.
-    # Only the inherited NOT_DETERMINED class is promised here, not its suffix.
-    'judge-merge-policy-not-read': (2, '', 'NOT_DETERMINED'),
+    # И3 checks M with the unchanged scope(B,M): malformed JSON on its
+    # head side has the inherited profile.head reason, not refs.base.
+    'judge-merge-policy-not-read': (2, '', 'NOT_DETERMINED: profile.head\n'),
     'evil-merge': (1, '', 'PROTECTED_PATH: "secure/key.js"\n'),
     'evil-policy': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
     'policy-removal': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
@@ -40,7 +40,6 @@ CASES = {
 # These two addressed cells extend the catalog by two; stabs additionally
 # exercise both object/branch variants for each new counterexample.
 SINGLE_VARIANT_CASES = ('judge-admit-on-merge-not-head', 'judge-merge-policy-not-read')
-CLASS_ONLY = ('judge-merge-policy-not-read',)
 CELLS = tuple(f'{name}/{variant}' for name in CASES
               for variant in (('alpha',) if name in SINGLE_VARIANT_CASES else ('alpha', 'beta')))
 BEFORE_RED = {cell for cell in CELLS if cell.split('/')[0] not in {
