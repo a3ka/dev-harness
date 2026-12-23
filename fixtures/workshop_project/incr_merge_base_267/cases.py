@@ -7,6 +7,7 @@ CHARTER = {
     'foreign-clean-renamed': ('d0_chistoe', 'incr', 0),
     'foreign-legal-prefix': ('d2_merge', 'incr', 0),
     'foreign-legal-after-base': ('d2_merge', 'incr', 1),
+    'cert-boundary-event-after-B-narrows': ('after-B', 'incr', 0),
     'foreign-cache-landmerge-in-S-B': ('landmerge', 'certificate', 1),
     'cert-single-enumeration': ('landmerge', 'certificate', 1),
     'cert-ancestry-failclosed-any': ('landmerge', 'certificate', 1),
@@ -97,6 +98,7 @@ CONSUMERS = {name + '-' + state: (name, state == 'violation')
              for state in ('violation', 'clean')}
 CELLS = tuple(CHARTER) + tuple(LANE) + LIBRARY + tuple(CONSUMERS) + ('cache-start-head', 'pr-cache-independent')
 BEFORE_RED = {'d7-boundary', 'foreign-after-base', 'foreign-clean', 'foreign-clean-renamed',
+              'cert-boundary-event-after-B-narrows',
               'foreign-legal-prefix', 'foreign-legal-after-base', 'ahead-violation', 'ahead-clean',
               'timeout', 'timeout-selftest', 'timeout-kill', 'timeout-config-zero',
               'timeout-config-negative', 'timeout-config-text', 'library-check_charter',
