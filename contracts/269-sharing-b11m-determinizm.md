@@ -94,6 +94,5 @@ B = bash fixtures/workshop_project/sharing_b11m_269/red_sharing_b11m_269.sh. К�
 ПЕРЕСЕЧЕНИЕ implementer: fixtures/workshop_project/red_profil_dva_sloja.sh — 105 только предмет 269; остальные обязательства сохранены
 <!-- END FROZEN CENSUS -->
 
-## Незаполненные требования
-
+## Незаполненные требования:
 нет
