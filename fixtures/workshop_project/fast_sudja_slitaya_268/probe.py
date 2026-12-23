@@ -64,7 +64,8 @@ def evaluate(cell, repo=None, mutation=''):
             actual = p.returncode, p.stdout.decode(errors='replace'), p.stderr.decode(errors='replace')
         after = snapshot(w['root']), snapshot(w['candidate'])
         errors = []
-        if actual != expected:
+        outcome = actual[:2] + (actual[2].partition(':')[0],) if case in cases.CLASS_ONLY else actual
+        if outcome != expected:
             errors.append('OUTCOME')
         if before != after:
             errors.append('READ_ONLY')
@@ -89,6 +90,7 @@ def main():
     choice.add_argument('--model', action='store_true')
     choice.add_argument('--stabs', action='store_true')
     choice.add_argument('--catalog', action='store_true')
+    choice.add_argument('--mutations', action='store_true')
     choice.add_argument('--sintaksis', action='store_true')
     parser.add_argument('--case')
     parser.add_argument('--before-implementation', action='store_true')
@@ -104,6 +106,9 @@ def main():
     reference.prior()
     if args.stabs:
         return stabs.run(evaluate)
+    if args.mutations:
+        import mutations
+        return mutations.run(ROOT, HERE, CELLS)
     selected = [c for c in CELLS if args.case is None or c == args.case or c.split('/')[0] == args.case]
     if not selected:
         raise RuntimeError('NOT_IMPLEMENTED: EMPTY_SELECTION')

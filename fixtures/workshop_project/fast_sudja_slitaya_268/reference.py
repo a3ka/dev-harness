@@ -84,8 +84,19 @@ def subject(w, mutation=''):
         refuse('base')
     if mutation == 'author-base' and case == 'poison-author-base':
         b = git(repo, 'rev-parse', 'author-base')
-    result = old.admit(root, CARD, b, h)
-    if mutation != 'head-only':
+    result = old.admit(root, CARD, b, m if mutation == 'admit-on-merge' else h)
+    if mutation == 'merge-policy-skip':
+        protected_paths = old.protected_paths
+
+        def omit_merge_policy(repo, revision, side):
+            return [] if revision == m and side == 'head' else protected_paths(repo, revision, side)
+
+        old.protected_paths = omit_merge_policy
+        try:
+            old.scope(root, b, m)
+        finally:
+            old.protected_paths = protected_paths
+    elif mutation != 'head-only':
         old.scope(root, b, m)
     return result
 
