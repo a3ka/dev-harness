@@ -1,0 +1,1351 @@
+{
+  "cells": {
+    "scope-safe": [
+      0,
+      ""
+    ],
+    "scope-protected": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-space": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-dash": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-delete": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-out": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-rename-in": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-deep": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-glob-zero": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-case-sensitive": [
+      0,
+      ""
+    ],
+    "scope-crlf": [
+      0,
+      ""
+    ],
+    "scope-empty-diff": [
+      0,
+      ""
+    ],
+    "scope-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-missing-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-key": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-two-json": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-wrong-type": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-profile-symlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-head-policy-bad": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-no-profile": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-negation": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-dotdot-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-cr-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-question-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-invalid-glob": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-duplicate-pattern": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-base": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-bad-head": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-nonancestor": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-protected-link": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-link": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-gitlink": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-newline-path": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-absolute-ref": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "scope-worktree-policy": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-policy-change": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-charter": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "done-green": [
+      0,
+      ""
+    ],
+    "done-crlf-card": [
+      0,
+      ""
+    ],
+    "done-card-15": [
+      0,
+      ""
+    ],
+    "done-card-30": [
+      0,
+      ""
+    ],
+    "done-future-tags": [
+      0,
+      ""
+    ],
+    "done-protected": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-no-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-stale-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-self-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-changes-requested": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-dismissed": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-other-pr-review": [
+      1,
+      "FAST_TRACK_REVIEW"
+    ],
+    "done-duplicate-review": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "done-reviews-truncated": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "done-wrong-pr-head": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-wrong-pr-base": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-foreign-repo": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-unmerged": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ambiguous-pr": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-failure": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-api-malformed": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-ci-red": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-missing": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-ci-foreign-head": [
+      1,
+      "FAST_TRACK_CI"
+    ],
+    "done-not-on-main": [
+      1,
+      "FAST_TRACK_PR"
+    ],
+    "done-card-short": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-card-long": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-missing-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-unit-test": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-field": [
+      1,
+      "FAST_TRACK_CARD"
+    ],
+    "done-duplicate-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-conflicting-class": [
+      1,
+      "FAST_TRACK_CLASS"
+    ],
+    "done-quoted-class": [
+      1,
+      ""
+    ],
+    "done-fenced-class": [
+      1,
+      ""
+    ],
+    "done-prose-class": [
+      1,
+      ""
+    ],
+    "done-ordinary": [
+      1,
+      ""
+    ],
+    "done-risky": [
+      1,
+      ""
+    ],
+    "done-no-class": [
+      1,
+      ""
+    ],
+    "done-dirty-card": [
+      1,
+      ""
+    ],
+    "done-existing-tag": [
+      1,
+      "FAST_TRACK_TAG_EXISTS"
+    ],
+    "done-fence-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-short-close": [
+      1,
+      ""
+    ],
+    "done-fence-text-close": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-mixed-crlf": [
+      1,
+      ""
+    ],
+    "done-fence-unclosed-mixed": [
+      1,
+      ""
+    ],
+    "done-fence-closed": [
+      0,
+      ""
+    ],
+    "done-fence-longer-close": [
+      0,
+      ""
+    ],
+    "done-fence-indented-close": [
+      0,
+      ""
+    ],
+    "done-fence-single-unclosed": [
+      1,
+      ""
+    ],
+    "done-fence-same-inside": [
+      1,
+      ""
+    ],
+    "done-fence-heading-boundary": [
+      1,
+      ""
+    ],
+    "done-fence-bt-info": [
+      1,
+      ""
+    ],
+    "done-fence-u2028": [
+      1,
+      ""
+    ],
+    "done-fence-fs": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote": [
+      1,
+      ""
+    ],
+    "done-fence-lazy-quote-crlf": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-inside": [
+      1,
+      ""
+    ],
+    "done-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "done-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "done-fence-single": [
+      0,
+      ""
+    ],
+    "done-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "done-fence-close-four": [
+      1,
+      ""
+    ],
+    "done-fence-close-three": [
+      0,
+      ""
+    ],
+    "scope-protected-env-literal": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-literal": [
+      0,
+      ""
+    ],
+    "done-protected-env-literal": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-literal": [
+      0,
+      ""
+    ],
+    "scope-protected-env-glob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-glob": [
+      0,
+      ""
+    ],
+    "done-protected-env-glob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-glob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-noglob": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-noglob": [
+      0,
+      ""
+    ],
+    "done-protected-env-noglob": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-noglob": [
+      0,
+      ""
+    ],
+    "scope-protected-env-icase": [
+      1,
+      "PROTECTED_PATH"
+    ],
+    "scope-safe-env-icase": [
+      0,
+      ""
+    ],
+    "done-protected-env-icase": [
+      1,
+      "FAST_TRACK_SCOPE"
+    ],
+    "done-green-env-icase": [
+      0,
+      ""
+    ],
+    "done-empty-policy": [
+      2,
+      "NOT_DETERMINED"
+    ],
+    "norms": [
+      0,
+      ""
+    ],
+    "make-fast": [
+      0,
+      ""
+    ],
+    "make-card-15": [
+      0,
+      ""
+    ],
+    "make-card-30": [
+      0,
+      ""
+    ],
+    "make-crlf": [
+      0,
+      ""
+    ],
+    "make-brief": [
+      1,
+      "брифинг только оркестратору"
+    ],
+    "make-no-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-prose": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fenced": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-quoted": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-protected": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-scope-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-semantic-risk": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-short": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-long": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-dirty-card": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-duplicate-class": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-short-close": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-text-close": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-mixed-crlf": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-unclosed-mixed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-closed": [
+      0,
+      ""
+    ],
+    "make-fence-longer-close": [
+      0,
+      ""
+    ],
+    "make-fence-indented-close": [
+      0,
+      ""
+    ],
+    "make-fence-single-unclosed": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-same-inside": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-heading-boundary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-bt-info": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-u2028": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-fs": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-lazy-quote-crlf": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-inside": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-tilde-bt-info-closed": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank": [
+      0,
+      ""
+    ],
+    "make-fence-quote-blank-crlf": [
+      0,
+      ""
+    ],
+    "make-fence-single": [
+      0,
+      ""
+    ],
+    "make-fence-u2028-lf": [
+      0,
+      ""
+    ],
+    "make-fence-close-four": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fence-close-three": [
+      0,
+      ""
+    ],
+    "make-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-literal": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-literal": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-literal": [
+      0,
+      ""
+    ],
+    "make-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-glob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-glob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-glob": [
+      0,
+      ""
+    ],
+    "make-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-noglob": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-noglob": [
+      0,
+      ""
+    ],
+    "make-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "make-fast-env-icase": [
+      0,
+      ""
+    ],
+    "spawn-protected-env-icase": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-fast-env-icase": [
+      0,
+      ""
+    ],
+    "spawn-fast": [
+      0,
+      ""
+    ],
+    "spawn-no-manifest": [
+      1,
+      "нет манифеста make_task"
+    ],
+    "spawn-stale-sha": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-foreign-branch": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "spawn-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-fast": [
+      0,
+      ""
+    ],
+    "lock-limit": [
+      0,
+      "LIMIT_GRUPPY"
+    ],
+    "lock-below-limit": [
+      0,
+      ""
+    ],
+    "lock-reviewer": [
+      0,
+      ""
+    ],
+    "lock-ordinary": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-risky": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-unknown": [
+      1,
+      "контракт не заморожен"
+    ],
+    "lock-not-isolated": [
+      1,
+      "NE_IZOLIROVAN"
+    ],
+    "lock-duplicate": [
+      1,
+      "RABOCHIJ_ZHIV"
+    ],
+    "lock-release": [
+      0,
+      ""
+    ],
+    "lock-wrong-holder": [
+      1,
+      "DERZHATEL_RASHODITSJA"
+    ],
+    "lock-live-release": [
+      1,
+      "ZAMOK_ZHIV"
+    ],
+    "flow-fast": [
+      0,
+      ""
+    ],
+    "route-five-steps": [
+      0,
+      ""
+    ],
+    "reviewer-real-test": [
+      0,
+      ""
+    ],
+    "done-test-added": [
+      0,
+      ""
+    ],
+    "done-test-modified": [
+      0,
+      ""
+    ],
+    "done-test-code-only": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-deleted": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-renamed-only": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-renamed-modified": [
+      0,
+      ""
+    ],
+    "done-test-not-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-comment-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-disabled-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-disabled-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-echo-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-name-only-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-registry-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-registry-active": [
+      0,
+      ""
+    ],
+    "done-test-registry-comment": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-quoted-ci": [
+      0,
+      ""
+    ],
+    "done-test-ci-defaults-shell": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-defaults-dir": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-defaults-explicit": [
+      0,
+      ""
+    ],
+    "done-test-empty-file": [
+      0,
+      ""
+    ],
+    "done-test-no-assertions": [
+      0,
+      ""
+    ],
+    "done-test-dirty-ci": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-dirty-file": [
+      1,
+      "FAST_TRACK_TEST_DIFF"
+    ],
+    "done-test-ordinary": [
+      1,
+      "вердикт ревьюера не найден"
+    ],
+    "done-test-risky": [
+      1,
+      "вердикт ревьюера не найден"
+    ],
+    "done-test-dispatch-unrelated": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-dispatch-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-schedule-only": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-pending": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-failure": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-neutral": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-stale-head": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-job": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-check-other-workflow": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-run-missing": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-step-skipped": [
+      1,
+      "FAST_TRACK_TEST_CI"
+    ],
+    "done-test-ci-pull-request": [
+      0,
+      ""
+    ],
+    "done-test-ci-push": [
+      0,
+      ""
+    ],
+    "done-test-ci-named-job": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-list": [
+      0,
+      ""
+    ],
+    "done-test-ci-trigger-map": [
+      0,
+      ""
+    ]
+  },
+  "stabs": {
+    "always-green": [
+      "scope-protected",
+      "scope-safe"
+    ],
+    "ignore-space": [
+      "scope-space",
+      "scope-safe"
+    ],
+    "ignore-leading-dash": [
+      "scope-dash",
+      "scope-safe"
+    ],
+    "ignore-deletion": [
+      "scope-delete",
+      "scope-safe"
+    ],
+    "ignore-rename-source": [
+      "scope-rename-out",
+      "scope-rename-in"
+    ],
+    "empty-policy": [
+      "scope-empty-policy",
+      "scope-safe"
+    ],
+    "no-review": [
+      "done-no-review",
+      "done-green"
+    ],
+    "stale-review": [
+      "done-stale-review",
+      "done-green"
+    ],
+    "free-text-class": [
+      "done-quoted-class",
+      "done-green"
+    ],
+    "make-any-card": [
+      "make-no-class",
+      "make-fast"
+    ],
+    "make-prose": [
+      "make-prose",
+      "make-fast"
+    ],
+    "make-fence": [
+      "make-fenced",
+      "make-fast"
+    ],
+    "make-quote": [
+      "make-quoted",
+      "make-fast"
+    ],
+    "make-ignore-scope": [
+      "make-protected",
+      "make-fast"
+    ],
+    "spawn-no-manifest": [
+      "spawn-no-manifest",
+      "spawn-fast"
+    ],
+    "lock-ignore-fast": [
+      "lock-limit",
+      "lock-below-limit"
+    ],
+    "legacy-unfrozen": [
+      "make-risky",
+      "make-fast"
+    ],
+    "legacy-spawn": [
+      "spawn-risky",
+      "spawn-fast"
+    ],
+    "legacy-lock": [
+      "lock-risky",
+      "lock-fast"
+    ],
+    "test-accept-code-only": [
+      "done-test-code-only",
+      "done-test-added"
+    ],
+    "test-accept-unbound-ci": [
+      "done-test-not-ci",
+      "done-test-added"
+    ],
+    "test-accept-deleted": [
+      "done-test-deleted",
+      "done-test-added"
+    ],
+    "test-accept-rename": [
+      "done-test-renamed-only",
+      "done-test-added"
+    ],
+    "test-ignore-ci-defaults": [
+      "done-test-ci-defaults-shell",
+      "done-test-ci-defaults-explicit"
+    ],
+    "route-six-steps": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "route-with-architect": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "route-outside-norm": [
+      "route-five-steps",
+      "reviewer-real-test"
+    ],
+    "reviewer-no-scenario": [
+      "reviewer-real-test",
+      "route-five-steps"
+    ],
+    "test-accept-other-check": [
+      "done-test-dispatch-unrelated",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-dispatch": [
+      "done-test-dispatch-only",
+      "done-test-ci-push"
+    ],
+    "test-accept-stale-check": [
+      "done-test-check-stale-head",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-pending": [
+      "done-test-check-pending",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-skipped": [
+      "done-test-check-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-step-skipped": [
+      "done-test-step-skipped",
+      "done-test-ci-pull-request"
+    ],
+    "test-accept-other-workflow": [
+      "done-test-check-other-workflow",
+      "done-test-ci-pull-request"
+    ],
+    "fence-boolean-done-mixed": [
+      "done-fence-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-short": [
+      "done-fence-short-close",
+      "done-fence-longer-close"
+    ],
+    "fence-boolean-done-text": [
+      "done-fence-text-close",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-tilde": [
+      "done-fence-tilde-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-done-crlf": [
+      "done-fence-mixed-crlf",
+      "done-crlf-card"
+    ],
+    "fence-boolean-done-unclosed": [
+      "done-fence-unclosed-mixed",
+      "done-fence-closed"
+    ],
+    "fence-boolean-make-mixed": [
+      "make-fence-mixed",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-short": [
+      "make-fence-short-close",
+      "make-fence-longer-close"
+    ],
+    "fence-boolean-make-text": [
+      "make-fence-text-close",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-tilde": [
+      "make-fence-tilde-mixed",
+      "make-fence-closed"
+    ],
+    "fence-boolean-make-crlf": [
+      "make-fence-mixed-crlf",
+      "make-crlf"
+    ],
+    "fence-boolean-make-unclosed": [
+      "make-fence-unclosed-mixed",
+      "make-fence-closed"
+    ],
+    "scope-stderr": [
+      "scope-absolute-ref",
+      "scope-safe"
+    ],
+    "review-bt-info/done": [
+      "done-fence-bt-info",
+      "done-fence-closed"
+    ],
+    "review-bt-info/make": [
+      "make-fence-bt-info",
+      "make-fence-closed"
+    ],
+    "review-splitlines/done-u2028": [
+      "done-fence-u2028",
+      "done-fence-u2028-lf"
+    ],
+    "review-splitlines/make-u2028": [
+      "make-fence-u2028",
+      "make-fence-u2028-lf"
+    ],
+    "review-splitlines/done-fs": [
+      "done-fence-fs",
+      "done-fence-single"
+    ],
+    "review-splitlines/make-fs": [
+      "make-fence-fs",
+      "make-fence-single"
+    ],
+    "review-lazy/done": [
+      "done-fence-lazy-quote",
+      "done-fence-quote-blank"
+    ],
+    "review-lazy/make": [
+      "make-fence-lazy-quote",
+      "make-fence-quote-blank"
+    ],
+    "review-lazy/done-crlf": [
+      "done-fence-lazy-quote-crlf",
+      "done-fence-quote-blank-crlf"
+    ],
+    "review-lazy/make-crlf": [
+      "make-fence-lazy-quote-crlf",
+      "make-fence-quote-blank-crlf"
+    ],
+    "review-tilde-info/done": [
+      "done-fence-tilde-bt-info-inside",
+      "done-fence-closed"
+    ],
+    "review-tilde-info/make": [
+      "make-fence-tilde-bt-info-inside",
+      "make-fence-closed"
+    ],
+    "review-indent/done": [
+      "done-fence-close-four",
+      "done-fence-close-three"
+    ],
+    "review-indent/make": [
+      "make-fence-close-four",
+      "make-fence-close-three"
+    ],
+    "review-pathspec/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-pathspec/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-pathspec/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-pathspec/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-pathspec/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe"
+    ],
+    "review-pathspec/done-glob": [
+      "done-protected-env-glob",
+      "done-green"
+    ],
+    "review-pathspec/make-glob": [
+      "make-fast-env-glob",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-glob": [
+      "spawn-fast-env-glob",
+      "spawn-fast"
+    ],
+    "review-pathspec/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe"
+    ],
+    "review-pathspec/done-icase": [
+      "done-protected-env-icase",
+      "done-green"
+    ],
+    "review-pathspec/make-icase": [
+      "make-fast-env-icase",
+      "make-fast"
+    ],
+    "review-pathspec/spawn-icase": [
+      "spawn-fast-env-icase",
+      "spawn-fast"
+    ],
+    "review-omit-scope/scope-literal": [
+      "scope-protected-env-literal",
+      "scope-safe-env-literal"
+    ],
+    "review-omit-scope/done-literal": [
+      "done-protected-env-literal",
+      "done-green-env-literal"
+    ],
+    "review-omit-scope/make-literal": [
+      "make-protected-env-literal",
+      "make-fast-env-literal"
+    ],
+    "review-omit-scope/spawn-literal": [
+      "spawn-protected-env-literal",
+      "spawn-fast-env-literal"
+    ],
+    "review-omit-scope/scope-glob": [
+      "scope-protected-env-glob",
+      "scope-safe-env-glob"
+    ],
+    "review-omit-scope/done-glob": [
+      "done-protected-env-glob",
+      "done-green-env-glob"
+    ],
+    "review-omit-scope/make-glob": [
+      "make-protected-env-glob",
+      "make-fast-env-glob"
+    ],
+    "review-omit-scope/spawn-glob": [
+      "spawn-protected-env-glob",
+      "spawn-fast-env-glob"
+    ],
+    "review-omit-scope/scope-noglob": [
+      "scope-protected-env-noglob",
+      "scope-safe-env-noglob"
+    ],
+    "review-omit-scope/done-noglob": [
+      "done-protected-env-noglob",
+      "done-green-env-noglob"
+    ],
+    "review-omit-scope/make-noglob": [
+      "make-protected-env-noglob",
+      "make-fast-env-noglob"
+    ],
+    "review-omit-scope/spawn-noglob": [
+      "spawn-protected-env-noglob",
+      "spawn-fast-env-noglob"
+    ],
+    "review-omit-scope/scope-icase": [
+      "scope-protected-env-icase",
+      "scope-safe-env-icase"
+    ],
+    "review-omit-scope/done-icase": [
+      "done-protected-env-icase",
+      "done-green-env-icase"
+    ],
+    "review-omit-scope/make-icase": [
+      "make-protected-env-icase",
+      "make-fast-env-icase"
+    ],
+    "review-omit-scope/spawn-icase": [
+      "spawn-protected-env-icase",
+      "spawn-fast-env-icase"
+    ]
+  }
+}
+CELLS 246 STABS 90

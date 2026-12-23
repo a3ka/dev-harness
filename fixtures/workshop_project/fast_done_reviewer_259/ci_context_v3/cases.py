@@ -17,6 +17,13 @@ CASES = {
     'run-head-other': 1, 'push-head-other': 1, 'push-on-mixed-trigger': 1,
     'step-failure': 1, 'step-skipped': 1, 'split-run-proof': 1,
     'test-argv-not-two': 1,
+    'lifecycle-no-scripts': 0, 'lifecycle-tests-only': 0, 'lifecycle-nested-unused': 0,
+    'lifecycle-preinstall-hook-runner': 1, 'lifecycle-install-hook-runner': 1,
+    'lifecycle-postinstall-hook-runner': 1, 'lifecycle-prepublish-hook-runner': 1,
+    'lifecycle-preprepare-hook-runner': 1, 'lifecycle-prepare-hook-runner': 1,
+    'lifecycle-postprepare-hook-runner': 1,
+    'witness-job-split': 1, 'witness-run-job-split': 1,
+    'witness-foreign-run-unavailable': 0, 'witness-foreign-run-irrelevant': 0,
 }
 REASONS = {name: 'CONTEXT_NOT_QUALIFIED' for name in (
     'env-job', 'env-target', 'runs-on', 'services-missing', 'service-image',
@@ -33,6 +40,10 @@ REASONS.update({name: 'CHECKOUT_MERGE_REF_LOG_FORMAT' for name in (
     'log-head-other', 'log-two-heads', 'log-empty', 'log-truncated',
     'log-merge-mismatch', 'log-pr-other', 'log-checkout-pr-other',
     'log-fetch-extra', 'log-other-step')})
+REASONS.update({name: 'CONTEXT_NOT_QUALIFIED' for name in CASES
+                if name.startswith('lifecycle-') and name.endswith('-hook-runner')})
+BEFORE_RED = frozenset(door + '/' + name for door in ('shell', 'lib') for name in CASES
+                       if name.startswith('lifecycle-') and name.endswith('-hook-runner'))
 LINKS = {
     'allow-all': ('env-job', 'real-workflow-projection'),
     'ignore-runner': ('runner-blob', 'real-workflow-projection'),
@@ -42,5 +53,10 @@ LINKS = {
     'other-step': ('log-other-step', 'real-workflow-projection'),
     'checkout-pr-number-skip': ('log-checkout-pr-other', 'real-workflow-projection'),
     'run-attempt-skip': ('log-other-attempt', 'real-workflow-projection'),
+    'lifecycle-skip': ('lifecycle-install-hook-runner', 'lifecycle-tests-only'),
+    'lifecycle-install-only': ('lifecycle-postinstall-hook-runner', 'lifecycle-tests-only'),
+    'witness-run-skip': ('witness-foreign-run-unavailable', 'witness-foreign-run-irrelevant'),
+    'witness-job-skip': ('witness-job-split', 'real-workflow-projection'),
+    'witness-both-skip': ('witness-run-job-split', 'real-workflow-projection'),
 }
 HISTORICAL = ('271',)

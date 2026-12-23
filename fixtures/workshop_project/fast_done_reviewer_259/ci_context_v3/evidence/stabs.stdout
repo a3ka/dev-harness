@@ -6,4 +6,9 @@ STAB ignore-base CONTROL True NAMED_RED True HONEST_NEIGHBOR True
 STAB other-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True
 STAB checkout-pr-number-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
 STAB run-attempt-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STAB lifecycle-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STAB lifecycle-install-only CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STAB witness-run-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STAB witness-job-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
+STAB witness-both-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True
 ZHIVYH 0

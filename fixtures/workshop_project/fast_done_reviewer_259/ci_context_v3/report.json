@@ -1,432 +1,166 @@
 {
-  "status": "ready_for_review",
-  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m",
-  "base": "91516ece9",
-  "sha": "f78f218e3df78acae9823e065c11b06a454cebd1",
-  "changed_files": [
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/cases.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/inputs.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/model.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/context.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/SDACHA.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/report.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-model.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-production.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-model.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-production.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-model.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-production.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-model.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-production.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/catalog.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/catalog.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/context.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/context.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/historical.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/historical.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/mutations-after.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/mutations-before.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context-forward.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context-forward.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/production.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/results.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/sdacha.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/sdacha.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/stabs.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/stabs.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/syntax.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/syntax.stdout"
+  "subject": "259/3",
+  "assignment": "K-01/K-08 adversary delta",
+  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m",
+  "verified_clone": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f",
+  "verified_source_sha": "b81c4f13b52bd816ece473514cdd19a4ab2f2a7e",
+  "base_commit": "7444271bf",
+  "production_object": "59620b22ffbc2627e5e649519a10baccc094e8df",
+  "synthetic_cells": 122,
+  "historical_cells": 2,
+  "cells": 124,
+  "independent_model_observed_cells": 124,
+  "stabs": 13,
+  "live_stabs": 0,
+  "before_red": [
+    "shell/lifecycle-preinstall-hook-runner",
+    "shell/lifecycle-install-hook-runner",
+    "shell/lifecycle-postinstall-hook-runner",
+    "shell/lifecycle-prepublish-hook-runner",
+    "shell/lifecycle-preprepare-hook-runner",
+    "shell/lifecycle-prepare-hook-runner",
+    "shell/lifecycle-postprepare-hook-runner",
+    "lib/lifecycle-preinstall-hook-runner",
+    "lib/lifecycle-install-hook-runner",
+    "lib/lifecycle-postinstall-hook-runner",
+    "lib/lifecycle-prepublish-hook-runner",
+    "lib/lifecycle-preprepare-hook-runner",
+    "lib/lifecycle-prepare-hook-runner",
+    "lib/lifecycle-postprepare-hook-runner"
   ],
-  "cells_before_after": {
-    "before": [
-      92
-    ],
-    "after": 96
-  },
-  "cells": {
-    "synthetic_count": 94,
-    "catalog": {
-      "synthetic_cells": [
-        "shell/real-workflow-projection",
-        "shell/yaml-equivalent",
-        "shell/explicit-head-expression",
-        "shell/push-only",
-        "shell/foreign-job",
-        "shell/after-target",
-        "shell/pr-absent",
-        "shell/env-job",
-        "shell/env-target",
-        "shell/runs-on",
-        "shell/services-missing",
-        "shell/service-image",
-        "shell/extra-prefix",
-        "shell/missing-prefix",
-        "shell/action-unknown",
-        "shell/action-tag",
-        "shell/action-parameters",
-        "shell/unknown-workflow-key",
-        "shell/unknown-job-key",
-        "shell/unknown-target-key",
-        "shell/runner-blob",
-        "shell/lane-other",
-        "shell/ref-branch",
-        "shell/ref-other-sha",
-        "shell/base-not-ancestor",
-        "shell/base-unreachable",
-        "shell/log-head-other",
-        "shell/log-two-heads",
-        "shell/log-empty",
-        "shell/log-truncated",
-        "shell/log-unavailable",
-        "shell/log-gone",
-        "shell/log-merge-mismatch",
-        "shell/log-pr-other",
-        "shell/log-fetch-extra",
-        "shell/log-other-step",
-        "shell/log-other-job",
-        "shell/log-other-run",
-        "shell/log-checkout-pr-other",
-        "shell/log-other-attempt",
-        "shell/run-head-other",
-        "shell/push-head-other",
-        "shell/push-on-mixed-trigger",
-        "shell/step-failure",
-        "shell/step-skipped",
-        "shell/split-run-proof",
-        "shell/test-argv-not-two",
-        "lib/real-workflow-projection",
-        "lib/yaml-equivalent",
-        "lib/explicit-head-expression",
-        "lib/push-only",
-        "lib/foreign-job",
-        "lib/after-target",
-        "lib/pr-absent",
-        "lib/env-job",
-        "lib/env-target",
-        "lib/runs-on",
-        "lib/services-missing",
-        "lib/service-image",
-        "lib/extra-prefix",
-        "lib/missing-prefix",
-        "lib/action-unknown",
-        "lib/action-tag",
-        "lib/action-parameters",
-        "lib/unknown-workflow-key",
-        "lib/unknown-job-key",
-        "lib/unknown-target-key",
-        "lib/runner-blob",
-        "lib/lane-other",
-        "lib/ref-branch",
-        "lib/ref-other-sha",
-        "lib/base-not-ancestor",
-        "lib/base-unreachable",
-        "lib/log-head-other",
-        "lib/log-two-heads",
-        "lib/log-empty",
-        "lib/log-truncated",
-        "lib/log-unavailable",
-        "lib/log-gone",
-        "lib/log-merge-mismatch",
-        "lib/log-pr-other",
-        "lib/log-fetch-extra",
-        "lib/log-other-step",
-        "lib/log-other-job",
-        "lib/log-other-run",
-        "lib/log-checkout-pr-other",
-        "lib/log-other-attempt",
-        "lib/run-head-other",
-        "lib/push-head-other",
-        "lib/push-on-mixed-trigger",
-        "lib/step-failure",
-        "lib/step-skipped",
-        "lib/split-run-proof",
-        "lib/test-argv-not-two"
-      ],
-      "historical_required": [
-        "271"
-      ],
-      "stabs": {
-        "allow-all": [
-          "env-job",
-          "real-workflow-projection"
-        ],
-        "ignore-runner": [
-          "runner-blob",
-          "real-workflow-projection"
-        ],
-        "ignore-ref": [
-          "ref-branch",
-          "explicit-head-expression"
-        ],
-        "ignore-step": [
-          "step-failure",
-          "real-workflow-projection"
-        ],
-        "ignore-base": [
-          "base-not-ancestor",
-          "real-workflow-projection"
-        ],
-        "other-step": [
-          "log-other-step",
-          "real-workflow-projection"
-        ],
-        "checkout-pr-number-skip": [
-          "log-checkout-pr-other",
-          "real-workflow-projection"
-        ],
-        "run-attempt-skip": [
-          "log-other-attempt",
-          "real-workflow-projection"
-        ]
-      }
-    },
-    "total_count": 96,
-    "historical_271": [
-      {
-        "cell": "shell/historical-271",
-        "expected": 0,
-        "rc": 0,
-        "output": "v1\n",
-        "head": "184a9a413e15cf7305ae7eb88d0716de184972f0",
-        "failures": []
-      },
-      {
-        "cell": "lib/historical-271",
-        "expected": 0,
-        "rc": 0,
-        "output": "v1\n",
-        "head": "184a9a413e15cf7305ae7eb88d0716de184972f0",
-        "failures": []
-      }
-    ],
-    "production_red_count": 0
-  },
-  "mutations_table": {
-    "checkout-pr-number-skip": {
-      "production": {
-        "before": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--repo",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259"
-          ],
-          "rc": 0,
-          "seconds": 180.526,
-          "cells": 92,
-          "red": []
-        },
-        "after": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--repo",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259"
-          ],
-          "rc": 1,
-          "seconds": 150.491,
-          "cells": 96,
-          "red": [
-            "shell/log-checkout-pr-other",
-            "lib/log-checkout-pr-other"
-          ]
-        }
-      },
-      "model": {
-        "before": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--model"
-          ],
-          "rc": 0,
-          "seconds": 164.694,
-          "cells": 92,
-          "red": []
-        },
-        "after": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--model"
-          ],
-          "rc": 1,
-          "seconds": 148.893,
-          "cells": 96,
-          "red": [
-            "shell/log-checkout-pr-other",
-            "lib/log-checkout-pr-other"
-          ]
-        }
-      }
-    },
-    "run-attempt-skip": {
-      "production": {
-        "before": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--repo",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259"
-          ],
-          "rc": 0,
-          "seconds": 143.348,
-          "cells": 92,
-          "red": []
-        },
-        "after": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--repo",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259"
-          ],
-          "rc": 1,
-          "seconds": 154.971,
-          "cells": 96,
-          "red": [
-            "shell/log-other-attempt",
-            "lib/log-other-attempt"
-          ]
-        }
-      },
-      "model": {
-        "before": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--model"
-          ],
-          "rc": 0,
-          "seconds": 149.24,
-          "cells": 92,
-          "red": []
-        },
-        "after": {
-          "command": [
-            "nice",
-            "-n",
-            "10",
-            "/usr/bin/python3",
-            "-B",
-            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-            "--model"
-          ],
-          "rc": 1,
-          "seconds": 153.092,
-          "cells": 96,
-          "red": [
-            "shell/log-other-attempt",
-            "lib/log-other-attempt"
-          ]
-        }
-      }
-    }
-  },
-  "stabs": {
-    "count": 8,
-    "bindings": {
-      "allow-all": [
-        "env-job",
-        "real-workflow-projection"
-      ],
-      "ignore-runner": [
-        "runner-blob",
-        "real-workflow-projection"
-      ],
-      "ignore-ref": [
-        "ref-branch",
-        "explicit-head-expression"
-      ],
-      "ignore-step": [
-        "step-failure",
-        "real-workflow-projection"
-      ],
-      "ignore-base": [
-        "base-not-ancestor",
-        "real-workflow-projection"
-      ],
-      "other-step": [
-        "log-other-step",
-        "real-workflow-projection"
-      ],
-      "checkout-pr-number-skip": [
-        "log-checkout-pr-other",
-        "real-workflow-projection"
-      ],
-      "run-attempt-skip": [
-        "log-other-attempt",
-        "real-workflow-projection"
-      ]
-    },
-    "raw": "STAB allow-all CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-runner CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-ref CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-base CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB other-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB checkout-pr-number-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB run-attempt-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nZHIVYH 0\n"
-  },
-  "production_red_cells": [],
+  "before_red_count": 14,
+  "structural_conclusion": "Канон v3 противоречит И7; нужен v4 по слову владельца либо правка ci.yml продукта --ignore-scripts с повторной квалификацией. Минимальный root-hook guard не закрывает install-код lock-зависимостей/workspaces.",
+  "protection": "Fixture-only committed root package.json lifecycle exclusion; unchanged production is intentionally red.",
+  "run_filter_distinction": "Single run-filter removal causes false refusal after an excluded foreign run becomes unavailable; job pair-filter otherwise logically subsumes run-filter on immutable complete API responses.",
   "checks_raw_rc": {
-    "catalog": 0,
-    "syntax": 0,
-    "context": 0,
-    "model": 0,
-    "historical": 0,
-    "stabs": 0,
-    "production": 0,
-    "previous-context": 0,
-    "previous-context-forward": 0,
-    "sdacha": 0
-  },
-  "merge_ref_evidence": {
-    "run_id": 49930960421,
-    "job_id": 153894206372,
-    "log": "job-153894206372.log",
-    "boundary_decision": "CHECKOUT_JOB_LOG_AND_BASE_ANCESTRY"
-  },
-  "boundary_decision": "Primary checkout fetch/checkout PR numbers agree with authoritative PR; log/job and run attempts agree.",
-  "residuals": [
-    "No card/291 repair. A second 275–287 card remains consultant release /42 acceptance.",
-    "Production baseline is local only; delivery contains fixture/evidence changes, not production.",
-    "Independent reviewer/adversary qualification remains required."
-  ],
-  "push_performed": false
+    "model": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--model"
+      ],
+      "rc": 0,
+      "seconds": 313.863
+    },
+    "stabs": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--stabs"
+      ],
+      "rc": 0,
+      "seconds": 211.587
+    },
+    "production": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--repo",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f"
+      ],
+      "rc": 1,
+      "seconds": 265.425
+    },
+    "production-before-exact": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--repo",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f",
+        "--before-implementation"
+      ],
+      "rc": 0,
+      "seconds": 219.235
+    },
+    "catalog": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--catalog"
+      ],
+      "rc": 0,
+      "seconds": 0.162
+    },
+    "syntax": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--sintaksis"
+      ],
+      "rc": 0,
+      "seconds": 0.171
+    },
+    "previous-context": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_done_reviewer_259/check_context.sh"
+      ],
+      "rc": 0,
+      "seconds": 3.106
+    },
+    "previous-production": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh",
+        "--repo",
+        "."
+      ],
+      "rc": 0,
+      "seconds": 722.074
+    },
+    "258-model": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+        "--model"
+      ],
+      "rc": 0,
+      "seconds": 126.631
+    },
+    "258-stabs": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+        "--stabs"
+      ],
+      "rc": 0,
+      "seconds": 395.683
+    },
+    "258-catalog": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+        "--catalog"
+      ],
+      "rc": 0,
+      "seconds": 0.132
+    },
+    "264-production": {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+        "--repo",
+        "."
+      ],
+      "rc": 0,
+      "seconds": 86.382
+    },
+    "sdacha": {
+      "command": [
+        "bash",
+        "scripts/check_sdacha.sh",
+        ".",
+        "contracts/259-fast-done-reviewer-verdikt.md",
+        "--run"
+      ],
+      "rc": 0,
+      "seconds": 696.852
+    }
+  }
 }

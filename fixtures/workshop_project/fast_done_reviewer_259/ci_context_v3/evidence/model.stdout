@@ -1,97 +1,125 @@
-GREEN {"cell": "shell/real-workflow-projection", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/yaml-equivalent", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/explicit-head-expression", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/push-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/foreign-job", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/after-target", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/pr-absent", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "shell/env-job", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/env-target", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/runs-on", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/services-missing", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/service-image", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/extra-prefix", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/missing-prefix", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/action-unknown", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/action-tag", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/action-parameters", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/unknown-workflow-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/unknown-job-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/unknown-target-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/runner-blob", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/lane-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/ref-branch", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/ref-other-sha", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "shell/base-not-ancestor", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR\n", "failures": []}
-GREEN {"cell": "shell/base-unreachable", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/log-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-two-heads", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-empty", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-truncated", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-unavailable", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "shell/log-gone", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "shell/log-merge-mismatch", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-pr-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-fetch-extra", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-other-step", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-other-job", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "shell/log-other-run", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/log-checkout-pr-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "shell/log-other-attempt", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/run-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/push-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/push-on-mixed-trigger", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/step-failure", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": []}
-GREEN {"cell": "shell/step-skipped", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": []}
-GREEN {"cell": "shell/split-run-proof", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "shell/test-argv-not-two", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": []}
-GREEN {"cell": "lib/real-workflow-projection", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/yaml-equivalent", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/explicit-head-expression", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/push-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/foreign-job", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/after-target", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/pr-absent", "expected": 0, "rc": 0, "output": "v1\n", "failures": []}
-GREEN {"cell": "lib/env-job", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/env-target", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/runs-on", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/services-missing", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/service-image", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/extra-prefix", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/missing-prefix", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/action-unknown", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/action-tag", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/action-parameters", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/unknown-workflow-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/unknown-job-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/unknown-target-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/runner-blob", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/lane-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/ref-branch", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/ref-other-sha", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": []}
-GREEN {"cell": "lib/base-not-ancestor", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR\n", "failures": []}
-GREEN {"cell": "lib/base-unreachable", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/log-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-two-heads", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-empty", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-truncated", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-unavailable", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "lib/log-gone", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "lib/log-merge-mismatch", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-pr-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-fetch-extra", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-other-step", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-other-job", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": []}
-GREEN {"cell": "lib/log-other-run", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/log-checkout-pr-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": []}
-GREEN {"cell": "lib/log-other-attempt", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/run-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/push-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/push-on-mixed-trigger", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/step-failure", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": []}
-GREEN {"cell": "lib/step-skipped", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": []}
-GREEN {"cell": "lib/split-run-proof", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": []}
-GREEN {"cell": "lib/test-argv-not-two", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": []}
+GREEN {"cell": "shell/real-workflow-projection", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/yaml-equivalent", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/explicit-head-expression", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/push-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/foreign-job", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/after-target", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/pr-absent", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/env-job", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/env-target", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/runs-on", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/services-missing", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/service-image", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/extra-prefix", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/missing-prefix", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/action-unknown", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/action-tag", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/action-parameters", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/unknown-workflow-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/unknown-job-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/unknown-target-key", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/runner-blob", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/lane-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/ref-branch", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/ref-other-sha", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/base-not-ancestor", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/base-unreachable", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-two-heads", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-empty", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-truncated", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-unavailable", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-gone", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-merge-mismatch", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-pr-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-fetch-extra", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-other-step", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-other-job", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-other-run", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-checkout-pr-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/log-other-attempt", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/run-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/push-head-other", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/push-on-mixed-trigger", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/step-failure", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/step-skipped", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/split-run-proof", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/test-argv-not-two", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/lifecycle-no-scripts", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 426ms\n", "npm_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-tests-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 343ms\n", "npm_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-nested-unused", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 352ms\n", "npm_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-preinstall-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 preinstall\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 398ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-install-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 install\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 349ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-postinstall-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 postinstall\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 407ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-prepublish-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 prepublish\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 384ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-preprepare-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 preprepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 349ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-prepare-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 prepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 358ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/lifecycle-postprepare-hook-runner", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 postprepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 482ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "shell/witness-job-split", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/witness-run-job-split", "expected": 1, "rc": 1, "output": "done: FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/witness-foreign-run-unavailable", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "shell/witness-foreign-run-irrelevant", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/real-workflow-projection", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/yaml-equivalent", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/explicit-head-expression", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/push-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/foreign-job", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/after-target", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/pr-absent", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/env-job", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/env-target", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/runs-on", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/services-missing", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/service-image", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/extra-prefix", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/missing-prefix", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/action-unknown", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/action-tag", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/action-parameters", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/unknown-workflow-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/unknown-job-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/unknown-target-key", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/runner-blob", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/lane-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/ref-branch", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/ref-other-sha", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/base-not-ancestor", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/base-unreachable", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-two-heads", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-empty", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-truncated", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-unavailable", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-gone", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-merge-mismatch", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-pr-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-fetch-extra", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-other-step", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-other-job", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_UNAVAILABLE\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-other-run", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-checkout-pr-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_LOG_FORMAT\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/log-other-attempt", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/run-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/push-head-other", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/push-on-mixed-trigger", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/step-failure", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/step-skipped", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/split-run-proof", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CHECKOUT_MERGE_REF_UNPROVEN\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/test-argv-not-two", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/lifecycle-no-scripts", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 408ms\n", "npm_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-tests-only", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 352ms\n", "npm_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-nested-unused", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\nup to date in 358ms\n", "npm_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-preinstall-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 preinstall\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 439ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-install-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 install\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 416ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-postinstall-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 postinstall\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 394ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-prepublish-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 prepublish\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 351ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-preprepare-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 preprepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 349ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-prepare-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 prepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 440ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/lifecycle-postprepare-hook-runner", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n", "failures": [], "prefix_effect": {"npm_rc": 0, "npm_stdout": "\n> ci-prefix-probe@1.0.0 postprepare\n> /usr/bin/python3 -c 'from pathlib import Path; Path('\"'\"'tests/tools/run_backend_ci.py'\"'\"').write_text('\"'\"'print(\"runner replaced before execution\")\\n'\"'\"')'\n\n\nup to date in 389ms\n", "npm_stderr": "", "lane_rc": 0, "lane_stdout": "runner replaced before execution\n", "lane_stderr": ""}}
+GREEN {"cell": "lib/witness-job-split", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/witness-run-job-split", "expected": 1, "rc": 1, "output": "FAST_TRACK_TEST_CI\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/witness-foreign-run-unavailable", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
+GREEN {"cell": "lib/witness-foreign-run-irrelevant", "expected": 0, "rc": 0, "output": "v1\n", "failures": [], "prefix_effect": null}
 GREEN {"cell": "shell/historical-271", "expected": 0, "rc": 0, "output": "v1\n", "head": "184a9a413e15cf7305ae7eb88d0716de184972f0", "failures": []}
 GREEN {"cell": "lib/historical-271", "expected": 0, "rc": 0, "output": "v1\n", "head": "184a9a413e15cf7305ae7eb88d0716de184972f0", "failures": []}
 FAILURES 0 []

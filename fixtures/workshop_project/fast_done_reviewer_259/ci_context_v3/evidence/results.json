@@ -1,73 +1,66 @@
 {
-  "catalog": {
-    "command": [
-      "/usr/bin/python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-      "--catalog"
-    ],
-    "rc": 0,
-    "seconds": 0.153
-  },
-  "syntax": {
-    "command": [
-      "/usr/bin/python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-      "--sintaksis"
-    ],
-    "rc": 0,
-    "seconds": 0.195
-  },
-  "context": {
-    "command": [
-      "/usr/bin/python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/context.py"
-    ],
-    "rc": 0,
-    "seconds": 0.115
-  },
   "model": {
     "command": [
       "/usr/bin/python3",
       "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
       "--model"
     ],
     "rc": 0,
-    "seconds": 157.425
-  },
-  "historical": {
-    "command": [
-      "/usr/bin/python3",
-      "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-      "--historical"
-    ],
-    "rc": 0,
-    "seconds": 57.946
+    "seconds": 313.863
   },
   "stabs": {
     "command": [
       "/usr/bin/python3",
       "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
       "--stabs"
     ],
     "rc": 0,
-    "seconds": 117.898
+    "seconds": 211.587
   },
   "production": {
     "command": [
       "/usr/bin/python3",
       "-B",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
       "--repo",
-      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m"
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f"
+    ],
+    "rc": 1,
+    "seconds": 265.425
+  },
+  "production-before-exact": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f",
+      "--before-implementation"
     ],
     "rc": 0,
-    "seconds": 220.719
+    "seconds": 219.235
+  },
+  "catalog": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--catalog"
+    ],
+    "rc": 0,
+    "seconds": 0.162
+  },
+  "syntax": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--sintaksis"
+    ],
+    "rc": 0,
+    "seconds": 0.171
   },
   "previous-context": {
     "command": [
@@ -75,16 +68,54 @@
       "fixtures/workshop_project/fast_done_reviewer_259/check_context.sh"
     ],
     "rc": 0,
-    "seconds": 4.217
+    "seconds": 3.106
   },
-  "previous-context-forward": {
+  "previous-production": {
     "command": [
       "bash",
-      "fixtures/workshop_project/fast_done_reviewer_259/check_context.sh",
-      "--forward"
+      "fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh",
+      "--repo",
+      "."
     ],
     "rc": 0,
-    "seconds": 9.165
+    "seconds": 722.074
+  },
+  "258-model": {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+      "--model"
+    ],
+    "rc": 0,
+    "seconds": 126.631
+  },
+  "258-stabs": {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+      "--stabs"
+    ],
+    "rc": 0,
+    "seconds": 395.683
+  },
+  "258-catalog": {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+      "--catalog"
+    ],
+    "rc": 0,
+    "seconds": 0.132
+  },
+  "264-production": {
+    "command": [
+      "bash",
+      "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+      "--repo",
+      "."
+    ],
+    "rc": 0,
+    "seconds": 86.382
   },
   "sdacha": {
     "command": [
@@ -95,6 +126,6 @@
       "--run"
     ],
     "rc": 0,
-    "seconds": 271.798
+    "seconds": 696.852
   }
 }

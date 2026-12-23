@@ -20,6 +20,9 @@ def v3_context(raw, workflow, job, step, repo, head, prefix):
     if not v3_qualified(raw, workflow, job, step, head, V3_CANON, context_yaml_findings, V3_MUTATION):
         V3_REASON = 'CONTEXT_NOT_QUALIFIED'
         return False
+    if not v3_lifecycle_safe(repo, head, V3_MUTATION):
+        V3_REASON = 'CONTEXT_NOT_QUALIFIED'
+        return False
     rows = api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100')
     runs = rows.get('workflow_runs')
     if not isinstance(runs, list) or type(rows.get('total_count')) is not int or rows['total_count'] != len(runs) or len(runs) >= 100:
@@ -68,7 +71,7 @@ def prepare(target, source, here, raw, mutation, replace):
         'profile': 'harness.project.json', 'path': 'tests/tools/run_backend_ci.py',
         'source': 'real.py', 'dependencies': [], 'provenance': 'existing production 259/2 pin 184a9a'})
     (trust / 'manifest.json').write_text(json.dumps(manifest))
-    source = ('from pathlib import Path\nfrom ci259v3_reference import qualified as v3_qualified, checkout as v3_checkout\n'
+    source = ('from pathlib import Path\nfrom ci259v3_reference import qualified as v3_qualified, checkout as v3_checkout, lifecycle_safe as v3_lifecycle_safe\n'
               'import yaml as v3_yaml\nV3_CANON = v3_yaml.safe_load((Path(__file__).parent / "ci259v3.yml").read_bytes())\n'
               'V3_RUNS = None\nV3_JOBS = None\nV3_REASON = ""\nV3_MUTATION = ' + repr(mutation) + '\n' + source)
     source = replace(source, 'def required_test(repo, base, head, text, profile, checks, prefix):\n', HELPER + 'def required_test(repo, base, head, text, profile, checks, prefix):\n')
@@ -78,12 +81,14 @@ def prepare(target, source, here, raw, mutation, replace):
                      '                if not v3_ok and not qualified_previous_environment(workflow, job, step):\n')
     source = replace(source, '                if not qualified_effective_context(raw_workflow, workflow, job, step):\n',
                      '                if not v3_ok and not qualified_effective_context(raw_workflow, workflow, job, step):\n')
-    source = replace(source, "        if not same_head(run) or run.get('event') not in allowed or run.get('status') != 'completed':\n",
-                     '        if V3_RUNS is not None and run.get("id") not in V3_RUNS:\n            continue\n'
-                     "        if not same_head(run) or run.get('event') not in allowed or run.get('status') != 'completed':\n")
-    source = replace(source, '            if not same_head(job) or not complete(job):\n',
-                     '            if V3_JOBS is not None and (run["id"], job.get("id")) not in V3_JOBS:\n                continue\n'
-                     '            if not same_head(job) or not complete(job):\n')
+    if mutation not in ('witness-run-skip', 'witness-both-skip'):
+        source = replace(source, "        if not same_head(run) or run.get('event') not in allowed or run.get('status') != 'completed':\n",
+                         '        if V3_RUNS is not None and run.get("id") not in V3_RUNS:\n            continue\n'
+                         "        if not same_head(run) or run.get('event') not in allowed or run.get('status') != 'completed':\n")
+    if mutation not in ('witness-job-skip', 'witness-both-skip'):
+        source = replace(source, '            if not same_head(job) or not complete(job):\n',
+                         '            if V3_JOBS is not None and (run["id"], job.get("id")) not in V3_JOBS:\n                continue\n'
+                         '            if not same_head(job) or not complete(job):\n')
     if mutation == 'ignore-runner':
         source = replace(source, '                if qualified_reference(raw, repo, head, profile, runner_path) is None:\n', '                if False:\n')
     if mutation == 'ignore-step':

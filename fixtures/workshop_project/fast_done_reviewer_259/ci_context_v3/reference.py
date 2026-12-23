@@ -1,10 +1,37 @@
 """Finite structured canon; fixture-only implementation installed before a candidate."""
 from copy import deepcopy
 import re
+import json
 import subprocess
 
 REF = '${{ github.event.pull_request.head.sha || github.sha }}'
 COMMAND = 'python3 tests/tools/run_backend_ci.py --lane postgres --out evidence/ci/postgres'
+def lifecycle_safe(repo, head, mutation=''):
+    """Minimal root-hook exclusion, NOT proof about dependencies/workspaces."""
+    if mutation == 'lifecycle-skip':
+        return True
+    entry = subprocess.run(['git', '-C', str(repo), 'ls-tree', '-z', head, '--', 'package.json'],
+                           capture_output=True, check=True).stdout
+    if not entry:
+        return True
+    if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+        return False
+    raw = subprocess.run(['git', '-C', str(repo), 'show', head + ':package.json'],
+                         capture_output=True, check=True).stdout
+    try:
+        package = json.loads(raw)
+        scripts = package.get('scripts', {})
+        if not isinstance(scripts, dict):
+            return False
+        forbidden = {'install'} if mutation == 'lifecycle-install-only' else {
+            'preinstall', 'install', 'postinstall', 'preprepare', 'prepare', 'postprepare'}
+        return not any(name in forbidden or
+                       mutation != 'lifecycle-install-only' and name.startswith('prepublish')
+                       for name in scripts)
+    except (ValueError, AttributeError):
+        return False
+
+
 
 
 def projection(workflow, job, target):

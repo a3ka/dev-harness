@@ -47,6 +47,20 @@
     "shell/step-skipped",
     "shell/split-run-proof",
     "shell/test-argv-not-two",
+    "shell/lifecycle-no-scripts",
+    "shell/lifecycle-tests-only",
+    "shell/lifecycle-nested-unused",
+    "shell/lifecycle-preinstall-hook-runner",
+    "shell/lifecycle-install-hook-runner",
+    "shell/lifecycle-postinstall-hook-runner",
+    "shell/lifecycle-prepublish-hook-runner",
+    "shell/lifecycle-preprepare-hook-runner",
+    "shell/lifecycle-prepare-hook-runner",
+    "shell/lifecycle-postprepare-hook-runner",
+    "shell/witness-job-split",
+    "shell/witness-run-job-split",
+    "shell/witness-foreign-run-unavailable",
+    "shell/witness-foreign-run-irrelevant",
     "lib/real-workflow-projection",
     "lib/yaml-equivalent",
     "lib/explicit-head-expression",
@@ -93,7 +107,21 @@
     "lib/step-failure",
     "lib/step-skipped",
     "lib/split-run-proof",
-    "lib/test-argv-not-two"
+    "lib/test-argv-not-two",
+    "lib/lifecycle-no-scripts",
+    "lib/lifecycle-tests-only",
+    "lib/lifecycle-nested-unused",
+    "lib/lifecycle-preinstall-hook-runner",
+    "lib/lifecycle-install-hook-runner",
+    "lib/lifecycle-postinstall-hook-runner",
+    "lib/lifecycle-prepublish-hook-runner",
+    "lib/lifecycle-preprepare-hook-runner",
+    "lib/lifecycle-prepare-hook-runner",
+    "lib/lifecycle-postprepare-hook-runner",
+    "lib/witness-job-split",
+    "lib/witness-run-job-split",
+    "lib/witness-foreign-run-unavailable",
+    "lib/witness-foreign-run-irrelevant"
   ],
   "historical_required": [
     "271"
@@ -129,6 +157,26 @@
     ],
     "run-attempt-skip": [
       "log-other-attempt",
+      "real-workflow-projection"
+    ],
+    "lifecycle-skip": [
+      "lifecycle-install-hook-runner",
+      "lifecycle-tests-only"
+    ],
+    "lifecycle-install-only": [
+      "lifecycle-postinstall-hook-runner",
+      "lifecycle-tests-only"
+    ],
+    "witness-run-skip": [
+      "witness-foreign-run-unavailable",
+      "witness-foreign-run-irrelevant"
+    ],
+    "witness-job-skip": [
+      "witness-job-split",
+      "real-workflow-projection"
+    ],
+    "witness-both-skip": [
+      "witness-run-job-split",
       "real-workflow-projection"
     ]
   }
