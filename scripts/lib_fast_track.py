@@ -72,6 +72,12 @@
     (защита самого merge не обходит protectedPaths); любая неопределённость
     топологии — именованный отказ rc2 NOT_DETERMINED: refs.base:judge-<место>;
     без --klass sudja (рабочий, обычные двери) нога не включается.
+    Нога судьи включается ТОЛЬКО когда в --main-repo опубликована main (T),
+    предъявлен --object и предмету предъявлена быстрая карточка: без
+    опубликованной main восстановить M/B не из чего, а без быстрой карточки
+    быстрый маршрут не тронут (прежняя нога отвечает NOT_FAST) и топология
+    не разбирается; тогда действует прежняя нога (карточка рабочего, база
+    --base) — как до 268; прочие обязательства прежних контрактов сохранены.
 
 Модель из fixtures в production НЕ переносится: здесь единственный рабочий
 код. Грамматика protectedPaths — правило И3, выраженное одной машиночитаемой
@@ -1422,6 +1428,20 @@ def admit(repo, card_rel, base, head):
     return 'FAST'
 
 
+def legacy_admit(repo, head, base, number):
+    """Прежняя карточная нога (до 268): карточка рабочего, база --base.
+
+    'NOT_FAST' — карточки быстрого вида нет: полный маршрут не тронут.
+    Применяется к рабочему (klass=rabochij) и к судье, чья merged-нога не
+    применима (268): карточка и область берутся из репозитория рабочего,
+    база — из --base двери.
+    """
+    card = card_of(repo, head, number)
+    if not card:
+        return 'NOT_FAST'
+    return admit(repo, card, base, head)
+
+
 # ── 268: судейская нога на слитой голове PR (И1–И5) ─────────────────────────
 # База B восстанавливается ТОЛЬКО из истории доверенного репозитория двери:
 # T = refs/remotes/origin/main, M — единственный двухродительский merge на
@@ -1505,7 +1525,17 @@ def judge_admit(repo, trusted, head, obj, number):
     trusted — репозиторий двери: T, M, B, карточка, политики и область
     новой merged-ноги читаются только из его объектов. Обычная несмерженная
     ветвь (T≤H) сохраняет прежнюю семантику в репозитории рабочего.
+
+    ПРИМЕНИМОСТЬ: merged-нога разбирает топологию только там, где быстрый
+    маршрут вообще предъявлен — предмету с быстрой карточкой в репозитории
+    рабочего на выбранной голове. Прежняя нога для такого предмета отвечала
+    NOT_FAST (карточки нет — быстрый маршрут не тронут); без карточки и
+    прежняя семантика молчала бы, и отказ новой ноги (O≠H, H недостижим,
+    нет M) закрывал бы предмет, которому быстрый маршрут не предъявлен.
+    Карточка ищется как до 268: в репозитории рабочего, на выбранной голове.
     """
+    if not card_of(repo, head, number):
+        return 'NOT_FAST'
     head_sha = commit_of(trusted, head)
     object_sha = commit_of(trusted, obj)
     if not head_sha or not object_sha or head_sha != object_sha:
@@ -2502,22 +2532,26 @@ def main(argv):
         if command == 'subject-admit':
             head = args.get('head') or resolve(repo, 'HEAD', 'head')
             klass = args.get('klass')
-            if klass is None or klass == 'rabochij':
-                # Без класса судьи восстановление M не включается — прежняя нога.
-                card = card_of(repo, head, args.get('number'))
-                if not card:
-                    emit(sys.stdout, 'NOT_FAST\n')
+            if klass is not None and klass not in ('rabochij', 'sudja'):
+                # Неизвестный класс — fail-closed rc2: судью не выбирает.
+                raise Refusal(2, 'NOT_DETERMINED: input')
+            if klass == 'sudja':
+                main_repo = args.get('main-repo')
+                obj = args.get('object')
+                # 268: merged-нога судьи применима ТОЛЬКО к опубликованной main
+                # доверенной двери (T = refs/remotes/origin/main) и только при
+                # предъявленном OBJECT. Без T восстановить M/B не из чего, а
+                # OBJECT без H судьёй не является: тогда действует ПРЕЖНЯЯ нога
+                # (карточка рабочего, база --base) — как до 268. Прочие
+                # обязательства прежних контрактов сохранены.
+                if main_repo and obj and commit_of(main_repo, 'refs/remotes/origin/main'):
+                    emit(sys.stdout, judge_admit(repo, main_repo, head, obj,
+                                                args.get('number')) + '\n')
                     return 0
-                emit(sys.stdout, admit(repo, card, args.get('base'), head) + '\n')
-                return 0
-            if klass != 'sudja':
-                raise Refusal(2, 'NOT_DETERMINED: input')
-            main_repo = args.get('main-repo')
-            obj = args.get('object')
-            if not main_repo or not obj:
-                raise Refusal(2, 'NOT_DETERMINED: input')
-            emit(sys.stdout, judge_admit(repo, main_repo, head, obj,
-                                        args.get('number')) + '\n')
+            # Прежняя нога: рабочий (klass=rabochij), судья без опубликованной
+            # main, вызов без класса.
+            emit(sys.stdout, legacy_admit(repo, head, args.get('base'),
+                                          args.get('number')) + '\n')
             return 0
         if command == 'spawn-admit':
             emit(sys.stdout, spawn_admit(repo, args.get('manifest'), args.get('number')) + '\n')
