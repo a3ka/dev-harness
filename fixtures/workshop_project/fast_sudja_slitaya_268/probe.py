@@ -89,6 +89,7 @@ def main():
     choice.add_argument('--model', action='store_true')
     choice.add_argument('--stabs', action='store_true')
     choice.add_argument('--catalog', action='store_true')
+    choice.add_argument('--mutations', action='store_true')
     choice.add_argument('--sintaksis', action='store_true')
     parser.add_argument('--case')
     parser.add_argument('--before-implementation', action='store_true')
@@ -104,6 +105,9 @@ def main():
     reference.prior()
     if args.stabs:
         return stabs.run(evaluate)
+    if args.mutations:
+        import mutations
+        return mutations.run(ROOT, HERE, CELLS)
     selected = [c for c in CELLS if args.case is None or c == args.case or c.split('/')[0] == args.case]
     if not selected:
         raise RuntimeError('NOT_IMPLEMENTED: EMPTY_SELECTION')
