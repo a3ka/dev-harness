@@ -1,0 +1,64 @@
+{
+  "before-checkout-pr-number-skip-production": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259"
+    ],
+    "rc": 0,
+    "seconds": 180.526,
+    "cells": 92,
+    "red": []
+  },
+  "before-checkout-pr-number-skip-model": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--model"
+    ],
+    "rc": 0,
+    "seconds": 164.694,
+    "cells": 92,
+    "red": []
+  },
+  "before-run-attempt-skip-production": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--repo",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259"
+    ],
+    "rc": 0,
+    "seconds": 143.348,
+    "cells": 92,
+    "red": []
+  },
+  "before-run-attempt-skip-model": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/usr/bin/python3",
+      "-B",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+      "--model"
+    ],
+    "rc": 0,
+    "seconds": 149.24,
+    "cells": 92,
+    "red": []
+  }
+}

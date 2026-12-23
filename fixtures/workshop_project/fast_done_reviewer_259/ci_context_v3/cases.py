@@ -13,6 +13,7 @@ CASES = {
     'log-truncated': 1, 'log-unavailable': 1, 'log-gone': 1,
     'log-merge-mismatch': 1, 'log-pr-other': 1, 'log-fetch-extra': 1,
     'log-other-step': 1, 'log-other-job': 1, 'log-other-run': 1,
+    'log-checkout-pr-other': 1, 'log-other-attempt': 1,
     'run-head-other': 1, 'push-head-other': 1, 'push-on-mixed-trigger': 1,
     'step-failure': 1, 'step-skipped': 1, 'split-run-proof': 1,
     'test-argv-not-two': 1,
@@ -24,13 +25,14 @@ REASONS = {name: 'CONTEXT_NOT_QUALIFIED' for name in (
     'unknown-target-key', 'ref-branch', 'ref-other-sha')}
 REASONS.update({name: 'CHECKOUT_MERGE_REF_UNPROVEN' for name in (
     'base-unreachable', 'run-head-other', 'push-head-other',
-    'push-on-mixed-trigger', 'log-other-run')})
+    'push-on-mixed-trigger', 'log-other-run', 'log-other-attempt')})
 REASONS['base-not-ancestor'] = 'CHECKOUT_MERGE_REF_BASE_NOT_ANCESTOR'
 REASONS.update({name: 'CHECKOUT_MERGE_REF_LOG_UNAVAILABLE' for name in (
     'log-unavailable', 'log-gone', 'log-other-job')})
 REASONS.update({name: 'CHECKOUT_MERGE_REF_LOG_FORMAT' for name in (
     'log-head-other', 'log-two-heads', 'log-empty', 'log-truncated',
-    'log-merge-mismatch', 'log-pr-other', 'log-fetch-extra', 'log-other-step')})
+    'log-merge-mismatch', 'log-pr-other', 'log-checkout-pr-other',
+    'log-fetch-extra', 'log-other-step')})
 LINKS = {
     'allow-all': ('env-job', 'real-workflow-projection'),
     'ignore-runner': ('runner-blob', 'real-workflow-projection'),
@@ -38,5 +40,7 @@ LINKS = {
     'ignore-step': ('step-failure', 'real-workflow-projection'),
     'ignore-base': ('base-not-ancestor', 'real-workflow-projection'),
     'other-step': ('log-other-step', 'real-workflow-projection'),
+    'checkout-pr-number-skip': ('log-checkout-pr-other', 'real-workflow-projection'),
+    'run-attempt-skip': ('log-other-attempt', 'real-workflow-projection'),
 }
 HISTORICAL = ('271',)

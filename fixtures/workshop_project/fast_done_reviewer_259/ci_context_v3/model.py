@@ -53,7 +53,12 @@ def v3_context(raw, workflow, job, step, repo, head, prefix):
 
 
 def prepare(target, source, here, raw, mutation, replace):
-    (target / 'scripts/ci259v3_reference.py').write_bytes((here / 'reference.py').read_bytes())
+    reference = (here / 'reference.py').read_text()
+    if mutation == 'checkout-pr-number-skip':
+        reference = replace(reference, ' or checkout[1] != str(number)', '')
+    if mutation == 'run-attempt-skip':
+        reference = replace(reference, "\n            or api_job.get('run_attempt') != run.get('run_attempt')", '')
+    (target / 'scripts/ci259v3_reference.py').write_text(reference)
     (target / 'scripts/ci259v3.yml').write_bytes(raw)
     # Restore the already-qualified production runner entry for historical product
     # evidence alongside synthetic pins (trusted.installation replaces manifest).

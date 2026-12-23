@@ -87,7 +87,8 @@ def configure(w, case):
         card.write_text(card.read_text().replace(
             'tests/e2e/271-agent-owner-channels.test.js',
             'tests/e2e/271-agent-owner-channels.test.js (new test); lanes backend checks arch green'))
-    if case == 'real-workflow-projection': body = RAW.decode()
+    if case in ('real-workflow-projection', 'log-checkout-pr-other', 'log-other-attempt'):
+        body = RAW.decode()
     if case == 'yaml-equivalent': body = '# Equivalent serialization of the same structured canon\n' + body
     world.prior.put(root, '.github/workflows/test.yml', body)
     if case == 'runner-blob':

@@ -116,45 +116,49 @@ def check():
 def report():
     root = HERE.parents[3]
     saved = json.loads((HERE / 'context.json').read_text())
-    results = json.loads((HERE / 'evidence/results.json').read_text())
-    catalog = json.loads((HERE / 'evidence/catalog.stdout').read_text())
-    red = [json.loads(line.split(' ', 1)[1])['cell'] for line in (HERE / 'evidence/production.stdout').read_text().splitlines() if line.startswith('RED ')]
-    expected_rc = {name: 0 for name in results}
-    expected_rc['production'] = 1  # Pre-implementation production must still refuse.
+    evidence = HERE / 'evidence'
+    results = json.loads((evidence / 'results.json').read_text())
+    catalog = json.loads((evidence / 'catalog.stdout').read_text())
+    before = json.loads((evidence / 'mutations-before.json').read_text())
+    after = json.loads((evidence / 'mutations-after.json').read_text())
+    red = [json.loads(line.split(' ', 1)[1])['cell']
+           for line in (evidence / 'production.stdout').read_text().splitlines() if line.startswith('RED ')]
+    mutations = {
+        mutation: {subject: {
+            'before': before['before-' + mutation + '-' + subject],
+            'after': after['after-' + mutation + '-' + subject],
+        } for subject in ('production', 'model')}
+        for mutation in ('checkout-pr-number-skip', 'run-attempt-skip')
+    }
     output = {
-        'status': 'ready_for_critic' if all(row['rc'] == expected_rc[name] for name, row in results.items()) else 'acceptance_failed',
-        'pwd': str(root), 'base': command(['git', '-C', root, 'rev-parse', 'HEAD']).decode().strip(),
+        'status': 'ready_for_review' if all(row['rc'] == 0 for row in results.values()) else 'acceptance_failed',
+        'pwd': str(root),
+        'base': '91516ece9',
         'sha': command(['git', '-C', root, 'rev-parse', 'HEAD']).decode().strip(),
-        'changed_files': ['contracts/259-fast-done-reviewer-verdikt.md', 'fixtures/workshop_project/fast_done_reviewer_259/context.py'] + sorted(str(p.relative_to(root)) for p in HERE.rglob('*') if p.is_file()),
+        'changed_files': [str(HERE.relative_to(root) / name) for name in (
+            'cases.py', 'inputs.py', 'model.py', 'verify.py', 'context.py', 'SDACHA.md', 'report.json')]
+            + sorted(str(p.relative_to(root)) for p in evidence.iterdir() if p.is_file()),
+        'cells_before_after': {
+            'before': sorted({row['cells'] for row in before.values()}),
+            'after': len(catalog['synthetic_cells']) + 2 * len(catalog['historical_required']),
+        },
         'cells': {'synthetic_count': len(catalog['synthetic_cells']), 'catalog': catalog,
-                  'retained_context_checkout_count': sum(not name.endswith('/test-argv-not-two') for name in catalog['synthetic_cells']),
-                  'parser_controls': [name for name in catalog['synthetic_cells'] if name.endswith('/test-argv-not-two')],
                   'total_count': len(catalog['synthetic_cells']) + 2 * len(catalog['historical_required']),
-                  'historical_271': [json.loads(line.split(' ', 1)[1]) for line in (HERE / 'evidence/historical.stdout').read_text().splitlines() if line.startswith(('GREEN ', 'RED '))],
+                  'historical_271': [json.loads(line.split(' ', 1)[1])
+                      for line in (evidence / 'historical.stdout').read_text().splitlines()
+                      if line.startswith(('GREEN ', 'RED '))],
                   'production_red_count': len(red)},
+        'mutations_table': mutations,
         'stabs': {'count': len(catalog['stabs']), 'bindings': catalog['stabs'],
-                  'raw': (HERE / 'evidence/stabs.stdout').read_text()},
+                  'raw': (evidence / 'stabs.stdout').read_text()},
         'production_red_cells': red,
         'checks_raw_rc': {name: result['rc'] for name, result in results.items()},
-        'git_status_short': command(['git', '-C', root, 'status', '--short']).decode(),
-        'design_finding': ['required_test:1578-1581 rejects real prefix/context; :1592-1593 raises FAST_TRACK_TEST_CI for active=[] (recorded consultant diagnosis).',
-                           'All alternative committed TEST argv are inspected without rewriting: saved/271/candidates.json; the extra-argv synthetic neighbor still refuses.',
-                           'Checkout proof now comes from the exact selected job log, not run.pull_requests or current PR base.',
-                           'Requested check_context.sh --forward was absent (initial rc2); added the existing family-266 local-clone future-tag proof, without changing prior cases or expectations.'],
-        'candidate_findings': json.loads((HERE / 'saved/271/candidates.json').read_text()),
-        'merge_ref_evidence': dict(saved['271']['merge_ref_evidence'],
-            raw_checkout_lines=[line for line in (HERE / 'saved/271/job-153894206372.log').read_text().splitlines()
-                                if 'HEAD is now at ' in line or '[command]/usr/bin/git checkout --progress --force refs/remotes/pull/' in line
-                                or ':refs/remotes/pull/1448/merge' in line and ' fetch ' in line]),
-        'boundary_decision': 'Exact selected job/run log; primary product checkout only; M/H/B/PR coherence; reachable ancestor B <= H; log unavailable rc1 fail-closed.',
-        'allowlist_design': {'zone': 'scripts/qualified_runners_259/contexts/', 'binding': 'manifest on installation I; canonicalRemote/profile/workflow/job/lane/source/provenance',
-                             'canon': 'standard YAML structural comparison of metadata and ordered prefix through target', 'unchanged': 'runner/blob/lane/check/step/CI/scope/reviewer'},
-        'zones_needing_owner_word': [],
-        'residuals': ['No card/291 repair is permitted. A second card from 275–287 is a separate release /42 condition held by consultant, not v3 acceptance.',
-                      'Production unchanged; this is a fixture reference, independent critic/adversary qualification remains required.',
-                      'No commit/push; full committed-candidate pre_critic belongs to orchestrator.'],
-        'existing_section_summary': 'Both public CLI, curl transport, existing Git worlds, whole runner trust pins, unchanged prior 259 regression.',
-        'commits_created': False, 'push_performed': False,
+        'merge_ref_evidence': saved['271']['merge_ref_evidence'],
+        'boundary_decision': 'Primary checkout fetch/checkout PR numbers agree with authoritative PR; log/job and run attempts agree.',
+        'residuals': ['No card/291 repair. A second 275–287 card remains consultant release /42 acceptance.',
+                      'Production baseline is local only; delivery contains fixture/evidence changes, not production.',
+                      'Independent reviewer/adversary qualification remains required.'],
+        'push_performed': False,
     }
     (HERE / 'report.json').write_bytes(json_bytes(output))
     print(HERE / 'report.json')

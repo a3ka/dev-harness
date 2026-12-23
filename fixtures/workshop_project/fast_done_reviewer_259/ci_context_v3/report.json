@@ -1,93 +1,64 @@
 {
-  "status": "ready_for_critic",
-  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t97fdd9244/m",
-  "base": "c021522007fdca30c3f5b7563fec1821f4ecce3d",
-  "sha": "c021522007fdca30c3f5b7563fec1821f4ecce3d",
+  "status": "ready_for_review",
+  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m",
+  "base": "91516ece9",
+  "sha": "f78f218e3df78acae9823e065c11b06a454cebd1",
   "changed_files": [
-    "contracts/259-fast-done-reviewer-verdikt.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/context.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/SDACHA.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/acceptance.py",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/cases.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/context.json",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/inputs.py",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/model.py",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/context.py",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/SDACHA.md",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/report.json",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-model.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-model.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-production.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-checkout-pr-number-skip-production.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-model.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-model.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-production.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/after-run-attempt-skip-production.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-model.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-model.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-production.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-checkout-pr-number-skip-production.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-model.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-model.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-production.stderr",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/before-run-attempt-skip-production.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/catalog.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/catalog.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/ceilings.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/ceilings.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/context.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/context.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/control.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/control.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/grammar.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/grammar.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/historical.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/historical.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model-synthetic.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model-synthetic.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/model.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/precision.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/precision.stdout",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/mutations-after.json",
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/mutations-before.json",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context-forward.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context-forward.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-context.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-production.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/previous-production.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/production.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/production.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/results.json",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/sdacha.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/sdacha.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/spec.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/spec.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/stabs.stderr",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/stabs.stdout",
     "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/syntax.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/syntax.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/threat.stderr",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/threat.stdout",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/historical.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/inputs.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/model.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/reference.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/report.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-276.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-277.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-278.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-280.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-283.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-284.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidate-287.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/candidates.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/card.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/checks.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/ci.yml",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/history.pack",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/job-153894206372.log",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/jobs.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/pr.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/profile.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/pulls.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/refs.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/reviews.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/run.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/runner.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/271/runs.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/card.md",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/checks.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/ci.yml",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/jobs.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/pr.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/profile.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/run.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/runner.py",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/saved/275/runs.json",
-    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py"
+    "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/evidence/syntax.stdout"
   ],
+  "cells_before_after": {
+    "before": [
+      92
+    ],
+    "after": 96
+  },
   "cells": {
-    "synthetic_count": 90,
+    "synthetic_count": 94,
     "catalog": {
       "synthetic_cells": [
         "shell/real-workflow-projection",
@@ -128,6 +99,8 @@
         "shell/log-other-step",
         "shell/log-other-job",
         "shell/log-other-run",
+        "shell/log-checkout-pr-other",
+        "shell/log-other-attempt",
         "shell/run-head-other",
         "shell/push-head-other",
         "shell/push-on-mixed-trigger",
@@ -173,6 +146,8 @@
         "lib/log-other-step",
         "lib/log-other-job",
         "lib/log-other-run",
+        "lib/log-checkout-pr-other",
+        "lib/log-other-attempt",
         "lib/run-head-other",
         "lib/push-head-other",
         "lib/push-on-mixed-trigger",
@@ -208,15 +183,18 @@
         "other-step": [
           "log-other-step",
           "real-workflow-projection"
+        ],
+        "checkout-pr-number-skip": [
+          "log-checkout-pr-other",
+          "real-workflow-projection"
+        ],
+        "run-attempt-skip": [
+          "log-other-attempt",
+          "real-workflow-projection"
         ]
       }
     },
-    "retained_context_checkout_count": 88,
-    "parser_controls": [
-      "shell/test-argv-not-two",
-      "lib/test-argv-not-two"
-    ],
-    "total_count": 92,
+    "total_count": 96,
     "historical_271": [
       {
         "cell": "shell/historical-271",
@@ -235,10 +213,160 @@
         "failures": []
       }
     ],
-    "production_red_count": 80
+    "production_red_count": 0
+  },
+  "mutations_table": {
+    "checkout-pr-number-skip": {
+      "production": {
+        "before": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--repo",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259"
+          ],
+          "rc": 0,
+          "seconds": 180.526,
+          "cells": 92,
+          "red": []
+        },
+        "after": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--repo",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259"
+          ],
+          "rc": 1,
+          "seconds": 150.491,
+          "cells": 96,
+          "red": [
+            "shell/log-checkout-pr-other",
+            "lib/log-checkout-pr-other"
+          ]
+        }
+      },
+      "model": {
+        "before": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--model"
+          ],
+          "rc": 0,
+          "seconds": 164.694,
+          "cells": 92,
+          "red": []
+        },
+        "after": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-checkout-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--model"
+          ],
+          "rc": 1,
+          "seconds": 148.893,
+          "cells": 96,
+          "red": [
+            "shell/log-checkout-pr-other",
+            "lib/log-checkout-pr-other"
+          ]
+        }
+      }
+    },
+    "run-attempt-skip": {
+      "production": {
+        "before": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--repo",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259"
+          ],
+          "rc": 0,
+          "seconds": 143.348,
+          "cells": 92,
+          "red": []
+        },
+        "after": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--repo",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259"
+          ],
+          "rc": 1,
+          "seconds": 154.971,
+          "cells": 96,
+          "red": [
+            "shell/log-other-attempt",
+            "lib/log-other-attempt"
+          ]
+        }
+      },
+      "model": {
+        "before": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--model"
+          ],
+          "rc": 0,
+          "seconds": 149.24,
+          "cells": 92,
+          "red": []
+        },
+        "after": {
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "/usr/bin/python3",
+            "-B",
+            "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tef8947d24/m/tmp/mutation-attempt-259/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+            "--model"
+          ],
+          "rc": 1,
+          "seconds": 153.092,
+          "cells": 96,
+          "red": [
+            "shell/log-other-attempt",
+            "lib/log-other-attempt"
+          ]
+        }
+      }
+    }
   },
   "stabs": {
-    "count": 6,
+    "count": 8,
     "bindings": {
       "allow-all": [
         "env-job",
@@ -263,363 +391,42 @@
       "other-step": [
         "log-other-step",
         "real-workflow-projection"
+      ],
+      "checkout-pr-number-skip": [
+        "log-checkout-pr-other",
+        "real-workflow-projection"
+      ],
+      "run-attempt-skip": [
+        "log-other-attempt",
+        "real-workflow-projection"
       ]
     },
-    "raw": "STAB allow-all CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-runner CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-ref CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-base CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB other-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nZHIVYH 0\n"
+    "raw": "STAB allow-all CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-runner CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-ref CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB ignore-base CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB other-step CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB checkout-pr-number-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nSTAB run-attempt-skip CONTROL True NAMED_RED True HONEST_NEIGHBOR True\nZHIVYH 0\n"
   },
-  "production_red_cells": [
-    "shell/real-workflow-projection",
-    "shell/yaml-equivalent",
-    "shell/explicit-head-expression",
-    "shell/push-only",
-    "shell/foreign-job",
-    "shell/after-target",
-    "shell/pr-absent",
-    "shell/env-job",
-    "shell/env-target",
-    "shell/runs-on",
-    "shell/services-missing",
-    "shell/service-image",
-    "shell/extra-prefix",
-    "shell/missing-prefix",
-    "shell/action-unknown",
-    "shell/action-tag",
-    "shell/action-parameters",
-    "shell/unknown-workflow-key",
-    "shell/unknown-job-key",
-    "shell/unknown-target-key",
-    "shell/ref-branch",
-    "shell/ref-other-sha",
-    "shell/base-not-ancestor",
-    "shell/base-unreachable",
-    "shell/log-head-other",
-    "shell/log-two-heads",
-    "shell/log-empty",
-    "shell/log-truncated",
-    "shell/log-unavailable",
-    "shell/log-gone",
-    "shell/log-merge-mismatch",
-    "shell/log-pr-other",
-    "shell/log-fetch-extra",
-    "shell/log-other-step",
-    "shell/log-other-job",
-    "shell/log-other-run",
-    "shell/run-head-other",
-    "shell/push-head-other",
-    "shell/push-on-mixed-trigger",
-    "lib/real-workflow-projection",
-    "lib/yaml-equivalent",
-    "lib/explicit-head-expression",
-    "lib/push-only",
-    "lib/foreign-job",
-    "lib/after-target",
-    "lib/pr-absent",
-    "lib/env-job",
-    "lib/env-target",
-    "lib/runs-on",
-    "lib/services-missing",
-    "lib/service-image",
-    "lib/extra-prefix",
-    "lib/missing-prefix",
-    "lib/action-unknown",
-    "lib/action-tag",
-    "lib/action-parameters",
-    "lib/unknown-workflow-key",
-    "lib/unknown-job-key",
-    "lib/unknown-target-key",
-    "lib/ref-branch",
-    "lib/ref-other-sha",
-    "lib/base-not-ancestor",
-    "lib/base-unreachable",
-    "lib/log-head-other",
-    "lib/log-two-heads",
-    "lib/log-empty",
-    "lib/log-truncated",
-    "lib/log-unavailable",
-    "lib/log-gone",
-    "lib/log-merge-mismatch",
-    "lib/log-pr-other",
-    "lib/log-fetch-extra",
-    "lib/log-other-step",
-    "lib/log-other-job",
-    "lib/log-other-run",
-    "lib/run-head-other",
-    "lib/push-head-other",
-    "lib/push-on-mixed-trigger",
-    "shell/historical-271",
-    "lib/historical-271"
-  ],
+  "production_red_cells": [],
   "checks_raw_rc": {
-    "model": 0,
-    "model-synthetic": 0,
-    "historical": 0,
-    "stabs": 0,
-    "production": 1,
-    "control": 0,
     "catalog": 0,
     "syntax": 0,
     "context": 0,
+    "model": 0,
+    "historical": 0,
+    "stabs": 0,
+    "production": 0,
     "previous-context": 0,
     "previous-context-forward": 0,
-    "previous-production": 0,
-    "spec": 0,
-    "grammar": 0,
-    "threat": 0,
-    "precision": 0,
-    "ceilings": 0,
     "sdacha": 0
-  },
-  "git_status_short": " M contracts/259-fast-done-reviewer-verdikt.md\n M fixtures/workshop_project/fast_done_reviewer_259/context.py\n?? fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/\n",
-  "design_finding": [
-    "required_test:1578-1581 rejects real prefix/context; :1592-1593 raises FAST_TRACK_TEST_CI for active=[] (recorded consultant diagnosis).",
-    "All alternative committed TEST argv are inspected without rewriting: saved/271/candidates.json; the extra-argv synthetic neighbor still refuses.",
-    "Checkout proof now comes from the exact selected job log, not run.pull_requests or current PR base.",
-    "Requested check_context.sh --forward was absent (initial rc2); added the existing family-266 local-clone future-tag proof, without changing prior cases or expectations."
-  ],
-  "candidate_findings": {
-    "276": {
-      "head": "9d0655cc2a4e6241dc7a558ff88189c61ac40b48",
-      "pr": 1461,
-      "card": ".harness/contracts/276-scanner-port-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/276-scanner-adapter.test.js (новый; поддельный clamd на реальном UNIX-сокете во временном каталоге, без сети и без базы данных); целые lanes backend, checks и arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/276-scanner-adapter.test.js",
-        "(новый;",
-        "поддельный",
-        "clamd",
-        "на",
-        "реальном",
-        "UNIX-сокете",
-        "во",
-        "временном",
-        "каталоге,",
-        "без",
-        "сети",
-        "и",
-        "без",
-        "базы",
-        "данных);",
-        "целые",
-        "lanes",
-        "backend,",
-        "checks",
-        "и",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "277": {
-      "head": "f6a2f5b78cf46491c894725a9a64c3d4ed311b6c",
-      "pr": 1462,
-      "card": ".harness/contracts/277-s3-adapter-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/277-s3-adapter.test.js (новый; поддельный S3 на локальном HTTP-порту с пересчётом подписи SigV4, фиктивные учётные данные, без сети наружу и без базы данных); целые lanes backend, checks и arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/277-s3-adapter.test.js",
-        "(новый;",
-        "поддельный",
-        "S3",
-        "на",
-        "локальном",
-        "HTTP-порту",
-        "с",
-        "пересчётом",
-        "подписи",
-        "SigV4,",
-        "фиктивные",
-        "учётные",
-        "данные,",
-        "без",
-        "сети",
-        "наружу",
-        "и",
-        "без",
-        "базы",
-        "данных);",
-        "целые",
-        "lanes",
-        "backend,",
-        "checks",
-        "и",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "278": {
-      "head": "65f5cbe7eb4d019e13f8f637bbd64f7e5d1e8e14",
-      "pr": 1463,
-      "card": ".harness/contracts/278-funnel-counts-fast.md",
-      "test": "ТЕСТ: e2e node tests/e2e/278-funnel-counts.test.js (новый; синтетические строки через штатные таблицы на живом PG18, счёт по двум scope без утечки между ними)",
-      "argv": [
-        "node",
-        "tests/e2e/278-funnel-counts.test.js",
-        "(новый;",
-        "синтетические",
-        "строки",
-        "через",
-        "штатные",
-        "таблицы",
-        "на",
-        "живом",
-        "PG18,",
-        "счёт",
-        "по",
-        "двум",
-        "scope",
-        "без",
-        "утечки",
-        "между",
-        "ними)"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "280": {
-      "head": "0c3623acba5031af8e4192722b366dcef6194dc3",
-      "pr": 1471,
-      "card": ".harness/contracts/280-pdf-gotenberg-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/pdf-gotenberg-adapter.test.js (новый; поддельный Gotenberg на реальном loopback-сокете, без базы данных); целые lanes backend, checks и arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/pdf-gotenberg-adapter.test.js",
-        "(новый;",
-        "поддельный",
-        "Gotenberg",
-        "на",
-        "реальном",
-        "loopback-сокете,",
-        "без",
-        "базы",
-        "данных);",
-        "целые",
-        "lanes",
-        "backend,",
-        "checks",
-        "и",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "283": {
-      "head": "9f67b74219ced311a12b7fe6702654da097cb699",
-      "pr": 1472,
-      "card": ".harness/contracts/283-vert4-nafi-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/insurance-adapter.test.js (новый; поддельный край в памяти/loopback, без базы данных и без сети); lanes backend, checks, arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/insurance-adapter.test.js",
-        "(новый;",
-        "поддельный",
-        "край",
-        "в",
-        "памяти/loopback,",
-        "без",
-        "базы",
-        "данных",
-        "и",
-        "без",
-        "сети);",
-        "lanes",
-        "backend,",
-        "checks,",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "284": {
-      "head": "c3a64c30a2542cbf68dfd5d711263ea5c010f02b",
-      "pr": 1478,
-      "card": ".harness/contracts/284-vert5-zulassung-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/registration-zulassung-authority-adapter.test.js (новый; поддельное ведомство на реальном loopback-сокете, без базы данных); lanes backend, checks и arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/registration-zulassung-authority-adapter.test.js",
-        "(новый;",
-        "поддельное",
-        "ведомство",
-        "на",
-        "реальном",
-        "loopback-сокете,",
-        "без",
-        "базы",
-        "данных);",
-        "lanes",
-        "backend,",
-        "checks",
-        "и",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    },
-    "287": {
-      "head": "334fe50a954e11e1e23078594d9429100a83e360",
-      "pr": 1479,
-      "card": ".harness/contracts/287-letterxpress-edge-fast.md",
-      "test": "ТЕСТ: integration node tests/integration/letterxpress-edge.test.js (новый; поддельный сервер LetterXpress на реальном loopback-сокете, без базы данных и без внешней сети); целые lanes backend, checks и arch зелёные локально",
-      "argv": [
-        "node",
-        "tests/integration/letterxpress-edge.test.js",
-        "(новый;",
-        "поддельный",
-        "сервер",
-        "LetterXpress",
-        "на",
-        "реальном",
-        "loopback-сокете,",
-        "без",
-        "базы",
-        "данных",
-        "и",
-        "без",
-        "внешней",
-        "сети);",
-        "целые",
-        "lanes",
-        "backend,",
-        "checks",
-        "и",
-        "arch",
-        "зелёные",
-        "локально"
-      ],
-      "reason": "TEST_ARGV_NOT_TWO"
-    }
   },
   "merge_ref_evidence": {
     "run_id": 49930960421,
     "job_id": 153894206372,
     "log": "job-153894206372.log",
-    "boundary_decision": "CHECKOUT_JOB_LOG_AND_BASE_ANCESTRY",
-    "raw_checkout_lines": [
-      "2026-12-16T23:26:16.9903547Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +d5c78f01f54366727ea734cfcec3d52e26d0cbda:refs/remotes/pull/1448/merge",
-      "2026-12-16T23:26:22.3054346Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1448/merge",
-      "2026-12-16T23:26:22.8990268Z HEAD is now at d5c78f01 Merge 184a9a413e15cf7305ae7eb88d0716de184972f0 into 2cadeab278643a256fe6f4e874bc1c9faa88f832"
-    ]
+    "boundary_decision": "CHECKOUT_JOB_LOG_AND_BASE_ANCESTRY"
   },
-  "boundary_decision": "Exact selected job/run log; primary product checkout only; M/H/B/PR coherence; reachable ancestor B <= H; log unavailable rc1 fail-closed.",
-  "allowlist_design": {
-    "zone": "scripts/qualified_runners_259/contexts/",
-    "binding": "manifest on installation I; canonicalRemote/profile/workflow/job/lane/source/provenance",
-    "canon": "standard YAML structural comparison of metadata and ordered prefix through target",
-    "unchanged": "runner/blob/lane/check/step/CI/scope/reviewer"
-  },
-  "zones_needing_owner_word": [],
+  "boundary_decision": "Primary checkout fetch/checkout PR numbers agree with authoritative PR; log/job and run attempts agree.",
   "residuals": [
-    "No card/291 repair is permitted. A second card from 275–287 is a separate release /42 condition held by consultant, not v3 acceptance.",
-    "Production unchanged; this is a fixture reference, independent critic/adversary qualification remains required.",
-    "No commit/push; full committed-candidate pre_critic belongs to orchestrator."
+    "No card/291 repair. A second 275–287 card remains consultant release /42 acceptance.",
+    "Production baseline is local only; delivery contains fixture/evidence changes, not production.",
+    "Independent reviewer/adversary qualification remains required."
   ],
-  "existing_section_summary": "Both public CLI, curl transport, existing Git worlds, whole runner trust pins, unchanged prior 259 regression.",
-  "commits_created": false,
   "push_performed": false
 }
