@@ -8,7 +8,7 @@
 - Stabs · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --stabs · 0 · 0
 - Catalog · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --sintaksis · 0 · 0
-- Production · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --repo . · 0 · 0
+- Repo-after (после реализации Impl267f) · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --repo . · 0 · 0
 - Context · bash fixtures/workshop_project/incr_merge_base_267/check_context.sh · 0 · 0
 - Forward · bash fixtures/workshop_project/incr_merge_base_267/check_context.sh --future-refs · 0 · 0
 - Design · bash fixtures/workshop_project/incr_merge_base_267/red_incr_merge_base_267.sh --design · 0 · 0
@@ -182,3 +182,15 @@ LINKS связывает `certificate-boundary-B-dropped` с этой клетк
 Адресная мутация настоящего OBJECT удаляет ровно строку проверки `__cert_b == 0`: полный --repo <мутант> даёт rc1 / CELLS 72 FAILURES 1, красна РОВНО cert-boundary-event-after-B-narrows (WINDOW). Остальные клетки, включая foreign-legal-prefix, зелёные. Production и --oracle на новой клетке дают rc0, кеш=H; ROADMAP имеет since=B и счётчик 1. Мутант сохраняет rc0/кеш=H, но since=ustav/1 и счётчик 2, что нарушает обязательное сужение. Полные сырые stdout/stderr/rc всех прогонов, включая первый негодный --stabs и исправленный, сохранены в evidence.json, stage=Rev267b-O3.
 
 Финальная дверь `SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=900 bash scripts/check_sdacha.sh . contracts/267-incr-okno-merge-base.md --run` в отдельном чистом клоне дала rc0. Сырые каналы/rc сохранены в evidence.json (Rev267b-O3/sdacha). Production-дверь с rc0 здесь намеренна: клон уже содержит production OBJECT, а не baseline до реализации.
+
+## Дельта С-4/Rev267b — локаль ключа
+
+Предъявление — публичный run_ci_lane с синтетическим ключом, отдельно для обычной и family-selftest ветвей. `lane-key-locale-unset-preserved` запускает раннер без LC_ALL при LANG=C.UTF-8 и требует самостоятельную строку `<unset>`; `lane-key-locale-set-preserved` задаёт LC_ALL=C.UTF-8 и требует самостоятельную строку `C.UTF-8` (значение отлично от `C`). Ожидания — литералы cases.LOCALES до субъекта, не чтение его диска/вывода.
+
+`lane-timer-still-english` повторно использует мир и наблюдения прежнего `timeout`, но при LC_ALL=C.UTF-8 требует самостоятельную английскую строку GNU timeout о TERM. Канонические эквиваленты — `timeout: sending signal TERM to command 'bash'` и `timeout: sending signal TERM to command 'env'`: восстановление локали через настоящий env меняет имя команды, а не язык сообщения. Сосед `timeout-kill` сохраняет свидетельство реальной эскалации. LINKS привязывает `lane-locale-c-all-keys` только к двум различающим его клеткам локали (KEY_LOCALE); таймер и обычный успех — честные соседи. Оба ответвления исполняются независимо, даже если первое уже красно.
+
+Эталон `reference.locale_only_timer` ремонтирует прежний runner только в одноразовом мире; production этой пачкой не меняется. Repo-after означает production после реализации Impl267f (0209); историческое красное предъявление выполняется на production 0206+0207 без 0209. Контракт, registry и CI не меняются.
+
+Рефлексия для общего журнала main: прежний HONEST_CONTROL сам распространял LC_ALL=C на ключ и потому не различал регресс окружения. Первый прогон новой клетки ошибочно закреплял имя `bash`, хотя честный env-восстановитель локали даёт `env`; английский канон исправлен на две самостоятельные эквивалентные строки, первые сырые результаты сохранены. В этой пачке контроль разделён на исходную локаль ключа и язык таймера; запись журнала из wip не создаётся.
+
+Измерено в чистых клонах после коммита, последовательно с nice -n 10, TMPDIR=<клон>/tmp/j и PYTHONDONTWRITEBYTECODE=1: CELLS 75 STABS 37 (дельта +3/+1). Production до 0209: --repo . rc1, FAILURES 2, красны ровно две клетки локали; timer-neighbor зелёный. Production + независимый reference.locale_only_timer: rc0, FAILURES 0. Production после Impl267f/0209: rc0, FAILURES 0. --model rc0, FAILURES 0; --stabs rc0, STABS 37 ZHIVYH 0, новая связь CONTROL True NAMED_RED True HONEST_NEIGHBOR True. --catalog/--sintaksis/check_context.sh/fixtures/_krasnye_083.sh: rc0. Синтаксис проверен закреплённым shellcheck. Дверь check_sdacha --run с SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=900: rc0, двери=13 карта=17/17 дельта=7. Сырые stdout/stderr/rc и независимые census сохранены в evidence.json, stages Locale267m и Locale267m-repaired; первый ошибочный timer-предикат не скрыт.

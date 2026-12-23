@@ -335,7 +335,8 @@ def kill_session(session):
             pass
 
 
-def lane(tools, scratch, name, command_override=None):
+def lane(tools, scratch, name, command_override=None, env_override=None,
+         key_override=None, expected_stdout=None):
     kind, command, rc = cases.LANE[name]
     if command_override is not None:
         command = command_override
@@ -346,10 +347,17 @@ def lane(tools, scratch, name, command_override=None):
         key += '-' + name
     if name == 'lane-own-rc124-not-escalation':
         key += '-' + name + '-' + scratch.name
+    if key_override is not None:
+        key = key_override
     (world / 'registry/ci-steps.tsv').write_text(
         kind + '\t' + key + '\t0\t' + command + '\nstep\tlater\t0\ttouch later\n')
     env = environment()
     env['CI_LEGKIJ_TIMEOUT_SECONDS'] = cases.LIMITS.get(name, '1')
+    if env_override is not None:
+        env = env_override.copy()
+        env['CI_LEGKIJ_TIMEOUT_SECONDS'] = cases.LIMITS.get(name, '1')
+    if name == 'lane-timer-still-english':
+        env.update(LANG='C.UTF-8', LC_ALL='C.UTF-8')
     started = time.monotonic()
     seconds = cases.TIMEOUT_SECONDS.get(name, 1)
     deadline = 12 if name == 'timeout-config-decimal-ten' else max(6, seconds + 3)
@@ -373,6 +381,11 @@ def lane(tools, scratch, name, command_override=None):
         wanted = f'lane: LEGKIJ_TIMEOUT {key} ({seconds}s)'
         if actual['rc'] != 124 or wanted not in actual['stderr'].splitlines() or (world / 'later').exists() or not seconds <= actual['seconds'] < deadline:
             reasons.append('TIMEOUT')
+        if name == 'lane-timer-still-english' and not {
+                "timeout: sending signal TERM to command 'bash'",
+                "timeout: sending signal TERM to command 'env'",
+        }.intersection(actual['stderr'].splitlines()):
+            reasons.append('TIMER_LANGUAGE')
     elif name.startswith('timeout-config-') and rc == 1:
         wanted = 'lane: LEGKIJ_TIMEOUT_CONFIG ' + key
         if actual['rc'] != 1 or wanted not in actual['stderr'].splitlines() or (world / 'started').exists() or (world / 'later').exists():
@@ -387,8 +400,12 @@ def lane(tools, scratch, name, command_override=None):
         if name == 'lane-own-rc124-not-escalation' and (
                 not (world / 'started').exists() or actual['seconds'] >= 5):
             reasons.append('LANE')
-        if rc == 0 and 'executed' not in actual['stdout']:
-            reasons.append('LANE')
+        if rc == 0:
+            if expected_stdout is None:
+                if 'executed' not in actual['stdout']:
+                    reasons.append('LANE')
+            elif actual['stdout'].splitlines().count(expected_stdout) != 1:
+                reasons.append('KEY_LOCALE')
     return reasons, actual
 
 
@@ -403,6 +420,29 @@ def lane_own_124(tools, scratch, name):
         if failures:
             reasons.append('LANE_' + variant.upper())
     return reasons, observations
+
+
+def lane_locale(tools, scratch, name):
+    value, expected = cases.LOCALES[name]
+    env = environment()
+    env['LANG'] = 'C.UTF-8'
+    env.pop('LC_ALL', None)
+    if value is not None:
+        if value == 'C':
+            raise RuntimeError('LOCALE_CONTROL_MUST_DIFFER_FROM_C')
+        env['LC_ALL'] = value
+    reasons, observations = [], {}
+    # Both case branches execute, even when the first branch is already red.
+    for branch, key in (('ordinary', 'check:nonce'),
+                        ('family', 'check:nonce-family-selftest')):
+        home = scratch / branch
+        home.mkdir()
+        failures, detail = lane(tools, home, name, env_override=env,
+                                key_override=key, expected_stdout=expected)
+        observations[branch] = {'runner_lc_all': value, 'expected': expected,
+                                'reasons': failures, 'observation': detail}
+        reasons.extend(failures)
+    return sorted(set(reasons)), observations
 
 
 def library(tools, scratch, name):
@@ -505,6 +545,8 @@ def suite(archive, files, names, scratch):
                 reasons, detail = charter(tools, oracle, case_scratch, name)
             elif name == 'lane-own-rc124-not-escalation':
                 reasons, detail = lane_own_124(tools, case_scratch, name)
+            elif name in cases.LOCALES:
+                reasons, detail = lane_locale(tools, case_scratch, name)
             elif name in cases.LANE:
                 reasons, detail = lane(tools, case_scratch, name)
             elif name in cases.LIBRARY:

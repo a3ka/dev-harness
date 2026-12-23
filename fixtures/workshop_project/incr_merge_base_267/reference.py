@@ -90,6 +90,23 @@ CONFIG = '''    if [[ ! "$limit" =~ ^0*[1-9][0-9]*$ ]]; then
 '''
 
 
+def locale_only_timer(text, array='timer'):
+    """Reference repair of the old runner; usable on a disposable production copy."""
+    text = replace(text, 'for k in "$@"; do', '''if [ "${LC_ALL+set}" = set ]; then
+  key_locale=(env "LC_ALL=$LC_ALL")
+else
+  key_locale=(env -u LC_ALL)
+fi
+for k in "$@"; do''')
+    text = replace(text, array + '=(timeout --verbose',
+                   array + '=(env LC_ALL=C timeout --verbose')
+    for lead in ('env -u GITHUB_EVENT_NAME ', ''):
+        old = '      ' + lead + 'LC_ALL=C "${' + array + '[@]}" '
+        new = '      ' + lead + '"${' + array + '[@]}" "${key_locale[@]}" '
+        text = replace(text, old, new)
+    return text
+
+
 def honest():
     files = {p: blob(p) for p in SUBJECTS}
     lib, charter, runner = SUBJECTS
@@ -135,7 +152,7 @@ def honest():
   fi
   t1="$(date +%s)"
 ''')
-    files[runner] = text
+    files[runner] = locale_only_timer(text, 'prefix')
     return files
 
 
@@ -163,6 +180,9 @@ LINKS = {
     'lane-any-124-is-timeout': ('lane-own-rc124-not-escalation',
                               ('timeout', 'lane-status-137'),
                               ('LANE_NESTED124', 'LANE_EXIT124')),
+    'lane-locale-c-all-keys': (
+        ('lane-key-locale-unset-preserved', 'lane-key-locale-set-preserved'),
+        ('lane-timer-still-english', 'lane-success'), 'KEY_LOCALE'),
     'no-timeout': ('timeout', 'lane-success', 'TIMEOUT'),
     'silent-timeout': ('timeout', 'lane-success', 'TIMEOUT'),
     'swallow-124': ('timeout', 'lane-success', 'TIMEOUT'),
@@ -228,6 +248,11 @@ def mutant(name):
     elif name == 'lane-any-124-is-timeout':
         files[runner] = replace(files[runner], '[ "$rc" -eq 124 ] && [ "$timed_out" -eq 1 ]',
                                 '[ "$rc" -eq 124 ] && [ "${LANE_KIND[$k]}" = "legkij" ]')
+    elif name == 'lane-locale-c-all-keys':
+        for lead in ('env -u GITHUB_EVENT_NAME ', ''):
+            old = '      ' + lead + '"${prefix[@]}" "${key_locale[@]}" '
+            new = '      ' + lead + 'LC_ALL=C "${prefix[@]}" '
+            files[runner] = replace(files[runner], old, new)
     elif name == 'global-cache-cut':
         files[charter] = replace(files[charter], EFF_TEST, '&& true; then')
     elif name == 'always-full':
@@ -252,7 +277,7 @@ def mutant(name):
         files[runner] = replace(files[runner], '''[ "$rc" -eq 137 ] && grep -q '^timeout: sending signal KILL to command ' "$timer_log"''', '[ "$rc" -eq 137 ]')
     elif name == 'normalize-by-command-stderr':
         for prefix in ('env -u GITHUB_EVENT_NAME ', ''):
-            invocation = '      ' + prefix + '''LC_ALL=C "${prefix[@]}" bash -c 'exec 2>&3 3>&-; eval "$1"' bash "$cmd"'''
+            invocation = '      ' + prefix + '''"${prefix[@]}" "${key_locale[@]}" bash -c 'exec 2>&3 3>&-; eval "$1"' bash "$cmd"'''
             files[runner] = replace(files[runner], invocation,
                                     invocation.replace('exec 2>&3 3>&-; ', ''))
     elif name == 'never-normalize-137':
