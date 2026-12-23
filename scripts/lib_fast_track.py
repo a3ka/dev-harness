@@ -1127,6 +1127,22 @@ CONTEXT_CHECKOUT = re.compile(
     r'\[command\]/usr/bin/git checkout --progress --force refs/remotes/pull/([1-9][0-9]*)/merge')
 CONTEXT_HEAD = re.compile(
     r'HEAD is now at ([0-9a-f]{8,40}) Merge ([0-9a-f]{40}) into ([0-9a-f]{40})')
+# ── И11: корневой package.json кандидата как вход установки (259 v3) ──────────
+# Квалифицированный префикс канона 259/3 исполняет `npm ci --no-audit --no-fund`
+# БЕЗ --ignore-scripts, а шаги префикса кандидата обязаны совпадать с шагами
+# канона (context_equal). Значит lifecycle-скрипт committed корневого
+# package.json кандидата исполняется ДО целевого шага и может подменить
+# закреплённый runner (И7): совпадение committed байтов тогда НЕ доказывает
+# совпадение исполненных байтов. Поэтому lifecycle-имена npm исключают
+# квалификацию контекста: отказ именованный (CONTEXT_NOT_QUALIFIED).
+# Запрещены preinstall/install/postinstall/preprepare/prepare/postprepare и
+# пространство prepublish*. Допустимы: отсутствие scripts, только test/lint/
+# build, lock без hasInstallScript, неисполняемый вложенный package.json вне
+# workspaces. Установочный код ЗАВИСИМОСТЕЙ и workspaces этой гарантией НЕ
+# закрыт: канон фиксирует только корневой вход.
+CONTEXT_LIFECYCLE_HOOKS = frozenset(('preinstall', 'install', 'postinstall',
+                                     'preprepare', 'prepare', 'postprepare'))
+CONTEXT_LIFECYCLE_NAMESPACE = 'prepublish'
 
 
 def context_document():
@@ -1404,6 +1420,37 @@ def context_checkout(repo, prefix, head, run, workflow, job, api_job, number,
     return True, ''
 
 
+def context_lifecycle_safe(repo, head):
+    """True — корневой package.json кандидата не несёт lifecycle-хуков npm (И11).
+
+    Вход — committed корневой package.json на H: regular blob (symlink/gitlink
+    документом не являются), ровно один JSON-объект без повтора ключа и с
+    объектом scripts. Отсутствие файла — безопасный вход: установки корня нет.
+    Любое lifecycle-имя npm в scripts (CONTEXT_LIFECYCLE_HOOKS либо
+    пространство prepublish*) означает код, исполняемый установкой ДО
+    целевого шага, и исключает квалификацию контекста.
+    """
+    entry = git_out(repo, 'ls-tree', '-z', head, '--', 'package.json')
+    if not entry:
+        return True
+    if not entry.startswith((b'100644 blob ', b'100755 blob ')):
+        return False
+    raw = git_out(repo, 'show', head + ':package.json')
+    try:
+        data = document(raw)
+    except (ValueError, UnicodeDecodeError):
+        return False
+    if not isinstance(data, dict):
+        return False
+    scripts = data.get('scripts', {})
+    if not isinstance(scripts, dict):
+        return False
+    return not any(isinstance(name, str)
+                   and (name in CONTEXT_LIFECYCLE_HOOKS
+                        or name.startswith(CONTEXT_LIFECYCLE_NAMESPACE))
+                   for name in scripts)
+
+
 def context_qualification(repo, prefix, head, number, workflow, job, step, key, lane):
     """(ok, reason, runs, jobs, runner) — квалификация реального CI-контекста (И11–И12).
 
@@ -1425,6 +1472,13 @@ def context_qualification(repo, prefix, head, number, workflow, job, step, key, 
     candidate = context_projection(workflow, job, step)
     expected = context_projection(canon, canon_job, canon_step)
     if not context_equal(candidate, expected, head):
+        return False, CONTEXT_NOT_QUALIFIED, set(), set(), runner
+    # Шаги префикса кандидата совпали с шагами канона: префикс исполняет
+    # `npm ci` без --ignore-scripts, поэтому lifecycle-скрипт корневого
+    # package.json кандидата — исполняемый ДО цели код. Он исключает
+    # квалификацию контекста: исполненный runner может не совпадать с
+    # закреплённым (И7).
+    if not context_lifecycle_safe(repo, head):
         return False, CONTEXT_NOT_QUALIFIED, set(), set(), runner
     response = api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100')
     if not isinstance(response, dict):
