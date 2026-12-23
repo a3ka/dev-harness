@@ -52,7 +52,7 @@ def files(repo):
 
 
 def evaluate(cell, scripts):
-    name, variant = cell.split('/')
+    name, variant = cell.rsplit('/', 1)
     case = cases.CASES[name]
     directory, nnn, v, basename = cases.VARIANTS[variant]
     # The late refusal must be beyond the first verdict for either variant.
@@ -84,6 +84,8 @@ def evaluate(cell, scripts):
             put(repo, path, 'unrelated product content\n')
         if case.change == 'project-fail':
             put(repo, f'.harness/verdicts/critic/{directory}-{nnn}-v1.md', 'FAIL\n')
+        elif case.change == 'station-fail':
+            put(repo, f'verdicts/critic/{directory}-{nnn}-v1.md', 'FAIL\n')
         elif case.change == 'duplicate':
             put(repo, f'{prefix}{directory}/{nnn}-second.md', 'second real text\n')
         elif case.change == 'draft-only':
@@ -138,22 +140,29 @@ def evaluate(cell, scripts):
                 expected_stderr = (head + f'текст не в main цели: {text_path} blob {blob_tag}, '
                     + f'в main цели {main[:12]}: {blob_main} — тег в удержание (gitw_teg_130.sh hold), '
                     + 'ленд текста, затем publish\n')
-            elif case.outcome in ('verdict', 'late-verdict'):
-                k, first = (1, 'нет') if case.outcome == 'verdict' else (2, 'FAIL')
+            elif case.outcome in ('verdict', 'late-verdict', 'station-verdict'):
+                k, first = {'verdict': (1, 'нет'), 'late-verdict': (2, 'FAIL'),
+                            'station-verdict': (1, 'FAIL')}[case.outcome]
                 path = f'{prefix}verdicts/critic/{directory}-{nnn}-v{k}.md'
                 expected_stderr = head + f'вердикт критика не в main цели: {path} в main цели {main[:12]}: {first} (нужно accept)\n'
+            elif case.outcome in ('tree-station', 'tree-project'):
+                tree_path = (directory + '/' if case.outcome == 'tree-station'
+                             else '.harness/' + directory + '/')
+                expected_stderr = head + f'дерево под тегом не читается: ls-tree {tree_path} упал\n'
             elif case.outcome == 'main':
                 expected_stderr = head + 'main цели не читается: ls-remote refs/heads/main пуст или упал\n'
             else:
                 raise RuntimeError('NOT_IMPLEMENTED: UNKNOWN_ORACLE ' + case.outcome)
         expected = (expected_rc, '', expected_stderr)
         # Fault is enabled only after setup/oracles, never for fixture observations.
-        if case.change == 'ls-tree-error':
+        if case.fault:
             fault = w / 'fault'
             fault.mkdir()
             shutil.copyfile(HERE / 'git_fault.sh', fault / 'git')
             (fault / 'git').chmod(0o755)
-            env.update(PATH=str(fault) + os.pathsep + env['PATH'], FIXTURE_REAL_GIT=REAL_GIT)
+            env.update(PATH=str(fault) + os.pathsep + env['PATH'], FIXTURE_REAL_GIT=REAL_GIT,
+                       FIXTURE_FAULT=case.fault, FIXTURE_DIR=directory,
+                       FIXTURE_FAULT_MARKER=str(fault / 'first-read'))
         actual = run(['bash', scripts / 'gitw_teg_130.sh', 'publish', tag], repo, env)
         if actual.returncode not in (0, 1) or 'NOT_IMPLEMENTED' in actual.stderr or 'Traceback' in actual.stderr:
             raise RuntimeError('NOT_IMPLEMENTED: SUBJECT_RUNTIME ' + actual.stderr)

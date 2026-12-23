@@ -7,4 +7,7 @@ LINKS = {
     'skip-verdict': ('project-no-verdict', 'project-layout'),
     'project-verdict-at-root': ('project-layout', 'station-layout'),
     'ignore-duplicates': ('project-duplicate', 'project-layout'),
+    'swallow-first-read': ('ls-tree-station-first-fail/both-layouts', 'station-fail-no-fallback'),
+    'swallow-second-read': ('ls-tree-project-fail', 'project-layout'),
+    'hotfix-selector-only': ('ls-tree-station-first-fail/project-only', 'project-layout'),
 }

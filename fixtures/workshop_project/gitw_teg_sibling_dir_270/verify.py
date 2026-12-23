@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sequential measured doors, immutable before/after clone, raw evidence capture."""
+"""Sequential measured doors on committed, local non-hardlinked clean clones."""
 import argparse
 import ast
 import json
@@ -43,8 +43,9 @@ def record(stage, name, argv, expected=0, cwd=ROOT, input_bytes=None):
     return row
 
 
-def counts(row, before=False):
-    # Separate measure: literal dictionary keys from AST, not the runtime CELLS list.
+def counts(row, expected_red=frozenset()):
+    # Independent cardinality/identity measure: AST literal dictionary keys,
+    # never the runtime CELLS product used to dispatch the subject.
     tree = ast.parse((HERE / 'cases.py').read_text())
     literals = {}
     for node in tree.body:
@@ -57,8 +58,8 @@ def counts(row, before=False):
              if line.startswith(('RED ', 'GREEN '))]
     names = [name for _, name in marks]
     reds = {name for color, name in marks if color == 'RED'}
-    match = (set(names) == expected and len(names) == len(set(names))
-             and reds == (cases.BEFORE_RED if before else set()))
+    match = (bool(names) and set(names) == expected and len(names) == len(set(names))
+             and reds == expected_red)
     print('INDEPENDENT_CENSUS', row['name'], 'CELLS', len(names), 'RED', len(reds), 'MATCH', match, flush=True)
     if not match:
         raise RuntimeError('INDEPENDENT_CENSUS_MISMATCH')
@@ -67,35 +68,57 @@ def counts(row, before=False):
 def hotfix():
     with tempfile.TemporaryDirectory(prefix='hotfix270-', dir=str(ROOT / 'tmp/j')) as tmp:
         clone = Path(tmp) / 'repo'
-        record('hotfix', 'clone', ['git', 'clone', '-q', '--shared', str(ROOT), str(clone)])
-        shutil.copytree(HERE, clone / REL, dirs_exist_ok=True)
-        # Read-only authoritative stable; production edit exists only in disposable clone.
+        record('hotfix', 'clone', ['git', 'clone', '--local', '--no-hardlinks', str(ROOT), str(clone)])
         patch = subprocess.run(['git', '-C', '/home/harness/dev-harness', 'show',
                                 '6c88ecc0c', '--', 'scripts/gitw_teg_130.sh'], capture_output=True, check=True).stdout
         if b'diff --git a/scripts/gitw_teg_130.sh' not in patch:
             raise RuntimeError('NOT_IMPLEMENTED: HOTFIX_PATCH_EMPTY')
         record('hotfix', 'apply-hotfix', ['git', 'apply'], cwd=clone, input_bytes=patch)
-        row = record('hotfix', 'production-after', B + ['--repo', '.'], cwd=clone)
+        row = record('hotfix', 'selector-only', B + ['--repo', '.'], expected=1, cwd=clone)
+        counts(row, cases.FAULT_RED)
+        guard = clone / reference.GUARD
+        guard.write_text(reference.repair_reads(guard.read_text()))
+        row = record('hotfix', 'production-after-reference', B + ['--repo', '.'], cwd=clone)
         counts(row)
         record('hotfix', 'regress-130-repo', ['bash', 'fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh',
                                             '--repo', '.', '--seed', '7'], cwd=clone)
         record('hotfix', 'regress-130-ci', ['bash', 'fixtures/workshop_project/teg_posle_teksta_130/red_teg_posle_teksta_130.sh'], cwd=clone)
 
 
+def all_in_clone():
+    # Called after the correction commit. Evidence returns even on a failed door.
+    with tempfile.TemporaryDirectory(prefix='verify270-', dir=str(ROOT / 'tmp/j')) as tmp:
+        clone = Path(tmp) / 'repo'
+        EVIDENCE.write_text('[]\n')
+        record('setup', 'clean-clone', ['git', 'clone', '--local', '--no-hardlinks', str(ROOT), str(clone)])
+        target = clone / REL / 'evidence.json'
+        shutil.copyfile(EVIDENCE, target)
+        try:
+            for stage in ('battery', 'hotfix', 'forms', 'final'):
+                p = subprocess.run(['nice', '-n', '10', 'python3', '-B', str(clone / REL / 'verify.py'), stage],
+                                   cwd=clone, env=environment(), timeout=3600)
+                if p.returncode:
+                    return p.returncode
+        finally:
+            shutil.copyfile(target, EVIDENCE)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('stage', choices=('context-write', 'battery', 'hotfix', 'forms', 'final'))
+    parser.add_argument('stage', choices=('all', 'battery', 'hotfix', 'forms', 'final'))
     parser.add_argument('--only')
     args = parser.parse_args()
     environment()
+    if args.stage == 'all':
+        return all_in_clone()
     if args.stage == 'hotfix':
         hotfix()
         return 0
-    if args.stage == 'context-write':
-        commands = [('context-write', ['python3', '-B', REL + '/context.py', '--write'], 0)]
-    elif args.stage == 'battery':
+    if args.stage == 'battery':
         commands = [('model', B + ['--model'], 0), ('stabs', B + ['--stabs'], 0),
                     ('catalog', B + ['--catalog'], 0), ('syntax', B + ['--sintaksis'], 0),
+                    ('before-exact', B + ['--repo', '.', '--before-implementation'], 0),
                     ('production-before', B + ['--repo', '.'], 1),
                     ('context', ['bash', REL + '/check_context.sh'], 0)]
     elif args.stage == 'forms':
@@ -112,8 +135,8 @@ def main():
         parser.error('empty command selection')
     for name, argv, expected in commands:
         row = record(args.stage, name, argv, expected)
-        if name in ('model', 'production-before'):
-            counts(row, name == 'production-before')
+        if name in ('model', 'production-before', 'before-exact'):
+            counts(row, cases.BEFORE_RED if name != 'model' else frozenset())
     print('COMMANDS', len(commands), 'FAILURES 0')
     return 0
 

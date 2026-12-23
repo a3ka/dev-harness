@@ -8,6 +8,7 @@ class Case:
     extras: tuple = ()
     outcome: str = 'publish'
     change: str = ''
+    fault: str = ''
 
 
 CASES = {
@@ -31,7 +32,11 @@ CASES = {
     'project-no-verdict': Case('project', outcome='verdict', change='missing-verdict'),
     'late-verdict-fail': Case('project', outcome='late-verdict', change='late-fail'),
     'unreadable-main': Case('project', outcome='main', change='no-main'),
-    'ls-tree-error': Case('project', outcome='count-0', change='ls-tree-error'),
+    'ls-tree-error': Case('project', outcome='tree-station', fault='all'),
+    'ls-tree-station-first-fail/both-layouts': Case('both', outcome='tree-station', change='station-fail', fault='station-first'),
+    'ls-tree-station-first-fail/project-only': Case('project', outcome='tree-station', fault='station-first'),
+    'ls-tree-project-fail': Case('project', outcome='tree-project', fault='project'),
+    'station-fail-no-fallback': Case('both', outcome='station-verdict', change='station-fail'),
     'project-future-tags': Case('project', change='future-tags'),
 }
 # Both supported dirs, independent numbers/versions and non-ASCII basename.
@@ -40,6 +45,10 @@ VARIANTS = {
     'plans': ('plans', '583', 2, 'текст'),
 }
 CELLS = tuple(f'{name}/{variant}' for name in CASES for variant in VARIANTS)
-BEFORE_RED = frozenset(f'{name}/{variant}' for name in (
+FAULT_RED = frozenset(f'{name}/{variant}' for name in (
+    'ls-tree-error', 'ls-tree-station-first-fail/both-layouts',
+    'ls-tree-station-first-fail/project-only', 'ls-tree-project-fail')
+    for variant in VARIANTS)
+BEFORE_RED = FAULT_RED | frozenset(f'{name}/{variant}' for name in (
     'sibling-product-dir', 'sibling-other-number', 'sibling-extension',
     'sibling-nested-number') for variant in VARIANTS)

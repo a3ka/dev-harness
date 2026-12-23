@@ -57,7 +57,7 @@ def main():
         return syntax()
     if args.before_implementation and (not args.repo or args.case):
         parser.error('before requires full --repo run')
-    cells = tuple(c for c in cases.CELLS if not args.case or c.split('/')[0] == args.case)
+    cells = tuple(c for c in cases.CELLS if not args.case or c.rsplit('/', 1)[0] == args.case)
     with tempfile.TemporaryDirectory(prefix='subject270-') as tmp:
         if args.stabs:
             honest = reference.materialize(Path(tmp) / 'control')
@@ -89,7 +89,7 @@ def main():
         print('CELLS', len(cells), 'FAILURES', len(red))
         if args.before_implementation:
             match = red == cases.BEFORE_RED
-            print('BEFORE_RED_EXACT', match, json.dumps(sorted(red)))
+            print('BEFORE_EXACT', match, json.dumps(sorted(red)))
             return int(not match)
         return int(bool(red))
 
