@@ -25,3 +25,8 @@ d6061f7466f47d8e2ad36f0f00af69bcdc2fac7c	2	Complior-mob 281 review impl-v2 (СУ
 c0d72b03d8eaa7bbe32a43a909d46fffcf4d42eb	1	Complior-agent 144 adversary impl-v1; дата с конечной точкой; main 40eafa5a; R-0843	2026-11-25	-
 51719d42419c7484bdbb4c5d3d5c431602a7ad4a	1	Complior-agent 144 adversary impl-v1-addendum; дополнение поколения v1; main 40eafa5a; R-0843	-	1
 76112589f3eb9ebcc3eb94494f45ed87936c10cb	4	Complior-agent 144 adversary impl-v4; OWNER-аттестат, вызов=аттестат; main 40eafa5a; R-0843
+a9b8c8b507d16a749fd8ce15bf2775bda3fb65e4	2	Unaided-mob 172 adversary impl-v2 (метка «вызов=2/policy-station»); main 0586349a; R-0843
+c754c7778733c50010bd74d341b2e5b417919205	3	Unaided-mob 172 adversary impl-v3 (метка «вызов=3/policy-station (по санкции)»); main 0586349a; R-0843
+e26af2a49407a06f6c77896779013a0249cc6fcd	1	Unaided-mob 172 critic round1-FAIL (метка «вызов=1/policy-station»); main 0586349a; R-0843
+cbc6c1cc80391aff7b5cd686b1bb63970af7f785	1	Unaided-mob 172 critic v1 (метка «вызов=2/policy-station», имя v1); main 0586349a; R-0843
+f434d81c700829d0d157a8b1ae00c8148873fa35	1	Unaided-mob 172 reviewer impl-v1 (метка «вызов=1/policy-station»); main 0586349a; R-0843
