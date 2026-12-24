@@ -76,7 +76,7 @@ def installation(repo, reference=False, mutation='', door='shell'):
         (target / 'scripts/qualified_runners_259/contexts/manifest.json').write_text(json.dumps(manifest))
         world.prior.git(target, 'add', '-A')
         world.prior.git(target, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
-                        'commit', '-qm', '273 fixture trust before candidate')
+                        'commit', '--allow-empty', '-qm', '273 fixture trust before candidate')
         yield target
 
 
