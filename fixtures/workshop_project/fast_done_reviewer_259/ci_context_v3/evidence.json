@@ -1,100 +1,164 @@
 {
   "subject": "259/3",
-  "assignment": "K-01/K-08 adversary delta",
-  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m",
-  "verified_clone": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f",
-  "verified_source_sha": "b81c4f13b52bd816ece473514cdd19a4ab2f2a7e",
-  "base_commit": "7444271bf",
-  "production_object": "59620b22ffbc2627e5e649519a10baccc094e8df",
-  "synthetic_cells": 122,
-  "historical_cells": 2,
-  "cells": 124,
-  "independent_model_observed_cells": 124,
-  "stabs": 13,
-  "live_stabs": 0,
+  "assignment": "Б-1 Rev259v3 root reify lifecycle hooks",
+  "status": "scoped_red_and_reference_green",
+  "pwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m",
+  "verified_clone": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean",
+  "verified_source_sha": "5b54c8896ee2ae044511c5e6cf806c19eacc3d7c",
+  "base_commit": "0abb7df49",
+  "production_object": "0a47a8764c8c2a30d2e1c9fb0e6fa3566b2b2e54",
+  "counts_before": {
+    "cells": 124,
+    "synthetic_cells": 122,
+    "historical_cells": 2,
+    "stabs": 13
+  },
+  "counts_after": {
+    "cells": 130,
+    "synthetic_cells": 128,
+    "historical_cells": 2,
+    "stabs": 14
+  },
   "before_red": [
-    "shell/lifecycle-preinstall-hook-runner",
-    "shell/lifecycle-install-hook-runner",
-    "shell/lifecycle-postinstall-hook-runner",
-    "shell/lifecycle-prepublish-hook-runner",
-    "shell/lifecycle-preprepare-hook-runner",
-    "shell/lifecycle-prepare-hook-runner",
-    "shell/lifecycle-postprepare-hook-runner",
-    "lib/lifecycle-preinstall-hook-runner",
-    "lib/lifecycle-install-hook-runner",
-    "lib/lifecycle-postinstall-hook-runner",
-    "lib/lifecycle-prepublish-hook-runner",
-    "lib/lifecycle-preprepare-hook-runner",
-    "lib/lifecycle-prepare-hook-runner",
-    "lib/lifecycle-postprepare-hook-runner"
+    "lib/lifecycle-dependencies-hook-runner",
+    "lib/lifecycle-postdependencies-hook-runner",
+    "lib/lifecycle-predependencies-hook-runner",
+    "shell/lifecycle-dependencies-hook-runner",
+    "shell/lifecycle-postdependencies-hook-runner",
+    "shell/lifecycle-predependencies-hook-runner"
   ],
-  "before_red_count": 14,
-  "structural_conclusion": "Канон v3 противоречит И7; нужен v4 по слову владельца либо правка ci.yml продукта --ignore-scripts с повторной квалификацией. Минимальный root-hook guard не закрывает install-код lock-зависимостей/workspaces.",
-  "protection": "Fixture-only committed root package.json lifecycle exclusion; unchanged production is intentionally red.",
-  "run_filter_distinction": "Single run-filter removal causes false refusal after an excluded foreign run becomes unavailable; job pair-filter otherwise logically subsumes run-filter on immutable complete API responses.",
-  "checks_raw_rc": {
+  "before_red_count": 6,
+  "observations": {
+    "production": {
+      "observed": 130,
+      "distinct": 130,
+      "verdicts": {
+        "GREEN": 124,
+        "RED": 6
+      },
+      "red": [
+        "shell/lifecycle-predependencies-hook-runner",
+        "shell/lifecycle-dependencies-hook-runner",
+        "shell/lifecycle-postdependencies-hook-runner",
+        "lib/lifecycle-predependencies-hook-runner",
+        "lib/lifecycle-dependencies-hook-runner",
+        "lib/lifecycle-postdependencies-hook-runner"
+      ]
+    },
+    "production-before-exact": {
+      "observed": 130,
+      "distinct": 130,
+      "verdicts": {
+        "GREEN": 124,
+        "RED": 6
+      },
+      "red": [
+        "shell/lifecycle-predependencies-hook-runner",
+        "shell/lifecycle-dependencies-hook-runner",
+        "shell/lifecycle-postdependencies-hook-runner",
+        "lib/lifecycle-predependencies-hook-runner",
+        "lib/lifecycle-dependencies-hook-runner",
+        "lib/lifecycle-postdependencies-hook-runner"
+      ]
+    },
     "model": {
-      "command": [
-        "/usr/bin/python3",
-        "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-        "--model"
-      ],
-      "rc": 0,
-      "seconds": 313.863
+      "observed": 130,
+      "distinct": 130,
+      "verdicts": {
+        "GREEN": 130
+      },
+      "red": []
     },
-    "stabs": {
-      "command": [
-        "/usr/bin/python3",
-        "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
-        "--stabs"
-      ],
-      "rc": 0,
-      "seconds": 211.587
+    "reference-production": {
+      "observed": 130,
+      "distinct": 130,
+      "verdicts": {
+        "GREEN": 130
+      },
+      "red": []
     },
+    "mutant-production": {
+      "observed": 130,
+      "distinct": 130,
+      "verdicts": {
+        "GREEN": 124,
+        "RED": 6
+      },
+      "red": [
+        "shell/lifecycle-predependencies-hook-runner",
+        "shell/lifecycle-dependencies-hook-runner",
+        "shell/lifecycle-postdependencies-hook-runner",
+        "lib/lifecycle-predependencies-hook-runner",
+        "lib/lifecycle-dependencies-hook-runner",
+        "lib/lifecycle-postdependencies-hook-runner"
+      ]
+    }
+  },
+  "stab_observations": {
+    "observed": 14,
+    "distinct": 14,
+    "all_true": true
+  },
+  "previous_production": {
+    "observed": 665,
+    "distinct": 665,
+    "verdicts": {
+      "GREEN": 665
+    },
+    "note": "B is the separate legacy 665-cell family; it does not aggregate ci_context_v3 V cells."
+  },
+  "checks_raw_rc": {
     "production": {
       "command": [
         "/usr/bin/python3",
         "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--repo",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f"
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean"
       ],
       "rc": 1,
-      "seconds": 265.425
+      "seconds": 221.738
     },
     "production-before-exact": {
       "command": [
         "/usr/bin/python3",
         "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--repo",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean",
         "--before-implementation"
       ],
       "rc": 0,
-      "seconds": 219.235
+      "seconds": 217.92
     },
     "catalog": {
       "command": [
         "/usr/bin/python3",
         "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--catalog"
       ],
       "rc": 0,
-      "seconds": 0.162
+      "seconds": 0.153
     },
     "syntax": {
       "command": [
         "/usr/bin/python3",
         "-B",
-        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t40fc0c0b1/m/tmp/verify259f/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--sintaksis"
       ],
       "rc": 0,
-      "seconds": 0.171
+      "seconds": 0.173
+    },
+    "context": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/context.py"
+      ],
+      "rc": 0,
+      "seconds": 0.092
     },
     "previous-context": {
       "command": [
@@ -102,7 +166,7 @@
         "fixtures/workshop_project/fast_done_reviewer_259/check_context.sh"
       ],
       "rc": 0,
-      "seconds": 3.106
+      "seconds": 3.046
     },
     "previous-production": {
       "command": [
@@ -112,55 +176,79 @@
         "."
       ],
       "rc": 0,
-      "seconds": 722.074
+      "seconds": 785.992
     },
-    "258-model": {
+    "model": {
       "command": [
-        "bash",
-        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--model"
       ],
       "rc": 0,
-      "seconds": 126.631
+      "seconds": 276.449
     },
-    "258-stabs": {
+    "stabs": {
       "command": [
-        "bash",
-        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
+        "/usr/bin/python3",
+        "-B",
+        "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t4820104b8/m/tmp/clean/fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--stabs"
       ],
       "rc": 0,
-      "seconds": 395.683
+      "seconds": 249.537
     },
-    "258-catalog": {
+    "reference-production": {
       "command": [
-        "bash",
-        "fixtures/workshop_project/fast_track_258/red_fast_track_258.sh",
-        "--catalog"
-      ],
-      "rc": 0,
-      "seconds": 0.132
-    },
-    "264-production": {
-      "command": [
-        "bash",
-        "fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh",
+        "python3",
+        "-B",
+        "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
         "--repo",
         "."
       ],
       "rc": 0,
-      "seconds": 86.382
+      "seconds": 261.358,
+      "observed_cells": 130,
+      "distinct_cells": 130,
+      "verdicts": {
+        "GREEN": 130
+      },
+      "red": []
     },
-    "sdacha": {
+    "mutant-production": {
       "command": [
-        "bash",
-        "scripts/check_sdacha.sh",
-        ".",
-        "contracts/259-fast-done-reviewer-verdikt.md",
-        "--run"
+        "python3",
+        "-B",
+        "fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py",
+        "--repo",
+        "."
       ],
-      "rc": 0,
-      "seconds": 696.852
+      "rc": 1,
+      "seconds": 266.858,
+      "observed_cells": 130,
+      "distinct_cells": 130,
+      "verdicts": {
+        "GREEN": 124,
+        "RED": 6
+      },
+      "red": [
+        "shell/lifecycle-predependencies-hook-runner",
+        "shell/lifecycle-dependencies-hook-runner",
+        "shell/lifecycle-postdependencies-hook-runner",
+        "lib/lifecycle-predependencies-hook-runner",
+        "lib/lifecycle-dependencies-hook-runner",
+        "lib/lifecycle-postdependencies-hook-runner"
+      ]
     }
-  }
+  },
+  "reference_edit_notes": "Only in tmp/clean/scripts/lib_fast_track.py CONTEXT_LIFECYCLE_HOOKS: append predependencies, dependencies, postdependencies. Both shell and lib already call this implementation; done_contract.sh remains unchanged. Revert the three names for mutant-production. Neither temporary production change is delivered.",
+  "unchanged_layers": "ci_context_v3/context.py and context.json pin historical product sources; parent context.py/context.json/check_context.sh catalog only legacy B. No literal lifecycle counts occur there.",
+  "residual": "R-1291 accepted dependency/workspace install code, binding.gyp and .npmrc script-shell; v4 catcher. Root lifecycle hooks are not in that residual.",
+  "not_run": [
+    "Live product CI/GitHub",
+    "259 legacy --model/--stabs",
+    "258/264 suites",
+    "check_sdacha/pre_critic"
+  ],
+  "push_performed": false
 }
