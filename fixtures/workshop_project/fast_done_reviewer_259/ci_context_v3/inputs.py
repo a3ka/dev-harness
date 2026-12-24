@@ -40,6 +40,9 @@ def evidence(w, case, run, job, base):
         first = [line.replace('a' * 8, 'b' * 8) if line.startswith('HEAD is now at ') else line for line in first]
     if case == 'log-pr-other':
         first = [line.replace('/42/merge', '/43/merge') for line in first]
+    if case == 'log-checkout-pr-other':
+        # Fetch still proves PR 42. Only checkout selects another PR's merge ref.
+        first = [line.replace('/42/merge', '/43/merge') if ' checkout ' in line else line for line in first]
     if case == 'log-fetch-extra':
         first = [line + ' +refs/heads/evil:refs/heads/evil' if ' fetch ' in line else line for line in first]
     rows = first + ['##[group]Run actions/setup-node@' + 'b' * 40, '##[endgroup]'] + second + ['##[group]Run echo finished', '##[endgroup]']
@@ -49,6 +52,7 @@ def evidence(w, case, run, job, base):
     (w['api'] / 'job-7.log').write_bytes(raw)
     if case == 'log-other-job': job['id'] = 8
     if case == 'log-other-run': job['run_id'] = 20
+    if case == 'log-other-attempt': job['run_attempt'] = run['run_attempt'] + 1
     target = job['steps'][0]
     target['name'] = 'Run ' + COMMAND
     job['steps'].insert(0, {'name': 'Run ' + ACTION, 'status': 'completed', 'conclusion': 'success',

@@ -25,6 +25,9 @@ spec = importlib.util.spec_from_file_location('v3_cases', HERE / 'cases.py')
 cases = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cases)
 CASES, LINKS = cases.CASES, cases.LINKS
+prefix_spec = importlib.util.spec_from_file_location('v3_prefix_inputs', HERE / 'prefix_inputs.py')
+prefix_inputs = importlib.util.module_from_spec(prefix_spec)
+prefix_spec.loader.exec_module(prefix_inputs)
 BASE = 'c021522007fdca30c3f5b7563fec1821f4ecce3d'
 RAW = (HERE / 'saved/271/ci.yml').read_bytes()
 CANON = yaml.safe_load(RAW)
@@ -82,12 +85,14 @@ def configure(w, case):
     if case in ('push-only', 'push-head-other'): workflow[True] = 'push'
     if case == 'lane-other': target['run'] = COMMAND.replace('--lane postgres', '--lane backend')
     body = yaml.safe_dump(workflow, allow_unicode=True, sort_keys=False)
+    prefix_inputs.package(w, case)
     if case == 'test-argv-not-two':
         card = root / world.CARD
         card.write_text(card.read_text().replace(
             'tests/e2e/271-agent-owner-channels.test.js',
             'tests/e2e/271-agent-owner-channels.test.js (new test); lanes backend checks arch green'))
-    if case == 'real-workflow-projection': body = RAW.decode()
+    if case in ('real-workflow-projection', 'log-checkout-pr-other', 'log-other-attempt'):
+        body = RAW.decode()
     if case == 'yaml-equivalent': body = '# Equivalent serialization of the same structured canon\n' + body
     world.prior.put(root, '.github/workflows/test.yml', body)
     if case == 'runner-blob':
@@ -132,6 +137,7 @@ def configure(w, case):
                                                 "elif '/actions/runs/20/jobs' in url: file = 'jobs.json'"))
         (w['api'] / 'empty-jobs.json').write_text(json.dumps({'total_count': 0, 'jobs': []}))
     checks = json.loads((w['api'] / 'checks.json').read_text())
+    prefix_inputs.witness(w, case, runs, jobs)
     checks['check_runs'][0]['name'] = job['name']
     for name, data in (('runs.json', runs), ('jobs.json', jobs), ('checks.json', checks)):
         (w['api'] / name).write_text(json.dumps(data))
@@ -150,6 +156,7 @@ def evaluate(target, door, case):
     with world.world('lane-real-pinned') as w:
         configure(w, case)
         root, g = w['root'], w['git']
+        prefix_effect = prefix_inputs.execute(w, case)
         before = snapshot(root)
         refs = set(g(root, 'show-ref').splitlines())
         head = w['head']
@@ -188,7 +195,7 @@ def evaluate(target, door, case):
                 if g(root, 'cat-file', '-t', tag_ref) != 'tag' or g(root, 'rev-parse', tag_ref + '^{commit}') != head:
                     failures.append('TAG_EFFECT')
         return not failures, {'cell': door + '/' + case, 'expected': expected, 'rc': result.returncode,
-                              'output': output, 'failures': failures}
+                              'output': output, 'failures': failures, 'prefix_effect': prefix_effect}
 
 
 def historical(target):
@@ -206,6 +213,7 @@ def main():
     modes.add_argument('--repo', type=Path)
     parser.add_argument('--synthetic', action='store_true', help='Run synthetic controls without historical 271')
     parser.add_argument('--case', choices=list(CASES))
+    parser.add_argument('--before-implementation', action='store_true')
     args = parser.parse_args()
     if args.catalog:
         print(json.dumps({'synthetic_cells': [door + '/' + case for door in ('shell', 'lib') for case in CASES],
@@ -227,7 +235,9 @@ def main():
                 controls = [evaluate(honest, door, case)[0] for door in ('shell', 'lib') for case in (bad, neighbor)]
             with installation(ROOT, model=True, mutation=mutation) as mutant:
                 results = [evaluate(mutant, door, bad) for door in ('shell', 'lib')]
-                red = [not ok and details['rc'] == 0 and details['output'] == 'v1\n'
+                red = [not ok and details['rc'] == (0 if CASES[bad] else 1)
+                       and details['output'] in (('v1\n',) if CASES[bad] else
+                           ('FAST_TRACK_TEST_CI\n', 'done: FAST_TRACK_TEST_CI\n'))
                        and 'RC' in details['failures'] and 'SIDE_EFFECT' not in details['failures']
                        for ok, details in results]
                 green = [evaluate(mutant, door, neighbor)[0] for door in ('shell', 'lib')]
@@ -244,6 +254,11 @@ def main():
                 if not ok: failures.append(details['cell'])
         history_rc = 0 if args.synthetic else historical(target)
     print('FAILURES', len(failures), json.dumps(failures))
+    if args.before_implementation:
+        exact = args.repo is not None and args.case is None and not args.synthetic and history_rc == 0 \
+            and frozenset(failures) == cases.BEFORE_RED
+        print('BEFORE_RED_EXACT', exact, 'EXPECTED', json.dumps(sorted(cases.BEFORE_RED)))
+        return int(not exact)
     return max(int(bool(failures)), history_rc)
 
 
