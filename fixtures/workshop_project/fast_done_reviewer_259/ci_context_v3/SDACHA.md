@@ -1,49 +1,62 @@
-# СДАЧА 259 v3 — квалификация CI и историческая 271
+# СДАЧА 259 v3 — адресные К-01/К-08
 
-Швы: обе публичные done CLI; production не изменён. Наследованный черновик применён к c021522007fdca30c3f5b7563fec1821f4ecce3d. Прежняя семья и её ожидания не редактируются. Обычная приёмка offline: saved/271/history.pack содержит Git-мир на точных H/main/reviewer tips, saved-файлы — исходные API/лог/workflow/карточку. Никаких живых refs продукта или сети в приёмке. context.py --capture — отдельная read-only операция автора.
+Швы: обе настоящие публичные done CLI; committed Git-миры и внешний API transport прежней семьи. Production OBJECT 59620b22f применён отдельным base-коммитом; собственная дельта только fixtures. Frozen 259/3, production, registry и CI не меняются. Ожидания rc/whitelist, снимки файлов/index/refs/H фиксируются в памяти до субъекта. Historical по-прежнему проверяет неизменённую 271 из immutable history.pack, а не живой продукт.
 
 ## Двери
 
-- Historical · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --historical · 0 · 0
+- Model · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --model · 0 · 0
 - Stabs · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --stabs · 0 · 0
+- Repo-before-exact · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --repo . --before-implementation · 0 · 0
+- Catalog · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --catalog · 0 · 0
+- Syntax · fixtures/workshop_project/fast_done_reviewer_259/ci_context_v3/verify.py --sintaksis · 0 · 0
 - Forward · bash fixtures/workshop_project/fast_done_reviewer_259/check_context.sh --forward · 0 · 0
 
-Historical проверяет только обязательную историческую карточку 271: обе CLI должны вернуть rc0/v1 и поставить аннотированный тег на исходном H=184a9a413e15cf7305ae7eb88d0716de184972f0 без изменений файлов/index. Полные --model/--repo включают эту проверку. Вторая карточка из 275–287 не является клеткой приёмки v3 и не порождает NOT_IMPLEMENTED/rc2.
+## Выбор защиты и граница доказательства
 
-Карточки 275, 276, 277, 278, 280, 283, 284, 287 и 291 имеют неконформный ТЕСТ: после пути стоят пояснение/«целые lanes … зелёные», required_test:1497–1498 отказывает TEST_ARGV_NOT_TWO. Для альтернатив исходные committed карточки и причины сохранены в saved/271/candidate-*.md/candidates.json; 275 сохранена отдельно, 291 измерена consultant/d271-report.md. Парсер ТЕСТ и карточки не меняются: дефект класса 291 вне v3. Минимум одна 275–287 — отдельное условие выпуска /42 по R-1254, держатель consultant, не check_sdacha v3.
+И7 требует совпадения ВСЕХ исполненных байтов и закреплённых зависимостей. И11 допускает конечный канон реального ci.yml, И12 доказывает первичный checkout того же run/job. Настоящий канонический префикс исполняет `npm ci --no-audit --no-fund`, то есть код кандидата до lane. Совпадение committed runner-а не доказывает совпадение исполненного runner-а.
+
+Минимальная fixture-only модель запрещает lifecycle-имена корневого package.json на H: preinstall/install/postinstall/preprepare/prepare/postprepare и пространство prepublish*. Это закрывает воспроизведённую корневую атаку; tests-only test/lint/build, отсутствие scripts и lock без hasInstallScript остаются допустимыми. Невыполняемый вложенный package.json вне workspaces не является корневым install-вводом и сохраняет допуск. У каждого реально вызываемого npm ci hook есть собственный вход: npm действительно подменяет runner, затем настоящий lane CLI печатает `runner replaced before execution`, после чего настоящая done-дверь обязана отказать rc1 FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED без тега. Байты подмены и rc lane проверяются до субъекта; фикстура не подделывает исполнение npm.
+
+Это НЕ полная production-only защита И7. Lock-зависимости с install-скриптами, workspaces, их транзитивный код и изменение окружения префиксом остаются несертифицированной поверхностью. Новый hasInstallScript относительно закреплённого lock можно запретить, но само отсутствие нового флага не квалифицирует код существующих зависимостей; эталона lock в каноне нет. Проверка рабочего runner-а в done также не доказывает прошлое исполнение. Digest, напечатанный тем же job после install, может быть подделан тем же кодом или сопровождаться временной подменой с восстановлением; лог не независимая аттестация. Полный запрет неизвестного префиксного кода production-only делает этот канон недостижимым, а не доказывает его безопасность.
+
+Структурный вывод: канон v3 противоречит И7; нужен v4 по слову владельца либо правка ci.yml продукта --ignore-scripts с повторной квалификацией префикса. Здесь не изменяется разрешённый frozen-риск и не утверждается, что минимальный root-hook guard закрывает зависимости.
+
+## Различимость К-08
+
+В постоянном полном API-снимке run-фильтр избыточен относительно проверки пары (run_id, job_id): снятие только run-фильтра не может дать ложный допуск, пока job-фильтр сохранён. Поэтому отдельная публичная клетка проверяет иной наблюдаемый эффект: исключённый foreign run имеет недоказанный checkout; первый API-read квалификации успешен, повторный read недоступен. Честная дверь не читает исключённый run повторно и допускает доказанный run; мутант без run-фильтра ложно отказывает rc1 FAST_TRACK_TEST_CI. Честный сосед делает оба чтения доступными. Это сценарий изменяющейся доступности настоящей API-границы, не подмена внутреннего proven.
+
+Отдельный split-job мир содержит доказанный checkout без target и одноимённый успешный недоказанный job с target: снятие job-фильтра ложно допускает. Split-run-job переносит target в недоказанный foreign run и различает снятие обоих фильтров. Контроль/адресное расхождение/честный сосед проверяются на обеих CLI; LINKS существует только в cases.py. Статический split-run не выдаётся за различение избыточного run-фильтра.
 
 ## Доказательства
 
-acceptance.py последовательно запускает команды с nice -n 10, TMPDIR внутри копии, PYTHONDONTWRITEBYTECODE и закреплённым shellcheck. Сырые rc/stdout/stderr — evidence/results.json и одноимённые файлы; итоговый доклад — report.json. Recorder сам не является зелёным барьером. Унаследованные результаты не считаются новыми прогонами.
-
-Каталог и числа берутся из verify.py --catalog и report.json. Все прежние контекстные/checkout-клетки сохранены. Дополнительно явный честный отказ test-argv-not-two на обеих CLI проверяет пояснение после пути ТЕСТ; real-workflow-projection без пояснения — зелёный сосед. Отказ карточки не превращается в успех квалификацией CI.
-
-verify.py --model проверяет структурный канон и checkout-негативы в собственных Git-мирах через реальные CLI, затем неизменённые исторические H/карточку/ci.yml, исходный API и полный исходный log job 153894206372. Файлы/index/refs/H и ожидаемые rc/вывод фиксируются в памяти ДО субъекта; immutable pack и source-hashes не зависят от поздних тегов/refs. Source — стандартное YAML structural comparison и существующий context_yaml_findings; лог имеет закрытую грамматику в reference.py, допускается только первая секция product checkout, без подбора второго architecture checkout.
-
-Измерено: полный --model rc0/FAILURES 0, Historical rc0 по обеим CLI, --stabs rc0/ZHIVYH 0; каталог содержит 88 сохранённых контекстных/checkout-клеток и два явно требуемых parser-контроля, итого 90 синтетических и две исторические (92). Все шесть стабов: CONTROL/NAMED_RED/HONEST_NEIGHBOR True. --repo . rc1 с адресным списком в report.json. Прежняя B --repo .: rc0, CELLS 665 FAILURES 0. Catalog/syntax/context/spec/grammar/threat/precision/ceilings и check_context.sh: rc0. Первоначальный check_context.sh --forward дал rc2 (аргумент отсутствовал); по прецеденту семьи 266 добавлена локальная future-tag проба без изменения прежнего каталога/ожиданий. Исправленная команда: rc0, HISTORICAL_CONTROL/OWN_FUTURE_TAG/FOREIGN_FUTURE_TAG True. Сдаточная дверь до добавления Forward: rc0 («лист зелёный», двери=2); окончательный сырой результат всех дверей — evidence/sdacha.stdout и report.json.
-
-Адреса стабов — только cases.py/LINKS. Каждый стаб предъявляется на различающем bad и честном neighbor через обе CLI; требуются честные controls, rc0/v1 неверного допуска у мутанта и зелёный сосед. Это барьер над поведением публичной двери, не падение фикстуры и не текстовая привязка контракта.
+acceptance.py запускает команды последовательно через nice -n 10, TMPDIR=$PWD/tmp/j, PYTHONDONTWRITEBYTECODE=1, закреплённый shellcheck и SDACHA_BUDZHET_SEK=2400/SDACHA_TIMEOUT_SEK=900. Сырые stdout/stderr/rc — evidence/; evidence.json содержит только текущие выполненные команды. Recorder — не зелёный барьер. Каталог генерируется verify.py --catalog; BEFORE_RED задаёт точное адресное множество до реализации, --before-implementation проверяет всё множество и историческую ногу. Обычный --repo . обязан вернуть rc1 до исправления root-hook класса. К-08 на OBJECT уже честен; его клетки зелены и различают мутации модели. После реализации before-строка заменяется обычной Repo-after, без ослабления ожидаемых rc клеток.
 
 ## Карта классов
 
-- К-01 · чисто · вход: двери Historical/Stabs с ожидаемым rc0; сырые результаты acceptance.py и report.json · - · -
-- К-02 · чисто · вход: R-1254/V-0728 и решение четвёртого задания; приёмка v3 по 271, вторая карточка отдельно у consultant · - · -
-- К-03 · чисто · вход: прежние И1–И10 сохранены; дельта только И11–И12 и адресная историческая приёмка · - · -
-- К-04 · чисто · вход: production не изменён; новая зона вложена в прежнюю scripts/qualified_runners_259/ · - · -
-- К-05 · чисто · вход: Historical проверяет 271 обеими CLI; условие /42 не выдаётся за исполненную приёмку v3 · - · -
-- К-06 · чисто · вход: именованные checkout-отказы rc1; test-argv-not-two сохраняет отказ FAST_TRACK_TEST_CI · - · -
-- К-07 · чисто · вход: historical.py вызывает реальные shell/lib CLI на полном Git-замыкании исходного H · - · -
-- К-08 · чисто · вход: cases.py LINKS; bad/control/neighbor на каждой CLI · - · -
-- К-09 · чисто · вход: отдельные base-not-ancestor/log-other-step/log-other-job/log-other-run/split-run-proof · - · -
-- К-10 · чисто · вход: snapshots файлов/index/refs и аннотированного тега на H до/после субъекта · - · -
-- К-11 · чисто · вход: literal cases до субъекта; source SHA256 и immutable Git objects; обычная батарея offline · - · -
-- К-12 · чисто · вход: yaml.safe_load и существующий context_yaml_findings; Python AST синтаксис без исполнения runner · - · -
-- К-13 · чисто · вход: evaluate допускает только v1 и закрытые причины FAST_TRACK_TEST_CI · - · -
-- К-14 · чисто · вход: yaml-equivalent/explicit-head-expression/push-only/foreign-job/after-target/pr-absent и real-workflow-projection · - · -
+- К-01 · чисто · вход: Model/Stabs/Repo-before-exact и raw evidence.json; структурный остаток назван, не объявлен закрытым · - · -
+- К-02 · чисто · вход: delta-задание по К-01/К-08 adversary; 271 обязательна, вторая карточка остаётся условием выпуска consultant · - · -
+- К-03 · чисто · вход: frozen 259/3 не редактируется; минимальная модель не ослабляет И7 · - · -
+- К-04 · чисто · вход: собственная дельта только fixtures/workshop_project/fast_done_reviewer_259/ · - · -
+- К-05 · чисто · вход: Repo-before-exact сравнивает полное множество BEFORE_RED, а не любой ненулевой rc · - · -
+- К-06 · чисто · вход: NOT_IMPLEMENTED rc2 при ошибке npm/фикстуры; whitelist предметных причин rc1 · - · -
+- К-07 · чисто · вход: реальные npm ci/lane, shell/lib CLI, собственная .git и immutable historical pack · - · -
+- К-08 · чисто · вход: cases.py LINKS; NAMED_RED/HONEST_NEIGHBOR/CONTROL для обеих CLI · - · -
+- К-09 · чисто · вход: отдельные root lifecycle/unused nested и run/job/both-filter миры · - · -
+- К-10 · чисто · вход: файлы/index/refs и аннотированный тег на H; prefix_effect до субъекта · - · -
+- К-11 · чисто · вход: literal rc/reason и before-снимки до субъекта; диск кандидата не оракул · - · -
+- К-12 · чисто · вход: json.loads, YAML structural comparison, Git plumbing, ast.parse; форматный guard не вводится · - · -
+- К-13 · чисто · вход: полные whitelist v1/FAST_TRACK_TEST_CI; логи npm только fixture evidence · - · -
+- К-14 · чисто · вход: no-scripts/tests-only/unused nested/foreign-run-irrelevant и прежние эквивалентные YAML/ref соседи · - · -
 - К-15 · чисто · вход: непустые cases/LINKS; --catalog выводит полный состав · - · -
-- К-16 · чисто · вход: §Модель угроз называет доверенную self-hosted среду и независимую квалификацию до регистрации · - · -
+- К-16 · чисто · вход: root-hook модель не сертифицирует зависимости/workspaces; структурная несовместимость канона с И7 явно названа · - · -
 - К-17 · н/п · вход: станционная дверь, не новая операция продукта · - · -
 
 ## Рефлексия процесса
 
-Ненумерованное наблюдение для оркестратора: вторую историческую карточку первоначально сделали клеткой v3, хотя R-1254 отдельно задаёт её условием выпуска /42. Цена — исправительные запуски при зелёной исторической 271. В четвёртом задании граница явно разведена: приёмку v3 механически проверяет Historical по 271, выпуск удерживает consultant; census TEST и исходные карточки сохранены без обхода parser. Нумерованный журнал А-NN только main-коммитом; запрет коммитов/общих файлов соблюдён, наблюдение передано здесь.
+Ненумерованное наблюдение для main-журнала: требование различить каждое снятие защитного предиката ложным допуском не учитывает логически избыточные фильтры. Цена — адресный анализ пары proven run/job; закрыто отдельным поведенческим свидетельством лишней API-зависимости и явной границей статического снимка. Нумерованный А-NN только main-коммитом; общий журнал вне зоны этой ветки.
+
+## Фактическая сдача
+
+Чистый `git clone --local --no-hardlinks` от закоммиченного b81c4f13b, команды последовательно через acceptance.py: Model rc0, Stabs rc0 ZHIVYH 0, Catalog/Syntax rc0; 124 клетки (122 синтетические и две исторические), 13 стабов. Отдельная мера — 124 наблюдённых JSON-результата Model и Production совпадают с размером каталога. Production rc1: ровно 14 lifecycle-клеток, все остальные зелены. Repo-before-exact rc0 BEFORE_RED_EXACT True. Реальные npm/lane результаты находятся в prefix_effect каждого lifecycle-входа; честные no-scripts/tests-only/unused nested зелены до реализации.
+
+Регресс прежней 259: rc0 CELLS 665 FAILURES 0; check_context rc0. Семья 258 Model/Stabs/Catalog rc0; 264 Production rc0. check_sdacha --run rc0: двери=6 карта=17/17 дельта=0. Все сырые каналы и времена текущего прогона сохранены в evidence/, список реально исполненных команд — evidence.json/report.json. Production не исправлен этой architect-пачкой; структурный К-01 остаётся блокирующим, а не превращается в зелёную приёмку.

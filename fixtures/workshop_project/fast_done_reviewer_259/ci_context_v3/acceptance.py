@@ -18,6 +18,7 @@ COMMANDS = [
     ('historical', [sys.executable, '-B', V, '--historical']),
     ('stabs', [sys.executable, '-B', V, '--stabs']),
     ('production', [sys.executable, '-B', V, '--repo', str(ROOT)]),
+    ('production-before-exact', [sys.executable, '-B', V, '--repo', str(ROOT), '--before-implementation']),
     ('control', [sys.executable, '-B', V, '--model', '--synthetic', '--case', 'real-workflow-projection']),
     ('catalog', [sys.executable, '-B', V, '--catalog']),
     ('syntax', [sys.executable, '-B', V, '--sintaksis']),
@@ -25,6 +26,10 @@ COMMANDS = [
     ('previous-context', ['bash', 'fixtures/workshop_project/fast_done_reviewer_259/check_context.sh']),
     ('previous-context-forward', ['bash', 'fixtures/workshop_project/fast_done_reviewer_259/check_context.sh', '--forward']),
     ('previous-production', ['bash', 'fixtures/workshop_project/fast_done_reviewer_259/red_fast_done_reviewer_259.sh', '--repo', '.']),
+    ('258-model', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--model']),
+    ('258-stabs', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--stabs']),
+    ('258-catalog', ['bash', 'fixtures/workshop_project/fast_track_258/red_fast_track_258.sh', '--catalog']),
+    ('264-production', ['bash', 'fixtures/workshop_project/fast_done_sync_264/red_fast_done_sync_264.sh', '--repo', '.']),
     ('spec', ['bash', 'scripts/check_spec_ready.sh', '.', CONTRACT]),
     ('grammar', ['bash', 'scripts/check_provodka.sh', '--grammar', '.', CONTRACT]),
     ('threat', ['bash', 'scripts/check_threat_model.sh', '.', CONTRACT]),
@@ -44,7 +49,8 @@ def main():
     results = json.loads(results_path.read_text()) if selected and results_path.exists() else {}
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1',
                TMPDIR=str(ROOT / 'tmp/j'),
-               VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
+               VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
+               SDACHA_BUDZHET_SEK='2400', SDACHA_TIMEOUT_SEK='900')
     Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     for name, args in COMMANDS:
         if selected and name not in selected:
