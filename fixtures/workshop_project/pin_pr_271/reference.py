@@ -42,7 +42,8 @@ def command(*argv, data=None):
 
 
 def git(root, *argv):
-    return command('git', '-C', root, *argv)
+    return command('git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+                   '-C', root, *argv)
 
 
 def document(raw, number_parser=None):
@@ -128,18 +129,44 @@ def compare(root, older, newer, package, mutant=None):
     return (0 if exact or (mutant == 'semantic-admits' and same) else 1), result
 
 
+def incorrect_digest(value, mutant):
+    """Addressed dishonest encoders; never used as the expected-value oracle."""
+    def encode(item):
+        if isinstance(item, dict):
+            keys = sorted(item, key=lambda key: key.encode('utf-16-be'))
+            if mutant == 'string-index-digest':
+                indices = [key for key in keys if key.isascii() and key.isdecimal()
+                           and str(int(key)) == key and int(key) < 4294967295]
+                keys = indices + [key for key in keys if key not in indices]
+            return '{' + ','.join(json.dumps(key) + ':' + encode(item[key]) for key in keys) + '}'
+        if isinstance(item, list):
+            return '[' + ','.join(map(encode, item)) + ']'
+        # Native Node spelling isolates this mutation to object-key order.
+        return command('node', HERE / 'canonical.cjs', '--bytes',
+                       data=json.dumps(item).encode()).decode()
+    return hashlib.sha256(encode(value).encode()).hexdigest()
+
+
 def prepare(root, target, product, branch, work_item, mutant=None):
+    def product_git(*argv):
+        options = []
+        if mutant != 'hooks-enabled':
+            options += ['-c', 'core.hooksPath=/dev/null']
+        if mutant != 'fsmonitor-enabled':
+            options += ['-c', 'core.fsmonitor=false']
+        return command('git', *options, '-C', product, *argv)
+
     full_sha(root, target)
     if not re.fullmatch('[A-Z][A-Z0-9]*-[1-9][0-9]*', work_item):
         raise Refusal('PIN_WORK_ITEM')
     if not re.fullmatch('pin/[A-Za-z0-9][A-Za-z0-9._/-]*', branch) \
-            or git(product, 'check-ref-format', '--branch', branch).decode().strip() != branch:
+            or product_git('check-ref-format', '--branch', branch).decode().strip() != branch:
         raise Refusal('PIN_BRANCH')
     exists = subprocess.run(['git', '-C', str(product), 'show-ref', '--verify', '--quiet',
                              'refs/heads/' + branch], capture_output=True)
     if exists.returncode == 0:
         raise Refusal('PIN_BRANCH_EXISTS')
-    if git(product, 'status', '--porcelain', '--untracked-files=all'):
+    if product_git('status', '--porcelain', '--untracked-files=all'):
         raise Refusal('PIN_DIRTY')
     if (Path(product) / 'architecture.lock.json').is_symlink():
         raise Refusal('PIN_PATH')
@@ -155,6 +182,8 @@ def prepare(root, target, product, branch, work_item, mutant=None):
     snapshot = document(git(root, 'show', target + ':governance/baseline/approved.json'))
     manifest = document(git(root, 'show', target + ':governance/snapshot-candidate/manifest.json'))
     digest = command('node', HERE / 'canonical.cjs', data=json.dumps(snapshot).encode()).decode().strip()
+    if mutant in ('utf16-digest', 'string-index-digest'):
+        digest = incorrect_digest(snapshot, mutant)
     number = manifest.get('snapshotNumber')
     if manifest.get('status') != 'APPROVED' or manifest.get('approvalStatus') != 'GRANTED' \
             or type(number) is not int or number < 1 or manifest.get('digest') != digest \
@@ -171,8 +200,15 @@ def prepare(root, target, product, branch, work_item, mutant=None):
                 status='APPROVED', workItem=work_item)
     if 'files' in lock:
         lock['files'] = hashes
-    git(product, 'switch', '-c', branch)
-    (Path(product) / 'architecture.lock.json').write_text(json.dumps(lock, ensure_ascii=False, indent=2) + '\n')
+    original_head = product_git('symbolic-ref', 'HEAD').decode().strip()
+    try:
+        product_git('switch', '-c', branch)
+        (Path(product) / 'architecture.lock.json').write_text(json.dumps(lock, ensure_ascii=False, indent=2) + '\n')
+    except (OSError, Refusal):
+        if mutant != 'rollback-absent':
+            product_git('symbolic-ref', 'HEAD', original_head)
+            product_git('update-ref', '-d', 'refs/heads/' + branch)
+        raise
     if mutant == 'publish':
         git(product, 'push', 'origin', branch)
     if mutant == 'merge':

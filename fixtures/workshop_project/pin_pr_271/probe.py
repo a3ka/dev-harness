@@ -75,6 +75,18 @@ CASES = {
     'prepare-lock-symlink': ('prepare', 'symlink', 1, None, None),
     'prepare-rollback': ('prepare', 'rollback', 1, None, None),
     'prepare-missing-file': ('prepare', 'missing', 1, None, None),
+    'prepare-index-keys': ('prepare', 'index-keys', 0, None, None),
+    'prepare-mixed-keys': ('prepare', 'mixed-keys', 0, None, None),
+    'prepare-index-boundaries': ('prepare', 'index-boundaries', 0, None, None),
+    'prepare-nested-index-keys': ('prepare', 'nested-index-keys', 0, None, None),
+    'prepare-array-index-keys': ('prepare', 'array-index-keys', 0, None, None),
+    'prepare-post-checkout': ('prepare', 'post-checkout', 0, None, None),
+    'prepare-post-checkout-failure': ('prepare', 'post-checkout-failure', 0, None, None),
+    'prepare-hooks-path': ('prepare', 'hooks-path', 0, None, None),
+    'prepare-fsmonitor': ('prepare', 'fsmonitor', 0, None, None),
+    'prepare-reference-transaction': ('prepare', 'reference-transaction', 0, None, None),
+    'prepare-post-index-change': ('prepare', 'post-index-change', 0, None, None),
+    'prepare-write-failure-rollback': ('prepare', 'write-failure', 2, None, None),
 }
 # N-39: executable bindings, never contract prose. Named defect plus green neighbor.
 LINKS = {
@@ -87,6 +99,11 @@ LINKS = {
     'merge': ('prepare', 'forbidden-command', 'prepare-no-files'),
     'arbitrary-field': ('manifest-status', 'result', 'json-equivalent'),
     'sign': ('prepare', 'product-files', 'prepare-equivalent-lock'),
+    'utf16-digest': ('prepare-index-keys', 'rc', 'prepare'),
+    'string-index-digest': ('prepare-mixed-keys', 'rc', 'prepare'),
+    'hooks-enabled': ('prepare-post-checkout', 'product-files', 'prepare'),
+    'rollback-absent': ('prepare-write-failure-rollback', 'product-unchanged', 'prepare'),
+    'fsmonitor-enabled': ('prepare-fsmonitor', 'product-files', 'prepare'),
 }
 REASONS = {
     'invalid': 'PIN_INPUT', 'duplicate': 'PIN_INPUT', 'short': 'PIN_SHA',
@@ -118,16 +135,32 @@ NUMBERS = {
                          '1e10000000000000000000000000000000'),
 }
 
-def run(argv, cwd=None, data=None, env=None):
+# Independent Node oracle: object-index enumeration follows recursive UTF-16 sort.
+# Values deliberately vary at every depth; no subject-derived expected digest.
+SNAPSHOTS = {
+    'index-keys': {'snapshot': 34, 'model': {'2': 'a', '10': 'b'}},
+    'mixed-keys': {'snapshot': 34, 'model': {'z': 1, '10': 'b', 'a': 2, '2': 'a', '0': 3}},
+    'index-boundaries': {'snapshot': 34, 'model': {
+        '01': 'leading', '-1': 'negative', '4294967295': 'ordinary',
+        '4294967294': 'index', '10': 'ten', '2': 'two'}},
+    'nested-index-keys': {'snapshot': 34, 'model': {'nested': {
+        '10': {'10': 'inner-ten', '2': 'inner-two'}, '2': 'outer-two'}}},
+    'array-index-keys': {'snapshot': 34, 'model': [
+        {'10': 'first-ten', '2': 'first-two'}, {'2': 'second-two', '10': 'second-ten'}]},
+}
+
+def run(argv, cwd=None, data=None, env=None, subject=False):
     result = subprocess.run([str(x) for x in argv], cwd=cwd, input=data, env=env,
                             capture_output=True, timeout=30)
-    if result.returncode < 0 or result.returncode == 2:
+    if result.returncode < 0 or (result.returncode == 2 and not subject):
         raise RuntimeError('NOT_IMPLEMENTED TOOL: ' + repr(argv) + ' ' + result.stderr.decode(errors='replace'))
     return result
 
 
 def git(root, *args):
-    result = run(['git', '-C', root, *args])
+    # Observations/setup never run product code, including status below.
+    result = run(['git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+                  '-C', root, *args], env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))
     if result.returncode:
         raise RuntimeError('NOT_IMPLEMENTED GIT: ' + result.stderr.decode())
     return result.stdout
@@ -211,6 +244,13 @@ def world(base, name):
         put(arch, 'governance/snapshot-candidate/manifest.json', approval)
         put(arch, PAYLOAD, {'version': 2, 'cases': ['new', 'payload']})
     put(arch, 'unrelated.txt', b'not a package\n')
+    digest = DIGEST
+    if change in SNAPSHOTS:
+        snapshot_bytes = json.dumps(SNAPSHOTS[change], ensure_ascii=False).encode()
+        digest = run(['node', HERE / 'canonical.cjs'], data=snapshot_bytes).stdout.decode().strip()
+        put(arch, 'governance/baseline/approved.json', snapshot_bytes)
+        approval['digest'] = digest
+        put(arch, 'governance/snapshot-candidate/manifest.json', approval)
     newer = commit(arch, 'snapshot target')
     lock = {'format': 'complioros-architecture-pin/1', 'repository': 'a3ka/CompliorOS-architecture',
             'commit': older, 'snapshot': 33, 'snapshotDigest': 'c' * 64, 'status': 'APPROVED',
@@ -236,7 +276,7 @@ def world(base, name):
         if change == 'untracked': put(product, 'untracked.txt', b'local untracked\n')
         if change == 'branch': git(product, 'branch', branch)
     expected_lock = copy.deepcopy(lock)
-    expected_lock.update(commit=newer, snapshot=34, snapshotDigest=DIGEST,
+    expected_lock.update(commit=newer, snapshot=34, snapshotDigest=digest,
                          status='APPROVED', workItem=work_item)
     if operation == 'prepare' and rc == 0 and 'files' in lock:
         # Independent literal input bytes captured before subject; no reread as oracle.
@@ -263,6 +303,30 @@ def world(base, name):
         git(arch, 'tag', 'frozen/contracts/271/999')
         git(arch, 'tag', 'frozen/contracts/999/999')
         put(arch, 'governance/snapshot-candidate/manifest.json', {'approvalStatus': 'PENDING'})
+    hook_names = {
+        'post-checkout': 'post-checkout', 'post-checkout-failure': 'post-checkout',
+        'hooks-path': 'post-checkout', 'reference-transaction': 'reference-transaction',
+        'post-index-change': 'post-index-change',
+    }
+    if change in hook_names or change == 'fsmonitor':
+        hooks = product / '.git' / ('configured-hooks' if change == 'hooks-path' else 'hooks')
+        hooks.mkdir(exist_ok=True)
+        hook = hooks / ('fsmonitor-probe' if change == 'fsmonitor' else hook_names[change])
+        marker = product / 'hook-created.txt'
+        script = '#!/bin/sh\nprintf "called\\n" >> "' + str(marker) + '"\n'
+        if change == 'fsmonitor':
+            script += 'printf "fixture-token\\000/\\000"\n'
+            git(product, 'config', 'core.fsmonitor', str(hook))
+        script += 'exit ' + ('1' if change == 'post-checkout-failure' else '0') + '\n'
+        hook.write_text(script)
+        hook.chmod(0o755)
+        if change == 'hooks-path':
+            git(product, 'config', 'core.hooksPath', str(hooks))
+    if change == 'write-failure':
+        lock_path = product / 'architecture.lock.json'
+        lock_path.chmod(0o444)
+        if os.access(lock_path, os.W_OK):
+            raise RuntimeError('NOT_IMPLEMENTED READ_ONLY_LOCK_WRITABLE')
     # Full nonempty in-memory oracle is frozen here, before subject.
     return {'arch': arch, 'product': product, 'remote': remote, 'args': args,
             'rc': rc, 'expected': expected, 'lock': expected_lock, 'branch': branch,
@@ -277,7 +341,7 @@ def evaluate(base, name, subject, mutation=None):
         argv += ['--mutation', mutation]
     observer = base / 'observer.jsonl'
     environment = dict(os.environ, GIT_TRACE2_EVENT=str(observer))
-    result = run(argv + w['args'], env=environment)
+    result = run(argv + w['args'], env=environment, subject=True)
     failures = []
     events = [json.loads(row) for row in observer.read_text().splitlines()] if observer.exists() else []
     commands = [event.get('name') for event in events if event.get('event') == 'cmd_name']
@@ -286,7 +350,12 @@ def evaluate(base, name, subject, mutation=None):
         failures.append('forbidden-command')
     if result.returncode != w['rc']: failures.append('rc')
     if w['expected'] is None:
-        if result.stdout != b'' or result.stderr != (w['reason'] + '\n').encode(): failures.append('diagnosis')
+        if w['rc'] == 2:
+            if result.stdout or not result.stderr.startswith(b'PIN_INFRA: ') \
+                    or result.stderr.count(b'\n') != 1:
+                failures.append('diagnosis')
+        else:
+            if result.stdout != b'' or result.stderr != (w['reason'] + '\n').encode(): failures.append('diagnosis')
     else:
         try:
             actual = json.loads(result.stdout)
@@ -307,6 +376,8 @@ def evaluate(base, name, subject, mutation=None):
         if lock_value != w['lock']: failures.append('lock')
         expected_files['architecture.lock.json'] = (lock_bytes, lock_mode)
         if after['files'] != expected_files: failures.append('product-files')
+        status = git(w['product'], 'status', '--porcelain=v1', '-z', '--untracked-files=all')
+        if status != b' M architecture.lock.json\0': failures.append('product-status')
     elif after != w['before']: failures.append('product-unchanged')
     if state(w['arch']) != w['arch_before']: failures.append('architecture-unchanged')
     if git(w['remote'], 'for-each-ref', '--format=%(refname) %(objectname)') != w['remote_before']: failures.append('remote-refs')
@@ -358,7 +429,10 @@ def main():
             control, _ = one(cell, None)
             if control: raise RuntimeError('NOT_IMPLEMENTED HONEST_CONTROL ' + cell + repr(control))
             failures, observed = one(cell, None, mutant)
-            green, _ = one(neighbor, None)
+            # Retain historical effect-stab controls; new stabs must also keep
+            # their neighbor green WITH the same mutation enabled.
+            neighbor_mutant = None if mutant in ('publish', 'merge', 'sign') else mutant
+            green, _ = one(neighbor, None, neighbor_mutant)
             caught = reason in failures and not green
             print('CONTROL', mutant, cell, '0', 'NAMED_RED', reason, caught,
                   'HONEST_NEIGHBOR', neighbor, not green, json.dumps(observed))
