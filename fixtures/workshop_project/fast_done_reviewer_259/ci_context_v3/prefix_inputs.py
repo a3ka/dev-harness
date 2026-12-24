@@ -5,7 +5,8 @@ import shlex
 import subprocess
 import sys
 
-HOOKS = ('preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare', 'postprepare')
+HOOKS = ('preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare',
+         'postprepare', 'predependencies', 'dependencies', 'postdependencies')
 PAYLOAD = 'print("runner replaced before execution")\n'
 
 
@@ -23,9 +24,17 @@ def package(w, case):
     if case == 'lifecycle-tests-only':
         scripts = {name: 'echo harmless' for name in ('test', 'lint', 'build')}
     data = {'name': 'ci-prefix-probe', 'version': '1.0.0', 'scripts': scripts}
+    # A real node_modules change is required for Arborist's root reify hooks.
+    # Use the same script-free local dependency in the honest neighbors.
+    data['dependencies'] = {'dep': 'file:dep'}
+    (root / 'dep').mkdir()
+    (root / 'dep/package.json').write_text(json.dumps({'name': 'dep', 'version': '1.0.0'}))
     (root / 'package.json').write_text(json.dumps(data))
     lock = {'name': data['name'], 'version': '1.0.0', 'lockfileVersion': 3,
             'requires': True, 'packages': {'': dict(name=data['name'], version='1.0.0')}}
+    lock['packages']['']['dependencies'] = data['dependencies']
+    lock['packages'].update({'dep': {'version': '1.0.0'},
+                             'node_modules/dep': {'resolved': 'dep', 'link': True}})
     if scripts and case.endswith('-hook-runner'):
         lock['packages']['']['hasInstallScript'] = True
     (root / 'package-lock.json').write_text(json.dumps(lock))
