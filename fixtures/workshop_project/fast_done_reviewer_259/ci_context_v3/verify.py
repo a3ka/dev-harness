@@ -231,15 +231,18 @@ def main():
     if args.stabs:
         live = []
         for mutation, (bad, neighbor) in LINKS.items():
+            bad_cases = (bad,) if isinstance(bad, str) else bad
             with installation(ROOT, model=True) as honest:
-                controls = [evaluate(honest, door, case)[0] for door in ('shell', 'lib') for case in (bad, neighbor)]
+                controls = [evaluate(honest, door, case)[0]
+                            for door in ('shell', 'lib') for case in (*bad_cases, neighbor)]
             with installation(ROOT, model=True, mutation=mutation) as mutant:
-                results = [evaluate(mutant, door, bad) for door in ('shell', 'lib')]
-                red = [not ok and details['rc'] == (0 if CASES[bad] else 1)
-                       and details['output'] in (('v1\n',) if CASES[bad] else
+                results = [evaluate(mutant, door, case)
+                           for door in ('shell', 'lib') for case in bad_cases]
+                red = [not ok and details['rc'] == (0 if CASES[case] else 1)
+                       and details['output'] in (('v1\n',) if CASES[case] else
                            ('FAST_TRACK_TEST_CI\n', 'done: FAST_TRACK_TEST_CI\n'))
                        and 'RC' in details['failures'] and 'SIDE_EFFECT' not in details['failures']
-                       for ok, details in results]
+                       for (ok, details), case in zip(results, bad_cases * 2)]
                 green = [evaluate(mutant, door, neighbor)[0] for door in ('shell', 'lib')]
             caught = all(controls + red + green)
             print('STAB', mutation, 'CONTROL', all(controls), 'NAMED_RED', all(red), 'HONEST_NEIGHBOR', all(green))

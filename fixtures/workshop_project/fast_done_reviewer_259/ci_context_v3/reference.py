@@ -24,7 +24,10 @@ def lifecycle_safe(repo, head, mutation=''):
         if not isinstance(scripts, dict):
             return False
         forbidden = {'install'} if mutation == 'lifecycle-install-only' else {
-            'preinstall', 'install', 'postinstall', 'preprepare', 'prepare', 'postprepare'}
+            'preinstall', 'install', 'postinstall', 'preprepare', 'prepare', 'postprepare',
+            'predependencies', 'dependencies', 'postdependencies'}
+        if mutation == 'lifecycle-dependencies-skip':
+            forbidden -= {'predependencies', 'dependencies', 'postdependencies'}
         return not any(name in forbidden or
                        mutation != 'lifecycle-install-only' and name.startswith('prepublish')
                        for name in scripts)

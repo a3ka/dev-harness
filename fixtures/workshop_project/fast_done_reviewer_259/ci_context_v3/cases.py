@@ -22,6 +22,8 @@ CASES = {
     'lifecycle-postinstall-hook-runner': 1, 'lifecycle-prepublish-hook-runner': 1,
     'lifecycle-preprepare-hook-runner': 1, 'lifecycle-prepare-hook-runner': 1,
     'lifecycle-postprepare-hook-runner': 1,
+    'lifecycle-predependencies-hook-runner': 1, 'lifecycle-dependencies-hook-runner': 1,
+    'lifecycle-postdependencies-hook-runner': 1,
     'witness-job-split': 1, 'witness-run-job-split': 1,
     'witness-foreign-run-unavailable': 0, 'witness-foreign-run-irrelevant': 0,
 }
@@ -43,7 +45,9 @@ REASONS.update({name: 'CHECKOUT_MERGE_REF_LOG_FORMAT' for name in (
 REASONS.update({name: 'CONTEXT_NOT_QUALIFIED' for name in CASES
                 if name.startswith('lifecycle-') and name.endswith('-hook-runner')})
 BEFORE_RED = frozenset(door + '/' + name for door in ('shell', 'lib') for name in CASES
-                       if name.startswith('lifecycle-') and name.endswith('-hook-runner'))
+                       if name in ('lifecycle-predependencies-hook-runner',
+                                   'lifecycle-dependencies-hook-runner',
+                                   'lifecycle-postdependencies-hook-runner'))
 LINKS = {
     'allow-all': ('env-job', 'real-workflow-projection'),
     'ignore-runner': ('runner-blob', 'real-workflow-projection'),
@@ -55,6 +59,9 @@ LINKS = {
     'run-attempt-skip': ('log-other-attempt', 'real-workflow-projection'),
     'lifecycle-skip': ('lifecycle-install-hook-runner', 'lifecycle-tests-only'),
     'lifecycle-install-only': ('lifecycle-postinstall-hook-runner', 'lifecycle-tests-only'),
+    'lifecycle-dependencies-skip': (('lifecycle-predependencies-hook-runner',
+                                     'lifecycle-dependencies-hook-runner',
+                                     'lifecycle-postdependencies-hook-runner'), 'lifecycle-tests-only'),
     'witness-run-skip': ('witness-foreign-run-unavailable', 'witness-foreign-run-irrelevant'),
     'witness-job-skip': ('witness-job-split', 'real-workflow-projection'),
     'witness-both-skip': ('witness-run-job-split', 'real-workflow-projection'),
