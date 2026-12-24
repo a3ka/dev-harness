@@ -1505,6 +1505,8 @@ def merged_pair(trusted, head, tip):
     merge, base = candidates[0]
     if not is_ancestor(trusted, base, head):
         judge_refuse('base')
+    if is_ancestor(trusted, head, base):
+        judge_refuse('no-merge')
     return merge, base
 
 
