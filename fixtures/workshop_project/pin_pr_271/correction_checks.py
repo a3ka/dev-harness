@@ -24,6 +24,8 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(temporary),
                VALIDATE_STD_SHELLCHECK='/home/harness/.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck',
                SDACHA_TIMEOUT_SEK='900', SDACHA_BUDZHET_SEK='2400')
+    evidence_path = HERE / 'correction-checks.json'
+    previous = json.loads(evidence_path.read_text()) if evidence_path.exists() else None
     checks = []
     def check(label, argv, cwd=ROOT, expected=0, data=None):
         result = subprocess.run(['nice', '-n', '10', *map(str, argv)], cwd=cwd, env=env,
@@ -82,6 +84,8 @@ def main():
              and model['stdout'].splitlines()[-1] == f'CELLS {count} FAILURES 0')
     report = {'checks': checks, 'independent_census': {'cells': count, 'stabs': len(literals['LINKS']),
               'before_exact': missing_exact, 'red_on_impl271a': reds, 'new_cells': added, 'matches': valid}}
+    if previous is not None:
+        report['previous_attempt'] = previous
     (HERE / 'correction-checks.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     (HERE / 'evidence.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print('INDEPENDENT_CENSUS', json.dumps(report['independent_census']), flush=True)

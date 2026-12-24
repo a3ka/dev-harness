@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -316,7 +317,8 @@ def world(base, name):
         script = '#!/bin/sh\nprintf "called\\n" >> "' + str(marker) + '"\n'
         if change == 'fsmonitor':
             script += 'printf "fixture-token\\000/\\000"\n'
-            git(product, 'config', 'core.fsmonitor', str(hook))
+            # core.fsmonitor is a shell command, unlike the literal hooksPath.
+            git(product, 'config', 'core.fsmonitor', shlex.quote(str(hook)))
         script += 'exit ' + ('1' if change == 'post-checkout-failure' else '0') + '\n'
         hook.write_text(script)
         hook.chmod(0o755)
