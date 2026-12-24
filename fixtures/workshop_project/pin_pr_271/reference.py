@@ -2,6 +2,7 @@
 """Honest executable specimen, only for owned disposable Git worlds, not production."""
 import argparse
 import copy
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -17,6 +18,21 @@ CHECKS = ['official-pin-bytes', 'check_architecture_pin.sh', 'push_product.sh']
 class Refusal(Exception):
     pass
 
+@dataclass(frozen=True)
+class JsonNumber:
+    """И4 number-token equality, without conversion to a machine numeric type."""
+    literal: str
+
+
+def without_versions(value):
+    """Dishonest recursive exclusion, used only by the addressed specimen."""
+    if isinstance(value, dict):
+        return {key: without_versions(item) for key, item in value.items() if key != 'version'}
+    if isinstance(value, list):
+        return [without_versions(item) for item in value]
+    return value
+
+
 
 def command(*argv, data=None):
     result = subprocess.run([str(x) for x in argv], input=data, capture_output=True)
@@ -29,7 +45,7 @@ def git(root, *argv):
     return command('git', '-C', root, *argv)
 
 
-def document(raw):
+def document(raw, number_parser=None):
     def unique(pairs):
         value = {}
         for key, item in pairs:
@@ -38,8 +54,9 @@ def document(raw):
             value[key] = item
         return value
     try:
+        numbers = {} if number_parser is None else {'parse_int': number_parser, 'parse_float': number_parser}
         return json.loads(raw, object_pairs_hook=unique,
-                          parse_constant=lambda _: (_ for _ in ()).throw(Refusal('PIN_INPUT')))
+                          parse_constant=lambda _: (_ for _ in ()).throw(Refusal('PIN_INPUT')), **numbers)
     except (ValueError, UnicodeError) as error:
         raise Refusal('PIN_INPUT') from error
 
@@ -84,13 +101,17 @@ def compare(root, older, newer, package, mutant=None):
     def normalized(files):
         result = {}
         for name, (mode, raw) in files.items():
-            value = document(raw) if name.endswith('.json') and mode in ('100644', '100755') else raw
+            is_json = name.endswith('.json') and mode in ('100644', '100755')
+            number_parser = float if mutant == 'float-numbers' else None if mutant == 'node-numbers' else JsonNumber
+            value = document(raw, number_parser) if is_json else raw
             if name == IGNORE[0] and isinstance(value, dict):
                 value = copy.deepcopy(value)
                 value.pop(IGNORE[1], None)
                 if mutant == 'arbitrary-field':
                     value.pop('status', None)
-            if name.endswith('.json') and mode in ('100644', '100755'):
+                if mutant == 'recursive-version':
+                    value = without_versions(value)
+            if is_json and mutant == 'node-numbers':
                 value = command('node', HERE / 'canonical.cjs', '--bytes',
                                 data=json.dumps(value).encode())
             result[name] = (mode, value)

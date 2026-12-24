@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2fab01cd2/m/fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+      "--model",
+      "--case",
+      "numeric-big-integer"
+    ],
+    "rc": 1,
+    "stdout": "RED numeric-big-integer [\"result\"] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2fab01cd2/m/fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+      "--model",
+      "--case",
+      "numeric-large-exponent"
+    ],
+    "rc": 1,
+    "stdout": "RED numeric-large-exponent [\"result\"] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_INPUT\\n\"}\nCELLS 1 FAILURES 1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2fab01cd2/m/fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+      "--model",
+      "--case",
+      "revision-only"
+    ],
+    "rc": 0,
+    "stdout": "GREEN revision-only [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t2fab01cd2/m/fixtures/workshop_project/pin_pr_271/check_context.sh",
+      "--future-refs"
+    ],
+    "rc": 0,
+    "stdout": "FUTURE_REFS_UNCHANGED PINNED_SOURCE_CONTROL_RED\nFROZEN_SOURCES 158 INTERSECTIONS 380 PINNED_TAGS 466\n",
+    "stderr": "fatal: ambiguous argument '0000000000000000000000000000000000000000^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+  },
+  {
+    "block": "Б-2",
+    "contract_before": "\nB = bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh. Команды из корня с PYTHONDONTWRITEBYTECODE=1 и pinned VALIDATE_STD_SHELLCHECK; pre_critic запускает orchestrator. Формат JSON-выхода задаёт result.schema.json; сравнение результата с ожидаемым каноном структурное.\n\n- Дано отсутствие production на BASE; когда `bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --repo .`; ДО rc1, непустой перечень RED MISSING_PRODUCTION; ПОСЛЕ реализации rc0 FAILURES 0.\n- `bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --repo . --case revision-only` → красная: RED revision-only\n- Дано честный clean продукт и approved forward snapshot; когда B --model и после реализации B --repo .; тогда rc0: CLI rc0, новая ветка от прежнего HEAD, полный ожидаемый lock, перечисленные files, сохранённые index/config/остальные файлы и remote. Парные случаи dirty/branch/SHA/workItem/approval/digest/ordinal/foreign/path/missing/rollback отказывают rc1 своим диагнозом без эффекта. Более поздний HEAD и грязь архитектуры не подменяют запрошенный SHA.\n- Дано равный пакет, revision-only, значимое поле/вложенный version/другой файл, добавление/удаление/режим/порядок массива/JSON-тип либо эквивалентный JSON; когда B --model и после реализации B --repo .; тогда rc0 батареи: субъект различает байты и смысл согласно И4/И5; даже один revision/пробел даёт субъекту rc1. Невалидный JSON, повтор ключа и отсутствующий пакет — именованные отказы; чтения неизменны.\n- Правило: B --model → rc0 FAILURES 0; B --stabs → rc0 ZHIVYH 0 с CONTROL, NAMED_RED, HONEST_NEIGHBOR для каждого стаба.\n- Правило: B --catalog → rc0, непустой каталог клеток/стабов; B --sintaksis → rc0, ast.parse, node --check, JSON Schema и validate_std.sh bash (bash -n и pinned shellcheck).\n- Правило гигиены: bash fixtures/workshop_project/pin_pr_271/parsing_hygiene.sh --model → rc0, четыре класса общей parsing_hygiene_battery/lib.sh; после реализации та же команда --repo . → rc0.\n- Правило формы: bash fixtures/workshop_project/pin_pr_271/check_context.sh → rc0; та же команда --future-refs → rc0, frozen-снимок не зависит от поздней собственной версии или чужого frozen-тега, честный сосед внутри снимка различим.\n- Правило формы: bash scripts/check_spec_ready.sh . contracts/271-pin-pr-podgotovka.md → rc0; bash scripts/check_provodka.sh --grammar . contracts/271-pin-pr-podgotovka.md → rc0; bash scripts/check_threat_model.sh . contracts/271-pin-pr-podgotovka.md → rc0; bash scripts/check_precision_gate.sh . contracts/271-pin-pr-podgotovka.md → rc0; bash scripts/check_predposylki.sh . contracts/271-pin-pr-podgotovka.md → rc0.\n- Правило сдачи: bash scripts/check_sdacha.sh . contracts/271-pin-pr-podgotovka.md --run → rc0; сырые stdout/stderr/rc — evidence.json. Авторская B --repo . --stage-check даёт rc0 только при полном ДО-красном наборе отсутствующего production либо полном зелёном существующем production; она не CI/done-обход. Основной --repo ПОСЛЕ обязан стать rc0.\n- Правило CI: check:pin-pr-271-family-selftest вызывает B --repo ., --model, --stabs, --catalog, --sintaksis, check_context.sh и parsing_hygiene.sh --repo .; после проводки orchestrator gen_ci_steps.sh --check, verify_ci_parity.sh и полный check_provodka → rc0. Только собственный шаг/замер, чужие CI-строки неизменны.\n\n"
+  }
+]

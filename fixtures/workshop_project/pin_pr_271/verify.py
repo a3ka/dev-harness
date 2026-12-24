@@ -24,6 +24,9 @@ def main():
                 (['bash', 'fixtures/workshop_project/pin_pr_271/parsing_hygiene.sh', '--model'], 0),
                 (['bash', 'fixtures/workshop_project/pin_pr_271/check_context.sh'], 0),
                 (['bash', 'fixtures/workshop_project/pin_pr_271/check_context.sh', '--future-refs'], 0)]
+    commands.extend([(B + ['--repo', '.', '--case', 'revision-only'], 1),
+                     (B + ['--model', '--case', 'revision-only'], 0),
+                     (['bash', 'scripts/check_ceilings.sh', '.'], 0)])
     for gate, flags in [('check_spec_ready', []), ('check_provodka', ['--grammar']),
                         ('check_threat_model', []), ('check_precision_gate', []),
                         ('check_predposylki', [])]:
@@ -52,10 +55,16 @@ def main():
     payload, _ = json.JSONDecoder().raw_decode(catalog['stdout'])
     model = next(row for row in records if row['argv'] == B + ['--model'])
     count, mutations = len(literals['CASES']), len(literals['LINKS'])
+    before = next(row for row in records if row['argv'] == B + ['--repo', '.'])
+    red_lines = [line for line in before['stdout'].splitlines() if line.startswith('RED ')]
+    before_exact = len(red_lines) == count and all(
+        json.JSONDecoder().raw_decode(line.split(' ', 2)[2])[0] == ['MISSING_PRODUCTION']
+        for line in red_lines)
     independent = count > 0 and mutations > 0 and set(payload['cells']) == set(literals['CASES']) \
         and set(payload['stabs']) == set(literals['LINKS']) \
-        and model['stdout'].splitlines()[-1] == f'CELLS {count} FAILURES 0'
-    final = {'checks': records, 'independent_census': {'cells': count, 'stabs': mutations, 'matches': independent}}
+        and model['stdout'].splitlines()[-1] == f'CELLS {count} FAILURES 0' and before_exact
+    final = {'checks': records, 'independent_census': {
+        'cells': count, 'stabs': mutations, 'matches': independent, 'before_exact': before_exact}}
     (HERE / 'evidence.json').write_text(json.dumps(final, ensure_ascii=False, indent=2) + '\n')
     print('INDEPENDENT_CENSUS', count, mutations, independent, flush=True)
     return int(bool(mismatches) or not independent)

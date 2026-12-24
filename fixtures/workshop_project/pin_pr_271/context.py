@@ -18,6 +18,15 @@ ZONES = {'architect': [CARD, 'fixtures/workshop_project/pin_pr_271/'],
          'orchestrator': ['registry/ci-steps.tsv', 'registry/ci-zamery.tsv', '.github/workflows/ci.yml']}
 
 
+class ContextDrift(RuntimeError):
+    pass
+
+
+def require_snapshot(expected, actual):
+    if actual != expected:
+        raise ContextDrift('CONTEXT_DRIFT')
+
+
 def git(*args, root=ROOT):
     return subprocess.check_output(['git', '-C', str(root), *args], text=True)
 
@@ -67,9 +76,9 @@ def main():
                                    ensure_ascii=False, indent=2) + '\n')
         (HERE / 'intersections.txt').write_text(canonical)
         (ROOT / CARD).write_text(before + BEGIN + '\n' + canonical + END + after)
-    elif saved['records'] != records or current != '\n' + canonical \
-            or (HERE / 'intersections.txt').read_text() != canonical:
-        raise RuntimeError('CONTEXT_DRIFT')
+    else:
+        require_snapshot((saved['records'], '\n' + canonical, canonical),
+                         (records, current, (HERE / 'intersections.txt').read_text()))
     if args.future_refs:
         temporary = ROOT / 'tmp/pin271'
         temporary.mkdir(parents=True, exist_ok=True)
@@ -81,17 +90,29 @@ def main():
                 git('update-ref', 'refs/tags/' + tag, BASE, root=clone)
             if census(pins, clone) != before_future or before_future != (records, rows, canonical):
                 raise RuntimeError('FUTURE_REFS_CHANGED_CONTEXT')
-            # Same in-boundary data, nonconforming snapshot identity must fail, not disappear.
-            broken = dict(pins)
-            first = records[0]['tag']
-            broken[first] = '0' * 40
+            # A real, conforming neighbor selects the previous frozen version
+            # already INSIDE the saved boundary. All objects and sources exist.
+            latest, previous = 'frozen/contracts/186/3', 'frozen/contracts/186/2'
+            neighbor = dict(pins)
+            del neighbor[latest]
+            neighbor_result = census(neighbor, clone)
+            selected = [record for record in neighbor_result[0] if record['tag'] == previous]
+            if len(selected) != 1 or selected[0]['commit'] != pins[previous] \
+                    or neighbor_result == before_future:
+                raise RuntimeError('HONEST_NEIGHBOR_INSENSITIVE')
+            print('HONEST_NEIGHBOR', previous, selected[0]['commit'], selected[0]['sha256'])
+            # Rebinding a pinned source to a DIFFERENT EXISTING frozen commit
+            # is a subject mismatch, not a missing-object/system failure.
+            altered = dict(pins)
+            altered[latest] = pins[previous]
+            altered_result = census(altered, clone)
             try:
-                census(broken, clone)
-            except subprocess.CalledProcessError:
-                pass
+                require_snapshot(before_future, altered_result)
+            except ContextDrift as error:
+                print('PINNED_SOURCE_CONTROL_RED', str(error))
             else:
                 raise RuntimeError('PINNED_SOURCE_CONTROL_INSENSITIVE')
-        print('FUTURE_REFS_UNCHANGED PINNED_SOURCE_CONTROL_RED')
+        print('FUTURE_REFS_UNCHANGED')
     print('FROZEN_SOURCES', len(records), 'INTERSECTIONS', len(rows), 'PINNED_TAGS', len(pins))
     return 0
 
@@ -99,6 +120,9 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
+    except ContextDrift as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print('NOT_IMPLEMENTED: ' + str(error), file=sys.stderr)
         sys.exit(2)

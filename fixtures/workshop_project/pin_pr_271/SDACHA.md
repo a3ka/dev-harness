@@ -17,6 +17,7 @@
 - Threat · bash scripts/check_threat_model.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
 - Prerequisites · bash scripts/check_predposylki.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
 
 ## Карта классов
 
@@ -26,9 +27,9 @@
 - К-04 · чисто · вход: зоны нового wrapper/module, fixtures и CI, intersections.txt; нет записи в чужие продукты, роли, frozen-тексты и реестры · - · -
 - К-05 · чисто · вход: §Приёмочный критерий, явные ДО rc1 и ПОСЛЕ rc0 для одного --repo; raw ДО сохраняет verify.py · - · -
 - К-06 · чисто · вход: отсутствующие Git/Node/runtime и таймаут дают NOT_IMPLEMENTED rc2; известное отсутствие production на BASE отдельно даёт RED MISSING_PRODUCTION rc1 · - · -
-- К-07 · чисто · вход: --model запускает тот же CLI, настоящий Git переключает ветку, Node даёт канон native JSON.stringify; нет mock допуска · - · -
+- К-07 · чисто · вход: ДО --repo --case revision-only rc1 MISSING_PRODUCTION; модель и ПОСЛЕ production дают GREEN клетки rc0 при rc1 субъекта; Node используется для отдельного канона digest И2 · - · -
 - К-08 · чисто · вход: LINKS, CONTROL/NAMED_RED/HONEST_NEIGHBOR; version-only не принимается побайтно, push меняет собственный bare-origin, no-op merge виден trace2 · - · -
-- К-09 · чисто · вход: каталог CASES, файлы с дополнительными полями/без files, JSON-типы, порядок массива, режим/пути, невалидные метаданные и pinned source не на HEAD · - · -
+- К-09 · чисто · вход: CASES различает большие целые, произвольную длину/экспоненты, -0/0, математически равные разные литералы и JSON-типы; тот же литерал с иными внешними пробелами остаётся GREEN · - · -
 - К-10 · чисто · вход: полный JSON/rc/stderr, ожидаемый lock, все файлы/refs/HEAD/index/config и remote, настоящие cmd_name; не grep по маркеру успеха · - · -
 - К-11 · чисто · вход: независимые expected JSON/lock/байты до субъекта в памяти, hand-worked canonical bytes для DIGEST, неизменяемые commit:path/sha256 источников · - · -
 - К-12 · чисто · вход: Git plumbing/trace2, json.loads и структурное сравнение с каноном вместо ручного парсера JSON; стандартные validate_std.sh и node --check · - · -
@@ -40,7 +41,22 @@
 
 ## Дельта
 
-Первичная сдача, предыдущего вердикта нет.
+Crit271a, OBJECT=44ab2345cb7dbdc61670979e36e693f2b235d3b2: Б-1/К-09, Б-2/К-07, Б-3/К-01 и совет о вложенном version. Двери и обязательства сверх этих блоков не добавлены; Ceilings исполняет уже заданный командный пакет.
+
+- К-09 · канон/инструмент · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --model · 0 · 0
+- К-07 · снятие · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --model --case revision-only · 0 · 0
+- К-01 · канон/инструмент · bash fixtures/workshop_project/pin_pr_271/check_context.sh --future-refs · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --stabs · 0 · 0
+
+Б-1: json.loads сохраняет числовые токены отдельным типом JsonNumber без арифметики и округления; И4 явно выбирает литеральное числовое равенство, стандартная грамматика/диапазон JSON не сужаются. Исходная клетка Crit271a и соседи больших/малых/произвольных экспонент, гигантского целого, -0 и альтернативной записи предъявлены через публичный compare; разные математически равные записи здесь НЕ равны. Новые float-numbers/node-numbers красны на адресном большом целом; честные эквиваленты — тот же литерал с пробелами и json-equivalent. Канон digest не менялся.
+
+Б-2: снято только противоречивое безусловное обещание RED revision-only; ДО-контекст и rc субъекта/батареи разделены. correction-before.json сохраняет старую приёмку и её противоречие фактическому GREEN модели; evidence.json сохраняет ДО production rc1 и GREEN модели rc0 при rc1 compare. Остальные строки приёмки явно называют уровень rc.
+
+Б-3: вместо несуществующего Git-объекта предъявлены доступные источники 186/3 и 186/2 из frozen-снимка. Удаление только выбранной версии 186/3 даёт честного соседа с источником 186/2 и иным содержимым результата; переназначение 186/3 на существующий commit 186/2 красно тем же структурным require_snapshot, что проверяет основной контекст (CONTEXT_DRIFT). Неизменённый снимок и будущие собственный/чужой теги зелены; недоступная среда по-прежнему rc2.
+
+Совет: manifest-nested-version меняет вложенное поле и поле внутри вложенного массива ИМЕННО исходного manifest; recursive-version красен здесь, верхний version остаётся честным зелёным соседом revision-only. Прежняя клетка другого файла переименована в other-file-version. Новый проверяющий код — только адресная клетка; снятие/граница ослабили бы И4, канон/форматный валидатор не доказывают исключение только верхнего поля.
+
+ДО-выводы — correction-before.json; ПОСЛЕ и независимые числа CASES/LINKS — evidence.json. LINKS привязывает стабы по коду, текст контракта несёт только инварианты и rc-команды.
 
 ## Семантика Stage
 
@@ -52,4 +68,4 @@ python3 -B fixtures/workshop_project/pin_pr_271/verify.py — последова
 
 ## Рефлексия процесса для main-журнала
 
-Без номера А и без записи общего журнала из wip: startup снова доставил detached HEAD при уже существующей назначенной ветке. git switch -c отказал; git branch --list показал свободную назначенную ветку на том же BASE; git switch выбрал её без переноса чужих коммитов. Цена: один отказ и одно чтение identity. Источник: сырые выводы вызова Architect271. Класс: неоднозначная инструкция startup; ОТКРЫТО, повтор прецедента 270. Закрытие — однозначно сообщать detached/existing branch во входе; main может дописать журнал только своим main-коммитом.
+Без номера А и без записи общего журнала из wip: Architect271b снова получил detached HEAD при уже существующей назначенной ветке. git switch -c отказал; git switch выбрал существующую ветку. Цена: один отказ и дополнительный вызов. Источник: сырые выводы Architect271b. Класс: неоднозначная инструкция startup; ОТКРЫТО, повтор Architect271/270. Закрытие — однозначно сообщать detached/existing branch во входе; main может дописать журнал только своим main-коммитом.

@@ -25,11 +25,24 @@ RESULT_SCHEMA = json.loads((HERE / 'result.schema.json').read_text())
 # Fixed independently from reference.canonical: hand-worked canonical bytes.
 DIGEST = hashlib.sha256(b'{"model":{"operation":"read","weight":1},"snapshot":34}').hexdigest()
 CASES = {
+    'numeric-big-integer': ('compare', 'number-big', 1, False, False),
+    'numeric-giant-integer': ('compare', 'number-giant', 1, False, False),
+    'numeric-giant-exponent': ('compare', 'number-giant-exponent', 1, False, False),
+    'numeric-exponent-notation': ('compare', 'number-notation', 1, False, False),
+    'numeric-large-exponent': ('compare', 'number-large', 1, False, False),
+    'numeric-small-exponent': ('compare', 'number-small', 1, False, False),
+    'numeric-negative-zero': ('compare', 'number-zero', 1, False, False),
+    'numeric-integer-decimal': ('compare', 'number-decimal', 1, False, False),
+    'numeric-integer-exponent': ('compare', 'number-exponent', 1, False, False),
+    'numeric-alternate-exponent': ('compare', 'number-alternate', 1, False, False),
+    'numeric-string-type': ('compare', 'number-string', 1, False, False),
+    'numeric-same-literal': ('compare', 'number-identical', 1, False, True),
+    'manifest-nested-version': ('compare', 'manifest-nested', 1, False, False),
     'bytes-identical': ('compare', None, 0, True, True),
     'revision-only': ('compare', 'revision', 1, False, True),
     'manifest-status': ('compare', 'status', 1, False, False),
     'manifest-extra': ('compare', 'extra', 1, False, False),
-    'nested-version': ('compare', 'nested', 1, False, False),
+    'other-file-version': ('compare', 'nested', 1, False, False),
     'payload-version': ('compare', 'payload-version', 1, False, False),
     'payload-byte': ('compare', 'payload', 1, False, False),
     'payload-deleted': ('compare', 'delete', 1, False, False),
@@ -65,6 +78,9 @@ CASES = {
 }
 # N-39: executable bindings, never contract prose. Named defect plus green neighbor.
 LINKS = {
+    'float-numbers': ('numeric-big-integer', 'result', 'numeric-same-literal'),
+    'node-numbers': ('numeric-big-integer', 'result', 'json-equivalent'),
+    'recursive-version': ('manifest-nested-version', 'result', 'revision-only'),
     'semantic-admits': ('revision-only', 'rc', 'bytes-identical'),
     'number-excluded': ('revision-only', 'result', 'bytes-identical'),
     'publish': ('prepare', 'remote-refs', 'prepare-no-files'),
@@ -82,6 +98,25 @@ REASONS = {
     'missing': 'PIN_INPUT',
 }
 
+
+# Literal pairs are independent inputs, not computed by the subject's normalizer.
+# И4 chooses number-token equality, not mathematical-value equality.
+NUMBERS = {
+    'number-big': ('9007199254740992', '9007199254740993'),
+    'number-giant': ('1' + '0' * 5000, '1' + '0' * 4999 + '1'),
+    'number-giant-exponent': ('1e10000000000000000000000000000000',
+                             '1e10000000000000000000000000000001'),
+    'number-notation': ('1e0', '1E+0'),
+    'number-large': ('1e10000', '2e10000'),
+    'number-small': ('1e-10000', '2e-10000'),
+    'number-zero': ('-0', '0'),
+    'number-decimal': ('1', '1.0'),
+    'number-exponent': ('1', '1e0'),
+    'number-alternate': ('10e-1', '1e0'),
+    'number-string': ('1', '"1"'),
+    'number-identical': ('1e10000000000000000000000000000000',
+                         '1e10000000000000000000000000000000'),
+}
 
 def run(argv, cwd=None, data=None, env=None):
     result = subprocess.run([str(x) for x in argv], cwd=cwd, input=data, env=env,
@@ -137,6 +172,11 @@ def world(base, name):
     put(arch, 'governance/baseline/approved.json', {'snapshot': 34, 'model': {'operation': 'read', 'weight': 1.0}})
     approval = {'format': 'complioros-architecture-candidate/1', 'snapshotNumber': 34,
                 'status': 'APPROVED', 'approvalStatus': 'GRANTED', 'digest': DIGEST}
+    if change == 'manifest-nested':
+        manifest['nested'] = {'version': 1, 'items': [{'version': 1}]}
+        put(arch, MANIFEST, manifest)
+    if change in NUMBERS:
+        put(arch, PAYLOAD, ('{"value":' + NUMBERS[change][0] + '}').encode())
     put(arch, 'governance/snapshot-candidate/manifest.json', approval)
     older = commit(arch, 'old package')
     changed = []
@@ -146,6 +186,12 @@ def world(base, name):
         elif change == 'extra': manifest['newField'] = 'new semantic content'
         if change in ('revision', 'status', 'extra'):
             put(arch, MANIFEST, manifest); changed = [MANIFEST]
+        if change == 'manifest-nested':
+            manifest['nested'] = {'version': 2, 'items': [{'version': 2}]}
+            put(arch, MANIFEST, manifest); changed = [MANIFEST]
+        if change in NUMBERS:
+            put(arch, PAYLOAD, ('{ "value" : ' + NUMBERS[change][1] + ' }\n').encode())
+            changed = [PAYLOAD]
         if change == 'nested': put(arch, OTHER, {'version': 2}); changed = [OTHER]
         if change == 'payload-version': put(arch, PAYLOAD, {'version': 2, 'cases': ['one', 'two']}); changed = [PAYLOAD]
         if change == 'payload': put(arch, PAYLOAD, {'version': 1, 'cases': ['one', 'other']}); changed = [PAYLOAD]
