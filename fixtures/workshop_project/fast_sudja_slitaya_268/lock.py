@@ -16,6 +16,8 @@ CASES = {
     'lock-gc': ('gc-fallback', False),
     'lock-poison-origin': ('poison-worker-origin', False),
     'lock-unmerged': ('unmerged-safe', True),
+    'lock-ff-later-merge-protected': ('judge-ff-later-merge-protected', False),
+    'lock-ff-later-merge-safe': ('judge-ff-later-merge-safe', False),
 }
 CELLS = tuple(name + '/' + variant for name in CASES for variant in ('alpha', 'beta'))
 BEFORE_RED = {name + '/' + variant for name in ('lock-merged-safe', 'lock-gc')

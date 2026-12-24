@@ -12,6 +12,10 @@ CASES = {
     'evil-policy': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
     'policy-removal': (1, '', 'PROTECTED_PATH: "harness.project.json"\n'),
     'ff': (2, '', 'NOT_DETERMINED: refs.base:judge-no-merge\n'),
+    'judge-ff-later-merge-protected': (2, '', 'NOT_DETERMINED: refs.base:judge-no-merge\n'),
+    'judge-ff-later-merge-safe': (2, '', 'NOT_DETERMINED: refs.base:judge-no-merge\n'),
+    'judge-ff-later-merge-honest': (0, 'FAST\n', ''),
+    'judge-ff-later-merge-y-from-b': (2, '', 'NOT_DETERMINED: refs.base:judge-no-merge\n'),
     'rebase': (2, '', 'NOT_DETERMINED: refs.base:judge-unreachable\n'),
     'octopus': (2, '', 'NOT_DETERMINED: refs.base:judge-octopus\n'),
     'ambiguous': (2, '', 'NOT_DETERMINED: refs.base:judge-ambiguous\n'),
@@ -58,4 +62,5 @@ LINKS = {
     'ignore-mainline': ('off-mainline', 'merged-safe'),
     'admit-on-merge': ('judge-admit-on-merge-not-head', 'merged-safe'),
     'merge-policy-skip': ('judge-merge-policy-not-read', 'merged-safe'),
+    'accept-preexisting-head': ('judge-ff-later-merge-protected', 'judge-ff-later-merge-honest'),
 }
