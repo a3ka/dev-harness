@@ -1,5 +1,5 @@
 {
-  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m",
+  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7d9062c79/m/tmp/273-c-proof",
   "records": [
     {
       "command": [
@@ -8,8 +8,29 @@
         "fixtures/workshop_project/fast_ignore_scripts_273/context.py"
       ],
       "rc": 0,
-      "seconds": 2.855357063934207,
+      "seconds": 1.9473712800536305,
       "stdout": "FROZEN_SOURCES 159 INTERSECTIONS 389 PINNED_TAGS 467\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_ignore_scripts_273/check_context.sh"
+      ],
+      "rc": 0,
+      "seconds": 2.0465487621258944,
+      "stdout": "FROZEN_SOURCES 159 INTERSECTIONS 389 PINNED_TAGS 467\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_ignore_scripts_273/check_context.sh",
+        "--future-refs"
+      ],
+      "rc": 0,
+      "seconds": 4.064599790144712,
+      "stdout": "FROZEN_SOURCES 159 INTERSECTIONS 389 PINNED_TAGS 467\nOWN_FUTURE_REF True FOREIGN_FUTURE_REF True\n",
       "stderr": ""
     },
     {
@@ -19,8 +40,8 @@
         "--catalog"
       ],
       "rc": 0,
-      "seconds": 0.19324768497608602,
-      "stdout": "{\n  \"CELLS\": [\n    \"shell/canon\",\n    \"shell/clean\",\n    \"shell/lane-failure\",\n    \"shell/binding-gyp\",\n    \"shell/script-shell\",\n    \"shell/dependency-postinstall\",\n    \"shell/workspace-lifecycle\",\n    \"shell/env-false\",\n    \"shell/prefix-failure\",\n    \"shell/unknown-runner\",\n    \"shell/candidate-no-flag\",\n    \"shell/candidate-install\",\n    \"shell/candidate-separator\",\n    \"shell/root-hook-defense\",\n    \"shell/yaml-equivalent\",\n    \"lib/canon\",\n    \"lib/clean\",\n    \"lib/lane-failure\",\n    \"lib/binding-gyp\",\n    \"lib/script-shell\",\n    \"lib/dependency-postinstall\",\n    \"lib/workspace-lifecycle\",\n    \"lib/env-false\",\n    \"lib/prefix-failure\",\n    \"lib/unknown-runner\",\n    \"lib/candidate-no-flag\",\n    \"lib/candidate-install\",\n    \"lib/candidate-separator\",\n    \"lib/root-hook-defense\",\n    \"lib/yaml-equivalent\"\n  ],\n  \"STABS\": {\n    \"no-flag\": [\n      [\n        \"canon\",\n        \"binding-gyp\",\n        \"script-shell\",\n        \"dependency-postinstall\",\n        \"workspace-lifecycle\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"shell-only\": [\n      [\n        \"lib/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"lib-only\": [\n      [\n        \"shell/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"after-separator\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"npm-install\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"env-override\": [\n      [\n        \"env-false\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"swallow-rc\": [\n      [\n        \"prefix-failure\"\n      ],\n      \"unknown-runner\"\n    ]\n  },\n  \"BEFORE_RED\": [\n    \"lib/binding-gyp\",\n    \"lib/candidate-no-flag\",\n    \"lib/canon\",\n    \"lib/dependency-postinstall\",\n    \"lib/env-false\",\n    \"lib/root-hook-defense\",\n    \"lib/script-shell\",\n    \"lib/workspace-lifecycle\",\n    \"shell/binding-gyp\",\n    \"shell/candidate-no-flag\",\n    \"shell/canon\",\n    \"shell/dependency-postinstall\",\n    \"shell/env-false\",\n    \"shell/root-hook-defense\",\n    \"shell/script-shell\",\n    \"shell/workspace-lifecycle\"\n  ],\n  \"BASE\": \"f4d9bb49b57eb255a34046098e7dd03491d3103e\"\n}\n",
+      "seconds": 0.1612951080314815,
+      "stdout": "{\n  \"CELLS\": [\n    \"shell/canon\",\n    \"shell/clean\",\n    \"shell/lane-failure\",\n    \"shell/binding-gyp\",\n    \"shell/script-shell\",\n    \"shell/dependency-postinstall\",\n    \"shell/workspace-lifecycle\",\n    \"shell/env-false\",\n    \"shell/binding-gyp-pass\",\n    \"shell/script-shell-pass\",\n    \"shell/dependency-postinstall-pass\",\n    \"shell/workspace-lifecycle-pass\",\n    \"shell/env-false-pass\",\n    \"shell/prefix-failure\",\n    \"shell/unknown-runner\",\n    \"shell/candidate-no-flag\",\n    \"shell/candidate-install\",\n    \"shell/candidate-separator\",\n    \"shell/root-hook-defense\",\n    \"shell/yaml-equivalent\",\n    \"shell/canon-root-harness-fixtures\",\n    \"shell/canon-root-arch\",\n    \"shell/canon-root-backend\",\n    \"shell/canon-root-postgres\",\n    \"shell/canon-root-checks\",\n    \"shell/canon-root-runtime-r0\",\n    \"shell/canon-complete\",\n    \"shell/canon-manifest\",\n    \"shell/canon-yaml-equivalent\",\n    \"shell/canon-manifest-equivalent\",\n    \"lib/canon\",\n    \"lib/clean\",\n    \"lib/lane-failure\",\n    \"lib/binding-gyp\",\n    \"lib/script-shell\",\n    \"lib/dependency-postinstall\",\n    \"lib/workspace-lifecycle\",\n    \"lib/env-false\",\n    \"lib/binding-gyp-pass\",\n    \"lib/script-shell-pass\",\n    \"lib/dependency-postinstall-pass\",\n    \"lib/workspace-lifecycle-pass\",\n    \"lib/env-false-pass\",\n    \"lib/prefix-failure\",\n    \"lib/unknown-runner\",\n    \"lib/candidate-no-flag\",\n    \"lib/candidate-install\",\n    \"lib/candidate-separator\",\n    \"lib/root-hook-defense\",\n    \"lib/yaml-equivalent\",\n    \"lib/canon-root-harness-fixtures\",\n    \"lib/canon-root-arch\",\n    \"lib/canon-root-backend\",\n    \"lib/canon-root-postgres\",\n    \"lib/canon-root-checks\",\n    \"lib/canon-root-runtime-r0\",\n    \"lib/canon-complete\",\n    \"lib/canon-manifest\",\n    \"lib/canon-yaml-equivalent\",\n    \"lib/canon-manifest-equivalent\"\n  ],\n  \"STABS\": {\n    \"no-flag\": [\n      [\n        \"canon\",\n        \"binding-gyp\",\n        \"script-shell\",\n        \"dependency-postinstall\",\n        \"workspace-lifecycle\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"shell-only\": [\n      [\n        \"lib/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"lib-only\": [\n      [\n        \"shell/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"after-separator\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"npm-install\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"env-override\": [\n      [\n        \"env-false\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"swallow-rc\": [\n      [\n        \"prefix-failure\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"partial-postgres\": [\n      [\n        \"canon-root-harness-fixtures\",\n        \"canon-root-arch\",\n        \"canon-root-backend\",\n        \"canon-root-checks\",\n        \"canon-root-runtime-r0\",\n        \"canon-complete\"\n      ],\n      \"canon-root-postgres\"\n    ],\n    \"partial-last\": [\n      [\n        \"canon-root-harness-fixtures\",\n        \"canon-root-arch\",\n        \"canon-root-backend\",\n        \"canon-root-postgres\",\n        \"canon-root-checks\",\n        \"canon-complete\"\n      ],\n      \"canon-root-runtime-r0\"\n    ],\n    \"partial-first-3\": [\n      [\n        \"canon-root-postgres\",\n        \"canon-root-checks\",\n        \"canon-root-runtime-r0\",\n        \"canon-complete\"\n      ],\n      \"canon-root-harness-fixtures\"\n    ],\n    \"missing-root-harness-fixtures\": [\n      [\n        \"canon-root-harness-fixtures\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"missing-root-arch\": [\n      [\n        \"canon-root-arch\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"missing-root-backend\": [\n      [\n        \"canon-root-backend\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"missing-root-postgres\": [\n      [\n        \"canon-root-postgres\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"missing-root-checks\": [\n      [\n        \"canon-root-checks\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"missing-root-runtime-r0\": [\n      [\n        \"canon-root-runtime-r0\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"extra-root\": [\n      [\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"last-after-separator\": [\n      [\n        \"canon-root-runtime-r0\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"last-npm-install\": [\n      [\n        \"canon-root-runtime-r0\",\n        \"canon-complete\"\n      ],\n      \"canon-manifest\"\n    ],\n    \"manifest-runner-pin\": [\n      [\n        \"canon-manifest\"\n      ],\n      \"canon-complete\"\n    ],\n    \"manifest-context-binding\": [\n      [\n        \"canon-manifest\"\n      ],\n      \"canon-complete\"\n    ]\n  },\n  \"BEFORE_RED\": [\n    \"lib/binding-gyp\",\n    \"lib/binding-gyp-pass\",\n    \"lib/candidate-no-flag\",\n    \"lib/canon\",\n    \"lib/canon-complete\",\n    \"lib/canon-root-arch\",\n    \"lib/canon-root-backend\",\n    \"lib/canon-root-checks\",\n    \"lib/canon-root-harness-fixtures\",\n    \"lib/canon-root-postgres\",\n    \"lib/canon-root-runtime-r0\",\n    \"lib/canon-yaml-equivalent\",\n    \"lib/dependency-postinstall\",\n    \"lib/dependency-postinstall-pass\",\n    \"lib/env-false\",\n    \"lib/env-false-pass\",\n    \"lib/root-hook-defense\",\n    \"lib/script-shell\",\n    \"lib/script-shell-pass\",\n    \"lib/workspace-lifecycle\",\n    \"lib/workspace-lifecycle-pass\",\n    \"shell/binding-gyp\",\n    \"shell/binding-gyp-pass\",\n    \"shell/candidate-no-flag\",\n    \"shell/canon\",\n    \"shell/canon-complete\",\n    \"shell/canon-root-arch\",\n    \"shell/canon-root-backend\",\n    \"shell/canon-root-checks\",\n    \"shell/canon-root-harness-fixtures\",\n    \"shell/canon-root-postgres\",\n    \"shell/canon-root-runtime-r0\",\n    \"shell/canon-yaml-equivalent\",\n    \"shell/dependency-postinstall\",\n    \"shell/dependency-postinstall-pass\",\n    \"shell/env-false\",\n    \"shell/env-false-pass\",\n    \"shell/root-hook-defense\",\n    \"shell/script-shell\",\n    \"shell/script-shell-pass\",\n    \"shell/workspace-lifecycle\",\n    \"shell/workspace-lifecycle-pass\"\n  ],\n  \"BASE\": \"f4d9bb49b57eb255a34046098e7dd03491d3103e\",\n  \"ROOT_STEPS\": [\n    [\n      \"harness-fixtures\",\n      2,\n      \"root install before check_harness_fixtures.py\",\n      null\n    ],\n    [\n      \"arch\",\n      7,\n      \"root install before pip validation requirements\",\n      null\n    ],\n    [\n      \"backend\",\n      3,\n      \"root install before backend lane\",\n      null\n    ],\n    [\n      \"postgres\",\n      7,\n      \"root install before postgres lane\",\n      null\n    ],\n    [\n      \"checks\",\n      4,\n      \"root install before checks lane\",\n      null\n    ],\n    [\n      \"runtime-r0\",\n      4,\n      \"Install root PG driver\",\n      \"Install root PG driver\"\n    ]\n  ],\n  \"ROOT_COMMAND\": \"npm ci --ignore-scripts --no-audit --no-fund\",\n  \"COUNTS\": {\n    \"CELLS\": 60,\n    \"STABS\": 21,\n    \"BEFORE_RED\": 42\n  }\n}\n",
       "stderr": ""
     },
     {
@@ -30,7 +51,7 @@
         "--sintaksis"
       ],
       "rc": 0,
-      "seconds": 0.19167165318503976,
+      "seconds": 0.18948218412697315,
       "stdout": "",
       "stderr": ""
     },
@@ -41,7 +62,7 @@
         "fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh"
       ],
       "rc": 0,
-      "seconds": 0.0018230320420116186,
+      "seconds": 0.0013393238186836243,
       "stdout": "",
       "stderr": ""
     },
@@ -53,7 +74,7 @@
         "contracts/273-fast-ignore-scripts-v4.md"
       ],
       "rc": 0,
-      "seconds": 0.09340225183404982,
+      "seconds": 0.10924498806707561,
       "stdout": "OK\n",
       "stderr": ""
     },
@@ -66,7 +87,7 @@
         "contracts/273-fast-ignore-scripts-v4.md"
       ],
       "rc": 0,
-      "seconds": 0.08628720208071172,
+      "seconds": 0.07677576108835638,
       "stdout": "",
       "stderr": ""
     },
@@ -78,9 +99,9 @@
         "contracts/273-fast-ignore-scripts-v4.md"
       ],
       "rc": 0,
-      "seconds": 0.2095052469521761,
+      "seconds": 0.2041864199563861,
       "stdout": "",
-      "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+      "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 5 буллет(ов))\n"
     },
     {
       "command": [
@@ -90,7 +111,7 @@
         "contracts/273-fast-ignore-scripts-v4.md"
       ],
       "rc": 0,
-      "seconds": 26.412277789087966,
+      "seconds": 15.891326687997207,
       "stdout": "OK\n",
       "stderr": ""
     },
@@ -100,7 +121,7 @@
         "scripts/check_ceilings.sh"
       ],
       "rc": 0,
-      "seconds": 0.8196900461334735,
+      "seconds": 0.7361440621316433,
       "stdout": "",
       "stderr": "  ok   персоны: 13 файл(ов), потолок 92160 байт\n  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 33280)\n  ok   раздел требований: 254 черновик(ов) судится, замороженные — по тегам\nпотолки в порядке\n"
     }

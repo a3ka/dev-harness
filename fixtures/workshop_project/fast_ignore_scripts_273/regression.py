@@ -73,11 +73,19 @@ def historical_legacy(target):
 
 def run(repo, reference=False):
     failures = []
-    with battery.installation(repo, reference) as target:
+    oracle = battery.canon.expected(lambda path: battery.historical(repo, path))
+    with battery.installation(repo, reference) as (target, manifest_raw):
+        complete = battery.canon.evaluate(target, 'static', 'canon-complete', oracle, manifest_raw)
+        bindings = battery.canon.evaluate(target, 'static', 'canon-manifest', oracle, manifest_raw)
+        if complete['failures'] or bindings['failures']:
+            print('REGRESSION_CANON_REFUSED', json.dumps([complete, bindings]), flush=True)
+            return 1
         real_pin(target)
-        raw = (target / battery.catalog.CANON_PATH).read_bytes()
         old_canon, old_raw, old_execute = v3.CANON, v3.RAW, v3.prefix_inputs.execute
-        v3.CANON, v3.RAW = yaml.safe_load(raw), raw
+        # Candidate builders use the independent pinned v4 document, never the
+        # offered production document as its own expected canonical value.
+        v3.CANON = oracle[0]
+        v3.RAW = yaml.safe_dump(v3.CANON, sort_keys=False).encode()
 
         def no_install_code(w, case):
             if not case.startswith('lifecycle-'):
@@ -103,7 +111,7 @@ def run(repo, reference=False):
         finally:
             v3.CANON, v3.RAW, v3.prefix_inputs.execute = old_canon, old_raw, old_execute
     # Old acceptance still works in its explicitly pinned historical installation.
-    with battery.installation(repo, True) as target:
+    with battery.installation(repo, True) as (target, manifest_raw):
         (target / battery.catalog.CANON_PATH).write_bytes(battery.historical(repo, battery.catalog.CANON_PATH))
         real_pin(target)
         if v3.historical(target):

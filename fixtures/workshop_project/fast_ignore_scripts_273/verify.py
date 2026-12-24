@@ -21,6 +21,7 @@ FAMILY = HERE.parent / 'fast_done_reviewer_259'
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(FAMILY))
 import catalog
+import canon
 import trusted
 import world
 from adapter import waited_run
@@ -68,16 +69,24 @@ def installation(repo, reference=False, mutation='', door='shell'):
             raw = replace_root_commands(historical(repo, catalog.CANON_PATH),
                                         catalog.mutation_command(mutation, door))
             (target / catalog.CANON_PATH).write_bytes(raw)
+            if mutation in canon.links():
+                document = canon.mutate(yaml.safe_load(raw), mutation)
+                (target / catalog.CANON_PATH).write_text(yaml.safe_dump(document, sort_keys=False))
             manifest_raw = historical(repo, 'scripts/qualified_runners_259/contexts/manifest.json')
         else:
             manifest_raw = (target / 'scripts/qualified_runners_259/contexts/manifest.json').read_bytes()
         manifest = json.loads(manifest_raw)
+        if mutation == 'manifest-runner-pin':
+            manifest['contexts'][0]['runner']['source'] = 'wrong-pin.py'
+        elif mutation == 'manifest-context-binding':
+            manifest['contexts'][0]['lane'] = 'backend'
+        manifest_raw = json.dumps(manifest).encode()
         manifest['contexts'][0]['runner']['source'] = 'base.py'
         (target / 'scripts/qualified_runners_259/contexts/manifest.json').write_text(json.dumps(manifest))
         world.prior.git(target, 'add', '-A')
         world.prior.git(target, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
                         'commit', '--allow-empty', '-qm', '273 fixture trust before candidate')
-        yield target
+        yield target, manifest_raw
 
 
 def package(w, kind):
@@ -247,17 +256,23 @@ def evaluate(target, door, case):
 
 def run_cells(repo, reference=False, cells=catalog.CELLS, mutation=''):
     results = []
+    # Freeze all expected document/binding data before creating a subject.
+    oracle = canon.expected(lambda path: historical(repo, path))
     for door in catalog.DOORS:
         selected = [cell.split('/', 1)[1] for cell in cells if cell.startswith(door + '/')]
         if selected:
-            with installation(repo, reference, mutation, door) as target:
-                results.extend(evaluate(target, door, case) for case in selected)
+            with installation(repo, reference, mutation, door) as (target, manifest_raw):
+                results.extend(canon.evaluate(target, door, case, oracle, manifest_raw)
+                               if case in canon.CASES else evaluate(target, door, case)
+                               for case in selected)
     return results
 
 
-def stabs(repo):
+def stabs(repo, selected_mutation=None):
     results = []
     for mutation, (names, neighbor) in catalog.LINKS.items():
+        if selected_mutation is not None and mutation != selected_mutation:
+            continue
         cells = catalog.addresses(names)
         neighbors = tuple(door + '/' + neighbor for door in catalog.DOORS)
         control = run_cells(repo, True, cells + neighbors)
@@ -289,9 +304,12 @@ def main():
         mode.add_argument('--' + name, action='store_true')
     mode.add_argument('--project-workflow', type=Path)
     p.add_argument('--case', choices=tuple(catalog.CASES))
+    p.add_argument('--mutation', choices=tuple(catalog.LINKS))
     p.add_argument('--before-implementation', action='store_true')
     p.add_argument('--reference', action='store_true', help='Use pinned v4 for migration proof before implementation')
     args = p.parse_args()
+    if args.mutation is not None and not args.stabs:
+        p.error('--mutation requires --stabs')
     if args.regression_v3:
         spec = importlib.util.spec_from_file_location('regression273', HERE / 'regression.py')
         regression = importlib.util.module_from_spec(spec)
@@ -299,19 +317,22 @@ def main():
         return regression.run(ROOT, args.reference)
     if args.catalog:
         print(json.dumps({'CELLS': catalog.CELLS, 'STABS': catalog.LINKS,
-                          'BEFORE_RED': sorted(catalog.BEFORE_RED), 'BASE': catalog.BASE}, indent=2))
+                          'BEFORE_RED': sorted(catalog.BEFORE_RED), 'BASE': catalog.BASE,
+                          'ROOT_STEPS': canon.ROOT_STEPS, 'ROOT_COMMAND': catalog.COMMAND,
+                          'COUNTS': {'CELLS': len(catalog.CELLS), 'STABS': len(catalog.LINKS),
+                                     'BEFORE_RED': len(catalog.BEFORE_RED)}}, indent=2))
         return 0
     if args.sintaksis:
         for file in HERE.glob('*.py'):
             ast.parse(file.read_text(), filename=str(file))
-        wrapper = HERE / 'red_fast_ignore_scripts_273.sh'
         validator = os.environ.get('VALIDATE_STD_SHELLCHECK') or str(
             Path.home() / '.local/state/dev-harness/validators/shellcheck/0.11.0/shellcheck')
-        for command in (['bash', '-n', str(wrapper)], [validator, str(wrapper)]):
-            result = waited_run(command)
-            if result.returncode:
-                print((result.stdout + result.stderr).decode(errors='replace'), file=sys.stderr)
-                return result.returncode
+        for wrapper in HERE.glob('*.sh'):
+            for command in (['bash', '-n', str(wrapper)], [validator, str(wrapper)]):
+                result = waited_run(command)
+                if result.returncode:
+                    print((result.stdout + result.stderr).decode(errors='replace'), file=sys.stderr)
+                    return result.returncode
         return 0
     if args.project_workflow:
         result = project_ready(args.project_workflow)
@@ -325,6 +346,7 @@ def main():
         red = frozenset(row['cell'] for row in production if row['failures'])
         payload = {'base': catalog.BASE, 'reference': reference, 'production': production,
                    'stabs': mutations, 'seconds': time.monotonic() - started,
+                   'cells_count': len(production), 'before_red_count': len(red),
                    'reference_rc': int(any(row['failures'] for row in reference)),
                    'production_rc': int(bool(red)), 'production_red': sorted(red),
                    'before_exact': red == catalog.BEFORE_RED,
@@ -334,21 +356,23 @@ def main():
         print(json.dumps({key: value for key, value in payload.items() if key not in ('reference', 'production', 'stabs')}))
         return int(payload['reference_rc'] != 0 or not payload['before_exact'] or payload['stabs_rc'] != 0)
     if args.stabs:
-        rows = stabs(ROOT)
+        rows = stabs(ROOT, args.mutation)
         alive = [row['stab'] for row in rows if not all(row[key] for key in ('CONTROL', 'NAMED_RED', 'HONEST_NEIGHBOR'))]
         print('ZHIVYH', len(alive))
         return int(bool(alive))
     if args.forward:
         # Add later own/foreign frozen versions only in a fixture-owned .git.
-        with installation(ROOT, True) as target:
+        with installation(ROOT, True) as (target, manifest_raw):
+            baseline = [evaluate(target, door, 'clean') for door in catalog.DOORS]
             (target / 'later-version').write_text('later own version, foreign freeze\n')
             world.prior.git(target, 'add', '-A')
             world.prior.git(target, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@local',
                             'commit', '-qm', 'later independent version')
             for tag in ('frozen/contracts/273/99', 'frozen/contracts/999/99'):
                 world.prior.git(target, 'tag', tag)
-            later = run_cells(target, False, ('shell/clean', 'lib/clean'))
-            baseline = run_cells(ROOT, True, ('shell/clean', 'lib/clean'))
+            # Invoke both real subjects against THIS installation/.git, not a
+            # trusted.installation copy that silently drops the added refs.
+            later = [evaluate(target, door, 'clean') for door in catalog.DOORS]
         okay = all(not row['failures'] for row in later + baseline)
         print('FORWARD_UNCHANGED', okay)
         return int(not okay)

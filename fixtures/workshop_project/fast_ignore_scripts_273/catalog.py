@@ -37,6 +37,9 @@ LINKS = {
     'env-override': (('env-false',), 'unknown-runner'),
     'swallow-rc': (('prefix-failure',), 'unknown-runner'),
 }
+import canon
+CASES.update({case: ('clean', 0, 0) for case in canon.CASES})
+LINKS.update(canon.links())
 CELLS = tuple(door + '/' + case for door in DOORS for case in CASES)
 # The historical canon lacks the flag. Negative candidates are compared against
 # the new canon too: the old command is intentionally no longer qualified.
@@ -45,6 +48,8 @@ BEFORE_RED = frozenset(door + '/' + case for door in DOORS for case in (
     'workspace-lifecycle', 'env-false', 'candidate-no-flag', 'root-hook-defense',
     'binding-gyp-pass', 'script-shell-pass', 'dependency-postinstall-pass',
     'workspace-lifecycle-pass', 'env-false-pass'))
+BEFORE_RED |= frozenset(door + '/' + case for door in DOORS for case in canon.CASES
+                        if not case.startswith('canon-manifest'))
 
 
 def mutation_command(mutation, door):

@@ -1,5 +1,5 @@
 {
-  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-final-acceptance",
+  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7d9062c79/m/tmp/273-c-sdacha",
   "records": [
     {
       "command": [
@@ -10,8 +10,8 @@
         "--run"
       ],
       "rc": 0,
-      "seconds": 753.6036172599997,
-      "stdout": "СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=0)\n",
+      "seconds": 675.8725895900279,
+      "stdout": "СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)\n",
       "stderr": ""
     }
   ]
