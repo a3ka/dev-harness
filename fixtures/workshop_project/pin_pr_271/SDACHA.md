@@ -1,0 +1,71 @@
+# СДАЧА 271 — подготовка PIN-PR без права допуска
+
+Шов: новая scripts/prepare_pin_pr_271.sh (prepare/compare), настоящие Git и Node в отдельных disposable мирах. Reference — честный контроль, НЕ оракул: ожидания rc/JSON/lock/refs/index/config/файлов фиксирует probe.world в памяти до субъекта. LINKS — единственная привязка обманок к различающим входам. Никаких обращений к живым продуктам и сети в постоянной батарее.
+
+## Двери
+
+- Model · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --model · 0 · 0
+- Stabs · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --stabs · 0 · 0
+- Stage · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --repo . --stage-check · 0 · 0
+- Catalog · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --catalog · 0 · 0
+- Syntax · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --sintaksis · 0 · 0
+- Parsing-hygiene · bash fixtures/workshop_project/pin_pr_271/parsing_hygiene.sh --model · 0 · 0
+- Context · bash fixtures/workshop_project/pin_pr_271/check_context.sh · 0 · 0
+- Future-refs · bash fixtures/workshop_project/pin_pr_271/check_context.sh --future-refs · 0 · 0
+- Spec · bash scripts/check_spec_ready.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Grammar · bash scripts/check_provodka.sh --grammar . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Threat · bash scripts/check_threat_model.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Precision · bash scripts/check_precision_gate.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Prerequisites · bash scripts/check_predposylki.sh . contracts/271-pin-pr-podgotovka.md · 0 · 0
+- Ceilings · bash scripts/check_ceilings.sh . · 0 · 0
+
+## Карта классов
+
+- К-01 · чисто · вход: перечисленные двери, verify.py и evidence.json с фактическими rc; pre_critic запускает orchestrator на закоммиченном OBJECT · - · -
+- К-02 · чисто · вход: R-1319/V-0785, исходное задание и §Существующее/Frontier; Совет 6 и продуктовый перепин не выполняются · - · -
+- К-03 · чисто · вход: immutable census235 в context.json, старые 186/187/188/226/252/256/260 и официальные побайтные проверки не редактируются · - · -
+- К-04 · чисто · вход: зоны нового wrapper/module, fixtures и CI, intersections.txt; нет записи в чужие продукты, роли, frozen-тексты и реестры · - · -
+- К-05 · чисто · вход: §Приёмочный критерий, явные ДО rc1 и ПОСЛЕ rc0 для одного --repo; raw ДО сохраняет verify.py · - · -
+- К-06 · чисто · вход: отсутствующие Git/Node/runtime и таймаут дают NOT_IMPLEMENTED rc2; известное отсутствие production на BASE отдельно даёт RED MISSING_PRODUCTION rc1 · - · -
+- К-07 · чисто · вход: ДО --repo --case revision-only rc1 MISSING_PRODUCTION; модель и ПОСЛЕ production дают GREEN клетки rc0 при rc1 субъекта; Node используется для отдельного канона digest И2 · - · -
+- К-08 · чисто · вход: LINKS, CONTROL/NAMED_RED/HONEST_NEIGHBOR; version-only не принимается побайтно, push меняет собственный bare-origin, no-op merge виден trace2 · - · -
+- К-09 · чисто · вход: CASES различает большие целые, произвольную длину/экспоненты, -0/0, математически равные разные литералы и JSON-типы; тот же литерал с иными внешними пробелами остаётся GREEN · - · -
+- К-10 · чисто · вход: полный JSON/rc/stderr, ожидаемый lock, все файлы/refs/HEAD/index/config и remote, настоящие cmd_name; не grep по маркеру успеха · - · -
+- К-11 · чисто · вход: независимые expected JSON/lock/байты до субъекта в памяти, hand-worked canonical bytes для DIGEST, неизменяемые commit:path/sha256 источников · - · -
+- К-12 · чисто · вход: Git plumbing/trace2, json.loads и структурное сравнение с каноном вместо ручного парсера JSON; стандартные validate_std.sh и node --check · - · -
+- К-13 · н/п · вход: команда без secret/credentials, сети и токенов; stdout ограничен полным ожидаемым JSON, stderr точной причиной · - · -
+- К-14 · чисто · вход: bytes-identical/json-equivalent/prepare-equivalent-lock/prepare-no-files, пробелы и квадратные скобки в корнях каждого мира · - · -
+- К-15 · чисто · вход: verify.py считает литералы CASES/LINKS через AST отдельно от runtime каталога и сверяет census непустой выборки с итогом прогонов · - · -
+- К-16 · чисто · вход: §Модель угроз, admission=NOT_EVALUATED, неизменённые официальные двери; hostile same-uid/PATH и доверенность метаданных подготовкой не доказываются · - · -
+- К-17 · н/п · вход: станционная CLI, не новая операция продукта; нет изменения writers/isolationKeys/semanticInvariant модели · - · -
+
+## Дельта
+
+Crit271a, OBJECT=44ab2345cb7dbdc61670979e36e693f2b235d3b2: Б-1/К-09, Б-2/К-07, Б-3/К-01 и совет о вложенном version. Двери и обязательства сверх этих блоков не добавлены; Ceilings исполняет уже заданный командный пакет.
+
+- К-09 · канон/инструмент · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --model · 0 · 0
+- К-07 · снятие · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --model --case revision-only · 0 · 0
+- К-01 · канон/инструмент · bash fixtures/workshop_project/pin_pr_271/check_context.sh --future-refs · 0 · 0
+- К-08 · клетка · bash fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh --stabs · 0 · 0
+
+Б-1: json.loads сохраняет числовые токены отдельным типом JsonNumber без арифметики и округления; И4 явно выбирает литеральное числовое равенство, стандартная грамматика/диапазон JSON не сужаются. Исходная клетка Crit271a и соседи больших/малых/произвольных экспонент, гигантского целого, -0 и альтернативной записи предъявлены через публичный compare; разные математически равные записи здесь НЕ равны. Новые float-numbers/node-numbers красны на адресном большом целом; честные эквиваленты — тот же литерал с пробелами и json-equivalent. Канон digest не менялся.
+
+Б-2: снято только противоречивое безусловное обещание RED revision-only; ДО-контекст и rc субъекта/батареи разделены. correction-before.json сохраняет старую приёмку и её противоречие фактическому GREEN модели; evidence.json сохраняет ДО production rc1 и GREEN модели rc0 при rc1 compare. Остальные строки приёмки явно называют уровень rc.
+
+Б-3: вместо несуществующего Git-объекта предъявлены доступные источники 186/3 и 186/2 из frozen-снимка. Удаление только выбранной версии 186/3 даёт честного соседа с источником 186/2 и иным содержимым результата; переназначение 186/3 на существующий commit 186/2 красно тем же структурным require_snapshot, что проверяет основной контекст (CONTEXT_DRIFT). Неизменённый снимок и будущие собственный/чужой теги зелены; недоступная среда по-прежнему rc2.
+
+Совет: manifest-nested-version меняет вложенное поле и поле внутри вложенного массива ИМЕННО исходного manifest; recursive-version красен здесь, верхний version остаётся честным зелёным соседом revision-only. Прежняя клетка другого файла переименована в other-file-version. Новый проверяющий код — только адресная клетка; снятие/граница ослабили бы И4, канон/форматный валидатор не доказывают исключение только верхнего поля.
+
+ДО-выводы — correction-before.json; ПОСЛЕ и независимые числа CASES/LINKS — evidence.json. LINKS привязывает стабы по коду, текст контракта несёт только инварианты и rc-команды.
+
+## Семантика Stage
+
+Авторская Stage-дверь rc0 только при полном точном ДО-красном наборе из-за отсутствующего production либо при полном зелёном production. При наличии скрипта любой красный случай делает её rc1. Это не CI/done-обход: CI и ПОСЛЕ-приёмка используют обычный --repo . rc0. Сырые --repo . rc1 ДО и --model rc0 предъявляются отдельно в evidence.json; ни один отсутствующий исполняемый production не называется реализованным.
+
+## Воспроизведение
+
+python3 -B fixtures/workshop_project/pin_pr_271/verify.py — последовательный запуск назначенных команд, сохранение полного stdout/stderr/rc/cwd в evidence.json; runtime TMPDIR под собственной tmp/pin271, миры удаляются finally. Контекст не меняется от будущих refs. --future-refs проверяет реальный локальный clone и честный within-snapshot сосед. Доставка включает только контракт и собственную семью; production отсутствует намеренно до implementer.
+
+## Рефлексия процесса для main-журнала
+
+Без номера А и без записи общего журнала из wip: Architect271b снова получил detached HEAD при уже существующей назначенной ветке. git switch -c отказал; git switch выбрал существующую ветку. Цена: один отказ и дополнительный вызов. Источник: сырые выводы Architect271b. Класс: неоднозначная инструкция startup; ОТКРЫТО, повтор Architect271/270. Закрытие — однозначно сообщать detached/existing branch во входе; main может дописать журнал только своим main-коммитом.

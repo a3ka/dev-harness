@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$", "minLength": 40, "maxLength": 40},
+    "paths": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "byteEqual", "semanticEqual", "changedFiles", "ignoredFields", "admission"],
+      "properties": {
+        "kind": {"const": "pin-package-comparison/1"},
+        "byteEqual": {"type": "boolean"},
+        "semanticEqual": {"type": "boolean"},
+        "changedFiles": {"$ref": "#/$defs/paths"},
+        "ignoredFields": {"const": ["tooling/fixtures/private-ports/manifest.json#/version"]},
+        "admission": {"const": "NOT_EVALUATED"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "branch", "base", "target", "changedFiles", "packageFiles", "admission", "requiredChecks"],
+      "properties": {
+        "kind": {"const": "pin-pr-preparation/1"},
+        "branch": {"type": "string", "minLength": 5},
+        "base": {"$ref": "#/$defs/sha"},
+        "target": {"$ref": "#/$defs/sha"},
+        "changedFiles": {"const": ["architecture.lock.json"]},
+        "packageFiles": {"$ref": "#/$defs/paths"},
+        "admission": {"const": "NOT_EVALUATED"},
+        "requiredChecks": {"const": ["official-pin-bytes", "check_architecture_pin.sh", "push_product.sh"]}
+      }
+    }
+  ]
+}
