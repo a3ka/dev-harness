@@ -893,6 +893,51 @@ def qualified_actions():
                      and isinstance(entry.get('uses'), str) and entry['uses'])
 
 
+def qualified_entry(entry, candidate, repo, head, remote, path):
+    """(matched, reference) — проверка ОДНОЙ записи доверенной базы по И7.
+
+    None — запись не про эту установку (не запись, ключи не совпали, байты
+    иные): вызывающий продолжает перебор. (True, None) — байты совпали, но
+    запись не подтверждена (тень импорта либо неподтверждённая зависимость):
+    отказ. (True, reference) — запись совпала и подтверждена: эталон базы.
+
+    Правило И7 одно и то же для записей манифеста runner-ов и для записи
+    квалифицированного контекста (extra): те же байты источника, те же
+    закреплённые зависимости, тот же запрет теневого импорта.
+    """
+    if not isinstance(entry, dict):
+        return None
+    if entry.get('path') != path or entry.get('profile') != PROFILE_NAME:
+        return None
+    if entry.get('canonicalRemote') != remote:
+        return None
+    source = entry.get('source')
+    dependencies = entry.get('dependencies', [])
+    if not source_name(source) or not isinstance(dependencies, list):
+        return None
+    reference = installation_blob(QUALIFIED_DIR + '/' + source)
+    if reference != candidate:
+        return None
+    # Теневой импорт: файл каталога runner-а в дереве H перехватывает
+    # импорт раньше main() — непроверенный изменяемый импорт (И7).
+    if shadowed_import(repo, head, path, candidate):
+        return True, None
+    for dependency in dependencies:
+        if not isinstance(dependency, dict):
+            return True, None
+        path_in_repo = dependency.get('path')
+        source_in_base = dependency.get('source')
+        if not relative_path(path_in_repo) or not source_name(source_in_base):
+            return True, None
+        content = installation_blob(QUALIFIED_DIR + '/' + source_in_base)
+        tree = git_out(repo, 'ls-tree', '-z', head, '--', path_in_repo)
+        if not tree.startswith((b'100644 blob ', b'100755 blob ')):
+            return True, None
+        if git_out(repo, 'show', head + ':' + path_in_repo) != content:
+            return True, None
+    return True, reference
+
+
 def qualified_reference(candidate, repo, head, profile, path, extra=None):
     """Эталон доверенной базы для байтов кандидата; None — версия не квалифицирована.
 
@@ -915,77 +960,26 @@ def qualified_reference(candidate, repo, head, profile, path, extra=None):
         return None
     matched = False
     for entry in runners:
-        if not isinstance(entry, dict):
+        checked = qualified_entry(entry, candidate, repo, head, remote, path)
+        if checked is None:
             continue
-        if entry.get('path') != path or entry.get('profile') != PROFILE_NAME:
-            continue
-        if entry.get('canonicalRemote') != remote:
-            continue
-        source = entry.get('source')
-        dependencies = entry.get('dependencies', [])
-        if not source_name(source) or not isinstance(dependencies, list):
-            continue
-        reference = installation_blob(QUALIFIED_DIR + '/' + source)
-        if reference != candidate:
+        entry_matched, reference = checked
+        if not entry_matched:
             continue
         matched = True
-        # Теневой импорт: файл каталога runner-а в дереве H перехватывает
-        # импорт раньше main() — непроверенный изменяемый импорт (И7).
-        if shadowed_import(repo, head, path, candidate):
-            return None
-        confirmed = True
-        for dependency in dependencies:
-            if not isinstance(dependency, dict):
-                confirmed = False
-                break
-            path_in_repo = dependency.get('path')
-            source_in_base = dependency.get('source')
-            if not relative_path(path_in_repo) or not source_name(source_in_base):
-                confirmed = False
-                break
-            content = installation_blob(QUALIFIED_DIR + '/' + source_in_base)
-            tree = git_out(repo, 'ls-tree', '-z', head, '--', path_in_repo)
-            if not tree.startswith((b'100644 blob ', b'100755 blob ')):
-                confirmed = False
-                break
-            if git_out(repo, 'show', head + ':' + path_in_repo) != content:
-                confirmed = False
-                break
-        if confirmed:
-            return reference
+        if reference is None:
+            # Байты совпали, но запись не подтверждена: перебор продолжается,
+            # а по итогу перебора отказ (matched).
+            continue
+        return reference
     if matched or extra is None:
         return None
     # Манифест runner-ов этого runner-а не регистрирует: доверенный источник
     # квалифицированного контекста (те же байты, те же зависимости).
-    if not isinstance(extra, dict):
+    checked = qualified_entry(extra, candidate, repo, head, remote, path)
+    if checked is None:
         return None
-    if extra.get('path') != path or extra.get('profile') != PROFILE_NAME:
-        return None
-    if extra.get('canonicalRemote') != remote:
-        return None
-    source = extra.get('source')
-    dependencies = extra.get('dependencies', [])
-    if not source_name(source) or not isinstance(dependencies, list):
-        return None
-    reference = installation_blob(QUALIFIED_DIR + '/' + source)
-    if reference != candidate:
-        return None
-    if shadowed_import(repo, head, path, candidate):
-        return None
-    for dependency in dependencies:
-        if not isinstance(dependency, dict):
-            return None
-        path_in_repo = dependency.get('path')
-        source_in_base = dependency.get('source')
-        if not relative_path(path_in_repo) or not source_name(source_in_base):
-            return None
-        content = installation_blob(QUALIFIED_DIR + '/' + source_in_base)
-        tree = git_out(repo, 'ls-tree', '-z', head, '--', path_in_repo)
-        if not tree.startswith((b'100644 blob ', b'100755 blob ')):
-            return None
-        if git_out(repo, 'show', head + ':' + path_in_repo) != content:
-            return None
-    return reference
+    return checked[1]
 
 
 def node_argv(argv):
@@ -1135,12 +1129,16 @@ CONTEXT_HEAD = re.compile(
 # закреплённый runner (И7): совпадение committed байтов тогда НЕ доказывает
 # совпадение исполненных байтов. Поэтому lifecycle-имена npm исключают
 # квалификацию контекста: отказ именованный (CONTEXT_NOT_QUALIFIED).
-# Запрещены preinstall/install/postinstall/preprepare/prepare/postprepare и
-# пространство prepublish*. Допустимы: отсутствие scripts, только test/lint/
-# build, lock без hasInstallScript, неисполняемый вложенный package.json вне
-# workspaces. Установочный код ЗАВИСИМОСТЕЙ и workspaces этой гарантией НЕ
-# закрыт: канон фиксирует только корневой вход.
+# Запрещены preinstall/install/postinstall/preprepare/prepare/postprepare,
+# корневые reify-хуки npm predependencies/dependencies/postdependencies (npm
+# исполняет их для КОРНЕВОГО пакета при установке зависимостей — до целевого
+# шага) и пространство prepublish*. Допустимы: отсутствие scripts, только
+# test/lint/build, lock без hasInstallScript, неисполняемый вложенный
+# package.json вне workspaces. Установочный код ЗАВИСИМОСТЕЙ и workspaces этой
+# гарантией НЕ закрыт: канон фиксирует только корневой вход.
 CONTEXT_LIFECYCLE_HOOKS = frozenset(('preinstall', 'install', 'postinstall',
+                                     'predependencies', 'dependencies',
+                                     'postdependencies',
                                      'preprepare', 'prepare', 'postprepare'))
 CONTEXT_LIFECYCLE_NAMESPACE = 'prepublish'
 
@@ -1284,11 +1282,11 @@ def context_canon(entry, lane):
         raise Refusal(2, 'NOT_DETERMINED: runner')
     try:
         import yaml
-    except Exception:
+    except ImportError:
         raise Refusal(2, 'NOT_DETERMINED: runner')
     try:
         canon = yaml.safe_load(raw)
-    except Exception:
+    except yaml.YAMLError:
         raise Refusal(2, 'NOT_DETERMINED: runner')
     if not isinstance(canon, dict):
         raise Refusal(2, 'NOT_DETERMINED: runner')
