@@ -1,0 +1,108 @@
+{
+  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "fixtures/workshop_project/fast_ignore_scripts_273/context.py"
+      ],
+      "rc": 0,
+      "seconds": 2.855357063934207,
+      "stdout": "FROZEN_SOURCES 159 INTERSECTIONS 389 PINNED_TAGS 467\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh",
+        "--catalog"
+      ],
+      "rc": 0,
+      "seconds": 0.19324768497608602,
+      "stdout": "{\n  \"CELLS\": [\n    \"shell/canon\",\n    \"shell/clean\",\n    \"shell/lane-failure\",\n    \"shell/binding-gyp\",\n    \"shell/script-shell\",\n    \"shell/dependency-postinstall\",\n    \"shell/workspace-lifecycle\",\n    \"shell/env-false\",\n    \"shell/prefix-failure\",\n    \"shell/unknown-runner\",\n    \"shell/candidate-no-flag\",\n    \"shell/candidate-install\",\n    \"shell/candidate-separator\",\n    \"shell/root-hook-defense\",\n    \"shell/yaml-equivalent\",\n    \"lib/canon\",\n    \"lib/clean\",\n    \"lib/lane-failure\",\n    \"lib/binding-gyp\",\n    \"lib/script-shell\",\n    \"lib/dependency-postinstall\",\n    \"lib/workspace-lifecycle\",\n    \"lib/env-false\",\n    \"lib/prefix-failure\",\n    \"lib/unknown-runner\",\n    \"lib/candidate-no-flag\",\n    \"lib/candidate-install\",\n    \"lib/candidate-separator\",\n    \"lib/root-hook-defense\",\n    \"lib/yaml-equivalent\"\n  ],\n  \"STABS\": {\n    \"no-flag\": [\n      [\n        \"canon\",\n        \"binding-gyp\",\n        \"script-shell\",\n        \"dependency-postinstall\",\n        \"workspace-lifecycle\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"shell-only\": [\n      [\n        \"lib/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"lib-only\": [\n      [\n        \"shell/canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"after-separator\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"npm-install\": [\n      [\n        \"canon\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"env-override\": [\n      [\n        \"env-false\"\n      ],\n      \"unknown-runner\"\n    ],\n    \"swallow-rc\": [\n      [\n        \"prefix-failure\"\n      ],\n      \"unknown-runner\"\n    ]\n  },\n  \"BEFORE_RED\": [\n    \"lib/binding-gyp\",\n    \"lib/candidate-no-flag\",\n    \"lib/canon\",\n    \"lib/dependency-postinstall\",\n    \"lib/env-false\",\n    \"lib/root-hook-defense\",\n    \"lib/script-shell\",\n    \"lib/workspace-lifecycle\",\n    \"shell/binding-gyp\",\n    \"shell/candidate-no-flag\",\n    \"shell/canon\",\n    \"shell/dependency-postinstall\",\n    \"shell/env-false\",\n    \"shell/root-hook-defense\",\n    \"shell/script-shell\",\n    \"shell/workspace-lifecycle\"\n  ],\n  \"BASE\": \"f4d9bb49b57eb255a34046098e7dd03491d3103e\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh",
+        "--sintaksis"
+      ],
+      "rc": 0,
+      "seconds": 0.19167165318503976,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh"
+      ],
+      "rc": 0,
+      "seconds": 0.0018230320420116186,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check_spec_ready.sh",
+        ".",
+        "contracts/273-fast-ignore-scripts-v4.md"
+      ],
+      "rc": 0,
+      "seconds": 0.09340225183404982,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check_provodka.sh",
+        "--grammar",
+        ".",
+        "contracts/273-fast-ignore-scripts-v4.md"
+      ],
+      "rc": 0,
+      "seconds": 0.08628720208071172,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check_threat_model.sh",
+        ".",
+        "contracts/273-fast-ignore-scripts-v4.md"
+      ],
+      "rc": 0,
+      "seconds": 0.2095052469521761,
+      "stdout": "",
+      "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check_precision_gate.sh",
+        ".",
+        "contracts/273-fast-ignore-scripts-v4.md"
+      ],
+      "rc": 0,
+      "seconds": 26.412277789087966,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check_ceilings.sh"
+      ],
+      "rc": 0,
+      "seconds": 0.8196900461334735,
+      "stdout": "",
+      "stderr": "  ok   персоны: 13 файл(ов), потолок 92160 байт\n  ok   правила: 1 файл(ов), потолок 30720 байт (AGENTS.md — 33280)\n  ok   раздел требований: 254 черновик(ов) судится, замороженные — по тегам\nпотолки в порядке\n"
+    }
+  ]
+}

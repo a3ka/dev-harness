@@ -1,0 +1,3094 @@
+{
+  "base": "f4d9bb49b57eb255a34046098e7dd03491d3103e",
+  "reference": [
+    {
+      "cell": "shell/canon",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 209ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (34.022563ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.753669\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/clean",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 146ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (30.814547ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.782767\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/lane-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 183ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (30.602568ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.638237\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.602568ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/binding-gyp",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 177ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (34.56192ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.498511\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (34.56192ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/script-shell",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 185ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (30.233059ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.813041\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.233059ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/dependency-postinstall",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 189ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.360244ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.306045\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.360244ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/workspace-lifecycle",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 171ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (28.287057ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.474631\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (28.287057ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/env-false",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 175ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (29.887581ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.855496\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (29.887581ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/binding-gyp-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 182ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (35.981934ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 42.704956\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/script-shell-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 193ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (32.843298ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.240226\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/dependency-postinstall-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 223ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (31.941051ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.596453\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/workspace-lifecycle-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 217ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (94.132063ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 101.855199\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/env-false-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 175ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (31.968651ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.765338\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/prefix-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 1,
+        "npm_stdout": "",
+        "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-rxbc80ey/home/.npm/_logs/2026-12-24T20_04_59_328Z-debug-0.log\n",
+        "install_ran": false,
+        "runner_unchanged": true
+      }
+    },
+    {
+      "cell": "shell/unknown-runner",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 189ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (34.017073ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.54294\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-no-flag",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 197ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (39.508419ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 48.791259\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-install",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm install --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 184ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (31.832342ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.768762\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-separator",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 200ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (33.025097ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.604184\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/root-hook-defense",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 165ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (30.281179ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.98197\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/yaml-equivalent",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 177ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (36.614461ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 44.482397\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/canon",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 188ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (34.49457ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.503289\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/clean",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 148ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (28.342077ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.138012\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/lane-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 186ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.228594ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.330504\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.228594ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/binding-gyp",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 159ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.897962ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.670182\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.897962ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/script-shell",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 187ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.327694ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.622079\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.327694ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/dependency-postinstall",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 212ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.035056ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.690562\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.035056ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/workspace-lifecycle",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 193ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (31.961031ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.647143\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.961031ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/env-false",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 215ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (33.501764ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.335171\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (33.501764ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/binding-gyp-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 176ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (37.986865ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 45.073464\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/script-shell-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 182ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (33.697104ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.204881\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/dependency-postinstall-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 181ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (30.216769ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.680251\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/workspace-lifecycle-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 169ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (29.94448ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.459522\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/env-false-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 187ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (31.464654ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.199799\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/prefix-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 1,
+        "npm_stdout": "",
+        "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-w7fq08eq/home/.npm/_logs/2026-12-24T20_05_48_789Z-debug-0.log\n",
+        "install_ran": false,
+        "runner_unchanged": true
+      }
+    },
+    {
+      "cell": "lib/unknown-runner",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 173ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (35.684765ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 42.807694\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-no-flag",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 217ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (36.966159ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 47.168765\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-install",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm install --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 158ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (40.152315ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 47.137595\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-separator",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 166ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (34.171492ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.885492\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/root-hook-defense",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 166ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (35.356147ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.520039\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/yaml-equivalent",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 165ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (30.710956ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.698081\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    }
+  ],
+  "production": [
+    {
+      "cell": "shell/canon",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "CANON_BYTES"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 306ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (32.018091ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.1679\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/clean",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 168ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (28.570275ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.5613\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/lane-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 181ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (30.230628ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.65747\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.230628ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/binding-gyp",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 199ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/script-shell",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 210ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-61iyf9ig/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/dependency-postinstall",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 228ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-bv77fy6h/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/workspace-lifecycle",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 202ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/env-false",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 195ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-sfcyxfc_/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/binding-gyp-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 185ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/script-shell-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 233ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-464k37cu/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/dependency-postinstall-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 200ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-vvam5nog/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/workspace-lifecycle-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 211ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/env-false-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 203ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-i3cxiqfo/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/prefix-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 1,
+        "npm_stdout": "",
+        "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-gpw9zl12/home/.npm/_logs/2026-12-24T20_06_47_727Z-debug-0.log\n",
+        "install_ran": false,
+        "runner_unchanged": true
+      }
+    },
+    {
+      "cell": "shell/unknown-runner",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 162ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (27.354871ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 33.452305\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-no-flag",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 159ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (28.140458ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.42055\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-install",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm install --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 140ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (28.530436ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.149411\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/candidate-separator",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 144ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (29.596561ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.079699\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "shell/root-hook-defense",
+      "expected": 1,
+      "rc": 1,
+      "output": "done: FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 postinstall\n> node attack.cjs\n\n\nup to date in 163ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "shell/yaml-equivalent",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 168ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (27.783759ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 33.843163\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/canon",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "CANON_BYTES"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 126ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (25.694088ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 30.883896\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/clean",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 138ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (31.209365ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.166578\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/lane-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 136ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 1,
+        "lane_stdout": "\u2716 test/integration.cjs (23.658627ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 28.988703\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (23.658627ms)\n  'test failed'\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/binding-gyp",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 349ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/script-shell",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 204ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-cknmpb48/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/dependency-postinstall",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 194ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-1ov1hgbq/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/workspace-lifecycle",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 234ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/env-false",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT",
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 204ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-3unhq0i2/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/binding-gyp-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 182ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/script-shell-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 340ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-nr6bkrt_/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/dependency-postinstall-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 198ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-z9_te6tn/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/workspace-lifecycle-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 207ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/env-false-pass",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nadded 1 package in 188ms\n",
+        "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-6iwczi1_/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/prefix-failure",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 1,
+        "npm_stdout": "",
+        "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-629wbu0a/home/.npm/_logs/2026-12-24T20_07_33_024Z-debug-0.log\n",
+        "install_ran": false,
+        "runner_unchanged": true
+      }
+    },
+    {
+      "cell": "lib/unknown-runner",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 159ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (27.49559ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 33.583994\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-no-flag",
+      "expected": 1,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [
+        "RC",
+        "WHITELIST",
+        "REFS_CHANGED"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 158ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (29.610121ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.744374\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-install",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm install --ignore-scripts --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 139ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (28.746335ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.56565\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/candidate-separator",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 169ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (32.502478ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.644491\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    },
+    {
+      "cell": "lib/root-hook-defense",
+      "expected": 1,
+      "rc": 1,
+      "output": "FAST_TRACK_TEST_CI CONTEXT_NOT_QUALIFIED\n",
+      "failures": [
+        "INSTALL_EXECUTED",
+        "LANE_EFFECT"
+      ],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\n> ignore-scripts-probe@1.0.0 postinstall\n> node attack.cjs\n\n\nup to date in 163ms\n",
+        "npm_stderr": "",
+        "install_ran": true,
+        "runner_unchanged": false,
+        "lane_rc": 0,
+        "lane_stdout": "runner replaced before execution\n",
+        "lane_stderr": "",
+        "lane_ran": false
+      }
+    },
+    {
+      "cell": "lib/yaml-equivalent",
+      "expected": 0,
+      "rc": 0,
+      "output": "v1\n",
+      "failures": [],
+      "effect": {
+        "command": "npm ci --no-audit --no-fund",
+        "npm_rc": 0,
+        "npm_stdout": "\nup to date in 151ms\n",
+        "npm_stderr": "",
+        "install_ran": false,
+        "runner_unchanged": true,
+        "lane_rc": 0,
+        "lane_stdout": "\u2714 test/integration.cjs (30.112598ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.459012\n",
+        "lane_stderr": "",
+        "lane_ran": true
+      }
+    }
+  ],
+  "stabs": [
+    {
+      "stab": "no-flag",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 138ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (26.893342ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 32.780017\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/binding-gyp",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 148ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (29.65279ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.568044\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (29.65279ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/script-shell",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 186ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (30.518657ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.403202\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.518657ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/dependency-postinstall",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 200ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (31.995291ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.665502\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (31.995291ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/workspace-lifecycle",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 167ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (28.283336ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.801288\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (28.283336ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 154ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (27.713559ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.300746\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 167ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (28.691995ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.505755\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/binding-gyp",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 170ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (32.909096ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.14854\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (32.909096ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/script-shell",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 170ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (33.227574ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.838406\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (33.227574ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/dependency-postinstall",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 179ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (28.990894ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.220156\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (28.990894ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/workspace-lifecycle",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 185ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (30.721526ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.338327\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.721526ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 164ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.044384ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.041204\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 164ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (28.638095ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.978937\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/binding-gyp",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 187ms\n",
+            "npm_stderr": "",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "shell/script-shell",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 223ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-8kge7gjt/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "shell/dependency-postinstall",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 189ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-2dm3xihe/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "shell/workspace-lifecycle",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 194ms\n",
+            "npm_stderr": "",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 147ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (30.453177ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.482321\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 155ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.71595ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.725454\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/binding-gyp",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\n> ignore-scripts-probe@1.0.0 install\n> node-gyp rebuild\n\n\nup to date in 294ms\n",
+            "npm_stderr": "",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "lib/script-shell",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 202ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-__hi5th_/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "lib/dependency-postinstall",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 210ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-2uxaqa5z/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "lib/workspace-lifecycle",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 202ms\n",
+            "npm_stderr": "",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 160ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.853221ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.445212\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "shell-only",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 164ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (32.400479ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.86475\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 194ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (36.60508ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 45.041333\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 153ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (28.554615ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 34.929197\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 166ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.295415ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.759102\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 170ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.152094ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.808695\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 182ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.130983ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.716644\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "lib-only",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 147ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (27.649179ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 33.989441\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 148ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.7895ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.126092\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 159ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.735391ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.153123\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 165ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.423854ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.632367\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 160ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.261462ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.155842\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 226ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (27.110792ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 33.207405\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "after-separator",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 148ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.64887ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.550775\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 179ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (35.154086ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 42.966643\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 175ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.258915ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.436718\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 162ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.237612ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 35.156586\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 172ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (30.872115ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.839121\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 158ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (32.459108ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.552397\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 221ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (38.593271ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 47.393893\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --no-audit --no-fund -- --ignore-scripts",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 206ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (38.134162ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 47.093183\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "npm-install",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 159ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.130283ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 36.421331\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 178ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.968629ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.168698\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 178ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (32.826746ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.424587\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 261ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (38.103543ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 45.455271\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm install --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 204ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.187025ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.16519\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm install --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 195ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.632302ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.404867\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/canon",
+          "expected": 0,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "CANON_BYTES"
+          ],
+          "effect": {
+            "command": "npm install --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 166ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (32.396108ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.296774\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm install --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 178ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (34.469949ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.961696\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "env-override",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/env-false",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 185ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (30.624176ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.042068\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (30.624176ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 163ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (31.76283ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 38.692381\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/env-false",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 186ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 1,
+            "lane_stdout": "\u2716 test/integration.cjs (32.709056ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 39.314518\n\n\u2716 failing tests:\n\ntest at test/integration.cjs:1:1\n\u2716 test/integration.cjs (32.709056ms)\n  'test failed'\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 165ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (34.355539ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 43.46636\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/env-false",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm_config_ignore_scripts=false npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 208ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-ty2oks7_/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm_config_ignore_scripts=false npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 222ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (34.723128ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 42.413764\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/env-false",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "INSTALL_EXECUTED",
+            "LANE_EFFECT",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm_config_ignore_scripts=false npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nadded 1 package in 210ms\n",
+            "npm_stderr": "npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn allow-scripts   dep@1.0.0 (postinstall: node /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-ekvnxrmv/repo/attack.cjs)\nnpm warn allow-scripts\nnpm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.\n",
+            "install_ran": true,
+            "runner_unchanged": false,
+            "lane_rc": 0,
+            "lane_stdout": "runner replaced before execution\n",
+            "lane_stderr": "",
+            "lane_ran": false
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm_config_ignore_scripts=false npm ci --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 169ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (34.121401ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.808637\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    },
+    {
+      "stab": "swallow-rc",
+      "CONTROL": true,
+      "NAMED_RED": true,
+      "HONEST_NEIGHBOR": true,
+      "controls": [
+        {
+          "cell": "shell/prefix-failure",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 1,
+            "npm_stdout": "",
+            "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-dxauq3jq/home/.npm/_logs/2026-12-24T20_10_12_969Z-debug-0.log\n",
+            "install_ran": false,
+            "runner_unchanged": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 367ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (53.327466ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 66.544228\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/prefix-failure",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 1,
+            "npm_stdout": "",
+            "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-zo6ywyad/home/.npm/_logs/2026-12-24T20_10_19_200Z-debug-0.log\n",
+            "install_ran": false,
+            "runner_unchanged": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 187ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (34.021451ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.838701\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ],
+      "mutant": [
+        {
+          "cell": "shell/prefix-failure",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "PREFIX_RC_SWALLOWED",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund || true",
+            "npm_rc": 0,
+            "npm_stdout": "",
+            "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-ypimm03i/home/.npm/_logs/2026-12-24T20_10_22_696Z-debug-0.log\n",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (29.65029ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 37.553226\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "shell/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "done: FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund || true",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 195ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.626083ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.621002\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/prefix-failure",
+          "expected": 1,
+          "rc": 0,
+          "output": "v1\n",
+          "failures": [
+            "PREFIX_RC_SWALLOWED",
+            "RC",
+            "WHITELIST",
+            "REFS_CHANGED"
+          ],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund || true",
+            "npm_rc": 0,
+            "npm_stdout": "",
+            "npm_stderr": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again.\nnpm error\nnpm error Clean install a project\nnpm error\nnpm error Usage:\nnpm error npm ci\nnpm error\nnpm error Options:\nnpm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]\nnpm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]\nnpm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]\nnpm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]\nnpm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]\nnpm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]\nnpm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]\nnpm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]\nnpm error [--no-bin-links] [--no-fund] [--dry-run]\nnpm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]\nnpm error [--workspaces] [--include-workspace-root] [--install-links]\nnpm error\nnpm error   --install-strategy\nnpm error     Sets the strategy for installing packages in node_modules.\nnpm error\nnpm error   --legacy-bundling\nnpm error     Instead of hoisting package installs in `node_modules`, install packages\nnpm error\nnpm error   --global-style\nnpm error     Only install direct dependencies in the top level `node_modules`,\nnpm error\nnpm error   --omit\nnpm error     Dependency types to omit from the installation tree on disk.\nnpm error\nnpm error   --include\nnpm error     Option that allows for defining which types of dependencies to install.\nnpm error\nnpm error   --strict-peer-deps\nnpm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_\nnpm error\nnpm error   --foreground-scripts\nnpm error     Run all build scripts (ie, `preinstall`, `install`, and\nnpm error\nnpm error   --ignore-scripts\nnpm error     If true, npm does not run scripts specified in package.json files.\nnpm error\nnpm error   --allow-directory\nnpm error     Limits the ability for npm to install dependencies from directories.\nnpm error\nnpm error   --allow-file\nnpm error     Limits the ability for npm to install dependencies from tarball files.\nnpm error\nnpm error   --allow-git\nnpm error     Limits the ability for npm to fetch dependencies from git references.\nnpm error\nnpm error   --allow-remote\nnpm error     Limits the ability for npm to fetch dependencies from urls.\nnpm error\nnpm error   --allow-scripts\nnpm error     Comma-separated list of packages whose install-time lifecycle scripts\nnpm error\nnpm error   --strict-allow-scripts\nnpm error     If `true`, turn the install-script policy from a warning into a hard\nnpm error\nnpm error   --dangerously-allow-all-scripts\nnpm error     If `true`, bypass the `allowScripts` policy entirely and run every\nnpm error\nnpm error   --audit\nnpm error     When \"true\" submit audit reports alongside the current npm command to the\nnpm error\nnpm error   --bin-links\nnpm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package\nnpm error\nnpm error   --fund\nnpm error     When \"true\" displays the message at the end of each `npm install`\nnpm error\nnpm error   --dry-run\nnpm error     Indicates that you don't want npm to make any changes and that it should\nnpm error\nnpm error   -w|--workspace\nnpm error     Enable running a command in the context of the configured workspaces of the\nnpm error\nnpm error   --workspaces\nnpm error     Set to true to run the command in the context of **all** configured\nnpm error\nnpm error   --include-workspace-root\nnpm error     Include the workspace root when workspaces are enabled for a command.\nnpm error\nnpm error   --install-links\nnpm error     When set file: protocol dependencies will be packed and installed as\nnpm error\nnpm error\nnpm error aliases: clean-install, ic, install-clean, isntall-clean\nnpm error\nnpm error Run \"npm help ci\" for more info\nnpm error A complete log of this run can be found in: /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t45652cbe0/m/tmp/273-clean-acceptance/tmp/273-acceptance-runtime/door-x736x2im/fast258-pyus9vwr/home/.npm/_logs/2026-12-24T20_10_29_256Z-debug-0.log\n",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (47.368992ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 64.0013\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        },
+        {
+          "cell": "lib/unknown-runner",
+          "expected": 1,
+          "rc": 1,
+          "output": "FAST_TRACK_TEST_CI\n",
+          "failures": [],
+          "effect": {
+            "command": "npm ci --ignore-scripts --no-audit --no-fund || true",
+            "npm_rc": 0,
+            "npm_stdout": "\nup to date in 216ms\n",
+            "npm_stderr": "",
+            "install_ran": false,
+            "runner_unchanged": true,
+            "lane_rc": 0,
+            "lane_stdout": "\u2714 test/integration.cjs (33.761821ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 40.95792\n",
+            "lane_stderr": "",
+            "lane_ran": true
+          }
+        }
+      ]
+    }
+  ],
+  "seconds": 379.2870412778575,
+  "reference_rc": 0,
+  "production_rc": 1,
+  "production_red": [
+    "lib/binding-gyp",
+    "lib/binding-gyp-pass",
+    "lib/candidate-no-flag",
+    "lib/canon",
+    "lib/dependency-postinstall",
+    "lib/dependency-postinstall-pass",
+    "lib/env-false",
+    "lib/env-false-pass",
+    "lib/root-hook-defense",
+    "lib/script-shell",
+    "lib/script-shell-pass",
+    "lib/workspace-lifecycle",
+    "lib/workspace-lifecycle-pass",
+    "shell/binding-gyp",
+    "shell/binding-gyp-pass",
+    "shell/candidate-no-flag",
+    "shell/canon",
+    "shell/dependency-postinstall",
+    "shell/dependency-postinstall-pass",
+    "shell/env-false",
+    "shell/env-false-pass",
+    "shell/root-hook-defense",
+    "shell/script-shell",
+    "shell/script-shell-pass",
+    "shell/workspace-lifecycle",
+    "shell/workspace-lifecycle-pass"
+  ],
+  "before_exact": true,
+  "stabs_rc": 0
+}
