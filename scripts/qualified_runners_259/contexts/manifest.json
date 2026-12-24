@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "contexts": [
+    {
+      "canonicalRemote": "https://github.com/a3ka/Complior-back.git",
+      "profile": "harness.project.json",
+      "workflow": ".github/workflows/ci.yml",
+      "job": "postgres",
+      "lane": "postgres",
+      "source": "complior-back-ci.yml",
+      "runner": {
+        "path": "tests/tools/run_backend_ci.py",
+        "source": "complior-back-184a9a.py",
+        "dependencies": []
+      },
+      "provenance": "Complior-back@184a9a413e15cf7305ae7eb88d0716de184972f0:.github/workflows/ci.yml — committed workflow продукта (побайтно), канон реального CI-контекста 259/3 (И11–И12); структура workflow/job/шагов префикса, закреплённый checkout-action и canonical продукт берутся из этого файла на коммите I установки; runner — тот же побайтный эталон 259/2 (complior-back-184a9a.py), его зависимости, lane, check-run, CI-шаг, scope и reviewer каноном НЕ заменяются; пути source разрешаются от корня scripts/qualified_runners_259/"
+    }
+  ]
+}
