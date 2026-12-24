@@ -91,7 +91,8 @@ def world(case, variant):
         git(root, 'switch', '-qc', branch)
         protected = case in ('protected-head', 'poison-author-base', 'poison-card-base',
                              'poison-worker-origin', 'unmerged-protected', 'scope-protected',
-                             'judge-admit-on-merge-not-head')
+                             'judge-admit-on-merge-not-head', 'judge-ff-later-merge-protected',
+                             'judge-ff-later-merge-y-from-b')
         if case == 'safe-symlink':
             (root / 'app/link').symlink_to('ui.js')
         elif case == 'safe-gitlink':
@@ -132,6 +133,18 @@ def world(case, variant):
         elif case == 'ff':
             git(root, 'merge', '--ff-only', h)
             tip = h
+        elif case in ('judge-ff-later-merge-protected', 'judge-ff-later-merge-safe',
+                      'judge-ff-later-merge-y-from-b'):
+            # H is already on main; the subsequent PR must not certify its admission.
+            git(root, 'merge', '--ff-only', h)
+            fork = b if case == 'judge-ff-later-merge-y-from-b' else h
+            other = 'wip/999/' + variant
+            git(root, 'switch', '-qc', other, fork)
+            put(root, 'app/other.js', 'later PR ' + variant + '\n')
+            commit(root, 'later PR ' + variant)
+            git(root, 'switch', '-q', 'main')
+            m = merge(root, other, 'merge later PR')
+            tip = m
         elif case == 'octopus':
             git(root, 'switch', '-qc', 'extra', b)
             put(root, 'app/extra.js', 'extra\n')
