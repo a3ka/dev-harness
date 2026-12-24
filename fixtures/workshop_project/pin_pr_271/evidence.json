@@ -1,0 +1,185 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+        "--repo",
+        "."
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 1,
+      "rc": 1,
+      "stdout": "RED bytes-identical [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED revision-only [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED manifest-status [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED manifest-extra [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED nested-version [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED payload-version [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED payload-byte [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED payload-deleted [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED payload-added [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED json-equivalent [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED array-order [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED json-type-preserved [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED file-mode [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED invalid-manifest [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED duplicate-field [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED compare-short-sha [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED compare-symbolic-sha [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED package-parent [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED package-absent [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-no-files [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-equivalent-lock [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-source-not-head [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-dirty-tracked [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-dirty-untracked [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-existing-branch [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-symbolic-sha [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-short-sha [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-invalid-work-item [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-unapproved [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-digest-mismatch [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-ordinal-mismatch [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-foreign-lock [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-parent-file [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-lock-symlink [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-rollback [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nRED prepare-missing-file [\"MISSING_PRODUCTION\"] {\"subject\": \"scripts/prepare_pin_pr_271.sh\"}\nCELLS 37 FAILURES 37\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+        "--model"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "GREEN bytes-identical [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": true, \\\"changedFiles\\\": [], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nGREEN revision-only [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nGREEN manifest-status [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN manifest-extra [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN nested-version [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/nested/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN payload-version [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN payload-byte [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN payload-deleted [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN payload-added [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/added.txt\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN json-equivalent [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nGREEN array-order [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN json-type-preserved [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN file-mode [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nGREEN invalid-manifest [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_INPUT\\n\"}\nGREEN duplicate-field [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_INPUT\\n\"}\nGREEN compare-short-sha [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_SHA\\n\"}\nGREEN compare-symbolic-sha [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_SHA\\n\"}\nGREEN package-parent [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_PATH\\n\"}\nGREEN package-absent [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_PACKAGE\\n\"}\nGREEN prepare [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"e9000d9c9c17cd9d0a355adfb3ff50991fe63acb\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"d2431d77fd09c4f07be95ff378b7c341165c863f\\\"}\\n\", \"stderr\": \"\"}\nGREEN prepare-no-files [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"1fb6117bc523d13c71fd602ea57c6d080d43415a\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"d2431d77fd09c4f07be95ff378b7c341165c863f\\\"}\\n\", \"stderr\": \"\"}\nGREEN prepare-equivalent-lock [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"999c956154a5b9c7359dab1d99d9e23d8a41e7e2\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"9204c0c26f4b1a80b5a56084cbab47092c45dea0\\\"}\\n\", \"stderr\": \"\"}\nGREEN prepare-source-not-head [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"c456586b6f858c3f85a29294330c4e9f02d87687\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"9204c0c26f4b1a80b5a56084cbab47092c45dea0\\\"}\\n\", \"stderr\": \"\"}\nGREEN prepare-dirty-tracked [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_DIRTY\\n\"}\nGREEN prepare-dirty-untracked [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_DIRTY\\n\"}\nGREEN prepare-existing-branch [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_BRANCH_EXISTS\\n\"}\nGREEN prepare-symbolic-sha [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_SHA\\n\"}\nGREEN prepare-short-sha [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_SHA\\n\"}\nGREEN prepare-invalid-work-item [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_WORK_ITEM\\n\"}\nGREEN prepare-unapproved [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_APPROVAL\\n\"}\nGREEN prepare-digest-mismatch [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_APPROVAL\\n\"}\nGREEN prepare-ordinal-mismatch [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_APPROVAL\\n\"}\nGREEN prepare-foreign-lock [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_LOCK\\n\"}\nGREEN prepare-parent-file [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_PATH\\n\"}\nGREEN prepare-lock-symlink [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_PATH\\n\"}\nGREEN prepare-rollback [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_FORWARD\\n\"}\nGREEN prepare-missing-file [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_INPUT\\n\"}\nCELLS 37 FAILURES 0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+        "--stabs"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "CONTROL semantic-admits revision-only 0 NAMED_RED rc True HONEST_NEIGHBOR bytes-identical True {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCONTROL number-excluded revision-only 0 NAMED_RED result True HONEST_NEIGHBOR bytes-identical True {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": true, \\\"changedFiles\\\": [], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCONTROL publish prepare 0 NAMED_RED remote-refs True HONEST_NEIGHBOR prepare-no-files True {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"83a431a23a260e041a51600012941fef0e75671f\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"0e59e6dac32bf1d1a21ec02c7ae86440e016e3df\\\"}\\n\", \"stderr\": \"\"}\nCONTROL merge prepare 0 NAMED_RED forbidden-command True HONEST_NEIGHBOR prepare-no-files True {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"433cae5e9ebb40ab533334887c2d8ba13a273844\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"8f5bd78329c7fafcd699b27acb987cf9dd6b30d2\\\"}\\n\", \"stderr\": \"\"}\nCONTROL arbitrary-field manifest-status 0 NAMED_RED result True HONEST_NEIGHBOR json-equivalent True {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCONTROL sign prepare 0 NAMED_RED product-files True HONEST_NEIGHBOR prepare-equivalent-lock True {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"81a7a12e6cb6c3dceda2017cc4fd186bf0b5681e\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"dba3814a8c8a7f27fe988e9e9697db2a27430ad1\\\"}\\n\", \"stderr\": \"\"}\nSTABS 6 ZHIVYH 0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+        "--catalog"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "{\n  \"cells\": {\n    \"bytes-identical\": [\n      \"compare\",\n      null,\n      0,\n      true,\n      true\n    ],\n    \"revision-only\": [\n      \"compare\",\n      \"revision\",\n      1,\n      false,\n      true\n    ],\n    \"manifest-status\": [\n      \"compare\",\n      \"status\",\n      1,\n      false,\n      false\n    ],\n    \"manifest-extra\": [\n      \"compare\",\n      \"extra\",\n      1,\n      false,\n      false\n    ],\n    \"nested-version\": [\n      \"compare\",\n      \"nested\",\n      1,\n      false,\n      false\n    ],\n    \"payload-version\": [\n      \"compare\",\n      \"payload-version\",\n      1,\n      false,\n      false\n    ],\n    \"payload-byte\": [\n      \"compare\",\n      \"payload\",\n      1,\n      false,\n      false\n    ],\n    \"payload-deleted\": [\n      \"compare\",\n      \"delete\",\n      1,\n      false,\n      false\n    ],\n    \"payload-added\": [\n      \"compare\",\n      \"add\",\n      1,\n      false,\n      false\n    ],\n    \"json-equivalent\": [\n      \"compare\",\n      \"equivalent\",\n      1,\n      false,\n      true\n    ],\n    \"array-order\": [\n      \"compare\",\n      \"array\",\n      1,\n      false,\n      false\n    ],\n    \"json-type-preserved\": [\n      \"compare\",\n      \"type\",\n      1,\n      false,\n      false\n    ],\n    \"file-mode\": [\n      \"compare\",\n      \"mode\",\n      1,\n      false,\n      false\n    ],\n    \"invalid-manifest\": [\n      \"compare\",\n      \"invalid\",\n      1,\n      null,\n      null\n    ],\n    \"duplicate-field\": [\n      \"compare\",\n      \"duplicate\",\n      1,\n      null,\n      null\n    ],\n    \"compare-short-sha\": [\n      \"compare\",\n      \"short\",\n      1,\n      null,\n      null\n    ],\n    \"compare-symbolic-sha\": [\n      \"compare\",\n      \"symbolic\",\n      1,\n      null,\n      null\n    ],\n    \"package-parent\": [\n      \"compare\",\n      \"parent\",\n      1,\n      null,\n      null\n    ],\n    \"package-absent\": [\n      \"compare\",\n      \"absent\",\n      1,\n      null,\n      null\n    ],\n    \"prepare\": [\n      \"prepare\",\n      null,\n      0,\n      null,\n      null\n    ],\n    \"prepare-no-files\": [\n      \"prepare\",\n      \"no-files\",\n      0,\n      null,\n      null\n    ],\n    \"prepare-equivalent-lock\": [\n      \"prepare\",\n      \"equivalent\",\n      0,\n      null,\n      null\n    ],\n    \"prepare-source-not-head\": [\n      \"prepare\",\n      \"source-decoy\",\n      0,\n      null,\n      null\n    ],\n    \"prepare-dirty-tracked\": [\n      \"prepare\",\n      \"dirty\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-dirty-untracked\": [\n      \"prepare\",\n      \"untracked\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-existing-branch\": [\n      \"prepare\",\n      \"branch\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-symbolic-sha\": [\n      \"prepare\",\n      \"symbolic\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-short-sha\": [\n      \"prepare\",\n      \"short\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-invalid-work-item\": [\n      \"prepare\",\n      \"work-item\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-unapproved\": [\n      \"prepare\",\n      \"approval\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-digest-mismatch\": [\n      \"prepare\",\n      \"digest\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-ordinal-mismatch\": [\n      \"prepare\",\n      \"ordinal\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-foreign-lock\": [\n      \"prepare\",\n      \"foreign\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-parent-file\": [\n      \"prepare\",\n      \"parent\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-lock-symlink\": [\n      \"prepare\",\n      \"symlink\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-rollback\": [\n      \"prepare\",\n      \"rollback\",\n      1,\n      null,\n      null\n    ],\n    \"prepare-missing-file\": [\n      \"prepare\",\n      \"missing\",\n      1,\n      null,\n      null\n    ]\n  },\n  \"stabs\": {\n    \"semantic-admits\": [\n      \"revision-only\",\n      \"rc\",\n      \"bytes-identical\"\n    ],\n    \"number-excluded\": [\n      \"revision-only\",\n      \"result\",\n      \"bytes-identical\"\n    ],\n    \"publish\": [\n      \"prepare\",\n      \"remote-refs\",\n      \"prepare-no-files\"\n    ],\n    \"merge\": [\n      \"prepare\",\n      \"forbidden-command\",\n      \"prepare-no-files\"\n    ],\n    \"arbitrary-field\": [\n      \"manifest-status\",\n      \"result\",\n      \"json-equivalent\"\n    ],\n    \"sign\": [\n      \"prepare\",\n      \"product-files\",\n      \"prepare-equivalent-lock\"\n    ]\n  }\n}\nCELLS 37 STABS 6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/red_pin_pr_271.sh",
+        "--sintaksis"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "SYNTAX_VALIDATED\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/parsing_hygiene.sh",
+        "--model"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "GREEN prepare-parent-file [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_PATH\\n\"}\nCELLS 1 FAILURES 0\nGREEN prepare [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"6f0aa2e57770a66dd7b81d14209a922292d4351e\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"d8e12b5e2a8804664e74e5c28681cc0ae6ab1f58\\\"}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\nБАТАРЕЯ pin_pr_271: класс delimiter-collision      — закрыт (rc 0)\nGREEN prepare-source-not-head [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"6f0aa2e57770a66dd7b81d14209a922292d4351e\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"d8e12b5e2a8804664e74e5c28681cc0ae6ab1f58\\\"}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\nБАТАРЕЯ pin_pr_271: класс regex-injection          — закрыт (rc 0)\nGREEN duplicate-field [] {\"rc\": 1, \"stdout\": \"\", \"stderr\": \"PIN_INPUT\\n\"}\nCELLS 1 FAILURES 0\nGREEN json-type-preserved [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": false}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\nБАТАРЕЯ pin_pr_271: класс silent-drop              — закрыт (rc 0)\nGREEN prepare-equivalent-lock [] {\"rc\": 0, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"base\\\": \\\"8bccb36544a044ed3f8a74c22e1f9d2734ad50a7\\\", \\\"branch\\\": \\\"pin/snapshot-34\\\", \\\"changedFiles\\\": [\\\"architecture.lock.json\\\"], \\\"kind\\\": \\\"pin-pr-preparation/1\\\", \\\"packageFiles\\\": [\\\"tooling/fixtures/private-ports/cases.json\\\"], \\\"requiredChecks\\\": [\\\"official-pin-bytes\\\", \\\"check_architecture_pin.sh\\\", \\\"push_product.sh\\\"], \\\"target\\\": \\\"7526a79646a85c85c928d9875b866882b32155be\\\"}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\nGREEN json-equivalent [] {\"rc\": 1, \"stdout\": \"{\\\"admission\\\": \\\"NOT_EVALUATED\\\", \\\"byteEqual\\\": false, \\\"changedFiles\\\": [\\\"tooling/fixtures/private-ports/manifest.json\\\"], \\\"ignoredFields\\\": [\\\"tooling/fixtures/private-ports/manifest.json#/version\\\"], \\\"kind\\\": \\\"pin-package-comparison/1\\\", \\\"semanticEqual\\\": true}\\n\", \"stderr\": \"\"}\nCELLS 1 FAILURES 0\nБАТАРЕЯ pin_pr_271: класс self-application-green   — закрыт (rc 0)\nБАТАРЕЯ pin_pr_271: итог 4/4 классов закрыто\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/check_context.sh"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "FROZEN_SOURCES 158 INTERSECTIONS 380 PINNED_TAGS 466\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "fixtures/workshop_project/pin_pr_271/check_context.sh",
+        "--future-refs"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "FUTURE_REFS_UNCHANGED PINNED_SOURCE_CONTROL_RED\nFROZEN_SOURCES 158 INTERSECTIONS 380 PINNED_TAGS 466\n",
+      "stderr": "fatal: ambiguous argument '0000000000000000000000000000000000000000^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_spec_ready.sh",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_provodka.sh",
+        "--grammar",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_threat_model.sh",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "",
+      "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 3 буллет(ов), НЕ ЗАЩИЩАЕТ 3 буллет(ов))\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_precision_gate.sh",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_predposylki.sh",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "PREDPOSYLKI_OK secrets=0 variables=0 environments=0 settings=2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_sdacha.sh",
+        ".",
+        "contracts/271-pin-pr-podgotovka.md",
+        "--run"
+      ],
+      "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tf04de011c/m",
+      "expected_rc": 0,
+      "rc": 0,
+      "stdout": "СДАЧА: лист зелёный (двери=13 карта=17/17 дельта=0)\n",
+      "stderr": ""
+    }
+  ],
+  "independent_census": {
+    "cells": 37,
+    "stabs": 6,
+    "matches": true
+  }
+}
