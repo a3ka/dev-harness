@@ -1607,8 +1607,14 @@ EOF
       _ft_base="$(git -C "$REPO" rev-parse --verify --end-of-options 'origin/main^{commit}' 2>/dev/null || true)"
     fi
     if [ -n "$_ft_repo" ] && [ -n "$_ft_head" ]; then
+      # 268: класс события и кандидат OBJECT идут в допуск вместе с репозиторием
+      # двери: только для судьи (--klass sudja) библиотека восстанавливает базу
+      # B из истории ДОВЕРЕННОГО --main-repo (T=refs/remotes/origin/main, M —
+      # единственный merge на first-parent линии T, B=M^1); рабочий и обычные
+      # двери сохраняют прежнюю семантику (--base и origin клона не влияют).
       _ft_out="$(python3 -B "$(dirname "${BASH_SOURCE[0]}")/lib_fast_track.py" subject-admit \
-                   --repo "$_ft_repo" --base "$_ft_base" --head "$_ft_head" --number "$sv" 2>&1)" || _ft_rc=$?
+                   --repo "$_ft_repo" --base "$_ft_base" --head "$_ft_head" --number "$sv" \
+                   --klass "$klass" --main-repo "$REPO" --object "$obj" 2>&1)" || _ft_rc=$?
       if [ "$_ft_rc" -ne 0 ]; then
         mutexi_snyat_vse
         otp FAST_TRACK_CARD "предмет $sv: карточка быстрого маршрута не проходит допуск — контракт не заморожен: $sv"
