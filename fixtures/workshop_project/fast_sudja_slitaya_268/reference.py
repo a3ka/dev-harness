@@ -82,6 +82,8 @@ def subject(w, mutation=''):
     m, b = candidates[0]
     if not ancestor(root, b, h):
         refuse('base')
+    if mutation != 'accept-preexisting-head' and ancestor(root, h, b):
+        refuse('no-merge')
     if mutation == 'author-base' and case == 'poison-author-base':
         b = git(repo, 'rev-parse', 'author-base')
     result = old.admit(root, CARD, b, m if mutation == 'admit-on-merge' else h)

@@ -6,7 +6,7 @@
 
 - Model · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --stabs · 0 · 0
-- Repo-before-exact · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --repo . --before-implementation · 0 · 0
+- Repo-after · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/fast_sudja_slitaya_268/red_fast_sudja_slitaya_268.sh --sintaksis · 0 · 0
 - Context · bash fixtures/workshop_project/fast_sudja_slitaya_268/check_context.sh · 0 · 0
@@ -38,7 +38,7 @@
 
 ## Воспроизведение
 
-python3 -B fixtures/workshop_project/fast_sudja_slitaya_268/verify.py battery; затем forms; затем final. Команды последовательны, nice -n 10, TMPDIR внутри копии, raw rc в evidence.json. После реализации implementer заменяет эту строку двери на `--repo . · 0 · 0`; battery запускается с --after-implementation. Future-refs проверяет тот же pinned census до/после собственной более поздней версии и чужого frozen-тега в отдельном локальном клоне; world future-tags — поведенческий сосед.
+python3 -B fixtures/workshop_project/fast_sudja_slitaya_268/verify.py battery --after-implementation; затем forms; затем final. Команды последовательны, nice -n 10, TMPDIR внутри копии, raw rc в evidence.json. Исторический before-кандидат проверяется через battery без --after-implementation; эта дверь не заменяет done-проверку текущего production. Future-refs проверяет тот же pinned census до/после собственной более поздней версии и чужого frozen-тега в отдельном локальном клоне; world future-tags — поведенческий сосед.
 
 ## Рефлексия процесса для main-журнала
 
@@ -103,3 +103,23 @@ check_context.sh повторно вычисляет census существующ
 Формальные spec/grammar/threat/precision/predposylki/ceilings/context — каждый сырой rc0. Повторный pinned census: `FROZEN_SOURCES 157 INTERSECTIONS 393 PINNED_TAGS 461`; records, intersections.txt и generated census совпали, поэтому context.json/intersections.txt/check_context.sh намеренно без изменений. Первичный sdacha --run — rc1: буквальные разделители «·» внутри строки К-05 нарушали грамматику пяти полей; пример команды перенесён в абзац воспроизведения. Полные каналы всех запусков сохранены в evidence.json, stage=`v2-before-repair-Architect268d`.
 
 После исправления грамматики — новый чистый клон без production; `SDACHA_BUDZHET_SEK=2400 SDACHA_TIMEOUT_SEK=900 nice -n 10 bash scripts/check_sdacha.sh . contracts/268-fast-sudja-slitaya-golova.md --run` — сырой rc0, stdout `СДАЧА: лист зелёный (двери=11 карта=17/17 дельта=0)`, stderr пуст. Дверь повторно исполнила честный контроль, стабы, полный before-exact, точные исторические мутации и форму; production остаётся только в отдельном after-клоне и disposable mutation-witness.
+
+## Адресная дельта Rev268a Б-1 (Architect268e)
+
+Существующий `merged_pair` принимал последующий PR Y от уже ff-слитой H: его первый родитель B=H превращал проверку B..H в пустую область. Новые миры `judge-ff-later-merge-protected` и `judge-ff-later-merge-safe` публикуют именно такой настоящий DAG. Literal для обоих — subject-admit rc2, пустой stdout и `NOT_DETERMINED: refs.base:judge-no-merge\n`; topology не зависит от защищённости H. Парные `lock-ff-later-merge-*` вызывают настоящий --sudit и требуют rc1 FAST_TRACK_CARD, точные каналы, неизменный ledger и отсутствие START.
+
+Честные соседи: `judge-ff-later-merge-honest` сливает саму безопасную H настоящим --no-ff при H≰M^1 и сохраняет FAST; `judge-ff-later-merge-y-from-b` ответвляет Y от B, не H, после ff защищённой H и сохраняет judge-no-merge. Все новые миры исполняются с alpha/beta (другие SHA и имена ветвей). Оракул требует H≰M^1 после выбора единственного M; прежние проверки областей не меняются. Текст frozen-контракта не правится: усиление отказа реализует обещание И2 «ff → именованный отказ».
+
+`LINKS['accept-preexisting-head']` предъявляет дефект на защищённом ff-входе, а не на честном no-ff соседе. Точная production-мутация удаляет только двухстрочный отказ H≤M^1; `--mutations` требует полного множества новых direct/lock красных клеток, отсутствия дополнительных красных, сохранения обоих честных соседей. Исторический witness obj2 остаётся pinned; в disposable witness сначала вставляется только адресная guard-правка Б-1, чтобы прежние мутации продолжали красить ровно собственные клетки. Никакой коррекции production кандидата в --repo не выполняется.
+
+Исторический --before-implementation по-прежнему проверяет полный BEFORE_RED до появления production 268, не красное множество OBJECT4. Формула BEFORE_RED не меняется: новые прямые случаи включаются автоматически, новые lock-отказы до реализации уже были честными. verify.py независимо считает новые literal CASES без особых исключений. context.json/intersections.txt сохраняют исторические пины: неизменившиеся frozen-источники не заменяются живым census.
+
+Рефлексия для main-журнала без номера А: конечный каталог ff с T=H не различал ff с последующим обычным merge от H; production и модель имели одинаковый пробел. Цена — блок Б-1 reviewer; источник — Rev268a К-02 и реальный START новой lock-клетки на OBJECT4; класс конструкции — пропущенное продолжение допустимого DAG. Закрытие — независимые literal исходы двух швов, защищённый/безопасный варианты и два честных соседа; общий журнал в wip не изменяется.
+
+Измерено на OBJECT4 до исправления: полный --repo в чистом клоне дал сырой rc1, `CELLS 92 FAILURES 8`. Красные — ровно protected/safe direct и lock в alpha/beta: direct ошибочно отвечает FAST, lock ошибочно отвечает PUSCHEM и пишет START. Исходные 80 клеток и четыре новых честных соседа зелёные. Первый вызов verify.py помечен production-after с expected_rc=0 и закономерно вернул rc1/MATCH False: это сохранённое предъявление Б-1, не неудачная проверка исправленного кандидата.
+
+На OBJECT4 с временной двухстрочной reference-коррекцией только в tmp/clean: полный --repo — сырой rc0, `CELLS 92 FAILURES 0`, независимый census MATCH True. Model — rc0, 92/0, MATCH True; catalog — rc0 `CELLS 92 STABS 13`; syntax — rc0; полный stabs исполнен один раз — rc0 `ZHIVYH 0 LIVE []`. Mutations — rc0 `MUTATIONS 3 FAILURES 0`: старые дефекты имеют по одной собственной красной клетке, accept-preexisting-head — ровно восемь новых direct/lock клеток. Каждый честный сосед зелёный. Context — rc0 `FROZEN_SOURCES 157 INTERSECTIONS 393 PINNED_TAGS 461`; пины и пересечения намеренно без изменений.
+
+Двухстрочная correction удалена из tmp/clean после предъявления. Production основной копии остаётся OBJECT4 без исправления; доставка содержит только fixtures. Implementer: в scripts/lib_fast_track.py, merged_pair, после существующей проверки B≤H и перед return добавить `if is_ancestor(trusted, head, base): judge_refuse('no-merge')` двумя строками. Совет С-1 reviewer о двукратном чтении T (:2547/:1543 OBJECT4) остаётся implementer: production в этой пачке не меняется.
+
+Исторический before-кандидат (OBJECT4 patch снят только в tmp/clean): --before-implementation — сырой rc0, `CELLS 92 FAILURES 64`, `BEFORE_EXACT True UNEXPECTED [] MISSING []`, независимый census MATCH True. BEFORE_RED не редактировался ни в одном месте: прежние 56 красных дополняются восемью новыми direct-клетками, все новые lock-отказы остаются зелёными. Краткая сводка: каталог 80→92 клеток, 12→13 стабов; OBJECT4 до/после адресной коррекции — 8→0 красных; исторический BEFORE_RED — 56→64.
