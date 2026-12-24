@@ -34,14 +34,18 @@ compare ARCH OLD_SHA NEW_SHA PACKAGE
 стандартной грамматики JSON: -0 ≠ 0, 1 ≠ 1.0 ≠ 1e0, 10e-1 ≠ 1e0.
 """
 import argparse
+import atexit
 from dataclasses import dataclass
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 LOCK_PATH = 'architecture.lock.json'
 LOCK_FORMAT = 'complioros-architecture-pin/1'
@@ -58,6 +62,8 @@ SHA_PATTERN = re.compile(r'\A[0-9a-f]{40}\Z')
 WORK_ITEM_PATTERN = re.compile(r'\A[A-Z][A-Z0-9]*-[1-9][0-9]*\Z')
 BRANCH_PATTERN = re.compile(r'\Apin/[A-Za-z0-9][A-Za-z0-9._/-]*\Z')
 JSON_MODES = ('100644', '100755')
+# Верхняя граница ключа-индекса массива в JS: 2**32-2 (не 2**32-1).
+MAX_ARRAY_INDEX = 4294967294
 
 
 class Refusal(Exception):
@@ -79,9 +85,28 @@ class JsonNumber:
     literal: str
 
 
-def git(root, *argv):
-    """Запуск git в корне: argv-массивом — пробелы в корне не разбираются (И6)."""
-    return subprocess.run(['git', '-C', str(root), *argv], capture_output=True)
+_HOOKS_DIR = None
+
+
+def hooks_dir():
+    """Пустой каталог для core.hooksPath: чужие хуки продукта не исполняются (И1, И3)."""
+    global _HOOKS_DIR
+    if _HOOKS_DIR is None:
+        _HOOKS_DIR = tempfile.mkdtemp(prefix='pin271-hooks-')
+        atexit.register(shutil.rmtree, _HOOKS_DIR, True)
+    return _HOOKS_DIR
+
+
+def git(root, *argv, env=None):
+    """Запуск git в корне: argv-массивом — пробелы в корне не разбираются (И6).
+
+    Хуки, fsmonitor и untracked-cache отключены: чужой код продукта не исполняется,
+    а его index не переписывается побочными записями (И1, И3).
+    """
+    options = ['-c', 'core.hooksPath=' + hooks_dir(),
+               '-c', 'core.fsmonitor=false', '-c', 'core.untrackedCache=false']
+    return subprocess.run(['git', *options, '-C', str(root), *argv],
+                          capture_output=True, env=env)
 
 
 def git_text(root, *argv):
@@ -162,9 +187,15 @@ def js_number(value):
 
 
 def js_string(value):
-    """Экранирование строки как в JSON.stringify: короткие escape — как в JS."""
+    """Экранирование строки как в JSON.stringify: короткие escape — как в JS.
+
+    Одиночный сурогат — \\udXXX (well-formed JSON.stringify), сурогатная пара — как есть.
+    """
     out = ['"']
-    for char in value:
+    index = 0
+    length = len(value)
+    while index < length:
+        char = value[index]
         code = ord(char)
         if char == '"':
             out.append('\\"')
@@ -182,10 +213,41 @@ def js_string(value):
             out.append('\\t')
         elif code < 0x20:
             out.append('\\u%04x' % code)
+        elif 0xD800 <= code <= 0xDFFF:
+            paired = (0xD800 <= code <= 0xDBFF and index + 1 < length
+                      and 0xDC00 <= ord(value[index + 1]) <= 0xDFFF)
+            if paired:
+                out.append(char)
+                out.append(value[index + 1])
+                index += 2
+                continue
+            out.append('\\u%04x' % code)
         else:
             out.append(char)
+        index += 1
     out.append('"')
     return ''.join(out)
+
+
+def js_array_index(key):
+    """Ключ-индекс массива в JS: каноническое неотрицательное целое ≤ 2**32-2."""
+    if not key or not key.isascii() or not key.isdigit():
+        return False
+    if len(key) > 1 and key[0] == '0':
+        return False
+    return int(key) <= MAX_ARRAY_INDEX
+
+
+def js_object_keys(keys):
+    """Порядок ключей объекта в JS: индексы — по возрастанию числа, остальные — по UTF-16.
+
+    JSON.stringify перечисляет индексные ключи первыми (числовой порядок), а прочие —
+    в порядке вставки, то есть после сортировки по кодовым единицам UTF-16 (И2).
+    """
+    indices = sorted((key for key in keys if js_array_index(key)), key=int)
+    others = sorted((key for key in keys if not js_array_index(key)),
+                    key=lambda key: key.encode('utf-16-be', 'surrogatepass'))
+    return indices + others
 
 
 def canonical_text(value):
@@ -203,8 +265,7 @@ def canonical_text(value):
     if isinstance(value, list):
         return '[' + ','.join(canonical_text(item) for item in value) + ']'
     if isinstance(value, dict):
-        # Сортировка как в JS: по кодовым единицам UTF-16.
-        keys = sorted(value, key=lambda key: key.encode('utf-16-be'))
+        keys = js_object_keys(value)
         return '{' + ','.join(js_string(key) + ':' + canonical_text(value[key]) for key in keys) + '}'
     raise Infra('канон digest: неподдерживаемый тип значения')
 
@@ -296,6 +357,35 @@ def compare(root, older, newer, package):
     return (0 if not changed else 1), result
 
 
+def head_restore(product):
+    """Аргументы восстановления HEAD продукта: исходная ветка либо отделённый commit."""
+    ref = git(product, 'symbolic-ref', '--quiet', 'HEAD')
+    if ref.returncode == 0:
+        return ['symbolic-ref', 'HEAD', ref.stdout.decode('utf-8', 'replace').strip()]
+    sha = git(product, 'rev-parse', '--verify', 'HEAD')
+    if sha.returncode != 0:
+        raise Infra('git rev-parse HEAD: ' + sha.stderr.decode('utf-8', 'replace').strip())
+    return ['update-ref', '--no-deref', 'HEAD', sha.stdout.decode('ascii', 'replace').strip()]
+
+
+def rollback(product, restore, branch, base):
+    """Откат: HEAD — на исходное состояние, созданная ветка удалена (И1, И3).
+
+    refs/HEAD/index/config возвращаются к исходным; текст отчёта о неудаче отката
+    не маскирует причину отказа.
+    """
+    notes = []
+    back = git(product, *restore)
+    if back.returncode != 0:
+        notes.append('откат HEAD не выполнен')
+    ref = git(product, 'rev-parse', '--verify', '--quiet', 'refs/heads/' + branch)
+    if ref.returncode == 0 and ref.stdout.decode('ascii', 'replace').strip() == base:
+        drop = git(product, 'update-ref', '-d', 'refs/heads/' + branch)
+        if drop.returncode != 0:
+            notes.append('откат ветки не выполнен')
+    return '; ' + '; '.join(notes) if notes else ''
+
+
 def prepare(root, target, product, branch, work_item):
     """Ветка и незакоммиченный diff architecture.lock.json для заданного снимка (И1–И3)."""
     full_sha(root, target)
@@ -309,7 +399,8 @@ def prepare(root, target, product, branch, work_item):
     exists = git(product, 'show-ref', '--verify', '--quiet', 'refs/heads/' + branch)
     if exists.returncode == 0:
         raise Refusal('PIN_BRANCH_EXISTS')
-    status = git(product, 'status', '--porcelain', '--untracked-files=all')
+    status = git(product, 'status', '--porcelain', '--untracked-files=all',
+                 env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))
     if status.returncode != 0:
         raise Infra('git status: ' + status.stderr.decode('utf-8', 'replace').strip())
     if status.stdout:
@@ -352,14 +443,17 @@ def prepare(root, target, product, branch, work_item):
     if 'files' in lock:
         prepared['files'] = hashes
     # Единственная запись: новая ветка от прежнего HEAD и рабочий lock.
+    restore = head_restore(product)
     switch = git(product, 'switch', '-c', branch)
     if switch.returncode != 0:
-        raise Infra('git switch: ' + switch.stderr.decode('utf-8', 'replace').strip())
+        note = rollback(product, restore, branch, base)
+        raise Infra('git switch: ' + switch.stderr.decode('utf-8', 'replace').strip() + note)
     try:
         lock_path.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + '\n',
                              encoding='utf-8')
     except OSError as error:
-        raise Infra('запись architecture.lock.json: ' + str(error)) from error
+        note = rollback(product, restore, branch, base)
+        raise Infra('запись architecture.lock.json: ' + str(error) + note) from error
     result = {'kind': 'pin-pr-preparation/1', 'branch': branch, 'base': base, 'target': target,
               'changedFiles': [LOCK_PATH], 'packageFiles': sorted(files),
               'admission': 'NOT_EVALUATED', 'requiredChecks': list(REQUIRED_CHECKS)}
