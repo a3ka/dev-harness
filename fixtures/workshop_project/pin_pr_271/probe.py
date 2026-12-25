@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -75,6 +76,32 @@ CASES = {
     'prepare-lock-symlink': ('prepare', 'symlink', 1, None, None),
     'prepare-rollback': ('prepare', 'rollback', 1, None, None),
     'prepare-missing-file': ('prepare', 'missing', 1, None, None),
+    'prepare-index-keys': ('prepare', 'index-keys', 0, None, None),
+    'prepare-mixed-keys': ('prepare', 'mixed-keys', 0, None, None),
+    'prepare-index-boundaries': ('prepare', 'index-boundaries', 0, None, None),
+    'prepare-nested-index-keys': ('prepare', 'nested-index-keys', 0, None, None),
+    'prepare-array-index-keys': ('prepare', 'array-index-keys', 0, None, None),
+    'prepare-post-checkout': ('prepare', 'post-checkout', 0, None, None),
+    'prepare-post-checkout-failure': ('prepare', 'post-checkout-failure', 0, None, None),
+    'prepare-hooks-path': ('prepare', 'hooks-path', 0, None, None),
+    'prepare-fsmonitor': ('prepare', 'fsmonitor', 0, None, None),
+    'prepare-reference-transaction': ('prepare', 'reference-transaction', 0, None, None),
+    'prepare-post-index-change': ('prepare', 'post-index-change', 0, None, None),
+    'prepare-write-failure-rollback': ('prepare', 'write-failure', 2, None, None),
+    'prepare-key-4300': ('prepare', 'key-4300', 0, None, None),
+    'prepare-key-4301': ('prepare', 'key-4301', 0, None, None),
+    'prepare-key-5000': ('prepare', 'key-5000', 0, None, None),
+    'prepare-key-11': ('prepare', 'key-11', 0, None, None),
+    'prepare-snapshot-giant-integer': ('prepare', 'snapshot-giant-integer', 0, None, None),
+    'prepare-snapshot-positive-exponent': ('prepare', 'snapshot-positive-exponent', 0, None, None),
+    'prepare-snapshot-negative-exponent': ('prepare', 'snapshot-negative-exponent', 0, None, None),
+    'prepare-filter-clean': ('prepare', 'filter-clean', 0, None, None),
+    'prepare-filter-smudge': ('prepare', 'filter-smudge', 0, None, None),
+    'prepare-filter-process': ('prepare', 'filter-process', 0, None, None),
+    'prepare-filter-required': ('prepare', 'filter-required', 0, None, None),
+    'prepare-filter-failure': ('prepare', 'filter-failure', 0, None, None),
+    'prepare-filter-attributes-file': ('prepare', 'filter-attributes-file', 0, None, None),
+    'prepare-filter-info-attributes': ('prepare', 'filter-info-attributes', 0, None, None),
 }
 # N-39: executable bindings, never contract prose. Named defect plus green neighbor.
 LINKS = {
@@ -87,6 +114,15 @@ LINKS = {
     'merge': ('prepare', 'forbidden-command', 'prepare-no-files'),
     'arbitrary-field': ('manifest-status', 'result', 'json-equivalent'),
     'sign': ('prepare', 'product-files', 'prepare-equivalent-lock'),
+    'utf16-digest': ('prepare-index-keys', 'rc', 'prepare'),
+    'string-index-digest': ('prepare-mixed-keys', 'rc', 'prepare'),
+    'hooks-enabled': ('prepare-post-checkout', 'product-files', 'prepare'),
+    'rollback-absent': ('prepare-write-failure-rollback', 'product-unchanged', 'prepare'),
+    'fsmonitor-enabled': ('prepare-fsmonitor', 'product-files', 'prepare'),
+    'unbounded-index-int': ('prepare-key-5000', 'no-traceback', 'prepare-key-4300'),
+    'all-digit-indices': ('prepare-key-11', 'rc', 'prepare-index-keys'),
+    'truncated-numeric-keys': ('prepare-key-5000', 'rc', 'prepare-index-keys'),
+    'filters-enabled': ('prepare-filter-clean', 'product-files', 'prepare'),
 }
 REASONS = {
     'invalid': 'PIN_INPUT', 'duplicate': 'PIN_INPUT', 'short': 'PIN_SHA',
@@ -118,16 +154,65 @@ NUMBERS = {
                          '1e10000000000000000000000000000000'),
 }
 
-def run(argv, cwd=None, data=None, env=None):
+# Independent Node oracle: object-index enumeration follows recursive UTF-16 sort.
+# Values deliberately vary at every depth; no subject-derived expected digest.
+SNAPSHOTS = {
+    'index-keys': {'snapshot': 34, 'model': {'2': 'a', '10': 'b'}},
+    'mixed-keys': {'snapshot': 34, 'model': {'z': 1, '10': 'b', 'a': 2, '2': 'a', '0': 3}},
+    'index-boundaries': {'snapshot': 34, 'model': {
+        '01': 'leading', '-1': 'negative', '4294967295': 'ordinary',
+        '4294967294': 'index', '10': 'ten', '2': 'two'}},
+    'nested-index-keys': {'snapshot': 34, 'model': {'nested': {
+        '10': {'10': 'inner-ten', '2': 'inner-two'}, '2': 'outer-two'}}},
+    'array-index-keys': {'snapshot': 34, 'model': [
+        {'10': 'first-ten', '2': 'first-two'}, {'2': 'second-two', '10': 'second-ten'}]},
+}
+
+# Raw valid JSON avoids Python's int-string limit and float reserialization.
+# Each long ordinary key sorts before "2" lexically but AFTER numeric indices
+# "2","10" in Node enumeration. The 11-digit key is a non-index without int overflow.
+LONG_KEYS = {'key-4300': 4300, 'key-4301': 4301, 'key-5000': 5000, 'key-11': 11}
+SNAPSHOT_NUMBERS = {
+    'snapshot-giant-integer': '1' * 5000,
+    'snapshot-positive-exponent': '1e999999999999',
+    'snapshot-negative-exponent': '1e-999999999999',
+}
+FILTERS = {
+    'filter-clean': ('committed', 'clean', False),
+    'filter-smudge': ('committed', 'smudge', False),
+    'filter-process': ('committed', 'process', True),
+    'filter-required': ('committed', 'clean', True),
+    'filter-failure': ('committed', 'failure', True),
+    'filter-attributes-file': ('external', 'clean', False),
+    'filter-info-attributes': ('info', 'clean', False),
+}
+
+
+def snapshot_bytes(change):
+    if change in LONG_KEYS:
+        return json.dumps({'snapshot': 34, 'model': {
+            '1' * LONG_KEYS[change]: 'ordinary', '4294967295': 'ordinary-boundary',
+            '10': 'ten', '2': 'two'}}).encode()
+    if change in SNAPSHOT_NUMBERS:
+        return ('{"snapshot":34,"model":{"value":' + SNAPSHOT_NUMBERS[change] + '}}').encode()
+    if change in SNAPSHOTS:
+        return json.dumps(SNAPSHOTS[change], ensure_ascii=False).encode()
+    return None
+
+def run(argv, cwd=None, data=None, env=None, subject=False):
     result = subprocess.run([str(x) for x in argv], cwd=cwd, input=data, env=env,
                             capture_output=True, timeout=30)
-    if result.returncode < 0 or result.returncode == 2:
+    if result.returncode < 0 or (result.returncode == 2 and not subject):
         raise RuntimeError('NOT_IMPLEMENTED TOOL: ' + repr(argv) + ' ' + result.stderr.decode(errors='replace'))
     return result
 
 
 def git(root, *args):
-    result = run(['git', '-C', root, *args])
+    # Observations/setup never run product code, including status below.
+    result = run(['git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+                  '-c', 'filter.evil.clean=cat', '-c', 'filter.evil.smudge=cat',
+                  '-c', 'filter.evil.process=', '-c', 'filter.evil.required=false',
+                  '-C', root, *args], env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))
     if result.returncode:
         raise RuntimeError('NOT_IMPLEMENTED GIT: ' + result.stderr.decode())
     return result.stdout
@@ -211,6 +296,13 @@ def world(base, name):
         put(arch, 'governance/snapshot-candidate/manifest.json', approval)
         put(arch, PAYLOAD, {'version': 2, 'cases': ['new', 'payload']})
     put(arch, 'unrelated.txt', b'not a package\n')
+    digest = DIGEST
+    raw_snapshot = snapshot_bytes(change)
+    if raw_snapshot is not None:
+        digest = run(['node', HERE / 'canonical.cjs'], data=raw_snapshot).stdout.decode().strip()
+        put(arch, 'governance/baseline/approved.json', raw_snapshot)
+        approval['digest'] = digest
+        put(arch, 'governance/snapshot-candidate/manifest.json', approval)
     newer = commit(arch, 'snapshot target')
     lock = {'format': 'complioros-architecture-pin/1', 'repository': 'a3ka/CompliorOS-architecture',
             'commit': older, 'snapshot': 33, 'snapshotDigest': 'c' * 64, 'status': 'APPROVED',
@@ -229,6 +321,33 @@ def world(base, name):
         (product / 'architecture.lock.json').symlink_to('lock-source.json')
     put(product, 'untouched.txt', b'caller content\n')
     product_base = commit(product, 'consumer base')
+    if change in FILTERS:
+        source, driver, required = FILTERS[change]
+        attributes = b'architecture.lock.json filter=evil\n'
+        if source == 'committed':
+            put(product, '.gitattributes', attributes)
+            product_base = commit(product, 'committed filter attributes')
+        elif source == 'external':
+            external = base / 'external attributes'
+            external.write_bytes(attributes)
+            git(product, 'config', 'core.attributesFile', str(external))
+        else:
+            put(product, '.git/info/attributes', attributes)
+        git(product, 'config', 'filter.evil.required', 'true' if required else 'false')
+        git(product, 'config', 'filter.evil.smudge',
+            'touch FILTER_EXECUTED; cat' if driver == 'smudge' else 'cat')
+        if driver == 'process':
+            git(product, 'config', 'filter.evil.process', 'touch FILTER_EXECUTED; exit 1')
+        else:
+            git(product, 'config', 'filter.evil.clean',
+                'touch FILTER_EXECUTED; exit 1' if driver == 'failure' else 'touch FILTER_EXECUTED; cat')
+        # Deterministic stat mismatch, even on a coarse/fast filesystem.
+        path = product / 'architecture.lock.json'
+        metadata = path.stat()
+        os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns + 2_000_000_000))
+        if git(product, 'status', '--porcelain=v1', '-z', '--untracked-files=all') \
+                or (product / 'FILTER_EXECUTED').exists():
+            raise RuntimeError('NOT_IMPLEMENTED FILTER_CONTROL_NOT_CLEAN')
     git(product, 'remote', 'add', 'origin', str(remote))
     branch, work_item = 'pin/snapshot-34', 'COMPLIOR-271'
     if operation == 'prepare':
@@ -236,7 +355,7 @@ def world(base, name):
         if change == 'untracked': put(product, 'untracked.txt', b'local untracked\n')
         if change == 'branch': git(product, 'branch', branch)
     expected_lock = copy.deepcopy(lock)
-    expected_lock.update(commit=newer, snapshot=34, snapshotDigest=DIGEST,
+    expected_lock.update(commit=newer, snapshot=34, snapshotDigest=digest,
                          status='APPROVED', workItem=work_item)
     if operation == 'prepare' and rc == 0 and 'files' in lock:
         # Independent literal input bytes captured before subject; no reread as oracle.
@@ -263,6 +382,31 @@ def world(base, name):
         git(arch, 'tag', 'frozen/contracts/271/999')
         git(arch, 'tag', 'frozen/contracts/999/999')
         put(arch, 'governance/snapshot-candidate/manifest.json', {'approvalStatus': 'PENDING'})
+    hook_names = {
+        'post-checkout': 'post-checkout', 'post-checkout-failure': 'post-checkout',
+        'hooks-path': 'post-checkout', 'reference-transaction': 'reference-transaction',
+        'post-index-change': 'post-index-change',
+    }
+    if change in hook_names or change == 'fsmonitor':
+        hooks = product / '.git' / ('configured-hooks' if change == 'hooks-path' else 'hooks')
+        hooks.mkdir(exist_ok=True)
+        hook = hooks / ('fsmonitor-probe' if change == 'fsmonitor' else hook_names[change])
+        marker = product / 'hook-created.txt'
+        script = '#!/bin/sh\nprintf "called\\n" >> "' + str(marker) + '"\n'
+        if change == 'fsmonitor':
+            script += 'printf "fixture-token\\000/\\000"\n'
+            # core.fsmonitor is a shell command, unlike the literal hooksPath.
+            git(product, 'config', 'core.fsmonitor', shlex.quote(str(hook)))
+        script += 'exit ' + ('1' if change == 'post-checkout-failure' else '0') + '\n'
+        hook.write_text(script)
+        hook.chmod(0o755)
+        if change == 'hooks-path':
+            git(product, 'config', 'core.hooksPath', str(hooks))
+    if change == 'write-failure':
+        lock_path = product / 'architecture.lock.json'
+        lock_path.chmod(0o444)
+        if os.access(lock_path, os.W_OK):
+            raise RuntimeError('NOT_IMPLEMENTED READ_ONLY_LOCK_WRITABLE')
     # Full nonempty in-memory oracle is frozen here, before subject.
     return {'arch': arch, 'product': product, 'remote': remote, 'args': args,
             'rc': rc, 'expected': expected, 'lock': expected_lock, 'branch': branch,
@@ -277,8 +421,9 @@ def evaluate(base, name, subject, mutation=None):
         argv += ['--mutation', mutation]
     observer = base / 'observer.jsonl'
     environment = dict(os.environ, GIT_TRACE2_EVENT=str(observer))
-    result = run(argv + w['args'], env=environment)
+    result = run(argv + w['args'], env=environment, subject=True)
     failures = []
+    if b'Traceback' in result.stderr: failures.append('no-traceback')
     events = [json.loads(row) for row in observer.read_text().splitlines()] if observer.exists() else []
     commands = [event.get('name') for event in events if event.get('event') == 'cmd_name']
     if w['expected'] is not None and not commands: failures.append('git-not-observed')
@@ -286,7 +431,12 @@ def evaluate(base, name, subject, mutation=None):
         failures.append('forbidden-command')
     if result.returncode != w['rc']: failures.append('rc')
     if w['expected'] is None:
-        if result.stdout != b'' or result.stderr != (w['reason'] + '\n').encode(): failures.append('diagnosis')
+        if w['rc'] == 2:
+            if result.stdout or not result.stderr.startswith(b'PIN_INFRA: ') \
+                    or result.stderr.count(b'\n') != 1:
+                failures.append('diagnosis')
+        else:
+            if result.stdout != b'' or result.stderr != (w['reason'] + '\n').encode(): failures.append('diagnosis')
     else:
         try:
             actual = json.loads(result.stdout)
@@ -307,6 +457,8 @@ def evaluate(base, name, subject, mutation=None):
         if lock_value != w['lock']: failures.append('lock')
         expected_files['architecture.lock.json'] = (lock_bytes, lock_mode)
         if after['files'] != expected_files: failures.append('product-files')
+        status = git(w['product'], 'status', '--porcelain=v1', '-z', '--untracked-files=all')
+        if status != b' M architecture.lock.json\0': failures.append('product-status')
     elif after != w['before']: failures.append('product-unchanged')
     if state(w['arch']) != w['arch_before']: failures.append('architecture-unchanged')
     if git(w['remote'], 'for-each-ref', '--format=%(refname) %(objectname)') != w['remote_before']: failures.append('remote-refs')
@@ -358,7 +510,10 @@ def main():
             control, _ = one(cell, None)
             if control: raise RuntimeError('NOT_IMPLEMENTED HONEST_CONTROL ' + cell + repr(control))
             failures, observed = one(cell, None, mutant)
-            green, _ = one(neighbor, None)
+            # Retain historical effect-stab controls; new stabs must also keep
+            # their neighbor green WITH the same mutation enabled.
+            neighbor_mutant = None if mutant in ('publish', 'merge', 'sign') else mutant
+            green, _ = one(neighbor, None, neighbor_mutant)
             caught = reason in failures and not green
             print('CONTROL', mutant, cell, '0', 'NAMED_RED', reason, caught,
                   'HONEST_NEIGHBOR', neighbor, not green, json.dumps(observed))
