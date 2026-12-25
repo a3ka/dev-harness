@@ -1,16 +1,16 @@
 # СДАЧА 273 — npm ci --ignore-scripts
 
-Швы: неизменённые shell done_contract.sh и lib_fast_track.py done; статический полный production-канон и исходный contexts/manifest.json до fixture-only замены runner source. Настоящие npm/Node/Python/Git, tar dependency/workspace/root lifecycle и реально исполняемый квалифицированный синтетический lane. Только GitHub transport — fixture. Production не изменён: реализация после freeze в зоне implementer.
+Швы: неизменённые shell done_contract.sh и lib_fast_track.py done; статический полный production-канон и исходный contexts/manifest.json до fixture-only замены runner source. Настоящие npm/Node/Python/Git, tar dependency/workspace/root lifecycle и реально исполняемый квалифицированный синтетический lane. Только GitHub transport — fixture. Лист приведён к состоянию после production-реализации Impl273a; изменения production остаются в зоне implementer.
 
 ## Двери
 
 - Model · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --model · 0 · 0
 - Stabs · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --stabs · 0 · 0
-- Before · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --repo . --before-implementation · 0 · 0
+- Production · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --repo . · 0 · 0
 - Catalog · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --catalog · 0 · 0
 - Syntax · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --sintaksis · 0 · 0
 - Forward · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --forward · 0 · 0
-- Regression-reference · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --regression-v3 --reference · 0 · 0
+- Regression · bash fixtures/workshop_project/fast_ignore_scripts_273/red_fast_ignore_scripts_273.sh --regression-v3 · 0 · 0
 - Census · fixtures/workshop_project/fast_ignore_scripts_273/context.py · 0 · 0
 - Context · bash fixtures/workshop_project/fast_ignore_scripts_273/check_context.sh · 0 · 0
 - Context-future · bash fixtures/workshop_project/fast_ignore_scripts_273/check_context.sh --future-refs · 0 · 0
@@ -20,7 +20,7 @@
 - Precision · bash scripts/check_precision_gate.sh . contracts/273-fast-ignore-scripts-v4.md · 0 · 0
 - Ceilings · bash scripts/check_ceilings.sh · 0 · 0
 
-Машинные строки задают ожидаемые rc, не выдуманный протокол прогона. Реальные исходы — evidence.json, checks.json, gates.json, sdacha-checks.json и correction-checks.json. Для done Before заменяется на --repo . и Regression-reference на --regression-v3. Режимы не угадываются по результату. Тяжёлые команды последовательно nice -n 10; TMPDIR под pwd/tmp; SDACHA_TIMEOUT_SEK=900, SDACHA_BUDZHET_SEK=2400 и настоящий VALIDATE_STD_SHELLCHECK.
+Машинные строки задают ожидаемые rc, не выдуманный протокол прогона. Исторические исходы до реализации — evidence.json, checks.json, gates.json и correction-checks.json; актуальный запуск листа — sdacha-checks.json. Production и Regression исполняют реализованный production-код без --before-implementation и --reference. Режимы не угадываются по результату. Тяжёлые команды последовательно nice -n 10; TMPDIR под pwd/tmp; SDACHA_TIMEOUT_SEK=900, SDACHA_BUDZHET_SEK=2400 и настоящий VALIDATE_STD_SHELLCHECK.
 
 ## Карта классов
 
@@ -58,7 +58,7 @@
 
 Совет forward закрыт без смены обязательства: baseline и later вызывают evaluate непосредственно на одной fixture-installation; после добавления обеих будущих frozen-версий доверенная .git больше не теряется в trusted.installation-копии. Context-future независимо запускает census в собственном Git-клоне до/после новых refs.
 
-## Наблюдения и доказательства
+## Исторические наблюдения до production-реализации
 
 Чистый клон tmp/273-c-proof: --record rc0; reference_rc=0, 60 клеток/0 красных; production_rc=1, 60/42 и before_exact=true. По фактическим массивам evidence.json: reference_cells=60, production_failures=42; каталог независимо совпадает с этой мерой. Все 21 стаб имеют CONTROL=True, NAMED_RED=True, HONEST_NEIGHBOR=True; новых стабов 14, новых клеток 20. Мутант критика после правки: rc1, CELLS 60 FAILURES 14, включая обе canon-complete и каждую из пяти оставшихся старых root-команд; postgres остаётся честным зелёным соседом. Миграционная дверь на этом мутанте также rc1 REGRESSION_CANON_REFUSED.
 
@@ -72,4 +72,14 @@
 
 Процессное наблюдение для NABLIUDENIA_ARCHITECT main (без ручного А-номера, общий журнал wip не редактируется): проверка whole-file обязательства через одну job-проекцию и загруженный из субъекта регрессионный канон дала зелёный обман. Цена — один доказанный FAIL Crit273a и исправительный вызов. Класс — конструкция приёмки. Закрыто независимым whole-document oracle из pinned Git-снимка, литеральным каталогом всех root-адресов, адресными partial-update стабами и проверкой исходного manifest до fixture-подмены. Второй дефект той же конструкции: forward создавал refs не в той installation, которую видел субъект; закрыто прямым вызовом в том же Git-мире. Н-85: записи абсолютными путями внутри pwd.
 
-Финальный НОВЫЙ чистый клон tmp/273-c-sdacha: настоящий `bash scripts/check_sdacha.sh . contracts/273-fast-ignore-scripts-v4.md --run` rc0 за 675.8725895900279 с; stdout: «СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)», stderr пуст. Пройдены все машинные двери и три адресные дельта-команды на актуальном кандидате; сырой протокол — sdacha-checks.json. Отдельный буквальный B --repo . дал rc1 CELLS 60 FAILURES 42; его полный вывод — correction-checks.json.
+Исторический чистый клон tmp/273-c-sdacha (до production-реализации): настоящий `bash scripts/check_sdacha.sh . contracts/273-fast-ignore-scripts-v4.md --run` rc0 за 675.8725895900279 с; stdout: «СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)», stderr пуст. Тогда исполнялись Before и Regression-reference, а не нынешние production-ноги. Отдельный буквальный B --repo . дал rc1 CELLS 60 FAILURES 42; его полный вывод — correction-checks.json. По catalog.BEFORE_RED исторический контроль — 42 красных из 60; --before-implementation давал rc0 только при точном совпадении этого множества. Это историческое доказательство красноты, не исполняемая нога done-листа.
+
+## Измеренный итог после production-реализации — 2026-12-25
+
+Чистый клон tmp/273-d-production с реализацией Impl273a и нынешними исполняемыми строками листа: B --repo . — rc0, CELLS 60 FAILURES 0; B --model — rc0, CELLS 60 FAILURES 0; B --regression-v3 без --reference — rc0, REGRESSION_V3_CELLS 128 FAILURES 0. B --stabs — rc0, ZHIVYH 0: все 21 строки STAB имеют CONTROL True, NAMED_RED True, HONEST_NEIGHBOR True. Числа дополнительно сверены с COUNTS из --catalog и подсчётом строк GREEN/STAB/RED в сырых выходах.
+
+B --catalog, --sintaksis, --forward (FORWARD_UNCHANGED True), python3 -B context.py и check_spec_ready.sh — каждый rc0. Настоящий check_sdacha.sh --run — rc0 за 600.1131209188607 с, stdout: «СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)», stderr пуст; актуальная машинная запись — sdacha-checks.json. Все проверки последовательны под nice -n 10 с TMPDIR под pwd/tmp/j, PYTHONDONTWRITEBYTECODE=1 и настоящим VALIDATE_STD_SHELLCHECK. Frozen-контракт, предикаты батареи, catalog.BEFORE_RED и привязки стабов не изменены.
+
+Красный контроль на отдельном чистом main 55dd50d1f9581104520f3b890a91f16708e4ca60 без production-патча: 2026-12-25 B --repo . — rc1, CELLS 60 FAILURES 42; независимый подсчёт строк RED даёт 42, catalog.BEFORE_RED также содержит 42 клетки из 60. Этот исторический результат и прежний --before-implementation rc0 сохранены как доказательство состояния ДО реализации, но не подменяют нынешнюю зелёную production-ногу.
+
+Процессное наблюдение для общего журнала main (без ручного А-номера): временная pre-freeze нога Before осталась исполняемой в done-листе после реализации и сделала check_sdacha красным при зелёной production-батарее. Класс — процедура перехода приёмки между фазами; закрыто явными Production/Regression вместо Before/Regression-reference и отдельным историческим свидетельством без исполняемого требования прежней красноты.

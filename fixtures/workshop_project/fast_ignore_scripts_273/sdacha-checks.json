@@ -1,8 +1,13 @@
 {
-  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7d9062c79/m/tmp/273-c-sdacha",
+  "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tc2dd33e83/m/tmp/273-d-production",
+  "phase": "after-implementation",
+  "date": "2026-12-25",
   "records": [
     {
       "command": [
+        "nice",
+        "-n",
+        "10",
         "bash",
         "scripts/check_sdacha.sh",
         ".",
@@ -10,9 +15,28 @@
         "--run"
       ],
       "rc": 0,
-      "seconds": 675.8725895900279,
+      "seconds": 600.1131209188607,
       "stdout": "СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)\n",
       "stderr": ""
     }
-  ]
+  ],
+  "historical": {
+    "phase": "before-implementation",
+    "root": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/t7d9062c79/m/tmp/273-c-sdacha",
+    "records": [
+      {
+        "command": [
+          "bash",
+          "scripts/check_sdacha.sh",
+          ".",
+          "contracts/273-fast-ignore-scripts-v4.md",
+          "--run"
+        ],
+        "rc": 0,
+        "seconds": 675.8725895900279,
+        "stdout": "СДАЧА: лист зелёный (двери=15 карта=17/17 дельта=3)\n",
+        "stderr": ""
+      }
+    ]
+  }
 }
