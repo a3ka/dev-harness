@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-hardlinks",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m",
+      "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 1.33,
+    "stdout": "",
+    "stderr": "Cloning into '/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate'...\ndone.\nUpdating files:  86% (7606/8793)\nUpdating files:  87% (7650/8793)\nUpdating files:  88% (7738/8793)\nUpdating files:  89% (7826/8793)\nUpdating files:  90% (7914/8793)\nUpdating files:  91% (8002/8793)\nUpdating files:  92% (8090/8793)\nUpdating files:  93% (8178/8793)\nUpdating files:  94% (8266/8793)\nUpdating files:  95% (8354/8793)\nUpdating files:  96% (8442/8793)\nUpdating files:  97% (8530/8793)\nUpdating files:  98% (8618/8793)\nUpdating files:  99% (8706/8793)\nUpdating files: 100% (8793/8793)\nUpdating files: 100% (8793/8793), done.\n"
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/check_spec_ready.sh",
+      ".",
+      "contracts/252-architecture-actors.md"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.68,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/check_provodka.sh",
+      "--grammar",
+      ".",
+      "contracts/252-architecture-actors.md"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.13,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/check_threat_model.sh",
+      ".",
+      "contracts/252-architecture-actors.md"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 0.27,
+    "stdout": "",
+    "stderr": "модель угроз: секция валидна (ЗАЩИЩАЕТ 4 буллет(ов), НЕ ЗАЩИЩАЕТ 4 буллет(ов))\n"
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/check_precision_gate.sh",
+      ".",
+      "contracts/252-architecture-actors.md"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 17.41,
+    "stdout": "OK\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/check_sdacha.sh",
+      ".",
+      "contracts/252-architecture-actors.md",
+      "--run"
+    ],
+    "cwd": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/gates-rkvifr6d/candidate",
+    "expected": 0,
+    "rc": 0,
+    "seconds": 111.71,
+    "stdout": "СДАЧА: лист зелёный (двери=17 карта=17/17 дельта=0)\n",
+    "stderr": ""
+  }
+]
