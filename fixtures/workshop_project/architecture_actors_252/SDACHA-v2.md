@@ -22,7 +22,7 @@
 - Provodka-dry · bash scripts/check_provodka.sh . contracts/252-architecture-actors.md · 0 · 0
 - Precision · bash scripts/check_precision_gate.sh . contracts/252-architecture-actors.md · 0 · 0
 
-Текущий production до реализации отдельно предъявляется R --repo . с rc1, исторический production-контроль B --repo . — с rc0. После реализации production R --repo . обязан дать rc0; авторская модель не является заменой этой ноги. Адресные пары и честные соседи живут report_model.LINKS, старые build.LINKS неизменны. Команда листа --red-before читает закреплённый BASE v2 и навсегда остаётся исторической краснотой, а не зависимостью от будущего main.
+Текущий production до реализации отдельно предъявляется R --repo . с rc1, исторический production-контроль B --repo . — с rc0. После реализации production R --repo . обязан дать rc0; авторская модель не является заменой этой ноги. Адресная команда R --repo . --case report-no-stdout на BASE v2 до реализации даёт rc1 RED; после implementer та же команда обязана дать rc0, CELL report-no-stdout OK с transport=true и file_lifecycle=true. Адресные пары и честные соседи живут report_model.LINKS, старые build.LINKS неизменны. Команда листа --red-before читает закреплённый BASE v2 и навсегда остаётся исторической краснотой, а не зависимостью от будущего main.
 
 ## Карта классов
 
@@ -32,7 +32,7 @@
 - К-04 · чисто · вход: прежние ЗОНА полностью сохранены; текущая пачка только architecture_actors_252/**; inherited census генерируется report_context.py из закреплённого context.json, не из будущих live refs · - · -
 - К-05 · чисто · вход: команды приёмки/R --red-before, --model, --stabs и сырые evidence-v2.json/evidence-v2-gates.json; --repo после реализации предъявляется main-агентом · - · -
 - К-06 · чисто · вход: отсутствующий явно запрошенный live-снимок/зависимости → NOT_IMPLEMENTED rc2; malformed report и checker rc1 → субъектный DOOR_INFRA_ERROR rc2; случайный сбой не считается caught · - · -
-- К-07 · чисто · вход: report-rc0/report-rc2 действительно делают двухродительский Git merge; полный --model использует настоящий models_actual/check_sud_model; live-копия проверяет настоящий npm/cli, но не фальсифицирует его approve · - · -
+- К-07 · чисто · вход: R --repo . --case report-no-stdout на BASE v2 до реализации → rc1 RED; после implementer та же команда → rc0 OK с transport=true/file_lifecycle=true, согласованно с полным R --repo .; report-rc0/report-rc2 действительно делают двухродительский Git merge · - · -
 - К-08 · чисто · вход: report_model.LINKS задаёт различающий вход/честного соседа; старый stdout ловится по реальному argv и MISSING_OPTION_VALUE, прочие — по merge либо точной контролируемой неверной причине; ЖИВЫХ 0 · - · -
 - К-09 · чисто · вход: report-no-stdout/report-banner/report-stdout-conflict зелёные; missing/empty/malformed/array/readiness-array/section-array/symlink/hardlink/replaced/directory/FIFO отказывают без merge/traceback; rc0/2 допускаются отдельно от rc1 · - · -
 - К-10 · чисто · вход: родитель merge и argv head-pinned наблюдаются прежним probe.cell; observer дополнительно требует FILE вне checkout, 0700/0600 до npm и отсутствие файла/каталога после субъекта · - · -
@@ -47,6 +47,12 @@
 ## Воспроизведение и доказательства
 
 `python3 -B fixtures/workshop_project/architecture_actors_252/verify_report_252.py --live-repo P` выполняет последовательные предметные прогоны, исторический регресс, сверку с живым клоном, сохраняет evidence-v2.json/txt. P — собственная копия зафиксированного снимка с npm ci, исходник не меняется. Без --live-repo явного заявления о живом прогоне нет. `verify_report_252.py --gates` сохраняет evidence-v2-gates.json/txt; canonical contracts-файл устанавливается только внутри удаляемой копии. `check_sdacha --run` не подменяет согласование смысла critic.
+
+## Дельта
+
+- К-07 · канон/инструмент · bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --model --case report-no-stdout · 0 · 0
+
+Crit252a: фазовые исходы адресной команды согласованы с полным прогоном; report_probe.CELLS и единый выбор cases не меняются. Доказательство: R --repo . --case report-no-stdout → rc1 RED до реализации; честный контроль в строке дельты → rc0 OK, transport=true/file_lifecycle=true; сосед R --model --case report-banner → rc0 OK с теми же наблюдениями. Новых предикатов, клеток и обязательств нет.
 
 ## Наблюдение процесса
 
