@@ -1,0 +1,919 @@
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --model
+RC 0
+EXPECTED 0
+STDOUT
+CELL report-rc0 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b29ad1c78b4ef4ee7951c71d462e9580a61a4351\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-rc2 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2f510867f7fba8c2fc071edc965145fab9a76c1a\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-no-stdout OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head dc53d2ce9dd8c891c8d9d97e4d325a4e77797b14\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-banner OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head cbc127e5a0a697fd45182b87d1ee3edfad47eace\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-stdout-conflict OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head da41133533379d481d321573e53ed317fd2ef6ea\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-empty OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-malformed OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report structure\n", "transport": true, "file_lifecycle": true}
+CELL report-readiness-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid contract readiness\n", "transport": true, "file_lifecycle": true}
+CELL report-section-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid mismatch section\n", "transport": true, "file_lifecycle": true}
+CELL report-symlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-hardlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-replaced OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-directory OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-fifo OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-rc1 OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL report-incompatible OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL live-cli OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELLS 26 STABS 0 FAILURES 0 CLI_BACKEND pinned-protocol-snapshot
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --stabs
+RC 0
+EXPECTED 0
+STDOUT
+CELL report-rc0 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2efd3ed4b0f1f91b458b2205e8c6bbc1fbad1f55\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-rc2 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 50f4b889c70384b6086720dbbc06bbf432f23992\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-no-stdout OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head bd9b7b4e6f011c628aa394d4c8615f516e5aa506\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-banner OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 09c5b1a0d311ca08649dcceccbd35f9491788b86\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-stdout-conflict OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 360c4f033b7d365f64763003087a91225d3c8c36\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-empty OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-malformed OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report structure\n", "transport": true, "file_lifecycle": true}
+CELL report-readiness-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid contract readiness\n", "transport": true, "file_lifecycle": true}
+CELL report-section-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid mismatch section\n", "transport": true, "file_lifecycle": true}
+CELL report-symlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-hardlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-replaced OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-directory OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-fifo OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-rc1 OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL report-incompatible OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL live-cli OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+STAB old-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB stdout-fallback NAMED_RED True HONEST_NEIGHBOR True
+STAB stdout-authority NAMED_RED True HONEST_NEIGHBOR True
+STAB symlink-followed NAMED_RED True HONEST_NEIGHBOR True
+STAB replacement-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB hardlink-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB rc2-rejected NAMED_RED True HONEST_NEIGHBOR True
+STAB rc1-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB l2-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB compatibility-unchecked NAMED_RED True HONEST_NEIGHBOR True
+ЖИВЫХ 0
+CELLS 26 STABS 10 FAILURES 0 CLI_BACKEND pinned-protocol-snapshot
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --red-before
+RC 1
+EXPECTED 1
+STDOUT
+CELL report-rc0 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-rc2 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-no-stdout RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: вывод не разобран как JSON\n", "transport": false, "file_lifecycle": false}
+CELL report-banner RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: вывод не разобран как JSON\n", "transport": false, "file_lifecycle": false}
+CELL report-stdout-conflict RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-empty RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-malformed RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-missing RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-readiness-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-section-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-symlink RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-hardlink RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-replaced RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-directory RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-fifo RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-rc1 RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: {\"format\": \"complioros-architecture-report/2.3\", \"baseline\": {\"status\": \"PASS\", \"findings\": [], \"compatibility\": {\"metrics\": {\"incompatibleContracts\": []}}}, \"contractReadiness\": {\"gate\": \"NOT_EVALUATED\", \"unresolved\": []}}\n", "transport": false, "file_lifecycle": false}
+CELL report-incompatible RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL live-cli RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: {\"findings\": [{\"code\": \"MISSING_OPTION_VALUE\"}]}\n", "transport": false, "file_lifecycle": false}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL l2 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL l3 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL baseline-fail RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELLS 26 STABS 0 FAILURES 22 CLI_BACKEND pinned-protocol-snapshot
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --catalog
+RC 0
+EXPECTED 0
+STDOUT
+CELL report-rc0 0 None
+CELL report-rc2 0 None
+CELL report-no-stdout 0 None
+CELL report-banner 0 None
+CELL report-stdout-conflict 0 None
+CELL report-empty 2 DOOR_INFRA_ERROR:
+CELL report-malformed 2 DOOR_INFRA_ERROR:
+CELL report-missing 2 DOOR_INFRA_ERROR:
+CELL report-array 2 DOOR_INFRA_ERROR:
+CELL report-readiness-array 2 DOOR_INFRA_ERROR:
+CELL report-section-array 2 DOOR_INFRA_ERROR:
+CELL report-symlink 2 DOOR_INFRA_ERROR:
+CELL report-hardlink 2 DOOR_INFRA_ERROR:
+CELL report-replaced 2 DOOR_INFRA_ERROR:
+CELL report-directory 2 DOOR_INFRA_ERROR:
+CELL report-fifo 2 DOOR_INFRA_ERROR:
+CELL report-rc1 2 DOOR_INFRA_ERROR:
+CELL report-incompatible 1 BASELINE_NOT_PASS
+CELL live-cli 2 DOOR_INFRA_ERROR:
+CELL ci-red 1 CI_NOT_GREEN_ON_HEAD
+CELL ci-page-two-red 1 CI_NOT_GREEN_ON_HEAD
+CELL checkout-main 1 CHECKOUT_NOT_AT_PR_HEAD
+CELL checkout-dirty 1 CHECKOUT_DIRTY
+CELL l2 1 L2_OWNER_APPROVAL_REQUIRED
+CELL l3 1 L3_OWNER_APPROVAL_REQUIRED
+CELL baseline-fail 1 BASELINE_NOT_PASS
+LINK old-stdout live-cli ci-red
+LINK stdout-fallback report-empty report-rc0
+LINK stdout-authority report-stdout-conflict report-rc0
+LINK symlink-followed report-symlink report-rc0
+LINK replacement-unchecked report-replaced report-rc0
+LINK hardlink-unchecked report-hardlink report-rc0
+LINK rc2-rejected report-rc2 report-rc0
+LINK rc1-accepted report-rc1 report-rc0
+LINK l2-unchecked l2 report-rc0
+LINK compatibility-unchecked report-incompatible report-rc0
+CELLS 26 STABS 10
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --sintaksis
+RC 0
+EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --repo .
+RC 1
+EXPECTED 1
+STDOUT
+CELL report-rc0 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-rc2 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-no-stdout RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: вывод не разобран как JSON\n", "transport": false, "file_lifecycle": false}
+CELL report-banner RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: вывод не разобран как JSON\n", "transport": false, "file_lifecycle": false}
+CELL report-stdout-conflict RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-empty RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-malformed RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-missing RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-readiness-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-section-array RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-symlink RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-hardlink RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-replaced RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-directory RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-fifo RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL report-rc1 RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: {\"format\": \"complioros-architecture-report/2.3\", \"baseline\": {\"status\": \"PASS\", \"findings\": [], \"compatibility\": {\"metrics\": {\"incompatibleContracts\": []}}}, \"contractReadiness\": {\"gate\": \"NOT_EVALUATED\", \"unresolved\": []}}\n", "transport": false, "file_lifecycle": false}
+CELL report-incompatible RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL live-cli RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: {\"findings\": [{\"code\": \"MISSING_OPTION_VALUE\"}]}\n", "transport": false, "file_lifecycle": false}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL l2 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL l3 RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELL baseline-fail RED rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": false, "file_lifecycle": false}
+CELLS 26 STABS 0 FAILURES 22 CLI_BACKEND pinned-protocol-snapshot
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --model
+RC 0
+EXPECTED 0
+STDOUT
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 32e41b1bc9546f6baf73610179739a3e5e2ee6aa\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 87be3e9dd741a6bd91df82a6e9f70f4a4111fba8\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 560c8402cd15aca6c21ffef3f1ca237e15299122\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 139217e2dbfdb17289ed9edb688c01f3aa731556\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c38d4a4f3a9310d351182732ba483186d65604ca\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 96265530679254e4e0d2716085f68e3cd5e80136\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 26678bb8de7fa5ac46f9037329b1962621e72910\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head f2d72f78b6795b3bd42dbdf894d4e095fce0d4c3\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 96d96adede35f20d26a9e72ff9e98ee31d03c457\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b4599d77ad222547dde896d5dbf5cccbc5631689\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head a215c7ae69dbf26fec8d3549bffe21d236d6f6e6\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head bd69077953222a5cc747b4d7b344963d34af063f\n", "stderr": ""}
+CELL repeat-sud-tight OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-invalid-utf8 OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-nul OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-bom OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: executable unavailable\n"}
+CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
+CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL critic-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-critic OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL model-foreign OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-bare OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-padding OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-delimiter OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL invalid-session OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL no-verdict OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-only OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-repair OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL unreachable-ref OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL not-in-head OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head ee4f6f65342db092eab9d7d269b64f9145adbb59\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head ab1312d6c59661df2cb64ad494b37fe4485d30a1\n", "stderr": ""}
+CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: models_actual unavailable\n"}
+CELL duplicate-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL foreign-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL registry-unresolved OK rc=1 {"stdout": "CRITIC_MODEL_UNRESOLVED\n", "stderr": ""}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-missing OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-foreign-app OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
+CELL argument-ref-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-ref-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELLS 70 STABS 0 FAILURES 0
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --stabs
+RC 0
+EXPECTED 0
+STDOUT
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 9ca1926d69a56202fc22185e83b9a8c7fdb5acd4\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1759aff0d44b589d9c3e33401d1ff42644025530\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 4495f86f2956e1c45bf007a0fc6942bf3fcaaf22\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c1b525ce82e6f9b6d768a979e47c4d116216b0fb\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head c998ed8890e059a7150875d7b6602caead6f345a\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 6402120dd90450d74c81193ab413fa67df979963\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8491884980c8b050ddc9cf08a295a22fed1f48af\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 6d17f31ed6ffea7bc4d426258406d376fbbd865b\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 91abac964a8a96290502ac44a8b7e66504350cba\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 911e8e339f7ada05aaebd4122e3a58fe43737d7f\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 06a29b2ded6d07804f20870559946962cb835d37\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 624f88fc54bc04ffde3f29145d0a1d1503d7cc22\n", "stderr": ""}
+CELL repeat-sud-tight OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-invalid-utf8 OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-nul OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-bom OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: executable unavailable\n"}
+CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
+CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL critic-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-critic OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL model-foreign OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-bare OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-padding OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-delimiter OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL invalid-session OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL no-verdict OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-only OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-repair OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL unreachable-ref OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL not-in-head OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b9088502af2ba00e943a7a923ff8476de41d62f2\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 322060b21b0c09294bd46fc920f6fd74a900f7b1\n", "stderr": ""}
+CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: models_actual unavailable\n"}
+CELL duplicate-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL foreign-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL registry-unresolved OK rc=1 {"stdout": "CRITIC_MODEL_UNRESOLVED\n", "stderr": ""}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-missing OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-foreign-app OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
+CELL argument-ref-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-ref-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+STAB foreign-head NAMED_RED True HONEST_NEIGHBOR True
+STAB fail-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB self-judge NAMED_RED True HONEST_NEIGHBOR True
+STAB wrong-model NAMED_RED True HONEST_NEIGHBOR True
+STAB worktree-evidence NAMED_RED True HONEST_NEIGHBOR True
+STAB unreachable NAMED_RED True HONEST_NEIGHBOR True
+STAB skip-trace NAMED_RED True HONEST_NEIGHBOR True
+STAB unpinned-merge NAMED_RED True HONEST_NEIGHBOR True
+STAB blob-mode-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB executable-mode-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB repeat-sud-no-space NAMED_RED True HONEST_NEIGHBOR True
+STAB utf8-replacement NAMED_RED True HONEST_NEIGHBOR True
+STAB nul-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB bom-normalized NAMED_RED True HONEST_NEIGHBOR True
+ЖИВЫХ 0
+CELLS 70 STABS 14 FAILURES 0
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --catalog
+RC 0
+EXPECTED 0
+STDOUT
+CELL one-account 0 None
+CELL detached 0 None
+CELL steward-author 0 None
+CELL renamed-sessions 0 None
+CELL same-model-actors 0 None
+CELL registry-permuted 0 None
+CELL evidence-ancestor 0 None
+CELL worktree-shadow 0 None
+CELL sud-field-order 0 None
+CELL sud-tab-separator 0 None
+CELL narrative-prose 0 None
+CELL narrative-unicode 0 None
+CELL repeat-sud-tight 1 CRITIC_VERDICT_INVALID
+CELL repeat-sud-space 1 CRITIC_VERDICT_INVALID
+CELL repeat-sud-blank 1 CRITIC_VERDICT_INVALID
+CELL verdict-invalid-utf8 1 CRITIC_VERDICT_INVALID
+CELL verdict-nul 1 CRITIC_VERDICT_INVALID
+CELL verdict-bom 1 CRITIC_VERDICT_INVALID
+CELL verdict-symlink 1 NO_COMMITTED_CRITIC_VERDICT
+CELL verdict-executable 1 NO_COMMITTED_CRITIC_VERDICT
+CELL gh-missing 2 DOOR_INFRA_ERROR:
+CELL other-head 1 VERDICT_OBJECT_MISMATCH
+CELL fail 1 NO_CRITIC_ACCEPT_ON_HEAD
+CELL escalate 1 NO_CRITIC_ACCEPT_ON_HEAD
+CELL critic-is-author 1 ACTORS_NOT_INDEPENDENT
+CELL merger-is-author 1 ACTORS_NOT_INDEPENDENT
+CELL merger-is-critic 1 ACTORS_NOT_INDEPENDENT
+CELL model-foreign 1 CRITIC_MODEL_MISMATCH
+CELL model-bare 1 CRITIC_MODEL_MISMATCH
+CELL model-padding 1 CRITIC_MODEL_MISMATCH
+CELL model-delimiter 1 CRITIC_VERDICT_INVALID
+CELL invalid-session 1 EVIDENCE_ARGUMENT_INVALID
+CELL no-verdict 1 NO_COMMITTED_CRITIC_VERDICT
+CELL worktree-only 1 NO_COMMITTED_CRITIC_VERDICT
+CELL worktree-repair 1 NO_CRITIC_ACCEPT_ON_HEAD
+CELL unreachable-ref 1 EVIDENCE_REF_NOT_AUTHORIZED
+CELL not-in-head 1 EVIDENCE_REF_NOT_AUTHORIZED
+CELL verdict-after-ref 1 NO_COMMITTED_CRITIC_VERDICT
+CELL wrong-author-binding 1 VERDICT_BINDING_MISMATCH
+CELL wrong-pr-binding 1 VERDICT_BINDING_MISMATCH
+CELL trace-other-head 1 ACTOR_TRACE_MISMATCH
+CELL author-base-object 0 None
+CELL merger-unbound 0 None
+CELL trace-author-denied 1 ACTOR_TRACE_MISMATCH
+CELL trace-critic-wrong-role 1 ACTOR_TRACE_MISMATCH
+CELL trace-critic-foreign-model 1 ACTOR_TRACE_MISMATCH
+CELL trace-missing 2 DOOR_INFRA_ERROR:
+CELL duplicate-model-field 1 CRITIC_VERDICT_INVALID
+CELL foreign-model-field 1 CRITIC_VERDICT_INVALID
+CELL registry-unresolved 1 CRITIC_MODEL_UNRESOLVED
+CELL ci-red 1 CI_NOT_GREEN_ON_HEAD
+CELL ci-page-two-red 1 CI_NOT_GREEN_ON_HEAD
+CELL architecture-missing 1 CI_NOT_GREEN_ON_HEAD
+CELL architecture-foreign-app 1 CI_NOT_GREEN_ON_HEAD
+CELL checkout-main 1 CHECKOUT_NOT_AT_PR_HEAD
+CELL checkout-dirty 1 CHECKOUT_DIRTY
+CELL baseline-fail 1 BASELINE_NOT_PASS
+CELL l2 1 L2_OWNER_APPROVAL_REQUIRED
+CELL l3 1 L3_OWNER_APPROVAL_REQUIRED
+CELL no-work-item 1 NO_COMPLIOR_ID
+CELL argument-ref-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-ref-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-path-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-path-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-session-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-session-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-flag-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-flag-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-pr-gh-failed 1 EVIDENCE_ARGUMENT_INVALID
+CELL argument-pr-gh-missing 1 EVIDENCE_ARGUMENT_INVALID
+LINK foreign-head other-head one-account
+LINK fail-accepted fail one-account
+LINK self-judge critic-is-author one-account
+LINK wrong-model model-foreign one-account
+LINK worktree-evidence worktree-repair one-account
+LINK unreachable unreachable-ref one-account
+LINK skip-trace trace-author-denied one-account
+LINK unpinned-merge one-account ci-red
+LINK blob-mode-unchecked verdict-symlink one-account
+LINK executable-mode-unchecked verdict-executable one-account
+LINK repeat-sud-no-space repeat-sud-tight narrative-prose
+LINK utf8-replacement verdict-invalid-utf8 narrative-unicode
+LINK nul-unchecked verdict-nul narrative-prose
+LINK bom-normalized verdict-bom narrative-unicode
+CELLS 70 STABS 14
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --sintaksis
+RC 0
+EXPECTED 0
+STDOUT
+SYNTAX 0
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --legacy
+RC 0
+EXPECTED 0
+STDOUT
+LEGACY EXPECTED_REFUSAL rc=1 AUTHOR_IS_MERGER
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_actors_252.sh --repo .
+RC 0
+EXPECTED 0
+STDOUT
+CELL one-account OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 9ba2c4d7c5281fcbb986a60281411802fa4ab5f4\n", "stderr": ""}
+CELL detached OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head cae040cac5433bdd7b2d7a93d459670d6f1a4fbb\n", "stderr": ""}
+CELL steward-author OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head d238588dc2d91d824e04dc484678b91932768673\n", "stderr": ""}
+CELL renamed-sessions OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 37e825a559646e1ce9db2cd1040e63a2f66ad822\n", "stderr": ""}
+CELL same-model-actors OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2f617b9b0e9f5f50609b45d79175e8b0e6b95aa0\n", "stderr": ""}
+CELL registry-permuted OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 568cfdf4e35d36ff5428e7568117759f3fdced40\n", "stderr": ""}
+CELL evidence-ancestor OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 33ada725d10cea16da60a0f4d8a771e949f26aca\n", "stderr": ""}
+CELL worktree-shadow OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head ad7b954c9a645257ddc5a787efd179816c062293\n", "stderr": ""}
+CELL sud-field-order OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head aeafbbcd32dc9417361dabbb287b29a746a7c098\n", "stderr": ""}
+CELL sud-tab-separator OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head efe9cca87827ba4b35f54ee24deebb23799ae42a\n", "stderr": ""}
+CELL narrative-prose OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b5969310b31b8d91ab221c65011790947a2e6636\n", "stderr": ""}
+CELL narrative-unicode OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 2f2118162e710ed41ee59b7f498b3265e37c274a\n", "stderr": ""}
+CELL repeat-sud-tight OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-space OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL repeat-sud-blank OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-invalid-utf8 OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-nul OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-bom OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL verdict-symlink OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL verdict-executable OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL gh-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: executable unavailable: gh\n"}
+CELL other-head OK rc=1 {"stdout": "VERDICT_OBJECT_MISMATCH\n", "stderr": ""}
+CELL fail OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL escalate OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL critic-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-author OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL merger-is-critic OK rc=1 {"stdout": "ACTORS_NOT_INDEPENDENT\n", "stderr": ""}
+CELL model-foreign OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-bare OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-padding OK rc=1 {"stdout": "CRITIC_MODEL_MISMATCH\n", "stderr": ""}
+CELL model-delimiter OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL invalid-session OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL no-verdict OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-only OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL worktree-repair OK rc=1 {"stdout": "NO_CRITIC_ACCEPT_ON_HEAD\n", "stderr": ""}
+CELL unreachable-ref OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL not-in-head OK rc=1 {"stdout": "EVIDENCE_REF_NOT_AUTHORIZED\n", "stderr": ""}
+CELL verdict-after-ref OK rc=1 {"stdout": "NO_COMMITTED_CRITIC_VERDICT\n", "stderr": ""}
+CELL wrong-author-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL wrong-pr-binding OK rc=1 {"stdout": "VERDICT_BINDING_MISMATCH\n", "stderr": ""}
+CELL trace-other-head OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL author-base-object OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 18a78f2a60f2f11c17645b1a83a9b32642b7b9d9\n", "stderr": ""}
+CELL merger-unbound OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1836f0448c0a435cb314ed39f12b04def9225ceb\n", "stderr": ""}
+CELL trace-author-denied OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-wrong-role OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-critic-foreign-model OK rc=1 {"stdout": "ACTOR_TRACE_MISMATCH\n", "stderr": ""}
+CELL trace-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: models_actual unavailable\n"}
+CELL duplicate-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL foreign-model-field OK rc=1 {"stdout": "CRITIC_VERDICT_INVALID\n", "stderr": ""}
+CELL registry-unresolved OK rc=1 {"stdout": "CRITIC_MODEL_UNRESOLVED\n", "stderr": ""}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-missing OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL architecture-foreign-app OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": ""}
+CELL no-work-item OK rc=1 {"stdout": "NO_COMPLIOR_ID\n", "stderr": ""}
+CELL argument-ref-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-ref-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-path-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-session-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-flag-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-failed OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELL argument-pr-gh-missing OK rc=1 {"stdout": "EVIDENCE_ARGUMENT_INVALID\n", "stderr": ""}
+CELLS 70 STABS 0 FAILURES 0
+
+STDERR
+
+COMMAND python3 -B fixtures/workshop_project/architecture_actors_252/report_context.py
+RC 0
+EXPECTED 0
+STDOUT
+REPORT_SOURCE 260d991f14ea963b5568259c9185d0a17e79f409 CELLS 26 STABS 10 CENSUS 397
+
+STDERR
+
+COMMAND python3 -B fixtures/workshop_project/architecture_actors_252/red_actors_252_context.py
+RC 0
+EXPECTED 0
+STDOUT
+FROZEN 227 SOURCES 154 INTERSECTIONS 397 MISSING 0 EXTRA 0
+FROZEN186_DOOR_LINE 77
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_steward_186/red_architecture_186.sh --repo .
+RC 0
+EXPECTED 0
+STDOUT
+186 role ok: роль зарегистрирована
+186 intake ok: Находки
+186 status ok: Статусы
+186 l1 ok: L1
+186 l2 ok: L2
+186 l3 ok: L3
+186 register ok: Реестр
+186 register_ci ok: CI реестра
+186 code_debt ok: Граница полномочий
+186 review ok: Обзор
+186 review_check ok: Контроль обзора
+186 status_cli ok: старый/свежий/разобранный/неконформный статус
+186 review_file ok: пропущенный/незакоммиченный/неполный/полный обзор
+186 routing ok: routing
+186 tier ok: tier
+186 fallback ok: fallback
+186 live_preserved ok: наследование назначения реестра
+186 critic_assigned ok: critic_assigned
+186 generated ok: генерация
+186 done ok: сигнал architecture-done
+186 blocker ok: сигнал architecture-blocker
+186 schedule ok: сигнал architecture
+186 door l1_merge ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 1de68e1dd052c948d7c3a17bcc10fa75e5c6fdba 
+186 door no_accept ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door accept_other_head ok: rc=1 output=VERDICT_OBJECT_MISMATCH 
+186 door accept_author ok: rc=1 output=ACTORS_NOT_INDEPENDENT 
+186 door accept_fact_foreign ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door ci_red ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door ci_architecture_missing ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door l2_without_owner ok: rc=1 output=L2_OWNER_APPROVAL_REQUIRED 
+186 door l3_without_owner ok: rc=1 output=L3_OWNER_APPROVAL_REQUIRED 
+186 door no_complior ok: rc=1 output=NO_COMPLIOR_ID 
+186 door author_merger ok: rc=1 output=ACTORS_NOT_INDEPENDENT 
+186 door title_two_ids ok: rc=1 output=NO_COMPLIOR_ID 
+186 door author_casefold ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head e6ff3eec70966a5c5e33ba405085d496b942c10b 
+186 door model_second_field ok: rc=1 output=CRITIC_VERDICT_INVALID 
+186 door accept_not_first ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door foreign_architecture_app ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door paginated_red_run ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door title_lowercase_id ok: rc=1 output=NO_COMPLIOR_ID 
+186 door title_suffixed_id ok: rc=1 output=NO_COMPLIOR_ID 
+186 door author_unicode_lookalike ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8fab3179d0bc2269c93f0f95a67966e1da7a77b3 
+186 door author_space_login ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8fab3179d0bc2269c93f0f95a67966e1da7a77b3 
+186 door author_empty ok: rc=2 output= DOOR_INFRA_ERROR: в PR нет автора — слияние невозможно судить
+186 door author_bot_suffix ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 261ff578cd3e40d683b208c36f558dc88250c42a 
+186 door accept_case ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door accept_trailing_space ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door sud_no_sha ok: rc=1 output=CRITIC_VERDICT_INVALID 
+186 door sud_foreign_sha ok: rc=1 output=CRITIC_VERDICT_INVALID 
+186 door review_not_approved ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door model_empty_value ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door model_case_distorted ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door ci_skipped ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door ci_neutral ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door ci_cancelled ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door ci_in_progress ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door ci_two_architecture ok: rc=1 output=CI_NOT_GREEN_ON_HEAD 
+186 door registry_terra ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 98775bfee039bd486511661e30a3880e228cd9b1 
+186 door registry_sol ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head ef8e1933bad8d82fd26d096d77e89eccc709f0d4 
+186 door registry_fallback_change ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head ef8e1933bad8d82fd26d096d77e89eccc709f0d4 
+186 door accept_fact_glm ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_fallback ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_same_family ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_superstring ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_padded ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_padded_lead_space ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_padded_lead_tab ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_padded_tail_space ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_padded_tail_tab ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_fullwidth ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_bare ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door accept_fact_suffixed ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door registry_missing ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door registry_invalid_json ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door registry_no_critic_role ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door registry_no_tier ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door registry_alias_unresolvable ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door registry_model_empty ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door field_renamed_foreign ok: rc=1 output=CRITIC_VERDICT_INVALID 
+186 door field_inside_other_name ok: rc=1 output=CRITIC_VERDICT_INVALID 
+186 door field_after_separator_spaces ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 10586a45cd4f734a8d6a8b2cefbd0a7b11dca725 
+186 door symlink_foreign_registry ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door own_tree_foreign_neighbor ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door alias_cycle_honest_fact ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door alias_cycle_fact_alias ok: rc=1 output=CRITIC_MODEL_UNRESOLVED 
+186 door alias_other_family_control ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 20adb4d6f012dcfcddacd301101fca8b3e48baf1 
+186 door checkout_main_l1 ok: rc=1 output=CHECKOUT_NOT_AT_PR_HEAD 
+186 door checkout_main_l2 ok: rc=1 output=CHECKOUT_NOT_AT_PR_HEAD 
+186 door checkout_main_l3 ok: rc=1 output=CHECKOUT_NOT_AT_PR_HEAD 
+186 door dirty_untracked_l1 ok: rc=1 output=CHECKOUT_DIRTY 
+186 door dirty_modified_l1 ok: rc=1 output=CHECKOUT_DIRTY 
+186 door dirty_baseline_swap_l3 ok: rc=1 output=CHECKOUT_DIRTY 
+186 door dirty_reverted_l1 ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 25b0efae8018176c0cae3abc61a5662eb5ce9d0a 
+186 door detached_head_l1 ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 25b0efae8018176c0cae3abc61a5662eb5ce9d0a 
+186 door other_branch_at_head ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head 41f186b8fe4afa68f514f787006a50e6e13904e6 
+186 door no_git ok: rc=2 output= DOOR_INFRA_ERROR: git rev-parse HEAD: fatal: not a git repository (or any of the parent directories): .git
+186 door shallow_clone ok: rc=2 output= DOOR_INFRA_ERROR: gh pr merge 42 -R a3ka/CompliorOS-architecture --merge --match-head-commit e85194667ecb4f9e9a9d2e7ed349a7490af9f6a3: fatal: invalid reference: main
+Traceback (most recent call last):
+  File "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/arch-door-186-fut_e56k/bin/gh", line 30, in <module>
+    subprocess.run(['git', 'switch', '-q', 'main'], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'switch', '-q', 'main']' returned non-zero exit status 128.
+186 door worktree_only ok: rc=1 output=NO_COMMITTED_CRITIC_VERDICT 
+186 door worktree_repair ok: rc=1 output=NO_CRITIC_ACCEPT_ON_HEAD 
+186 door unreachable_ref ok: rc=1 output=EVIDENCE_REF_NOT_AUTHORIZED 
+186 door trace_author_denied ok: rc=1 output=ACTOR_TRACE_MISMATCH 
+186 door plan_foreign ok: rc=1 output=CRITIC_MODEL_MISMATCH 
+186 door steward_author ok: rc=0 output=СЛИТО: a3ka/CompliorOS-architecture PR 42 head be68f7b04a3401b130c934527c8f60fe35631462 
+186 pin pin_merged ok: rc=0 output=ПИН ВЕРЕН: a3ka/CompliorOS-architecture merge e061d80c853b3d1f59d2b2655ac4535109545cbe ← COMPLIOR-186 
+186 pin lock_missing ok: rc=1 output=ARCHITECTURE_LOCK_MISSING 
+186 pin pin_missing ok: rc=1 output=ARCHITECTURE_PIN_MISSING 
+186 pin pin_wrong ok: rc=1 output=ARCHITECTURE_PIN_MISMATCH 
+186 pin pin_arch_head ok: rc=1 output=ARCHITECTURE_PIN_MISMATCH 
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --model --case live-cli --live-repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/architecture
+RC 0
+EXPECTED 0
+STDOUT
+CELL live-cli OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELLS 1 STABS 0 FAILURES 0 CLI_BACKEND live
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --stabs --live-repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/architecture
+RC 0
+EXPECTED 0
+STDOUT
+CELL report-rc0 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 65af31fcc53bfb8c89930e13efe1cad9ed8a6ac3\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-rc2 OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head b85cddb3fbe6ef8f521105bd02dbb265c0d37d41\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-no-stdout OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 46a40147784f2d2e302ed89c0ce9071bdb198bc0\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-banner OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 8ab43a1757f4022e527aee986e3ca9fac6e4af12\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-stdout-conflict OK rc=0 {"stdout": "СЛИТО: a3ka/CompliorOS-architecture PR 42 head 91be47c2780226b24985951aa9af0ae9ec67f849\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL report-empty OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-malformed OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-missing OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report structure\n", "transport": true, "file_lifecycle": true}
+CELL report-readiness-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid contract readiness\n", "transport": true, "file_lifecycle": true}
+CELL report-section-array OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid mismatch section\n", "transport": true, "file_lifecycle": true}
+CELL report-symlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-hardlink OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-replaced OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-directory OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: invalid report file\n", "transport": true, "file_lifecycle": true}
+CELL report-fifo OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: report file replaced\n", "transport": true, "file_lifecycle": true}
+CELL report-rc1 OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL report-incompatible OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL live-cli OK rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: unsupported return code\n", "transport": true, "file_lifecycle": true}
+CELL ci-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL ci-page-two-red OK rc=1 {"stdout": "CI_NOT_GREEN_ON_HEAD\n", "stderr": ""}
+CELL checkout-main OK rc=1 {"stdout": "CHECKOUT_NOT_AT_PR_HEAD\n", "stderr": ""}
+CELL checkout-dirty OK rc=1 {"stdout": "CHECKOUT_DIRTY\n", "stderr": ""}
+CELL l2 OK rc=1 {"stdout": "L2_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL l3 OK rc=1 {"stdout": "L3_OWNER_APPROVAL_REQUIRED\n", "stderr": "", "transport": true, "file_lifecycle": true}
+CELL baseline-fail OK rc=1 {"stdout": "BASELINE_NOT_PASS\n", "stderr": "", "transport": true, "file_lifecycle": true}
+STAB old-stdout NAMED_RED True HONEST_NEIGHBOR True
+STAB stdout-fallback NAMED_RED True HONEST_NEIGHBOR True
+STAB stdout-authority NAMED_RED True HONEST_NEIGHBOR True
+STAB symlink-followed NAMED_RED True HONEST_NEIGHBOR True
+STAB replacement-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB hardlink-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB rc2-rejected NAMED_RED True HONEST_NEIGHBOR True
+STAB rc1-accepted NAMED_RED True HONEST_NEIGHBOR True
+STAB l2-unchecked NAMED_RED True HONEST_NEIGHBOR True
+STAB compatibility-unchecked NAMED_RED True HONEST_NEIGHBOR True
+ЖИВЫХ 0
+CELLS 26 STABS 10 FAILURES 0 CLI_BACKEND live
+
+STDERR
+
+COMMAND bash fixtures/workshop_project/architecture_actors_252/red_report_252.sh --red-before --case live-cli --live-repo /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/architecture
+RC 1
+EXPECTED 1
+STDOUT
+CELL live-cli RED rc=2 {"stdout": "", "stderr": "DOOR_INFRA_ERROR: npm run check: {\n  \"status\": \"FAIL\",\n  \"scope\": \"ARCHITECTURE_TOOL_INPUT\",\n  \"findings\": [\n    {\n      \"code\": \"MISSING_OPTION_VALUE\",\n      \"message\": \"A value is required for --report\"\n    }\n  ],\n  \"implementationEvidence\": \"NOT_ASSESSED\"\n}\n", "transport": false, "file_lifecycle": false}
+CELLS 1 STABS 0 FAILURES 1 CLI_BACKEND live
+
+STDERR
+
+COMMAND /home/harness/.local/share/node-v24.21.0/bin/node tooling/checks/cli.js check --base governance/baseline/approved.json --report
+RC 1
+EXPECTED 1
+STDOUT
+
+STDERR
+{
+  "status": "FAIL",
+  "scope": "ARCHITECTURE_TOOL_INPUT",
+  "findings": [
+    {
+      "code": "MISSING_OPTION_VALUE",
+      "message": "A value is required for --report"
+    }
+  ],
+  "implementationEvidence": "NOT_ASSESSED"
+}
+
+COMMAND npm run check -- --base governance/baseline/approved.json --report /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/live-facts-gt7phlhe/report.json
+RC 1
+EXPECTED 1
+STDOUT
+
+> complioros-executable-architecture@2.6.41 check
+> node tooling/checks/cli.js check --base governance/baseline/approved.json --report /home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/live-facts-gt7phlhe/report.json
+
+{
+  "status": "FAIL",
+  "requiredModelGate": "FAIL",
+  "implementationEvidence": "NOT_ASSESSED",
+  "unresolved": [
+    "latency.command-acceptance",
+    "latency.first-agent-event",
+    "latency.agent-completion"
+  ],
+  "findings": [
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 23,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 24,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 25,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 26,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 27,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 28,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 29,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 30,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 31,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 32,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 33,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 34,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    },
+    {
+      "ruleId": "FF-APPROVAL-RECORD",
+      "severity": "error",
+      "code": "APPROVAL_RELEASE_UNTRUSTED",
+      "number": 35,
+      "message": "Approval record rejected: APPROVAL_RELEASE_UNTRUSTED."
+    }
+  ],
+  "wordCoverage": "PASS",
+  "sourceUnits": 825,
+  "internalPayloadDesignGaps": 29,
+  "draftContracts": [
+    "contract.api.conversations",
+    "contract.api.disclosures",
+    "contract.api.insurance",
+    "contract.api.invitations",
+    "contract.api.registration",
+    "contract.worker.run-state",
+    "contract.domain.insurance",
+    "contract.domain.registration",
+    "contract.worker.events",
+    "contract.worker.app-ports"
+  ],
+  "baselineStatus": "NOT_EVALUATED",
+  "removalStatus": "NOT_EVALUATED",
+  "downgradeStatus": "NOT_EVALUATED",
+  "baselineReason": "Supply both --base and --base-digest from a trusted review/CI configuration. A candidate-local pin or a generated snapshot is not approval.",
+  "incompatibleContracts": [],
+  "ownershipReviewRequired": [],
+  "designGaps": null,
+  "changeClassification": null,
+  "openArchitectureDecisions": [
+    {
+      "id": "document.contract-snapshot-separation",
+      "title": "Separate Word snapshot counts from the packaged OpenAPI bytes"
+    }
+  ],
+  "report": "/home/harness/.local/state/dev-harness-sessions/c907157c/zones/dev/.omp/profiles/dev/wt/tb530586dd/m/tmp/252v2/live-facts-gt7phlhe/report.json",
+  "exitMeaning": "0 = required architecture gates passed; 1 = violation; 2 = missing design or baseline evidence."
+}
+
+STDERR

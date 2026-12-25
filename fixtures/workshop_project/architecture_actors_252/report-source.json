@@ -1,0 +1,38 @@
+{
+  "repository": "a3ka/CompliorOS-architecture",
+  "commit": "260d991f14ea963b5568259c9185d0a17e79f409",
+  "sha256": {
+    "tooling/checks/cli.js": "d8a285224e6b9a4f90624f35323f054ee3bbcfa8047dbf2cde9213f61fa650d0",
+    "package.json": "9b04a458ed8724d66c5c2c3f92a328de4354ca90b1e97ec20d89e49e4f3ff963",
+    "tooling/checks/baseline.js": "d2af2ac259a9dfddb64682c584aa4ee1af5bda09a8bad61ffee0ace8515da4ba",
+    "tooling/checks/contract-readiness.js": "74d8e6ff5460d6983ce02593974ad31f01579ad0969d6720c9d8b0e55119beb2"
+  },
+  "protocol": {
+    "bare_report_rc": 1,
+    "bare_report_code": "MISSING_OPTION_VALUE",
+    "file_format": "complioros-architecture-report/2.3",
+    "file_baseline_status": "baseline.status",
+    "file_baseline_findings": "baseline.findings",
+    "file_incompatible_contracts": "baseline.compatibility.metrics.incompatibleContracts",
+    "stdout_summary_status": "baselineStatus",
+    "stdout_summary_findings": "findings",
+    "contract_readiness_has_incompatible_contracts": false,
+    "npm_stdout_banner": true,
+    "observed_live_with_file_rc": 1,
+    "observed_live_baseline_status": "NOT_EVALUATED",
+    "observed_live_error_code": "APPROVAL_RELEASE_UNTRUSTED"
+  },
+  "cells": [
+    "report-rc0", "report-rc2", "report-no-stdout", "report-banner", "report-stdout-conflict",
+    "report-empty", "report-malformed", "report-missing", "report-array",
+    "report-readiness-array", "report-section-array", "report-symlink",
+    "report-hardlink", "report-replaced", "report-directory", "report-fifo", "report-rc1",
+    "report-incompatible", "live-cli", "ci-red", "ci-page-two-red", "checkout-main",
+    "checkout-dirty", "l2", "l3", "baseline-fail"
+  ],
+  "stabs": [
+    "old-stdout", "stdout-fallback", "stdout-authority", "symlink-followed",
+    "replacement-unchecked", "hardlink-unchecked", "rc2-rejected", "rc1-accepted",
+    "l2-unchecked", "compatibility-unchecked"
+  ]
+}

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import build
+import report_model
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -98,7 +99,8 @@ else: sys.exit(43)
 FAKE_NPM = '''#!/usr/bin/env python3
 import json, os, pathlib, sys
 with open(os.environ['TOY_EVENTS'], 'a') as f: f.write(json.dumps(['npm'] + sys.argv[1:]) + '\\n')
-if sys.argv[1:] != ['run', 'check', '--', '--base', 'governance/baseline/approved.json', '--report']: sys.exit(43)
+expected = ['run', 'check', '--', '--base', 'governance/baseline/approved.json', '--report']
+if sys.argv[1:7] != expected or len(sys.argv) not in (7, 8): sys.exit(43)
 b = json.loads(pathlib.Path('governance/baseline/approved.json').read_text())
 c = json.loads(pathlib.Path('governance/current.json').read_text())
 m = [k for k in sorted(set(b) | set(c)) if b.get(k) != c.get(k)]
@@ -106,6 +108,13 @@ s = json.loads(pathlib.Path(os.environ['TOY_STATE']).read_text())
 print(json.dumps({'baselineStatus': 'FAIL' if m or s['baseline_fail'] else 'PASS',
  'findings': [{'code': 'BASELINE_MISMATCH', 'section': k} for k in m],
  'contractReadiness': {'incompatibleContracts': []}}))
+if len(sys.argv) == 8:
+    pathlib.Path(sys.argv[7]).write_text(json.dumps({
+        'format': 'complioros-architecture-report/2.3',
+        'baseline': {'status': 'FAIL' if m or s['baseline_fail'] else 'PASS',
+                     'findings': [{'code': 'BASELINE_MISMATCH', 'section': k} for k in m],
+                     'compatibility': {'metrics': {'incompatibleContracts': []}}},
+        'contractReadiness': {'incompatibleContracts': []}}))
 sys.exit(2)
 '''
 
@@ -156,21 +165,24 @@ def fingerprint(root):
             git(root, 'status', '--porcelain'), git(root, 'ls-files', '--stage'), files)
 
 
-def world(tmp, case, script):
+def world(tmp, case, script, project_factory=None):
     project, harness = tmp / 'architecture', tmp / 'harness'
-    init(project)
-    base = {'moduleBoundaries': ['api'], 'resources': {'identity': 'owner'}}
-    current = json.loads(json.dumps(base))
-    write(project, 'governance/baseline/approved.json', json.dumps(base))
-    write(project, 'governance/current.json', json.dumps(current))
-    commit(project, 'baseline')
-    git(project, 'switch', '-qc', 'pr-42')
-    if case == 'l2': current['moduleBoundaries'].append('other')
-    if case == 'l3': current['resources']['identity'] = 'public'
-    write(project, 'governance/current.json', json.dumps(current))
-    write(project, 'model.md', 'L1 relational correction\n' + case + '\n')
-    sha = commit(project, 'arch(L1): COMPLIOR-252 ' + case)
-    other = git(project, 'rev-parse', 'HEAD^')
+    if project_factory is not None:
+        sha, other = project_factory(project)
+    else:
+        init(project)
+        base = {'moduleBoundaries': ['api'], 'resources': {'identity': 'owner'}}
+        current = json.loads(json.dumps(base))
+        write(project, 'governance/baseline/approved.json', json.dumps(base))
+        write(project, 'governance/current.json', json.dumps(current))
+        commit(project, 'baseline')
+        git(project, 'switch', '-qc', 'pr-42')
+        if case == 'l2': current['moduleBoundaries'].append('other')
+        if case == 'l3': current['resources']['identity'] = 'public'
+        write(project, 'governance/current.json', json.dumps(current))
+        write(project, 'model.md', 'L1 relational correction\n' + case + '\n')
+        sha = commit(project, 'arch(L1): COMPLIOR-252 ' + case)
+        other = git(project, 'rev-parse', 'HEAD^')
     registry = json.loads(build.pinned('config/agent_models.json'))
     if case == 'registry-permuted':
         keys = list(registry['models'])
@@ -294,15 +306,18 @@ def world(tmp, case, script):
     return project, harness, env, argv, sha
 
 
-def cell(script, case, legacy=False):
+def cell(script, case, legacy=False, setup=None, expectation=None, observe=None, project_factory=None):
     with tempfile.TemporaryDirectory(prefix='actors-252-', dir=os.environ.get('TMPDIR')) as directory:
         tmp = Path(directory)
-        project, harness, env, argv, sha = world(tmp, case, script)
+        project, harness, env, argv, sha = world(tmp, case, script, project_factory)
+        if setup is not None:
+            setup(tmp, project, harness, env, argv, sha)
         before, installation = fingerprint(project), fingerprint(harness)
         result = call(argv[:4] if legacy else argv, project, env)
         events = [json.loads(line) for line in (tmp / 'events.jsonl').read_text().splitlines()] if (tmp / 'events.jsonl').exists() else []
         merges = [event for event in events if event[:3] == ['gh', 'pr', 'merge']]
-        expected_rc, reason = (1, 'AUTHOR_IS_MERGER') if legacy else CELLS[case]
+        expected_rc, reason = ((1, 'AUTHOR_IS_MERGER') if legacy else
+                               expectation if expectation is not None else CELLS[case])
         if expected_rc == 0:
             parents = git(project, 'rev-list', '--parents', '-n', '1', 'HEAD').split()
             ok = (result.returncode == 0 and merges == [['gh', 'pr', 'merge', '42', '-R', REPOSITORY,
@@ -318,13 +333,15 @@ def cell(script, case, legacy=False):
             if case in ('checkout-main', 'checkout-dirty'):
                 ok = ok and not any(event[0] == 'npm' for event in events)
         ok = ok and fingerprint(harness) == installation
+        if observe is not None:
+            ok = observe(tmp, events, result) and ok
         return ok, result
 
 
 def syntax():
     for path in HERE.glob('*.py'): ast.parse(path.read_text(), filename=str(path))
     with tempfile.TemporaryDirectory(prefix='syntax-252-', dir=os.environ.get('TMPDIR')) as directory:
-        scripts = [write(Path(directory), 'model.sh', build.model()), *HERE.glob('*.sh')]
+        scripts = [write(Path(directory), 'model.sh', report_model.model()), *HERE.glob('*.sh')]
         shellcheck = os.environ.get('VALIDATE_STD_SHELLCHECK') or shutil.which('shellcheck')
         for path in scripts:
             for argv in [argv for argv in (['bash', '-n', path],
@@ -355,7 +372,7 @@ def main():
         ok, result = cell(build.pinned(build.SUBJECT), 'one-account', legacy=True)
         print('LEGACY', 'EXPECTED_REFUSAL' if ok else 'RED', 'rc=' + str(result.returncode), result.stdout.strip())
         return int(not ok)
-    script = (args.repo.resolve() / build.SUBJECT).read_text() if args.repo else build.model()
+    script = (args.repo.resolve() / build.SUBJECT).read_text() if args.repo else report_model.model()
     failures = 0
     cases = [args.case] if args.case else CELLS
     # Honest control is run first, in full, even for mutation mode.
