@@ -1105,6 +1105,9 @@ def lane_matches(raw, lane, argv):
 # ── 259/3: квалификация реального CI-контекста Complior-back (И11–И12) ──────
 # Конечный канон контекста лежит в scripts/qualified_runners_259/contexts/
 # установки I и читается ТОЛЬКО на закреплённом коммите I (installation_blob).
+# Канон 273 v4 отличается от 259/3 одной правкой: корневая команда установки
+# в contexts/complior-back-ci.yml — `npm ci --ignore-scripts --no-audit --no-fund`;
+# остальные поля канона и байты runner неизменны.
 # Кандидат канон НЕ расширяет: сравниваются разобранные стандартным
 # YAML-инструментом структуры — все поля workflow кроме jobs, все поля
 # выбранного job кроме steps и упорядоченные шаги от начала до цели
@@ -1135,21 +1138,23 @@ CONTEXT_CHECKOUT = re.compile(
     r'\[command\]/usr/bin/git checkout --progress --force refs/remotes/pull/([1-9][0-9]*)/merge')
 CONTEXT_HEAD = re.compile(
     r'HEAD is now at ([0-9a-f]{8,40}) Merge ([0-9a-f]{40}) into ([0-9a-f]{40})')
-# ── И11: корневой package.json кандидата как вход установки (259 v3) ──────────
-# Квалифицированный префикс канона 259/3 исполняет `npm ci --no-audit --no-fund`
-# БЕЗ --ignore-scripts, а шаги префикса кандидата обязаны совпадать с шагами
-# канона (context_equal). Значит lifecycle-скрипт committed корневого
-# package.json кандидата исполняется ДО целевого шага и может подменить
-# закреплённый runner (И7): совпадение committed байтов тогда НЕ доказывает
-# совпадение исполненных байтов. Поэтому lifecycle-имена npm исключают
-# квалификацию контекста: отказ именованный (CONTEXT_NOT_QUALIFIED).
+# ── И11: корневой package.json кандидата как вход установки (259 v3 → 273 v4) ─
+# Канон 273 v4 исполняет единственную корневую команду установки
+# `npm ci --ignore-scripts --no-audit --no-fund`, а шаги префикса кандидата
+# обязаны совпадать с шагами канона (context_equal). CLI-флаг --ignore-scripts
+# сильнее npm_config_ignore_scripts=false, поэтому install-код корня (включая
+# неявный binding.gyp и .npmrc script-shell) до целевого шага НЕ исполняется
+# и подменить закреплённый runner (И7) не может. Корневой lifecycle-guard
+# остаётся defense-in-depth: lifecycle-имена npm по-прежнему исключают
+# квалификацию контекста — отказ именованный (CONTEXT_NOT_QUALIFIED).
 # Запрещены preinstall/install/postinstall/preprepare/prepare/postprepare,
 # корневые reify-хуки npm predependencies/dependencies/postdependencies (npm
 # исполняет их для КОРНЕВОГО пакета при установке зависимостей — до целевого
 # шага) и пространство prepublish*. Допустимы: отсутствие scripts, только
 # test/lint/build, lock без hasInstallScript, неисполняемый вложенный
-# package.json вне workspaces. Установочный код ЗАВИСИМОСТЕЙ и workspaces этой
-# гарантией НЕ закрыт: канон фиксирует только корневой вход.
+# package.json вне workspaces. Установочный код ЗАВИСИМОСТЕЙ и workspaces при
+# канонической установке не исполняется, но guard смотрит только на корневой
+# вход: перечень файлов не расширяется.
 CONTEXT_LIFECYCLE_HOOKS = frozenset(('preinstall', 'install', 'postinstall',
                                      'predependencies', 'dependencies',
                                      'postdependencies',
@@ -1485,11 +1490,11 @@ def context_qualification(repo, prefix, head, number, workflow, job, step, key, 
     expected = context_projection(canon, canon_job, canon_step)
     if not context_equal(candidate, expected, head):
         return False, CONTEXT_NOT_QUALIFIED, set(), set(), runner
-    # Шаги префикса кандидата совпали с шагами канона: префикс исполняет
-    # `npm ci` без --ignore-scripts, поэтому lifecycle-скрипт корневого
-    # package.json кандидата — исполняемый ДО цели код. Он исключает
-    # квалификацию контекста: исполненный runner может не совпадать с
-    # закреплённым (И7).
+    # Шаги префикса кандидата совпали с шагами канона: канон v4 исполняет
+    # `npm ci --ignore-scripts --no-audit --no-fund`, поэтому lifecycle-скрипт
+    # корневого package.json кандидата до цели НЕ исполняется. Guard остаётся
+    # defense-in-depth: lifecycle-хуки корня по-прежнему исключают квалификацию
+    # контекста (CONTEXT_NOT_QUALIFIED).
     if not context_lifecycle_safe(repo, head):
         return False, CONTEXT_NOT_QUALIFIED, set(), set(), runner
     response = api(prefix + '/actions/runs?head_sha=' + head + '&per_page=100')

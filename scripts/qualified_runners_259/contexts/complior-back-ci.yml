@@ -64,7 +64,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python3 tests/tools/check_harness_fixtures.py --base "$BASE" --head "$HEAD"
 
   arch:
@@ -115,7 +115,7 @@ jobs:
       - name: Verify the architecture checkout before the product lane
         run: node .architecture/tooling/integration/verify-pin.js .architecture architecture.lock.json --checkout > /dev/null
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: pip install -r docs/requirements-validation.txt
       - name: Run the shared backend runner
         run: python3 tests/tools/run_backend_ci.py --lane arch --out evidence/ci/arch-runner
@@ -147,7 +147,7 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python3 tests/tools/run_backend_ci.py --lane backend --out evidence/ci/backend
       # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
       # (квота артефактов GitHub не тратится). Бывший шаг actions/upload-artifact;
@@ -222,7 +222,7 @@ jobs:
       - name: Verify the architecture checkout before the product lane
         run: node .architecture/tooling/integration/verify-pin.js .architecture architecture.lock.json --checkout > /dev/null
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix .architecture
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - env:
           COMPLIOR_TEST_PG_ADMIN_URL: postgres://postgres:ci-synthetic-only@127.0.0.1:${{ job.services.pg.ports['5432'] }}/postgres
           # Контракт 243 (И7): каталог мира world180 в CI принадлежит раннеру. Шаг (не job-env:
@@ -257,7 +257,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       # provenance без клона донора: байты донора сверяются локально (`--local --donor`).
       - run: python3 tests/tools/run_backend_ci.py --lane checks --out evidence/ci/checks
       # Контракт 187: артефакты — ЛОКАЛЬНЫЙ каталог сервера, на GitHub не загружаются
@@ -377,7 +377,7 @@ jobs:
       - name: Install YAML parser
         run: python3 -m pip install PyYAML==6.0.3
       - name: Install root PG driver
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install isolated engine
         run: npm ci --prefix tests/spikes/runtime-r0
       - name: Audit engine
