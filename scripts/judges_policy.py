@@ -169,7 +169,9 @@ def technical_grant(args, states):
     только этот технический отказ и только пока на данном OBJECT нет
     содержательного RELEASE verdikt_zakommiten; расход — первый последующий
     START судьи данного адреса (независимо от holder/исхода/повторной
-    записи); сама проверка право не расходует, содержательный круг/D11/
+    записи); израсходованное право возвращает только допуск с НОВЫМ
+    коммитом-разрешением, повтор строки того же коммита права не даёт
+    (R-1411); сама проверка право не расходует, содержательный круг/D11/
     ARBITRATION_REQUIRED этим правом не разрешаются. Мьютекс от accounting
     до START держит дверь; новых журналов и писателя START нет.
     """
@@ -178,6 +180,8 @@ def technical_grant(args, states):
     address = {'repoId': args.repo_id, 'subjectId': args.subject,
                'rol': args.role, 'object': args.object}
     granted = False
+    spent = set()
+    current = None
     for line in Path(args.ledger).read_bytes().split(b'\n'):
         if not line:
             continue
@@ -188,7 +192,9 @@ def technical_grant(args, states):
         if not all(row.get(key) == value for key, value in address.items()):
             continue
         if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
-            return False
+            spent.add(current)
+            granted = False
+            continue
         if row.get('t') != 'SANKCIJA' or row.get('kind') != 'tekhnicheskij-dopusk':
             continue
         if granted:
@@ -196,6 +202,8 @@ def technical_grant(args, states):
         authorization = row.get('authorization')
         decision = row.get('ownerDecision')
         if not isinstance(authorization, str) or not re.fullmatch('[0-9a-f]{40}', authorization):
+            continue
+        if authorization in spent:
             continue
         if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):
             continue
@@ -219,6 +227,7 @@ def technical_grant(args, states):
                        if line.startswith(b'JUDGES_TECHNICAL_GRANT ')]
         if grant_lines == [canonical.encode()]:
             granted = True
+            current = authorization
     return granted
 
 

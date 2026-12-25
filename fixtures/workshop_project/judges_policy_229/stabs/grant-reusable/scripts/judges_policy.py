@@ -75,6 +75,8 @@ def technical_grant(args, states):
     address = {'repoId': args.repo_id, 'subjectId': args.subject,
                'rol': args.role, 'object': args.object}
     granted = False
+    spent = set()
+    current = None
     for line in Path(args.ledger).read_bytes().split(b'\n'):
         if not line:
             continue
@@ -84,8 +86,8 @@ def technical_grant(args, states):
             continue
         if not all(row.get(key) == value for key, value in address.items()):
             continue
-        if False:
-            return False
+        if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':
+            continue
         if row.get('t') != 'SANKCIJA' or row.get('kind') != 'tekhnicheskij-dopusk':
             continue
         if granted:
@@ -93,6 +95,8 @@ def technical_grant(args, states):
         authorization = row.get('authorization')
         decision = row.get('ownerDecision')
         if not isinstance(authorization, str) or not re.fullmatch('[0-9a-f]{40}', authorization):
+            continue
+        if authorization in spent:
             continue
         if not isinstance(decision, str) or not re.fullmatch('R-[0-9]+/V-[0-9]+', decision):
             continue
@@ -115,6 +119,7 @@ def technical_grant(args, states):
                        if line.startswith(b'JUDGES_TECHNICAL_GRANT ')]
         if grant_lines == [canonical.encode()]:
             granted = True
+            current = authorization
     return granted
 
 

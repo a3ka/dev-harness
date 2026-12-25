@@ -11,7 +11,7 @@ import tempfile
 
 GRANT_CASES = (
     'grant-interruption', 'grant-environment', 'grant-stop',
-    'grant-second-use', 'grant-replayed-row', 'grant-future-refs',
+    'grant-second-use', 'grant-replayed-row', 'grant-future-refs', 'grant-new-commit',
     'grant-other-repo', 'grant-other-subject', 'grant-other-role', 'grant-other-object',
     'grant-missing', 'grant-malformed', 'grant-unpublished', 'grant-forged-message',
     'grant-ordinary-sanction', 'grant-content-limit', 'grant-content-repeat',
@@ -154,7 +154,8 @@ def grant_case(p, source, name):
         config_before = (source / 'config/judges-policy.json').read_bytes()
         profile_before = (m.repo / 'harness.project.json').read_bytes()
         allowed = name in ('grant-interruption', 'grant-environment', 'grant-stop',
-                           'grant-second-use', 'grant-replayed-row', 'grant-future-refs')
+                           'grant-second-use', 'grant-replayed-row', 'grant-future-refs',
+                           'grant-new-commit')
         door = source / 'scripts/zamok_predmeta.sh'
         observations = []
         baseline = future_door_control(p, door, m, obj, before) if name == 'grant-future-refs' else None
@@ -223,6 +224,23 @@ def grant_case(p, source, name):
         p.command(p.old.osvobodit(door, m, '141', 'Extra229'), 0)
         if name == 'grant-replayed-row':
             append(m, record)
+        if name == 'grant-new-commit':
+            # R-1411: a NEW published owner commit gives exactly one more START;
+            # replaying that spent commit afterwards gives nothing.
+            renewed = authorization(p, m, obj, name, bare)
+            p.check(renewed['authorization'] != record['authorization'], 'GRANT_NEW_COMMIT_SAME_ID')
+            append(m, renewed)
+            before_new = m.ledger.read_bytes()
+            result = p.old.sudit(door, m, p.attempt(m, 'critic', 'ExtraNew229', obj))
+            p.command(result, 0)
+            p.check(m.ledger.read_bytes().startswith(before_new), 'GRANT_NEW_COMMIT_REWROTE_HISTORY')
+            rows = [json.loads(line) for line in m.ledger.read_bytes()[len(before_new):].splitlines()]
+            p.check(len(rows) == 1 and rows[0].get('t') == 'START'
+                    and rows[0].get('holder') == 'ExtraNew229' and rows[0].get('object') == obj,
+                    'GRANT_NEW_COMMIT_NO_START ' + repr(rows))
+            m.zhurnal('ExtraNew229', sdal=True)
+            p.command(p.old.osvobodit(door, m, '141', 'ExtraNew229'), 0)
+            append(m, renewed)
         before_second = m.ledger.read_bytes()
         result = p.old.sudit(door, m, p.attempt(m, 'critic', 'ExtraAgain229', obj))
         diagnosis = 'BUDGET_EXHAUSTED' if name == 'grant-stop' else 'ARBITRATION_REQUIRED'
