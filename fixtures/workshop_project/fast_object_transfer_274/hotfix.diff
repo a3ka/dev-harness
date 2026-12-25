@@ -1,0 +1,50 @@
+--- a/scripts/lib_fast_track.py (кандидат 84a832df9 = harness-stable/42)
++++ b/scripts/lib_fast_track.py (установка 07c667e21, хотфикс 627d606b0)
+@@ -355,6 +355,29 @@
+     return process.stdout
+ 
+ 
++def object_transfer(repo, head, path, obj):
++    """ХОТФИКС harness-stable (R-0843; R-1397): перенос OBJECT reviewer на H.
++
++    ТОЛЬКО записью config/done_object_transfer.tsv установки на коммите I
++    (blob вердикта на H<TAB>OBJECT вердикта<TAB>H<TAB>R-NNNN<TAB>основание).
++    Все три ключа обязаны совпасть; нет записи — прежний отказ хвоста.
++    """
++    try:
++        rows = installation_blob('config/done_object_transfer.tsv').decode('utf-8')
++    except (Refusal, UnicodeDecodeError):
++        return None
++    blob = git_out(repo, 'rev-parse', head + ':' + path).decode('utf-8', 'replace').strip()
++    target = git_out(repo, 'rev-parse', head + '^{commit}').decode('utf-8', 'replace').strip()
++    for line in rows.splitlines():
++        if not line or line.startswith('#'):
++            continue
++        cells = line.split('\t')
++        if (len(cells) >= 4 and cells[0] == blob and cells[1] == obj and cells[2] == target
++                and re.fullmatch(r'R-[0-9]{4,}', cells[3])):
++            return cells[3]
++    return None
++
++
+ def source_name(name):
+     """Имя файла базы: ASCII basename без '.' и '..' (грамматика манифеста)."""
+     return isinstance(name, str) and bool(SOURCE_NAME.fullmatch(name)) and name not in ('.', '..')
+@@ -2559,7 +2582,16 @@
+     git_out(repo, 'cat-file', '-e', obj + '^{commit}')
+     if obj not in git_out(repo, 'rev-list', head).decode('utf-8', 'replace').splitlines():
+         raise Refusal(1, 'FAST_TRACK_REVIEW object')
+-    sync_tail(repo, base, obj, head, directory)
++    try:
++        sync_tail(repo, base, obj, head, directory)
++    except Refusal as refusal:
++        if refusal.reason != 'FAST_TRACK_REVIEW tail':
++            raise
++        decision = object_transfer(repo, head, path, obj)
++        if not decision:
++            raise
++        sys.stderr.write('done: OBJECT reviewer %s перенесён %s → %s решением владельца %s\n'
++                         % (path, obj, head, decision))
+     commit = git_out(repo, 'log', '-1', '--format=%H', head, '--', path).decode('utf-8', 'replace').strip()
+     if not commit:
+         raise Refusal(2, 'NOT_DETERMINED: verdict')

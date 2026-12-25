@@ -1,0 +1,68 @@
+"""Literal outcomes and code-bound distinguishing inputs (Н-39)."""
+BASE = '7f6602e10f2ee9fdf43dac06a939951fb7ebf23c'
+TABLE = 'config/done_object_transfer.tsv'
+CONTRACT = 'contracts/274-fast-object-reviewer-perenos.md'
+# (subject rc, exact reason before door prefix, transfer notice)
+CASES = {
+    'matched': (0, '', True),
+    'four-columns': (0, '', True),
+    'long-decision': (0, '', True),
+    'duplicates': (0, '', True),
+    'comments-with-match': (0, '', True),
+    'invalid-before-match': (0, '', True),
+    'crlf': (0, '', True),
+    'installation-worktree-shadow': (0, '', True),
+    'r1397-147': (0, '', True),
+    'r1397-151': (0, '', True),
+    'ordinary-tail': (0, '', False),
+    'no-row': (1, 'FAST_TRACK_REVIEW tail', False),
+    'wrong-blob': (1, 'FAST_TRACK_REVIEW tail', False),
+    'wrong-object': (1, 'FAST_TRACK_REVIEW tail', False),
+    'wrong-head': (1, 'FAST_TRACK_REVIEW tail', False),
+    'short-decision': (1, 'FAST_TRACK_REVIEW tail', False),
+    'lower-decision': (1, 'FAST_TRACK_REVIEW tail', False),
+    'empty-decision': (1, 'FAST_TRACK_REVIEW tail', False),
+    'decision-suffix': (1, 'FAST_TRACK_REVIEW tail', False),
+    'decision-space': (1, 'FAST_TRACK_REVIEW tail', False),
+    'short-row': (1, 'FAST_TRACK_REVIEW tail', False),
+    'comments-only': (1, 'FAST_TRACK_REVIEW tail', False),
+    'missing-table': (1, 'FAST_TRACK_REVIEW tail', False),
+    'unreadable-table': (1, 'FAST_TRACK_REVIEW tail', False),
+    'invalid-utf8': (1, 'FAST_TRACK_REVIEW tail', False),
+    'project-only': (1, 'FAST_TRACK_REVIEW tail', False),
+    'installation-index-only': (1, 'FAST_TRACK_REVIEW tail', False),
+    'foreign-subject': (1, 'FAST_TRACK_REVIEW tail', False),
+    'foreign-pr': (1, 'FAST_TRACK_REVIEW tail', False),
+    'review-object': (1, 'FAST_TRACK_REVIEW object', False),
+    'review-carrier': (1, 'FAST_TRACK_REVIEW carrier', False),
+    'review-round': (1, 'FAST_TRACK_REVIEW round', False),
+    'review-decision': (1, 'FAST_TRACK_REVIEW decision', False),
+    'review-identity': (1, 'FAST_TRACK_REVIEW identity', True),
+    'test-ci': (1, 'FAST_TRACK_TEST_CI', False),
+    'scope': (1, 'FAST_TRACK_SCOPE PROTECTED_PATH: "secure/auth.js"', False),
+    'pr': (1, 'FAST_TRACK_PR', False),
+    'ci': (1, 'FAST_TRACK_CI', False),
+}
+# Every bad input is independently required RED. Each neighbor must remain GREEN.
+LINKS = {
+    'no-transfer': (('matched',), 'no-row'),
+    'ignore-blob': (('wrong-blob', 'foreign-subject'), 'matched'),
+    'ignore-object': (('wrong-object',), 'matched'),
+    'ignore-head': (('wrong-head', 'foreign-pr'), 'matched'),
+    'loose-decision': (('short-decision', 'lower-decision', 'empty-decision',
+                        'decision-suffix', 'decision-space'), 'long-decision'),
+    'four-only': (('comments-with-match',), 'four-columns'),
+    'reject-duplicates': (('duplicates',), 'matched'),
+    'first-row-only': (('invalid-before-match',), 'matched'),
+    'missing-authorizes': (('missing-table', 'unreadable-table', 'invalid-utf8'), 'matched'),
+    'short-row-authorizes': (('short-row',), 'four-columns'),
+    'project-source': (('project-only',), 'no-row'),
+    'worktree-source': (('installation-worktree-shadow',), 'no-row'),
+    'index-source': (('installation-index-only',), 'no-row'),
+    'notice-missing': (('matched',), 'ordinary-tail'),
+    'early-return': (('review-identity',), 'matched'),
+    'all-refusals': (('review-object', 'review-carrier', 'review-round',
+                       'review-decision', 'test-ci', 'scope', 'pr', 'ci'), 'matched'),
+}
+BEFORE_RED = {door + '/' + case for door in ('shell', 'lib')
+              for case, (rc, _, notice) in CASES.items() if notice}
