@@ -198,9 +198,20 @@ MUTATIONS.update({
         ['grant-interruption', 'grant-environment', 'grant-stop']),
     'grant-reusable': (
         'scripts/judges_policy.py',
-        "        if granted and row.get('t') == 'START' and row.get('klass') == 'sudja':\n            return False",
-        '        if False:\n            return False',
+        "            spent.add(current)\n            granted = False\n            continue\n",
+        '            continue\n',
         ['grant-second-use', 'grant-replayed-row']),
+    # R-1411: право разовое на КАЖДЫЙ owner-коммит — израсходованный коммит не
+    # возвращается повтором строки, а новый коммит даёт ровно одно право.
+    'grant-spent-replay': (
+        'scripts/judges_policy.py',
+        '        if authorization in spent:\n            continue\n', '',
+        ['grant-replayed-row']),
+    'grant-once-ever': (
+        'scripts/judges_policy.py',
+        "            spent.add(current)\n            granted = False\n            continue\n",
+        '            return False\n',
+        ['grant-new-commit']),
     'grant-ignore-address': (
         'scripts/judges_policy.py',
         'if not all(row.get(key) == value for key, value in address.items()):',
