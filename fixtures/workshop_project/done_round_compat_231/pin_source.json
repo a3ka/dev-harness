@@ -1,0 +1,82 @@
+[
+  {
+    "role": "adversary",
+    "suffix": "1",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-1.md",
+    "first": "FAIL",
+    "object": "2a325d3959bd77a88fa5155ae84e670147b95a68",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=реализация; роль=adversary; вызов=1; модель-факт=openai-codex/gpt-6.1-terra (TRACE пакета); сессия=Adversary302J; PR=1585; основание=рисковый предмет; исключение=нет."
+  },
+  {
+    "role": "adversary",
+    "suffix": "2",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-2.md",
+    "first": "FAIL",
+    "object": "e1e092375061e0b6dae40f9adc55995ff662c61b",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=реализация; PR=1585; роль=adversary; вызов=2; модель-факт=openai-codex/gpt-6.1-terra (`models_actual --tsv --bind --session Adversary302K`, rc 0); сессия=Adversary302K; основание=рисковый предмет, авторизация и права БД; исключение=нет. Судья не автор предмета: в диапазоне авторы implementer, architect и orchestrator."
+  },
+  {
+    "role": "adversary",
+    "suffix": "3",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-3.md",
+    "first": "FAIL",
+    "object": "d210c0ea7f72348a49bec9b39e203ac4cba7e655",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=реализация; PR=1585; роль=adversary; вызов=3; модель-факт=openai-codex/gpt-6.1-terra (`models_actual.sh --tsv --bind --session Adversary302M`, rc 0); сессия=Adversary302M; основание=рисковый предмет, авторизация и права БД; исключение=нет. Кандидат неизменяем; авторы дельты implementer, architect и orchestrator, судья не автор."
+  },
+  {
+    "role": "adversary",
+    "suffix": "4",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-4.md",
+    "first": "accept",
+    "object": "b1b9d74d4e15dc29613def0d890e413e965629d4",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=исполнение арбитража и зависимый регресс; PR=1585; роль=adversary; вызов=4; модель-план и модель-факт=openai-codex/gpt-6.1-terra (`models_actual.sh --tsv --bind`, rc 0); сессия=Adversary302N; основание=R-1597 и решение Arbiter302A. Кандидат неизменяем; проверка и мутации выполнены независимо от автора. Совпадение модели с другими судьями не является отказом по контракту 166. Это не полный круг и не подпись reviewer."
+  },
+  {
+    "role": "adversary",
+    "suffix": "5",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-5.md",
+    "first": "FAIL",
+    "object": "8948f2e206c98b4b5b3ace9caf98aba223992515",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=реализация PR #1585; роль=adversary; вызов=5; основание=reviewer-1 Б-1; исключение=R-1604; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra; сессия=Adversary302O; OBJECT=8948f2e206c98b4b5b3ace9caf98aba223992515."
+  },
+  {
+    "role": "adversary",
+    "suffix": "6",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-6.md",
+    "first": "accept",
+    "object": "4a5c7e82603a08ec8bd31dbf46adb8f77509b90d",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302; фаза=реализация PR #1585; роль=adversary; вызов=6; основание=R-1624, дельта Б-1 adversary-5 и зависимый регресс; модель-план=openai-codex/gpt-6.1-terra; модель-факт=openai-codex/gpt-6.1-terra (`models_actual.sh --tsv --bind`); сессия=Adversary302T."
+  },
+  {
+    "role": "adversary",
+    "suffix": "pin36",
+    "path": ".harness/verdicts/adversary/contracts-302-impl-pin36.md",
+    "first": "accept",
+    "object": "5482b9358c9d1b4d3f1e45eda1bc221c08af8f1d",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302 (pin из lock); PR #1580 — перепин по R-1440; фаза=pin36 (узкий, дельта генераторов); роль=adversary; вызов=1; модель-план=adversary-tier (openai-codex/gpt-6.1-terra); модель-факт=openai-codex/gpt-6.1-terra; сессия=Adversary302P36; слово=R-1440"
+  },
+  {
+    "role": "review",
+    "suffix": "1",
+    "path": ".harness/verdicts/review/contracts-302-impl-1.md",
+    "first": "FAIL",
+    "object": "b1b9d74d4e15dc29613def0d890e413e965629d4",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302 (frozen/contracts/302/1); PR #1585; фаза=impl-1; роль=reviewer; вызов=1; модель-план=reviewer-tier (anthropic/claude-opus-5-6); модель-факт=anthropic/claude-opus-5-6; предыдущий=Adversary302N (accept на том же OBJECT, вызов 4)"
+  },
+  {
+    "role": "review",
+    "suffix": "2",
+    "path": ".harness/verdicts/review/contracts-302-impl-2.md",
+    "first": "accept",
+    "object": "4a5c7e82603a08ec8bd31dbf46adb8f77509b90d",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302 (frozen/contracts/302/1); PR #1585; фаза=impl-2; роль=reviewer; вызов=2; модель-план=reviewer-tier (anthropic/claude-opus-5-6); модель-факт=anthropic/claude-opus-5-6; предыдущий=Adversary302T (accept на том же OBJECT, вызов 6)"
+  },
+  {
+    "role": "review",
+    "suffix": "pin36",
+    "path": ".harness/verdicts/review/contracts-302-impl-pin36.md",
+    "first": "accept",
+    "object": "5482b9358c9d1b4d3f1e45eda1bc221c08af8f1d",
+    "record": "СУД: repo=a3ka/Complior-back; предмет=302 (pin из lock); PR #1580 — перепин по R-1440; фаза=pin36 (узкий, дельта генераторов); роль=reviewer; вызов=1; модель-план=reviewer-tier opus (anthropic/claude-opus-5-5); модель-факт=anthropic/claude-opus-5-5; сессия=Reviewer302P36; слово=R-1440"
+  }
+]

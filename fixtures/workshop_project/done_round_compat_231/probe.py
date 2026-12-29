@@ -369,6 +369,7 @@ def main():
     for mode in ('model', 'stabs', 'sintaksis', 'catalog', 'regression224'):
         modes.add_argument('--' + mode, action='store_true')
     parser.add_argument('--exception247-only', action='store_true')
+    parser.add_argument('--pin-only', action='store_true')
     args = parser.parse_args()
     scratch = ROOT / 'tmp/scratch-arch231'
     scratch.mkdir(parents=True, exist_ok=True)
@@ -383,6 +384,9 @@ def main():
     exception247 = importlib.util.module_from_spec(spec247)
     spec247.loader.exec_module(exception247)
     if args.catalog:
+        import pin_cases
+        print('PIN_KLETKI', len(pin_cases.CASES), 'PIN_STABY', len(pin_cases.MUTATIONS))
+        print('\n'.join(pin_cases.CASES))
         print('KLETKI', len(CASES), 'STABY', len({x['stab'] for x in source['stab_vhod']}), 'SVJAZI', len(source['stab_vhod']))
         exception247.catalog()
         print('\n'.join(CASES))
@@ -400,7 +404,7 @@ def main():
         print('SINTAKSIS', len(saved) + 1, 'SHELLCHECK', 2)
         return 0
     exception_red = 0
-    if not args.regression224:
+    if not args.regression224 and not args.pin_only:
         candidate = None if args.model or args.stabs else (tools / 'scripts/done_contract.sh').read_bytes()
         exception_red = exception247.check(candidate, tools, model=args.model, stabs=args.stabs)
         if args.exception247_only or (args.stabs and exception_red):
@@ -411,6 +415,10 @@ def main():
             result = subprocess.run(['bash', str(HERE.parent / 'svezhest_verdikta_done_224/red_svezhest_verdikta_done_224.sh'), '--repo', str(subject.parents[1]), '--legacy-only'], check=False)
             print('REGRESSION224_RAW_RC', result.returncode)
             return result.returncode
+    import pin_cases
+    pin_red = pin_cases.check(tools, model=args.model, stabs=args.stabs)
+    if pin_red or args.pin_only:
+        return int(pin_red != 0)
     if args.stabs:
         if suite(model, CASES, 'CONTROL', tools):
             return 1
