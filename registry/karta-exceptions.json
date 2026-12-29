@@ -138,6 +138,28 @@
       "author": "implementer",
       "date": "2026-12-19",
       "owner_ref": "R-1184"
+    },
+    {
+      "blob": "270e6f6e5eedd61361a13511f66338fc45889432",
+      "call": "36",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/adversary/contracts-302-impl-pin36.md",
+      "role": "adversary",
+      "reason": "Числовой конфликт имени -impl-pin36 и метки вызова=1 pin36-вердикта Complior-back 302 (adversary): круг pin36 — свежайший; форма -impl-pin в config/done_forms.json; R-1685",
+      "author": "implementer",
+      "date": "2026-12-29",
+      "owner_ref": "R-1685"
+    },
+    {
+      "blob": "8b1f07eec0d4728795496819509b91caa7881612",
+      "call": "36",
+      "kind": "numeric-conflict",
+      "carrier": ".harness/verdicts/review/contracts-302-impl-pin36.md",
+      "role": "review",
+      "reason": "Числовой конфликт имени -impl-pin36 и метки вызова=1 pin36-вердикта Complior-back 302 (review): круг pin36 — свежайший; форма -impl-pin в config/done_forms.json; R-1685",
+      "author": "implementer",
+      "date": "2026-12-29",
+      "owner_ref": "R-1685"
     }
   ]
 }
