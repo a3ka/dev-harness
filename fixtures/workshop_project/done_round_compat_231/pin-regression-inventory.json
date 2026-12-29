@@ -1,0 +1,150 @@
+{
+  "fixtures/freeze_contract": [
+    "fixtures/freeze_contract/fail_closed_992.py"
+  ],
+  "fixtures/workshop_project/arch_ci_review_223": [
+    "fixtures/workshop_project/arch_ci_review_223/probe.py"
+  ],
+  "fixtures/workshop_project/arh_root_265": [
+    "fixtures/workshop_project/arh_root_265/context.json"
+  ],
+  "fixtures/workshop_project/bjudzhet_krugov_246": [
+    "fixtures/workshop_project/bjudzhet_krugov_246/source.json"
+  ],
+  "fixtures/workshop_project/ci_required_checks_243": [
+    "fixtures/workshop_project/ci_required_checks_243/source.json"
+  ],
+  "fixtures/workshop_project/done_chislovaja_metka_255": [
+    "fixtures/workshop_project/done_chislovaja_metka_255/model/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/all-numeric/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/any-call/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/duplicate-blob/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/duplicate-json-key/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/ignore-blob/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/ignore-carrier/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/ignore-role/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/legacy-entry-numeric/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/no-extension/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/path-instead-blob/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/skip-schema/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/subject-registry/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/substitute-name-call/done_contract.sh",
+    "fixtures/workshop_project/done_chislovaja_metka_255/stabs/worktree-registry/done_contract.sh"
+  ],
+  "fixtures/workshop_project/done_metki_247": [
+    "fixtures/workshop_project/done_metki_247/model/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/probe.py",
+    "fixtures/workshop_project/done_metki_247/stabs/call-mismatch-allowed/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/case-insensitive/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/case-insensitive/numeric-schema.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/duplicate-allowed/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/duplicate-key-allowed/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/no-registry-lookup/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/plain-covered/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/prefix-match/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/subject-registry/done_contract.sh",
+    "fixtures/workshop_project/done_metki_247/stabs/worktree-registry/done_contract.sh"
+  ],
+  "fixtures/workshop_project/done_perenos_248": [
+    "fixtures/workshop_project/done_perenos_248/probe.py"
+  ],
+  "fixtures/workshop_project/done_round_compat_231": [
+    "fixtures/workshop_project/done_round_compat_231/EVIDENCE.md",
+    "fixtures/workshop_project/done_round_compat_231/SDACHA.md",
+    "fixtures/workshop_project/done_round_compat_231/acceptance.py",
+    "fixtures/workshop_project/done_round_compat_231/build.py",
+    "fixtures/workshop_project/done_round_compat_231/context.py",
+    "fixtures/workshop_project/done_round_compat_231/model/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/pin-evidence-core.json",
+    "fixtures/workshop_project/done_round_compat_231/pin_cases.py",
+    "fixtures/workshop_project/done_round_compat_231/probe.py",
+    "fixtures/workshop_project/done_round_compat_231/stabs/always-conflict/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/bare-skipped/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/bare-zero/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/call-instead-name/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-author-tree/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-dirty-install/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-duplicate-accepted/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-fail-open/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-ignored/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-schema-ignored/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/config-worktree/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/dot-rejected/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/dot-tail-allowed/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/duplicates-allowed/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/explicit-unchecked/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/hardcoded-call-rule/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/hardcoded-names/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/hardcoded-products/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/krug-rejected/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/lexical/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/line-carriers/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/names-adversary-only/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/names-review-only/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/old-rejected/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/quoted-carriers/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/unchecked-call/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/v-call-required/done_contract.sh",
+    "fixtures/workshop_project/done_round_compat_231/stabs/zero-allowed/done_contract.sh"
+  ],
+  "fixtures/workshop_project/dver_181_m1_263": [
+    "fixtures/workshop_project/dver_181_m1_263/context.json"
+  ],
+  "fixtures/workshop_project/fast_done_reviewer_259": [
+    "fixtures/workshop_project/fast_done_reviewer_259/context.json",
+    "fixtures/workshop_project/fast_done_reviewer_259/context.py",
+    "fixtures/workshop_project/fast_done_reviewer_259/review.py"
+  ],
+  "fixtures/workshop_project/fast_done_sync_264": [
+    "fixtures/workshop_project/fast_done_sync_264/context.json",
+    "fixtures/workshop_project/fast_done_sync_264/contract.in"
+  ],
+  "fixtures/workshop_project/fast_ignore_scripts_273": [
+    "fixtures/workshop_project/fast_ignore_scripts_273/context.json"
+  ],
+  "fixtures/workshop_project/fast_object_transfer_274": [
+    "fixtures/workshop_project/fast_object_transfer_274/context.json"
+  ],
+  "fixtures/workshop_project/fast_sudja_slitaya_268": [
+    "fixtures/workshop_project/fast_sudja_slitaya_268/context.json"
+  ],
+  "fixtures/workshop_project/fast_track_258": [
+    "fixtures/workshop_project/fast_track_258/context.json",
+    "fixtures/workshop_project/fast_track_258/context.py",
+    "fixtures/workshop_project/fast_track_258/source.json"
+  ],
+  "fixtures/workshop_project/gitw_teg_sibling_dir_270": [
+    "fixtures/workshop_project/gitw_teg_sibling_dir_270/context.json"
+  ],
+  "fixtures/workshop_project/incr_merge_base_267": [
+    "fixtures/workshop_project/incr_merge_base_267/context.json",
+    "fixtures/workshop_project/incr_merge_base_267/evidence.json"
+  ],
+  "fixtures/workshop_project/okna_istorii_236": [
+    "fixtures/workshop_project/okna_istorii_236/source.json"
+  ],
+  "fixtures/workshop_project/pin_pr_271": [
+    "fixtures/workshop_project/pin_pr_271/context.json"
+  ],
+  "fixtures/workshop_project/remont_dverej_181": [
+    "fixtures/workshop_project/remont_dverej_181/source.json"
+  ],
+  "fixtures/workshop_project/sh7_a_check_staged_242": [
+    "fixtures/workshop_project/sh7_a_check_staged_242/source.json"
+  ],
+  "fixtures/workshop_project/sh7_b_check_zones_241": [
+    "fixtures/workshop_project/sh7_b_check_zones_241/source.json"
+  ],
+  "fixtures/workshop_project/shm1_start_244": [
+    "fixtures/workshop_project/shm1_start_244/source.json"
+  ],
+  "fixtures/workshop_project/sudi_kvota_266": [
+    "fixtures/workshop_project/sudi_kvota_266/context.json"
+  ],
+  "fixtures/workshop_project/svezhest_verdikta_done_224": [
+    "fixtures/workshop_project/svezhest_verdikta_done_224/probe.py"
+  ],
+  "fixtures/workshop_project/zakryt_spawn_235": [
+    "fixtures/workshop_project/zakryt_spawn_235/context.json"
+  ]
+}
